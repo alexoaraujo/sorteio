@@ -14,3 +14,14 @@
 ' Implementacao de referencia isolada: basSORTEIO.reconstrucao.bas.
 ' Stubs documentais: basSORTEIO.stubs.bas.
 Option Explicit
+
+' REVISAO COMPLEMENTAR DBBINGO-SNAPSHOT-20261213.
+' Schema de BolasRodada: Chave int, ID_Rodada int, BolaNum tinyint,
+' BolaSorteada tinyint e Fl_Cancelada int; todos NOT NULL. Snapshot nao
+' identifica IDENTITY/DEFAULT, PK/FK/indice, trigger ou linhas de dados.
+' Leituras recuperadas filtram Fl_Cancelada=0 e usam BolaNum como cursor/
+' ordenacao; isso sugere ordinal, mas nao demonstra como e gravado.
+' Fl_Cancelar e parametro ADO adInteger com valor inicial Variant Boolean;
+' nao presumir mapeamento direto para Fl_Cancelada.
+' O inventario SQL nao recuperou corpo de procedure, parametro de
+' Chave/BolaNum ou DML. O helper deste repositorio nao e writer.
