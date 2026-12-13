@@ -178,10 +178,15 @@
       "entry": "TestarAgendaLinks",
       "count": 45,
       "expected": 45
+    },
+    {
+      "entry": "TestarPropriedadesAgenda",
+      "count": 67,
+      "expected": 67
     }
   ],
-  "assertion_sites": 762,
-  "expected_evaluations": 816,
+  "assertion_sites": 829,
+  "expected_evaluations": 883,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -287,6 +292,12 @@
       "blob": "c7d5fb66c1ede429b5ca0472f147d02d87d3e94f",
       "assertions": 45,
       "expected_evaluations": 45
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivPropriedadesAgenda.bas",
+      "blob": "a511908cade4cad621c0eb48def9094cca751d73",
+      "assertions": 67,
+      "expected_evaluations": 67
     }
   ]
 }
