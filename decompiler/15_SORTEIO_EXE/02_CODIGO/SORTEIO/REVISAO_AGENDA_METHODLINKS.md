@@ -14,3 +14,23 @@ Base f50ef735f90bc37def26cb4cc9bfb07da4b20836. PE blob 5019e05de395fb5f3878bb2cc
 
 ## Testes
 45 verificações previstas, sem execução. 18 acessos + negativo, 16 chamadas + negativo, nove predicados. Runtime e 58 aliases pendentes. Preservados originais e classificações.
+
+## Evidências anteriores
+```csv
+"SORTEIO","004B0730","CancelarRodada","parcial","02_CODIGO/SORTEIO/REVISAO_TIMER_FLUXOS.md","02_CODIGO/SORTEIO/basCicloRodadaRecuperado.bas"
+"SORTEIO","004B1690","cmdDt_Click","parcial","02_CODIGO/SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md","02_CODIGO/SORTEIO/basEventosVisuaisRecuperados.bas"
+"SORTEIO","004B3B00","cmdProgramacao_Click","parcial","02_CODIGO/SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md","02_CODIGO/SORTEIO/basEventosVisuaisRecuperados.bas"
+"SORTEIO","004B4AA0","cmdVerVenda_Click","parcial","02_CODIGO/SORTEIO/REVISAO_PRIORITARIA_ESTADO.md","02_CODIGO/SORTEIO/basEventosFormularioRecuperados.bas"
+"SORTEIO","004B4F50","Form_Load","parcial","02_CODIGO/SORTEIO/REVISAO_PREDICADOS_ADO_IIDS.md","02_CODIGO/SORTEIO/basContratosFormLoadRecuperado.bas"
+"SORTEIO","004B7C50","tmrHora_Timer","parcial","02_CODIGO/SORTEIO/REVISAO_TIMER_FLUXOS.md","02_CODIGO/SORTEIO/basEstadoFormularioRecuperado.bas"
+"SORTEIO","004B8C80","tmrIniSorteio_Timer","parcial","02_CODIGO/SORTEIO/REVISAO_METHODLINKS_RUNTIME.md","02_CODIGO/SORTEIO/basEventosSorteioRecuperados.bas"
+"SORTEIO","004BA3C0","IniciaRodada","parcial","02_CODIGO/SORTEIO/REVISAO_METHODLINKS_RUNTIME.md","02_CODIGO/SORTEIO/basEstadoFormularioRecuperado.bas"
+"SORTEIO","004BCDF0","LimpaTela","parcial","02_CODIGO/FORMULARIOS_AUX/REVISAO_TDB_INPUTS_EXTENDER.md","02_CODIGO/SORTEIO/basEventosVisuaisRecuperados.bas"
+"SORTEIO","004BF5E0","VerValoresVenda","parcial","02_CODIGO/SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md","02_CODIGO/SORTEIO/basEventosVisuaisRecuperados.bas"
+"SORTEIO","004CD2C0","FinalizarVenda","parcial","02_CODIGO/SORTEIO/REVISAO_CICLO_METADADOS.md","02_CODIGO/SORTEIO/basCicloRodadaRecuperado.bas"
+"SORTEIO","004D1D50","FinalizarRodada","parcial","02_CODIGO/SORTEIO/REVISAO_METHODLINKS_RUNTIME.md","02_CODIGO/SORTEIO/basFinalizaRodadaClienteRecuperado.bas"
+"SORTEIO","004D4E40","AtuInfoRodada","parcial","02_CODIGO/SORTEIO/PROCEDIMENTOS_RECONSTRUCAO.md","02_CODIGO/SORTEIO/basEstadoFormularioRecuperado.bas"
+"SORTEIO","004D5EC0","ProxSorteio","parcial","02_CODIGO/SORTEIO/REVISAO_AGENDA_CONSULTAS.md","02_CODIGO/SORTEIO/basAgendaEstadoRecuperado.bas"
+"SORTEIO","004D64C0","VerHorarioSorteio","parcial","02_CODIGO/SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md","02_CODIGO/SORTEIO/basEventosVisuaisRecuperados.bas"
+"SORTEIO","004D6DA0","ProximaProgramacao","parcial","02_CODIGO/SORTEIO/REVISAO_AGENDA_CONSULTAS.md","02_CODIGO/SORTEIO/basAgendaEstadoRecuperado.bas"
+```
