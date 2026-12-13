@@ -82,3 +82,15 @@ Há um plano em `12_TESTES/STATUS_EQUIVALENCIA.md`. Execução exige VM Windows 
 4. Rodar Ghidra headless em ambiente apropriado para `Sorteio.exe` e os dois OCXs próprios, ampliando CFG/xrefs e reconstrução de tipos.
 5. Executar testes de equivalência em VM Windows e SQL Server descartáveis, com dados sintéticos.
 6. Tratar nomes locais e comentários originais como não recuperáveis sem símbolos ou fontes originais; reconstruir apenas papéis semânticos com evidência.
+
+
+## Revisão complementar de evidências — 2026-12-13
+
+- Busca expandida em todas as branches de alexoaraujo/sorteio e alexoaraujo/loto, no instalador Loto.7z e no histórico Git por dbBingo.sql/sp_SORTEIO.sql: nenhum backup .BAK ou script com corpo de sp_SORTEIO foi encontrado.
+- O anexo dbBingo.sql cria Projeto_Auditoria, não dbBingo; contém 177 tabelas e não contém stored procedures, triggers, views ou funções. Não é backup lógico completo.
+- O anexo dbBingo.mdf referencia SQL Server 2016 e dbBingo_log.ldf, que não foi fornecido. Sem SQL Server no ambiente, o MDF não foi anexado/consultado; a varredura de strings é apenas triagem.
+- Persistência: continuam sem prova o writer de BolasRodada, a geração de Chave, a derivação de BolaNum e o mapeamento Fl_Cancelar → Fl_Cancelada.
+- Cancelamento/transação: não há chamadas explícitas BeginTrans/CommitTrans/RollbackTrans nos exports VB6 examinados; transação dentro de procedures SQL continua desconhecida.
+- Finalização: novo encadeamento estático identificado: FimRodada → dispatch do formulário → Proc_15_40_4D1D50 → binder 0x004A3EE0/sp_FinalizaRodada(ID_Rodada) → SELECT de GanhadoresRodada → UPDATE Jogador.Premios. Corpo SQL e atomicidade ainda ausentes.
+- Foi adicionado 11_SQL/INSPECIONAR_DB_BINGO_READONLY.sql, um script somente SELECT para consultar procedures, parâmetros, dependências, triggers, índices, constraints e marcadores de transação após attach/restore de uma cópia.
+- Ghidra e SQL Server não estão instalados/disponíveis nesta execução. A análise x86 foi complementada com objdump; nenhum binário foi executado. Equivalência real permanece HOLD.
