@@ -38,3 +38,16 @@ Caso contrário, se +38 não zero, testa Second(global) = 0 ou 30, e nesse caso 
 [CONSTANTES_CALCVALORES.csv](../../03_CONTRATOS/CONSTANTES_CALCVALORES.csv): 56 pares de DWORD imediatos relidos das instruções C7, recompostos em Double IEEE 754 little-endian. Quatro rotinas padrão com oito multiplicações cada; quatro de prêmio garantido com seis cada. As constantes estão ligadas ao endereço de FMUL e aos dois MOV de origem. O CSV não atribui automaticamente cada constante a um campo financeiro: falta seguir a origem do operando Currency, a conversão Double -> Currency e o destino de cada resultado. Não executar nem extrapolar as fórmulas. Os oito procedimentos permanecem rastreados com evidência aritmética, sem corpo traduzido.
 
 Fonte parcial: [basEstadoFormularioRecuperado.bas](basEstadoFormularioRecuperado.bas). A UDT é um modelo analítico de escalares e não uma representação binária do objeto. Nenhum teste de execução VB6 efetuado.
+
+
+## Revisão seguinte — conclusão aritmética e COM (13/12/2026)
+
+A análise das oito rotinas CalcValores foi concluída em nível aritmético: 56 FMUL com DWORDs conferidos, bases e destinos locais correlacionados, Currency convertido entre cada multiplicação e acumulado atualizado por CyAdd. Ver [CALCVALORES_ANALISE.md](CALCVALORES_ANALISE.md), [CALCVALORES_FLUXO.csv](../../03_CONTRATOS/CALCVALORES_FLUXO.csv) e [basCalcValoresRecuperado.bas](basCalcValoresRecuperado.bas). Os pisos de prêmio garantido usam os valores de Rodada_Config. Os dois primeiros produtos de cada caminho garantido não têm leitura subsequente demonstrada.
+
+A revisão COM resolveu os receptores e métodos dos quatro timers e dos binders ADO. Ver [COM_VTABLE_SLOTS.md](COM_VTABLE_SLOTS.md). Foram mapeadas 373 chamadas dos timers/binders e 129 chamadas em Form_Load, IniciaRodada e FinalizarRodada. Duas chamadas da IID 0104BAD2… permanecem sem TypeLib. O slot +44 de VBA._ErrObject é Raise: o handler passa Err.Number e quatro argumentos Missing. 004D89D0 continua sem corpo.
+
+Form_Load lê App.Major/Minor/Revision e cria três Commands com nove parâmetros. IniciaRodada chama sp_NovaRodada somente quando arg_C=0 e o slot +7C0 retorna True. FinalizarRodada chama sp_FinalizaRodada, percorre GanhadoresRodada e atualiza Jogador.Premios por jogador; a fila de email reutiliza o Command +B4 quando o membro tardio +3AC / DISPID 0x2F retorna não zero. Ver [INICIA_FINALIZA_RODADA.md](INICIA_FINALIZA_RODADA.md).
+
+O binder sp_SORTEIO tem dois ramos de Execute (criação/reutilização) e quatro copybacks Output; sp_AtuInfoRodada_Config tem três copybacks InputOutput. Ver [ADO_BYREF_COPYBACK.csv](../../03_CONTRATOS/ADO_BYREF_COPYBACK.csv) e [BINDER_CACHE_AND_ERRORS.md](../ADO/BINDER_CACHE_AND_ERRORS.md).
+
+O manifesto atualizado registra 24 procedimentos parciais, 8 adaptadores, 5 caminhos sem corpo de negócio, 4 contratos de slot, 11 contratos ADO e 42 procedimentos aguardando tradução. Os testes novos de fórmulas e finalização foram criados, mas não executados em VB6.
