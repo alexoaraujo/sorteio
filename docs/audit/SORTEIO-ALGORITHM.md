@@ -180,6 +180,25 @@ A rotina contém operações de binding e chamadas COM/ADO, mas não foi encontr
 
 Os parâmetros ID_Rodada e BolaSorteada sugerem processamento de uma bola dentro de uma rodada; Fl_Cancelar e FimRodada indicam estados de cancelamento/finalização; Cd_Jogada, Qt_JogadoresParaBater e Cartela relacionam o comando à avaliação da jogada/bingo. Não concluir que sp_SORTEIO persiste BolasRodada: essa função ainda não foi provada.
 
+## Máquina de estados dos temporizadores
+
+O evento tmrSorteio_Timer (linhas 14.097–14.207) desativa tmrSorteio, chama Proc_15_19 e reativa tmrIniSorteio. O evento tmrIniSorteio_Timer (linhas 14.208–14.501) desativa seu próprio timer, compara datas/horários, verifica a programação e, conforme o ramo, habilita tmrSorteio ou agenda nova verificação.
+
+No fluxo de horário perdido, tmrIniSorteio_Timer constrói a atualização:
+
+    UPDATE Rodadas
+    SET Fl_Interrompida = -1
+    WHERE ID_Rodada = <ID_Rodada>;
+
+Proc_15_45_4D64C0 (linhas 23.443–23.592) atualiza o horário seguinte com o fragmento:
+
+    UPDATE Rodada_Config
+    SET Dt_ProxTurno = <valor calculado>;
+
+e chama VerHorarioSorteio/ProxSorteio para atualizar a interface. O texto SQL é dinâmico e o fragmento completo/parametrização ainda precisa ser reconstituído.
+
+A ordem observada separa o agendamento da rodada (tmrIniSorteio/tmrSorteio), a inicialização/geração (Proc_15_19 → Proc_15_20) e a atualização visual (Proc_15_21/Proc_15_23). Não foi identificado nesse fluxo um timer explícito por bola nem a chamada de gravação em BolasRodada. Portanto, não tratar tmrSorteio como prova de temporizador individual de cada bola.
+
 ## Proc_15_23 — atualização dos valores exibidos
 
 Proc_15_19 chama Proc_15_23_4BF5E0 na linha 17.460, depois da chamada a Proc_15_20. O corpo (linhas 18.277–18.729) atualiza propriedades e rótulos do formulário, incluindo:
