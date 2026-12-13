@@ -24,3 +24,8 @@ O módulo basVBGuardRecuperado.bas é um modelo offline da seleção e do despac
 ## Revisão de todos os binders
 
 [ADO_VBGUARD_RESUME_XREF.csv](../../03_CONTRATOS/ADO_VBGUARD_RESUME_XREF.csv) registra os 16 destinos nativos 004D89D0 e 32 argumentos imediatos -2/-1 conferidos no PE. [Bancada atual](../../06_EQUIVALENCIA/REVISAO_ADO_VBGUARD_DSX_142.md) inclui teste de reemissão de código e contratos, não retomada real. A classificação 004D89D0/004DA630 é parcial no manifesto expandido.
+
+
+## Evidência adicional do DLL distribuído
+
+[RUNTIME_VARIANT_RESUME.md](RUNTIME_VARIANT_RESUME.md): __vbaResume(-2) seleciona entrada atual (660E4082); -1 seleciona próxima (660E4057). A semântica estática corrobora Resume/Resume Next; o destino efetivo no binder e comportamento em runtime não foram testados.
