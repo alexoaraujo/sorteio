@@ -46,8 +46,8 @@ call 0x004D13CF -> Proc_11_0_49EF10
     CommandType = adCmdStoredProc (4)
     3 Input + 4 Output
     Execute: 0x0049FC95 / 0x004A08EB
-    copyback Output: 0x004A0AB0 / 0x004A0C30 /
-                     0x004A0DB6 / 0x004A0F30
+    copyback Output: 0x004A0ABD / 0x004A0C39 /
+                     0x004A0DB9 / 0x004A0F3A
 ```
 
 A relação entre o gerador e o consumidor é por estado compartilhado, não por
