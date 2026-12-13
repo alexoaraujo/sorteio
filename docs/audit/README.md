@@ -44,6 +44,7 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 1. Sorteio.exe é um executável PE32 x86, Windows GUI, com seções .text, .data e .rsrc. Seu import estático direto é MSVBVM60.DLL. O executável contém referências a ctrlCartela15.ocx, ctrlPainel.ocx e vários objetos rsqry.
 2. Sorteio.bas contém 24.573 linhas, 18 objetos no inventário decompilado e 142 entradas de procedimentos.
 3. Proc_15_20_4BC830 contém Randomize, Rnd e CInt, além de uma escrita em estrutura indexada. Proc_15_48 mapeia matBolasSorteadas, QtBolaSorteada e NBolaAtual como propriedades do formulário.
+4. Proc_15_23 atualiza os rótulos de valores de venda e premiação; isso não comprova fórmulas financeiras.
 4. Sorteio.vdd contém símbolos SortearTodasBolas, SortearBolaOLD e ProxSorteio.
 5. Proc_15_21_4BCDF0 atualiza a apresentação da bola e o painel de bolas recentes.
 6. dbBingo.sql contém a tabela BolasRodada, sem PK, FK ou índice declarado no DDL.
