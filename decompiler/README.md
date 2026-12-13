@@ -74,6 +74,8 @@ Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identif
 - `10_COMPONENTES/TYPELIBS_E_CONTRATOS_COM.md`: recursos TypeLib e contratos COM.
 - `10_COMPONENTES/INDICE_DISASSEMBLY_CONTROLES_PROPRIOS.md`: faixas x86 de 25 métodos/acessores dos dois OCXs próprios.
 - `11_SQL/BOLASRODADA_E_PROCEDURES.md`: schema parcial, chamada efetiva a `sp_SORTEIO` e lacunas SQL.
+- `11_SQL/RECUPERACAO_SP_SORTEIO_STATUS.md`: busca expandida em anexos, instalador, branches/histórico Git, análise do MDF e encadeamento de finalização.
+- `11_SQL/INSPECIONAR_DB_BINGO_READONLY.sql`: consultas somente leitura para extrair procedures, parâmetros, dependências, triggers, índices, constraints e marcadores de transação.
 - `12_TESTES/STATUS_EQUIVALENCIA.md`: plano e estado de equivalência.
 - `13_LACUNAS/RECUPERACAO_PENDENTE.md`: resposta atualizada aos oito itens pendentes.
 
@@ -81,10 +83,10 @@ Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identif
 
 ## Próximas etapas técnicas
 
-1. **Prioridade imediata:** obter o corpo T-SQL histórico de `sp_SORTEIO` (backup `.BAK`, script de implantação ou fonte SQL da mesma versão); o DDL disponível não contém a definição.
-2. Demonstrar DML em `BolasRodada`, geração de `Chave`, derivação de `BolaNum`, conversão `Fl_Cancelar`/`Fl_Cancelada` e transação.
-3. Correlacionar os Outputs `FimRodada`, `Cd_Jogada`, `Qt_JogadoresParaBater` e `Cartela` com os efeitos e a finalização da rodada.
-4. Rodar Ghidra headless para completar CFG/xrefs de `Sorteio.exe` e dos controles próprios; a análise `objdump` já fechou o fluxo ADO e o copyback estático.
+1. **Prioridade imediata:** obter `dbBingo_log.ldf` ou backup `.BAK` correspondente ao `dbBingo.mdf`; anexar/restaurar uma cópia em SQL Server 2016+ isolado e executar `11_SQL/INSPECIONAR_DB_BINGO_READONLY.sql`. O `dbBingo.sql` anexado cria `Projeto_Auditoria` e não contém procedures.
+2. Recuperar `sp_SORTEIO` e `sp_FinalizaRodada`; demonstrar DML em `BolasRodada`, geração de `Chave`, derivação de `BolaNum`, conversão `Fl_Cancelar`/`Fl_Cancelada` e transação.
+3. Verificar se `sp_FinalizaRodada` cria/atualiza `GanhadoresRodada`, status de `Rodadas` e se há efeitos financeiros além do `UPDATE Jogador.Premios` observado no cliente.
+4. Rodar Ghidra headless quando houver ambiente instalado; a análise `objdump` já identificou o dispatch de `FimRodada`, a chamada a `sp_FinalizaRodada` e o copyback estático.
 5. Executar testes de equivalência em VM Windows/SQL Server descartáveis com dados sintéticos; manter HOLD até aprovação reproduzível.
 
 A pasta `02_CODIGO_RECUPERADO/README_RECONSTRUCAO.md` documenta os artefatos revisados e o helper VB6 de referência que não foi integrado ao `Project.vbp`.
