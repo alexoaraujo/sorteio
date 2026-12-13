@@ -290,3 +290,8 @@ ObjectInfo frmVBGuard 0040E73C, OptionalObjectInfo 0040E774, 10 ControlInfo em 0
 ## Revisão — projeções de fluxo Timer e IIDs
 
 21 setters, nove procedimentos, 20 projeções distintas de sequência até corte normal (sem prova de satisfatibilidade/efeitos de chamadas); quatro alternativas em 004B8C80. 004D0750 usa var_2C ByRef de sp_SORTEIO; Form_Unload ignora setters se rodada ativa e vbNo. IIDs relidos do PE, 00422B7C = D49C70ED-68CA-4721-9266-53697EED70A8, duplicado 00423FA5; identidades e 58 aliases pendentes. Manifesto 142/132 abordados, 49 BAS, oito classes, 24 suítes, 607 sites, 661 avaliações previstas, zero executadas/certificadas. [Relatório](02_CODIGO/SORTEIO/REVISAO_TIMER_FLUXOS.md), [CSV](03_CONTRATOS/TIMER_FLUXOS.csv), [IIDs](03_CONTRATOS/IID_PENDENTES_XREF.csv), [validação](06_EQUIVALENCIA/VALIDACAO_TIMER_FLUXOS.json).
+
+
+## Revisão — produtores de predicados e DefaultIIDs
+
+Dez GUIObjectInfo ligados à ObjectTable, GUID de GUI coincide 10/10; dois IIDs anteriormente pendentes resolvidos como DefaultIIDs de frmSorteioRandomico/frmVBGuard, cinco chamadas Form correlacionadas. Cadeia Qt e ID_Rodada resolvida, sete argumentos ByRef em 004D13CF e FimRodada -> var_2C -> Timer. Comparações <1/<2 são candidatas fortes, ABI ainda não verificada; aliases Enabled/SetFocus internos seguem 58 pendências, IDs públicos diferem por 3000h. Manifesto 142/132 abordados, 51 BAS, oito classes, 25 suítes, 650 sites, 704 avaliações previstas. [Relatório](02_CODIGO/SORTEIO/REVISAO_PREDICADOS_ADO_IIDS.md), [GUI](03_CONTRATOS/GUI_DEFAULT_IIDS.csv), [args](03_CONTRATOS/SP_SORTEIO_CALL_004D13CF.csv), [slots](03_CONTRATOS/FORM_IID_SLOTS_RESOLVIDOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_PREDICADOS_ADO_IIDS.json).
