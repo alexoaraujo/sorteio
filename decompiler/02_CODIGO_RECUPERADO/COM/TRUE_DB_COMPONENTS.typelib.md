@@ -24,3 +24,8 @@ ITDBSpin, ITDBDropDown, ITDBKey, IVBDataObject e IVBDataObjectFiles.
 - TDBDropDown CLSID {0D6234E9-DBA2-11D1-B5DF-0060976089D0}.
 - todg6.ocx file version 6.0.0253; todgub6.dll e o helper OLE DB unbound mode;
   tdbgpp.dll e o modulo de impressao.
+
+
+## Revisão de strings — 2026-12-13
+
+A inspeção dos binários confirma em todg6.ocx objetos Columns, Group Columns, SelRows, Layouts e RowBuffer; tdbgpp.dll contém strings de jobs de impressão e Apex Report File; todgub6.dll contém IRowsetUpdate, Updatability e Row Update Notification. Em True DBInput, os OCXs contêm strings DataBind/ValidateMode/TabAction e compartilham tibase6.dll/tishare6.dll. São recursos/capacidades; uso de cada caminho exige call site nas forms ou runtime. Ver o relatório ampliado de binários.
