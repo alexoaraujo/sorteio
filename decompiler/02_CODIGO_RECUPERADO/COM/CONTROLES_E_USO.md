@@ -53,3 +53,8 @@ nao aparecem como Object/Reference no VBP ou em Begin das forms inspecionadas.
 SASMTP tambem nao teve ProgID SoftArtisans encontrado no export Sorteio.bas.
 Isto nao prova que nunca sejam carregados por late binding ou por outro modulo;
 significa apenas que nao ha referencia direta confirmada nesta revisao.
+
+
+## Correlação com imports/strings — 2026-12-13
+
+A inspeção dos binários confirmou os controles já identificados no VBP e acrescentou evidência de recursos internos: Data Widgets expõe eventos de edição/atualização; True DBGrid tem objetos de colunas/seleção/layout e módulos auxiliares de impressão/unbound OLE DB; True DBInput expõe validação/data binding e compartilha tibase6.dll/tishare6.dll. SSLstBar e gtdate32 continuam sem uso direto confirmado; SASMTP também não possui referência direta no VBP/forms inspecionados. Ver [ANALISE_ESTATICA_BINARIOS_2026-12-13.md](ANALISE_ESTATICA_BINARIOS_2026-12-13.md).
