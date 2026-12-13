@@ -46,3 +46,8 @@ Nenhuma compilacao VB6, execucao do PE original, conexao SQL ou teste COM real f
 ## Atualização — 142 entradas, ADO e fluxo
 
 A configuração atual substitui as contagens históricas deste documento: 25 módulos BAS, cinco classes, 11 suítes, 232 sites e 282 avaliações previstas. Na etapa 5, exigir 282 PASS, TOTAL=282, FAILURES=0, RESULT=PASS e ausência de FAIL/ERROR/COUNT_MISMATCH. Conferir os blobs de todas as referências em VALIDACAO_HARNESS_ADO_FLUXO.json (VALIDACAO_MODULOS.json e VALIDACAO_HARNESS.json são registros históricos da bancada inicial). Os novos mocks não executam SQL e não possuem Recordset/provider. [Revisão completa](REVISAO_ADO_VBGUARD_DSX_142.md). Nenhuma compilação ou execução VB6 feita.
+
+
+## Atualização — Recordset e runtime
+
+As contagens anteriores são históricas. Configuração atual: 29 módulos BAS, oito classes, 14 suítes, 260 sites, 314 avaliações previstas. Exigir log completo com 314 PASS, TOTAL=314, FAILURES=0 e RESULT=PASS, sem FAIL/ERROR/COUNT_MISMATCH. Conferir os blobs em VALIDACAO_HARNESS_RECORDSET.json. Três mocks novos simulam apenas fixtures, sem provider ou SQL; Parameters e Fields usam índice numérico zero. Probes de linguagem não executam o PE original. [Relatório](REVISAO_RUNTIME_RECORDSET_DSX.md). Compilação e execução VB6 continuam pendentes.
