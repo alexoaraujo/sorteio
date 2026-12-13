@@ -1,0 +1,10 @@
+va,hex,role
+"004CE2D9","C745ECD8B34000","descriptor_frame"
+"004CE2C2","64892500000000","SEH_registration"
+"004CE2D6","8965E8","saved_stack"
+"004CE311","6A01","on_error_selector"
+"004CE313","FF15F8104000","on_error_call"
+"004CFC78","6AFE","resume_mode"
+"004CFC7A","FF157C104000","resume_call"
+"004CFC89","6AFF","resume_next_mode"
+"004CFC8B","FF157C104000","resume_call"

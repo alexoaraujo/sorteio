@@ -1,0 +1,73 @@
+{
+  "base_commit": "6cbf615a46e7d485532a7458baef27aa45241785",
+  "checks": {
+    "runtime_blob": true,
+    "pe_blob": true,
+    "runtime_length": true,
+    "pe_length": true,
+    "iat_name": true,
+    "export_match": true,
+    "creation_sites": true,
+    "all_guards": true,
+    "all_procedures": true,
+    "all_edges": true,
+    "internal_flag": true,
+    "global_plus8": true,
+    "kind2": true,
+    "method_table": true,
+    "method_thunks": true,
+    "branch_kind_bytes": true,
+    "builder_formula": true,
+    "global_helper": true,
+    "func_table_sparse": true,
+    "dsx_baseline": true
+  },
+  "passed": 20,
+  "total": 20,
+  "creation_sites": 16,
+  "creation_procedures": 6,
+  "edges": 9,
+  "iat_name": "__vbaNew2",
+  "export": {
+    "ordinal": 340,
+    "va": "660D9CAF"
+  },
+  "metadata": {
+    "objectinfo": "0040EDDC",
+    "flags_byte": "00000001",
+    "global_base": "004DC05C",
+    "global_instance": "004DC064",
+    "owner_kind_word_38": 2,
+    "iid_table": "0040EE54",
+    "host_guid1": "00000000000000000000000000000000",
+    "host_guid2": "4D8642EE7AB16349A5C42B75BD3A2894",
+    "public_guid": "3A7749AC1C7B4940A0384D7BE4273296",
+    "storage": "004E0618",
+    "method_count": 2,
+    "extra_slots": 0,
+    "method_table": "0040F1A8",
+    "private_slots": [
+      {
+        "offset": "1C",
+        "thunk": "0040F878"
+      },
+      {
+        "offset": "20",
+        "thunk": "0040F885"
+      }
+    ],
+    "private_slot_status": "conditional_BASIC_CLASS_builder_formula_not_public_designer_vtable",
+    "public_designer_slots": [
+      "6F8 candidate",
+      "6FC candidate"
+    ],
+    "func_table_entries": [
+      "004798D0",
+      "00000000"
+    ]
+  },
+  "dsx_new_sites": 0,
+  "dsx_pending": 23,
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

@@ -1,0 +1,49 @@
+{
+  "base": "9cb863d7e44d2ba8e43fbd633c51d6799e2a0ec1",
+  "callCount": 142,
+  "matched": 32,
+  "pendingCandidates": 0,
+  "mapPins": [
+    [
+      "01_DESMONTAGEM/PE_MAP_A_1.txt",
+      "663f2b98fdd484877a9d7ca879ceb5c57a917616"
+    ],
+    [
+      "01_DESMONTAGEM/PE_MAP_A_2.txt",
+      "374ed9022861c494c4655333bf127899ec3ea34a"
+    ],
+    [
+      "01_DESMONTAGEM/PE_MAP_A_3.txt",
+      "9ba3bf684baa6ad6703d36af49556887785a3179"
+    ],
+    [
+      "01_DESMONTAGEM/PE_MAP_A_4.txt",
+      "92ff3404ef28e7f55b61e9ac1e370f90ddce33ef"
+    ],
+    [
+      "01_DESMONTAGEM/PE_MAP_B_1.txt",
+      "773e7283b098be2a0ad42ab623cd81af5a54106f"
+    ],
+    [
+      "01_DESMONTAGEM/PE_MAP_B_2.txt",
+      "9e2c49d69c4e3cfd4d577515b14b56fe16739a29"
+    ],
+    [
+      "01_DESMONTAGEM/PE_MAP_B_3.txt",
+      "ec905886b8b8951aca4445e024cb22a4c7c2519c"
+    ],
+    [
+      "01_DESMONTAGEM/PE_MAP_B_4.txt",
+      "13f6d878be67988331901e42bfc96e3c885ef54e"
+    ],
+    [
+      "01_DESMONTAGEM/PE_MAP_B_5.txt",
+      "6d7b4564bf2d0ff002317b9df77df5282c92d33d"
+    ],
+    [
+      "01_DESMONTAGEM/PE_MAP_B_6.txt",
+      "9750fef80ed2686fbb2e166fafa64079d2d2c046"
+    ]
+  ],
+  "scope": "exact FF15 Call/CallLd, push imm32 in preceding 7 lines; candidate not identity proof"
+}

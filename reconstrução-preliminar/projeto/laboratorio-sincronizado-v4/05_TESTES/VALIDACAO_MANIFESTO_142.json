@@ -1,0 +1,14 @@
+{
+  "manifest_blob": "76b7c4e1d04ed6a9f2a67a145fe04e420223e939",
+  "index_blobs": [
+    "52a7a9b9708f34795bbad8a61f63a072fd056e0c",
+    "531adb7be60b01157e136420a2734f1378806fcc"
+  ],
+  "total": 142,
+  "unique": 142,
+  "index_total": 142,
+  "index_missing": 0,
+  "prior_94_rows_unchanged": true,
+  "missing_paths": [],
+  "scope": "Path existence for all entries; does not re-read all evidence content or certify translation."
+}

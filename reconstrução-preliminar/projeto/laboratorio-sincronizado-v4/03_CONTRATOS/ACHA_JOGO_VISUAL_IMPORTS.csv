@@ -1,0 +1,11 @@
+iat_va,dll,member,ordinal
+"004010F4","MSVBVM60.DLL","rtcMsgBox","595"
+"004010FC","MSVBVM60.DLL","__vbaObjSet",""
+"00401110","MSVBVM60.DLL","rtcDoEvents","598"
+"004011C4","MSVBVM60.DLL","__vbaCastObjVar",""
+"004011D4","MSVBVM60.DLL","__vbaLateIdCallLd",""
+"00401268","MSVBVM60.DLL","__vbaStrVarVal",""
+"00401270","MSVBVM60.DLL","rtcBeep","534"
+"004012E8","MSVBVM60.DLL","__vbaI4Var",""
+"0040130C","MSVBVM60.DLL","__vbaVarDup",""
+"00401340","MSVBVM60.DLL","rtcLeftCharVar","617"

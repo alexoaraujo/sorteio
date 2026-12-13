@@ -1,0 +1,107 @@
+{
+  "scope": "Structural check of published test harness only",
+  "files": [
+    {
+      "path": "SorteioEquivalencia.vbp",
+      "blob": "39b3ab6cd78f3b850f08747e1c5dfee0311e70c6"
+    },
+    {
+      "path": "basEquivSuites.bas",
+      "blob": "b4af3a6764740bfbaad032f31c19b759ad5a0c8a"
+    },
+    {
+      "path": "basEquivMain.bas",
+      "blob": "bc26af709d6f1b4c028fad8c6f0b2df56c19a73d"
+    },
+    {
+      "path": "clsControleMock.cls",
+      "blob": "31d38f6e84e7838ea5d80c525f5f9e3516631c3f"
+    },
+    {
+      "path": "MANIFESTO_TESTES.json",
+      "blob": "58644ab21e273fb784a5fd2c50bdb730ed4878d4"
+    },
+    {
+      "path": "VALIDACAO_MODULOS.json",
+      "blob": "8e15255238ef12488ee9ea0b64a4bb52c959e8ed"
+    },
+    {
+      "path": "VALIDACAO_MODELO_CURRENCY.json",
+      "blob": "5b4a12b8110c4d07403658b5bbd8c67b814966a0"
+    }
+  ],
+  "original_modules": 18,
+  "project_module_lines": 20,
+  "project_class_lines": 1,
+  "all_module_refs_match": true,
+  "external_project_references": 0,
+  "assertion_sites": 192,
+  "unique_assertion_ids": 192,
+  "debug_assert_remaining": 0,
+  "expected_evaluations": 242,
+  "runner_final_count_matches": true,
+  "suites": [
+    {
+      "suite": "TestarCacheVBGuardEventos",
+      "sites": 24,
+      "expected_sites": 24,
+      "runner_count_correct": true,
+      "invoked": true
+    },
+    {
+      "suite": "TestarOitoCalcValores",
+      "sites": 40,
+      "expected_sites": 40,
+      "runner_count_correct": true,
+      "invoked": true
+    },
+    {
+      "suite": "TestarCicloMetadados",
+      "sites": 26,
+      "expected_sites": 26,
+      "runner_count_correct": true,
+      "invoked": true
+    },
+    {
+      "suite": "TestarEventosVisuaisRecuperados",
+      "sites": 30,
+      "expected_sites": 30,
+      "runner_count_correct": true,
+      "invoked": true
+    },
+    {
+      "suite": "TestarMontagemFinalizacao",
+      "sites": 5,
+      "expected_sites": 5,
+      "runner_count_correct": true,
+      "invoked": true
+    },
+    {
+      "suite": "TestarProgramacaoAuxiliares",
+      "sites": 30,
+      "expected_sites": 30,
+      "runner_count_correct": true,
+      "invoked": true
+    },
+    {
+      "suite": "TestarCaminhosRecuperados",
+      "sites": 23,
+      "expected_sites": 23,
+      "runner_count_correct": true,
+      "invoked": true
+    },
+    {
+      "suite": "TestarEstadoRelogioMock",
+      "sites": 14,
+      "expected_sites": 14,
+      "runner_count_correct": true,
+      "invoked": true
+    }
+  ],
+  "arithmetic_field_comparisons": 320,
+  "arithmetic_mismatches": 0,
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified_equivalence": 0
+}

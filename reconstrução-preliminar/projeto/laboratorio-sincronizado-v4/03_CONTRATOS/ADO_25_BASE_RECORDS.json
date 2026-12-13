@@ -1,0 +1,78 @@
+{
+  "raw": [
+    [
+      "_Collection",
+      50104,
+      "680000002800000019001980000000001c004c0011440000010000001ac9120008000000203600000a00000024000100190019800100000020004c00094401000100000010000000443600000a0000001c0002001900198000000000240034000904020000000000dac8120001000000fcffffff020000000c360000303600005c36000000000000280000004c000000"
+    ],
+    [
+      "_ADO",
+      50356,
+      "280000002800000019001980000000001c005400114400000100000000c9120060000000443600000a000000f4010000ec36000000000000"
+    ]
+  ],
+  "methods": [
+    {
+      "interface": "_Collection",
+      "member": "Count",
+      "offset": 28,
+      "dispid": "00000001",
+      "argc": 1,
+      "invkind": 2,
+      "recordOffset": 50108,
+      "params": [
+        {
+          "type": "I4*",
+          "flags": "0000000A",
+          "nameOffset": "00003620"
+        }
+      ],
+      "source": "original raw record; member name crosschecked online"
+    },
+    {
+      "interface": "_Collection",
+      "member": "_NewEnum",
+      "offset": 32,
+      "dispid": "FFFFFFFC",
+      "argc": 1,
+      "invkind": 1,
+      "recordOffset": 50148,
+      "params": [
+        {
+          "type": "IUnknown**",
+          "flags": "0000000A",
+          "nameOffset": "00003644"
+        }
+      ],
+      "source": "original raw record; member name crosschecked online"
+    },
+    {
+      "interface": "_Collection",
+      "member": "Refresh",
+      "offset": 36,
+      "dispid": "00000002",
+      "argc": 0,
+      "invkind": 1,
+      "recordOffset": 50184,
+      "params": [],
+      "source": "original raw record; member name crosschecked online"
+    },
+    {
+      "interface": "_ADO",
+      "member": "Properties",
+      "offset": 28,
+      "dispid": "000001F4",
+      "argc": 1,
+      "invkind": 2,
+      "recordOffset": 50360,
+      "params": [
+        {
+          "type": "Properties**",
+          "flags": "0000000A",
+          "nameOffset": "00003644"
+        }
+      ],
+      "source": "original raw record; member name crosschecked online"
+    }
+  ]
+}

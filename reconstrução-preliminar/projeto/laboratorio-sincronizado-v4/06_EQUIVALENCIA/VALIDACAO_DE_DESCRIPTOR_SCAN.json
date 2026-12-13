@@ -1,0 +1,49 @@
+{
+  "base_commit": "9d1315339a458103c7068b2ef39c5c9cb21b7a76",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "text_scan_bytes": 897024,
+  "checks": {
+    "original_blob": true,
+    "original_length": true,
+    "descriptor_11": true,
+    "all_pointer_checks": true,
+    "descriptor_xrefs_only_metadata": true,
+    "positive_controls_32": true,
+    "helper_scan_273": true,
+    "pending_23": true,
+    "pending_raw_candidates_zero": true,
+    "non_recordset_12": true,
+    "non_recordset_counts": true,
+    "two_rel32": true,
+    "three_slot_candidates": true,
+    "collections_no_literal": true,
+    "methodlink_table": true
+  },
+  "passed": 15,
+  "total": 15,
+  "descriptor_count": 11,
+  "non_recordset_count": 12,
+  "raw_helper_signatures": 273,
+  "positive_controls": 32,
+  "pending_candidates": 0,
+  "rel32": [
+    {
+      "site": "0040F878",
+      "target": "0047ACD0",
+      "bytes": "E953B40600",
+      "status": "raw_rel32_candidate"
+    },
+    {
+      "site": "0040F885",
+      "target": "0047B890",
+      "bytes": "E906C00600",
+      "status": "raw_rel32_candidate"
+    }
+  ],
+  "slot_candidates": 3,
+  "dsx_new_sites": 0,
+  "dsx_pending": 23,
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "limitations": "Raw scan not a decoder or full dataflow; no proof of absent dynamically generated references; no new absolute base anchor."
+}

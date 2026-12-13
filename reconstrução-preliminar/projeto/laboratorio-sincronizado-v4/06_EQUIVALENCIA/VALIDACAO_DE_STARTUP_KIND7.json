@@ -1,0 +1,16 @@
+{
+  "base_commit": "b955531fd66a21d4966ee016322b4c6dd5eea20b",
+  "checks": {
+    "runtime_blob": true,
+    "pe_blob": true,
+    "edges": true,
+    "signatures": true,
+    "entry_push": true
+  },
+  "edges_verified": 8,
+  "signatures_verified": 13,
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

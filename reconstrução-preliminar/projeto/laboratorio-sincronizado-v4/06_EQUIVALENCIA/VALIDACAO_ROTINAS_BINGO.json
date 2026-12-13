@@ -1,0 +1,93 @@
+{
+  "scope": "incremental static validation and direct PE constant extraction, no runtime execution",
+  "base": "0c714a9fd0d1608da4b22845d85bc6c457230e2a",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "pe_path": "Sorteio/Sorteio.exe",
+  "pe_image_base": "00400000",
+  "jump_table": {
+    "va": "0048763A",
+    "targets": [
+      "0048734E",
+      "00487365",
+      "0048737C",
+      "00487393",
+      "004873AA"
+    ]
+  },
+  "bstr_verified": {
+    "0041BF38": "Teste",
+    "0041BF48": "Especial",
+    "0041BF60": "Padrão",
+    "0041BF74": "Prêmio Garantido",
+    "0041BF9C": "Especial (Prêmio Garantido)",
+    "0041BEA0": "Quina",
+    "0041BEB0": "Loto",
+    "0041BEC0": "Cancel.",
+    "0041B7E4": "Em Venda",
+    "0041BED4": "Encerrada",
+    "0041BEEC": "Proces. Pré-Venda",
+    "00418F58": "",
+    "0041B904": ";",
+    "004230DC": "="
+  },
+  "entries": 142,
+  "unique_va": 142,
+  "status_counts": {
+    "parcial": 88,
+    "contrato_slot": 13,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 16
+  },
+  "changed_entries": [
+    "00485DD0",
+    "00486EA0",
+    "004872C0",
+    "00487650"
+  ],
+  "complemented_entry": "004D96F0",
+  "missing_va": [],
+  "modules": 37,
+  "classes": 8,
+  "suites": 17,
+  "assertion_sites": 327,
+  "expected_evaluations": 381,
+  "new_sites": 23,
+  "runner_matches": true,
+  "new_vbp_references": true,
+  "test_pin_matches": true,
+  "pins": [
+    {
+      "path": "00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv",
+      "blob": "547903d3a2ed9823f0390cac0c30220c0e8295f0"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMain.bas",
+      "blob": "cc58694cdeb68e924fef425c2a82ea75cc1926b1"
+    },
+    {
+      "path": "06_EQUIVALENCIA/SorteioEquivalencia.vbp",
+      "blob": "38d485c175e2924119b56b1fdfaeeb6bc1351d32"
+    },
+    {
+      "path": "06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+      "blob": "d3d3a59c8d16ffbe0d1a93acd1c7a801d690e164"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRotinasBingo.bas",
+      "blob": "fbd5fab94ae525ca7b429551dc4a07f15f1d79cf"
+    },
+    {
+      "path": "02_CODIGO/ROTINAS/basRotinasBingoRecuperado.bas",
+      "blob": "54af65560d93fd1bf6c3a1571a8c440e1ca4e577"
+    },
+    {
+      "path": "02_CODIGO/ROTINAS/REVISAO_ROTINAS_BINGO.md",
+      "blob": "e2165dabcb6279fc69d718f684741380af6ea56d"
+    }
+  ],
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}

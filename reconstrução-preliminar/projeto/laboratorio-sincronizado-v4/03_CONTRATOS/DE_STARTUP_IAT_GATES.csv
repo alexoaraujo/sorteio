@@ -1,0 +1,8 @@
+va,bytes,target,role,verified
+"660035DD","0F8C5DC20100","6601F840","JL resultado negativo","true"
+"6600387F","0F8476AE0100","6601E6FB","JE ponteiro header nulo","true"
+"6600388A","0F8479AE0100","6601E709","JE segundo argumento zero","true"
+"66007BEE","0F8C18610100","6601DD0C","JL retorno negativo primeiro helper","true"
+"66007C07","0F85C7600100","6601DCD4","JNE retorno 66008D68","true"
+"66008D98","0F85CE6A0100","6601F86C","JNE contagem WORD +46h","true"
+"66008DAA","0F87106B0100","6601F8C0","JA contagem WORD +44h","true"

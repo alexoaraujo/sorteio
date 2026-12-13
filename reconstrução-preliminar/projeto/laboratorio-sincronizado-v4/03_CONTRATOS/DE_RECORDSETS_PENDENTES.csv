@@ -1,0 +1,12 @@
+command_id,command,recordset,dispid,object_offset,controlinfo,descriptor,descriptor_backref,descriptor_owner,verified,site_status
+"0000042B","qryVerBolaSorteada","rsqryVerBolaSorteada","00000433","00000044","0040EF00","0040F300","0040EF00","0040EDDC","true","no_corroborated_site"
+"0000045A","qryBuscaConfigRodada","rsqryBuscaConfigRodada","00000517","00000074","0040F0E0","0040F6D4","0040F0E0","0040EDDC","true","no_corroborated_site"
+"00000478","qryVerStatusRodada","rsqryVerStatusRodada","0000047D","00000070","0040F0B8","0040F680","0040F0B8","0040EDDC","true","no_corroborated_site"
+"000004A8","qryCadConfigGeralPreVenda","rsqryCadConfigGeralPreVenda","0000053B","0000006C","0040F090","0040F62C","0040F090","0040EDDC","true","no_corroborated_site"
+"000004C0","qryBuscaVlConfigRodadaGeral","rsqryBuscaVlConfigRodadaGeral","000004C9","00000068","0040F068","0040F5D8","0040F068","0040EDDC","true","no_corroborated_site"
+"000004CA","qryCadTipoJogada","rsqryCadTipoJogada","000004CC","00000064","0040F040","0040F584","0040F040","0040EDDC","true","no_corroborated_site"
+"000004CD","qryCadJogoRodadaAtual","rsqryCadJogoRodadaAtual","000004D5","00000060","0040F018","0040F530","0040F018","0040EDDC","true","no_corroborated_site"
+"000004F7","sp_ProvaveisCartelas_OLD","rssp_ProvaveisCartelas_OLD","0000058E","0000005C","0040EFF0","0040F4DC","0040EFF0","0040EDDC","true","no_corroborated_site"
+"00000509","qrySeleJogadorPreVenda","rsqrySeleJogadorPreVenda","00000512","00000058","0040EFC8","0040F488","0040EFC8","0040EDDC","true","no_corroborated_site"
+"00000528","qryAchaVlArrecRodada","rsqryAchaVlArrecRodada","0000052D","00000054","0040EFA0","0040F434","0040EFA0","0040EDDC","true","no_corroborated_site"
+"00000535","qrySeleTodasCartelas","rsqrySeleTodasCartelas","00000537","00000050","0040EF78","0040F3E0","0040EF78","0040EDDC","true","no_corroborated_site"
