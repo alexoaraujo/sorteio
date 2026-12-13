@@ -38,10 +38,26 @@
 | E-022 | `Sorteio.exe` | `__vbaI2Var`, `__vbaStrMove`, `__vbaBoolVar` após Execute | Copyback dos quatro parâmetros Output confirmado | Alta | PASS |
 | E-023 | `Sorteio.exe` | String `sp_BolaSorteada` sem binder em `Sorteio.bas` | Referência binária sem chamada no fluxo confirmado | Alta para ausência de binder-fonte; sem prova de não uso indireto | BINARY_REFERENCE_ONLY |
 | E-024 | DLL/OCX/TLB | Recursos `TYPELIB`, exports/imports PE | 20 DLL, 10 OCX e 1 TLB separado inventariados; 10 OCXs com TypeLib | Alta | PASS |
-| E-025 | `ctrlCartela15.ocx` / `ctrlPainel.ocx` | TypeLibs, metadados e exports `.123` | Contratos públicos e corpos x86 disponíveis; Property Let corrigidos para um argumento; TrocaCores com oito Optional | Alta para nomes/VA; tipos ainda pendentes | PARTIAL |
+| E-025 | Assinaturas COM de ctrlCartela15/ctrlPainel recuperadas: Optional Variant, SAFEARRAY(BSTR), Integer, Boolean, Long e OLE_COLOR conforme membro | TYPELIB MSFT + ParamInfo/TypeDesc + corpos nativos | P | Assinaturas corrigidas nos .assinaturas.cls e documentos TypeLib |
 | E-026 | `ctrlPainel.ocx` | Designer em `ctrlPainel.123` | 90 labels 1..90 em grade de 10 colunas x 9 linhas; legenda inicial 01..90 | Alta | PASS |
 | E-027 | `ctrlCartela15.ocx` | Designer em `ctrlCartela15.123` | 15 labels em 5 colunas x 3 linhas; picFundo indexado, picSemNumero/picSorteada ocultos | Alta | PASS |
-| E-028 | `ctrlCartela15.ocx` | Corpo x86 de `Sorteado` em `ctrlCartela15.123` | Máscara de 15 bits; contagem de bits; ramo adicional a partir de quatro marcas usando paleta CorArmado | Alta para máscara/limiar; média para regra de negócio | PARTIAL |
-| E-029 | `ctrlCartela15.ocx` | Corpo x86 de `NumerosCartela` | SAFEARRAY de 15 posições e título Bilhete/Bilhete Nº; slot final COM ainda não nomeado | Alta para laço/título; média para chamada indireta | PARTIAL |
+| E-028 | CorArmado: contagem de bits reiniciada por grupo de cinco; limiar >=4 no mesmo grupo aplica paleta Armado às posições restantes | ctrlCartela15.123, Sorteado VA 1100CB30, loops e branch cmp 4 | P | Regra visual confirmada; sem inferir premiação |
+| E-029 | NumerosCartela recebe SAFEARRAY(BSTR) de 15 posições, Integer-mask e BSTR opcional; chama Sorteado internamente pelo slot +07B0 | TypeLib ctrlCartela15 + caller Proc_15_41 + corpo NumerosCartela | P | Slot +07B0 nomeado pela TypeLib como Sorteado |
 | E-030 | `ctrlCartela15.ocx` | Corpo x86 de `TrocaCores` | `rtcIsMissing` aplicado aos oito parâmetros; oito argumentos opcionais | Alta | PASS |
-| E-031 | Ambos os controles | Comparação metadata.txt x `.123` | Cada Property Let tem um argumento explícito no export nativo; stubs atualizados sem alterar metadados brutos | Alta | PASS |
+| E-031 | Property Let/Get de cores e DISPIDs recuperados; ctrlPainel usa ByRef Variant e ctrlCartela15 usa OLE_COLOR/Long | TypeLib FUNCINFO, ParamInfo, TypeDesc e corpos Property Let/Get | P | Tipos e IDs incorporados às assinaturas |
+
+## Novas evidências — correlação COM/TypeLib/formulário (2026-12-13)
+
+| ID | Evidência | Fonte primária | PEOS | Resultado / limite |
+|---|---|---|---|---|
+| E-032 | DISPIDs e VtableOffsets de 20 membros de _ctrlCartela15 recuperados | TYPELIB resource ctrlCartela15.ocx: FUNCINFO/MemberID/NameOffset | P | Contrato público confirmado |
+| E-033 | DISPIDs e VtableOffsets dos cinco membros de _ctrlPainel recuperados | TYPELIB resource ctrlPainel.ocx | P | Contrato público confirmado |
+| E-034 | Getter +039C correlacionado a Bilhete e +03D0 a Painel pela concordância de DISPIDs | frm Proc_15_21/38/41 + TypeLib | P | Associação dos objetos confirmada |
+| E-035 | Bilhete.Inicializa chamado com argc=0; seis Optional ByRef Variant não são lidos pelo corpo | frm Proc_15_21 + TypeLib + ctrlCartela15.123 | P | Cores vêm de propriedades armazenadas |
+| E-036 | Painel recebe três cores e ZeraPainel no Proc_15_21 | frm Proc_15_21; DISPIDs 68030002/1/0 e 60030006 | P | FFFFFF, FFFFFF, C0C0C0 |
+| E-037 | Painel.Bola(numero_atual, True) no Proc_15_38; VARIANTs VT_I2 e VT_BOOL | frm Proc_15_38; DISPID 60030005 | P | Atualização visual |
+| E-038 | Bilhete.NumerosCartela no Proc_15_41 com SAFEARRAY(BSTR), Integer-mask e BSTR opcional | frm Proc_15_41 + TypeLib + corpo OCX | P | 15 posições; chama Sorteado internamente |
+| E-039 | UnknownEvent_7/17 mapeados Resize/Initialize; _1F/_20 mapeados WriteProperties/ReadProperties | .123 + UserControlEvents/PropertyBag | P/E | _1F/_20 classificados pelo corpo; não são eventos exportados |
+| E-040 | Slots visuais +040/+054/+064/+06C/+144 nomeados conforme receiver | OCXs + VB6.OLB IDL | P/E | +040 Item(Index) é inferência forte |
+| E-041 | Ferramenta de extração TypeLib MSFT e correlação de DISPIDs adicionada | 14_FERRAMENTAS/analisar_typelib_msft.py | E | Execução no ambiente-alvo ainda recomendada |
+| E-042 | Sete DISPIDs e chamadas runtime confirmados por bytes no EXE | 08_DESASSEMBLY/XREF_META_DISPID_EXE.csv | P | Push imediato e FF 15 para LateIdCall/LateIdSt preservados |
