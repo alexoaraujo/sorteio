@@ -31,7 +31,7 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 | Código descompilado | OBSERVED | Sorteio.bas, Sorteio.txt e Sorteio.vdd |
 | SortearTodasBolas | PARTIAL | Fisher–Yates 1..90 reconstruído em assembly; consumo, filtros externos e persistência pendentes |
 | BolasRodada | PARTIAL | sp_SORTEIO executado por bola; corpo T-SQL ausente; Chave, BolaNum, Fl_Cancelada, DML e transação não demonstrados |
-| DataEnvironment / ADO | PARTIAL | CommandText sp_SORTEIO; CommandType=adCmdStoredProc (4); Command.Execute confirmado; sete parâmetros por referência; corpo T-SQL pendente |
+| DataEnvironment / ADO | PARTIAL | Command.Execute e vtable resolvidos; sete parâmetros: 3 Input/4 Output; DataTypeEnum, direções e Size reconstruídos; copyback final e corpo T-SQL pendentes |
 | Esquema dbBingo | OBSERVED | 177 tabelas, 1.279 colunas |
 | Esquema dvVideoBingo | OBSERVED | 105 tabelas, 779 colunas |
 | SQL inline do Sorteio.bas | PARTIAL | 45 linhas com tokens SQL; não há referência literal a BolasRodada |
@@ -53,14 +53,14 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 8. A varredura UTF-16LE de Sorteio.exe recuperou rsAcompanhaRodada e o SELECT TOP 1 em BolasRodada; também recuperou sp_BolaSorteada e outras 23 referências sp_*.
 8. Gerencial.bas contém duas consultas SELECT adicionais a BolasRodada, ambas filtrando Fl_Cancelada = 0 e ordenando por BolaNum; também mapeia BolaSorteada ao relatório rptResumoRodada.
 9. Sorteio.exe contém 62 objetos de consulta, recordset e procedure nomeados; o inventário está em SQL-OBJECTS.csv.
-10. Proc_11_0 configura sete nomes únicos e repete quatro em um segundo bloco ADO para qryBINGO/sp_SORTEIO; o contrato inferido está em SQL-PARAMETERS.csv.
+10. Proc_11_0 configura sete parâmetros ADO; três são Input e quatro Output; os quatro Outputs são lidos após Execute. O contrato está em SQL-PARAMETERS.csv e SP-SORTEIO-ADO-PARAMETERS.csv.
 11. Motores .NET correlatos confirmam nomes semelhantes, mas usam modelo VideoBingo/JogoSorteio distinto; não foram equiparados a BolasRodada.
 12. Os timers controlam agendamento da rodada e atualizam Rodadas/Rodada_Config; não foi identificado timer individual de bola.
 13. Foram catalogadas 75 linhas SQL-like no BAS e três leituras completas de BolasRodada em SQL-STATEMENTS.csv.
 14. O executável tem 24 nomes sp_*; dez binders aparecem no BAS e 13 referências permanecem binárias, além de sp_Creditos como propriedade.
 9. Sorteio.bas não contém referência literal a BolasRodada, PremiosGanhos, TransFinan ou SaldoLiquido; a consulta de BolasRodada está embutida no executável.
 
-15. Sorteio.txt identifica envJogoBingo e qryBINGO; Sorteio.bas mapeia Data Source, Initial Catalog, User ID e Password como nomes de propriedades, sem recuperar valores. Proc_11_0 configura sete nomes únicos de parâmetros no contexto sp_SORTEIO; Unknown_VTable_Call não foi classificado como Execute.
+15. Sorteio.txt identifica envJogoBingo e qryBINGO; Sorteio.bas mapeia Data Source, Initial Catalog, User ID e Password como nomes de propriedades, sem recuperar valores. A vtable ADO de Proc_11_0 foi resolvida e Command.Execute está confirmado nos dois ramos; os valores efetivos de conexão e o corpo T-SQL permanecem ausentes.
 16. Sorteio.exe foi reanalisado como PE32 x86: ImageBase 0x00400000, entry point VA 0x0040CC20, três seções e um descritor estático MSVBVM60.DLL com 237 entradas. sp_BolaSorteada e rsqryVerBolaSorteada permanecem referências binárias sem corpo/call site comprovado.
 
 ## Documentos P0
@@ -68,9 +68,10 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 - [P0-DATAENVIRONMENT.md](P0-DATAENVIRONMENT.md) — mapeamento DataEnvironment, ADO, imports PE e lacunas da persistência.
 - [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONSTRUCTION.md) — reconstrução x86 do array 1..90, PRNG e Fisher–Yates.
 - [P0-BALL-CONSUMER-AND-SP-SORTEIO.md](P0-BALL-CONSUMER-AND-SP-SORTEIO.md) — consumo por QtBolaSorteada, call site ADO e parâmetros de sp_SORTEIO.
+- [SP-SORTEIO-ADO-PARAMETERS.csv](SP-SORTEIO-ADO-PARAMETERS.csv) — tipos ADO, direções, tamanhos e VARTYPEs dos sete parâmetros.
 
 17. A desmontagem estática de Proc_15_20 confirma inicialização BSTR de 1 a 90 e Fisher–Yates descendente: j=Fix(i*Rnd())+1. Os ordinais #594/#593 do MSVBVM60.DLL são rtcRandomize/rtcRandomNext; os argumentos opcionais estão omitidos.
-18. Proc_15_38_4D0750 incrementa QtBolaSorteada (Me+0x9C), lê a matriz em Me+0x90, atualiza NBolaAtual (Me+0xA0) e chama o binder qryBINGO. O executável configura CommandText=sp_SORTEIO, CommandType=adCmdStoredProc (4) e invoca Command.Execute em VA 0x004A08EB. ID_Rodada e os seis demais parâmetros são passados por referência; Fl_Cancelar=0 no fluxo normal. O DML em BolasRodada ainda não foi demonstrado.
+18. Proc_15_38_4D0750 incrementa QtBolaSorteada (Me+0x9C), lê a matriz em Me+0x90, atualiza NBolaAtual (Me+0xA0) e chama qryBINGO/sp_SORTEIO. Command.Execute está confirmado nos VAs 0x0049FC95 e 0x004A08EB. O binder usa três parâmetros Input e quatro Output; os quatro Outputs são lidos após Execute. Fl_Cancelar=0 no fluxo normal. O DML em BolasRodada ainda não foi demonstrado.
 
 19. dbBingo.sql (linhas 2412–2418) define BolasRodada com Chave int, ID_Rodada int, BolaNum tinyint, BolaSorteada tinyint e Fl_Cancelada int, todos NOT NULL. O export não declara IDENTITY, DEFAULT, PK, FK ou índice para essa tabela. O binder não recebe Chave nem BolaNum como parâmetros explícitos; sua geração/derivação permanece desconhecida.
 
