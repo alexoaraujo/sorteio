@@ -295,3 +295,8 @@ ObjectInfo frmVBGuard 0040E73C, OptionalObjectInfo 0040E774, 10 ControlInfo em 0
 ## Revisão — produtores de predicados e DefaultIIDs
 
 Dez GUIObjectInfo ligados à ObjectTable, GUID de GUI coincide 10/10; dois IIDs anteriormente pendentes resolvidos como DefaultIIDs de frmSorteioRandomico/frmVBGuard, cinco chamadas Form correlacionadas. Cadeia Qt e ID_Rodada resolvida, sete argumentos ByRef em 004D13CF e FimRodada -> var_2C -> Timer. Comparações <1/<2 são candidatas fortes, ABI ainda não verificada; aliases Enabled/SetFocus internos seguem 58 pendências, IDs públicos diferem por 3000h. Manifesto 142/132 abordados, 51 BAS, oito classes, 25 suítes, 650 sites, 704 avaliações previstas. [Relatório](02_CODIGO/SORTEIO/REVISAO_PREDICADOS_ADO_IIDS.md), [GUI](03_CONTRATOS/GUI_DEFAULT_IIDS.csv), [args](03_CONTRATOS/SP_SORTEIO_CALL_004D13CF.csv), [slots](03_CONTRATOS/FORM_IID_SLOTS_RESOLVIDOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_PREDICADOS_ADO_IIDS.json).
+
+
+## Revisão — MethodLinkTable e runtime
+
+81 links em três formulários, 75 JMP (49 frmSorteioRandomico, 7 frmVBGuard, 19 frmProgramacao), seis não JMP preservados. +75C IniciaRodada, +768 ProcessaPreReserva, +7B0 FinalizarRodada, seis call sites; saída arg_10 de IniciaRodada e teste em três de quatro chamadores. Seis helpers confirmados como imports por nome; runtime e ABI semântica ainda pendentes, fixture independente não compilada. 58 aliases pendentes. 142/132 abordados, 53 BAS, oito classes, 26 suítes, 717 sites, 771 avaliações previstas, zero executadas. [Relatório](02_CODIGO/SORTEIO/REVISAO_METHODLINKS_RUNTIME.md), [links](03_CONTRATOS/FORM_METHODLINKS.csv), [calls](03_CONTRATOS/FORM_SLOT_CALLS_PRIORITARIOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_METHODLINKS_RUNTIME.json).
