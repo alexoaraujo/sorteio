@@ -352,8 +352,8 @@ Nenhuma regra de sorteio será certificada apenas com base na expressão aleató
 A revisão de `Sorteio.txt` e `Sorteio.bas` identificou a fronteira de dados que não aparece como SQL inline no procedimento gerador:
 
 - `envJogoBingo` é listado como objeto DataEnvironment; `Proc_1_0` mapeia os nomes de propriedades `Data Source`, `Initial Catalog`, `User ID` e `Password`. Os valores efetivos não foram recuperados.
-- `qryBINGO` é listado como objeto separado; `Proc_11_0` configura sete nomes únicos de parâmetros no contexto de erro `sp_SORTEIO`. O segundo bloco repete quatro nomes.
-- As chamadas `Unknown_VTable_Call` de `Proc_11_0` não foram resolvidas; não se atribui a elas `Command.Execute`.
+- `Proc_11_0` configura um ADO Command com CommandText=sp_SORTEIO, CommandType=4 e Prepared=True; Command.Execute está confirmado nos VAs 0x0049FC95 e 0x004A08EB.
+- Os sete parâmetros foram reconstruídos como três Input e quatro Output; os quatro Outputs são lidos depois de Execute. Consulte SP-SORTEIO-ADO-PARAMETERS.csv.
 - `sp_BolaSorteada` e `rsqryVerBolaSorteada` são referências binárias, sem corpo T-SQL ou call site recuperado. O `SELECT TOP 1` de `rsAcompanhaRodada` é somente leitura.
 - A chamada descompilada de `Proc_15_20` em `Proc_15_19` (linha 17.433) mostra `Me, var_C8, var_54, Format(8, 9)`; esses argumentos não têm semântica confiável. `var_C8` é formado a partir de valores de formatação de data/hora e `var_54` é um objeto de controle, portanto não devem ser usados para inferir limites do PRNG.
 
@@ -423,7 +423,7 @@ O procedimento Proc_15_38_4D0750 consome a matriz produzida por Proc_15_20_4BC83
 
 Portanto, a permutação é consumida em ordem crescente de índice: A[1], A[2], A[3]... A chamada do consumidor também passa ID_Rodada por referência e os argumentos Fl_Cancelar, Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada ao binder qryBINGO / sp_SORTEIO. Ver P0-BALL-CONSUMER-AND-SP-SORTEIO.md.
 
-O call site confirma a invocação do binder, mas não prova que a chamada de vtable execute o comando nem que ele grave em BolasRodada. O parâmetro BolaNum não aparece entre os sete nomes únicos do binder; sua derivação permanece pendente.
+O call site e Command.Execute confirmam a execução ADO por bola, mas não provam DML em BolasRodada. O parâmetro BolaNum não aparece entre os sete nomes únicos do binder; sua derivação permanece pendente.
 
 ## Evidência X — correlação com o DDL de BolasRodada
 
@@ -434,4 +434,4 @@ O arquivo dbBingo.sql (linhas 2412–2418) define BolasRodada com:
 - BolaSorteada tinyint NOT NULL;
 - Fl_Cancelada int NOT NULL.
 
-O export não declara IDENTITY, DEFAULT, PK, FK ou índice para a tabela. O binder de sp_SORTEIO recebe ID_Rodada e BolaSorteada, mas não recebe Chave nem BolaNum. Fl_Cancelar é ADO Boolean, enquanto Fl_Cancelada é int. A geração de Chave, a derivação da posição BolaNum e a conversão da flag só podem ser confirmadas pelo corpo T-SQL ou por outra evidência de persistência.
+O export não declara IDENTITY, DEFAULT, PK, FK ou índice para a tabela. O binder de sp_SORTEIO recebe ID_Rodada e BolaSorteada, mas não recebe Chave nem BolaNum. Fl_Cancelar é ADO adInteger com valor inicial VT_BOOL, enquanto Fl_Cancelada é int; a conversão numérica (0/-1/1) ainda precisa ser testada. A geração de Chave, a derivação da posição BolaNum e a conversão da flag só podem ser confirmadas pelo corpo T-SQL ou por outra evidência de persistência.
