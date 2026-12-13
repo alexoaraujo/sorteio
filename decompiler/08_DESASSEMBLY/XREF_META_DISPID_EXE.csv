@@ -1,0 +1,8 @@
+method,push_va,push_bytes,runtime_call_va,runtime_call_bytes
+Inicializa,4bdd0f,68 09 00 03 60,4bdd2f,ff 15 44 10 40 00
+CorSorteada,4bdd9d,68 02 00 03 68,4bdda9,ff 15 7c 13 40 00
+CorUltimaSorteada,4bdde7,68 01 00 03 68,4bddf3,ff 15 7c 13 40 00
+CorNaoSorteada,4bde31,68 00 00 03 68,4bde3d,ff 15 7c 13 40 00
+ZeraPainel,4bde4c,68 06 00 03 60,4bde58,ff 15 44 10 40 00
+Bola,4d0bcb,68 05 00 03 60,4d0beb,ff 15 44 10 40 00
+NumerosCartela,4d3c79,68 0d 00 03 60,4d3c99,ff 15 44 10 40 00
