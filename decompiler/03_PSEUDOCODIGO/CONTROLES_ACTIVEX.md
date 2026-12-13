@@ -28,7 +28,7 @@ A aritmética dos índices é observada na desmontagem; a interpretação como c
 
 ## `ctrlPainel.Bola`
 
-**Evidência:** assinatura `Bola(p_NumBola, p_Fl_Sorteada)` em `ctrlPainel.txt`, endereço `0x1100B230`; desmontagem em `08_DESASSEMBLY/ctrlPainel.Bola.asm.txt`.
+**Evidência:** assinatura `Bola(p_NumBola, p_Fl_Sorteada)` em `ctrlPainel.txt`, endereço `0x1100B230`; desmontagem em `08_DESASSEMBLY/ctrlPainel.Bola.asm.excerpt.txt`.
 
 A rotina lê o segundo argumento como valor de 16 bits e ramifica quando ele é zero. Em seguida acessa objetos por interfaces COM e escreve propriedades. O nome do primeiro argumento é `p_NumBola`; o segundo é `p_Fl_Sorteada`.
 
