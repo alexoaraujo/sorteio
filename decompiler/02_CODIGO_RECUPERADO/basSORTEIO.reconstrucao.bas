@@ -48,3 +48,13 @@ Public Function ReconstruirPermutacaoBolas() As Variant
 
     ReconstruirPermutacaoBolas = bolas
 End Function
+
+' REVISAO DE AUDITORIA 2026-12-13 — LIMITES DO HELPER.
+' O helper reproduz somente a permutacao em memoria; nao implementa o
+' consumidor, ADO, persistencia, cancelamento ou finalizacao.
+' O fluxo consumidor observado e Proc_15_38_4D0750: incrementa
+' QtBolaSorteada, le A[QtBolaSorteada], atualiza NBolaAtual e chama
+' qryBINGO/sp_SORTEIO com ID_Rodada, BolaSorteada e Fl_Cancelar.
+' O DDL conhecido de BolasRodada tem Chave, ID_Rodada, BolaNum,
+' BolaSorteada e Fl_Cancelada; o corpo T-SQL/writer continua ausente.
+' Nao usar este helper como implementacao equivalente ou para sorteios reais.
