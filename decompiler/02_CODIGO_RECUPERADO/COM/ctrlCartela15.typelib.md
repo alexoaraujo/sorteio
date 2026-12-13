@@ -24,3 +24,8 @@ Enderecos no stub existente:
 A form frmSorteioRandomico instancia Cartela15.ctrlCartela15 como Bilhete.
 Nao ha corpo nativo recuperado. O dump textual ctrlCartela15.txt nao consta
 em Sorteio/main; os tipos Variant e nomes sinteticos do stub sao placeholders.
+
+
+## Revisão do binário — 2026-12-13
+
+A inspeção PE confirmou PE32 x86, import de MSVBVM60.DLL e referências UserControl/VB6.OLB. O controle Meta é VB6 UserControl. Os dumps `.123`, `.ctx` e `.assinaturas.cls` continuam sendo a evidência disponível para os vinte membros; a tradução nativa completa ainda está pendente. Ver [RECUPERACAO_CODIGO_NATIVO.md](RECUPERACAO_CODIGO_NATIVO.md).
