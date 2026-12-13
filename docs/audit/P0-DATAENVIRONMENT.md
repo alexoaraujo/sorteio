@@ -185,6 +185,16 @@ frmSorteioRandomico.Proc_15_20_4BC830(Me, var_C8, var_54, Format(8, 9))
 
 O contexto anterior mostra `var_C8` construído a partir de valores de formatação de data/hora e `var_54` definido como objeto de controle, seguido de `.AutoSize`. Esses nomes/valores são artefatos do descompilador e não permitem atribuir com segurança a assinatura real. Não inferir limites, quantidade de bolas ou semente a partir desses argumentos.
 
+## 5.1 Snapshot de metadados do banco dbBingo
+
+O relatório `AUDITORIA_DATABASE_COMPLETA.txt.rpt` foi analisado sem conexão ao SQL Server. Ele identifica o banco lógico `dbBingo`, compatibility level 80, collation `Latin1_General_CI_AS`, recovery SIMPLE, ONLINE, MULTI_USER e `is_read_only=0`. O rodapé `READ-ONLY INVENTORY COMPLETED` descreve a extração, não uma configuração read-only do banco.
+
+O inventário lista 177 objetos dbo com 1.279 colunas; sete colunas adicionais pertencem a `dtproperties`, somando 1.286 linhas no resultado de colunas. As contagens de objetos e colunas de negócio coincidem com o DDL histórico `dbBingo.sql`, mas a comparação individual de todas as definições ainda está pendente.
+
+Para `BolasRodada`, as cinco colunas são NOT NULL; `Chave` e `BolaNum` não têm IDENTITY, computed ou DEFAULT. O inventário não apresenta PK, FK ou índice para a tabela. A única PK/índice e o único default identificados pertencem a `dtproperties`; não há corpos de procedures, parâmetros de objetos ou triggers recuperados no relatório.
+
+O relatório não contém dados de negócio nem o corpo de `sp_SORTEIO`. O nome físico `vbBingo.mdf` mencionado na solicitação não aparece no relatório, que informa o nome lógico `dbBingo`; a correspondência precisa ser validada com o caminho de `sys.database_files` ou com o próprio MDF/BAK. A análise detalhada está em [DBBINGO-SNAPSHOT-20261213.md](DBBINGO-SNAPSHOT-20261213.md).
+
 ## 6. Conclusões classificadas
 
 ### Observado
