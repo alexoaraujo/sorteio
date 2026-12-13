@@ -39,7 +39,7 @@ Expressão preservada literalmente do descompilador:
 
     CInt(((var_2C+var_D4+var_DC * Rnd(10)) + 1))
 
-O descompilador também apresenta Randomize(10) e Rnd(10). O sufixo numérico é preservado como anotação do descompilador; não é interpretado como semente explícita ou argumento de negócio sem confirmação em assembly/metadata.
+O descompilador também apresenta Randomize(10) e Rnd(10). Não se interpreta o 10 como semente literal. Como evidência de cautela, Gerencial.bas contém Date(8) em linhas decompiladas, embora Date seja uma intrinsic VB6 sem argumento. Isso demonstra que o descompilador pode imprimir argumentos/tipos artificiais em chamadas de runtime. A semente efetiva só pode ser definida após reconstruir a chamada em assembly/metadata.
 
 ### O que está comprovado
 
