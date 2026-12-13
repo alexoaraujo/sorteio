@@ -10,10 +10,10 @@
 | E-006 | `Sorteio.exe` | Strings `matBolasSorteadas`, `QtBolaSorteada`, `NBolaAtual`, `NBolaSorteada` | Identificadores relacionados ao sorteio | Alta | PASS |
 | E-007 | `Sorteio.exe` | SQL `SELECT ... FROM BolasRodada ... Fl_Cancelada = 0` | Consulta de verificação de bola por rodada | Alta | PASS |
 | E-008 | `Sorteio.exe` | RPC `dbo.sp_BolaSorteada(?,?,?)` | Procedure de persistência/ação referenciada | Alta (referência); baixa (semântica) | PASS |
-| E-009 | `ctrlCartela15.ocx` | `ctrlCartela15.txt` | Assinaturas públicas e endereços de métodos | Alta para nomes/endereço; baixa para tipos/corpos | PASS |
-| E-010 | `ctrlPainel.ocx` | `ctrlPainel.txt` | Assinaturas públicas e endereços de métodos | Alta para nomes/endereço; baixa para tipos/corpos | PASS |
-| E-015 | `ctrlCartela15.ocx` | Desmontagem de `Inicializa` | Loops aninhados com índices 11–15, 21–25, 31–35 | Alta para aritmética; média para interpretação como células | PASS |
-| E-016 | `ctrlPainel.ocx` | Desmontagem de `Bola` | Ramificação baseada em `p_Fl_Sorteada` e chamadas COM | Alta para fluxo; baixa para semântica visual | PASS |
+| E-009 | `ctrlCartela15.ocx` | TypeLib + `ctrlCartela15.metadata.txt` + `ctrlCartela15.123` | 4 métodos públicos, 8 pares Get/Let e corpos nativos listados; comportamento parcial reconstruído | Alta para nomes/VA; média para semântica | PARTIAL |
+| E-010 | `ctrlPainel.ocx` | TypeLib + `ctrlPainel.metadata.txt` + `ctrlPainel.123` | 2 métodos públicos, 3 Property Let e corpos nativos listados; comportamento parcial reconstruído | Alta para nomes/VA; média para semântica | PARTIAL |
+| E-015 | `ctrlCartela15.ocx` | `ctrlCartela15.123` + objdump de `Inicializa` | Zera `Me+0x58`; loops 3 x 5 formam índices 11–15, 21–25, 31–35 | Alta | PASS |
+| E-016 | `ctrlPainel.ocx` | `ctrlPainel.123` + objdump de `Bola`/`ZeraPainel` | Cores CorSorteada/CorUltimaSorteada/CorNaoSorteada; último índice em `Me+0x8C`; reset 1..90 | Alta para fluxo/campos; média para slots COM | PARTIAL |
 | E-011 | `Sorteio.exe` | Strings de forms/módulos | Estrutura provável do projeto | Média | INFERRED |
 | E-012 | `Sorteio.exe` | Desmontagem x86 sem símbolos | Corpos-fonte de alto nível | Não recuperado | BLOCKED |
 | E-013 | Banco | Nenhum MDF/LDF/script/schema no pacote | Schema e procedures do servidor | Não recuperado | BLOCKED |
@@ -38,4 +38,10 @@
 | E-022 | `Sorteio.exe` | `__vbaI2Var`, `__vbaStrMove`, `__vbaBoolVar` após Execute | Copyback dos quatro parâmetros Output confirmado | Alta | PASS |
 | E-023 | `Sorteio.exe` | String `sp_BolaSorteada` sem binder em `Sorteio.bas` | Referência binária sem chamada no fluxo confirmado | Alta para ausência de binder-fonte; sem prova de não uso indireto | BINARY_REFERENCE_ONLY |
 | E-024 | DLL/OCX/TLB | Recursos `TYPELIB`, exports/imports PE | 20 DLL, 10 OCX e 1 TLB separado inventariados; 10 OCXs com TypeLib | Alta | PASS |
-| E-025 | `ctrlCartela15.ocx` / `ctrlPainel.ocx` | TypeLibs e metadados de método | Contratos públicos ampliados; corpos completos ainda pendentes | Alta para assinaturas | PARTIAL |
+| E-025 | `ctrlCartela15.ocx` / `ctrlPainel.ocx` | TypeLibs, metadados e exports `.123` | Contratos públicos e corpos x86 disponíveis; Property Let corrigidos para um argumento; TrocaCores com oito Optional | Alta para nomes/VA; tipos ainda pendentes | PARTIAL |
+| E-026 | `ctrlPainel.ocx` | Designer em `ctrlPainel.123` | 90 labels 1..90 em grade de 10 colunas x 9 linhas; legenda inicial 01..90 | Alta | PASS |
+| E-027 | `ctrlCartela15.ocx` | Designer em `ctrlCartela15.123` | 15 labels em 5 colunas x 3 linhas; picFundo indexado, picSemNumero/picSorteada ocultos | Alta | PASS |
+| E-028 | `ctrlCartela15.ocx` | Corpo x86 de `Sorteado` em `ctrlCartela15.123` | Máscara de 15 bits; contagem de bits; ramo adicional a partir de quatro marcas usando paleta CorArmado | Alta para máscara/limiar; média para regra de negócio | PARTIAL |
+| E-029 | `ctrlCartela15.ocx` | Corpo x86 de `NumerosCartela` | SAFEARRAY de 15 posições e título Bilhete/Bilhete Nº; slot final COM ainda não nomeado | Alta para laço/título; média para chamada indireta | PARTIAL |
+| E-030 | `ctrlCartela15.ocx` | Corpo x86 de `TrocaCores` | `rtcIsMissing` aplicado aos oito parâmetros; oito argumentos opcionais | Alta | PASS |
+| E-031 | Ambos os controles | Comparação metadata.txt x `.123` | Cada Property Let tem um argumento explícito no export nativo; stubs atualizados sem alterar metadados brutos | Alta | PASS |
