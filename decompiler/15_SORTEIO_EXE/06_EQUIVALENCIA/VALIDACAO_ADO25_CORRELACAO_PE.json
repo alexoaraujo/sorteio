@@ -1,0 +1,25 @@
+{
+  "base_commit": "336f335baad9f5969b7cbbea92a99a2df6b32893",
+  "interfaces": 34,
+  "expanded_slots": 817,
+  "declared_records": 307,
+  "previous_records": 145,
+  "checked_map_rows": 98933,
+  "hresult_checks": 1622,
+  "ado_anchors": 1102,
+  "correlated_sites": 1102,
+  "rejected_anchors": 0,
+  "sites_with_new_original_record": 19,
+  "distinct_new_original_records": 6,
+  "sites_with_catalogued_defaults": 125,
+  "dsx_pending_previous": 23,
+  "dsx_new_sites": 0,
+  "vb6_executed": 0,
+  "checks": {
+    "vtable_size_and_no_collisions": true,
+    "all_accepted_four_instructions_match_pe": true,
+    "declared_records_307": true,
+    "previous_records_145": true
+  },
+  "limitations": "Map instruction boundaries inherited; HRESULT anchor is not complete receiver def-use; default metadata does not prove omitted argument; no claim of new call sites across repository."
+}

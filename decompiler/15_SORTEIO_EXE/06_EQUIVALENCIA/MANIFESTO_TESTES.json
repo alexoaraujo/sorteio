@@ -363,5 +363,12 @@
     "passed": 15,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_ado25_correlacao_pe": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_CORRELACAO_PE.json",
+    "checks": 4,
+    "passed": 4,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
