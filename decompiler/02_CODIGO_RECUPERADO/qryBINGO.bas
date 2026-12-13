@@ -22,6 +22,19 @@
 ' Isso comprova o copyback estatico para as referencias ByRef do chamador,
 ' mas NAO comprova sucesso do provider, corpo T-SQL ou DML em BolasRodada.
 
+' NOTA ADICIONAL DE AUDITORIA — 2026-12-13.
+' Este export contem 21 procedimentos e agrega enderecos que o inventario
+' de objetos distribui entre qryBINGO, basCONST, basSORTEIO e Rotinas.
+' O prefixo Proc_11_* e o nome do arquivo nao sao identificadores canonicos
+' do modulo original; correlacionar pelo VA, corpo e call sites.
+'
+' Binder de finalizacao identificado neste mesmo export:
+'   VA 0x004A3EE0 (rotulado Proc_11_5 aqui; Proc_14_2 no inventario)
+'   CommandText="sp_FinalizaRodada"; CommandType=4 (adCmdStoredProc)
+'   parametro unico ID_Rodada, adInteger, Input
+'   Execute em 0x004A42EB / 0x004A4569
+'   chamador: Proc_15_40_4D1D50 em 0x004D1F3F, passando Me+0x70.
+'
 Private Function Proc_11_0_49EF10() '49EF10
   loc_0049EF10: push ebp
   loc_0049EF11: mov ebp, esp
