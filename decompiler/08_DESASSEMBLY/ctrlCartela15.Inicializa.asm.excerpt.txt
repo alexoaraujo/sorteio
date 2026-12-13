@@ -1,0 +1,65 @@
+# EXCERTO — ctrlCartela15.ocx / Inicializa
+# Origem: Loto_extracted/Sorteio/ctrlCartela15.ocx
+# Ferramenta: GNU objdump -d -Mintel
+# Endereço inicial do método: 0x1100BB40
+# Este arquivo é um excerto, não a desmontagem completa.
+
+1100bb40 <.text+0xab40>:
+1100bb40: 55                    push   ebp
+1100bb41: 8b ec                 mov    ebp,esp
+1100bb43: 83 ec 0c              sub    esp,0xc
+1100bb46: 68 06 12 00 11        push   0x11001206
+1100bb4b: 64 a1 00 00 00 00     mov    eax,fs:0x0
+1100bb51: 50                    push   eax
+1100bb52: 64 89 25 00 00 00 00  mov    DWORD PTR fs:0x0,esp
+1100bb59: 83 ec 3c              sub    esp,0x3c
+1100bb5c: 53                    push   ebx
+1100bb5d: 56                    push   esi
+1100bb5e: 57                    push   edi
+1100bb5f: 89 65 f4              mov    DWORD PTR [ebp-0xc],esp
+1100bb62: c7 45 f8 f0 10 00 11  mov    DWORD PTR [ebp-0x8],0x110010f0
+1100bb69: 33 ff                 xor    edi,edi
+1100bb6b: 89 7d fc              mov    DWORD PTR [ebp-0x4],edi
+1100bb6e: 8b 75 08              mov    esi,DWORD PTR [ebp+0x8]
+
+# Inicialização do contador externo em 10 e limite 30.
+1100bc35: c7 46 58 00 00 00 00  mov    DWORD PTR [esi+0x58],0x0
+1100bc3c: c7 45 e8 0a 00 00 00  mov    DWORD PTR [ebp-0x18],0xa
+1100bc43: b8 1e 00 00 00        mov    eax,0x1e
+1100bc48: 66 39 45 e8           cmp    WORD PTR [ebp-0x18],ax
+1100bc4c: 0f 8f ef 01 00 00     jg     0x1100be41
+
+# Inicialização do contador interno em 1 e limite 5.
+1100bc52: bb 01 00 00 00        mov    ebx,0x1
+1100bc57: 89 5d e4              mov    DWORD PTR [ebp-0x1c],ebx
+1100bc5a: b8 05 00 00 00        mov    eax,0x5
+1100bc5f: 66 3b d8              cmp    bx,ax
+1100bc62: 0f 8f c6 01 00 00     jg     0x1100be2e
+
+# Soma dos contadores para formar o índice passado a uma chamada COM.
+1100bc78: 66 8b cb              mov    cx,bx
+1100bc7b: 8b f8                 mov    edi,eax
+1100bc7d: 66 03 4d e8           add    cx,WORD PTR [ebp-0x18]
+1100bc81: 8d 45 dc              lea    eax,[ebp-0x24]
+1100bc84: 8b 17                 mov    edx,DWORD PTR [edi]
+1100bc86: 50                    push   eax
+1100bc87: 0f 80 f3 01 00 00     jo     0x1100be80
+1100bc8d: 51                    push   ecx
+1100bc8e: 57                    push   edi
+1100bc8f: ff 52 40              call   DWORD PTR [edx+0x40]
+
+# Incremento do contador interno.
+1100be13: b8 01 00 00 00        mov    eax,0x1
+1100be18: 8b 3d 34 10 00 11     mov    edi,DWORD PTR ds:0x11001034
+1100be1e: 66 03 45 e4           add    ax,WORD PTR [ebp-0x1c]
+1100be22: 70 5c                 jo     0x1100be80
+1100be24: 8b d8                 mov    ebx,eax
+1100be26: 89 5d e4              mov    DWORD PTR [ebp-0x1c],ebx
+1100be29: e9 2c fe ff ff        jmp    0x1100bc5a
+
+# Incremento do contador externo em 10.
+1100be2e: b8 0a 00 00 00        mov    eax,0xa
+1100be33: 66 03 45 e8           add    ax,WORD PTR [ebp-0x18]
+1100be37: 70 47                 jo     0x1100be80
+1100be39: 89 45 e8              mov    DWORD PTR [ebp-0x18],eax
+1100be3c: e9 02 fe ff ff        jmp    0x1100bc43
