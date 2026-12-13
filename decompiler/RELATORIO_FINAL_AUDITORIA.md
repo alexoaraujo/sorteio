@@ -82,6 +82,7 @@ A branch de auditoria `audit/sorteio-readonly-20261212/docs/audit` foi consultad
 5. Os sete parâmetros ADO foram mapeados: 3 Input e 4 Output. O copyback de `Cd_Jogada`, `Qt_JogadoresParaBater`, `Cartela` e `FimRodada` foi confirmado em assembly.
 6. `sp_BolaSorteada` é referência binária sem binder-fonte identificado; não é a procedure no caminho confirmado.
 7. O inventário aprofundado cobre 20 DLLs, 10 OCXs e `STDOLE2.TLB`; todos os 10 OCXs contêm TypeLib embutida.
+8. Foram geradas desmontagens x86 por faixa completa de 25 métodos/acessores públicos dos controles próprios `ctrlCartela15.ocx` e `ctrlPainel.ocx`; o índice está em `10_COMPONENTES/INDICE_DISASSEMBLY_CONTROLES_PROPRIOS.md`.
 
 ### Estado revisado dos oito itens pendentes
 
@@ -91,7 +92,7 @@ A branch de auditoria `audit/sorteio-readonly-20261212/docs/audit` foi consultad
 | Ghidra integral | Não executado; export VB6 existente e desmontagem GNU objdump disponíveis |
 | Nomes de variáveis locais | Não preservados; nomes `var_*` e rótulos analíticos |
 | Comentários originais | Não recuperados |
-| Métodos ActiveX | Contratos e dois métodos parcialmente desmontados; corpos de alto nível pendentes |
+| Métodos ActiveX | Contratos e 25 corpos/acessores públicos desmontados em x86; pseudocódigo de alto nível pendente |
 | Procedures/schema SQL | Schema parcial; corpo de `sp_SORTEIO` ausente |
 | Equivalência funcional | Não testada; plano publicado |
 | DLL/OCX/TLB | Inventário, PE metadata, imports/exports e TypeLibs recuperados; corpos completos pendentes |
