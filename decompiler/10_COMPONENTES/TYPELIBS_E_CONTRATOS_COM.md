@@ -60,3 +60,14 @@ Metadados preservados no `ctrlPainel.txt` e TypeLib:
 3. Desmontar cada método público dos dois controles próprios.
 4. Analisar os controles de terceiros apenas no limite necessário para compatibilidade e integração, respeitando licenças.
 5. Testar contratos COM em VM Windows isolada com os componentes originais.
+
+
+## Segunda passagem — desmontagem nativa dos controles próprios
+
+Foi gerada desmontagem x86 de faixa completa para 25 métodos/acessores públicos:
+- 20 métodos/acessores de `ctrlCartela15.ocx`.
+- 5 métodos/acessores de `ctrlPainel.ocx`.
+
+O índice de endereços e limites está em `INDICE_DISASSEMBLY_CONTROLES_PROPRIOS.md`. Um suplemento ZIP com os 25 arquivos de assembly foi gerado para esta sessão.
+
+**Status corrigido:** os corpos nativos desses 25 métodos/acessores estão disponíveis como assembly x86; a tradução completa para pseudocódigo VB6/C-like e a reconstrução de tipos/semântica ainda estão pendentes. Eventos privados desconhecidos não foram incluídos.
