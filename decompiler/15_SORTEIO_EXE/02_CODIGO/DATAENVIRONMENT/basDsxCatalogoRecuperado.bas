@@ -246,3 +246,43 @@ Public Function DsXComandoPorCall(ByVal VA As Long) As Long
         Case &H0047D9BA: DsXComandoPorCall = &H000004AC
     End Select
 End Function
+
+' DSX prefix raw values: count, kind, word20h; no provider inference.
+Public Function DsXPrefix48(ByVal ID As Long) As String
+    Select Case ID
+        Case &H000003F3: DsXPrefix48 = "3|4|0000"
+        Case &H000003F9: DsXPrefix48 = "4|4|0000"
+        Case &H000003FE: DsXPrefix48 = "0|1|FFFF"
+        Case &H0000042B: DsXPrefix48 = "2|1|FFFF"
+        Case &H00000434: DsXPrefix48 = "0|1|FFFF"
+        Case &H00000448: DsXPrefix48 = "0|1|FFFF"
+        Case &H0000044E: DsXPrefix48 = "0|1|FFFF"
+        Case &H00000458: DsXPrefix48 = "0|4|0000"
+        Case &H0000045A: DsXPrefix48 = "1|1|FFFF"
+        Case &H0000046D: DsXPrefix48 = "10|1|0000"
+        Case &H0000046F: DsXPrefix48 = "3|1|0000"
+        Case &H00000478: DsXPrefix48 = "1|1|FFFF"
+        Case &H000004A8: DsXPrefix48 = "0|1|FFFF"
+        Case &H000004AC: DsXPrefix48 = "0|1|FFFF"
+        Case &H000004C0: DsXPrefix48 = "0|1|FFFF"
+        Case &H000004CA: DsXPrefix48 = "0|1|FFFF"
+        Case &H000004CD: DsXPrefix48 = "1|1|FFFF"
+        Case &H000004D6: DsXPrefix48 = "1|1|FFFF"
+        Case &H000004DC: DsXPrefix48 = "1|1|FFFF"
+        Case &H000004E4: DsXPrefix48 = "4|1|0000"
+        Case &H000004E6: DsXPrefix48 = "9|1|0000"
+        Case &H000004E8: DsXPrefix48 = "11|1|0000"
+        Case &H000004F1: DsXPrefix48 = "2|1|0000"
+        Case &H000004F7: DsXPrefix48 = "3|4|FFFF"
+        Case &H00000509: DsXPrefix48 = "0|1|FFFF"
+        Case &H00000510: DsXPrefix48 = "3|4|0000"
+        Case &H00000513: DsXPrefix48 = "0|1|0000"
+        Case &H00000528: DsXPrefix48 = "1|1|FFFF"
+        Case &H0000052F: DsXPrefix48 = "1|1|FFFF"
+        Case &H00000535: DsXPrefix48 = "0|1|FFFF"
+        Case &H00000556: DsXPrefix48 = "13|1|0000"
+        Case &H00000560: DsXPrefix48 = "2|4|0000"
+        Case &H0000057A: DsXPrefix48 = "2|4|0000"
+        Case &H00000581: DsXPrefix48 = "1|4|0000"
+    End Select
+End Function
