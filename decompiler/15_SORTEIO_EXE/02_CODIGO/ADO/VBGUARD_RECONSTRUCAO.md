@@ -19,3 +19,8 @@ Fontes: [modVBGuard.bas](../../../02_CODIGO_RECUPERADO/modVBGuard.bas), blob 149
 Bytes do PE nas três escritas: C7 05 24 C0 4D 00 04/05/03 00 00 00. O fluxo monta uma mensagem de ação, chama +704 em 004DA6C9 e descarrega o formulário via VBGlobal +10 em 004DA702 (correlação de assinatura). O comportamento para índice desconhecido não altera o global; o adaptador preserva o valor anterior. Não inferir encerramento imediato do processo: os callers podem reemitir Err.Number. Para o binder sp_SORTEIO, retorno 3 -> Err.Raise 004A10CA, 4 -> __vbaResume(-2) 004A1144, 5 -> __vbaResume(-1) 004A1155. As captions confirmam a intenção do usuário, mas a posição exata de retomada depende do runtime VB6 e do estado de erro.
 
 O módulo basVBGuardRecuperado.bas é um modelo offline da seleção e do despacho, não implementa a interface gráfica, coleta de dados pessoais, envio de email, impressão, nem retomada real. Os dados de contato estáticos do binário não são reproduzidos. Sem compilação VB6 ou execução em produção.
+
+
+## Revisão de todos os binders
+
+[ADO_VBGUARD_RESUME_XREF.csv](../../03_CONTRATOS/ADO_VBGUARD_RESUME_XREF.csv) registra os 16 destinos nativos 004D89D0 e 32 argumentos imediatos -2/-1 conferidos no PE. [Bancada atual](../../06_EQUIVALENCIA/REVISAO_ADO_VBGUARD_DSX_142.md) inclui teste de reemissão de código e contratos, não retomada real. A classificação 004D89D0/004DA630 é parcial no manifesto expandido.
