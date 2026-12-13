@@ -305,3 +305,8 @@ Dez GUIObjectInfo ligados à ObjectTable, GUID de GUI coincide 10/10; dois IIDs 
 ## Revisão — agenda, MethodLinkTable e cobertura por arquivo
 
 122 links, 104 JMP, 18 acessos (14 de 2 bytes, 2 de 4, 2 de 8), dez objetos visuais; 16 chamadas de agenda. [Relatório](02_CODIGO/SORTEIO/REVISAO_AGENDA_METHODLINKS.md), [cobertura dos 18 arquivos](00_INVENTARIO/COBERTURA_ARQUIVOS.csv). 132/142 abordados; 113/142 parciais/adaptadores, zero certificados. 55 BAS, oito classes, 27 suítes, 762 sites, 816 avaliações previstas, zero executadas. ABI/58 aliases pendentes.
+
+
+## Revisão — propriedades públicas, agenda e UI
+
+9 PubVarDesc, 18 acessores nomeados, cinco objetos com base de slot ancorada, quatro FuncTypeDesc corroborados; +730/+770 resolvidos, oito arestas, 19 Caption vazios e dez de venda. 004D64C0 separa ajuste de horário de legenda e binder 004A3230. [Relatório](02_CODIGO/SORTEIO/REVISAO_PROPRIEDADES_AGENDA.md), [propriedades](03_CONTRATOS/FORM_PUBLIC_PROPERTIES.csv), [MethodLinks V3](03_CONTRATOS/FORM_METHODLINKS_V3.csv). 57 BAS, oito classes, 28 suítes, 829 sites, 883 avaliações previstas, zero executadas. Cobertura 132/142, 113 parciais/adaptadores. ABI e 58 aliases pendentes.
