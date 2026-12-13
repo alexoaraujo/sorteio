@@ -102,3 +102,7 @@ A pasta `02_CODIGO_RECUPERADO/README_RECONSTRUCAO.md` documenta os artefatos rev
 ## Consolidação das branches — 13/12/2026
 
 [Relatório comparativo e correções ADO](11_SQL/CONSOLIDACAO_BRANCHES_20261213.md): inventário das três branches, strings confirmadas no PE original, cinco binders revistos e 14 parâmetros. Dois comandos antes rotulados como procedures são UPDATEs parametrizados do cliente. Consulte [módulo VB6 offline](02_CODIGO_RECUPERADO/basContratosADO.reconstrucao.bas) e [CSV](11_SQL/ADO_AUXILIARES_PARAMETROS.csv). A main e a auditoria histórica foram preservadas; as lacunas T-SQL e runtime continuam abertas.
+
+## Desmontagem organizada do Sorteio.exe — 13/12/2026
+
+[15_SORTEIO_EXE](15_SORTEIO_EXE/README.md) centraliza os 18 módulos declarados, 142 entradas de procedimento, 98.933 endereços únicos com bytes verificados, 1.543 referências rel32 e 16 contratos de acesso a dados (27 parâmetros). Inclui três módulos VB6 de referência, mapas, testes estáticos e ferramenta objdump. Não representa decodificação independente integral nem recuperação completa dos corpos. Os binários originais e Project.vbp permanecem intactos.
