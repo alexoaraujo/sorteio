@@ -1,0 +1,62 @@
+{
+  "manifest_blob": "03cf6d68691904bdd4f54fc77317af4bf98379cc",
+  "entries": 94,
+  "unique_va": 94,
+  "counts": {
+    "parcial": 47,
+    "contrato_slot": 4,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 18
+  },
+  "modules": {
+    "SORTEIO": {
+      "parcial": 42,
+      "contrato_slot": 1,
+      "adaptador_caminho_normal": 1,
+      "caminho_normal_sem_corpo": 5
+    },
+    "ADO": {
+      "parcial": 3,
+      "adaptador_caminho_normal": 13
+    },
+    "INICIALIZACAO": {
+      "parcial": 1
+    },
+    "ROTINAS_SQL": {
+      "rastreado_sem_traducao": 2,
+      "adaptador_caminho_normal": 1
+    },
+    "ROTINAS": {
+      "adaptador_caminho_normal": 3,
+      "rastreado_sem_traducao": 1
+    },
+    "PROGRAMACAO": {
+      "rastreado_sem_traducao": 15,
+      "contrato_slot": 3,
+      "adaptador_caminho_normal": 1
+    },
+    "DATAENVIRONMENT": {
+      "parcial": 1,
+      "adaptador_caminho_normal": 1
+    }
+  },
+  "changed_entries": [
+    "004B0730",
+    "004B2140",
+    "004B2610",
+    "004BE0F0",
+    "004CD2C0",
+    "004CDC20",
+    "004D7D70"
+  ],
+  "changed_entries_bad": [],
+  "native_field_count": 26,
+  "unique_field_offsets": 26,
+  "catalog_matches_csv": true,
+  "global_literal_hits": 9,
+  "all_global_hits_direct_varmove": true,
+  "vb6_assertion_statements": 26,
+  "vb6_tests": "created, not executed",
+  "scope": "Static consistency of current changed entries and published PE-derived catalog; does not certify execution, independent disassembly, or full source equivalence."
+}

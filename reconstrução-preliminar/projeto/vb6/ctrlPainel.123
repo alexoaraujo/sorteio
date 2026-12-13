@@ -1,0 +1,2734 @@
+VERSION 5.00
+Object = "{00000000-0000-0000-0000-000000000000}##0"; "ssa3d30.ocx"
+Begin VB.UserControl ctrlPainel
+  ScaleMode = 1
+  AutoRedraw = False
+  FontTransparent = True
+  ClientLeft = 0
+  ClientTop = 0
+  ClientWidth = 3930
+  ClientHeight = 2460
+  Begin Threed.SSPanel pnlPainel
+    Left = 0
+    Top = 0
+    Width = 3930
+    Height = 2460
+    Tag = "F=0"
+    TabIndex = 0
+    OleObjectBlob = "ctrlPainel.ctx":0000
+    Begin VB.Label lblPainel
+      Caption = "10"
+      Index = 10
+      BackColor = &H800000&
+      ForeColor = &HFFFFFF&
+      Left = 3540
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 90
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "20"
+      Index = 20
+      BackColor = &H800000&
+      ForeColor = &HFFFFFF&
+      Left = 3540
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 89
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "30"
+      Index = 30
+      Left = 3540
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 88
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "40"
+      Index = 40
+      Left = 3540
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 87
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "50"
+      Index = 50
+      Left = 3540
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 86
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "60"
+      Index = 60
+      Left = 3540
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 85
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "70"
+      Index = 70
+      Left = 3540
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 84
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "80"
+      Index = 80
+      ForeColor = &HC0C0C0&
+      Left = 3540
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 83
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "90"
+      Index = 90
+      ForeColor = &HC0C0C0&
+      Left = 3540
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 82
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "09"
+      Index = 9
+      BackColor = &H800000&
+      ForeColor = &HFFFFFF&
+      Left = 3150
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 81
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "19"
+      Index = 19
+      BackColor = &H800000&
+      ForeColor = &HFFFFFF&
+      Left = 3150
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 80
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "29"
+      Index = 29
+      Left = 3150
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 79
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "39"
+      Index = 39
+      Left = 3150
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 78
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "49"
+      Index = 49
+      Left = 3150
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 77
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "59"
+      Index = 59
+      Left = 3150
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 76
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "69"
+      Index = 69
+      Left = 3150
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 75
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "79"
+      Index = 79
+      ForeColor = &HC0C0C0&
+      Left = 3150
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 74
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "89"
+      Index = 89
+      ForeColor = &HC0C0C0&
+      Left = 3150
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 73
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "08"
+      Index = 8
+      BackColor = &H800000&
+      ForeColor = &HFFFFFF&
+      Left = 2760
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 72
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "18"
+      Index = 18
+      BackColor = &H800000&
+      Left = 2760
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 71
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "28"
+      Index = 28
+      Left = 2760
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 70
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "38"
+      Index = 38
+      Left = 2760
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 69
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "48"
+      Index = 48
+      Left = 2760
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 68
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "58"
+      Index = 58
+      ForeColor = &HC0C0C0&
+      Left = 2760
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 67
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "68"
+      Index = 68
+      Left = 2760
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 66
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "78"
+      Index = 78
+      ForeColor = &HC0C0C0&
+      Left = 2760
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 65
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "88"
+      Index = 88
+      ForeColor = &HC0C0C0&
+      Left = 2760
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 64
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "07"
+      Index = 7
+      Left = 2370
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 63
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "17"
+      Index = 17
+      BackColor = &H80&
+      ForeColor = &HFFFFFF&
+      Left = 2370
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 62
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "27"
+      Index = 27
+      Left = 2370
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 61
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "37"
+      Index = 37
+      Left = 2370
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 60
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "47"
+      Index = 47
+      Left = 2370
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 59
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "57"
+      Index = 57
+      Left = 2370
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 58
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "67"
+      Index = 67
+      Left = 2370
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 57
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "77"
+      Index = 77
+      ForeColor = &HC0C0C0&
+      Left = 2370
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 56
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "87"
+      Index = 87
+      ForeColor = &HC0C0C0&
+      Left = 2370
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 55
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "06"
+      Index = 6
+      ForeColor = &HC0C0C0&
+      Left = 1980
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 54
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "16"
+      Index = 16
+      BackColor = &H800000&
+      ForeColor = &HC0C0C0&
+      Left = 1980
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 53
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "26"
+      Index = 26
+      ForeColor = &HC0&
+      Left = 1980
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 52
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "36"
+      Index = 36
+      Left = 1980
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 51
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "46"
+      Index = 46
+      Left = 1980
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 50
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "56"
+      Index = 56
+      ForeColor = &HC0C0C0&
+      Left = 1980
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 49
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "66"
+      Index = 66
+      Left = 1980
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 48
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "76"
+      Index = 76
+      ForeColor = &HC0C0C0&
+      Left = 1980
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 47
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "86"
+      Index = 86
+      ForeColor = &HC0C0C0&
+      Left = 1980
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 46
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "05"
+      Index = 5
+      ForeColor = &HC0C0C0&
+      Left = 1590
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 45
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "15"
+      Index = 15
+      BackColor = &H800000&
+      ForeColor = &HC0C0C0&
+      Left = 1590
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 44
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "25"
+      Index = 25
+      Left = 1590
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 43
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "35"
+      Index = 35
+      ForeColor = &HC0&
+      Left = 1590
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 42
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "45"
+      Index = 45
+      ForeColor = &HC0&
+      Left = 1590
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 41
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "55"
+      Index = 55
+      ForeColor = &HC0C0C0&
+      Left = 1590
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 40
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "65"
+      Index = 65
+      Left = 1590
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 39
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "75"
+      Index = 75
+      ForeColor = &HC0C0C0&
+      Left = 1590
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 38
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "85"
+      Index = 85
+      ForeColor = &HC0C0C0&
+      Left = 1590
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 37
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "04"
+      Index = 4
+      ForeColor = &HC0&
+      Left = 1200
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 36
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "14"
+      Index = 14
+      BackColor = &H800000&
+      ForeColor = &HC0C0C0&
+      Left = 1200
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 35
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "24"
+      Index = 24
+      Left = 1200
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 34
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "34"
+      Index = 34
+      Left = 1200
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 33
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "44"
+      Index = 44
+      Left = 1200
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 32
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "54"
+      Index = 54
+      ForeColor = &HC0C0C0&
+      Left = 1200
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 31
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "64"
+      Index = 64
+      ForeColor = &HC0C0C0&
+      Left = 1200
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 30
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "74"
+      Index = 74
+      Left = 1200
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 29
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "84"
+      Index = 84
+      ForeColor = &HC0C0C0&
+      Left = 1200
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 28
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "03"
+      Index = 3
+      ForeColor = &HC0C0C0&
+      Left = 810
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 27
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "13"
+      Index = 13
+      BackColor = &H800000&
+      ForeColor = &HFFFFFF&
+      Left = 810
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 26
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "23"
+      Index = 23
+      Left = 810
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 25
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "33"
+      Index = 33
+      ForeColor = &HC0C0C0&
+      Left = 810
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 24
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "43"
+      Index = 43
+      Left = 810
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 23
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "53"
+      Index = 53
+      Left = 810
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 22
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "63"
+      Index = 63
+      ForeColor = &HC0C0C0&
+      Left = 810
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 21
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "73"
+      Index = 73
+      Left = 810
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 20
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "83"
+      Index = 83
+      Left = 810
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 19
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "02"
+      Index = 2
+      BackColor = &H800000&
+      ForeColor = &HFFFFFF&
+      Left = 420
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 18
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "12"
+      Index = 12
+      ForeColor = &HC0C0C0&
+      Left = 420
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 17
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "22"
+      Index = 22
+      Left = 420
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 16
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "32"
+      Index = 32
+      ForeColor = &HC0C0C0&
+      Left = 420
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 15
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "42"
+      Index = 42
+      Left = 420
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 14
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "52"
+      Index = 52
+      Left = 420
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 13
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "62"
+      Index = 62
+      Left = 420
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 12
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "72"
+      Index = 72
+      ForeColor = &HC0C0C0&
+      Left = 420
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 11
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "82"
+      Index = 82
+      Left = 420
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 10
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "01"
+      Index = 1
+      BackColor = &H800000&
+      ForeColor = &HFFFFFF&
+      Left = 30
+      Top = 30
+      Width = 375
+      Height = 255
+      TabIndex = 9
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "11"
+      Index = 11
+      ForeColor = &HC0C0C0&
+      Left = 30
+      Top = 300
+      Width = 375
+      Height = 255
+      TabIndex = 8
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "21"
+      Index = 21
+      Left = 30
+      Top = 570
+      Width = 375
+      Height = 255
+      TabIndex = 7
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "31"
+      Index = 31
+      ForeColor = &HC0C0C0&
+      Left = 30
+      Top = 840
+      Width = 375
+      Height = 255
+      TabIndex = 6
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "41"
+      Index = 41
+      ForeColor = &HC0&
+      Left = 30
+      Top = 1110
+      Width = 375
+      Height = 255
+      TabIndex = 5
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "51"
+      Index = 51
+      Left = 30
+      Top = 1380
+      Width = 375
+      Height = 255
+      TabIndex = 4
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "61"
+      Index = 61
+      Left = 30
+      Top = 1650
+      Width = 375
+      Height = 255
+      TabIndex = 3
+      Alignment = 2 'Center
+      BackStyle = 0 'Transparent
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "71"
+      Index = 71
+      BackColor = &H800000&
+      Left = 30
+      Top = 1920
+      Width = 375
+      Height = 255
+      TabIndex = 2
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+    Begin VB.Label lblPainel
+      Caption = "81"
+      Index = 81
+      BackColor = &H800000&
+      ForeColor = &HC0C0C0&
+      Left = 30
+      Top = 2190
+      Width = 375
+      Height = 255
+      TabIndex = 1
+      Alignment = 2 'Center
+      BeginProperty Font
+        Name = "Arial"
+        Size = 9,75
+        Charset = 0
+        Weight = 700
+        Underline = 0 'False
+        Italic = 0 'False
+        Strikethrough = 0 'False
+      EndProperty
+    End
+  End
+End
+
+Attribute VB_Name = "ctrlPainel"
+
+
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = True
+
+
+Private Sub UserControl_UnknownEvent_7 '1100AF90
+  loc_1100AF90: push ebp
+  loc_1100AF91: mov ebp, esp
+  loc_1100AF93: sub esp, 0000000Ch
+  loc_1100AF96: push 11001106h ; __vbaExceptHandler
+  loc_1100AF9B: mov eax, fs:[00000000h]
+  loc_1100AFA1: push eax
+  loc_1100AFA2: mov fs:[00000000h], esp
+  loc_1100AFA9: sub esp, 00000014h
+  loc_1100AFAC: push ebx
+  loc_1100AFAD: push esi
+  loc_1100AFAE: push edi
+  loc_1100AFAF: mov var_C, esp
+  loc_1100AFB2: mov var_8, 110010B8h
+  loc_1100AFB9: mov esi, arg_8
+  loc_1100AFBC: mov eax, esi
+  loc_1100AFBE: and eax, 00000001h
+  loc_1100AFC1: mov var_4, eax
+  loc_1100AFC4: and esi, FFFFFFFEh
+  loc_1100AFC7: push esi
+  loc_1100AFC8: mov arg_8, esi
+  loc_1100AFCB: mov ecx, [esi]
+  loc_1100AFCD: call [ecx+00000004h]
+  loc_1100AFD0: mov edx, [esi+00000010h]
+  loc_1100AFD3: mov ebx, [1100102Ch] ; __vbaObjSetAddref
+  loc_1100AFD9: lea eax, var_20
+  loc_1100AFDC: xor edi, edi
+  loc_1100AFDE: push edx
+  loc_1100AFDF: push eax
+  loc_1100AFE0: mov var_18, edi
+  loc_1100AFE3: mov var_20, edi
+  loc_1100AFE6: call ebx
+  loc_1100AFE8: mov eax, var_20
+  loc_1100AFEB: lea edx, var_18
+  loc_1100AFEE: push edx
+  loc_1100AFEF: push eax
+  loc_1100AFF0: mov ecx, [eax]
+  loc_1100AFF2: call [ecx+00000088h]
+  loc_1100AFF8: cmp eax, edi
+  loc_1100AFFA: fnclex
+  loc_1100AFFC: jge 1100B017h
+  loc_1100AFFE: mov ecx, var_20
+  loc_1100B001: mov esi, [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B007: push 00000088h
+  loc_1100B00C: push 11001BC0h
+  loc_1100B011: push ecx
+  loc_1100B012: push eax
+  loc_1100B013: call __vbaHresultCheckObj
+  loc_1100B015: jmp 1100B01Dh
+  loc_1100B017: mov esi, [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B01D: cmp var_18, 4519C000h
+  loc_1100B024: jz 1100B04Eh
+  loc_1100B026: mov eax, var_20
+  loc_1100B029: push 4519C000h
+  loc_1100B02E: push eax
+  loc_1100B02F: mov edx, [eax]
+  loc_1100B031: call [edx+0000008Ch]
+  loc_1100B037: cmp eax, edi
+  loc_1100B039: fnclex
+  loc_1100B03B: jge 1100B04Eh
+  loc_1100B03D: mov ecx, var_20
+  loc_1100B040: push 0000008Ch
+  loc_1100B045: push 11001BC0h
+  loc_1100B04A: push ecx
+  loc_1100B04B: push eax
+  loc_1100B04C: call __vbaHresultCheckObj
+  loc_1100B04E: mov eax, var_20
+  loc_1100B051: lea ecx, var_18
+  loc_1100B054: push ecx
+  loc_1100B055: push eax
+  loc_1100B056: mov edx, [eax]
+  loc_1100B058: call [edx+00000080h]
+  loc_1100B05E: cmp eax, edi
+  loc_1100B060: fnclex
+  loc_1100B062: jge 1100B075h
+  loc_1100B064: mov edx, var_20
+  loc_1100B067: push 00000080h
+  loc_1100B06C: push 11001BC0h
+  loc_1100B071: push edx
+  loc_1100B072: push eax
+  loc_1100B073: call __vbaHresultCheckObj
+  loc_1100B075: cmp var_18, 4575A000h
+  loc_1100B07C: jz 1100B0A6h
+  loc_1100B07E: mov eax, var_20
+  loc_1100B081: push 4575A000h
+  loc_1100B086: push eax
+  loc_1100B087: mov ecx, [eax]
+  loc_1100B089: call [ecx+00000084h]
+  loc_1100B08F: cmp eax, edi
+  loc_1100B091: fnclex
+  loc_1100B093: jge 1100B0A6h
+  loc_1100B095: mov edx, var_20
+  loc_1100B098: push 00000084h
+  loc_1100B09D: push 11001BC0h
+  loc_1100B0A2: push edx
+  loc_1100B0A3: push eax
+  loc_1100B0A4: call __vbaHresultCheckObj
+  loc_1100B0A6: lea eax, var_20
+  loc_1100B0A9: push edi
+  loc_1100B0AA: push eax
+  loc_1100B0AB: call ebx
+  loc_1100B0AD: mov var_4, edi
+  loc_1100B0B0: fwait
+  loc_1100B0B1: push 1100B0C0h
+  loc_1100B0B6: lea ecx, var_20
+  loc_1100B0B9: call [110010A4h] ; __vbaFreeObj
+  loc_1100B0BF: ret
+  loc_1100B0C0: mov eax, arg_8
+  loc_1100B0C3: push eax
+  loc_1100B0C4: mov ecx, [eax]
+  loc_1100B0C6: call [ecx+00000008h]
+  loc_1100B0C9: mov eax, var_4
+  loc_1100B0CC: mov ecx, var_14
+  loc_1100B0CF: pop edi
+  loc_1100B0D0: pop esi
+  loc_1100B0D1: mov fs:[00000000h], ecx
+  loc_1100B0D8: pop ebx
+  loc_1100B0D9: mov esp, ebp
+  loc_1100B0DB: pop ebp
+  loc_1100B0DC: retn 0004h
+End Sub
+
+Private Sub UserControl_UnknownEvent_17 '1100AEC0
+  loc_1100AEC0: push ebp
+  loc_1100AEC1: mov ebp, esp
+  loc_1100AEC3: sub esp, 0000000Ch
+  loc_1100AEC6: push 11001106h ; __vbaExceptHandler
+  loc_1100AECB: mov eax, fs:[00000000h]
+  loc_1100AED1: push eax
+  loc_1100AED2: mov fs:[00000000h], esp
+  loc_1100AED9: sub esp, 0000001Ch
+  loc_1100AEDC: push ebx
+  loc_1100AEDD: push esi
+  loc_1100AEDE: push edi
+  loc_1100AEDF: mov var_C, esp
+  loc_1100AEE2: mov var_8, 110010B0h
+  loc_1100AEE9: mov esi, arg_8
+  loc_1100AEEC: mov eax, esi
+  loc_1100AEEE: and eax, 00000001h
+  loc_1100AEF1: mov var_4, eax
+  loc_1100AEF4: and esi, FFFFFFFEh
+  loc_1100AEF7: push esi
+  loc_1100AEF8: mov arg_8, esi
+  loc_1100AEFB: mov ecx, [esi]
+  loc_1100AEFD: call [ecx+00000004h]
+  loc_1100AF00: mov edi, [11001008h] ; __vbaVarMove
+  loc_1100AF06: mov ebx, 00000003h
+  loc_1100AF0B: mov var_24, 00000000h
+  loc_1100AF12: lea edx, var_24
+  loc_1100AF15: lea ecx, [esi+0000007Ch]
+  loc_1100AF18: mov var_1C, 00C0C0C0h
+  loc_1100AF1F: mov var_24, ebx
+  loc_1100AF22: call edi
+  loc_1100AF24: lea edx, var_24
+  loc_1100AF27: lea ecx, [esi+0000004Ch]
+  loc_1100AF2A: mov var_1C, 00800000h
+  loc_1100AF31: mov var_24, ebx
+  loc_1100AF34: call edi
+  loc_1100AF36: lea edx, var_24
+  loc_1100AF39: lea ecx, [esi+0000006Ch]
+  loc_1100AF3C: mov var_1C, 00000080h
+  loc_1100AF43: mov var_24, ebx
+  loc_1100AF46: call edi
+  loc_1100AF48: mov edx, [esi]
+  loc_1100AF4A: push esi
+  loc_1100AF4B: call [edx+000007B4h]
+  loc_1100AF51: test eax, eax
+  loc_1100AF53: jge 1100AF67h
+  loc_1100AF55: push 000007B4h
+  loc_1100AF5A: push 11001BF0h
+  loc_1100AF5F: push esi
+  loc_1100AF60: push eax
+  loc_1100AF61: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100AF67: mov var_4, 00000000h
+  loc_1100AF6E: mov eax, arg_8
+  loc_1100AF71: push eax
+  loc_1100AF72: mov ecx, [eax]
+  loc_1100AF74: call [ecx+00000008h]
+  loc_1100AF77: mov eax, var_4
+  loc_1100AF7A: mov ecx, var_14
+  loc_1100AF7D: pop edi
+  loc_1100AF7E: pop esi
+  loc_1100AF7F: mov fs:[00000000h], ecx
+  loc_1100AF86: pop ebx
+  loc_1100AF87: mov esp, ebp
+  loc_1100AF89: pop ebp
+  loc_1100AF8A: retn 0004h
+End Sub
+
+Public Property Let CorSorteada(pCor) '1100B0E0
+  loc_1100B0E0: push ebp
+  loc_1100B0E1: mov ebp, esp
+  loc_1100B0E3: sub esp, 0000000Ch
+  loc_1100B0E6: push 11001106h ; __vbaExceptHandler
+  loc_1100B0EB: mov eax, fs:[00000000h]
+  loc_1100B0F1: push eax
+  loc_1100B0F2: mov fs:[00000000h], esp
+  loc_1100B0F9: sub esp, 00000018h
+  loc_1100B0FC: push ebx
+  loc_1100B0FD: push esi
+  loc_1100B0FE: push edi
+  loc_1100B0FF: mov var_C, esp
+  loc_1100B102: mov var_8, 110010C8h
+  loc_1100B109: xor edi, edi
+  loc_1100B10B: mov var_4, edi
+  loc_1100B10E: mov esi, arg_8
+  loc_1100B111: push esi
+  loc_1100B112: mov eax, [esi]
+  loc_1100B114: call [eax+00000004h]
+  loc_1100B117: mov edx, arg_C
+  loc_1100B11A: lea ecx, var_24
+  loc_1100B11D: mov var_24, edi
+  loc_1100B120: call [1100100Ch] ; __vbaVarVargNofree
+  loc_1100B126: mov edx, eax
+  loc_1100B128: lea ecx, [esi+0000003Ch]
+  loc_1100B12B: call [11001090h] ; __vbaVarCopy
+  loc_1100B131: mov eax, arg_8
+  loc_1100B134: push eax
+  loc_1100B135: mov ecx, [eax]
+  loc_1100B137: call [ecx+00000008h]
+  loc_1100B13A: mov eax, var_4
+  loc_1100B13D: mov ecx, var_14
+  loc_1100B140: pop edi
+  loc_1100B141: pop esi
+  loc_1100B142: mov fs:[00000000h], ecx
+  loc_1100B149: pop ebx
+  loc_1100B14A: mov esp, ebp
+  loc_1100B14C: pop ebp
+  loc_1100B14D: retn 0008h
+End Sub
+
+Public Property Let CorUltimaSorteada(pCor) '1100B150
+  loc_1100B150: push ebp
+  loc_1100B151: mov ebp, esp
+  loc_1100B153: sub esp, 0000000Ch
+  loc_1100B156: push 11001106h ; __vbaExceptHandler
+  loc_1100B15B: mov eax, fs:[00000000h]
+  loc_1100B161: push eax
+  loc_1100B162: mov fs:[00000000h], esp
+  loc_1100B169: sub esp, 00000018h
+  loc_1100B16C: push ebx
+  loc_1100B16D: push esi
+  loc_1100B16E: push edi
+  loc_1100B16F: mov var_C, esp
+  loc_1100B172: mov var_8, 110010D0h
+  loc_1100B179: xor edi, edi
+  loc_1100B17B: mov var_4, edi
+  loc_1100B17E: mov esi, arg_8
+  loc_1100B181: push esi
+  loc_1100B182: mov eax, [esi]
+  loc_1100B184: call [eax+00000004h]
+  loc_1100B187: mov edx, arg_C
+  loc_1100B18A: lea ecx, var_24
+  loc_1100B18D: mov var_24, edi
+  loc_1100B190: call [1100100Ch] ; __vbaVarVargNofree
+  loc_1100B196: mov edx, eax
+  loc_1100B198: lea ecx, [esi+0000005Ch]
+  loc_1100B19B: call [11001090h] ; __vbaVarCopy
+  loc_1100B1A1: mov eax, arg_8
+  loc_1100B1A4: push eax
+  loc_1100B1A5: mov ecx, [eax]
+  loc_1100B1A7: call [ecx+00000008h]
+  loc_1100B1AA: mov eax, var_4
+  loc_1100B1AD: mov ecx, var_14
+  loc_1100B1B0: pop edi
+  loc_1100B1B1: pop esi
+  loc_1100B1B2: mov fs:[00000000h], ecx
+  loc_1100B1B9: pop ebx
+  loc_1100B1BA: mov esp, ebp
+  loc_1100B1BC: pop ebp
+  loc_1100B1BD: retn 0008h
+End Sub
+
+Public Property Let CorNaoSorteada(pCor) '1100B1C0
+  loc_1100B1C0: push ebp
+  loc_1100B1C1: mov ebp, esp
+  loc_1100B1C3: sub esp, 0000000Ch
+  loc_1100B1C6: push 11001106h ; __vbaExceptHandler
+  loc_1100B1CB: mov eax, fs:[00000000h]
+  loc_1100B1D1: push eax
+  loc_1100B1D2: mov fs:[00000000h], esp
+  loc_1100B1D9: sub esp, 00000018h
+  loc_1100B1DC: push ebx
+  loc_1100B1DD: push esi
+  loc_1100B1DE: push edi
+  loc_1100B1DF: mov var_C, esp
+  loc_1100B1E2: mov var_8, 110010D8h
+  loc_1100B1E9: xor edi, edi
+  loc_1100B1EB: mov var_4, edi
+  loc_1100B1EE: mov esi, arg_8
+  loc_1100B1F1: push esi
+  loc_1100B1F2: mov eax, [esi]
+  loc_1100B1F4: call [eax+00000004h]
+  loc_1100B1F7: mov edx, arg_C
+  loc_1100B1FA: lea ecx, var_24
+  loc_1100B1FD: mov var_24, edi
+  loc_1100B200: call [1100100Ch] ; __vbaVarVargNofree
+  loc_1100B206: mov edx, eax
+  loc_1100B208: lea ecx, [esi+0000007Ch]
+  loc_1100B20B: call [11001090h] ; __vbaVarCopy
+  loc_1100B211: mov eax, arg_8
+  loc_1100B214: push eax
+  loc_1100B215: mov ecx, [eax]
+  loc_1100B217: call [ecx+00000008h]
+  loc_1100B21A: mov eax, var_4
+  loc_1100B21D: mov ecx, var_14
+  loc_1100B220: pop edi
+  loc_1100B221: pop esi
+  loc_1100B222: mov fs:[00000000h], ecx
+  loc_1100B229: pop ebx
+  loc_1100B22A: mov esp, ebp
+  loc_1100B22C: pop ebp
+  loc_1100B22D: retn 0008h
+End Sub
+
+Public Sub Bola(p_NumBola, p_Fl_Sorteada) '1100B230
+  loc_1100B230: push ebp
+  loc_1100B231: mov ebp, esp
+  loc_1100B233: sub esp, 0000000Ch
+  loc_1100B236: push 11001106h ; __vbaExceptHandler
+  loc_1100B23B: mov eax, fs:[00000000h]
+  loc_1100B241: push eax
+  loc_1100B242: mov fs:[00000000h], esp
+  loc_1100B249: sub esp, 00000030h
+  loc_1100B24C: push ebx
+  loc_1100B24D: push esi
+  loc_1100B24E: push edi
+  loc_1100B24F: mov var_C, esp
+  loc_1100B252: mov var_8, 110010E0h
+  loc_1100B259: xor ebx, ebx
+  loc_1100B25B: mov var_4, ebx
+  loc_1100B25E: mov esi, arg_8
+  loc_1100B261: push esi
+  loc_1100B262: mov eax, [esi]
+  loc_1100B264: call [eax+00000004h]
+  loc_1100B267: mov ecx, arg_10
+  loc_1100B26A: mov var_18, ebx
+  loc_1100B26D: mov var_1C, ebx
+  loc_1100B270: cmp [ecx], bx
+  loc_1100B273: jz 1100B4F8h
+  loc_1100B279: mov edx, [esi]
+  loc_1100B27B: push esi
+  loc_1100B27C: call [edx+000003A8h]
+  loc_1100B282: push eax
+  loc_1100B283: lea eax, var_18
+  loc_1100B286: push eax
+  loc_1100B287: call [11001024h] ; __vbaObjSet
+  loc_1100B28D: mov edi, eax
+  loc_1100B28F: mov eax, arg_C
+  loc_1100B292: lea edx, var_1C
+  loc_1100B295: mov ecx, [edi]
+  loc_1100B297: push edx
+  loc_1100B298: mov dx, [eax]
+  loc_1100B29B: push edx
+  loc_1100B29C: push edi
+  loc_1100B29D: call [ecx+00000040h]
+  loc_1100B2A0: cmp eax, ebx
+  loc_1100B2A2: fnclex
+  loc_1100B2A4: jge 1100B2B9h
+  loc_1100B2A6: mov ebx, [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B2AC: push 00000040h
+  loc_1100B2AE: push 11001DB0h
+  loc_1100B2B3: push edi
+  loc_1100B2B4: push eax
+  loc_1100B2B5: call ebx
+  loc_1100B2B7: jmp 1100B2BFh
+  loc_1100B2B9: mov ebx, [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B2BF: mov eax, var_1C
+  loc_1100B2C2: mov var_28, eax
+  loc_1100B2C5: mov edi, [eax]
+  loc_1100B2C7: lea eax, [esi+0000005Ch]
+  loc_1100B2CA: push eax
+  loc_1100B2CB: call [11001080h] ; __vbaI4Var
+  loc_1100B2D1: mov ecx, edi
+  loc_1100B2D3: mov edi, var_28
+  loc_1100B2D6: push eax
+  loc_1100B2D7: push edi
+  loc_1100B2D8: call [ecx+0000006Ch]
+  loc_1100B2DB: test eax, eax
+  loc_1100B2DD: fnclex
+  loc_1100B2DF: jge 1100B2ECh
+  loc_1100B2E1: push 0000006Ch
+  loc_1100B2E3: push 11001DC0h
+  loc_1100B2E8: push edi
+  loc_1100B2E9: push eax
+  loc_1100B2EA: call ebx
+  loc_1100B2EC: lea edx, var_1C
+  loc_1100B2EF: lea eax, var_18
+  loc_1100B2F2: push edx
+  loc_1100B2F3: push eax
+  loc_1100B2F4: push 00000002h
+  loc_1100B2F6: call [11001014h] ; __vbaFreeObjList
+  loc_1100B2FC: mov ecx, [esi]
+  loc_1100B2FE: add esp, 0000000Ch
+  loc_1100B301: push esi
+  loc_1100B302: call [ecx+000003A8h]
+  loc_1100B308: lea edx, var_18
+  loc_1100B30B: push eax
+  loc_1100B30C: push edx
+  loc_1100B30D: call [11001024h] ; __vbaObjSet
+  loc_1100B313: mov edx, arg_C
+  loc_1100B316: lea ecx, var_1C
+  loc_1100B319: mov edi, eax
+  loc_1100B31B: push ecx
+  loc_1100B31C: mov cx, [edx]
+  loc_1100B31F: mov eax, [edi]
+  loc_1100B321: push ecx
+  loc_1100B322: push edi
+  loc_1100B323: call [eax+00000040h]
+  loc_1100B326: test eax, eax
+  loc_1100B328: fnclex
+  loc_1100B32A: jge 1100B337h
+  loc_1100B32C: push 00000040h
+  loc_1100B32E: push 11001DB0h
+  loc_1100B333: push edi
+  loc_1100B334: push eax
+  loc_1100B335: call ebx
+  loc_1100B337: mov eax, var_1C
+  loc_1100B33A: push 00000001h
+  loc_1100B33C: push eax
+  loc_1100B33D: mov edi, eax
+  loc_1100B33F: mov edx, [eax]
+  loc_1100B341: call [edx+00000144h]
+  loc_1100B347: test eax, eax
+  loc_1100B349: fnclex
+  loc_1100B34B: jge 1100B35Bh
+  loc_1100B34D: push 00000144h
+  loc_1100B352: push 11001DC0h
+  loc_1100B357: push edi
+  loc_1100B358: push eax
+  loc_1100B359: call ebx
+  loc_1100B35B: lea eax, var_1C
+  loc_1100B35E: lea ecx, var_18
+  loc_1100B361: push eax
+  loc_1100B362: push ecx
+  loc_1100B363: push 00000002h
+  loc_1100B365: call [11001014h] ; __vbaFreeObjList
+  loc_1100B36B: mov edx, [esi]
+  loc_1100B36D: add esp, 0000000Ch
+  loc_1100B370: push esi
+  loc_1100B371: call [edx+000003A8h]
+  loc_1100B377: push eax
+  loc_1100B378: lea eax, var_18
+  loc_1100B37B: push eax
+  loc_1100B37C: call [11001024h] ; __vbaObjSet
+  loc_1100B382: mov edi, eax
+  loc_1100B384: mov eax, arg_C
+  loc_1100B387: lea edx, var_1C
+  loc_1100B38A: mov ecx, [edi]
+  loc_1100B38C: push edx
+  loc_1100B38D: mov dx, [eax]
+  loc_1100B390: push edx
+  loc_1100B391: push edi
+  loc_1100B392: call [ecx+00000040h]
+  loc_1100B395: test eax, eax
+  loc_1100B397: fnclex
+  loc_1100B399: jge 1100B3A6h
+  loc_1100B39B: push 00000040h
+  loc_1100B39D: push 11001DB0h
+  loc_1100B3A2: push edi
+  loc_1100B3A3: push eax
+  loc_1100B3A4: call ebx
+  loc_1100B3A6: mov eax, var_1C
+  loc_1100B3A9: mov var_28, eax
+  loc_1100B3AC: mov edi, [eax]
+  loc_1100B3AE: lea eax, [esi+0000006Ch]
+  loc_1100B3B1: push eax
+  loc_1100B3B2: call [11001080h] ; __vbaI4Var
+  loc_1100B3B8: mov ecx, edi
+  loc_1100B3BA: mov edi, var_28
+  loc_1100B3BD: push eax
+  loc_1100B3BE: push edi
+  loc_1100B3BF: call [ecx+00000064h]
+  loc_1100B3C2: test eax, eax
+  loc_1100B3C4: fnclex
+  loc_1100B3C6: jge 1100B3D3h
+  loc_1100B3C8: push 00000064h
+  loc_1100B3CA: push 11001DC0h
+  loc_1100B3CF: push edi
+  loc_1100B3D0: push eax
+  loc_1100B3D1: call ebx
+  loc_1100B3D3: lea edx, var_1C
+  loc_1100B3D6: lea eax, var_18
+  loc_1100B3D9: push edx
+  loc_1100B3DA: push eax
+  loc_1100B3DB: push 00000002h
+  loc_1100B3DD: call [11001014h] ; __vbaFreeObjList
+  loc_1100B3E3: add esp, 0000000Ch
+  loc_1100B3E6: cmp [esi+0000008Ch], 0000h
+  loc_1100B3EE: jz 1100B4E6h
+  loc_1100B3F4: mov ecx, [esi]
+  loc_1100B3F6: push esi
+  loc_1100B3F7: call [ecx+000003A8h]
+  loc_1100B3FD: lea edx, var_18
+  loc_1100B400: push eax
+  loc_1100B401: push edx
+  loc_1100B402: call [11001024h] ; __vbaObjSet
+  loc_1100B408: mov dx, [esi+0000008Ch]
+  loc_1100B40F: mov edi, eax
+  loc_1100B411: lea ecx, var_1C
+  loc_1100B414: mov eax, [edi]
+  loc_1100B416: push ecx
+  loc_1100B417: push edx
+  loc_1100B418: push edi
+  loc_1100B419: call [eax+00000040h]
+  loc_1100B41C: test eax, eax
+  loc_1100B41E: fnclex
+  loc_1100B420: jge 1100B42Dh
+  loc_1100B422: push 00000040h
+  loc_1100B424: push 11001DB0h
+  loc_1100B429: push edi
+  loc_1100B42A: push eax
+  loc_1100B42B: call ebx
+  loc_1100B42D: mov eax, var_1C
+  loc_1100B430: mov var_28, eax
+  loc_1100B433: mov edi, [eax]
+  loc_1100B435: lea eax, [esi+0000003Ch]
+  loc_1100B438: push eax
+  loc_1100B439: call [11001080h] ; __vbaI4Var
+  loc_1100B43F: mov ecx, edi
+  loc_1100B441: mov edi, var_28
+  loc_1100B444: push eax
+  loc_1100B445: push edi
+  loc_1100B446: call [ecx+0000006Ch]
+  loc_1100B449: test eax, eax
+  loc_1100B44B: fnclex
+  loc_1100B44D: jge 1100B45Ah
+  loc_1100B44F: push 0000006Ch
+  loc_1100B451: push 11001DC0h
+  loc_1100B456: push edi
+  loc_1100B457: push eax
+  loc_1100B458: call ebx
+  loc_1100B45A: lea edx, var_1C
+  loc_1100B45D: lea eax, var_18
+  loc_1100B460: push edx
+  loc_1100B461: push eax
+  loc_1100B462: push 00000002h
+  loc_1100B464: call [11001014h] ; __vbaFreeObjList
+  loc_1100B46A: mov ecx, [esi]
+  loc_1100B46C: add esp, 0000000Ch
+  loc_1100B46F: push esi
+  loc_1100B470: call [ecx+000003A8h]
+  loc_1100B476: lea edx, var_18
+  loc_1100B479: push eax
+  loc_1100B47A: push edx
+  loc_1100B47B: call [11001024h] ; __vbaObjSet
+  loc_1100B481: mov dx, [esi+0000008Ch]
+  loc_1100B488: mov edi, eax
+  loc_1100B48A: lea ecx, var_1C
+  loc_1100B48D: mov eax, [edi]
+  loc_1100B48F: push ecx
+  loc_1100B490: push edx
+  loc_1100B491: push edi
+  loc_1100B492: call [eax+00000040h]
+  loc_1100B495: test eax, eax
+  loc_1100B497: fnclex
+  loc_1100B499: jge 1100B4A6h
+  loc_1100B49B: push 00000040h
+  loc_1100B49D: push 11001DB0h
+  loc_1100B4A2: push edi
+  loc_1100B4A3: push eax
+  loc_1100B4A4: call ebx
+  loc_1100B4A6: mov eax, var_1C
+  loc_1100B4A9: mov var_28, eax
+  loc_1100B4AC: mov edi, [eax]
+  loc_1100B4AE: lea eax, [esi+0000004Ch]
+  loc_1100B4B1: push eax
+  loc_1100B4B2: call [11001080h] ; __vbaI4Var
+  loc_1100B4B8: mov ecx, edi
+  loc_1100B4BA: mov edi, var_28
+  loc_1100B4BD: push eax
+  loc_1100B4BE: push edi
+  loc_1100B4BF: call [ecx+00000064h]
+  loc_1100B4C2: test eax, eax
+  loc_1100B4C4: fnclex
+  loc_1100B4C6: jge 1100B4D3h
+  loc_1100B4C8: push 00000064h
+  loc_1100B4CA: push 11001DC0h
+  loc_1100B4CF: push edi
+  loc_1100B4D0: push eax
+  loc_1100B4D1: call ebx
+  loc_1100B4D3: lea edx, var_1C
+  loc_1100B4D6: lea eax, var_18
+  loc_1100B4D9: push edx
+  loc_1100B4DA: push eax
+  loc_1100B4DB: push 00000002h
+  loc_1100B4DD: call [11001014h] ; __vbaFreeObjList
+  loc_1100B4E3: add esp, 0000000Ch
+  loc_1100B4E6: mov ecx, arg_C
+  loc_1100B4E9: mov dx, [ecx]
+  loc_1100B4EC: mov [esi+0000008Ch], dx
+  loc_1100B4F3: jmp 1100B5E7h
+  loc_1100B4F8: mov eax, [esi]
+  loc_1100B4FA: push esi
+  loc_1100B4FB: call [eax+000003A8h]
+  loc_1100B501: lea ecx, var_18
+  loc_1100B504: push eax
+  loc_1100B505: push ecx
+  loc_1100B506: call [11001024h] ; __vbaObjSet
+  loc_1100B50C: mov ecx, arg_C
+  loc_1100B50F: mov edi, eax
+  loc_1100B511: lea eax, var_1C
+  loc_1100B514: mov edx, [edi]
+  loc_1100B516: push eax
+  loc_1100B517: mov ax, [ecx]
+  loc_1100B51A: push eax
+  loc_1100B51B: push edi
+  loc_1100B51C: call [edx+00000040h]
+  loc_1100B51F: cmp eax, ebx
+  loc_1100B521: fnclex
+  loc_1100B523: jge 1100B534h
+  loc_1100B525: push 00000040h
+  loc_1100B527: push 11001DB0h
+  loc_1100B52C: push edi
+  loc_1100B52D: push eax
+  loc_1100B52E: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B534: mov edi, var_1C
+  loc_1100B537: lea ecx, [esi+0000007Ch]
+  loc_1100B53A: push ecx
+  loc_1100B53B: mov ebx, [edi]
+  loc_1100B53D: call [11001080h] ; __vbaI4Var
+  loc_1100B543: push eax
+  loc_1100B544: push edi
+  loc_1100B545: call [ebx+0000006Ch]
+  loc_1100B548: test eax, eax
+  loc_1100B54A: fnclex
+  loc_1100B54C: jge 1100B561h
+  loc_1100B54E: push 0000006Ch
+  loc_1100B550: push 11001DC0h
+  loc_1100B555: push edi
+  loc_1100B556: mov edi, [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B55C: push eax
+  loc_1100B55D: call edi
+  loc_1100B55F: jmp 1100B567h
+  loc_1100B561: mov edi, [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B567: mov ebx, [11001014h] ; __vbaFreeObjList
+  loc_1100B56D: lea edx, var_1C
+  loc_1100B570: lea eax, var_18
+  loc_1100B573: push edx
+  loc_1100B574: push eax
+  loc_1100B575: push 00000002h
+  loc_1100B577: call ebx
+  loc_1100B579: mov ecx, [esi]
+  loc_1100B57B: add esp, 0000000Ch
+  loc_1100B57E: push esi
+  loc_1100B57F: call [ecx+000003A8h]
+  loc_1100B585: lea edx, var_18
+  loc_1100B588: push eax
+  loc_1100B589: push edx
+  loc_1100B58A: call [11001024h] ; __vbaObjSet
+  loc_1100B590: mov edx, arg_C
+  loc_1100B593: lea ecx, var_1C
+  loc_1100B596: mov esi, eax
+  loc_1100B598: push ecx
+  loc_1100B599: mov cx, [edx]
+  loc_1100B59C: mov eax, [esi]
+  loc_1100B59E: push ecx
+  loc_1100B59F: push esi
+  loc_1100B5A0: call [eax+00000040h]
+  loc_1100B5A3: test eax, eax
+  loc_1100B5A5: fnclex
+  loc_1100B5A7: jge 1100B5B4h
+  loc_1100B5A9: push 00000040h
+  loc_1100B5AB: push 11001DB0h
+  loc_1100B5B0: push esi
+  loc_1100B5B1: push eax
+  loc_1100B5B2: call edi
+  loc_1100B5B4: mov eax, var_1C
+  loc_1100B5B7: push 00000000h
+  loc_1100B5B9: push eax
+  loc_1100B5BA: mov esi, eax
+  loc_1100B5BC: mov edx, [eax]
+  loc_1100B5BE: call [edx+00000144h]
+  loc_1100B5C4: test eax, eax
+  loc_1100B5C6: fnclex
+  loc_1100B5C8: jge 1100B5D8h
+  loc_1100B5CA: push 00000144h
+  loc_1100B5CF: push 11001DC0h
+  loc_1100B5D4: push esi
+  loc_1100B5D5: push eax
+  loc_1100B5D6: call edi
+  loc_1100B5D8: lea eax, var_1C
+  loc_1100B5DB: lea ecx, var_18
+  loc_1100B5DE: push eax
+  loc_1100B5DF: push ecx
+  loc_1100B5E0: push 00000002h
+  loc_1100B5E2: call ebx
+  loc_1100B5E4: add esp, 0000000Ch
+  loc_1100B5E7: push 1100B603h
+  loc_1100B5EC: jmp 1100B602h
+  loc_1100B5EE: lea edx, var_1C
+  loc_1100B5F1: lea eax, var_18
+  loc_1100B5F4: push edx
+  loc_1100B5F5: push eax
+  loc_1100B5F6: push 00000002h
+  loc_1100B5F8: call [11001014h] ; __vbaFreeObjList
+  loc_1100B5FE: add esp, 0000000Ch
+  loc_1100B601: ret
+  loc_1100B602: ret
+  loc_1100B603: mov eax, arg_8
+  loc_1100B606: push eax
+  loc_1100B607: mov ecx, [eax]
+  loc_1100B609: call [ecx+00000008h]
+  loc_1100B60C: mov eax, var_4
+  loc_1100B60F: mov ecx, var_14
+  loc_1100B612: pop edi
+  loc_1100B613: pop esi
+  loc_1100B614: mov fs:[00000000h], ecx
+  loc_1100B61B: pop ebx
+  loc_1100B61C: mov esp, ebp
+  loc_1100B61E: pop ebp
+  loc_1100B61F: retn 000Ch
+End Sub
+
+Public Sub ZeraPainel() '1100B630
+  loc_1100B630: push ebp
+  loc_1100B631: mov ebp, esp
+  loc_1100B633: sub esp, 0000000Ch
+  loc_1100B636: push 11001106h ; __vbaExceptHandler
+  loc_1100B63B: mov eax, fs:[00000000h]
+  loc_1100B641: push eax
+  loc_1100B642: mov fs:[00000000h], esp
+  loc_1100B649: sub esp, 0000002Ch
+  loc_1100B64C: push ebx
+  loc_1100B64D: push esi
+  loc_1100B64E: push edi
+  loc_1100B64F: mov var_C, esp
+  loc_1100B652: mov var_8, 110010F0h
+  loc_1100B659: xor esi, esi
+  loc_1100B65B: mov var_4, esi
+  loc_1100B65E: mov edi, arg_8
+  loc_1100B661: push edi
+  loc_1100B662: mov eax, [edi]
+  loc_1100B664: call [eax+00000004h]
+  loc_1100B667: mov var_1C, esi
+  loc_1100B66A: mov var_20, esi
+  loc_1100B66D: mov [edi+0000008Ch], si
+  loc_1100B674: mov ebx, 00000001h
+  loc_1100B679: mov eax, 0000005Ah
+  loc_1100B67E: mov var_18, ebx
+  loc_1100B681: cmp bx, ax
+  loc_1100B684: jg 1100B781h
+  loc_1100B68A: mov ecx, [edi]
+  loc_1100B68C: push edi
+  loc_1100B68D: call [ecx+000003A8h]
+  loc_1100B693: lea edx, var_1C
+  loc_1100B696: push eax
+  loc_1100B697: push edx
+  loc_1100B698: call [11001024h] ; __vbaObjSet
+  loc_1100B69E: mov esi, eax
+  loc_1100B6A0: lea ecx, var_20
+  loc_1100B6A3: push ecx
+  loc_1100B6A4: push ebx
+  loc_1100B6A5: mov eax, [esi]
+  loc_1100B6A7: push esi
+  loc_1100B6A8: call [eax+00000040h]
+  loc_1100B6AB: test eax, eax
+  loc_1100B6AD: fnclex
+  loc_1100B6AF: jge 1100B6C0h
+  loc_1100B6B1: push 00000040h
+  loc_1100B6B3: push 11001DB0h
+  loc_1100B6B8: push esi
+  loc_1100B6B9: push eax
+  loc_1100B6BA: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B6C0: mov esi, var_20
+  loc_1100B6C3: lea edx, [edi+0000007Ch]
+  loc_1100B6C6: push edx
+  loc_1100B6C7: mov ebx, [esi]
+  loc_1100B6C9: call [11001080h] ; __vbaI4Var
+  loc_1100B6CF: push eax
+  loc_1100B6D0: push esi
+  loc_1100B6D1: call [ebx+0000006Ch]
+  loc_1100B6D4: test eax, eax
+  loc_1100B6D6: fnclex
+  loc_1100B6D8: jge 1100B6E9h
+  loc_1100B6DA: push 0000006Ch
+  loc_1100B6DC: push 11001DC0h
+  loc_1100B6E1: push esi
+  loc_1100B6E2: push eax
+  loc_1100B6E3: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B6E9: lea eax, var_20
+  loc_1100B6EC: lea ecx, var_1C
+  loc_1100B6EF: push eax
+  loc_1100B6F0: push ecx
+  loc_1100B6F1: push 00000002h
+  loc_1100B6F3: call [11001014h] ; __vbaFreeObjList
+  loc_1100B6F9: mov edx, [edi]
+  loc_1100B6FB: add esp, 0000000Ch
+  loc_1100B6FE: push edi
+  loc_1100B6FF: call [edx+000003A8h]
+  loc_1100B705: push eax
+  loc_1100B706: lea eax, var_1C
+  loc_1100B709: push eax
+  loc_1100B70A: call [11001024h] ; __vbaObjSet
+  loc_1100B710: mov ebx, var_18
+  loc_1100B713: mov esi, eax
+  loc_1100B715: lea edx, var_20
+  loc_1100B718: mov ecx, [esi]
+  loc_1100B71A: push edx
+  loc_1100B71B: push ebx
+  loc_1100B71C: push esi
+  loc_1100B71D: call [ecx+00000040h]
+  loc_1100B720: test eax, eax
+  loc_1100B722: fnclex
+  loc_1100B724: jge 1100B735h
+  loc_1100B726: push 00000040h
+  loc_1100B728: push 11001DB0h
+  loc_1100B72D: push esi
+  loc_1100B72E: push eax
+  loc_1100B72F: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B735: mov eax, var_20
+  loc_1100B738: push 00000000h
+  loc_1100B73A: push eax
+  loc_1100B73B: mov esi, eax
+  loc_1100B73D: mov ecx, [eax]
+  loc_1100B73F: call [ecx+00000144h]
+  loc_1100B745: test eax, eax
+  loc_1100B747: fnclex
+  loc_1100B749: jge 1100B75Dh
+  loc_1100B74B: push 00000144h
+  loc_1100B750: push 11001DC0h
+  loc_1100B755: push esi
+  loc_1100B756: push eax
+  loc_1100B757: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B75D: lea edx, var_20
+  loc_1100B760: lea eax, var_1C
+  loc_1100B763: push edx
+  loc_1100B764: push eax
+  loc_1100B765: push 00000002h
+  loc_1100B767: call [11001014h] ; __vbaFreeObjList
+  loc_1100B76D: mov eax, 00000001h
+  loc_1100B772: add esp, 0000000Ch
+  loc_1100B775: add ax, bx
+  loc_1100B778: jo 1100B7BCh
+  loc_1100B77A: mov ebx, eax
+  loc_1100B77C: jmp 1100B679h
+  loc_1100B781: push 1100B79Dh
+  loc_1100B786: jmp 1100B79Ch
+  loc_1100B788: lea ecx, var_20
+  loc_1100B78B: lea edx, var_1C
+  loc_1100B78E: push ecx
+  loc_1100B78F: push edx
+  loc_1100B790: push 00000002h
+  loc_1100B792: call [11001014h] ; __vbaFreeObjList
+  loc_1100B798: add esp, 0000000Ch
+  loc_1100B79B: ret
+  loc_1100B79C: ret
+  loc_1100B79D: mov eax, arg_8
+  loc_1100B7A0: push eax
+  loc_1100B7A1: mov ecx, [eax]
+  loc_1100B7A3: call [ecx+00000008h]
+  loc_1100B7A6: mov eax, var_4
+  loc_1100B7A9: mov ecx, var_14
+  loc_1100B7AC: pop edi
+  loc_1100B7AD: pop esi
+  loc_1100B7AE: mov fs:[00000000h], ecx
+  loc_1100B7B5: pop ebx
+  loc_1100B7B6: mov esp, ebp
+  loc_1100B7B8: pop ebp
+  loc_1100B7B9: retn 0004h
+End Sub

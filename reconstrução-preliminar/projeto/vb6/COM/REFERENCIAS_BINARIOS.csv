@@ -1,0 +1,30 @@
+arquivo;git_blob_sha;classe_evidencia;achado;uso_confirmado
+Sorteio/ctrlPainel.ocx;c4171d9e50eb3aa4cfe016d1a478ea44be3b24a4;PE32+TypeLib;UserControl VB6;Sim: VBP/form
+Sorteio/ctrlCartela15.ocx;fd9527b41b5db3dc44b74282bba3bd766b101dfe;PE32+TypeLib;UserControl VB6;Sim: VBP/form
+Sorteio/SSLstBar.ocx;17a87040401751aa2a246cb85dc262cbceba2806;PE32+TypeLib+strings;Sheridan ActiveListBar;Nao confirmado
+Sorteio/ssa3d30.ocx;099b0c15c3101f40f613ef362c407cddab5cb4e0;PE32+TypeLib+strings;SSPanel/SSCommand/SSCheck;Sim: forms
+Sorteio/ssdw3bo.ocx;bd35688410c699c0b4c45def08c893efc27fcb65;PE32+TypeLib+strings;SSOleDBGrid/Combo/DropDown;Sim: forms
+Sorteio/todg6.ocx;9236497fa1e90fd5f425fa237695ef7aba32f3da;PE32+TypeLib+strings;True OLE DBGrid 6;Sim: forms
+Sorteio/tidate6.ocx;acf162cf1daa51bd1e88b72743be0de16b5201bc;PE32+TypeLib+strings;TDBDate;Sim: forms
+Sorteio/tinumb6.ocx;68a52a7249c5dffa2e6678adf8854aaef338f1ec;PE32+TypeLib+strings;TDBNumber;Sim: forms
+Sorteio/titime6.ocx;b00c834124a6c091d1c12eea22dbe1de1af0c78d;PE32+TypeLib+strings;TDBTime;Sim: forms
+Sorteio/gtdate32.ocx;05c3be8d8a4a77579758917250b6922303b8c0b9;PE32+strings;GreenTree DataMask;Nao confirmado
+Sorteio/SASMTP.dll;72e3e37c9abdc2ac8f8779d95d3750c023e432c5;PE32+TypeLib+strings;SA-SMTPMail;Nao confirmado
+Sorteio/SSPng2.dll;f2f1b56c21a17a5ceef8666c886aa5da3d3b962a;PE32+strings;PNG/libpng/zlib;referencia textual
+Sorteio/tibase6.dll;318d503605e7bae16b4b97921a15a51a965d801f;PE32+strings;True DBInput base;Dependencia de familia
+Sorteio/tishare6.dll;47f21f218562e13537fa2141678fe7afd5e7de81;PE32+TypeLib/strings;True DBInput shared;Dependencia de familia
+Sorteio/todgub6.dll;ef0245ce0b0d3e09091b9b3b68885602e828f3f8;PE32+strings;APEX OLE DB unbound;Dependencia grid
+Sorteio/tdbgpp.dll;db6ef58204907205a1c0121fe154e91ebcff5463;PE32+strings;True DBGrid print;Dependencia grid
+Sorteio/ssmedt32.dll;ff80c62bf71b23c456158bc28a01ffb8db6c3060;PE32+strings;Sheridan masked edit;Familia Sheridan
+Sorteio/ssprn32.dll;38f00b958623d10546b6a35c8d5cb7cc6315f5da;PE32+strings;Sheridan print;Familia Sheridan
+Sorteio/ssr2c.dll;a7a43c59af33a683af8d7f6491323e1073aeafde;PE32+strings;COLUMN_UPDATABLE;Familia Sheridan
+Sorteio/ASYCFILT.DLL;dd7163efd695c64075811fbd4a596a1a7360c069;PE32;OLE support;Runtime
+Sorteio/COMCAT.DLL;613109a1b5f84264da8bc53861422f571304c03e;PE32;Component Categories Manager;Runtime COM
+Sorteio/MSDERUN.DLL;c5c130af8992bc7558a7863a546f5d4fa3bd965b;PE32+TypeLib;Data Environment Runtime;VBP/designer
+Sorteio/MSSTDFMT.DLL;089e94c2fdac0b3dca563b05c745cdf631134eff;PE32+TypeLib;Data Formatting Library;Runtime
+Sorteio/MSVBVM60.DLL;794c35890febf980e4d86402a72bb58d83139110;PE32;VB6 runtime;Runtime
+Sorteio/MSVCRT.DLL;eabeedb36b0b40b5adf511c1b4bfaa5b4d4c27dd;PE32;C runtime;Runtime
+Sorteio/OLEAUT32.DLL;32fea239ac0fdd4cad7d8b8f344da42b77fecfad;PE32;OLE Automation;Runtime COM
+Sorteio/OLEPRO32.DLL;f68336a938ae2c61356709e6258687225d1eee7e;PE32;OLE property support;Runtime COM
+Sorteio/STDOLE2.TLB;337294a9cb34b5ed3e217e594943b6bb3997b70e;TLB;stdole 2.0;VBP
+Sorteio/VB6STKIT.DLL;fd87588e3a0a48fc139bf6ff705b4c5bd1dc3a8c;PE32;VB6 setup toolkit;Installer/runtime

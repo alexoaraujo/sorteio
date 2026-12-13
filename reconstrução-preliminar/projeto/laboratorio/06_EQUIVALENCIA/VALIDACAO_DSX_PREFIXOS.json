@@ -1,0 +1,36 @@
+{
+  "base": "7f046c67a77048b3218b2ce00498612291405c89",
+  "dsx_blob": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+  "checks": {
+    "bytes": true,
+    "rows": true,
+    "unique": true,
+    "boundaries": true,
+    "counts": true,
+    "kinds": true,
+    "recordsets": true,
+    "constants": true,
+    "params": true,
+    "param_count_by_command": true,
+    "eof": true,
+    "word4_type": true
+  },
+  "command_prefixes": 34,
+  "parameters": 79,
+  "recordsets": 19,
+  "commands_without_recordset": 15,
+  "corroborated_calls": 15,
+  "corroborated_commands": 9,
+  "pending_commands": 25,
+  "new_assertion_sites": 35,
+  "assertion_sites": 1056,
+  "expected_evaluations": 1110,
+  "compiled": false,
+  "executed_vb6": false,
+  "certified": 0,
+  "source_pins": {
+    "prefixes": "94efa41e0d14176375736e0ff9754d9c9c5dc5fa",
+    "code": "fcda3534cc6fa020c10c50cdd6c541acd4c7398e",
+    "test": "f9281bc3d47ce4fe0737120d2aea07ea1e8a841d"
+  }
+}

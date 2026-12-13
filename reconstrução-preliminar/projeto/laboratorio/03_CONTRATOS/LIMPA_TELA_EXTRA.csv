@@ -1,0 +1,11 @@
+call_va,control,member,slot,argument,iid_literal_va
+"004BCF18","imgBolaSorteada","Picture.putref","5C","Nothing","00421038"
+"004BCFA8","lblBolasRecentes","Item","40","1","00418AE4"
+"004BD096","lblBolasRecentes","Item","40","2","00418AE4"
+"004BD184","lblBolasRecentes","Item","40","3","00418AE4"
+"004BD272","lblBolasRecentes","Item","40","4","00418AE4"
+"004BD4EB","lblRodada","ForeColor.put","6C","0","00419F6C"
+"004BD570","lblRodada","Top.put","7C","120","00419F6C"
+"004BD5F5","lblRodada","Height.put","8C","255","00419F6C"
+"004BD702","lblAviso","ForeColor.put","6C","0","00419F6C"
+"004BD784","lblAviso","Alignment.put","EC","2","00419F6C"

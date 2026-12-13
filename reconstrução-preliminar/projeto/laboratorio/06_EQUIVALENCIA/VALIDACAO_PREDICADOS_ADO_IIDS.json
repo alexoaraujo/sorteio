@@ -1,0 +1,33 @@
+{
+  "scope": "static metadata and caller/callee correlation; candidate comparison ABI",
+  "base": "cee2ec09e09fe2e44af99effee9f04256bf8e820",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "listing_blob": "325dc3fa76db877deacc3b7f3f4dc51d362e2840",
+  "gui_objects": 10,
+  "gui_guid_matches": 10,
+  "default_iids_resolved": 2,
+  "form_call_sites_correlated": 5,
+  "sortear_arguments": 7,
+  "sortear_outputs": 4,
+  "comparison_abi_verified": false,
+  "unresolved_extender_pairs": 58,
+  "source_pins": {
+    "gui": "82ad85156c617fcf2cb5d30f0471ba86a7a1465b",
+    "args": "8debf654ae14eb383fc42e65c51cf206f6c5b793",
+    "slots": "d88f4ea108930cd9ffe9467e6a031c892d02bcbf",
+    "code": "8ad52a8e49d1aa583a1a63fa7073b37b95233b5d",
+    "test": "baaf48d30c6fa78ae3e5743f47560b4b5ff5ff53"
+  },
+  "entries": 142,
+  "covered": 132,
+  "manifest_evidence_updates": 10,
+  "modules": 51,
+  "classes": 8,
+  "suites": 25,
+  "assertion_sites": 650,
+  "expected_evaluations": 704,
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}

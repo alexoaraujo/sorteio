@@ -1,0 +1,14 @@
+{
+  "dsx_blob": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+  "parameter_csv_blob": "7d7b067e3a0990d3b9b0d4372bea0cbfbabdc4bf",
+  "records": 79,
+  "unique_offsets": 79,
+  "record_mismatches": 0,
+  "exact_corrected_command_text_offsets": [
+    15202
+  ],
+  "previous_command_catalog_blob": "42adec920276466c2c567614d9e9fa60ff253b6c",
+  "new_command_catalog_blob": "10132d020a9ea42e7222bf8ce84951c0c9bf0d75",
+  "placeholder_total": 79,
+  "scope": "All 79 candidate records re-read from DSX; no runtime/provider validation."
+}

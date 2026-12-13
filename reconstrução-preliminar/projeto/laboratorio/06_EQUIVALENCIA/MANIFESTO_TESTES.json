@@ -1,0 +1,325 @@
+{
+  "original_tests": [
+    {
+      "path": "05_TESTES/basTesteCacheVBGuard.bas",
+      "blob": "3fe31210e887e75631c80dd9bcc229e0db19d36a",
+      "assertions": 24,
+      "expected_evaluations": 24
+    },
+    {
+      "path": "05_TESTES/basTesteCalcValores.bas",
+      "blob": "3be6d76e0c397c60524578c4d0b1bdef50340ffe",
+      "assertions": 40,
+      "expected_evaluations": 40
+    },
+    {
+      "path": "05_TESTES/basTesteCicloMetadados.bas",
+      "blob": "074a6d1ece6edf7ad26e9d345b3cc84b1f858164",
+      "assertions": 26,
+      "expected_evaluations": 76
+    },
+    {
+      "path": "05_TESTES/basTesteEventosVisuais.bas",
+      "blob": "c65e332a4c3b0ddeb3f5d4191ec8191f15842c9d",
+      "assertions": 30,
+      "expected_evaluations": 30
+    },
+    {
+      "path": "05_TESTES/basTesteFinalizacao.bas",
+      "blob": "6b09ae2f926fbb8b1e5bc93ac74db3614a8cac2c",
+      "assertions": 5,
+      "expected_evaluations": 5
+    },
+    {
+      "path": "05_TESTES/basTesteProgramacaoAuxiliares.bas",
+      "blob": "d60d77394945140c9be636ea8a1d85d780fc420b",
+      "assertions": 30,
+      "expected_evaluations": 30
+    },
+    {
+      "path": "05_TESTES/basTesteReconstrucao.bas",
+      "blob": "8d0ff89fc337fdda899caa69dbfccac88b511468",
+      "assertions": 23,
+      "expected_evaluations": 23
+    }
+  ],
+  "suites": [
+    {
+      "entry": "TestarCacheVBGuardEventos",
+      "count": 24,
+      "expected": 24
+    },
+    {
+      "entry": "TestarOitoCalcValores",
+      "count": 40,
+      "expected": 40
+    },
+    {
+      "entry": "TestarCicloMetadados",
+      "count": 26,
+      "expected": 76
+    },
+    {
+      "entry": "TestarEventosVisuaisRecuperados",
+      "count": 30,
+      "expected": 30
+    },
+    {
+      "entry": "TestarMontagemFinalizacao",
+      "count": 5,
+      "expected": 5
+    },
+    {
+      "entry": "TestarProgramacaoAuxiliares",
+      "count": 30,
+      "expected": 30
+    },
+    {
+      "entry": "TestarCaminhosRecuperados",
+      "count": 23,
+      "expected": 23
+    },
+    {
+      "entry": "TestarEstadoRelogioMock",
+      "count": 14,
+      "expected": 14
+    },
+    {
+      "entry": "TestarAdoCopybacksMock",
+      "count": 17,
+      "expected": 17
+    },
+    {
+      "entry": "TestarAdoCacheMock",
+      "count": 12,
+      "expected": 12
+    },
+    {
+      "entry": "TestarFluxoFormularioContrato",
+      "count": 11,
+      "expected": 11
+    },
+    {
+      "entry": "TestarRecordsetMock",
+      "count": 10,
+      "expected": 10
+    },
+    {
+      "entry": "TestarBindersConsultaMock",
+      "count": 15,
+      "expected": 19
+    },
+    {
+      "entry": "TestarRuntimeProbes",
+      "count": 3,
+      "expected": 3
+    },
+    {
+      "entry": "TestarFormulariosAux",
+      "count": 28,
+      "expected": 28
+    },
+    {
+      "entry": "TestarVisuaisDiagnostico",
+      "count": 16,
+      "expected": 16
+    },
+    {
+      "entry": "TestarRotinasBingo",
+      "count": 23,
+      "expected": 23
+    },
+    {
+      "entry": "TestarFrmVBGuard",
+      "count": 23,
+      "expected": 23
+    },
+    {
+      "entry": "TestarVBGuardCOM",
+      "count": 15,
+      "expected": 15
+    },
+    {
+      "entry": "TestarObjectInfo",
+      "count": 24,
+      "expected": 24
+    },
+    {
+      "entry": "TestarControlesCompletos",
+      "count": 116,
+      "expected": 116
+    },
+    {
+      "entry": "TestarTDBInputs",
+      "count": 39,
+      "expected": 39
+    },
+    {
+      "entry": "TestarTimerValores",
+      "count": 23,
+      "expected": 23
+    },
+    {
+      "entry": "TestarTimerFluxo",
+      "count": 40,
+      "expected": 40
+    },
+    {
+      "entry": "TestarPredicadosAdo",
+      "count": 43,
+      "expected": 43
+    },
+    {
+      "entry": "TestarMethodLinks",
+      "count": 67,
+      "expected": 67
+    },
+    {
+      "entry": "TestarAgendaLinks",
+      "count": 45,
+      "expected": 45
+    },
+    {
+      "entry": "TestarPropriedadesAgenda",
+      "count": 67,
+      "expected": 67
+    },
+    {
+      "entry": "TestarVendaVisual",
+      "count": 61,
+      "expected": 61
+    },
+    {
+      "entry": "TestarDsxCatalogo",
+      "count": 402,
+      "expected": 402
+    }
+  ],
+  "assertion_sites": 1292,
+  "expected_evaluations": 1346,
+  "compiled": false,
+  "executed": false,
+  "original_equivalence_certified": 0,
+  "additional_test_modules": [
+    {
+      "path": "06_EQUIVALENCIA/basEquivADO.bas",
+      "blob": "cd89cdb276115c2cb69ab9519a3ad4cdf3739388",
+      "assertions": 29,
+      "expected_evaluations": 29
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFluxoFormulario.bas",
+      "blob": "289bba6e7ed3e49b0acd5826b23234e49d790fdb",
+      "assertions": 11,
+      "expected_evaluations": 11
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRecordset.bas",
+      "blob": "271bdf29f553efb6488e32db0acf37d4611daefa",
+      "assertions": 25,
+      "expected_evaluations": 29
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRuntimeProbes.bas",
+      "blob": "a7757007fb40d823d38a5ef378408bbef64b8321",
+      "assertions": 3,
+      "expected_evaluations": 3
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFormulariosAux.bas",
+      "blob": "b16b2a3c705680df1c3d871236905b3a06067803",
+      "assertions": 28,
+      "expected_evaluations": 28
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVisuaisDiagnostico.bas",
+      "blob": "0712fd1a5bcbc312d9111e58717847abf11aeac4",
+      "assertions": 16,
+      "expected_evaluations": 16
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRotinasBingo.bas",
+      "blob": "fbd5fab94ae525ca7b429551dc4a07f15f1d79cf",
+      "assertions": 23,
+      "expected_evaluations": 23
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFrmVBGuard.bas",
+      "blob": "209eb9e9191fd69224f7fa9cd463e063d8ef6d09",
+      "assertions": 23,
+      "expected_evaluations": 23
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVBGuardCOM.bas",
+      "blob": "830b44b1f520ca93cb3584c05e91b34d0a77f93a",
+      "assertions": 15,
+      "expected_evaluations": 15
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivObjectInfo.bas",
+      "blob": "469c9f45a8eac98091bb97a56e431943533c9dd6",
+      "assertions": 24,
+      "expected_evaluations": 24
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivControlesCompletos.bas",
+      "blob": "b1909852a2692708468352f2dfd26a8f2a3a2b7a",
+      "assertions": 116,
+      "expected_evaluations": 116
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTDBInputs.bas",
+      "blob": "4441870a43e85461f3367d5b3a4bdd44c7a73a71",
+      "assertions": 39,
+      "expected_evaluations": 39
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTimerValores.bas",
+      "blob": "c3e11d97dda39a60ddd366ef30e582f2c6a79769",
+      "assertions": 23,
+      "expected_evaluations": 23
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTimerFluxo.bas",
+      "blob": "ea48050632ef6e5ce40030786c692d20a676ed6e",
+      "assertions": 40,
+      "expected_evaluations": 40
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivPredicadosAdo.bas",
+      "blob": "baaf48d30c6fa78ae3e5743f47560b4b5ff5ff53",
+      "assertions": 43,
+      "expected_evaluations": 43
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMethodLinks.bas",
+      "blob": "9a2c323126c1bfc0af40c3346ac7fa5f46f1f678",
+      "assertions": 67,
+      "expected_evaluations": 67
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivAgendaLinks.bas",
+      "blob": "c7d5fb66c1ede429b5ca0472f147d02d87d3e94f",
+      "assertions": 45,
+      "expected_evaluations": 45
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivPropriedadesAgenda.bas",
+      "blob": "a511908cade4cad621c0eb48def9094cca751d73",
+      "assertions": 67,
+      "expected_evaluations": 67
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVendaVisual.bas",
+      "blob": "f05f787928304ea804232340af0a54036f179170",
+      "assertions": 61,
+      "expected_evaluations": 61
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivDsxCatalogo.bas",
+      "blob": "cea6b1d8fab46d342952f766b6592db9dd4ad642",
+      "assertions": 402,
+      "expected_evaluations": 402
+    }
+  ]
+}

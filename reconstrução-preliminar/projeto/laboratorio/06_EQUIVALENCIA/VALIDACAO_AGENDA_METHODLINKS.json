@@ -1,0 +1,33 @@
+{
+  "base": "f50ef735f90bc37def26cb4cc9bfb07da4b20836",
+  "links": 122,
+  "jmp": 104,
+  "accessors": 18,
+  "word": 14,
+  "dword": 2,
+  "qword": 2,
+  "unknown_links": 0,
+  "agenda_calls": 16,
+  "original_entries": 18,
+  "procedures": 142,
+  "covered": 132,
+  "body_partial_or_adapter": 113,
+  "evidence_updates": 16,
+  "modules": 55,
+  "classes": 8,
+  "suites": 27,
+  "assertion_sites": 762,
+  "expected_evaluations": 816,
+  "compiled": false,
+  "executed_vb6": false,
+  "certified": 0,
+  "alias_pending": 58,
+  "abi_verified": false,
+  "source_pins": {
+    "links": "32e7a60445085183254feb62479b13dd971f40e7",
+    "calls": "de310b7ded15d6668ccefb16d16bd87af2a94e65",
+    "coverage": "f5cc9d81244d66ef0418e3200590aca2d355de8b",
+    "code": "13617ab8f2cf1644bfaa98ee3752bb1dbfeb4cb1",
+    "test": "c7d5fb66c1ede429b5ca0472f147d02d87d3e94f"
+  }
+}

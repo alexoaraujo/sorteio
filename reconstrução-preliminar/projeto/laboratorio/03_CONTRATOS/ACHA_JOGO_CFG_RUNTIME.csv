@@ -1,0 +1,12 @@
+source,destination,kind,condition
+"004CFC7A","unknown","runtime_resume","-2; dynamic, not an ordinary edge"
+"004CFC8B","unknown","runtime_resume","-1; dynamic, not an ordinary edge"
+"004CFC91","unknown","runtime_exit","runtime may transfer control; fallthrough conditional on return"
+"004CFBFD","unknown","err_raise","exception transfer; fallthrough conditional on return"
+"004CFD0A","004CFD0B","contextual_ret","only after push 004CFD0B at 004CFC97 and jmp 004CFCFE"
+"004CFCFD","unknown","cleanup_ret","caller-dependent"
+"004CFD44","unknown","procedure_ret","RET 0Ch"
+"0040B558","004CFA8B","metadata_handler_pointer","not executable edge"
+"0040B3DC","004CFC97","metadata_pointer","not executable edge"
+"0040B3E0","004CFCFE","metadata_pointer","not executable edge"
+"0040B3E4","004CFC9E","metadata_pointer","not executable edge"

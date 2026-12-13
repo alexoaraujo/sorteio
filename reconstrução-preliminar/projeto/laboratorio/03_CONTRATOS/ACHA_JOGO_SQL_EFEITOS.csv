@@ -1,0 +1,6 @@
+command,member,sql,source_offset
+"000004D6","qryBuscaJogoRodada","Select Rodada_Jogadas.ID_Rodada,Rodada_Jogadas.Cd_Jogada,CadJogada.Descricao,Rodada_Jogadas.Ordem From Rodada_Jogadas left Join CadJogada ON Rodada_Jogadas.Cd_Jogada = CadJogada.Cd_Jogada Where Rodada_Jogadas.ID_Rodada = ?  and Rodada_Jogadas.Fl_Jogou = 0 Order By Rodada_Jogadas.Ordem","00001974"
+"000004F1","qryAtuJogoRodadaAtual","Update Rodada_Jogadas Set Fl_Jogou = -1 Where ID_Rodada = ? and Cd_Jogada = ?","0000287E"
+"000004DC","qryBuscaCadJogada","Select * From CadJogada Where Cd_Jogada = ?","00001C52"
+"0000046F","qryAtuStatusRodada","Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?","000012F0"
+"004A9530","sp_AtuStatusRodada","Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?","PE VA 0041E91C"

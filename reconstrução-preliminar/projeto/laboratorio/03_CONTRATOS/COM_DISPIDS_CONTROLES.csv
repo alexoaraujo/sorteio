@@ -1,0 +1,14 @@
+form,control,accessor,interface,dispid,member,operation,accessor_call_va,late_helper_va,evidence,record_offset
+frmSorteioRandomico,chkEnviarEmail,3AC,ISSCheck,2F,Value,get,004D29AB,004D29C1,SHERIDAN_TYPELIB_MEMBROS.csv,0000D748
+frmSorteioRandomico,cboProgramacao,3A0,_DSSDBCombo,3F1,DataSourceList,putref_candidate,004B3C04,004B3C16,SHERIDAN_DATAWIDGETS_VARIAVEIS.csv,00015E94
+frmSorteioRandomico,cboProgramacao,3A0,_DSSDBCombo,2E,Value,put,004B3C6D,004B3C7F,SHERIDAN_DATAWIDGETS_VARIAVEIS.csv,00015644
+frmSorteioRandomico,cboProgramacao,3A0,_DSSDBCombo,FFFFFDFB,Text,get,004B3CA5,004B3CBB,SHERIDAN_DATAWIDGETS_VARIAVEIS.csv,00015588
+frmSorteioRandomico,cboProgramacao,3A0,_DSSDBCombo,9,Bookmark,get,004AFD91,004AFDA7,SHERIDAN_DATAWIDGETS_VARIAVEIS.csv,00015708
+frmSorteioRandomico,cboProgramacao,3A0,_DSSDBCombo,F,DroppedDown,put,004B017E,004B0190,SHERIDAN_DATAWIDGETS_VARIAVEIS.csv,000157B0
+frmSorteioRandomico,cboProgramacao,3A0,_DSSDBCombo,9,Bookmark,put,004D60CA,004D60DC,SHERIDAN_DATAWIDGETS_VARIAVEIS.csv,00015708
+frmSorteioRandomico,cboProgramacao,3A0,unknown,8001000D,unresolved,put,004BBFAE,004BBFC0,,
+frmProgramacao,grd,38C,ITrueDBGridCtrl,9,DataSource,putref_candidate,0049501E,00495030,todg6.ocx,00017F7C
+frmProgramacao,grd,38C,ITrueDBGridCtrl,6B,BOF,get,00493E1A,00493E30,todg6.ocx,00018CC4
+frmProgramacao,grd,38C,ITrueDBGridCtrl,6C,EOF,get,00493E50,00493E66,todg6.ocx,00018CEC
+frmProgramacao,grd,38C,ITrueDBGridCtrl,67,MoveFirst,call,00493EC8,00493EDA,todg6.ocx,00017630
+frmProgramacao,grd,38C,ITrueDBGridCtrl,8,Columns,get,00493FE1,00493FF7,todg6.ocx,00017078
