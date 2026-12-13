@@ -83,6 +83,20 @@ End Function
 
 ' 004CDEE0-004CDF08: Not do Variant retornado por +710, convertido
 ' por __vbaBoolVarNull. Adaptador restrito a entrada Boolean.
-Public Function ResultadoBooleanoSlot710(ByVal Resultado As Boolean) As Boolean
-    ResultadoBooleanoSlot710 = Resultado
+Public Function ProssegueAposValidacao(ByVal Resultado As Boolean) As Boolean
+    ProssegueAposValidacao = Resultado
 End Function
+
+' 004CD729/004CD732: ramo de tipo 2 ou 3, apos slot +76C.
+' Retorna apenas a classificacao do ramo; nao atualiza nenhum registro.
+Public Function TipoNoRamoAcumulado(ByVal TipoRodada As Long) As Boolean
+    TipoNoRamoAcumulado = (TipoRodada = 2 Or TipoRodada = 3)
+End Function
+
+' 004BE91D/004BE92E e 004BF11B/004BF12C: conversoes dos campos.
+' Somente dados sinteticos, nenhum binder ou persistencia.
+Public Sub ConverterCamposPreReserva(ByVal ValorJogador As Variant, _
+    ByVal ValorQuantidade As Variant, ByRef CdJogador As Long, ByRef Qt As Integer)
+    Qt = CInt(ValorQuantidade)
+    CdJogador = CLng(ValorJogador)
+End Sub
