@@ -688,4 +688,9 @@ Public Sub TestarDsxCatalogo()
     Verificar (JogoDeferredCodigoInicial(&H800A01B8) = 440), "jogo.deferred.automation"
     Verificar (JogoDeferredCodigoInicial(&H80020009) = 440), "jogo.deferred.nonvb"
     Verificar (JogoDeferredCodigoInicial(&H800A9C68) = 40040), "jogo.deferred.raw.number"
+    Verificar (Ado25ParametroRetval(&HA) And Ado25ParametroSaida(&HA)), "ado25.param.retval"
+    Verificar (Ado25ParametroSaida(&H12) And Not Ado25ParametroRetval(&H12)), "ado25.param.out.optional"
+    Verificar (Ado25ParametroOpcional(&H11) And Not Ado25ParametroTemDefault(&H11)), "ado25.param.optional.no.default"
+    Verificar (Ado25ParametroOpcional(&H31) And Ado25ParametroTemDefault(&H31)), "ado25.param.optional.default"
+    Verificar (Not Ado25ParametroSaida(1) And Not Ado25ParametroRetval(1) And Not Ado25ParametroOpcional(1)), "ado25.param.in"
 End Sub

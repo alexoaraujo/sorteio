@@ -8,7 +8,7 @@ O commit do próprio marcador é consultável no histórico da branch.
 ## Estado verificado
 
 - 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
-- 61 módulos BAS, 8 classes, 30 suítes, 1386 sites, 1440 avaliações previstas, 0 executadas em VB6.
+- 61 módulos BAS, 8 classes, 30 suítes, 1391 sites, 1445 avaliações previstas, 0 executadas em VB6.
 - ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
 - TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
 - 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
@@ -70,6 +70,8 @@ O commit do próprio marcador é consultável no histórico da branch.
 
 - [Verificação ADO original × online](02_CODIGO/SORTEIO/REVISAO_ADO25_ONLINE_CONCORDANCIA.md), [145 métodos](03_CONTRATOS/ADO_25_ONLINE_COMPARACAO.csv), [217 slots online](03_CONTRATOS/ADO_ONLINE_VTABLE.csv), [validação independente](06_EQUIVALENCIA/VALIDACAO_ADO25_ONLINE_CONCORDANCIA.json). 145/145 slots/nome/INVOKEKIND; 38 DISPIDs diferentes: preservar os da TypeLib original. 1156 bytes callback reconferidos, IID ITypeInfo2 localizado, aresta pVarResult negativa confirmada. Contagens preservadas; sem duplicar testes.
 
+- [Assinaturas e herança ADO](02_CODIGO/SORTEIO/REVISAO_ADO25_ASSINATURAS.md), [parâmetros](03_CONTRATOS/ADO_25_PARAMETROS.csv), [assinaturas](03_CONTRATOS/ADO_25_ASSINATURAS.csv), [vtable original](03_CONTRATOS/ADO_25_VTABLE_EXPANDIDA.csv), [DSX rescan](03_CONTRATOS/DSX_RESCAN_DISPID_CANDIDATOS.csv). 173 parâmetros, 92 descritores, 145 assinaturas e 217 slots com herdados; 23 DSX pendentes, nenhum novo site corroborado. 5 asserções; cobertura inalterada.
+
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
-Expandir TypeLib ADO original: parâmetros, retval/ByRef e membros herdados; mapear 23 DSX restantes. Compilar ProbeRuntime e ProbeInvokePartial x86 em VM isolada, observar erros/identidade/lifetime/pVarResult sem inferir leak. Resolver helpers de mensagens e lookup 660CDEEB, significado de 255 por evidência independente. Três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C, ABI/58 aliases. Consolidar fontes/recursos e compilar bancada isolada (1440 avaliações previstas). Sincronizar código, documentação, manifesto, cobertura, testes e marcador.
+Investigar DSX restantes por late binding por nome, aliases e slots do designer; decodificar defaults brutos ADO e ampliar interfaces além das oito prioritárias. Compilar ProbeRuntime/ProbeInvokePartial x86 em VM isolada; resolver helpers de mensagens de 660CDEEB e significado de 255 por evidência independente. Três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C, ABI/58 aliases. Consolidar fontes/recursos e compilar bancada isolada (1445 avaliações previstas). Sincronizar código, documentação, manifesto, cobertura, testes e marcador.

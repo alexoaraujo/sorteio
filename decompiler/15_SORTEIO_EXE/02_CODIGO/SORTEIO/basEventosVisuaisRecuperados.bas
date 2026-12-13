@@ -722,3 +722,17 @@ Public Function JogoADOMembroOriginal(ByVal IIDPrefix As Long, ByVal Slot As Lon
             End Select
     End Select
 End Function
+
+' Static ADO 2.5 parameter flags; independent of VB6 runtime ByRef syntax.
+Public Function Ado25ParametroRetval(ByVal Flags As Long) As Boolean
+    Ado25ParametroRetval = ((Flags And &H8&) <> 0)
+End Function
+Public Function Ado25ParametroSaida(ByVal Flags As Long) As Boolean
+    Ado25ParametroSaida = ((Flags And &H2&) <> 0)
+End Function
+Public Function Ado25ParametroOpcional(ByVal Flags As Long) As Boolean
+    Ado25ParametroOpcional = ((Flags And &H10&) <> 0)
+End Function
+Public Function Ado25ParametroTemDefault(ByVal Flags As Long) As Boolean
+    Ado25ParametroTemDefault = ((Flags And &H20&) <> 0)
+End Function
