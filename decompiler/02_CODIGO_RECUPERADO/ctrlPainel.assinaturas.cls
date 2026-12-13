@@ -8,8 +8,8 @@
 
 ' Stub documental baseado em ctrlPainel.123 e no excerto objdump.
 ' NAO E O CODIGO-FONTE ORIGINAL. Os corpos VB6 foram compilados em codigo nativo.
-' Variant/ByVal sao placeholders de sintaxe: tipos e convencao ByVal/ByRef originais
-' nao foram determinados pela desmontagem/TypeLib nesta etapa.
+' Revisao TypeLib MSFT: 5 membros; variantes dos setters por referencia.
+' Bola: Integer e Boolean ByRef. DISPIDs e slots em COM/TYPELIB_MEMBROS_META.csv.
 '
 ' Correcao de assinatura: ctrlPainel.metadata.txt preserva nomes duplicados em
 ' Property Let, mas ctrlPainel.123 declara um argumento explicito (pCor) e cada
@@ -17,19 +17,19 @@
 
 Option Explicit
 
-Public Property Let CorSorteada(ByVal pCor As Variant)
+Public Property Let CorSorteada(ByRef pCor As Variant)
     ' VA 0x1100B0E0; valor armazenado no campo interno +0x3C.
 End Property
 
-Public Property Let CorUltimaSorteada(ByVal pCor As Variant)
+Public Property Let CorUltimaSorteada(ByRef pCor As Variant)
     ' VA 0x1100B150; valor armazenado no campo interno +0x5C.
 End Property
 
-Public Property Let CorNaoSorteada(ByVal pCor As Variant)
+Public Property Let CorNaoSorteada(ByRef pCor As Variant)
     ' VA 0x1100B1C0; valor armazenado no campo interno +0x7C.
 End Property
 
-Public Sub Bola(ByVal p_NumBola As Variant, ByVal p_Fl_Sorteada As Variant)
+Public Sub Bola(ByRef p_NumBola As Integer, ByRef p_Fl_Sorteada As Boolean)
     ' VA 0x1100B230.
     ' B270: flag WORD lido por ponteiro; numero tambem WORD por ponteiro.
     ' B2D8/B341/B3BF: ForeColor campo +0x5C, BackStyle=1, BackColor +0x6C.
@@ -51,5 +51,7 @@ End Sub
 ' ctrlPainel.ocx e PE32 x86, importa MSVBVM60.DLL e contem strings
 ' UserControl/VB6.OLB. Isso confirma a origem VB6 do controle Meta.
 ' O dump .123 permanece a fonte de offsets e instrucoes; a TypeLib confirma
-' cinco membros publicos, mas nao fornece corpos nem VARTYPE/ByRef originais.
+' cinco membros publicos; tipos, memids e slots extraidos na revisao COM.
 ' Inventario/analise: COM/ANALISE_ESTATICA_BINARIOS_2026-12-13.md.
+
+' Implementacao separada: ctrlPainel.reconstruido.ctl (nao original).
