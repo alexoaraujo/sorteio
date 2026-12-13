@@ -147,3 +147,11 @@ Rastrear registro da lista de hosts (+2Ch, +44..50, +78), três cópias GUID, 66
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear consumidor da tabela 0040EE54 e produtor da lista de hosts (context+2Ch, entry+44..50/+78); recuperar 66009740, 66009DA7 e 6600CAD7, distinguir vtable interna de interface pública; confirmar ownership e slots +6F8/+6FC, resolver 11 receptores e 12 DSX sem recordset. Manter demais prioridades e bancada até evidência.
+
+## Revisão registro de hosts e IUnknown interno
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HOST_REGISTRATION_IUNKNOWN.md), [validação e 15 assinaturas](06_EQUIVALENCIA/VALIDACAO_DE_HOST_REGISTRATION_IUNKNOWN.json). 15/15 assinaturas, 4/4 verificações agregadas; produtor 66050C2A e remoção 66050BB2 confirmados; cópia de dois GUIDs em 6606E001; IUnknown interno +78h, QI delegado, AddRef/Release no owner+8. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear caller de 6606DF91 e origem do bloco EBP+4/+14h, correlacionar GUID DE, resolver QI delegado em 6604DF52 e descritor 0040F1B4, ownership/falhas; confirmar vtable pública e +6F8/+6FC, resolver os 11 receptores e 12 comandos restantes. Preservar demais prioridades e bancada.
