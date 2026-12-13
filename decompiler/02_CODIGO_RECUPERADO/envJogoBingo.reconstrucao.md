@@ -129,3 +129,8 @@ Pendências:
 | qryAtuStatusRodada | 004A9530 | Texto UPDATE equivalente; parâmetros nativos (16,1,0), (3,1,0), (3,1,4). |
 
 Tuplas = tipo ADO, direção, Size observado no binder. Referência: ../15_SORTEIO_EXE/02_CODIGO/ADO/basQryBingoContratos.bas. São correlações de contrato, não prova de chamada ao designer. Não copiar esses tipos para registros DSX sem decodificação. Os 34 comandos continuam inventariados; o consumidor de 004DC038 permanece sem resolução. frmProgramacao.frx e frmConfigGeralRodada.frx contêm envTesteBingo e qryCadConfigGeralRodada, sem equivalência comprovada com envJogoBingo.
+
+
+## Correlação adicional do recurso e PE
+
+[DSX_COMANDOS_XREF_CANDIDATOS.csv](../15_SORTEIO_EXE/03_CONTRATOS/DSX_COMANDOS_XREF_CANDIDATOS.csv) localiza os 34 nomes no DSX e no PE, 25 textos SQL exatos e candidatos a referências absolutas para dois nomes. Essas ocorrências não demonstram chamada ao designer; metadados de parâmetros DSX permanecem incompletos. Correção da segunda rotina: o valor em 0047B890 é a string BSTR "Empty" dentro do array, não VT_EMPTY.
