@@ -117,6 +117,21 @@ dbBingo.sql, linhas 2412–2418, define a tabela com os seguintes campos:
 
 O export não declara IDENTITY, DEFAULT, PK, FK ou índice para BolasRodada. Se sp_SORTEIO inserir nessa tabela, o corpo SQL ou outro mecanismo deverá fornecer Chave e BolaNum. Não se deve presumir que Chave seja MAX(Chave)+1 nem que BolaNum seja igual a QtBolaSorteada sem examinar o procedimento.
 
+## 5.1 Cross-check com o snapshot DB-001
+
+O relatório `AUDITORIA_DATABASE_COMPLETA.txt.rpt` confirma o esquema físico no banco lógico `dbBingo`:
+
+- `BolasRodada`: Chave int, ID_Rodada int, BolaNum tinyint, BolaSorteada tinyint e Fl_Cancelada int; todos NOT NULL. Nenhuma dessas colunas é IDENTITY, calculada ou possui DEFAULT. A tabela não tem PK, FK ou índice no inventário.
+- `GanhadoresRodada`: seis colunas; `Fl_Cancelada` é `char(10) NULL`, enquanto `BolasRodada.Fl_Cancelada` é `int NOT NULL`. Não presumir a mesma representação de cancelamento.
+- `Rodadas`: 38 colunas; `Dt_FimRodada datetime NULL`, `StatusRodada tinyint NOT NULL` e `Fl_Interrompida smallint NOT NULL`.
+- `JOGADOR`: 46 colunas; `PREMIOS` e `PremioLiquido` são `money NOT NULL`.
+
+O binder ADO recuperado não envia `Chave` nem `BolaNum). Se `sp_SORTEIO` for o writer de `BolasRodada`, esses campos obrigatórios terão de ser derivados no procedimento ou por outro mecanismo. Isso permanece uma inferência condicional: o snapshot não contém DML, corpo de procedure nem linhas de dados.
+
+O parâmetro Output `FimRodada` não é uma coluna física. `Rodadas.Dt_FimRodada` é um campo nullable candidato à correlação, mas não há prova de equivalência entre os dois. A seção de definições do relatório retorna somente o default constraint de `dtproperties`; não recupera o corpo de `sp_SORTEIO`.
+
+A extração tem 177 objetos/1.279 colunas de negócio, além de sete colunas de `dtproperties`. O banco lógico é `dbBingo`; a associação ao arquivo físico informado `vbBingo.mdf` ainda não foi demonstrada.
+
 ## 6. Finalização da rodada
 
 Quando FimRodada está ativo, Proc_15_38 chama Proc_15_40_4D1D50.
