@@ -1,29 +1,36 @@
 # COM / ActiveX — artefatos recuperados
 
-Analise estatica dos 31 arquivos *.ocx, *.dll e *.tlb em Sorteio/: 30 PE32
-x86 e um Type Library standalone (STDOLE2.TLB). Foram lidos cabecalhos PE,
-imports/exports, VERSIONINFO, strings COM e 14 bibliotecas MSFT TypeLib.
+Analise estatica dos 31 arquivos *.ocx, *.dll e *.tlb em Sorteio/: 20 DLLs,
+10 OCXs e um TLB. Todos os 31 containers sao PE32 x86. Os 10 OCXs possuem
+recurso TYPELIB: nove MSFT e gtdate32 em SLTG. Tambem ha TypeLibs em DLLs
+e em STDOLE2.TLB.
 
-Arquivos:
-- INVENTARIO_BINARIOS.csv: tamanho, versao, fabricante, TypeLib, uso e Git blob SHA.
+Foram identificados 17 TypeLibs MSFT e 2 SLTG. Os controles proprios Meta
+possuem exports nativos .123, blobs OLE .ctx e stubs .assinaturas.cls:
+- ctrlPainel: 5 metodos/acessores publicos.
+- ctrlCartela15: 20 metodos/acessores publicos.
+- Total: 25 faixas de assembly x86; pseudocodigo de alto nivel parcial.
+
+Arquivos deste diretorio:
+- INVENTARIO_BINARIOS.csv: tamanho, versao, fabricante, TypeLib, SHA-256 e Git blob SHA.
 - TYPELIBS.md: LIBIDs, versoes, TypeInfos e GUIDs de classes/interfaces.
-- CONTROLES_E_USO.md: referencias do Project.vbp e declaracoes Begin nas forms.
-- DEPENDENCIAS_E_LIMITES.md: imports/exports, suporte e limites da analise.
-- ctrlPainel.typelib.md e ctrlCartela15.typelib.md: contratos dos OCXs Meta.
+- CONTROLES_E_USO.md: referencias VBP e declaracoes Begin das forms.
+- DEPENDENCIAS_E_LIMITES.md: imports/exports e limites.
+- ctrlPainel.typelib.md / ctrlCartela15.typelib.md: contrato e comportamento parcial.
 - SASMTP.typelib.md: interfaces da biblioteca SMTP.
-- TRUE_DB_COMPONENTS.typelib.md e SHERIDAN_COMPONENTS.typelib.md: familias de terceiros.
+- TRUE_DB_COMPONENTS.typelib.md / SHERIDAN_COMPONENTS.typelib.md: familias de terceiros.
 
-Metodo: parsing estatico de cabecalhos PE, diretorios de recursos, tabelas de
-imports/exports, VERSIONINFO, strings ANSI/UTF-16 e recursos MSFT TypeLib.
-O uso dos controles foi cruzado com Project.vbp e as declaracoes Begin/Object
-das forms.
+Metodologia: parsing de PE, recursos TYPELIB, VERSIONINFO, imports/exports,
+strings ANSI/UTF-16 e correlacao com Project.vbp e forms. A desmontagem dos
+dois controles proprios esta em 02_CODIGO_RECUPERADO/*.123 e os excertos
+objdump em 08_DESASSEMBLY. Ver tambem 03_PSEUDOCODIGO/CONTROLES_ACTIVEX.md
+e 10_COMPONENTES/TYPELIBS_E_CONTRATOS_COM.md.
 
 Limites:
 - Nenhum OCX/DLL foi executado ou registrado.
 - Os binarios originais nao foram alterados.
-- TypeLib recupera contratos COM, GUIDs e contagens de membros, nao corpos nativos.
-- ctrlPainel.txt e o mapa VB Decompiler disponivel. O diretorio Sorteio/main
-  nao contem dump textual ctrlCartela15.txt; o stub existente foi validado
-  pelo contador de 20 funcoes no TypeLib.
-- Para bibliotecas de terceiros, isto e um mapa de contratos e simbolos,
-  nao uma reimplementacao dos corpos C/C++.
+- TypeLib recupera contratos COM, nao implementacao interna.
+- Os 25 metodos/acessores Meta tem assembly nativo; ainda falta traducao
+  completa para pseudocodigo e resolucao de todos os slots COM.
+- Bibliotecas de terceiros foram inventariadas e tiveram interfaces extraidas,
+  mas seus corpos nativos nao foram decompilados integralmente.
