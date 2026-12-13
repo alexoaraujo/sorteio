@@ -131,3 +131,11 @@ Seguir __vbaNew2 660D9CAF -> 660E3763, distinguir criação de designer e BASIC_
 ## PRÓXIMO PONTO DE RETOMADA
 
 Seguir seleção de host em 66068D85, lista 66068E44, associação 660CAC71 e resultado 660D8F49; confirmar interface pública e slots absolutos, rastrear aliases de 16 criações e DISPIDs por registrador/memória. Manter demais prioridades e estados até evidência.
+
+## Revisão host/aliases de envJogoBingo
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HOST_ALIAS.md), [edges](03_CONTRATOS/DE_HOST_RUNTIME_EDGES.csv), [assinaturas](03_CONTRATOS/DE_HOST_RUNTIME_SIGNATURES.csv), [GUID/host](03_CONTRATOS/DE_HOST_INTERFACE_METADATA.json), [16 aliases](03_CONTRATOS/DE_NEW2_ALIAS_XREF.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_HOST_ALIAS.json). 17/17 checks. GUID seleciona caminho de lista dinâmica, duas QI IDispatch e saídas base/+1Ch; 16 aliases correlacionados a chamadas já existentes. Sem promoção DSX ou slots públicos. 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear registro da lista de hosts (+2Ch, +44..50, +78), três cópias GUID, 66068EFE/660099B4/6606E3BC; recuperar vtable pública e ownership, confirmar +6F8/+6FC, expandir def-use para os 23 DSX pendentes. Demais prioridades preservadas.

@@ -444,5 +444,12 @@
     "passed": 20,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_host_alias": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_HOST_ALIAS.json",
+    "checks": 17,
+    "passed": 17,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
