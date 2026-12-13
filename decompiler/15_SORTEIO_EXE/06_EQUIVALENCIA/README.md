@@ -61,3 +61,8 @@ Configuração atual substitui as contagens históricas: 33 BAS, oito classes, 1
 ## Revisão — formulários visuais e diagnóstico VBGuard
 
 Cinco recortes adicionais (00485D00, 00489790, 00489A70, 004D9580, 004D96F0) com evidências dos listings; 84 parciais, 20 adaptadores, cinco sem corpo, 13 contratos, 20 rastreados. Bancada: 35 BAS, oito classes, 16 suítes, 304 sites e 358 avaliações previstas. Nenhuma compilação ou execução VB6/PE; sem certificação. A suíte usa fixtures, não WinAPI ou COM. Delimitadores nativos de 004D96F0 e getters ainda pendentes. Exigir 358 PASS, TOTAL=358, FAILURES=0, RESULT=PASS e ausência de FAIL/ERROR/COUNT_MISMATCH. [Validação estática incremental](VALIDACAO_VISUAIS_DIAGNOSTICO.json). [Relatório](../02_CODIGO/FORMULARIOS_AUX/REVISAO_VISUAIS_DIAGNOSTICO.md).
+
+
+## Revisão — basRotinasBingo e delimitadores VBGuard
+
+Quatro entradas abordadas (00485DD0, 00486EA0, 004872C0, 00487650), mais complemento de 004D96F0. Manifesto 142: 88 parciais, 20 adaptadores, cinco sem corpo, 13 contratos, 16 rastreados (126 abordados). Bancada: 37 BAS, oito classes, 17 suítes, 327 sites, 381 avaliações previstas. Tabela de saltos e 14 BSTR confirmados diretamente no PE; sem compilação, execução VB6 ou certificação. Recortes offline sem registro, credenciais operacionais, SQL ou COM real. Exigir 381 PASS, TOTAL=381, FAILURES=0, RESULT=PASS e ausência de FAIL/ERROR/COUNT_MISMATCH. [Validação incremental](VALIDACAO_ROTINAS_BINGO.json). [Relatório](../02_CODIGO/ROTINAS/REVISAO_ROTINAS_BINGO.md).
