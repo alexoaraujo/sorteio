@@ -285,3 +285,8 @@ ObjectInfo frmVBGuard 0040E73C, OptionalObjectInfo 0040E774, 10 ControlInfo em 0
 ## Revisão — valores de _Timer.Enabled.put
 
 21 chamadas (15 anteriores + seis adicionais), 12 False e nove True, nove procedimentos; receptor, argumento e HRESULT rastreados ao listing. 004D0A2D excluído. Ordem de VA, não CFG. 58 pares extender e dois IIDs continuam pendentes. Manifesto 142/132 abordados, 47 BAS, oito classes, 23 suítes, 567 sites, 621 avaliações previstas, zero executadas/certificadas. [Relatório](02_CODIGO/SORTEIO/REVISAO_TIMER_VALORES.md), [CSV](03_CONTRATOS/TIMER_ENABLED_VALORES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_TIMER_VALORES.json), [último ponto](ULTIMO_PONTO.md).
+
+
+## Revisão — projeções de fluxo Timer e IIDs
+
+21 setters, nove procedimentos, 20 projeções distintas de sequência até corte normal (sem prova de satisfatibilidade/efeitos de chamadas); quatro alternativas em 004B8C80. 004D0750 usa var_2C ByRef de sp_SORTEIO; Form_Unload ignora setters se rodada ativa e vbNo. IIDs relidos do PE, 00422B7C = D49C70ED-68CA-4721-9266-53697EED70A8, duplicado 00423FA5; identidades e 58 aliases pendentes. Manifesto 142/132 abordados, 49 BAS, oito classes, 24 suítes, 607 sites, 661 avaliações previstas, zero executadas/certificadas. [Relatório](02_CODIGO/SORTEIO/REVISAO_TIMER_FLUXOS.md), [CSV](03_CONTRATOS/TIMER_FLUXOS.csv), [IIDs](03_CONTRATOS/IID_PENDENTES_XREF.csv), [validação](06_EQUIVALENCIA/VALIDACAO_TIMER_FLUXOS.json).
