@@ -1,0 +1,31 @@
+{
+  "scope": "direct branch graph projection; no execution or feasibility proof",
+  "base": "22e9842a081a62da016c735f0d1994f4b9ba7075",
+  "listing_blob": "325dc3fa76db877deacc3b7f3f4dc51d362e2840",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "setter_sites": 21,
+  "procedures": 9,
+  "distinct_sequences": 20,
+  "excluded_overflow": "004D083B->004D1A7D",
+  "iid_identified_bytes": 2,
+  "iid_nominal_resolved": 0,
+  "unresolved_extender_pairs": 58,
+  "source_pins": {
+    "csv": "483c7fd5311c441e0c0345c0d10d462977d20813",
+    "code": "c855b058ea8ce08e65502599bfaf3a7bd51ec549",
+    "test": "ea48050632ef6e5ce40030786c692d20a676ed6e",
+    "iid": "22cc804423fa99d72ff2cffc0cab6b5568f11513"
+  },
+  "entries": 142,
+  "covered": 132,
+  "manifest_evidence_updates": 9,
+  "modules": 49,
+  "classes": 8,
+  "suites": 24,
+  "assertion_sites": 607,
+  "expected_evaluations": 661,
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}
