@@ -60,21 +60,23 @@ O inventário `Sorteio.txt` lista `Object: qryBINGO` com `Proc_11_0_49EF10`.
 
 O procedimento descompilado ocupa as linhas 9.078–9.602 de `Sorteio.bas`. Ele cria um objeto COM, executa uma sequência de chamadas de vtable e monta parâmetros. No tratamento de erro, as linhas 9.560–9.564 registram os textos `sp_SORTEIO` e `qryBINGO`.
 
-### Parâmetros únicos recuperados
+### Parâmetros ADO reconstruídos
 
-| Ordem observada | Nome | Código | Tipo ADO compatível |
-|---:|---|---:|---|
-| 1 | `ID_Rodada` | 3 | `adInteger` |
-| 2 | `BolaSorteada` | 17 | `adUnsignedTinyInt` |
-| 3 | `Fl_Cancelar` | 11 | `adBoolean` |
-| 4 | `Cd_Jogada` | 2 | `adSmallInt` |
-| 5 | `Qt_JogadoresParaBater` | 2 | `adSmallInt` |
-| 6 | `Cartela` | 8 | `adBSTR` |
-| 7 | `FimRodada` | 11 | `adBoolean` |
+A desmontagem x86 dos sete call sites Command.CreateParameter recupera os argumentos Type, Direction, Size e o VARTYPE do valor inicial. Os códigos VARTYPE não são os códigos DataTypeEnum do parâmetro.
 
-Um segundo bloco repete `Cd_Jogada`, `Qt_JogadoresParaBater`, `Cartela` e `FimRodada` sem códigos de tipo recuperáveis. Portanto, há sete nomes únicos e onze ocorrências de binding nos dois blocos. A finalidade do segundo bloco não foi determinada.
+| Ordem | Nome | DataTypeEnum | Direção | Size | VARTYPE inicial |
+|---:|---|---|---|---:|---|
+| 1 | ID_Rodada | 3 / adInteger | 1 / adParamInput | 0 | 3 / VT_I4 |
+| 2 | BolaSorteada | 17 / adUnsignedTinyInt | 1 / adParamInput | 0 | 17 / VT_UI1 |
+| 3 | Fl_Cancelar | 3 / adInteger | 1 / adParamInput | 0 | 11 / VT_BOOL |
+| 4 | Cd_Jogada | 3 / adInteger | 2 / adParamOutput | 0 | 2 / VT_I2 |
+| 5 | Qt_JogadoresParaBater | 3 / adInteger | 2 / adParamOutput | 0 | 2 / VT_I2 |
+| 6 | Cartela | 200 / adVarChar | 2 / adParamOutput | 255 | 8 / VT_BSTR |
+| 7 | FimRodada | 3 / adInteger | 2 / adParamOutput | 0 | 11 / VT_BOOL |
 
-Os códigos são compatíveis com `DataTypeEnum` do ADO. A compatibilidade de `ID_Rodada/adInteger` com `ID_Rodada int` e de `BolaSorteada/adUnsignedTinyInt` com `BolaSorteada tinyint` em `dbBingo.sql` é uma correspondência estrutural, não uma prova de persistência.
+Os call sites CreateParameter estão em VA 0x0049F207, 0x0049F387, 0x0049F509, 0x0049F697, 0x0049F819, 0x0049F99F e 0x0049FB21. A primeira leitura confundiu VARTYPE do valor com DataTypeEnum; a tabela acima substitui aquela interpretação. O contrato completo está em SP-SORTEIO-ADO-PARAMETERS.csv.
+
+A segunda ramificação usa Parameters.Item para atualizar valores por nome; depois de Execute, o binder lê os quatro parâmetros Output. A direção ADO está resolvida estaticamente: três Input e quatro Output.
 
 ### Call site localizado em SortearBola
 
@@ -89,9 +91,9 @@ O chamador passa sete referências:
 - `Cartela`: `var_24`.
 - `FimRodada`: `var_2C`, verificado depois da chamada para decidir a finalização.
 
-Os seis argumentos explícitos são passados por referência. A direção ADO de cada parâmetro (Input/Output/InputOutput) e os valores efetivamente alterados pelo binder ainda não foram resolvidos.
+Os seis argumentos explícitos e o campo ID_Rodada são passados por referência. A direção ADO foi reconstruída: ID_Rodada, BolaSorteada e Fl_Cancelar são Input; Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada são Output. O binder lê esses quatro Outputs após Execute; a coerção/copyback final para a memória do chamador ainda precisa ser rastreada.
 
-**Ainda não comprovado:** corpo T-SQL de sp_SORTEIO, DML em BolasRodada, geração de Chave, derivação de BolaNum, transação e valores/direções de saída dos parâmetros.
+**Ainda não comprovado:** corpo T-SQL de sp_SORTEIO, DML em BolasRodada, geração de Chave, derivação de BolaNum, coerção/copyback dos quatro parâmetros Output, transação e efeitos físicos.
 
 
 ## 4. Referências binárias relevantes para a bola sorteada
@@ -133,16 +135,28 @@ Esta consulta é leitura. Filtra por rodada, exclui registros cancelados e busca
 
 
 
-### Execução ADO confirmada
+### Execução ADO confirmada e vtable resolvida
 
-O binder cria e configura um objeto ADO Command:
-- vtable +0x28: put_ActiveConnection;
-- vtable +0x50: put_CommandType recebe 4 (adCmdStoredProc);
-- vtable +0x30: put_CommandText recebe sp_SORTEIO, string em VA 0x0041D89C;
-- vtable +0x4C: obtém Parameters;
-- vtable +0x44: Command.Execute em VA 0x004A08EB (raw offset 0x000A08EB).
+A sequência de vtable corresponde às interfaces ADO Command15/_ADO, _Parameter e Parameters:
 
-A ordem da interface foi confrontada com https://fossies.org/linux/wine/dlls/msado15/command.c; o valor adCmdStoredProc=4 é documentado em https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/commandtypeenum.
+| VA | Vtable | Método | Argumento/resultado |
+|---|---:|---|---|
+| 0x0049F050 | +0x28 | Command.put_ActiveConnection | referência global 0x004DC0A8 |
+| 0x0049F0A0 | +0x50 | Command.put_CommandType | 4 = adCmdStoredProc |
+| 0x0049F0F0 | +0x30 | Command.put_CommandText | sp_SORTEIO, VA 0x0041D89C |
+| 0x0049F160 | +0x4C | Command.get_Parameters | coleção de parâmetros |
+| sete VAs entre 0x0049F207 e 0x0049FB21 | +0x48 | Command.CreateParameter | sete parâmetros |
+| chamadas repetidas | +0x28 | Parameters.Append | adiciona os objetos Parameter |
+| 0x0049FC0B | +0x40 | Command.put_Prepared | recebe -1 (True) |
+| 0x0049FC95 e 0x004A08EB | +0x44 | Command.Execute | execução nos ramos de inicialização e reutilização |
+
+No ramo de reutilização, Parameters.Item usa vtable +0x30 e Parameter.put_Value usa +0x2C. Após Execute, o binder obtém Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada por nome e chama Parameter.get_Value em +0x28.
+
+Os dois call sites Execute passam Options=-1 e deixam RecordsAffected e Parameters como Variant VT_ERROR / DISP_E_PARAMNOTFOUND. A coleção Command.Parameters contém os valores associados ao comando.
+
+Referências de interface: Wine msado15 IDL e MinGW adoint.h. Referências de contrato: CreateParameter, DataTypeEnum, ParameterDirectionEnum e Command.Execute na documentação Microsoft Learn.
+
+O corpo T-SQL não foi recuperado. O arquivo dbBingo.sql possui 3.148 linhas e não contém declaração CREATE/ALTER PROCEDURE, VIEW, TRIGGER ou FUNCTION, nem ocorrência de sp_SORTEIO. Portanto, esse export é DDL e não fornece o corpo necessário para provar DML em BolasRodada.
 
 ### Correlação com o DDL de BolasRodada
 
@@ -153,7 +167,7 @@ dbBingo.sql, linhas 2412–2418, define:
 - BolaSorteada tinyint NOT NULL;
 - Fl_Cancelada int NOT NULL.
 
-O export não declara IDENTITY, DEFAULT, PK, FK ou índice para a tabela. ID_Rodada/adInteger e BolaSorteada/adUnsignedTinyInt têm correspondência direta de tipo. Fl_Cancelar/adBoolean precisa ser reconciliado com Fl_Cancelada/int. Chave e BolaNum não aparecem entre os sete parâmetros do binder; geração e derivação precisam ser demonstradas no corpo SQL ou em mecanismo externo.
+O export não declara IDENTITY, DEFAULT, PK, FK ou índice para a tabela. ID_Rodada/adInteger e BolaSorteada/adUnsignedTinyInt têm correspondência direta de tipo. Fl_Cancelar/adInteger com valor inicial VT_BOOL precisa ser reconciliado com Fl_Cancelada/int. Chave e BolaNum não aparecem entre os sete parâmetros do binder; geração e derivação precisam ser demonstradas no corpo SQL ou em mecanismo externo.
 
 ### Consumidor da matriz
 
@@ -183,13 +197,13 @@ O contexto anterior mostra `var_C8` construído a partir de valores de formataç
 
 ### Não comprovado
 - Valores de conexão e provider.
-- Identidade exata das interfaces COM/ADO chamadas.
+- Versão exata do ADO/TypeLib/provider efetivamente carregado em runtime; a sequência de vtable é compatível com as interfaces ADO documentadas.
 - Execução do comando `sp_SORTEIO`.
 - Corpo/assinatura/call site de `sp_BolaSorteada`.
 - Qual rotina efetivamente grava em `BolasRodada`.
 - Corpo T-SQL e DML de `sp_SORTEIO`; a execução ADO já está confirmada.
 - DML, transação e derivação de `BolaNum` em `BolasRodada`.
-- Direção e valores de saída dos parâmetros por referência.
+- Coerção/copyback dos quatro parâmetros Output para as referências do chamador.
 - Ordem de consumo da permutação, quantidade efetivamente utilizada por tipo de rodada e filtros externos.
 - Estado interno/qualidade estatística do PRNG e associação formal do campo Me+0x90 à propriedade matBolasSorteadas.
 
@@ -199,7 +213,7 @@ Detalhamento da reconstrução: [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONS
 
 1. Recuperar o projeto/designer original do DataEnvironment (`.vbp`, `.dsr`, `.frm`, `.frx`) se existir em backup; a árvore atual não contém esses artefatos.
 2. Resolver estaticamente a assinatura e os argumentos de `Proc_15_20` e o layout do array em x86.
-3. Determinar direção e valores de saída dos sete parâmetros; Command.Execute já foi confirmado estaticamente.
+3. Rastrear coerção/copyback dos quatro Outputs; direção ADO e Command.Execute já foram confirmados estaticamente.
 4. Obter o corpo T-SQL de `sp_SORTEIO` e demonstrar se grava `BolasRodada`; manter `sp_BolaSorteada`/`rsqryVerBolaSorteada` como referências sem call site.
 5. Demonstrar geração de `Chave`, derivação de `BolaNum`, conversão `Fl_Cancelar`/`Fl_Cancelada`, transação e recuperação a partir do corpo SQL.
 6. Demonstrar o writer, transação, ordem, cancelamento e recuperação em `BolasRodada` antes de qualquer teste de equivalência.
