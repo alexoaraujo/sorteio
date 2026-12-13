@@ -53,5 +53,48 @@ Public Sub Main()
         Print #F, VarType(V); "|leftcaption|"; S; "|"; E
         On Error GoTo 0
     Next V
+    ProbeDefaultMember F
     Close #F
+End Sub
+
+Private Sub ProbeDefaultMember(ByVal F As Integer)
+    Dim O As clsProbeDefault, Outro As clsProbeDefault, AliasO As clsProbeDefault
+    Dim V As Variant, Caso As Variant, R As Variant, S As String, E As Long
+    Set O = New clsProbeDefault
+    Set Outro = New clsProbeDefault
+    Set AliasO = O
+    Print #F, "identity|same|"; (O Is AliasO)
+    Print #F, "identity|distinct|"; (O Is Outro)
+    For Each Caso In Array("ABCDEFGHIJK", "", Null, Empty, CLng(12345))
+        O.Configurar Caso
+        Set V = O
+        On Error Resume Next
+        Err.Clear
+        R = Empty
+        R = ProbeLeftVar(V)
+        E = Err.Number
+        Print #F, "dispatch|leftvar|"; VarType(Caso); "|"; VarType(R); "|"; E; "|"; O.Leituras
+        Err.Clear
+        S = ""
+        S = ProbeLeftCaption(V)
+        E = Err.Number
+        Print #F, "dispatch|caption|"; VarType(Caso); "|"; S; "|"; E; "|"; O.Leituras
+        On Error GoTo 0
+    Next Caso
+    O.Configurar "falha"
+    O.Falhar = True
+    Set V = O
+    On Error Resume Next
+    Err.Clear
+    R = Empty
+    R = ProbeLeftVar(V)
+    E = Err.Number
+    Print #F, "dispatch|failure|"; E; "|"; O.Leituras
+    Err.Clear
+    Set V = Nothing
+    R = Empty
+    R = ProbeLeftVar(V)
+    E = Err.Number
+    Print #F, "dispatch|nothing|"; E
+    On Error GoTo 0
 End Sub

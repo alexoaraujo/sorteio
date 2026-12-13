@@ -594,4 +594,16 @@ Public Sub TestarDsxCatalogo()
     Verificar (RodadaIntegrada.TotalOpen = 1 And RodadaIntegrada.TotalClose = 0), "jogo.reobter.base_open"
     Verificar (RetornoIntegrado = False And EstadoIntegrado = -99), "jogo.reobter.empty.ret"
     LimparTraceMock
+    Verificar (JogoInvokeOffset(1) = &H08), "jogo.invoke.arg.1"
+    Verificar (JogoInvokeOffset(2) = &H0C), "jogo.invoke.arg.2"
+    Verificar (JogoInvokeOffset(3) = &H10), "jogo.invoke.arg.3"
+    Verificar (JogoInvokeOffset(4) = &H14), "jogo.invoke.arg.4"
+    Verificar (JogoInvokeOffset(5) = &H18), "jogo.invoke.arg.5"
+    Verificar (JogoInvokeOffset(6) = &H1C), "jogo.invoke.arg.6"
+    Verificar (JogoInvokeOffset(7) = &H20), "jogo.invoke.arg.7"
+    Verificar (JogoInvokeOffset(8) = &H24), "jogo.invoke.arg.8"
+    Verificar (JogoInvokeOffset(9) = &H28), "jogo.invoke.arg.9"
+    Verificar (JogoInvokeOffset(0) = 0 And JogoInvokeOffset(10) = 0), "jogo.invoke.arg.invalid"
+    Verificar (JogoInvokeDefaultFlags() = 3 And JogoInvokeDefaultDISPID() = 0), "jogo.invoke.default"
+    Verificar (JogoInvokeDefaultArgCount() = 0), "jogo.invoke.noargs"
 End Sub

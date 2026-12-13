@@ -458,3 +458,22 @@ Public Function JogoRecordsetDISPID(ByVal Site As Long) As Long
         Case &H4CF041, &H4CF113, &H4CF59E, &H4CF62D, &H4CF710: JogoRecordsetDISPID = &H4E1
     End Select
 End Function
+
+' Metadata only: x86 Invoke wrapper physical argument offsets from EBP.
+' No pointer calls, no COM activation or database operations.
+Public Function JogoInvokeOffset(ByVal Indice As Integer) As Long
+    If Indice < 1 Or Indice > 9 Then Exit Function
+    JogoInvokeOffset = 4 + 4 * CLng(Indice)
+End Function
+
+Public Function JogoInvokeDefaultFlags() As Long
+    JogoInvokeDefaultFlags = 3
+End Function
+
+Public Function JogoInvokeDefaultDISPID() As Long
+    JogoInvokeDefaultDISPID = 0
+End Function
+
+Public Function JogoInvokeDefaultArgCount() As Long
+    JogoInvokeDefaultArgCount = 0
+End Function
