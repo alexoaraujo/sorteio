@@ -280,3 +280,8 @@ ObjectInfo frmVBGuard 0040E73C, OptionalObjectInfo 0040E774, 10 ControlInfo em 0
 ## Revisão — TDB inputs, Habilitar e extender
 
 131 TypeInfos e 999 registros MSFT de tidate6/titime6/tinumb6, 331 funções principais. 59 novas associações nominais, 94/152 nomeadas; 58 pendentes (54 ID 8001000D, quatro 80011000). Habilitar 0049E0A0: 22 atribuições, quatro VT_BOOL de NOT(arg_C), 18 VT_BYREF|VT_BOOL de arg_C. 004BBFC0: cboProgramacao, VT_BOOL True. Enabled/SetFocus são hipóteses de extender sem ID exato comprovado. Manifesto 142, 132 abordados; oito evidências refinadas sem alteração de status. Bancada 45 BAS, oito classes, 22 suítes, 544 sites, 598 avaliações previstas. Sem compilação, execução VB6/PE, COM, SQL ou certificação. [Relatório](02_CODIGO/FORMULARIOS_AUX/REVISAO_TDB_INPUTS_EXTENDER.md), [TypeInfos](03_CONTRATOS/TDB_INPUT_TYPEINFOS.csv), [membros](03_CONTRATOS/TDB_INPUT_MEMBROS.csv), [pares V2](03_CONTRATOS/COM_LATEID_CORRELACAO_V2.csv), [Habilitar](03_CONTRATOS/HABILITAR_0049E0A0.csv), [validação](06_EQUIVALENCIA/VALIDACAO_TDB_INPUTS_EXTENDER.json), [último ponto](ULTIMO_PONTO.md).
+
+
+## Revisão — valores de _Timer.Enabled.put
+
+21 chamadas (15 anteriores + seis adicionais), 12 False e nove True, nove procedimentos; receptor, argumento e HRESULT rastreados ao listing. 004D0A2D excluído. Ordem de VA, não CFG. 58 pares extender e dois IIDs continuam pendentes. Manifesto 142/132 abordados, 47 BAS, oito classes, 23 suítes, 567 sites, 621 avaliações previstas, zero executadas/certificadas. [Relatório](02_CODIGO/SORTEIO/REVISAO_TIMER_VALORES.md), [CSV](03_CONTRATOS/TIMER_ENABLED_VALORES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_TIMER_VALORES.json), [último ponto](ULTIMO_PONTO.md).
