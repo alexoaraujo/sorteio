@@ -81,6 +81,7 @@ Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identif
 - `11_SQL/ETAPA_04_RODADAS_PAUSADAS.md`: SELECT histórico em `Rodadas_Pausadas`, vínculo com `Usuarios` e busca sem localizar escritores nos clientes examinados.
 - `11_SQL/ETAPA_05_CORRELACAO_BOLASRODADA_INTERRUPCAO.md`: correlação do comando por bola com os fluxos de interrupção/retomada e limites para provar preservação/anti-duplicidade.
 - `11_SQL/ETAPA_06_ATOMICIDADE_CONCORRENCIA.md`: busca de marcadores transacionais no cliente e limites para provar rollback, concorrência e idempotência.
+- `11_SQL/ETAPA_07_SP_SORTEIO_PERSISTENCIA.md`: resultado final da recuperação do contrato ADO de `sp_SORTEIO` e bloqueios para demonstrar a persistência em `BolasRodada`.
 - `11_SQL/INSPECIONAR_DB_BINGO_READONLY.sql`: consultas somente leitura para extrair procedures, parâmetros, dependências, triggers, índices, constraints e marcadores de transação.
 - `12_TESTES/STATUS_EQUIVALENCIA.md`: plano e estado de equivalência.
 - `13_LACUNAS/RECUPERACAO_PENDENTE.md`: resposta atualizada aos oito itens pendentes.
