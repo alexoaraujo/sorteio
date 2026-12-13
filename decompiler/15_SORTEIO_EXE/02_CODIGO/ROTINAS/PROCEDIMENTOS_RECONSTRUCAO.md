@@ -192,3 +192,8 @@ Contexto de erro: 004AF993 / 004AF9A1. Identificação pelo contexto, não pelo 
 004AF9A1  mov edx, 00418568h
 ```
 
+
+
+## Recorte CRIPTO
+
+004AE070: [relatório](../PROGRAMACAO/REVISAO_PROGRAMACAO_AUXILIARES.md) e [helper ASCII](basHexLegadoRecuperado.bas), apenas conversão hexadecimal de 004AE4E1..004AE694. A transformação completa, argumentos opcionais, segredos e handlers não foram reconstruídos. Status parcial.
