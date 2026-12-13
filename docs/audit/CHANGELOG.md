@@ -156,3 +156,15 @@
 - Correlacionados os parâmetros de sp_SORTEIO: ID_Rodada/adInteger e BolaSorteada/adUnsignedTinyInt têm correspondência direta de tipo; Fl_Cancelar/adBoolean requer reconciliação com Fl_Cancelada/int.
 - Chave e BolaNum não aparecem entre os sete parâmetros do binder; se sp_SORTEIO grava na tabela, a geração de Chave e a derivação de BolaNum devem ocorrer no corpo SQL ou em mecanismo externo ainda não localizado.
 - O corpo T-SQL continua ausente; nenhuma regra de persistência foi inferida apenas pelo nome do procedimento.
+
+
+## 2026-12-12 — Evidência Y: resolução da vtable ADO e do contrato de parâmetros
+
+- A desmontagem x86 resolveu as chamadas de vtable de qryBINGO para a interface ADO Command15/_ADO: ActiveConnection +0x28, CommandText +0x30, Prepared +0x40, Execute +0x44, CreateParameter +0x48, Parameters +0x4C e CommandType +0x50.
+- Confirmados dois call sites de Command.Execute: VA 0x0049FC95 (inicialização) e VA 0x004A08EB (reutilização). Ambos usam Options=-1; RecordsAffected e Parameters são Variants opcionais VT_ERROR/DISP_E_PARAMNOTFOUND.
+- Decodificados os argumentos nativos dos sete CreateParameter: três Input e quatro Output. Tipos corretos: ID_Rodada/adInteger; BolaSorteada/adUnsignedTinyInt; Fl_Cancelar/adInteger; Cd_Jogada/adInteger; Qt_JogadoresParaBater/adInteger; Cartela/adVarChar(255); FimRodada/adInteger.
+- Corrigida a classificação anterior que confundia VARTYPE do valor inicial com DataTypeEnum. Fl_Cancelar e FimRodada usam valor inicial VT_BOOL, mas tipo ADO adInteger; Cartela usa VT_BSTR, mas tipo ADO adVarChar(255).
+- Confirmado o readback dos quatro Outputs após Execute por Parameters.Item e Parameter.get_Value. A coerção/copyback final para a memória do chamador continua em investigação.
+- O arquivo dbBingo.sql disponível tem 3.148 linhas e não contém CREATE/ALTER PROCEDURE, VIEW, TRIGGER ou FUNCTION nem a definição sp_SORTEIO; é insuficiente para provar DML em BolasRodada.
+- Criado SP-SORTEIO-ADO-PARAMETERS.csv; atualizados SQL-PARAMETERS.csv, SQL-BINDERS.csv, SQL-SCHEMAS.md, P0-DATAENVIRONMENT.md, P0-BALL-CONSUMER-AND-SP-SORTEIO.md, COM-ACTIVEX.md, SORTEIO-ALGORITHM.md, NEXT-STEPS.md, PEOS-MATRIX.md, README.md e EVIDENCE-REGISTER.csv.
+- Nenhum arquivo original, binário, banco ou branch main foi alterado.
