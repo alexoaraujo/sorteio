@@ -168,3 +168,12 @@ Cache de `sp_SORTEIO` e `sp_FinalizaRodada` confirmado por ramos de criação/re
 5. Recuperar os corpos T-SQL de fontes SQL/backup da mesma versão. O PE não contém os corpos das procedures do servidor.
 
 A atualização é incremental por commits; não existe processo em segundo plano executando a desmontagem automaticamente.
+
+
+## Retomada — cache ADO e VBGuard
+
+- [16 gates de cache verificados no PE](03_CONTRATOS/ADO_CACHE_LAYOUT.csv) e [análise](02_CODIGO/ADO/BINDER_CACHE_AND_ERRORS.md).
+- [VBGuard: retorno de ação, 004D89D0 e 004DA630](02_CODIGO/ADO/VBGUARD_RECONSTRUCAO.md).
+- [Revisão do formulário principal](02_CODIGO/SORTEIO/REVISAO_PRIORITARIA_ESTADO.md), com cinco novos recortes de eventos.
+- [Adaptadores de quatro binders](02_CODIGO/ADO/basBindersComandoRecuperados.bas), [cache offline](02_CODIGO/ADO/basAdoCacheRecuperado.bas) e [testes](05_TESTES/basTesteCacheVBGuard.bas).
+- [Inventário atualizado](00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv). Escopo original de 94 entradas mantido, VBGuard documentado separadamente. Não houve compilação VB6 nem execução de SQL.
