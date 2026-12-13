@@ -49,3 +49,8 @@ O código isolado de montagem do UPDATE e o contrato da fila estão em [basFinal
 ## Refinamento da revisão de agenda
 
 O receptor da IID 0104BAD2... nos dois slots +50/+54 é o próprio Me; o primeiro lê BSTR, o segundo grava o texto acrescido de " (Major.Minor.Revision)". Caption é candidato forte, não método de TypeLib comprovado. O receptor +3AC / DISPID 0x2F é candidato ao chkEnviarEmail (único SSCheck no designer), ainda sem confirmação binária do accessor. Ver [evidências](REVISAO_AGENDA_CONSULTAS.md).
+
+
+## Validação de contratos e interface Sheridan
+
+[614 funções](../../03_CONTRATOS/SHERIDAN_TYPELIB_MEMBROS.csv) e [247 propriedades](../../03_CONTRATOS/SHERIDAN_DATAWIDGETS_VARIAVEIS.csv) recuperadas das TypeLibs; ISSCheck.Value=0x2F e _DSSDBCombo.Text/Value/Bookmark/DataSourceList confirmados no catálogo. A ligação dos accessors +3AC/+3A0 aos controles específicos continua candidata. [Suíte](../../06_EQUIVALENCIA/basEquivFluxoFormulario.bas) prepara 11 verificações dos contratos Form_Load e recortes IniciaRodada/FinalizarRodada; ainda não executadas. Corpos completos pendentes.
