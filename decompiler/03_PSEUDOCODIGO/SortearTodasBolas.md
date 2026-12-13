@@ -1,59 +1,58 @@
-# `SortearTodasBolas` — pseudocódigo conservador
+# `SortearTodasBolas` — reconstrução atualizada
 
-**Status:** nome confirmado; implementação não recuperada.
+**Status:** lógica de embaralhamento recuperada estaticamente; fonte VB6 original, nomes locais e comentários não recuperados.
 
-## Evidência direta
+## Identidade e associação
 
-- String `SortearTodasBolas` encontrada no executável `Sorteio.exe` (UTF-16LE, offset de arquivo `0x20FEC`).
-- Também existem nomes `SortearBola` e `SortearBolaOLD`.
-- Identificadores relacionados: `matBolasSorteadas`, `QtBolaSorteada`, `NBolaAtual`, `NBolaSorteada`, `ID_Rodada`, `Fl_RodadaEmAndamento`, `Fl_SorteioEmAndamento`, `Fl_Cancelar`.
-- A consulta embutida verifica uma bola por rodada em `BolasRodada` com a condição literal `Fl_Cancelada = 0`. A interpretação de zero como “não cancelada” é provável pelo nome do campo, mas depende da convenção de dados do banco.
-- Há chamada configurada para `dbo.sp_BolaSorteada` com três parâmetros posicionais.
+- Corpo nativo: `Proc_15_20_4BC830`, VA `0x004BC830`, objeto `frmSorteioRandomico`.
+- A string `SortearTodasBolas` aparece no VDD como contexto de erro em `0x00420FEC`.
+- O mapa de objetos nomeia o corpo como `Proc_15_20_4BC830`; a associação ao nome `SortearTodasBolas` é forte, mas não é um símbolo nativo restaurado.
 
-## Pseudocódigo documentado (não equivale ao corpo original)
+## Evidência x86
+
+- A matriz de BSTRs está no campo `Me+0x90), mapeado como `matBolasSorteadas`.
+- Loop de inicialização: índices 1 a 90; cada inteiro é convertido para BSTR.
+- `rtcRandomize` no IAT `0x004010E8`, sem argumento explícito.
+- `rtcRandomNext` no IAT `0x004010D8`.
+- `__vbaFPFix` no IAT `0x0040112C`.
+- `__vbaFpI2` no IAT `0x0040131C`.
+- Loop descendente de 90 a 1; cálculo do índice `j); troca dos BSTRs.
+
+O valor 10 exibido como argumento de `Randomize(10)`/`Rnd(10)` no pseudocódigo decompilado é o VARTYPE `VT_ERROR` do argumento opcional ausente, não uma semente numérica 10.
+
+## Pseudocódigo reconstruído
 
 ```text
-PROCEDURE SortearTodasBolas
-    // [RECUPERADO] O nome da rotina está presente no binário.
-    // [RECUPERADO] Há estado de rodada e variáveis relacionadas a bolas.
-    // [RECUPERADO] Existe rotina individual SortearBola.
-    // [RECUPERADO] Existe rotina legada SortearBolaOLD.
+para i = 1 até 90:
+    A[i] = CStr(i)
 
-    // [NÃO RECUPERADO] Inicialização do RNG / semente.
-    // [NÃO RECUPERADO] Faixa numérica e distribuição.
-    // [NÃO RECUPERADO] Condição de parada e quantidade de bolas.
-    // [NÃO RECUPERADO] Regra de exclusão de repetidos em memória.
-    // [NÃO RECUPERADO] Ordenação / sequência exibida.
-    // [NÃO RECUPERADO] Chamada exata a SortearBola ou sp_BolaSorteada.
-    // [NÃO RECUPERADO] Tratamento de cancelamento, pausa e retomada.
-    // [NÃO RECUPERADO] Transação e persistência por bola.
-END PROCEDURE
+Randomize()   // sem argumento explícito
+
+para i = 90 até 1 passo -1:
+    j = Fix(i * Rnd()) + 1
+    temp = A[i]
+    A[i] = A[j]
+    A[j] = temp
 ```
 
-## O que a consulta prova
+Os nomes `A`, `i`, `j` e `temp` são nomes analíticos, não identificadores locais originais.
 
-```sql
-SELECT BolaSorteada
-FROM BolasRodada
-WHERE ID_Rodada = ?
-  AND BolaSorteada = ?
-  AND Fl_Cancelada = 0;
-```
+## Relação com o consumo e SQL
 
-O cliente possui uma consulta que verifica se um valor de `BolaSorteada` existe para uma `ID_Rodada`, excluindo registros cancelados. Não prova, isoladamente, que essa consulta seja o mecanismo de prevenção de duplicidade dentro de `SortearTodasBolas`.
+`Proc_15_20_4BC830` prepara a sequência. O consumidor separado `Proc_15_38_4D0750` incrementa `Me+0x9C`, lê a posição correspondente em `Me+0x90` e grava a bola atual em `Me+0xA0`. O consumidor chama o binder `Proc_11_0_49EF10` em `0x004D13CF`.
 
-## Hipóteses que permanecem hipóteses
+O binder configura `CommandText="sp_SORTEIO"`, `CommandType=adCmdStoredProc` e executa ADO. **O caminho confirmado é para `sp_SORTEIO`, não para `sp_BolaSorteada`.** Esta última aparece apenas como referência binária sem binder recuperado.
 
-1. `matBolasSorteadas` pode ser uma matriz/array em memória com números já sorteados.
-2. `QtBolaSorteada` pode representar uma contagem.
-3. `NBolaAtual` e `NBolaSorteada` podem representar o valor atual e o valor candidato.
-4. `Fl_SorteioEmAndamento` e `Fl_Cancelar` podem controlar o estado da rotina.
+## Limitações
 
-Essas interpretações são apenas inferências pelos nomes. Nenhuma deve ser usada para reproduzir o algoritmo sem confirmação em descompilação com referências cruzadas e testes.
+- Não é o fonte VB6 original.
+- Não foram recuperados nomes locais originais nem comentários.
+- Não foi obtido decompilado Ghidra.
+- O corpo T-SQL de `sp_SORTEIO` não foi encontrado.
+- A equivalência funcional não foi testada.
 
-## Próxima evidência necessária
-
-- Descompilação VB6 nativo do `Sorteio.exe` com Ghidra/IDA e recuperação de referências cruzadas à string `SortearTodasBolas`.
-- Identificação do endereço inicial da função e reconstrução do CFG.
-- Acesso aos corpos das procedures SQL, em especial `dbo.sp_BolaSorteada` e `sp_SORTEIO`.
-- Banco de teste ou schema para verificar persistência e restrições.
+Consulte:
+- `09_SORTEIO/FLUXO_X86_SORTearTodasBolas_SP_SORTEIO.md`
+- `09_SORTEIO/SP_SORTEIO_ADO_PARAMETERS.csv`
+- `11_SQL/BOLASRODADA_E_PROCEDURES.md`
+- `13_LACUNAS/RECUPERACAO_PENDENTE.md`
