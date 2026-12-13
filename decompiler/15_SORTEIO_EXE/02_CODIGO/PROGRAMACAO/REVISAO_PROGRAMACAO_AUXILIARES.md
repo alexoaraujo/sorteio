@@ -68,3 +68,6 @@ Ver [REVISAO_ADO25_RECEPTORES.md](../DATAENVIRONMENT/REVISAO_ADO25_RECEPTORES.md
 
 ## Complemento V2
 Ver [revisão](../DATAENVIRONMENT/REVISAO_ADO25_RECEPTORES_V2.md) para os dois Open, conexão desconectada, limites do loop e nomes nativos.
+
+## Cópia de linhas
+Ver [revisão de linhas](../DATAENVIRONMENT/REVISAO_ADO25_RSGRID_LINHAS.md) para AddNew/Value/Collect/Update/MoveNext, DateDiff em segundos de data e DoEvents. Limite 420s, não valor absoluto.

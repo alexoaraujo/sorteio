@@ -391,5 +391,12 @@
     "passed": 5,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_ado25_rsgrid_linhas": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_RSGRID_LINHAS.json",
+    "checks": 4,
+    "passed": 4,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

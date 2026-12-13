@@ -141,3 +141,10 @@ End Function
 Public Function OpcoesOpenDestinoRsGrid() As Variant
     OpcoesOpenDestinoRsGrid = Array(-1&, 4&, -1&)
 End Function
+
+' Pure predicate from 0049D15B/0049D2F9. DateDiff interval s; not a full ADO routine.
+Public Function FlagInconsistenciaRsGrid(ByVal DataAnteriorZero As Boolean, ByVal Segundos As Long) As Integer
+    If Not DataAnteriorZero Then
+        If Segundos < 420 Then FlagInconsistenciaRsGrid = -1
+    End If
+End Function
