@@ -183,10 +183,15 @@
       "entry": "TestarPropriedadesAgenda",
       "count": 67,
       "expected": 67
+    },
+    {
+      "entry": "TestarVendaVisual",
+      "count": 61,
+      "expected": 61
     }
   ],
-  "assertion_sites": 829,
-  "expected_evaluations": 883,
+  "assertion_sites": 890,
+  "expected_evaluations": 944,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -298,6 +303,12 @@
       "blob": "a511908cade4cad621c0eb48def9094cca751d73",
       "assertions": 67,
       "expected_evaluations": 67
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVendaVisual.bas",
+      "blob": "f05f787928304ea804232340af0a54036f179170",
+      "assertions": 61,
+      "expected_evaluations": 61
     }
   ]
 }
