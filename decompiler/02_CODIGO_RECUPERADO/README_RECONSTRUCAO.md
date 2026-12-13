@@ -86,3 +86,23 @@ nem tratar `sp_BolaSorteada` como writer sem call site.
 A seguir vêm os gates P0.3 (cálculos financeiros), P0.4 (crédito/saque) e
 P0.5 (inventário integral de SQL). Equivalência funcional continua HOLD até
 testes reproduzíveis em ambiente isolado.
+
+
+
+## Finalização da rodada — revisão 2026-12-13
+
+O fluxo de finalização foi detalhado após reexaminar o consumidor e o binder:
+
+1. Em Proc_15_38_4D0750, o sétimo argumento ByRef enviado em 0x004D13CF é var_2C, correspondente a FimRodada.
+2. O consumidor testa var_2C em 0x004D1745–0x004D174B. No ramo não zero, chama um método do próprio formulário por dispatch indireto no slot vtable + 0x7B0, call em 0x004D17E5. O handler Proc_15_40_4D1D50 está em 0x004D1D50; a ligação é dispatch indireto, não near-call direto.
+3. Proc_15_40 chama 0x004A3EE0 em 0x004D1F3F, passando Me+0x70 (ID_Rodada).
+4. A rotina em 0x004A3EE0 configura CommandText="sp_FinalizaRodada", CommandType=4 (adCmdStoredProc) e um parâmetro Input ID_Rodada (adInteger). Executa nos ramos 0x004A42EB e 0x004A4569.
+5. Depois, o handler consulta GanhadoresRodada com LEFT JOIN em Jogador e CadFranquia, filtrando ID_Rodada. Para cada vencedor, executa UPDATE Jogador SET Premios = Premios + <Vl_Premio> WHERE Cd_Jogador = <Cd_Jogador>.
+
+Limites: o corpo de sp_FinalizaRodada não está recuperado; a consulta de vencedores não contém filtro explícito Fl_Cancelada; o cliente atualiza Premios, não PremioLiquido, nesse bloco. Não há transação explícita identificada no cliente; a atomicidade da procedure permanece desconhecida.
+
+O export qryBINGO.bas rotula o VA 0x004A3EE0 como Proc_11_5, enquanto a matriz/inventário da auditoria o chama Proc_14_2. Usar VA e comportamento como identidade; o prefixo de objeto do export é inconsistente.
+
+## Proveniência dos exports
+
+qryBINGO.bas contém 21 procedimentos com endereços que abrangem mais de um objeto/módulo do projeto. O prefixo sintético Proc_11_* do arquivo não coincide sempre com a matriz de objetos (por exemplo, VA 0x004A3EE0 aparece como Proc_11_5 no arquivo e Proc_14_2 no inventário). Para correlação, usar VA, corpo x86 e call sites; não inferir o módulo original apenas pelo nome do arquivo/prefixo.
