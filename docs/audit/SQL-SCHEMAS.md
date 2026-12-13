@@ -86,6 +86,22 @@ Esses nomes não são definições de procedure. Nenhum corpo CREATE/ALTER PROCE
 
 A ordem por BolaNum sugere, mas não prova, que BolaNum seja ordinal da sequência e BolaSorteada o valor extraído. Essa interpretação deve ser confirmada pela assinatura de sp_BolaSorteada e pelos consumidores da tabela.
 
+## Mapa de binders ADO e procedures
+
+A varredura de strings e métodos descompilados encontrou 24 nomes sp_* no executável. Onze aparecem no BAS como referências de código/propriedade: dez binders de procedures e sp_Creditos como propriedade/objeto no mapa do formulário. Os outros treze nomes permanecem apenas como referências binárias, sem binder de origem recuperado.
+
+O objeto ADO qryBINGO é reutilizado por diferentes rotinas: binder de sp_SORTEIO, consulta SELECT getDate() as Dt_Atual e binders de atualização de programação/rodada. O nome qryBINGO não significa que todo CommandText seja um SELECT de bingo.
+
+O mapa método→procedure e os estados de recuperação está em SQL-BINDERS.csv. Os parâmetros e códigos de tipo recuperados estão em SQL-PARAMETERS.csv. Entre os binders com parâmetros mapeados:
+- sp_NovaRodada: Cd_Rodada/adSmallInt; Dt_IniSorteio/adDate.
+- sp_FinalizaRodada: ID_Rodada/adInteger.
+- sp_AtualizaSituacaoProgramacao: Data/adDate; Situacao/adSmallInt.
+- sp_AtuInfoRodada_Config: Data/adDate; Id_Programacao/adInteger; Cd_Rodada/adSmallInt.
+- sp_AtuStatusRodada: StatusRodada/adSmallInt; Fl_Interrompida/adBoolean; ID_Rodada/adInteger.
+- sp_InterrompeRodada, sp_RestartaVendaRodada e sp_AtuTempoRodada: ID_Rodada/adInteger.
+
+Os nomes/tipos são reconstruções do binder ADO, não definições dos corpos T-SQL. sp_BolaSorteada continua como referência binária sem binder BAS recuperado.
+
 ## Parâmetros ADO observados para qryBINGO / sp_SORTEIO
 
 A rotina Proc_11_0_49EF10 configura o objeto qryBINGO e identifica sp_SORTEIO no tratamento de erro. Foram recuperados sete nomes únicos no primeiro bloco, com códigos compatíveis com ADO DataTypeEnum. Um segundo bloco repete quatro nomes (Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada), sem códigos de tipo recuperáveis:
