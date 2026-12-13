@@ -7,7 +7,9 @@ Public Sub TestarMontagemFinalizacao()
         "UPDATE Jogador SET Premios = Premios + 12.50 WHERE Cd_Jogador = 42"
     Debug.Assert InStr(1, DescricaoConsultaGanhadores(42), _
         "FROM GanhadoresRodada Gan LEFT JOIN Jogador Jog", vbTextCompare) > 0
-    Debug.Assert Right$(DescricaoConsultaGanhadores(42), 20) = "WHERE ID_Rodada = 42"
+    Debug.Assert InStr(1, DescricaoConsultaGanhadores(42), _
+        "CadFranquia.EMail_FromName", vbTextCompare) > 0
+    Debug.Assert Right$(DescricaoConsultaGanhadores(42), 23) = "WHERE Gan.ID_Rodada = 42"
     Debug.Assert InStr(1, ContratoFilaEmailGanhadores(42), _
         "Parameters(""ID_Rodada"").Value = 42", vbTextCompare) > 0
 End Sub
