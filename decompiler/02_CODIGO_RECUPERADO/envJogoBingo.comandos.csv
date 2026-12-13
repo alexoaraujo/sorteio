@@ -32,4 +32,4 @@ command_name,command_type,command_text,parameter_metadata_notes
 "qryAtuConfigRodada","Text","Update Rodadas Set Vl_Cartela = ?, Vl_Serie = ?, Vl_Linha = ?, Vl_Bingo = ?, Vl_Acumulado = ?, Vl_SuperBingo = ?, Qt_BolaMaxima = ?, TipoSerie = ?, Qt_CartJogador = ?, Fl_ValorPremioFixo = ?, TipoRodada = ?, Dt_IniSorteio = ? Where ID_Rodada = ?","13 placeholders; nomes não isolados"
 "sp_Chat","StoredProcedure","{? = CALL dbo.sp_Chat( ?) }","RETURN_VALUE + Cd_Sala aparece no DSX; associação textual provável"
 "sp_AtuInfoRodada_Config","StoredProcedure","{? = CALL dbo.sp_AtuInfoRodada_Config( ?) }","Data;Id_Programacao;Cd_Rodada aparecem no DSX, mas associação com a assinatura precisa ser decodificada"
-"sp_AtuConfigRodadaEmVenda","StoredProcedure","{ CALL dbo.sp_AtuConfigRodadaEmVenda }","Sem parâmetros aparentes"
+"sp_AtuConfigRodadaEmVenda","StoredProcedure","{? = CALL dbo.sp_AtuConfigRodadaEmVenda }","RETURN_VALUE; registro DSX em 15284, nome em 15332"
