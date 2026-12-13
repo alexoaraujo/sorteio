@@ -50,6 +50,7 @@ Module=basVBGuardCOMRecuperado; ..\02_CODIGO\FORMULARIOS_AUX\basVBGuardCOMRecupe
 Module=basEquivVBGuardCOM; basEquivVBGuardCOM.bas
 Module=basObjectInfoRecuperado; ..\02_CODIGO\FORMULARIOS_AUX\basObjectInfoRecuperado.bas
 Module=basEquivObjectInfo; basEquivObjectInfo.bas
+Module=basEquivControlesCompletos; basEquivControlesCompletos.bas
 Startup="Sub Main"
 Name="SorteioEquivalencia"
 ExeName32="SorteioEquivalencia.exe"
