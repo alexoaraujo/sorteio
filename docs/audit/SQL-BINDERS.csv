@@ -1,5 +1,5 @@
 "command_name","command_object","source_method_or_locator","parameter_names_observed","type_mapping","evidence_status","notes"
-"sp_SORTEIO","qryBINGO","Proc_11_0_49EF10","ID_Rodada; BolaSorteada; Fl_Cancelar; Cd_Jogada; Qt_JogadoresParaBater; Cartela; FimRodada","7 unique names; 4 repeat in second block; see SQL-PARAMETERS.csv","BINDER_REFERENCE_NO_INTERNAL_CALLSITE","T-SQL body not found"
+"sp_SORTEIO","qryBINGO","Proc_11_0_49EF10","ID_Rodada; BolaSorteada; Fl_Cancelar; Cd_Jogada; Qt_JogadoresParaBater; Cartela; FimRodada","CommandText=sp_SORTEIO; CommandType=adCmdStoredProc(4); Command.Execute at VA 0x0049FC95 and 0x004A08EB; 3 Input + 4 Output; see SP-SORTEIO-ADO-PARAMETERS.csv","ADO_COMMAND_EXECUTE_AND_PARAMETER_DIRECTIONS_CONFIRMED","T-SQL body and BolasRodada DML not found in supplied DDL export"
 "sp_NovaRodada","qryBINGO","Proc_12_0_4A11E0","Cd_Rodada; Dt_IniSorteio","adSmallInt; adDate","BINDER_REFERENCE","T-SQL body not found"
 "sp_AtualizaSituacaoProgramacao","qryBINGO","Proc_14_1_4A3230","Data; Situacao","adDate; adSmallInt","BINDER_REFERENCE_PARTIAL","T-SQL body not found; parameter type codes recovered"
 "sp_FinalizaRodada","qryBINGO","Proc_14_2_4A3EE0","ID_Rodada","adInteger","BINDER_REFERENCE","T-SQL body not found"
