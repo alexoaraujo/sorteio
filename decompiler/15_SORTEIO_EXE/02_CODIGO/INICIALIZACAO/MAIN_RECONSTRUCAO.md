@@ -73,3 +73,7 @@ Contexto de erro: 004ADA8C / 004ADA9A. Identificação pelo contexto, não pelo 
 004ADA9A  mov edx, 0041854Ch
 ```
 
+
+## Recorte de seleção da franquia
+
+004AD2DD: Recordset +50 com retorno Word (EOF); se verdadeiro, notificação de ausência de franquia. 004AD3F1: +68 com retorno Long (RecordCount); 004AD42F/004AD436 só procuram matriz se contagem >1. 004AD47A–004AD47E: parâmetros SearchDirection=1, SkipRecords=0, Criteria="Fl_Matriz = -1", Start Missing, interpretados como Find. 004AD52E testa EOF novamente. 004AD726 converte Cd_Franquia a Long e 004AD72C grava global. [basInicializacaoRecuperada.bas](basInicializacaoRecuperada.bas) isola este recorte, com RS de teste e data fornecida. Erros e encerramento do Main não foram traduzidos. Não executa login, controle de versão nem conexão.
