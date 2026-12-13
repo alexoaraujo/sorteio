@@ -299,3 +299,39 @@ Public Function JogoDestinoResume(ByVal EstadoSalvo As Integer, ByVal Modo As Lo
             If EstadoSalvo < 83 Then JogoDestinoResume = JogoEnderecoEstado(EstadoSalvo + 1)
     End Select
 End Function
+
+' Normal-path visual projection on synthetic data, not an operational form.
+' Descricao is an already-resolved String; VT_DISPATCH default property,
+' Null/error coercion, COM failure and DoEvents reentrancy are not emulated.
+Public Function JogoProjecaoVisual(ByVal CaminhoVA As Long, ByVal Descricao As String, _
+    ByRef LegendaStatus As String, ByRef LegendaArmado As String, _
+    ByRef Trilha As String) As Variant
+    Select Case CaminhoVA
+        Case &H4CE6AD
+            Trilha = "Beep|Beep|MsgBox"
+            JogoProjecaoVisual = False
+        Case &H4CEDDE
+            LegendaStatus = Left$(Descricao, 10)
+            Trilha = "Beep|Beep|lblStatus.Caption|DoEvents"
+            JogoProjecaoVisual = False
+        Case &H4CF6F2
+            LegendaStatus = Left$(Descricao, 10)
+            LegendaArmado = vbNullString
+            Trilha = "lblStatus.Caption|lblQtArmado.Caption"
+            JogoProjecaoVisual = True
+        Case &H4CF995
+            LegendaStatus = "Sem Jogo"
+            Trilha = "lblStatus.Caption"
+            JogoProjecaoVisual = True
+        Case Else
+            Err.Raise 5, "JogoProjecaoVisual"
+    End Select
+End Function
+
+' Address metadata for the two independent description sources.
+Public Function JogoDescricaoRecordset(ByVal SetterVA As Long) As Long
+    Select Case SetterVA
+        Case &H4CEF99: JogoDescricaoRecordset = &H583
+        Case &H4CF893: JogoDescricaoRecordset = &H4E1
+    End Select
+End Function

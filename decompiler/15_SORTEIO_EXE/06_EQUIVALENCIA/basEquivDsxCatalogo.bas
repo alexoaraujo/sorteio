@@ -1,6 +1,8 @@
 Attribute VB_Name = "basEquivDsxCatalogo"
 Option Explicit
 Public Sub TestarDsxCatalogo()
+    Dim LegendaTesteJogo As String, ArmadoTesteJogo As String, TrilhaTesteJogo As String
+    Dim RetornoTesteJogo As Variant, ErroVisualTesteJogo As Long
     Dim RSJogoTeste As clsAdoRecordsetMock, ErroJogoTeste As Long
     Dim StatusTesteJogo As Integer, FlagTesteJogo As Boolean, IDParamTesteJogo As Long
     Dim IDTesteJogo As Long
@@ -332,4 +334,35 @@ Public Sub TestarDsxCatalogo()
     Verificar (JogoDestinoResume(81, -1) = &H004CFC91), "jogo.resume.next.81"
     Verificar (JogoDestinoResume(83, -1) = 0 And JogoDestinoResume(83, -2) = &H4CFC91), "jogo.resume.boundary"
     Verificar (JogoDestinoResume(0, -2) = 0 And JogoDestinoResume(84, -1) = 0 And JogoDestinoResume(4, 0) = 0), "jogo.resume.invalid"
+    LegendaTesteJogo = "anterior": ArmadoTesteJogo = "7": TrilhaTesteJogo = ""
+    RetornoTesteJogo = JogoProjecaoVisual(&H4CE6AD, "ignorado", LegendaTesteJogo, ArmadoTesteJogo, TrilhaTesteJogo)
+    Verificar (VarType(RetornoTesteJogo) = vbBoolean And RetornoTesteJogo = False), "jogo.visual.empty.return"
+    Verificar (LegendaTesteJogo = "anterior" And ArmadoTesteJogo = "7"), "jogo.visual.empty.preserve"
+    Verificar (TrilhaTesteJogo = "Beep|Beep|MsgBox"), "jogo.visual.empty.trace"
+    RetornoTesteJogo = JogoProjecaoVisual(&H4CEDDE, "ABCDEFGHIJK", LegendaTesteJogo, ArmadoTesteJogo, TrilhaTesteJogo)
+    Verificar (VarType(RetornoTesteJogo) = vbBoolean And RetornoTesteJogo = False), "jogo.visual.255.return"
+    Verificar (LegendaTesteJogo = "ABCDEFGHIJ" And ArmadoTesteJogo = "7"), "jogo.visual.255.caption"
+    Verificar (TrilhaTesteJogo = "Beep|Beep|lblStatus.Caption|DoEvents"), "jogo.visual.255.trace"
+    RetornoTesteJogo = JogoProjecaoVisual(&H4CF995, "", LegendaTesteJogo, ArmadoTesteJogo, TrilhaTesteJogo)
+    Verificar (VarType(RetornoTesteJogo) = vbBoolean And RetornoTesteJogo = True), "jogo.visual.no_game.return"
+    Verificar (LegendaTesteJogo = "Sem Jogo" And ArmadoTesteJogo = "7"), "jogo.visual.no_game.preserve"
+    Verificar (TrilhaTesteJogo = "lblStatus.Caption"), "jogo.visual.no_game.trace"
+    RetornoTesteJogo = JogoProjecaoVisual(&H4CF6F2, "Curto", LegendaTesteJogo, ArmadoTesteJogo, TrilhaTesteJogo)
+    Verificar (VarType(RetornoTesteJogo) = vbBoolean And RetornoTesteJogo = True), "jogo.visual.found.return"
+    Verificar (LegendaTesteJogo = "Curto" And ArmadoTesteJogo = ""), "jogo.visual.found.caption"
+    Verificar (TrilhaTesteJogo = "lblStatus.Caption|lblQtArmado.Caption"), "jogo.visual.found.trace"
+    RetornoTesteJogo = JogoProjecaoVisual(&H4CF6F2, "", LegendaTesteJogo, ArmadoTesteJogo, TrilhaTesteJogo)
+    Verificar (LegendaTesteJogo = "" And RetornoTesteJogo = True), "jogo.visual.blank.description"
+    Verificar (JogoDescricaoRecordset(&H4CEF99) = &H583), "jogo.visual.source.255"
+    Verificar (JogoDescricaoRecordset(&H4CF893) = &H4E1), "jogo.visual.source.found"
+    Verificar (JogoDescricaoRecordset(&H4CF946) = 0 And JogoDescricaoRecordset(&H4CF9D0) = 0), "jogo.visual.source.literal"
+    LegendaTesteJogo = "preservar": ArmadoTesteJogo = "9": TrilhaTesteJogo = "preservar"
+    On Error Resume Next
+    Err.Clear
+    RetornoTesteJogo = JogoProjecaoVisual(0, "", LegendaTesteJogo, ArmadoTesteJogo, TrilhaTesteJogo)
+    ErroVisualTesteJogo = Err.Number
+    Err.Clear
+    On Error GoTo 0
+    Verificar (ErroVisualTesteJogo = 5), "jogo.visual.invalid.error"
+    Verificar (LegendaTesteJogo = "preservar" And ArmadoTesteJogo = "9" And TrilhaTesteJogo = "preservar"), "jogo.visual.invalid.preserve"
 End Sub
