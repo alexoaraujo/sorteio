@@ -335,5 +335,12 @@
     "passed": 12,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_msderun_runtime": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_MSDERUN_RUNTIME.json",
+    "checks": 12,
+    "passed": 12,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

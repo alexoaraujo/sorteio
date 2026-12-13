@@ -26,3 +26,13 @@ End Function
 Public Function DestinosMethodLinkAmbiente() As Variant
     DestinosMethodLinkAmbiente = Array(&H47ACD0, &H47B890)
 End Function
+
+' Original VBA _ErrObject TypeLib, 0047B720 / 0047B787.
+Public Function SlotsErroAmbiente() As Variant
+    SlotsErroAmbiente = Array(&H1C&, &H44&)
+End Function
+
+' Projection of the re-raise argument contract; no actual Err.Raise.
+Public Function NumeroRepropagadoAmbiente(ByVal Numero As Long) As Long
+    NumeroRepropagadoAmbiente = Numero
+End Function
