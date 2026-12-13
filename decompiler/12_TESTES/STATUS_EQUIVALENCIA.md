@@ -14,16 +14,18 @@ Nenhum teste dinâmico foi executado nesta passagem. Nenhum EXE, DLL ou OCX foi 
 | EQ-004 | Consumo sequencial | `Me+0x9C`, `Me+0x90`, `Me+0xA0` | Fluxo x86 observado; sem teste |
 | EQ-005 | Binder `sp_SORTEIO` | CommandText/CommandType/Execute | Chamada ADO confirmada estaticamente |
 | EQ-006 | Parâmetros ADO | 3 Input, 4 Output | Tipos/direções e copyback confirmados estaticamente |
-| EQ-007 | Escrita em `BolasRodada` | Corpo de `sp_SORTEIO` | BLOCKED — corpo SQL ausente |
+| EQ-007 | Escrita em `BolasRodada` | Corpo de `sp_SORTEIO` | BLOCKED — MDF ainda não anexado; DDL disponível não contém procedures; writer/DML não provados |
 | EQ-008 | Cancelamento | `Fl_Cancelar` e `Fl_Cancelada` | BLOCKED — semântica SQL não provada |
-| EQ-009 | Fim de rodada | `FimRodada` Output e chamada a `Proc_15_40` | Fluxo de controle observado; regra SQL ausente |
+| EQ-009 | Fim de rodada | `FimRodada` Output, dispatch do formulário, `Proc_15_40`, binder `sp_FinalizaRodada` | Dispatch, parâmetro ID_Rodada e SQL cliente de vencedores/prêmios observados; corpo SQL e atomicidade ausentes |
 | EQ-010 | Controles ActiveX | TypeLibs e métodos públicos | Assinaturas/alguns corpos x86; sem teste COM |
+| EQ-011 | Cancelamento/transação | `Fl_Cancelar`, `Fl_Cancelada`, módulos SQL | BLOCKED — semântica de cancelamento e transação server-side não recuperadas |
+| EQ-012 | Finalização financeira | `sp_FinalizaRodada`, `GanhadoresRodada`, `Jogador.Premios` | SQL cliente estático observado; procedure e efeitos totais não testados |
 
 ## Ambiente necessário
 
 - VM Windows x86 isolada, snapshot antes/depois.
 - Runtime VB6 e versões exatas dos controles ActiveX.
-- Banco SQL Server descartável, restaurado de backup autorizado da versão correspondente.
+- Banco SQL Server 2016+ descartável, restaurado de backup autorizado da versão correspondente; o MDF anexado exige LDF compatível ou recuperação em cópia isolada.
 - Captura de SQL Profiler/Extended Events e logs ADO.
 - Dados sintéticos e IDs de rodada não produtivos.
 - Hashes dos binários usados no teste.
@@ -33,9 +35,9 @@ Nenhum teste dinâmico foi executado nesta passagem. Nenhum EXE, DLL ou OCX foi 
 
 1. A sequência deve ser comparada com o binário original sob condições de seed/tempo equivalentes.
 2. Os sete parâmetros enviados devem corresponder aos valores e tipos observados.
-3. Os quatro outputs devem ser iguais após conversão/copyback.
+3. Os quatro outputs devem ser iguais após conversão/copyback (as gravações ByRef estão agora confirmadas estaticamente).
 4. O banco deve apresentar exatamente os mesmos efeitos, registros e transações.
 5. Pausa, cancelamento, erro e finalização devem produzir o mesmo estado final.
 6. Os controles ActiveX devem expor os mesmos eventos, propriedades e resultados visuais relevantes.
 
-Não marcar PASS sem evidência reproduzível e logs.
+Não marcar PASS sem evidência reproduzível e logs. O anexo dbBingo.sql não é backup lógico completo (cria Projeto_Auditoria e não inclui procedures); o dbBingo.mdf não foi anexado nesta execução. Nenhum binário foi executado, e equivalência real permanece HOLD.
