@@ -102,21 +102,27 @@ O mapa método→procedure e os estados de recuperação está em SQL-BINDERS.cs
 
 Os nomes/tipos são reconstruções do binder ADO, não definições dos corpos T-SQL. sp_BolaSorteada continua como referência binária sem binder BAS recuperado.
 
-## Parâmetros ADO observados para qryBINGO / sp_SORTEIO
+## Parâmetros ADO reconstruídos para qryBINGO / sp_SORTEIO
 
-A rotina Proc_11_0_49EF10 configura o objeto qryBINGO e identifica sp_SORTEIO no tratamento de erro. Foram recuperados sete nomes únicos no primeiro bloco, com códigos compatíveis com ADO DataTypeEnum. Um segundo bloco repete quatro nomes (Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada), sem códigos de tipo recuperáveis:
+A rotina Proc_11_0_49EF10 configura o objeto ADO Command e executa sp_SORTEIO. A desmontagem dos sete calls CreateParameter recupera o contrato:
 
-- ID_Rodada: 3 / adInteger.
-- BolaSorteada: 17 / adUnsignedTinyInt.
-- Fl_Cancelar: 11 / adBoolean.
-- Cd_Jogada: 2 / adSmallInt.
-- Qt_JogadoresParaBater: 2 / adSmallInt.
-- Cartela: 8 / adBSTR.
-- FimRodada: 11 / adBoolean.
+| Ordem | Parâmetro | DataTypeEnum | Direção | Size | VARTYPE inicial |
+|---:|---|---|---|---:|---|
+| 1 | ID_Rodada | 3 / adInteger | 1 / adParamInput | 0 | 3 / VT_I4 |
+| 2 | BolaSorteada | 17 / adUnsignedTinyInt | 1 / adParamInput | 0 | 17 / VT_UI1 |
+| 3 | Fl_Cancelar | 3 / adInteger | 1 / adParamInput | 0 | 11 / VT_BOOL |
+| 4 | Cd_Jogada | 3 / adInteger | 2 / adParamOutput | 0 | 2 / VT_I2 |
+| 5 | Qt_JogadoresParaBater | 3 / adInteger | 2 / adParamOutput | 0 | 2 / VT_I2 |
+| 6 | Cartela | 200 / adVarChar | 2 / adParamOutput | 255 | 8 / VT_BSTR |
+| 7 | FimRodada | 3 / adInteger | 2 / adParamOutput | 0 | 11 / VT_BOOL |
 
-A ordem e os códigos são reconstrução do binder descompilado, não leitura de um corpo T-SQL. O segundo bloco pode representar parâmetros de saída ou reatribuição, mas isso não foi determinado. Não há corpo CREATE PROCEDURE correspondente nos DDLs examinados. O inventário detalhado está em SQL-PARAMETERS.csv.
+Os códigos ADO foram recuperados dos argumentos nativos de CreateParameter(Name, Type, Direction, Size, Value); os VARTYPEs são os tipos dos Variants de valor inicial e não substituem DataTypeEnum. Há três parâmetros Input e quatro Output. O binder lê os quatro Outputs depois de Execute via Parameters.Item e Parameter.get_Value. A matriz integral está em SP-SORTEIO-ADO-PARAMETERS.csv; os outros binders permanecem no SQL-PARAMETERS.csv.
 
-Esse comando parece relacionado à avaliação da jogada/bingo; não é prova de que sp_SORTEIO grave BolasRodada. A candidata sp_BolaSorteada permanece sem parâmetros ou corpo recuperados.
+Fl_Cancelar é adInteger com valor inicial VT_BOOL; FimRodada é adInteger Output consumido como flag booleana. Cartela é adVarChar(255) com valor inicial VT_BSTR. Essas conversões precisam ser preservadas e testadas na modernização.
+
+A execução usa CommandType=adCmdStoredProc(4), CommandText=sp_SORTEIO, Prepared=True e Command.Execute em VA 0x0049FC95 (inicialização) e 0x004A08EB (reutilização). O binder omite os argumentos opcionais RecordsAffected e Parameters com VT_ERROR/DISP_E_PARAMNOTFOUND e usa Options=-1.
+
+Não há corpo CREATE/ALTER PROCEDURE correspondente nos DDLs examinados. O export dbBingo.sql tem 3.148 linhas e não contém definição de sp_SORTEIO; portanto, a assinatura do lado cliente está reconstruída, mas o contrato T-SQL e a persistência continuam pendentes.
 
 ## Consultas adicionais no módulo Gerencial
 
