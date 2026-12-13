@@ -35,6 +35,12 @@ Public Function VBGuardMembroCOM(ByVal Receptor As String, _
                 Case &H8C&: VBGuardMembroCOM = "Enabled.put"
                 Case &H174&: VBGuardMembroCOM = "ToolTipText.put"
             End Select
+        Case "frmVBGuard"
+            If Slot = &H2B8& Then
+                VBGuardMembroCOM = "PrintForm"
+            Else
+                VBGuardMembroCOM = ControlePorSlotRecuperado(Receptor, Slot)
+            End If
         Case "_Form"
             If Slot = &H2B8& Then VBGuardMembroCOM = "PrintForm"
     End Select
