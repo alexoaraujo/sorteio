@@ -2813,3 +2813,12 @@ Tabela de nomes de campos/propriedades (inclui matBolasSorteadas, QtBolaSorteada
 ## Revisão prioritária
 
 Consultar [REVISAO_PRIORITARIA_ESTADO.md](REVISAO_PRIORITARIA_ESTADO.md) para os recortes de Form_Load, tmrHora_Timer, IniciaRodada, AtuInfoRodada e FinalizarRodada, bem como os nove parâmetros de Form_Load e 56 constantes de cálculo verificadas.
+
+
+## Revisão posterior
+
+- [CALCVALORES_ANALISE.md](CALCVALORES_ANALISE.md): fórmulas e conversões Currency das oito rotinas.
+- [COM_VTABLE_SLOTS.md](COM_VTABLE_SLOTS.md): métodos COM dos timers, ADO e fluxo de finalização.
+- [INICIA_FINALIZA_RODADA.md](INICIA_FINALIZA_RODADA.md): Form_Load, gate de IniciaRodada e processamento de ganhadores em FinalizarRodada.
+- [basTimerComSlotsRecuperados.bas](basTimerComSlotsRecuperados.bas): wrappers isolados dos métodos Timer/Label/TextBox/Recordset.
+- [basFinalizaRodadaClienteRecuperado.bas](basFinalizaRodadaClienteRecuperado.bas): montagem offline do UPDATE de Jogador.Premios.
