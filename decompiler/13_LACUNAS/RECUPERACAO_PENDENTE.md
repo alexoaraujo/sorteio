@@ -94,3 +94,35 @@ Há um plano em `12_TESTES/STATUS_EQUIVALENCIA.md`. Execução exige VM Windows 
 - Finalização: novo encadeamento estático identificado: FimRodada → dispatch do formulário → Proc_15_40_4D1D50 → binder 0x004A3EE0/sp_FinalizaRodada(ID_Rodada) → SELECT de GanhadoresRodada → UPDATE Jogador.Premios. Corpo SQL e atomicidade ainda ausentes.
 - Foi adicionado 11_SQL/INSPECIONAR_DB_BINGO_READONLY.sql, um script somente SELECT para consultar procedures, parâmetros, dependências, triggers, índices, constraints e marcadores de transação após attach/restore de uma cópia.
 - Ghidra e SQL Server não estão instalados/disponíveis nesta execução. A análise x86 foi complementada com objdump; nenhum binário foi executado. Equivalência real permanece HOLD.
+
+
+## Revisao do executavel — o que foi e o que nao foi recuperado
+
+A listagem VB Decompiler existente para `Sorteio/Sorteio.exe` permite
+fechar a analise do lado cliente:
+- call site por bola para `sp_SORTEIO` em `0x004D13CF`;
+- contrato ADO de sete parâmetros (3 Input, 4 Output) e copyback;
+- uso de `FimRodada` para dispatch a `Proc_15_40_4D1D50`;
+- chamada a `sp_FinalizaRodada(ID_Rodada)` em `0x004D1F3F`;
+- consulta de `GanhadoresRodada` e UPDATE por ganhador em
+  `Jogador.Premios`;
+- contratos/call sites de procedures auxiliares de rodada.
+
+A mesma listagem nao contem `CREATE/ALTER PROCEDURE`, corpo T-SQL de
+`sp_SORTEIO`/`sp_FinalizaRodada`, nem os literais
+`BolasRodada`, `BolaNum`, `Fl_Cancelada`. Portanto, essas pendencias
+nao podem ser resolvidas a partir do executavel cliente isoladamente.
+
+### Pendencias server-side que permanecem P0
+
+1. Obter backup SQL Server `.BAK`, scripts de implantacao/upgrade ou
+   catalogo extraido de restauracao isolada da mesma versao.
+2. Recuperar os corpos de `sp_SORTEIO`, `sp_FinalizaRodada` e as
+   procedures auxiliares confirmadas.
+3. Demonstrar INSERT/UPDATE em `BolasRodada`, geracao de `Chave`,
+   derivacao de `BolaNum` e mapeamento de `Fl_Cancelar` para
+   `Fl_Cancelada`.
+4. Recuperar triggers, constraints, indices e dependencias do banco
+   original; o snapshot metadata-only nao fornece corpos de modulos.
+5. Testar rollback, atomicidade, concorrencia e idempotencia em copia
+   descartavel; equivalencia funcional continua HOLD.
