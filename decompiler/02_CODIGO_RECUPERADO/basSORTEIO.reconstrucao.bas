@@ -58,3 +58,15 @@ End Function
 ' O DDL conhecido de BolasRodada tem Chave, ID_Rodada, BolaNum,
 ' BolaSorteada e Fl_Cancelada; o corpo T-SQL/writer continua ausente.
 ' Nao usar este helper como implementacao equivalente ou para sorteios reais.
+
+' REVISAO COMPLEMENTAR DBBINGO-SNAPSHOT-20261213 — CONTRATO FISICO.
+' BolasRodada: Chave int NOT NULL; ID_Rodada int NOT NULL;
+' BolaNum tinyint NOT NULL; BolaSorteada tinyint NOT NULL;
+' Fl_Cancelada int NOT NULL. O snapshot nao lista IDENTITY/DEFAULT,
+' PK/FK/indice, trigger ou dados de negocio.
+' Leituras conhecidas: SELECT TOP 1 por ID_Rodada, Fl_Cancelada=0 e
+' BolaNum>cursor, ORDER BY BolaNum DESC; consulta por BolaSorteada e
+' Fl_Cancelada=0; acompanhamento ORDER BY BolaNum.
+' Essas consultas nao sao writer. O helper continua limitado ao shuffle.
+' Fl_Cancelar (ADO adInteger, valor inicial Variant Boolean) nao prova
+' conversao/atualizacao de Fl_Cancelada. Chave/BolaNum sem origem conhecida.
