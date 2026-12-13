@@ -61,10 +61,10 @@ na branch `decompiler` permitiu fechar essa lacuna estática:
 
 | Output | Leitura ADO | Conversão/cópia para o argumento ByRef |
 |---|---|---|
-| `Cd_Jogada` | `Parameters.Item` / `get_Value` | `__vbaI2Var`, grava em `*arg_14` |
-| `Qt_JogadoresParaBater` | `Parameters.Item` / `get_Value` | `__vbaI2Var`, grava em `*arg_18` |
-| `Cartela` | `Parameters.Item` / `get_Value` | `__vbaStrVarMove` e `__vbaStrMove` em `*arg_1C` |
-| `FimRodada` | `Parameters.Item` / `get_Value` | `__vbaBoolVar`, grava em `*arg_20` |
+| `Cd_Jogada` | `Parameters.Item` / `get_Value` | `__vbaI2Var` @`0x004A0AB4`; WORD em `*arg_14` @`0x004A0ABD` |
+| `Qt_JogadoresParaBater` | `Parameters.Item` / `get_Value` | `__vbaI2Var` @`0x004A0C30`; WORD em `*arg_18` @`0x004A0C39` |
+| `Cartela` | `Parameters.Item` / `get_Value` | `__vbaStrVarMove` @`0x004A0DAE`; `__vbaStrMove` grava BSTR em `*arg_1C` @`0x004A0DB9` |
+| `FimRodada` | `Parameters.Item` / `get_Value` | `__vbaBoolVar` @`0x004A0F31`; WORD em `*arg_20` @`0x004A0F3A` |
 
 Os argumentos são confirmados pela ordem de pushes no call site
 `0x004D13CF`. Os ramos de inicialização e reutilização do Command convergem
