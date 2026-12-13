@@ -61,6 +61,10 @@ Duas atualizações relevantes para o scheduler foram recuperadas:
 
 Essas operações alteram estado/agenda da rodada, não provam gravação de bolas em BolasRodada.
 
+## Consulta de relógio do servidor
+
+basSORTEIO.Proc_13_0_4A1DE0 configura qryBINGO com SELECT getDate() as Dt_Atual e lê o campo Dt_Atual. A consulta é texto completo recuperado e está em SQL-STATEMENTS.csv. Não foi encontrado call site estático; não presumir que essa data seja a semente do gerador.
+
 ## Consultas e comandos SQL embutidos em Sorteio.exe
 
 A análise de strings UTF-16LE do executável recuperou um comando de leitura associado a rsAcompanhaRodada:
