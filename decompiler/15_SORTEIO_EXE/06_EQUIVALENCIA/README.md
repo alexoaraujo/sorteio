@@ -51,3 +51,8 @@ A configuração atual substitui as contagens históricas deste documento: 25 m�
 ## Atualização — Recordset e runtime
 
 As contagens anteriores são históricas. Configuração atual: 29 módulos BAS, oito classes, 14 suítes, 260 sites, 314 avaliações previstas. Exigir log completo com 314 PASS, TOTAL=314, FAILURES=0 e RESULT=PASS, sem FAIL/ERROR/COUNT_MISMATCH. Conferir os blobs em VALIDACAO_HARNESS_RECORDSET.json. Três mocks novos simulam apenas fixtures, sem provider ou SQL; Parameters e Fields usam índice numérico zero. Probes de linguagem não executam o PE original. [Relatório](REVISAO_RUNTIME_RECORDSET_DSX.md). Compilação e execução VB6 continuam pendentes.
+
+
+## Atualização — formulários auxiliares
+
+Configuração atual substitui as contagens históricas: 33 BAS, oito classes, 15 suítes, 288 pontos de verificação e 342 avaliações previstas. Exigir 342 PASS, TOTAL=342, FAILURES=0, RESULT=PASS e ausência de FAIL/ERROR/COUNT_MISMATCH. Conferir referências e hashes em VALIDACAO_FORMULARIOS_AUX.json. basEquivFormulariosAux.bas contém 28 novos casos de estado e contratos, sem SQL, OCX ou produção; inclui virada de dia em DateAdd, conversões ByRef e overflow parcial, além de metadados. Não executado nem compilado. [Relatório](../02_CODIGO/FORMULARIOS_AUX/REVISAO_FORMULARIOS_AUX.md).
