@@ -1,0 +1,132 @@
+Attribute VB_Name = "basEventosVisuaisRecuperados"
+Option Explicit
+
+' Recortes de caminhos normais, exclusivamente dados sinteticos e mocks.
+' Sem sorteio, persistencia, conexao real ou alteracao do formulario original.
+' Offsets e nomes abaixo sao rotulos de analise, nao layout binario.
+
+' 004B1690 / 004B3B00. O cmdDt ainda faz put DISPID &H8001000D
+' em Me+408 antes do gate; esse efeito de interface fica fora deste helper.
+Public Function PermiteAlterarProgramacao(ByVal F36 As Integer, ByVal F38 As Integer) As Boolean
+    PermiteAlterarProgramacao = (F36 = 0 Or F38 <> 0)
+End Function
+
+' cmdDt_Click: 004B17D3/004B17D9, 004B182C, 004B1884.
+' True significa seguir com o slot +7C0, legenda e comando +A4.
+Public Function SelecionarDataAlterada(ByVal F36 As Integer, ByVal F38 As Integer, _
+    ByVal TextoCombo As String, ByRef D44 As Date) As Boolean
+    Dim D As Date
+    If Not PermiteAlterarProgramacao(F36, F38) Then Exit Function
+    D = CDate(TextoCombo)
+    If D = D44 Then Exit Function
+    D44 = D
+    SelecionarDataAlterada = True
+End Function
+
+' cmdProgramacao_Click: 004B3B93 recarrega RS; +3A0/DISPID 3F1 e 2E.
+' O texto fornecido aqui ja e o retornado apos essa selecao.
+' 004B3CF9 testa Trim <> ""; 004B3D83 ou 004B3DB3/3DBC grava Date.
+Public Function DataAposRecarregarProgramacao(ByVal F36 As Integer, _
+    ByVal F38 As Integer, ByVal TextoCombo As String, ByVal RelogioGlobal As Date, _
+    ByRef D44 As Date) As Boolean
+    If Not PermiteAlterarProgramacao(F36, F38) Then Exit Function
+    If Trim$(TextoCombo) <> vbNullString Then
+        D44 = CDate(TextoCombo)
+    Else
+        D44 = RelogioGlobal
+    End If
+    DataAposRecarregarProgramacao = True
+End Function
+
+Public Function LegendaProximaData(ByVal D44 As Date) As String
+    LegendaProximaData = "Pr" & ChrW(243) & "x " & Format$(D44, "dd/mm - hh:mm:ss")
+End Function
+
+' 004B1BB2 / 004B1D5E e 004B40CF / 004B427B.
+' Representacao dos argumentos, nao executa Command.Execute.
+Public Sub ValoresComandoData(ByVal ID70 As Long, ByVal D44 As Date, _
+    ByRef IDParametro As Variant, ByRef DataParametro As Variant)
+    IDParametro = ID70
+    DataParametro = D44
+End Sub
+
+' 004BCDF0: parte final de LimpaTela, com interfaces proprias confirmadas
+' pela TypeLib. Os 13 setters Caption vazios e demais controles anteriores
+' estao catalogados no relatorio; nao presumir nome para cada accessor.
+Public Sub LimpaControlesProprios(ByVal BilheteMock As Object, ByVal PainelMock As Object)
+    BilheteMock.Inicializa ' 004BDD2F, DISPID 60030009
+    PainelMock.CorSorteada = &HFFFFFF ' 004BDDA9, DISPID 68030002
+    PainelMock.CorUltimaSorteada = &HFFFFFF ' 004BDDF3, DISPID 68030001
+    PainelMock.CorNaoSorteada = &HC0C0C0 ' 004BDE3D, DISPID 68030000
+    PainelMock.ZeraPainel ' 004BDE58, DISPID 60030006
+End Sub
+
+' 004BF5E0: cinco campos de moeda com a mesma mascara; quatro
+' contadores recebem StrZero(valor, 5). Sem consultar DataEnvironment.
+Public Function LegendaValorVenda(ByVal Valor As Variant) As String
+    LegendaValorVenda = "R$ " & Format$(Valor, "#0.00")
+End Function
+Public Function LegendaContadorVenda(ByVal Valor As Variant) As String
+    LegendaContadorVenda = CStr(Format(Valor, String$(5, "0")))
+End Function
+
+' 004CE2B0: gate BOF AND EOF (004CE663), nao uma verificacao OR.
+' A rotina completa tambem altera o estado e o banco; nao reproduzido.
+Public Function ConsultaJogoVazia(ByVal BOFValor As Boolean, ByVal EOFValor As Boolean) As Boolean
+    ConsultaJogoVazia = (BOFValor And EOFValor)
+End Function
+
+' 004CF553: Cd_Jogada convertido a Long e armazenado em +7C.
+Public Sub EstadoJogoAtual(ByVal CodigoJogada As Variant, ByRef Status7C As Long)
+    Status7C = CLng(CodigoJogada)
+End Sub
+
+' 004D38A0: argumentos originais sao BSTR ByRef. Nao interpretar os
+' quinze pares como uma regra de premio; apenas dados para exibicao.
+' O SAFEARRAY nativo e indexado de 0 a 15, com posicao 0 nao preenchida.
+Public Function DecodificarBilheteVisual(ByVal Texto As String, _
+    ByRef Identificador As String, ByRef Mascara As Integer, _
+    ByRef Numeros() As String) As Boolean
+    Dim Corpo As String, i As Integer
+    If Trim$(Texto) = vbNullString Then Exit Function ' 004D394F
+    Corpo = Mid$(Texto, 7, Len(Texto) - 10) ' 004D3987 / 004D39BE
+    Mascara = CInt(Right$(Texto, 10)) ' 004D3A13 / 004D3A1D
+    ReDim Numeros(0 To 15)
+    For i = 1 To 15
+        Numeros(i) = CStr(Format(Mid$(Corpo, 1 + (i - 1) * 2, 2), "00"))
+    Next i ' 004D3AE1 / 004D3B37
+    Identificador = Mid$(Texto, 1, 5) ' 004D3BF0
+    DecodificarBilheteVisual = True
+    ' 004D3C99: Bilhete.NumerosCartela(Numeros, Mascara, Identificador).
+End Function
+
+' 004D4230: selecao da consulta por status e contador; sem executar SQL.
+' Valores 0/1/2 sao convencoes deste adaptador, nao enums do PE.
+Public Function ConsultaJogadoresPendente(ByVal Status7C As Long, ByVal Contador9C As Integer) As Integer
+    If Status7C = 10 And Contador9C >= 4 Then
+        ConsultaJogadoresPendente = 1 ' QtJogadoresLinha
+    ElseIf Status7C = 11 And Contador9C >= 14 Then
+        ConsultaJogadoresPendente = 2 ' QtJogadoresBingo
+    End If
+End Function
+
+' 004D4588 / 004D4A28: copyback a global I2 antes do teste > 0.
+' False indica chamar slot +1C8 do label, nao apagar Caption.
+Public Function LegendaJogadoresPendente(ByVal TipoConsulta As Integer, _
+    ByVal Valor As Variant, ByRef GlobalI2 As Integer, ByRef Legenda As String) As Boolean
+    GlobalI2 = CInt(Valor)
+    If GlobalI2 <= 0 Then Exit Function
+    Select Case TipoConsulta
+        Case 1: Legenda = CStr(GlobalI2) & " para bater a Linha"
+        Case 2: Legenda = CStr(GlobalI2) & " para bater o Bingo"
+        Case Else: Err.Raise 5
+    End Select
+    LegendaJogadoresPendente = True
+End Function
+
+' 004D64C0: DateDiff n em dois pontos, com nova leitura do servidor.
+' Somente o valor escalar; a direcao do predicado COM e os efeitos de
+' persistencia devem ser confirmados antes de integrar o evento.
+Public Function DiferencaMinutosHorario(ByVal DataServidor As Date, ByVal D44 As Date) As Long
+    DiferencaMinutosHorario = DateDiff("n", DataServidor, D44)
+End Function
