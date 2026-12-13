@@ -127,3 +127,8 @@ Sorteio.exe blob 5019e05de395fb5f3878bb2cc6ec959b7fc03f49: IID Painel em VA 0041
 ## 6. Limites
 
 Os arquivos preservam instruções e bytes, sem prometer decompilação original. Não executado Ghidra, não registrado OCX e não testado em ambiente VB6. Nenhuma inferência sobre geração de números, persistência ou pagamentos decorre dessas rotinas visuais.
+
+
+## Revisão posterior: contratos e validação
+
+[CONTRATOS_XREFS_E_FONTES_META.md](CONTRATOS_XREFS_E_FONTES_META.md) substitui as pendências de tipos, DISPIDs e callsites: 25 registros extraídos diretamente, 7 chamadas late binding correlacionadas e validação independente com GNU objdump. Slot Cartela +0x7B0 confirmado como Sorteado. Inicializa não lê os seis argumentos. Os getters de imagem são candidatos picSemNumero/picSorteada com recursos preservados. As implementações .ctl são reconstruções novas, ainda não compiladas.
