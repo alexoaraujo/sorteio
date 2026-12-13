@@ -1,5 +1,18 @@
 # Histórico da auditoria SORTEIO
 
+## 2026-12-13 — Evidência Z: snapshot de metadados dbBingo
+
+- Analisado AUDITORIA_DATABASE_COMPLETA.txt.rpt (3.675.866 bytes; SHA-256 62e8bd3414d5e0c6339d89552c16162e0b723e3b72b435f747cda4face474da3; extração 2026-12-13 00:53:29.970).
+- Confirmadas 177 tabelas/objetos dbo e 1.279 colunas de negócio; sete colunas adicionais de dtproperties explicam as 1.286 linhas do inventário de colunas.
+- Contagens agregadas coincidem com dbBingo.sql; comparação coluna a coluna continua pendente.
+- Inventário retorna somente PK/índice e default de dtproperties; zero FK, check constraints, triggers, parâmetros, dependências e synonyms; nenhum corpo de sp_SORTEIO foi recuperado.
+- Confirmado BolasRodada.Chave int NOT NULL e BolaNum tinyint NOT NULL sem IDENTITY/DEFAULT; GanhadoresRodada.Fl_Cancelada é char(10) NULL, diferente de BolasRodada.Fl_Cancelada int NOT NULL.
+- O relatório é metadata-only e não contém linhas de negócio; banco lógico dbBingo, is_read_only=0; associação ao arquivo físico vbBingo.mdf ainda não confirmada.
+- Criado DBBINGO-SNAPSHOT-20261213.md e tools/audit/parse_db_bingo_report.py; parser validado contra o relatório, gerando summary.json e CSVs de objetos/colunas.
+- Atualizados SQL-SCHEMAS.md, P0-BALL-CONSUMER-AND-SP-SORTEIO.md, P0-DATAENVIRONMENT.md, NEXT-STEPS.md, PEOS-MATRIX.md, README.md e EVIDENCE-REGISTER.csv.
+- Sorteio.exe, Sorteio.bas, demais artefatos legados, banco e branch main permanecem inalterados.
+
+
 ## 2026-12-12 — Evidência H: estado interno e inventário SQL
 
 - Proc_15_48_4D7D70 mapeia propriedades Fl_AguardandoInicio, Fl_RodadaEmAndamento, Fl_SorteioEmAndamento, Dt_IniProxSorteio, matBolasSorteadas, QtBolaSorteada, NBolaAtual, qryAtu_DtHrSorteio e sp_Creditos.
