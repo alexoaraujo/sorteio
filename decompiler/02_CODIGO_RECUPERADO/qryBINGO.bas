@@ -9,12 +9,11 @@
 ' NOVA CONCLUSAO ESTATICA — COPYBACK DOS QUATRO OUTPUTS CONFIRMADO:
 ' Os dois ramos convergem para o bloco comum iniciado em 0x004A095E.
 ' Apos Parameters.Item / Parameter.get_Value:
-'   Cd_Jogada              -> __vbaI2Var -> WORD em *arg_14 (VA 0x004A0AB0)
-'   Qt_JogadoresParaBater  -> __vbaI2Var -> WORD em *arg_18 (VA 0x004A0C30)
-'   Cartela                -> __vbaStrVarMove/__vbaStrMove em *arg_1C
-'                              (VA 0x004A0DB6)
-'   FimRodada              -> __vbaBoolVar -> WORD em *arg_20
-'                              (VA 0x004A0F30)
+'   Cd_Jogada              -> __vbaI2Var @0x004A0AB4; WORD em *arg_14 @0x004A0ABD
+'   Qt_JogadoresParaBater  -> __vbaI2Var @0x004A0C30; WORD em *arg_18 @0x004A0C39
+'   Cartela                -> __vbaStrVarMove @0x004A0DAE; __vbaStrMove grava
+'                              BSTR em *arg_1C @0x004A0DB9
+'   FimRodada              -> __vbaBoolVar @0x004A0F31; WORD em *arg_20 @0x004A0F3A
 '
 ' Mapeamento do chamador em frmSorteioRandomico.frm, VA 0x004D13CF:
 '   arg_8=ID_Rodada; arg_C=BolaSorteada; arg_10=Fl_Cancelar;
@@ -22,7 +21,6 @@
 '   arg_1C=Cartela; arg_20=FimRodada.
 ' Isso comprova o copyback estatico para as referencias ByRef do chamador,
 ' mas NAO comprova sucesso do provider, corpo T-SQL ou DML em BolasRodada.
-'
 
 Private Function Proc_11_0_49EF10() '49EF10
   loc_0049EF10: push ebp
