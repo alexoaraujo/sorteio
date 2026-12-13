@@ -29,7 +29,7 @@ Metadados preservados em `ctrlPainel.metadata.txt`, TypeLib e export nativo `ctr
 
 A análise dos exports `.123` e dos excertos objdump recuperou mais do que os nomes do contrato:
 
-- `ctrlPainel.Bola`: testa `p_Fl_Sorteada`, aplica a paleta `CorUltimaSorteada` ao índice atual, reclassifica a bola anteriormente armazenada com `CorSorteada`, e guarda o índice atual em `Me+0x8C`. O ramo zero usa `CorNaoSorteada`. Um slot booleano COM `+0x144` controla ênfase, provavelmente `Font.Bold`; nome do slot ainda não confirmado.
+- `ctrlPainel.Bola`: testa `p_Fl_Sorteada`, aplica a paleta `CorUltimaSorteada` ao índice atual, reclassifica a bola anteriormente armazenada com `CorSorteada` (sem reset explícito do slot booleano `+0x144` nesse ramo), e guarda o índice atual em `Me+0x8C`. O ramo zero usa `CorNaoSorteada`. Um slot booleano COM `+0x144` controla ênfase, provavelmente `Font.Bold`; nome do slot ainda não confirmado.
 - `ctrlPainel.ZeraPainel`: zera `Me+0x8C`, percorre 1..90 e restaura a cor de não sorteada.
 - `ctrlCartela15.Inicializa`: percorre 3 grupos x 5 posições, formando índices 11..15, 21..25 e 31..35; zera `Me+0x58`.
 - `ctrlCartela15.NumerosCartela`: lê um SAFEARRAY de 15 posições, monta o título "Bilhete" ou "Bilhete Nº " + identificador e encaminha o argumento `p_Sorteado` por chamada COM indireta.
