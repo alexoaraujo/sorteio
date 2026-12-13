@@ -74,3 +74,26 @@ Próximo passo: abrir em VM VB6 isolada, criar projeto de teste separado, valida
 - [XREF_META_DISPID_EXE.csv](../../08_DESASSEMBLY/XREF_META_DISPID_EXE.csv): os 7 pushes de DISPIDs e as 7 chamadas de runtime foram conferidos diretamente nos bytes do Sorteio.exe (blob 5019e05de395fb5f3878bb2cc6ec959b7fc03f49).
 - GNU objdump 2.44: sequência dos endereços até o RET conferida por contagem e FNV-1a de 32 bits dos endereços em little-endian: Bola 484ccbd1; ZeraPainel 7f2d7ce3; NumerosCartela 4c50ede0; Sorteado b2bcd3ad. Todos coincidiram com o dump anterior. Não equivale a comparação de semântica de cada instrução.
 - [validar_meta_objdump.py](../../08_DESASSEMBLY/validar_meta_objdump.py): utilitário para reproduzir a extração PE e comparar as listas completas de endereços diretamente no checkout. Executar `python decompiler/08_DESASSEMBLY/validar_meta_objdump.py --output /tmp/meta-asm`. O utilitário publicado ainda não foi executado de ponta a ponta no checkout completo; a execução independente descrita acima foi feita sobre as fatias extraídas.
+
+## Revisão dos fontes: eventos e estado das cores
+
+Releitura dos listings ctrlCartela15.123 e ctrlPainel.123 em 13/12/2026. Esta revisão corrige a implementação anterior, não substitui os dumps.
+
+| Trecho nativo | Correção aplicada |
+|---|---|
+| Cartela BE90–C0ED, BF12/BF4E e BFCD/C009 | TrocaCores altera e atualiza visualmente o título somente se o argumento correspondente existir. Não grava os campos +5C/+60; os getters e a serialização continuam retornando as cores armazenadas. Os outros seis argumentos atualizam campos +64..+78; Sorteado é chamado ao final. |
+| Cartela D66B/D6F2 e D800–D8D2 | Os setters de cor padrão gravam o campo e chamam TrocaCores com todos os oito argumentos ausentes. |
+| Cartela C140–C5C2 | ReadProperties lê as oito chaves CorTitulo..CorArmado_Fundo, usa o campo corrente como default, grava o campo e chama seu setter, na ordem original. |
+| Cartela DD20–E0A6 | WriteProperties grava os oito campos, com default omitido (VT_ERROR 80020004 em DD69–DD70), sem serializar máscara ou flags. |
+| Cartela C66D/C681 e C6C5/C6D9 | Resize compara e impõe altura 1150, largura 1965; constantes IEEE754 448FC000 e 44F5A000. Corrige altura anterior 1155. |
+| Painel B01D/B031 e B075/B089 | Resize compara e impõe altura 2460, largura 3930; constantes IEEE754 4519C000 e 4575A000. |
+
+Slots de atualização visual +1C8 (_Label) e +264 (_PictureBox) interpretados como Refresh, com apoio da declaração IDL externa já referenciada. As propriedades Height/Width correspondem aos pares +88/+8C e +80/+84, respectivamente. A implementação VB6 usa UserControl.Height/Width; validar a interação com o container e arredondamento em runtime.
+
+Cenários de regressão a executar em VM VB6 isolada:
+- Definir CorTitulo por setter, chamar TrocaCores com outra cor de título e conferir que a cor visual muda, mas o getter preserva o valor armazenado; chamar TrocaCores sem argumentos não deve restaurar a cor visual do título.
+- Serializar e reler as oito propriedades com valores distintos; confirmar que apenas as cores padrão disparam a repintura por TrocaCores no setter.
+- Redimensionar cada controle e conferir as dimensões fixas, sem laço de Resize.
+- Confirmar máscara com quatro bits em uma linha (0x000F) versus quatro bits distribuídos (0x0423); apenas a primeira arma a posição restante.
+
+Commits dos fontes: Cartela 05622a24adb6fb8d79703628aed70e3a2e0573f2; Painel 54b4d9a11195225b2cde3785d2416330de2bb1fc. Não compilado em VB6; eventos, recursos, atualização visual e equivalência COM ainda precisam de validação dinâmica.
