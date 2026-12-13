@@ -2,7 +2,7 @@
 
 ## Conclusão
 
-A lógica principal do embaralhamento foi recuperada com alta confiança a partir do corpo nativo em `0x004BC830`, exportado como `Proc_15_20_4BC830` no objeto `frmSorteioRandomico`. A string `SortearTodasBolas` está preservada no VDD como contexto de erro em `0x00420FEC`; por isso, a associação é forte, mas não é um símbolo nativo original restaurado.
+A lógica principal do embaralhamento foi recuperada com alta confiança como **Fisher–Yates descendente** a partir do corpo nativo em `0x004BC830`, exportado como `Proc_15_20_4BC830` no objeto `frmSorteioRandomico`. A string `SortearTodasBolas` está preservada no VDD como contexto de erro em `0x00420FEC`; por isso, a associação é forte, mas não é um símbolo nativo original restaurado.
 
 ## Algoritmo observado
 
