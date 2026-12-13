@@ -14,18 +14,24 @@ Pendências:
 
 ### P0.2 — Reconstruir SortearTodasBolas, sorteio.exe e persistência em BolasRodada
 
-**Estado atualizado — Evidência T:** envJogoBingo e qryBINGO foram localizados; os nomes das propriedades de conexão e o binder parcial de sp_SORTEIO estão documentados. Isso não comprova execução de sp_BolaSorteada nem gravação em BolasRodada.
+**Estado atualizado — Evidência U:** o algoritmo em memória de `Proc_15_20_4BC830` foi reconstruído por instruções x86: inicializa uma matriz BSTR com 1..90 e executa Fisher–Yates descendente (`j=Fix(i*Rnd())+1`). O PRNG usa `rtcRandomize` e `rtcRandomNext` sem argumentos explícitos. Isso não certifica consumo nem persistência.
 
-**Próximo gate P0.2.1 — assinatura e memória de Proc_15_20_4BC830:**
-- Resolver os argumentos aparentes do call site da linha 17.433 sem assumir que os valores impressos pelo descompilador sejam argumentos VB6 literais.
-- Reconstituir assinatura real, tipos, SAFEARRAY, limites, índice e relação entre matBolasSorteadas, QtBolaSorteada e NBolaAtual.
-- Fazer desmontagem estática do endereço 0x004BC830 e call site 0x004BC23A em ferramenta offline apropriada, preservando bytes originais.
+**Próximo gate P0.2.1 — consumo da sequência e estado do formulário:**
+- Mapear o campo `Me+0x90` para a propriedade `matBolasSorteadas` com evidência de layout/typeinfo.
+- Rastrear quem lê A[1], A[2]... e como atualiza `QtBolaSorteada`, `NBolaAtual`, `NBolaSorteada`, `BolaNum` e os controles visuais.
+- Determinar se a aplicação consome a permutação inteira ou interrompe conforme `Qt_BolaMaxima`, `Qt_BolaSuperBingo` ou `TipoRodada`.
+- Verificar se há filtros ou exclusões fora do gerador; o corpo de `Proc_15_20` inicializa todos os números 1..90 e não contém filtro SQL.
 
-**Próximo gate P0.2.2 — comandos DataEnvironment/ADO:**
-- Recuperar o designer/projeto original do DataEnvironment (.vbp/.dsr/.frm/.frx, caso exista em backup) ou metadados equivalentes no executável.
-- Mapear rsqryVerBolaSorteada, sp_BolaSorteada e rsAcompanhaRodada a comandos, parâmetros e métodos COM reais.
-- Resolver Unknown_VTable_Call sem presumir Execute; localizar call site e assinatura do writer.
-- Obter o corpo T-SQL de sp_BolaSorteada de fonte de banco/backup correspondente; os DDLs fornecidos não o contêm.
+**Próximo gate P0.2.2 — persistência em BolasRodada:**
+- Localizar o call site e a assinatura de `sp_BolaSorteada` / `rsqryVerBolaSorteada` no DataEnvironment, controles ou módulos externos.
+- Resolver os alvos `Unknown_VTable_Call` do binder `qryBINGO` sem presumir `Execute`.
+- Obter o corpo T-SQL de `sp_BolaSorteada` de fonte de banco/backup correspondente; os DDLs fornecidos não o contêm.
+- Demonstrar parâmetros, transação, ordem, cancelamento, idempotência e recuperação em `BolasRodada`.
+
+**Próximo gate P0.2.3 — equivalência estática da sequência:**
+- Reproduzir offline, sem executar o legado, um modelo matemático de Fisher–Yates para validar limites 1..90 e ausência estrutural de repetição.
+- Separar a prova matemática do algoritmo da validação estatística do PRNG e da equivalência runtime.
+- Manter HOLD até demonstrar consumo e persistência end-to-end.
 
 
 - Reconstruir Proc_15_20_4BC830 e seus parâmetros reais, partindo da ordem de chamadas em Proc_15_19: Proc_15_21 (linha 17.077), Proc_15_20 (17.433), Proc_15_23 (17.460).

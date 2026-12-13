@@ -29,7 +29,7 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 | Baseline e manifesto Git | OBSERVED | Árvore main e blobs identificados |
 | Sorteio.exe | OBSERVED | PE32 x86, 909.312 bytes, SHA-256 conferido |
 | Código descompilado | OBSERVED | Sorteio.bas, Sorteio.txt e Sorteio.vdd |
-| SortearTodasBolas | PARTIAL | Randomize/Rnd/CInt e escrita em array; intervalos e regras ainda não reconstruídos |
+| SortearTodasBolas | PARTIAL | Fisher–Yates 1..90 reconstruído em assembly; consumo, filtros externos e persistência pendentes |
 | BolasRodada | PARTIAL | Consulta SELECT de rsAcompanhaRodada recuperada no executável; writer sp_BolaSorteada sem corpo |
 | DataEnvironment / ADO | PARTIAL | envJogoBingo e qryBINGO identificados; binder sp_SORTEIO parcial; writer sp_BolaSorteada sem call site/corpo comprovado |
 | Esquema dbBingo | OBSERVED | 177 tabelas, 1.279 colunas |
@@ -66,6 +66,9 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 ## Documentos P0
 
 - [P0-DATAENVIRONMENT.md](P0-DATAENVIRONMENT.md) — mapeamento DataEnvironment, ADO, imports PE e lacunas da persistência.
+- [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONSTRUCTION.md) — reconstrução x86 do array 1..90, PRNG e Fisher–Yates.
+
+17. A desmontagem estática de Proc_15_20 confirma inicialização BSTR de 1 a 90 e Fisher–Yates descendente: j=Fix(i*Rnd())+1. Os ordinais #594/#593 do MSVBVM60.DLL são rtcRandomize/rtcRandomNext; os argumentos opcionais estão omitidos. O consumidor e a persistência continuam pendentes.
 
 ## Limites da evidência
 

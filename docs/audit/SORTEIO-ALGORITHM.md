@@ -39,7 +39,7 @@ Expressão preservada literalmente do descompilador:
 
     CInt(((var_2C+var_D4+var_DC * Rnd(10)) + 1))
 
-O descompilador também apresenta Randomize(10) e Rnd(10). Não se interpreta o 10 como semente literal. Como evidência de cautela, Gerencial.bas contém Date(8) em linhas decompiladas, embora Date seja uma intrinsic VB6 sem argumento. Isso demonstra que o descompilador pode imprimir argumentos/tipos artificiais em chamadas de runtime. A semente efetiva só pode ser definida após reconstruir a chamada em assembly/metadata.
+A expressão acima é preservada como saída literal do descompilador, não como fórmula final. A Evidência U abaixo resolve a chamada em assembly: o executável importa por ordinal `rtcRandomize` (#594) e `rtcRandomNext` (#593); ambos recebem um Variant `VT_ERROR` / `DISP_E_PARAMNOTFOUND`, portanto sem argumento explícito. A conversão real observada é `Fix(i * Rnd()) + 1`, usando `__vbaFPFix` e `__vbaFpI2`, não a expressão `CInt(...)` impressa pelo descompilador.
 
 ### O que está comprovado
 
@@ -338,3 +338,55 @@ A revisão de `Sorteio.txt` e `Sorteio.bas` identificou a fronteira de dados que
 O executável foi reanalisado como PE32 x86: ImageBase `0x00400000`, entry point VA `0x0040CC20`, três seções e um descritor estático de importação para `MSVBVM60.DLL` com 237 entradas. A análise permaneceu estática; nenhum binário, componente COM ou conexão foi executado.
 
 Detalhes, offsets, linhas e próximos passos: [P0-DATAENVIRONMENT.md](P0-DATAENVIRONMENT.md).
+
+
+## Evidência U — reconstrução x86 do embaralhamento
+
+A desmontagem estática dos bytes originais de `Sorteio.exe` refinou a reconstrução de `Proc_15_20_4BC830` (VA `0x004BC830`, offset de arquivo `0x000BC830`). A rotina corresponde, com alta confiança, ao gerador identificado pelo rótulo `SortearTodasBolas`.
+
+### Inicialização
+
+- O código define limite superior 90, índice inicial 1 e incremento 1.
+- Para cada índice de 1 a 90, converte o inteiro para BSTR por `__vbaStrI2` e copia o resultado para a estrutura indexada em `Me+0x90`, usando `__vbaStrCopy`.
+- A operação é consistente com a propriedade `matBolasSorteadas` (VARTYPE `0x6008 = VT_ARRAY | VT_BYREF | VT_BSTR`); a correspondência direta do offset de campo `Me+0x90` ao nome simbólico ainda depende de confirmação de layout/typeinfo.
+
+### Embaralhamento descendente
+
+O fluxo nativo configura limite inferior 1, passo -1 e índice inicial 90. Para cada `i` de 90 até 1:
+
+```text
+j = Fix(i * Rnd()) + 1
+temp = CInt(A[i])
+A[i] = A[j]
+A[j] = CStr(temp)
+```
+
+A sequência de chamadas confirma a troca:
+- `rtcRandomNext` fornece o valor pseudoaleatório.
+- `__vbaFPFix` trunca o produto `i * Rnd()`.
+- O endereço VA `0x004090DC` contém o float IEEE-754 `1.0` (bytes `00 00 80 3F`), somado ao resultado antes da conversão por `__vbaFpI2`.
+- `__vbaI2Str` converte o BSTR lido de `A[i]` para inteiro temporário.
+- `__vbaStrCopy` copia `A[j]` para `A[i]`.
+- `__vbaStrI2` converte o temporário de volta para BSTR e `__vbaStrCopy` grava em `A[j]`.
+
+Como `Rnd()` produz valor no intervalo `[0,1)`, `Fix(i * Rnd()) + 1` escolhe um índice entre 1 e i. A operação é o Fisher–Yates descendente. Partindo da matriz inicial única 1..90, as trocas preservam a permutação e não introduzem duplicações.
+
+### Resolução das funções do runtime VB6
+
+A import table de `Sorteio.exe` usa ordinais do `MSVBVM60.DLL`:
+- IAT `0x004010D8` → ordinal #593 → `rtcRandomNext`.
+- IAT `0x004010E8` → ordinal #594 → `rtcRandomize`.
+
+A tabela de exports do DLL foi analisada; ordinal base 100, 1.911 funções exportadas e 635 nomes exportados. Os ordinais #593/#594 resolvem para os nomes acima.
+
+Nos call sites de `Randomize` (offset `0x000BC957`) e `Rnd` (offset `0x000BC9C6`), o argumento Variant contém `VT_ERROR = 10` e `scode = 0x80020004` (`DISP_E_PARAMNOTFOUND`). Portanto, ambos são chamados sem argumento explícito. Não foi identificada semente literal 10.
+
+### Limites remanescentes
+
+- O array em `Me+0x90` é manipulado como slots BSTR; a associação formal com `matBolasSorteadas` ainda requer confirmação do layout da classe.
+- O algoritmo gera a permutação completa 1..90; não contém filtro de cancelamento ou exclusão. Regras externas de consumo podem limitar a quantidade efetivamente sorteada.
+- A ordem de consumo da matriz e a atualização de `NBolaAtual`/`QtBolaSorteada` ainda precisam ser rastreadas.
+- O corpo de `Proc_15_20` não chama ADO nem contém write SQL; persistência em `BolasRodada` continua em outro ponto ainda não localizado.
+- A análise é estática. Não foram executados o EXE, o runtime VB6 ou sorteios; a qualidade estatística e o estado interno do PRNG não foram testados.
+
+Detalhamento dos bytes, IAT, offsets e conversões: [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONSTRUCTION.md).

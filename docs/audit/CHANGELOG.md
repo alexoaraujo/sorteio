@@ -124,3 +124,15 @@
 - O call site de Proc_15_20 mostra argumentos descompilados não resolvidos; não foram usados para inferir limites do sorteio.
 - Criado P0-DATAENVIRONMENT.md; atualizados README.md, BASELINE.md, COM-ACTIVEX.md, SORTEIO-ALGORITHM.md, NEXT-STEPS.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
 - Nenhum arquivo original, binário, SQL ou branch main foi alterado.
+
+## 2026-12-12 — Evidência U: reconstrução x86 do embaralhamento
+
+- Extraídas as instruções nativas de Proc_15_20_4BC830 no Sorteio.exe, a partir do VA 0x004BC830 / offset de arquivo 0x000BC830.
+- A primeira passagem inicializa o array BSTR em Me+0x90 com os valores 1 a 90, usando índice inicial 1 e limite 90.
+- A segunda passagem percorre i=90 até 1, calcula j=Fix(i*Rnd())+1 e troca A[i] com A[j], caracterizando Fisher–Yates descendente.
+- A tabela de exports de MSVBVM60.DLL resolve ordinal #594 como rtcRandomize e #593 como rtcRandomNext.
+- Os argumentos de Randomize e Rnd são marcadores de argumento opcional omitido (VT_ERROR / DISP_E_PARAMNOTFOUND); o texto Randomize(10)/Rnd(10) do BAS é artefato do descompilador.
+- O código do gerador usa conversões BSTR/I2 e cópias de array; não foi identificado comando ADO ou write SQL nessa rotina.
+- O algoritmo em memória está reconstruído estaticamente; a ordem de consumo, regras externas, persistência em BolasRodada e equivalência em runtime continuam pendentes.
+- Criado P0-SHUFFLE-RECONSTRUCTION.md; atualizados SORTEIO-ALGORITHM.md, P0-DATAENVIRONMENT.md, README.md, NEXT-STEPS.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+- Nenhum binário, fonte original, banco ou branch main foi alterado.

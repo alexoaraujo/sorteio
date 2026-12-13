@@ -113,7 +113,7 @@ Esta consulta é leitura. Filtra por rodada, exclui registros cancelados e busca
 - `QtBolaSorteada`: flag `0x4002`, compatível com `VT_BYREF | VT_I2`.
 - `NBolaAtual`: flag `0x4008`, compatível com `VT_BYREF | VT_BSTR`.
 
-`Proc_15_20_4BC830` (linhas 17.529–17.653) contém `Randomize`, `Rnd`, `CInt` e escrita em endereço indexado representado pelo descompilador como `eax+ecx*4`. O slot de 4 bytes é compatível com ponteiro BSTR em processo x86, mas isso não prova que o endereço seja o SAFEARRAY `matBolasSorteadas`; a conversão/atribuição completa precisa ser resolvida em assembly.
+`Proc_15_20_4BC830` (linhas 17.529–17.653; VA `0x004BC830`) foi desmontado estaticamente. O código inicializa uma matriz BSTR em `Me+0x90` com 1..90 e executa Fisher–Yates descendente, calculando `j=Fix(i*Rnd())+1` para `i=90..1`, seguido de troca BSTR entre as posições. A associação do campo `Me+0x90` à propriedade `matBolasSorteadas` é consistente com o VARTYPE `0x6008`, mas ainda requer confirmação de layout/typeinfo. As chamadas aleatórias resolvem para `rtcRandomize` e `rtcRandomNext` sem argumentos explícitos; a saída `Randomize(10)`/`Rnd(10)` do BAS é artefato do descompilador. O corpo não contém chamada ADO nem write SQL.
 
 O call site em `Proc_15_19` (linha 17.433) é impresso como:
 
@@ -140,7 +140,10 @@ O contexto anterior mostra `var_C8` construído a partir de valores de formataç
 - Corpo/assinatura/call site de `sp_BolaSorteada`.
 - Qual rotina efetivamente grava em `BolasRodada`.
 - Correspondência entre o endereço indexado escrito em `Proc_15_20` e o SAFEARRAY `matBolasSorteadas`.
-- Faixa, exclusões, unicidade, ordem, quantidade e PRNG do sorteio.
+- Ordem de consumo da permutação, quantidade efetivamente utilizada por tipo de rodada e filtros externos.
+- Estado interno/qualidade estatística do PRNG e associação formal do campo Me+0x90 à propriedade matBolasSorteadas.
+
+Detalhamento da reconstrução: [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONSTRUCTION.md).
 
 ## 7. Próximos passos P0
 
