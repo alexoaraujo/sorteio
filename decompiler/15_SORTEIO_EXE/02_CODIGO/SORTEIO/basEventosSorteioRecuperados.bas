@@ -1,6 +1,12 @@
 Attribute VB_Name = "basEventosSorteioRecuperados"
 Option Explicit
 
+Public Enum AcaoTickRecuperada
+    TickSemAcao = 0
+    TickFinalizar = 1
+    TickConsumir = 2
+End Enum
+
 ' Adaptadores de referencia. Nao sao eventos do formulario original.
 ' Os objetos sao injetados em testes; nao instanciar o sistema de producao.
 ' 004B7730: caminho normal de tmrRelogio_Timer.
@@ -17,11 +23,6 @@ End Sub
 ' 004B9E10: somente decisao e efeitos escalares, sem chamar sorteio/SQL.
 ' Modelo: 0 = termina sem acao adicional; 1 = ramo de finalizacao;
 ' 2 = ramo de consumo. Valores do enum sao analiticos, nao do PE.
-Public Enum AcaoTickRecuperada
-    TickSemAcao = 0
-    TickFinalizar = 1
-    TickConsumir = 2
-End Enum
 
 Public Function ClassificarTick(ByVal Contador9C As Integer, ByVal Flag6C As Integer, _
     ByRef DesabilitarTimer30C As Boolean, ByRef Campo36 As Integer) As AcaoTickRecuperada
@@ -48,13 +49,13 @@ Public Sub CalcValoresTeste()
     ' 004C1654 -> 004C1856
 End Sub
 Public Sub CalcValoresEspecial()
-    ' 004C1914 -> epilogo; conferir no listing se mudar o blob.
+    ' 004C1914 -> 004C1B16
 End Sub
 Public Sub SortearBolaOLD()
     ' 004D1AE4 -> 004D1CE6
 End Sub
 Public Sub MostraCartelaMaisAvancadaOLD()
-    ' 004D3FC4 -> epilogo
+    ' 004D3FC4 -> 004D41C6
 End Sub
 Public Sub CodigoAntigo()
     ' 004D7B04 -> 004D7D06
