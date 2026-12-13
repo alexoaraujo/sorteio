@@ -1,0 +1,81 @@
+# Recuperação pendente — resposta aos oito itens
+
+## 1. Corpo original completo de `SortearTodasBolas`
+
+**Status: lógica principal recuperada; fonte original não.**
+
+- Corpo nativo associado a `Proc_15_20_4BC830` em `Sorteio.bas`/desmontagem.
+- String de contexto `SortearTodasBolas` preservada no VDD em `0x00420FEC`.
+- Algoritmo recuperado: inicialização 1..90 e Fisher–Yates descendente.
+- O export VB6 usa nomes `Proc_15_20` e variáveis `var_*`; não recupera o nome de origem de todas as variáveis nem o arquivo `.bas` original.
+- Não há prova de que o rótulo de erro seja o símbolo nativo original da procedure.
+
+## 2. Descompilação integral do `Sorteio.exe` em Ghidra
+
+**Status: export VB6 existente; Ghidra ainda não executado.**
+
+- Já existem `Sorteio/decompile/Sorteio.bas`, `Sorteio.txt` e `Sorteio.vdd`.
+- A análise x86 desta etapa usa GNU `objdump` e referências cruzadas manuais.
+- Ghidra/AnalyzeHeadless não está instalado/disponível no ambiente desta execução.
+- O export VB6 e o output do Ghidra são produtos diferentes; o segundo deve ser gerado para ampliar a análise de registradores, CFG e xrefs.
+- Mesmo com Ghidra, o resultado será pseudocódigo C-like; não restaura automaticamente projeto VB6 original.
+
+## 3. Nomes originais de variáveis locais
+
+**Status: não recuperáveis com as evidências atuais.**
+
+O binário nativo preserva endereços, tipos de operações e estruturas de dados, mas não os nomes locais originais. O export usa nomes sintéticos como `var_2C`. Nomes de campos/controles e globais preservados em strings podem ser mapeados separadamente. Para nomes locais originais, procurar PDB/símbolos, projeto VB6, backups ou documentação do autor.
+
+## 4. Comentários originais do programador
+
+**Status: não recuperados.**
+
+Não há comentários de código-fonte nos binários PE analisados nem no export decompilado consultado. Comentários nos stubs e relatórios deste repositório são notas de auditoria, não comentários do autor. Recuperação exige fonte, backups, documentação ou repositório histórico.
+
+## 5. Corpos completos dos métodos ActiveX
+
+**Status: contratos recuperados; corpos parcialmente desmontados.**
+
+- `ctrlCartela15.ocx`: assinaturas de `Inicializa`, `TrocaCores`, `NumerosCartela`, `Sorteado` e propriedades públicas.
+- `ctrlPainel.ocx`: assinaturas de `Bola`, `ZeraPainel` e propriedades públicas.
+- Há excertos x86 para `ctrlCartela15.Inicializa` e `ctrlPainel.Bola`.
+- TypeLibs embutidas recuperam contratos COM de todos os 10 OCXs.
+- Os corpos VB6 de alto nível e todos os métodos/propriedades ainda precisam de análise individual com Ghidra/IDA e correlação COM.
+- Os controles de terceiros não devem ser tratados como código-fonte recuperado; análise limitada a compatibilidade/contrato e dependências.
+
+## 6. Stored procedures e schema SQL
+
+**Status: schema parcial; corpos de procedures ausentes.**
+
+- O DDL auditado descreve `BolasRodada` com `Chave int`, `ID_Rodada int`, `BolaNum tinyint`, `BolaSorteada tinyint`, `Fl_Cancelada int`, todos NOT NULL.
+- O binder de `sp_SORTEIO` está recuperado, com 3 Input e 4 Output.
+- O corpo T-SQL de `sp_SORTEIO` não foi encontrado nos exports SQL.
+- `sp_BolaSorteada` é referência binária sem binder identificado no VB6; não é a procedure do caminho x86 confirmado.
+- Faltam backup SQL Server, scripts de procedures, triggers, índices e constraints completos da mesma versão.
+
+## 7. Testes de equivalência funcional
+
+**Status: não executados.**
+
+Há um plano em `12_TESTES/STATUS_EQUIVALENCIA.md`. Execução exige VM Windows isolada, runtime e ActiveX compatíveis, banco descartável e comparação do comportamento original/reconstruído. Nenhum teste em produção foi realizado.
+
+## 8. `*.dll`, `*.ocx`, `*.tlb`
+
+**Status: inventário e metadados recuperados; código-fonte não.**
+
+- 20 DLLs, 10 OCXs e 1 TLB separado inventariados.
+- Os 10 OCXs têm TypeLib embutida (nove MSFT, um SLTG).
+- TypeLibs também foram localizadas em várias DLLs de runtime/terceiros.
+- Imports, exports, arquitetura PE, ImageBase, EntryPoint, hashes e nomes de interfaces/métodos foram documentados.
+- Os dois OCXs próprios têm assinaturas públicas e endereços de métodos recuperados; dois corpos têm excertos x86.
+- Implementações completas dos binários, nomes locais e comentários continuam pendentes.
+- Redistribuição de DLL/OCX de terceiros depende de licença; esta branch publica apenas documentação textual.
+
+## Prioridade técnica sugerida
+
+1. Finalizar CFG/xrefs do timer, consumidor e binder `sp_SORTEIO`.
+2. Obter o corpo SQL real de `sp_SORTEIO` e validar DML/transação.
+3. Rodar Ghidra headless em ambiente apropriado para EXE e controles próprios.
+4. Expandir disassembly de todos os métodos dos dois OCXs próprios.
+5. Executar testes de equivalência em VM/banco descartáveis.
+6. Tratar nomes locais/comentários como não recuperáveis sem símbolos ou fontes originais.
