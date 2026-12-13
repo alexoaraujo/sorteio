@@ -36,13 +36,13 @@ Public Sub Bola(ByVal p_NumBola As Variant, ByVal p_Fl_Sorteada As Variant)
     ' propriedade booleana (slot COM +0x144; nome ainda nao resolvido),
     ' recolore o numero anteriormente guardado com CorSorteada (o ramo nao mostra
     ' reset explicito do slot booleano +0x144 para essa bola) e guarda p_NumBola no campo interno +0x8C.
-    ' Caminho zero: aplica CorNaoSorteada ao numero indicado e desativa a enfase.
+    ' Caminho zero: aplica CorNaoSorteada ao numero indicado e escreve 0 no slot +0x144.
     ' A identificacao nominal dos slots COM ainda depende de correlacao TypeLib/vtable.
 End Sub
 
 Public Sub ZeraPainel()
     ' VA 0x1100B630.
     ' Zera o campo de ultima bola (+0x8C), percorre os indices 1..90,
-    ' aplica CorNaoSorteada e desativa a propriedade booleana de enfase.
+    ' aplica CorNaoSorteada e escreve 0 no slot booleano COM +0x144.
     ' As legendas 01..90 nao sao apagadas pelo trecho examinado.
 End Sub
