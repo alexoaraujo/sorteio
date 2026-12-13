@@ -174,7 +174,7 @@ Proc_11_0_49EF10 (linhas 9.078–9.602) configura parâmetros de um comando ADO 
 | 6 | Cartela | 8 | adBSTR |
 | 7 | FimRodada | 11 | adBoolean |
 
-A associação dos códigos com os tipos ADO é compatível com DataTypeEnum. O contrato está registrado em SQL-PARAMETERS.csv.
+A associação dos códigos com os tipos ADO é compatível com DataTypeEnum. ID_Rodada/adInteger coincide com ID_Rodada int no DDL; BolaSorteada/adUnsignedTinyInt coincide com BolaSorteada tinyint. Essa é uma validação estrutural dos tipos do caller, não prova de persistência. O contrato está registrado em SQL-PARAMETERS.csv.
 
 A rotina contém operações de binding e chamadas COM/ADO, mas não foi encontrado call site interno para Proc_11_0 no arquivo BAS. O primeiro bloco apresenta sete nomes com códigos de tipo; um segundo bloco repete Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada sem tipos recuperáveis. Portanto, há sete nomes únicos observados e onze ocorrências de binding em dois blocos, sem confirmação se o segundo bloco representa parâmetros de saída, nova atribuição ou outra etapa. O corpo T-SQL de sp_SORTEIO não está nos DDLs examinados. O contrato permanece INFERRED_FROM_BINDER, não certificado.
 
