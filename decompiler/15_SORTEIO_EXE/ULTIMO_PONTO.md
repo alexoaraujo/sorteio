@@ -1,29 +1,35 @@
 # ÚLTIMO PONTO — Sorteio Decompiler
 
 Data: 13/12/2026. Branch: decompiler.
-Base da revisão: 0c714a9fd0d1608da4b22845d85bc6c457230e2a.
-Último commit de conteúdo antes deste marcador: 7a4119fab406647aba2e4d26d5d4c9c671a71742.
-Este marcador será atualizado ao final de cada revisão solicitada. O commit do próprio marcador é consultável no histórico da branch; não tentar incluir seu próprio SHA dentro do arquivo.
+Base da revisão: 7cfc4f0a55448374ee80aecf3d7f18b79ba2335e.
+Último commit de conteúdo antes deste marcador: 607e03d94f1b9baee1d8aeca3a8f1413a8fb4e0e.
+O commit do próprio marcador é consultável no histórico da branch.
 
 ## Estado verificado
 
-- 142 VAs únicas; 88 parciais, 20 adaptadores, 13 contratos, 5 caminhos sem corpo, 16 somente rastreados; 126 abordados, 0 certificados.
-- 37 módulos BAS, 8 classes, 17 suítes, 327 sites, 381 avaliações previstas, 0 executadas em VB6.
-- Revisão concluída: 00485DD0 IniVarConexao, 00486EA0 DescJogada, 004872C0 DescTipoRodada, 00487650 RodadaEmPausa (recortes parciais), mais delimitadores de 004D96F0.
-- [Relatório](02_CODIGO/ROTINAS/REVISAO_ROTINAS_BINGO.md), [validação](06_EQUIVALENCIA/VALIDACAO_ROTINAS_BINGO.json), [manifesto](00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv).
-- PE blob 5019e05de395fb5f3878bb2cc6ec959b7fc03f49. 14 BSTR e cinco destinos de jump table conferidos diretamente. Sem nova desmontagem integral.
-- Preservados exports, binários e Project.vbp original. Sem SQL, registro, COM real, compilação VB6 ou execução PE.
+- 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 somente rastreados; 132 abordados, 0 certificados.
+- 39 módulos BAS, 8 classes, 18 suítes, 350 sites, 404 avaliações previstas, 0 executadas em VB6.
+- Revisão frmVBGuard: 004D9B60 cmdEmail_Click, 004DA2B0 Proc_17_6 (registro de erro, nome candidato), 004DA760 SetProgrammerData, 004DA8A0 ErrDetails Property Let, 004DA960 cmdImprimir_Click (contrato), 004DA9F0 Form_Load.
+- [Relatório](02_CODIGO/FORMULARIOS_AUX/REVISAO_FRM_VBGUARD.md), [validação](06_EQUIVALENCIA/VALIDACAO_FRM_VBGUARD.json), [manifesto](00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv).
+- PE 5019e05de395fb5f3878bb2cc6ec959b7fc03f49: 16 BSTR e 11 recortes de bytes verificados. Sem desmontagem integral.
+- Exports, binários e Project.vbp original preservados. Sem MAPI, impressora, gravação de log, SQL, COM real, execução PE ou compilação VB6.
 
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
-frmVBGuard.frm:
-1. 004D9B60 cmdEmail_Click — contrato e fluxo offline, sem envio.
-2. 004DA2B0 Proc_17_6 — identificar nome e corpo.
-3. 004DA760 SetProgrammerData.
-4. 004DA8A0 ErrDetails.
-5. 004DA960 cmdImprimir_Click — contrato, sem impressão real.
-6. 004DA9F0 Form_Load.
+004D96F0 modVBGuard: resolver getters +14/+E8 por TypeLib/receptor; depois confirmar identidade dos slots +314/+30C/+304, +A0/+A4, +8C/+174 e +2B8 de frmVBGuard. Não confundir offsets de receptores diferentes.
 
-Depois: resolver getters +14/+E8 de 004D96F0; mapear os dez procedimentos de basSenhaMes/frmSenhaMes sem reproduzir segredos ou contornar autenticação; resolver contratos COM Sheridan e fluxos parciais; validar compilação VB6 e equivalência diferencial com fixtures.
+Em paralelo, inventário estrutural das 10 entradas restantes de basSenhaMes/frmSenhaMes, sem extrair segredos, fabricar chaves ou contornar autenticação; preservar nomes, assinaturas, interfaces e dependências de forma segura.
 
-Critério para próxima revisão: evidências por VA, atualização do manifesto e bancada quando cabível, classificação conservadora, novo marcador com o ponto exato de retomada.
+Entradas ainda rastreadas:
+- basSenhaMes.bas | 00489B40 | Proc_8_0_489B40
+- basSenhaMes.bas | 0048D1E0 | Proc_8_1_48D1E0
+- basSenhaMes.bas | 0048D730 | Proc_8_2_48D730
+- basSenhaMes.bas | 0048DDD0 | Proc_8_3_48DDD0
+- basSenhaMes.bas | 0048F4B0 | Proc_8_4_48F4B0
+- basSenhaMes.bas | 0048F850 | Proc_8_5_48F850
+- basSenhaMes.bas | 0048FEA0 | Proc_8_6_48FEA0
+- frmSenhaMes.frm | 004902C0 | cmdOK_Click
+- frmSenhaMes.frm | 00490700 | Form_Load
+- frmSenhaMes.frm | 00490AB0 | Proc_9_2_490AB0
+
+Depois: contratos COM Sheridan, binders DSX e fluxos principais, compilação VB6 e testes diferenciais com fixtures. Atualizar manifesto e bancada apenas conforme evidência, registrar limitações e atualizar este marcador no final.
