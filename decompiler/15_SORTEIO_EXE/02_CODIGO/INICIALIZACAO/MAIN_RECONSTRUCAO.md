@@ -77,3 +77,8 @@ Contexto de erro: 004ADA8C / 004ADA9A. Identificação pelo contexto, não pelo 
 ## Recorte de seleção da franquia
 
 004AD2DD: Recordset +50 com retorno Word (EOF); se verdadeiro, notificação de ausência de franquia. 004AD3F1: +68 com retorno Long (RecordCount); 004AD42F/004AD436 só procuram matriz se contagem >1. 004AD47A–004AD47E: parâmetros SearchDirection=1, SkipRecords=0, Criteria="Fl_Matriz = -1", Start Missing, interpretados como Find. 004AD52E testa EOF novamente. 004AD726 converte Cd_Franquia a Long e 004AD72C grava global. [basInicializacaoRecuperada.bas](basInicializacaoRecuperada.bas) isola este recorte, com RS de teste e data fornecida. Erros e encerramento do Main não foram traduzidos. Não executa login, controle de versão nem conexão.
+
+
+## VBGlobal e versão do aplicativo
+
+O método de Main em 004AD922 chama `VBGlobal.Load` (IID FCFB3D22-A0FA-1068-A738-08002B3371B5, slot +0C). Em Form_Load, três chamadas `VBGlobal.get_App` (+14) são seguidas por `App.Major` (+B8), `App.Minor` (+C0) e `App.Revision` (+C8), nos endereços 004B5090/50F0, 004B5187/51E7 e 004B527E/52DE. Isto comprova a leitura da versão do projeto pelo objeto App. Os dois calls com IID 0104BAD2… em Form_Load (+50 e +54) ainda pertencem a uma interface sem identificação; não os atribuir ao DataEnvironment sem TypeLib.
