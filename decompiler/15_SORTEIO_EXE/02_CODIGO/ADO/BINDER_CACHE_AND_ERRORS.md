@@ -47,3 +47,8 @@ O IID A4C466B8-499F-101B-BB78-00AA00383CBB identifica _ErrObject; +1C lê Number
 ## Caminhos de retorno dos seis binders de consulta
 
 [Revisão agenda e consultas](../SORTEIO/REVISAO_AGENDA_CONSULTAS.md) e [adaptadores de consulta](basBindersConsultaRecuperados.bas). rsPausa chama Clone(-1) de Recordset20 (+13C) em 004A2F20 e cast em 004A2F73; não retorna diretamente o cache original. rsAcompProgramacao, rsQtJogadorRodada e rsInfoRodadaAtual devolvem a referência em cache (AddRef 004A78DD, 004A928B, 004AC99F). Dt_Servidor retorna Date; VerStatusRodada escreve Dt ByRef antes de retornar Long. Os adaptadores exigem mocks, não reproduzem handlers nem acessam banco.
+
+
+## Três adaptadores restantes
+
+[Revisão dos eventos visuais e binders](../SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md): 004A3230 e 004A9530 têm adaptadores de caminho normal; 004A5D70 permanece parcial, pois o conteúdo do Variant de retorno não foi recuperado. Na criação de 004A5D70 os flags são VT_BOOL; no reuso são VT_I2 via IIf(-1,0) em 004A6B89/004A6D72. 004A3230 cria Situacao antes de Data, mas no reuso escreve Data antes de Situacao. Ver [basBindersAuxiliaresRecuperados.bas](basBindersAuxiliaresRecuperados.bas). Nenhum handler integral recuperado; usar somente mocks.
