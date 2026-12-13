@@ -28,3 +28,16 @@ Public Property Let CorArmado_Numero(pCor, Unknown) Address: 1100DB80
 Public Property Get CorArmado_Numero() Address: 1100DBE0
 Public Property Let CorArmado_Fundo(pCor, p_Numero) Address: 1100DC50
 Public Property Get CorArmado_Fundo() Address: 1100DCB0
+
+[TYPELIB_CONTRATO_2026-12-13]
+Recurso PE TYPELIB: file offset 0x10754, size 3532, MSFT.
+Interface _ctrlCartela15 IID {0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E}; cFuncs=20; source interface __ctrlCartela15 com zero funcs.
+DISPIDs/slots: Inicializa 60030009/+07A4; TrocaCores 6003000A/+07A8;
+NumerosCartela 6003000D/+07AC; Sorteado 6003000E/+07B0.
+NumerosCartela: ByRef SAFEARRAY(BSTR) de 15 posições, Integer mask, Optional ByRef BSTR.
+Sorteado: Long; chamada interna confirmada no slot +07B0.
+Inicializa: seis Optional ByRef Variant; corpo não lê os argumentos.
+Property Let de cores: ByRef OLE_COLOR; Get Long; DISPIDs 68030007..68030000.
+CorArmado: limiar >=4 de 5 posições por grupo/linha, contador reiniciado por grupo.
+Chamadores: Proc_15_21 (Inicializa; getter +039C; helper 004BDD2F); Proc_15_41 (NumerosCartela; getter +039C; helper 004D3C99).
+Bytes de chamadas: ver 08_DESASSEMBLY/XREF_META_DISPID_EXE.csv.
