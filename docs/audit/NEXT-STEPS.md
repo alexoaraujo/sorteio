@@ -16,14 +16,17 @@ Pendências:
 
 **Estado atualizado — Evidências W/X:** o gerador Fisher–Yates e o consumidor por índice crescente estão reconstruídos. O binder configura CommandText=sp_SORTEIO, CommandType=adCmdStoredProc (4), cria sete parâmetros e chama Command.Execute em VA 0x004A08EB. O DDL de BolasRodada define Chave, ID_Rodada, BolaNum, BolaSorteada e Fl_Cancelada; não declara IDENTITY, DEFAULT, PK, FK ou índice. A execução ADO está confirmada, mas o corpo T-SQL e o DML continuam desconhecidos.
 
-**Próximo gate P0.2.1 — direção e semântica dos parâmetros:**
-- Determinar Input/Output/InputOutput dos sete parâmetros e mapear quais valores o binder lê de volta após Execute.
-- Confirmar os valores de saída de ID_Rodada, FimRodada, Qt_JogadoresParaBater e Cartela.
-- Mapear a origem de Cd_Jogada e a semântica de Fl_Cancelar fora do fluxo normal (onde var_F0=0).
-- Reconciliar ID_Rodada/adInteger, BolaSorteada/adUnsignedTinyInt e Fl_Cancelar/adBoolean com os tipos da tabela.
+**Reconstrução fechada:** a vtable ADO e as direções foram resolvidas estaticamente. São três parâmetros Input e quatro Output; os quatro Outputs são lidos depois de Execute. A primeira interpretação de alguns tipos foi corrigida ao separar DataTypeEnum do VARTYPE do valor inicial.
+
+**Próximo gate P0.2.1 — marshalling e copyback dos Outputs:**
+- Rastrear a conversão final e a escrita de Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada de volta às referências do chamador.
+- Validar Fl_Cancelar: ADO adInteger com valor inicial VT_BOOL; reconciliar com Fl_Cancelada int e valores 0/-1/1.
+- Validar FimRodada: ADO adInteger Output consumido como flag booleana.
+- Validar Cartela: adVarChar(255) e conversão para BSTR, inclusive truncamento/encoding.
+- Determinar a origem e o domínio de Cd_Jogada e Qt_JogadoresParaBater no chamador.
 
 **Próximo gate P0.2.2 — recuperar o corpo T-SQL de sp_SORTEIO:**
-- Obter uma cópia compatível/restaurável do banco histórico, backup .BAK, script de implantação ou fonte SQL original que contenha a definição de sp_SORTEIO.
+- Obter uma cópia compatível/restaurável do banco histórico, backup .BAK, script de implantação ou fonte SQL original que contenha a definição de sp_SORTEIO. O dbBingo.sql disponível é DDL de 3.148 linhas e não contém CREATE/ALTER PROCEDURE nem a definição de sp_SORTEIO.
 - Determinar se o procedimento insere/atualiza BolasRodada e como gera Chave int NOT NULL sem IDENTITY/DEFAULT no DDL exportado.
 - Determinar como deriva BolaNum tinyint, que não aparece como parâmetro explícito no binder.
 - Reconciliar Fl_Cancelar Boolean com Fl_Cancelada int e reconstruir transação, atomicidade, idempotência, cancelamento, rollback e recuperação.
