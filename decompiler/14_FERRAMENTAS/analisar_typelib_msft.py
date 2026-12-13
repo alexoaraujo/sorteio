@@ -157,16 +157,16 @@ def parse_msft(t):
 def scan_form(text):
     lines=text.splitlines(); proc=None; out=[]
     for i,line in enumerate(lines):
-        mproc=re.match(r"^(?:Private|Public|Friend)\\s+(?:Sub|Function)\\s+(.+?)\\s+'([0-9A-F]+)",line)
+        mproc=re.match(r"^(?:Private|Public|Friend)\s+(?:Sub|Function)\s+(.+?)\s+'([0-9A-F]+)",line)
         if mproc: proc=mproc.group(1)
-        m=re.search(r"\\bpush\\s+([0-9A-F]{8})h",line,re.I)
+        m=re.search(r"\bpush\s+([0-9A-F]{8})h",line,re.I)
         if not m: continue
         dispid=int(m.group(1),16)
         if dispid not in DISPIDS: continue
         ctx=lines[max(0,i-12):min(len(lines),i+18)]
         getter=None
         for x in ctx:
-            mg=re.search(r"call\\s+\\[(?:eax|ecx|edx|esi|edi)\\+00000(39C|3D0)h\\]",x,re.I)
+            mg=re.search(r"call\s+\[(?:eax|ecx|edx|esi|edi)\+00000(39C|3D0)h\]",x,re.I)
             if mg: getter=int(mg.group(1),16); break
         helper=next((h for h in ("__vbaLateIdCall","__vbaLateIdSt") if any(h in x for x in ctx)),None)
         label=None
@@ -192,11 +192,11 @@ def scan_events(path):
         for x in lines[i+1:]:
             if x.strip()=="End Sub": break
             body.append(x)
-        joined="\\n".join(body)
+        joined="\n".join(body)
         if suffix=="7": name,basis="Resize","ordinal 7 de UserControlEvents"
         elif suffix=="17": name,basis="Initialize","ordinal 0x17/23 de UserControlEvents"
-        elif suffix=="1F" and re.search(r"\\+00000020h",joined,re.I): name,basis="WriteProperties","PropertyBag.WriteProperty +0x20"
-        elif suffix=="20" and re.search(r"\\+0000001Ch",joined,re.I): name,basis="ReadProperties","PropertyBag.ReadProperty +0x1C"
+        elif suffix=="1F" and re.search(r"\+00000020h",joined,re.I): name,basis="WriteProperties","PropertyBag.WriteProperty +0x20"
+        elif suffix=="20" and re.search(r"\+0000001Ch",joined,re.I): name,basis="ReadProperties","PropertyBag.ReadProperty +0x1C"
         else: name,basis="UnknownEvent_"+suffix,"não classificado"
         out.append({"line":i+1,"handler":"UserControl_UnknownEvent_"+suffix,"mapped_name":name,"basis":basis})
     return out
@@ -222,7 +222,7 @@ def main():
     rendered=json.dumps(result,indent=2,ensure_ascii=False)
     if args.out:
         op=Path(args.out); op=op if op.is_absolute() else root/op
-        op.parent.mkdir(parents=True,exist_ok=True); op.write_text(rendered+"\\n",encoding="utf-8")
+        op.parent.mkdir(parents=True,exist_ok=True); op.write_text(rendered+"\n",encoding="utf-8")
     print(rendered)
 
 if __name__=="__main__": main()
