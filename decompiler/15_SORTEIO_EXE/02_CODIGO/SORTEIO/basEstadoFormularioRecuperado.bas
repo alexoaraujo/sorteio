@@ -90,3 +90,12 @@ Public Sub EstadoPosFinalizacao(ByRef E As EstadoFormularioRecuperado)
     E.F36 = 0 ' 004D2C78
     E.F38 = 0 ' 004D2C88
 End Sub
+
+
+' 004BABAE..004BABF2: arg_C != 0 desvia da criacao.
+' Quando arg_C = 0, slot Me+7C0 deve retornar True para chamar
+' sp_NovaRodada; o significado funcional do slot continua sem nome.
+Public Function DeveChamarSpNovaRodada(ByVal ArgC As Integer, _
+    ByVal ResultadoSlot7C0 As Boolean) As Boolean
+    DeveChamarSpNovaRodada = (ArgC = 0 And ResultadoSlot7C0)
+End Function
