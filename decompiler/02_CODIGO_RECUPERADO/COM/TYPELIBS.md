@@ -49,3 +49,8 @@ typelib, nao a quantidade de coclasses.
 - StdFormat: StdDataFormat CLSID {6D835690-900B-11D0-9484-00A0C91110ED}; IStdDataFormatDisp IID {6C51B910-900B-11D0-9484-00A0C91110ED}.
 - Scripting: Dictionary CLSID {EE09B103-97E0-11CF-978F-00A02463E06F}; FileSystemObject CLSID {0D43FE01-F093-11CF-8940-00A0C9054228}; TextStream CLSID {0BB02EC0-EF49-11CF-8940-00A0C9054228}.
 - SASMTPLib: CoSMTPMail CLSID {258FA145-45E4-11D3-9678-0090273F1EE9}; ISMTPMail IID {258FA144-45E4-11D3-9678-0090273F1EE9}.
+
+
+## Evidências complementares de binários — 2026-12-13
+
+As strings ANSI dos binários complementam as TypeLibs sem substituir suas assinaturas: ssdw3bo.ocx contém eventos BeforeUpdate/AfterUpdate/CancelUpdate/BatchUpdate; todg6.ocx contém objetos de coluna, seleção, layouts e row buffer; tidate6/tinumb6/titime6 contêm propriedades de validação/data binding; SSLstBar contém SSListBar/SSListItem; SASMTP.dll contém ProgIDs e classes SMTP. Detalhes em [ANALISE_ESTATICA_BINARIOS_2026-12-13.md](ANALISE_ESTATICA_BINARIOS_2026-12-13.md).
