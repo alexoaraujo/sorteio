@@ -928,6 +928,12 @@ Private Sub UserControl_Initialize()
     ZeraPainel
 End Sub
 
+' Event 7: AF90-B0DC. Fixed dimensions; compare before writing.
+Private Sub UserControl_Resize()
+    If UserControl.Height <> 2460 Then UserControl.Height = 2460 ' B024-B031
+    If UserControl.Width <> 3930 Then UserControl.Width = 3930 ' B07C-B089
+End Sub
+
 Public Property Let CorSorteada(ByRef pCor As Variant)
     mCorSorteada = pCor ' 1100B128
 End Property
