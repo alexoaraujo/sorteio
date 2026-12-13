@@ -17,6 +17,7 @@ Pendências:
 - Reconstruir Proc_15_20_4BC830 e seus parâmetros reais, partindo da ordem de chamadas em Proc_15_19: Proc_15_21 (linha 17.077), Proc_15_20 (17.433), Proc_15_23 (17.460).
 - Separar Proc_15_23 (refresh de valores/labels) do gerador; seguir Proc_15_24 e VerValoresVenda apenas para localizar a origem dos valores.
 - Mapear matBolasSorteadas, QtBolaSorteada, NBolaAtual e NBolaSorteada contra o array escrito por Proc_15_20.
+- Identificar o mecanismo externo/evento que consome a sequência e persiste cada bola; os timers recuperados agendam rodadas, não bolas individuais.
 - Mapear o array, inicialização, limite, índice e escrita.
 - Reconstruir a relação com SortearBolaOLD e ProxSorteio.
 - Correlacionar o SELECT rsAcompanhaRodada (BolaNum > ? / ORDER BY BolaNum DESC) com os parâmetros e o writer sp_BolaSorteada.
@@ -48,6 +49,7 @@ Pendências:
 - Localizar as definições ausentes de procedures e contratos SQL.
 - Mapear parâmetros, joins, filtros, writes e transações.
 - Comparar as consultas com os campos e tipos dos dois DDLs.
+- Reconstituir os fragmentos concatenados de SQL-STATEMENTS.csv, separando instruções completas de trechos e valores em runtime.
 - Revisar os probes read-only de metadados em loto@loto/tests/legacy-equivalence; não executá-los até confirmar uma cópia isolada e a autorização operacional.
 - Documentar divergências entre dbBingo e dvVideoBingo sem misturar seus domínios.
 
