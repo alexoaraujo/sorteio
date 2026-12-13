@@ -52,3 +52,16 @@ importam MSVBVM60.DLL e exportam os quatro pontos de entrada COM usuais.
 4. Nenhum componente foi executado, registrado no Windows, alterado ou
    recompilado. Nao foram reconstruidos corpos C/C++ ou VB6 nativos de
    bibliotecas de terceiros.
+
+
+## Revisão por inspeção direta dos binários — 2026-12-13
+
+Os 31 artefatos foram lidos estaticamente por cabeçalhos, seções PE, imports e strings ANSI. Confirma-se que 30 são PE32 x86 (Machine 0x014C) e STDOLE2.TLB é Type Library standalone. Evidências detalhadas e Git blob SHAs: [ANALISE_ESTATICA_BINARIOS_2026-12-13.md](ANALISE_ESTATICA_BINARIOS_2026-12-13.md).
+
+- ssdw3bo.ocx: strings confirmam BeforeUpdate/AfterUpdate, BeforeColUpdate/AfterColUpdate, BatchUpdate, CancelUpdate e UpdateError.
+- todg6.ocx: objetos internos de colunas, group columns, seleção, layouts e row buffer; tdbgpp.dll (print) e todgub6.dll (unbound OLE DB).
+- tidate6/tinumb6/titime6.ocx: recursos DataBind/ValidateMode/TabAction, calendário, spin e dropdown; tibase6/tishare6 como módulos compartilhados.
+- SASMTP.dll: ISMTPMail/ISMTPDictionary, ProgIDs e CLSIDs SoftArtisans; sem uso direto confirmado.
+- SSLstBar.ocx: SSListBar/SSListItem e referência textual a SSPng2.dll; sem import estático comprovado pela string.
+
+A extração de strings não equivale a descompilação de funções. Nenhum binário comercial teve pseudocódigo nativo integral recuperado nesta etapa.
