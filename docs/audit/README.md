@@ -48,7 +48,8 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 4. Sorteio.vdd contém símbolos SortearTodasBolas, SortearBolaOLD e ProxSorteio.
 5. Proc_15_21_4BCDF0 atualiza a apresentação da bola e o painel de bolas recentes.
 6. dbBingo.sql contém a tabela BolasRodada, sem PK, FK ou índice declarado no DDL.
-7. A varredura UTF-16LE de Sorteio.exe recuperou rsAcompanhaRodada e o SELECT TOP 1 em BolasRodada; também recuperou sp_BolaSorteada e outras 23 referências sp_*.
+7. dbBingo.sql define BolasRodada com ID_Rodada int, BolaNum tinyint, BolaSorteada tinyint e Fl_Cancelada int; sem PK/FK/índice declarado.
+8. A varredura UTF-16LE de Sorteio.exe recuperou rsAcompanhaRodada e o SELECT TOP 1 em BolasRodada; também recuperou sp_BolaSorteada e outras 23 referências sp_*.
 8. Gerencial.bas contém duas consultas SELECT adicionais a BolasRodada, ambas filtrando Fl_Cancelada = 0 e ordenando por BolaNum; também mapeia BolaSorteada ao relatório rptResumoRodada.
 9. Sorteio.exe contém 62 objetos de consulta, recordset e procedure nomeados; o inventário está em SQL-OBJECTS.csv.
 10. Proc_11_0 configura sete nomes únicos e repete quatro em um segundo bloco ADO para qryBINGO/sp_SORTEIO; o contrato inferido está em SQL-PARAMETERS.csv.
