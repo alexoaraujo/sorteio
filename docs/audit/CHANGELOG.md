@@ -66,3 +66,13 @@
 - Registradas as variantes em RELATED-REPOSITORY.md; bin/new e bin/res mantêm hashes distintos e não foram equiparadas.
 - Não foi executado binário nem recuperado corpo IL nessa etapa.
 - Atualizado EVIDENCE-REGISTER.csv.
+
+
+## 2026-12-12 — Evidência O: temporizadores e SQL inline
+
+- tmrSorteio_Timer desativa o timer, chama Proc_15_19 e reativa tmrIniSorteio.
+- tmrIniSorteio_Timer compara a programação; no ramo de horário perdido atualiza Rodadas.Fl_Interrompida = -1; também controla tmrSorteio.
+- Proc_15_45 atualiza Rodada_Config.Dt_ProxTurno e chama VerHorarioSorteio/ProxSorteio para interface.
+- Não foi encontrado timer explícito por bola nem chamada comprovada de persistência em BolasRodada nesses eventos.
+- Inventariadas 75 linhas com tokens/fragmentos SQL em Sorteio.bas e adicionadas três leituras completas de BolasRodada em SQL-STATEMENTS.csv.
+- Criado SQL-STATEMENTS.csv; atualizados SORTEIO-ALGORITHM.md, SQL-SCHEMAS.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
