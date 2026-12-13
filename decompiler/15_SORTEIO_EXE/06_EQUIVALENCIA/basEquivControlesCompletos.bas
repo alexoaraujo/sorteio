@@ -116,4 +116,6 @@ Public Sub TestarControlesCompletos()
     Verificar ControlePorSlotRecuperado("frmSorteioRandomico", &H2F8&) = "", "FORM_SENTINEL_NOT_ACCESSOR"
     Verificar ControlePorSlotRecuperado("UnknownForm", &H3A0&) = "", "FORM_SCOPE_UNKNOWN"
     Verificar MembroDispatchRecuperado("_DSSDBCombo", &H8001000D) = "", "EXTENDER_ID_UNRESOLVED"
+    Verificar MembroVtableControleRecuperado("_Timer", &H5C&) = "Enabled.put", "004B7CF3_TIMER"
+    Verificar MembroVtableControleRecuperado("_App", &H5C&) = "", "TIMER_RECEIVER_SCOPE"
 End Sub
