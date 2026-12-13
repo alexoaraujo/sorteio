@@ -3,6 +3,8 @@
 Data: 2026-12-13  
 Branch: `decompiler`
 
+> **Revisão posterior:** [RECONSTRUCAO_NATIVA_XREFS_META.md](RECONSTRUCAO_NATIVA_XREFS_META.md) substitui a síntese dos quatro métodos abaixo quando houver divergência; contém os endereços e bytes dos dumps integrais.
+
 > **Escopo e fidelidade:** este documento é uma tradução explicativa parcial dos excertos x86 versionados em `decompiler/08_DESASSEMBLY` e das assinaturas/TypeLibs. Não é código-fonte VB6 original. Tipos Variant, nomes de slots COM e semântica de negócio não demonstrados permanecem explicitamente desconhecidos.
 
 ## 1. ctrlPainel.ocx
@@ -19,19 +21,19 @@ Bola(numero, flagSorteada):
 
     se flagSorteada != 0:
         aplicar CorUltimaSorteada ao número atual
-        ativar estado booleano do objeto COM (slot +0x144)
-        aplicar CorSorteada à bola anteriormente armazenada
+        definir BackStyle=1 (slot +0x144); aplicar cor de fundo auxiliar +0x6C
+        se última != 0, aplicar CorSorteada e cor de fundo auxiliar +0x4C à bola anteriormente armazenada
         armazenar numero como última bola (+0x8C)
     senão:
         aplicar CorNaoSorteada ao número indicado
-        escrever False/0 no estado booleano do objeto COM (slot +0x144)
+        definir BackStyle=0 (slot +0x144)
 
     liberar temporários COM e propagar erros HRESULT
 ```
 
 **Limites da inferência:**
 - O argumento de flag é lido como WORD e comparado com zero.
-- O trecho mostra chamadas COM indiretas; o slot `+0x144` ainda não foi mapeado com segurança para um nome de propriedade.
+- O trecho mostra chamadas COM indiretas; o slot `+0x144` foi correlacionado com `_Label.BackStyle` por IID e IDL externa.
 - A interpretação exata da sequência de recoloração e do objeto usado em cada chamada depende da recuperação das vtables e dos blocos completos.
 - Não inferir aqui regra de sorteio, persistência ou premiação.
 
@@ -44,10 +46,10 @@ ZeraPainel():
     ultimaBola = 0
     para numero de 1 até 90:
         aplicar CorNaoSorteada ao controle do numero
-        definir estado booleano do controle como 0
+        definir BackStyle do controle como 0
 ```
 
-O excerto atual documenta o comportamento geral, mas não inclui desmontagem integral deste método. As legendas dos números não são apagadas no trecho analisado.
+O dump integral disponível e seus bytes foram publicados em 08_DESASSEMBLY. As legendas dos números não são apagadas no trecho analisado.
 
 ## 2. ctrlCartela15.ocx
 
@@ -86,8 +88,8 @@ Inicializa(corPadraoNumero, corPadraoFundo,
 | Método | Evidência atual | Próxima verificação |
 |---|---|---|
 | `TrocaCores` (0x1100BE90) | Stub registra testes `IsMissing` nos oito argumentos | Confirmar branches e campos escritos no dump completo |
-| `NumerosCartela` (0x1100C730) | Stub registra SAFEARRAY, título e chamada COM final | Recuperar limites, índices e tratamento de array |
-| `Sorteado` (0x1100CB30) | Stub registra máscara de 15 bits e limiar de quatro bits | Confirmar laços, comparações e cores aplicadas |
+| `NumerosCartela` (0x1100C730) | SAFEARRAY, limites, título, índice 1..15 e slot +0x7B0 | Resolver destino do slot |
+| `Sorteado` (0x1100CB30) | Máscara de 15 bits, limiar >=4 por grupo de cinco, cores e imagens | Resolver getters de imagem |
 
 ## 3. Próximos passos técnicos
 
