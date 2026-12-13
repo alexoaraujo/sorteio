@@ -58,3 +58,33 @@ significa apenas que nao ha referencia direta confirmada nesta revisao.
 ## Correlação com imports/strings — 2026-12-13
 
 A inspeção dos binários confirmou os controles já identificados no VBP e acrescentou evidência de recursos internos: Data Widgets expõe eventos de edição/atualização; True DBGrid tem objetos de colunas/seleção/layout e módulos auxiliares de impressão/unbound OLE DB; True DBInput expõe validação/data binding e compartilha tibase6.dll/tishare6.dll. SSLstBar e gtdate32 continuam sem uso direto confirmado; SASMTP também não possui referência direta no VBP/forms inspecionados. Ver [ANALISE_ESTATICA_BINARIOS_2026-12-13.md](ANALISE_ESTATICA_BINARIOS_2026-12-13.md).
+
+## Correlação confirmada com frmSorteioRandomico.frm — 2026-12-13
+
+Os getters internos do formulário foram associados pela concordância entre objeto retornado e DISPIDs das TypeLibs:
+- \`frmSorteioRandomico +0x39C\` → \`Bilhete\` / \`ctrlCartela15\`.
+- \`frmSorteioRandomico +0x3D0\` → \`Painel\` / \`ctrlPainel\`.
+
+| Procedimento | Ação | DISPID | argc | VA helper |
+|---|---|---:|---:|---:|
+| Proc_15_21_4BCDF0 | Bilhete.Inicializa() | 60030009 | 0 | 004BDD2F |
+| Proc_15_21_4BCDF0 | Painel.CorSorteada=&HFFFFFF | 68030002 | — | 004BDDA9 |
+| Proc_15_21_4BCDF0 | Painel.CorUltimaSorteada=&HFFFFFF | 68030001 | — | 004BDDF3 |
+| Proc_15_21_4BCDF0 | Painel.CorNaoSorteada=&HC0C0C0 | 68030000 | — | 004BDE3D |
+| Proc_15_21_4BCDF0 | Painel.ZeraPainel() | 60030006 | 0 | 004BDE58 |
+| Proc_15_38_4D0750 | Painel.Bola(numero_atual, True) | 60030005 | 2 | 004D0BEB |
+| Proc_15_41_4D38A0 | Bilhete.NumerosCartela(array15, mask, bilhete) | 6003000D | 3 | 004D3C99 |
+
+As chamadas usam \`__vbaLateIdCall\`/\`__vbaLateIdSt\` (IDispatch/late binding), não chamadas diretas aos slots de vtable dos OCXs.
+
+### Argumentos recuperados
+
+- \`Painel.Bola\`: primeiro VARIANT VT_I2 derivado do campo do formulário \`+0xA0\`; segundo VT_BOOL com valor \`-1\` (True). A implementação do OCX dereferencia Integer e Boolean.
+- \`Bilhete.NumerosCartela\`: primeiro argumento \`SAFEARRAY(BSTR)\` de 15 elementos (\`VT_ARRAY | VT_BYREF | VT_BSTR\`); segundo máscara Integer (\`VT_BYREF | VT_I2\` no VARIANT do chamador); terceiro BSTR opcional (\`VT_BYREF | VT_BSTR\`).
+- \`Bilhete.Inicializa\`: chamado com zero argumentos, embora a TypeLib declare seis Optional ByRef Variant; o corpo nativo não lê esses parâmetros.
+
+### Chamadas internas/ausências
+
+- \`NumerosCartela\` chama \`Sorteado\` internamente pelo slot \`+0x7B0\`; a TypeLib confirma \`Sorteado\`, DISPID \`0x6003000E\`.
+- \`TrocaCores\` também reaplica a máscara chamando \`Sorteado\`.
+- Não foi encontrada chamada direta do formulário para \`TrocaCores\` (6003000A) ou \`Sorteado\` (6003000E); a ausência vale para o listing recuperado, não para todos os builds.
