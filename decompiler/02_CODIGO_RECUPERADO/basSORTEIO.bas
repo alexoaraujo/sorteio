@@ -45,3 +45,9 @@ Option Explicit
 ' 004A5D70 executa sp_EfetivaCompraCartelas, nao sp_CompraCartelas.
 ' 004A4860 tem tres InputOutput, com copyback Date/Long/Integer.
 ' Ver basContratosADO.reconstrucao.bas e ../11_SQL/ADO_AUXILIARES_PARAMETROS.csv.
+
+' REVISAO DA DESMONTAGEM: Main/basSORTEIO aparece no contexto de erro
+' em 004ADA8C/004ADA9A, dentro da entrada 004ACC40 exportada em qryBINGO.
+' Nao assumir que o arquivo basSORTEIO vazio de corpos indica ausencia de Main.
+' O helper de sequencia isolada esta em ../15_SORTEIO_EXE/02_CODIGO/SORTEIO/.
+' Nenhuma conexao ou inicializacao de producao foi reconstruida aqui.
