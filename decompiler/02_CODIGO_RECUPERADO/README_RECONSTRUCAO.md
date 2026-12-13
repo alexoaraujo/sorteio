@@ -341,3 +341,8 @@ Consultar [reconstrução nativa e referências cruzadas](COM/RECONSTRUCAO_NATIV
 - [25 registros da TypeLib](COM/TYPELIB_MEMBROS_META.csv)
 
 Fontes VB6 reconstruídos, não originais; a geometria e a integração de eventos são aproximações. As chamadas do formulário foram correlacionadas pelo DISPID e os quatro métodos validados por desmontagem independente objdump; compilação VB6, Ghidra e compatibilidade binária não confirmadas. Project.vbp, .frm, .ctx, .123 e binários originais preservados.
+
+
+## Consolidação entre branches — contratos ADO
+
+[basContratosADO.reconstrucao.bas](basContratosADO.reconstrucao.bas) consulta offline cinco binders por VA, com 14 parâmetros e três copybacks. Não executa SQL nem integra o Project.vbp. [Relatório e proveniência](../11_SQL/CONSOLIDACAO_BRANCHES_20261213.md). Os comentários de qryBINGO.bas, basSORTEIO.bas e basSORTEIO.stubs.bas foram corrigidos; instruções nativas preservadas.
