@@ -1,0 +1,43 @@
+# Fase de equivalencia — bancada VB6 isolada
+
+## Escopo e execucao
+
+Este projeto e uma bancada de regressao dos recortes recuperados, nao o projeto Sorteio original e nao um oraculo do binario. Abra `SorteioEquivalencia.vbp` em VB6 SP6 licenciado numa VM Windows de 32 bits ou ambiente Windows compativel, sem acesso a banco, rede de producao, credenciais ou OCXs do sistema. Use uma copia descartavel do checkout completo de `15_SORTEIO_EXE`, mantendo os caminhos relativos. Nao abra o VBP original para este teste.
+
+1. Confira os blobs de fontes em VALIDACAO_MODULOS.json e os sete testes originais em MANIFESTO_TESTES.json. Se o checkout alterar fins de linha, compare os blobs do Git (git ls-tree), nao os hashes dos arquivos normalizados.
+2. Abra o VBP. Se houver referencia padrao do runtime ausente, registre a mensagem e a versao/locale do ambiente; nao adicione ADO, Sheridan, drivers ou referencias de producao para contornar.
+3. Compile com File > Make SorteioEquivalencia.exe. Registre erros de compilacao e nao use um EXE antigo. O projeto tem somente 20 modulos BAS (18 recortes e 2 da bancada) e uma classe mock.
+4. Remova qualquer equivalencia.log anterior na pasta de teste; execute somente o novo SorteioEquivalencia.exe. O Sub Main cria equivalencia.log ao lado do executavel. Nao execute Sorteio.exe original neste passo.
+5. Confira 242 linhas PASS, zero FAIL/ERROR/COUNT_MISMATCH, TOTAL=242, FAILURES=0 e RESULT=PASS, com as contagens de MANIFESTO_TESTES.json. Log incompleto ou ausente nao e aprovacao. Repita em pt-BR e en-US, registrando separadores e versao do runtime. Preserve erros e divergencias, nao ajuste expectativas para forcar sucesso.
+
+Debug.Assert pode ser removido da compilacao; por isso 178 instrucoes anteriores foram convertidas em chamadas explicitas de Verificar, mantendo as expressoes e os testes originais. Foram adicionadas 14 verificacoes sobre estado e timer com mock. Existem 192 sites estaticos, mas 242 avaliacoes previstas (duas assercoes executadas 26 vezes no laco de catalogo).
+
+A classe clsControleMock registra Enabled=False, Text=..., Enabled=True. O caso com falha injetada em Text verifica o estado parcial do adaptador (relogio avancado, timer desabilitado, erro propagado). Isso expoe uma lacuna do handler recuperado, nao comprova que o original se comporte assim. O runner usa contagem por suite e registra erros; uma falha interrompe apenas a suite corrente. Nenhum objeto ADODB e instanciado.
+
+## Comparacao aritmetica executada nesta revisao
+
+VALIDACAO_MODELO_CURRENCY.json: 56 pares de DWORD da matriz de fluxo recompostos em binary64, sem divergencia em relacao aos fatores catalogados; oito rotinas, oito entradas por rotina, 64 vetores, 320 comparacoes de campos, nenhuma divergencia. A comparacao foi entre um interpretador restrito das atribuicoes do modulo VB6 e um modelo independente da matriz de fluxo, ambos com fatores decimais exatos, escala Currency 10000 e arredondamento meio-par. Nao foi execucao VB6/x87. Quatorze vetores contêm pontos medios em pelo menos uma etapa do modelo e exigem confronto com __vbaR8Cy/__vbaFpCy, inclusive sinais negativos. Os quatro caminhos garantidos sao comparados apenas nos tres campos persistidos. Os demais campos zerados do modelo nao representam escrita nativa. Produtos intermediarios nao lidos e efeitos de overflow/handler ainda exigem verificacao. Entradas sao sinteticas; nao se trata de validacao financeira operacional.
+
+## Gates de equivalencia
+
+| Gate | Estado nesta revisao | Criterio de aceitacao |
+|---|---|---|
+| G0 Inventario | concluido para 94 entradas prioritarias | VA, evidencia, fonte e status |
+| G1 Bancada | estrutura conferida | referencias presentes, suites e contagens verificadas |
+| G2 Compilacao VB6 | pendente | compilacao limpa em ambiente identificado |
+| G3 Regressao dos recortes | pendente VB6 | log completo, casos de erro, locale, arredondamento |
+| G4 Diferencial nativo | pendente | mesmos dados sinteticos, retornos, ByRef, sequencia COM, erros e efeitos observaveis no original isolado |
+| G5 Integracao | pendente | equivalencia dos fluxos completos em ambiente de teste e persistencia transacional demonstrada |
+
+Nao promover os estados do manifesto de 94 entradas por aprovacao de um recorte. O diferencial exige oraculo independente (PE original isolado), nao apenas teste do proprio modelo.
+
+Prioridade seguinte: copybacks de sp_SORTEIO (0049EF10) e sp_AtuInfoRodada_Config (004A4860), Variant de retorno de 004A5D70, injecao de falhas e despacho VBGuard 3/4/5; mocks de ADO com identidade/ordem/tipos e sem conexao. Depois resolver os seis contratos de slot, parametros DSX e interfaces Sheridan, e completar Form_Load, programacao, IniciaRodada e FinalizarRodada. Os corpos T-SQL ausentes continuam bloqueadores de equivalencia de persistencia.
+
+## Evidencias
+
+- MANIFESTO_TESTES.json: fontes originais, sites e contagens.
+- VALIDACAO_MODULOS.json: 18 blobs selecionados, 99 declaracoes publicas sem duplicatas, nenhuma ocorrencia de padroes de criacao externa pesquisados (checagem lexical limitada).
+- VALIDACAO_HARNESS.json: 20 modulos, uma classe, 192 IDs unicos, oito wrappers e contagens conferidos.
+- VALIDACAO_MODELO_CURRENCY.json: comparacao decimal executada, dados e resultados.
+
+Nenhuma compilacao VB6, execucao do PE original, conexao SQL ou teste COM real foi realizada nesta revisao. Projeto original, exports, binarios e manifesto de cobertura permanecem inalterados.
