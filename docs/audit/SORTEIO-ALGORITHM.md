@@ -160,25 +160,47 @@ As duas rotinas também chamam GetSaveFileName, o que é compatível com exporta
 
 O ORDER BY BolaNum sem direção explícita usa ASC por padrão no SQL Server. Em conjunto com a consulta de Sorteio.exe que usa BolaNum > ? e ORDER BY BolaNum DESC, isso fortalece a hipótese de BolaNum ser posição/ordinal da sequência e BolaSorteada ser o valor sorteado. Continua sendo inferência até recuperar o writer e os consumidores.
 
-## Contrato parcial do comando qryBINGO / sp_SORTEIO
+## Contrato ADO reconstruído do comando qryBINGO / sp_SORTEIO
 
-Proc_11_0_49EF10 (linhas 9.078–9.602) configura parâmetros de um comando ADO associado ao objeto qryBINGO. O tratamento de erro da rotina identifica o nome sp_SORTEIO. Os parâmetros e códigos observados são:
+O call site interno está confirmado: Proc_15_38_4D0750 (SortearBola) chama Proc_11_0_49EF10 em VA 0x004D13CF / raw offset 0x000D13CF, alvo VA 0x0049EF10. A chamada passa sete referências: ID_Rodada, BolaSorteada, Fl_Cancelar, Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada.
 
-| Ordem | Parâmetro | Código | Tipo ADO compatível |
-|---:|---|---:|---|
-| 1 | ID_Rodada | 3 | adInteger |
-| 2 | BolaSorteada | 17 | adUnsignedTinyInt |
-| 3 | Fl_Cancelar | 11 | adBoolean |
-| 4 | Cd_Jogada | 2 | adSmallInt |
-| 5 | Qt_JogadoresParaBater | 2 | adSmallInt |
-| 6 | Cartela | 8 | adBSTR |
-| 7 | FimRodada | 11 | adBoolean |
+### Interface ADO e execução
 
-A associação dos códigos com os tipos ADO é compatível com DataTypeEnum. ID_Rodada/adInteger coincide com ID_Rodada int no DDL; BolaSorteada/adUnsignedTinyInt coincide com BolaSorteada tinyint. Essa é uma validação estrutural dos tipos do caller, não prova de persistência. O contrato está registrado em SQL-PARAMETERS.csv.
+A ordem da vtable é compatível com ADO Command15/_ADO, _Parameter e Parameters:
+- Command.put_ActiveConnection: vtable +0x28.
+- Command.put_CommandText: +0x30, string sp_SORTEIO.
+- Command.put_Prepared: +0x40, recebe True.
+- Command.Execute: +0x44, VAs 0x0049FC95 e 0x004A08EB.
+- Command.CreateParameter: +0x48.
+- Command.get_Parameters: +0x4C.
+- Command.put_CommandType: +0x50, recebe 4 (adCmdStoredProc).
+- Parameter.get_Value/put_Value: +0x28/+0x2C.
 
-A rotina contém operações de binding e chamadas COM/ADO, mas não foi encontrado call site interno para Proc_11_0 no arquivo BAS. O primeiro bloco apresenta sete nomes com códigos de tipo; um segundo bloco repete Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada sem tipos recuperáveis. Portanto, há sete nomes únicos observados e onze ocorrências de binding em dois blocos, sem confirmação se o segundo bloco representa parâmetros de saída, nova atribuição ou outra etapa. O corpo T-SQL de sp_SORTEIO não está nos DDLs examinados. O contrato permanece INFERRED_FROM_BINDER, não certificado.
+### Sete parâmetros
 
-Os parâmetros ID_Rodada e BolaSorteada sugerem processamento de uma bola dentro de uma rodada; Fl_Cancelar e FimRodada indicam estados de cancelamento/finalização; Cd_Jogada, Qt_JogadoresParaBater e Cartela relacionam o comando à avaliação da jogada/bingo. Não concluir que sp_SORTEIO persiste BolasRodada: essa função ainda não foi provada.
+| Ordem | Nome | DataTypeEnum | Direção | Size | VARTYPE inicial |
+|---:|---|---|---|---:|---|
+| 1 | ID_Rodada | 3 / adInteger | 1 / Input | 0 | 3 / VT_I4 |
+| 2 | BolaSorteada | 17 / adUnsignedTinyInt | 1 / Input | 0 | 17 / VT_UI1 |
+| 3 | Fl_Cancelar | 3 / adInteger | 1 / Input | 0 | 11 / VT_BOOL |
+| 4 | Cd_Jogada | 3 / adInteger | 2 / Output | 0 | 2 / VT_I2 |
+| 5 | Qt_JogadoresParaBater | 3 / adInteger | 2 / Output | 0 | 2 / VT_I2 |
+| 6 | Cartela | 200 / adVarChar | 2 / Output | 255 | 8 / VT_BSTR |
+| 7 | FimRodada | 3 / adInteger | 2 / Output | 0 | 11 / VT_BOOL |
+
+A primeira leitura confundiu VARTYPE dos valores com DataTypeEnum. Os argumentos nativos de CreateParameter(Name, Type, Direction, Size, Value) mostram três Inputs e quatro Outputs. O binder lê os quatro Outputs depois de Execute por Parameters.Item e Parameter.get_Value. O detalhe por VA está em SP-SORTEIO-ADO-PARAMETERS.csv.
+
+O comando executa com Options=-1; os argumentos opcionais RecordsAffected e Parameters estão como VT_ERROR/DISP_E_PARAMNOTFOUND. O corpo T-SQL não está no dbBingo.sql examinado: a busca em 3.148 linhas não localizou CREATE/ALTER PROCEDURE, VIEW, TRIGGER ou FUNCTION, nem a string sp_SORTEIO.
+
+### Limites ainda abertos
+
+- Copyback/coerção final dos quatro Outputs para a memória do chamador.
+- Conversão de Fl_Cancelar (adInteger com valor VT_BOOL) para a coluna Fl_Cancelada int.
+- Conversão de FimRodada (adInteger Output) para a flag booleana consumida pelo chamador.
+- Efeito real de sp_SORTEIO em BolasRodada, inclusive geração de Chave e BolaNum.
+- Transação, atomicidade, cancelamento, rollback e recuperação.
+
+Referências de interface/contrato: Wine msado15 IDL, MinGW adoint.h, CreateParameter, DataTypeEnum e ParameterDirectionEnum na documentação Microsoft Learn.
 
 ## Máquina de estados dos temporizadores
 
