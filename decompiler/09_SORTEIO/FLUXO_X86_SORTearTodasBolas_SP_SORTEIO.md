@@ -182,3 +182,45 @@ Executável analisado: Sorteio.exe, PE32 x86, SHA-256 73cede2c98e088e0259e760f29
 ```
 
 No binder em 0x004A3EE0, o comando usa CommandType=4 (adCmdStoredProc), CommandText aponta para sp_FinalizaRodada e o parâmetro ID_Rodada é adInteger/Input. Command.Execute ocorre em 0x004A42EB e 0x004A4569 nos ramos de criação/reutilização.
+
+
+## Revisao do PE: procedures auxiliares e limite da recuperacao — 2026-12-13
+
+A listagem `Sorteio/decompile/Sorteio.bas` contem os CommandText abaixo.
+Os enderecos sao VAs dos binders; os call sites sao instrucoes do consumidor
+ou de rotinas de estado do formulario.
+
+| Procedure | Binder VA | Call site(s) recuperados | Parametros ADO observados |
+|---|---:|---|---|
+| `sp_SORTEIO` | `0x0049EF10` | `0x004D13CF` | 3 Input + 4 Output; ver CSV |
+| `sp_FinalizaRodada` | `0x004A3EE0` | `0x004D1F3F` | `ID_Rodada` adInteger Input |
+| `sp_NovaRodada` | `0x004A11E0` | `0x004BABF2` | `Cd_Rodada` adSmallInt; `Dt_IniSorteio` adDate |
+| `sp_AtuStatusRodada` | `0x004A9530` | `0x004CE92D` | `StatusRodada` adSmallInt; `Fl_Interrompida` adBoolean; `ID_Rodada` adInteger |
+| `sp_InterrompeRodada` | `0x004AA570` | `0x004B0D9A` | `ID_Rodada` adInteger |
+| `sp_RestartaVendaRodada` | `0x004AAF50` | `0x004BBF3B` | `ID_Rodada` adInteger |
+| `sp_AtuTempoRodada` | `0x004AB930` | `0x004B9AE4` | `ID_Rodada` adInteger |
+| `sp_AtuInfoRodada_Config` | `0x004A4860` | `0x004D5F47`, `0x004D6E29` | `Data` adDate; `Id_Programacao` adInteger; `Cd_Rodada` adSmallInt |
+| `sp_AtualizaSituacaoProgramacao` | `0x004A3230` | diversos; ver relatório | `Data` adDate; `Situacao` adSmallInt |
+| `sp_CompraCartelas` | `0x004A5D70` | `0x004BE95A`, `0x004BF158` | não consolidado |
+| `sp_Creditos` | `0x004D7D70` | nenhum caller recuperado | não consolidado |
+
+A string `sp_BolaSorteada` aparece na tabela de strings do PE, mas não
+há binder/call site correspondente na listagem VB6 examinada. Não tratá-la
+como implementação alternativa de `sp_SORTEIO`.
+
+### Ausência dos corpos T-SQL no executável
+
+A busca na listagem VB6 de 24.574 linhas não encontrou
+`CREATE PROCEDURE`, `ALTER PROCEDURE`, `BolasRodada`,
+`BolaNum` ou `Fl_Cancelada`. O executável configura comandos ADO e
+invoca nomes de procedures; os corpos server-side residem no SQL Server
+ou em scripts de implantação/backup não presentes no PE.
+
+A listagem também mostra SQL inline para `GanhadoresRodada` e
+`UPDATE Jogador.Premios` na finalização. Isso é código cliente e não
+revela o corpo de `sp_FinalizaRodada`.
+
+O identificador `5019e05de395fb5f3878bb2cc6ec959b7fc03f49` citado em
+inventários Git é o blob SHA do Git, não hash criptográfico do PE.
+O SHA-256 do executável registrado na auditoria é
+`73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`.
