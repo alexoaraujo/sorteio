@@ -1,0 +1,30 @@
+{
+  "source_commit": "577dcd454b340c5be9d7009c14fe058e35bb296e",
+  "verified_snapshot_commit": "1e3e01636d5df193bd43d0188ea0a7f728786e45",
+  "manifest": {
+    "assertion_sites": 1416,
+    "sum_suite_count": 1416,
+    "expected_evaluations": 1470,
+    "sum_suite_expected": 1470,
+    "suites": 31,
+    "test_modules": 28,
+    "matching_test_module_blobs": 28
+  },
+  "executor": {
+    "suite_calls": 31,
+    "suite_definitions": 31,
+    "sum_expected": 1470,
+    "manifest_suite_mismatches": 0,
+    "pass_gate_expected": 1470
+  },
+  "vbp": {
+    "component_references": 70,
+    "missing": 0
+  },
+  "prior_checkpoint_header": "1445 evaluations and 30 suites — stale compared with manifest/executor",
+  "static_reconciliation": "PASS",
+  "compiled": false,
+  "executed": false,
+  "certified_va": 0,
+  "original_files_changed": 0
+}
