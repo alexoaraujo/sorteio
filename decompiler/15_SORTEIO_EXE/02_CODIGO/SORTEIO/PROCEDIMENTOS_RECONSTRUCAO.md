@@ -2822,3 +2822,8 @@ Consultar [REVISAO_PRIORITARIA_ESTADO.md](REVISAO_PRIORITARIA_ESTADO.md) para os
 - [INICIA_FINALIZA_RODADA.md](INICIA_FINALIZA_RODADA.md): Form_Load, gate de IniciaRodada e processamento de ganhadores em FinalizarRodada.
 - [basTimerComSlotsRecuperados.bas](basTimerComSlotsRecuperados.bas): wrappers isolados dos métodos Timer/Label/TextBox/Recordset.
 - [basFinalizaRodadaClienteRecuperado.bas](basFinalizaRodadaClienteRecuperado.bas): montagem offline do UPDATE de Jogador.Premios.
+
+
+## Revisão de agenda e consultas
+
+Quatro novos recortes: Form_Unload (004B6F90), VerRodadaJogoValido (004CFD50), ProxSorteio (004D5EC0) e ProximaProgramacao (004D6DA0); ver [relatório](REVISAO_AGENDA_CONSULTAS.md) e [fonte](basAgendaEstadoRecuperado.bas). Inclui refinamento da concatenação do título de Form_Load e hipótese chkEnviarEmail, sem afirmar nomes de DISPIDs ainda não confirmados.
