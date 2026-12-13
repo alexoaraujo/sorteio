@@ -1,0 +1,111 @@
+# EXCERTO — ctrlPainel.ocx / Bola
+# Origem: Loto_extracted/Sorteio/ctrlPainel.ocx
+# Ferramenta: GNU objdump -d -Mintel
+# Endereço inicial do método: 0x1100B230
+# Este arquivo é um excerto, não a desmontagem completa.
+
+1100b230 <.text+0xa230>:
+1100b230: 55                    push   ebp
+1100b231: 8b ec                 mov    ebp,esp
+1100b233: 83 ec 0c              sub    esp,0xc
+1100b236: 68 06 11 00 11        push   0x11001106
+1100b23b: 64 a1 00 00 00 00     mov    eax,fs:0x0
+1100b241: 50                    push   eax
+1100b242: 64 89 25 00 00 00 00  mov    DWORD PTR fs:0x0,esp
+1100b249: 83 ec 30              sub    esp,0x30
+1100b24c: 53                    push   ebx
+1100b24d: 56                    push   esi
+1100b24e: 57                    push   edi
+1100b24f: 89 65 f4              mov    DWORD PTR [ebp-0xc],esp
+1100b252: c7 45 f8 e0 10 00 11  mov    DWORD PTR [ebp-0x8],0x110010e0
+1100b259: 33 db                 xor    ebx,ebx
+1100b25b: 89 5d fc              mov    DWORD PTR [ebp-0x4],ebx
+
+# O terceiro argumento de pilha é lido como WORD e comparado a zero.
+1100b267: 8b 4d 10              mov    ecx,DWORD PTR [ebp+0x10]
+1100b26a: 89 5d e8              mov    DWORD PTR [ebp-0x18],ebx
+1100b26d: 89 5d e4              mov    DWORD PTR [ebp-0x1c],ebx
+1100b270: 66 39 19              cmp    WORD PTR [ecx],bx
+1100b273: 0f 84 7f 02 00 00     je     0x1100b4f8
+
+# O fluxo usa chamadas indiretas por interfaces/vtables COM.
+1100b279: 8b 16                 mov    edx,DWORD PTR [esi]
+1100b27b: 56                    push   esi
+1100b27c: ff 92 a8 03 00 00     call   DWORD PTR [edx+0x3a8]
+1100b282: 50                    push   eax
+1100b283: 8d 45 e8              lea    eax,[ebp-0x18]
+1100b286: 50                    push   eax
+1100b287: ff 15 24 10 00 11     call   DWORD PTR ds:0x11001024
+
+# Caminho do branch para 0x1100b4f8.
+1100b4f8: 8b 06                 mov    eax,DWORD PTR [esi]
+1100b4fa: 56                    push   esi
+1100b4fb: ff 90 a8 03 00 00     call   DWORD PTR [eax+0x3a8]
+1100b501: 8d 4d e8              lea    ecx,[ebp-0x18]
+1100b504: 50                    push   eax
+1100b505: 51                    push   ecx
+1100b506: ff 15 24 10 00 11     call   DWORD PTR ds:0x11001024
+
+# Escrita de estado/valor em interface COM e epílogo.
+1100b590: 8b 55 0c              mov    edx,DWORD PTR [ebp+0xc]
+1100b593: 8d 4d e4              lea    ecx,[ebp-0x1c]
+1100b596: 8b f0                 mov    esi,eax
+1100b598: 51                    push   ecx
+1100b599: 66 8b 0a              mov    cx,WORD PTR [edx]
+1100b59c: 8b 06                 mov    eax,DWORD PTR [esi]
+1100b59e: 51                    push   ecx
+1100b59f: 56                    push   esi
+1100b5a0: ff 50 40              call   DWORD PTR [eax+0x40]
+1100b5a3: 85 c0                 test   eax,eax
+1100b5a5: db e2                 fnclex
+1100b5a7: 7d 0b                 jge    0x1100b5b4
+1100b5a9: 6a 40                 push   0x40
+1100b5ab: 68 b0 1d 00 11        push   0x11001db0
+1100b5b0: 56                    push   esi
+1100b5b1: 50                    push   eax
+1100b5b2: ff d7                 call   edi
+1100b5b4: 8b 45 e4              mov    eax,DWORD PTR [ebp-0x1c]
+1100b5b7: 6a 00                 push   0x0
+1100b5b9: 50                    push   eax
+1100b5ba: 8b f0                 mov    esi,eax
+1100b5bc: 8b 10                 mov    edx,DWORD PTR [eax]
+1100b5be: ff 92 44 01 00 00     call   DWORD PTR [edx+0x144]
+1100b5c4: 85 c0                 test   eax,eax
+1100b5c6: db e2                 fnclex
+1100b5c8: 7d 0e                 jge    0x1100b5d8
+1100b5ca: 68 44 01 00 00        push   0x144
+1100b5cf: 68 c0 1d 00 11        push   0x11001dc0
+1100b5d4: 56                    push   esi
+1100b5d5: 50                    push   eax
+1100b5d6: ff d7                 call   edi
+1100b5d8: 8d 45 e4              lea    eax,[ebp-0x1c]
+1100b5db: 8d 4d e8              lea    ecx,[ebp-0x18]
+1100b5de: 50                    push   eax
+1100b5df: 51                    push   ecx
+1100b5e0: 6a 02                 push   0x2
+1100b5e2: ff d3                 call   ebx
+1100b5e4: 83 c4 0c              add    esp,0xc
+1100b5e7: 68 03 b6 00 11        push   0x1100b603
+1100b5ec: eb 14                 jmp    0x1100b602
+1100b5ee: 8d 55 e4              lea    edx,[ebp-0x1c]
+1100b5f1: 8d 45 e8              lea    eax,[ebp-0x18]
+1100b5f4: 52                    push   edx
+1100b5f5: 50                    push   eax
+1100b5f6: 6a 02                 push   0x2
+1100b5f8: ff 15 14 10 00 11     call   DWORD PTR ds:0x11001014
+1100b5fe: 83 c4 0c              add    esp,0xc
+1100b601: c3                    ret
+1100b602: c3                    ret
+1100b603: 8b 45 08              mov    eax,DWORD PTR [ebp+0x8]
+1100b606: 50                    push   eax
+1100b607: 8b 08                 mov    ecx,DWORD PTR [eax]
+1100b609: ff 51 08              call   DWORD PTR [ecx+0x8]
+1100b60c: 8b 45 fc              mov    eax,DWORD PTR [ebp-0x4]
+1100b60f: 8b 4d ec              mov    ecx,DWORD PTR [ebp-0x14]
+1100b612: 5f                    pop    edi
+1100b613: 5e                    pop    esi
+1100b614: 64 89 0d 00 00 00 00  mov    DWORD PTR fs:0x0,ecx
+1100b61b: 5b                    pop    ebx
+1100b61c: 8b e5                 mov    esp,ebp
+1100b61e: 5d                    pop    ebp
+1100b61f: c2 0c 00              ret    0xc
