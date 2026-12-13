@@ -17,10 +17,10 @@ Public Sub TestarAdoCopybacksMock()
     Set P = C.CreateParameter("FimRodada", 3, 2, 0, CLng(-1))
     C.Parameters.Append P
     Call Verificar((C.Parameters.Count = 4), "ado:out-count")
-    Call Verificar((C.Parameters.Item(3).Tamanho = 255), "ado:out-size")
-    Call Verificar((C.Parameters.Item(1).Direcao = 2), "ado:out-direction")
-    Call CopiarSaidasSpSorteio(C.Parameters.Item(1).Value, C.Parameters.Item(2).Value, _
-        C.Parameters.Item(3).Value, C.Parameters.Item(4).Value, J, Q, T, F)
+    Call Verificar((C.Parameters.Item(2).Tamanho = 255), "ado:out-size")
+    Call Verificar((C.Parameters.Item(0).Direcao = 2), "ado:out-direction")
+    Call CopiarSaidasSpSorteio(C.Parameters.Item(0).Value, C.Parameters.Item(1).Value, _
+        C.Parameters.Item(2).Value, C.Parameters.Item(3).Value, J, Q, T, F)
     Call Verificar((J = 7 And Q = 12 And T = "SYNTHETIC" And F), "ado:four-copybacks")
     ' Segundo argumento falha: o primeiro ja foi gravado.
     J = 0: Q = 99: T = "BEFORE": F = True
@@ -49,10 +49,10 @@ Public Sub TestarAdoCopybacksMock()
     C.Parameters.Append P
     Set P = C.CreateParameter("Cd_Rodada", 3, 3, 4, CInt(4))
     C.Parameters.Append P
-    Call Verificar((C.Parameters.Count = 3 And C.Parameters.Item(1).Direcao = 3), "ado:inout-count")
-    Call Verificar((VarType(C.Parameters.Item(1).Value) = vbDate), "ado:date-type")
-    Call CopiarSaidasAtuInfoRodadaConfig(C.Parameters.Item(1).Value, _
-        C.Parameters.Item(2).Value, C.Parameters.Item(3).Value, D, Id, Cd)
+    Call Verificar((C.Parameters.Count = 3 And C.Parameters.Item(0).Direcao = 3), "ado:inout-count")
+    Call Verificar((VarType(C.Parameters.Item(0).Value) = vbDate), "ado:date-type")
+    Call CopiarSaidasAtuInfoRodadaConfig(C.Parameters.Item(0).Value, _
+        C.Parameters.Item(1).Value, C.Parameters.Item(2).Value, D, Id, Cd)
     Call Verificar((D = R And Id = 65536 And Cd = 4), "ado:three-copybacks")
     Cd = 9
     On Error Resume Next
@@ -92,7 +92,7 @@ Public Sub TestarAdoCacheMock()
     Call Verificar((C.Parameters.Count = 4 And C.CommandType = 4), "cache:contract")
     Set P = C.Parameters.Item("Fl_VendaAntecipada")
     Call Verificar((VarType(P.Value) = vbBoolean And P.Value = True), "cache:create-bool")
-    Call Verificar((C.Parameters.Item(4).Nome = "Fl_ProcessandoPreReserva"), "cache:append-order")
+    Call Verificar((C.Parameters.Item(3).Nome = "Fl_ProcessandoPreReserva"), "cache:append-order")
     Jogador = 3: Qt = 4: A = False: B = True
     LimparTraceMock
     EfetivaCompraCartelasMock Cache, Fabrica, Conexao, Jogador, Qt, A, B
@@ -101,7 +101,7 @@ Public Sub TestarAdoCacheMock()
     Call Verificar((TraceMock() = "Value:Cd_Jogador:3|Value:Qt:2|" & _
         "Value:Fl_VendaAntecipada:2|Value:Fl_ProcessandoPreReserva:2|Execute|"), "cache:reuse-order-types")
     Call Verificar((VarType(P.Value) = vbInteger And P.Value = 0), "cache:reuse-i2")
-    Call Verificar((C.Parameters.Item(4).Value = -1), "cache:reuse-true")
+    Call Verificar((C.Parameters.Item(3).Value = -1), "cache:reuse-true")
     C.FalharExecute = True
     On Error Resume Next
     Err.Clear
