@@ -57,3 +57,8 @@ O IID A4C466B8-499F-101B-BB78-00AA00383CBB identifica _ErrObject; +1C lê Number
 ## Revisão do retorno de 004A5D70
 
 [REVISAO_CICLO_METADADOS.md](../SORTEIO/REVISAO_CICLO_METADADOS.md) registra as referências locais do Variant de retorno, a ausência de atribuição explícita no listing e o descarte do retorno pelos dois call sites de ProcessaPreReserva. Empty é hipótese, não conclusão; falta provar inicialização do frame e excluir aliases. Handler usa 004D89D0, Raise e os sentinelas -2/-1 de __vbaResume. Mantida classificação parcial.
+
+
+## Nova evidência de inicialização do Variant
+
+[RUNTIME_VARIANT_RESUME.md](RUNTIME_VARIANT_RESUME.md): __vbaChkstk zera via REP STOSD os 368 bytes alocados pelo prólogo 004A5D70; inclui var_30/2C/28/24. Inicialização VT_EMPTY demonstrada estaticamente no DLL distribuído, retorno normal Empty fortemente sustentado mas aliases e exceções não eliminados. [Suíte de Recordset](../../06_EQUIVALENCIA/basEquivRecordset.bas) cobre os seis adaptadores de consulta, sem provider; não executada.
