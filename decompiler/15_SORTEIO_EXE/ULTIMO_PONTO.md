@@ -1,14 +1,14 @@
 # ÚLTIMO PONTO — Sorteio Decompiler
 
 Data: 13/12/2026. Branch: decompiler.
-Base da revisão: 7f046c67a77048b3218b2ce00498612291405c89.
+Base da revisão: 6325509ec0a072eea1970d74585e96a302fff94d.
 Conteúdo desta revisão e marcador publicados no mesmo commit atômico.
 O commit do próprio marcador é consultável no histórico da branch.
 
 ## Estado verificado
 
 - 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
-- 61 módulos BAS, 8 classes, 30 suítes, 1056 sites, 1110 avaliações previstas, 0 executadas em VB6.
+- 61 módulos BAS, 8 classes, 30 suítes, 1073 sites, 1127 avaliações previstas, 0 executadas em VB6.
 - ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
 - TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
 - 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
@@ -38,6 +38,8 @@ O commit do próprio marcador é consultável no histórico da branch.
 
 - [Prefixos DSX](02_CODIGO/DATAENVIRONMENT/REVISAO_DSX_PREFIXOS.md), [34 blocos](03_CONTRATOS/DSX_PREFIXOS_COMANDO.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DSX_PREFIXOS.json). 34/34 contagens +22h, 19/19 indicadores de recordset +20h/+2Ch, 79/79 descritores conferidos byte a byte. WORD +04 correlacionado com tipo ADO, sem semântica certificada. 35 novas verificações declarativas; cobertura funcional inalterada. 15 sites/9 comandos mantidos.
 
+- [Grafo DE](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CALL_GRAPH.md), [xref](03_CONTRATOS/DE_GLOBAL_XREF.csv), [arestas](03_CONTRATOS/DE_CALL_GRAPH.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_CALL_GRAPH.json). 64 ocorrências, seis procedimentos, 302 arestas, caminhos indiretos Form_Load e FinalizarRodada corroborados estruturalmente; não prova de execução. 057A e 004A4860 têm contratos diferentes. 17 novas asserções, 6 evidências do manifesto atualizadas, cobertura inalterada. 15 sites/9 comandos, 25 pendentes.
+
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
-Expandir dataflow do receptor 004DC064 em Form_Load e FinalizarRodada, incluindo aliases/slots e binders; recuperar os 25 comandos sem callsite corroborado. Confrontar 057A com 004A4860 sem misturar contratos; resolver campos brutos DSX +04 e prefixo +04/+1C/+28/+2C por evidência independente. Conferir bases de frmFundo, frmImgBola, envJogoBingo; completar ciclo e corpos pendentes. Compilar ProbeRuntime e bancada isolada (1110 avaliações previstas), resolver ABI/58 aliases; atualizar código, documentação, manifesto, cobertura, testes e marcador.
+Expandir rastreamento além dos padrões Me: receptores locais e aliases, outros helpers late-bound e inicialização do DataEnvironment, recuperar os 25 comandos sem site corroborado ou classificar ausência de evidência. Resolver bases frmFundo, frmImgBola e envJogoBingo; revisar predicados que governam 004B4CCA e 004D348C, flags DSX e ABI/58 aliases. Consolidar corpos e recursos originais. Compilar ProbeRuntime e bancada isolada (1127 avaliações previstas); atualizar código, documentação, manifesto, cobertura, testes e marcador.

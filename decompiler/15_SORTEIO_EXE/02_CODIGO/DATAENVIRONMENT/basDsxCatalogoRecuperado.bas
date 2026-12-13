@@ -286,3 +286,25 @@ Public Function DsXPrefix48(ByVal ID As Long) As String
         Case &H00000581: DsXPrefix48 = "1|4|0000"
     End Select
 End Function
+
+' Static edge lookup, not a runtime execution trace.
+Public Function DsXAlvoFluxo(ByVal CallVA As Long) As Long
+    Select Case CallVA
+        Case &H004B4CCA: DsXAlvoFluxo = &H004BF5E0
+        Case &H004B4FE0: DsXAlvoFluxo = &H00481A90
+        Case &H004B550E: DsXAlvoFluxo = &H004BCDF0
+        Case &H004B6988: DsXAlvoFluxo = &H004B7C50
+        Case &H004B69DA: DsXAlvoFluxo = &H004B7730
+        Case &H004B6CE8: DsXAlvoFluxo = &H004D89D0
+        Case &H004B7D99: DsXAlvoFluxo = &H004B4AA0
+        Case &H004BC3FA: DsXAlvoFluxo = &H004BF5E0
+        Case &H004D1F3F: DsXAlvoFluxo = &H004A3EE0
+        Case &H004D2CA4: DsXAlvoFluxo = &H00487650
+        Case &H004D2CC4: DsXAlvoFluxo = &H004B2140
+        Case &H004D33FA: DsXAlvoFluxo = &H004A1DE0
+        Case &H004D3444: DsXAlvoFluxo = &H004A1DE0
+        Case &H004D345F: DsXAlvoFluxo = &H004D64C0
+        Case &H004D348C: DsXAlvoFluxo = &H004BA3C0
+        Case &H004D35CE: DsXAlvoFluxo = &H004D89D0
+    End Select
+End Function

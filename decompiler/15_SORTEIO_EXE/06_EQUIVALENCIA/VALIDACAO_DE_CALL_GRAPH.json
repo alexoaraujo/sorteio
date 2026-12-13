@@ -143,5 +143,9 @@
     "01_DESMONTAGEM/PE_MAP_B_5.txt": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
     "01_DESMONTAGEM/PE_MAP_B_6.txt": "9750fef80ed2686fbb2e166fafa64079d2d2c046",
     "methodlinks": "2bf9a7b909127c2ccb49187c8d11c6b5c10b9ab4"
-  }
+  },
+  "new_assertions": 17,
+  "assertion_sites": 1073,
+  "expected_evaluations": 1127,
+  "test_blob": "6669b9cce2a1b2e2059b67c03379fbbc90e580f4"
 }
