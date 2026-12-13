@@ -1,0 +1,226 @@
+{
+  "scope": "static TypeLib extraction, lexical COM matching, Habilitar operand reconstruction and VB6 regression wiring; not runtime",
+  "base": "49372ceec5eb6d661ee8096fe572e6a4de2db94d",
+  "extraction": {
+    "base": "49372ceec5eb6d661ee8096fe572e6a4de2db94d",
+    "binaries": [
+      {
+        "file": "tidate6.ocx",
+        "sha": "acf162cf1daa51bd1e88b72743be0de16b5201bc",
+        "raw": 193760,
+        "typeinfos": 50,
+        "primary": "ITDBDate",
+        "iid": "A49CE0E2-c0f9-11d2-b0ea-00a024695830",
+        "nf": 122,
+        "nv": 0,
+        "primary_relative_offset": "000011F8",
+        "primary_impl": 1,
+        "primary_data1": "00000001",
+        "parent_candidate": []
+      },
+      {
+        "file": "titime6.ocx",
+        "sha": "b00c834124a6c091d1c12eea22dbe1de1af0c78d",
+        "raw": 177600,
+        "typeinfos": 41,
+        "primary": "ITDBTime",
+        "iid": "66A5AC42-25a9-11d2-9bbf-00a024695830",
+        "nf": 108,
+        "nv": 0,
+        "primary_relative_offset": "00000ED8",
+        "primary_impl": 1,
+        "primary_data1": "00000001",
+        "parent_candidate": []
+      },
+      {
+        "file": "tinumb6.ocx",
+        "sha": "68a52a7249c5dffa2e6678adf8854aaef338f1ec",
+        "raw": 178368,
+        "typeinfos": 40,
+        "primary": "ITDBNumber",
+        "iid": "49CBFCC1-1337-11d2-9bbf-00a024695830",
+        "nf": 101,
+        "nv": 0,
+        "primary_relative_offset": "00000E10",
+        "primary_impl": 1,
+        "primary_data1": "00000001",
+        "parent_candidate": []
+      },
+      {
+        "file": "ctrlCartela15.ocx",
+        "sha": "fd9527b41b5db3dc44b74282bba3bd766b101dfe",
+        "raw": 67412,
+        "typeinfos": 3,
+        "primary": "_ctrlCartela15",
+        "iid": "0D7A3EF8-674c-48e1-92bc-b3656fefdd0e",
+        "nf": 20,
+        "nv": 0,
+        "primary_relative_offset": "00000000",
+        "primary_impl": 1,
+        "primary_data1": "00000001",
+        "parent_candidate": []
+      },
+      {
+        "file": "ctrlPainel.ocx",
+        "sha": "c4171d9e50eb3aa4cfe016d1a478ea44be3b24a4",
+        "raw": 54560,
+        "typeinfos": 3,
+        "primary": "_ctrlPainel",
+        "iid": "2490DFF7-10cb-4411-8094-7a394bae4669",
+        "nf": 5,
+        "nv": 0,
+        "primary_relative_offset": "00000000",
+        "primary_impl": 1,
+        "primary_data1": "00000001",
+        "parent_candidate": []
+      },
+      {
+        "file": "ssa3d30.ocx",
+        "sha": "099b0c15c3101f40f613ef362c407cddab5cb4e0",
+        "raw": 246880,
+        "typeinfos": 58,
+        "primary": "ISSCommand",
+        "iid": "065E6FE7-1bf9-11d2-bae8-00104b9e0792",
+        "nf": 5,
+        "nv": 0,
+        "primary_relative_offset": "0000157C",
+        "primary_impl": 1,
+        "primary_data1": "00000DAC",
+        "parent_candidate": [
+          "ISSButtonBase"
+        ]
+      }
+    ],
+    "typeinfos_tdb": 131,
+    "records_tdb": 999,
+    "primary_functions_tdb": 331,
+    "old_pairs": 152,
+    "old_named": 35,
+    "new_named": 59,
+    "total_named": 94,
+    "pending": 58,
+    "unresolved_by_id": {
+      "80011000": 4,
+      "8001000D": 54
+    },
+    "habilitar_count": 22,
+    "habilitar_inverted": 4,
+    "habilitar_byref": 18,
+    "source_blobs": {
+      "late": "043a99f319244475829b16b9ce1101b6dc511da2",
+      "controls": "2cf9ff72a62d239b2d05789f531102617f755f49",
+      "programacao": "42e535ab11414f132102f91edf6b1a81dade9f61"
+    }
+  },
+  "typeinfos": 131,
+  "raw_member_records": 999,
+  "raw_record_length_checks": true,
+  "primary_functions": [
+    {
+      "interface": "ITDBDate",
+      "functions": 122
+    },
+    {
+      "interface": "ITDBTime",
+      "functions": 108
+    },
+    {
+      "interface": "ITDBNumber",
+      "functions": 101
+    }
+  ],
+  "original_pair_rows_preserved": true,
+  "pair_count": 152,
+  "prior_named": 35,
+  "new_named": 59,
+  "total_named": 94,
+  "pending": 58,
+  "pending_8001000D": 54,
+  "pending_80011000": 4,
+  "habilitar_argument_order_and_modes": true,
+  "habilitar_sites": 22,
+  "habilitar_vt_bool": 4,
+  "habilitar_vt_byref_bool": 18,
+  "entries": 142,
+  "unique_va": 142,
+  "status_counts": {
+    "parcial": 93,
+    "contrato_slot": 14,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 10
+  },
+  "updated_manifest_evidence": 8,
+  "modules": 45,
+  "classes": 8,
+  "suites": 22,
+  "assertion_sites": 544,
+  "expected_evaluations": 598,
+  "new_sites": 39,
+  "runner_sum": 598,
+  "runner_matches": true,
+  "test_pin_matches": true,
+  "vbp_reference": true,
+  "pins": [
+    {
+      "path": "03_CONTRATOS/TDB_INPUT_TYPEINFOS.csv",
+      "blob": "d11fd2789dc2212b27d84383773d00eae6158567"
+    },
+    {
+      "path": "03_CONTRATOS/TDB_INPUT_MEMBROS.csv",
+      "blob": "8b18f8212ba86aedcac5d882e1e5976c3df526ba"
+    },
+    {
+      "path": "03_CONTRATOS/COM_LATEID_CORRELACAO.csv",
+      "blob": "043a99f319244475829b16b9ce1101b6dc511da2"
+    },
+    {
+      "path": "03_CONTRATOS/COM_LATEID_CORRELACAO_V2.csv",
+      "blob": "85ac7a698f61dce424aa78620450a51410e01b1a"
+    },
+    {
+      "path": "03_CONTRATOS/HABILITAR_0049E0A0.csv",
+      "blob": "df3c6badf7fc3021a2086696bb0ce2f0fc953509"
+    },
+    {
+      "path": "03_CONTRATOS/TDB_INPUT_EXTRACAO_RESUMO.json",
+      "blob": "b59ce040972687b82a55265d29e42f2064812f93"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/basObjectInfoRecuperado.bas",
+      "blob": "16cfa3b94707ad3401405b7aca73518dfd160d16"
+    },
+    {
+      "path": "02_CODIGO/PROGRAMACAO/basProgramacaoEstadoRecuperado.bas",
+      "blob": "7fc236fd270478e3e49600ec35bb5ef3240ed2ec"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/REVISAO_TDB_INPUTS_EXTENDER.md",
+      "blob": "edc1f3d76b81ed960e025cab73056dd35cdf5293"
+    },
+    {
+      "path": "00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv",
+      "blob": "df9417b99a6c4de83596e716615b73062fed9059"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTDBInputs.bas",
+      "blob": "4441870a43e85461f3367d5b3a4bdd44c7a73a71"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMain.bas",
+      "blob": "a612c1e70e3da3f737ef62ca090c4e607009e954"
+    },
+    {
+      "path": "06_EQUIVALENCIA/SorteioEquivalencia.vbp",
+      "blob": "cbe02944cf216bb3ad81e617abc69513a0c50a6b"
+    },
+    {
+      "path": "06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+      "blob": "cc87de63ab31c3d393e04f0c773671792b781ad4"
+    }
+  ],
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}
