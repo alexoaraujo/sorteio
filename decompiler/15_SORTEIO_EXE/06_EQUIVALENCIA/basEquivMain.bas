@@ -37,9 +37,10 @@ Public Sub Main()
     Suite8
     Suite9
     Suite10
+    Suite11
     Print #F, "TOTAL=" & CStr(Total)
     Print #F, "FAILURES=" & CStr(Falhas)
-    If Falhas = 0 And Total = 271 Then
+    If Falhas = 0 And Total = 282 Then
         Print #F, "RESULT=PASS"
     Else
         Print #F, "RESULT=FAIL"
@@ -187,6 +188,21 @@ Private Sub Suite10()
     InicioSuite = Total
     TestarAdoCacheMock
     If Total - InicioSuite <> 12 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite11()
+    On Error GoTo Falhou
+    NomeSuite = "TestarFluxoFormularioContrato"
+    InicioSuite = Total
+    TestarFluxoFormularioContrato
+    If Total - InicioSuite <> 11 Then
         Falhas = Falhas + 1
         Print #F, "COUNT_MISMATCH|" & NomeSuite
     End If
