@@ -1,14 +1,14 @@
 # ÚLTIMO PONTO — Sorteio Decompiler
 
 Data: 13/12/2026. Branch: decompiler.
-Base da revisão: 5a44a4ee43edef88c3ca86e01df8a0a828c395c6.
-Último commit de conteúdo antes deste marcador: 95c67c987be3caa0a2c3c6e63fe49c0a7ed3e6ff.
+Base da revisão: 3eab974a3e55f2e15acba98c2aebb8d687975b59.
+Último commit de conteúdo antes deste marcador: 98f6d926e43e43c7c06339357ee2a81da3a28250.
 O commit do próprio marcador é consultável no histórico da branch.
 
 ## Estado verificado
 
 - 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
-- 59 módulos BAS, 8 classes, 29 suítes, 890 sites, 944 avaliações previstas, 0 executadas em VB6.
+- 61 módulos BAS, 8 classes, 30 suítes, 1021 sites, 1075 avaliações previstas, 0 executadas em VB6.
 - ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
 - TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
 - 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
@@ -33,6 +33,9 @@ O commit do próprio marcador é consultável no histórico da branch.
 
 - [Venda/UI/DSX](02_CODIGO/SORTEIO/REVISAO_VENDA_VISUAL_DSX.md), [ControlInfo DE](03_CONTRATOS/DE_CONTROLINFO.csv), [18 pares DSX](03_CONTRATOS/DSX_RECORDSET_COMMANDS.csv), [MethodLinks V4](03_CONTRATOS/FORM_METHODLINKS_V4.csv), [Refresh](03_CONTRATOS/LABEL_REFRESH_CALLS.csv), [LimpaTela](03_CONTRATOS/LIMPA_TELA_EXTRA.csv), [validação](06_EQUIVALENCIA/VALIDACAO_VENDA_VISUAL_DSX.json). 7 bases corroboradas; 3 candidatas. Índices lblBolasRecentes 1..4; _Label.Refresh +1C8; VerValoresVenda usa 052F/0534 e 0434/04FF; gate NOT BOF OR NOT EOF. 18/34 comandos correlacionados; parâmetros complexos não certificados. Fragmentos de declaração não são formulários compiláveis.
 
+
+- [Catálogo DSX completo](02_CODIGO/DATAENVIRONMENT/REVISAO_DSX_COMPLETO.md), [34 comandos](03_CONTRATOS/DSX_COMANDOS_COMPLETO.csv), [79 parâmetros](03_CONTRATOS/DSX_PARAMETROS_COMPLETO.csv), [15 calls](03_CONTRATOS/DSX_CALLS_CORROBORADOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DSX_COMPLETO.json). 19 recordsets, 15 sem recordset declarado; 34/34 nomes/IDs e 79 registros, não equivalência. 9 comandos com calls diretos corroborados; tamanhos e flags brutos, não garantia do provider. 3 bases MethodLink candidatas preservadas.
+
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
-Decodificar os 16 comandos restantes do DSX (incluindo registros sp_ e comandos sem recordset), validar layout dos parâmetros pId_Rodada e demais tipos/direções/tamanhos; cruzar DISPIDs com call sites de IniciaRodada, FinalizarRodada, AchaJogoRodadaAtual e Form_Load. Conferir bases de frmFundo, frmImgBola e envJogoBingo sem impor base Form ao designer. Consolidar fragmentos VB6, preservar designer e recursos originais; completar corpos do ciclo e contratos ADO. Compilar ProbeRuntime e bancada isolada (944 previstas), resolver ABI/58 aliases, manter dez corpos sem tradução até evidência. Atualizar código, documentação, manifesto, cobertura, testes e marcador.
+Expandir o dataflow do receptor DataEnvironment 004DC064 além da janela conservadora, recuperar os callsites dos 25 comandos ainda sem correlação, incluindo Form_Load e FinalizarRodada por chamadas indiretas/binders; validar trailers de 48 bytes e flags dos 79 parâmetros DSX. Confrontar 057A e demais SP do designer com binders ADO manuais sem misturar contratos. Conferir bases de frmFundo, frmImgBola e envJogoBingo; consolidar fragmentos VB6 e recursos sem reserializar DSX por hipótese. Completar ciclo de rodada e corpos pendentes. Compilar fixture ProbeRuntime e bancada isolada (1075 previstas), resolver ABI/58 aliases; atualizar código, documentação, manifesto, cobertura, testes e marcador.
