@@ -315,3 +315,8 @@ Dez GUIObjectInfo ligados à ObjectTable, GUID de GUI coincide 10/10; dois IIDs 
 ## Revisão — venda, interfaces visuais e DSX
 
 122 MethodLinks; 7 bases corroboradas, 3 candidatas; cinco novas âncoras por assinatura/callsite. _Label.Refresh +1C8 (17 sites, 12 procedimentos); 10 operações complementares de LimpaTela, índices 1..4. DataEnvironment: 21 registros ControlInfo, 18 pares comando/recordset no DSX, incluindo 052F/0534 e 0434/04FF; 16 comandos restantes e parâmetros complexos pendentes. [Relatório](02_CODIGO/SORTEIO/REVISAO_VENDA_VISUAL_DSX.md), [DSX](03_CONTRATOS/DSX_RECORDSET_COMMANDS.csv), [declarações](02_CODIGO/FORMULARIOS_AUX/DECLARACOES_PUBLICAS_CONSOLIDACAO.md). 59 BAS, 8 classes, 29 suítes, 890 sites, 944 avaliações previstas, zero executadas. 132/142 abordados; 113 traduções parciais/adaptadores; 58 aliases pendentes.
+
+
+## Revisão — catálogo DSX completo
+
+34/34 comandos localizados (19 com recordset, 15 sem recordset declarado), 79 descritores de parâmetros, 33 limites internos verificados e fim do último parâmetro em EOF; 15 calls corroborados (9 comandos distintos), não cobertura integral de callsites. [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DSX_COMPLETO.md), [comandos](03_CONTRATOS/DSX_COMANDOS_COMPLETO.csv), [parâmetros](03_CONTRATOS/DSX_PARAMETROS_COMPLETO.csv), [calls](03_CONTRATOS/DSX_CALLS_CORROBORADOS.csv). Campos raw de tamanho e flags ainda sem prova de semântica completa. 61 BAS, 8 classes, 30 suítes, 1021 sites, 1075 avaliações previstas, 0 executadas. 132/142 abordados; 113 traduções parciais/adaptadores; 3 bases candidatas, 58 aliases pendentes.
