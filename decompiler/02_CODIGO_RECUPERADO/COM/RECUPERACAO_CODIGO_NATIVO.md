@@ -16,6 +16,17 @@
 | ssmedt32/ssprn32/ssr2c.dll | Strings/imports auxiliares Sheridan | Sem decompilação integral |
 | DLLs Microsoft | PE32, imports e strings de runtime | Infraestrutura; não é lógica de negócio |
 
+## Progresso da tradução para pseudocódigo
+
+Foi adicionado [PSEUDOCODIGO_CONTROLES_META.md](PSEUDOCODIGO_CONTROLES_META.md), com reconstruções parciais baseadas nos excertos x86 disponíveis:
+
+- `ctrlPainel.Bola`: ramificação pelo flag, atualização de cores, estado booleano via chamada COM indireta e armazenamento da última bola.
+- `ctrlPainel.ZeraPainel`: síntese do loop 1..90 documentado no dump `.123`.
+- `ctrlCartela15.Inicializa`: laços externos 10..30 e internos 1..5, com índices 11..15, 21..25 e 31..35.
+- `TrocaCores`, `NumerosCartela` e `Sorteado`: pendências de confirmação do fluxo completo mantidas explicitamente.
+
+Esses textos são pseudocódigo explicativo, não código-fonte original. Slots COM ainda não mapeados e semântica não demonstrada permanecem em aberto.
+
 ## Contratos úteis à reconstrução
 
 **Data Widgets:** strings confirmam BeforeUpdate, AfterUpdate, BeforeColUpdate, AfterColUpdate, CancelUpdate, BatchUpdate e UpdateError. Para argumentos e DISPIDs, usar a TypeLib extraída.
@@ -26,4 +37,8 @@
 
 ## Regras de fidelidade
 
-Não criar stubs que aparentem ser código original de fornecedor; não atribuir regras de sorteio, persistência ou premiação aos componentes comerciais. Todo pseudocódigo derivado deve ser marcado como reconstrução parcial. Análise dinâmica somente em VM isolada, sem registrar DLLs antigas na máquina de trabalho. Próximo alvo de alto valor: converter ctrlPainel.123 e ctrlCartela15.123 em pseudocódigo legível com xrefs do EXE.
+Não criar stubs que aparentem ser código original de fornecedor; não atribuir regras de sorteio, persistência ou premiação aos componentes comerciais. Todo pseudocódigo derivado deve ser marcado como reconstrução parcial. Análise dinâmica somente em VM isolada, sem registrar DLLs antigas na máquina de trabalho.
+
+## Próxima etapa técnica
+
+Completar desmontagem e xrefs de `ctrlPainel.ocx` e `ctrlCartela15.ocx`, mapear os slots COM `+0x40` e `+0x144`, e correlacionar índices/controles com `frmSorteioRandomico.frm`.
