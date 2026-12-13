@@ -56,3 +56,8 @@ As contagens anteriores são históricas. Configuração atual: 29 módulos BAS,
 ## Atualização — formulários auxiliares
 
 Configuração atual substitui as contagens históricas: 33 BAS, oito classes, 15 suítes, 288 pontos de verificação e 342 avaliações previstas. Exigir 342 PASS, TOTAL=342, FAILURES=0, RESULT=PASS e ausência de FAIL/ERROR/COUNT_MISMATCH. Conferir referências e hashes em VALIDACAO_FORMULARIOS_AUX.json. basEquivFormulariosAux.bas contém 28 novos casos de estado e contratos, sem SQL, OCX ou produção; inclui virada de dia em DateAdd, conversões ByRef e overflow parcial, além de metadados. Não executado nem compilado. [Relatório](../02_CODIGO/FORMULARIOS_AUX/REVISAO_FORMULARIOS_AUX.md).
+
+
+## Revisão — formulários visuais e diagnóstico VBGuard
+
+Cinco recortes adicionais (00485D00, 00489790, 00489A70, 004D9580, 004D96F0) com evidências dos listings; 84 parciais, 20 adaptadores, cinco sem corpo, 13 contratos, 20 rastreados. Bancada: 35 BAS, oito classes, 16 suítes, 304 sites e 358 avaliações previstas. Nenhuma compilação ou execução VB6/PE; sem certificação. A suíte usa fixtures, não WinAPI ou COM. Delimitadores nativos de 004D96F0 e getters ainda pendentes. Exigir 358 PASS, TOTAL=358, FAILURES=0, RESULT=PASS e ausência de FAIL/ERROR/COUNT_MISMATCH. [Validação estática incremental](VALIDACAO_VISUAIS_DIAGNOSTICO.json). [Relatório](../02_CODIGO/FORMULARIOS_AUX/REVISAO_VISUAIS_DIAGNOSTICO.md).
