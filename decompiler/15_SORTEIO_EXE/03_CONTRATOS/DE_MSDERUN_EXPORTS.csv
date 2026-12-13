@@ -1,0 +1,5 @@
+name,va,ordinal
+"DllCanUnloadNow","5720812F","1"
+"DllGetClassObject","5720815E","2"
+"DllRegisterServer","572080F5","3"
+"DllUnregisterServer","57208112","4"

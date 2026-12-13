@@ -1,0 +1,33 @@
+{
+  "base_commit": "82f50b9244015b1c61678b3a0211d7674f5ed38b",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "msderun_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "checks": {
+    "runtime_blob": true,
+    "msderun_blob": true,
+    "exe_blob": true,
+    "signatures": true,
+    "edges": true,
+    "exports": true,
+    "class_table": true,
+    "callback": true,
+    "factory_slots": true,
+    "factory_iids": true
+  },
+  "signatures_verified": 16,
+  "edges_verified": 13,
+  "export_count": 4,
+  "class_entries": 4,
+  "factory_slots": 8,
+  "de_class_index": 0,
+  "de_class_callback": "57204458",
+  "actual_loaded_module": "not_observed",
+  "owner_de_identity": "pending",
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0
+}

@@ -486,5 +486,12 @@
     "passed": 9,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_msderun_factory": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_FACTORY.json",
+    "checks": 10,
+    "passed": 10,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

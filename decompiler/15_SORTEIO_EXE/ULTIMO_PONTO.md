@@ -239,3 +239,11 @@ Rastrear callers 66009A5E e owner efetivo de 66068EFE; expandir IID em 6604DF57 
 ### Complemento de precisão
 
 CreateInstance slot +0Ch em 6606E503. O ramo de 66068EFE que chama 660099B4 passa entry não nulo como segundo argumento, desviando em 660099C1 para 6601BA1E. Não equiparar o caminho direto 660099FE -> 66009A5E ao caminho DE sem seguir o seletor por tipo.
+
+## Revisão seletor 20h e fábrica MSDERUN original
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_MSDERUN_FACTORY.md), [assinaturas](03_CONTRATOS/DE_MSDERUN_FACTORY_SIGNATURES.csv), [edges](03_CONTRATOS/DE_MSDERUN_FACTORY_EDGES.csv), [classes](03_CONTRATOS/DE_MSDERUN_CLASSES.csv), [vtables](03_CONTRATOS/DE_MSDERUN_FACTORY_VTABLE.csv), [exports](03_CONTRATOS/DE_MSDERUN_EXPORTS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_FACTORY.json). 16/16 assinaturas, 13/13 destinos, 10/10 checks. Marcador 20h seleciona 66068F4D, condicionado a bit1 de arg+28h; não usa 660099B4 nesse ramo. MSDERUN DllGetClassObject 5720815E, CLSID índice 0, fábrica 57212AB8, callback classe 57204458. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Desmontar callback MSDERUN 57204458 e construtor subsequente; localizar QI/IDispatch públicos e consumidores do recurso DE. Rastrear bit1 de arg+28h, identidade entry+74h e fluxo de argumentos, +40/+48/+4Ch; confirmar MethodLinks +6F8/+6FC e resolver 11 receptores e 12 comandos sem recordset. Preservar fontes, demais prioridades e bancada até prova.
