@@ -57,3 +57,12 @@
 - O mapa semântico v10 associa Ordem à posição do registro e BolaSorteada ao valor textual no modelo VideoBingo.
 - Esse modelo é distinto de dbBingo.BolasRodada; o mapa PEOS v10 mantém BolasRodada BLOQUEADO. Nenhuma equivalência foi presumida.
 - Atualizados RELATED-REPOSITORY.md, SORTEIO-ALGORITHM.md, SQL-SCHEMAS.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+
+
+## 2026-12-12 — Evidência N: proveniência dos assemblies .NET correlatos
+
+- Reconciliados caminhos, tamanhos e Git blob SHA-1 de crazybingo.dll, SuperBingo.dll, VideoBingo.dll, VideoBingoOp.dll, CrazyBingoOp.dll, SuperBingoOp.dll e bingonet.dll em loto@loto.
+- As DLLs são assemblies .NET do pacote lotogames/bin, distintos dos controles VB6 e runtimes de Sorteio/.
+- Registradas as variantes em RELATED-REPOSITORY.md; bin/new e bin/res mantêm hashes distintos e não foram equiparadas.
+- Não foi executado binário nem recuperado corpo IL nessa etapa.
+- Atualizado EVIDENCE-REGISTER.csv.
