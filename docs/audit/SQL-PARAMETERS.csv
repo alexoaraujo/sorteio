@@ -19,3 +19,8 @@ sp_SORTEIO,qryBINGO,B,4,FimRodada,,,Proc_11_0_49EF10 lines 9543-9555,NAME_OBSERV
 "sp_InterrompeRodada","qryBINGO","A","1","ID_Rodada","3","adInteger","Proc_14_9_4AA570 lines 12020-12040","INFERRED_FROM_BINDER","parameter name/type observed"
 "sp_RestartaVendaRodada","qryBINGO","A","1","ID_Rodada","3","adInteger","Proc_14_10_4AAF50 lines 12185-12205","INFERRED_FROM_BINDER","parameter name/type observed"
 "sp_AtuTempoRodada","qryBINGO","A","1","ID_Rodada","3","adInteger","Proc_14_11_4AB930 lines 12350-12375","INFERRED_FROM_BINDER","parameter name/type observed"
+"sp_AtualizaSituacaoProgramacao","qryBINGO","A","1","Data","7","adDate","Proc_14_1_4A3230 lines 10244-10254","INFERRED_FROM_BINDER","parameter name/type observed"
+"sp_AtualizaSituacaoProgramacao","qryBINGO","A","2","Situacao","2","adSmallInt","Proc_14_1_4A3230 lines 10268-10278","INFERRED_FROM_BINDER","parameter name/type observed"
+"sp_AtuInfoRodada_Config","qryBINGO","A","1","Data","7","adDate","Proc_14_3_4A4860 lines 10554-10556 and 10640-10651","INFERRED_FROM_BINDER","parameter name/type observed"
+"sp_AtuInfoRodada_Config","qryBINGO","A","2","Id_Programacao","3","adInteger","Proc_14_3_4A4860 lines 10664-10675","INFERRED_FROM_BINDER","parameter name/type observed"
+"sp_AtuInfoRodada_Config","qryBINGO","A","3","Cd_Rodada","2","adSmallInt","Proc_14_3_4A4860 lines 10687-10697","INFERRED_FROM_BINDER","parameter name/type observed"
