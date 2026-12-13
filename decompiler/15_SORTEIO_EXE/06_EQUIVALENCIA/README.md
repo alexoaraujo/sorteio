@@ -71,3 +71,8 @@ Quatro entradas abordadas (00485DD0, 00486EA0, 004872C0, 00487650), mais complem
 ## Revisão — frmVBGuard
 
 Seis entradas abordadas: 004D9B60, 004DA2B0, 004DA760, 004DA8A0, 004DA960, 004DA9F0. Cinco recortes parciais e um contrato COM. Manifesto 142: 93 parciais, 20 adaptadores, cinco sem corpo, 14 contratos, dez rastreados (132 abordados). Bancada: 39 BAS, oito classes, 18 suítes, 350 sites e 404 avaliações previstas. 16 BSTRs e 11 recortes de bytes conferidos diretamente no PE. Nenhuma compilação, execução VB6/PE, envio MAPI, impressão, escrita em arquivo de log ou COM real. Exigir 404 PASS, TOTAL=404, FAILURES=0, RESULT=PASS e ausência de FAIL/ERROR/COUNT_MISMATCH. [Validação incremental](VALIDACAO_FRM_VBGUARD.json). [Relatório](../02_CODIGO/FORMULARIOS_AUX/REVISAO_FRM_VBGUARD.md).
+
+
+## Revisão — COM VBGuard e inventário estrutural
+
+004D96F0: VBGlobal.App e App.LegalCopyright identificados via IID e vtable de referência; duas leituras independentes modeladas. _App.Path/EXEName, _TextBox.Text, _CommandButton.Enabled/ToolTipText confirmados por referência; _Form.PrintForm compatível, IID custom e três accessors específicos pendentes. Mapa de membros é parcial (vazio significa não mapeado, não ausência do membro). Dez entradas remanescentes com inventário estrutural, mantidas rastreadas sem tradução. Manifesto 142, 132 abordados; 93 parciais, 20 adaptadores, 14 contratos, cinco sem corpo, dez rastreados. Bancada 41 BAS, oito classes, 19 suítes, 365 sites, 419 avaliações previstas. Nenhuma execução VB6/COM/PE ou certificação. Exigir 419 PASS, TOTAL=419, FAILURES=0, RESULT=PASS e ausência de FAIL/ERROR/COUNT_MISMATCH. [Validação](VALIDACAO_COM_VBGUARD.json).
