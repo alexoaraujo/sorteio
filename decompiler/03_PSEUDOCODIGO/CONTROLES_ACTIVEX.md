@@ -49,7 +49,7 @@ Evidencias do corpo x86:
 
 1. O segundo argumento `p_Fl_Sorteada` e lido como WORD e comparado com zero.
 2. No ramo nao zero, o controle da bola indicada recebe a cor `CorUltimaSorteada` e uma propriedade booleana de enfase e ativada (slot COM `+0x144`; provavelmente `Font.Bold`).
-3. Se existe uma ultima bola armazenada, ela e recolorida com `CorSorteada` e a enfase e desativada.
+3. Se existe uma ultima bola armazenada, ela e recolorida com `CorSorteada`. O ramo nao mostra reset explicito do slot booleano `+0x144` para essa bola anterior.
 4. O numero atual e guardado no campo interno `Me+0x8C).
 5. No ramo zero, o numero indicado recebe `CorNaoSorteada` e a enfase e desativada.
 
