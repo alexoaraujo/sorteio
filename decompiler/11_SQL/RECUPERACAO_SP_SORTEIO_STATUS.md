@@ -97,8 +97,8 @@ sp_BolaSorteada permanece apenas referência binária sem binder/call site VB6 d
 No consumidor Proc_15_38_4D0750:
 - O sétimo argumento ByRef do binder em 0x004D13CF é var_2C, correspondente a FimRodada.
 - var_2C é testado em 0x004D1745–0x004D174B.
-- Quando não zero, o código chama um método do próprio formulário por dispatch indireto em 0x004D17E5 (slot vtable + 0x7B0); o ramo zero segue o caminho alternativo.
-- O handler Proc_15_40_4D1D50 existe em 0x004D1D50 e exibe "Rodada Finalizada !!!". O dispatch é indireto; não há um near-call direto nomeado no bloco.
+- A instrução em 0x004D174B é JNE 0x004D17D5; no ramo não zero, o código chama método do próprio formulário por dispatch indireto no slot vtable + 0x7B0, em 0x004D17E5.
+- O thunk de dispatch em 0x00417CA5 salta para 0x004D1D50, handler Proc_15_40_4D1D50, que exibe "Rodada Finalizada !!!". O vínculo é por dispatch indireto, não por near-call direto no consumidor.
 
 ### sp_FinalizaRodada
 
@@ -120,7 +120,7 @@ Depois da chamada de sp_FinalizaRodada, Proc_15_40 constrói uma consulta equiva
     LEFT JOIN CadFranquia ON CadFranquia.Cd_Franquia = Jog.Cd_Franquia
     WHERE ID_Rodada = <ID_Rodada>;
 
-Para cada registo, constrói e executa:
+Para cada registo, formata Vl_Premio (normalizando separador decimal) e concatena SQL dinâmico, não parametrizado:
 
     UPDATE Jogador
     SET Premios = Premios + <Vl_Premio formatado>
