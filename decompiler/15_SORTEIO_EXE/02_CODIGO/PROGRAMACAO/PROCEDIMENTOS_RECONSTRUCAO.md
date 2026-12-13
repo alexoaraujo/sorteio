@@ -1049,3 +1049,8 @@ A atualização não repete o DateAdd: formata limites em 0049162C/004916DB, exe
 Form_Load cria onze parâmetros Input; ver ../../03_CONTRATOS/PROGRAMACAO_PARAMETROS.csv. HeadClick usa Columns(ColIndex).DataField e Sort (0049A53A); ver ../../03_CONTRATOS/GRID_DISPIDS.csv. Os offsets de métodos dispinterface não são slots de interfaces duais. Delete disponível na TypeLib não resolve automaticamente cmdApagar.
 
 O módulo basFluxoProgramacaoRecuperado.bas contém helpers isolados, não substituição integral do formulário. Tipos de argumentos dos helpers, inicialização do objeto, guardas de teste e passagem de controles são adaptações; não há teste VB6/ADO. Validações, VBGuard, consumidor global 004DC038 e metadados DSX permanecem pendentes.
+
+
+## Consolidação da revisão de programação e auxiliares
+
+Ver [REVISAO_PROGRAMACAO_AUXILIARES.md](REVISAO_PROGRAMACAO_AUXILIARES.md). Os quatro recortes paralelos de cmdAtualizar, cmdProcessar, Form_Load e grd_HeadClick foram incorporados ao manifesto; os outros onze procedimentos antes apenas rastreados receberam recortes/contratos no [novo módulo](basProgramacaoEstadoRecuperado.bas). [Campos nativos](../../03_CONTRATOS/PROGRAMACAO_VARIAVEIS_NATIVAS.csv): quatro nomes, offsets e tipos ByRef verificados no PE. A cobertura inicial de 19/19 não implica corpos integrais.
