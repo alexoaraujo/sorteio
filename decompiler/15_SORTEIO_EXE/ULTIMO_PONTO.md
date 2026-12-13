@@ -1,14 +1,14 @@
 # ÚLTIMO PONTO — Sorteio Decompiler
 
 Data: 13/12/2026. Branch: decompiler.
-Base da revisão: cee2ec09e09fe2e44af99effee9f04256bf8e820.
-Último commit de conteúdo antes deste marcador: e79f8cca7c8c04a74901dbf7bcee3e4963cd66de.
+Base da revisão: 7765dc85ef7b35a04fe53e1e92129de7be9c9889.
+Último commit de conteúdo antes deste marcador: 1ff4222286dd6f484e15cb1c40138fd1f9f15ae7.
 O commit do próprio marcador é consultável no histórico da branch.
 
 ## Estado verificado
 
 - 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
-- 51 módulos BAS, 8 classes, 25 suítes, 650 sites, 704 avaliações previstas, 0 executadas em VB6.
+- 53 módulos BAS, 8 classes, 26 suítes, 717 sites, 771 avaliações previstas, 0 executadas em VB6.
 - ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
 - TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
 - 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
@@ -22,6 +22,8 @@ O commit do próprio marcador é consultável no histórico da branch.
 
 - [Predicados/ADO/IIDs](02_CODIGO/SORTEIO/REVISAO_PREDICADOS_ADO_IIDS.md), [GUI](03_CONTRATOS/GUI_DEFAULT_IIDS.csv), [sete argumentos](03_CONTRATOS/SP_SORTEIO_CALL_004D13CF.csv), [slots](03_CONTRATOS/FORM_IID_SLOTS_RESOLVIDOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_PREDICADOS_ADO_IIDS.json). Qt e ID_Rodada resolvidos, var_2C=FimRodada. <1/<2 candidatos; ABI e Null/erro não certificados. Header RuntimeBuild=8988; Enabled/SetFocus públicos 8001300D/80014000, alias interno ainda não comprovado (58).
 
+- [MethodLinks/runtime](02_CODIGO/SORTEIO/REVISAO_METHODLINKS_RUNTIME.md), [81 links](03_CONTRATOS/FORM_METHODLINKS.csv), [seis calls](03_CONTRATOS/FORM_SLOT_CALLS_PRIORITARIOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_METHODLINKS_RUNTIME.json), [fixture independente](06_EQUIVALENCIA/PROBE_RUNTIME/ProbeRuntime.vbp). +75C=IniciaRodada; +768=ProcessaPreReserva; +7B0=FinalizarRodada. 49 destinos principais, 75 nas três tabelas. Imports por nome verificados, ABI/aliases pendentes. IniciaRodada escreve arg_10; caminho 004BABD8 não zera saída. Não linearizar chamadas aninhadas.
+
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
-Confirmar ABI __vbaVarTstLt (ordem e Null), __vbaVarCmpEq/And/BoolVarNull por fixture nativa isolada ou runtime VB6 licenciado correspondente (header build 8988, não garante DLL instalada). Investigar diferença de 3000h entre IDs públicos e internos sem assumir regra, rastrear 8001000D/80011000. Ampliar catálogo DefaultIIDs para slots específicos dos formulários, resolver efeitos de +75C/+7B0/+768 e produtores de retornos, reconstruir Form_Load/IniciaRodada/FinalizarRodada. Refinar TYPEDESC dos 94 pares e DSX/binders ADO; dez procedimentos sem tradução. Compilação isolada VB6 quando disponível (704 avaliações previstas). Atualizar marcador ao final.
+Expandir MethodLinkTable para demais objetos visuais e resolver seis links não E9, cruzar slots +7C0 (004D5EC0 ProxSorteio), +7C4 (004D64C0 VerHorarioSorteio), +7C8 (004D6DA0 ProximaProgramacao), +764 e +76C; recuperar produtores e efeitos no grafo interprocedural de IniciaRodada/FinalizarRodada/ProcessaPreReserva. Confirmar ABI via fixture ProbeRuntime em VB6 x86 licenciado, registrar runtime DLL versão/hash e disassembly; fixture OCX Enabled/SetFocus para 58 aliases. Refinar TYPEDESC dos 94 pares, DSX/binders ADO, Form_Load; dez procedimentos sem tradução. Compilar bancada separada (771 avaliações previstas). Atualizar marcador ao final.
