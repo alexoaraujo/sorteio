@@ -67,3 +67,8 @@ O handler contém nome HabilitaControles (004803F8). Oito pares de accessors: 2F
 
 ## Limites
 14 recortes parciais e 7 contratos de slot nesta revisão (5 delegações KeyAscii, 1 setter combo e 1 fechamento). Nenhum procedimento certificado integralmente. Os três módulos analíticos não substituem os exports, não executam banco, não reproduzem handlers completos e não resolvem identidade COM. A validação dos seis descritores e constantes indicadas foi binária; demais evidências acima são dos listings. Compilação VB6 não realizada.
+
+
+## Validação e atualização do manifesto
+
+[VALIDACAO_FORMULARIOS_AUX.json](../../06_EQUIVALENCIA/VALIDACAO_FORMULARIOS_AUX.json) registra 142 VAs únicas, 21 referências alteradas com endereço presente na fonte e relatório, nenhuma referência VBP ausente e todos os pins dos testes adicionais correspondentes. [basEquivFormulariosAux.bas](../../06_EQUIVALENCIA/basEquivFormulariosAux.bas) acrescenta 28 avaliações previstas, incluindo a mudança de dia ao somar 120 segundos, efeito parcial de conversão I2 inválida, predicados e catálogos. O manifesto agora registra 79 parciais, 20 adaptadores, cinco caminhos sem corpo, 13 contratos e 25 rastreados. Não houve compilação VB6, execução do PE, SQL ou COM real. O teste de formatação Currency é de regressão do helper, não um oráculo independente da implementação nativa.
