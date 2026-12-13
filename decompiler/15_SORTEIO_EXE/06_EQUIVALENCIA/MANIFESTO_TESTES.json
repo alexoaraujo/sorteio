@@ -173,10 +173,15 @@
       "entry": "TestarMethodLinks",
       "count": 67,
       "expected": 67
+    },
+    {
+      "entry": "TestarAgendaLinks",
+      "count": 45,
+      "expected": 45
     }
   ],
-  "assertion_sites": 717,
-  "expected_evaluations": 771,
+  "assertion_sites": 762,
+  "expected_evaluations": 816,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -276,6 +281,12 @@
       "blob": "9a2c323126c1bfc0af40c3346ac7fa5f46f1f678",
       "assertions": 67,
       "expected_evaluations": 67
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivAgendaLinks.bas",
+      "blob": "c7d5fb66c1ede429b5ca0472f147d02d87d3e94f",
+      "assertions": 45,
+      "expected_evaluations": 45
     }
   ]
 }
