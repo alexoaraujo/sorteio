@@ -9,9 +9,9 @@
 
 | Membro | Endereco do dump | Observacao |
 |---|---:|---|
-| Property Let CorSorteada(pCor, pCor) | 0x1100B0E0 | Setter |
-| Property Let CorUltimaSorteada(pCor, pCor) | 0x1100B150 | Setter |
-| Property Let CorNaoSorteada(pCor, p_NumBola) | 0x1100B1C0 | Setter |
+| Property Let CorSorteada(pCor) | 0x1100B0E0 | Setter |
+| Property Let CorUltimaSorteada(pCor) | 0x1100B150 | Setter |
+| Property Let CorNaoSorteada(pCor) | 0x1100B1C0 | Setter |
 | Bola(p_NumBola, p_Fl_Sorteada) | 0x1100B230 | Metodo publico |
 | ZeraPainel() | 0x1100B630 | Metodo publico |
 
@@ -28,3 +28,8 @@ A inspeção PE confirmou PE32 x86, import de MSVBVM60.DLL e referências UserCo
 ## Revisão nativa dos controles Meta — 2026-12-13
 
 Consultar [reconstrução nativa e referências cruzadas](RECONSTRUCAO_NATIVA_XREFS_META.md). Os quatro dumps (Bola, ZeraPainel, NumerosCartela e Sorteado) têm 1.635 endereços associados aos bytes PE originais; não constituem nova decodificação independente nem fontes VB6 originais. O slot _Label +0x144 corresponde a BackStyle (short), por correlação com IID e IDL externa. O limiar visual de quatro marcações em Sorteado é por grupo de cinco posições. Os callsites individuais no EXE permanecem pendentes; o designer do formulário confirma as duas instâncias.
+
+
+## Contrato confirmado diretamente no MSFT
+
+[TYPELIB_MEMBROS_META.csv](TYPELIB_MEMBROS_META.csv): 5 registros, DISPIDs, offsets e parâmetros. Bola = ByRef Integer, ByRef Boolean; setters = ByRef Variant. A análise anterior de tipos desconhecidos foi superada. [Referências cruzadas e fontes](CONTRATOS_XREFS_E_FONTES_META.md).
