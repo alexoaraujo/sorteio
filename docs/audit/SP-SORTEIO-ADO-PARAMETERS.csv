@@ -1,0 +1,8 @@
+parameter_name,caller_reference,ado_datatype_code,ado_datatype_name,direction_code,direction_name,size,initial_value_vartype_code,initial_value_vartype_name,createparameter_va,readback_after_execute,notes
+ID_Rodada,Me+0x70 / arg_8,3,adInteger,1,adParamInput,0,3,VT_I4,0x0049F207,no,"Input da rodada; corresponde estruturalmente a dbBingo.BolasRodada.ID_Rodada int."
+BolaSorteada,var_EC / NBolaAtual,17,adUnsignedTinyInt,1,adParamInput,0,17,VT_UI1,0x0049F387,no,"Valor BSTR da bola convertido para UI1; corresponde estruturalmente a BolasRodada.BolaSorteada tinyint."
+Fl_Cancelar,var_F0,3,adInteger,1,adParamInput,0,11,VT_BOOL,0x0049F509,no,"Valor VARIANT booleano passado a parâmetro ADO inteiro; fluxo normal inicializa var_F0=0; conversão provider/SQL ainda não testada."
+Cd_Jogada,var_30,3,adInteger,2,adParamOutput,0,2,VT_I2,0x0049F697,yes,"Parâmetro Output; valor obtido depois de Execute via Parameters.Item e Parameter.Value."
+Qt_JogadoresParaBater,var_28,3,adInteger,2,adParamOutput,0,2,VT_I2,0x0049F819,yes,"Parâmetro Output; valor obtido depois de Execute via Parameters.Item e Parameter.Value."
+Cartela,var_24,200,adVarChar,2,adParamOutput,255,8,VT_BSTR,0x0049F99F,yes,"Parâmetro Output de comprimento 255; valor de entrada/saída é VT_BSTR; conversão/truncamento não testados."
+FimRodada,var_2C,3,adInteger,2,adParamOutput,0,11,VT_BOOL,0x0049FB21,yes,"Parâmetro Output ADO inteiro, consumido pelo chamador como flag booleana; conversão final/copyback ainda requer rastreamento."
