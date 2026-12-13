@@ -523,7 +523,202 @@ End Function
 Public Function JogoInvokeTemExcepInfo(ByVal HResult As Long) As Boolean
     JogoInvokeTemExcepInfo = (HResult = &H80020009)
 End Function
-' Candidate reference version from WORDs adjacent to ADODB descriptor.
+' Version confirmed in TYPELIB resource from original project MDAC media.
 Public Function JogoADOVersaoReferenciada() As String
     JogoADOVersaoReferenciada = "2.5"
+End Function
+
+' Static first edge in 660E09CD after IDispatch.Invoke; not actual pointer ownership.
+Public Function JogoInvokeDestinoAposRetorno(ByVal HResult As Long, ByVal TipoResultado As Long, ByVal TipoDestino As Long) As Long
+    If HResult < 0 Then
+        JogoInvokeDestinoAposRetorno = &H660E0ABC
+    ElseIf TipoResultado = TipoDestino Then
+        JogoInvokeDestinoAposRetorno = &H660E0A53
+    Else
+        JogoInvokeDestinoAposRetorno = &H660E0A3D
+    End If
+End Function
+
+' Initial error number, before deferred callback fallbacks.
+Public Function JogoDeferredCodigoInicial(ByVal SCode As Long) As Long
+    If (SCode And &H1FFF0000) = &HA0000 Then
+        JogoDeferredCodigoInicial = SCode And &HFFFF&
+    Else
+        JogoDeferredCodigoInicial = 440
+    End If
+End Function
+
+' Original TypeLib metadata, no activation. Empty string for unknown slot.
+Public Function JogoADOMembroOriginal(ByVal IIDPrefix As Long, ByVal Slot As Long) As String
+    Select Case IIDPrefix
+        Case &H00000513
+            Select Case Slot
+                Case &H00000028: JogoADOMembroOriginal = "Append"
+                Case &H0000002C: JogoADOMembroOriginal = "Delete"
+            End Select
+        Case &H00000508
+            Select Case Slot
+                Case &H00000020: JogoADOMembroOriginal = "ActiveConnection.get"
+                Case &H00000024: JogoADOMembroOriginal = "ActiveConnection.putref"
+                Case &H00000028: JogoADOMembroOriginal = "ActiveConnection.put"
+                Case &H0000002C: JogoADOMembroOriginal = "CommandText.get"
+                Case &H00000030: JogoADOMembroOriginal = "CommandText.put"
+                Case &H00000034: JogoADOMembroOriginal = "CommandTimeout.get"
+                Case &H00000038: JogoADOMembroOriginal = "CommandTimeout.put"
+                Case &H0000003C: JogoADOMembroOriginal = "Prepared.get"
+                Case &H00000040: JogoADOMembroOriginal = "Prepared.put"
+                Case &H00000044: JogoADOMembroOriginal = "Execute"
+                Case &H00000048: JogoADOMembroOriginal = "CreateParameter"
+                Case &H0000004C: JogoADOMembroOriginal = "Parameters.get"
+                Case &H00000050: JogoADOMembroOriginal = "CommandType.put"
+                Case &H00000054: JogoADOMembroOriginal = "CommandType.get"
+                Case &H00000058: JogoADOMembroOriginal = "Name.get"
+                Case &H0000005C: JogoADOMembroOriginal = "Name.put"
+            End Select
+        Case &H00000515
+            Select Case Slot
+                Case &H00000020: JogoADOMembroOriginal = "ConnectionString.get"
+                Case &H00000024: JogoADOMembroOriginal = "ConnectionString.put"
+                Case &H00000028: JogoADOMembroOriginal = "CommandTimeout.get"
+                Case &H0000002C: JogoADOMembroOriginal = "CommandTimeout.put"
+                Case &H00000030: JogoADOMembroOriginal = "ConnectionTimeout.get"
+                Case &H00000034: JogoADOMembroOriginal = "ConnectionTimeout.put"
+                Case &H00000038: JogoADOMembroOriginal = "Version.get"
+                Case &H0000003C: JogoADOMembroOriginal = "Close"
+                Case &H00000040: JogoADOMembroOriginal = "Execute"
+                Case &H00000044: JogoADOMembroOriginal = "BeginTrans"
+                Case &H00000048: JogoADOMembroOriginal = "CommitTrans"
+                Case &H0000004C: JogoADOMembroOriginal = "RollbackTrans"
+                Case &H00000050: JogoADOMembroOriginal = "Open"
+                Case &H00000054: JogoADOMembroOriginal = "Errors.get"
+                Case &H00000058: JogoADOMembroOriginal = "DefaultDatabase.get"
+                Case &H0000005C: JogoADOMembroOriginal = "DefaultDatabase.put"
+                Case &H00000060: JogoADOMembroOriginal = "IsolationLevel.get"
+                Case &H00000064: JogoADOMembroOriginal = "IsolationLevel.put"
+                Case &H00000068: JogoADOMembroOriginal = "Attributes.get"
+                Case &H0000006C: JogoADOMembroOriginal = "Attributes.put"
+                Case &H00000070: JogoADOMembroOriginal = "CursorLocation.get"
+                Case &H00000074: JogoADOMembroOriginal = "CursorLocation.put"
+                Case &H00000078: JogoADOMembroOriginal = "Mode.get"
+                Case &H0000007C: JogoADOMembroOriginal = "Mode.put"
+                Case &H00000080: JogoADOMembroOriginal = "Provider.get"
+                Case &H00000084: JogoADOMembroOriginal = "Provider.put"
+                Case &H00000088: JogoADOMembroOriginal = "State.get"
+                Case &H0000008C: JogoADOMembroOriginal = "OpenSchema"
+            End Select
+        Case &H0000050E
+            Select Case Slot
+                Case &H00000020: JogoADOMembroOriginal = "AbsolutePosition.get"
+                Case &H00000024: JogoADOMembroOriginal = "AbsolutePosition.put"
+                Case &H00000028: JogoADOMembroOriginal = "ActiveConnection.putref"
+                Case &H0000002C: JogoADOMembroOriginal = "ActiveConnection.put"
+                Case &H00000030: JogoADOMembroOriginal = "ActiveConnection.get"
+                Case &H00000034: JogoADOMembroOriginal = "BOF.get"
+                Case &H00000038: JogoADOMembroOriginal = "Bookmark.get"
+                Case &H0000003C: JogoADOMembroOriginal = "Bookmark.put"
+                Case &H00000040: JogoADOMembroOriginal = "CacheSize.get"
+                Case &H00000044: JogoADOMembroOriginal = "CacheSize.put"
+                Case &H00000048: JogoADOMembroOriginal = "CursorType.get"
+                Case &H0000004C: JogoADOMembroOriginal = "CursorType.put"
+                Case &H00000050: JogoADOMembroOriginal = "EOF.get"
+                Case &H00000054: JogoADOMembroOriginal = "Fields.get"
+                Case &H00000058: JogoADOMembroOriginal = "LockType.get"
+                Case &H0000005C: JogoADOMembroOriginal = "LockType.put"
+                Case &H00000060: JogoADOMembroOriginal = "MaxRecords.get"
+                Case &H00000064: JogoADOMembroOriginal = "MaxRecords.put"
+                Case &H00000068: JogoADOMembroOriginal = "RecordCount.get"
+                Case &H0000006C: JogoADOMembroOriginal = "Source.putref"
+                Case &H00000070: JogoADOMembroOriginal = "Source.put"
+                Case &H00000074: JogoADOMembroOriginal = "Source.get"
+                Case &H00000078: JogoADOMembroOriginal = "AddNew"
+                Case &H0000007C: JogoADOMembroOriginal = "CancelUpdate"
+                Case &H00000080: JogoADOMembroOriginal = "Close"
+                Case &H00000084: JogoADOMembroOriginal = "Delete"
+                Case &H00000088: JogoADOMembroOriginal = "GetRows"
+                Case &H0000008C: JogoADOMembroOriginal = "Move"
+                Case &H00000090: JogoADOMembroOriginal = "MoveNext"
+                Case &H00000094: JogoADOMembroOriginal = "MovePrevious"
+                Case &H00000098: JogoADOMembroOriginal = "MoveFirst"
+                Case &H0000009C: JogoADOMembroOriginal = "MoveLast"
+                Case &H000000A0: JogoADOMembroOriginal = "Open"
+                Case &H000000A4: JogoADOMembroOriginal = "Requery"
+                Case &H000000A8: JogoADOMembroOriginal = "_xResync"
+                Case &H000000AC: JogoADOMembroOriginal = "Update"
+                Case &H000000B0: JogoADOMembroOriginal = "AbsolutePage.get"
+                Case &H000000B4: JogoADOMembroOriginal = "AbsolutePage.put"
+                Case &H000000B8: JogoADOMembroOriginal = "EditMode.get"
+                Case &H000000BC: JogoADOMembroOriginal = "Filter.get"
+                Case &H000000C0: JogoADOMembroOriginal = "Filter.put"
+                Case &H000000C4: JogoADOMembroOriginal = "PageCount.get"
+                Case &H000000C8: JogoADOMembroOriginal = "PageSize.get"
+                Case &H000000CC: JogoADOMembroOriginal = "PageSize.put"
+                Case &H000000D0: JogoADOMembroOriginal = "Sort.get"
+                Case &H000000D4: JogoADOMembroOriginal = "Sort.put"
+                Case &H000000D8: JogoADOMembroOriginal = "Status.get"
+                Case &H000000DC: JogoADOMembroOriginal = "State.get"
+                Case &H000000E0: JogoADOMembroOriginal = "_xClone"
+                Case &H000000E4: JogoADOMembroOriginal = "UpdateBatch"
+                Case &H000000E8: JogoADOMembroOriginal = "CancelBatch"
+                Case &H000000EC: JogoADOMembroOriginal = "CursorLocation.get"
+                Case &H000000F0: JogoADOMembroOriginal = "CursorLocation.put"
+                Case &H000000F4: JogoADOMembroOriginal = "NextRecordset"
+                Case &H000000F8: JogoADOMembroOriginal = "Supports"
+                Case &H000000FC: JogoADOMembroOriginal = "Collect.get"
+                Case &H00000100: JogoADOMembroOriginal = "Collect.put"
+                Case &H00000104: JogoADOMembroOriginal = "MarshalOptions.get"
+                Case &H00000108: JogoADOMembroOriginal = "MarshalOptions.put"
+                Case &H0000010C: JogoADOMembroOriginal = "Find"
+            End Select
+        Case &H00000506
+            Select Case Slot
+                Case &H00000028: JogoADOMembroOriginal = "Item.get"
+            End Select
+        Case &H0000054C
+            Select Case Slot
+                Case &H00000020: JogoADOMembroOriginal = "ActualSize.get"
+                Case &H00000024: JogoADOMembroOriginal = "Attributes.get"
+                Case &H00000028: JogoADOMembroOriginal = "DefinedSize.get"
+                Case &H0000002C: JogoADOMembroOriginal = "Name.get"
+                Case &H00000030: JogoADOMembroOriginal = "Type.get"
+                Case &H00000034: JogoADOMembroOriginal = "Value.get"
+                Case &H00000038: JogoADOMembroOriginal = "Value.put"
+                Case &H0000003C: JogoADOMembroOriginal = "Precision.get"
+                Case &H00000040: JogoADOMembroOriginal = "NumericScale.get"
+                Case &H00000044: JogoADOMembroOriginal = "AppendChunk"
+                Case &H00000048: JogoADOMembroOriginal = "GetChunk"
+                Case &H0000004C: JogoADOMembroOriginal = "OriginalValue.get"
+                Case &H00000050: JogoADOMembroOriginal = "UnderlyingValue.get"
+                Case &H00000054: JogoADOMembroOriginal = "DataFormat.get"
+                Case &H00000058: JogoADOMembroOriginal = "DataFormat.putref"
+                Case &H0000005C: JogoADOMembroOriginal = "Precision.put"
+                Case &H00000060: JogoADOMembroOriginal = "NumericScale.put"
+                Case &H00000064: JogoADOMembroOriginal = "Type.put"
+                Case &H00000068: JogoADOMembroOriginal = "DefinedSize.put"
+                Case &H0000006C: JogoADOMembroOriginal = "Attributes.put"
+            End Select
+        Case &H0000050C
+            Select Case Slot
+                Case &H00000020: JogoADOMembroOriginal = "Name.get"
+                Case &H00000024: JogoADOMembroOriginal = "Name.put"
+                Case &H00000028: JogoADOMembroOriginal = "Value.get"
+                Case &H0000002C: JogoADOMembroOriginal = "Value.put"
+                Case &H00000030: JogoADOMembroOriginal = "Type.get"
+                Case &H00000034: JogoADOMembroOriginal = "Type.put"
+                Case &H00000038: JogoADOMembroOriginal = "Direction.put"
+                Case &H0000003C: JogoADOMembroOriginal = "Direction.get"
+                Case &H00000040: JogoADOMembroOriginal = "Precision.put"
+                Case &H00000044: JogoADOMembroOriginal = "Precision.get"
+                Case &H00000048: JogoADOMembroOriginal = "NumericScale.put"
+                Case &H0000004C: JogoADOMembroOriginal = "NumericScale.get"
+                Case &H00000050: JogoADOMembroOriginal = "Size.put"
+                Case &H00000054: JogoADOMembroOriginal = "Size.get"
+                Case &H00000058: JogoADOMembroOriginal = "AppendChunk"
+                Case &H0000005C: JogoADOMembroOriginal = "Attributes.get"
+                Case &H00000060: JogoADOMembroOriginal = "Attributes.put"
+            End Select
+        Case &H0000050D
+            Select Case Slot
+                Case &H00000030: JogoADOMembroOriginal = "Item.get"
+            End Select
+    End Select
 End Function

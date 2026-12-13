@@ -1,14 +1,14 @@
 # ÚLTIMO PONTO — Sorteio Decompiler
 
 Data: 13/12/2026. Branch: decompiler.
-Base da revisão: 99e16a6149ecea997b99103b6d27501c85df57a7.
+Base da revisão: 9a235a25a8ac26e05c52816a1a90c73e8af74da8.
 Conteúdo desta revisão e marcador publicados no mesmo commit atômico.
 O commit do próprio marcador é consultável no histórico da branch.
 
 ## Estado verificado
 
 - 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
-- 61 módulos BAS, 8 classes, 30 suítes, 1349 sites, 1403 avaliações previstas, 0 executadas em VB6.
+- 61 módulos BAS, 8 classes, 30 suítes, 1386 sites, 1440 avaliações previstas, 0 executadas em VB6.
 - ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
 - TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
 - 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
@@ -66,6 +66,8 @@ O commit do próprio marcador é consultável no histórico da branch.
 
 - [EXCEPINFO/Invoke/ADO](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_EXCEPINFO_ADO.md), [DLL](03_CONTRATOS/ACHA_JOGO_EXCEPINFO_DLL.csv), [layout](03_CONTRATOS/ACHA_JOGO_EXCEPINFO_LAYOUT.csv), [IIDs](03_CONTRATOS/ACHA_JOGO_ADO_REFERENCIA_PE.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_EXCEPINFO_ADO.json). Limpeza 3 BSTR/32 bytes, transferência TLS+78, deferred callback e erro Invoke; LIBID ADODB 2.5 candidato forte e oito IIDs originais confirmados. TypeLib binária ausente, 18 asserções declarativas. Cobertura inalterada.
 
+- [ADO 2.5 original, callback e pVarResult](02_CODIGO/SORTEIO/REVISAO_ADO25_CALLBACK_PVARRESULT.md), [TypeLib](03_CONTRATOS/ADO_25_ORIGINAL.json), [métodos](03_CONTRATOS/ADO_25_METODOS.csv), [slots](03_CONTRATOS/ADO_25_SLOT_COMPARACAO.csv), [callback](03_CONTRATOS/ACHA_JOGO_DEFERRED_CALLBACK_HEX.txt), [validação](06_EQUIVALENCIA/VALIDACAO_ADO25_CALLBACK_PVARRESULT.json). MDAC original extraído estaticamente; MSADO15.DLL 2.50.4403.9/TypeLib 2.5, 95 TypeInfos, 145 métodos, 24 slots/316 sites corroborados, 405 checksums CAB e checksum PE aprovados. Callback 1156 bytes/404 instruções; aresta negativa pVarResult sem FreeVar explícito. ProbeInvokePartial separado, 37 asserções declarativas. Cobertura preservada.
+
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
-Obter TypeLib ADO 2.5 da instalação/mídia original e extrair metadados; completar corpo 660CDEEB e caminhos de erro com pVarResult parcialmente preenchido; compilar ProbeRuntime e testar default member/Null/lifetime. Investigar significado 255 por evidência independente. Rastrear 23 comandos DSX pendentes, três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C e ABI/58 aliases. Consolidar fontes e recursos; compilar bancada isolada (1403 avaliações previstas). Sincronizar código, documentação, manifesto, cobertura, testes e marcador.
+Expandir TypeLib ADO original: parâmetros, retval/ByRef e membros herdados; mapear 23 DSX restantes. Compilar ProbeRuntime e ProbeInvokePartial x86 em VM isolada, observar erros/identidade/lifetime/pVarResult sem inferir leak. Resolver helpers de mensagens e lookup 660CDEEB, significado de 255 por evidência independente. Três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C, ABI/58 aliases. Consolidar fontes/recursos e compilar bancada isolada (1440 avaliações previstas). Sincronizar código, documentação, manifesto, cobertura, testes e marcador.
