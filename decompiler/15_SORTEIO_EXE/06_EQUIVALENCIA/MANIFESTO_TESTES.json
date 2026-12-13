@@ -93,10 +93,15 @@
       "entry": "TestarAdoCacheMock",
       "count": 12,
       "expected": 12
+    },
+    {
+      "entry": "TestarFluxoFormularioContrato",
+      "count": 11,
+      "expected": 11
     }
   ],
-  "assertion_sites": 221,
-  "expected_evaluations": 271,
+  "assertion_sites": 232,
+  "expected_evaluations": 282,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -106,6 +111,12 @@
       "blob": "88a52f6f8450db6fdf0f8c42c5c10a0c874889b2",
       "assertions": 29,
       "expected_evaluations": 29
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFluxoFormulario.bas",
+      "blob": "289bba6e7ed3e49b0acd5826b23234e49d790fdb",
+      "assertions": 11,
+      "expected_evaluations": 11
     }
   ]
 }
