@@ -194,6 +194,14 @@ Proc_15_19 chama Proc_15_23_4BF5E0 na linha 17.460, depois da chamada a Proc_15_
 
 A rotina também chama Proc_15_24_4C1220 e Proc_004D89D0 com o identificador VerValoresVenda e o formulário frmSorteioRandomico. Isso demonstra atualização/consulta de valores de venda e premiação para a interface, mas não revela as fórmulas financeiras nem prova que Proc_15_23 faça o sorteio.
 
+## Comparação com motores .NET correlatos — não equivalência
+
+O inventário IL/BD de lotogames-next (commit 4c5e6d80b42c0d341d56268b0a75cc50309dd23b) registra em crazybingo.dll e SuperBingo.dll os métodos BD.Sorteio → sp_Sorteio, BD.BolaSorteada → sp_BolaSorteada e BD.SortearBolas → sp_SortearBolas, todos NonQuery. Esses módulos consultam JogoSorteio/Jogo, e não há evidência de que usem dbBingo.BolasRodada.
+
+Em VideoBingo.dll, VideoBingoOp.SortearTodasBolas tem 257 bytes de IL/128 instruções e nenhum ADO call listado no inventário; CriaInfraEstrutura registra separadamente sp_Sorteio e sp_BolaSorteada. Isso é compatível com geração em memória e persistência separada em uma implementação .NET correlata. Não prova que o VB6 execute a mesma lógica.
+
+O DDL de Projeto_VideoBingo.dbo.JogoSorteio usa Ordem tinyint e BolaSorteada char(2), enquanto Projeto_Auditoria.dbo.BolasRodada usa BolaNum tinyint e BolaSorteada tinyint. Os nomes sugerem semântica semelhante, mas os modelos são distintos e o mapa PEOS v10 mantém BolasRodada BLOQUEADO. Não importar nem equiparar automaticamente.
+
 ## Estado interno de frmSorteioRandomico e mapeamento de rotinas
 
 Proc_15_48_4D7D70 (Sorteio.bas, linhas 23.855–24.172) constrói um mapa de propriedades/estado associado ao formulário. Entre os nomes recuperados:
