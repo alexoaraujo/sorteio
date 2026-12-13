@@ -1,0 +1,15 @@
+binder_va,command_text,command_type,parameter,ado_type,direction,size,initial_vartype,createparameter_va,copyback_va
+004A11E0,sp_NovaRodada,4,Cd_Rodada,3,1,0,10,004A14DB,
+004A11E0,sp_NovaRodada,4,Dt_IniSorteio,135,1,0,10,004A165D,
+004A3230,UPDATE Programacao SET Situacao = ? WHERE Data = ?,1,Situacao,16,1,0,2,004A352E,
+004A3230,UPDATE Programacao SET Situacao = ? WHERE Data = ?,1,Data,7,1,0,7,004A36B4,
+004A4860,sp_AtuInfoRodada_Config,4,Data,7,3,0,7,004A4B7D,004A5772
+004A4860,sp_AtuInfoRodada_Config,4,Id_Programacao,3,3,4,3,004A4D09,004A58FC
+004A4860,sp_AtuInfoRodada_Config,4,Cd_Rodada,3,3,4,2,004A4E97,004A5A88
+004A5D70,sp_EfetivaCompraCartelas,4,Cd_Jogador,3,1,4,3,004A6084,
+004A5D70,sp_EfetivaCompraCartelas,4,Qt,3,1,4,2,004A6212,
+004A5D70,sp_EfetivaCompraCartelas,4,Fl_VendaAntecipada,3,1,4,11,004A63A0,
+004A5D70,sp_EfetivaCompraCartelas,4,Fl_ProcessandoPreReserva,3,1,4,11,004A653A,
+004A9530,Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?,1,StatusRodada,16,1,0,2,004A982E,
+004A9530,Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?,1,Fl_Interrompida,3,1,0,11,004A99B0,
+004A9530,Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?,1,ID_Rodada,3,1,4,3,004A9B3C,
