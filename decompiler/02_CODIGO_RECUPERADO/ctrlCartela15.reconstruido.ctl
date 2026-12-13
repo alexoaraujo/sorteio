@@ -1,8 +1,8 @@
 VERSION 5.00
 Begin VB.UserControl ctrlCartela15Reconstruido
-   ClientHeight = 1155
+   ClientHeight = 1150
    ClientWidth = 1965
-   ScaleHeight = 1155
+   ScaleHeight = 1150
    ScaleWidth = 1965
    Begin VB.PictureBox picTitulo
       Left = 0
@@ -339,6 +339,44 @@ Private Sub UserControl_Initialize()
     Inicializa
 End Sub
 
+' Event 20: C140-C5C2. Default is the current stored field.
+Private Sub UserControl_ReadProperties(PropBag As PropertyBag)
+    mCorTitulo = CLng(PropBag.ReadProperty("CorTitulo", mCorTitulo))
+    CorTitulo = mCorTitulo
+    mCorTitulo_Fundo = CLng(PropBag.ReadProperty("CorTitulo_Fundo", mCorTitulo_Fundo))
+    CorTitulo_Fundo = mCorTitulo_Fundo
+    mCorPadrao_Numero = CLng(PropBag.ReadProperty("CorPadrao_Numero", mCorPadrao_Numero))
+    CorPadrao_Numero = mCorPadrao_Numero
+    mCorPadrao_Fundo = CLng(PropBag.ReadProperty("CorPadrao_Fundo", mCorPadrao_Fundo))
+    CorPadrao_Fundo = mCorPadrao_Fundo
+    mCorSorteado_Numero = CLng(PropBag.ReadProperty("CorSorteado_Numero", mCorSorteado_Numero))
+    CorSorteado_Numero = mCorSorteado_Numero
+    mCorSorteado_Fundo = CLng(PropBag.ReadProperty("CorSorteado_Fundo", mCorSorteado_Fundo))
+    CorSorteado_Fundo = mCorSorteado_Fundo
+    mCorArmado_Numero = CLng(PropBag.ReadProperty("CorArmado_Numero", mCorArmado_Numero))
+    CorArmado_Numero = mCorArmado_Numero
+    mCorArmado_Fundo = CLng(PropBag.ReadProperty("CorArmado_Fundo", mCorArmado_Fundo))
+    CorArmado_Fundo = mCorArmado_Fundo
+End Sub
+
+' Event 1F: DD20-E0A6. Persist stored fields, not displayed colors.
+Private Sub UserControl_WriteProperties(PropBag As PropertyBag)
+    PropBag.WriteProperty "CorTitulo", mCorTitulo
+    PropBag.WriteProperty "CorTitulo_Fundo", mCorTitulo_Fundo
+    PropBag.WriteProperty "CorPadrao_Numero", mCorPadrao_Numero
+    PropBag.WriteProperty "CorPadrao_Fundo", mCorPadrao_Fundo
+    PropBag.WriteProperty "CorSorteado_Numero", mCorSorteado_Numero
+    PropBag.WriteProperty "CorSorteado_Fundo", mCorSorteado_Fundo
+    PropBag.WriteProperty "CorArmado_Numero", mCorArmado_Numero
+    PropBag.WriteProperty "CorArmado_Fundo", mCorArmado_Fundo
+End Sub
+
+' Event 7: C5E0-C72C. Fixed dimensions.
+Private Sub UserControl_Resize()
+    If UserControl.Height <> 1150 Then UserControl.Height = 1150 ' C674-C681
+    If UserControl.Width <> 1965 Then UserControl.Width = 1965 ' C6CC-C6D9
+End Sub
+
 Public Sub Inicializa(Optional ByRef p_CorPadrao_Numero As Variant, _
     Optional ByRef p_CorPadrao_Fundo As Variant, _
     Optional ByRef p_CorSorteado_Numero As Variant, _
@@ -371,18 +409,23 @@ Public Sub TrocaCores(Optional ByRef p_CorTitulo As Variant, _
     Optional ByRef p_CorSorteado_Fundo As Variant, _
     Optional ByRef p_CorArmado_Numero As Variant, _
     Optional ByRef p_CorArmado_Fundo As Variant)
-    ' BE90-C0ED: update provided colors, then repaint current mask.
-    If Not IsMissing(p_CorTitulo) Then mCorTitulo = CLng(p_CorTitulo)
-    If Not IsMissing(p_CorTitulo_Fundo) Then mCorTitulo_Fundo = CLng(p_CorTitulo_Fundo)
+    ' BE90-C0ED: title arguments affect the controls, not fields +5C/+60.
+    ' BF12/BF4E and BFCD/C009: apply and refresh only when supplied.
+    If Not IsMissing(p_CorTitulo) Then
+        lblTitulo.ForeColor = CLng(p_CorTitulo)
+        lblTitulo.Refresh
+    End If
+    If Not IsMissing(p_CorTitulo_Fundo) Then
+        picTitulo.BackColor = CLng(p_CorTitulo_Fundo)
+        picTitulo.Refresh
+    End If
     If Not IsMissing(p_CorPadrao_Numero) Then mCorPadrao_Numero = CLng(p_CorPadrao_Numero)
     If Not IsMissing(p_CorPadrao_Fundo) Then mCorPadrao_Fundo = CLng(p_CorPadrao_Fundo)
     If Not IsMissing(p_CorSorteado_Numero) Then mCorSorteado_Numero = CLng(p_CorSorteado_Numero)
     If Not IsMissing(p_CorSorteado_Fundo) Then mCorSorteado_Fundo = CLng(p_CorSorteado_Fundo)
     If Not IsMissing(p_CorArmado_Numero) Then mCorArmado_Numero = CLng(p_CorArmado_Numero)
     If Not IsMissing(p_CorArmado_Fundo) Then mCorArmado_Fundo = CLng(p_CorArmado_Fundo)
-    lblTitulo.ForeColor = mCorTitulo
-    picTitulo.BackColor = mCorTitulo_Fundo
-    Sorteado mMascara
+    Sorteado mMascara ' C0ED
 End Sub
 
 Public Sub NumerosCartela(ByRef p_NumerosBilhete() As String, ByVal p_Sorteado As Integer, Optional ByRef p_Bilhete As String = "")
@@ -461,14 +504,16 @@ Public Property Get CorTitulo_Fundo() As OLE_COLOR
 End Property
 
 Public Property Let CorPadrao_Numero(ByRef pCor As OLE_COLOR)
-    TrocaCores p_CorPadrao_Numero:=pCor
+    mCorPadrao_Numero = pCor ' D66B
+    TrocaCores ' D6F2: all eight arguments missing
 End Property
 Public Property Get CorPadrao_Numero() As OLE_COLOR
     CorPadrao_Numero = mCorPadrao_Numero
 End Property
 
 Public Property Let CorPadrao_Fundo(ByRef pCor As OLE_COLOR)
-    TrocaCores p_CorPadrao_Fundo:=pCor
+    mCorPadrao_Fundo = pCor ' D84B
+    TrocaCores ' D8D2: all eight arguments missing
 End Property
 Public Property Get CorPadrao_Fundo() As OLE_COLOR
     CorPadrao_Fundo = mCorPadrao_Fundo
