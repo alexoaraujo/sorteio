@@ -350,3 +350,36 @@ Fontes VB6 reconstruídos, não originais; a geometria e a integração de event
 ## Desmontagem integral do inventário exportado e reconstrução incremental
 
 Consultar [15_SORTEIO_EXE](../15_SORTEIO_EXE/README.md). A estrutura nova preserva os exports existentes e indexa 142 entradas nativas, com mapas de bytes relidos do PE. Os novos módulos de referência são [ADO](../15_SORTEIO_EXE/02_CODIGO/ADO/basQryBingoContratos.bas), [sequência](../15_SORTEIO_EXE/02_CODIGO/SORTEIO/basSequenciaSorteioRecuperada.bas) e [formatação](../15_SORTEIO_EXE/02_CODIGO/ROTINAS/basRotinasFormatacaoRecuperada.bas). Não foram compilados, nem vinculados ao Project.vbp.
+
+
+## Reconstrução paralela — frmProgramacao e envJogoBingo (2026-12-13)
+
+### frmProgramacao.frm
+
+O export contém 19 entradas de procedimento, todas mapeadas por VA em
+[frmProgramacao.reconstrucao.md](frmProgramacao.reconstrucao.md). A revisão
+recupera os nomes de evento por strings internas, as regras de bola máxima
+15..90, a geração/atualização de programação, o cálculo de Fl_Inconsistente,
+a consulta da grade e a persistência de configurações. Os eventos KeyPress
+são wrappers VBGuard; não foi inventada uma máscara de entrada. A tradução
+dos laços de data/hora, os DISPIDs da grade e o consumidor do global
+0x004DC038 continuam pendentes.
+
+### envJogoBingo.dsr / envJogoBingo.dsx
+
+O DSR contém duas rotinas nativas. Proc_1_0_47ACD0 configura as propriedades
+Data Source, Initial Catalog, User ID e Password e abre a conexão; os valores
+globais foram mantidos redigidos. Proc_1_1_47B890 cria um Variant/SAFEARRAY
+com Empty e o move para 0x004DC038, sem semântica do consumidor demonstrada.
+
+O DSX serializado revelou 34 comandos (8 stored procedures e 26 comandos SQL).
+A documentação está em [envJogoBingo.reconstrucao.md](envJogoBingo.reconstrucao.md)
+e o inventário linha a linha em [envJogoBingo.comandos.csv](envJogoBingo.comandos.csv).
+A presença de sp_BolaSorteada no designer não comprova seu uso no fluxo
+principal nem substitui o binder sp_SORTEIO identificado no executável.
+
+Os exports originais .frm/.dsr e recursos .frx/.dsx foram preservados.
+Os novos artefatos são documentação/pseudocódigo, não fontes originais nem
+implementações compiláveis. Tipos/direções dos parâmetros DSX, mapeamento
+integral de TypeInfos DERuntimeObjects e equivalência em runtime continuam
+pendentes.
