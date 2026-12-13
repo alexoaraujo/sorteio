@@ -16,6 +16,16 @@ Pendências:
 
 **Estado atualizado — Evidências W/X:** o gerador Fisher–Yates e o consumidor por índice crescente estão reconstruídos. O binder configura CommandText=sp_SORTEIO, CommandType=adCmdStoredProc (4), cria sete parâmetros e chama Command.Execute em VA 0x004A08EB. O DDL de BolasRodada define Chave, ID_Rodada, BolaNum, BolaSorteada e Fl_Cancelada; não declara IDENTITY, DEFAULT, PK, FK ou índice. A execução ADO está confirmada, mas o corpo T-SQL e o DML continuam desconhecidos.
 
+**Evidência DB-001 concluída — snapshot de metadados (2026-12-13):**
+- O relatório identifica o banco lógico `dbBingo`, 177 objetos dbo e 1.279 colunas de negócio; sete colunas de `dtproperties` aparecem à parte.
+- As contagens agregadas coincidem com `dbBingo.sql`; a comparação coluna a coluna ainda não foi feita.
+- `BolasRodada.Chave` e `BolasRodada.BolaNum` são NOT NULL sem IDENTITY/DEFAULT; a tabela não tem PK/FK/índice no inventário.
+- `GanhadoresRodada.Fl_Cancelada` é `char(10) NULL`, distinto de `BolasRodada.Fl_Cancelada int NOT NULL`.
+- O relatório não contém linhas de dados nem o corpo de `sp_SORTEIO`. O nome lógico é `dbBingo`; a associação ao arquivo físico `vbBingo.mdf` permanece pendente.
+- O banco registra `is_read_only=0`; READ-ONLY é o método da extração, não a configuração do banco.
+
+
+
 **Reconstrução fechada:** a vtable ADO e as direções foram resolvidas estaticamente. São três parâmetros Input e quatro Output; os quatro Outputs são lidos depois de Execute. A primeira interpretação de alguns tipos foi corrigida ao separar DataTypeEnum do VARTYPE do valor inicial.
 
 **Próximo gate P0.2.1 — marshalling e copyback dos Outputs:**
@@ -26,10 +36,10 @@ Pendências:
 - Determinar a origem e o domínio de Cd_Jogada e Qt_JogadoresParaBater no chamador.
 
 **Próximo gate P0.2.2 — recuperar o corpo T-SQL de sp_SORTEIO:**
-- Obter uma cópia compatível/restaurável do banco histórico, backup .BAK, script de implantação ou fonte SQL original que contenha a definição de sp_SORTEIO. O dbBingo.sql disponível é DDL de 3.148 linhas e não contém CREATE/ALTER PROCEDURE nem a definição de sp_SORTEIO.
+- Obter uma cópia compatível/restaurável do banco histórico, backup .BAK, script de implantação ou fonte SQL original que contenha a definição de sp_SORTEIO. O dbBingo.sql disponível é DDL de 3.148 linhas e não contém CREATE/ALTER PROCEDURE nem a definição de sp_SORTEIO. O novo AUDITORIA_DATABASE_COMPLETA.txt.rpt é apenas inventário de metadados: a seção de definições não contém corpo de procedure, nem parâmetros ou triggers; não substitui MDF/BAK nem script de implantação.
 - Determinar se o procedimento insere/atualiza BolasRodada e como gera Chave int NOT NULL sem IDENTITY/DEFAULT no DDL exportado.
 - Determinar como deriva BolaNum tinyint, que não aparece como parâmetro explícito no binder.
-- Reconciliar Fl_Cancelar Boolean com Fl_Cancelada int e reconstruir transação, atomicidade, idempotência, cancelamento, rollback e recuperação.
+- Reconciliar Fl_Cancelar Boolean com BolasRodada.Fl_Cancelada int; manter separado GanhadoresRodada.Fl_Cancelada char(10) NULL; reconstruir transação, atomicidade, idempotência, cancelamento, rollback e recuperação.
 - Não substituir o corpo ausente por hipótese baseada apenas no nome da procedure ou nos parâmetros.
 
 **Próximo gate P0.2.3 — finalização e equivalência:**
@@ -58,7 +68,7 @@ Pendências:
 - Extrair corpos de consultas rsqry/rssp, qryAtu_DtHrSorteio, qryRodada_EmailGanhador e comandos sp_* do inventário SQL-OBJECTS.csv.
 - Localizar as definições ausentes de procedures e contratos SQL.
 - Mapear parâmetros, joins, filtros, writes e transações.
-- Comparar as consultas com os campos e tipos dos dois DDLs.
+- Comparar coluna a coluna o snapshot DB-001 com dbBingo.sql; as contagens agregadas coincidem (177/1.279), mas isso não prova igualdade integral. Comparar também as consultas com os campos e tipos dos dois DDLs.
 - Reconstituir os fragmentos concatenados de SQL-STATEMENTS.csv, separando instruções completas de trechos e valores em runtime.
 - Revisar os probes read-only de metadados em loto@loto/tests/legacy-equivalence; não executá-los até confirmar uma cópia isolada e a autorização operacional.
 - Documentar divergências entre dbBingo e dvVideoBingo sem misturar seus domínios.
