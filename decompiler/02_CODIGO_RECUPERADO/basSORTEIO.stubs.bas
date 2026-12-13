@@ -113,13 +113,15 @@ End Sub
 
 ' REVISAO EXECUTAVEL 2026-12-13 — AUXILIARES E LIMITES.
 ' Call sites adicionais no Sorteio.exe:
-'   0x004CE92D -> sp_AtuStatusRodada(StatusRodada, Fl_Interrompida,
+'   0x004CE92D -> UPDATE Rodadas (StatusRodada, Fl_Interrompida,
 '       ID_Rodada); 0x004B0D9A -> sp_InterrompeRodada(ID_Rodada);
 '   0x004BBF3B -> sp_RestartaVendaRodada(ID_Rodada);
 '   0x004B9AE4 -> sp_AtuTempoRodada(ID_Rodada);
 '   0x004BABF2 -> sp_NovaRodada(Cd_Rodada, Dt_IniSorteio);
 '   0x004D5F47/0x004D6E29 -> sp_AtuInfoRodada_Config.
-' Esses sao contratos e chamadas ADO, nao implementacoes T-SQL.
+' 004A9530: adCmdText; StatusRodada vem de arg_8 (VT_I2), nao constante.
+' 004A3230: UPDATE Programacao adCmdText; 004A5D70: sp_EfetivaCompraCartelas.
+' Esses sao contratos e chamadas ADO, nao corpos de procedures.
 ' sp_BolaSorteada aparece apenas como string no binario; sem call site
 ' confirmado. Nao atribuir a ela a persistencia por bola.
 ' A listagem Sorteio/decompile/Sorteio.bas nao contem corpo de
