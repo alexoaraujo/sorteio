@@ -75,7 +75,7 @@ O codigo zera `Me+0x58` e executa loops observados:
 - posicao interna: 1..5;
 - indice de controle: grupo + posicao.
 
-Isso percorre exatamente 11..15, 21..25 e 31..35. O metodo usa seis argumentos de cor: numero/fundo padrao, numero/fundo sorteado e numero/fundo armado. As chamadas COM atualizam controles; os nomes exatos de todos os slots visuais ainda dependem de TypeLib/vtable.
+Isso percorre exatamente 11..15, 21..25 e 31..35. A TypeLib declara seis argumentos Optional ByRef Variant. O corpo nativo recuperado não lê esses argumentos; o formulário chama Bilhete.Inicializa sem argumentos e usa as propriedades de cor já armazenadas.
 
 ### 3.3 TrocaCores — VA 0x1100BE90
 
@@ -136,3 +136,33 @@ Os tipos exatos e a convencao de passagem dos parametros nao foram recuperados. 
 - `08_DESASSEMBLY/ctrlPainel.Bola.asm.excerpt.txt` e `ctrlCartela15.Inicializa.asm.excerpt.txt`: corroboracao independente por objdump.
 - `10_COMPONENTES/INDICE_DISASSEMBLY_CONTROLES_PROPRIOS.md`: faixas de endereco dos 25 metodos/acessores.
 - `10_COMPONENTES/TYPELIBS_E_CONTRATOS_COM.md`: TypeLibs e contratos COM.
+
+## 7. Consolidação TypeLib + formulário — 2026-12-13
+
+Esta seção substitui as declarações provisórias anteriores.
+
+### Contratos
+
+- ctrlCartela15.Inicializa: seis Optional ByRef Variant; corpo nativo não lê os parâmetros.
+- ctrlCartela15.TrocaCores: oito Optional ByRef Variant.
+- ctrlCartela15.NumerosCartela: ByRef SAFEARRAY(BSTR) de 15 posições, Integer-mask, Optional ByRef BSTR.
+- ctrlCartela15.Sorteado: ByVal Long.
+- Property Let de cores ctrlCartela15: ByRef OLE_COLOR; Get: Long.
+- ctrlPainel.Bola: ByRef Integer, ByRef Boolean.
+- Property Let de cores ctrlPainel: ByRef Variant.
+- ctrlPainel.ZeraPainel: sem parâmetros.
+
+### Chamadores
+
+- Proc_15_21_4BCDF0: Bilhete.Inicializa(); configura CorSorteada=FFFFFF, CorUltimaSorteada=FFFFFF, CorNaoSorteada=C0C0C0; Painel.ZeraPainel().
+- Proc_15_38_4D0750: Painel.Bola(numero_atual, True).
+- Proc_15_41_4D38A0: Bilhete.NumerosCartela(array15, mask, identificador).
+- Getters: frm+039C=Bilhete; frm+03D0=Painel. Chamadas por IDispatch e DISPIDs confirmados em XREF_META_DISPID_EXE.csv.
+
+### CorArmado
+
+Contagem por grupo/linha de cinco posições, reiniciada ao iniciar cada grupo. Com >=4 marcadas no mesmo grupo, as posições restantes desse grupo usam CorArmado. Regra visual, não condição de vitória comprovada.
+
+### Eventos privados
+
+UnknownEvent_7=Resize; UnknownEvent_17=Initialize; UnknownEvent_1F=WriteProperties; UnknownEvent_20=ReadProperties. Os dois últimos foram classificados pelo uso de PropertyBag.WriteProperty (+20) e ReadProperty (+1C). Source interfaces dos OCXs continuam com zero métodos.
