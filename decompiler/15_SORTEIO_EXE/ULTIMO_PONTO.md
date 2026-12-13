@@ -179,3 +179,11 @@ Rastrear origem EBX no loop 6601F8C0 e layout de registro por comprimento, assoc
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear estrutura ESI+44/+4Ch até tabela 0040D8AC; resolver tipo 6 em 6606DAF0, campos +48/+4Ch de 0040D8FC, vtable pública/owner+1Ch e 660D64B3. Confirmar MethodLinks +6F8/+6FC, resolver 11 receptores e 12 comandos sem Recordset. Manter demais prioridades e bancada.
+
+## Revisão cabeçalho VB6, normalização de tipo e recurso DSX
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HEADER_KIND_DSX.md), [assinaturas](03_CONTRATOS/DE_HEADER_KIND_DSX_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_HEADER_KIND_DSX.json). Cabeçalho VB5! 0040CEAC, +44h=10, +4Ch=0040D8AC. Descritor tipo 6 normalizado para fábrica tipo 7; vtable interna 66029B40, +30h=6606DF91. DSX exportado corresponde ao payload PE 00428487 com inserção de 16 zeros; 15324/15324 bytes no trecho restante. 11/11 assinaturas, 13/13 checks. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Seguir entrada VB5!/ThunRTMain até 66007C00 e ESI; recuperar helper classe 7 e campos +40/+4Ch do registro; resolver owner+1Ch e QI delegado, vtable pública +6F8/+6FC, argumentos dos 11 recordsets e 12 comandos sem recordset. Manter demais prioridades e bancada até prova.
