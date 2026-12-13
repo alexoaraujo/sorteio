@@ -289,3 +289,16 @@ O diretorio Sorteio/main nao contem dump textual ctrlCartela15.txt; o stub
 existente foi mantido e validado contra as 20 funcoes do TypeLib.
 Os componentes de terceiros foram inventariados estaticamente; nao foram
 executados, registrados, alterados ou recompilados. Ver os relatorios em COM/.
+
+## Controles ActiveX proprios — revisao 2026-12-13
+
+Foram analisados os exports `ctrlPainel.123` e `ctrlCartela15.123`, seus blobs `.ctx`, stubs de assinatura, metadados TypeLib e excertos objdump. A revisao recupera comportamento parcial dos metodos publicos, alem das assinaturas:
+
+- `ctrlPainel`: painel de 90 labels (10 x 9); `Bola` diferencia bola atual, ultima bola e anteriores por tres cores, mantendo o indice da ultima em `Me+0x8C`; `ZeraPainel` restaura os 90 controles e zera esse indice.
+- `ctrlCartela15`: cartela 5 x 3; `Inicializa` percorre indices 11..15, 21..25 e 31..35; `NumerosCartela` preenche um SAFEARRAY de 15 posicoes; `Sorteado` interpreta uma mascara de 15 bits e usa a paleta `CorArmado` em uma passagem adicional quando ha pelo menos quatro bits marcados.
+- `TrocaCores` verifica `IsMissing` nos oito argumentos; todos foram marcados Optional no stub.
+- Os exports nativos mostram um argumento explicito em cada Property Let, apesar dos nomes duplicados/Unknown nos arquivos de metadados. Os stubs foram corrigidos; tipos e convencao ByVal/ByRef permanecem placeholders.
+
+Documentacao detalhada: [CONTROLES_ACTIVEX.md](../03_PSEUDOCODIGO/CONTROLES_ACTIVEX.md).
+
+Os arquivos brutos `.123`, `.ctx`, metadados e binarios OCX nao foram alterados. Nenhum componente foi executado. A identificacao de slots COM, eventos privados e significado funcional de "armado" ainda depende de correlacao TypeLib/vtable e dos chamadores.
