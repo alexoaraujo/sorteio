@@ -113,7 +113,7 @@ dbBingo.sql, linhas 2412–2418, define a tabela com os seguintes campos:
 | ID_Rodada | int NOT NULL | Corresponde ao parâmetro adInteger ID_Rodada |
 | BolaNum | tinyint NOT NULL | Não existe parâmetro explícito; derivação desconhecida |
 | BolaSorteada | tinyint NOT NULL | Corresponde ao parâmetro adUnsignedTinyInt BolaSorteada |
-| Fl_Cancelada | int NOT NULL | Possível correspondência com Fl_Cancelar/adBoolean; conversão não comprovada |
+| Fl_Cancelada | int NOT NULL | Possível correspondência com Fl_Cancelar/adInteger (valor inicial VT_BOOL); conversão numérica não comprovada |
 
 O export não declara IDENTITY, DEFAULT, PK, FK ou índice para BolasRodada. Se sp_SORTEIO inserir nessa tabela, o corpo SQL ou outro mecanismo deverá fornecer Chave e BolaNum. Não se deve presumir que Chave seja MAX(Chave)+1 nem que BolaNum seja igual a QtBolaSorteada sem examinar o procedimento.
 
@@ -148,7 +148,7 @@ Proc_15_41_4D38A0, chamada depois do binder, processa a string de cartela e cham
 - Conversão/copyback exato dos quatro parâmetros Output para as referências do chamador.
 - Corpo T-SQL de sp_SORTEIO.
 - Se sp_SORTEIO grava em BolasRodada e como gera Chave e calcula BolaNum.
-- Conversão Fl_Cancelar/adBoolean para Fl_Cancelada/int.
+- Conversão de Fl_Cancelar (adInteger com valor inicial VT_BOOL) para Fl_Cancelada/int, incluindo a semântica de 0, -1 e 1.
 - Direção e valores de saída dos parâmetros.
 - Transação, atomicidade, idempotência, cancelamento e recuperação.
 - Se sp_BolaSorteada ou rsqryVerBolaSorteada são usados em outro fluxo; ambos permanecem sem call site.
