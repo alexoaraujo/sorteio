@@ -46,3 +46,10 @@ Public Sub ZeraPainel()
     ' aplica CorNaoSorteada e escreve 0 no slot booleano COM +0x144.
     ' As legendas 01..90 nao sao apagadas pelo trecho examinado.
 End Sub
+
+' Revisao estatica 2026-12-13:
+' ctrlPainel.ocx e PE32 x86, importa MSVBVM60.DLL e contem strings
+' UserControl/VB6.OLB. Isso confirma a origem VB6 do controle Meta.
+' O dump .123 permanece a fonte de offsets e instrucoes; a TypeLib confirma
+' cinco membros publicos, mas nao fornece corpos nem VARTYPE/ByRef originais.
+' Inventario/analise: COM/ANALISE_ESTATICA_BINARIOS_2026-12-13.md.
