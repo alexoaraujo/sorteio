@@ -33,3 +33,8 @@ A inspeção PE confirmou PE32 x86, import de MSVBVM60.DLL e referências UserCo
 ## Revisão nativa dos controles Meta — 2026-12-13
 
 Consultar [reconstrução nativa e referências cruzadas](RECONSTRUCAO_NATIVA_XREFS_META.md). Os quatro dumps (Bola, ZeraPainel, NumerosCartela e Sorteado) têm 1.635 endereços associados aos bytes PE originais; não constituem nova decodificação independente nem fontes VB6 originais. O slot _Label +0x144 corresponde a BackStyle (short), por correlação com IID e IDL externa. O limiar visual de quatro marcações em Sorteado é por grupo de cinco posições. Os callsites individuais no EXE permanecem pendentes; o designer do formulário confirma as duas instâncias.
+
+
+## Contrato confirmado diretamente no MSFT
+
+[TYPELIB_MEMBROS_META.csv](TYPELIB_MEMBROS_META.csv): 20 registros. Inicializa/TrocaCores = Variant opcionais ByRef; NumerosCartela = SAFEARRAY(BSTR) ByRef, Integer ByVal e String ByRef (flag optional); Sorteado = Long ByVal; propriedades = OLE_COLOR. Slot 0x7B0 = Sorteado. A análise anterior de tipos desconhecidos foi superada. [Referências cruzadas e fontes](CONTRATOS_XREFS_E_FONTES_META.md).
