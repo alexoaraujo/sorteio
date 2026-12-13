@@ -117,7 +117,7 @@ Os comentários de auditoria foram propagados para os seguintes fontes textuais,
 - `basSORTEIO.stubs.bas`: documenta o consumo por índice crescente, os tipos/direções ADO, copyback ByRef e o caminho `FimRodada` → `sp_FinalizaRodada` → ganhadores/`Jogador.Premios`.
 - `qryBINGO.bas`: registra a matriz corrigida de parâmetros, endereços de Execute/copyback e a rotina de finalização identificada pelo VA 0x004A3EE0.
 
-Os exports `frmSorteioRandomico.frm` e demais arquivos de designer/binários foram preservados byte a byte. Não se inseriram comentários em exports com codificação legada para evitar reserialização/corrupção. O corpo T-SQL de `sp_SORTEIO`, `sp_FinalizaRodada` e o writer efetivo de `BolasRodada` permanecem não recuperados; geração de `Chave`/`BolaNum`, cancelamento, transação e idempotência continuam HOLD.
+O export `frmSorteioRandomico.frm` recebeu somente um bloco de comentário ASCII no final por atualização de blob binário; os bytes originais foram preservados sem reserialização ou normalização de codificação. Os demais arquivos de designer/binários permaneceram byte a byte inalterados. O corpo T-SQL de `sp_SORTEIO`, `sp_FinalizaRodada` e o writer efetivo de `BolasRodada` permanecem não recuperados; geração de `Chave`/`BolaNum`, cancelamento, transação e idempotência continuam HOLD.
 
 
 ## Revisao de persistencia — snapshot DBBINGO 2026-12-13
