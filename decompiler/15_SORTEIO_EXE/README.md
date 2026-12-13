@@ -310,3 +310,8 @@ Dez GUIObjectInfo ligados à ObjectTable, GUID de GUI coincide 10/10; dois IIDs 
 ## Revisão — propriedades públicas, agenda e UI
 
 9 PubVarDesc, 18 acessores nomeados, cinco objetos com base de slot ancorada, quatro FuncTypeDesc corroborados; +730/+770 resolvidos, oito arestas, 19 Caption vazios e dez de venda. 004D64C0 separa ajuste de horário de legenda e binder 004A3230. [Relatório](02_CODIGO/SORTEIO/REVISAO_PROPRIEDADES_AGENDA.md), [propriedades](03_CONTRATOS/FORM_PUBLIC_PROPERTIES.csv), [MethodLinks V3](03_CONTRATOS/FORM_METHODLINKS_V3.csv). 57 BAS, oito classes, 28 suítes, 829 sites, 883 avaliações previstas, zero executadas. Cobertura 132/142, 113 parciais/adaptadores. ABI e 58 aliases pendentes.
+
+
+## Revisão — venda, interfaces visuais e DSX
+
+122 MethodLinks; 7 bases corroboradas, 3 candidatas; cinco novas âncoras por assinatura/callsite. _Label.Refresh +1C8 (17 sites, 12 procedimentos); 10 operações complementares de LimpaTela, índices 1..4. DataEnvironment: 21 registros ControlInfo, 18 pares comando/recordset no DSX, incluindo 052F/0534 e 0434/04FF; 16 comandos restantes e parâmetros complexos pendentes. [Relatório](02_CODIGO/SORTEIO/REVISAO_VENDA_VISUAL_DSX.md), [DSX](03_CONTRATOS/DSX_RECORDSET_COMMANDS.csv), [declarações](02_CODIGO/FORMULARIOS_AUX/DECLARACOES_PUBLICAS_CONSOLIDACAO.md). 59 BAS, 8 classes, 29 suítes, 890 sites, 944 avaliações previstas, zero executadas. 132/142 abordados; 113 traduções parciais/adaptadores; 58 aliases pendentes.
