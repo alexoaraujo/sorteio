@@ -6,18 +6,13 @@ Private Function RetornoNaoAtribuido() As Variant
     ' Controle de linguagem, nao implementacao de 004A5D70.
 End Function
 
-Private Function ProbeResume(ByVal Avancar As Boolean, ByRef Tentativas As Long) As Long
+Private Function ProbeResumeNext(ByRef Tentativas As Long) As Long
     On Error GoTo Falhou
-    Tentativas = Tentativas + 1
-    If Tentativas = 1 Then Err.Raise 5
-    ProbeResume = 7
+    Call FalhaUmaVez(Tentativas)
+    ProbeResumeNext = 7
     Exit Function
 Falhou:
-    If Avancar Then
-        Resume Next
-    Else
-        Resume
-    End If
+    Resume Next
 End Function
 
 Private Function ProbeResumeInstrucao(ByRef Tentativas As Long) As Long
@@ -42,6 +37,6 @@ Public Sub TestarRuntimeProbes()
     R = ProbeResumeInstrucao(N)
     Call Verificar((R = 2 And N = 2), "runtime:resume-retry-statement")
     N = 0
-    R = ProbeResume(True, N)
+    R = ProbeResumeNext(N)
     Call Verificar((R = 7 And N = 1), "runtime:resume-next")
 End Sub
