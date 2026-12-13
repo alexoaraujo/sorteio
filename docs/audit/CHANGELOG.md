@@ -85,3 +85,12 @@
 - qryBINGO é um objeto ADO compartilhado/reutilizado: aparece no binder de sp_SORTEIO e no helper de relógio do servidor.
 - Não foi encontrado call site estático de Proc_13_0; não há prova de que a data do servidor seja usada como semente PRNG.
 - Atualizados SORTEIO-ALGORITHM.md, SQL-SCHEMAS.md, SQL-OBJECTS.csv, SQL-STATEMENTS.csv, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+
+
+## 2026-12-12 — Evidência Q: mapa de binders ADO
+
+- Reconciliados 24 nomes sp_* do executável com as referências textuais do BAS.
+- Dez procedures possuem métodos/binders reconhecíveis no BAS; sp_Creditos aparece apenas como propriedade/objeto no mapa do formulário; treze referências permanecem somente no binário.
+- Recuperados parâmetros/tipos de sp_NovaRodada, sp_FinalizaRodada, sp_AtualizaSituacaoProgramacao, sp_AtuInfoRodada_Config, sp_AtuStatusRodada, sp_InterrompeRodada, sp_RestartaVendaRodada e sp_AtuTempoRodada, além do binder sp_SORTEIO.
+- qryBINGO é reutilizado para comandos diferentes, incluindo sp_SORTEIO e SELECT getDate() as Dt_Atual.
+- Criados SQL-BINDERS.csv e atualização de SQL-PARAMETERS.csv; atualizados SQL-SCHEMAS.md, PEOS-MATRIX.md, README.md e EVIDENCE-REGISTER.csv.
