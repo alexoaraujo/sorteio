@@ -1,0 +1,31 @@
+[version]
+signature="$CHICAGO$"
+AdvancedInf=2.0, %BadInst%
+
+[SourceDisksNames]
+55="default",,0
+
+[SourceDisksFiles]
+msvcrt.dll=55
+msvcirt.dll=55
+
+[DefaultInstall]
+RequiredEngine=SETUPAPI,%BadSetupVer%
+Copyfiles=MSVCRT
+
+[DefaultInstall.NT]
+RequiredEngine=SETUPAPI,%BadSetupVer%
+Copyfiles=MSVCRT
+CheckAdminRights=1
+
+[Strings]
+ID1="Microsoft C/C++ Runtime Libraries"
+BadInst="You have an older version of the Installer"
+BadSetupVer="Your system is missing the required Setup engine."
+
+[DestinationDirs]
+MSVCRT=11
+
+[MSVCRT]
+msvcrt.dll,,,96
+msvcirt.dll,,,96

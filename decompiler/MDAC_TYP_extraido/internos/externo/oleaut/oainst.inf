@@ -1,0 +1,40 @@
+[version]
+signature="$CHICAGO$"
+AdvancedINF=2.0, %BadInst%
+
+[DefaultInstall]
+RequiredEngine=SETUPAPI, %BadSetupVer%
+CopyFiles=install.files
+RegisterOCXs=RegisterFiles
+
+[DefaultInstall.NT]
+RequiredEngine=SETUPAPI, %BadSetupVer%
+CheckAdminRights=1
+CopyFiles=install.files
+RegisterOCXs=RegisterFiles
+
+[DestinationDirs]
+install.files   = 11
+
+[SourceDisksNames]
+55="default",,0
+
+[SourceDisksFiles]
+OLEAUT32.DLL = 55
+OLEPRO32.DLL = 55
+ASYCFILT.DLL = 55
+STDOLE2.TLB  = 55
+
+[install.files]
+OLEAUT32.DLL,,,96
+OLEPRO32.DLL,,,96
+ASYCFILT.DLL,,,96
+STDOLE2.TLB,,,96
+
+[RegisterFiles]
+%11%\OLEAUT32.DLL
+
+[Strings]
+ID1="Microsoft OLE Automation Libraries"
+BadInst="You have an older version of the Installer"
+BadSetupVer="Your system is missing the required Setup engine."

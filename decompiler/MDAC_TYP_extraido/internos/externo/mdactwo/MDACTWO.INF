@@ -1,0 +1,191 @@
+[Version]
+Signature="$CHICAGO$"
+AdvancedInf=2
+
+[SourceDisksNames]
+57=%ID1%,"MDACTWO.CAB",0
+
+[SourceDisksFiles]
+oledb32.dll=57
+msdaps.dll=57
+msxactps.dll=57
+oledb32x.dll=57
+oledb32r.dll=57
+msdadc.dll=57
+msdaenum.dll=57
+msdaer.dll=57
+msdaurl.dll=57
+msdatt.dll=57
+msdatl2.dll=57
+msdasql.dll=57
+msdasqlr.dll=57
+msdasc.dll=57
+msdaosp.dll=57
+oledbjvs.inc=57
+oledbvbs.inc=57
+newudl.reg=57
+nonewudl.reg=57
+sqloledb.dll=57
+SQLSOLDB.hlp=57
+msdaora.dll=57
+msader15.dll=57
+msado15.dll=57
+msador15.dll=57
+msadrh15.dll=57
+msadomd.dll=57
+msadox.dll=57
+adojavas.inc=57
+adovbs.inc=57
+msjro.dll=57
+msado20.tlb=57
+msado21.tlb=57
+MDACRe~1.htm=57
+msadce.dll=57
+msadcer.dll=57
+msadcf.dll=57
+msadcfr.dll=57
+msadco.dll=57
+msadcor.dll=57
+msadcs.dll=57
+msadds.dll=57
+msaddsr.dll=57
+msdaprst.dll=57
+msdaprsr.dll=57
+msdarem.dll=57
+msdaremr.dll=57
+msdfmap.dll=57
+HANDLER.reg=57
+handsafe.reg=57
+handunsf.reg=57
+adcjavas.inc=57
+adcvbs.inc=57
+mdactwo.inf=57
+
+[DefaultInstall]
+RequiredEngine=SETUPAPI
+CustomDestination=MyCustomDestination
+Copyfiles=INFDIR,ADO,MSADC,OLEDB
+RegisterOCXs=RegFiles
+AddReg=MDAC.Reg
+
+[DefaultInstall.NT]
+RequiredEngine=SETUPAPI
+CustomDestination=MyCustomDestination.NT
+CheckAdminRights=1
+Copyfiles=INFDIR,ADO,MSADC,OLEDB
+RegisterOCXs=RegFiles
+AddReg=MDAC.Reg
+
+[DestRoot]
+HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion","CommonFilesDir","",""
+
+[MyCustomDestination.NT]
+; 1 = prompt the user if the key doesn't exist..
+; 16 = don't validate the reg key to be a valid path..
+49000=DestRoot,17
+
+[MyCustomDestination]
+; 1 = prompt the user if the key doesn't exist..
+; 16 = don't validate the reg key to be a valid path..
+49000=DestRoot,17
+
+[Strings]
+ID1="MDAC Installer"
+VROOT3="SYSTEM\CurrentControlSet\SERVICES\W3SVC\Parameters\Virtual Roots"
+
+[DestinationDirs]
+INFDIR=17
+ADO=49000,"System\ADO"
+MSADC=49000,"System\MSADC"
+OLEDB=49000,"System\OLE DB"
+
+[MDAC.Reg]
+HKLM,"%VROOT3%","/MSADC",0x00020002,"%49000%\system\msadc,,5"
+
+[INFDIR]
+MDACTWO.INF,,,96
+
+[ADO]
+msader15.dll,,,96
+msado15.dll,,,96
+msador15.dll,,,96
+msadrh15.dll,,,96
+msadomd.dll,,,96
+msadox.dll,,,96
+adojavas.inc,,,96
+adovbs.inc,,,96
+msjro.dll,,,96
+msado20.tlb,,,96
+msado21.tlb,,,96
+MDACReadme.htm,MDACRe~1.htm,,96
+
+[MSADC]
+msadce.dll,,,96
+msadcer.dll,,,96
+msadcf.dll,,,96
+msadcfr.dll,,,96
+msadco.dll,,,96
+msadcor.dll,,,96
+msadcs.dll,,,96
+msadds.dll,,,96
+msaddsr.dll,,,96
+msdaprst.dll,,,96
+msdaprsr.dll,,,96
+msdarem.dll,,,96
+msdaremr.dll,,,96
+msdfmap.dll,,,96
+HANDLER.reg,,,96
+handsafe.reg,,,96
+handunsf.reg,,,96
+adcjavas.inc,,,96
+adcvbs.inc,,,96
+
+[OLEDB]
+oledb32.dll,,,96
+msdaps.dll,,,96
+msxactps.dll,,,96
+oledb32x.dll,,,96
+oledb32r.dll,,,96
+msdadc.dll,,,96
+msdaenum.dll,,,96
+msdaer.dll,,,96
+msdaurl.dll,,,96
+msdatt.dll,,,96
+msdatl2.dll,,,96
+msdasql.dll,,,96
+msdasqlr.dll,,,96
+msdasc.dll,,,96
+msdaosp.dll,,,96
+oledbjvs.inc,,,96
+oledbvbs.inc,,,96
+newudl.reg,,,96
+nonewudl.reg,,,96
+sqloledb.dll,,,96
+SQLSOLDB.hlp,,,96
+msdaora.dll,,,96
+
+[RegFiles]
+"%49000%\System\ADO\msado15.dll"
+"%49000%\System\ADO\msador15.dll"
+"%49000%\System\ADO\msadrh15.dll"
+"%49000%\System\ADO\msadomd.dll"
+"%49000%\System\ADO\msadox.dll"
+"%49000%\System\ADO\msjro.dll"
+"%49000%\System\MSADC\msadce.dll"
+"%49000%\System\MSADC\msadcf.dll"
+"%49000%\System\MSADC\msadco.dll"
+"%49000%\System\MSADC\msadds.dll"
+"%49000%\System\MSADC\msdaprst.dll"
+"%49000%\System\MSADC\msdarem.dll"
+"%49000%\System\MSADC\msdfmap.dll"
+"%49000%\System\OLE DB\oledb32.dll"
+"%49000%\System\OLE DB\msdaps.dll"
+"%49000%\System\OLE DB\msxactps.dll"
+"%49000%\System\OLE DB\oledb32x.dll"
+"%49000%\System\OLE DB\msdaenum.dll"
+"%49000%\System\OLE DB\msdaurl.dll"
+"%49000%\System\OLE DB\msdatt.dll"
+"%49000%\System\OLE DB\msdasql.dll"
+"%49000%\System\OLE DB\msdaosp.dll"
+"%49000%\System\OLE DB\sqloledb.dll"
+"%49000%\System\OLE DB\msdaora.dll"

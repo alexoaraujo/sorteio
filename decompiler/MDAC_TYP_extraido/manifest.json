@@ -1,0 +1,784 @@
+{
+  "source": "Sorteio/MDAC_TYP.EXE",
+  "source_sha256": "b4893e0fbae52c19e0da0cd699fcf6ce066c91b7c1c12e36095709a32e3af6c0",
+  "cab_offset": 67232,
+  "cab_size": 7779533,
+  "internal_cabs": 5,
+  "files": [
+    {
+      "path": "MDAC_TYP.cab",
+      "size": 7779533,
+      "sha256": "1ac52752a0d729e5e99f83d8e8c1edf603eb62a5448d9e8d24d66607c58c2c83"
+    },
+    {
+      "path": "externo/advpack.dll",
+      "size": 81408,
+      "sha256": "c2cf3936abc24480f2e813c76fba4b59b0b4f0f24274154d700523d7c33fe9a7"
+    },
+    {
+      "path": "externo/cabinet.dll",
+      "size": 67072,
+      "sha256": "0cc35f915a58b16587d4edaa9f7f852d760895ff1dd3d6a8e321bf70db646bad"
+    },
+    {
+      "path": "externo/cfgmgr32.dll",
+      "size": 22528,
+      "sha256": "186c804bc1260aefacb951ef394bb5e8e748a5b5aa5cc9608f6748827d979217"
+    },
+    {
+      "path": "externo/dasetup.exe",
+      "size": 233472,
+      "sha256": "07f5e870ba899608166f208912ee06c1ade72f0063edd6e31862afe4fdf92c0e"
+    },
+    {
+      "path": "externo/dasetup.ini",
+      "size": 1549,
+      "sha256": "be5153358cca74d8f789a95f908accd02e757a78d7b4742bfc561310c292bd4a"
+    },
+    {
+      "path": "externo/dasetupr.dll",
+      "size": 11776,
+      "sha256": "e298a70310d2256c6ea2251e33055a8813e07c91add24ebb65e51e404dd54919"
+    },
+    {
+      "path": "externo/mdaceula.txt",
+      "size": 16940,
+      "sha256": "b292d22ba74d01cc8b5d9d416b9d58ad612fd6dbe3dbc87bac1ad2dc272a01e3"
+    },
+    {
+      "path": "externo/mdacone.cab",
+      "size": 4957898,
+      "sha256": "9ee401848323568e37fa78d6d0be051bf73393f30cc88d615987434fa2f12694"
+    },
+    {
+      "path": "externo/mdactwo.cab",
+      "size": 1998407,
+      "sha256": "5319928b9ff307e54a36c9916d62ab4b4e3102be121f303a9c9c44c8753b622a"
+    },
+    {
+      "path": "externo/msvcrt.cab",
+      "size": 161197,
+      "sha256": "278ded81c335072d95a8d67c57deae8350d4171a855adfbde6e5004e71002527"
+    },
+    {
+      "path": "externo/mtxfiles.cab",
+      "size": 49158,
+      "sha256": "89538f02a22595b5dcdcf0569643fc1bf5c232a30db02bfea4f08603bb883222"
+    },
+    {
+      "path": "externo/oleaut.cab",
+      "size": 465901,
+      "sha256": "2ddfbf74884bf371d3ac56b26ac535bce8f853e691a94757c08e8c235dff0ab7"
+    },
+    {
+      "path": "externo/setup.exe",
+      "size": 103424,
+      "sha256": "284172a1b35deb8e3edcdd9d5faa8d29766eebbf8d47d54528cb587b8a406373"
+    },
+    {
+      "path": "externo/setupapi.dll",
+      "size": 342288,
+      "sha256": "85e14d5a7ad31615c553b974a44142e7011ea04eec89471fbd47872b850d8a51"
+    },
+    {
+      "path": "externo/w95inf16.dll",
+      "size": 2272,
+      "sha256": "337d2fb5252fc532b7bf67476b5979d158ca2ac589e49c6810e2e1afebe296af"
+    },
+    {
+      "path": "externo/w95inf32.dll",
+      "size": 4608,
+      "sha256": "b6d12fd293814c2a500d0b34da1c2eae3e618dcee10b6e4496bc9e7dbae54b84"
+    },
+    {
+      "path": "internos/externo/mdacone/12520437.CPX",
+      "size": 2151,
+      "sha256": "81ea3cf30a5b6db6bdfa0c71e3ed952c48fd72249e28e11465c6eb4fba49a41c"
+    },
+    {
+      "path": "internos/externo/mdacone/12520850.CPX",
+      "size": 2233,
+      "sha256": "df45b91d9bdd852f49cf043cbd2408c8e139643b413071ff2fa87bfb45940216"
+    },
+    {
+      "path": "internos/externo/mdacone/CLICONF.HLP",
+      "size": 32435,
+      "sha256": "678cd90e42dcc63d71b934ebc378311d30fb3e10f8b3981908613dbc239f100e"
+    },
+    {
+      "path": "internos/externo/mdacone/CLICONFG.DLL",
+      "size": 61712,
+      "sha256": "3bb1159fd8bc6b1d4c76b6489e50d8e4c6e45f68a1c7e1a829cd4b8c9258b68e"
+    },
+    {
+      "path": "internos/externo/mdacone/CLICONFG.EXE",
+      "size": 37136,
+      "sha256": "46d7a982c56223130c07fff04bc38bf5e121a96443aa1da1205eaf1369b6d061"
+    },
+    {
+      "path": "internos/externo/mdacone/DBMSADSN.DLL",
+      "size": 33040,
+      "sha256": "5aa4c1665dafdb4a85dcc3c5b67331154b977da6ac8c9bfaa3deb72dd62f5e61"
+    },
+    {
+      "path": "internos/externo/mdacone/DBMSRPCN.DLL",
+      "size": 28944,
+      "sha256": "a09d5db43d617aaf378937bb280f3abf2936af7be86e6daae14fb1484fc195da"
+    },
+    {
+      "path": "internos/externo/mdacone/DBMSSHRN.DLL",
+      "size": 33040,
+      "sha256": "459fe884926ba0c836976b00645299324849a55116685b4a42007a4888f44ae3"
+    },
+    {
+      "path": "internos/externo/mdacone/DBMSSOCN.DLL",
+      "size": 28944,
+      "sha256": "863a93b468932146bd8e644e8051fd952aacd24f3c9e77f978a9b54975058b94"
+    },
+    {
+      "path": "internos/externo/mdacone/DBMSSPXN.DLL",
+      "size": 33040,
+      "sha256": "e3ec9b59f5b6c1e94015f95d1f02e4d73cb8c93541bda696fcd17a9392d79bbf"
+    },
+    {
+      "path": "internos/externo/mdacone/DBMSVINN.DLL",
+      "size": 28944,
+      "sha256": "e7454efc6705caa5835f5808ee7e45ef3a74f185541336009b79b84b0b1102cb"
+    },
+    {
+      "path": "internos/externo/mdacone/DBNMPNTW.DLL",
+      "size": 33040,
+      "sha256": "62602e05a7c073efb4e25bada7d25b3354e7b2c0a406aa6e4fbbbe4b0cd62a00"
+    },
+    {
+      "path": "internos/externo/mdacone/DRVVFP.CHM",
+      "size": 12817,
+      "sha256": "87c673f444981609d80c21c2ddefe735f5f83a8f0cfdecc7baa8246c364bfc92"
+    },
+    {
+      "path": "internos/externo/mdacone/DS16GT.DLL",
+      "size": 4656,
+      "sha256": "fd2789ba6aa6b2a2712949bbc5742bfc07feb9c23eac3ebca21233dabde88bc6"
+    },
+    {
+      "path": "internos/externo/mdacone/DS32GT.DLL",
+      "size": 24848,
+      "sha256": "0e0e2bcc217d1d0539312488f2d5e4aac3aecc0144342ae0df0b5c7b32f74de2"
+    },
+    {
+      "path": "internos/externo/mdacone/EXPSRV.DLL",
+      "size": 379152,
+      "sha256": "128220cdb766678dd7a2e1fb246efab34eedd3c5198f86094d309f5bac21e552"
+    },
+    {
+      "path": "internos/externo/mdacone/INSTCAT.SQL",
+      "size": 616401,
+      "sha256": "cf125e150c3997cd5c93f68b1e089fa6745555a3959ade0ca2b1bd9436231e62"
+    },
+    {
+      "path": "internos/externo/mdacone/MDACONE.INF",
+      "size": 3807,
+      "sha256": "30828805847cca4aab0466597abf23bda27d61c0dd75551d40dd73ee63ebf5c7"
+    },
+    {
+      "path": "internos/externo/mdacone/MSCPXL32.DLL",
+      "size": 13824,
+      "sha256": "97497148e61f41d2675b4eb3c720f0baeef784b657b3ca9acf900cd70c577117"
+    },
+    {
+      "path": "internos/externo/mdacone/MSDAMG9X.DLL",
+      "size": 4368,
+      "sha256": "d1431ff8f95274354cb91bacb20e2e77e0d944ae756a8b3b7af91e35e435c533"
+    },
+    {
+      "path": "internos/externo/mdacone/MSDART32.DLL",
+      "size": 24848,
+      "sha256": "54a4e39d93699b509ce04bc7f4d96b5f5c1a2dbc3d0861642f5a5da7d0a72ecd"
+    },
+    {
+      "path": "internos/externo/mdacone/MSDASC.CHM",
+      "size": 15723,
+      "sha256": "d0ac40ab3837e7c64c95889944b6ab5721db25215c4df555bf68c415e379dade"
+    },
+    {
+      "path": "internos/externo/mdacone/MSDATSRC.TLB",
+      "size": 12288,
+      "sha256": "8a7cea68f277448b4234c54f358cf89956aacf5569f4ebc8b9982d190e26cba2"
+    },
+    {
+      "path": "internos/externo/mdacone/MSDFMAP.INI",
+      "size": 1405,
+      "sha256": "6a9f599704b0895581ed47805f80137120d14e824da19a78c2808576a8a0405b"
+    },
+    {
+      "path": "internos/externo/mdacone/MSEXCH40.DLL",
+      "size": 499984,
+      "sha256": "c55aeccdbe8c6c36ae2a9d9a89502349d428c56627795dc38e4e17d08e825dd8"
+    },
+    {
+      "path": "internos/externo/mdacone/MSEXCL40.DLL",
+      "size": 323856,
+      "sha256": "1f487bcbece5ca10db09131323c9974d2186e0191ba9df88297753063f6bd5f1"
+    },
+    {
+      "path": "internos/externo/mdacone/MSJET40.DLL",
+      "size": 1495312,
+      "sha256": "35b753fc7fd07db2337dc2e2f4e8e2e29d647e1d172a533358b2395aff580d07"
+    },
+    {
+      "path": "internos/externo/mdacone/MSJETO~1.DLL",
+      "size": 348432,
+      "sha256": "e2d8800fbfc6c6f832f04ab971001052ea88ac25b09770b594031412718cb349"
+    },
+    {
+      "path": "internos/externo/mdacone/MSJINT40.DLL",
+      "size": 151824,
+      "sha256": "ad3d0dc42ff68ddc53d201cf8225feb458db656ee21788ed6c68490d00fd748f"
+    },
+    {
+      "path": "internos/externo/mdacone/MSJTER40.DLL",
+      "size": 53520,
+      "sha256": "125bba30c5b0121030e6d0e3cd2b0fd36c64e52ca545f883e7ab59c6d06ac272"
+    },
+    {
+      "path": "internos/externo/mdacone/MSJTES40.DLL",
+      "size": 237840,
+      "sha256": "2e1e96a50ade00b22cce9d1711498ed2cdeaa10efa5223d91e9bcf50f804db7e"
+    },
+    {
+      "path": "internos/externo/mdacone/MSLTUS40.DLL",
+      "size": 209168,
+      "sha256": "4a18b302c357eb686189a73f2acc974d8b43ffb79e76a553dc2c99b63c1a9768"
+    },
+    {
+      "path": "internos/externo/mdacone/MSORCL32.CHM",
+      "size": 15245,
+      "sha256": "6cf0ae22ac03346ba4599e7b404ae59dc779f075410f5eabb4abb7884d9d0caa"
+    },
+    {
+      "path": "internos/externo/mdacone/MSORCL32.DLL",
+      "size": 155920,
+      "sha256": "cf745ed8a97e5c40968f43332b179330136cd6d3f7ca5c14ccb5bcee2f10ec73"
+    },
+    {
+      "path": "internos/externo/mdacone/MSPBDE40.DLL",
+      "size": 286992,
+      "sha256": "86bed03a1c643a05b07e8dbe57b704c2b17172457c36671cacc5055a79e1c14e"
+    },
+    {
+      "path": "internos/externo/mdacone/MSRD2X40.DLL",
+      "size": 422160,
+      "sha256": "36e69b13b4a6cd4328aa9664a3040ad1af4c488016426df2584edcf06f312c09"
+    },
+    {
+      "path": "internos/externo/mdacone/MSRD3X40.DLL",
+      "size": 315664,
+      "sha256": "2b8e61770e4a6b9547a63aef86d9ae7627d3991199c2013340b0e053d3df9ce7"
+    },
+    {
+      "path": "internos/externo/mdacone/MSREPL40.DLL",
+      "size": 553232,
+      "sha256": "aafd7cac16b1f5254c58cde3bb1cfbeaf7c76ec2dca38c4919861068f79c0918"
+    },
+    {
+      "path": "internos/externo/mdacone/MSTEXT40.DLL",
+      "size": 250128,
+      "sha256": "b9add082f4f6f09d5a27bff3e035cae8faa15e84d3c0a430bc90ed4b688de673"
+    },
+    {
+      "path": "internos/externo/mdacone/MSWDAT10.DLL",
+      "size": 831760,
+      "sha256": "6cd761605da836ccfda0df9a4246e1a6cec5bcd5776f87feab1322777d6b33c1"
+    },
+    {
+      "path": "internos/externo/mdacone/MSWSTR10.DLL",
+      "size": 614672,
+      "sha256": "a097f6958ce39fcdd1dacdda248f120adee9e8d43ce83f8193820cf148ccc3b6"
+    },
+    {
+      "path": "internos/externo/mdacone/MSXBDE40.DLL",
+      "size": 229648,
+      "sha256": "a8552aa1f4a8c0a6b4fa9d272484d268512fd9e14acc8d39183119cbb9e79f05"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBC16GT.DLL",
+      "size": 26224,
+      "sha256": "0858d241b65229d2de540738c65528369d4f7ce8736fcd2006ae40be01a112f8"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBC32.DLL",
+      "size": 217360,
+      "sha256": "3c84f3ec4f2810b8b2745702ba3440975bc84a7ff52698d7dd9b4f7d140845e2"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBC32GT.DLL",
+      "size": 24848,
+      "sha256": "ec5ee41fada84b4e9b902add940227415564370b82497b590ebbe2a6b5218279"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCAD32.EXE",
+      "size": 37136,
+      "sha256": "ea216ce9f8fb6e800bdb0712ca15d737f846e018658f2d3f23ae7981ef10ed49"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCBCP.DLL",
+      "size": 24848,
+      "sha256": "3312dfb78a4a8afcc45ff029a349865b691a14180244e5f893982ef5e4e04d6b"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCCONF.DLL",
+      "size": 41232,
+      "sha256": "1af77a0edb4319592a36af91789365449cb16fb0acddcca32e0c6b34938ae37b"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCCONF.EXE",
+      "size": 41232,
+      "sha256": "7dbbe77b2b59221f47ab01205b601cd3c342ca87abb37be3ccfd5627c0672055"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCCP32.CPL",
+      "size": 41232,
+      "sha256": "8f3b855de485f9317f293202a2ca7c5dd3ad8706885d4ddbf432c79f6cdd1cb6"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCCP32.DLL",
+      "size": 102672,
+      "sha256": "b39c8c4f67b15b83ae8ad60b5b00abcdeb5d66faf5a86557f9d65c71b3d3fced"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCCR32.DLL",
+      "size": 196880,
+      "sha256": "2bbbf0f9221116ba1c801d8cef5a6a012a395a144369840b35046af855e0ac2f"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCCU32.DLL",
+      "size": 200976,
+      "sha256": "2fc8381957f4a0830a1807ccef47f642c55c9034d4045e443f2860e7606e30ea"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCINST.CHM",
+      "size": 16119,
+      "sha256": "eca0c1f4dd4c6d3ba7df53487ac35415e38cde287dbdf173649556a81b0db18f"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCINT.DLL",
+      "size": 90112,
+      "sha256": "982575f2522c95bcd6cd1b53c4cb7711917da9145f763c96df4b15a677be3648"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCJET.CHM",
+      "size": 34381,
+      "sha256": "2eb8db766b5c7963968e23a4dbff6ada370e03054312c124ad88df849cc60830"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCJI32.DLL",
+      "size": 53520,
+      "sha256": "9bab6d041dfbe9c0e8e4ca7750fd438fa245ee69123a5e5ecbd4ac4731f1a338"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCJT32.DLL",
+      "size": 270608,
+      "sha256": "20a44954150559ef0ed89fd05a148c26d3ff395c3c3e8e84192350f409b04ae8"
+    },
+    {
+      "path": "internos/externo/mdacone/ODBCTRAC.DLL",
+      "size": 155920,
+      "sha256": "f398cb9b7dcb229934db060581cb936454ac065a635572251215108f48f378bf"
+    },
+    {
+      "path": "internos/externo/mdacone/ODDBSE32.DLL",
+      "size": 20752,
+      "sha256": "9f23ff2e616143aa80c141a1d9b16798c41a10bdf2da5e87781ef7eb908cff94"
+    },
+    {
+      "path": "internos/externo/mdacone/ODEXL32.DLL",
+      "size": 20752,
+      "sha256": "44b6021089622ffe9d58f78dfdcce7e214744d17501293e2ae214f2d77e1a7a2"
+    },
+    {
+      "path": "internos/externo/mdacone/ODFOX32.DLL",
+      "size": 20752,
+      "sha256": "afbc2e0496e8fb51db8b41f7a8f2469f0639e032b3ed665c1ca97a03e4284460"
+    },
+    {
+      "path": "internos/externo/mdacone/ODPDX32.DLL",
+      "size": 20752,
+      "sha256": "665c337597d49ba147c8028120733b3bf7515f3f3871a5cc084bc38d5414faa7"
+    },
+    {
+      "path": "internos/externo/mdacone/ODTEXT32.DLL",
+      "size": 20752,
+      "sha256": "811252c2b0275c47fe026374bdfdf63782531465727845e3b7eabefc086fe313"
+    },
+    {
+      "path": "internos/externo/mdacone/REDIST.RSP",
+      "size": 1468,
+      "sha256": "dcc1e11d3ace0b98e522aa84c7800294fec1e7d562bb30a2ead9580872932cfb"
+    },
+    {
+      "path": "internos/externo/mdacone/SQLSODBC.HLP",
+      "size": 15993,
+      "sha256": "12cd7d8b7c1079245a148f4232fd0fdfa2603893c064fa761f52b01be3f9eb58"
+    },
+    {
+      "path": "internos/externo/mdacone/SQLSRV32.DLL",
+      "size": 520464,
+      "sha256": "9da99f3d542674caa1ce7e476bc30c329ac70f455b37b94dce539b7a0aca3a6d"
+    },
+    {
+      "path": "internos/externo/mdacone/SQLSTR.DLL",
+      "size": 119056,
+      "sha256": "6413c229e0074cc766416d590c4ce562afa2bc2639365a5a483c37bf042cf9a8"
+    },
+    {
+      "path": "internos/externo/mdacone/SQLWID.DLL",
+      "size": 24848,
+      "sha256": "2cf0abca6c2caac75b125cfb1d9bb415db2e55a85f097181eead3a898c0281ba"
+    },
+    {
+      "path": "internos/externo/mdacone/SQLWOA.DLL",
+      "size": 49424,
+      "sha256": "cbeac9ff97a7ea21365a860fa29bfcd5f35563aeac68090d50210ca943350758"
+    },
+    {
+      "path": "internos/externo/mdacone/VBAJET32.DLL",
+      "size": 30992,
+      "sha256": "cc2f451c7335ef89e9c0c8083eea382573d494799424d0319350a54d5ea8f44a"
+    },
+    {
+      "path": "internos/externo/mdacone/VFPODBC.DLL",
+      "size": 977680,
+      "sha256": "70ca46dc0104f8bca83b92fef31a28db52195472468368a6efb71edbbbbae23f"
+    },
+    {
+      "path": "internos/externo/mdacone/odbcconf.rsp",
+      "size": 31,
+      "sha256": "c2fa616a412abd724883cdb1665593567fe7ee5192a718b04c6ead38e331db8c"
+    },
+    {
+      "path": "internos/externo/mdactwo/ADCJAVAS.INC",
+      "size": 596,
+      "sha256": "14447bf993c91306632f27c2fc166fb42389fbec2b75a5547a00114dfa350ac2"
+    },
+    {
+      "path": "internos/externo/mdactwo/ADCVBS.INC",
+      "size": 589,
+      "sha256": "d8d388a822fcef3f3686d3f2c302e0b86e64f8abf4fc6dda3646c4ae459e3df1"
+    },
+    {
+      "path": "internos/externo/mdactwo/ADOJAVAS.INC",
+      "size": 14236,
+      "sha256": "b5b3c08773092ead2064155f67160ced2e73f9be358898e578c389a8a57706a5"
+    },
+    {
+      "path": "internos/externo/mdactwo/ADOVBS.INC",
+      "size": 14562,
+      "sha256": "f063927c868c972593c44ddc368235a168b09d591305bdb048866ec6bac74703"
+    },
+    {
+      "path": "internos/externo/mdactwo/HANDLER.REG",
+      "size": 518,
+      "sha256": "4182835db2a4e5303ef6a191f55fcc7deb81ab614e403f100595e58e11ca0ded"
+    },
+    {
+      "path": "internos/externo/mdactwo/HANDSAFE.REG",
+      "size": 588,
+      "sha256": "01f21ce0a92a9603432b5914354f54640e9c869d8b5680dccc0e5fde167e50f9"
+    },
+    {
+      "path": "internos/externo/mdactwo/HANDUNSF.REG",
+      "size": 573,
+      "sha256": "c7cea27f5c83bafa30d7876b3a8d8babf98537bab919fc348412b392376c9f44"
+    },
+    {
+      "path": "internos/externo/mdactwo/MDACRE~1.HTM",
+      "size": 88571,
+      "sha256": "d621a7bcdd8bc36b1816e56d85fcd32b608380e9d3d59ee7e0bf98e9b99e8cb3"
+    },
+    {
+      "path": "internos/externo/mdactwo/MDACTWO.INF",
+      "size": 3929,
+      "sha256": "c3d0265386187c2e4f4a73da21b4cf7eb2216a0b6f8c025f56e440d77c0eee21"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADCE.DLL",
+      "size": 327952,
+      "sha256": "73e5495eadf7a28f74c16bec32381890f4dfdd027b999da7ff1d75728b6eadbf"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADCER.DLL",
+      "size": 16384,
+      "sha256": "08e9b4b2eff820c9176b107530466682286e75731f19d2d4baf7acbfe29fd88c"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADCF.DLL",
+      "size": 65808,
+      "sha256": "2268bbcc34ed3012a517ddf800f702c5d85e5d302ddff47a7f2349f6ce1f31f3"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADCFR.DLL",
+      "size": 12288,
+      "sha256": "a702e57e25b09f7dead474f8d25089df4986c2482ac7f4b8bb42751d03f95c5d"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADCO.DLL",
+      "size": 147728,
+      "sha256": "c1f754684c0d778882128340793bf7bb847625ebdb3cfc0934f8f101860b51ad"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADCOR.DLL",
+      "size": 16384,
+      "sha256": "145d97c9ee2eebbf280d66ca48bcc0154c98741a332ba9ef9350134200e4ecfc"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADCS.DLL",
+      "size": 57616,
+      "sha256": "42615dfe8212225a2f78114134491a913a3e45c9e6ac2e9fa6c69fc9e793c82f"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADDS.DLL",
+      "size": 164112,
+      "sha256": "9957aaa7ff63629f2033cf5d8c6b2d8524da28517511a3ebfb71a7208bd903a4"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADDSR.DLL",
+      "size": 24576,
+      "sha256": "1cb3e8ee2d5a2a971c786daa40b9d8669e8a8f7928b8f989d62d69c6337c7223"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADER15.DLL",
+      "size": 20480,
+      "sha256": "c16dd29cb2b24aa7acb23c92fae9c361ab38917e911969b648a532b39539deb2"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADO15.DLL",
+      "size": 487696,
+      "sha256": "754d488ff976343d4dd102b785a4274666c58c837e0bec84ca8f507d47527726"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADO20.TLB",
+      "size": 61440,
+      "sha256": "7772b459278b819447f41d44c96fa02150232d08be1c23f805bb38017b6fd98a"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADO21.TLB",
+      "size": 61440,
+      "sha256": "b70c265f2b5797bb5177faca432500969c7b710dc58f064daa00e911355dead3"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADOMD.DLL",
+      "size": 172304,
+      "sha256": "2e0a6c69d5025782b9bae88a1f5623a7aafa1f71df89bb6d48bdcdc191268973"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADOR15.DLL",
+      "size": 57616,
+      "sha256": "39492f77ad86a13ba69824437615a0053ea5fd27acd0cf80e03c4eb33a245d6e"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADOX.DLL",
+      "size": 184592,
+      "sha256": "f2e2e3553d92eccd9883979672c47ff2eefa09178777e775a6dda486559b546b"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSADRH15.DLL",
+      "size": 57616,
+      "sha256": "d8d849f99ff3a160e9ac7a41a75e337f64286784fe6c74768c5b98cee0769124"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDADC.DLL",
+      "size": 5392,
+      "sha256": "6c394b83b38e826117caa6119546584042f63792fea3329e5b82546fa6562a68"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAENUM.DLL",
+      "size": 5392,
+      "sha256": "92dc6fed80d7370ab3e1002a7f7060128331740227180837fcabaee80fbbbf6f"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAER.DLL",
+      "size": 5392,
+      "sha256": "de5595d2a4e8982c84c75f544c49b067910d919528fc7b8d47b99e68f8f6df8c"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAORA.DLL",
+      "size": 209168,
+      "sha256": "8325278079235751f1ed2e564f84b161c4fc9cc2b15a7d6048940ff273d7e1d7"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAOSP.DLL",
+      "size": 82192,
+      "sha256": "b024d006a81a90900583a04b7a8f3fd9073049f3d626c036ebb6aba41266b815"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAPRSR.DLL",
+      "size": 16384,
+      "sha256": "4223a31b1a2e3f3bb6035a7db73c8c82999bff0180e2d9a402f01aae5a95f9b1"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAPRST.DLL",
+      "size": 205072,
+      "sha256": "4547700a5f076a49a554c202eeded6beb5e9693572d3960d1abe9b12dfd21cc3"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAPS.DLL",
+      "size": 192784,
+      "sha256": "48b1579b424d8d496f54db5b029d4019dbea263cbc175df930bafbd3fda29dc6"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAREM.DLL",
+      "size": 123152,
+      "sha256": "b4dcd8052e1439b66b89dc11c71f907a051038c1ee32a041ec7231a37c13904d"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAREMR.DLL",
+      "size": 16384,
+      "sha256": "d4c4ed826d8611484f02eeb36ffe249469aa435b716cca3fb7d38ce25ba8248e"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDASC.DLL",
+      "size": 5392,
+      "sha256": "7634ce44ca93c2f48e223bee2e51208137f1cee0f8cfd19f56c63ffb6d6ddb4d"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDASQL.DLL",
+      "size": 303376,
+      "sha256": "8489b98e53083dc20e14e4218e876fef1be186e36d291e734c2ee17d040cd78a"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDASQLR.DLL",
+      "size": 16384,
+      "sha256": "bfd2b405a17a2d7f4a4e6585191655420af4125960d7717edbc358298916b23d"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDATL2.DLL",
+      "size": 78096,
+      "sha256": "462d7858135c1a96d281e84ede7eb597e80b6a03598ff3d87cb7db475235bee0"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDATT.DLL",
+      "size": 53520,
+      "sha256": "357d73723f4661c2100ff2bf9e91397fff8758adc710efd87f57e2922552f583"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDAURL.DLL",
+      "size": 4880,
+      "sha256": "59c5ad93b3365275e8a46857160e3d1fcb30b2c97009dcc1f0f46e8e256900ac"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSDFMAP.DLL",
+      "size": 37136,
+      "sha256": "834b5e5766e1e9e055e60c58e84eceb5fea3000fd1e95279be8a5e4dfb354a3c"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSJRO.DLL",
+      "size": 94480,
+      "sha256": "9f313bfa20cd2a827ed944f063c7064637b054ecf3831e46f30e2eb6e7df2852"
+    },
+    {
+      "path": "internos/externo/mdactwo/MSXACTPS.DLL",
+      "size": 28944,
+      "sha256": "218286a0affb542e25954d168829e7f39b8617d49066a8782763c3331c323d1a"
+    },
+    {
+      "path": "internos/externo/mdactwo/NEWUDL.REG",
+      "size": 641,
+      "sha256": "84b188859076c86e371f2a1974e8c6d00cfcd7544960dad956f1aabec5625aeb"
+    },
+    {
+      "path": "internos/externo/mdactwo/NONEWUDL.REG",
+      "size": 48,
+      "sha256": "54b4137ead96dcddbe6b86e2a410433a7f3c8806e128d1ce8780cd7f8ad8cac5"
+    },
+    {
+      "path": "internos/externo/mdactwo/OLEDB32.DLL",
+      "size": 483600,
+      "sha256": "3df824276c2aed96b6a6bb8ffc6eeec51d005c2ce34911b6586c9f7e724d7c3a"
+    },
+    {
+      "path": "internos/externo/mdactwo/OLEDB32R.DLL",
+      "size": 65808,
+      "sha256": "19a9f46426a5716613c1812f9ae86b3f0de4a9b0ff98038945de660e25633fd8"
+    },
+    {
+      "path": "internos/externo/mdactwo/OLEDB32X.DLL",
+      "size": 24848,
+      "sha256": "49721eab7429f3ff3756df68962842252ab28fc508aee87be0ba2314ab67878d"
+    },
+    {
+      "path": "internos/externo/mdactwo/OLEDBJVS.INC",
+      "size": 9539,
+      "sha256": "9736233a42cf1c369fff5780998089bc386a954743a892aa0e0f920831b5e92c"
+    },
+    {
+      "path": "internos/externo/mdactwo/OLEDBVBS.INC",
+      "size": 9705,
+      "sha256": "e570a49ec4739631ab073cf6f73c9240f4118d8a9537c10bb4b8bcd1e3884bb6"
+    },
+    {
+      "path": "internos/externo/mdactwo/SQLOLEDB.DLL",
+      "size": 545040,
+      "sha256": "138d8a2c7b43474013d405866eacb61f536eae196379189750bcae3d9e7239ec"
+    },
+    {
+      "path": "internos/externo/mdactwo/SQLSOLDB.HLP",
+      "size": 8292,
+      "sha256": "006742a7c2e4074017fd9ec30ad9fdfc7869bdf9210c03a5c01b5e88721fbea2"
+    },
+    {
+      "path": "internos/externo/msvcrt/msvcirt.dll",
+      "size": 77878,
+      "sha256": "647f7534aaaedffa93534e4cb9b24bfcf91524828ff0364d88973be58139e255"
+    },
+    {
+      "path": "internos/externo/msvcrt/msvcrt.dll",
+      "size": 266293,
+      "sha256": "2d5670881a6d13a100e37da297f6eeb876f68b63073a28eb5d650625c60f9bf7"
+    },
+    {
+      "path": "internos/externo/msvcrt/msvcrt.inf",
+      "size": 583,
+      "sha256": "7a25733a5e3f9b5a636f63de19cce6596f62c5450187d740e7cb6190f601fbbd"
+    },
+    {
+      "path": "internos/externo/mtxfiles/mtxdm.dll",
+      "size": 33040,
+      "sha256": "775e204c7fe7dbf9e539f7e35f4a22f2fecd3d36cb5ea6fcd796a681b0ca27db"
+    },
+    {
+      "path": "internos/externo/mtxfiles/mtxfiles.inf",
+      "size": 560,
+      "sha256": "24cd0155873d05244cc65bb0a6410fbd5051e8378c757fe003e2f5c30ad8073c"
+    },
+    {
+      "path": "internos/externo/mtxfiles/mtxoci.dll",
+      "size": 87312,
+      "sha256": "430d54030e7973c7c7c0b7395a5d8b3a88b6f2c6d2b54275f15d8358a8303fe7"
+    },
+    {
+      "path": "internos/externo/oleaut/asycfilt.dll",
+      "size": 147728,
+      "sha256": "86ee49683e1e1f5b6086fec22c5a98a8e1d2bced2161641b1216edd68e4b370c"
+    },
+    {
+      "path": "internos/externo/oleaut/oainst.inf",
+      "size": 795,
+      "sha256": "4f6a399e2d7291494b9dcaa7b4e6d53095ed564bc4921589ec3a7e239cd44143"
+    },
+    {
+      "path": "internos/externo/oleaut/oleaut32.dll",
+      "size": 598288,
+      "sha256": "b34a300b2dd2b8a2946a451549202e8f9705aa38c19a4e2d73ab684cd93736c0"
+    },
+    {
+      "path": "internos/externo/oleaut/olepro32.dll",
+      "size": 164112,
+      "sha256": "83338b40afdb275cc1fb20dccb1da096e03f7f718346ee22e75d864f44872d30"
+    },
+    {
+      "path": "internos/externo/oleaut/stdole2.tlb",
+      "size": 17920,
+      "sha256": "1b1f80c8b7df7214fe30711f3cc3f1439a57d38710c054cb4761ab0d7b86c085"
+    }
+  ]
+}

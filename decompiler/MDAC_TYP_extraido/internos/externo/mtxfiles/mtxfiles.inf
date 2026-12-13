@@ -1,0 +1,31 @@
+[version]
+signature="$CHICAGO$"
+AdvancedInf=2.0, %BadInst%
+
+[SourceDisksNames]
+55="default",,0
+
+[SourceDisksFiles]
+mtxoci.dll=55
+mtxdm.dll=55
+
+[DefaultInstall]
+RequiredEngine=SETUPAPI,%BadSetupVer%
+Copyfiles=SYSDIR
+
+[DefaultInstall.NT]
+RequiredEngine=SETUPAPI,%BadSetupVer%
+CheckAdminRights=1
+Copyfiles=SYSDIR
+
+[Strings]
+ID1="MTX system files"
+BadInst="You have an older version of the Installer"
+BadSetupVer="Your system is missing the required Setup engine."
+
+[DestinationDirs]
+SYSDIR=11
+
+[SYSDIR]
+mtxoci.dll,,,96
+mtxdm.dll,,,96
