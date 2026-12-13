@@ -95,3 +95,15 @@ python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
 [Validação estrutural](05_TESTES/VALIDACAO_RECONSTRUCAO_20261213.json): 94 VAs únicas, nenhuma referência ausente. [Teste VB6](05_TESTES/basTesteReconstrucao.bas) criado mas não executado. A ferramenta Python foi publicada, não executada no checkout; a validação equivalente foi realizada pela releitura dos arquivos no GitHub. Não há automação rodando continuamente nem conexão de produção. Preservados main, exports, binários e Project.vbp.
 
 A próxima revisão deve priorizar os 37 corpos de frmSorteioRandomico apenas rastreados (Form_Load, tmrHora, inicialização/finalização e premiação) e completar os binders pela distinção dos receptores, branches de cache, parâmetros ByRef e handlers. Os corpos T-SQL continuam ausentes.
+
+
+## Revisão prioritária — estado e configuração do formulário
+
+[Relatório de revisão](02_CODIGO/SORTEIO/REVISAO_PRIORITARIA_ESTADO.md). Cinco procedimentos passam de rastreamento para reconstrução parcial: Form_Load, tmrHora_Timer, IniciaRodada, AtuInfoRodada e FinalizarRodada. Fontes adicionais: [estado](02_CODIGO/SORTEIO/basEstadoFormularioRecuperado.bas) e [contratos Form_Load](02_CODIGO/SORTEIO/basContratosFormLoadRecuperado.bas).
+
+- 3 objetos Command e 9 declarações CreateParameter em Form_Load, além dos 16 contratos de acesso a dados e 27 parâmetros anteriormente documentados. Ver [FORM_LOAD_PARAMETROS.csv](03_CONTRATOS/FORM_LOAD_PARAMETROS.csv).
+- 28 janelas de bytes de estado relidas do PE, e 56 constantes Double em oito rotinas CalcValores. [CONSTANTES_CALCVALORES.csv](03_CONTRATOS/CONSTANTES_CALCVALORES.csv) não demonstra as fórmulas completas.
+- [Validação desta revisão](05_TESTES/VALIDACAO_REVISAO_PRIORITARIA.json): nove parâmetros coincidem com o fonte offline, 94 entradas únicas; 50 somente rastreadas (32 no formulário principal), 15 parciais, 8 adaptadores de caminho normal, 5 caminhos sem corpo de negócio, 4 contratos de slot e 12 contratos ADO. Substitui a contagem histórica acima.
+- Nenhum corpo completo certificado; não houve compilação, execução do PE, conexão SQL nem alteração dos binários/exports/Project.vbp. As duas novas unidades VB6 não estão integradas ao projeto original.
+
+Próxima prioridade: seguir os operandos Currency e destinos das oito rotinas de cálculo, identificar os receptores dos slots dos timers e completar o fluxo de Form_Load, IniciaRodada e FinalizarRodada. Continuar revisão de cache/ByRef/handlers nos binders; o código T-SQL servidor permanece ausente.
