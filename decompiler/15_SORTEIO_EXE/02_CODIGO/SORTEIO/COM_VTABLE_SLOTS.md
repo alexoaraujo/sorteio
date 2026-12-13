@@ -2,7 +2,7 @@
 
 ## Método de resolução
 
-O executável contém ponteiros para IID usados pelo `__vbaHresultCheckObj`. Os GUIDs foram lidos no PE, usando o mapeamento das seções do cabeçalho PE; os slots foram confrontados com as definições de interface da TypeLib VB6 e do ADO. O inventário de chamadas é [COM_VTABLE_CALLS_TIMERS_ADO.csv](../../03_CONTRATOS/COM_VTABLE_CALLS_TIMERS_ADO.csv), com 463 call sites e 37 pares únicos IID/slot. [Resumo por método](../../03_CONTRATOS/COM_VTABLE_SLOT_MAP.csv).
+O executável contém ponteiros para IID usados pelo `__vbaHresultCheckObj`. Os GUIDs foram lidos no PE, usando o mapeamento das seções do cabeçalho PE; os slots foram confrontados com as definições de interface da TypeLib VB6 e do ADO. O inventário de chamadas é [COM_VTABLE_CALLS_TIMERS_ADO.csv](../../03_CONTRATOS/COM_VTABLE_CALLS_TIMERS_ADO.csv), com 373 call sites e 29 pares únicos IID/slot. [Resumo por método](../../03_CONTRATOS/COM_VTABLE_SLOT_MAP.csv).
 
 Referências de layout:
 - [ADO interfaces (adoint_backcompat.h)](https://sources.debian.org/src/mingw-w64/12.0.0-5/mingw-w64-headers/include/adoint_backcompat.h/).
