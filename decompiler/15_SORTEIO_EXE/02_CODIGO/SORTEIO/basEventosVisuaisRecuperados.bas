@@ -343,51 +343,80 @@ Public Function AchaJogoRodadaAtualMock(ByVal Rodada As clsAdoRecordsetMock, _
     ByVal Cadastro As clsAdoRecordsetMock, ByRef IDRodada As Long, _
     ByRef Estado7C As Long, ByRef LegendaStatus As String, _
     ByRef LegendaArmado As String) As Variant
+    Dim Roteiro As Collection
+    AchaJogoRodadaAtualMock = AchaJogoRodadaAtualRoteiroMock(Rodada, Cadastro, IDRodada, Estado7C, LegendaStatus, LegendaArmado, Roteiro)
+End Function
+
+' Scripted reacquisition: only synthetic recordsets, no SQL/provider refresh.
+Public Function AchaJogoRodadaAtualRoteiroMock(ByVal Rodada As clsAdoRecordsetMock, _
+    ByVal Cadastro As clsAdoRecordsetMock, ByRef IDRodada As Long, _
+    ByRef Estado7C As Long, ByRef LegendaStatus As String, _
+    ByRef LegendaArmado As String, ByVal Roteiro As Collection) As Variant
     Dim Codigo As Variant, CodigoI2 As Integer, CodigoI4 As Long
     Dim Flag As Boolean, IDParametro As Long, TrilhaVisual As String
+    Dim R As clsAdoRecordsetMock, BOFR As Boolean, EOFR As Boolean
     RegistrarTraceMock "State.Rodada"
-    If JogoRecordsetPrecisaFechar(Rodada.State) Then
+    Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CE383)
+    If JogoRecordsetPrecisaFechar(R.State) Then
         RegistrarTraceMock "Close.Rodada"
-        Rodada.Close
+        Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CE455)
+        R.Close
     End If
     RegistrarTraceMock "04D6:" & CStr(IDRodada)
     Rodada.Open "fixture:04D6"
     RegistrarTraceMock "BOF_EOF.Rodada"
-    If ConsultaJogoVazia(Rodada.BOF, Rodada.EOF) Then
-        AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CE6AD, "", LegendaStatus, LegendaArmado, TrilhaVisual)
+    Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CE55C)
+    BOFR = R.BOF
+    Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CE5EB)
+    EOFR = R.EOF
+    If ConsultaJogoVazia(BOFR, EOFR) Then
+        AchaJogoRodadaAtualRoteiroMock = JogoProjecaoVisual(&H4CE6AD, "", LegendaStatus, LegendaArmado, TrilhaVisual)
         RegistrarTraceMock TrilhaVisual
         Exit Function
     End If
-    Codigo = Rodada.Fields.Item("Cd_Jogada").Value
+    Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CE78F)
+    Codigo = R.Fields.Item("Cd_Jogada").Value
     JogoArgumentosStatus Codigo, IDRodada, CodigoI2, Flag, IDParametro
     RegistrarTraceMock "Binder:" & CStr(CodigoI2) & ":" & CStr(CLng(Flag)) & ":" & CStr(IDParametro)
-    CodigoI4 = CLng(Rodada.Fields.Item("Cd_Jogada").Value)
+    Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CE98D)
+    CodigoI4 = CLng(R.Fields.Item("Cd_Jogada").Value)
     RegistrarTraceMock "04F1:" & CStr(IDRodada) & ":" & CStr(CodigoI4)
-    Codigo = Rodada.Fields.Item("Cd_Jogada").Value
+    Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CEC07)
+    Codigo = R.Fields.Item("Cd_Jogada").Value
     RegistrarTraceMock "Eq255"
     If Codigo = 255 Then
         ' Scalar Value projection; the original resolves DISPID 0 on Field.
-        AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CEDDE, _
-            Rodada.Fields.Item("Descricao").Value, LegendaStatus, LegendaArmado, TrilhaVisual)
+        Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CEE16)
+        AchaJogoRodadaAtualRoteiroMock = JogoProjecaoVisual(&H4CEDDE, _
+            R.Fields.Item("Descricao").Value, LegendaStatus, LegendaArmado, TrilhaVisual)
         RegistrarTraceMock TrilhaVisual
         Exit Function
     End If
     RegistrarTraceMock "State.Cadastro"
-    If JogoRecordsetPrecisaFechar(Cadastro.State) Then
+    Set R = JogoReobterRecordset(Cadastro, Roteiro, &H4CF041)
+    If JogoRecordsetPrecisaFechar(R.State) Then
         RegistrarTraceMock "Close.Cadastro"
-        Cadastro.Close
+        Set R = JogoReobterRecordset(Cadastro, Roteiro, &H4CF113)
+        R.Close
     End If
-    CodigoI4 = CLng(Rodada.Fields.Item("Cd_Jogada").Value)
+    Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CF1BA)
+    CodigoI4 = CLng(R.Fields.Item("Cd_Jogada").Value)
     RegistrarTraceMock "04DC:" & CStr(CodigoI4)
     Cadastro.Open "fixture:04DC"
-    EstadoJogoAtual Rodada.Fields.Item("Cd_Jogada").Value, Estado7C
+    Set R = JogoReobterRecordset(Rodada, Roteiro, &H4CF3D4)
+    EstadoJogoAtual R.Fields.Item("Cd_Jogada").Value, Estado7C
     RegistrarTraceMock "Estado7C:" & CStr(Estado7C)
     RegistrarTraceMock "BOF_EOF.Cadastro"
-    If JogoCadastroNaoVazio(Cadastro.BOF, Cadastro.EOF) Then
-        AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CF6F2, _
-            Cadastro.Fields.Item("Descricao").Value, LegendaStatus, LegendaArmado, TrilhaVisual)
+    Set R = JogoReobterRecordset(Cadastro, Roteiro, &H4CF59E)
+    BOFR = R.BOF
+    Set R = JogoReobterRecordset(Cadastro, Roteiro, &H4CF62D)
+    EOFR = R.EOF
+    If JogoCadastroNaoVazio(BOFR, EOFR) Then
+        Set R = JogoReobterRecordset(Cadastro, Roteiro, &H4CF710)
+        AchaJogoRodadaAtualRoteiroMock = JogoProjecaoVisual(&H4CF6F2, _
+            R.Fields.Item("Descricao").Value, LegendaStatus, LegendaArmado, TrilhaVisual)
     Else
-        AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CF995, "", LegendaStatus, LegendaArmado, TrilhaVisual)
+        AchaJogoRodadaAtualRoteiroMock = JogoProjecaoVisual(&H4CF995, "", LegendaStatus, LegendaArmado, TrilhaVisual)
     End If
     RegistrarTraceMock TrilhaVisual
 End Function
@@ -401,4 +430,31 @@ End Function
 
 Public Function JogoDescricaoCaption(ByVal Valor As Variant) As String
     JogoDescricaoCaption = CStr(JogoDescricaoLeftVar(Valor))
+End Function
+
+' Optional fixture overrides keyed by "VA" & Hex$(getter VA).
+' Missing key uses base fixture; no inference about provider identity.
+Public Function JogoReobterRecordset(ByVal Padrao As clsAdoRecordsetMock, _
+    ByVal Roteiro As Collection, ByVal Site As Long) As clsAdoRecordsetMock
+    Dim Numero As Long, Fonte As String, Descricao As String
+    Set JogoReobterRecordset = Padrao
+    If Roteiro Is Nothing Then Exit Function
+    On Error GoTo Ausente
+    Set JogoReobterRecordset = Roteiro.Item("VA" & Hex$(Site))
+    Exit Function
+Ausente:
+    Numero = Err.Number: Fonte = Err.Source: Descricao = Err.Description
+    If Numero = 5 Or Numero = 9 Then
+        Err.Clear
+        Set JogoReobterRecordset = Padrao
+    Else
+        Err.Raise Numero, Fonte, Descricao
+    End If
+End Function
+
+Public Function JogoRecordsetDISPID(ByVal Site As Long) As Long
+    Select Case Site
+        Case &H4CE383, &H4CE455, &H4CE55C, &H4CE5EB, &H4CE78F, &H4CE98D, &H4CEC07, &H4CEE16, &H4CF1BA, &H4CF3D4: JogoRecordsetDISPID = &H583
+        Case &H4CF041, &H4CF113, &H4CF59E, &H4CF62D, &H4CF710: JogoRecordsetDISPID = &H4E1
+    End Select
 End Function

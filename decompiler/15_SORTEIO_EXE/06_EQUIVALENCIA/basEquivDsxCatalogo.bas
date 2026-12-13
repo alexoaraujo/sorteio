@@ -1,6 +1,7 @@
 Attribute VB_Name = "basEquivDsxCatalogo"
 Option Explicit
 Public Sub TestarDsxCatalogo()
+    Dim RoteiroIntegrado As Collection, RSReobterA As clsAdoRecordsetMock, RSReobterB As clsAdoRecordsetMock
     Dim RodadaIntegrada As clsAdoRecordsetMock, CadastroIntegrado As clsAdoRecordsetMock
     Dim LinhaIntegrada As clsAdoFieldsMock, IDIntegrado As Long, EstadoIntegrado As Long
     Dim LegendaIntegrada As String, ArmadoIntegrado As String, RetornoIntegrado As Variant, ErroIntegrado As Long
@@ -500,4 +501,97 @@ Public Sub TestarDsxCatalogo()
     On Error GoTo 0
     Verificar (ErroVisualTesteJogo = 94), "jogo.coerce.caption.null.found"
     Verificar (LegendaTesteJogo = "antes" And ArmadoTesteJogo = "9"), "jogo.coerce.null.found.preserve"
+    Verificar (JogoRecordsetDISPID(&H4CE383) = &H0583), "jogo.reobter.004CE383"
+    Verificar (JogoRecordsetDISPID(&H4CE455) = &H0583), "jogo.reobter.004CE455"
+    Verificar (JogoRecordsetDISPID(&H4CE55C) = &H0583), "jogo.reobter.004CE55C"
+    Verificar (JogoRecordsetDISPID(&H4CE5EB) = &H0583), "jogo.reobter.004CE5EB"
+    Verificar (JogoRecordsetDISPID(&H4CE78F) = &H0583), "jogo.reobter.004CE78F"
+    Verificar (JogoRecordsetDISPID(&H4CE98D) = &H0583), "jogo.reobter.004CE98D"
+    Verificar (JogoRecordsetDISPID(&H4CEC07) = &H0583), "jogo.reobter.004CEC07"
+    Verificar (JogoRecordsetDISPID(&H4CEE16) = &H0583), "jogo.reobter.004CEE16"
+    Verificar (JogoRecordsetDISPID(&H4CF041) = &H04E1), "jogo.reobter.004CF041"
+    Verificar (JogoRecordsetDISPID(&H4CF113) = &H04E1), "jogo.reobter.004CF113"
+    Verificar (JogoRecordsetDISPID(&H4CF1BA) = &H0583), "jogo.reobter.004CF1BA"
+    Verificar (JogoRecordsetDISPID(&H4CF3D4) = &H0583), "jogo.reobter.004CF3D4"
+    Verificar (JogoRecordsetDISPID(&H4CF59E) = &H04E1), "jogo.reobter.004CF59E"
+    Verificar (JogoRecordsetDISPID(&H4CF62D) = &H04E1), "jogo.reobter.004CF62D"
+    Verificar (JogoRecordsetDISPID(&H4CF710) = &H04E1), "jogo.reobter.004CF710"
+    Verificar (JogoRecordsetDISPID(0) = 0), "jogo.reobter.invalid"
+    Set RodadaIntegrada = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(11)
+    LinhaIntegrada.Adicionar "Descricao", "BASE"
+    RodadaIntegrada.AdicionarLinha LinhaIntegrada
+    Set CadastroIntegrado = New clsAdoRecordsetMock
+    Set RoteiroIntegrado = New Collection
+    EstadoIntegrado = -99: LegendaIntegrada = "antes": ArmadoIntegrado = "9"
+    IDIntegrado = 123456
+    Set RSReobterA = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(12)
+    LinhaIntegrada.Adicionar "Descricao", "APOS BINDER"
+    RSReobterA.AdicionarLinha LinhaIntegrada
+    RSReobterA.Open "fixture:reacquire"
+    Set RSReobterB = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(255)
+    LinhaIntegrada.Adicionar "Descricao", "ABCDEFGHIJK"
+    RSReobterB.AdicionarLinha LinhaIntegrada
+    RSReobterB.Open "fixture:reacquire"
+    RoteiroIntegrado.Add RSReobterA, "VA4CE98D"
+    RoteiroIntegrado.Add RSReobterB, "VA4CEC07"
+    RoteiroIntegrado.Add RSReobterB, "VA4CEE16"
+    LimparTraceMock
+    RetornoIntegrado = AchaJogoRodadaAtualRoteiroMock(RodadaIntegrada, CadastroIntegrado, IDIntegrado, EstadoIntegrado, LegendaIntegrada, ArmadoIntegrado, RoteiroIntegrado)
+    Verificar (VarType(RetornoIntegrado) = vbBoolean And RetornoIntegrado = False), "jogo.reobter.after_update.ret"
+    Verificar (EstadoIntegrado = -99 And LegendaIntegrada = "ABCDEFGHIJ" And ArmadoIntegrado = "9"), "jogo.reobter.after_update.caption"
+    Verificar (TraceMock() = "State.Rodada|04D6:123456|RS.Open|BOF_EOF.Rodada|Field:Cd_Jogada|Binder:11:0:123456|Field:Cd_Jogada|04F1:123456:12|Field:Cd_Jogada|Eq255|Field:Descricao|Beep|Beep|lblStatus.Caption|DoEvents|"), "jogo.reobter.after_update.trace"
+    Verificar (CadastroIntegrado.TotalOpen = 0 And RSReobterB.TotalOpen = 1), "jogo.reobter.after_update.no_refresh"
+    Set RodadaIntegrada = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(11)
+    LinhaIntegrada.Adicionar "Descricao", "BASE"
+    RodadaIntegrada.AdicionarLinha LinhaIntegrada
+    Set CadastroIntegrado = New clsAdoRecordsetMock
+    Set RoteiroIntegrado = New Collection
+    EstadoIntegrado = -99: LegendaIntegrada = "antes": ArmadoIntegrado = "9"
+    IDIntegrado = 123456
+    Set RSReobterA = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(21)
+    LinhaIntegrada.Adicionar "Descricao", "A"
+    RSReobterA.AdicionarLinha LinhaIntegrada
+    RSReobterA.Open "fixture:reacquire"
+    Set RSReobterB = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(22)
+    LinhaIntegrada.Adicionar "Descricao", "B"
+    RSReobterB.AdicionarLinha LinhaIntegrada
+    RSReobterB.Open "fixture:reacquire"
+    RoteiroIntegrado.Add RSReobterA, "VA4CF1BA"
+    RoteiroIntegrado.Add RSReobterB, "VA4CF3D4"
+    LimparTraceMock
+    RetornoIntegrado = AchaJogoRodadaAtualRoteiroMock(RodadaIntegrada, CadastroIntegrado, IDIntegrado, EstadoIntegrado, LegendaIntegrada, ArmadoIntegrado, RoteiroIntegrado)
+    Verificar (VarType(RetornoIntegrado) = vbBoolean And RetornoIntegrado = True), "jogo.reobter.separate_reads.ret"
+    Verificar (EstadoIntegrado = 22 And LegendaIntegrada = "Sem Jogo" And ArmadoIntegrado = "9"), "jogo.reobter.separate_reads.state"
+    Verificar (InStr(TraceMock(), "04DC:21|RS.Open|Field:Cd_Jogada|Estado7C:22|") > 0), "jogo.reobter.separate_reads.trace"
+    Verificar (RSReobterA.TotalRequery = 0 And RSReobterB.TotalRequery = 0), "jogo.reobter.separate_reads.no_requery"
+    Set RodadaIntegrada = New clsAdoRecordsetMock
+    Set CadastroIntegrado = New clsAdoRecordsetMock
+    Set RoteiroIntegrado = New Collection
+    EstadoIntegrado = -99: LegendaIntegrada = "antes": ArmadoIntegrado = "9"
+    IDIntegrado = 123456
+    Set RSReobterA = New clsAdoRecordsetMock
+    RSReobterA.Open "fixture:reacquire"
+    Set RSReobterB = New clsAdoRecordsetMock
+    RSReobterB.Open "fixture:reacquire"
+    RoteiroIntegrado.Add RSReobterA, "VA4CE383"
+    RoteiroIntegrado.Add RSReobterB, "VA4CE455"
+    LimparTraceMock
+    RetornoIntegrado = AchaJogoRodadaAtualRoteiroMock(RodadaIntegrada, CadastroIntegrado, IDIntegrado, EstadoIntegrado, LegendaIntegrada, ArmadoIntegrado, RoteiroIntegrado)
+    Verificar (RSReobterA.State = 1 And RSReobterA.TotalClose = 0), "jogo.reobter.state_source_preserved"
+    Verificar (RSReobterB.State = 0 And RSReobterB.TotalClose = 1), "jogo.reobter.close_source_distinct"
+    Verificar (RodadaIntegrada.TotalOpen = 1 And RodadaIntegrada.TotalClose = 0), "jogo.reobter.base_open"
+    Verificar (RetornoIntegrado = False And EstadoIntegrado = -99), "jogo.reobter.empty.ret"
+    LimparTraceMock
 End Sub
