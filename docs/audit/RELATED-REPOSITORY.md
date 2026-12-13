@@ -74,3 +74,46 @@ Os scripts não foram executados nesta etapa. São probes de metadados, não def
 ## Limite de escopo
 
 O material de loto@loto é fonte histórica complementar. A branch audit/sorteio-readonly-20261212 documenta as referências, mas não modifica loto@loto nem adiciona binários externos ao repositório alexoaraujo/sorteio.
+
+
+## Cruzamento com evidências .NET históricas de lotogames-next
+
+Foi consultado o commit 4c5e6d80b42c0d341d56268b0a75cc50309dd23b do repositório alexoaraujo/lotogames-next. Esses artefatos descrevem DLLs .NET e modelos de VideoBingo; não são o executável VB6 Sorteio.exe e não devem ser tratados como implementação equivalente sem comparação adicional.
+
+### IL/BD — crazybingo.dll e SuperBingo.dll
+
+O arquivo legacy-evidence/il_bd_v9.csv registra, em ambos os módulos:
+- BD.Sorteio → sp_Sorteio (NonQuery).
+- BD.BolaSorteada → sp_BolaSorteada (NonQuery).
+- BD.SortearBolas → sp_SortearBolas (NonQuery).
+- BD.BolasJaSorteadas → Reader sobre JogoSorteio e Jogo.
+- BD.BolasNaoSorteadas → Reader sobre Bolas, IndiceBolas, Cartelas, CartelasAux, JogoSorteio e Jogo.
+
+Isso fornece uma pista semântica para os nomes de procedures no ecossistema de jogos, mas não prova que o sp_BolaSorteada usado por esses módulos grava a tabela BolasRodada do banco dbBingo.
+
+### IL/BD — VideoBingo.dll
+
+O mesmo inventário registra:
+- VideoBingoOp.SortearTodasBolas: 257 bytes de IL, 128 instruções, sem ADO call listado para esse método.
+- VideoBingoOp.CriaInfraEstrutura: 1.717 bytes de IL, 546 instruções; strings de procedures sp_InicializarSessao, sp_InsereJogo, sp_Sorteio, sp_BolaSorteada, sp_VerPremiosObtidos, sp_ConfirmarJogada e sp_ValidarSessao.
+
+A separação é compatível com geração de sequência em memória e persistência/avaliação em operações distintas, mas permanece uma hipótese arquitetural para comparação, não uma conclusão sobre o VB6.
+
+### Modelo separado: Projeto_VideoBingo.dbo.JogoSorteio
+
+O arquivo dvVideoBingo.sql fornecido na auditoria define JogoSorteio com:
+- Cd_Sorteio int NOT NULL
+- Cd_Jogo int NOT NULL
+- Ordem tinyint NOT NULL
+- BolaSorteada char(2) NOT NULL
+
+O dicionário semântico v10 de lotogames-next classifica JogoSorteio.Ordem como posição do registro no sorteio e JogoSorteio.BolaSorteada como número registrado como char(2). O mapa de campos v10 mantém esses mapeamentos como candidatos para o modelo novo.
+
+Importante: esse é o modelo Projeto_VideoBingo, distinto de Projeto_Auditoria.dbo.BolasRodada. O mapa de tabelas v10 mantém BolasRodada em BLOQUEADO com a observação “resultado de rodada; modelo específico pendente”, enquanto JogoSorteio também permanece BLOQUEADO como candidato. Não há autorização para copiar o mapeamento entre tabelas.
+
+Referências:
+- [il_bd_v9.csv](https://github.com/alexoaraujo/lotogames-next/blob/4c5e6d80b42c0d341d56268b0a75cc50309dd23b/legacy-evidence/il_bd_v9.csv)
+- [mapa_tabelas_v10.csv](https://github.com/alexoaraujo/lotogames-next/blob/4c5e6d80b42c0d341d56268b0a75cc50309dd23b/legacy-evidence/mapa_tabelas_v10.csv)
+- [mapa_campos_v10.csv](https://github.com/alexoaraujo/lotogames-next/blob/4c5e6d80b42c0d341d56268b0a75cc50309dd23b/legacy-evidence/mapa_campos_v10.csv)
+- [dicionario_semantico_v10.csv](https://github.com/alexoaraujo/lotogames-next/blob/4c5e6d80b42c0d341d56268b0a75cc50309dd23b/legacy-evidence/dicionario_semantico_v10.csv)
+- [avm1_domain_functions_v10.tsv](https://github.com/alexoaraujo/lotogames-next/blob/4c5e6d80b42c0d341d56268b0a75cc50309dd23b/legacy-evidence/avm1_domain_functions_v10.tsv)
