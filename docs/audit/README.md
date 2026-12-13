@@ -56,6 +56,7 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 11. Motores .NET correlatos confirmam nomes semelhantes, mas usam modelo VideoBingo/JogoSorteio distinto; não foram equiparados a BolasRodada.
 12. Os timers controlam agendamento da rodada e atualizam Rodadas/Rodada_Config; não foi identificado timer individual de bola.
 13. Foram catalogadas 75 linhas SQL-like no BAS e três leituras completas de BolasRodada em SQL-STATEMENTS.csv.
+14. O executável tem 24 nomes sp_*; dez binders aparecem no BAS e 13 referências permanecem binárias, além de sp_Creditos como propriedade.
 9. Sorteio.bas não contém referência literal a BolasRodada, PremiosGanhos, TransFinan ou SaldoLiquido; a consulta de BolasRodada está embutida no executável.
 
 ## Limites da evidência
