@@ -383,3 +383,10 @@ Os novos artefatos são documentação/pseudocódigo, não fontes originais nem
 implementações compiláveis. Tipos/direções dos parâmetros DSX, mapeamento
 integral de TypeInfos DERuntimeObjects e equivalência em runtime continuam
 pendentes.
+
+## Revisão dos fluxos de programação
+
+- [Helpers VB6 reconstruídos](../15_SORTEIO_EXE/02_CODIGO/PROGRAMACAO/basFluxoProgramacaoRecuperado.bas): geração por intervalo inclusivo, cópia ADO, ordenação e configuração de INSERT.
+- [11 parâmetros ADO](../15_SORTEIO_EXE/03_CONTRATOS/PROGRAMACAO_PARAMETROS.csv) e [11 membros/eventos COM](../15_SORTEIO_EXE/03_CONTRATOS/GRID_DISPIDS.csv).
+- A atualização percorre um clone do recordset, não um segundo laço temporal. Os contratos DSX e binders nativos não são intercambiáveis.
+- Helpers isolados, sem integração ao VBP, sem execução em produção e sem validação de compilação. Exports preservados. DSX e global 004DC038 continuam pendentes.
