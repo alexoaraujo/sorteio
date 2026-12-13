@@ -1,6 +1,8 @@
 Attribute VB_Name = "basEquivDsxCatalogo"
 Option Explicit
 Public Sub TestarDsxCatalogo()
+    Dim IDTesteJogo As Long
+    IDTesteJogo = 123456
     Verificar (DsXNomeComando(&H000003F3) = "sp_NovaRodada" And DsXRecordsetID(&H000003F3) = -1), "dsx.cmd.000003F3"
     Verificar (DsXNomeComando(&H000003F9) = "sp_BolaSorteada" And DsXRecordsetID(&H000003F9) = -1), "dsx.cmd.000003F9"
     Verificar (DsXNomeComando(&H000003FE) = "qryNRodadaAtual" And DsXRecordsetID(&H000003FE) = &H00000596), "dsx.cmd.000003FE"
@@ -208,4 +210,17 @@ Public Sub TestarDsxCatalogo()
     Verificar (DsXConexaoPorCall(&H0047B4DD) = &H3E9 And DsXComandoPorCall(&H0047B4DD) = 0), "dsx.conn.0047B4DD"
     Verificar (DsXConexaoPorCall(&H0047B512) = &H3E9 And DsXComandoPorCall(&H0047B512) = 0), "dsx.conn.0047B512"
     Verificar (DsXConexaoPorCall(0) = 0), "dsx.conn.invalid"
+    Verificar (JogoArgumentoVT(&H4CE535, 1) = &H4003), "jogo.vt.04D6"
+    Verificar (JogoArgumentoVT(&H4CEBB6, 1) = &H4003), "jogo.vt.04F1.id"
+    Verificar (JogoArgumentoVT(&H4CEBB6, 2) = &H3), "jogo.vt.04F1.codigo"
+    Verificar (JogoArgumentoVT(&H4CF383, 1) = &H3), "jogo.vt.04DC"
+    Verificar (JogoArgumentoVT(&H4CF383, 2) = -1), "jogo.vt.invalid"
+    Verificar (JogoArgumentoVT(0, 1) = -1), "jogo.vt.unknown"
+    Verificar (VarType(JogoArgumentoID(IDTesteJogo)) = vbLong And JogoArgumentoID(IDTesteJogo) = 123456), "jogo.id.value"
+    Verificar (IDTesteJogo = 123456), "jogo.id.unchanged"
+    Verificar (VarType(JogoArgumentoCodigo(CInt(11))) = vbLong And JogoArgumentoCodigo(CInt(11)) = 11), "jogo.codigo.value"
+    Verificar (VarType(JogoRetornoNormal(True)) = vbBoolean And JogoRetornoNormal(True) = True), "jogo.return.true"
+    Verificar (VarType(JogoRetornoNormal(False)) = vbBoolean And JogoRetornoNormal(False) = False), "jogo.return.false"
+    Verificar (ConsultaJogoVazia(True, True)), "jogo.bof.eof"
+    Verificar (Not ConsultaJogoVazia(True, False) And Not ConsultaJogoVazia(False, True) And Not ConsultaJogoVazia(False, False)), "jogo.bof.eof.other"
 End Sub

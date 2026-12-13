@@ -130,3 +130,26 @@ End Function
 Public Function DiferencaMinutosHorario(ByVal DataServidor As Date, ByVal D44 As Date) As Long
     DiferencaMinutosHorario = DateDiff("n", DataServidor, D44)
 End Function
+
+' AchaJogoRodadaAtual: logical values only, not native VARIANT layout.
+Public Function JogoArgumentoID(ByRef IDRodada As Long) As Variant
+    JogoArgumentoID = IDRodada
+End Function
+Public Function JogoArgumentoCodigo(ByVal ValorCampo As Variant) As Variant
+    JogoArgumentoCodigo = CLng(ValorCampo)
+End Function
+Public Function JogoRetornoNormal(ByVal Sucesso As Boolean) As Variant
+    JogoRetornoNormal = Sucesso
+End Function
+Public Function JogoArgumentoVT(ByVal CallVA As Long, ByVal Posicao As Integer) As Long
+    JogoArgumentoVT = -1
+    Select Case CallVA
+        Case &H4CE535
+            If Posicao = 1 Then JogoArgumentoVT = &H4003
+        Case &H4CEBB6
+            If Posicao = 1 Then JogoArgumentoVT = &H4003
+            If Posicao = 2 Then JogoArgumentoVT = &H3
+        Case &H4CF383
+            If Posicao = 1 Then JogoArgumentoVT = &H3
+    End Select
+End Function
