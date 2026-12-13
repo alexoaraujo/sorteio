@@ -1,0 +1,165 @@
+Attribute VB_Name = "basEquivMain"
+Option Explicit
+Private F As Integer
+Private Total As Long, Falhas As Long, InicioSuite As Long
+Private NomeSuite As String, RegistroMock As String
+Public Sub Verificar(ByVal Condicao As Boolean, ByVal ID As String)
+    Total = Total + 1
+    If Condicao Then
+        Print #F, "PASS|" & NomeSuite & "|" & ID
+    Else
+        Falhas = Falhas + 1
+        Print #F, "FAIL|" & NomeSuite & "|" & ID
+    End If
+End Sub
+Public Sub RegistrarTraceMock(ByVal Evento As String)
+    RegistroMock = RegistroMock & Evento & "|"
+End Sub
+Public Sub LimparTraceMock()
+    RegistroMock = vbNullString
+End Sub
+Public Function TraceMock() As String
+    TraceMock = RegistroMock
+End Function
+Public Sub Main()
+    F = FreeFile
+    Open App.Path & "\equivalencia.log" For Output As #F
+    Print #F, "MODE=RECONSTRUCTION_REGRESSION_ONLY"
+    Print #F, "DECIMAL_SAMPLE=" & CStr(1.5)
+    Print #F, "DATE_SAMPLE=" & CStr(DateSerial(2026, 12, 13))
+    Suite1
+    Suite2
+    Suite3
+    Suite4
+    Suite5
+    Suite6
+    Suite7
+    Suite8
+    Print #F, "TOTAL=" & CStr(Total)
+    Print #F, "FAILURES=" & CStr(Falhas)
+    If Falhas = 0 And Total = 242 Then
+        Print #F, "RESULT=PASS"
+    Else
+        Print #F, "RESULT=FAIL"
+    End If
+    Close #F
+End Sub
+Private Sub Suite1()
+    On Error GoTo Falhou
+    NomeSuite = "TestarCacheVBGuardEventos"
+    InicioSuite = Total
+    TestarCacheVBGuardEventos
+    If Total - InicioSuite <> 24 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite2()
+    On Error GoTo Falhou
+    NomeSuite = "TestarOitoCalcValores"
+    InicioSuite = Total
+    TestarOitoCalcValores
+    If Total - InicioSuite <> 40 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite3()
+    On Error GoTo Falhou
+    NomeSuite = "TestarCicloMetadados"
+    InicioSuite = Total
+    TestarCicloMetadados
+    If Total - InicioSuite <> 76 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite4()
+    On Error GoTo Falhou
+    NomeSuite = "TestarEventosVisuaisRecuperados"
+    InicioSuite = Total
+    TestarEventosVisuaisRecuperados
+    If Total - InicioSuite <> 30 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite5()
+    On Error GoTo Falhou
+    NomeSuite = "TestarMontagemFinalizacao"
+    InicioSuite = Total
+    TestarMontagemFinalizacao
+    If Total - InicioSuite <> 5 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite6()
+    On Error GoTo Falhou
+    NomeSuite = "TestarProgramacaoAuxiliares"
+    InicioSuite = Total
+    TestarProgramacaoAuxiliares
+    If Total - InicioSuite <> 30 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite7()
+    On Error GoTo Falhou
+    NomeSuite = "TestarCaminhosRecuperados"
+    InicioSuite = Total
+    TestarCaminhosRecuperados
+    If Total - InicioSuite <> 23 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite8()
+    On Error GoTo Falhou
+    NomeSuite = "TestarEstadoRelogioMock"
+    InicioSuite = Total
+    TestarEstadoRelogioMock
+    If Total - InicioSuite <> 14 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
