@@ -47,3 +47,13 @@
 - A compatibilidade valida tipos do caller, mas não comprova execução, persistência ou corpo T-SQL.
 - Nenhuma declaração CREATE/ALTER PROCEDURE, VIEW, TRIGGER ou FUNCTION foi encontrada nos dois exports examinados.
 - Atualizados SQL-SCHEMAS.md, SORTEIO-ALGORITHM.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+
+
+## 2026-12-12 — Evidência M: comparação com motores .NET correlatos
+
+- O inventário IL/BD de lotogames-next registra em crazybingo.dll e SuperBingo.dll os métodos Sorteio→sp_Sorteio, BolaSorteada→sp_BolaSorteada e SortearBolas→sp_SortearBolas, todos NonQuery.
+- Em VideoBingo.dll, VideoBingoOp.SortearTodasBolas tem 257 bytes de IL/128 instruções e nenhum ADO call listado; CriaInfraEstrutura lista procedures separadamente.
+- dvVideoBingo.sql define JogoSorteio com Cd_Sorteio int, Cd_Jogo int, Ordem tinyint e BolaSorteada char(2).
+- O mapa semântico v10 associa Ordem à posição do registro e BolaSorteada ao valor textual no modelo VideoBingo.
+- Esse modelo é distinto de dbBingo.BolasRodada; o mapa PEOS v10 mantém BolasRodada BLOQUEADO. Nenhuma equivalência foi presumida.
+- Atualizados RELATED-REPOSITORY.md, SORTEIO-ALGORITHM.md, SQL-SCHEMAS.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
