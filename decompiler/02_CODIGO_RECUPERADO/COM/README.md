@@ -34,3 +34,10 @@ Limites:
   completa para pseudocodigo e resolucao de todos os slots COM.
 - Bibliotecas de terceiros foram inventariadas e tiveram interfaces extraidas,
   mas seus corpos nativos nao foram decompilados integralmente.
+
+
+## Revisão estática ampliada — 2026-12-13
+
+Todos os 31 artefatos foram inspecionados: 30 PE32 x86 e um TLB standalone. O relatório por família e por arquivo está em [ANALISE_ESTATICA_BINARIOS_2026-12-13.md](ANALISE_ESTATICA_BINARIOS_2026-12-13.md); a matriz de evidências está em [REFERENCIAS_BINARIOS.csv](REFERENCIAS_BINARIOS.csv). O estado de recuperação de código nativo está em [RECUPERACAO_CODIGO_NATIVO.md](RECUPERACAO_CODIGO_NATIVO.md).
+
+Novos achados de strings/imports: Data Widgets expõe eventos Before/AfterUpdate, CancelUpdate, BatchUpdate e UpdateError; True DBGrid contém objetos Columns/GroupColumns/SelRows/Layouts/RowBuffer e depende de tdbgpp.dll/todgub6.dll para impressão/unbound mode; Apex DBInput compartilha tibase6.dll/tishare6.dll; SASMTP contém interfaces ISMTPMail/ISMTPDictionary e ProgIDs SoftArtisans; SSLstBar contém SSListBar/SSListItem e referência textual SSPng2.dll. Esses são contratos/capacidades, não prova de execução.
