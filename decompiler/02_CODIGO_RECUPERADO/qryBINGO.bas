@@ -21567,3 +21567,19 @@ End Sub
 '
 ' Limite: os corpos T-SQL de sp_SORTEIO/sp_FinalizaRodada nao estao
 ' disponiveis; nao afirmar DML em BolasRodada nem atomicidade/transacao.
+
+' REVISAO COMPLEMENTAR DBBINGO-SNAPSHOT-20261213 — LIMITE DO BINDER.
+' O snapshot dbBingo e somente metadados: 177 objetos/1279 colunas,
+' sem linhas de negocio; inventario de modulos/parametros/triggers/
+' dependencias nao revelou corpo de sp_SORTEIO. BolasRodada tem
+' Chave int, ID_Rodada int, BolaNum tinyint, BolaSorteada tinyint e
+' Fl_Cancelada int, todos NOT NULL, sem IDENTITY/DEFAULT/PK/FK/indice
+' identificados no snapshot.
+' O cliente contem consultas de leitura de BolasRodada, mas nenhuma
+' instrucao INSERT/UPDATE/DELETE direta foi recuperada. O CommandText
+' sp_SORTEIO e Execute confirmam a fronteira remota, nao seu DML.
+' Fl_Cancelar: ADO adInteger; valor inicial Variant Boolean. Nao equiparar
+' automaticamente a Fl_Cancelada int. Nao inventar corpo SQL ou outputs.
+' Nota de proveniencia: o snapshot examina relatorio metadata-only e nao
+' recebeu MDF/BAK; referencias antigas a MDF de 8 MiB em outros relatorios
+' sao evidencia distinta, nao prova de catalogo consultavel nesta rodada.
