@@ -11,12 +11,12 @@ End Enum
 ' Os objetos sao injetados em testes; nao instanciar o sistema de producao.
 ' 004B7730: caminho normal de tmrRelogio_Timer.
 ' 004B77D3: timer +5C = False; 004B7846: DateAdd("s",1,...)
-' 004B78EA: objeto +318, slot +A4, texto; 004B7984: timer True.
-Public Sub RelogioTick(ByRef DataInterna As Date, ByVal Temporizador As Object, ByVal Mostrador As Object)
+' 004B78EA: txtDt_Atual (Me+318), VB6._TextBox.put_Text (+A4); 004B7984: timer True.
+Public Sub RelogioTick(ByRef DataInterna As Date, ByVal Temporizador As Object, ByVal CampoDataHora As Object)
     Temporizador.Enabled = False
     DataInterna = DateAdd("s", 1, DataInterna)
-    ' O nome Caption e um adaptador: slot +A4 nao foi resolvido por TypeLib.
-    Mostrador.Caption = Format$(DataInterna, "HH:MM:SS")
+    ' IID 33AD4EE1 = VB6._TextBox; slot +A4 = put_Text.
+    CampoDataHora.Text = Format$(DataInterna, "HH:MM:SS")
     Temporizador.Enabled = True
 End Sub
 
