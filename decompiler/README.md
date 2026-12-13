@@ -98,3 +98,7 @@ Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identif
 5. Executar testes de equivalência em VM Windows/SQL Server descartáveis com dados sintéticos; manter HOLD até aprovação reproduzível.
 
 A pasta `02_CODIGO_RECUPERADO/README_RECONSTRUCAO.md` documenta os artefatos revisados e o helper VB6 de referência que não foi integrado ao `Project.vbp`.
+
+## Consolidação das branches — 13/12/2026
+
+[Relatório comparativo e correções ADO](11_SQL/CONSOLIDACAO_BRANCHES_20261213.md): inventário das três branches, strings confirmadas no PE original, cinco binders revistos e 14 parâmetros. Dois comandos antes rotulados como procedures são UPDATEs parametrizados do cliente. Consulte [módulo VB6 offline](02_CODIGO_RECUPERADO/basContratosADO.reconstrucao.bas) e [CSV](11_SQL/ADO_AUXILIARES_PARAMETROS.csv). A main e a auditoria histórica foram preservadas; as lacunas T-SQL e runtime continuam abertas.
