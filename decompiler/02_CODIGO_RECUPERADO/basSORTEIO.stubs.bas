@@ -70,3 +70,27 @@ End Sub
 Public Sub AtuInfoRodada()
     ' NOME RECUPERADO. Assinatura e corpo nao recuperados.
 End Sub
+
+' REVISAO DE AUDITORIA 2026-12-13 — CONTRATOS E FRONTEIRAS.
+' Consumidor / persistencia:
+'   Proc_15_38_4D0750 incrementa QtBolaSorteada antes de ler A[n],
+'   copia o BSTR para NBolaAtual e converte para UI1.
+'   O call site 0x004D13CF chama Proc_11_0_49EF10 (qryBINGO), que
+'   executa sp_SORTEIO: ID_Rodada, BolaSorteada, Fl_Cancelar (Input);
+'   Cd_Jogada, Qt_JogadoresParaBater, Cartela(255), FimRodada (Output).
+'   O binder faz readback e copyback dos quatro Outputs para ByRef.
+'   Fl_Cancelar e adInteger com valor inicial VT_BOOL; FimRodada e
+'   adInteger Output consumido como boolean; Cartela e adVarChar(255).
+'
+' Finalizacao:
+'   FimRodada nao-zero no consumidor leva por dispatch indireto
+'   (vtable +0x7B0 / thunk 0x00417CA5) a Proc_15_40_4D1D50.
+'   A rotina chama o binder VA 0x004A3EE0 para sp_FinalizaRodada,
+'   com ID_Rodada adInteger Input; Execute em 0x004A42EB/0x004A4569.
+'   Depois consulta GanhadoresRodada com LEFT JOIN Jogador/CadFranquia
+'   e atualiza Jogador.Premios por SQL dinamico no cliente.
+'
+' Limites obrigatorios: nao foi recuperado o corpo T-SQL de sp_SORTEIO,
+' sp_FinalizaRodada ou sp_BolaSorteada. Nao ha prova de INSERT/UPDATE em
+' BolasRodada, geracao de Chave/BolaNum, transacao/rollback ou idempotencia.
+' As rotinas abaixo sao stubs de documentacao, nao implementacoes.
