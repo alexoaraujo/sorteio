@@ -34,13 +34,14 @@ Não há comentários de código-fonte nos binários PE analisados nem no export
 
 ## 5. Corpos completos dos métodos ActiveX
 
-**Status: contratos recuperados; corpos parcialmente desmontados.**
+**Status: contratos recuperados; 25 corpos nativos públicos/acessores desmontados integralmente em x86; pseudocódigo de alto nível ainda parcial.**
 
 - `ctrlCartela15.ocx`: assinaturas de `Inicializa`, `TrocaCores`, `NumerosCartela`, `Sorteado` e propriedades públicas.
 - `ctrlPainel.ocx`: assinaturas de `Bola`, `ZeraPainel` e propriedades públicas.
 - Há excertos x86 para `ctrlCartela15.Inicializa` e `ctrlPainel.Bola`.
 - TypeLibs embutidas recuperam contratos COM de todos os 10 OCXs.
-- Os corpos VB6 de alto nível e todos os métodos/propriedades ainda precisam de análise individual com Ghidra/IDA e correlação COM.
+- Os corpos VB6 de alto nível ainda precisam de análise de CFG, correlação COM/vtable e reconstrução de tipos Variant/SAFEARRAY com Ghidra/IDA.
+- Eventos privados `UserControl_UnknownEvent_*` ainda não foram incluídos.
 - Os controles de terceiros não devem ser tratados como código-fonte recuperado; análise limitada a compatibilidade/contrato e dependências.
 
 ## 6. Stored procedures e schema SQL
@@ -67,7 +68,7 @@ Há um plano em `12_TESTES/STATUS_EQUIVALENCIA.md`. Execução exige VM Windows 
 - Os 10 OCXs têm TypeLib embutida (nove MSFT, um SLTG).
 - TypeLibs também foram localizadas em várias DLLs de runtime/terceiros.
 - Imports, exports, arquitetura PE, ImageBase, EntryPoint, hashes e nomes de interfaces/métodos foram documentados.
-- Os dois OCXs próprios têm assinaturas públicas e endereços de métodos recuperados; dois corpos têm excertos x86.
+- Os dois OCXs próprios têm assinaturas públicas e endereços recuperados; 25 métodos/acessores públicos têm desmontagem x86 por faixa completa.
 - Implementações completas dos binários, nomes locais e comentários continuam pendentes.
 - Redistribuição de DLL/OCX de terceiros depende de licença; esta branch publica apenas documentação textual.
 
