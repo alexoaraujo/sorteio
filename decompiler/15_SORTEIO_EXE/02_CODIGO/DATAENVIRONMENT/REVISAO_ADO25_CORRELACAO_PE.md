@@ -19,3 +19,6 @@ Base 336f335baad9f5969b7cbbea92a99a2df6b32893. ADO_25_METODOS_EXPANDIDOS.csv e A
 
 ## Continuidade
 23 DSX pendentes, 11/34 e 32 sites anteriores preservados. Priorizar def-use dos receptores, argumentos efetivos/defaults, âncoras rejeitadas e helpers de eventos. Sem certificação VB6.
+
+## Complemento — argumentos físicos
+Três Clone (004918E8, 004A2F20, 004B8124) empilham LockType=-1 e ponteiro de saída; igualdade com default não prova omissão no fonte VB6. Fields.Append em 0049C95E e 0049CAA4 recebe VARIANT de 16 bytes com vt=10 (VT_ERROR), scode 80020004, portanto FieldValue omitido. Na segunda chamada, DefinedSize=0, Attrib=-1, Type=11 (adBoolean); valores de tamanho/atributo iguais ao default. Na primeira, tamanho/atributo/tipo são carregados de locais e não foram resolvidos neste recorte. Nove assinaturas e cinco sequências contíguas confirmadas no PE, sem execução. Ver ADO_25_ARGUMENTOS_FISICOS.csv e ADO_25_ARGUMENTOS_FISICOS_RAW.txt.
