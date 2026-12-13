@@ -14,7 +14,8 @@ Pendências:
 
 ### P0.2 — Reconstruir SortearTodasBolas, sorteio.exe e persistência em BolasRodada
 
-- Reconstruir Proc_15_20_4BC830 e seus parâmetros reais, partindo do call site em Proc_15_19 (linha 17.433).
+- Reconstruir Proc_15_20_4BC830 e seus parâmetros reais, partindo da ordem de chamadas em Proc_15_19: Proc_15_21 (linha 17.077), Proc_15_20 (17.433), Proc_15_23 (17.460).
+- Separar Proc_15_23 (refresh de valores/labels) do gerador; seguir Proc_15_24 e VerValoresVenda apenas para localizar a origem dos valores.
 - Mapear matBolasSorteadas, QtBolaSorteada, NBolaAtual e NBolaSorteada contra o array escrito por Proc_15_20.
 - Mapear o array, inicialização, limite, índice e escrita.
 - Reconstruir a relação com SortearBolaOLD e ProxSorteio.
