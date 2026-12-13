@@ -106,3 +106,13 @@ A pasta `02_CODIGO_RECUPERADO/README_RECONSTRUCAO.md` documenta os artefatos rev
 ## Desmontagem organizada do Sorteio.exe — 13/12/2026
 
 [15_SORTEIO_EXE](15_SORTEIO_EXE/README.md) centraliza os 18 módulos declarados, 142 entradas de procedimento, 98.933 endereços únicos com bytes verificados, 1.543 referências rel32 e 16 contratos de acesso a dados (27 parâmetros). Inclui três módulos VB6 de referência, mapas, testes estáticos e ferramenta objdump. Não representa decodificação independente integral nem recuperação completa dos corpos. Os binários originais e Project.vbp permanecem intactos.
+
+
+## Reconstrução paralela — programação e DataEnvironment (13/12/2026)
+
+Foram recuperadas duas frentes adicionais em paralelo:
+- [Reconstrução dos 19 procedimentos de frmProgramacao](02_CODIGO_RECUPERADO/frmProgramacao.reconstrucao.md), com VAs, eventos, regras de programação, atualização/exclusão, inconsistências e lacunas COM.
+- [Reconstrução de envJogoBingo](02_CODIGO_RECUPERADO/envJogoBingo.reconstrucao.md), incluindo inicialização da conexão, contrato COM e 34 comandos recuperados do DSX.
+- [Inventário CSV dos 34 comandos do DataEnvironment](02_CODIGO_RECUPERADO/envJogoBingo.comandos.csv).
+
+Os valores de conexão foram redigidos. Os artefatos originais foram preservados; pseudocódigo e documentação não são apresentados como fonte VB6 original. A tradução integral dos laços de data/hora, os tipos/direções de parâmetros DSX, DISPIDs de objetos da grade e validação em VM Windows continuam pendentes.
