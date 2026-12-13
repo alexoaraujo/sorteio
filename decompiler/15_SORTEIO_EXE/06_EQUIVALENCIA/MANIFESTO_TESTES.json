@@ -98,10 +98,25 @@
       "entry": "TestarFluxoFormularioContrato",
       "count": 11,
       "expected": 11
+    },
+    {
+      "entry": "TestarRecordsetMock",
+      "count": 10,
+      "expected": 10
+    },
+    {
+      "entry": "TestarBindersConsultaMock",
+      "count": 15,
+      "expected": 19
+    },
+    {
+      "entry": "TestarRuntimeProbes",
+      "count": 3,
+      "expected": 3
     }
   ],
-  "assertion_sites": 232,
-  "expected_evaluations": 282,
+  "assertion_sites": 260,
+  "expected_evaluations": 314,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -117,6 +132,18 @@
       "blob": "289bba6e7ed3e49b0acd5826b23234e49d790fdb",
       "assertions": 11,
       "expected_evaluations": 11
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRecordset.bas",
+      "blob": "271bdf29f553efb6488e32db0acf37d4611daefa",
+      "assertions": 25,
+      "expected_evaluations": 29
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRuntimeProbes.bas",
+      "blob": "b6cc27a1a720a7b345889ac8028aed7b11b4f1b1",
+      "assertions": 3,
+      "expected_evaluations": 3
     }
   ]
 }
