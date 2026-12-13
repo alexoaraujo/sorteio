@@ -2809,3 +2809,7 @@ Tabela de nomes de campos/propriedades (inclui matBolasSorteadas, QtBolaSorteada
 
 - 004B8C80: desabilita timer +308 (004B8D23), sai se campo +36 = 0 (004B8D7F). Calcula DateDiff("s", global 004DC284, Me+44) em 004B8DD0; IDIV 60 em 004B8DFC/004B8E1A, converte quociente e resto a I2, formata os dois com StrZero e concatena ":" (004B8E5D/004B8EA4). Caminho de atualização/SQL após a contagem ainda parcial. Helper TextoContagemInicio publicado.
 - 004C1220: Me+78 (DWORD). Tipo 2 segue 004C12C6, tipos 3/4 seguem 004C132A, demais saem. A comparação com global 004DC280 é feita nos dois ramos, mas ambos os lados de cada comparação chamam o mesmo slot (+784 para tipo 2; +794 para 3/4). Helper SlotCalcValores devolve somente o offset. A identificação do método efetivo e as fórmulas de premiação continuam pendentes.
+
+## Revisão prioritária
+
+Consultar [REVISAO_PRIORITARIA_ESTADO.md](REVISAO_PRIORITARIA_ESTADO.md) para os recortes de Form_Load, tmrHora_Timer, IniciaRodada, AtuInfoRodada e FinalizarRodada, bem como os nove parâmetros de Form_Load e 56 constantes de cálculo verificadas.
