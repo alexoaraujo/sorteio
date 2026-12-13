@@ -1,0 +1,6 @@
+LIBRARY ProbeInvokeFixture
+EXPORTS
+    ProbeMake=_ProbeMake@8
+    ProbeLiveResult=_ProbeLiveResult@0
+    ProbeCalls=_ProbeCalls@0
+    ProbeDeferredCalls=_ProbeDeferredCalls@0

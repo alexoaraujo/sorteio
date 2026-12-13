@@ -1,0 +1,128 @@
+{
+  "base_commit": "db070d700af6c2676780b276ce74a074aecab871",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "exe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "checks": {
+    "runtime_blob": true,
+    "pe_blob": true,
+    "signatures": true,
+    "descriptor_refs": true
+  },
+  "signatures_verified": 15,
+  "signatures_total": 15,
+  "descriptor_refs": {
+    "0040EE54": [
+      "0040EE10",
+      "0040EE20"
+    ],
+    "0040EE5C": [
+      "0040EE30"
+    ],
+    "0040EE60": [
+      "0040EE28",
+      "0040EE38",
+      "0040F1B4"
+    ],
+    "00418AD4": [
+      "0040EE18"
+    ],
+    "00418AF4": [
+      "0040EE58"
+    ]
+  },
+  "dsx_pending": 23,
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "signatures": [
+    {
+      "va": "66009740",
+      "expected": "8BC1C74004209F0166C700E8AA0166C74004D8AA0166C3",
+      "bytes": "8BC1C74004209F0166C700E8AA0166C74004D8AA0166C3",
+      "verified": true
+    },
+    {
+      "va": "66009A9F",
+      "expected": "C74678F0AC0166",
+      "bytes": "C74678F0AC0166",
+      "verified": true
+    },
+    {
+      "va": "6601ACF0",
+      "expected": "FDDE0466A79D0066D7CA006600000000",
+      "bytes": "FDDE0466A79D0066D7CA006600000000",
+      "verified": true
+    },
+    {
+      "va": "6601A0F0",
+      "expected": "0000000000000000C000000000000046",
+      "bytes": "0000000000000000C000000000000046",
+      "verified": true
+    },
+    {
+      "va": "6604DF2E",
+      "expected": "8B4D108B45085089018B08FF510433C0",
+      "bytes": "8B4D108B45085089018B08FF510433C0",
+      "verified": true
+    },
+    {
+      "va": "6604DF42",
+      "expected": "8B4508FF75108B40045183C01C508B10FF5208",
+      "bytes": "8B4508FF75108B40045183C01C508B10FF5208",
+      "verified": true
+    },
+    {
+      "va": "66009DA7",
+      "expected": "8B4424048B4004FF40088B4008C20400",
+      "bytes": "8B4424048B4004FF40088B4008C20400",
+      "verified": true
+    },
+    {
+      "va": "6600CAD7",
+      "expected": "8B4424048B4804FF49088B4108",
+      "bytes": "8B4424048B4804FF49088B4108",
+      "verified": true
+    },
+    {
+      "va": "6600CAF3",
+      "expected": "E805000000",
+      "bytes": "E805000000",
+      "verified": true
+    },
+    {
+      "va": "66050C61",
+      "expected": "89467C8B40108B482C89702C894E78",
+      "bytes": "89467C8B40108B482C89702C894E78",
+      "verified": true
+    },
+    {
+      "va": "66050C72",
+      "expected": "E8DA71FBFF",
+      "bytes": "E8DA71FBFF",
+      "verified": true
+    },
+    {
+      "va": "66050BC7",
+      "expected": "89422C",
+      "bytes": "89422C",
+      "verified": true
+    },
+    {
+      "va": "66050BED",
+      "expected": "895078",
+      "bytes": "895078",
+      "verified": true
+    },
+    {
+      "va": "6606DF98",
+      "expected": "E88D2CFEFF",
+      "bytes": "E88D2CFEFF",
+      "verified": true
+    },
+    {
+      "va": "6606E001",
+      "expected": "8D75048B45248B55288D7B446A01A5A5A5A58D75148D7B54A5A5A5A5",
+      "bytes": "8D75048B45248B55288D7B446A01A5A5A5A58D75148D7B54A5A5A5A5",
+      "verified": true
+    }
+  ]
+}

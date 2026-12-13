@@ -1,0 +1,27 @@
+# Revisão de equivalência — manifesto 142, ADO, VBGuard, Sheridan e DataEnvironment
+
+Data: 2026-12-13. PE original: blob 5019e05de395fb5f3878bb2cc6ec959b7fc03f49.
+
+## Inventário
+PROGRESSO_RECONSTRUCAO.csv agora cobre a união exata das duas tabelas de entradas (142 endereços únicos); as 94 linhas anteriores foram mantidas. Duas novas entradas possuem fonte parcial preexistente (004D89D0, 004DA630), as outras 46 permanecem rastreadas sem tradução. Nenhum status certificado. A validação confere todos os caminhos versionados; não é releitura integral das evidências. O script progresso_reconstrucao.py passou a exigir igualdade do conjunto de VAs com os dois inventários.
+
+## Binders 0049EF10, 004A4860 e 004A5D70
+Foram reconferidos no PE os pushes imediatos Size, Direction e Type para 14 CreateParameter (7+3+4), em ordem de empilhamento, sem confundir o quarto push de ponteiro do nome com enum ADO. As tuplas numéricas concordam com PARAMETROS_ADO.csv. Sete copybacks foram relidos no listing: 004A0ABD, 004A0C39, 004A0DB9 e 004A0F3A (I2, I2, BSTR, BOOL), 004A5772, 004A58FC e 004A5A88 (DATE, I4, I2). Reuso de 0049EF10 atualiza sete valores, incluindo os quatro argumentos Output; 004A4860 atualiza os três InputOutput. Os helpers de conversão não emulam a sequência intercalada de getters COM e conversões do PE; os testes de falha são regressão dos helpers, não diferencial nativo.
+
+004A5D70: var_30/2C/28/24 só aparecem em limpeza e retorno no listing delimitado, sem atribuição nominal ao resultado. A entrada chama 0040C690, que é JMP indireto FF 25 6C 11 40 00 para IAT do runtime (__vbaChkstk). Isso não demonstra inicialização a zero. O resultado Empty permanece hipótese; aliases e comportamento de runtime não eliminados. O adaptador de compra permanece Sub de teste com retorno não modelado. Nenhuma compra executada.
+
+## VBGuard
+ADO_VBGUARD_RESUME_XREF.csv: 16 chamadas E8 rel32 ao mesmo 004D89D0, verificadas nos bytes originais, e 32 pushes imediatos de Resume (-2/-1). São evidências de destino e argumento, não execução do handler. A correspondência 3/Raise, 4/-2, 5/-1 já é demonstrada nos caminhos de 0049EF10, 004A4860 e 004A5D70. Não inferir o endereço efetivo da retomada, nem executar retry automático. A rotina 004D89D0 e o evento 004DA630 permanecem parciais. Os demais procedimentos VBGuard permanecem rastreados.
+
+## Sheridan
+SHERIDAN_TYPELIB_MEMBROS.csv: extração estática de 348 registros de funções de ssa3d30.ocx (58 TypeInfos) e 266 de ssdw3bo.ocx (92 TypeInfos). O primeiro cabeçalho tem flag 0x100 e DWORD adicional antes da tabela de offsets; corrigido o ponto inicial de 0x54 para 0x58. A tabela de nomes de membros considera número de funções mais variáveis. Não foram omitidas interfaces por falha de leitura de funções. Não equivale a todas as assinaturas completas.
+SHERIDAN_DATAWIDGETS_VARIAVEIS.csv: 247 registros de propriedades/variáveis (98 Grid, 85 Combo, 64 DropDown). _DSSDBCombo: DISPID -517 Text, 0x2E Value, 9 Bookmark, 0x3F1 DataSourceList. ISSCheck: 0x2F Value, get +160 e put +164, IID 065E6FE0-1BF9-11D2-BAE8-00104B9E0792. A associação do receptor +3AC com chkEnviarEmail continua candidata; a associação de +3A0 ao combo é fortemente corroborada, não comprovada por accessor binário. Não promover os seis contratos COM do manifesto sem evidência específica de receptor e membro.
+
+## DSX
+DSX_COMANDOS_XREF_CANDIDATOS.csv registra as 34 definições por nomes UTF-16LE encontrados no DSX de 15356 bytes e no PE. 25 textos SQL coincidem integralmente; nove não coincidem como sequência exata (pode haver diferenças de normalização, fronteira ou codificação). 78 caracteres '?' nos textos catalogados não equivalem necessariamente a 78 parâmetros de entrada. Somente sp_NovaRodada e sp_AtuInfoRodada_Config apresentam candidatos a referências absolutas aos nomes UTF-16LE, compatíveis com binders independentes; não constituem chamada comprovada ao designer. Tipos, direção, tamanho e associação de registros DSX continuam pendentes. Não copiar metadados do binder para o DSX por analogia.
+
+## Bancada
+Nova validação: 21 módulos BAS recuperados, quatro BAS da bancada, cinco classes (inclui clsControleMock e quatro mocks ADO), 11 suítes, 232 pontos de verificação e 282 avaliações previstas. 40 novos pontos: 17 copybacks/erros, 12 cache e 11 Form_Load/estado da rodada. clsAdoComandoMock registra CreateParameter, Append, Value e Execute, mantém identidade e não executa o CommandText. Retorna Nothing e não emula provider, Recordset ou transação. Inclui falha de Execute, verificação de não retry automático, conversão Null/overflow, efeitos parciais dos helpers. As assinaturas e o default member Item dos mocks ainda necessitam do compilador VB6. Os 11 casos de fluxo conferem três contratos de Form_Load e recortes de estado de IniciaRodada e FinalizarRodada, não os corpos completos.
+
+## Limites e próxima etapa
+Sem compilação VB6, execução PE, SQL, registro de OCX ou acesso a banco real. Nenhum dos 142 procedimentos foi certificado. As 320 comparações decimais da revisão anterior continuam um resultado de modelo, não execução nativa. Prioridades seguintes: compilação da bancada, validação do retorno Variant e Resume no runtime isolado, completar registros de parâmetros DSX, provar receptores COM, completar os três corpos do formulário e recuperar SQL servidor, além de traduzir 46 entradas rastreadas. Projeto original e exports preservados.

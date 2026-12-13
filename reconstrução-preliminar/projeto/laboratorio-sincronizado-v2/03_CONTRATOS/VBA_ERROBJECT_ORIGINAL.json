@@ -1,0 +1,252 @@
+{
+  "libid": "000204EF-0000-0000-C000-000000000046",
+  "raw_offset": "0012F088",
+  "types": [
+    {
+      "i": 25,
+      "name": "_ErrObject",
+      "iid": "A4C466B8-499F-101B-BB78-00AA00383CBB",
+      "kind": 4,
+      "nf": 13,
+      "nv": 0,
+      "vft": 80,
+      "mem": 40920,
+      "base": "00000001"
+    },
+    {
+      "i": 26,
+      "name": "ErrObject",
+      "iid": "A4C46654-499F-101B-BB78-00AA00383CBB",
+      "kind": 5,
+      "nf": 0,
+      "nv": 0,
+      "vft": 0,
+      "mem": 41776,
+      "base": "00000000"
+    }
+  ],
+  "methods": [
+    {
+      "interface": "_ErrObject",
+      "member": "Number",
+      "dispid": "00000000",
+      "slot": "0000001C",
+      "invkind": 2,
+      "argc": 1,
+      "params": [
+        {
+          "type": "000000B0",
+          "name": "pi4",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "00009FDC"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "Number",
+      "dispid": "00000000",
+      "slot": "00000020",
+      "invkind": 4,
+      "argc": 1,
+      "params": [
+        {
+          "type": "80030003",
+          "name": null,
+          "flags": "00000001"
+        }
+      ],
+      "record": "0000A018"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "Source",
+      "dispid": "60020002",
+      "slot": "00000024",
+      "invkind": 2,
+      "argc": 1,
+      "params": [
+        {
+          "type": "000000B8",
+          "name": "pbstr",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "0000A03C"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "Source",
+      "dispid": "60020002",
+      "slot": "00000028",
+      "invkind": 4,
+      "argc": 1,
+      "params": [
+        {
+          "type": "80080008",
+          "name": null,
+          "flags": "00000001"
+        }
+      ],
+      "record": "0000A078"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "Description",
+      "dispid": "60020004",
+      "slot": "0000002C",
+      "invkind": 2,
+      "argc": 1,
+      "params": [
+        {
+          "type": "000000B8",
+          "name": "pbstr",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "0000A09C"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "Description",
+      "dispid": "60020004",
+      "slot": "00000030",
+      "invkind": 4,
+      "argc": 1,
+      "params": [
+        {
+          "type": "80080008",
+          "name": null,
+          "flags": "00000001"
+        }
+      ],
+      "record": "0000A0D8"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "HelpFile",
+      "dispid": "60020006",
+      "slot": "00000034",
+      "invkind": 2,
+      "argc": 1,
+      "params": [
+        {
+          "type": "000000B8",
+          "name": "pbstr",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "0000A0FC"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "HelpFile",
+      "dispid": "60020006",
+      "slot": "00000038",
+      "invkind": 4,
+      "argc": 1,
+      "params": [
+        {
+          "type": "80080008",
+          "name": null,
+          "flags": "00000001"
+        }
+      ],
+      "record": "0000A138"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "HelpContext",
+      "dispid": "60020008",
+      "slot": "0000003C",
+      "invkind": 2,
+      "argc": 1,
+      "params": [
+        {
+          "type": "000000B0",
+          "name": "pi4",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "0000A15C"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "HelpContext",
+      "dispid": "60020008",
+      "slot": "00000040",
+      "invkind": 4,
+      "argc": 1,
+      "params": [
+        {
+          "type": "80030003",
+          "name": null,
+          "flags": "00000001"
+        }
+      ],
+      "record": "0000A198"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "Raise",
+      "dispid": "6002000A",
+      "slot": "00000044",
+      "invkind": 1,
+      "argc": 5,
+      "params": [
+        {
+          "type": "80030003",
+          "name": "Number",
+          "flags": "00000001"
+        },
+        {
+          "type": "00000000",
+          "name": "Source",
+          "flags": "00000011"
+        },
+        {
+          "type": "00000000",
+          "name": "Description",
+          "flags": "00000011"
+        },
+        {
+          "type": "00000000",
+          "name": "HelpFile",
+          "flags": "00000011"
+        },
+        {
+          "type": "00000000",
+          "name": "HelpContext",
+          "flags": "00000011"
+        }
+      ],
+      "record": "0000A1BC"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "Clear",
+      "dispid": "6002000B",
+      "slot": "00000048",
+      "invkind": 1,
+      "argc": 0,
+      "params": [],
+      "record": "0000A228"
+    },
+    {
+      "interface": "_ErrObject",
+      "member": "LastDllError",
+      "dispid": "6002000C",
+      "slot": "0000004C",
+      "invkind": 2,
+      "argc": 1,
+      "params": [
+        {
+          "type": "000000B0",
+          "name": "pi4",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "0000A258"
+    }
+  ]
+}

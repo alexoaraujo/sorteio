@@ -1,0 +1,9 @@
+va,file_offset,byte_length,bstr,pe_match
+"0041D8F0","0001D8F0","18","Cd_Jogada","true"
+"00421D3C","00021D3C","18","Descricao","true"
+"00421D54","00021D54","16","Sem Jogo","true"
+"00418F58","00018F58","0","","true"
+"00421D18","00021D18","28","INICIAR RODADA","true"
+"00421C88","00021C88","136","Não existem Jogos Cadastrados ou Jogos já realizados para a Rodada !","true"
+"00421A7C","00021A7C","38","AchaJogoRodadaAtual","true"
+"0041857C","0001857C","38","frmSorteioRandomico","true"

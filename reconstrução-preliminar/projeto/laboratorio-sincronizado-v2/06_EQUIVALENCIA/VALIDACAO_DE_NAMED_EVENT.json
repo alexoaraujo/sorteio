@@ -1,0 +1,15 @@
+{
+  "base_commit": "20fb218af36617915157c827c24de6158228a1a3",
+  "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "windows": 5,
+  "bytes": 2777,
+  "rel32_candidates_checked": 57,
+  "signatures_checked": 50,
+  "checks": 107,
+  "passed": 107,
+  "recordinfo_sites": 4,
+  "original_executed": false,
+  "vb6_executed": 0,
+  "dsx_new_sites": 0,
+  "limitations": "Static byte checks, rel32 candidates not a certified CFG; SDK ABI for IRecordInfo; no original ADO extraction or dynamic verification."
+}

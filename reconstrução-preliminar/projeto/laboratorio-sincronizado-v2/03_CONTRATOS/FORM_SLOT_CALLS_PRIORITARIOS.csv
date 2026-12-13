@@ -1,0 +1,7 @@
+caller_va,call_va,slot,target_va,arguments,local_continuation
+004B2610,004B35C3,75C,004BA3C0,arg_C=var_24; output var_168,output nonzero -> 004B35D8
+004B8C80,004B959A,75C,004BA3C0,arg_C=0; output var_F8,output nonzero -> 004B95BB
+004B8C80,004B95BB,768,004BE0F0,Me only,return -> 004B95C1
+004B9E10,004B9F7B,75C,004BA3C0,arg_C=0; output var_C4,not tested locally before 004B9FB9
+004D0750,004D17E5,7B0,004D1D50,Me only; FimRodada<>0,return -> 004D17EB
+004D1D50,004D348C,75C,004BA3C0,arg_C=0; output var_13C,output nonzero -> 004D34D9

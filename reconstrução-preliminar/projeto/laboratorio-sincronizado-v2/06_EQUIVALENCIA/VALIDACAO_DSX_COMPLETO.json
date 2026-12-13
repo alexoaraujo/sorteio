@@ -1,0 +1,49 @@
+{
+  "base": "3eab974a3e55f2e15acba98c2aebb8d687975b59",
+  "dsx_blob": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+  "dsx_bytes": 15356,
+  "command_count": 34,
+  "recordsets": 19,
+  "no_recordset_declared": 15,
+  "previous_pairs_matched": 18,
+  "parameter_records": 79,
+  "directions": {
+    "input": 71,
+    "input_output": 1,
+    "return_value": 7
+  },
+  "types": {
+    "2": 5,
+    "3": 36,
+    "6": 24,
+    "17": 10,
+    "135": 4
+  },
+  "internal_boundary_checks": 33,
+  "last_parameter_end": 15356,
+  "corroborated_calls": 15,
+  "distinct_command_ids_referenced": 9,
+  "manifest_evidence_updates": 8,
+  "procedures": 142,
+  "covered": 132,
+  "partial_or_adapter": 113,
+  "modules": 61,
+  "classes": 8,
+  "suites": 30,
+  "assertion_sites": 1021,
+  "expected_evaluations": 1075,
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_sql": false,
+  "certified": 0,
+  "methodlink_candidate_bases": 3,
+  "alias_pending": 58,
+  "abi_verified": false,
+  "source_pins": {
+    "commands": "b77d54286ef75dc7b0a5e150bb482c3ecbab19d9",
+    "params": "c698f5f8a514e65ac212ac6fef7905b59d5eac35",
+    "calls": "7ab2684d4e030db1af86bb456d1609357a5bc4cd",
+    "code": "0bfd0edb34ccf550556901cd55af2d1c06c6e36b",
+    "test": "f8729eedf2370d270adf08a75079db321760c3a2"
+  }
+}

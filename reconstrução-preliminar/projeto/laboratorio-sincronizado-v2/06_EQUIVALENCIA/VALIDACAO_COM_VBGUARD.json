@@ -1,0 +1,84 @@
+{
+  "scope": "incremental static validation, PE IID and instruction extraction plus public runtime reference; not runtime",
+  "base": "180074a30a940aec42158dd03ea402e7b2266d3b",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "iid": {
+    "00419C7C": "FCFB3D22-A0FA-1068-A738-08002B3371B5",
+    "0041A7A0": "33AD4F79-6699-11CF-B70C-00AA0060D393",
+    "0041CDB0": "33AD4EE1-6699-11CF-B70C-00AA0060D393",
+    "0042360C": "33AD4EF1-6699-11CF-B70C-00AA0060D393",
+    "00422B7C": "D49C70ED-68CA-4721-9266-53697EED70A8"
+  },
+  "instruction_bytes": {
+    "004D9787": "ff 50 14 3b c7 db",
+    "004D97AB": "ff 92 e8 00 00 00",
+    "004D9827": "ff 50 14 85 c0 db",
+    "004D984B": "ff 92 e8 00 00 00",
+    "004D9D20": "ff 91 14 03 00 00",
+    "004D9D6B": "ff 92 0c 03 00 00",
+    "004DAA9B": "ff 92 04 03 00 00",
+    "004D9D44": "ff 91 a0 00 00 00",
+    "004DA8F9": "ff 90 a4 00 00 00",
+    "004DAABC": "ff 91 8c 00 00 00",
+    "004DAB5A": "ff 90 74 01 00 00",
+    "004DA9A3": "ff 92 b8 02 00 00"
+  },
+  "entries": 142,
+  "unique_va": 142,
+  "status_counts": {
+    "parcial": 93,
+    "contrato_slot": 14,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 10
+  },
+  "structural_rows": 10,
+  "all_remaining_crosslinked": true,
+  "modules": 41,
+  "classes": 8,
+  "suites": 19,
+  "assertion_sites": 365,
+  "expected_evaluations": 419,
+  "new_sites": 15,
+  "runner_matches": true,
+  "new_vbp_references": true,
+  "test_pin_matches": true,
+  "pins": [
+    {
+      "path": "00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv",
+      "blob": "85efa64ca5e218277d5cd6c20774ef0016250f35"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMain.bas",
+      "blob": "1f2345c4c0d029f2f73b7d9625ad6ef65cac29f1"
+    },
+    {
+      "path": "06_EQUIVALENCIA/SorteioEquivalencia.vbp",
+      "blob": "e2c1adc840e95822a34cf5913bf34c4c3d212433"
+    },
+    {
+      "path": "06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+      "blob": "43ccfa650ca7d7c7fa3ca18904a4017692c3b175"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVBGuardCOM.bas",
+      "blob": "b59f1da2918474375f8adf6b07f62e62fabb9f53"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/basVBGuardCOMRecuperado.bas",
+      "blob": "942e6c38d97c2a48915720e481cbec60f6c6f9a5"
+    },
+    {
+      "path": "00_INVENTARIO/INVENTARIO_ESTRUTURAL_SENHA.csv",
+      "blob": "77d9f7136176a43ccc7676994a3c8364c5a10e7a"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/REVISAO_COM_VBGUARD.md",
+      "blob": "600927a7f2ff8f8cdc8312aa8a00b24f2797be30"
+    }
+  ],
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}

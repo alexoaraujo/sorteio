@@ -1,0 +1,7 @@
+{
+  "commands": 16,
+  "params": 27,
+  "command_texts_match": true,
+  "parameter_rows_match": true,
+  "scope": "Static consistency check, not VB6 compilation"
+}
