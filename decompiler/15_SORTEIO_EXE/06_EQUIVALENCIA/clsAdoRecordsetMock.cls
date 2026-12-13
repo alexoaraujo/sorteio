@@ -16,6 +16,8 @@ Public CursorLocation As Long
 Public CursorType As Long
 Public LockType As Long
 Public TotalOpen As Long
+Public TotalClose As Long
+Public FalharClose As Boolean
 Public TotalRequery As Long
 Public TotalClone As Long
 Public FalharOpen As Boolean
@@ -97,4 +99,17 @@ Public Sub IniciarClone()
     ' Convencao do mock: cursor independente, linhas compartilhadas.
     Aberto = True
     Posicao = 1
+End Sub
+
+' Fixture models only closed/open (0/1), not asynchronous state flags.
+Public Property Get State() As Long
+    If Aberto Then State = 1
+End Property
+Public Sub Close()
+    TotalClose = TotalClose + 1
+    RegistrarTraceMock "RS.Close"
+    If FalharClose Then Err.Raise 5, "clsAdoRecordsetMock.Close"
+    ExigirAberto
+    Aberto = False
+    Posicao = 0
 End Sub

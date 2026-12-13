@@ -1,6 +1,7 @@
 Attribute VB_Name = "basEquivDsxCatalogo"
 Option Explicit
 Public Sub TestarDsxCatalogo()
+    Dim RSJogoTeste As clsAdoRecordsetMock, ErroJogoTeste As Long
     Dim StatusTesteJogo As Integer, FlagTesteJogo As Boolean, IDParamTesteJogo As Long
     Dim IDTesteJogo As Long
     IDTesteJogo = 123456
@@ -261,4 +262,42 @@ Public Sub TestarDsxCatalogo()
     Verificar (JogoDestinoPredicado(&H004CEDD8, False) = &H004CF023), "jogo.branch.004CEDD8.false"
     Verificar (JogoDestinoPredicado(&H004CF6EC, True) = &H004CF6F2), "jogo.branch.004CF6EC.true"
     Verificar (JogoDestinoPredicado(&H004CF6EC, False) = &H004CF995), "jogo.branch.004CF6EC.false"
+    Verificar (Not JogoRecordsetPrecisaFechar(0)), "jogo.state.close.0"
+    Verificar (JogoRecordsetPrecisaFechar(1)), "jogo.state.close.1"
+    Verificar (JogoRecordsetPrecisaFechar(2)), "jogo.state.close.2"
+    Verificar (JogoRecordsetPrecisaFechar(4)), "jogo.state.close.4"
+    Verificar (JogoRecordsetPrecisaFechar(8)), "jogo.state.close.8"
+    Verificar (JogoRecordsetPrecisaFechar(3)), "jogo.state.close.3"
+    Verificar (JogoRecordsetPrecisaFechar(-1)), "jogo.state.close.-1"
+    Verificar (JogoRecordsetPrecisaFechar(65536&)), "jogo.state.close.65536"
+    Verificar (JogoEstadoAuxWord(1) = 104), "jogo.state.aux.1"
+    Verificar (JogoEstadoAuxWord(8) = 106), "jogo.state.aux.8"
+    Verificar (JogoEstadoAuxWord(9) = 108), "jogo.state.aux.9"
+    Verificar (JogoEstadoAuxWord(22) = 118), "jogo.state.aux.22"
+    Verificar (JogoEstadoAuxWord(23) = 121), "jogo.state.aux.23"
+    Verificar (JogoEstadoAuxWord(42) = 133), "jogo.state.aux.42"
+    Verificar (JogoEstadoAuxWord(58) = 141), "jogo.state.aux.58"
+    Verificar (JogoEstadoAuxWord(62) = 145), "jogo.state.aux.62"
+    Verificar (JogoEstadoAuxWord(70) = 151), "jogo.state.aux.70"
+    Verificar (JogoEstadoAuxWord(81) = 151), "jogo.state.aux.81"
+    Verificar (JogoEstadoAuxWord(82) = 0), "jogo.state.aux.82"
+    Verificar (JogoEstadoAuxWord(83) = 0), "jogo.state.aux.83"
+    Verificar (JogoEstadoAuxWord(0) = -1 And JogoEstadoAuxWord(84) = -1), "jogo.state.aux.invalid"
+    Set RSJogoTeste = New clsAdoRecordsetMock
+    If JogoRecordsetPrecisaFechar(RSJogoTeste.State) Then RSJogoTeste.Close
+    Verificar (RSJogoTeste.State = 0 And RSJogoTeste.TotalClose = 0), "jogo.mock.initial"
+    RSJogoTeste.Open "fixture"
+    Verificar (RSJogoTeste.State = 1), "jogo.mock.open"
+    If JogoRecordsetPrecisaFechar(RSJogoTeste.State) Then RSJogoTeste.Close
+    Verificar (RSJogoTeste.State = 0 And RSJogoTeste.TotalClose = 1), "jogo.mock.closed"
+    RSJogoTeste.Open "fixture"
+    Verificar (RSJogoTeste.State = 1 And RSJogoTeste.TotalOpen = 2), "jogo.mock.reopen"
+    RSJogoTeste.FalharClose = True
+    On Error Resume Next
+    Err.Clear
+    RSJogoTeste.Close
+    ErroJogoTeste = Err.Number
+    Err.Clear
+    On Error GoTo 0
+    Verificar (ErroJogoTeste = 5 And RSJogoTeste.State = 1 And RSJogoTeste.TotalClose = 2), "jogo.mock.close.error"
 End Sub

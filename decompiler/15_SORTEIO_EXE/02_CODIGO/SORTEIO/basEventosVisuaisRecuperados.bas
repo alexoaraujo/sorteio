@@ -231,3 +231,50 @@ Public Function JogoDestinoPredicado(ByVal Site As Long, ByVal Condicao As Boole
             If Condicao Then JogoDestinoPredicado = &H4CF6F2 Else JogoDestinoPredicado = &H4CF995
     End Select
 End Function
+
+' 004CE403 / 004CF0C1: compare the full ADO State Long to zero.
+Public Function JogoRecordsetPrecisaFechar(ByVal Estado As Long) As Boolean
+    JogoRecordsetPrecisaFechar = (Estado <> 0)
+End Function
+
+' Auxiliary WORD indexed alongside native state addresses; raw metadata.
+' -1 means invalid index, not a native line value.
+Public Function JogoEstadoAuxWord(ByVal Indice As Integer) As Long
+    JogoEstadoAuxWord = -1
+    Select Case Indice
+        Case 1, 2: JogoEstadoAuxWord = 104
+        Case 3, 4, 5, 6: JogoEstadoAuxWord = 105
+        Case 7, 8: JogoEstadoAuxWord = 106
+        Case 9, 10: JogoEstadoAuxWord = 108
+        Case 11, 12: JogoEstadoAuxWord = 109
+        Case 13, 14: JogoEstadoAuxWord = 110
+        Case 15, 16: JogoEstadoAuxWord = 111
+        Case 17, 18: JogoEstadoAuxWord = 113
+        Case 19, 20: JogoEstadoAuxWord = 114
+        Case 21, 22: JogoEstadoAuxWord = 118
+        Case 23, 24: JogoEstadoAuxWord = 121
+        Case 25, 26: JogoEstadoAuxWord = 124
+        Case 27, 28: JogoEstadoAuxWord = 125
+        Case 29, 30: JogoEstadoAuxWord = 126
+        Case 31, 32: JogoEstadoAuxWord = 127
+        Case 33, 34: JogoEstadoAuxWord = 128
+        Case 35, 36: JogoEstadoAuxWord = 130
+        Case 37, 38: JogoEstadoAuxWord = 131
+        Case 39, 40, 41, 42: JogoEstadoAuxWord = 133
+        Case 43, 44: JogoEstadoAuxWord = 134
+        Case 45, 46: JogoEstadoAuxWord = 135
+        Case 47, 48: JogoEstadoAuxWord = 136
+        Case 49, 50: JogoEstadoAuxWord = 137
+        Case 51, 52: JogoEstadoAuxWord = 138
+        Case 53, 54: JogoEstadoAuxWord = 139
+        Case 55, 56: JogoEstadoAuxWord = 140
+        Case 57, 58: JogoEstadoAuxWord = 141
+        Case 59, 60: JogoEstadoAuxWord = 142
+        Case 61, 62: JogoEstadoAuxWord = 145
+        Case 63, 64: JogoEstadoAuxWord = 146
+        Case 65, 66: JogoEstadoAuxWord = 148
+        Case 67, 68: JogoEstadoAuxWord = 149
+        Case 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81: JogoEstadoAuxWord = 151
+        Case 82, 83: JogoEstadoAuxWord = 0
+    End Select
+End Function
