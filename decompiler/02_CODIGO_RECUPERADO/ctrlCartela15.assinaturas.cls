@@ -33,11 +33,11 @@ End Sub
 
 Public Sub NumerosCartela(ByVal p_NumerosBilhete As Variant, ByVal p_Sorteado As Variant, ByVal p_Bilhete As Variant)
     ' VA 0x1100C730.
-    ' Trata p_NumerosBilhete como array SAFEARRAY e preenche os 15 indices.
-    ' Titulo: "Bilhete" quando a entrada esta vazia; caso contrario,
-    ' "Bilhete Nº " concatenado com p_Bilhete.
-    ' Ao final encaminha p_Sorteado por chamada COM indireta; o slot ainda
-    ' precisa ser mapeado formalmente para o membro da interface.
+    ' C78D/C794: rtcIsEmpty sobre BSTR por referencia do bilhete.
+    ' C7BF/C818: Caption do titulo; C9E8/CA49: lblNum(base+coluna).
+    ' CA00-CA34: SAFEARRAY unidimensional; limites e indice logico 1..15.
+    ' CABE: slot proprio +0x7B0, candidato Sorteado, IID proprio confirmado.
+    ' Destino nativo do slot ainda nao resolvido.
 End Sub
 
 Public Sub Sorteado(ByVal p_Numero As Variant)
@@ -45,10 +45,12 @@ Public Sub Sorteado(ByVal p_Numero As Variant)
     ' p_Numero e usado como mascara de 15 bits: posicao i testa 2^(i-1).
     ' O estado de cada posicao e materializado em um array interno; a mascara
     ' recebida e guardada no campo +0x58.
-    ' Quando a contagem de bits marcados atinge 4, ocorre uma segunda passagem:
-    ' posicoes marcadas usam CorSorteado_Numero/Fundo; posicoes nao marcadas
-    ' usam CorArmado_Numero/Fundo. O significado de negocio de "armado" ainda
-    ' depende de correlacao com os chamadores e regras do jogo.
+    ' CBB4: contador reiniciado a cada grupo de cinco posicoes.
+    ' D032: se contagem DO GRUPO >=4, segunda passagem nas cinco posicoes.
+    ' D18E/D208: cores sorteado nas marcadas; D269/D2E3: armado nas demais.
+    ' CD67-CDB2 e CF44-CF57: atribuicao/limpeza de imagem COM.
+    ' D34F: grava mascara em +0x58. Nao e regra de premiacao comprovada.
+    ' Ver COM/RECONSTRUCAO_NATIVA_XREFS_META.md.
 End Sub
 
 Public Property Let CorTitulo(ByVal pCor As Variant)
