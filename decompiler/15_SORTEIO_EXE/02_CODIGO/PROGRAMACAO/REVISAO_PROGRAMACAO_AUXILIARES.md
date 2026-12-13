@@ -62,3 +62,6 @@ Faixa 004AE0E3..004AE29F: opção de conversão de pares hexadecimais em caracte
 
 ## Fontes e limites
 [basProgramacaoEstadoRecuperado.bas](basProgramacaoEstadoRecuperado.bas), [basConfiguracaoVersaoRecuperado.bas](../ROTINAS_SQL/basConfiguracaoVersaoRecuperado.bas), [basHexLegadoRecuperado.bas](../ROTINAS/basHexLegadoRecuperado.bas). 15 entradas do formulário revisadas (4 consolidações de fonte anterior, 11 novos recortes/contratos); 3 rotinas auxiliares parciais. Nenhuma certificação de equivalência integral. Não houve compilação VB6, execução de SQL, escrita no registro, alteração de binários ou integração ao VBP.
+
+## Complemento de 0049BB10
+Ver [REVISAO_ADO25_RECEPTORES.md](../DATAENVIRONMENT/REVISAO_ADO25_RECEPTORES.md). A primeira Fields.Append (0049C95E) recebe Name, Type, DefinedSize e Attributes dos getters Field20 (0049C456/5AB/700/855); FieldValue omitido. Receptor obtido de Recordset15.Fields de Me+34h. Segunda Append usa Type=11, Size=0, Attributes=-1. Não substituir valores do primeiro por defaults constantes.
