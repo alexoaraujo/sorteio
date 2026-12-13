@@ -31,19 +31,19 @@ End Property
 
 Public Sub Bola(ByVal p_NumBola As Variant, ByVal p_Fl_Sorteada As Variant)
     ' VA 0x1100B230.
-    ' Evidencia x86: p_Fl_Sorteada e lido como WORD e ramifica quando zero.
-    ' Caminho nao zero: aplica CorUltimaSorteada ao numero atual, ativa uma
-    ' propriedade booleana (slot COM +0x144; nome ainda nao resolvido),
-    ' recolore o numero anteriormente guardado com CorSorteada (o ramo nao mostra
-    ' reset explicito do slot booleano +0x144 para essa bola) e guarda p_NumBola no campo interno +0x8C.
-    ' Caminho zero: aplica CorNaoSorteada ao numero indicado e escreve 0 no slot +0x144.
-    ' A identificacao nominal dos slots COM ainda depende de correlacao TypeLib/vtable.
+    ' B270: flag WORD lido por ponteiro; numero tambem WORD por ponteiro.
+    ' B2D8/B341/B3BF: ForeColor campo +0x5C, BackStyle=1, BackColor +0x6C.
+    ' B3E6/B446/B4BF: se ultima<>0, ForeColor +0x3C e BackColor +0x4C.
+    ' B4EC: guarda numero (WORD) em +0x8C.
+    ' B545/B5BE: ramo zero muda ForeColor +0x7C e BackStyle=0, sem alterar ultima.
+    ' _Label IID confirmado; nomes dos slots por correlacao IDL externa.
+    ' BackStyle e short, nao booleano. Ver COM/RECONSTRUCAO_NATIVA_XREFS_META.md.
 End Sub
 
 Public Sub ZeraPainel()
     ' VA 0x1100B630.
     ' Zera o campo de ultima bola (+0x8C), percorre os indices 1..90,
-    ' aplica CorNaoSorteada e escreve 0 no slot booleano COM +0x144.
+    ' aplica ForeColor +0x7C (B6D1) e BackStyle=0 (B73F).
     ' As legendas 01..90 nao sao apagadas pelo trecho examinado.
 End Sub
 
