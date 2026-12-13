@@ -168,10 +168,15 @@
       "entry": "TestarPredicadosAdo",
       "count": 43,
       "expected": 43
+    },
+    {
+      "entry": "TestarMethodLinks",
+      "count": 67,
+      "expected": 67
     }
   ],
-  "assertion_sites": 650,
-  "expected_evaluations": 704,
+  "assertion_sites": 717,
+  "expected_evaluations": 771,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -265,6 +270,12 @@
       "blob": "baaf48d30c6fa78ae3e5743f47560b4b5ff5ff53",
       "assertions": 43,
       "expected_evaluations": 43
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMethodLinks.bas",
+      "blob": "9a2c323126c1bfc0af40c3346ac7fa5f46f1f678",
+      "assertions": 67,
+      "expected_evaluations": 67
     }
   ]
 }
