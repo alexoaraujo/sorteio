@@ -103,6 +103,12 @@ Ambas usam GetSaveFileName no mesmo fluxo, compatível com exportação/relatór
 
 A ordenação ascendente padrão por BolaNum, combinada com a consulta de acompanhamento de Sorteio.exe em ordem DESC, reforça a hipótese de que BolaNum é a posição na sequência. As duas rotinas Gerencial também configuram o campo BolaSorteada e o relatório rptResumoRodada (linhas 57.206, 57.271 e 63.619), apoiando a interpretação de BolaSorteada como valor extraído. Isso ainda não substitui a recuperação do writer sp_BolaSorteada.
 
+## Modelo correlato separado: Projeto_VideoBingo.dbo.JogoSorteio
+
+O DDL dvVideoBingo.sql define JogoSorteio com Cd_Sorteio int, Cd_Jogo int, Ordem tinyint e BolaSorteada char(2), todos NOT NULL. O dicionário semântico v10 de lotogames-next classifica Ordem como posição do registro no sorteio e BolaSorteada como número em representação textual.
+
+Esse modelo não é dbBingo.dbo.BolasRodada: o primeiro usa Cd_Sorteio/Cd_Jogo/Ordem e BolaSorteada char(2); o segundo usa ID_Rodada/BolaNum e BolaSorteada tinyint. O mapa de tabelas v10 mantém BolasRodada BLOQUEADO e JogoSorteio como candidato também BLOQUEADO. A analogia ajuda a formular hipóteses, mas não comprova equivalência nem autoriza migração.
+
 ## Estruturas do bingo convencional
 
 ### BolasRodada
