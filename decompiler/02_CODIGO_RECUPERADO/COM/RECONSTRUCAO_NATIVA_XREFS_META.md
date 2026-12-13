@@ -1,0 +1,129 @@
+# Reconstrução nativa — painel e cartela (2026-12-13)
+
+Escopo: reconstrução estática de apresentação visual; não código-fonte original. Os quatro recortes preservam o dump integral disponível, e os arquivos .bytes.txt associam cada endereço aos bytes lidos do PE original. Não houve nova decodificação independente nem execução do OCX. Os destinos de overflow após os epílogos permanecem fora dos recortes.
+
+## Proveniência e cobertura
+
+| Método | VA inicial / último RET | Linhas de instruções | Fonte original |
+|---|---|---:|---|
+| Bola | 1100B230 / 1100B61F | 396 | ctrlPainel.123 L2189–2586 |
+| ZeraPainel | 1100B630 / 1100B7B9 | 145 | ctrlPainel.123 L2588–2734 |
+| NumerosCartela | 1100C730 / 1100CB27 | 352 | ctrlCartela15.123 L2138–2491 |
+| Sorteado | 1100CB30 / 1100D3B6 | 742 | ctrlCartela15.123 a partir de L2493 |
+
+Blobs PE: ctrlPainel.ocx c4171d9e50eb3aa4cfe016d1a478ea44be3b24a4; ctrlCartela15.ocx fd9527b41b5db3dc44b74282bba3bd766b101dfe. ImageBase 0x11000000. A pasta [08_DESASSEMBLY](../../08_DESASSEMBLY/) contém os recortes *.asm.dump.txt e os correspondentes *.bytes.txt.
+
+## 1. Painel — pseudocódigo baseado no fluxo integral disponível
+
+```text
+Bola(numero, flag):                     // B230; argumentos WORD por ponteiro
+    if flag != 0:                       // B270–B273
+        lblPainel(numero).ForeColor = I4(campo_5C)  // B2D8
+        lblPainel(numero).BackStyle = 1            // B341
+        lblPainel(numero).BackColor = I4(campo_6C) // B3BF
+        if ultima != 0:                            // B3E6
+            lblPainel(ultima).ForeColor = I4(campo_3C) // B446
+            lblPainel(ultima).BackColor = I4(campo_4C) // B4BF
+        ultima = numero                         // B4EC
+    else:
+        lblPainel(numero).ForeColor = I4(campo_7C) // B545
+        lblPainel(numero).BackStyle = 0            // B5BE
+    // B603–B61F: liberação da referência ao objeto e retorno
+
+ZeraPainel():
+    ultima = 0                            // B66D
+    for numero = 1 to 90:                 // B674–B684
+        lblPainel(numero).ForeColor = I4(campo_7C) // B6D1
+        lblPainel(numero).BackStyle = 0            // B73F
+    // B775–B77C incremento; B7B9 retorno
+```
+
+Campo ultima: WORD +0x8C. Campos +0x3C, +0x5C e +0x7C: setters públicos CorSorteada, CorUltimaSorteada, CorNaoSorteada. +0x4C e +0x6C são variantes de cor de fundo auxiliares; não inventar nomes originais. Ramo zero não altera ultima. O ramo positivo não testa se a bola anterior é igual à atual; a sequência acima preserva a ordem observada, sem presumir a intenção. O reset não escreve Caption nem BackColor.
+
+## 2. Cartela — NumerosCartela
+
+```text
+NumerosCartela(array, mascara, bilhete):
+    if rtcIsEmpty(BSTR por referência de bilhete):  // C78D–C7A0
+        lblTitulo.Caption = "Bilhete"              // C7BF
+    else:
+        lblTitulo.Caption = "Bilhete Nº " & bilhete // C802–C818
+    pos = 1
+    for base in [10,20,30]:                         // C848, CAA8
+        for coluna in [1..5]:                      // C85E, C86B
+            idx = base + coluna
+            validar SAFEARRAY unidimensional e limites para pos // CA00–CA34
+            lblNum(idx).Caption = array(pos)       // CA49
+            pos += 1                               // CA78
+    chamar interface própria no slot +0x7B0 com mascara // CABE
+```
+
+A entrada de título é testada com rtcIsEmpty, não uma comparação direta com string vazia; o ramo é reproduzido sem alegar equivalência. O array é indexado a partir de 1, descontando o lower bound do SAFEARRAY; elementos de 4 bytes são encaminhados ao setter BSTR. O ramo C87F–C9BC, condicionado a pos > 15, realiza operação de imagem e caption vazio, mas não é atingido pelos dois laços de 3×5 em execução normal. O slot +0x7B0 é fortemente compatível com Sorteado pelo IID próprio 0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E em 11001A7C e pelo argumento; não houve resolução direta de seu destino nativo.
+
+## 3. Cartela — Sorteado
+
+```text
+Sorteado(mascara):
+    pos = 1
+    for base in [10,20,30]:               // CBA3–CBAE
+        marcados = 0                      // CBB4
+        for coluna in [1..5]:             // CBB7–CBC7
+            idx = base + coluna
+            picFundo(idx).BackColor = campo_68 // CC1C
+            bit = 2^(pos-1)
+            marcado = (mascara AND bit) == bit // CC81–CCF3
+            flags[pos] = marcado          // CD10 / CEF0; array +0x4C
+            if marcado:
+                marcados += 1             // CD0B
+                atribuir imagem de referência via slots +0x60/+0x64 // CD67–CDB2
+                picFundo(idx).BackColor = campo_70 // CE37
+                lblNum(idx).ForeColor = campo_6C   // CEB1
+            else:
+                limpar imagem (cast COM de nulo)  // CF44–CF57
+                lblNum(idx).ForeColor = campo_64   // CFDC
+            pos += 1                      // D00F
+        if marcados >= 4:                 // D032–D037
+            // rtcImmediateIf calcula posição inicial 1/6/11 para o grupo
+            for coluna in [1..5]:          // D10C–D331
+                if flags[posicao_do_grupo]:
+                    aplicar campo_6C (número) e campo_70 (fundo)
+                else:
+                    aplicar campo_74 (número) e campo_78 (fundo)
+    campo_58 = mascara                    // D34F
+```
+
+**Correção importante:** o contador var_28 é zerado por grupo em CBB4, e comparado com 4 antes de avançar a base em D338. Não é contagem global dos 15 bits. A segunda passagem atua nas cinco posições do grupo corrente. Campos +0x64/68: padrão; +0x6C/70: sorteado; +0x74/78: armado, conforme setters públicos. A natureza da imagem de referência e os nomes dos getters de imagem ainda requerem resolução.
+
+## 4. Slots COM
+
+A identificação usa receptor, IID, argumentos e designer. Offset é em bytes; índice = offset/4 em PE32. Não confundir slots iguais de interfaces diferentes.
+
+| Interface/receptor | Offset | Interpretação | Confiança / evidência |
+|---|---:|---|---|
+| _Label (IID 33AD4ED9-6699-11CF-B70C-00AA0060D393) | 0x54 | Caption put | Alta: título C7BF/C818, BSTR; IDL externo |
+| _Label | 0x64 | BackColor put | Alta: B3BF/B4BF; IDL externo |
+| _Label | 0x6C | ForeColor put | Alta: B2D8/B545/CEB1; IDL externo |
+| _Label | 0x144 | BackStyle put (short) | Alta: B341=1/B5BE=0; IDL externo slot 81 |
+| coleção de controles | 0x40 | Item(index, out objeto), nome provável | Alta semântica; IID de erro nulo |
+| PictureBox provável (IID 33AD4ED1-6699-11CF-B70C-00AA0060D393) | 0x54 | BackColor put | Alta semântica: CC1C, CE37 |
+| PictureBox provável | 0x60 / 0x64 | obter/atribuir referência Picture | Alta semântica, nome a validar |
+| próprio Painel | 0x3A8 | getter coleção lblPainel | Inferência forte pelo designer e uso |
+| própria Cartela | 0x3AC / 0x3B0 / 0x3B4 | getters lblTitulo / picFundo / lblNum | Inferência forte pelo designer e uso |
+| própria Cartela | 0x3B8 / 0x3BC | getters de objetos de imagem | Nome não resolvido |
+| própria Cartela | 0x7B0 | candidato Sorteado | IID e argumento confirmados; destino não resolvido |
+
+Bytes IID _Label em Painel VA 11001DC0 e Cartela VA 11001D68; PictureBox provável em Cartela 11001D78. Referência externa para ordenação de _Label: https://www.vbforums.com/showthread.php?899923-RESOLVED-How-can-I-read-the-value-of-a-label-from-an-external-app-made-in-vb6 (post #11, 01/05/2023, transcrição IDL, não TypeLib local). A contagem de slots confirma Caption 21, BackColor 25, ForeColor 27 e BackStyle 81. Não é um booleano genérico.
+
+## 5. Correlação com frmSorteioRandomico.frm
+
+Designer, blob 325dc3fa76db877deacc3b7f3f4dc51d362e2840:
+- L25–32: Cartela15.ctrlCartela15 Bilhete, FRX 0x0066.
+- L241–248: Painel.ctrlPainel Painel, FRX 0x345F.
+- L38+: CartelaOLD, PictureBox anterior invisível.
+- L42134–42141: comentários com IIDs e CLSIDs próprios.
+
+Sorteio.exe blob 5019e05de395fb5f3878bb2cc6ec959b7fc03f49: IID Painel em VA 00414228 e IID Cartela em VA 004150D8, confirmados pelos 16 bytes. Busca literal dos endereços não identificou referências no dump do formulário; chamadas por metadados ou outros identificadores ainda precisam de rastreio. O call +0x7B0 em 004D17E5 usa o próprio formulário (arg_8) e não prova chamada a Cartela.Sorteado. Não confundir vtables. A identificação de callsites individuais do EXE permanece pendente.
+
+## 6. Limites
+
+Os arquivos preservam instruções e bytes, sem prometer decompilação original. Não executado Ghidra, não registrado OCX e não testado em ambiente VB6. Nenhuma inferência sobre geração de números, persistência ou pagamentos decorre dessas rotinas visuais.
