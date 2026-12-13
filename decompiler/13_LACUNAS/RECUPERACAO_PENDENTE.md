@@ -2,11 +2,12 @@
 
 ## 1. Corpo original completo de `SortearTodasBolas`
 
-**Status: lógica principal recuperada; fonte original não.**
+**Status: lógica principal recuperada; fonte original não. Helper funcional de referência adicionado, sem alegação de fonte original.**
 
 - Corpo nativo associado a `Proc_15_20_4BC830` em `Sorteio.bas`/desmontagem.
 - String de contexto `SortearTodasBolas` preservada no VDD em `0x00420FEC`.
 - Algoritmo recuperado: inicialização 1..90 e Fisher–Yates descendente.
+- `basSORTEIO.reconstrucao.bas` contém um helper VB6 de referência com a lógica observada; não é fonte original, não foi incluído no `Project.vbp` e não foi compilado/testado em runtime.
 - O export VB6 usa nomes `Proc_15_20` e variáveis `var_*`; não recupera o nome de origem de todas as variáveis nem o arquivo `.bas` original.
 - Não há prova de que o rótulo de erro seja o símbolo nativo original da procedure.
 
@@ -50,6 +51,7 @@ Não há comentários de código-fonte nos binários PE analisados nem no export
 
 - O DDL auditado descreve `BolasRodada` com `Chave int`, `ID_Rodada int`, `BolaNum tinyint`, `BolaSorteada tinyint`, `Fl_Cancelada int`, todos NOT NULL.
 - O binder de `sp_SORTEIO` está recuperado, com 3 Input e 4 Output.
+- A leitura dos quatro Outputs e o copyback estático para os argumentos ByRef estão confirmados na listagem `qryBINGO.bas`: `Cd_Jogada` (`__vbaI2Var` → `arg_14`), `Qt_JogadoresParaBater` (`__vbaI2Var` → `arg_18`), `Cartela` (`__vbaStrVarMove`/`__vbaStrMove` → `arg_1C`) e `FimRodada` (`__vbaBoolVar` → `arg_20`).
 - O corpo T-SQL de `sp_SORTEIO` não foi encontrado nos exports SQL.
 - `sp_BolaSorteada` é referência binária sem binder identificado no VB6; não é a procedure do caminho x86 confirmado.
 - Faltam backup SQL Server, scripts de procedures, triggers, índices e constraints completos da mesma versão.
@@ -74,9 +76,9 @@ Há um plano em `12_TESTES/STATUS_EQUIVALENCIA.md`. Execução exige VM Windows 
 
 ## Prioridade técnica sugerida
 
-1. Finalizar CFG/xrefs do timer, consumidor e binder `sp_SORTEIO`.
-2. Obter o corpo SQL real de `sp_SORTEIO` e validar DML/transação.
-3. Rodar Ghidra headless em ambiente apropriado para EXE e controles próprios.
-4. Expandir disassembly de todos os métodos dos dois OCXs próprios.
-5. Executar testes de equivalência em VM/banco descartáveis.
-6. Tratar nomes locais/comentários como não recuperáveis sem símbolos ou fontes originais.
+1. **P0 imediato:** obter o corpo T-SQL real de `sp_SORTEIO` em backup histórico `.BAK`, script de implantação ou fonte SQL da mesma versão; o export `dbBingo.sql` disponível não contém o corpo.
+2. Demonstrar DML em `BolasRodada`, origem de `Chave`, derivação de `BolaNum`, conversão `Fl_Cancelar`/`Fl_Cancelada`, transação, rollback e idempotência.
+3. Correlacionar `FimRodada` com a finalização `Proc_15_40_4D1D50` e os efeitos em `GanhadoresRodada`/`Jogador.Premios`.
+4. Rodar Ghidra headless em ambiente apropriado para `Sorteio.exe` e os dois OCXs próprios, ampliando CFG/xrefs e reconstrução de tipos.
+5. Executar testes de equivalência em VM Windows e SQL Server descartáveis, com dados sintéticos.
+6. Tratar nomes locais e comentários originais como não recuperáveis sem símbolos ou fontes originais; reconstruir apenas papéis semânticos com evidência.
