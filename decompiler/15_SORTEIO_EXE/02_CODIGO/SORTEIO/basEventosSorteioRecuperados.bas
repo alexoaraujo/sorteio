@@ -60,3 +60,24 @@ End Sub
 Public Sub CodigoAntigo()
     ' 004D7B04 -> 004D7D06
 End Sub
+
+' 004B8D84..004B8EDC: calculo do texto de contagem regressiva.
+' Chamador verifica flag +36; timer +308 foi desabilitado antes.
+Public Function TextoContagemInicio(ByVal DataInterna As Date, ByVal Data44 As Date) As String
+    Dim Segundos As Long, Minutos As Integer, Resto As Integer
+    Segundos = DateDiff("s", DataInterna, Data44) ' 004B8DD0
+    Minutos = CInt(Segundos \ 60) ' 004B8DFC
+    Resto = CInt(Segundos Mod 60) ' 004B8E1A
+    TextoContagemInicio = Format$(Minutos, "00") & ":" & Format$(Resto, "00")
+End Function
+
+' 004C1220: despachante CalcValores, ambos ramos da comparacao
+' com 004DC280 convergem no mesmo slot para cada tipo.
+' Resultado representa offset de vtable, nao enum de negocio.
+Public Function SlotCalcValores(ByVal Tipo78 As Long) As Long
+    Select Case Tipo78
+        Case 2: SlotCalcValores = &H784 ' 004C130A/004C1322
+        Case 3, 4: SlotCalcValores = &H794 ' 004C136F/004C1387
+        Case Else: SlotCalcValores = 0 ' sem chamada de calculo
+    End Select
+End Function
