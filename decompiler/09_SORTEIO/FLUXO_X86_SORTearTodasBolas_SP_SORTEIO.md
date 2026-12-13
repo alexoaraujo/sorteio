@@ -142,3 +142,11 @@ Não há evidência suficiente para inserir `sp_BolaSorteada` entre `SortearToda
 **Provado estaticamente:** inicialização 1..90, Fisher–Yates descendente, consumo sequencial da matriz, chamada ADO para `sp_SORTEIO`, sete parâmetros, três Input, quatro Output e copyback dos quatro Outputs.
 
 **Ainda não provado:** corpo de `sp_SORTEIO`, DML em `BolasRodada`, geração de `Chave` e `BolaNum`, transação, cancelamento/rollback, idempotência e equivalência runtime.
+
+
+## Referências ADO usadas para interpretar constantes
+
+- [CreateParameter Method (ADO)](https://learn.microsoft.com/pt-br/office/client-developer/access/desktop-database-reference/createparameter-method-ado): ordem dos argumentos `Name, Type, Direction, Size, Value`.
+- [DataTypeEnum](https://learn.microsoft.com/pt-br/office/client-developer/access/desktop-database-reference/datatypeenum): `3=adInteger`, `17=adUnsignedTinyInt`, `200=adVarChar`.
+- [ParameterDirectionEnum](https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/parameterdirectionenum): `1=adParamInput`, `2=adParamOutput`.
+- [CommandTypeEnum](https://learn.microsoft.com/pt-br/office/client-developer/access/desktop-database-reference/commandtypeenum): `4=adCmdStoredProc`.
