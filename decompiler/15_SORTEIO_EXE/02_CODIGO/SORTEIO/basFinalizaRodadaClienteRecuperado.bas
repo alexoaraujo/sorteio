@@ -24,11 +24,12 @@ End Function
 Public Function DescricaoConsultaGanhadores(ByVal IDRodada As Long) As String
     DescricaoConsultaGanhadores = _
         "SELECT Jog.Cd_Jogador, Jog.Apelido, Jog.EMail, Jog.FormatoEMail, " & _
-        "Gan.Cd_Jogada, Gan.Vl_Premio, EMail_FromName, EMail_FromAddress, EMail_RemoteHost " & _
+        "Gan.Cd_Jogada, Gan.Vl_Premio, CadFranquia.EMail_FromName, " & _
+        "CadFranquia.EMail_FromAddress, CadFranquia.EMail_RemoteHost " & _
         "FROM GanhadoresRodada Gan LEFT JOIN Jogador Jog " & _
         "ON Jog.Cd_Jogador = Gan.Cd_Jogador LEFT JOIN CadFranquia " & _
         "ON CadFranquia.Cd_Franquia = Jog.Cd_Franquia " & _
-        "WHERE ID_Rodada = " & CStr(IDRodada)
+        "WHERE Gan.ID_Rodada = " & CStr(IDRodada)
 End Function
 
 ' 004D2A01..004D2C0B: se o membro tardio Me+3AC / DISPID 0x2F
