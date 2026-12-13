@@ -85,3 +85,15 @@ Foi gerada desmontagem x86 de faixa completa para 25 métodos/acessores público
 O índice de endereços e limites está em `INDICE_DISASSEMBLY_CONTROLES_PROPRIOS.md`. Um suplemento ZIP com os 25 arquivos de assembly foi gerado para esta sessão.
 
 **Status corrigido:** os corpos nativos desses 25 métodos/acessores estão disponíveis como assembly x86; a tradução completa para pseudocódigo VB6/C-like e a reconstrução de tipos/semântica ainda estão pendentes. Eventos privados desconhecidos não foram incluídos.
+
+## Terceira passagem — contratos e chamadores confirmados (2026-12-13)
+
+TypeLibs extraídas dos recursos MSFT dos OCXs, incluindo MemberID/DISPID, NameOffset, VtableOffset e ParamInfo.
+
+- ctrlCartela15: Inicializa 60030009/+07A4; TrocaCores 6003000A/+07A8; NumerosCartela 6003000D/+07AC; Sorteado 6003000E/+07B0; propriedades 68030007..68030000.
+- ctrlPainel: CorSorteada 68030002/+07A4; CorUltimaSorteada 68030001/+07A8; CorNaoSorteada 68030000/+07AC; Bola 60030005/+07B0; ZeraPainel 60030006/+07B4.
+- Chamadores identificados: Proc_15_21, Proc_15_38 e Proc_15_41.
+- Assinaturas corrigidas nos .assinaturas.cls e documentos TypeLib.
+- Relatório: \`decompiler/03_PSEUDOCODIGO/CORRELACAO_CONTROLES_FRM_TYPELIB.md\`.
+- Bytes: \`decompiler/08_DESASSEMBLY/XREF_META_DISPID_EXE.csv\`.
+- Ferramenta: \`decompiler/14_FERRAMENTAS/analisar_typelib_msft.py\`.
