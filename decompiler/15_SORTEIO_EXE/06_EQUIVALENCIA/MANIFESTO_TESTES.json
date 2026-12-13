@@ -349,5 +349,12 @@
     "passed": 52,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_named_event": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_NAMED_EVENT.json",
+    "checks": 107,
+    "passed": 107,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

@@ -47,3 +47,13 @@ Public Function FlagsDespachoRecuperado(ByVal ComRetorno As Boolean, ByVal Sette
         FlagsDespachoRecuperado = 1
     End If
 End Function
+
+' Contract projection only: HRESULTs that trigger the property-put fallback.
+Public Function RequerFallbackPropertyPut(ByVal Resultado As Long) As Boolean
+    RequerFallbackPropertyPut = (Resultado = &H80020003 Or Resultado = &H8002000E)
+End Function
+
+' IRecordInfo x86 field access slots, not IDispatch.
+Public Function SlotsRecordInfoRecuperados() As Variant
+    SlotsRecordInfoRecuperados = Array(&H28&, &H2C&, &H30&)
+End Function

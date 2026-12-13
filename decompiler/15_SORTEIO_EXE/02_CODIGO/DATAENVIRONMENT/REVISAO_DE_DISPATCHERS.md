@@ -12,3 +12,6 @@ RET 24 comum. Lê VARTYPE, remove 4000h somente para comparar; separa VT_DISPATC
 660C9AFC lê TlsGetValue (IAT 660010B8). Se TLS+34 !=0, WORD +38 !=0 ou byte +A0 bit 1 ativo, retorna S_OK sem delegar. Caso contrário encaminha nove argumentos para 660C98FE; RET 36. 660C98FE compara IID_NULL; IID diferente retorna 80020001. Obtém descritor via 660C96CB. Com tabela presente, conta WORD +10h, array +14h, entradas de 8 bytes, compara DISPID com DWORD inicial. Ao encontrar, usa DWORD +4 da entrada; sem match, flag 10h do descritor determina S_OK ou 80020006. Sem tabela, usa DISPID direto como payload. Chama 660D64B3 com dez argumentos físicos em 660C9996. A semântica da tabela e do corpo final permanece pendente. Os 19 recordsets partilham esse wrapper; não é evidência de execução de cada comando DSX.
 ## Integração
 Corrigida truncagem de prefixos da tabela anterior por uma tabela nova de arestas com limites explícitos, incluindo 66108BC9 e 66108D15. Projeção de flags no BAS não chama COM. 52 verificações estáticas executadas, zero VB6; 11/34 comandos, 32 sites, 23 pendentes preservados. Sem aumento de cobertura funcional.
+
+## Complemento
+Ver [REVISAO_DE_NAMED_EVENT.md](REVISAO_DE_NAMED_EVENT.md) para argumentos nomeados, fallback, pós-Invoke, IRecordInfo e evento RET40.
