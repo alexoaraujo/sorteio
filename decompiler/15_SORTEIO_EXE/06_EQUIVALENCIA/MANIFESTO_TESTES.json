@@ -188,10 +188,15 @@
       "entry": "TestarVendaVisual",
       "count": 61,
       "expected": 61
+    },
+    {
+      "entry": "TestarDsxCatalogo",
+      "count": 131,
+      "expected": 131
     }
   ],
-  "assertion_sites": 890,
-  "expected_evaluations": 944,
+  "assertion_sites": 1021,
+  "expected_evaluations": 1075,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -309,6 +314,12 @@
       "blob": "f05f787928304ea804232340af0a54036f179170",
       "assertions": 61,
       "expected_evaluations": 61
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivDsxCatalogo.bas",
+      "blob": "f8729eedf2370d270adf08a75079db321760c3a2",
+      "assertions": 131,
+      "expected_evaluations": 131
     }
   ]
 }
