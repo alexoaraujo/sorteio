@@ -33,11 +33,11 @@ memória e converte o valor para UI1. Não há parâmetro explícito `Chave` ou
 |---|---:|---|---|
 | `sp_SORTEIO` | `0x0049EF10` | `0x004D13CF` | 3 Input + 4 Output |
 | `sp_FinalizaRodada` | `0x004A3EE0` | `0x004D1F3F` | `ID_Rodada` adInteger Input |
-| `sp_NovaRodada` | `0x004A11E0` | `0x004BABF2` | `Cd_Rodada` adSmallInt; `Dt_IniSorteio` adDate |
-| `sp_AtualizaSituacaoProgramacao` | `0x004A3230` | `0x004B85DE`, `0x004B894E`, `0x004B9558`, `0x004B9771`, `0x004B0D68`, `0x004BC36C`, `0x004D6B09` | `Data` adDate; `Situacao` adSmallInt |
-| `sp_AtuInfoRodada_Config` | `0x004A4860` | `0x004D5F47`, `0x004D6E29` | `Data` adDate; `Id_Programacao` adInteger; `Cd_Rodada` adSmallInt |
-| `sp_CompraCartelas` | `0x004A5D70` | `0x004BE95A`, `0x004BF158` | parâmetros não consolidados |
-| `sp_AtuStatusRodada` | `0x004A9530` | `0x004CE92D` | `StatusRodada` adSmallInt; `Fl_Interrompida` adBoolean; `ID_Rodada` adInteger |
+| `sp_NovaRodada` | `0x004A11E0` | `0x004BABF2` | `Cd_Rodada` adInteger; `Dt_IniSorteio` adDBTimeStamp; Input |
+| `UPDATE Programacao` (contexto sp_AtualizaSituacaoProgramacao) | `0x004A3230` | `0x004B85DE`, `0x004B894E`, `0x004B9558`, `0x004B9771`, `0x004B0D68`, `0x004BC36C`, `0x004D6B09` | `Situacao` adTinyInt; `Data` adDate; adCmdText |
+| `sp_AtuInfoRodada_Config` | `0x004A4860` | `0x004D5F47`, `0x004D6E29` | `Data` adDate; `Id_Programacao` adInteger; `Cd_Rodada` adInteger; todos InputOutput |
+| `sp_EfetivaCompraCartelas` (contexto sp_CompraCartelas) | `0x004A5D70` | `0x004BE95A`, `0x004BF158` | quatro adInteger Input: Cd_Jogador, Qt, Fl_VendaAntecipada, Fl_ProcessandoPreReserva |
+| `UPDATE Rodadas` (contexto sp_AtuStatusRodada) | `0x004A9530` | `0x004CE92D` | `StatusRodada` adTinyInt; `Fl_Interrompida` adInteger; `ID_Rodada` adInteger; adCmdText |
 | `sp_InterrompeRodada` | `0x004AA570` | `0x004B0D9A` | `ID_Rodada` adInteger |
 | `sp_RestartaVendaRodada` | `0x004AAF50` | `0x004BBF3B` | `ID_Rodada` adInteger |
 | `sp_AtuTempoRodada` | `0x004AB930` | `0x004B9AE4` | `ID_Rodada` adInteger |
@@ -106,3 +106,6 @@ extraído de restauração isolada do banco da mesma versão. Priorizar
 `sp_AtuTempoRodada` e `sp_NovaRodada`. Só então reconstruir DML,
 transação e regras de cancelamento; não preencher essas lacunas com SQL
 hipotético.
+
+
+Correções comprovadas nos bytes do PE: [consolidação entre branches](CONSOLIDACAO_BRANCHES_20261213.md). A busca por corpos T-SQL continua necessária para as procedures efetivas; os dois UPDATEs já têm texto recuperado no cliente.
