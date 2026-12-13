@@ -235,3 +235,7 @@ Identificar produtores da coleção contexto+0C4h, marcador byte +37h e retorno 
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear callers 66009A5E e owner efetivo de 66068EFE; expandir IID em 6604DF57 e identificar receptor público do designer. Resolver produtor CLSID DE e consumidores +40/+48/+4Ch, MethodLinks +6F8/+6FC, 11 receptores e 12 comandos sem recordset. Preservar fontes e bancada até prova.
+
+### Complemento de precisão
+
+CreateInstance slot +0Ch em 6606E503. O ramo de 66068EFE que chama 660099B4 passa entry não nulo como segundo argumento, desviando em 660099C1 para 6601BA1E. Não equiparar o caminho direto 660099FE -> 66009A5E ao caminho DE sem seguir o seletor por tipo.
