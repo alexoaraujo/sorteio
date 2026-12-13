@@ -9,9 +9,9 @@ Análise estática de Sorteio.exe, Sorteio.bas, Sorteio.txt e Sorteio.vdd. Nenhu
 | Origem | Destino / evidência | Interpretação limitada |
 |---|---|---|
 | tmrSorteio_Timer | chama Proc_15_19_4BA3C0 | Timer encaminha o fluxo para a rotina principal de inicialização/controle |
-| Proc_15_19_4BA3C0 | chama Proc_15_21_4BCDF0 | Atualização da apresentação visual |
-| Proc_15_19_4BA3C0 | chama Proc_15_20_4BC830 | Rotina associada à geração aleatória |
-| Proc_15_19_4BA3C0 | chama Proc_15_23_4BF5E0 | Rotina adicional do fluxo; sem semântica integral confirmada |
+| Proc_15_19_4BA3C0 | chama Proc_15_21_4BCDF0 na linha 17.077 | Atualização/reset da apresentação da bola antes da geração |
+| Proc_15_19_4BA3C0 | chama Proc_15_20_4BC830 na linha 17.433 | Rotina candidata a gerar a sequência aleatória |
+| Proc_15_19_4BA3C0 | chama Proc_15_23_4BF5E0 na linha 17.460 | Atualiza valores e parâmetros exibidos na tela; não é a rotina geradora |
 | tmrIniSorteio_Timer | chama Proc_15_19_4BA3C0 em ramo de execução | Timer de início também participa do fluxo |
 | Proc_15_22_4BE0F0 | SELECT em PreReserva | Consulta pré-reservas por data e ordena por Chave |
 
@@ -159,6 +159,20 @@ Referências:
 As duas rotinas também chamam GetSaveFileName, o que é compatível com exportação/relatório. A varredura encontrou exatamente duas ocorrências de BolasRodada no arquivo e ambas são SELECT. Não foi encontrado INSERT/UPDATE/DELETE literal nessa tabela em Gerencial.bas.
 
 O ORDER BY BolaNum sem direção explícita usa ASC por padrão no SQL Server. Em conjunto com a consulta de Sorteio.exe que usa BolaNum > ? e ORDER BY BolaNum DESC, isso fortalece a hipótese de BolaNum ser posição/ordinal da sequência e BolaSorteada ser o valor sorteado. Continua sendo inferência até recuperar o writer e os consumidores.
+
+## Proc_15_23 — atualização dos valores exibidos
+
+Proc_15_19 chama Proc_15_23_4BF5E0 na linha 17.460, depois da chamada a Proc_15_20. O corpo (linhas 18.277–18.729) atualiza propriedades e rótulos do formulário, incluindo:
+- Vl_Cartela → lblVl_Cartela
+- Vl_Linha → lblVl_Linha
+- Vl_Bingo → lblVl_Bingo
+- Vl_Acumulado → lblVl_Acumulado
+- Vl_SuperBingo → lblVl_SuperBingo
+- Qt_BolaMaxima → lblQt_BolaMaxima
+- CartelaInicial / CartelaFinal
+- QtCartelas / QtJogadores
+
+A rotina também chama Proc_15_24_4C1220 e Proc_004D89D0 com o identificador VerValoresVenda e o formulário frmSorteioRandomico. Isso demonstra atualização/consulta de valores de venda e premiação para a interface, mas não revela as fórmulas financeiras nem prova que Proc_15_23 faça o sorteio.
 
 ## Estado interno de frmSorteioRandomico e mapeamento de rotinas
 
