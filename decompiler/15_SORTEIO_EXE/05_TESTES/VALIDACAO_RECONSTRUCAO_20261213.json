@@ -1,0 +1,51 @@
+{
+  "rows": 94,
+  "unique_va": 94,
+  "counts": {
+    "rastreado_sem_traducao": 55,
+    "contrato_slot": 4,
+    "adaptador_caminho_normal": 8,
+    "parcial": 9,
+    "caminho_normal_sem_corpo": 5,
+    "contrato_ADO": 12,
+    "fluxo_parcial": 1
+  },
+  "modules": {
+    "SORTEIO": {
+      "rastreado_sem_traducao": 37,
+      "contrato_slot": 1,
+      "adaptador_caminho_normal": 1,
+      "parcial": 5,
+      "caminho_normal_sem_corpo": 5
+    },
+    "ADO": {
+      "parcial": 3,
+      "contrato_ADO": 12,
+      "adaptador_caminho_normal": 1
+    },
+    "INICIALIZACAO": {
+      "fluxo_parcial": 1
+    },
+    "ROTINAS_SQL": {
+      "rastreado_sem_traducao": 2,
+      "adaptador_caminho_normal": 1
+    },
+    "ROTINAS": {
+      "adaptador_caminho_normal": 3,
+      "rastreado_sem_traducao": 1
+    },
+    "PROGRAMACAO": {
+      "rastreado_sem_traducao": 15,
+      "contrato_slot": 3,
+      "adaptador_caminho_normal": 1
+    },
+    "DATAENVIRONMENT": {
+      "parcial": 1,
+      "adaptador_caminho_normal": 1
+    }
+  },
+  "missing": [],
+  "scope": "Re-read published files, validate headings and source presence; no compilation or runtime tests.",
+  "vb6_tests": "created, not executed",
+  "manifest_blob": "0e12deffed62182576bd01d2bf01774ff69daccb"
+}
