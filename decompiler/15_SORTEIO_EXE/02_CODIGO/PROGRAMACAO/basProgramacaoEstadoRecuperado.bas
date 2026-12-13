@@ -115,3 +115,20 @@ Public Function CamposNativosProgramacao() As Variant
         Array("Qt_Rodada", &H3A&, &H4002&), _
         Array("qryInsereProgramacao", &H3C&, &H4009&))
 End Function
+
+' 0049E0A0 Habilitar, 22 ordered assignments, same raw member ID.
+' Returns native VARIANT type only, not an actual ByRef VARIANT.
+Public Function HabilitarTipoArgumento(ByVal Ordem As Long) As Long
+    If Ordem < 0 Or Ordem > 21 Then Err.Raise 5
+    If Ordem < 4 Then
+        HabilitarTipoArgumento = &HB&
+    Else
+        HabilitarTipoArgumento = &H400B&
+    End If
+End Function
+
+' 004BBFA0/004BBFAE/004BBFC0: native literal boolean True,
+' accessor cboProgramacao. Name of DISPID is not yet confirmed.
+Public Function ContratoComboIniciaRodada() As Variant
+    ContratoComboIniciaRodada = Array(&H3A0&, &H8001000D, &HB&, -1)
+End Function
