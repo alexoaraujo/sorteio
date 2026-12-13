@@ -11,3 +11,14 @@ Public Property Let CorUltimaSorteada(pCor, pCor) Address: 1100B150
 Public Property Let CorNaoSorteada(pCor, p_NumBola) Address: 1100B1C0
 Public Sub Bola(p_NumBola, p_Fl_Sorteada) Address: 1100B230
 Public Sub ZeraPainel() Address: 1100B630
+
+[TYPELIB_CONTRATO_2026-12-13]
+Recurso PE TYPELIB: file offset 0xD520, size 2072, MSFT.
+Interface _ctrlPainel IID {2490DFF7-10CB-4411-8094-7A394BAE4669}; cFuncs=5; source interface __ctrlPainel com zero funcs.
+CorSorteada Let 68030002/+07A4; CorUltimaSorteada Let 68030001/+07A8;
+CorNaoSorteada Let 68030000/+07AC; Bola 60030005/+07B0; ZeraPainel 60030006/+07B4.
+Bola(ByRef Integer, ByRef Boolean); ZeraPainel() sem argumentos; cores ByRef Variant.
+Chamadores: Proc_15_21 (cores + ZeraPainel; getter +03D0; helper 004BDE58);
+Proc_15_38 (Bola; getter +03D0; helper 004D0BEB).
+Cores configuradas pelo formulário: FFFFFF, FFFFFF, C0C0C0.
+Bytes de chamadas: ver 08_DESASSEMBLY/XREF_META_DISPID_EXE.csv.
