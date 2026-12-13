@@ -244,6 +244,23 @@ Public Function DsXComandoPorCall(ByVal VA As Long) As Long
         Case &H004D48CF: DsXComandoPorCall = &H0000044E
         Case &H0047D883: DsXComandoPorCall = &H000004AC
         Case &H0047D9BA: DsXComandoPorCall = &H000004AC
+        Case &H004CE383: DsXComandoPorCall = &H000004D6
+        Case &H004CE455: DsXComandoPorCall = &H000004D6
+        Case &H004CE535: DsXComandoPorCall = &H000004D6
+        Case &H004CE55C: DsXComandoPorCall = &H000004D6
+        Case &H004CE5EB: DsXComandoPorCall = &H000004D6
+        Case &H004CE78F: DsXComandoPorCall = &H000004D6
+        Case &H004CE98D: DsXComandoPorCall = &H000004D6
+        Case &H004CEC07: DsXComandoPorCall = &H000004D6
+        Case &H004CEE16: DsXComandoPorCall = &H000004D6
+        Case &H004CF041: DsXComandoPorCall = &H000004DC
+        Case &H004CF113: DsXComandoPorCall = &H000004DC
+        Case &H004CF1BA: DsXComandoPorCall = &H000004D6
+        Case &H004CF383: DsXComandoPorCall = &H000004DC
+        Case &H004CF3D4: DsXComandoPorCall = &H000004D6
+        Case &H004CF59E: DsXComandoPorCall = &H000004DC
+        Case &H004CF62D: DsXComandoPorCall = &H000004DC
+        Case &H004CF710: DsXComandoPorCall = &H000004DC
     End Select
 End Function
 
@@ -306,5 +323,12 @@ Public Function DsXAlvoFluxo(ByVal CallVA As Long) As Long
         Case &H004D345F: DsXAlvoFluxo = &H004D64C0
         Case &H004D348C: DsXAlvoFluxo = &H004BA3C0
         Case &H004D35CE: DsXAlvoFluxo = &H004D89D0
+    End Select
+End Function
+
+' Connection member is not a DSX command.
+Public Function DsXConexaoPorCall(ByVal VA As Long) As Long
+    Select Case VA
+        Case &H0047AD56, &H0047AF38, &H0047B119, &H0047B2FB, &H0047B4DD, &H0047B512: DsXConexaoPorCall = &H3E9
     End Select
 End Function
