@@ -42120,18 +42120,25 @@ Private Sub Proc_15_48_4D7D70() '4D7D70
   loc_004D89C8: retn 0004h
 End Sub
 
+
 ' REVISAO EXECUTAVEL 2026-12-13 - FLUXO DE SORTEIO E FINALIZACAO.
-' Proc_15_38_4D0750 chama o binder sp_SORTEIO (VA 0x0049EF10) no
-' call site 0x004D13CF. O binder usa 3 Input e 4 Output; FimRodada
-' nao-zero leva por dispatch indireto (0x004D17E5 / thunk 0x00417CA5)
-' a Proc_15_40_4D1D50 (VA 0x004D1D50).
-' Proc_15_40 desabilita tmrSorteio, chama sp_FinalizaRodada por
-' 0x004A3EE0 (call 0x004D1F3F, ID_Rodada adInteger Input), consulta
-' GanhadoresRodada LEFT JOIN Jogador/CadFranquia e atualiza Premios
-' individualmente: UPDATE Jogador SET Premios = Premios + Vl_Premio
-' WHERE Cd_Jogador = <Cd_Jogador value from current winner row>.
-' Procedures auxiliares: sp_NovaRodada, sp_AtuStatusRodada,
-' sp_InterrompeRodada, sp_RestartaVendaRodada, sp_AtuTempoRodada,
-' sp_AtuInfoRodada_Config e sp_AtualizaSituacaoProgramacao.
-' Limite: esta listagem e cliente ADO; nao contem corpos T-SQL,
-' DML em BolasRodada, Chave/Bola
+' Proc_15_38_4D0750 chama sp_SORTEIO pelo binder 0x0049EF10 em 0x004D13CF.
+' O binder usa 3 parametros Input e 4 Output; FimRodada nao-zero encaminha
+' por dispatch indireto em 0x004D17E5 / thunk 0x00417CA5 para Proc_15_40_4D1D50.
+' Proc_15_40 desabilita tmrSorteio, chama sp_FinalizaRodada(ID_Rodada),
+' consulta GanhadoresRodada LEFT JOIN Jogador/CadFranquia e atualiza
+' Jogador.Premios = Premios + Vl_Premio para o Cd_Jogador do registro corrente.
+' Corpos T-SQL e transacao permanecem server-side e nao estao no PE cliente.
+'
+' REVISAO COM/ACTIVEX 2026-12-13.
+' Este form instancia Cartela15.ctrlCartela15 Bilhete:
+'   LIBID Cartela15 {F58E820D-BB1C-40E4-8223-6BC5DDE1E398} v5.0
+'   CLSID ctrlCartela15 {A727D19C-D32F-49BD-B7AB-F66430D7DAFA}
+'   IID _ctrlCartela15 {0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E}
+' E Painel.ctrlPainel Painel:
+'   LIBID Painel {7B417555-4E53-480C-80E6-392698EC5235} v2.0
+'   CLSID ctrlPainel {759428A0-DF83-42C4-97B1-506EE538E17A}
+'   IID _ctrlPainel {2490DFF7-10CB-4411-8094-7A394BAE4669}
+' Os demais controles incluem Threed 3.0 e SSOleDBCombo do
+' SSDataWidgets_B_OLEDB 3.0. Ver COM/CONTROLES_E_USO.md para GUIDs/forms.
+
