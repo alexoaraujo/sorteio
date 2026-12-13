@@ -20,6 +20,9 @@ Public Sub TestarCaminhosRecuperados()
     Debug.Assert Desabilitar And B = 0
     Debug.Assert ClassificarTick(90, 0, Desabilitar, B) = TickFinalizar
     Debug.Assert ClassificarTick(89, 0, Desabilitar, B) = TickConsumir
+    Debug.Assert DeveChamarSpNovaRodada(0, True)
+    Debug.Assert Not DeveChamarSpNovaRodada(0, False)
+    Debug.Assert Not DeveChamarSpNovaRodada(1, True)
     A = Asc(".")
     TxtVlCartelaKeyPress A
     Debug.Assert A = Asc(",")
