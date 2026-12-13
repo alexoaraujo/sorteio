@@ -1,0 +1,20 @@
+{
+  "base_commit": "dc1cd54421f804f9802ef2b309bd0e35398c4e6b",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "checks": {
+    "runtime_blob": true,
+    "text_mapping": true,
+    "signatures": true,
+    "edges": true,
+    "distinct_context_publication": true,
+    "context_clear": true
+  },
+  "signatures_verified": 12,
+  "edges_verified": 13,
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0
+}

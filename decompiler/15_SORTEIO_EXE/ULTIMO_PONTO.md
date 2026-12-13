@@ -219,3 +219,11 @@ Rastrear callers efetivos de 6606E2DF e caminho alternativo +44=0, consumidores 
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear 66008A7E e identidade do retorno 6606DA5B, entry+74h, 6606E3BC e cadeia alternativa +44=0; consumidores +40/+48/+4Ch do registro, owner+1Ch e QI, MethodLinks +6F8/+6FC, 11 receptores e 12 comandos sem recordset. Preservar demais prioridades e bancada até prova.
+
+## Revisão da coleção de hosts e referência de contexto
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HOST_COLLECTION.md), [edges](03_CONTRATOS/DE_HOST_COLLECTION_EDGES.csv), [assinaturas](03_CONTRATOS/DE_HOST_COLLECTION_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_HOST_COLLECTION.json). 12/12 assinaturas, 13/13 chamadas, 6/6 checks. Busca GUID+byte 20h em 6606DA5B; associação contexto+0C4h em 66008A7E; publicação/limpeza contexto+EBCh em 6606E525/6606E581 distinta de owner+1Ch. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Identificar produtores da coleção contexto+0C4h, marcador byte +37h e retorno de 6606E3BC; recuperar consumidor alternativo +44=0 e +4Ch do registro, patch owner+1Ch, QI delegado, MethodLinks +6F8/+6FC e 23 DSX. Preservar fontes e bancada até prova.
