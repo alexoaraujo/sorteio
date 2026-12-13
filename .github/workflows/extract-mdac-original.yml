@@ -1,0 +1,23 @@
+name: Extract original MDAC package
+on:
+  push:
+    branches: [decompiler]
+    paths: ['.github/workflows/extract-mdac-original.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: decompiler
+      - run: sudo apt-get update && sudo apt-get install -y cabextract
+      - run: python3 decompiler/MDAC_TYP_extraido/extract.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f decompiler/MDAC_TYP_extraido/MDAC_TYP.cab decompiler/MDAC_TYP_extraido/externo decompiler/MDAC_TYP_extraido/internos decompiler/MDAC_TYP_extraido/manifest.json
+          git commit -m 'Extract original MDAC installer and nested cabinets'
+          git push origin HEAD:decompiler

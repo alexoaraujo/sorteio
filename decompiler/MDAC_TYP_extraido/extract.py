@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Extract the original installer without executing its PE code."""
+import hashlib, json, pathlib, struct, subprocess, tempfile, shutil
+root=pathlib.Path(__file__).resolve().parents[2]
+source=root/"Sorteio/MDAC_TYP.EXE"
+dest=pathlib.Path(__file__).resolve().parent
+data=source.read_bytes()
+assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()=="6947edcea1fb1775f866c9a7f75d5cc11fcb824e", "Unexpected source blob"
+offset=67232
+assert data[offset:offset+4]==b"MSCF"
+size=struct.unpack_from("<I",data,offset+8)[0]
+assert size==7779533
+def extract(cab, out):
+    out.mkdir(parents=True)
+    subprocess.run(["cabextract","-d",str(out),str(cab)],check=True)
+with tempfile.TemporaryDirectory() as tmp:
+    work=pathlib.Path(tmp)
+    outer=work/"MDAC_TYP.cab"
+    outer.write_bytes(data[offset:offset+size])
+    extract(outer,work/"externo")
+    queue=list(sorted((work/"externo").rglob("*")))
+    seen=set()
+    while queue:
+        cab=queue.pop(0)
+        if not cab.is_file() or cab.suffix.lower()!=".cab": continue
+        rel=cab.relative_to(work)
+        if rel in seen: continue
+        seen.add(rel)
+        out=work/"internos"/rel.with_suffix("")
+        extract(cab,out)
+        queue.extend(sorted(out.rglob("*")))
+    assert len(seen)>=5
+    files=[{"path":p.relative_to(work).as_posix(),"size":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(work.rglob("*")) if p.is_file()]
+    (work/"manifest.json").write_text(json.dumps({"source":str(source.relative_to(root)),"source_sha256":hashlib.sha256(data).hexdigest(),"cab_offset":offset,"cab_size":size,"internal_cabs":len(seen),"files":files},indent=2)+"\n")
+    for name in ("MDAC_TYP.cab","externo","internos","manifest.json"):
+        target=dest/name
+        if target.exists(): raise FileExistsError(target)
+    for name in ("MDAC_TYP.cab","externo","internos","manifest.json"):
+        shutil.move(str(work/name),str(dest/name))
+    print(f"Extracted {len(files)} files from {len(seen)} internal CABs")
