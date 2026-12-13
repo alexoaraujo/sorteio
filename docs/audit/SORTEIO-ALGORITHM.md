@@ -160,6 +160,26 @@ As duas rotinas também chamam GetSaveFileName, o que é compatível com exporta
 
 O ORDER BY BolaNum sem direção explícita usa ASC por padrão no SQL Server. Em conjunto com a consulta de Sorteio.exe que usa BolaNum > ? e ORDER BY BolaNum DESC, isso fortalece a hipótese de BolaNum ser posição/ordinal da sequência e BolaSorteada ser o valor sorteado. Continua sendo inferência até recuperar o writer e os consumidores.
 
+## Contrato parcial do comando qryBINGO / sp_SORTEIO
+
+Proc_11_0_49EF10 (linhas 9.078–9.602) configura parâmetros de um comando ADO associado ao objeto qryBINGO. O tratamento de erro da rotina identifica o nome sp_SORTEIO. Os parâmetros e códigos observados são:
+
+| Ordem | Parâmetro | Código | Tipo ADO compatível |
+|---:|---|---:|---|
+| 1 | ID_Rodada | 3 | adInteger |
+| 2 | BolaSorteada | 17 | adUnsignedTinyInt |
+| 3 | Fl_Cancelar | 11 | adBoolean |
+| 4 | Cd_Jogada | 2 | adSmallInt |
+| 5 | Qt_JogadoresParaBater | 2 | adSmallInt |
+| 6 | Cartela | 8 | adBSTR |
+| 7 | FimRodada | 11 | adBoolean |
+
+A associação dos códigos com os tipos ADO é compatível com DataTypeEnum. O contrato está registrado em SQL-PARAMETERS.csv.
+
+A rotina contém operações de binding e chamadas COM/ADO, mas não foi encontrado call site interno para Proc_11_0 no arquivo BAS. O corpo T-SQL de sp_SORTEIO não está nos DDLs examinados. Assim, o contrato de parâmetros é INFERRED_FROM_BINDER, não um contrato de procedure certificado.
+
+Os parâmetros ID_Rodada e BolaSorteada sugerem processamento de uma bola dentro de uma rodada; Fl_Cancelar e FimRodada indicam estados de cancelamento/finalização; Cd_Jogada, Qt_JogadoresParaBater e Cartela relacionam o comando à avaliação da jogada/bingo. Não concluir que sp_SORTEIO persiste BolasRodada: essa função ainda não foi provada.
+
 ## Proc_15_23 — atualização dos valores exibidos
 
 Proc_15_19 chama Proc_15_23_4BF5E0 na linha 17.460, depois da chamada a Proc_15_20. O corpo (linhas 18.277–18.729) atualiza propriedades e rótulos do formulário, incluindo:
