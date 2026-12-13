@@ -342,5 +342,12 @@
     "passed": 12,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_dispatchers": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_DISPATCHERS.json",
+    "checks": 52,
+    "passed": 52,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

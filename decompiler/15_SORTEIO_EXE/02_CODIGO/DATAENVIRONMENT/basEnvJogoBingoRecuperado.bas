@@ -36,3 +36,14 @@ End Function
 Public Function NumeroRepropagadoAmbiente(ByVal Numero As Long) As Long
     NumeroRepropagadoAmbiente = Numero
 End Function
+
+' Projection of recovered IDispatch flags; not an invocation implementation.
+Public Function FlagsDespachoRecuperado(ByVal ComRetorno As Boolean, ByVal Setter As Boolean) As Long
+    If Setter Then
+        FlagsDespachoRecuperado = 4
+    ElseIf ComRetorno Then
+        FlagsDespachoRecuperado = 3
+    Else
+        FlagsDespachoRecuperado = 1
+    End If
+End Function
