@@ -21,10 +21,11 @@ End Function
 
 ' 004A0F89: handler comum; 3=ramo de Err.Raise,
 ' 4/5 chamam __vbaResume com -2/-1. Outros seguem epilogo.
-' Enum de referencia, nao implementa o handler original.
+' frmVBGuard.cmdAcao_Click: 3 sair, 4 tentar, 5 ignorar (004DC024).
+' Contrato de referencia, nao implementa o handler original.
 Public Function AcaoErroSorteio(ByVal RetornoHandler As Long) As String
     Select Case RetornoHandler
-        Case 3: AcaoErroSorteio = "ramo 004A0FE0"
+        Case 3: AcaoErroSorteio = "Err.Raise 004A10CA"
         Case 4: AcaoErroSorteio = "__vbaResume(-2) 004A1144"
         Case 5: AcaoErroSorteio = "__vbaResume(-1) 004A1155"
         Case Else: AcaoErroSorteio = "epilogo 004A115B"
