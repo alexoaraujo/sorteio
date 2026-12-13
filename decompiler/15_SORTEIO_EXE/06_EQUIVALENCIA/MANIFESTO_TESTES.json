@@ -123,7 +123,7 @@
   "additional_test_modules": [
     {
       "path": "06_EQUIVALENCIA/basEquivADO.bas",
-      "blob": "88a52f6f8450db6fdf0f8c42c5c10a0c874889b2",
+      "blob": "cd89cdb276115c2cb69ab9519a3ad4cdf3739388",
       "assertions": 29,
       "expected_evaluations": 29
     },
@@ -141,7 +141,7 @@
     },
     {
       "path": "06_EQUIVALENCIA/basEquivRuntimeProbes.bas",
-      "blob": "b6cc27a1a720a7b345889ac8028aed7b11b4f1b1",
+      "blob": "a7757007fb40d823d38a5ef378408bbef64b8321",
       "assertions": 3,
       "expected_evaluations": 3
     }
