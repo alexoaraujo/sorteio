@@ -65,3 +65,37 @@ Não foram fornecidos fontes VB6, banco SQL Server, schema, stored procedures, b
 6. Atualizar os documentos com cada evidência e classificar divergências.
 
 **Conclusão:** a primeira passagem de engenharia reversa está documentada e versionada. A descompilação integral e a equivalência funcional permanecem pendentes; não se declara recuperação completa do software.
+
+
+---
+
+## Addendum — segunda passagem estática (2026-12-12)
+
+A branch de auditoria `audit/sorteio-readonly-20261212/docs/audit` foi consultada como evidência adicional. Ela contém o export VB6 `Sorteio.bas`, mapa de objetos `Sorteio.txt`, projeto VDD e reconstruções P0. A presente branch `decompiler` registra as conclusões adicionais sem modificar a branch de auditoria.
+
+### Novas conclusões
+
+1. O corpo em `0x004BC830` inicializa 1..90 e executa Fisher–Yates descendente. A string `SortearTodasBolas` é contexto de erro no VDD; o mapa de objetos chama o corpo `Proc_15_20_4BC830`.
+2. O consumidor separado `Proc_15_38_4D0750` incrementa `Me+0x9C`, lê `Me+0x90) e grava a bola atual em `Me+0xA0`.
+3. O consumidor chama o binder `Proc_11_0_49EF10` em `0x004D13CF`.
+4. O binder executa `sp_SORTEIO` com `CommandType=adCmdStoredProc`; há Execute em `0x0049FC95` e `0x004A08EB`.
+5. Os sete parâmetros ADO foram mapeados: 3 Input e 4 Output. O copyback de `Cd_Jogada`, `Qt_JogadoresParaBater`, `Cartela` e `FimRodada` foi confirmado em assembly.
+6. `sp_BolaSorteada` é referência binária sem binder-fonte identificado; não é a procedure no caminho confirmado.
+7. O inventário aprofundado cobre 20 DLLs, 10 OCXs e `STDOLE2.TLB`; todos os 10 OCXs contêm TypeLib embutida.
+
+### Estado revisado dos oito itens pendentes
+
+| Item | Estado atualizado |
+|---|---|
+| Corpo de `SortearTodasBolas` | Lógica principal reconstruída; fonte VB6 original não recuperada |
+| Ghidra integral | Não executado; export VB6 existente e desmontagem GNU objdump disponíveis |
+| Nomes de variáveis locais | Não preservados; nomes `var_*` e rótulos analíticos |
+| Comentários originais | Não recuperados |
+| Métodos ActiveX | Contratos e dois métodos parcialmente desmontados; corpos de alto nível pendentes |
+| Procedures/schema SQL | Schema parcial; corpo de `sp_SORTEIO` ausente |
+| Equivalência funcional | Não testada; plano publicado |
+| DLL/OCX/TLB | Inventário, PE metadata, imports/exports e TypeLibs recuperados; corpos completos pendentes |
+
+### Ferramentas e limites
+
+Ghidra/AnalyzeHeadless não estava instalado no ambiente desta execução. A análise x86 foi realizada com GNU `objdump`, além de `file`, `strings` e leitura de recursos PE. Nenhum binário foi executado. A conclusão continua sendo engenharia reversa estática, não equivalência funcional.
