@@ -2,7 +2,7 @@
 
 **Classificação do escopo:** software legado de sorteios, bingo e jogos. Não é infraestrutura de votação eleitoral.
 
-**Modalidade:** READ-ONLY no legado. A branch de auditoria contém somente documentação.
+**Modalidade:** READ-ONLY no legado. A branch de auditoria contém documentação e ferramenta de inventário read-only; binários e fontes legados permanecem intocados.
 
 ## Fontes históricas complementares
 
@@ -32,8 +32,8 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 | SortearTodasBolas | PARTIAL | Fisher–Yates 1..90 reconstruído em assembly; consumo, filtros externos e persistência pendentes |
 | BolasRodada | PARTIAL | sp_SORTEIO executado por bola; corpo T-SQL ausente; Chave, BolaNum, Fl_Cancelada, DML e transação não demonstrados |
 | DataEnvironment / ADO | PARTIAL | Command.Execute e vtable resolvidos; sete parâmetros: 3 Input/4 Output; DataTypeEnum, direções e Size reconstruídos; copyback final e corpo T-SQL pendentes |
-| Esquema dbBingo | OBSERVED | 177 tabelas, 1.279 colunas |
-| Esquema dvVideoBingo | OBSERVED | 105 tabelas, 779 colunas |
+| Esquema dbBingo | OBSERVED | DDL e snapshot: 177 tabelas/objetos e 1.279 colunas de negócio; 7 colunas adicionais de dtproperties no inventário bruto |
+| Snapshot de metadados dbBingo | OBSERVED | 177 objetos dbo, 1.279 colunas de negócio; sem dados de negócio nem corpo de sp_SORTEIO |\n| Esquema dvVideoBingo | OBSERVED | 105 tabelas, 779 colunas |
 | SQL inline do Sorteio.bas | PARTIAL | 45 linhas com tokens SQL; não há referência literal a BolasRodada |
 | OCX / DLL / TLB | PARTIAL | Inventário PE estático de 10 OCX, 20 DLL e 1 TLB; interfaces completas e runtime pendentes |
 | Cálculos financeiros | PARTIAL | Proc_15_40 constrói UPDATE de Jogador.Premios; IR, acumulado, receita e fórmulas completas ainda não certificados |
@@ -63,7 +63,7 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 15. Sorteio.txt identifica envJogoBingo e qryBINGO; Sorteio.bas mapeia Data Source, Initial Catalog, User ID e Password como nomes de propriedades, sem recuperar valores. A vtable ADO de Proc_11_0 foi resolvida e Command.Execute está confirmado nos dois ramos; os valores efetivos de conexão e o corpo T-SQL permanecem ausentes.
 16. Sorteio.exe foi reanalisado como PE32 x86: ImageBase 0x00400000, entry point VA 0x0040CC20, três seções e um descritor estático MSVBVM60.DLL com 237 entradas. sp_BolaSorteada e rsqryVerBolaSorteada permanecem referências binárias sem corpo/call site comprovado.
 
-## Documentos P0
+## Documentos P0\n\n- [DBBINGO-SNAPSHOT-20261213.md](DBBINGO-SNAPSHOT-20261213.md) — inventário de metadados do banco dbBingo, esquema físico e pendências de persistência.
 
 - [P0-DATAENVIRONMENT.md](P0-DATAENVIRONMENT.md) — mapeamento DataEnvironment, ADO, imports PE e lacunas da persistência.
 - [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONSTRUCTION.md) — reconstrução x86 do array 1..90, PRNG e Fisher–Yates.
@@ -81,7 +81,7 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 - A tabela BolasRodada não prova que Sorteio.exe a persiste diretamente.
 - Strings rsqry/rssp identificam nomes de componentes/consultas, não seus corpos SQL.
 - A ausência de um nome em um arquivo não prova ausência em todas as DLLs, controles, consultas encapsuladas ou módulos externos.
-- Os scripts SQL fornecidos são DDL; não são uma cópia comprovada do banco em execução.
+- Os scripts SQL fornecidos são DDL; não são uma cópia comprovada do banco em execução. O snapshot AUDITORIA_DATABASE_COMPLETA.txt.rpt contém somente metadados; informa banco lógico dbBingo e is_read_only=0, e não confirma a associação física com vbBingo.mdf.
 - A branch main não contém .vbp, .frm, .frx ou .cls.
 - AlteraConfig.exe foi mencionado em registro anterior, mas não integra a árvore atual do repositório e não foi revalidado nesta baseline.
 
