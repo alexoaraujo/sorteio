@@ -139,3 +139,11 @@ Seguir seleção de host em 66068D85, lista 66068E44, associação 660CAC71 e re
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear registro da lista de hosts (+2Ch, +44..50, +78), três cópias GUID, 66068EFE/660099B4/6606E3BC; recuperar vtable pública e ownership, confirmar +6F8/+6FC, expandir def-use para os 23 DSX pendentes. Demais prioridades preservadas.
+
+## Revisão fábrica COM e saída de host DE
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HOST_FACTORY_OUTPUT.md), [30 assinaturas](03_CONTRATOS/DE_HOST_FACTORY_OUTPUT_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_HOST_FACTORY_OUTPUT.json). Corrigido ramo 20h; identificadas fábricas IClassFactory/IClassFactory2, saída objeto+78h e referência de descritor 0040EE58. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear consumidor da tabela 0040EE54 e produtor da lista de hosts (context+2Ch, entry+44..50/+78); recuperar 66009740, 66009DA7 e 6600CAD7, distinguir vtable interna de interface pública; confirmar ownership e slots +6F8/+6FC, resolver 11 receptores e 12 DSX sem recordset. Manter demais prioridades e bancada até evidência.
