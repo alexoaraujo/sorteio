@@ -177,3 +177,15 @@ A atualização é incremental por commits; não existe processo em segundo plan
 - [Revisão do formulário principal](02_CODIGO/SORTEIO/REVISAO_PRIORITARIA_ESTADO.md), com cinco novos recortes de eventos.
 - [Adaptadores de quatro binders](02_CODIGO/ADO/basBindersComandoRecuperados.bas), [cache offline](02_CODIGO/ADO/basAdoCacheRecuperado.bas) e [testes](05_TESTES/basTesteCacheVBGuard.bas).
 - [Inventário atualizado](00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv). Escopo original de 94 entradas mantido, VBGuard documentado separadamente. Não houve compilação VB6 nem execução de SQL.
+
+
+## Revisão prioritária — agenda e retorno das consultas
+
+- [Evidências e fluxo](02_CODIGO/SORTEIO/REVISAO_AGENDA_CONSULTAS.md): Form_Unload, VerRodadaJogoValido, ProxSorteio, ProximaProgramacao; 4 recortes novos e refinamentos do título de Form_Load e gate de email.
+- [basAgendaEstadoRecuperado.bas](02_CODIGO/SORTEIO/basAgendaEstadoRecuperado.bas): modelo isolado dos recortes, sem executar sorteio ou SQL.
+- [basBindersConsultaRecuperados.bas](02_CODIGO/ADO/basBindersConsultaRecuperados.bas): seis caminhos normais de consulta, com mock de fábrica, conexão e cache. rsPausa devolve Clone(-1); três consultas devolvem referência em cache; Dt_Servidor e VerStatusRodada extraem campos, com Date ByRef no segundo.
+- [Janelas PE](05_TESTES/PE_EVENTOS_PROGRAMACAO_REVISAO.csv) e [validação](05_TESTES/VALIDACAO_AGENDA_CONSULTAS.json): 39 janelas, 94 VAs únicas, 10 entradas alteradas com referências verificadas. A releitura integral de todas as referências atingiu o limite de chamadas; a validação desta revisão é limitada às entradas alteradas.
+
+Estado do manifesto: 31 parciais, 18 adaptadores de caminho normal, 5 caminhos sem corpo de negócio, 4 contratos de slot, 3 contratos ADO, 33 apenas rastreados. Formulário principal: 34/49 com algum nível de reconstrução, 15 apenas rastreados; nenhum certificado integral. Corrigidas as observações de cache obsoletas em COMANDOS_ADO.csv. O script de progresso agora aceita múltiplas fontes por linha e presença de VA em evidências tabulares.
+
+A IID 0104BAD2... é provavelmente uma interface interna de Me; get/put Caption são candidatos fortes, não confirmados por TypeLib. O accessor +3AC / DISPID 0x2F é candidato ao chkEnviarEmail, não confirmado. Próxima revisão: resolver accessors/TypeLib Sheridan e concluir cmdDt_Click, cmdProgramacao_Click, LimpaTela e demais 15 entradas do formulário; recuperar os três contratos ADO ainda sem adaptador e validar os handlers em VM isolada. Não houve compilação VB6, execução do PE, SQL, envio de email ou alteração dos exports originais.
