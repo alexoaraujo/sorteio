@@ -39,7 +39,7 @@ Private Sub LimparResultado(ByRef R As ResultadoCalcValoresReconstruido)
     R.Vl_ReceitaBruta = CCur(0)
 End Sub
 
-' 004C1B80 — CalcValoresPadraoOLD
+' 004C1B80 - CalcValoresPadraoOLD
 ' Receita = Qt_Cartelas * Vl_Cartela; acumulado anterior vem de Rodada_Config.
 Public Sub CalcPadraoOLD(ByVal Receita As Currency, ByVal AcumuladoAnterior As Currency, _
     ByRef R As ResultadoCalcValoresReconstruido)
@@ -55,7 +55,7 @@ Public Sub CalcPadraoOLD(ByVal Receita As Currency, ByVal AcumuladoAnterior As C
     R.Vl_Acumulado = AcumuladoAnterior + MulCurrency(Rateio, 0.05#)
 End Sub
 
-' 004C31C0 — CalcValoresPadraoComIR
+' 004C31C0 - CalcValoresPadraoComIR
 Public Sub CalcPadraoComIR(ByVal Receita As Currency, ByVal AcumuladoAnterior As Currency, _
     ByRef R As ResultadoCalcValoresReconstruido)
     Dim BaseMetaClube As Currency, Rateio As Currency
@@ -71,7 +71,7 @@ Public Sub CalcPadraoComIR(ByVal Receita As Currency, ByVal AcumuladoAnterior As
     R.Vl_Acumulado = AcumuladoAnterior + MulCurrency(Rateio, 0.01#)
 End Sub
 
-' 004C4800 — CalcValoresPadraoSemIR
+' 004C4800 - CalcValoresPadraoSemIR
 Public Sub CalcPadraoSemIR(ByVal Receita As Currency, ByVal AcumuladoAnterior As Currency, _
     ByRef R As ResultadoCalcValoresReconstruido)
     Dim BaseMetaClube As Currency, Rateio As Currency
@@ -87,7 +87,7 @@ Public Sub CalcPadraoSemIR(ByVal Receita As Currency, ByVal AcumuladoAnterior As
     R.Vl_Acumulado = AcumuladoAnterior + MulCurrency(Rateio, 0.01#)
 End Sub
 
-' 004C5E40 — CalcValoresPadraoSemIR_ate_26122001
+' 004C5E40 - CalcValoresPadraoSemIR_ate_26122001
 Public Sub CalcPadraoSemIRAntigo(ByVal Receita As Currency, ByVal AcumuladoAnterior As Currency, _
     ByRef R As ResultadoCalcValoresReconstruido)
     Dim Rateio As Currency
@@ -102,7 +102,7 @@ Public Sub CalcPadraoSemIRAntigo(ByVal Receita As Currency, ByVal AcumuladoAnter
     R.Vl_Acumulado = AcumuladoAnterior + MulCurrency(Rateio, 0.05#)
 End Sub
 
-' 004C7480 — CalcValoresPremioGarantido
+' 004C7480 - CalcValoresPremioGarantido
 ' Minimos de linha/bingo e acumulado anterior sao lidos de Rodada_Config.
 ' Os produtos 18% e 7% sao calculados no binario, mas os locais resultantes
 ' nao sao lidos novamente neste corpo nem gravados nos tres campos atualizados.
@@ -117,7 +117,7 @@ Public Sub CalcGarantido(ByVal Receita As Currency, ByVal LinhaMinima As Currenc
     R.Vl_Acumulado = AcumuladoAnterior + MulCurrency(Rateio, 0.05#)
 End Sub
 
-' 004C8C10 — CalcValoresPremioGarantidoComIR
+' 004C8C10 - CalcValoresPremioGarantidoComIR
 ' Os locais calculados com 35% e 0% nao sao lidos novamente neste corpo.
 Public Sub CalcGarantidoComIR(ByVal Receita As Currency, ByVal LinhaMinima As Currency, _
     ByVal BingoMinimo As Currency, ByVal AcumuladoAnterior As Currency, _
@@ -130,7 +130,7 @@ Public Sub CalcGarantidoComIR(ByVal Receita As Currency, ByVal LinhaMinima As Cu
     R.Vl_Acumulado = AcumuladoAnterior + MulCurrency(Rateio, 0.01#)
 End Sub
 
-' 004CA3A0 — CalcValoresPremioGarantidoSemIR
+' 004CA3A0 - CalcValoresPremioGarantidoSemIR
 Public Sub CalcGarantidoSemIR(ByVal Receita As Currency, ByVal LinhaMinima As Currency, _
     ByVal BingoMinimo As Currency, ByVal AcumuladoAnterior As Currency, _
     ByRef R As ResultadoCalcValoresReconstruido)
@@ -142,7 +142,7 @@ Public Sub CalcGarantidoSemIR(ByVal Receita As Currency, ByVal LinhaMinima As Cu
     R.Vl_Acumulado = AcumuladoAnterior + MulCurrency(Rateio, 0.01#)
 End Sub
 
-' 004CBB30 — CalcValoresPremioGarantidoSemIR_ate_26122001
+' 004CBB30 - CalcValoresPremioGarantidoSemIR_ate_26122001
 Public Sub CalcGarantidoSemIRAntigo(ByVal Receita As Currency, ByVal LinhaMinima As Currency, _
     ByVal BingoMinimo As Currency, ByVal AcumuladoAnterior As Currency, _
     ByRef R As ResultadoCalcValoresReconstruido)
