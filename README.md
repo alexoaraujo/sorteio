@@ -31,6 +31,7 @@ Auditoria técnica READ-ONLY de software legado de sorteios, bingo e jogos.
 - [Inventário de fragmentos SQL inline](docs/audit/SQL-STATEMENTS.csv)
 - [Mapa de binders ADO/procedures](docs/audit/SQL-BINDERS.csv)
 - [Observações de segurança](docs/audit/SECURITY-OBSERVATIONS.md)
+- [Mapa de estado COM do sorteio](docs/audit/SORTEIO-STATE.csv)
 
 ## Governança
 
