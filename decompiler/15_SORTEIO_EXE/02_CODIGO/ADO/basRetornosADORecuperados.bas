@@ -19,7 +19,7 @@ Public Function RetornoStatusRodada(ByVal Valor As Variant) As Long
     End If
 End Function
 
-' 004A0F89: handler comum; 3=ramo de nova notificacao,
+' 004A0F89: handler comum; 3=ramo de Err.Raise,
 ' 4/5 chamam __vbaResume com -2/-1. Outros seguem epilogo.
 ' Enum de referencia, nao implementa o handler original.
 Public Function AcaoErroSorteio(ByVal RetornoHandler As Long) As String
@@ -29,4 +29,11 @@ Public Function AcaoErroSorteio(ByVal RetornoHandler As Long) As String
         Case 5: AcaoErroSorteio = "__vbaResume(-1) 004A1155"
         Case Else: AcaoErroSorteio = "epilogo 004A115B"
     End Select
+End Function
+
+' 004A8692 / 004A869B: Dt e copiado ao Date ByRef antes de StatusRodada.
+' Entrada RS fornecida por teste; nao chama Open/Requery.
+Public Function RetornoVerStatusRodada(ByVal RS As Object, ByRef DataServidor As Date) As Long
+    DataServidor = CDate(RS.Fields("Dt").Value)
+    RetornoVerStatusRodada = RetornoStatusRodada(RS.Fields("StatusRodada").Value)
 End Function
