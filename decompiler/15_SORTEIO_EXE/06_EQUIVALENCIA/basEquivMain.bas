@@ -56,9 +56,10 @@ Public Sub Main()
     Suite27
     Suite28
     Suite29
+    Suite30
     Print #F, "TOTAL=" & CStr(Total)
     Print #F, "FAILURES=" & CStr(Falhas)
-    If Falhas = 0 And Total = 944 Then
+    If Falhas = 0 And Total = 1075 Then
         Print #F, "RESULT=PASS"
     Else
         Print #F, "RESULT=FAIL"
@@ -491,6 +492,21 @@ Private Sub Suite29()
     InicioSuite = Total
     TestarVendaVisual
     If Total - InicioSuite <> 61 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite30()
+    On Error GoTo Falhou
+    NomeSuite = "TestarDsxCatalogo"
+    InicioSuite = Total
+    TestarDsxCatalogo
+    If Total - InicioSuite <> 131 Then
         Falhas = Falhas + 1
         Print #F, "COUNT_MISMATCH|" & NomeSuite
     End If
