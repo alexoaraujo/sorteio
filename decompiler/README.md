@@ -1,6 +1,6 @@
-# SORTEIO — engenharia reversa e reconstrução (primeira passagem)
+# SORTEIO — engenharia reversa e reconstrução (duas passagens estáticas)
 
-Esta pasta contém a primeira passagem de inventário e análise estática do arquivo `Loto.7z`, publicado na branch `decompiler` do repositório `alexoaraujo/sorteio`.
+Esta pasta consolida duas passagens de análise estática do `Loto.7z` e evidências adicionais da branch `audit/sorteio-readonly-20261212` do repositório `alexoaraujo/sorteio`.
 
 ## Estado da auditoria
 
@@ -9,7 +9,9 @@ Esta pasta contém a primeira passagem de inventário e análise estática do ar
 - Identificação PE32/VB6: realizada nos principais binários.
 - Strings, módulos, formulários, nomes de procedimentos, SQL e variáveis embutidas: extraídos e documentados.
 - Assinaturas de dois controles ActiveX: recuperadas a partir dos dumps textuais incluídos no pacote; stubs de eventos do `AlteraConfig.exe` também foram registrados.
-- Pseudocódigo: esqueleto conservador documentado para `SortearTodasBolas`; corpo original ainda não recuperado.
+- Sorteio: inicialização 1..90 e algoritmo Fisher–Yates descendente reconstruídos para `Proc_15_20_4BC830`, associado ao contexto `SortearTodasBolas`.
+- ADO: caminho de `Proc_15_38` até `sp_SORTEIO`, sete parâmetros (3 Input/4 Output) e copyback dos quatro Outputs confirmados em x86.
+- Componentes: 20 DLLs, 10 OCXs e 1 TLB separado inventariados; TypeLibs embutidas e contratos COM documentados.
 - Publicação: documentação técnica e evidências textuais publicadas nesta branch. Binários originais de terceiros não foram incluídos.
 
 ## Importante — grau de recuperação
@@ -27,6 +29,11 @@ Os arquivos `.cls` e `.bas` são stubs documentais, não código-fonte original 
 - `06_TESTES/`: matriz PEOS de evidências e estado de validação.
 - `07_LACUNAS/`: bloqueios e pendências.
 - `08_DESASSEMBLY/`: trechos x86 dos dois OCXs com metadados de método.
+- `09_SORTEIO/`: fluxo x86, registradores, ADO binder e parâmetros.
+- `10_COMPONENTES/`: inventário DLL/OCX/TLB e TypeLibs.
+- `11_SQL/`: schema parcial e procedures pendentes.
+- `12_TESTES/`: estado e plano de equivalência.
+- `13_LACUNAS/`: status dos oito itens de recuperação.
 
 ## Preservação e segurança
 
@@ -37,6 +44,11 @@ Os arquivos `.cls` e `.bas` são stubs documentais, não código-fonte original 
 - A análise é estática e preliminar; não certifica equivalência funcional nem comportamento operacional.
 
 Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identificados como tal; os dumps integrais gerados localmente não foram publicados nesta branch.
+
+## Evidência de auditoria consultada
+
+- [Documentação de auditoria (branch somente leitura)](https://github.com/alexoaraujo/sorteio/tree/audit/sorteio-readonly-20261212/docs/audit)
+- [Export VB6 existente](https://github.com/alexoaraujo/sorteio/tree/main/Sorteio/decompile)
 
 ## Relatórios consolidados
 
