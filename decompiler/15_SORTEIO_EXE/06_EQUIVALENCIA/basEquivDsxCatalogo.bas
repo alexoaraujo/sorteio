@@ -1,6 +1,9 @@
 Attribute VB_Name = "basEquivDsxCatalogo"
 Option Explicit
 Public Sub TestarDsxCatalogo()
+    Dim RodadaIntegrada As clsAdoRecordsetMock, CadastroIntegrado As clsAdoRecordsetMock
+    Dim LinhaIntegrada As clsAdoFieldsMock, IDIntegrado As Long, EstadoIntegrado As Long
+    Dim LegendaIntegrada As String, ArmadoIntegrado As String, RetornoIntegrado As Variant, ErroIntegrado As Long
     Dim LegendaTesteJogo As String, ArmadoTesteJogo As String, TrilhaTesteJogo As String
     Dim RetornoTesteJogo As Variant, ErroVisualTesteJogo As Long
     Dim RSJogoTeste As clsAdoRecordsetMock, ErroJogoTeste As Long
@@ -365,4 +368,111 @@ Public Sub TestarDsxCatalogo()
     On Error GoTo 0
     Verificar (ErroVisualTesteJogo = 5), "jogo.visual.invalid.error"
     Verificar (LegendaTesteJogo = "preservar" And ArmadoTesteJogo = "9" And TrilhaTesteJogo = "preservar"), "jogo.visual.invalid.preserve"
+    Set RodadaIntegrada = New clsAdoRecordsetMock
+    Set CadastroIntegrado = New clsAdoRecordsetMock
+    EstadoIntegrado = -99: LegendaIntegrada = "antes": ArmadoIntegrado = "9"
+    IDIntegrado = 123456
+    LimparTraceMock
+    RetornoIntegrado = AchaJogoRodadaAtualMock(RodadaIntegrada, CadastroIntegrado, IDIntegrado, EstadoIntegrado, LegendaIntegrada, ArmadoIntegrado)
+    Verificar (VarType(RetornoIntegrado) = vbBoolean And RetornoIntegrado = False), "jogo.integrado.empty.ret"
+    Verificar (EstadoIntegrado = -99 And IDIntegrado = 123456), "jogo.integrado.empty.state"
+    Verificar (LegendaIntegrada = "antes" And ArmadoIntegrado = "9"), "jogo.integrado.empty.caption"
+    Verificar (RodadaIntegrada.TotalClose = 0 And CadastroIntegrado.TotalClose = 0), "jogo.integrado.empty.close"
+    Verificar (RodadaIntegrada.TotalOpen = 1 And CadastroIntegrado.TotalOpen = 0), "jogo.integrado.empty.open"
+    Verificar (TraceMock() = "State.Rodada|04D6:123456|RS.Open|BOF_EOF.Rodada|Beep|Beep|MsgBox|"), "jogo.integrado.empty.trace"
+    Set RodadaIntegrada = New clsAdoRecordsetMock
+    Set CadastroIntegrado = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(255)
+    LinhaIntegrada.Adicionar "Descricao", "RODADA-ABCDEFGHI"
+    RodadaIntegrada.AdicionarLinha LinhaIntegrada
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Descricao", "CADASTRO"
+    CadastroIntegrado.AdicionarLinha LinhaIntegrada
+    EstadoIntegrado = -99: LegendaIntegrada = "antes": ArmadoIntegrado = "9"
+    IDIntegrado = 123456
+    LimparTraceMock
+    RetornoIntegrado = AchaJogoRodadaAtualMock(RodadaIntegrada, CadastroIntegrado, IDIntegrado, EstadoIntegrado, LegendaIntegrada, ArmadoIntegrado)
+    Verificar (VarType(RetornoIntegrado) = vbBoolean And RetornoIntegrado = False), "jogo.integrado.255.ret"
+    Verificar (EstadoIntegrado = -99 And IDIntegrado = 123456), "jogo.integrado.255.state"
+    Verificar (LegendaIntegrada = "RODADA-ABC" And ArmadoIntegrado = "9"), "jogo.integrado.255.caption"
+    Verificar (RodadaIntegrada.TotalClose = 0 And CadastroIntegrado.TotalClose = 0), "jogo.integrado.255.close"
+    Verificar (RodadaIntegrada.TotalOpen = 1 And CadastroIntegrado.TotalOpen = 0), "jogo.integrado.255.open"
+    Verificar (TraceMock() = "State.Rodada|04D6:123456|RS.Open|BOF_EOF.Rodada|Field:Cd_Jogada|Binder:255:0:123456|Field:Cd_Jogada|04F1:123456:255|Field:Cd_Jogada|Eq255|Field:Descricao|Beep|Beep|lblStatus.Caption|DoEvents|"), "jogo.integrado.255.trace"
+    Set RodadaIntegrada = New clsAdoRecordsetMock
+    Set CadastroIntegrado = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(11)
+    LinhaIntegrada.Adicionar "Descricao", "RODADA-ABCDEFGHI"
+    RodadaIntegrada.AdicionarLinha LinhaIntegrada
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Descricao", "CADASTRO-XYZ"
+    CadastroIntegrado.AdicionarLinha LinhaIntegrada
+    RodadaIntegrada.Open "fixture:before"
+    CadastroIntegrado.Open "fixture:before"
+    EstadoIntegrado = -99: LegendaIntegrada = "antes": ArmadoIntegrado = "9"
+    IDIntegrado = 123456
+    LimparTraceMock
+    RetornoIntegrado = AchaJogoRodadaAtualMock(RodadaIntegrada, CadastroIntegrado, IDIntegrado, EstadoIntegrado, LegendaIntegrada, ArmadoIntegrado)
+    Verificar (VarType(RetornoIntegrado) = vbBoolean And RetornoIntegrado = True), "jogo.integrado.found.ret"
+    Verificar (EstadoIntegrado = 11 And IDIntegrado = 123456), "jogo.integrado.found.state"
+    Verificar (LegendaIntegrada = "CADASTRO-X" And ArmadoIntegrado = ""), "jogo.integrado.found.caption"
+    Verificar (RodadaIntegrada.TotalClose = 1 And CadastroIntegrado.TotalClose = 1), "jogo.integrado.found.close"
+    Verificar (RodadaIntegrada.TotalOpen = 2 And CadastroIntegrado.TotalOpen = 2), "jogo.integrado.found.open"
+    Verificar (TraceMock() = "State.Rodada|Close.Rodada|RS.Close|04D6:123456|RS.Open|BOF_EOF.Rodada|Field:Cd_Jogada|Binder:11:0:123456|Field:Cd_Jogada|04F1:123456:11|Field:Cd_Jogada|Eq255|State.Cadastro|Close.Cadastro|RS.Close|Field:Cd_Jogada|04DC:11|RS.Open|Field:Cd_Jogada|Estado7C:11|BOF_EOF.Cadastro|Field:Descricao|lblStatus.Caption|lblQtArmado.Caption|"), "jogo.integrado.found.trace"
+    Set RodadaIntegrada = New clsAdoRecordsetMock
+    Set CadastroIntegrado = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(10)
+    LinhaIntegrada.Adicionar "Descricao", "RODADA"
+    RodadaIntegrada.AdicionarLinha LinhaIntegrada
+    EstadoIntegrado = -99: LegendaIntegrada = "antes": ArmadoIntegrado = "9"
+    IDIntegrado = 123456
+    LimparTraceMock
+    RetornoIntegrado = AchaJogoRodadaAtualMock(RodadaIntegrada, CadastroIntegrado, IDIntegrado, EstadoIntegrado, LegendaIntegrada, ArmadoIntegrado)
+    Verificar (VarType(RetornoIntegrado) = vbBoolean And RetornoIntegrado = True), "jogo.integrado.missing.ret"
+    Verificar (EstadoIntegrado = 10 And IDIntegrado = 123456), "jogo.integrado.missing.state"
+    Verificar (LegendaIntegrada = "Sem Jogo" And ArmadoIntegrado = "9"), "jogo.integrado.missing.caption"
+    Verificar (RodadaIntegrada.TotalClose = 0 And CadastroIntegrado.TotalClose = 0), "jogo.integrado.missing.close"
+    Verificar (RodadaIntegrada.TotalOpen = 1 And CadastroIntegrado.TotalOpen = 1), "jogo.integrado.missing.open"
+    Verificar (TraceMock() = "State.Rodada|04D6:123456|RS.Open|BOF_EOF.Rodada|Field:Cd_Jogada|Binder:10:0:123456|Field:Cd_Jogada|04F1:123456:10|Field:Cd_Jogada|Eq255|State.Cadastro|Field:Cd_Jogada|04DC:10|RS.Open|Field:Cd_Jogada|Estado7C:10|BOF_EOF.Cadastro|lblStatus.Caption|"), "jogo.integrado.missing.trace"
+    Set RodadaIntegrada = New clsAdoRecordsetMock
+    Set CadastroIntegrado = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", Null
+    LinhaIntegrada.Adicionar "Descricao", "RODADA"
+    RodadaIntegrada.AdicionarLinha LinhaIntegrada
+    EstadoIntegrado = -99: LegendaIntegrada = "antes": ArmadoIntegrado = "9"
+    IDIntegrado = 123456
+    LimparTraceMock
+    On Error Resume Next
+    Err.Clear
+    RetornoIntegrado = AchaJogoRodadaAtualMock(RodadaIntegrada, CadastroIntegrado, IDIntegrado, EstadoIntegrado, LegendaIntegrada, ArmadoIntegrado)
+    ErroIntegrado = Err.Number
+    Err.Clear
+    On Error GoTo 0
+    Verificar (ErroIntegrado = 94), "jogo.integrado.null.error"
+    Verificar (EstadoIntegrado = -99 And LegendaIntegrada = "antes" And ArmadoIntegrado = "9"), "jogo.integrado.null.preserve"
+    Verificar (TraceMock() = "State.Rodada|04D6:123456|RS.Open|BOF_EOF.Rodada|Field:Cd_Jogada|"), "jogo.integrado.null.trace"
+    Set RodadaIntegrada = New clsAdoRecordsetMock
+    Set CadastroIntegrado = New clsAdoRecordsetMock
+    Set LinhaIntegrada = New clsAdoFieldsMock
+    LinhaIntegrada.Adicionar "Cd_Jogada", CLng(11)
+    LinhaIntegrada.Adicionar "Descricao", "RODADA"
+    RodadaIntegrada.AdicionarLinha LinhaIntegrada
+    RodadaIntegrada.Open "fixture:before"
+    EstadoIntegrado = -99: LegendaIntegrada = "antes": ArmadoIntegrado = "9"
+    IDIntegrado = 123456
+    LimparTraceMock
+    RodadaIntegrada.FalharClose = True
+    On Error Resume Next
+    Err.Clear
+    RetornoIntegrado = AchaJogoRodadaAtualMock(RodadaIntegrada, CadastroIntegrado, IDIntegrado, EstadoIntegrado, LegendaIntegrada, ArmadoIntegrado)
+    ErroIntegrado = Err.Number
+    Err.Clear
+    On Error GoTo 0
+    Verificar (ErroIntegrado = 5 And RodadaIntegrada.State = 1), "jogo.integrado.close.error"
+    Verificar (CadastroIntegrado.TotalOpen = 0 And RodadaIntegrada.TotalOpen = 1), "jogo.integrado.close.no_query"
+    Verificar (TraceMock() = "State.Rodada|Close.Rodada|RS.Close|"), "jogo.integrado.close.trace"
+    LimparTraceMock
 End Sub

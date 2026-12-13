@@ -335,3 +335,59 @@ Public Function JogoDescricaoRecordset(ByVal SetterVA As Long) As Long
         Case &H4CF893: JogoDescricaoRecordset = &H4E1
     End Select
 End Function
+
+' Integrated normal-path projection. Only typed in-memory fixtures; no ADO provider,
+' SQL, real binder, form, or runtime handler calls. Open means fixture reset.
+' Binder and designer command arguments are recorded, not sent to a database.
+Public Function AchaJogoRodadaAtualMock(ByVal Rodada As clsAdoRecordsetMock, _
+    ByVal Cadastro As clsAdoRecordsetMock, ByRef IDRodada As Long, _
+    ByRef Estado7C As Long, ByRef LegendaStatus As String, _
+    ByRef LegendaArmado As String) As Variant
+    Dim Codigo As Variant, CodigoI2 As Integer, CodigoI4 As Long
+    Dim Flag As Boolean, IDParametro As Long, TrilhaVisual As String
+    RegistrarTraceMock "State.Rodada"
+    If JogoRecordsetPrecisaFechar(Rodada.State) Then
+        RegistrarTraceMock "Close.Rodada"
+        Rodada.Close
+    End If
+    RegistrarTraceMock "04D6:" & CStr(IDRodada)
+    Rodada.Open "fixture:04D6"
+    RegistrarTraceMock "BOF_EOF.Rodada"
+    If ConsultaJogoVazia(Rodada.BOF, Rodada.EOF) Then
+        AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CE6AD, "", LegendaStatus, LegendaArmado, TrilhaVisual)
+        RegistrarTraceMock TrilhaVisual
+        Exit Function
+    End If
+    Codigo = Rodada.Fields.Item("Cd_Jogada").Value
+    JogoArgumentosStatus Codigo, IDRodada, CodigoI2, Flag, IDParametro
+    RegistrarTraceMock "Binder:" & CStr(CodigoI2) & ":" & CStr(CLng(Flag)) & ":" & CStr(IDParametro)
+    CodigoI4 = CLng(Rodada.Fields.Item("Cd_Jogada").Value)
+    RegistrarTraceMock "04F1:" & CStr(IDRodada) & ":" & CStr(CodigoI4)
+    Codigo = Rodada.Fields.Item("Cd_Jogada").Value
+    RegistrarTraceMock "Eq255"
+    If Codigo = 255 Then
+        ' String-only projection; not the native Field default-member coercion.
+        AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CEDDE, _
+            CStr(Rodada.Fields.Item("Descricao").Value), LegendaStatus, LegendaArmado, TrilhaVisual)
+        RegistrarTraceMock TrilhaVisual
+        Exit Function
+    End If
+    RegistrarTraceMock "State.Cadastro"
+    If JogoRecordsetPrecisaFechar(Cadastro.State) Then
+        RegistrarTraceMock "Close.Cadastro"
+        Cadastro.Close
+    End If
+    CodigoI4 = CLng(Rodada.Fields.Item("Cd_Jogada").Value)
+    RegistrarTraceMock "04DC:" & CStr(CodigoI4)
+    Cadastro.Open "fixture:04DC"
+    EstadoJogoAtual Rodada.Fields.Item("Cd_Jogada").Value, Estado7C
+    RegistrarTraceMock "Estado7C:" & CStr(Estado7C)
+    RegistrarTraceMock "BOF_EOF.Cadastro"
+    If JogoCadastroNaoVazio(Cadastro.BOF, Cadastro.EOF) Then
+        AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CF6F2, _
+            CStr(Cadastro.Fields.Item("Descricao").Value), LegendaStatus, LegendaArmado, TrilhaVisual)
+    Else
+        AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CF995, "", LegendaStatus, LegendaArmado, TrilhaVisual)
+    End If
+    RegistrarTraceMock TrilhaVisual
+End Function
