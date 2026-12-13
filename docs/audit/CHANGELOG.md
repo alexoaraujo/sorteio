@@ -1,4 +1,4 @@
-[object Object]
+# Histórico da auditoria SORTEIO
 
 ## 2026-12-12 — Evidência H: estado interno e inventário SQL
 
@@ -112,3 +112,15 @@
 - Flags de estado, datas, IDs, códigos e referências ADO/COM também tiveram seus VARTYPEs registrados.
 - Criado SORTEIO-STATE.csv; atualizados SORTEIO-ALGORITHM.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
 - Limites do array e semântica de contador/bola atual permanecem pendentes.
+
+## 2026-12-12 — Evidência T: DataEnvironment, binder ADO e metadados PE
+
+- Reexaminado Sorteio.exe: PE32 x86 (Machine 0x014c), ImageBase 0x00400000, entry point RVA 0x0000CC20 / VA 0x0040CC20, seções .text/.data/.rsrc.
+- A tabela de import estático contém um descritor MSVBVM60.DLL com 237 entradas; isso não exclui COM/ADO carregados dinamicamente.
+- Sorteio.txt identifica envJogoBingo (Proc_1_0/Proc_1_1) e qryBINGO (Proc_11_0).
+- Proc_1_0 mapeia Data Source, Initial Catalog, User ID e Password como nomes de propriedades; valores efetivos não foram recuperados.
+- Proc_11_0 configura sete nomes únicos de parâmetros no contexto de erro sp_SORTEIO; quatro nomes se repetem em um segundo bloco. Unknown_VTable_Call não foi classificado como Execute.
+- sp_BolaSorteada e rsqryVerBolaSorteada permanecem referências binárias; não há corpo T-SQL nem call site confirmado no BAS.
+- O call site de Proc_15_20 mostra argumentos descompilados não resolvidos; não foram usados para inferir limites do sorteio.
+- Criado P0-DATAENVIRONMENT.md; atualizados README.md, BASELINE.md, COM-ACTIVEX.md, SORTEIO-ALGORITHM.md, NEXT-STEPS.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+- Nenhum arquivo original, binário, SQL ou branch main foi alterado.

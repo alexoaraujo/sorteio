@@ -14,6 +14,20 @@ Pendências:
 
 ### P0.2 — Reconstruir SortearTodasBolas, sorteio.exe e persistência em BolasRodada
 
+**Estado atualizado — Evidência T:** envJogoBingo e qryBINGO foram localizados; os nomes das propriedades de conexão e o binder parcial de sp_SORTEIO estão documentados. Isso não comprova execução de sp_BolaSorteada nem gravação em BolasRodada.
+
+**Próximo gate P0.2.1 — assinatura e memória de Proc_15_20_4BC830:**
+- Resolver os argumentos aparentes do call site da linha 17.433 sem assumir que os valores impressos pelo descompilador sejam argumentos VB6 literais.
+- Reconstituir assinatura real, tipos, SAFEARRAY, limites, índice e relação entre matBolasSorteadas, QtBolaSorteada e NBolaAtual.
+- Fazer desmontagem estática do endereço 0x004BC830 e call site 0x004BC23A em ferramenta offline apropriada, preservando bytes originais.
+
+**Próximo gate P0.2.2 — comandos DataEnvironment/ADO:**
+- Recuperar o designer/projeto original do DataEnvironment (.vbp/.dsr/.frm/.frx, caso exista em backup) ou metadados equivalentes no executável.
+- Mapear rsqryVerBolaSorteada, sp_BolaSorteada e rsAcompanhaRodada a comandos, parâmetros e métodos COM reais.
+- Resolver Unknown_VTable_Call sem presumir Execute; localizar call site e assinatura do writer.
+- Obter o corpo T-SQL de sp_BolaSorteada de fonte de banco/backup correspondente; os DDLs fornecidos não o contêm.
+
+
 - Reconstruir Proc_15_20_4BC830 e seus parâmetros reais, partindo da ordem de chamadas em Proc_15_19: Proc_15_21 (linha 17.077), Proc_15_20 (17.433), Proc_15_23 (17.460).
 - Separar Proc_15_23 (refresh de valores/labels) do gerador; seguir Proc_15_24 e VerValoresVenda apenas para localizar a origem dos valores.
 - Mapear matBolasSorteadas, QtBolaSorteada, NBolaAtual e NBolaSorteada contra o array escrito por Proc_15_20.

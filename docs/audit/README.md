@@ -31,6 +31,7 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 | Código descompilado | OBSERVED | Sorteio.bas, Sorteio.txt e Sorteio.vdd |
 | SortearTodasBolas | PARTIAL | Randomize/Rnd/CInt e escrita em array; intervalos e regras ainda não reconstruídos |
 | BolasRodada | PARTIAL | Consulta SELECT de rsAcompanhaRodada recuperada no executável; writer sp_BolaSorteada sem corpo |
+| DataEnvironment / ADO | PARTIAL | envJogoBingo e qryBINGO identificados; binder sp_SORTEIO parcial; writer sp_BolaSorteada sem call site/corpo comprovado |
 | Esquema dbBingo | OBSERVED | 177 tabelas, 1.279 colunas |
 | Esquema dvVideoBingo | OBSERVED | 105 tabelas, 779 colunas |
 | SQL inline do Sorteio.bas | PARTIAL | 45 linhas com tokens SQL; não há referência literal a BolasRodada |
@@ -58,6 +59,13 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 13. Foram catalogadas 75 linhas SQL-like no BAS e três leituras completas de BolasRodada em SQL-STATEMENTS.csv.
 14. O executável tem 24 nomes sp_*; dez binders aparecem no BAS e 13 referências permanecem binárias, além de sp_Creditos como propriedade.
 9. Sorteio.bas não contém referência literal a BolasRodada, PremiosGanhos, TransFinan ou SaldoLiquido; a consulta de BolasRodada está embutida no executável.
+
+15. Sorteio.txt identifica envJogoBingo e qryBINGO; Sorteio.bas mapeia Data Source, Initial Catalog, User ID e Password como nomes de propriedades, sem recuperar valores. Proc_11_0 configura sete nomes únicos de parâmetros no contexto sp_SORTEIO; Unknown_VTable_Call não foi classificado como Execute.
+16. Sorteio.exe foi reanalisado como PE32 x86: ImageBase 0x00400000, entry point VA 0x0040CC20, três seções e um descritor estático MSVBVM60.DLL com 237 entradas. sp_BolaSorteada e rsqryVerBolaSorteada permanecem referências binárias sem corpo/call site comprovado.
+
+## Documentos P0
+
+- [P0-DATAENVIRONMENT.md](P0-DATAENVIRONMENT.md) — mapeamento DataEnvironment, ADO, imports PE e lacunas da persistência.
 
 ## Limites da evidência
 

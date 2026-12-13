@@ -15,6 +15,22 @@ Sorteio.exe:
 - Strings de dependência: ctrlCartela15.ocx, ctrlPainel.ocx e Cartela15.ctrlCartela15.
 - A tabela de imports não enumera todos os componentes COM carregados dinamicamente.
 
+## DataEnvironment e fronteira ADO
+
+O inventário `Sorteio.txt` lista:
+- `envJogoBingo`, com `Proc_1_0_47ACD0` e `Proc_1_1_47B890`.
+- `qryBINGO`, com `Proc_11_0_49EF10`.
+
+Em `Sorteio.bas`, `Proc_1_0_47ACD0` (linhas 227–428) manipula propriedades do property bag. Os nomes recuperados são `Data Source` (linha 248), `Initial Catalog` (279), `User ID` (310) e `Password` (341). O contexto de erro identifica `DataEnvironment_Initialize` / `envJogoBingo` (linhas 382–384). Os nomes não revelam valores efetivos; nenhum host, banco, usuário ou senha foi inferido. Nenhuma conexão foi aberta.
+
+`Proc_11_0_49EF10` (linhas 9.078–9.602) configura o objeto `qryBINGO` por chamadas COM/ADO e apresenta `sp_SORTEIO` como contexto de erro (linhas 9.560–9.564). O primeiro bloco contém sete nomes únicos: `ID_Rodada`, `BolaSorteada`, `Fl_Cancelar`, `Cd_Jogada`, `Qt_JogadoresParaBater`, `Cartela` e `FimRodada`. Um segundo bloco repete quatro deles sem tipos recuperáveis. Os códigos/tipos estão detalhados em `SQL-PARAMETERS.csv`.
+
+Os alvos `Unknown_VTable_Call` não foram resolvidos para nomes de métodos COM; portanto, não se declara que a rotina execute o comando nem se atribui um dos calls a `Command.Execute`. Também não foi encontrado call site interno para `Proc_11_0` ou corpo T-SQL de `sp_SORTEIO`.
+
+O executável contém as referências binárias `sp_BolaSorteada` (UTF-16LE offset 121.188) e `rsqryVerBolaSorteada` (ASCII offset 101.328). Elas não aparecem como referências literais no BAS analisado e não expõem assinatura, parâmetros, corpo SQL ou call site. `rsAcompanhaRodada` (offset 121.624) e seu `SELECT TOP 1` em `BolasRodada` são um caminho de leitura separado; não comprovam persistência.
+
+A import table estática do executável contém apenas o descritor `MSVBVM60.DLL` (237 entradas). Isso não exclui ADO/COM carregados dinamicamente. Consulte [P0-DATAENVIRONMENT.md](P0-DATAENVIRONMENT.md) para o rastreamento completo e as limitações.
+
 ## Controles próprios
 
 ### ctrlCartela15.ocx

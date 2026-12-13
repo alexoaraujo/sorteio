@@ -324,3 +324,17 @@ As ocorrências de SQL incluem linhas duplicadas, fragments e concatenações; n
 8. Só então formular testes de unicidade, limites, repetição, cancelamento e recuperação.
 
 Nenhuma regra de sorteio será certificada apenas com base na expressão aleatória descompilada.
+
+## Evidência T — DataEnvironment, ADO e limite da persistência
+
+A revisão de `Sorteio.txt` e `Sorteio.bas` identificou a fronteira de dados que não aparece como SQL inline no procedimento gerador:
+
+- `envJogoBingo` é listado como objeto DataEnvironment; `Proc_1_0` mapeia os nomes de propriedades `Data Source`, `Initial Catalog`, `User ID` e `Password`. Os valores efetivos não foram recuperados.
+- `qryBINGO` é listado como objeto separado; `Proc_11_0` configura sete nomes únicos de parâmetros no contexto de erro `sp_SORTEIO`. O segundo bloco repete quatro nomes.
+- As chamadas `Unknown_VTable_Call` de `Proc_11_0` não foram resolvidas; não se atribui a elas `Command.Execute`.
+- `sp_BolaSorteada` e `rsqryVerBolaSorteada` são referências binárias, sem corpo T-SQL ou call site recuperado. O `SELECT TOP 1` de `rsAcompanhaRodada` é somente leitura.
+- A chamada descompilada de `Proc_15_20` em `Proc_15_19` (linha 17.433) mostra `Me, var_C8, var_54, Format(8, 9)`; esses argumentos não têm semântica confiável. `var_C8` é formado a partir de valores de formatação de data/hora e `var_54` é um objeto de controle, portanto não devem ser usados para inferir limites do PRNG.
+
+O executável foi reanalisado como PE32 x86: ImageBase `0x00400000`, entry point VA `0x0040CC20`, três seções e um descritor estático de importação para `MSVBVM60.DLL` com 237 entradas. A análise permaneceu estática; nenhum binário, componente COM ou conexão foi executado.
+
+Detalhes, offsets, linhas e próximos passos: [P0-DATAENVIRONMENT.md](P0-DATAENVIRONMENT.md).

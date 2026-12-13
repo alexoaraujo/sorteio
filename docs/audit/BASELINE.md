@@ -33,6 +33,10 @@ Não foram encontrados na árvore main os arquivos-fonte de projeto VB6 .vbp, .f
 - Formato: PE32, máquina 0x14c (x86), subsistema Windows GUI.
 - Seções: .text, .data, .rsrc.
 - Import estático direto observado: MSVBVM60.DLL.
+- ImageBase: 0x00400000; AddressOfEntryPoint RVA 0x0000CC20 (VA 0x0040CC20).
+- Tabela de imports: um descritor estático, MSVBVM60.DLL, com 237 entradas.
+- Seções PE: .text (RVA 0x001000; virtual 895.816 bytes), .data (RVA 0x0DC000; virtual 19.812 bytes) e .rsrc (RVA 0x0E1000; virtual 2.244 bytes).
+- A tabela estática não enumera necessariamente componentes COM/ADO carregados dinamicamente por IDispatch, ProgID ou pelo runtime VB6.
 
 O SHA-256 foi recalculado a partir dos bytes obtidos do GitHub nesta auditoria e coincide com o valor registrado anteriormente.
 
