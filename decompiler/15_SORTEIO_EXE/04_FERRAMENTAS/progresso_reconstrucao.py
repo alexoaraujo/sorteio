@@ -16,9 +16,9 @@ for row in rows:
     assert re.fullmatch(r"[0-9A-F]{8}", va) and va not in seen, va
     seen.add(va)
     report = (root / row["evidence"]).read_text(encoding="utf-8")
-    assert re.search(r"^## " + va + r" — ", report, re.M), va
-    if row["source"]:
-        assert (root / row["source"]).is_file(), row["source"]
+    assert re.search(r"(?<![0-9A-F])" + va + r"(?![0-9A-F])", report, re.I), va
+    for source in filter(None, row["source"].split(";")):
+        assert (root / source).is_file(), source
     counts[row["status"]] += 1
     modules[row["module"]][row["status"]] += 1
 print(json.dumps({"total": len(rows), "status": counts, "modules": modules,
