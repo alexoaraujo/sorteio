@@ -86,3 +86,8 @@ ObjectInfo frmVBGuard 0040E73C, OptionalObjectInfo 0040E774, 10 ControlInfo em 0
 ## Revisão — ControlInfo integral e contratos dos timers
 
 122 registros (43 Programacao, 69 SorteioRandomico, 10 VBGuard), 119 getters únicos por formulário. 306 candidatos de callsite, 305 com padrão léxico arg_8, 152 pares tardios, 35 nomes candidatos únicos, 117 pendentes/ambíguos. _Timer IID 0042050C, +5C Enabled.put associado a 15 chamadas selecionadas. 8001000D aparece em 54 atribuições; Enabled do extender é hipótese, não confirmação; IID 0104BAD2... localizado em 004196DC/0042C0A1. TrueDB 183 registros (55 funcs, 128 vars) raw e campos decodificados. Manifesto 142/132 abordados, dez rastreados estruturais; 44 BAS, oito classes, 21 suítes, 505 sites, 559 avaliações previstas. Sem compilação, execução VB6/PE, COM ou certificação. Exigir 559 PASS, TOTAL=559, FAILURES=0, RESULT=PASS, ausência de FAIL/ERROR/COUNT_MISMATCH. [Validação](VALIDACAO_CONTROLINFO_COMPLETO.json).
+
+
+## Revisão — TDB inputs, Habilitar e extender
+
+131 TypeInfos e 999 registros MSFT de tidate6/titime6/tinumb6, 331 funções principais. 59 novas associações nominais, 94/152 nomeadas; 58 pendentes (54 ID 8001000D, quatro 80011000). Habilitar 0049E0A0: 22 atribuições, quatro VT_BOOL de NOT(arg_C), 18 VT_BYREF|VT_BOOL de arg_C. 004BBFC0: cboProgramacao, VT_BOOL True. Enabled/SetFocus são hipóteses de extender sem ID exato comprovado. Manifesto 142, 132 abordados; oito evidências refinadas sem alteração de status. Bancada 45 BAS, oito classes, 22 suítes, 544 sites, 598 avaliações previstas. Sem compilação, execução VB6/PE, COM, SQL ou certificação. Exigir 598 PASS, TOTAL=598, FAILURES=0, RESULT=PASS, ausência de FAIL/ERROR/COUNT_MISMATCH. [Validação](VALIDACAO_TDB_INPUTS_EXTENDER.json).
