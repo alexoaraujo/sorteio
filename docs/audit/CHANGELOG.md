@@ -26,3 +26,13 @@
 - Proc_15_23 chama VerValoresVenda e Proc_15_24; isso é atualização/consulta de valores para interface, não prova de cálculo financeiro.
 - A sequência separa melhor a rotina geradora candidata (Proc_15_20) das rotinas de UI (Proc_15_21 e Proc_15_23).
 - Atualizados SORTEIO-ALGORITHM.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+
+
+## 2026-12-12 — Evidência K: parâmetros ADO do comando qryBINGO/sp_SORTEIO
+
+- Proc_11_0_49EF10 configura o objeto qryBINGO e identifica sp_SORTEIO no tratamento de erro.
+- Recuperados sete parâmetros: ID_Rodada, BolaSorteada, Fl_Cancelar, Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada.
+- Os códigos 3, 17, 11, 2, 2, 8 e 11 são compatíveis com adInteger, adUnsignedTinyInt, adBoolean, adSmallInt, adSmallInt, adBSTR e adBoolean.
+- Não há call site interno recuperado para Proc_11_0 nem corpo T-SQL para sp_SORTEIO. Contrato permanece INFERRED_FROM_BINDER.
+- sp_SORTEIO não foi classificada como writer de BolasRodada; sp_BolaSorteada continua separada e sem contrato.
+- Criado SQL-PARAMETERS.csv; atualizados SORTEIO-ALGORITHM.md, SQL-SCHEMAS.md, PEOS-MATRIX.md, EVIDENCE-REGISTER.csv e README.md.
