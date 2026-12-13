@@ -68,6 +68,22 @@ Esses nomes não são definições de procedure. Nenhum corpo correspondente foi
 
 A ordem por BolaNum sugere, mas não prova, que BolaNum seja ordinal da sequência e BolaSorteada o valor extraído. Essa interpretação deve ser confirmada pela assinatura de sp_BolaSorteada e pelos consumidores da tabela.
 
+## Parâmetros ADO observados para qryBINGO / sp_SORTEIO
+
+A rotina Proc_11_0_49EF10 configura o objeto qryBINGO e identifica sp_SORTEIO no tratamento de erro. Foram recuperados sete nomes de parâmetros e códigos compatíveis com ADO DataTypeEnum:
+
+- ID_Rodada: 3 / adInteger.
+- BolaSorteada: 17 / adUnsignedTinyInt.
+- Fl_Cancelar: 11 / adBoolean.
+- Cd_Jogada: 2 / adSmallInt.
+- Qt_JogadoresParaBater: 2 / adSmallInt.
+- Cartela: 8 / adBSTR.
+- FimRodada: 11 / adBoolean.
+
+A ordem e os códigos são reconstrução do binder descompilado, não leitura de um corpo T-SQL. Não há corpo CREATE PROCEDURE correspondente nos DDLs examinados. O inventário detalhado está em SQL-PARAMETERS.csv.
+
+Esse comando parece relacionado à avaliação da jogada/bingo; não é prova de que sp_SORTEIO grave BolasRodada. A candidata sp_BolaSorteada permanece sem parâmetros ou corpo recuperados.
+
 ## Consultas adicionais no módulo Gerencial
 
 O repositório histórico alexoaraujo/loto@loto contém Gerencial/Gerencial.bas. Duas rotinas descompiladas consultam BolasRodada:
