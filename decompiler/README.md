@@ -38,6 +38,22 @@ Os arquivos `.cls` e `.bas` são stubs documentais, não código-fonte original 
 
 Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identificados como tal; os dumps integrais gerados localmente não foram publicados nesta branch.
 
+## Relatórios consolidados
+
+- `RELATORIO_DESCOMPILACAO.md`
+- `ENGENHARIA_REVERSA_EXE.md`
+- `ENGENHARIA_REVERSA_DLL_COM_ACTIVEX.md`
+- `RECONSTRUCAO_SORTEIO.md`
+- `ALGORITMO_SORTEAR_TODAS_BOLAS.md`
+- `PERSISTENCIA_BOLAS_RODADA.md`
+- `ENGENHARIA_REVERSA_SQL.md`
+- `REGRAS_NEGOCIO.md`
+- `MAPA_DEPENDENCIAS.md`
+- `MATRIZ_RISCOS.md`
+- `TESTES_REGRESSAO.md`
+- `MATRIZ_EQUIVALENCIA.md`
+- `RELATORIO_FINAL_AUDITORIA.md`
+
 ## Próximas etapas técnicas
 
 1. Analisar o VB6 nativo em Ghidra/IDA e recuperar CFG/xrefs dos procedimentos relevantes.
