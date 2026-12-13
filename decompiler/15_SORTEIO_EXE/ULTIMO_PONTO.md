@@ -171,3 +171,11 @@ Localizar dispatch efetiva slot +30h das sete tabelas (66029A80..66029C00) e ori
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear origem EBX no loop 6601F8C0 e layout de registro por comprimento, associar GUID DE; resolver stores calculados de owner+1Ch e helper 0x660D64B3, recuperar argumentos de comandos e MethodLinks +6F8/+6FC. Manter 11 receptores e 12 comandos sem recordset pendentes até prova; preservar bancada e demais prioridades.
+
+## Revisão origem EBX e registro PE do designer
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_DESCRIPTOR_ORIGIN_PE.md), [registros PE](03_CONTRATOS/DE_PE_HOST_RECORDS.csv), [assinaturas](03_CONTRATOS/DE_DESCRIPTOR_ORIGIN_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_DESCRIPTOR_ORIGIN_PE.json). EBX=[ESI+4Ch], contagem WORD [ESI+44h]; 10 registros de 50h, DE 0040D8FC (GUID host, CLSID DataEnvironment, tipo 6). 11/11 assinaturas, 9/9 checks. 23 DSX pendentes, +6F8/+6FC candidatos; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear estrutura ESI+44/+4Ch até tabela 0040D8AC; resolver tipo 6 em 6606DAF0, campos +48/+4Ch de 0040D8FC, vtable pública/owner+1Ch e 660D64B3. Confirmar MethodLinks +6F8/+6FC, resolver 11 receptores e 12 comandos sem Recordset. Manter demais prioridades e bancada.
