@@ -68,3 +68,30 @@ O utilitário verifica SHA-256, lê PE32, gera PE_HEADERS.txt e TEXT_LINEAR.asm 
 3. Traduzir os 142 corpos por prioridade: consumidor/timer, binders, finalização, Main e configuração; manter cada módulo de referência separado do export.
 4. Recuperar corpos T-SQL de fonte autorizada correspondente; o executável não revela as implementações de sp_SORTEIO/sp_FinalizaRodada. Não inventar DML de BolasRodada.
 5. Compilar e testar em VM VB6 isolada com dados sintéticos. Nenhuma equivalência operacional demonstrada.
+
+
+## Reconstrução incremental dos sete módulos — 13/12/2026
+
+94 entradas distintas verificadas no [manifesto de progresso](00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv). Não equivale a 94 corpos traduzidos. A revisão criou oito módulos VB6 adicionais de referência, sete relatórios de procedimentos e casos de regressão. Os 142 procedimentos da etapa anterior permanecem catalogados; esta revisão prioriza 94 deles.
+
+| Grupo | Entradas | Evidências |
+|---|---:|---|
+| frmSorteioRandomico | 49 | [Eventos, timers e procedimentos](02_CODIGO/SORTEIO/PROCEDIMENTOS_RECONSTRUCAO.md) |
+| qryBINGO | 16 | [Binders, erros e cache](02_CODIGO/ADO/BINDERS_CORPOS_E_ERROS.md) |
+| Main/basSORTEIO | 1 | [Inicialização](02_CODIGO/INICIALIZACAO/MAIN_RECONSTRUCAO.md) |
+| RotinasSQL | 3 | [Procedimentos](02_CODIGO/ROTINAS_SQL/PROCEDIMENTOS_RECONSTRUCAO.md) |
+| Rotinas | 4 | [Funções auxiliares](02_CODIGO/ROTINAS/PROCEDIMENTOS_RECONSTRUCAO.md) |
+| frmProgramacao | 19 | [Eventos e operações](02_CODIGO/PROGRAMACAO/PROCEDIMENTOS_RECONSTRUCAO.md) |
+| envJogoBingo | 2 | [DataEnvironment](02_CODIGO/DATAENVIRONMENT/PROCEDIMENTOS_RECONSTRUCAO.md) |
+
+Estado dos 94: 8 adaptadores de caminho normal, 5 caminhos normais sem corpo de negócio, 10 parciais, 4 contratos de slot, 12 somente contratos ADO, 55 rastreados sem tradução. Nenhum classificado como equivalência funcional completa. Os novos módulos são recuperações isoladas; os handlers, receptores COM e integração VB6 permanecem incompletos.
+
+A atualização incremental é registrada em commits e no CSV; a ferramenta [progresso_reconstrucao.py](04_FERRAMENTAS/progresso_reconstrucao.py) calcula a situação lendo o manifesto e valida a presença dos arquivos:
+
+```bash
+python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
+```
+
+[Validação estrutural](05_TESTES/VALIDACAO_RECONSTRUCAO_20261213.json): 94 VAs únicas, nenhuma referência ausente. [Teste VB6](05_TESTES/basTesteReconstrucao.bas) criado mas não executado. A ferramenta Python foi publicada, não executada no checkout; a validação equivalente foi realizada pela releitura dos arquivos no GitHub. Não há automação rodando continuamente nem conexão de produção. Preservados main, exports, binários e Project.vbp.
+
+A próxima revisão deve priorizar os 37 corpos de frmSorteioRandomico apenas rastreados (Form_Load, tmrHora, inicialização/finalização e premiação) e completar os binders pela distinção dos receptores, branches de cache, parâmetros ByRef e handlers. Os corpos T-SQL continuam ausentes.
