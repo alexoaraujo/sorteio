@@ -85,3 +85,22 @@ Não executar em produção nem sobre os arquivos originais.
 **Resultado: PARCIAL / BLOQUEADA PARA GARANTIAS TRANSACIONAIS.**
 
 A análise do cliente não encontrou APIs explícitas de transação nos dois módulos examinados. Nenhuma conclusão positiva sobre atomicidade, rollback, concorrência ou idempotência pode ser emitida sem os corpos SQL e teste reproduzível em banco isolado.
+
+
+## 8. Revisao do fluxo de finalizacao no cliente
+
+A desmontagem mostra que, quando `FimRodada` e diferente de zero,
+`Proc_15_40_4D1D50` chama primeiro `sp_FinalizaRodada(ID_Rodada)`,
+depois consulta `GanhadoresRodada` e emite um `UPDATE Jogador.Premios`
+por ganhador. Nao foi localizado no cliente um `BeginTrans`,
+`CommitTrans` ou `RollbackTrans` envolvendo essa sequencia.
+
+Isso permite afirmar apenas que ha comandos distintos na ordem observada.
+Nao permite afirmar autocommit, isolamento, rollback ou atomicidade da
+procedure, do provider ou do servidor. A atualizacao por ganhador pode
+ser parcial em caso de falha, mas esse resultado nao foi testado e nao
+deve ser tratado como comportamento comprovado.
+
+O corpo de `sp_FinalizaRodada` e o de `sp_SORTEIO` continuam ausentes;
+portanto, a garantia de consistencia entre registro da bola, identificacao
+dos ganhadores e credito de premio permanece desconhecida.
