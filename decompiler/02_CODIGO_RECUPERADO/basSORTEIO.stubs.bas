@@ -94,3 +94,19 @@ End Sub
 ' sp_FinalizaRodada ou sp_BolaSorteada. Nao ha prova de INSERT/UPDATE em
 ' BolasRodada, geracao de Chave/BolaNum, transacao/rollback ou idempotencia.
 ' As rotinas abaixo sao stubs de documentacao, nao implementacoes.
+
+' REVISAO COMPLEMENTAR DBBINGO-SNAPSHOT-20261213 — PERSISTENCIA.
+' Snapshot metadata-only: nao contem linhas, definicoes T-SQL de
+' sp_SORTEIO/sp_FinalizaRodada, triggers ou dependencias. BolasRodada
+' possui cinco campos NOT NULL (Chave int, ID_Rodada int, BolaNum
+' tinyint, BolaSorteada tinyint, Fl_Cancelada int), sem IDENTITY/DEFAULT
+' ou PK/FK/indice identificados no inventario.
+' SQL cliente recuperado contem somente leitores conhecidos de
+' BolasRodada: TOP 1 por BolaNum/cursor, busca por BolaSorteada e
+' acompanhamento ordenado por BolaNum. Nenhum writer direto foi localizado.
+' A query TOP 1 usa BolaNum > cursor e ORDER BY BolaNum DESC; nao assumir
+' que isso define a regra de alocacao do proximo ordinal.
+' Fl_Cancelar e adInteger com valor inicial VT_BOOL; Fl_Cancelada e
+' int NOT NULL. A conversao e os efeitos dependem do corpo T-SQL ausente.
+' Sem dados/procedure nao ha como inferir Chave, BolaNum, cancelamento,
+' rollback, atomicidade, concorrencia ou idempotencia.
