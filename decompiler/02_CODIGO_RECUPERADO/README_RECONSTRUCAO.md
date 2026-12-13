@@ -326,3 +326,8 @@ AfterUpdate, BatchUpdate, CancelUpdate, IRowsetUpdate, SMTP e demais
 recursos indicam capacidade/interface, não execução efetiva pelo Sorteio.
 O próximo alvo de código é traduzir os dumps dos controles Meta em
 pseudocódigo anotado por VA, sem misturar a reconstrução com código original.
+
+
+## Revisão nativa dos controles Meta — 2026-12-13
+
+Consultar [reconstrução nativa e referências cruzadas](COM/RECONSTRUCAO_NATIVA_XREFS_META.md). Os quatro dumps (Bola, ZeraPainel, NumerosCartela e Sorteado) têm 1.635 endereços associados aos bytes PE originais; não constituem nova decodificação independente nem fontes VB6 originais. O slot _Label +0x144 corresponde a BackStyle (short), por correlação com IID e IDL externa. O limiar visual de quatro marcações em Sorteado é por grupo de cinco posições. Os callsites individuais no EXE permanecem pendentes; o designer do formulário confirma as duas instâncias.
