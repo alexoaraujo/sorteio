@@ -1,0 +1,179 @@
+{
+  "scope": "static metadata, listing correlations, TypeLib raw records, and regression integration only",
+  "base": "4dc85c511035fed7a7a58be66070f0d61503315f",
+  "extraction": {
+    "counts": {
+      "frmProgramacao": 43,
+      "frmSorteioRandomico": 69,
+      "frmVBGuard": 10
+    },
+    "accessors": 119,
+    "call_candidates": 306,
+    "arg8_pattern": 305,
+    "late_pairs": 152,
+    "named_candidates": 35,
+    "grid_records": 183,
+    "grid_functions": 55,
+    "grid_variables": 128,
+    "per_form": [
+      {
+        "form": "frmProgramacao",
+        "calls": 113,
+        "strict": 113,
+        "late": 103,
+        "named": 18
+      },
+      {
+        "form": "frmSorteioRandomico",
+        "calls": 193,
+        "strict": 192,
+        "late": 49,
+        "named": 17
+      }
+    ],
+    "priority": [
+      [
+        "frmSorteioRandomico",
+        "004BA3C0",
+        "Proc_15_19_4BA3C0",
+        "cboProgramacao",
+        "000003A0",
+        "004BBFAE",
+        "004BBFC0",
+        "__vbaLateIdSt",
+        "8001000D",
+        "_DSSDBCombo",
+        "",
+        "unresolved_or_ambiguous"
+      ]
+    ],
+    "pins": {
+      "pe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+      "programacao": "42e535ab11414f132102f91edf6b1a81dade9f61",
+      "sorteio": "325dc3fa76db877deacc3b7f3f4dc51d362e2840",
+      "todg6": "9236497fa1e90fd5f425fa237695ef7aba32f3da",
+      "sheridan": "f186dcc997b557cb69885fe5f5f0fef2e2d6a90b",
+      "variables": "654c17de7fca346c47d46e642461f646170e4594"
+    }
+  },
+  "control_count": 122,
+  "unique_form_slots": 119,
+  "all_form_maps_match": true,
+  "sentinels": 3,
+  "control_formula_verified": true,
+  "call_candidates": 306,
+  "lexical_arg8_pattern": 305,
+  "late_pairs": 152,
+  "unique_member_candidates": 35,
+  "unresolved_pairs": 117,
+  "id_8001000D": 54,
+  "timer": {
+    "iid_va": "0042050C",
+    "iid": "33AD4F29-6699-11CF-B70C-00AA0060D393",
+    "slot": "5C",
+    "member": "Enabled.put",
+    "selected_call_vas": [
+      "004B7CF3",
+      "004B898B",
+      "004B77D3",
+      "004B7984",
+      "004B9EE3",
+      "004B9FB9",
+      "004B8D23",
+      "004B93E0",
+      "004B95FE",
+      "004B97F0",
+      "004B9B21",
+      "004BAE5E",
+      "004BC517",
+      "004D1EE7",
+      "004D34D9"
+    ]
+  },
+  "unknown_iid_locations": [
+    "004196DC",
+    "0042C0A1"
+  ],
+  "unknown_iid": "0104BAD2-9AB4-4207-9093-899F473E8B02",
+  "true_db_raw_records": 183,
+  "true_db_decoded_records": 183,
+  "true_db_row_identity_matches": true,
+  "entries": 142,
+  "unique_va": 142,
+  "status_counts": {
+    "parcial": 93,
+    "contrato_slot": 14,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 10
+  },
+  "updated_manifest_evidence": 10,
+  "modules": 44,
+  "classes": 8,
+  "suites": 21,
+  "assertion_sites": 505,
+  "expected_evaluations": 559,
+  "new_sites": 116,
+  "runner_sum": 559,
+  "runner_matches": true,
+  "new_test_pin_matches": true,
+  "vbp_reference": true,
+  "pins": [
+    {
+      "path": "03_CONTRATOS/OBJECTINFO_CONTROLES_COMPLETO.csv",
+      "blob": "2cf9ff72a62d239b2d05789f531102617f755f49"
+    },
+    {
+      "path": "03_CONTRATOS/ACCESSORS_CALLS_COMPLETO.csv",
+      "blob": "9091bad3673b077d456b553efbd4ebf4acbfd080"
+    },
+    {
+      "path": "03_CONTRATOS/COM_LATEID_CORRELACAO.csv",
+      "blob": "043a99f319244475829b16b9ce1101b6dc511da2"
+    },
+    {
+      "path": "03_CONTRATOS/TRUE_DB_GRID_MEMBROS_RAW.csv",
+      "blob": "0ab9326696400cdbb87e6cca140cf6a9322c80fd"
+    },
+    {
+      "path": "03_CONTRATOS/TRUE_DB_GRID_MEMBROS_DECODE.csv",
+      "blob": "9ca68e102bc1f8d153841d45cf57d90f02b45c0a"
+    },
+    {
+      "path": "03_CONTRATOS/CONTROLINFO_EXTRACAO_RESUMO.json",
+      "blob": "faddea9ce0494780a952644d5a99d9d08b267746"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/basObjectInfoRecuperado.bas",
+      "blob": "45d506a2020b82729a259bb0a2d382160b8f9ef8"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/REVISAO_CONTROLINFO_COMPLETO.md",
+      "blob": "dad24934e4bc53b7e36357fbf346fe93d8a7bc60"
+    },
+    {
+      "path": "00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv",
+      "blob": "e6957752e00190cb232e6acf1e7348241ae934d8"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivControlesCompletos.bas",
+      "blob": "b1909852a2692708468352f2dfd26a8f2a3a2b7a"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMain.bas",
+      "blob": "c4b6255fd959290942232ba24b7d3a6fc7eacf38"
+    },
+    {
+      "path": "06_EQUIVALENCIA/SorteioEquivalencia.vbp",
+      "blob": "5400b2a945f504f1bd67bec1527b44b20e6a562b"
+    },
+    {
+      "path": "06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+      "blob": "a944140cdfeba1a14c3c8036b1e36aed6c735d4a"
+    }
+  ],
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}

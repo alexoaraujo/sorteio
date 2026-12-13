@@ -1,0 +1,13 @@
+{
+  "base_commit": "8533ce325db24cc627cf20e4b3fee7e4dfa2839e",
+  "source": "Sorteio/MSVBVM60.DLL",
+  "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "verified_rel32": 25,
+  "verified_signatures": 27,
+  "total_checks": 52,
+  "passed": 52,
+  "windows": 15,
+  "original_executed": false,
+  "vb6_executed": 0,
+  "dsx_new_sites": 0
+}

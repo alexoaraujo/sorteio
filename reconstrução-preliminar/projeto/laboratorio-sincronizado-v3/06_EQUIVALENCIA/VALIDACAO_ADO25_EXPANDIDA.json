@@ -1,0 +1,47 @@
+{
+  "base_commit": "6aee34baea251a12338637da735e7d35fec17f13",
+  "hashes": {
+    "installer": "b4893e0fbae52c19e0da0cd699fcf6ce066c91b7c1c12e36095709a32e3af6c0",
+    "dll": "754d488ff976343d4dd102b785a4274666c58c837e0bec84ca8f507d47527726",
+    "typelib": "527f159c2cb2a749027f19c5d48262e2447218fc09285277291ab3fd2d100410"
+  },
+  "checks": {
+    "sha256_installer": true,
+    "sha256_dll": true,
+    "sha256_typelib": true,
+    "libid": true,
+    "version": true,
+    "typeinfos": true,
+    "methods": true,
+    "previous_145": true,
+    "unique_records": true,
+    "parameter_counts": true,
+    "defaults": true,
+    "default_values": true,
+    "core_methods": true,
+    "init_original": true,
+    "open_defaults": true
+  },
+  "passed": 15,
+  "counts": {
+    "typeinfos": 95,
+    "interfaces_with_methods": 35,
+    "methods": 307,
+    "previous_confirmed": 145,
+    "additional": 162,
+    "params": 491,
+    "defaults": 49,
+    "optional_without_default": 39,
+    "default_pointer_histogram": {
+      "00000010": 20,
+      "00000038": 8,
+      "8C000000": 9,
+      "8C000001": 5,
+      "8C000002": 3,
+      "8C000003": 4
+    },
+    "initialization_calls_upgraded": 8
+  },
+  "vb6_executed": 0,
+  "dsx_new_sites": 0
+}

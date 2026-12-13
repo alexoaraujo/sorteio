@@ -1,0 +1,69 @@
+{
+  "manifest_blob": "8ab625e278c8125d115f6b4083cae40dea242991",
+  "entries": 94,
+  "unique_va": 94,
+  "counts": {
+    "parcial": 63,
+    "contrato_slot": 6,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5
+  },
+  "modules": {
+    "SORTEIO": {
+      "parcial": 42,
+      "contrato_slot": 1,
+      "adaptador_caminho_normal": 1,
+      "caminho_normal_sem_corpo": 5
+    },
+    "ADO": {
+      "parcial": 3,
+      "adaptador_caminho_normal": 13
+    },
+    "INICIALIZACAO": {
+      "parcial": 1
+    },
+    "ROTINAS_SQL": {
+      "parcial": 2,
+      "adaptador_caminho_normal": 1
+    },
+    "ROTINAS": {
+      "adaptador_caminho_normal": 3,
+      "parcial": 1
+    },
+    "PROGRAMACAO": {
+      "contrato_slot": 5,
+      "parcial": 13,
+      "adaptador_caminho_normal": 1
+    },
+    "DATAENVIRONMENT": {
+      "parcial": 1,
+      "adaptador_caminho_normal": 1
+    }
+  },
+  "changed_entries": [
+    "00481A90",
+    "00483880",
+    "004AE070",
+    "00490BB0",
+    "00490F00",
+    "004913F0",
+    "00493D60",
+    "00494A40",
+    "00494DD0",
+    "00496850",
+    "004975C0",
+    "00499870",
+    "00499ED0",
+    "0049A3F0",
+    "0049A830",
+    "0049BB10",
+    "0049E0A0",
+    "0049EC60"
+  ],
+  "changed_entries_bad": [],
+  "native_field_count": 4,
+  "catalog_matches_csv": true,
+  "assertion_statements": 30,
+  "vb6_tests": "created, not executed",
+  "scope": "Static consistency of changed report headings, source presence and four field descriptors; no VB6 compilation, runtime equivalence or full reread of unchanged references."
+}

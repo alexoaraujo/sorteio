@@ -1,0 +1,37 @@
+{
+  "base": "09b217412808e8ad75e103394c5c08fa2fe45264",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "dll_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "checks": {
+    "dll_identity": true,
+    "exports": true,
+    "dll_windows": true,
+    "app_windows": true,
+    "app_input_type": true,
+    "app_left_length": true,
+    "app_left_calls": true,
+    "app_str_calls": true,
+    "prior_manifest": true,
+    "projection_two_stages": true,
+    "test_count": true,
+    "runner_suite_counts": true,
+    "runner_total": true,
+    "manifest_totals": true,
+    "probe_added": true
+  },
+  "dll_windows": 16,
+  "app_instructions": 10,
+  "new_assertions": 12,
+  "assertion_sites": 1264,
+  "expected_evaluations": 1318,
+  "dsx_suite": 374,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "dsx_pending": 23,
+  "pins": {
+    "map": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "previous_probe": "e2d4764b202df93c5050a1da7807c5ea3f0e42eb",
+    "test": "7b51292eb6cd5c100ebc3fdde352e5cb1f7403d8"
+  }
+}

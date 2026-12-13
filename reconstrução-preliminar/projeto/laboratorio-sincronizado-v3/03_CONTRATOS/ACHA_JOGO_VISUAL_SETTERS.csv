@@ -1,0 +1,5 @@
+setter_va,accessor_va,accessor_slot,control,recordset_call,recordset_dispid,field,value,path_entry
+"004CEF99","004CEF34","334","lblStatus","004CEE16","0583","Descricao","Left(10)","004CEDDE"
+"004CF893","004CF82E","334","lblStatus","004CF710","04E1","Descricao","Left(10)","004CF6F2"
+"004CF946","004CF91B","310","lblQtArmado","","","","empty BSTR","004CF6F2"
+"004CF9D0","004CF9A5","334","lblStatus","","","","Sem Jogo","004CF995"

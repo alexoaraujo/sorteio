@@ -1,0 +1,10 @@
+argument,ebp_offset_hex,type,default_path
+"This","08","IDispatch*","Field object"
+"dispIdMember","0C","DISPID","0"
+"riid","10","REFIID","6601AB38 IID_NULL"
+"lcid","14","LCID","context or 0409"
+"wFlags","18","WORD (DWORD stack slot)","3"
+"pDispParams","1C","DISPPARAMS*","four zero DWORDs"
+"pVarResult","20","VARIANT*","local result"
+"pExcepInfo","24","EXCEPINFO*","auxiliary buffer"
+"puArgErr","28","UINT*","address of wrapper argument slot"

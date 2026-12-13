@@ -1,0 +1,360 @@
+{
+  "scope": "Static validation of revised harness. No compilation or execution.",
+  "modules": 29,
+  "classes": 8,
+  "recovered_source_modules": 23,
+  "missing": [],
+  "changed_prior_references": [
+    "06_EQUIVALENCIA/basEquivMain.bas",
+    "06_EQUIVALENCIA/basEquivADO.bas",
+    "06_EQUIVALENCIA/clsAdoParametrosMock.cls",
+    "06_EQUIVALENCIA/clsAdoFabricaMock.cls"
+  ],
+  "all_references": [
+    {
+      "kind": "Module",
+      "name": "basAdoCacheRecuperado",
+      "path": "02_CODIGO/ADO/basAdoCacheRecuperado.bas",
+      "blob": "9a5c5f3f2b3563bb9ac9da7573a9f3bf3346ab13"
+    },
+    {
+      "kind": "Module",
+      "name": "basVBGuardRecuperado",
+      "path": "02_CODIGO/ADO/basVBGuardRecuperado.bas",
+      "blob": "9a4936ac5feb6e91b6154d53f110fec112c96b93"
+    },
+    {
+      "kind": "Module",
+      "name": "basRetornosADORecuperados",
+      "path": "02_CODIGO/ADO/basRetornosADORecuperados.bas",
+      "blob": "c5b1be58a75892a293bc61b4478e6303191fe73b"
+    },
+    {
+      "kind": "Module",
+      "name": "basEnvJogoBingoRecuperado",
+      "path": "02_CODIGO/DATAENVIRONMENT/basEnvJogoBingoRecuperado.bas",
+      "blob": "57faeb646dd7517822d463e28539977f69e659d0"
+    },
+    {
+      "kind": "Module",
+      "name": "basEventosProgramacaoRecuperados",
+      "path": "02_CODIGO/PROGRAMACAO/basEventosProgramacaoRecuperados.bas",
+      "blob": "c7f8332b6f7744f57084d6bb925e9c12c25955d9"
+    },
+    {
+      "kind": "Module",
+      "name": "basProgramacaoEstadoRecuperado",
+      "path": "02_CODIGO/PROGRAMACAO/basProgramacaoEstadoRecuperado.bas",
+      "blob": "3ce5a1459636e436f3fefb9b08cb027ec3d55195"
+    },
+    {
+      "kind": "Module",
+      "name": "basFSQLRecuperado",
+      "path": "02_CODIGO/ROTINAS/basFSQLRecuperado.bas",
+      "blob": "73949090c4dd751b8c7e15fe4bac5aba87972453"
+    },
+    {
+      "kind": "Module",
+      "name": "basHexLegadoRecuperado",
+      "path": "02_CODIGO/ROTINAS/basHexLegadoRecuperado.bas",
+      "blob": "c106fb4db50b770b63ecab63cb0bcc5b260ffe48"
+    },
+    {
+      "kind": "Module",
+      "name": "basConfiguracaoVersaoRecuperado",
+      "path": "02_CODIGO/ROTINAS_SQL/basConfiguracaoVersaoRecuperado.bas",
+      "blob": "9c762e46868f5b181ee0ae6d37dec5615c2d3a94"
+    },
+    {
+      "kind": "Module",
+      "name": "basFormataDataRecuperada",
+      "path": "02_CODIGO/ROTINAS_SQL/basFormataDataRecuperada.bas",
+      "blob": "1122b6db76cf71de10cf181cb7e19058def08117"
+    },
+    {
+      "kind": "Module",
+      "name": "basCalcValoresRecuperado",
+      "path": "02_CODIGO/SORTEIO/basCalcValoresRecuperado.bas",
+      "blob": "a8472dd75a0aef94bfdf148b820e14154211050c"
+    },
+    {
+      "kind": "Module",
+      "name": "basCicloRodadaRecuperado",
+      "path": "02_CODIGO/SORTEIO/basCicloRodadaRecuperado.bas",
+      "blob": "4f5d99cb4a673393a9f5142cf1605e9d9b988ed0"
+    },
+    {
+      "kind": "Module",
+      "name": "basMetadadosFormularioRecuperado",
+      "path": "02_CODIGO/SORTEIO/basMetadadosFormularioRecuperado.bas",
+      "blob": "7178529177ab098f57756755e7c1086d8c6d51d7"
+    },
+    {
+      "kind": "Module",
+      "name": "basEventosVisuaisRecuperados",
+      "path": "02_CODIGO/SORTEIO/basEventosVisuaisRecuperados.bas",
+      "blob": "925ea356301b1726bf6343e4522b4796a810e8b2"
+    },
+    {
+      "kind": "Module",
+      "name": "basEventosFormularioRecuperados",
+      "path": "02_CODIGO/SORTEIO/basEventosFormularioRecuperados.bas",
+      "blob": "3895fd8a45f8e79eb105e4604b2665026e75a8a3"
+    },
+    {
+      "kind": "Module",
+      "name": "basEventosSorteioRecuperados",
+      "path": "02_CODIGO/SORTEIO/basEventosSorteioRecuperados.bas",
+      "blob": "0b9e020c0449e1dd38d08b3811a855eb46c35035"
+    },
+    {
+      "kind": "Module",
+      "name": "basFinalizaRodadaClienteRecuperado",
+      "path": "02_CODIGO/SORTEIO/basFinalizaRodadaClienteRecuperado.bas",
+      "blob": "abe49871b8c4b176e08a8b241adfaa9cd867f322"
+    },
+    {
+      "kind": "Module",
+      "name": "basEstadoFormularioRecuperado",
+      "path": "02_CODIGO/SORTEIO/basEstadoFormularioRecuperado.bas",
+      "blob": "819104961e77b7f6410d3c3ff49411a7a1145c44"
+    },
+    {
+      "kind": "Module",
+      "name": "basEquivMain",
+      "path": "06_EQUIVALENCIA/basEquivMain.bas",
+      "blob": "d4c385099a31dd109c649035b4345d7840ea5d5c"
+    },
+    {
+      "kind": "Module",
+      "name": "basEquivSuites",
+      "path": "06_EQUIVALENCIA/basEquivSuites.bas",
+      "blob": "b4af3a6764740bfbaad032f31c19b759ad5a0c8a"
+    },
+    {
+      "kind": "Class",
+      "name": "clsControleMock",
+      "path": "06_EQUIVALENCIA/clsControleMock.cls",
+      "blob": "31d38f6e84e7838ea5d80c525f5f9e3516631c3f"
+    },
+    {
+      "kind": "Module",
+      "name": "basAdoCopybacksRecuperados",
+      "path": "02_CODIGO/ADO/basAdoCopybacksRecuperados.bas",
+      "blob": "8ccc94d66790167b6d15e1baba3f700233c2b16f"
+    },
+    {
+      "kind": "Module",
+      "name": "basBindersAuxiliaresRecuperados",
+      "path": "02_CODIGO/ADO/basBindersAuxiliaresRecuperados.bas",
+      "blob": "d7a4a21b30d89b0ffbe42d667625e5452917b545"
+    },
+    {
+      "kind": "Module",
+      "name": "basEquivADO",
+      "path": "06_EQUIVALENCIA/basEquivADO.bas",
+      "blob": "cd89cdb276115c2cb69ab9519a3ad4cdf3739388"
+    },
+    {
+      "kind": "Class",
+      "name": "clsAdoParametroMock",
+      "path": "06_EQUIVALENCIA/clsAdoParametroMock.cls",
+      "blob": "cd793bc720da5cc9c7176fb2034ea821595fafd9"
+    },
+    {
+      "kind": "Class",
+      "name": "clsAdoParametrosMock",
+      "path": "06_EQUIVALENCIA/clsAdoParametrosMock.cls",
+      "blob": "f587a4d26205da34ce4e869f09a658bfeb149d6e"
+    },
+    {
+      "kind": "Class",
+      "name": "clsAdoComandoMock",
+      "path": "06_EQUIVALENCIA/clsAdoComandoMock.cls",
+      "blob": "f7e407c72741121cb0e9d75b4dae98e4bbf8e5da"
+    },
+    {
+      "kind": "Class",
+      "name": "clsAdoFabricaMock",
+      "path": "06_EQUIVALENCIA/clsAdoFabricaMock.cls",
+      "blob": "b12471f9cb3c212c207cbf97628e7b17910369af"
+    },
+    {
+      "kind": "Module",
+      "name": "basContratosFormLoadRecuperado",
+      "path": "02_CODIGO/SORTEIO/basContratosFormLoadRecuperado.bas",
+      "blob": "9fad9a3d883b094c39a6d045274ab7bc989e0677"
+    },
+    {
+      "kind": "Module",
+      "name": "basEquivFluxoFormulario",
+      "path": "06_EQUIVALENCIA/basEquivFluxoFormulario.bas",
+      "blob": "289bba6e7ed3e49b0acd5826b23234e49d790fdb"
+    },
+    {
+      "kind": "Module",
+      "name": "basBindersConsultaRecuperados",
+      "path": "02_CODIGO/ADO/basBindersConsultaRecuperados.bas",
+      "blob": "26028f7b64556ff152ef97e466c259733fa0a831"
+    },
+    {
+      "kind": "Module",
+      "name": "basQryBingoContratos",
+      "path": "02_CODIGO/ADO/basQryBingoContratos.bas",
+      "blob": "9739f6022c95a2b3e643e7499cd485fd39c36ba3"
+    },
+    {
+      "kind": "Module",
+      "name": "basEquivRecordset",
+      "path": "06_EQUIVALENCIA/basEquivRecordset.bas",
+      "blob": "271bdf29f553efb6488e32db0acf37d4611daefa"
+    },
+    {
+      "kind": "Module",
+      "name": "basEquivRuntimeProbes",
+      "path": "06_EQUIVALENCIA/basEquivRuntimeProbes.bas",
+      "blob": "a7757007fb40d823d38a5ef378408bbef64b8321"
+    },
+    {
+      "kind": "Class",
+      "name": "clsAdoFieldMock",
+      "path": "06_EQUIVALENCIA/clsAdoFieldMock.cls",
+      "blob": "90bb3f245365e326c992802a44c31b3842c726eb"
+    },
+    {
+      "kind": "Class",
+      "name": "clsAdoFieldsMock",
+      "path": "06_EQUIVALENCIA/clsAdoFieldsMock.cls",
+      "blob": "f9dddf02dd3707898d76243ce736ffacadbeb650"
+    },
+    {
+      "kind": "Class",
+      "name": "clsAdoRecordsetMock",
+      "path": "06_EQUIVALENCIA/clsAdoRecordsetMock.cls",
+      "blob": "8ad710ffbf663cd940bdb5aae0ce1f819d36b4dc"
+    }
+  ],
+  "suites": [
+    {
+      "suite": "TestarCacheVBGuardEventos",
+      "sites": 24,
+      "expected_sites": 24,
+      "expected_evaluations": 24,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarOitoCalcValores",
+      "sites": 40,
+      "expected_sites": 40,
+      "expected_evaluations": 40,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarCicloMetadados",
+      "sites": 26,
+      "expected_sites": 26,
+      "expected_evaluations": 76,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarEventosVisuaisRecuperados",
+      "sites": 30,
+      "expected_sites": 30,
+      "expected_evaluations": 30,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarMontagemFinalizacao",
+      "sites": 5,
+      "expected_sites": 5,
+      "expected_evaluations": 5,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarProgramacaoAuxiliares",
+      "sites": 30,
+      "expected_sites": 30,
+      "expected_evaluations": 30,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarCaminhosRecuperados",
+      "sites": 23,
+      "expected_sites": 23,
+      "expected_evaluations": 23,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarEstadoRelogioMock",
+      "sites": 14,
+      "expected_sites": 14,
+      "expected_evaluations": 14,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarAdoCopybacksMock",
+      "sites": 17,
+      "expected_sites": 17,
+      "expected_evaluations": 17,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarAdoCacheMock",
+      "sites": 12,
+      "expected_sites": 12,
+      "expected_evaluations": 12,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarFluxoFormularioContrato",
+      "sites": 11,
+      "expected_sites": 11,
+      "expected_evaluations": 11,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarRecordsetMock",
+      "sites": 10,
+      "expected_sites": 10,
+      "expected_evaluations": 10,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarBindersConsultaMock",
+      "sites": 15,
+      "expected_sites": 15,
+      "expected_evaluations": 19,
+      "wrapper": true,
+      "called": true
+    },
+    {
+      "suite": "TestarRuntimeProbes",
+      "sites": 3,
+      "expected_sites": 3,
+      "expected_evaluations": 3,
+      "wrapper": true,
+      "called": true
+    }
+  ],
+  "assertion_sites": 260,
+  "expected_evaluations": 314,
+  "observed_sites": 260,
+  "runner_count_matches": true,
+  "test_pin_errors": [],
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}

@@ -1,0 +1,25 @@
+{
+  "base": "3d2fc1f923eaf6193cd847f544d38f7c07da5405",
+  "instructions_checked": 47,
+  "all_instruction_checks_passed": true,
+  "argument_records": 4,
+  "command_sites": 3,
+  "variant_return_width": 16,
+  "logical_return_type": 11,
+  "dsx_calls": 32,
+  "dsx_commands": 11,
+  "dsx_pending": 23,
+  "new_assertion_sites": 13,
+  "assertion_sites": 1110,
+  "expected_evaluations": 1164,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "pins": {
+    "map": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "caller": "13f6d878be67988331901e42bfc96e3c885ef54e",
+    "parameters": "c698f5f8a514e65ac212ac6fef7905b59d5eac35",
+    "previous_report": "b131c3b944fbff9518c8913e1e909ba57b3656cc",
+    "test": "0c0b77381d52b3cc2af8728d15bfe8036bd4e592"
+  }
+}

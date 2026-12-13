@@ -1,0 +1,35 @@
+{
+  "base": "139c1efeeb0ae7a95bc8660e790bc85759474712",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "pe_size": 909312,
+  "checks": {
+    "pe_size": true,
+    "pe_image_base": true,
+    "branch_count": true,
+    "branches_match_pe": true,
+    "branch_targets_known": true,
+    "critical_bytes": true,
+    "string_values": true,
+    "ret_12": true,
+    "branch_255_false": true,
+    "branch_sem_jogo": true,
+    "guard_dispatch": true
+  },
+  "relative_branches": 89,
+  "critical_instruction_spans": 61,
+  "strings": 8,
+  "new_assertion_sites": 16,
+  "assertion_sites": 1126,
+  "expected_evaluations": 1180,
+  "dsx_calls": 32,
+  "dsx_commands": 11,
+  "dsx_pending": 23,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "pins": {
+    "map": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "binder": "773e7283b098be2a0ad42ab623cd81af5a54106f",
+    "test": "ac2cc831e8e02f4b4dc7e01a4c33a90338fd104c"
+  }
+}

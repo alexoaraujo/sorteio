@@ -1,0 +1,18 @@
+{
+  "source_commit": "5a90a51d0ce2606055323d300408918b93dfb85f",
+  "source_tree": "ddffd5463609208f2c882cb4d6c6117e27b25317",
+  "previous_snapshot": "d957384440b3c408674f3e89ef1c00ea34d1f578",
+  "snapshot_path": "reconstrução-preliminar/projeto/laboratorio-sincronizado-v3",
+  "files": 483,
+  "new_files": 5,
+  "modified_files": 2,
+  "previous_snapshot_preserved": true,
+  "static_checks_passed": 7,
+  "signatures": 14,
+  "edges": 6,
+  "table_dwords": 48,
+  "dsx_pending": 23,
+  "planned_vb6": 1470,
+  "executed_vb6": 0,
+  "certified_va": 0
+}

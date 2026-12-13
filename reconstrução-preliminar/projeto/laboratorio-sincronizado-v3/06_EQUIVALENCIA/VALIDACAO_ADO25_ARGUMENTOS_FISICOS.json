@@ -1,0 +1,11 @@
+{
+  "base_commit": "3140e46d479f33880158bab39e7636220f5099cf",
+  "sites": 5,
+  "argument_evidence_rows": 9,
+  "byte_windows": 5,
+  "checks": 14,
+  "passed": 14,
+  "scope": "Five contiguous PE windows and nine argument signatures; equality with default is not proof of source omission. First Fields.Append DefinedSize/Attrib not resolved.",
+  "vb6_executed": 0,
+  "dsx_new_sites": 0
+}
