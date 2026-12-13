@@ -255,3 +255,8 @@ Cinco recortes adicionais (00485D00, 00489790, 00489A70, 004D9580, 004D96F0) com
 ## Revisão — basRotinasBingo e delimitadores VBGuard
 
 Quatro entradas abordadas (00485DD0, 00486EA0, 004872C0, 00487650), mais complemento de 004D96F0. Manifesto 142: 88 parciais, 20 adaptadores, cinco sem corpo, 13 contratos, 16 rastreados (126 abordados). Bancada: 37 BAS, oito classes, 17 suítes, 327 sites, 381 avaliações previstas. Tabela de saltos e 14 BSTR confirmados diretamente no PE; sem compilação, execução VB6 ou certificação. Recortes offline sem registro, credenciais operacionais, SQL ou COM real. [Relatório](02_CODIGO/ROTINAS/REVISAO_ROTINAS_BINGO.md), [validação](06_EQUIVALENCIA/VALIDACAO_ROTINAS_BINGO.json) e [último ponto](ULTIMO_PONTO.md). Próxima revisão: seis entradas restantes de frmVBGuard, depois contratos COM e testes diferenciais.
+
+
+## Revisão — frmVBGuard
+
+Seis entradas abordadas: 004D9B60, 004DA2B0, 004DA760, 004DA8A0, 004DA960, 004DA9F0. Cinco recortes parciais e um contrato COM. Manifesto 142: 93 parciais, 20 adaptadores, cinco sem corpo, 14 contratos, dez rastreados (132 abordados). Bancada: 39 BAS, oito classes, 18 suítes, 350 sites e 404 avaliações previstas. 16 BSTRs e 11 recortes de bytes conferidos diretamente no PE. Nenhuma compilação, execução VB6/PE, envio MAPI, impressão, escrita em arquivo de log ou COM real. [Relatório](02_CODIGO/FORMULARIOS_AUX/REVISAO_FRM_VBGUARD.md), [validação](06_EQUIVALENCIA/VALIDACAO_FRM_VBGUARD.json) e [último ponto](ULTIMO_PONTO.md). Próxima revisão: getters COM de 004D96F0, resolução de interfaces e inventário estrutural das dez entradas restantes, sem recuperação de segredos ou bypass de autenticação.
