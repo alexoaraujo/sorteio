@@ -34,8 +34,8 @@ Public Sub Bola(ByVal p_NumBola As Variant, ByVal p_Fl_Sorteada As Variant)
     ' Evidencia x86: p_Fl_Sorteada e lido como WORD e ramifica quando zero.
     ' Caminho nao zero: aplica CorUltimaSorteada ao numero atual, ativa uma
     ' propriedade booleana de enfase (slot COM +0x144; provavelmente Font.Bold),
-    ' recolore o numero anteriormente guardado com CorSorteada e retira a enfase,
-    ' e guarda p_NumBola no campo interno +0x8C.
+    ' recolore o numero anteriormente guardado com CorSorteada (o ramo nao mostra
+    ' reset explicito do slot booleano +0x144 para essa bola) e guarda p_NumBola no campo interno +0x8C.
     ' Caminho zero: aplica CorNaoSorteada ao numero indicado e desativa a enfase.
     ' A identificacao nominal dos slots COM ainda depende de correlacao TypeLib/vtable.
 End Sub
