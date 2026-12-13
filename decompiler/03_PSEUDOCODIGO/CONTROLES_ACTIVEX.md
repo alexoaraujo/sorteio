@@ -2,7 +2,7 @@
 
 ## `ctrlCartela15.Inicializa`
 
-**Evidência:** assinatura em `ctrlCartela15.txt`, endereço `0x1100BB40`; desmontagem x86 gerada em `08_DESASSEMBLY/ctrlCartela15.Inicializa.asm.txt`.
+**Evidência:** assinatura em `ctrlCartela15.txt`, endereço `0x1100BB40`; desmontagem x86 gerada em `08_DESASSEMBLY/ctrlCartela15.Inicializa.asm.excerpt.txt`.
 
 O código nativo inicializa variáveis locais e executa dois loops aninhados. A variável externa inicia em `10`, é comparada com `30` e incrementada em `10`. A variável interna inicia em `1`, é comparada com `5` e incrementada em `1`. O índice calculado é a soma das duas variáveis. Isso gera os índices 11–15, 21–25 e 31–35.
 
