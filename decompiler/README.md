@@ -23,7 +23,7 @@ Os arquivos `.cls` e `.bas` são stubs documentais, não código-fonte original 
 - `00_INVENTARIO/`: inventário, CSV e hashes.
 - `01_EVIDENCIAS/`: metadados PE e strings relevantes redigidas.
 - `02_CODIGO_RECUPERADO/`: assinaturas e stubs comentados.
-- `03_PSEUDOCODIGO/`: fluxo de rodada, pseudocódigo conservador e contratos ActiveX.
+- `03_PSEUDOCODIGO/`: fluxo de rodada, pseudocódigo conservador e reconstrução parcial dos controles ActiveX (`CONTROLES_ACTIVEX.md`).
 - `04_SQL/`: consultas e procedures referenciadas.
 - `05_ESTRUTURA/`: estrutura provável e variáveis recuperadas.
 - `06_TESTES/`: matriz PEOS de evidências e estado de validação.
@@ -73,6 +73,7 @@ Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identif
 - `10_COMPONENTES/INVENTARIO_DLL_OCX_TLB.md`: inventário aprofundado de 20 DLLs, 10 OCXs e TLB.
 - `10_COMPONENTES/TYPELIBS_E_CONTRATOS_COM.md`: recursos TypeLib e contratos COM.
 - `10_COMPONENTES/INDICE_DISASSEMBLY_CONTROLES_PROPRIOS.md`: faixas x86 de 25 métodos/acessores dos dois OCXs próprios.
+- `03_PSEUDOCODIGO/CONTROLES_ACTIVEX.md`: designer 90/15 posições, estados visuais, máscara de 15 bits, limiar `CorArmado`, offsets internos e pendências COM; stubs de assinatura corrigidos.
 - `11_SQL/BOLASRODADA_E_PROCEDURES.md`: schema parcial, chamada efetiva a `sp_SORTEIO` e lacunas SQL.
 - `11_SQL/RECUPERACAO_SP_SORTEIO_STATUS.md`: busca expandida em anexos, instalador, branches/histórico Git, análise do MDF e encadeamento de finalização.
 - `11_SQL/ETAPA_01_SP_INTERROMPERODADA.md`: evidências do binder ADO de `sp_InterrompeRodada`, resultado da busca pelo corpo T-SQL e lacunas ainda bloqueadas.
