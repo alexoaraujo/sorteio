@@ -79,6 +79,7 @@ Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identif
 - `11_SQL/ETAPA_02_SP_RESTARTAVENDARODADA.md`: contrato ADO de `sp_RestartaVendaRodada` e análise dos limites para determinar se a retomada afeta somente vendas.
 - `11_SQL/ETAPA_03_SP_ATUSTATUSRODADA.md`: parâmetros, tipos e valores enviados a `sp_AtuStatusRodada`; semântica de estado ainda pendente.
 - `11_SQL/ETAPA_04_RODADAS_PAUSADAS.md`: SELECT histórico em `Rodadas_Pausadas`, vínculo com `Usuarios` e busca sem localizar escritores nos clientes examinados.
+- `11_SQL/ETAPA_05_CORRELACAO_BOLASRODADA_INTERRUPCAO.md`: correlação do comando por bola com os fluxos de interrupção/retomada e limites para provar preservação/anti-duplicidade.
 - `11_SQL/INSPECIONAR_DB_BINGO_READONLY.sql`: consultas somente leitura para extrair procedures, parâmetros, dependências, triggers, índices, constraints e marcadores de transação.
 - `12_TESTES/STATUS_EQUIVALENCIA.md`: plano e estado de equivalência.
 - `13_LACUNAS/RECUPERACAO_PENDENTE.md`: resposta atualizada aos oito itens pendentes.
