@@ -331,3 +331,13 @@ pseudocódigo anotado por VA, sem misturar a reconstrução com código original
 ## Revisão nativa dos controles Meta — 2026-12-13
 
 Consultar [reconstrução nativa e referências cruzadas](COM/RECONSTRUCAO_NATIVA_XREFS_META.md). Os quatro dumps (Bola, ZeraPainel, NumerosCartela e Sorteado) têm 1.635 endereços associados aos bytes PE originais; não constituem nova decodificação independente nem fontes VB6 originais. O slot _Label +0x144 corresponde a BackStyle (short), por correlação com IID e IDL externa. O limiar visual de quatro marcações em Sorteado é por grupo de cinco posições. Os callsites individuais no EXE permanecem pendentes; o designer do formulário confirma as duas instâncias.
+
+
+## Fontes dos controles Meta — revisão 13/12/2026
+
+- [ctrlPainel.reconstruido.ctl](ctrlPainel.reconstruido.ctl)
+- [ctrlCartela15.reconstruido.ctl](ctrlCartela15.reconstruido.ctl)
+- [Contratos, referências cruzadas e validação](COM/CONTRATOS_XREFS_E_FONTES_META.md)
+- [25 registros da TypeLib](COM/TYPELIB_MEMBROS_META.csv)
+
+Fontes VB6 reconstruídos, não originais; a geometria e a integração de eventos são aproximações. As chamadas do formulário foram correlacionadas pelo DISPID e os quatro métodos validados por desmontagem independente objdump; compilação VB6, Ghidra e compatibilidade binária não confirmadas. Project.vbp, .frm, .ctx, .123 e binários originais preservados.
