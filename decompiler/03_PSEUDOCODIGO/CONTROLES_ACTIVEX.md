@@ -48,9 +48,9 @@ Os valores de cor presentes no designer sao apenas o estado inicial; os metodos 
 Evidencias do corpo x86:
 
 1. O segundo argumento `p_Fl_Sorteada` e lido como WORD e comparado com zero.
-2. No ramo nao zero, o controle da bola indicada recebe a cor `CorUltimaSorteada` e uma propriedade booleana de enfase e ativada (slot COM `+0x144`; provavelmente `Font.Bold`).
+2. No ramo nao zero, o controle da bola indicada recebe a cor `CorUltimaSorteada` e uma propriedade booleana de enfase e ativada (slot COM `+0x144`; ainda sem nome (a hipótese `Font.Bold` não foi confirmada)).
 3. Se existe uma ultima bola armazenada, ela e recolorida com `CorSorteada`. O ramo nao mostra reset explicito do slot booleano `+0x144` para essa bola anterior.
-4. O numero atual e guardado no campo interno `Me+0x8C).
+4. O numero atual e guardado no campo interno `Me+0x8C`.
 5. No ramo zero, o numero indicado recebe `CorNaoSorteada` e a enfase e desativada.
 
 A identificacao do slot `+0x144` como `Font.Bold` e inferencia; o nome do membro COM ainda precisa ser confirmado pela correlacao TypeLib/DISPID/vtable. A distincao entre as tres cores e sustentada pelos nomes das propriedades e pelos campos que o metodo le.
