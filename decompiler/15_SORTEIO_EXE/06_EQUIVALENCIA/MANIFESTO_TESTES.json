@@ -123,10 +123,15 @@
       "entry": "TestarVisuaisDiagnostico",
       "count": 16,
       "expected": 16
+    },
+    {
+      "entry": "TestarRotinasBingo",
+      "count": 23,
+      "expected": 23
     }
   ],
-  "assertion_sites": 304,
-  "expected_evaluations": 358,
+  "assertion_sites": 327,
+  "expected_evaluations": 381,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -166,6 +171,12 @@
       "blob": "0712fd1a5bcbc312d9111e58717847abf11aeac4",
       "assertions": 16,
       "expected_evaluations": 16
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRotinasBingo.bas",
+      "blob": "fbd5fab94ae525ca7b429551dc4a07f15f1d79cf",
+      "assertions": 23,
+      "expected_evaluations": 23
     }
   ]
 }
