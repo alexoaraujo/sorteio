@@ -1,3 +1,5 @@
+> **Correção de 13/12/2026:** o binder VA 0x004A9530 executa SQL cliente parametrizado (adCmdText=1), não RPC. StatusRodada vem de arg_8, não é constante 2. O tipo ADO é adTinyInt (16), VT_I2; Fl_Interrompida é adInteger (3), VT_BOOL. A análise anterior abaixo é histórica e fica superada nestes pontos. Ver [consolidação](CONSOLIDACAO_BRANCHES_20261213.md).
+
 # Etapa 3 — recuperação de `sp_AtuStatusRodada`
 
 **Data da revisão:** 2026-12-13  
