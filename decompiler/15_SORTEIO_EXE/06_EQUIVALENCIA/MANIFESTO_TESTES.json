@@ -193,10 +193,15 @@
       "entry": "TestarDsxCatalogo",
       "count": 501,
       "expected": 501
+    },
+    {
+      "entry": "TestarAbreRsGrid",
+      "count": 25,
+      "expected": 25
     }
   ],
-  "assertion_sites": 1391,
-  "expected_evaluations": 1445,
+  "assertion_sites": 1416,
+  "expected_evaluations": 1470,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -320,6 +325,12 @@
       "blob": "9e011d6dc54709d67ea0584468a4e8813599066f",
       "assertions": 501,
       "expected_evaluations": 501
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRsGrid.bas",
+      "blob": "d6ce5188cf914113717ccfc739aedbd240d094c9",
+      "assertions": 25,
+      "expected_evaluations": 25
     }
   ],
   "static_dsx_indirect_review": {
@@ -403,6 +414,13 @@
     "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_RSGRID_FINAL.json",
     "checks": 9,
     "passed": 9,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_ado25_rsgrid_consolidacao": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_RSGRID_CONSOLIDACAO.json",
+    "checks": 15,
+    "passed": 15,
     "executed_vb6": 0,
     "affects_vb6_counts": false
   }

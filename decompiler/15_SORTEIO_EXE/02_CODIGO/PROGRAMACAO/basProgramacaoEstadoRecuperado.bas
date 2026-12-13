@@ -162,3 +162,44 @@ Public Function TextoQuantidadeRsGrid(ByVal RecordCount As Long) As String
     TextoQuantidadeRsGrid = Str$(Qt_Rodada) & " Rodada"
     If Qt_Rodada > 1 Then TextoQuantidadeRsGrid = TextoQuantidadeRsGrid & "s"
 End Function
+
+' 0049CBF4..0049DD52. Synthetic normal path only: dates already supplied,
+' no real ADO, field ownership, error resumption, SQL or grid mutation.
+' Trace names represent projected observable operations, not COM identities.
+Public Sub ProjetarAbreRsGrid(ByVal Datas As Variant, ByVal RecordCount As Long, _
+    ByVal BOF As Boolean, ByVal EOF As Boolean, ByRef Flags As Variant, _
+    ByRef Caption As String, ByRef Trace As String)
+    Dim F() As Integer, I As Long, Anterior As Date, Atual As Date
+    Dim Segundos As Long
+    Flags = Empty
+    Caption = vbNullString
+    Trace = "OpenOrigem|DesconectarOrigem|CopiarEsquema|OpenDestino|"
+    If Not IsEmpty(Datas) Then
+        ReDim F(LBound(Datas) To UBound(Datas))
+        For I = LBound(Datas) To UBound(Datas)
+            Atual = CDate(Datas(I))
+            Segundos = 0
+            If Anterior <> CDate(Empty) Then Segundos = DateDiff("s", Anterior, Atual)
+            F(I) = FlagInconsistenciaRsGrid(Anterior = CDate(Empty), Segundos)
+            Trace = Trace & "AddNew|CopiarCampos|Flag|Update|DataAnterior|DoEvents|MoveNext|"
+            Anterior = Atual
+        Next I
+        Flags = F
+    End If
+    Trace = Trace & "BOF|EOF|"
+    If RsGridDeveMoveFirst(BOF, EOF) Then Trace = Trace & "MoveFirst|"
+    Trace = Trace & "RecordCount|"
+    If RecordCount < -32768 Or RecordCount > 32767 Then Err.Raise 6
+    Caption = TextoQuantidadeRsGrid(RecordCount)
+    Trace = Trace & "Qt_Rodada|Caption|LimparAlias|CloseOrigem|NothingOrigem|DataSource|"
+End Sub
+
+' Handler selection only; never perform Resume outside the original frame.
+Public Function AcaoGuardRsGrid(ByVal Resultado As Long) As String
+    Select Case Resultado
+        Case 3: AcaoGuardRsGrid = "Raise"
+        Case 4: AcaoGuardRsGrid = "Resume"
+        Case 5: AcaoGuardRsGrid = "ResumeNext"
+        Case Else: AcaoGuardRsGrid = "ExitProc"
+    End Select
+End Function

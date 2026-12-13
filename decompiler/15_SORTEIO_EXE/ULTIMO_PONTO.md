@@ -99,3 +99,11 @@ O commit do próprio marcador é consultável no histórico da branch.
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
 Consolidar Abre_rsGrid em projeção completa e bancada sintética (incluindo erro, limites Integer, datas e ownership); ampliar def-use de retornos COM multiargumento/aliases ByRef e ciclo de vida rsGrid/rsProgramacao; validar argumentos restantes de Open/CreateParameter/Execute; seguir 660D7B78/660D826C/660D6BD9/660D6474 (evento), 660D9076 (fallback), 660D8F49/660D8D0B (pós-Invoke) e ownership IRecordInfo; resolver tabela de eventos e receptores; rastrear coleções Commands/Recordsets e def-use dos 11 recordsets pendentes; confirmar base absoluta envJogoBingo +6F8/+6FC e fluxo de seleção Resume do handler; analisar os helpers por nome e assinaturas brutas ainda não mapeadas; correlacionar defaults ADO com argumentos omitidos e completar aliases. Compilar ProbeRuntime/ProbeInvokePartial x86 em VM isolada; resolver helpers de mensagens de 660CDEEB e significado de 255 por evidência independente. Três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C, ABI/58 aliases. Consolidar fontes/recursos e compilar bancada isolada (1445 avaliações previstas). Sincronizar código, documentação, manifesto, cobertura, testes e marcador.
+
+## Consolidação posterior — Abre_rsGrid / ADO / DSX
+
+- [Relatório](02_CODIGO/PROGRAMACAO/REVISAO_RSGRID_CONSOLIDACAO.md), [ADO 113 sites](03_CONTRATOS/ADO_25_OPEN_EXECUTE_CREATEPARAM_XREF.csv), [23 pendentes](03_CONTRATOS/DSX_PENDENTES_PRIORIDADE_V2.csv), [validação](06_EQUIVALENCIA/VALIDACAO_RSGRID_CONSOLIDACAO.json). Projeção sintética e 25 novas asserções; 62 BAS, 8 classes, 31 suítes, 1416 sites, 1470 avaliações previstas, 0 executadas. A contagem anterior 1445 permanece histórico. Sem novos DSX ou certificação.
+
+## PRÓXIMO PONTO DE RETOMADA ATUALIZADO
+
+Rastrear as 11 referências de descritor/ControlInfo até chamadas com receptor envJogoBingo (incluindo base +6F8/+6FC), distinguir 03FE e outros DISPIDs coincidentes de ADO, resolver 12 comandos sem recordset e ampliar argumentos físicos dos 113 sites. Validar variantes de saída e ownership de Abre_rsGrid em VM VB6; executar 1470 avaliações e registrar log; não promover cobertura por teste sintético. Demais lacunas da seção anterior permanecem.

@@ -68,6 +68,7 @@ Module=basVendaVisualContratos; ..\02_CODIGO\SORTEIO\basVendaVisualContratos.bas
 Module=basEquivVendaVisual; basEquivVendaVisual.bas
 Module=basDsxCatalogoRecuperado; ..\02_CODIGO\DATAENVIRONMENT\basDsxCatalogoRecuperado.bas
 Module=basEquivDsxCatalogo; basEquivDsxCatalogo.bas
+Module=basEquivRsGrid; basEquivRsGrid.bas
 Startup="Sub Main"
 Name="SorteioEquivalencia"
 ExeName32="SorteioEquivalencia.exe"
