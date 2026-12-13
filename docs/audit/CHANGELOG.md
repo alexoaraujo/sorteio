@@ -8,3 +8,12 @@
 - Call site de Proc_15_20 em Proc_15_19 (linha 17.433) recuperado; argumentos descompilados preservados, sem interpretação semântica.
 - Inventário ampliado para 62 objetos SQL nomeados em SQL-OBJECTS.csv, incluindo rsqry, rssp, rs, qry e sp_*.
 - Atualizados SORTEIO-ALGORITHM.md, SQL-SCHEMAS.md, PEOS-MATRIX.md, EVIDENCE-REGISTER.csv, README.md e NEXT-STEPS.md.
+
+
+## 2026-12-12 — Evidência I: ambiguidade de argumentos do descompilador
+
+- Sorteio.bas apresenta Randomize(10) e Rnd(10) na Proc_15_20.
+- Gerencial.bas apresenta Date(8) em código descompilado, embora Date seja intrinsic VB6 sem argumento.
+- Portanto, argumentos numéricos exibidos pelo descompilador podem ser artefatos/metadata da chamada; não se declara semente fixa 10.
+- Semente, inicialização PRNG e determinismo continuam pendentes de confirmação em assembly/metadata.
+- Atualizados SORTEIO-ALGORITHM.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
