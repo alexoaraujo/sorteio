@@ -64,7 +64,7 @@
 "ADO","004AAF50","sp_RestartaVendaRodada","contrato_ADO","02_CODIGO/ADO/BINDERS_CORPOS_E_ERROS.md","02_CODIGO/ADO/basQryBingoContratos.bas"
 "ADO","004AB930","sp_AtuTempoRodada","contrato_ADO","02_CODIGO/ADO/BINDERS_CORPOS_E_ERROS.md","02_CODIGO/ADO/basQryBingoContratos.bas"
 "ADO","004AC310","rsInfoRodadaAtual","contrato_ADO","02_CODIGO/ADO/BINDERS_CORPOS_E_ERROS.md","02_CODIGO/ADO/basQryBingoContratos.bas"
-"INICIALIZACAO","004ACC40","Main","fluxo_parcial","02_CODIGO/INICIALIZACAO/MAIN_RECONSTRUCAO.md",""
+"INICIALIZACAO","004ACC40","Main","parcial","02_CODIGO/INICIALIZACAO/MAIN_RECONSTRUCAO.md","02_CODIGO/INICIALIZACAO/basInicializacaoRecuperada.bas"
 "ROTINAS_SQL","00481A90","ConfiguraFormSQL","rastreado_sem_traducao","02_CODIGO/ROTINAS_SQL/PROCEDIMENTOS_RECONSTRUCAO.md",""
 "ROTINAS_SQL","004833F0","FormataData","adaptador_caminho_normal","02_CODIGO/ROTINAS_SQL/PROCEDIMENTOS_RECONSTRUCAO.md","02_CODIGO/ROTINAS_SQL/basFormataDataRecuperada.bas"
 "ROTINAS_SQL","00483880","VersaoModulo","rastreado_sem_traducao","02_CODIGO/ROTINAS_SQL/PROCEDIMENTOS_RECONSTRUCAO.md",""
