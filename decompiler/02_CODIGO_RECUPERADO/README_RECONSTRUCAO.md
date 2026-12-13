@@ -302,3 +302,27 @@ Foram analisados os exports `ctrlPainel.123` e `ctrlCartela15.123`, seus blobs `
 Documentacao detalhada: [CONTROLES_ACTIVEX.md](../03_PSEUDOCODIGO/CONTROLES_ACTIVEX.md).
 
 Os arquivos brutos `.123`, `.ctx`, metadados e binarios OCX nao foram alterados. Nenhum componente foi executado. A identificacao de slots COM, eventos privados e significado funcional de "armado" ainda depende de correlacao TypeLib/vtable e dos chamadores.
+
+ 
+## Revisao dos OCX/DLL/TLB — 2026-12-13
+
+A pasta `COM/` recebeu uma revisao estatica dos 31 artefatos da pasta
+`Sorteio/`: 30 PE32 x86 e uma Type Library standalone. Foram correlacionados
+imports, strings ANSI, TypeLibs e referencias do `Project.vbp`/forms.
+
+Novos documentos:
+- `COM/ANALISE_ESTATICA_BINARIOS_2026-12-13.md`: achados por binario,
+  componentes Meta, Sheridan, Apex, SoftArtisans e runtimes.
+- `COM/RECUPERACAO_CODIGO_NATIVO.md`: estado real da decompilacao por
+  componente e limites.
+- `COM/REFERENCIAS_BINARIOS.csv`: matriz de proveniencia por blob Git.
+- `COM/INVENTARIO_BINARIOS.csv`, `COM/TYPELIBS.md` e demais relatórios
+  COM continuam sendo os inventários e contratos de referência.
+
+Os dois controles Meta já possuem dumps de assembly x86 (.123), contextos
+OLE (.ctx) e stubs de assinatura. Nesta revisão não foi reivindicada
+decompilação integral de OCXs comerciais. Strings de BeforeUpdate,
+AfterUpdate, BatchUpdate, CancelUpdate, IRowsetUpdate, SMTP e demais
+recursos indicam capacidade/interface, não execução efetiva pelo Sorteio.
+O próximo alvo de código é traduzir os dumps dos controles Meta em
+pseudocódigo anotado por VA, sem misturar a reconstrução com código original.
