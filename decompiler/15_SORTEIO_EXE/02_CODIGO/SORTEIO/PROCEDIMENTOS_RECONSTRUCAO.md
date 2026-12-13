@@ -2827,3 +2827,8 @@ Consultar [REVISAO_PRIORITARIA_ESTADO.md](REVISAO_PRIORITARIA_ESTADO.md) para os
 ## Revisão de agenda e consultas
 
 Quatro novos recortes: Form_Unload (004B6F90), VerRodadaJogoValido (004CFD50), ProxSorteio (004D5EC0) e ProximaProgramacao (004D6DA0); ver [relatório](REVISAO_AGENDA_CONSULTAS.md) e [fonte](basAgendaEstadoRecuperado.bas). Inclui refinamento da concatenação do título de Form_Load e hipótese chkEnviarEmail, sem afirmar nomes de DISPIDs ainda não confirmados.
+
+
+## Revisão de eventos visuais e binders auxiliares
+
+[REVISAO_EVENTOS_VISUAIS_BINDERS.md](REVISAO_EVENTOS_VISUAIS_BINDERS.md): recortes dos oito procedimentos 004B1690, 004B3B00, 004BCDF0, 004BF5E0, 004CE2B0, 004D38A0, 004D4230 e 004D64C0. [basEventosVisuaisRecuperados.bas](basEventosVisuaisRecuperados.bas) contém formatação, gates, argumentos de comandos e chamadas aos controles próprios em mocks. Não são corpos integrais. A comparação com TypeLib confirma Bilhete.Inicializa/NumerosCartela e Painel.ZeraPainel já mapeados nos OCXs.
