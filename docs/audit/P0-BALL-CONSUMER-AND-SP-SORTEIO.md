@@ -49,41 +49,59 @@ Em Sorteio.bas, linha 22.384, Proc_15_38_4D0750 chama Proc_0049EF10. O endereço
 
 O contexto de erro do binder registra sp_SORTEIO e qryBINGO. A chamada é feita dentro do fluxo SortearBola, após selecionar e atualizar a bola atual.
 
-### Argumentos e parâmetros
+### Argumentos e contrato ADO reconstruído
 
-O chamador passa sete referências, na ordem de parâmetros do binder:
+O chamador passa sete referências ao binder. A desmontagem x86 dos sete call sites CreateParameter recupera separadamente DataTypeEnum, ParameterDirectionEnum, Size e o VARTYPE do valor inicial. Esses domínios não devem ser confundidos.
 
-| Parâmetro do binder | Origem no chamador | Evidência / semântica |
-|---|---|---|
-| ID_Rodada | endereço de Me+0x70 | o binder dereferencia o primeiro argumento e o associa ao parâmetro inteiro |
-| BolaSorteada | var_EC | BSTR de NBolaAtual convertido para I2 e UI1 |
-| Fl_Cancelar | var_F0 | inicializado em zero no fluxo normal observado |
-| Cd_Jogada | var_30 | slot mapeado; origem do valor ainda não resolvida |
-| Qt_JogadoresParaBater | var_28 | slot mapeado; usado após a chamada na mensagem “para bater o prêmio” |
-| Cartela | var_24 | BSTR passado a Proc_15_41 para processamento da cartela |
-| FimRodada | var_2C | verificado após a chamada; controla o caminho de finalização |
+| Parâmetro | Origem no chamador | Tipo ADO | Direção ADO | Size | VARTYPE do valor inicial |
+|---|---|---|---|---:|---|
+| ID_Rodada | endereço de Me+0x70 / arg_8 | adInteger (3) | adParamInput (1) | 0 | VT_I4 (3) |
+| BolaSorteada | var_EC, obtido de NBolaAtual | adUnsignedTinyInt (17) | adParamInput (1) | 0 | VT_UI1 (17) |
+| Fl_Cancelar | var_F0 | adInteger (3) | adParamInput (1) | 0 | VT_BOOL (11) |
+| Cd_Jogada | var_30 | adInteger (3) | adParamOutput (2) | 0 | VT_I2 (2) |
+| Qt_JogadoresParaBater | var_28 | adInteger (3) | adParamOutput (2) | 0 | VT_I2 (2) |
+| Cartela | var_24 | adVarChar (200) | adParamOutput (2) | 255 | VT_BSTR (8) |
+| FimRodada | var_2C | adInteger (3) | adParamOutput (2) | 0 | VT_BOOL (11) |
 
-Todos os seis argumentos explícitos e o campo ID_Rodada são passados por referência. A direção ADO (Input, Output ou InputOutput) de cada parâmetro não foi resolvida. O fato de FimRodada ser verificado após o binder sugere saída ou atualização por referência, mas isso não basta para determinar sua direção.
+As sete chamadas CreateParameter estão em VAs 0x0049F207, 0x0049F387, 0x0049F509, 0x0049F697, 0x0049F819, 0x0049F99F e 0x0049FB21. Os argumentos nativos indicam três parâmetros Input e quatro Output. O arquivo SP-SORTEIO-ADO-PARAMETERS.csv contém a matriz detalhada.
+
+Correções em relação à leitura anterior:
+- Fl_Cancelar é adInteger, embora o valor inicial seja VT_BOOL.
+- Cd_Jogada e Qt_JogadoresParaBater são adInteger, não adSmallInt.
+- Cartela é adVarChar(255), não adBSTR.
+- FimRodada é adInteger Output, embora o valor inicial seja VT_BOOL.
+
+Os seis argumentos explícitos e o campo ID_Rodada são passados por referência. A rotina lê os quatro parâmetros Output depois de Execute. A conversão final dos valores VARIANT de volta aos tipos/endereços do chamador ainda precisa ser rastreada.
 
 ### Lacuna sobre BolaNum
 
 O binder tem sete nomes únicos e não inclui um parâmetro chamado BolaNum. O contador QtBolaSorteada existe no formulário, mas não aparece como parâmetro separado nessa chamada. A posição BolaNum pode ser derivada dentro de sp_SORTEIO ou por outro estado SQL; sem o corpo T-SQL não é possível concluir.
 
-## 4. Execução ADO do procedimento
+## 4. Execução ADO e tratamento dos parâmetros
 
-O binder não para na preparação dos parâmetros. O objeto ADO Command é configurado e executado:
+A sequência de chamadas corresponde à interface ADO Command15 baseada em _ADO. A identificação é estática, pela ordem dos métodos na vtable e pelos argumentos nativos; a versão exata do provider/TypeLib carregado em runtime não foi executada nem validada.
 
-| Etapa | Evidência x86 | Interpretação |
-|---|---|---|
-| ActiveConnection | VA 0x0049F050; vtable +0x28 | put_ActiveConnection |
-| CommandType | VA 0x0049F0A0; vtable +0x50; argumento 4 | adCmdStoredProc |
-| CommandText | VA 0x0049F0F0; vtable +0x30; ponteiro 0x0041D89C | string literal sp_SORTEIO |
-| Parameters | VA 0x0049F160; vtable +0x4C | acesso à coleção de parâmetros |
-| Execute | VA 0x004A08EB; raw offset 0x000A08EB; vtable +0x44 | execução do Command |
+| VA / raw offset | Vtable | Método identificado | Evidência |
+|---|---:|---|---|
+| 0x0049F050 | +0x28 | Command.put_ActiveConnection | recebe a referência global em 0x004DC0A8 |
+| 0x0049F0A0 | +0x50 | Command.put_CommandType | recebe 4 = adCmdStoredProc |
+| 0x0049F0F0 | +0x30 | Command.put_CommandText | recebe a string sp_SORTEIO em VA 0x0041D89C |
+| 0x0049F160 | +0x4C | Command.get_Parameters | obtém a coleção |
+| 0x0049F207–0x0049FB21 | +0x48 | Command.CreateParameter | sete chamadas, uma por parâmetro |
+| chamadas repetidas | +0x28 | Parameters.Append | acrescenta cada objeto Parameter à coleção |
+| 0x0049FC0B | +0x40 | Command.put_Prepared | recebe -1 (True) |
+| 0x0049FC95 | +0x44 | Command.Execute | ramo de inicialização do Command |
+| 0x004A08EB | +0x44 | Command.Execute | ramo de reutilização do Command |
 
-A ordem da vtable foi correlacionada à interface ADO Command em https://fossies.org/linux/wine/dlls/msado15/command.c. O valor 4 para adCmdStoredProc é confirmado em https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/commandtypeenum.
+Na ramificação de reutilização, o binder acessa a coleção por nome com Parameters.Item (vtable +0x30) e define Parameter.Value (vtable +0x2C). Depois de Execute, lê Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada usando Parameters.Item e Parameter.get_Value (vtable +0x28). Isso confirma a leitura dos quatro parâmetros Output; o copyback/conversão final para a memória do chamador ainda precisa ser concluído.
 
-**Conclusão atualizada:** sp_SORTEIO é efetivamente executado por ADO no fluxo SortearBola. O corpo T-SQL ainda não está disponível; portanto, não se afirma que o comando grave em BolasRodada.
+### Argumentos de Execute
+
+Os dois call sites de Command.Execute passam Options=-1 e dois Variants opcionais marcados como VT_ERROR com scode=0x80020004 (DISP_E_PARAMNOTFOUND): RecordsAffected e Parameters não são fornecidos explicitamente. O método usa os valores já armazenados na coleção Command.Parameters. O retorno Recordset é recebido pelo binder, mas o corpo T-SQL e os efeitos no banco continuam desconhecidos.
+
+A ordem dos métodos foi confrontada com as definições ADO Command15/_ADO, _Parameter e Parameters em Wine msado15 IDL e MinGW adoint.h. Os valores de tipos, direções e assinatura CreateParameter(Name, Type, Direction, Size, Value) são compatíveis com DataTypeEnum, ParameterDirectionEnum e CreateParameter na documentação Microsoft Learn.
+
+**Conclusão:** o binder executa estaticamente sp_SORTEIO por ADO em cada chamada por bola. A prova do método Execute não revela o corpo T-SQL nem demonstra INSERT/UPDATE em BolasRodada.
 
 ## 5. Correlação com o DDL de BolasRodada
 
@@ -127,7 +145,7 @@ Proc_15_41_4D38A0, chamada depois do binder, processa a string de cartela e cham
 - A finalização consulta ganhadores e constrói atualização de Jogador.Premios.
 
 ### Ainda não comprovado
-- Direção e valores de saída dos parâmetros.
+- Conversão/copyback exato dos quatro parâmetros Output para as referências do chamador.
 - Corpo T-SQL de sp_SORTEIO.
 - Se sp_SORTEIO grava em BolasRodada e como gera Chave e calcula BolaNum.
 - Conversão Fl_Cancelar/adBoolean para Fl_Cancelada/int.
@@ -137,11 +155,12 @@ Proc_15_41_4D38A0, chamada depois do binder, processa a string de cartela e cham
 - Equivalência runtime e estatística do PRNG.
 
 ## 8. Próximo gate P0
-1. Determinar a direção ADO (Input/Output/InputOutput) e os valores lidos de volta para os sete parâmetros.
+1. Rastrear a coerção e o copyback dos quatro parâmetros Output para as referências originais; validar especialmente FimRodada (ADO int → flag VB6) e Cartela (adVarChar(255) → BSTR).
 2. Recuperar o corpo T-SQL de sp_SORTEIO do banco histórico, backup ou script de implantação.
 3. Demonstrar o DML em BolasRodada e como são gerados Chave e BolaNum.
-4. Reconciliar Fl_Cancelar com Fl_Cancelada e reconstruir transação, cancelamento, rollback e recuperação.
-5. Correlacionar cada execução com QtBolaSorteada, NBolaAtual, ID_Rodada e finalização de ganhadores.
-6. Só depois preparar testes negativos e de equivalência em ambiente isolado.
+4. Reconciliar Fl_Cancelar (adInteger com valor VT_BOOL) com Fl_Cancelada int, incluindo valores 0/-1/1 e semântica de cancelamento.
+5. Reconstruir transação, atomicidade, idempotência, rollback e recuperação.
+6. Correlacionar cada Execute com QtBolaSorteada, NBolaAtual, ID_Rodada e finalização de ganhadores.
+
 
 A auditoria permanece READ-ONLY. Nenhum arquivo original, banco ou ambiente de produção foi alterado.
