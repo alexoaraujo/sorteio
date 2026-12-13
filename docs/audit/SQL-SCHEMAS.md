@@ -2,7 +2,7 @@
 
 ## Fontes e limites
 
-Foram examinados os anexos dbBingo.sql e dvVideoBingo.sql. Os arquivos não estão na árvore Git main e não foram adicionados ao repositório nesta publicação. São scripts DDL; não representam uma captura comprovada do banco em execução e não contêm registros de negócio.
+Foram examinados os anexos dbBingo.sql e dvVideoBingo.sql e o relatório AUDITORIA_DATABASE_COMPLETA.txt.rpt. Os dois primeiros são scripts DDL; o terceiro é um inventário de metadados do banco lógico dbBingo, sem registros de negócio. Nenhum MDF/BAK foi fornecido nesta etapa.
 
 ## Contagem de objetos
 
@@ -205,10 +205,24 @@ dvVideoBingo.sql contém, entre outras:
 
 Não se deve confundir JogoSorteio do vídeo-bingo com BolasRodada do bingo convencional.
 
+## Snapshot de metadados dbBingo — Evidência DB-001
+
+O relatório `AUDITORIA_DATABASE_COMPLETA.txt.rpt` foi extraído em 2026-12-13 00:53:29.970. Seu SHA-256 é `62e8bd3414d5e0c6339d89552c16162e0b723e3b72b435f747cda4face474da3` (3.675.866 bytes; 1.688 linhas). O nome lógico reportado é `dbBingo`; a solicitação menciona o arquivo físico `vbBingo.mdf`, mas o relatório não fornece o caminho de `sys.database_files`, portanto a associação ainda não está comprovada.
+
+O inventário contém 177 objetos listados no schema dbo e 1.279 colunas associadas a esses objetos. A consulta de colunas também retorna sete colunas de `dtproperties`, fora da lista dos 177 objetos, totalizando 1.286 linhas. Assim, as contagens agregadas do DDL `dbBingo.sql` (177 tabelas/1.279 colunas) coincidem com as do snapshot. A igualdade de contagens não substitui a comparação coluna a coluna. Os oito nomes com prefixo `view_` são declarados como `CREATE TABLE` no DDL; não devem ser tratados como views apenas pelo nome.
+
+O cabeçalho registra compatibility level 80, collation `Latin1_General_CI_AS`, recovery SIMPLE, estado ONLINE, MULTI_USER e `is_read_only=0`. O status `READ-ONLY INVENTORY COMPLETED` descreve o método de extração, não a propriedade read-only do banco.
+
+O relatório retorna uma PK clustered/unique e um default, ambos em `dtproperties`; zero FK, zero check constraints, zero rules, zero triggers, zero parâmetros de objetos, zero dependências e zero synonyms. As duas linhas de índice correspondem às colunas `id` e `property` do mesmo índice `pk_dtproperties`. Não há PK/FK/índice/default nas tabelas de negócio examinadas. A seção de definições contém somente o default constraint de `dtproperties`; nenhum corpo de `sp_SORTEIO` foi recuperado. O relatório é de metadados e não contém linhas de dados.
+
+A estrutura de `BolasRodada` confirma cinco colunas NOT NULL; `Chave` não é IDENTITY e não possui DEFAULT, e `BolaNum` não é identity, calculada ou default. `GanhadoresRodada.Fl_Cancelada` é `char(10) NULL`, ao contrário de `BolasRodada.Fl_Cancelada int NOT NULL`. `Rodadas` tem 38 colunas, incluindo `Dt_FimRodada datetime NULL` e `Fl_Interrompida smallint NOT NULL`; `JOGADOR` tem 46 colunas, incluindo `PREMIOS money NOT NULL` e `PremioLiquido money NOT NULL`.
+
+A análise detalhada, os limites e as pendências estão em [DBBINGO-SNAPSHOT-20261213.md](DBBINGO-SNAPSHOT-20261213.md). O parser reproduzível está em `tools/audit/parse_db_bingo_report.py`.
+
 ## Conclusões e pendências
 
-1. Os scripts não fornecem corpos T-SQL de procedures, triggers, functions ou views.
-2. Não há PK/FK/indexes declarados na extração examinada; a integridade pode depender de lógica externa, mas isso precisa de evidência.
+1. Os DDLs não fornecem corpos T-SQL; o snapshot também não recupera o corpo de sp_SORTEIO (a seção de definições retorna apenas o default constraint de dtproperties).
+2. Não há PK/FK/índices declarados nas tabelas de negócio examinadas; o único índice/PK inventariado pertence a dtproperties. A integridade pode depender de lógica externa, mas isso precisa de evidência.
 3. A relação entre BolasRodada, Rodadas, Programacao e Rodada_Jogadas ainda não está formalmente garantida por constraints.
 4. A persistência de bolas deve ser rastreada em consultas ADO, componentes COM, DLLs e fontes adicionais.
 5. Cálculos financeiros exigem implementação original e fluxos de atualização, não apenas nomes e tipos das colunas.
