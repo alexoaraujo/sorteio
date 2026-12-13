@@ -62,9 +62,11 @@ A análise de strings UTF-16LE do executável recuperou um comando de leitura as
 
 Offsets no arquivo Sorteio.exe: rsAcompanhaRodada em 121.624; texto SQL em 121.664. A consulta comprova leitura de BolasRodada, com parâmetros ID_Rodada e limite de BolaNum, filtrando Fl_Cancelada = 0 e selecionando o maior BolaNum acima do limite informado.
 
+O DDL dbBingo.sql define exatamente: Chave int NOT NULL; ID_Rodada int NOT NULL; BolaNum tinyint NOT NULL; BolaSorteada tinyint NOT NULL; Fl_Cancelada int NOT NULL. Não declara PK, FK ou índice para essa tabela. Os tipos ID_Rodada/adInteger e BolaSorteada/adUnsignedTinyInt do binder qryBINGO/sp_SORTEIO são compatíveis com as colunas ID_Rodada int e BolaSorteada tinyint. Essa compatibilidade valida tipos caller-side, não a implementação da procedure.
+
 O executável também contém 24 nomes com prefixo sp_, incluindo sp_SORTEIO, sp_BolaSorteada, sp_NovaRodada, sp_ProvaveisCartelas, sp_PausaRodada, sp_FinalizaRodada, sp_CompraCartelas, sp_EfetivaCompraCartelas, sp_AtuStatusRodada e sp_InterrompeRodada. A lista integral está em SQL-DEPENDENCIES.csv. O inventário ampliado de 62 objetos de consulta, recordset e procedure está em SQL-OBJECTS.csv.
 
-Esses nomes não são definições de procedure. Nenhum corpo correspondente foi localizado nos dois DDLs. sp_BolaSorteada é candidata a writer de BolasRodada, mas seu contrato e corpo continuam ausentes. A consulta recuperada é somente SELECT; não prova INSERT/UPDATE.
+Esses nomes não são definições de procedure. Nenhum corpo CREATE/ALTER PROCEDURE, VIEW, TRIGGER ou FUNCTION foi localizado nos dois DDLs examinados. Também não foram localizadas declarações de PK, FK ou CREATE INDEX em dbBingo.sql. sp_BolaSorteada é candidata a writer de BolasRodada, mas seu contrato e corpo continuam ausentes. A consulta recuperada é somente SELECT; não prova INSERT/UPDATE.
 
 A ordem por BolaNum sugere, mas não prova, que BolaNum seja ordinal da sequência e BolaSorteada o valor extraído. Essa interpretação deve ser confirmada pela assinatura de sp_BolaSorteada e pelos consumidores da tabela.
 
