@@ -1,14 +1,14 @@
 # ÚLTIMO PONTO — Sorteio Decompiler
 
 Data: 13/12/2026. Branch: decompiler.
-Base da revisão: f50ef735f90bc37def26cb4cc9bfb07da4b20836.
-Último commit de conteúdo antes deste marcador: 614899776c250cb1b10d568e0022f5dcf7f16c83.
+Base da revisão: 47993cc44c0dff5e567ce4575ddc0c7ddfb22b4e.
+Último commit de conteúdo antes deste marcador: aa9b164dfbe1af6ac1176377b88769e65907d8f5.
 O commit do próprio marcador é consultável no histórico da branch.
 
 ## Estado verificado
 
 - 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
-- 55 módulos BAS, 8 classes, 27 suítes, 762 sites, 816 avaliações previstas, 0 executadas em VB6.
+- 57 módulos BAS, 8 classes, 28 suítes, 829 sites, 883 avaliações previstas, 0 executadas em VB6.
 - ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
 - TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
 - 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
@@ -27,6 +27,9 @@ O commit do próprio marcador é consultável no histórico da branch.
 
 - [Agenda e MethodLinks](02_CODIGO/SORTEIO/REVISAO_AGENDA_METHODLINKS.md), [122 links](03_CONTRATOS/FORM_METHODLINKS_V2.csv), [16 chamadas](03_CONTRATOS/FORM_AGENDA_CALLS.csv), [cobertura dos 18 arquivos](00_INVENTARIO/COBERTURA_ARQUIVOS.csv). 104 JMP, 18 acessos de campo; 113/142 parciais ou adaptadores; zero certificados.
 
+
+- [Propriedades/agenda](02_CODIGO/SORTEIO/REVISAO_PROPRIEDADES_AGENDA.md), [18 acessores](03_CONTRATOS/FORM_PUBLIC_PROPERTIES.csv), [122 links V3](03_CONTRATOS/FORM_METHODLINKS_V3.csv), [validação](06_EQUIVALENCIA/VALIDACAO_PROPRIEDADES_AGENDA.json). 9 propriedades, 5 bases ancoradas, +730 cmdPause_Click e +770 CalcValores; 19 Caption vazios e 10 de venda. 004D64C0 separa UPDATE Rodada_Config e legenda/binder 004A3230; comparação semântica pendente. Cobertura atualizada sem elevar status.
+
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
-Consolidar 18 thunks de campo com nomes de propriedades e descritores FuncTypeDesc, conferir bases dos outros formulários e efeitos de +730/+770. Resolver semântica de DateDiff/VarCmpGt/VarTstGt em 004D64C0, mapear binder 004A3230 e destinatário de UPDATE, completar modelos de LimpaTela/VerValoresVenda. Compilar ProbeRuntime e bancada VB6 (816 previstas), aliases 58 pendentes, completar DSX/ADO e dez procedimentos sem tradução. Atualizar marcador.
+Conferir cinco bases MethodLink candidatas (envJogoBingo, frmConfigGeralRodada, frmFundo, frmImgBola, frmProgramacao); recuperar slots +1C8 de _Label e setters de geometria/imagem de LimpaTela, índices de lblBolasRecentes, cadeia ADO do DataEnvironment em VerValoresVenda, consolidar declarações públicas com os formulários reconstruídos. Completar DSX/ADO e corpos de Form_Load/IniciaRodada/FinalizarRodada. Compilar fixture ProbeRuntime e bancada VB6 (883 previstas) em ambiente isolado, resolver ABI/58 aliases. Dez corpos sem tradução; atualizar marcador e cobertura.
