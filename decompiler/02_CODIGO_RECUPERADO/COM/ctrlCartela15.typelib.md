@@ -1,40 +1,46 @@
-# ctrlCartela15.ocx — contrato COM recuperado
+# TypeLib — ctrlCartela15.ocx
 
-- PE32 x86; file version 1.01; ProductName ctrlCartela15; CompanyName Meta.
-- TypeLib MSFT Cartela15 5.0, LCID 1033, 3 TypeInfos.
-- LIBID {F58E820D-BB1C-40E4-8223-6BC5DDE1E398}
-- Coclass ctrlCartela15 CLSID {A727D19C-D32F-49BD-B7AB-F66430D7DAFA}
-- Dispatch interface _ctrlCartela15 IID {0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E}, 20 funcs.
-- Source/event interface __ctrlCartela15 IID {E4049465-83C2-45B3-B5D5-6C440FDBBD6A}, 0 funcs.
+## Proveniência
 
-## API publica reconstruida
+- Binário: \`Sorteio/ctrlCartela15.ocx\`.
+- Recurso PE \`TYPELIB\`: file offset \`0x10754\`, tamanho \`3532\` bytes.
+- TypeInfo principal \`_ctrlCartela15\`, IID \`{0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E}\`, 20 FUNCINFOs.
+- Interface-fonte \`__ctrlCartela15\`: zero funções declaradas.
 
-- Metodos: Inicializa (6 argumentos), TrocaCores (8), NumerosCartela (3),
-  Sorteado (1).
-- Propriedades: CorTitulo, CorTitulo_Fundo, CorPadrao_Numero,
-  CorPadrao_Fundo, CorSorteado_Numero, CorSorteado_Fundo,
-  CorArmado_Numero, CorArmado_Fundo.
-- Total: 4 metodos + 8 pares Property Get/Let = 20 funcoes no TypeLib.
+## Métodos públicos
 
-Enderecos no stub existente:
-- Inicializa 0x1100BB40; TrocaCores 0x1100BE90.
-- NumerosCartela 0x1100C730; Sorteado 0x1100CB30.
-- Propriedades: 0x1100D3C0 a 0x1100DCB0 (ver ctrlCartela15.assinaturas.cls).
+| Membro | DISPID | VtableOffset | Parâmetros |
+|---|---:|---:|---|
+| Inicializa | 0x60030009 | 0x7A4 | 6 × Optional ByRef Variant |
+| TrocaCores | 0x6003000A | 0x7A8 | 8 × Optional ByRef Variant |
+| NumerosCartela | 0x6003000D | 0x7AC | ByRef SAFEARRAY(BSTR), Integer, Optional ByRef BSTR |
+| Sorteado | 0x6003000E | 0x7B0 | Long |
 
-A form frmSorteioRandomico instancia Cartela15.ctrlCartela15 como Bilhete.
-Nao ha corpo nativo recuperado. O dump textual ctrlCartela15.txt nao consta
-em Sorteio/main; os tipos Variant e nomes sinteticos do stub sao placeholders.
+## Propriedades
 
+| Propriedade | DISPID | Let slot | Get slot | Tipo |
+|---|---:|---:|---:|---|
+| CorTitulo | 0x68030007 | 0x7B4 | 0x7B8 | Let ByRef OLE_COLOR; Get Long |
+| CorTitulo_Fundo | 0x68030006 | 0x7BC | 0x7C0 | Let ByRef OLE_COLOR; Get Long |
+| CorPadrao_Numero | 0x68030005 | 0x7C4 | 0x7C8 | Let ByRef OLE_COLOR; Get Long |
+| CorPadrao_Fundo | 0x68030004 | 0x7CC | 0x7D0 | Let ByRef OLE_COLOR; Get Long |
+| CorSorteado_Numero | 0x68030003 | 0x7D4 | 0x7D8 | Let ByRef OLE_COLOR; Get Long |
+| CorSorteado_Fundo | 0x68030002 | 0x7DC | 0x7E0 | Let ByRef OLE_COLOR; Get Long |
+| CorArmado_Numero | 0x68030001 | 0x7E4 | 0x7E8 | Let ByRef OLE_COLOR; Get Long |
+| CorArmado_Fundo | 0x68030000 | 0x7EC | 0x7F0 | Let ByRef OLE_COLOR; Get Long |
 
-## Revisão do binário — 2026-12-13
+## Semântica
 
-A inspeção PE confirmou PE32 x86, import de MSVBVM60.DLL e referências UserControl/VB6.OLB. O controle Meta é VB6 UserControl. Os dumps `.123`, `.ctx` e `.assinaturas.cls` continuam sendo a evidência disponível para os vinte membros; a tradução nativa completa ainda está pendente. Ver [RECUPERACAO_CODIGO_NATIVO.md](RECUPERACAO_CODIGO_NATIVO.md).
+- Inicializa declara seis Optional ByRef Variant na TypeLib, mas o corpo nativo não lê os argumentos. O formulário chama com argc=0; a rotina usa as cores já armazenadas.
+- TrocaCores recebe oito Optional ByRef Variant, testa parâmetros ausentes e reaplica a máscara chamando Sorteado.
+- NumerosCartela recebe SAFEARRAY(BSTR) unidimensional de 15 posições, máscara Integer e BSTR opcional para identificação/título. Popula a cartela e chama Sorteado internamente.
+- Sorteado recebe Long. O contador é reiniciado por grupo de cinco. Com quatro ou cinco posições marcadas no mesmo grupo, as restantes daquele grupo recebem CorArmado. Regra visual, não prova de regra de premiação.
 
-## Revisão nativa dos controles Meta — 2026-12-13
+## Chamadores no formulário
 
-Consultar [reconstrução nativa e referências cruzadas](RECONSTRUCAO_NATIVA_XREFS_META.md). Os quatro dumps (Bola, ZeraPainel, NumerosCartela e Sorteado) têm 1.635 endereços associados aos bytes PE originais; não constituem nova decodificação independente nem fontes VB6 originais. O slot _Label +0x144 corresponde a BackStyle (short), por correlação com IID e IDL externa. O limiar visual de quatro marcações em Sorteado é por grupo de cinco posições. Os callsites individuais no EXE permanecem pendentes; o designer do formulário confirma as duas instâncias.
+- Getter interno \`frmSorteioRandomico +0x39C\` → Bilhete.
+- Proc_15_21_4BCDF0 chama \`Bilhete.Inicializa()\`, DISPID 0x60030009, helper VA 0x004BDD2F.
+- Proc_15_41_4D38A0 chama \`Bilhete.NumerosCartela\`, DISPID 0x6003000D, helper VA 0x004D3C99.
+- Não há chamada direta localizada para TrocaCores ou Sorteado no listing do formulário. Sorteado é chamado internamente pelo slot +0x7B0.
 
-
-## Contrato confirmado diretamente no MSFT
-
-[TYPELIB_MEMBROS_META.csv](TYPELIB_MEMBROS_META.csv): 20 registros. Inicializa/TrocaCores = Variant opcionais ByRef; NumerosCartela = SAFEARRAY(BSTR) ByRef, Integer ByVal e String ByRef (flag optional); Sorteado = Long ByVal; propriedades = OLE_COLOR. Slot 0x7B0 = Sorteado. A análise anterior de tipos desconhecidos foi superada. [Referências cruzadas e fontes](CONTRATOS_XREFS_E_FONTES_META.md).
+Referências nativas: ctrlCartela15.123 linhas 1599–3236; relatório geral em \`decompiler/03_PSEUDOCODIGO/CORRELACAO_CONTROLES_FRM_TYPELIB.md\`.
