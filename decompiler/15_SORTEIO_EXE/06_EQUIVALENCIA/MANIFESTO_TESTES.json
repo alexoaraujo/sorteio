@@ -148,10 +148,15 @@
       "entry": "TestarControlesCompletos",
       "count": 116,
       "expected": 116
+    },
+    {
+      "entry": "TestarTDBInputs",
+      "count": 39,
+      "expected": 39
     }
   ],
-  "assertion_sites": 505,
-  "expected_evaluations": 559,
+  "assertion_sites": 544,
+  "expected_evaluations": 598,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -221,6 +226,12 @@
       "blob": "b1909852a2692708468352f2dfd26a8f2a3a2b7a",
       "assertions": 116,
       "expected_evaluations": 116
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTDBInputs.bas",
+      "blob": "4441870a43e85461f3367d5b3a4bdd44c7a73a71",
+      "assertions": 39,
+      "expected_evaluations": 39
     }
   ]
 }
