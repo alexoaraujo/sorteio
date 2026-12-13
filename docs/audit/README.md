@@ -18,25 +18,25 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 | Arquivos | 39 |
 | Tamanho total | 20.706.438 bytes |
 | Inventário | 4 EXE, 20 DLL, 10 OCX, 1 TLB, 2 TXT, 1 BAS, 1 VDD |
-| DataEnvironment / ADO | PARTIAL | Call site Proc_15_38 → Proc_11_0_49EF10; sete parâmetros por referência; vtable Execute e corpo SQL pendentes |
-| DataEnvironment / ADO | PARTIAL | Call site Proc_15_38 → Proc_11_0_49EF10; sete parâmetros por referência; vtable Execute e corpo SQL pendentes |
+| Código descompilado | 24.573 linhas em Sorteio.bas |
+| Objetos listados | 18 |
 | Entradas de procedimentos | 142 |
 
 ## Estado executivo
 
-| DataEnvironment / ADO | PARTIAL | Call site Proc_15_38 → Proc_11_0_49EF10; sete parâmetros por referência; vtable Execute e corpo SQL pendentes |
+| Frente | Estado | Evidência / impedimento |
 |---|---|---|
-| DataEnvironment / ADO | PARTIAL | Call site Proc_15_38 → Proc_11_0_49EF10; sete parâmetros por referência; vtable Execute e corpo SQL pendentes |
+| Baseline e manifesto Git | OBSERVED | Árvore main e blobs identificados |
 | Sorteio.exe | OBSERVED | PE32 x86, 909.312 bytes, SHA-256 conferido |
-| DataEnvironment / ADO | PARTIAL | Call site Proc_15_38 → Proc_11_0_49EF10; sete parâmetros por referência; vtable Execute e corpo SQL pendentes |
+| Código descompilado | OBSERVED | Sorteio.bas, Sorteio.txt e Sorteio.vdd |
 | SortearTodasBolas | PARTIAL | Fisher–Yates 1..90 reconstruído em assembly; consumo, filtros externos e persistência pendentes |
-| BolasRodada | PARTIAL | Consumidor SortearBola chama o binder qryBINGO/sp_SORTEIO por bola; DML, transação e vínculo com BolaNum ainda não comprovados |
-| DataEnvironment / ADO | PARTIAL | Call site Proc_15_38 → Proc_11_0_49EF10; sete parâmetros por referência; vtable Execute e corpo SQL pendentes |
+| BolasRodada | PARTIAL | Consumidor SortearBola chama qryBINGO/sp_SORTEIO por bola; DML, transação e vínculo com BolaNum ainda não comprovados |
+| DataEnvironment / ADO | PARTIAL | Call site Proc_15_38 → Proc_11_0_49EF10; sete parâmetros por referência; vtable de execução e corpo SQL pendentes |
 | Esquema dbBingo | OBSERVED | 177 tabelas, 1.279 colunas |
 | Esquema dvVideoBingo | OBSERVED | 105 tabelas, 779 colunas |
-| BolasRodada | PARTIAL | Consumidor SortearBola chama o binder qryBINGO/sp_SORTEIO por bola; DML, transação e vínculo com BolaNum ainda não comprovados |
+| SQL inline do Sorteio.bas | PARTIAL | 45 linhas com tokens SQL; não há referência literal a BolasRodada |
 | OCX / DLL / TLB | PARTIAL | Inventário PE estático de 10 OCX, 20 DLL e 1 TLB; interfaces completas e runtime pendentes |
-| DataEnvironment / ADO | PARTIAL | Call site Proc_15_38 → Proc_11_0_49EF10; sete parâmetros por referência; vtable Execute e corpo SQL pendentes |
+| Cálculos financeiros | PARTIAL | Proc_15_40 constrói UPDATE de Jogador.Premios; IR, acumulado, receita e fórmulas completas ainda não certificados |
 | Crédito e saque | BLOCKED | Estruturas SQL identificadas; fluxos e transações não reconstruídos |
 | Equivalência funcional | HOLD | Sem testes de equivalência reproduzíveis |
 
@@ -67,10 +67,9 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 
 - [P0-DATAENVIRONMENT.md](P0-DATAENVIRONMENT.md) — mapeamento DataEnvironment, ADO, imports PE e lacunas da persistência.
 - [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONSTRUCTION.md) — reconstrução x86 do array 1..90, PRNG e Fisher–Yates.
-- [P0-BALL-CONSUMER-AND-SP-SORTEIO.md](P0-BALL-CONSUMER-AND-SP-SORTEIO.md) — consumo por QtBolaSorteada, chamada ADO e parâmetros de sp_SORTEIO.
+- [P0-BALL-CONSUMER-AND-SP-SORTEIO.md](P0-BALL-CONSUMER-AND-SP-SORTEIO.md) — consumo por QtBolaSorteada, call site ADO e parâmetros de sp_SORTEIO.
 
-17. A desmontagem estática de Proc_15_20 confirma inicialização BSTR de 1 a 90 e Fisher–Yates descendente: j=Fix(i*Rnd())+1. Os ordinais #594/#593 do MSVBVM60.DLL são rtcRandomize/rtcRandomNext; os argumentos opcionais estão omitidos. O consumidor e a persistência continuam pendentes.
-
+17. A desmontagem estática de Proc_15_20 confirma inicialização BSTR de 1 a 90 e Fisher–Yates descendente: j=Fix(i*Rnd())+1. Os ordinais #594/#593 do MSVBVM60.DLL são rtcRandomize/rtcRandomNext; os argumentos opcionais estão omitidos.
 18. Proc_15_38_4D0750 incrementa QtBolaSorteada (Me+0x9C), lê a matriz em Me+0x90, atualiza NBolaAtual (Me+0xA0) e chama Proc_11_0_49EF10/qryBINGO com sp_SORTEIO. O chamador passa ID_Rodada por referência e seis argumentos adicionais; Fl_Cancelar=0 no fluxo normal. O DML em BolasRodada ainda não foi demonstrado.
 
 ## Limites da evidência
