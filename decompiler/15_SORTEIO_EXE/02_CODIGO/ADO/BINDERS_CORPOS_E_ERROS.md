@@ -694,7 +694,7 @@ Para sp_AtuInfoRodada_Config, 004A4FA6 e 004A5591 têm a mesma assinatura do Com
 
 ## Receptor COM e métodos ADO resolvidos
 
-A matriz de 463 chamadas está em [COM_VTABLE_CALLS_TIMERS_ADO.csv](../../03_CONTRATOS/COM_VTABLE_CALLS_TIMERS_ADO.csv); o resumo de 37 pares IID/slot está em [COM_VTABLE_SLOT_MAP.csv](../../03_CONTRATOS/COM_VTABLE_SLOT_MAP.csv). Para os binders, o caminho Command15 é:
+A matriz de 373 chamadas está em [COM_VTABLE_CALLS_TIMERS_ADO.csv](../../03_CONTRATOS/COM_VTABLE_CALLS_TIMERS_ADO.csv); o resumo de 37 pares IID/slot está em [COM_VTABLE_SLOT_MAP.csv](../../03_CONTRATOS/COM_VTABLE_SLOT_MAP.csv). Para os binders, o caminho Command15 é:
 
 - `+28 put_ActiveConnection`, `+30 put_CommandText`, `+40 put_Prepared`, `+50 put_CommandType`;
 - `+48 CreateParameter`, `+4C get_Parameters`, `+44 Execute`;
