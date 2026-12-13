@@ -3,33 +3,46 @@
 ' Interface _ctrlPainel IID {2490DFF7-10CB-4411-8094-7A394BAE4669}: dispatch, 5 funcs.
 ' Coclass ctrlPainel CLSID {759428A0-DF83-42C4-97B1-506EE538E17A}.
 ' Interface de eventos __ctrlPainel IID {0D8B5359-0764-4E9E-BA58-FA867D4E3CD4}: 0 funcs.
-' O TypeLib confirma 3 TypeInfos; ctrlPainel.txt confirma os 5 membros abaixo.
-' Tipos Variant sao placeholders; VARTYPE/DISPID e corpos nativos nao recuperados.
+' O TypeLib confirma 3 TypeInfos.
 ' FileVersion PE 1.00; ProductName ctrlPainel; CompanyName Meta.
 
-' Reconstituição de assinaturas baseada em Sorteio/ctrlPainel.txt.
-' NÃO É O CÓDIGO-FONTE ORIGINAL. Corpos não recuperados.
-' Tipos Variant são placeholders porque os tipos originais não constam no dump.
+' Stub documental baseado em ctrlPainel.123 e no excerto objdump.
+' NAO E O CODIGO-FONTE ORIGINAL. Os corpos VB6 foram compilados em codigo nativo.
+' Variant/ByVal sao placeholders de sintaxe: tipos e convencao ByVal/ByRef originais
+' nao foram determinados pela desmontagem/TypeLib nesta etapa.
+'
+' Correcao de assinatura: ctrlPainel.metadata.txt preserva nomes duplicados em
+' Property Let, mas ctrlPainel.123 declara um argumento explicito (pCor) e cada
+' acessor termina com retn 8h. Os stubs usam um argumento de valor por Property Let.
 
 Option Explicit
 
-Public Property Let CorSorteada(ByVal pCor As Variant, ByVal pCor_Value As Variant)
-    ' Dump: Property Let CorSorteada(pCor, pCor); endereço 0x1100B0E0.
+Public Property Let CorSorteada(ByVal pCor As Variant)
+    ' VA 0x1100B0E0; valor armazenado no campo interno +0x3C.
 End Property
 
-Public Property Let CorUltimaSorteada(ByVal pCor As Variant, ByVal pCor_Value As Variant)
-    ' Dump: Property Let CorUltimaSorteada(pCor, pCor); endereço 0x1100B150.
+Public Property Let CorUltimaSorteada(ByVal pCor As Variant)
+    ' VA 0x1100B150; valor armazenado no campo interno +0x5C.
 End Property
 
-Public Property Let CorNaoSorteada(ByVal pCor As Variant, ByVal p_NumBola As Variant)
-    ' Endereço 0x1100B1C0.
+Public Property Let CorNaoSorteada(ByVal pCor As Variant)
+    ' VA 0x1100B1C0; valor armazenado no campo interno +0x7C.
 End Property
 
 Public Sub Bola(ByVal p_NumBola As Variant, ByVal p_Fl_Sorteada As Variant)
-    ' RECUPERADO: assinatura pública. A desmontagem testa p_Fl_Sorteada e acessa propriedades COM.
-    ' A semântica visual exata ainda não foi reconstruída. Endereço 0x1100B230.
+    ' VA 0x1100B230.
+    ' Evidencia x86: p_Fl_Sorteada e lido como WORD e ramifica quando zero.
+    ' Caminho nao zero: aplica CorUltimaSorteada ao numero atual, ativa uma
+    ' propriedade booleana de enfase (slot COM +0x144; provavelmente Font.Bold),
+    ' recolore o numero anteriormente guardado com CorSorteada e retira a enfase,
+    ' e guarda p_NumBola no campo interno +0x8C.
+    ' Caminho zero: aplica CorNaoSorteada ao numero indicado e desativa a enfase.
+    ' A identificacao nominal dos slots COM ainda depende de correlacao TypeLib/vtable.
 End Sub
 
 Public Sub ZeraPainel()
-    ' RECUPERADO: assinatura pública. Corpo não recuperado. Endereço 0x1100B630.
+    ' VA 0x1100B630.
+    ' Zera o campo de ultima bola (+0x8C), percorre os indices 1..90,
+    ' aplica CorNaoSorteada e desativa a propriedade booleana de enfase.
+    ' As legendas 01..90 nao sao apagadas pelo trecho examinado.
 End Sub
