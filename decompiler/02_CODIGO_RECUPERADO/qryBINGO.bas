@@ -21588,16 +21588,16 @@ End Sub
 ' O export Sorteio/decompile/Sorteio.bas mostra outros CommandText ADO,
 ' alem de sp_SORTEIO e sp_FinalizaRodada:
 '   sp_NovaRodada: VA 0x004A11E0; caller 0x004BABF2;
-'       Cd_Rodada adSmallInt, Dt_IniSorteio adDate.
-'   sp_AtualizaSituacaoProgramacao: VA 0x004A3230; callers
+'       Cd_Rodada adInteger, Dt_IniSorteio adDBTimeStamp; inicial VT_ERROR.
+'   UPDATE Programacao (contexto sp_AtualizaSituacaoProgramacao): VA 0x004A3230; callers
 '       0x004B85DE, 0x004B894E, 0x004B9558, 0x004B9771,
 '       0x004B0D68, 0x004BC36C, 0x004D6B09;
-'       Data adDate, Situacao adSmallInt.
+'       Situacao adTinyInt, Data adDate; adCmdText.
 '   sp_AtuInfoRodada_Config: VA 0x004A4860; callers 0x004D5F47 e
 '       0x004D6E29; Data adDate, Id_Programacao adInteger,
 '       Cd_Rodada adSmallInt.
-'   sp_AtuStatusRodada: VA 0x004A9530; caller 0x004CE92D;
-'       StatusRodada adSmallInt, Fl_Interrompida adBoolean,
+'   UPDATE Rodadas (contexto sp_AtuStatusRodada): VA 0x004A9530; caller 0x004CE92D;
+'       StatusRodada adTinyInt, Fl_Interrompida adInteger,
 '       ID_Rodada adInteger.
 '   sp_InterrompeRodada: VA 0x004AA570; caller 0x004B0D9A;
 '       ID_Rodada adInteger.
@@ -21605,8 +21605,8 @@ End Sub
 '       ID_Rodada adInteger.
 '   sp_AtuTempoRodada: VA 0x004AB930; caller 0x004B9AE4;
 '       ID_Rodada adInteger.
-'   sp_CompraCartelas: VA 0x004A5D70; callers 0x004BE95A/0x004BF158;
-'       contrato nao incluido nesta revisao.
+'   sp_EfetivaCompraCartelas: VA 0x004A5D70; callers 0x004BE95A/0x004BF158;
+'       quatro adInteger Input: Cd_Jogador, Qt, Fl_VendaAntecipada, Fl_ProcessandoPreReserva.
 '   sp_Creditos: string/CommandText em VA 0x004D872F; sem caller
 '       recuperado no listing.
 ' sp_BolaSorteada permanece somente referencia de string binaria, sem
@@ -21614,3 +21614,9 @@ End Sub
 '
 ' Esses blocos configuram comandos ADO; nao contem CREATE/ALTER PROCEDURE
 ' nem o texto interno das procedures. Os corpos T-SQL continuam ausentes.
+
+' CONSOLIDACAO 2026-12-13: strings PE confirmadas em 0041DF0C,
+' 0041E91C, 0041E020. Os dois UPDATE sao adCmdText (1), nao RPC.
+' 004A97D6 le arg_8; VT_I2 em 004A97E0 nao e status literal 2.
+' 004A4860 copyback em 004A5772, 004A58FC e 004A5A88.
+' Ver basContratosADO.reconstrucao.bas / ADO_AUXILIARES_PARAMETROS.csv.
