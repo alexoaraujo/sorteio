@@ -23,3 +23,8 @@ SoftArtisans.SMTPMail.1, SoftArtisans.Attachment.1 e colecoes.
 A DLL nao aparece como Object/Reference em Project.vbp e nao foi encontrado
 ProgID SoftArtisans no export Sorteio/decompile/Sorteio.bas. A presenca no
 pacote nao prova uso pelo executavel.
+
+
+## Revisão de strings — 2026-12-13
+
+A inspeção do binário confirma ProgIDs SoftArtisans.SMTPMail/SMTPDictionary, classes CoSMTPMail/CoSMTPDictionary e mensagens de conexão SMTP. Isso demonstra a capacidade da DLL, mas não uma chamada pelo Sorteio: nenhuma referência direta no VBP/forms foi confirmada. Ver [ANALISE_ESTATICA_BINARIOS_2026-12-13.md](ANALISE_ESTATICA_BINARIOS_2026-12-13.md).
