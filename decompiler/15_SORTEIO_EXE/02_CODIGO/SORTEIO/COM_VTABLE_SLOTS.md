@@ -78,7 +78,7 @@ A identificação de `txtDt_Atual` é corroborada pelo controle declarado no .fr
 | VBA._ErrObject / A4C466B8-499F-101B-BB78-00AA00383CBB | +44 | Raise | 25 call sites; cinco argumentos |
 | VB6.VBGlobal / FCFB3D22-A0FA-1068-A738-08002B3371B5 | +0C | Load | 004AD922 |
 
-O +44 de `_ErrObject` é `Raise`, não `Clear`: o caller prepara o número do erro e quatro Variants Missing (Source, Description, HelpFile e HelpContext). O handler comum 004D89D0 continua sem corpo recuperado. O caller compara o retorno a 3, 4 e 5; 4 segue `__vbaResume(-2)` e 5 segue `__vbaResume(-1)`. Não atribuir nomes de botões à função sem o corpo de 004D89D0.
+O +44 de `_ErrObject` é `Raise`, não `Clear`: o caller prepara o número do erro e quatro Variants Missing (Source, Description, HelpFile e HelpContext). O handler comum 004D89D0 foi localizado em modVBGuard.bas; ver [VBGUARD_RECONSTRUCAO.md](../ADO/VBGUARD_RECONSTRUCAO.md). O caller compara o retorno a 3, 4 e 5; 4 segue `__vbaResume(-2)` e 5 segue `__vbaResume(-1)`. Os botões foram correlacionados em frmVBGuard.cmdAcao_Click: 3 sair, 4 tentar novamente, 5 ignorar. A implementação completa continua parcial.
 
 ## Limites
 
@@ -112,3 +112,5 @@ O inventário separado contém [129 chamadas COM](../../03_CONTRATOS/COM_VTABLE_
 
 O GUID de VBGlobal e o método `get_App` (+14) são documentados na referência de análise VB6 [w32 Changeup](https://www.scribd.com/document/560723821/w32-changeup-12-en), que também lista `_App.get_Major` (+B8), `get_Minor` (+C0) e `get_Revision` (+C8). O código de Form_Load lê esses três valores; não se trata de uma chamada ADO.
 
+
+Na retomada, Recordset15 +3C (004AFDE3, cboProgramacao_CloseUp) foi correlacionado a put_Bookmark; o valor vem do DISPID 9 do membro +3A0, ainda sem nome confirmado. O inventário anterior de 373 chamadas permanece no seu escopo original.
