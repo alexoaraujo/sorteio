@@ -118,3 +118,60 @@ Os comentários de auditoria foram propagados para os seguintes fontes textuais,
 - `qryBINGO.bas`: registra a matriz corrigida de parâmetros, endereços de Execute/copyback e a rotina de finalização identificada pelo VA 0x004A3EE0.
 
 Os exports `frmSorteioRandomico.frm` e demais arquivos de designer/binários foram preservados byte a byte. Não se inseriram comentários em exports com codificação legada para evitar reserialização/corrupção. O corpo T-SQL de `sp_SORTEIO`, `sp_FinalizaRodada` e o writer efetivo de `BolasRodada` permanecem não recuperados; geração de `Chave`/`BolaNum`, cancelamento, transação e idempotência continuam HOLD.
+
+
+## Revisao de persistencia — snapshot DBBINGO 2026-12-13
+
+Fonte: `docs/audit/DBBINGO-SNAPSHOT-20261213.md` na branch `audit/sorteio-readonly-20261212`, correlacionada com `SQL-OBJECTS.csv`, `SQL-STATEMENTS.csv`, `SQL-SCHEMAS.md`, `P0-DATAENVIRONMENT.md` e os relatórios das etapas 5–7 em `decompiler/11_SQL`.
+
+### Evidência de schema
+
+O relatório metadata-only identifica o banco lógico `dbBingo` (compatibility level 80, recovery SIMPLE, ONLINE, MULTI_USER; `is_read_only=0`) e lista 177 objetos/1.279 colunas de negócio. Não contém linhas de negócio. A associação do arquivo físico `vbBingo.mdf` ao banco lógico não foi confirmada pelo relatório, que não informa caminho de `sys.database_files`. Nenhum MDF/BAK foi recebido como parte dessa extração.
+
+`BolasRodada` possui cinco campos NOT NULL: `Chave int`, `ID_Rodada int`, `BolaNum tinyint`, `BolaSorteada tinyint`, `Fl_Cancelada int`. O inventário não identifica IDENTITY, DEFAULT, PK, FK, índice, trigger ou dependência para a tabela. Isso é o resultado do snapshot/export disponível, não prova de inexistência em outra versão ou instalação.
+
+### Leituras versus escrita
+
+Consultas recuperadas do executável/relatórios:
+- `SELECT TOP 1 * FROM BolasRodada WHERE ID_Rodada=? AND Fl_Cancelada=0 AND BolaNum>? ORDER BY BolaNum DESC`.
+- `SELECT BolaSorteada FROM BolasRodada WHERE ID_Rodada=? AND BolaSorteada=? AND Fl_Cancelada=0`.
+- Consulta de acompanhamento `SELECT * FROM BolasRodada WHERE ID_Rodada=<id> AND Fl_Cancelada=0 ORDER BY BolaNum`, também presente em dois pontos do Gerencial correlato.
+
+As três são leituras. Nenhum INSERT/UPDATE/DELETE direto em `BolasRodada` foi localizado nos fontes cliente examinados. O caminho ADO por bola executa `sp_SORTEIO`, mas o binder não recebe `Chave` nem `BolaNum`; isso não revela como a procedure fornece esses valores ou se ela é o writer.
+
+### Cancelamento e transação
+
+`Fl_Cancelar` é Input ADO `adInteger` com valor inicial VARIANT Boolean false no fluxo normal. `BolasRodada.Fl_Cancelada` é `int NOT NULL`; não foi recuperada conversão, regra de atualização ou semântica para os dois campos. As consultas conhecidas filtram `Fl_Cancelada=0`, mas isso não prova o significado de todos os valores possíveis.
+
+A busca nos dois BAS de cliente documentados não encontrou `BeginTrans`, `CommitTrans`, `RollbackTrans`, `BEGIN/COMMIT/ROLLBACK TRAN`, `XACT_ABORT`, `sp_getapplock`, `UPDLOCK`, `HOLDLOCK` ou `SERIALIZABLE`. Isso limita-se ao texto cliente examinado; transações internas em procedures/provider continuam desconhecidas.
+
+### Reconciliação de proveniência do banco
+
+Relatórios anteriores em `decompiler/11_SQL` mencionam um anexo `dbBingo.mdf` de 8 MiB e ausência do `.ldf` correspondente, sem attach/consulta. O snapshot atual `DBBINGO-SNAPSHOT-20261213.md` informa que o artefato efetivamente examinado foi `AUDITORIA_DATABASE_COMPLETA.txt.rpt`, metadata-only, e que nenhum MDF/BAK foi recebido nessa extração. Não tratar o MDF mencionado anteriormente como banco anexado ou catálogo consultado. O script `dbBingo.sql` descrito na auditoria cria `Projeto_Auditoria` e não contém procedures.
+
+### Estado atualizado
+
+| Questão | Resultado |
+|---|---|
+| Schema básico de `BolasRodada` | Confirmado pelo snapshot |
+| Leituras de `BolasRodada` | Recuperadas |
+| Writer / DML da tabela | Não localizado |
+| Corpo T-SQL de `sp_SORTEIO` | Não recuperado |
+| Geração de `Chave` | Desconhecida |
+| Derivação de `BolaNum` | Desconhecida |
+| Mapeamento `Fl_Cancelar` → `Fl_Cancelada` | Desconhecido |
+| Transação / rollback / atomicidade | Não demonstrados |
+| Concorrência / idempotência | Não demonstradas |
+| Equivalência funcional em runtime | Não testada |
+
+**Não foi fabricado SQL de implementação.** O código de referência permanece limitado ao shuffle em memória; stubs e binder documentam apenas o contrato e as fronteiras observadas.
+
+### Arquivos-fonte correlacionados nesta revisão
+
+- `basSORTEIO.bas`: adicionados os fatos de schema, leitores conhecidos e limites de cancelamento.
+- `basSORTEIO.reconstrucao.bas`: explicitado que as consultas SQL não fazem parte do helper de permutação.
+- `basSORTEIO.stubs.bas`: adicionadas as evidências físicas e a distinção entre leitura e escrita.
+- `qryBINGO.bas`: registrado que Execute comprova chamada remota, não DML, e a proveniência do snapshot.
+- `README_RECONSTRUCAO.md`: esta consolidação e reconciliação da proveniência.
+
+Arquivos de designer/recursos e exports não relacionados à persistência foram preservados; não houve alteração em binários, MDF/BAK ou no banco.
