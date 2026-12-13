@@ -118,10 +118,15 @@
       "entry": "TestarFormulariosAux",
       "count": 28,
       "expected": 28
+    },
+    {
+      "entry": "TestarVisuaisDiagnostico",
+      "count": 16,
+      "expected": 16
     }
   ],
-  "assertion_sites": 288,
-  "expected_evaluations": 342,
+  "assertion_sites": 304,
+  "expected_evaluations": 358,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -155,6 +160,12 @@
       "blob": "b16b2a3c705680df1c3d871236905b3a06067803",
       "assertions": 28,
       "expected_evaluations": 28
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVisuaisDiagnostico.bas",
+      "blob": "0712fd1a5bcbc312d9111e58717847abf11aeac4",
+      "assertions": 16,
+      "expected_evaluations": 16
     }
   ]
 }
