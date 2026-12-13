@@ -117,12 +117,12 @@ A documentação Microsoft confirma a assinatura `CreateParameter(Name, Type, Di
 
 A leitura de `Parameters.Item(...).Value` após `Execute` e a cópia de volta para os argumentos do chamador estão visíveis na desmontagem:
 
-| Saída | Conversão/runtime | VA | Destino ByRef |
-|---|---|---:|---|
-| `Cd_Jogada` | `__vbaI2Var` | `0x004A0AB0` | `[EBP+0x14]`, grava WORD |
-| `Qt_JogadoresParaBater` | `__vbaI2Var` | `0x004A0C30` | `[EBP+0x18]`, grava WORD |
-| `Cartela` | `__vbaVarMove` + `__vbaStrMove` | `0x004A0DB6` | `[EBP+0x1C]`, grava BSTR |
-| `FimRodada` | `__vbaBoolVar` | `0x004A0F30` | `[EBP+0x20]`, grava WORD Boolean |
+| Saída | Conversão e gravação x86 | Destino ByRef |
+|---|---|---|
+| `Cd_Jogada` | `__vbaI2Var` em `0x004A0AB4`; grava WORD em `0x004A0ABD` | `arg_14` / `[EBP+0x14]` |
+| `Qt_JogadoresParaBater` | `__vbaI2Var` em `0x004A0C30`; grava WORD em `0x004A0C39` | `arg_18` / `[EBP+0x18]` |
+| `Cartela` | `__vbaStrVarMove` em `0x004A0DAE`; `__vbaStrMove` grava BSTR em `0x004A0DB9` | `arg_1C` / `[EBP+0x1C]` |
+| `FimRodada` | `__vbaBoolVar` em `0x004A0F31`; grava WORD em `0x004A0F3A` | `arg_20` / `[EBP+0x20]` |
 
 Isso fecha o gate de marshalling/copyback que constava como pendente na auditoria. A conversão e escrita no chamador estão confirmadas; o significado de negócio dos valores retornados ainda depende do corpo T-SQL.
 
