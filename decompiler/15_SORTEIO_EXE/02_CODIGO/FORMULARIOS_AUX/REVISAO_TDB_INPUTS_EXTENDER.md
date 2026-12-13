@@ -25,3 +25,13 @@ IniciaRodada: 004BBF5D valor FFFFFFFF, 004BBF67 VT_BOOL, 004BBFA0 push ID 800100
 
 ## Integração
 39 novas verificações previstas: nomes por receptor, tipos de argumento e ordem de 22 chamadas Habilitar, valores sintéticos, contrato 004BBFC0, limites e ausência de resolução indevida. Manifesto mantém classificações (142 VAs, 132 abordadas); fontes de negócio existentes preservadas. Nenhuma compilação VB6, execução PE, COM, SQL, ou equivalência certificada.
+
+## Evidências anteriores preservadas
+- 004BA3C0: 02_CODIGO/FORMULARIOS_AUX/REVISAO_CONTROLINFO_COMPLETO.md
+- 004BCDF0: 02_CODIGO/SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md
+- 004D0750: 02_CODIGO/SORTEIO/PROCEDIMENTOS_RECONSTRUCAO.md
+- 004D38A0: 02_CODIGO/SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md
+- 00494DD0: 02_CODIGO/FORMULARIOS_AUX/REVISAO_CONTROLINFO_COMPLETO.md
+- 00496850: 02_CODIGO/PROGRAMACAO/REVISAO_PROGRAMACAO_AUXILIARES.md
+- 0049A830: 02_CODIGO/PROGRAMACAO/REVISAO_PROGRAMACAO_AUXILIARES.md
+- 0049E0A0: 02_CODIGO/PROGRAMACAO/REVISAO_PROGRAMACAO_AUXILIARES.md
