@@ -134,3 +134,8 @@ Tuplas = tipo ADO, direção, Size observado no binder. Referência: ../15_SORTE
 ## Correlação adicional do recurso e PE
 
 [DSX_COMANDOS_XREF_CANDIDATOS.csv](../15_SORTEIO_EXE/03_CONTRATOS/DSX_COMANDOS_XREF_CANDIDATOS.csv) localiza os 34 nomes no DSX e no PE, 25 textos SQL exatos e candidatos a referências absolutas para dois nomes. Essas ocorrências não demonstram chamada ao designer; metadados de parâmetros DSX permanecem incompletos. Correção da segunda rotina: o valor em 0047B890 é a string BSTR "Empty" dentro do array, não VT_EMPTY.
+
+
+## Registros de parâmetros recuperados
+
+[DSX_PARAMETROS_REGISTROS.csv](../15_SORTEIO_EXE/03_CONTRATOS/DSX_PARAMETROS_REGISTROS.csv): 79 registros com nome UTF-16LE, campos candidatos direção/tamanho/tipo e offsets; [validação](../15_SORTEIO_EXE/05_TESTES/VALIDACAO_DSX_PARAMETROS.json) relê todos os 79 sem divergência. O texto DSX de sp_AtuConfigRodadaEmVenda inclui retorno (offset 15202), corrigido no catálogo comandos.csv; agora 79 placeholders. O DSX de sp_AtuInfoRodada_Config tem RETURN_VALUE e Dt (135, direção 3), não os três InputOutput do binder nativo. A matriz XREF anterior é histórica. Falta provar a semântica dos campos serializados via designer/provider e associar chamadas nativas específicas.
