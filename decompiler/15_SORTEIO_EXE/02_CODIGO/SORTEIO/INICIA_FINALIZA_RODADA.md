@@ -44,3 +44,8 @@ O código isolado de montagem do UPDATE e o contrato da fila estão em [basFinal
 - [ADO_BYREF_COPYBACK.csv](../../03_CONTRATOS/ADO_BYREF_COPYBACK.csv): sete copybacks de saída.
 - O corpo T-SQL de `sp_FinalizaRodada`, `sp_NovaRodada` e `sp_Creditos` não foi recuperado. O código do serviço de email também não foi recuperado.
 - Os módulos VB6 são adaptadores isolados; não foram integrados ao `Project.vbp`, compilados ou executados contra o banco.
+
+
+## Refinamento da revisão de agenda
+
+O receptor da IID 0104BAD2... nos dois slots +50/+54 é o próprio Me; o primeiro lê BSTR, o segundo grava o texto acrescido de " (Major.Minor.Revision)". Caption é candidato forte, não método de TypeLib comprovado. O receptor +3AC / DISPID 0x2F é candidato ao chkEnviarEmail (único SSCheck no designer), ainda sem confirmação binária do accessor. Ver [evidências](REVISAO_AGENDA_CONSULTAS.md).
