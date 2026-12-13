@@ -1,0 +1,35 @@
+{
+  "host_guid": "EE42864D-B17A-4963-A5C4-2B75BD3A2894",
+  "bytes": "4D8642EE7AB16349A5C42B75BD3A2894",
+  "exe_raw_offsets": [
+    "0000D900",
+    "00018AF4",
+    "000283F1"
+  ],
+  "runtime_raw_offsets": [],
+  "msderun_raw_offsets": [],
+  "msderun_typelib_matches": [],
+  "selection": "registered host list fallback for non-special GUID, conditional on runtime context",
+  "host_list": {
+    "head_offset": "2C",
+    "guid_offsets": [
+      "44",
+      "48",
+      "4C",
+      "50"
+    ],
+    "next_offset": "78",
+    "failure_hresult": "8000FFFF"
+  },
+  "queried_iid": "00020400-0000-0000-C000-000000000046",
+  "interface_outputs": [
+    "object+10h IDispatch from first input",
+    "object+18h IDispatch from optional input",
+    "output pointer object+1Ch",
+    "output pointer object base"
+  ],
+  "public_methodlink_slots": [
+    "6F8 candidate",
+    "6FC candidate"
+  ]
+}

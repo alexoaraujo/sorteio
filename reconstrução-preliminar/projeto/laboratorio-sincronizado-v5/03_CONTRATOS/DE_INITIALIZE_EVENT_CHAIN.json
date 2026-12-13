@@ -1,0 +1,19 @@
+{
+  "owner": "0040EDDC",
+  "private_object": "00479B6C",
+  "func_table": "0047971C",
+  "func_desc": "004798D0",
+  "func_count": 2,
+  "event_member": "60030000",
+  "vOff": "0000001C",
+  "sink_vtable": "0040F3BC",
+  "slot_pointer": "0040F3D8",
+  "thunk": "0040F870",
+  "adjust_this_bytes": "816C24044B000000",
+  "jump_bytes": "E953B40600",
+  "native_target": "0047ACD0",
+  "methodlink_0": "0040F878",
+  "methodlink_1": "0040F885",
+  "method_count": 2,
+  "extra_class_slots": 0
+}

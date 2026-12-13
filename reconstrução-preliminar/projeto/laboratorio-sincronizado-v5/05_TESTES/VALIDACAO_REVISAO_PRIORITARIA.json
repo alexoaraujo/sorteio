@@ -1,0 +1,60 @@
+{
+  "rows": 94,
+  "unique_va": 94,
+  "counts": {
+    "rastreado_sem_traducao": 50,
+    "contrato_slot": 4,
+    "parcial": 15,
+    "adaptador_caminho_normal": 8,
+    "caminho_normal_sem_corpo": 5,
+    "contrato_ADO": 12
+  },
+  "modules": {
+    "SORTEIO": {
+      "rastreado_sem_traducao": 32,
+      "contrato_slot": 1,
+      "parcial": 10,
+      "adaptador_caminho_normal": 1,
+      "caminho_normal_sem_corpo": 5
+    },
+    "ADO": {
+      "parcial": 3,
+      "contrato_ADO": 12,
+      "adaptador_caminho_normal": 1
+    },
+    "INICIALIZACAO": {
+      "parcial": 1
+    },
+    "ROTINAS_SQL": {
+      "rastreado_sem_traducao": 2,
+      "adaptador_caminho_normal": 1
+    },
+    "ROTINAS": {
+      "adaptador_caminho_normal": 3,
+      "rastreado_sem_traducao": 1
+    },
+    "PROGRAMACAO": {
+      "rastreado_sem_traducao": 15,
+      "contrato_slot": 3,
+      "adaptador_caminho_normal": 1
+    },
+    "DATAENVIRONMENT": {
+      "parcial": 1,
+      "adaptador_caminho_normal": 1
+    }
+  },
+  "form_load_parameters": 9,
+  "form_load_parameter_match": true,
+  "calculation_constant_rows": 56,
+  "changed_entries": [
+    "004B4F50",
+    "004B7C50",
+    "004BA3C0",
+    "004D1D50",
+    "004D4E40"
+  ],
+  "changed_entries_linked": true,
+  "manifest_blob": "e2f18dd7d78383ad5b216c78f3d2da4b7bc791d3",
+  "previous_validation_blob": "40f805bbcf29a99c712856b1390ea977610dc829",
+  "scope": "Structural consistency of current manifest and changed sources; no VB6 compilation or execution."
+}

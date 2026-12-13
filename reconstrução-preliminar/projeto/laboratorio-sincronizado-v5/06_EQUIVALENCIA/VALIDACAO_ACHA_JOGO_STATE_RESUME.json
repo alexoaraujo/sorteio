@@ -1,0 +1,36 @@
+{
+  "base": "17df4e37c38bfd555983836f2e04037d45ffe4ce",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "checks": {
+    "iid": true,
+    "recordset_slots": true,
+    "iid_call_checks": true,
+    "gate_dword": true,
+    "branch_targets": true,
+    "selected_bytes": true,
+    "table_pointer": true,
+    "matching_counts": true,
+    "table_reserved": true,
+    "table_all_targets": true,
+    "table_monotone_nonzero": true,
+    "resume_prior": true
+  },
+  "selected_instructions": 26,
+  "resolved_slots": 2,
+  "resolved_sites": 4,
+  "aux_words": 83,
+  "aux_nonzero": 81,
+  "aux_distinct_nonzero": 33,
+  "new_assertions": 26,
+  "assertion_sites": 1172,
+  "expected_evaluations": 1226,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "dsx_pending": 23,
+  "pins": {
+    "map": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "previous_resume": "1e108eb9871a6b997340a3e89be09411929a598e",
+    "test": "c57828aa7e579e27f65e2010fece7d56998111e6"
+  }
+}

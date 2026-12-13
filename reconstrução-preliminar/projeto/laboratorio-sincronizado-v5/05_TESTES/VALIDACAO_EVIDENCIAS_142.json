@@ -1,0 +1,73 @@
+{
+  "manifest_blob": "76b7c4e1d04ed6a9f2a67a145fe04e420223e939",
+  "entries": 142,
+  "distinct_reports": 16,
+  "report_blobs": [
+    {
+      "path": "02_CODIGO/SORTEIO/REVISAO_PRIORITARIA_ESTADO.md",
+      "blob": "b8492d2e9f54b687a1305b7f4635a55d7c8640c5"
+    },
+    {
+      "path": "02_CODIGO/SORTEIO/PROCEDIMENTOS_RECONSTRUCAO.md",
+      "blob": "6c44ab2e41564d0ebabee3bdf0b3d16079a4dd2d"
+    },
+    {
+      "path": "02_CODIGO/SORTEIO/REVISAO_CICLO_METADADOS.md",
+      "blob": "a6bbaa01ac98bb1eaedfc9f3e9177f1ce7d823a3"
+    },
+    {
+      "path": "02_CODIGO/SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md",
+      "blob": "b131c3b944fbff9518c8913e1e909ba57b3656cc"
+    },
+    {
+      "path": "02_CODIGO/SORTEIO/REVISAO_AGENDA_CONSULTAS.md",
+      "blob": "48902e00fdd1a2c795dc18686eee144371cfb17b"
+    },
+    {
+      "path": "02_CODIGO/ADO/BINDERS_CORPOS_E_ERROS.md",
+      "blob": "bbd991f429f6f87e413e4dddc51c6fcf13c4a8a4"
+    },
+    {
+      "path": "02_CODIGO/ADO/BINDER_CACHE_AND_ERRORS.md",
+      "blob": "61a391507636810eda3dea287c879ddbbd7b4a3f"
+    },
+    {
+      "path": "02_CODIGO/INICIALIZACAO/MAIN_RECONSTRUCAO.md",
+      "blob": "659a49359279f047bd644e18cc7d9fec82f425b8"
+    },
+    {
+      "path": "02_CODIGO/PROGRAMACAO/REVISAO_PROGRAMACAO_AUXILIARES.md",
+      "blob": "0623e6fd8e2f46d9c85abf35397e6529f9a51bc6"
+    },
+    {
+      "path": "02_CODIGO/ROTINAS_SQL/PROCEDIMENTOS_RECONSTRUCAO.md",
+      "blob": "0419013e891dbccca5eb074abd3d47c5113bf1e0"
+    },
+    {
+      "path": "02_CODIGO/ROTINAS/PROCEDIMENTOS_RECONSTRUCAO.md",
+      "blob": "e0071161d904712069e18de4f488bfbb1b796423"
+    },
+    {
+      "path": "02_CODIGO/PROGRAMACAO/PROCEDIMENTOS_RECONSTRUCAO.md",
+      "blob": "87d066da65e1c3bf9c420cbf3ccc71e088e7eebc"
+    },
+    {
+      "path": "02_CODIGO/DATAENVIRONMENT/PROCEDIMENTOS_RECONSTRUCAO.md",
+      "blob": "8488187c5f04726a23b54eaebd3d9d6d1d63e61a"
+    },
+    {
+      "path": "00_INVENTARIO/PROCEDIMENTOS_A.csv",
+      "blob": "52a7a9b9708f34795bbad8a61f63a072fd056e0c"
+    },
+    {
+      "path": "02_CODIGO/ADO/VBGUARD_RECONSTRUCAO.md",
+      "blob": "2c3321c505e3b895e8a016b0bb0fc0906e775d05"
+    },
+    {
+      "path": "00_INVENTARIO/PROCEDIMENTOS_B.csv",
+      "blob": "531adb7be60b01157e136420a2734f1378806fcc"
+    }
+  ],
+  "missing_va_text": [],
+  "scope": "Textual VA presence only, not independent validation of procedure bodies."
+}

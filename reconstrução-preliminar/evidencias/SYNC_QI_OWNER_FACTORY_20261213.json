@@ -1,0 +1,21 @@
+{
+  "source_commit": "82f50b9244015b1c61678b3a0211d7674f5ed38b",
+  "intermediate_commit": "8c0a08c5125c5728b1f4f05135e86865187e5c72",
+  "source_tree": "b38290e43953b5a584cbdcc0691f0f5a81ab7dfe",
+  "previous_snapshot": "bb2550f091190cf9f217ae18609f6a99e8274bc1",
+  "snapshot_path": "reconstrução-preliminar/projeto/laboratorio-sincronizado-v5",
+  "files": 497,
+  "new_files": 5,
+  "modified_files": 2,
+  "previous_snapshot_preserved": true,
+  "static_checks_passed": 9,
+  "signatures": 17,
+  "edges": 14,
+  "table_dwords": 32,
+  "owner_patch": "resolved for constructor 66009A5E",
+  "owner_de_identity": "pending",
+  "dsx_pending": 23,
+  "planned_vb6": 1470,
+  "executed_vb6": 0,
+  "certified_va": 0
+}

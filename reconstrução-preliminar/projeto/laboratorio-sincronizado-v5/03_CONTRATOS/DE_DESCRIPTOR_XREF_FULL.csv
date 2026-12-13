@@ -1,0 +1,12 @@
+command,recordset,dispid,object_offset,controlinfo,descriptor,forward_pointer_va,back_pointer_va,owner_pointer_va,record_references,descriptor_references,pointer_checks,status
+"qryVerBolaSorteada","rsqryVerBolaSorteada","00000433","00000044","0040EF00","0040F300","0040EF18","0040F304","0040F308","0040F304","0040EF18","true","metadata_verified_no_execution_site"
+"qryBuscaConfigRodada","rsqryBuscaConfigRodada","00000517","00000074","0040F0E0","0040F6D4","0040F0F8","0040F6D8","0040F6DC","0040F6D8","0040F0F8","true","metadata_verified_no_execution_site"
+"qryVerStatusRodada","rsqryVerStatusRodada","0000047D","00000070","0040F0B8","0040F680","0040F0D0","0040F684","0040F688","0040F684","0040F0D0","true","metadata_verified_no_execution_site"
+"qryCadConfigGeralPreVenda","rsqryCadConfigGeralPreVenda","0000053B","0000006C","0040F090","0040F62C","0040F0A8","0040F630","0040F634","0040F630","0040F0A8","true","metadata_verified_no_execution_site"
+"qryBuscaVlConfigRodadaGeral","rsqryBuscaVlConfigRodadaGeral","000004C9","00000068","0040F068","0040F5D8","0040F080","0040F5DC","0040F5E0","0040F5DC","0040F080","true","metadata_verified_no_execution_site"
+"qryCadTipoJogada","rsqryCadTipoJogada","000004CC","00000064","0040F040","0040F584","0040F058","0040F588","0040F58C","0040F588","0040F058","true","metadata_verified_no_execution_site"
+"qryCadJogoRodadaAtual","rsqryCadJogoRodadaAtual","000004D5","00000060","0040F018","0040F530","0040F030","0040F534","0040F538","0040F534","0040F030","true","metadata_verified_no_execution_site"
+"sp_ProvaveisCartelas_OLD","rssp_ProvaveisCartelas_OLD","0000058E","0000005C","0040EFF0","0040F4DC","0040F008","0040F4E0","0040F4E4","0040F4E0","0040F008","true","metadata_verified_no_execution_site"
+"qrySeleJogadorPreVenda","rsqrySeleJogadorPreVenda","00000512","00000058","0040EFC8","0040F488","0040EFE0","0040F48C","0040F490","0040F48C","0040EFE0","true","metadata_verified_no_execution_site"
+"qryAchaVlArrecRodada","rsqryAchaVlArrecRodada","0000052D","00000054","0040EFA0","0040F434","0040EFB8","0040F438","0040F43C","0040F438","0040EFB8","true","metadata_verified_no_execution_site"
+"qrySeleTodasCartelas","rsqrySeleTodasCartelas","00000537","00000050","0040EF78","0040F3E0","0040EF90","0040F3E4","0040F3E8","0040F3E4","0040EF90","true","metadata_verified_no_execution_site"

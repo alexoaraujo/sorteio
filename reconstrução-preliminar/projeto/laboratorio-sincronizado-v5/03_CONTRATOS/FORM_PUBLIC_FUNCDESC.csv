@@ -1,0 +1,5 @@
+form,name,descriptor_va,voff_raw,slot,args_raw,flags_raw,target_va
+"frmSorteioRandomico","AchaJogoRodadaAtual","004798AC","0711","0710","08","01","004CE2B0"
+"frmSorteioRandomico","AtuInfoRodada","004798F4","0715","0714","00","00","004D4E40"
+"frmVBGuard","SetProgrammerData","00479918","06F9","06F8","04","00","004DA760"
+"frmVBGuard","ErrDetails","00479888","06FD","06FC","06","00","004DA8A0"

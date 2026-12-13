@@ -1,0 +1,35 @@
+{
+  "base_commit": "a38ef371bb141f3fd26a487ce8f25c1383ab7a30",
+  "checks": {
+    "runtime_blob": true,
+    "pe_blob": true,
+    "signatures": true,
+    "registration_call": true,
+    "host_guid": true,
+    "designer_clsid": true,
+    "kind": true,
+    "records": true,
+    "resource_pointer": true
+  },
+  "passed": 9,
+  "total": 9,
+  "signatures_verified": 11,
+  "records": 10,
+  "designer_record": {
+    "va": "0040D8FC",
+    "length": 80,
+    "guid1_le": "4D8642EE7AB16349A5C42B75BD3A2894",
+    "guid2_le": "00000000000000000000000000000000",
+    "field24": "00000001",
+    "flags28": "00000006",
+    "kind": 6,
+    "field30_guid_le": "F26B5C3DA369D011B39300A0C9055D8E",
+    "field40": "00003C9D",
+    "field48": "004283EC",
+    "field4c": "0000009C"
+  },
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

@@ -1,0 +1,13 @@
+id,command,kind,parameter_count,placeholder_count,parameters,directions_raw,types_raw,independent_binder,raw_push_helper_hits,status
+"000003F3","sp_NovaRodada","SP","3","3","RETURN_VALUE;Dt_IniRodada;Dt_IniSorteio","4;1;1","3;135;135","004A11E0","0","pending_designer_call"
+"000003F9","sp_BolaSorteada","SP","4","4","RETURN_VALUE;Id_Rodada;@BolaSorteada;Cancelar","4;1;1;1","3;3;17;3","","0","pending_designer_call"
+"0000046D","qryAtuConfigRodadRES","SQL","10","10","Param1;Param2;Param3;Param4;Param5;Param6;Param7;Param8;Param9;Param10","1;1;1;1;1;1;1;1;1;1","6;6;6;6;6;6;3;17;3;3","","0","pending_designer_call"
+"0000046F","qryAtuStatusRodada","SQL","3","3","StatusRodada;Fl_Interrompida;ID_Rodada","1;1;1","17;2;3","004A9530","0","pending_designer_call"
+"000004E4","qryInserirGanhadorRodada","SQL","4","4","Param1;Param2;Param3;Param4","1;1;1;1","3;3;3;3","","0","pending_designer_call"
+"000004E6","qryAtuConfigGeralPreVenda","SQL","9","9","Param1;Param2;Param3;Param4;Param5;Param6;Param7;Param8;Param9","1;1;1;1;1;1;1;1;1","6;6;6;6;6;6;2;17;3","","0","pending_designer_call"
+"000004E8","qryAtuConfigGeralRodada","SQL","11","11","Vl_Cartela;Vl_Serie;Vl_Linha;Vl_Bingo;Vl_Acumulado;Vl_SuperBingo;Qt_BolaMaxima;TipoSerie;Qt_CartJogador;Fl_ValorPremioFixo;TipoRodada","1;1;1;1;1;1;1;1;1;1;1","6;6;6;6;6;6;2;17;3;2;17","","0","pending_designer_call"
+"00000510","sp_VenderCartelasPreVenda","SP","3","3","RETURN_VALUE;Cd_Jogador;Qt","4;1;1","3;3;3","","0","pending_designer_call"
+"00000513","qryExcluirJogadorPreVenda","SQL","0","0","","","","","0","pending_designer_call"
+"00000556","qryAtuConfigRodada","SQL","13","13","Vl_Cartela;Vl_Serie;Vl_Linha;Vl_Bingo;Vl_Acumulado;Vl_SuperBingo;Qt_BolaMaxima;TipoSerie;Qt_CartJogador;Fl_ValorPremioFixo;TipoRodada;Dt_IniSorteio;ID_Rodada","1;1;1;1;1;1;1;1;1;1;1;1;1","6;6;6;6;6;6;3;17;3;2;17;135;3","","0","pending_designer_call"
+"00000560","sp_Chat","SP","2","2","RETURN_VALUE;Cd_Sala","4;1","3;3","","0","pending_designer_call"
+"0000057A","sp_AtuInfoRodada_Config","SP","2","2","RETURN_VALUE;Dt","4;3","3;135","004A4860","0","pending_designer_call"
