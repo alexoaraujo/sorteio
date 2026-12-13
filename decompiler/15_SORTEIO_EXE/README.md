@@ -300,3 +300,8 @@ Dez GUIObjectInfo ligados à ObjectTable, GUID de GUI coincide 10/10; dois IIDs 
 ## Revisão — MethodLinkTable e runtime
 
 81 links em três formulários, 75 JMP (49 frmSorteioRandomico, 7 frmVBGuard, 19 frmProgramacao), seis não JMP preservados. +75C IniciaRodada, +768 ProcessaPreReserva, +7B0 FinalizarRodada, seis call sites; saída arg_10 de IniciaRodada e teste em três de quatro chamadores. Seis helpers confirmados como imports por nome; runtime e ABI semântica ainda pendentes, fixture independente não compilada. 58 aliases pendentes. 142/132 abordados, 53 BAS, oito classes, 26 suítes, 717 sites, 771 avaliações previstas, zero executadas. [Relatório](02_CODIGO/SORTEIO/REVISAO_METHODLINKS_RUNTIME.md), [links](03_CONTRATOS/FORM_METHODLINKS.csv), [calls](03_CONTRATOS/FORM_SLOT_CALLS_PRIORITARIOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_METHODLINKS_RUNTIME.json).
+
+
+## Revisão — agenda, MethodLinkTable e cobertura por arquivo
+
+122 links, 104 JMP, 18 acessos (14 de 2 bytes, 2 de 4, 2 de 8), dez objetos visuais; 16 chamadas de agenda. [Relatório](02_CODIGO/SORTEIO/REVISAO_AGENDA_METHODLINKS.md), [cobertura dos 18 arquivos](00_INVENTARIO/COBERTURA_ARQUIVOS.csv). 132/142 abordados; 113/142 parciais/adaptadores, zero certificados. 55 BAS, oito classes, 27 suítes, 762 sites, 816 avaliações previstas, zero executadas. ABI/58 aliases pendentes.
