@@ -191,12 +191,12 @@
     },
     {
       "entry": "TestarDsxCatalogo",
-      "count": 220,
-      "expected": 220
+      "count": 236,
+      "expected": 236
     }
   ],
-  "assertion_sites": 1110,
-  "expected_evaluations": 1164,
+  "assertion_sites": 1126,
+  "expected_evaluations": 1180,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -317,9 +317,9 @@
     },
     {
       "path": "06_EQUIVALENCIA/basEquivDsxCatalogo.bas",
-      "blob": "0c0b77381d52b3cc2af8728d15bfe8036bd4e592",
-      "assertions": 220,
-      "expected_evaluations": 220
+      "blob": "ac2cc831e8e02f4b4dc7e01a4c33a90338fd104c",
+      "assertions": 236,
+      "expected_evaluations": 236
     }
   ]
 }

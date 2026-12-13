@@ -1,6 +1,7 @@
 Attribute VB_Name = "basEquivDsxCatalogo"
 Option Explicit
 Public Sub TestarDsxCatalogo()
+    Dim StatusTesteJogo As Integer, FlagTesteJogo As Boolean, IDParamTesteJogo As Long
     Dim IDTesteJogo As Long
     IDTesteJogo = 123456
     Verificar (DsXNomeComando(&H000003F3) = "sp_NovaRodada" And DsXRecordsetID(&H000003F3) = -1), "dsx.cmd.000003F3"
@@ -223,4 +224,21 @@ Public Sub TestarDsxCatalogo()
     Verificar (VarType(JogoRetornoNormal(False)) = vbBoolean And JogoRetornoNormal(False) = False), "jogo.return.false"
     Verificar (ConsultaJogoVazia(True, True)), "jogo.bof.eof"
     Verificar (Not ConsultaJogoVazia(True, False) And Not ConsultaJogoVazia(False, True) And Not ConsultaJogoVazia(False, False)), "jogo.bof.eof.other"
+    Verificar (JogoCodigo255(255)), "jogo.255.true"
+    Verificar (Not JogoCodigo255(254)), "jogo.255.before"
+    Verificar (Not JogoCodigo255(256)), "jogo.255.after"
+    Verificar (Not JogoCadastroNaoVazio(True, True)), "jogo.cad.empty"
+    Verificar (JogoCadastroNaoVazio(True, False)), "jogo.cad.bof"
+    Verificar (JogoCadastroNaoVazio(False, True)), "jogo.cad.eof"
+    Verificar (JogoCadastroNaoVazio(False, False)), "jogo.cad.present"
+    Verificar (JogoLegendaSemCadastro() = "Sem Jogo"), "jogo.cad.caption"
+    Verificar (JogoRetornoNormal(True) = True), "jogo.cad.return"
+    JogoArgumentosStatus CInt(11), 123456, StatusTesteJogo, FlagTesteJogo, IDParamTesteJogo
+    Verificar (StatusTesteJogo = 11), "jogo.status.i2"
+    Verificar (Not FlagTesteJogo), "jogo.status.false"
+    Verificar (IDParamTesteJogo = 123456), "jogo.status.id"
+    Verificar (DespachoVBGuard(3) = "Err.Raise Err.Number"), "jogo.guard.raise"
+    Verificar (DespachoVBGuard(4) = "__vbaResume(-2)"), "jogo.guard.retry"
+    Verificar (DespachoVBGuard(5) = "__vbaResume(-1)"), "jogo.guard.next"
+    Verificar (DespachoVBGuard(0) = "epilogo"), "jogo.guard.other"
 End Sub

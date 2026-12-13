@@ -1,14 +1,14 @@
 # ÚLTIMO PONTO — Sorteio Decompiler
 
 Data: 13/12/2026. Branch: decompiler.
-Base da revisão: 3d2fc1f923eaf6193cd847f544d38f7c07da5405.
+Base da revisão: 139c1efeeb0ae7a95bc8660e790bc85759474712.
 Conteúdo desta revisão e marcador publicados no mesmo commit atômico.
 O commit do próprio marcador é consultável no histórico da branch.
 
 ## Estado verificado
 
 - 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
-- 61 módulos BAS, 8 classes, 30 suítes, 1110 sites, 1164 avaliações previstas, 0 executadas em VB6.
+- 61 módulos BAS, 8 classes, 30 suítes, 1126 sites, 1180 avaliações previstas, 0 executadas em VB6.
 - ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
 - TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
 - 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
@@ -44,6 +44,8 @@ O commit do próprio marcador é consultável no histórico da branch.
 
 - [AchaJogoRodadaAtual](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_ARGUMENTOS.md), [argumentos](03_CONTRATOS/ACHA_JOGO_ARGUMENTOS.csv), [47 instruções](03_CONTRATOS/ACHA_JOGO_BYTES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_ARGUMENTOS.json). Quatro argumentos em três chamadas: 04D6/04F1 ID VT_BYREF|VT_I4, 04F1/04DC código VT_I4; retorno VT_BOOL copiado por ponteiro. 13 novas asserções, sem elevar cobertura. 32 sites/11 comandos DSX, 23 pendentes.
 
+- [Fluxo AchaJogo](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_FLUXO.md), [89 desvios](03_CONTRATOS/ACHA_JOGO_BRANCHES.csv), [bytes PE](03_CONTRATOS/ACHA_JOGO_FLUXO_PE.csv), [8 strings](03_CONTRATOS/ACHA_JOGO_STRINGS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_FLUXO.json). 255 -> False; Sem Jogo -> True; RET 0Ch; binder 004A9530 e despacho VBGuard 3/4/5 corroborados. 16 novas asserções. Sem elevar cobertura, 23 comandos DSX pendentes.
+
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
-Resolver CFG e predicados restantes de AchaJogoRodadaAtual, especialmente 004CED98 (255), 004CE92D binder 004A9530 e ramos Sem Jogo/erro; recuperar slots COM de recordsets e confirmar strings por PE. Expandir rastreamento dos 23 comandos DSX restantes, resolver três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C, ABI/58 aliases e flags DSX. Consolidar originais VB6 e recursos; compilar ProbeRuntime e bancada isolada (1164 avaliações previstas). Atualizar código, documentação, manifesto, cobertura, testes e marcador.
+Completar CFG (fallthrough, erro/retomada, predicados e ordem das chamadas) e corpo de AchaJogoRodadaAtual; resolver significado de 255 por evidência independente, 23 comandos DSX pendentes, três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C, ABI/58 aliases e flags DSX. Consolidar originais VB6 e recursos; compilar ProbeRuntime e bancada isolada (1180 avaliações previstas). Atualizar código, documentação, manifesto, cobertura, testes e marcador.

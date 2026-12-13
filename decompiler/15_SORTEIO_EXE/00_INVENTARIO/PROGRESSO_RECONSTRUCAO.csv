@@ -34,7 +34,7 @@
 "SORTEIO","004CBB30","CalcValoresPremioGarantidoSemIR_ate_26122001","parcial","02_CODIGO/SORTEIO/PROCEDIMENTOS_RECONSTRUCAO.md","02_CODIGO/SORTEIO/basCalcValoresRecuperado.bas"
 "SORTEIO","004CD2C0","FinalizarVenda","parcial","02_CODIGO/SORTEIO/REVISAO_AGENDA_METHODLINKS.md","02_CODIGO/SORTEIO/basCicloRodadaRecuperado.bas"
 "SORTEIO","004CDC20","IniciarJogo","parcial","02_CODIGO/SORTEIO/REVISAO_VENDA_VISUAL_DSX.md","02_CODIGO/SORTEIO/basCicloRodadaRecuperado.bas"
-"SORTEIO","004CE2B0","AchaJogoRodadaAtual","parcial","02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_ARGUMENTOS.md","02_CODIGO/SORTEIO/basEventosVisuaisRecuperados.bas"
+"SORTEIO","004CE2B0","AchaJogoRodadaAtual","parcial","02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_FLUXO.md","02_CODIGO/SORTEIO/basEventosVisuaisRecuperados.bas"
 "SORTEIO","004CFD50","VerRodadaJogoValido","parcial","02_CODIGO/SORTEIO/REVISAO_AGENDA_CONSULTAS.md","02_CODIGO/SORTEIO/basAgendaEstadoRecuperado.bas"
 "SORTEIO","004D0750","SortearBola","parcial","02_CODIGO/SORTEIO/REVISAO_VENDA_VISUAL_DSX.md","02_CODIGO/SORTEIO/basSequenciaSorteioRecuperada.bas"
 "SORTEIO","004D1A90","SortearBolaOLD","caminho_normal_sem_corpo","02_CODIGO/SORTEIO/PROCEDIMENTOS_RECONSTRUCAO.md","02_CODIGO/SORTEIO/basEventosSorteioRecuperados.bas"

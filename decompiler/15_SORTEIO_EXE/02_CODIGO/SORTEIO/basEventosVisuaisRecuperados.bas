@@ -153,3 +153,21 @@ Public Function JogoArgumentoVT(ByVal CallVA As Long, ByVal Posicao As Integer) 
             If Posicao = 1 Then JogoArgumentoVT = &H3
     End Select
 End Function
+
+' Numeric normal-path projection only; no VARIANT coercion/Null inference.
+Public Function JogoCodigo255(ByVal Codigo As Integer) As Boolean
+    JogoCodigo255 = (Codigo = 255)
+End Function
+Public Function JogoCadastroNaoVazio(ByVal BOFValor As Boolean, ByVal EOFValor As Boolean) As Boolean
+    JogoCadastroNaoVazio = Not (BOFValor And EOFValor)
+End Function
+Public Function JogoLegendaSemCadastro() As String
+    JogoLegendaSemCadastro = "Sem Jogo"
+End Function
+' 004CE92D: logical arguments only; no SQL/COM call.
+Public Sub JogoArgumentosStatus(ByVal CodigoCampo As Variant, ByVal IDRodada As Long, _
+    ByRef StatusRodada As Integer, ByRef FlInterrompida As Boolean, ByRef IDParametro As Long)
+    StatusRodada = CInt(CodigoCampo)
+    FlInterrompida = False
+    IDParametro = IDRodada
+End Sub
