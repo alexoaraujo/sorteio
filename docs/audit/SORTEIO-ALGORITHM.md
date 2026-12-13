@@ -176,7 +176,7 @@ Proc_11_0_49EF10 (linhas 9.078–9.602) configura parâmetros de um comando ADO 
 
 A associação dos códigos com os tipos ADO é compatível com DataTypeEnum. O contrato está registrado em SQL-PARAMETERS.csv.
 
-A rotina contém operações de binding e chamadas COM/ADO, mas não foi encontrado call site interno para Proc_11_0 no arquivo BAS. O corpo T-SQL de sp_SORTEIO não está nos DDLs examinados. Assim, o contrato de parâmetros é INFERRED_FROM_BINDER, não um contrato de procedure certificado.
+A rotina contém operações de binding e chamadas COM/ADO, mas não foi encontrado call site interno para Proc_11_0 no arquivo BAS. O primeiro bloco apresenta sete nomes com códigos de tipo; um segundo bloco repete Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada sem tipos recuperáveis. Portanto, há sete nomes únicos observados e onze ocorrências de binding em dois blocos, sem confirmação se o segundo bloco representa parâmetros de saída, nova atribuição ou outra etapa. O corpo T-SQL de sp_SORTEIO não está nos DDLs examinados. O contrato permanece INFERRED_FROM_BINDER, não certificado.
 
 Os parâmetros ID_Rodada e BolaSorteada sugerem processamento de uma bola dentro de uma rodada; Fl_Cancelar e FimRodada indicam estados de cancelamento/finalização; Cd_Jogada, Qt_JogadoresParaBater e Cartela relacionam o comando à avaliação da jogada/bingo. Não concluir que sp_SORTEIO persiste BolasRodada: essa função ainda não foi provada.
 
