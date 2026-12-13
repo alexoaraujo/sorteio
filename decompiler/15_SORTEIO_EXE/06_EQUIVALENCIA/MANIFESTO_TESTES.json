@@ -133,10 +133,15 @@
       "entry": "TestarFrmVBGuard",
       "count": 23,
       "expected": 23
+    },
+    {
+      "entry": "TestarVBGuardCOM",
+      "count": 15,
+      "expected": 15
     }
   ],
-  "assertion_sites": 350,
-  "expected_evaluations": 404,
+  "assertion_sites": 365,
+  "expected_evaluations": 419,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -188,6 +193,12 @@
       "blob": "209eb9e9191fd69224f7fa9cd463e063d8ef6d09",
       "assertions": 23,
       "expected_evaluations": 23
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVBGuardCOM.bas",
+      "blob": "b59f1da2918474375f8adf6b07f62e62fabb9f53",
+      "assertions": 15,
+      "expected_evaluations": 15
     }
   ]
 }
