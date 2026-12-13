@@ -1,0 +1,11 @@
+module,entry_va,export_name,ret_va,stack_cleanup_bytes,observed_arg_slots,listing_instructions,listing_calls,on_error
+basSenhaMes.bas,00489B40,Proc_8_0_489B40,0048D1D4,12,3,3329,364,true
+basSenhaMes.bas,0048D1E0,Proc_8_1_48D1E0,0048D720,8,2,344,47,true
+basSenhaMes.bas,0048D730,Proc_8_2_48D730,0048DDC3,4,1,397,46,true
+basSenhaMes.bas,0048DDD0,Proc_8_3_48DDD0,0048F495,8,2,1276,150,true
+basSenhaMes.bas,0048F4B0,Proc_8_4_48F4B0,0048F840,12,3,244,30,true
+basSenhaMes.bas,0048F850,Proc_8_5_48F850,0048FE8E,12,2,394,42,true
+basSenhaMes.bas,0048FEA0,Proc_8_6_48FEA0,004902B5,0,0,272,36,true
+frmSenhaMes.frm,004902C0,cmdOK_Click,004906F3,4,1,281,35,true
+frmSenhaMes.frm,00490700,Form_Load,00490AA2,4,1,257,33,true
+frmSenhaMes.frm,00490AB0,Proc_9_2_490AB0,00490BAB,4,1,82,8,false
