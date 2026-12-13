@@ -49,6 +49,18 @@ A única ocorrência EXEC em cada script não corresponde à definição de um c
 
 Essas divergências impedem tratar os dois scripts como o mesmo esquema ou substituir um pelo outro sem uma reconciliação de versão e finalidade.
 
+## SQL inline recuperado do descompilado
+
+A varredura de Sorteio.bas encontrou 75 linhas com tokens SQL ou fragmentos SELECT/UPDATE/INSERT/DELETE/FROM/WHERE. São linhas de código-fonte descompilado, não 75 statements completos: muitas expressões são concatenadas, contêm parâmetros/valores em runtime ou dependem de continuação em linhas adjacentes.
+
+O inventário preserva a linha, o procedimento e o fragmento em SQL-STATEMENTS.csv. Três consultas completas adicionais de BolasRodada (Sorteio.exe e Gerencial.bas) também estão registradas.
+
+Duas atualizações relevantes para o scheduler foram recuperadas:
+- tmrIniSorteio_Timer: UPDATE Rodadas SET Fl_Interrompida = -1 WHERE ID_Rodada = ... quando o horário programado não é realizado.
+- Proc_15_45_4D64C0: UPDATE Rodada_Config SET Dt_ProxTurno = ... para atualizar o próximo horário.
+
+Essas operações alteram estado/agenda da rodada, não provam gravação de bolas em BolasRodada.
+
 ## Consultas e comandos SQL embutidos em Sorteio.exe
 
 A análise de strings UTF-16LE do executável recuperou um comando de leitura associado a rsAcompanhaRodada:
