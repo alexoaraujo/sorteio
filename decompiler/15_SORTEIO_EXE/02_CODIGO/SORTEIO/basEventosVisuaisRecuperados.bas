@@ -301,9 +301,9 @@ Public Function JogoDestinoResume(ByVal EstadoSalvo As Integer, ByVal Modo As Lo
 End Function
 
 ' Normal-path visual projection on synthetic data, not an operational form.
-' Descricao is an already-resolved String; VT_DISPATCH default property,
-' Null/error coercion, COM failure and DoEvents reentrancy are not emulated.
-Public Function JogoProjecaoVisual(ByVal CaminhoVA As Long, ByVal Descricao As String, _
+' Descricao is a resolved scalar Field.Value; default-member dispatch itself,
+' COM failures and DoEvents reentrancy are not emulated.
+Public Function JogoProjecaoVisual(ByVal CaminhoVA As Long, ByVal Descricao As Variant, _
     ByRef LegendaStatus As String, ByRef LegendaArmado As String, _
     ByRef Trilha As String) As Variant
     Select Case CaminhoVA
@@ -311,11 +311,11 @@ Public Function JogoProjecaoVisual(ByVal CaminhoVA As Long, ByVal Descricao As S
             Trilha = "Beep|Beep|MsgBox"
             JogoProjecaoVisual = False
         Case &H4CEDDE
-            LegendaStatus = Left$(Descricao, 10)
+            LegendaStatus = JogoDescricaoCaption(Descricao)
             Trilha = "Beep|Beep|lblStatus.Caption|DoEvents"
             JogoProjecaoVisual = False
         Case &H4CF6F2
-            LegendaStatus = Left$(Descricao, 10)
+            LegendaStatus = JogoDescricaoCaption(Descricao)
             LegendaArmado = vbNullString
             Trilha = "lblStatus.Caption|lblQtArmado.Caption"
             JogoProjecaoVisual = True
@@ -366,9 +366,9 @@ Public Function AchaJogoRodadaAtualMock(ByVal Rodada As clsAdoRecordsetMock, _
     Codigo = Rodada.Fields.Item("Cd_Jogada").Value
     RegistrarTraceMock "Eq255"
     If Codigo = 255 Then
-        ' String-only projection; not the native Field default-member coercion.
+        ' Scalar Value projection; the original resolves DISPID 0 on Field.
         AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CEDDE, _
-            CStr(Rodada.Fields.Item("Descricao").Value), LegendaStatus, LegendaArmado, TrilhaVisual)
+            Rodada.Fields.Item("Descricao").Value, LegendaStatus, LegendaArmado, TrilhaVisual)
         RegistrarTraceMock TrilhaVisual
         Exit Function
     End If
@@ -385,9 +385,20 @@ Public Function AchaJogoRodadaAtualMock(ByVal Rodada As clsAdoRecordsetMock, _
     RegistrarTraceMock "BOF_EOF.Cadastro"
     If JogoCadastroNaoVazio(Cadastro.BOF, Cadastro.EOF) Then
         AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CF6F2, _
-            CStr(Cadastro.Fields.Item("Descricao").Value), LegendaStatus, LegendaArmado, TrilhaVisual)
+            Cadastro.Fields.Item("Descricao").Value, LegendaStatus, LegendaArmado, TrilhaVisual)
     Else
         AchaJogoRodadaAtualMock = JogoProjecaoVisual(&H4CF995, "", LegendaStatus, LegendaArmado, TrilhaVisual)
     End If
     RegistrarTraceMock TrilhaVisual
+End Function
+
+' Two separate language-level stages for a scalar Field.Value fixture.
+' Not a declaration or direct call of the DLL exports; native ABI and
+' object identity/default-member dispatch are outside this mock.
+Public Function JogoDescricaoLeftVar(ByVal Valor As Variant) As Variant
+    JogoDescricaoLeftVar = Left(Valor, 10)
+End Function
+
+Public Function JogoDescricaoCaption(ByVal Valor As Variant) As String
+    JogoDescricaoCaption = CStr(JogoDescricaoLeftVar(Valor))
 End Function

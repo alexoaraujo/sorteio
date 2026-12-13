@@ -475,4 +475,29 @@ Public Sub TestarDsxCatalogo()
     Verificar (CadastroIntegrado.TotalOpen = 0 And RodadaIntegrada.TotalOpen = 1), "jogo.integrado.close.no_query"
     Verificar (TraceMock() = "State.Rodada|Close.Rodada|RS.Close|"), "jogo.integrado.close.trace"
     LimparTraceMock
+    Verificar (VarType(JogoDescricaoLeftVar("ABCDEFGHIJK")) = vbString), "jogo.coerce.left.string"
+    Verificar (JogoDescricaoLeftVar("ABCDEFGHIJK") = "ABCDEFGHIJ"), "jogo.coerce.left.ten"
+    Verificar (JogoDescricaoLeftVar("abc") = "abc"), "jogo.coerce.left.short"
+    Verificar (JogoDescricaoLeftVar("") = ""), "jogo.coerce.left.emptystring"
+    Verificar (JogoDescricaoLeftVar(Empty) = ""), "jogo.coerce.left.empty"
+    Verificar (IsNull(JogoDescricaoLeftVar(Null))), "jogo.coerce.left.null"
+    Verificar (JogoDescricaoCaption(CLng(12345)) = "12345"), "jogo.coerce.caption.long"
+    Verificar (JogoDescricaoCaption("ABCDEFGHIJK") = "ABCDEFGHIJ"), "jogo.coerce.caption.ten"
+    LegendaTesteJogo = "antes": ArmadoTesteJogo = "9": TrilhaTesteJogo = "antes"
+    On Error Resume Next
+    Err.Clear
+    RetornoTesteJogo = JogoProjecaoVisual(&H4CEDDE, Null, LegendaTesteJogo, ArmadoTesteJogo, TrilhaTesteJogo)
+    ErroVisualTesteJogo = Err.Number
+    Err.Clear
+    On Error GoTo 0
+    Verificar (ErroVisualTesteJogo = 94), "jogo.coerce.caption.null.255"
+    Verificar (LegendaTesteJogo = "antes" And ArmadoTesteJogo = "9"), "jogo.coerce.null.255.preserve"
+    On Error Resume Next
+    Err.Clear
+    RetornoTesteJogo = JogoProjecaoVisual(&H4CF6F2, Null, LegendaTesteJogo, ArmadoTesteJogo, TrilhaTesteJogo)
+    ErroVisualTesteJogo = Err.Number
+    Err.Clear
+    On Error GoTo 0
+    Verificar (ErroVisualTesteJogo = 94), "jogo.coerce.caption.null.found"
+    Verificar (LegendaTesteJogo = "antes" And ArmadoTesteJogo = "9"), "jogo.coerce.null.found.preserve"
 End Sub

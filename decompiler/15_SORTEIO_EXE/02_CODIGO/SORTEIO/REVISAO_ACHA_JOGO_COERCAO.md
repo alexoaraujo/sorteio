@@ -1,0 +1,15 @@
+# AchaJogoRodadaAtual — Left Variant, default member e String
+
+Base 09b217412808e8ad75e103394c5c08fa2fe45264; PE 5019e05de395fb5f3878bb2cc6ec959b7fc03f49; DLL 794c35890febf980e4d86402a72bb58d83139110 (1386496 bytes). Bytes relidos e janelas desmontadas com objdump i386, sem execução. Export 617 rtcLeftCharVar 660E6271, 616 rtcLeftCharBstr 660E625E, 438 __vbaStrVarVal 660E0DFA. Endereços preferenciais.
+
+## Contrato
+660E6271 recebe destino Variant, ponteiro de entrada e comprimento Long; dobra comprimento em bytes, chama 660E61FA, copia 16 bytes, RET 0Ch. Helper 660E6151 aceita BSTR diretamente, inclusive BYREF; demais tipos passam pelo conversor 660E098F/660E09CD com destino tipo 8. HRESULT 800A005E -> sentinela -1 (660E6183..6192); helper 660E6215..621D testa a sentinela, escreve VT_NULL (1) em 660E6256. Caminho normal escreve VT_BSTR (8) em 660E622F. Outros HRESULT negativos têm caminho de erro. __vbaStrVarVal recebe dois argumentos físicos (slot temporário BSTR, ponteiro Variant); se VT_BSTR, retorna payload e zera slot temporário; demais tipos chama 660DFAF8, que solicita BSTR e passa HRESULT ao helper de erro. Não interpretar a primeira etapa como Left$ nem presumir que Null seja string vazia.
+
+## Objeto Field
+660E09FD testa VT_DISPATCH após retirar flag BYREF; 660E0A0D prepara zero argumentos, flags 3 (METHOD | PROPERTYGET), DISPID 0; chama 660D9076. Wrapper constrói parâmetros e passa DISPID 0 ao helper 660D8DBC. Retorno de objeto nulo tem HRESULT 800A005B. 660E0A34 testa tipo do Variant devolvido; conversão continua se diferente. Microsoft confirma ADODB.Field.Value como default member; IDL Field20 id(0) propget Value retorna VARIANT. Fontes independentes: https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/field-object-ado e https://sources.debian.org/src/wine/10.0~repack-6/include/msado15_backcompat.idl. TypeLib ADO real não inspecionada. Não afirmar ABI de IDispatch integral nem comportamento de todos providers.
+
+## Aplicação
+004CEF64/004CF85E montam VT_DISPATCH; 004CEF6B/004CF865 empilham 10; rtcLeftCharVar 004CEF75/004CF86F; __vbaStrVarVal 004CEF83/004CF87D; Caption 004CEF99/004CF893. Caminho de Null no runtime tem evidência estrutural; comportamento observado de Err.Number=94 e VBGuard ainda não executado. Modelo de scalar Field.Value agora usa Left (Variant) seguido de CStr para Caption, evitando CStr anterior a Left. Não implementa dispatch real, coerção locale/provider, temporários BSTR, reentrância, efeitos de erro após Beep, nem identidade de objetos. Mantém dois recordsets e ordem normal prévia.
+
+## Testes e limites
+12 asserções declarativas adicionadas; suíte DSX 362->374, executor geral 1306->1318, manifesto sincronizado. ProbeRuntime recebe seis valores sintéticos para registrar tipo intermediário e erro da conversão final; não executado, fora da contagem da bancada principal. 15 checks estáticos, 16 janelas DLL e 10 instruções PE. Sem alteração dos binários originais. Sem novos comandos DSX; 23 pendentes. Código 255 e equivalência integral ainda pendentes.
