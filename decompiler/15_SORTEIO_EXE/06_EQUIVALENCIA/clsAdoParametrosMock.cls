@@ -18,7 +18,12 @@ Public Sub Append(ByVal P As clsAdoParametroMock)
 End Sub
 Public Property Get Item(ByVal Chave As Variant) As clsAdoParametroMock
 Attribute Item.VB_UserMemId = 0
-    Set Item = Itens.Item(Chave)
+    ' ADO ordinal zero; Collection ordinal um.
+    If VarType(Chave) = vbString Then
+        Set Item = Itens.Item(Chave)
+    Else
+        Set Item = Itens.Item(CLng(Chave) + 1)
+    End If
 End Property
 Public Property Get Count() As Long
     Count = Itens.Count
