@@ -25,3 +25,13 @@
 - Foram encontradas strings de conexão e valores de configuração potencialmente sensíveis nos binários. Não foram copiados para os relatórios.
 - O pacote inclui DLLs/OCXs redistribuíveis de terceiros e instaladores. Os binários originais não foram publicados nesta branch; a publicação de redistribuíveis exige confirmar licença e autorização.
 - A branch `decompiler` foi criada em `alexoaraujo/sorteio`, a partir de `main`. Foram publicados artefatos textuais de análise, não executáveis, bibliotecas ou credenciais.
+
+
+## Atualização após segunda passagem
+
+- O algoritmo de embaralhamento de `Proc_15_20_4BC830` está recuperado como Fisher–Yates descendente sobre 1..90.
+- O consumidor `Proc_15_38_4D0750` e o binder ADO `Proc_11_0_49EF10` foram ligados por callsite x86.
+- A procedure executada no caminho confirmado é `sp_SORTEIO`; `sp_BolaSorteada` permanece referência binária sem binder identificado.
+- Os sete parâmetros ADO foram mapeados (3 Input, 4 Output), e o copyback dos quatro Outputs está confirmado.
+- 25 métodos/acessores públicos dos controles próprios têm desmontagem x86 por faixa completa.
+- Ghidra ainda não foi executado; a tradução de assembly para pseudocódigo de alto nível, o corpo T-SQL e testes dinâmicos continuam pendentes.
