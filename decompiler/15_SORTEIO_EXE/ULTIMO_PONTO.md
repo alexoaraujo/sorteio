@@ -187,3 +187,11 @@ Rastrear estrutura ESI+44/+4Ch até tabela 0040D8AC; resolver tipo 6 em 6606DAF0
 ## PRÓXIMO PONTO DE RETOMADA
 
 Seguir entrada VB5!/ThunRTMain até 66007C00 e ESI; recuperar helper classe 7 e campos +40/+4Ch do registro; resolver owner+1Ch e QI delegado, vtable pública +6F8/+6FC, argumentos dos 11 recordsets e 12 comandos sem recordset. Manter demais prioridades e bancada até prova.
+
+## Revisão cadeia ThunRTMain e construção classe 7
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_STARTUP_KIND7.md), [edges](03_CONTRATOS/DE_STARTUP_KIND7_EDGES.csv), [assinaturas](03_CONTRATOS/DE_STARTUP_KIND7_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_STARTUP_KIND7.json). 8/8 edges, 13/13 assinaturas, 5/5 checks. Cadeia estática de ThunRTMain até 66008D68 e passagem do cabeçalho; fases 6606DD7E/6606DF64 da classe 7. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Confirmar thunk PE/IAT e gates de inicialização; seguir 6606DF64 e campos +40/+4Ch do registro, patch owner+1Ch, QI delegado e vtable pública +6F8/+6FC; resolver 11 receptores e 12 comandos sem recordset. Preservar fontes, demais prioridades e bancada até prova.
