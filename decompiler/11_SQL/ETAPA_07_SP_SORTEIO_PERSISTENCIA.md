@@ -86,3 +86,39 @@ Se forem reenviados MDF/LDF, não executar attach/rebuild nos originais. Fazer c
 **Resultado: BLOQUEADA POR AUSÊNCIA DO CORPO T-SQL E DE UMA CÓPIA CONSULTÁVEL DO BANCO.**
 
 O caminho ADO e os parâmetros de `sp_SORTEIO` estão reconstruídos. A persistência em `BolasRodada`, incluindo `Chave`, `BolaNum`, cancelamento, atomicidade e recuperação, continua sem prova. A auditoria deve manter status HOLD/PARTIAL até obtenção da fonte server-side e testes reproduzíveis em ambiente descartável.
+
+
+## 8. Revisao direta do executavel e fronteira client/server
+
+A listagem `Sorteio/decompile/Sorteio.bas` confirma que o binder
+`Proc_11_0_49EF10` configura e executa `sp_SORTEIO` no call site
+`0x004D13CF`. O cliente recebe quatro Outputs, incluindo `FimRodada`,
+e usa a flag para decidir entre continuar o timer e entrar na finalizacao.
+
+O caminho de finalizacao confirmado e:
+`FimRodada != 0` -> dispatch indireto do formulario
+(`0x004D17E5`, slot vtable `+0x7B0`, thunk `0x00417CA5`) ->
+`Proc_15_40_4D1D50` -> binder `0x004A3EE0` /
+`sp_FinalizaRodada(ID_Rodada)` -> SELECT de `GanhadoresRodada` ->
+UPDATE individual de `Jogador.Premios`.
+
+O binder de `sp_FinalizaRodada` usa `CommandType=4` e um parametro
+`ID_Rodada` `adInteger` Input; Execute ocorre em
+`0x004A42EB` e `0x004A4569`. A consulta de ganhadores faz LEFT JOIN
+com `Jogador` e `CadFranquia`, sem filtro explicito
+`Gan.Fl_Cancelada`. O cliente atualiza `Premios`, nao
+`PremioLiquido`, nesse bloco.
+
+A busca de texto na listagem de 24.574 linhas nao encontrou
+`CREATE PROCEDURE`, `ALTER PROCEDURE`, `BolasRodada`,
+`BolaNum` ou `Fl_Cancelada`. Logo, o executavel nao fornece os corpos
+T-SQL nem o DML de persistencia das bolas. O binder nao recebe
+`Chave`/`BolaNum`; a origem desses campos continua sendo questao
+server-side pendente.
+
+Procedures auxiliares confirmadas no cliente incluem
+`sp_NovaRodada`, `sp_AtuStatusRodada`, `sp_InterrompeRodada`,
+`sp_RestartaVendaRodada`, `sp_AtuTempoRodada`,
+`sp_AtuInfoRodada_Config` e `sp_AtualizaSituacaoProgramacao`.
+Seus parâmetros ADO e call sites foram consolidados em
+`11_SQL/ETAPA_08_EXECUTAVEL_PROCEDURES_AUXILIARES.md`.
