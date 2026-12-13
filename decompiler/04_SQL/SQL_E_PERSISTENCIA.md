@@ -176,7 +176,7 @@ Há uma string de conexão ADO/SQLOLEDB embutida no executável e um utilitário
 
 ## Limitações
 
-Não há MDF/LDF, scripts SQL, backup, schema exportado ou corpos das stored procedures no pacote recebido. Logo, as definições de tabelas, índices, constraints, triggers e procedimentos do servidor permanecem pendentes.
+Há um anexo dbBingo.mdf de 8 MB, com metadados SQL Server 2016, mas o dbBingo_log.ldf correspondente não foi fornecido e o MDF ainda não foi anexado/consultado. O anexo dbBingo.sql cria Projeto_Auditoria (não dbBingo), contém 177 CREATE TABLE e não contém procedures, triggers, views, functions, índices ou constraints. Não foi localizado .BAK ou script de implantação nas branches/instalador examinados. Portanto, os corpos T-SQL e a definição efetiva do banco continuam pendentes.
 
 
 ## Atualização: binder ADO confirmado
@@ -185,8 +185,21 @@ A chamada do fluxo de consumo foi reconstruída com mais precisão:
 - `Proc_15_38_4D0750` chama `Proc_11_0_49EF10` em `0x004D13CF`.
 - O binder configura `CommandText = "sp_SORTEIO"` e `CommandType = 4` (`adCmdStoredProc`).
 - Executa `Command.Execute` em `0x0049FC95` e `0x004A08EB`.
-- Parâmetros: 3 Input e 4 Output. O copyback dos quatro outputs está confirmado em `0x004A0AB0`, `0x004A0C30`, `0x004A0DB6` e `0x004A0F30`.
+- Parâmetros: 3 Input e 4 Output. O copyback dos quatro outputs está confirmado: `Cd_Jogada` WORD em `0x004A0ABD`, `Qt_JogadoresParaBater` WORD em `0x004A0C39`, `Cartela` BSTR em `0x004A0DB9` e `FimRodada` WORD Boolean em `0x004A0F3A`.
 
 A referência `sp_BolaSorteada` continua classificada como string/command object binário sem binder identificado; ela não faz parte do caminho de chamada confirmado.
 
-Consulte `09_SORTEIO/FLUXO_X86_SORTearTodasBolas_SP_SORTEIO.md` e `11_SQL/BOLASRODADA_E_PROCEDURES.md`.
+## Finalização da rodada — revisão 2026-12-13
+
+O fluxo de finalização está parcialmente ligado por instruções x86:
+
+- O argumento Output FimRodada é var_2C no call site 0x004D13CF.
+- O consumidor testa var_2C em 0x004D1745–0x004D174B; se não zero, chama método do formulário por dispatch indireto no slot vtable + 0x7B0, em 0x004D17E5.
+- O handler Proc_15_40_4D1D50 existe em 0x004D1D50 e exibe "Rodada Finalizada !!!".
+- Proc_15_40 chama o binder em VA 0x004A3EE0 em 0x004D1F3F, passando Me+0x70 (ID_Rodada).
+- O binder configura CommandText="sp_FinalizaRodada", CommandType=4 (adCmdStoredProc) e um parâmetro Input ID_Rodada (adInteger); Execute em 0x004A42EB e 0x004A4569.
+- Depois consulta GanhadoresRodada, com LEFT JOIN em Jogador e CadFranquia, filtrando ID_Rodada. Para cada registo, executa UPDATE Jogador SET Premios = Premios + <Vl_Premio> WHERE Cd_Jogador = <Cd_Jogador>.
+
+A consulta de vencedores não contém filtro explícito Fl_Cancelada. O cliente atualiza Premios, não PremioLiquido, nesse bloco. O corpo de sp_FinalizaRodada e a atomicidade permanecem desconhecidos. O dispatch do formulário é indireto, não uma chamada near-call direta.
+
+Consulte `09_SORTEIO/FLUXO_X86_SORTearTodasBolas_SP_SORTEIO.md`, `11_SQL/BOLASRODADA_E_PROCEDURES.md`, `11_SQL/RECUPERACAO_SP_SORTEIO_STATUS.md` e execute o script somente leitura `11_SQL/INSPECIONAR_DB_BINGO_READONLY.sql` após attach/restore de uma cópia.
