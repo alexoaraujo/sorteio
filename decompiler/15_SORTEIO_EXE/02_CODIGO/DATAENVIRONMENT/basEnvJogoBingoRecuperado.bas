@@ -12,3 +12,17 @@ End Function
 Public Function PropriedadesConexaoRecuperadas() As Variant
     PropriedadesConexaoRecuperadas = Array("Data Source", "Initial Catalog", "User ID", "Password")
 End Function
+
+' 0047ACD0: static normal-path projection, no actual ADO calls.
+Public Function SlotsInicializacaoAmbiente() As Variant
+    SlotsInicializacaoAmbiente = Array(&H1C&, &H28&, &H20&, &H1C&, &H28&, &H20&, &H1C&, &H28&, &H20&, &H1C&, &H28&, &H20&, &H20&, &H50&)
+End Function
+
+Public Function OpcoesAberturaAmbiente() As Long
+    OpcoesAberturaAmbiente = -1 ' 0047B587
+End Function
+
+' Slots 6F8/6FC are still candidates; native destinations are verified.
+Public Function DestinosMethodLinkAmbiente() As Variant
+    DestinosMethodLinkAmbiente = Array(&H47ACD0, &H47B890)
+End Function

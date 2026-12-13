@@ -63,3 +63,6 @@ Inicializa Variant global 004DC038 com Array("Empty") (BSTR literal, não vbEmpt
 0047B8DD  mov var_2C, 00418F60h
 ```
 
+
+## Revisão posterior
+Ver [REVISAO_DE_METHODLINKS_INIT.md](REVISAO_DE_METHODLINKS_INIT.md) para 14 contratos COM, 2 destinos nativos e 9 writes globais. Valores de conexão omitidos.

@@ -328,5 +328,12 @@
     "passed": 7,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_methodlinks_init": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_METHODLINKS_INIT.json",
+    "checks": 12,
+    "passed": 12,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
