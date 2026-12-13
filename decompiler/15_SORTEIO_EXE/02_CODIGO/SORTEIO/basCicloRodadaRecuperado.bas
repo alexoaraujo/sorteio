@@ -14,6 +14,7 @@ Public Type EstadoCicloRecuperado
     Dt_IniSorteioAtual As Date
 End Type
 
+' Entrada 004B0730 - CancelarRodada.
 ' 004B078F-004B07C0: Missing e substituido por Boolean True.
 ' 004B07DD: se True solicita confirmacao; 004B0874 aceita vbYes.
 Public Function ConfirmacaoInterrupcao(ByVal Resposta As Long, _
@@ -35,6 +36,7 @@ Public Sub EstadoAposInterrupcao(ByRef E As EstadoCicloRecuperado)
     E.Fl_SorteioEmAndamento = False
 End Sub
 
+' Entrada 004B2140 - cmdPause_Click.
 ' 004B21B5; 004B2213/004B227A: DISPID 8001000D.
 ' Os booleanos representam valores de propriedades, sem nome definitivo.
 Public Sub EstadoPause(ByRef E As EstadoCicloRecuperado, _
@@ -45,6 +47,7 @@ Public Sub EstadoPause(ByRef E As EstadoCicloRecuperado, _
     Legenda = "Pr" & ChrW(243) & "x" ' 004B22B0
 End Sub
 
+' Entrada 004B2610 - cmdPlay_Click.
 ' 004B2685: ramo de rodada ja em andamento (004B269B-004B2933).
 Public Function EstadoPlayRodadaAtiva(ByRef E As EstadoCicloRecuperado, _
     ByRef Prop3B0 As Boolean, ByRef Prop3B4 As Boolean, _
@@ -73,6 +76,7 @@ Public Function EstadoAntesSlot75C(ByVal Resposta As Long, _
     EstadoAntesSlot75C = True
 End Function
 
+' Entradas 004CD2C0 - FinalizarVenda e 004CDC20 - IniciarJogo.
 ' 004CD437 e 004CDD97: textos exatos dos dois eventos.
 Public Function AvisoFinalizarVenda() As String
     AvisoFinalizarVenda = "Venda de Bilhetes Finalizada !!!"
@@ -93,6 +97,7 @@ Public Function TipoNoRamoAcumulado(ByVal TipoRodada As Long) As Boolean
     TipoNoRamoAcumulado = (TipoRodada = 2 Or TipoRodada = 3)
 End Function
 
+' Entrada 004BE0F0 - ProcessaPreReserva.
 ' 004BE91D/004BE92E e 004BF11B/004BF12C: conversoes dos campos.
 ' Somente dados sinteticos, nenhum binder ou persistencia.
 Public Sub ConverterCamposPreReserva(ByVal ValorJogador As Variant, _
