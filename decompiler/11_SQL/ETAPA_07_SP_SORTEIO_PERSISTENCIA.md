@@ -1,0 +1,88 @@
+# Etapa 7 — recuperação de `sp_SORTEIO` e fechamento da persistência
+
+**Data da revisão:** 2026-12-13  
+**Branch:** `decompiler`  
+**Status:** caminho ADO por bola e contrato de parâmetros recuperados; corpo T-SQL não recuperado.
+
+## 1. Evidência do cliente
+
+Arquivo: `Sorteio/decompile/Sorteio.bas`  
+Blob SHA: `633dd994a7db6d281533b3d517be53262a5ba8e3`
+
+O texto do arquivo contém uma configuração de comando com:
+- CommandText `sp_SORTEIO`, no bloco em torno de `0x004A0F6D`;
+- objeto `qryBINGO`;
+- CommandType `4` (`adCmdStoredProc`);
+- configuração e execução do comando ADO.
+
+O consumidor `Proc_15_38_4D0750` chama o binder `Proc_11_0_49EF10` por bola, no call site nativo `0x004D13CF`. O binder possui dois call sites de Execute documentados: `0x0049FC95` e `0x004A08EB`.
+
+## 2. Contrato ADO recuperado
+
+| Parâmetro | Tipo ADO | Direção | Size | Observação |
+|---|---|---|---:|---|
+| `ID_Rodada` | `adInteger` (3) | Input | 0 | identificador da rodada |
+| `BolaSorteada` | `adUnsignedTinyInt` (17) | Input | 0 | valor atual convertido para UI1 |
+| `Fl_Cancelar` | `adInteger` (3) | Input | 0 | valor inicial VARIANT Boolean false no fluxo normal |
+| `Cd_Jogada` | `adInteger` (3) | Output | 0 | lido após Execute |
+| `Qt_JogadoresParaBater` | `adInteger` (3) | Output | 0 | lido após Execute |
+| `Cartela` | `adVarChar` (200) | Output | 255 | lido após Execute |
+| `FimRodada` | `adInteger` (3) | Output | 0 | lido após Execute; usado pelo cliente como flag |
+
+A matriz completa está em `docs/audit/SP-SORTEIO-ADO-PARAMETERS.csv` na branch `audit/sorteio-readonly-20261212` e em `09_SORTEIO/SP_SORTEIO_ADO_PARAMETERS.csv` nesta branch.
+
+## 3. O que o contrato não demonstra
+
+- O corpo T-SQL de `sp_SORTEIO` não aparece no arquivo VB6.
+- Não há parâmetro explícito `Chave` nem `BolaNum`.
+- A presença de `BolaSorteada` como Input não prova qual tabela/linha é escrita.
+- `Fl_Cancelar` como `adInteger` com VARTYPE inicial Boolean não demonstra o mapeamento para `BolasRodada.Fl_Cancelada int`.
+- Os Outputs não revelam a regra de negócio que produz cada valor.
+- A existência do call site e de Command.Execute é evidência estática do caminho de chamada, não prova de execução bem-sucedida em runtime.
+
+Busca textual no arquivo VB6 desta branch encontrou uma referência de CommandText a `sp_SORTEIO`, mas não encontrou `CREATE PROCEDURE`, `ALTER PROCEDURE`, `INSERT INTO BolasRodada`, `UPDATE BolasRodada` ou `DELETE FROM BolasRodada`.
+
+## 4. Estado das fontes SQL e do banco
+
+A documentação anterior `11_SQL/RECUPERACAO_SP_SORTEIO_STATUS.md` registra:
+- o arquivo `dbBingo.sql` anexado era um script que criava `Projeto_Auditoria`, com DDL parcial de tabelas, não um backup lógico de `dbBingo`;
+- o script continha 177 `CREATE TABLE` e não continha corpos de procedures;
+- o `dbBingo.mdf` analisado tinha 8 MiB e metadados compatíveis com SQL Server 2016;
+- o `dbBingo_log.ldf` correspondente não foi fornecido;
+- não havia SQL Server/sqlcmd/LocalDB disponível para anexar e consultar uma cópia;
+- a busca expandida em branches/histórico Git não encontrou backup `.BAK` nem script com corpo de `sp_SORTEIO`.
+
+A varredura de strings do MDF foi classificada como triagem, não como leitura do catálogo. A ausência de nomes na varredura não prova que o banco não contenha os objetos.
+
+## 5. Reconstrução da persistência — resultado
+
+| Elemento | Estado |
+|---|---|
+| Call site por bola para `sp_SORTEIO` | Confirmado estaticamente |
+| Parâmetros ADO | Recuperados |
+| DML efetivo em `BolasRodada` | Não demonstrado |
+| Geração de `Chave` | Desconhecida |
+| Derivação de `BolaNum` | Desconhecida |
+| Mapeamento `Fl_Cancelar` → `Fl_Cancelada` | Desconhecido |
+| Atualização/leitura de ganhadores dentro da procedure | Desconhecida |
+| Transação/rollback | Desconhecidos |
+| Idempotência/concorrência | Não demonstradas |
+| Preservação de sequência na interrupção/retomada | Não demonstrada |
+
+A conclusão tecnicamente válida é que o cliente chama `sp_SORTEIO` uma vez no fluxo de consumo de cada bola, mas não se recuperou a implementação server-side que determina a persistência. Portanto, não é possível declarar a persistência reconstruída.
+
+## 6. Artefato necessário para desbloquear
+
+Enviar uma destas fontes, preferencialmente:
+1. backup `.BAK` integral e correspondente ao build;
+2. `dbBingo.mdf` junto com o `dbBingo_log.ldf` correspondente, ou cópia consistente dos arquivos;
+3. scripts de instalação/upgrade SQL da mesma versão contendo `CREATE/ALTER PROCEDURE`;
+4. export de catálogo SQL Server obtido de uma restauração/cópia isolada.
+
+Se forem reenviados MDF/LDF, não executar attach/rebuild nos originais. Fazer cópias e consultar em VM/instância descartável SQL Server 2016+.
+
+## 7. Conclusão da etapa 7
+
+**Resultado: BLOQUEADA POR AUSÊNCIA DO CORPO T-SQL E DE UMA CÓPIA CONSULTÁVEL DO BANCO.**
+
+O caminho ADO e os parâmetros de `sp_SORTEIO` estão reconstruídos. A persistência em `BolasRodada`, incluindo `Chave`, `BolaNum`, cancelamento, atomicidade e recuperação, continua sem prova. A auditoria deve manter status HOLD/PARTIAL até obtenção da fonte server-side e testes reproduzíveis em ambiente descartável.
