@@ -30,13 +30,18 @@ Option Explicit
 ' O cliente chama, alem de sp_SORTEIO:
 '   sp_FinalizaRodada(ID_Rodada) no fluxo de finalizacao;
 '   sp_NovaRodada(Cd_Rodada, Dt_IniSorteio);
-'   sp_AtuStatusRodada(StatusRodada, Fl_Interrompida, ID_Rodada);
+'   UPDATE Rodadas (StatusRodada, Fl_Interrompida, ID_Rodada);
 '   sp_InterrompeRodada(ID_Rodada);
 '   sp_RestartaVendaRodada(ID_Rodada);
 '   sp_AtuTempoRodada(ID_Rodada);
 '   sp_AtuInfoRodada_Config(Data, Id_Programacao, Cd_Rodada);
-'   sp_AtualizaSituacaoProgramacao(Data, Situacao).
-' As assinaturas acima sao contratos ADO do cliente, nao corpos SQL.
+'   UPDATE Programacao (Situacao, Data).
+' Os itens UPDATE sao SQL parametrizado adCmdText; os demais sao contratos ADO, nao corpos SQL.
 ' O export do Sorteio.exe nao contem T-SQL de implementacao, nem literais
 ' BolasRodada/BolaNum/Fl_Cancelada na listagem principal. Nenhum writer
 ' direto em BolasRodada foi recuperado. Este modulo segue placeholder.
+
+' CONSOLIDACAO ENTRE BRANCHES: 004A9530 e 004A3230 sao adCmdText.
+' 004A5D70 executa sp_EfetivaCompraCartelas, nao sp_CompraCartelas.
+' 004A4860 tem tres InputOutput, com copyback Date/Long/Integer.
+' Ver basContratosADO.reconstrucao.bas e ../11_SQL/ADO_AUXILIARES_PARAMETROS.csv.
