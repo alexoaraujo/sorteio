@@ -169,3 +169,11 @@ Public Function MembroDispatchRecuperado(ByVal InterfaceNome As String, _
             End Select
     End Select
 End Function
+
+' IID 0042050C = _Timer; 004B7CF3 etc. Slot 23*4.
+Public Function MembroVtableControleRecuperado(ByVal InterfaceNome As String, _
+    ByVal Slot As Long) As String
+    If InterfaceNome = "_Timer" And Slot = &H5C& Then
+        MembroVtableControleRecuperado = "Enabled.put"
+    End If
+End Function
