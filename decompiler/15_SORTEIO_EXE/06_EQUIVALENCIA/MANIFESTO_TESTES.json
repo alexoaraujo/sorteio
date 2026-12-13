@@ -465,5 +465,12 @@
     "passed": 7,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_parser_wrappers": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_PARSER_WRAPPERS.json",
+    "checks": 9,
+    "passed": 9,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

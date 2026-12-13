@@ -211,3 +211,11 @@ Seguir 6600377F e seu helper, identificar consumidores +40h/+4Ch do registro DE 
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear callers efetivos de 6606E2DF e caminho alternativo +44=0, consumidores +40/+48/+4Ch, patch owner+1Ch, QI delegado e vtable pública +6F8/+6FC. Resolver 11 receptores e 12 comandos sem recordset. Manter demais prioridades e bancada até prova.
+
+## Revisão wrappers do parser e registro tipo 6
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_PARSER_WRAPPERS.md), [wrappers](03_CONTRATOS/DE_PARSER_WRAPPERS.csv), [edges](03_CONTRATOS/DE_PARSER_WRAPPERS_EDGES.csv), [assinaturas](03_CONTRATOS/DE_PARSER_WRAPPERS_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_PARSER_WRAPPERS.json). 12/12 assinaturas, 9/9 edges, 3 células, 9/9 checks. Três callers de 6606E2DF; registro original tipo 6 seleciona 6606E054 e busca CLSID via 6606DA5B, retorno em entry+74h. Classe de fábrica 7 distinta. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear 66008A7E e identidade do retorno 6606DA5B, entry+74h, 6606E3BC e cadeia alternativa +44=0; consumidores +40/+48/+4Ch do registro, owner+1Ch e QI, MethodLinks +6F8/+6FC, 11 receptores e 12 comandos sem recordset. Preservar demais prioridades e bancada até prova.
