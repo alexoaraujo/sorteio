@@ -190,3 +190,13 @@ Constrói um SAFEARRAY/Variant de sete posições e registra referências/valore
 ## Regra de proveniência
 
 O export .frm preserva instruções x86 e designer. Os blocos acima são pseudocódigo reconstruído e devem continuar separados do fonte original. Não substituir UnknownEvent no export original; os nomes KeyPress/LostFocus foram inferidos de strings de auditoria presentes no corpo.
+
+## Revisão nativa — geração, persistência e grade
+
+A geração usa Filter por Data (00495356), EOF (004953CC), AddNew condicional (004954B8), atribuições dos campos, Update (00496286), DoEvents (004962D4) e DateAdd("n", intervalo, atual) (00496340). O teste x87 em 00495276–00495281 inclui o limite final; 0049636F retorna ao teste. Fl_HabilitarPreVenda=True e Situacao=0 em 0049602B e 0049610E. O encerramento limpa Filter e ordena por Data (0049642F).
+
+A atualização não repete o DateAdd: formata limites em 0049162C/004916DB, executa DELETE inclusivo via Connection.Execute (004917FB), clona rsGrid (004918E8), percorre EOF e copia onze campos ao Command, Execute (00493892), DoEvents (004938F6), MoveNext (00493912). Transação não comprovada. O helper 004833F0 formata data; não é o próprio executor do DELETE.
+
+Form_Load cria onze parâmetros Input; ver ../15_SORTEIO_EXE/03_CONTRATOS/PROGRAMACAO_PARAMETROS.csv. HeadClick usa Columns(ColIndex).DataField e Sort (0049A53A); ver ../15_SORTEIO_EXE/03_CONTRATOS/GRID_DISPIDS.csv. Os offsets de métodos dispinterface não são slots de interfaces duais. Delete disponível na TypeLib não resolve automaticamente cmdApagar.
+
+O módulo ../15_SORTEIO_EXE/02_CODIGO/PROGRAMACAO/basFluxoProgramacaoRecuperado.bas contém helpers isolados, não substituição integral do formulário. Tipos de argumentos dos helpers, inicialização do objeto, guardas de teste e passagem de controles são adaptações; não há teste VB6/ADO. Validações, VBGuard, consumidor global 004DC038 e metadados DSX permanecem pendentes.
