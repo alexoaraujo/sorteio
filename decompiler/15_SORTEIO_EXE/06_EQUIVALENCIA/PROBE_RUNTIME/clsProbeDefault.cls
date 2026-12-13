@@ -21,3 +21,7 @@ Attribute Value.VB_UserMemId = 0
     If Falhar Then Err.Raise 5, "clsProbeDefault.Value"
     Value = Dado
 End Property
+
+Private Sub Class_Terminate()
+    ProbeTerminacoes = ProbeTerminacoes + 1
+End Sub

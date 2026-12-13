@@ -59,7 +59,7 @@ Public Sub Main()
     Suite30
     Print #F, "TOTAL=" & CStr(Total)
     Print #F, "FAILURES=" & CStr(Falhas)
-    If Falhas = 0 And Total = 1358 Then
+    If Falhas = 0 And Total = 1385 Then
         Print #F, "RESULT=PASS"
     Else
         Print #F, "RESULT=FAIL"
@@ -506,7 +506,7 @@ Private Sub Suite30()
     NomeSuite = "TestarDsxCatalogo"
     InicioSuite = Total
     TestarDsxCatalogo
-    If Total - InicioSuite <> 414 Then
+    If Total - InicioSuite <> 441 Then
         Falhas = Falhas + 1
         Print #F, "COUNT_MISMATCH|" & NomeSuite
     End If

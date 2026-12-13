@@ -1,5 +1,6 @@
 Attribute VB_Name = "basProbeRuntime"
 Option Explicit
+Public ProbeTerminacoes As Long
 ' Standalone native-compile probe, not part of equivalence runner.
 ' Only synthetic Variants, no database, no original executable.
 Public Function ProbeLt(ByVal V As Variant) As Boolean
@@ -54,6 +55,7 @@ Public Sub Main()
         On Error GoTo 0
     Next V
     ProbeDefaultMember F
+    ProbeLifetime F
     Close #F
 End Sub
 
@@ -97,4 +99,20 @@ Private Sub ProbeDefaultMember(ByVal F As Integer)
     E = Err.Number
     Print #F, "dispatch|nothing|"; E
     On Error GoTo 0
+End Sub
+
+' Observes VB6 class termination only; not a raw IUnknown refcount.
+Private Sub ProbeLifetime(ByVal F As Integer)
+    Dim A As clsProbeDefault, B As clsProbeDefault, V As Variant
+    ProbeTerminacoes = 0
+    Set A = New clsProbeDefault
+    Set B = A
+    Set V = A
+    Set A = Nothing
+    Print #F, "lifetime|after_first|"; ProbeTerminacoes
+    Set B = Nothing
+    Print #F, "lifetime|after_alias|"; ProbeTerminacoes
+    Set V = Nothing
+    V = Empty
+    Print #F, "lifetime|after_variant|"; ProbeTerminacoes
 End Sub

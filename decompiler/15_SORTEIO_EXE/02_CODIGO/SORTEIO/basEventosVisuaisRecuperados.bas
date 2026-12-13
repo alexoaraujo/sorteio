@@ -477,3 +477,29 @@ End Function
 Public Function JogoInvokeDefaultArgCount() As Long
     JogoInvokeDefaultArgCount = 0
 End Function
+
+' Metadata only: first cleanup route, not a call through a pointer.
+' Raw VARTYPE is unsigned 16-bit; -1 denotes invalid input to this model.
+Public Function JogoFreeVarDestino(ByVal Tipo As Long) As Long
+    If Tipo < 0 Or Tipo > 65535 Then
+        JogoFreeVarDestino = -1
+        Exit Function
+    End If
+    If Tipo < 8 Or (Tipo And &H4000&) <> 0 Then
+        JogoFreeVarDestino = &H660FEA5C
+        Exit Function
+    End If
+    Tipo = Tipo And &H7FFF&
+    Select Case Tipo
+        Case 8: JogoFreeVarDestino = &H66103985
+        Case 9, 13: JogoFreeVarDestino = &H6610399F
+        Case 12, 15, 16: JogoFreeVarDestino = &H661039B8
+        Case 0 To 7, 10, 11, 14, 17: JogoFreeVarDestino = &H660FEA5C
+        Case Else: JogoFreeVarDestino = &H661039B8
+    End Select
+End Function
+
+' Assignment mode of the common helper; not an actual COM reference count.
+Public Function JogoObjSetAdquireReferencia(ByVal Ordinal As Long) As Boolean
+    JogoObjSetAdquireReferencia = (Ordinal = 350)
+End Function
