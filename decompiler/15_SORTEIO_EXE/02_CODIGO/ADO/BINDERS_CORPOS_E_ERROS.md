@@ -6,7 +6,7 @@ Export de referência: [qryBINGO.bas](https://github.com/alexoaraujo/sorteio/blo
 
 Export: `Proc_11_0_49EF10`, linha 38; próxima entrada conhecida 4A11E0; 2233 labels no intervalo.
 
-Sete parâmetros e quatro copybacks já mapeados; handler 004A0F89 chama 004D89D0, compara resultado 3/4/5; ramos 4/5 chamam Resume Next/Resume. Não deduzir transação ou corpo SQL.
+Sete parâmetros e quatro copybacks já mapeados; handler 004A0F89 chama 004D89D0, compara resultado 3/4/5; ramos 4/5 chamam __vbaResume(-2)/__vbaResume(-1), sem atribuir sintaxe VB6 até confirmar o runtime. Não deduzir transação ou corpo SQL.
 
 Contexto de erro: 004A0F65 / 004A0F73. Identificação pelo contexto, não pelo nome do export.
 
@@ -684,3 +684,9 @@ Contexto de erro: 004AC9B1 / 004AC9BF. Identificação pelo contexto, não pelo 
 004AC9BF  mov edx, 00418534h
 ```
 
+
+## Caminho normal de sp_FinalizaRodada — 004A3EE0
+
+O cache em [004DC138]+38 é testado em 004A3F46. Se Nothing, cria Command (004A3F63), guarda em cache, configura ActiveConnection (+28, 004A402C), CommandType 4 (+50, 004A4085), CommandText (+30, 004A40E1), obtém Parameters (+4C), cria ID_Rodada (3,1,4, valor VT_I4) em 004A41DC, Append (+28 em receptor Parameters, 004A424E) e Execute (+44, 004A42EB). Salto 004A435E -> 004A45DC exclui o segundo ramo. Se cache existe, busca Parameters.Item por nome (+30, 004A442F), atribui Value (+2C, 004A44CC) e Execute 004A4569. Em ambas as execuções há dois Variants Missing e options -1; objeto retornado é liberado. Não há evidência de duas execuções no caminho normal de uma chamada. O adaptador [basFinalizaRodadaRecuperado.bas](basFinalizaRodadaRecuperado.bas) exige fábrica/mock fornecidos pelo teste. O corpo SQL e o tratamento de erro completo ainda faltam.
+
+Para sp_AtuInfoRodada_Config, 004A4FA6 e 004A5591 têm a mesma assinatura do Command.Execute (receptor associado a 0041C3F0). 004A5C1E possui cinco argumentos adicionais e referência de interface 004188D4: **não** classificar como terceiro Execute sem resolver receptor e ramo.
