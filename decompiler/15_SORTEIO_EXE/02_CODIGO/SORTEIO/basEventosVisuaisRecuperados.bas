@@ -51,7 +51,7 @@ Public Sub ValoresComandoData(ByVal ID70 As Long, ByVal D44 As Date, _
 End Sub
 
 ' 004BCDF0: parte final de LimpaTela, com interfaces proprias confirmadas
-' pela TypeLib. Os 13 setters Caption vazios e demais controles anteriores
+' pela TypeLib. Os 15 setters Caption vazios e demais controles anteriores
 ' estao catalogados no relatorio; nao presumir nome para cada accessor.
 Public Sub LimpaControlesProprios(ByVal BilheteMock As Object, ByVal PainelMock As Object)
     BilheteMock.Inicializa ' 004BDD2F, DISPID 60030009
