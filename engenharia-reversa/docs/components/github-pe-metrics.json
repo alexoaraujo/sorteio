@@ -1,0 +1,193 @@
+{
+  "base_commit": "167abba4c0fbed69460d857f6fea4c555a10261f",
+  "method": "GitHub base64 binary read, independent JS DataView little-endian parser, PE32 RVA-to-raw mapping, import thunk count, EAT slot and name counts, recursive resource leaf walk with MSFT/SLTG magic detection",
+  "date": "2026-12-13",
+  "status": "PARTIAL",
+  "limitations": [
+    "Not disassembly, not semantic typelib parsing, not cryptographic signature validation",
+    "Export slots may include holes/forwarders",
+    "Resource leaf count not distinct types",
+    "No CLR, TLS, or delay import directory size observed"
+  ],
+  "components": [
+    {
+      "name": "MSDERUN.DLL",
+      "import_count": 115,
+      "export_slots": 4,
+      "named_exports": 4,
+      "resources": 13,
+      "typelib_magic_leaves": 1,
+      "code_raw_bytes": 68608,
+      "cert_table_size": 0,
+      "debug_dir_size": 0,
+      "imports": [
+        "KERNEL32.dll:76",
+        "USER32.dll:6",
+        "ole32.dll:6",
+        "ADVAPI32.dll:9",
+        "OLEAUT32.dll:18"
+      ],
+      "clr_dir_size": 0,
+      "tls_dir_size": 0,
+      "delay_import_dir_size": 0
+    },
+    {
+      "name": "MSVBVM60.DLL",
+      "import_count": 693,
+      "export_slots": 1911,
+      "named_exports": 635,
+      "resources": 89,
+      "typelib_magic_leaves": 2,
+      "code_raw_bytes": 1085440,
+      "cert_table_size": 0,
+      "debug_dir_size": 28,
+      "imports": [
+        "KERNEL32.dll:167",
+        "USER32.dll:238",
+        "GDI32.dll:116",
+        "ADVAPI32.dll:30",
+        "ole32.dll:73",
+        "OLEAUT32.dll:69"
+      ],
+      "clr_dir_size": 0,
+      "tls_dir_size": 0,
+      "delay_import_dir_size": 0
+    },
+    {
+      "name": "ctrlCartela15.ocx",
+      "import_count": 54,
+      "export_slots": 4,
+      "named_exports": 4,
+      "resources": 5,
+      "typelib_magic_leaves": 1,
+      "code_raw_bytes": 57344,
+      "cert_table_size": 0,
+      "debug_dir_size": 0,
+      "imports": [
+        "MSVBVM60.DLL:54"
+      ],
+      "clr_dir_size": 0,
+      "tls_dir_size": 0,
+      "delay_import_dir_size": 0
+    },
+    {
+      "name": "ctrlPainel.ocx",
+      "import_count": 42,
+      "export_slots": 4,
+      "named_exports": 4,
+      "resources": 5,
+      "typelib_magic_leaves": 1,
+      "code_raw_bytes": 45056,
+      "cert_table_size": 0,
+      "debug_dir_size": 0,
+      "imports": [
+        "MSVBVM60.DLL:42"
+      ],
+      "clr_dir_size": 0,
+      "tls_dir_size": 0,
+      "delay_import_dir_size": 0
+    },
+    {
+      "name": "ssdw3bo.ocx",
+      "import_count": 782,
+      "export_slots": 4,
+      "named_exports": 4,
+      "resources": 102,
+      "typelib_magic_leaves": 1,
+      "code_raw_bytes": 610304,
+      "cert_table_size": 5168,
+      "debug_dir_size": 0,
+      "imports": [
+        "MFC42.DLL:467",
+        "MSVCRT.dll:27",
+        "KERNEL32.dll:66",
+        "USER32.dll:109",
+        "GDI32.dll:55",
+        "ADVAPI32.dll:7",
+        "SHELL32.dll:1",
+        "ole32.dll:14",
+        "OLEPRO32.DLL:4",
+        "OLEAUT32.dll:32"
+      ],
+      "clr_dir_size": 0,
+      "tls_dir_size": 0,
+      "delay_import_dir_size": 0
+    },
+    {
+      "name": "ssa3d30.ocx",
+      "import_count": 321,
+      "export_slots": 5,
+      "named_exports": 5,
+      "resources": 41,
+      "typelib_magic_leaves": 1,
+      "code_raw_bytes": 192512,
+      "cert_table_size": 5576,
+      "debug_dir_size": 0,
+      "imports": [
+        "OLEPRO32.DLL:4",
+        "KERNEL32.dll:49",
+        "USER32.dll:90",
+        "ole32.dll:18",
+        "ADVAPI32.dll:11",
+        "OLEAUT32.dll:29",
+        "GDI32.dll:87",
+        "WINMM.dll:1",
+        "MSVCRT.dll:31",
+        "SHELL32.dll:1"
+      ],
+      "clr_dir_size": 0,
+      "tls_dir_size": 0,
+      "delay_import_dir_size": 0
+    },
+    {
+      "name": "todg6.ocx",
+      "import_count": 361,
+      "export_slots": 24,
+      "named_exports": 24,
+      "resources": 66,
+      "typelib_magic_leaves": 1,
+      "code_raw_bytes": 589824,
+      "cert_table_size": 5064,
+      "debug_dir_size": 0,
+      "imports": [
+        "ole32.dll:20",
+        "OLEAUT32.dll:36",
+        "GDI32.dll:64",
+        "USER32.dll:130",
+        "ADVAPI32.dll:11",
+        "comdlg32.dll:2",
+        "COMCTL32.dll:4",
+        "SHELL32.dll:1",
+        "KERNEL32.dll:93"
+      ],
+      "clr_dir_size": 0,
+      "tls_dir_size": 0,
+      "delay_import_dir_size": 0
+    },
+    {
+      "name": "tidate6.ocx",
+      "import_count": 264,
+      "export_slots": 4,
+      "named_exports": 4,
+      "resources": 28,
+      "typelib_magic_leaves": 1,
+      "code_raw_bytes": 145408,
+      "cert_table_size": 5264,
+      "debug_dir_size": 0,
+      "imports": [
+        "KERNEL32.dll:88",
+        "USER32.dll:83",
+        "GDI32.dll:32",
+        "ADVAPI32.dll:9",
+        "SHELL32.dll:1",
+        "ole32.dll:20",
+        "OLEAUT32.dll:26",
+        "VERSION.dll:3",
+        "OLEPRO32.DLL:2"
+      ],
+      "clr_dir_size": 0,
+      "tls_dir_size": 0,
+      "delay_import_dir_size": 0
+    }
+  ]
+}
