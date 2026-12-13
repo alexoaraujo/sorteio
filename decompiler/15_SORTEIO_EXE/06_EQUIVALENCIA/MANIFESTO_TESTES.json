@@ -128,10 +128,15 @@
       "entry": "TestarRotinasBingo",
       "count": 23,
       "expected": 23
+    },
+    {
+      "entry": "TestarFrmVBGuard",
+      "count": 23,
+      "expected": 23
     }
   ],
-  "assertion_sites": 327,
-  "expected_evaluations": 381,
+  "assertion_sites": 350,
+  "expected_evaluations": 404,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -175,6 +180,12 @@
     {
       "path": "06_EQUIVALENCIA/basEquivRotinasBingo.bas",
       "blob": "fbd5fab94ae525ca7b429551dc4a07f15f1d79cf",
+      "assertions": 23,
+      "expected_evaluations": 23
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFrmVBGuard.bas",
+      "blob": "209eb9e9191fd69224f7fa9cd463e063d8ef6d09",
       "assertions": 23,
       "expected_evaluations": 23
     }
