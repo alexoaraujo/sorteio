@@ -22,5 +22,5 @@ Public Sub TestarVBGuardCOM()
     Verificar VBGuardMembroCOM("_CommandButton", &H174&) = "ToolTipText.put", "004DAB5A_TOOLTIP"
     Verificar VBGuardMembroCOM("_Form", &H2B8&) = "PrintForm", "004DA9A3_PRINT"
     Verificar VBGuardMembroCOM("_App", &HA4&) = "", "COM_RECEIVER_DISTINCT"
-    Verificar VBGuardMembroCOM("frmVBGuard", &H314&) = "", "COM_CUSTOM_ACCESSOR_PENDING"
+    Verificar VBGuardMembroCOM("frmVBGuard", &H314&) = "TxtErro", "COM_CUSTOM_ACCESSOR_RESOLVED"
 End Sub
