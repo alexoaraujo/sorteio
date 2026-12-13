@@ -1,0 +1,28 @@
+{
+  "base_commit": "cc92190e678b1325cf38a962f7e28d0ef9917128",
+  "checks": {
+    "pe_size": true,
+    "methodlink_table": true,
+    "methodlink_count": true,
+    "controlinfo_count": true,
+    "thunks": true,
+    "iids": true,
+    "connection_calls": true,
+    "recordsets": true,
+    "global_writes": true,
+    "ret_4": true,
+    "open_defaults": true,
+    "coverage_preserved": true
+  },
+  "counts": {
+    "methodlinks": 2,
+    "ado_iids": 5,
+    "initialization_com_calls": 14,
+    "recordset_descriptors": 11,
+    "global_varmove_sites": 9,
+    "confirmed_dsx_commands": 11,
+    "pending_dsx_commands": 23
+  },
+  "scope": "static PE and original TypeLib records; Properties.Item and Property.Value named by compatible IDL; no VB6 execution",
+  "vb6_executed": 0
+}

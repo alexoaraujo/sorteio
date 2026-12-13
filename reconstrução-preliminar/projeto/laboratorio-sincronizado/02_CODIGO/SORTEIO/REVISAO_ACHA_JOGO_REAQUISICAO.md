@@ -1,0 +1,15 @@
+# AchaJogoRodadaAtual — reaquisição e efeitos declarados ADO
+
+Base d83e45eb44d31eca3377fc8694408ec9fcc42355; PE 5019e05de395fb5f3878bb2cc6ec959b7fc03f49; DSX cb29b8f2043ce0500117d80394c4c1df02243f5a. 15 getters (10 de 0583, 5 de 04E1) revalidados no PE junto da cadeia CALL 004011D4 -> 004011C4 -> 004010FC e respectivos slots. Cada aquisição é independente; var_F4 conserva o DataEnvironment e não o Recordset. State e Close usam getters distintos, BOF e EOF também. 004CE419/422 e 004CE4CF/D8 liberam temporários. As cinco leituras de Cd_Jogada têm getters próprios: 004CE78F/98D/CEC07/CF1BA/CF3D4. 04F1 usa var_144, ponteiro para global 004DC064 (004CEB19..004CEBB6), diferente da referência local; identidade COM entre objetos não demonstrada. Nenhuma chamada explícita a Requery nesses caminhos identificados. Getter não implica reconsulta.
+
+## Binder 004A9530
+
+Cache manual 004DC138+68: ramo sem cache cria Command15, configura conexão, texto e parâmetros; Execute +44 em 004A9CA4; ramo com cache reaproveita e atualiza os três Parameters.Value (004A9E87/004AA028/004AA1D3), Execute +44 em 004AA270. Dois sites mutuamente alternativos em fluxo normal. Temporários de retorno e referência local liberados, cache mantido. Três parâmetros Input (16/3/3), sem copyback catalogado; nenhum acesso direto a 004DC064 no corpo inventariado. Isso não prova ausência de efeitos indiretos via conexão/provider. SQL literal BSTR 0041E91C: Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?. DSX 046F tem mesmo texto mas tipos 17/2/3, tamanhos 1/2/4; não são o mesmo contrato. Sem executar SQL.
+
+## DSX 04F1
+
+SQL UTF-16 confirmado no DSX original: Update Rodada_Jogadas Set Fl_Jogou = -1 Where ID_Rodada = ? and Cd_Jogada = ?. Os dois parâmetros são Input adInteger, tamanho 4. 04D6 filtra Fl_Jogou = 0 e ordena por Ordem; 04F1 altera essa coluna para -1 para o ID e código fornecidos, sem filtro adicional Fl_Jogou=0. Efeito declarado, não resultado comprovado; quantidade de linhas, concorrência, triggers, transação, cursor, refresh e identidade não observados. Não assumir que o recordset avança ou mantém a mesma linha. Nenhum novo comando DSX corroborado.
+
+## Bancada
+
+AchaJogoRodadaAtualMock mantém assinatura; delega a AchaJogoRodadaAtualRoteiroMock com roteiro Nothing. Cada getter agora consulta fixture por VA (Collection de overrides opcionais), default usa fixture base. Open continua reset sintético da fixture base, não simula efeito de comando em provider. Não simula lifetime COM, falhas de getter, reentrância ou refresh. Três cenários adicionais: valores 11/12/255 antes/depois das atualizações; 04DC recebe 21 mas +7C recebe 22; State e Close retornam objetos distintos. São hipóteses discriminantes e não resultados reais do executável. 28 novas asserções declarativas; 19 invariantes estáticos aprovados. Executor/manifesto sincronizados; nenhuma compilação ou execução VB6, PE ou SQL. Preservar cobertura 132/142, 23 comandos DSX pendentes, originais intactos.

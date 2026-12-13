@@ -1,0 +1,10 @@
+call_va,bytes,target,expected,role,verified
+"660D9CCA","E8949A0000","660E3763","660E3763","New2 dispatch","true"
+"660D9CD4","E870F2FFFF","660D8F49","660D8F49","New2 result/error helper","true"
+"660E37A1","E89F90FEFF","660CC845","660CC845","default instance pointer helper","true"
+"660E37C9","E88E71FEFF","660CA95C","660CA95C","internal factory","true"
+"660CA9A8","E82C010000","660CAAD9","660CAAD9","allocate internal BASIC_CLASS","true"
+"660CAA50","E830E3F9FF","66068D85","66068D85","host selection branch","true"
+"660CAB43","E841F6FFFF","660CA189","660CA189","conditional MethodLinks builder","true"
+"660CAAAE","E8BE010000","660CAC71","660CAC71","attach interfaces","true"
+"660CABDD","E8DD1C0000","660CC8BF","660CC8BF","initialize storage","true"

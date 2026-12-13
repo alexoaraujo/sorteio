@@ -1,0 +1,80 @@
+{
+  "base": "9a235a25a8ac26e05c52816a1a90c73e8af74da8",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "checks": {
+    "head": true,
+    "runtime_identity": true,
+    "instruction_spans": true,
+    "callback_extent": true,
+    "callback_iid": true,
+    "format_message_import": true,
+    "original_media": true,
+    "typelib_identity": true,
+    "methods": true,
+    "old_slots": true,
+    "additional_slots": true,
+    "source_metadata": true,
+    "tests": true,
+    "runner": true,
+    "manifest": true,
+    "probe_isolated": true
+  },
+  "media": {
+    "outerChecks": {
+      "good": 261,
+      "zero": 0,
+      "bad": []
+    },
+    "innerChecks": {
+      "good": 144,
+      "zero": 0,
+      "bad": []
+    },
+    "peChecksum": {
+      "stored": "000861AD",
+      "computed": "000861AD",
+      "match": true
+    },
+    "hashTest": true,
+    "sha256": {
+      "installer": "b4893e0fbae52c19e0da0cd699fcf6ce066c91b7c1c12e36095709a32e3af6c0",
+      "dll": "754d488ff976343d4dd102b785a4274666c58c837e0bec84ca8f507d47527726",
+      "typelib": "527f159c2cb2a749027f19c5d48262e2447218fc09285277291ab3fd2d100410"
+    },
+    "method": "static CAB LZX/MSZIP and PE resource traversal; no execution"
+  },
+  "typelib": {
+    "extracted": true,
+    "version": "2.5",
+    "dll_version": "2.50.4403.9",
+    "types": 95,
+    "declared_methods": 145,
+    "corroborated_slots": 24,
+    "catalogued_calls": 316,
+    "additional_slots": 3
+  },
+  "callback": {
+    "start": "660CDEEB",
+    "end_inclusive": "660CE36E",
+    "bytes": 1156,
+    "disassembled_instructions": 404,
+    "helper_semantics_complete": false
+  },
+  "pVarResult": {
+    "negative_edge": "660E0A22 -> 660E0ABC",
+    "explicit_local_clear_on_edge": false,
+    "dynamic_ownership_confirmed": false
+  },
+  "new_assertions": 37,
+  "assertion_sites": 1386,
+  "expected_evaluations": 1440,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "dsx_pending": 23,
+  "pins": {
+    "old_slotmap": "de038a03c13b6398ae3e31016ea5eaa7885c715d",
+    "previous_excepinfo": "5004b19a51a07295b39aa0e65a8631a01fc0b609",
+    "test": "6463390e723875f5253f9a33af5f15d19b876ba5"
+  }
+}

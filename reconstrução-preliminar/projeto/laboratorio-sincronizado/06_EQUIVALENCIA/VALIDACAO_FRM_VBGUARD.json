@@ -1,0 +1,98 @@
+{
+  "scope": "incremental static validation; direct PE constant and instruction excerpts, no runtime",
+  "base": "7cfc4f0a55448374ee80aecf3d7f18b79ba2335e",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "listing_blob": "38554154dc710dffdeb9489585ce55276a343ea4",
+  "bstr_verified": {
+    "004233F0": " RELATÓRIO DE ERROS",
+    "0042341C": "Condições onde o erro ocorreu :",
+    "00423460": "SMTP:",
+    "00423470": "Relatório de Erros enviado para ",
+    "004234B8": " !!!!",
+    "004234C8": "Error ",
+    "004234DC": ": ",
+    "00423504": "\\Erros.txt",
+    "0041FAD8": "-",
+    "004235D0": "MAIL",
+    "004235E0": "MAPI",
+    "004235F0": "-1",
+    "004235FC": "WIN.INI",
+    "00423620": "Não existe endereço de e-mail para envio!",
+    "00418F58": "",
+    "0041C394": "\r\n"
+  },
+  "instruction_bytes": {
+    "004DA311": "6a 4e 51 ff 15 48",
+    "004DA408": "ff 15 8c 12 40 00",
+    "004D9F24": "e8 f3 8f f4 ff 89",
+    "004D9F63": "85 c0 0f 85 37 02",
+    "004DA7C4": "ff 15 14 11 40 00",
+    "004DA81F": "ff 15 14 11 40 00",
+    "004DA8F9": "ff 90 a4 00 00 00",
+    "004DA9A3": "ff 92 b8 02 00 00",
+    "004DAAAE": "83 fb 01 0f 94 c2",
+    "004DAB17": "ff 90 8c 00 00 00",
+    "004DAB5A": "ff 90 74 01 00 00"
+  },
+  "entries": 142,
+  "unique_va": 142,
+  "status_counts": {
+    "parcial": 93,
+    "contrato_slot": 14,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 10
+  },
+  "changed_entries": [
+    "004D9B60",
+    "004DA2B0",
+    "004DA760",
+    "004DA8A0",
+    "004DA960",
+    "004DA9F0"
+  ],
+  "missing_va": [],
+  "modules": 39,
+  "classes": 8,
+  "suites": 18,
+  "assertion_sites": 350,
+  "expected_evaluations": 404,
+  "new_sites": 23,
+  "runner_matches": true,
+  "new_vbp_references": true,
+  "test_pin_matches": true,
+  "pins": [
+    {
+      "path": "00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv",
+      "blob": "5e7a453862b349c80006d11e44e8df70f9a8faea"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMain.bas",
+      "blob": "e979d41334bed21b567bffa8c3c6f02dd0b05b32"
+    },
+    {
+      "path": "06_EQUIVALENCIA/SorteioEquivalencia.vbp",
+      "blob": "6acd76ceb6610d313e280bf3aa0c247b86136d68"
+    },
+    {
+      "path": "06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+      "blob": "22580162e050a72ae782519f9c20070881638e3d"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFrmVBGuard.bas",
+      "blob": "209eb9e9191fd69224f7fa9cd463e063d8ef6d09"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/basFrmVBGuardRecuperado.bas",
+      "blob": "427b8d9fec8a969efdf8639cf2fca60ae6e1488d"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/REVISAO_FRM_VBGUARD.md",
+      "blob": "483e7d2db16fabcb14283910b55c3b3568ce7f55"
+    }
+  ],
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}

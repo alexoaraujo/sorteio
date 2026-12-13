@@ -1,0 +1,29 @@
+{
+  "base_commit": "2f65ed71bde66a123b9750375149b8c6fb2dacfc",
+  "checks": {
+    "original_msderun_size": true,
+    "original_runtime_size": true,
+    "original_exe_size": true,
+    "msderun_exports": true,
+    "msderun_tlb": true,
+    "err_original": true,
+    "err_calls": true,
+    "shared_thunks": true,
+    "descriptor_backrefs": true,
+    "recordset_common_thunks": true,
+    "helper_imports": true,
+    "exe_no_direct_msderun": true
+  },
+  "counts": {
+    "msderun_typeinfos": 7,
+    "msderun_methods": 15,
+    "err_methods": 13,
+    "err_call_sites": 2,
+    "shared_thunks": 7,
+    "recordsets_with_shared_thunks": 19,
+    "late_helpers": 7,
+    "dsx_pending": 23
+  },
+  "limitations": "No execution; relative helper branch candidates are byte-pattern scans, no full disassembly; hidden interface offsets raw, not absolute COM slots; no new DSX call confirmed.",
+  "vb6_executed": 0
+}

@@ -1,0 +1,289 @@
+{
+  "source_hash": "527f159c2cb2a749027f19c5d48262e2447218fc09285277291ab3fd2d100410",
+  "methods": [
+    {
+      "interface": "Properties",
+      "iid": "00000504-0000-0010-8000-00AA006D2EA4",
+      "member": "Item",
+      "dispid": "00000000",
+      "slot": "00000028",
+      "invkind": 2,
+      "funckind": 1,
+      "argc": 2,
+      "optional_count": 0,
+      "return_type": "80190019",
+      "fkccic": "00004411",
+      "record": 50416,
+      "size": 52
+    },
+    {
+      "interface": "Property",
+      "iid": "00000503-0000-0010-8000-00AA006D2EA4",
+      "member": "Value",
+      "dispid": "00000000",
+      "slot": "0000001C",
+      "invkind": 2,
+      "funckind": 1,
+      "argc": 1,
+      "optional_count": 0,
+      "return_type": "80190019",
+      "fkccic": "00014411",
+      "record": 50484,
+      "size": 40
+    },
+    {
+      "interface": "Property",
+      "iid": "00000503-0000-0010-8000-00AA006D2EA4",
+      "member": "Value",
+      "dispid": "00000000",
+      "slot": "00000020",
+      "invkind": 4,
+      "funckind": 1,
+      "argc": 1,
+      "optional_count": 0,
+      "return_type": "80190019",
+      "fkccic": "00000421",
+      "record": 50524,
+      "size": 40
+    },
+    {
+      "interface": "Property",
+      "iid": "00000503-0000-0010-8000-00AA006D2EA4",
+      "member": "Name",
+      "dispid": "60020002",
+      "slot": "00000024",
+      "invkind": 2,
+      "funckind": 1,
+      "argc": 1,
+      "optional_count": 0,
+      "return_type": "80190019",
+      "fkccic": "00024411",
+      "record": 50564,
+      "size": 40
+    },
+    {
+      "interface": "Property",
+      "iid": "00000503-0000-0010-8000-00AA006D2EA4",
+      "member": "Type",
+      "dispid": "60020003",
+      "slot": "00000028",
+      "invkind": 2,
+      "funckind": 1,
+      "argc": 1,
+      "optional_count": 0,
+      "return_type": "80190019",
+      "fkccic": "00034411",
+      "record": 50604,
+      "size": 40
+    },
+    {
+      "interface": "Property",
+      "iid": "00000503-0000-0010-8000-00AA006D2EA4",
+      "member": "Attributes",
+      "dispid": "60020004",
+      "slot": "0000002C",
+      "invkind": 2,
+      "funckind": 1,
+      "argc": 1,
+      "optional_count": 0,
+      "return_type": "80190019",
+      "fkccic": "00054411",
+      "record": 50644,
+      "size": 40
+    },
+    {
+      "interface": "Property",
+      "iid": "00000503-0000-0010-8000-00AA006D2EA4",
+      "member": "Attributes",
+      "dispid": "60020004",
+      "slot": "00000030",
+      "invkind": 4,
+      "funckind": 1,
+      "argc": 1,
+      "optional_count": 0,
+      "return_type": "80190019",
+      "fkccic": "00040421",
+      "record": 50684,
+      "size": 40
+    },
+    {
+      "interface": "_Connection",
+      "iid": "00000550-0000-0010-8000-00AA006D2EA4",
+      "member": "Cancel",
+      "dispid": "00000015",
+      "slot": "00000090",
+      "invkind": 1,
+      "funckind": 1,
+      "argc": 0,
+      "optional_count": 0,
+      "return_type": "80190019",
+      "fkccic": "00000409",
+      "record": 52248,
+      "size": 28
+    }
+  ],
+  "parameters": [
+    {
+      "interface": "Properties",
+      "member": "Item",
+      "dispid": "00000000",
+      "slot": "00000028",
+      "invkind": 2,
+      "record": 50416,
+      "index": 0,
+      "name": "Index",
+      "type_raw": "800C000C",
+      "flags": "00000001",
+      "optional": false,
+      "has_default": false
+    },
+    {
+      "interface": "Properties",
+      "member": "Item",
+      "dispid": "00000000",
+      "slot": "00000028",
+      "invkind": 2,
+      "record": 50416,
+      "index": 1,
+      "name": "ppvObject",
+      "type_raw": "00000048",
+      "flags": "0000000A",
+      "optional": false,
+      "has_default": false
+    },
+    {
+      "interface": "Property",
+      "member": "Value",
+      "dispid": "00000000",
+      "slot": "0000001C",
+      "invkind": 2,
+      "record": 50484,
+      "index": 0,
+      "name": "pval",
+      "type_raw": "00000018",
+      "flags": "0000000A",
+      "optional": false,
+      "has_default": false
+    },
+    {
+      "interface": "Property",
+      "member": "Value",
+      "dispid": "00000000",
+      "slot": "00000020",
+      "invkind": 4,
+      "record": 50524,
+      "index": 0,
+      "name": null,
+      "type_raw": "800C000C",
+      "flags": "00000001",
+      "optional": false,
+      "has_default": false
+    },
+    {
+      "interface": "Property",
+      "member": "Name",
+      "dispid": "60020002",
+      "slot": "00000024",
+      "invkind": 2,
+      "record": 50564,
+      "index": 0,
+      "name": "pbstr",
+      "type_raw": "00000020",
+      "flags": "0000000A",
+      "optional": false,
+      "has_default": false
+    },
+    {
+      "interface": "Property",
+      "member": "Type",
+      "dispid": "60020003",
+      "slot": "00000028",
+      "invkind": 2,
+      "record": 50604,
+      "index": 0,
+      "name": "ptype",
+      "type_raw": "00000030",
+      "flags": "0000000A",
+      "optional": false,
+      "has_default": false
+    },
+    {
+      "interface": "Property",
+      "member": "Attributes",
+      "dispid": "60020004",
+      "slot": "0000002C",
+      "invkind": 2,
+      "record": 50644,
+      "index": 0,
+      "name": "plAttributes",
+      "type_raw": "00000008",
+      "flags": "0000000A",
+      "optional": false,
+      "has_default": false
+    },
+    {
+      "interface": "Property",
+      "member": "Attributes",
+      "dispid": "60020004",
+      "slot": "00000030",
+      "invkind": 4,
+      "record": 50684,
+      "index": 0,
+      "name": null,
+      "type_raw": "80030003",
+      "flags": "00000001",
+      "optional": false,
+      "has_default": false
+    }
+  ],
+  "raw": [
+    {
+      "interface": "Properties",
+      "member": "Item",
+      "record": 50416,
+      "hex": "340000001900198000000000280064001144000002000000D1C812000C000C80C83600000100000048000000443600000A000000"
+    },
+    {
+      "interface": "Property",
+      "member": "Value",
+      "record": 50484,
+      "hex": "2800000019001980000000001C004C0011440100010000004DC91200180000002C3700000A000000"
+    },
+    {
+      "interface": "Property",
+      "member": "Value",
+      "record": 50524,
+      "hex": "2800010019001980000000002000440021040000010000004DC912000C000C80FFFFFFFF01000000"
+    },
+    {
+      "interface": "Property",
+      "member": "Name",
+      "record": 50564,
+      "hex": "28000200190019800000000024004C0011440200010000002FC91200200000004C3700000A000000"
+    },
+    {
+      "interface": "Property",
+      "member": "Type",
+      "record": 50604,
+      "hex": "28000300190019800000000028004C0011440300010000004AC9120030000000703700000A000000"
+    },
+    {
+      "interface": "Property",
+      "member": "Attributes",
+      "record": 50644,
+      "hex": "2800040019001980000000002C004C0011440500010000000DC91200080000009C3700000A000000"
+    },
+    {
+      "interface": "Property",
+      "member": "Attributes",
+      "record": 50684,
+      "hex": "2800050019001980000000003000440021040400010000000DC9120003000380FFFFFFFF01000000"
+    },
+    {
+      "interface": "_Connection",
+      "member": "Cancel",
+      "record": 52248,
+      "hex": "1C0000001900198000000000900034000904000000000000B8C81200"
+    }
+  ]
+}

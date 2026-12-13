@@ -1,0 +1,26 @@
+{
+  "base_commit": "158846b53da0b33546e39ab19f115216f148a162",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "checks": {
+    "pe_size": true,
+    "pending_23": true,
+    "map_count": true,
+    "all_named_calls_match_pe": true,
+    "all_binder_rel32_match_pe": true,
+    "ado_slots_original_match": true,
+    "coverage_preserved": true
+  },
+  "counts": {
+    "pending": 23,
+    "confirmed_commands": 11,
+    "confirmed_sites": 32,
+    "by_name_map_calls": 36,
+    "by_name_raw_signatures": 36,
+    "by_name_with_global_last_40": 0,
+    "binder_rel32": 5,
+    "global_xrefs_in_maps": 64,
+    "map_instruction_rows": 98933
+  },
+  "vb6_executed": 0,
+  "limitations": "raw pointer matches not necessarily code; 40 preceding map rows heuristic; no proof of absence of dynamic aliases"
+}

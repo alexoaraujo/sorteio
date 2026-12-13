@@ -1,0 +1,13 @@
+# AchaJogoRodadaAtual — argumentos DSX e retorno Variant
+
+Base 3d2fc1f923eaf6193cd847f544d38f7c07da5405. Analise dos mapas PE_MAP_B_4/5, 47 instrucoes conferidas com bytes anotados; nao nova leitura do PE original nem execucao. Catalogo DSX e revisao visual anteriores preservados.
+
+## Contratos de entrada
+004CE535 / 04D6: 004CE4E5 le ponteiro [EBP+0C], 004CE4E8 o grava em [EBP-90h], 004CE4EE define VT_BYREF|VT_I4 (4003h), um argumento e cleanup 1Ch. Caller 004CDE82..004CDE96 empilha endereco de Variant local [EBP-40h], Me+70h por endereco e Me. Confirma ID_Rodada Long ByRef no callsite observado, nao prova de alteracao do ID. DSX direction Input/type 3/size 4.
+004CEBB6 / 04F1: 004CE963..004CE96C prepara o mesmo ponteiro e VARTYPE 4003h; 004CEB03 converte Field.Value por __vbaI4Var e 004CEB0F define VT_I4. Dois Variants copiados para pilha em ordem fisica ID depois Cd; ordem logica do catalogo pID_Rodada/pCd_Jogada, sem inferir regra generica de ABI do helper. Cleanup 2Ch. Ambos Input/type 3/size 4. Campo Cd_Jogada segundo revisao visual anterior e mesmo literal 0041D8F0 em 004CEA0B/004CF238. 004CF383 / 04DC: getter 0583 em 004CF1BA, Fields +54 em 004CF1EE, Item +28 em 004CF28E, Value +34 em 004CF2EB, I4Var em 004CF330, VT_I4 em 004CF33C; um argumento, cleanup 1Ch. DSX pCd_Jogada Input/type 3/size 4. Nenhum copyback de parametro ADO Output demonstrado; nao confundir VT_BYREF com direction Output.
+
+## Predicado e retorno
+004CE593 (+34 BOF) e 004CE622 (+50 EOF) produzem Words; 004CE663/66A AND, 004CE6A7 pula ramo de aviso se zero. Gate normal ja isolado em ConsultaJogoVazia; nao trocar AND por OR. Dois blocos produzem VT_BOOL 000Bh, valor -1 em 004CFA37 e zero em 004CFA63; 004CFD17..004CFD2E copia quatro DWORDs de [EBP-30h] para ponteiro [EBP+10h]. Trata-se de retorno Variant fisico por ponteiro, nao argumento de negocio adicional. 004CE304 zera primeiro DWORD do destino na entrada. Caller 004CDE96 usa slot +710; 004CDEE7 chama __vbaBoolVarNull sobre retorno apos operacoes intermediarias. Nao inferir retorno de todos os caminhos de erro. 004CF553 grava Cd_Jogada Long em Me+7Ch (evidencia anterior). 004CE92D chama binder 004A9530 separado do DSX 046F; nao fundir contratos pelo SQL similar.
+
+## Codigo e testes
+Helpers offline em basEventosVisuaisRecuperados.bas: argumentos em Variant por valor como projecao logica (nao reproduz layout 4003h), metadata VARTYPE por site/posicao, retorno Boolean encapsulado em Variant para dois blocos normais. 13 novas assercoes na suite existente, sem executar VB6 ou banco. 32 sites/11 comandos DSX preservados, 23 pendentes. Procedimento permanece parcial; sem prova de CFG completo, tratamento de Null/erro, semantica de 255 e efeitos do binder. Originais intactos.

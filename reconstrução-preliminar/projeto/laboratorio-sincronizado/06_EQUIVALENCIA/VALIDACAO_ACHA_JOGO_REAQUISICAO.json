@@ -1,0 +1,43 @@
+{
+  "base": "d83e45eb44d31eca3377fc8694408ec9fcc42355",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "dsx_blob": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+  "checks": {
+    "getters": true,
+    "alias_agreement": true,
+    "getter_chain": true,
+    "getter_bytes": true,
+    "app_bytes": true,
+    "binder_bytes": true,
+    "global_reacquire": true,
+    "binder_cache": true,
+    "binder_execute": true,
+    "binder_input": true,
+    "binder_no_direct_de": true,
+    "sql_match": true,
+    "sql_predicate": true,
+    "dsx_46f_distinct": true,
+    "projection_all_sites": true,
+    "projection_no_old_reads": true,
+    "test_count": true,
+    "runner_counts": true,
+    "manifest_totals": true
+  },
+  "getters": 15,
+  "verified_instruction_spans": 311,
+  "new_assertions": 28,
+  "assertion_sites": 1292,
+  "expected_evaluations": 1346,
+  "dsx_suite": 402,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "dsx_pending": 23,
+  "pins": {
+    "map": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "binder_map": "773e7283b098be2a0ad42ab623cd81af5a54106f",
+    "catalog": "b77d54286ef75dc7b0a5e150bb482c3ecbab19d9",
+    "params": "c698f5f8a514e65ac212ac6fef7905b59d5eac35",
+    "test": "cea6b1d8fab46d342952f766b6592db9dd4ad642"
+  }
+}

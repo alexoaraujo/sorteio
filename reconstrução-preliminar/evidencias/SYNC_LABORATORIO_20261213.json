@@ -1,0 +1,25 @@
+{
+  "source_commit": "577dcd454b340c5be9d7009c14fe058e35bb296e",
+  "source_tree": "768ffbeba0f69754bc7f251a4a0fed190c51871a",
+  "prior_commit": "bff4054acf8a74c280b3d033b56fdc440ece2776",
+  "prior_copies": {
+    "vb6": 61,
+    "laboratorio": 301,
+    "matching": 362
+  },
+  "snapshot": {
+    "path": "reconstrução-preliminar/projeto/laboratorio-sincronizado",
+    "blobs": 474,
+    "unchanged": 287,
+    "modified": 14,
+    "added": 173,
+    "removed": 0
+  },
+  "runtime": "NOT_RUN",
+  "certified_va": 0,
+  "planned_latest_marker": 1470,
+  "planned_header_marker": 1445,
+  "dsx_pending": 23,
+  "sql": "HOLD",
+  "preserve_originals": true
+}

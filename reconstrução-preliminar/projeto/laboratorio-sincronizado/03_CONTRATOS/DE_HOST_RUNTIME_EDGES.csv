@@ -1,0 +1,7 @@
+site,bytes,target,expected,role,verified
+"66068DC4","E83EEBF9FF","66007907","66007907","resolve runtime context","true"
+"66068E01","E87FC50000","66075385","66075385","special GUID branch (not selected by DE GUID comparison)","true"
+"66068E7B","E87E000000","66068EFE","66068EFE","registered host list match","true"
+"66068F27","E8880AFAFF","660099B4","660099B4","common allocator after non-20h or conditional 20h path","true"
+"66068F65","E852540000","6606E3BC","6606E3BC","conditional factory path for host kind 20h","true"
+"660CAE52","E8F0F8FFFF","660CA747","660CA747","post-association helper","true"

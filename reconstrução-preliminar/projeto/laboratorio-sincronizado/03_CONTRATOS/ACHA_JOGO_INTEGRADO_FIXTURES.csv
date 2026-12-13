@@ -1,0 +1,5 @@
+case,return,state_7c,status_caption,armado_caption,trace_expected
+"empty","false","-99","antes","9","State.Rodada|04D6:123456|RS.Open|BOF_EOF.Rodada|Beep|Beep|MsgBox|"
+"255","false","-99","RODADA-ABC","9","State.Rodada|04D6:123456|RS.Open|BOF_EOF.Rodada|Field:Cd_Jogada|Binder:255:0:123456|Field:Cd_Jogada|04F1:123456:255|Field:Cd_Jogada|Eq255|Field:Descricao|Beep|Beep|lblStatus.Caption|DoEvents|"
+"found","true","11","CADASTRO-X","","State.Rodada|Close.Rodada|RS.Close|04D6:123456|RS.Open|BOF_EOF.Rodada|Field:Cd_Jogada|Binder:11:0:123456|Field:Cd_Jogada|04F1:123456:11|Field:Cd_Jogada|Eq255|State.Cadastro|Close.Cadastro|RS.Close|Field:Cd_Jogada|04DC:11|RS.Open|Field:Cd_Jogada|Estado7C:11|BOF_EOF.Cadastro|Field:Descricao|lblStatus.Caption|lblQtArmado.Caption|"
+"missing","true","10","Sem Jogo","9","State.Rodada|04D6:123456|RS.Open|BOF_EOF.Rodada|Field:Cd_Jogada|Binder:10:0:123456|Field:Cd_Jogada|04F1:123456:10|Field:Cd_Jogada|Eq255|State.Cadastro|Field:Cd_Jogada|04DC:10|RS.Open|Field:Cd_Jogada|Estado7C:10|BOF_EOF.Cadastro|lblStatus.Caption|"

@@ -1,0 +1,12 @@
+ordinal,name,ado_type,direction,size_argument,createparameter_name_push_va
+1,Data,7,1,0,004985DA
+2,Vl_Cartela,6,1,0,0049875C
+3,Vl_Serie,6,1,0,004988DE
+4,Vl_Linha,6,1,0,00498A60
+5,Vl_Bingo,6,1,0,00498BE2
+6,Qt_BolaMaxima,2,1,0,00498D64
+7,TipoSerie,16,1,0,00498EE6
+8,Qt_CartJogador,3,1,4,00499068
+9,TipoRodada,16,1,0,004991EA
+10,Fl_HabilitarPreVenda,2,1,0,0049936C
+11,Situacao,16,1,0,004994EE

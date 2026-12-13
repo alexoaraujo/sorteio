@@ -1,0 +1,35 @@
+{
+  "base_commit": "dbacf8abd97928ee6ae610a036635da9a36d318c",
+  "checks": {
+    "runtime_blob": true,
+    "pe_blob": true,
+    "msderun_blob": true,
+    "edges": true,
+    "signatures": true,
+    "guid_expected": true,
+    "guid_hits": true,
+    "not_typelib_guid": true,
+    "zero_guid": true,
+    "not_special_guid": true,
+    "idispatch_constant": true,
+    "alias_count": true,
+    "alias_stores": true,
+    "alias_loads": true,
+    "known_next": true,
+    "known_count": true,
+    "addref_site": true
+  },
+  "passed": 17,
+  "total": 17,
+  "alias_count": 16,
+  "existing_calls_matched": 16,
+  "addref_sites": [
+    "004CE35F"
+  ],
+  "edges": 6,
+  "signatures": 16,
+  "dsx_new_sites": 0,
+  "dsx_pending": 23,
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

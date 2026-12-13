@@ -1,0 +1,8 @@
+Type=Exe
+Module=basProbeInvokePartial; basProbeInvokePartial.bas
+Startup="Sub Main"
+Name="ProbeInvokePartial"
+ExeName32="ProbeInvokePartial.exe"
+CompilationType=0
+OptimizationType=0
+Unattended=0

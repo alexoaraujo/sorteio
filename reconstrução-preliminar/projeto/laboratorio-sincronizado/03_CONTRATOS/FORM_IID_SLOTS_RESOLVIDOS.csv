@@ -1,0 +1,6 @@
+call_va,receiver,iid_literal_va,slot,member_candidate,classification
+004B5002,frmSorteioRandomico,004196DC,50,Caption.get,layout_and_callsite_correlated
+004B5412,frmSorteioRandomico,004196DC,54,Caption.put,layout_and_callsite_correlated
+004ADA39,frmSorteioRandomico,004196DC,2B0,Show,layout_and_callsite_correlated
+004D9435,frmVBGuard,00422B7C,2B0,Show,layout_and_callsite_correlated
+004DA9A3,frmVBGuard,00422B7C,2B8,PrintForm,layout_and_callsite_correlated

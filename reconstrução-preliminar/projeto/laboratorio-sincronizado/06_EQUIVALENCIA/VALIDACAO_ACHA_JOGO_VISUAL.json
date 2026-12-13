@@ -1,0 +1,37 @@
+{
+  "base": "946776ffe017685add2fbcc6e3ab25c11c1ebcb6",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "dll_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "checks": {
+    "pe_bytes": true,
+    "iid": true,
+    "accessors": true,
+    "setters": true,
+    "setter_iids": true,
+    "left_helpers": true,
+    "left_object_variants": true,
+    "import_map": true,
+    "beeps": true,
+    "doevents": true,
+    "strings": true,
+    "msgbox": true,
+    "return_branches": true,
+    "distinct_sources": true
+  },
+  "verified_instructions": 47,
+  "iat_entries": 10,
+  "caption_setters": 4,
+  "normal_visual_paths": 4,
+  "new_assertions": 18,
+  "assertion_sites": 1222,
+  "expected_evaluations": 1276,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "dsx_pending": 23,
+  "pins": {
+    "map": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "objectinfo": "2cf9ff72a62d239b2d05789f531102617f755f49",
+    "test": "72dada46b304c80b7fa030d40237f89e091633e8"
+  }
+}

@@ -1,0 +1,5 @@
+va,slot,member,physical_args_including_this,notes
+"661083EB","2C","GetFieldNoCopy","5","temporary VARIANT, separate C-array pointer"
+"6610848A","2C","GetFieldNoCopy","5","result supplied by caller"
+"661084DB","28","GetField","4","copy result"
+"66108504","30","PutField","5","flags, record, field name, VARIANT"

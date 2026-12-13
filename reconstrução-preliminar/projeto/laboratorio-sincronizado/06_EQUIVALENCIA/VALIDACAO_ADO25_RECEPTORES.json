@@ -1,0 +1,22 @@
+{
+  "base_commit": "1080fd75ef57b1c47dc25aed6c37169112aac3fe",
+  "sites": 1102,
+  "local_this_vtable_matches": 711,
+  "unresolved": 391,
+  "origin_groups": {
+    "frame_local": 644,
+    "unresolved": 391,
+    "Me_slot": 47,
+    "ADO_cache_slot": 20
+  },
+  "targeted_windows": 7,
+  "checked_targeted_instructions": 82,
+  "dsx_new_sites": 0,
+  "vb6_executed": 0,
+  "checks": {
+    "inventory_1102": true,
+    "matched_suffix_bytes_and_contiguity": true,
+    "targeted_windows_pe_match": true
+  },
+  "limitations": "Local straight-line suffix only; symbolic equality not global def-use, no alias identity or reachability; field metadata flow on normal path only. No VB6 execution."
+}

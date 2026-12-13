@@ -1,0 +1,104 @@
+{
+  "base_commit": "a102a903aced8174517ed23b84af22b2ad0dc59f",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "signatures": [
+    {
+      "va": "6601F8C0",
+      "expected": "8B432883E00F",
+      "actual": "8B432883E00F",
+      "role": "kind from descriptor+28h low nibble"
+    },
+    {
+      "va": "6601F8EC",
+      "expected": "E8FFE10400",
+      "actual": "E8FFE10400",
+      "role": "factory call"
+    },
+    {
+      "va": "6601F8FB",
+      "expected": "8B07538BCFFF5030",
+      "actual": "8B07538BCFFF5030",
+      "role": "call register method with ECX and descriptor EBX"
+    },
+    {
+      "va": "6601F918",
+      "expected": "0FB74644031BFF45F8",
+      "actual": "0FB74644031BFF45F8",
+      "role": "advance descriptor and count"
+    },
+    {
+      "va": "6606DFB4",
+      "expected": "8B6C2414",
+      "actual": "8B6C2414",
+      "role": "descriptor argument"
+    },
+    {
+      "va": "6606E00F",
+      "expected": "A5A5A5A5",
+      "actual": "A5A5A5A5",
+      "role": "GUID 1 copy"
+    },
+    {
+      "va": "6606E019",
+      "expected": "A5A5A5A5",
+      "actual": "A5A5A5A5",
+      "role": "GUID 2 copy"
+    },
+    {
+      "va": "6604DF52",
+      "expected": "FF5208",
+      "actual": "FF5208",
+      "role": "QI delegated"
+    },
+    {
+      "va": "6601AD10",
+      "expected": "C1A90E66C1A90E66C1A90E66",
+      "actual": "C1A90E66C1A90E66C1A90E66",
+      "role": "initial table three entries"
+    },
+    {
+      "va": "660EA9C1",
+      "expected": "6A19E85E10000083C404C3",
+      "actual": "6A19E85E10000083C404C3",
+      "role": "placeholder calls error path"
+    },
+    {
+      "va": "660EBA54",
+      "expected": "FF1590FC1066",
+      "actual": "FF1590FC1066",
+      "role": "indirect call through runtime pointer"
+    },
+    {
+      "va": "660C9AFC",
+      "expected": "558BEC568B35B8100066",
+      "actual": "558BEC568B35B8100066",
+      "role": "EVENT_SINK_Invoke entry"
+    },
+    {
+      "va": "660C9B23",
+      "expected": "F680A000000002",
+      "actual": "F680A000000002",
+      "role": "event suppression flag"
+    },
+    {
+      "va": "660C9B47",
+      "expected": "E8B2FDFFFF",
+      "actual": "E8B2FDFFFF",
+      "role": "event dispatch helper"
+    },
+    {
+      "va": "660C9996",
+      "expected": "E818CB0000",
+      "actual": "E818CB0000",
+      "role": "event handler dispatch helper"
+    }
+  ],
+  "signatures_verified": 15,
+  "registration_factory_target": "0x6606DAF0",
+  "event_helper": "0x660C98FE",
+  "event_handler_helper": "0x660D64B3",
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

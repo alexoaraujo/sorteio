@@ -1,0 +1,9 @@
+Type=Exe
+Module=basProbeRuntime; basProbeRuntime.bas
+Class=clsProbeDefault; clsProbeDefault.cls
+Startup="Sub Main"
+Name="ProbeRuntime"
+ExeName32="ProbeRuntime.exe"
+CompilationType=0
+OptimizationType=0
+Unattended=0

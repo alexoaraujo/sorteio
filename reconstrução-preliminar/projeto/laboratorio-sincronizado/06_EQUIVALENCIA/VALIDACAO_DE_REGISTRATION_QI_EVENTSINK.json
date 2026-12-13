@@ -1,0 +1,25 @@
+{
+  "base_commit": "e6f1e6b7fec9f78228bec8157fe80b96ff1c89fa",
+  "checks": {
+    "runtime_blob": true,
+    "exe_blob": true,
+    "dsx_blob": true,
+    "signatures": true,
+    "registration_tables": true,
+    "event_sink_imports": true,
+    "descriptor_template": true,
+    "pending_count": true,
+    "partition": true
+  },
+  "passed": 9,
+  "total": 9,
+  "signature_count": 14,
+  "registration_tables": 7,
+  "event_sink_imports": 7,
+  "descriptor_templates": 12,
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "methodlink_promoted": 0,
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}
