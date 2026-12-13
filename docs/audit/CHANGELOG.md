@@ -76,3 +76,12 @@
 - Não foi encontrado timer explícito por bola nem chamada comprovada de persistência em BolasRodada nesses eventos.
 - Inventariadas 75 linhas com tokens/fragmentos SQL em Sorteio.bas e adicionadas três leituras completas de BolasRodada em SQL-STATEMENTS.csv.
 - Criado SQL-STATEMENTS.csv; atualizados SORTEIO-ALGORITHM.md, SQL-SCHEMAS.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+
+
+## 2026-12-12 — Evidência P: basSORTEIO e horário do servidor
+
+- Sorteio.txt identifica o objeto basSORTEIO e Proc_13_0_4A1DE0.
+- Proc_13_0 configura qryBINGO com SELECT getDate() as Dt_Atual e lê o campo Dt_Atual.
+- qryBINGO é um objeto ADO compartilhado/reutilizado: aparece no binder de sp_SORTEIO e no helper de relógio do servidor.
+- Não foi encontrado call site estático de Proc_13_0; não há prova de que a data do servidor seja usada como semente PRNG.
+- Atualizados SORTEIO-ALGORITHM.md, SQL-SCHEMAS.md, SQL-OBJECTS.csv, SQL-STATEMENTS.csv, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
