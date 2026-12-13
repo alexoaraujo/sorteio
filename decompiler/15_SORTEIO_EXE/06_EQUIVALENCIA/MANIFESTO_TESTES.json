@@ -1,0 +1,93 @@
+{
+  "original_tests": [
+    {
+      "path": "05_TESTES/basTesteCacheVBGuard.bas",
+      "blob": "3fe31210e887e75631c80dd9bcc229e0db19d36a",
+      "assertions": 24,
+      "expected_evaluations": 24
+    },
+    {
+      "path": "05_TESTES/basTesteCalcValores.bas",
+      "blob": "3be6d76e0c397c60524578c4d0b1bdef50340ffe",
+      "assertions": 40,
+      "expected_evaluations": 40
+    },
+    {
+      "path": "05_TESTES/basTesteCicloMetadados.bas",
+      "blob": "074a6d1ece6edf7ad26e9d345b3cc84b1f858164",
+      "assertions": 26,
+      "expected_evaluations": 76
+    },
+    {
+      "path": "05_TESTES/basTesteEventosVisuais.bas",
+      "blob": "c65e332a4c3b0ddeb3f5d4191ec8191f15842c9d",
+      "assertions": 30,
+      "expected_evaluations": 30
+    },
+    {
+      "path": "05_TESTES/basTesteFinalizacao.bas",
+      "blob": "6b09ae2f926fbb8b1e5bc93ac74db3614a8cac2c",
+      "assertions": 5,
+      "expected_evaluations": 5
+    },
+    {
+      "path": "05_TESTES/basTesteProgramacaoAuxiliares.bas",
+      "blob": "d60d77394945140c9be636ea8a1d85d780fc420b",
+      "assertions": 30,
+      "expected_evaluations": 30
+    },
+    {
+      "path": "05_TESTES/basTesteReconstrucao.bas",
+      "blob": "8d0ff89fc337fdda899caa69dbfccac88b511468",
+      "assertions": 23,
+      "expected_evaluations": 23
+    }
+  ],
+  "suites": [
+    {
+      "entry": "TestarCacheVBGuardEventos",
+      "count": 24,
+      "expected": 24
+    },
+    {
+      "entry": "TestarOitoCalcValores",
+      "count": 40,
+      "expected": 40
+    },
+    {
+      "entry": "TestarCicloMetadados",
+      "count": 26,
+      "expected": 76
+    },
+    {
+      "entry": "TestarEventosVisuaisRecuperados",
+      "count": 30,
+      "expected": 30
+    },
+    {
+      "entry": "TestarMontagemFinalizacao",
+      "count": 5,
+      "expected": 5
+    },
+    {
+      "entry": "TestarProgramacaoAuxiliares",
+      "count": 30,
+      "expected": 30
+    },
+    {
+      "entry": "TestarCaminhosRecuperados",
+      "count": 23,
+      "expected": 23
+    },
+    {
+      "entry": "TestarEstadoRelogioMock",
+      "count": 14,
+      "expected": 14
+    }
+  ],
+  "assertion_sites": 192,
+  "expected_evaluations": 242,
+  "compiled": false,
+  "executed": false,
+  "original_equivalence_certified": 0
+}
