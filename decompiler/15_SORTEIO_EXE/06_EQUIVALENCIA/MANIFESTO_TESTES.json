@@ -430,5 +430,12 @@
     "passed": 15,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_runtime_methodlink_event": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_RUNTIME_METHODLINK_EVENT.json",
+    "checks": 17,
+    "passed": 17,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

@@ -115,3 +115,11 @@ Rastrear as 11 referências de descritor/ControlInfo até chamadas com receptor 
 ## PRÓXIMO PONTO DE RETOMADA
 
 Recuperar construção de vtable de designer em MSVBVM60 e consumidor ObjectInfo+68h; resolver dispatch por identificador carregado por registrador/memória e rastrear aliases das coleções/11 descritores. Ampliar rastreamento de 12 comandos sem recordset por contratos de parâmetros; manter binders independentes separados. Preservar demais prioridades e bancada.
+
+## Revisão runtime MethodLinks/evento DE
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_RUNTIME_METHODLINK_EVENT.md), [assinaturas](03_CONTRATOS/DE_RUNTIME_METHODLINK_EVENT_SIGNATURES.csv), [21 eventos](03_CONTRATOS/DE_CONTROLINFO_EVENT_TABLE.csv), [cadeia](03_CONTRATOS/DE_INITIALIZE_EVENT_CHAIN.json), [validação](06_EQUIVALENCIA/VALIDACAO_DE_RUNTIME_METHODLINK_EVENT.json). Consumidor BASIC_CLASS 660CA189 confirmado, slot 1Ch do evento -6/60030000 -> 0040F870 -> 0040F878 -> 0047ACD0. 19 recordsets e conBingo sem eventos locais declarados. +6F8/+6FC continuam candidatos; 23 DSX pendentes; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Seguir __vbaNew2 660D9CAF -> 660E3763, distinguir criação de designer e BASIC_CLASS; identificar a vtable específica, resolver aliases e DISPIDs por memória/registrador; completar 23 DSX, mantendo a contagem de bancada e estados até prova. Demais pendências anteriores preservadas.
