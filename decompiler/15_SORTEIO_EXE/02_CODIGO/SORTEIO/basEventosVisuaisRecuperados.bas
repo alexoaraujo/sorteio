@@ -278,3 +278,24 @@ Public Function JogoEstadoAuxWord(ByVal Indice As Integer) As Long
         Case 82, 83: JogoEstadoAuxWord = 0
     End Select
 End Function
+
+' rtcGetErl mapping from distributed runtime, not raw auxiliary slice.
+Public Function JogoErlEstado(ByVal Indice As Integer) As Long
+    JogoErlEstado = -1
+    If Indice < 1 Or Indice > 83 Then Exit Function
+    If Indice <= 2 Then
+        JogoErlEstado = 0
+    Else
+        JogoErlEstado = JogoEstadoAuxWord(Indice - 2)
+    End If
+End Function
+
+' Offline metadata lookup only; no execution or error resumption.
+Public Function JogoDestinoResume(ByVal EstadoSalvo As Integer, ByVal Modo As Long) As Long
+    If EstadoSalvo < 1 Or EstadoSalvo > 83 Then Exit Function
+    Select Case Modo
+        Case -2: JogoDestinoResume = JogoEnderecoEstado(EstadoSalvo)
+        Case -1
+            If EstadoSalvo < 83 Then JogoDestinoResume = JogoEnderecoEstado(EstadoSalvo + 1)
+    End Select
+End Function

@@ -1,14 +1,14 @@
 # ÚLTIMO PONTO — Sorteio Decompiler
 
 Data: 13/12/2026. Branch: decompiler.
-Base da revisão: 17df4e37c38bfd555983836f2e04037d45ffe4ce.
+Base da revisão: 669c342d908a1f2e0edf2c07bab76b78218967e0.
 Conteúdo desta revisão e marcador publicados no mesmo commit atômico.
 O commit do próprio marcador é consultável no histórico da branch.
 
 ## Estado verificado
 
 - 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
-- 61 módulos BAS, 8 classes, 30 suítes, 1172 sites, 1226 avaliações previstas, 0 executadas em VB6.
+- 61 módulos BAS, 8 classes, 30 suítes, 1204 sites, 1258 avaliações previstas, 0 executadas em VB6.
 - ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
 - TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
 - 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
@@ -50,6 +50,8 @@ O commit do próprio marcador é consultável no histórico da branch.
 
 - [State/Close e auxiliar](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_STATE_RESUME.md), [slots](03_CONTRATOS/ACHA_JOGO_RECORDSET_STATE_CLOSE.csv), [83 WORDs](03_CONTRATOS/ACHA_JOGO_STATE_AUX.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_STATE_RESUME.json). 4 sites Recordset15 +DC/+80 corroborados, teste DWORD<>0; tabela auxiliar 83 WORDs, interpretação linha candidata. 26 novos sites declarativos, mock State/Close. Sem elevar cobertura.
 
+- [Resume/Erl](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_RESUME_ERL.md), [matriz](03_CONTRATOS/ACHA_JOGO_RESUME_ERL.csv), [runtime bytes](03_CONTRATOS/ACHA_JOGO_RESUME_DLL_BYTES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_RESUME_ERL.json). Frame +18 estado salvo, +1C corrente; -2 atual/-1 seguinte; Erl índice corrigido +2+2*s (estados 1/2 zero, 3..83 104..151). 32 asserções declarativas. Sem elevar cobertura.
+
 ## PRÓXIMO PONTO DE RETOMADA — prioridade 1
 
-Correlacionar __vbaResume com frame 0040B3D8 e índices/linhas auxiliares, confirmar TypeLib ADO real se disponível, consolidar corpo AchaJogoRodadaAtual (getters restantes, efeitos visuais, 255 sem significado independente). Rastrear 23 comandos DSX, três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C, ABI/58 aliases. Consolidar originais VB6/recursos; compilar ProbeRuntime e bancada isolada (1226 avaliações previstas). Atualizar código, documentação, manifesto, cobertura, testes e marcador.
+Consolidar corpo e efeitos visuais de AchaJogoRodadaAtual, verificar interfaces restantes e significado 255 por evidência independente; usar matriz Resume/Erl corrigida, sem executar operações externas. Confirmar TypeLib ADO real, rastrear 23 comandos DSX restantes, três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C, ABI/58 aliases. Consolidar originais e recursos; compilar ProbeRuntime e bancada isolada (1258 avaliações previstas). Sincronizar código, documentação, manifesto, cobertura, testes e marcador.
