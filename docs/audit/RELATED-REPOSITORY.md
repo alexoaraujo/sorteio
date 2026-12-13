@@ -117,3 +117,17 @@ Referências:
 - [mapa_campos_v10.csv](https://github.com/alexoaraujo/lotogames-next/blob/4c5e6d80b42c0d341d56268b0a75cc50309dd23b/legacy-evidence/mapa_campos_v10.csv)
 - [dicionario_semantico_v10.csv](https://github.com/alexoaraujo/lotogames-next/blob/4c5e6d80b42c0d341d56268b0a75cc50309dd23b/legacy-evidence/dicionario_semantico_v10.csv)
 - [avm1_domain_functions_v10.tsv](https://github.com/alexoaraujo/lotogames-next/blob/4c5e6d80b42c0d341d56268b0a75cc50309dd23b/legacy-evidence/avm1_domain_functions_v10.tsv)
+
+
+### Binários .NET originais encontrados em loto@loto
+
+Além do inventário IL/BD, a árvore histórica contém os binários usados como origem dos registros:
+- lotogames/bin/crazybingo.dll — 45.056 bytes; Git blob SHA-1 4614d67b1f98ca2df5f220e607c8c3deb2adb4f6.
+- lotogames/bin/SuperBingo.dll — 45.056 bytes; Git blob SHA-1 49fa1c087e4424babaa7f40f04585820e968da13.
+- lotogames/bin/VideoBingo.dll — 21.504 bytes; Git blob SHA-1 dcf774cbc8d6993c0cb4fa2b466bce534fe1a632.
+- lotogames/bin/VideoBingoOp.dll — 9.728 bytes; Git blob SHA-1 b1f7114009943d8afb80f4d91112ad63b8091f8e.
+- lotogames/bin/CrazyBingoOp.dll — 12.800 bytes; Git blob SHA-1 52aa7392826bc3afb79dc3c756c1eae691f67372.
+- lotogames/bin/SuperBingoOp.dll — 12.800 bytes; Git blob SHA-1 55b1ffb5bcfa17410d029c158dd74e9c04384a27.
+- lotogames/bin/bingonet.dll — 14.336 bytes; Git blob SHA-1 bb98d22307e5d35f7187ac1c5a77a6f78cffb7d5.
+
+Esses são assemblies .NET do site/jogos e não os controles VB6 de Sorteio/. O inventário IL/BD v9 fornece a relação método/procedure, mas não o corpo IL descompilado. Há também cópias de versões em bin/new e bin/res com hashes diferentes; não misturar as variantes sem reconciliação.
