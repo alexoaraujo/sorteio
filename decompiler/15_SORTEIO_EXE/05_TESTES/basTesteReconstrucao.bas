@@ -27,7 +27,7 @@ Public Sub TestarCaminhosRecuperados()
     Debug.Assert RetornoStatusRodada(4) = 4
     Debug.Assert FSQLRecuperado("O'Brien", "", Null, 15) = "'O''Brien',Null,Null,15"
     Debug.Assert FSQLRecuperado(Data) = "'2026-12-13'"
-    Debug.Assert FSQLRecuperado(Data + TimeSerial(12, 34, 56)) = "'2026-12-13 12:34:56'"
+    Debug.Assert FSQLRecuperado(CDate(Data + TimeSerial(12, 34, 56))) = "'2026-12-13 12:34:56'"
     Debug.Assert FormataDataRecuperada(Data) = Format(Data, "mm/dd/yyyy")
     Debug.Assert FormataDataRecuperada(Data + TimeSerial(12, 34, 56)) = Format(Data + TimeSerial(12, 34, 56), "mm/dd/yyyy hh:mm:ss")
     V = EstadoInicialAmbiente()
