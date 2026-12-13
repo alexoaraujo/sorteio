@@ -163,3 +163,11 @@ Rastrear caller de 6606DF91 e origem do bloco EBP+4/+14h, correlacionar GUID DE,
 ## PRÓXIMO PONTO DE RETOMADA
 
 Localizar dispatch efetiva slot +30h das sete tabelas (66029A80..66029C00) e origem do bloco GUID em 6606DF91; rastrear stores/patches em owner+1Ch, substituição de 6601AD10 e helper 660EA9C1; seguir consumidor EVENT_SINK_Invoke sem confundir com chamadas a comandos. Confirmar vtable pública +6F8/+6FC; def-use de 11 recordsets e 12 comandos sem recordset; preservar bancada e demais prioridades até prova.
+
+## Revisão dispatch de registro e Invoke de sink
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_REGISTRATION_DISPATCH_INVOKE.md), [assinaturas](03_CONTRATOS/DE_REGISTRATION_DISPATCH_INVOKE_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_REGISTRATION_DISPATCH_INVOKE.json). 15/15 assinaturas; 6601F900 dispatch +30h após fábrica; EBX fornece bloco GUID; loop por comprimento prefixado; EVENT_SINK_Invoke encaminha a 0x660C98FE sob gate TLS; placeholder QI ainda sem substituição provada. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear origem EBX no loop 6601F8C0 e layout de registro por comprimento, associar GUID DE; resolver stores calculados de owner+1Ch e helper 0x660D64B3, recuperar argumentos de comandos e MethodLinks +6F8/+6FC. Manter 11 receptores e 12 comandos sem recordset pendentes até prova; preservar bancada e demais prioridades.
