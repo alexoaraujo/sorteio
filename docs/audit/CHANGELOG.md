@@ -103,3 +103,12 @@
 - Proc_004AE070 é chamado para transformar valores, mas seu corpo não foi recuperado; removida qualquer classificação não comprovada como XOR/criptografia.
 - On Error Resume Next observado; proteção em repouso e criptografia de transporte não certificadas.
 - Criado SECURITY-OBSERVATIONS.md; atualizados PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+
+
+## 2026-12-12 — Evidência S: tipos COM do estado de sorteio
+
+- Proc_15_48_4D7D70 mapeia 26 propriedades do formulário frmSorteioRandomico.
+- matBolasSorteadas = VT_ARRAY|VT_BYREF|VT_BSTR; QtBolaSorteada = VT_BYREF|VT_I2; NBolaAtual = VT_BYREF|VT_BSTR.
+- Flags de estado, datas, IDs, códigos e referências ADO/COM também tiveram seus VARTYPEs registrados.
+- Criado SORTEIO-STATE.csv; atualizados SORTEIO-ALGORITHM.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+- Limites do array e semântica de contador/bola atual permanecem pendentes.
