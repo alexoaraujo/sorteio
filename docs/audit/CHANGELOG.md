@@ -136,3 +136,15 @@
 - O algoritmo em memória está reconstruído estaticamente; a ordem de consumo, regras externas, persistência em BolasRodada e equivalência em runtime continuam pendentes.
 - Criado P0-SHUFFLE-RECONSTRUCTION.md; atualizados SORTEIO-ALGORITHM.md, P0-DATAENVIRONMENT.md, README.md, NEXT-STEPS.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
 - Nenhum binário, fonte original, banco ou branch main foi alterado.
+
+## 2026-12-12 — Evidência V: consumidor e call site ADO por bola
+
+- Reconstruído o consumidor Proc_15_38_4D0750 (SortearBola): incrementa QtBolaSorteada em Me+0x9C, lê a posição correspondente da matriz em Me+0x90 e atualiza NBolaAtual em Me+0xA0.
+- Confirmada a ordem de consumo crescente A[1], A[2], ... da permutação Fisher–Yates.
+- Localizado o call site direto em VA 0x004D13CF / offset 0x000D13CF, alvo VA 0x0049EF10 (Proc_11_0_49EF10, objeto qryBINGO), contexto de comando sp_SORTEIO.
+- Mapeados sete parâmetros: ID_Rodada por referência a Me+0x70; BolaSorteada da bola atual; Fl_Cancelar inicializado em zero no fluxo normal; Cd_Jogada; Qt_JogadoresParaBater; Cartela; FimRodada.
+- Os seis argumentos explícitos são passados por referência. A direção ADO e os efeitos de saída ainda não estão certificados.
+- Identificada a finalização Proc_15_40_4D1D50: consulta GanhadoresRodada e atualiza Jogador.Premios; não é prova do writer de BolasRodada.
+- sp_BolaSorteada e rsqryVerBolaSorteada permanecem referências binárias sem call site identificado; sp_SORTEIO é o caminho ativo observado.
+- Atualizados os inventários SQL, estado, parâmetros, matriz PEOS e documentação COM/ADO; criado P0-BALL-CONSUMER-AND-SP-SORTEIO.md.
+- Nenhum binário, fonte original, banco ou branch main foi alterado.

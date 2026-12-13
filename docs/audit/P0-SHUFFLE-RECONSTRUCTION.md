@@ -153,3 +153,7 @@ Não se conclui qual estado interno/semente o runtime utiliza, nem se certifica 
 5. Só então validar cancelamento, interrupção, transação e recuperação.
 
 A auditoria permanece READ-ONLY. A reconstrução do algoritmo não autoriza execução de sorteios reais, alteração de banco ou modernização.
+
+## Consumidor e persistência
+
+A rotina de consumo e o call site ADO foram rastreados separadamente em [P0-BALL-CONSUMER-AND-SP-SORTEIO.md](P0-BALL-CONSUMER-AND-SP-SORTEIO.md). O resultado do Fisher–Yates é consumido em ordem crescente por QtBolaSorteada; a chamada qryBINGO/sp_SORTEIO é observada por bola, mas o método COM de execução e o DML em BolasRodada ainda não estão comprovados.

@@ -390,3 +390,15 @@ Nos call sites de `Randomize` (offset `0x000BC957`) e `Rnd` (offset `0x000BC9C6`
 - A análise é estática. Não foram executados o EXE, o runtime VB6 ou sorteios; a qualidade estatística e o estado interno do PRNG não foram testados.
 
 Detalhamento dos bytes, IAT, offsets e conversões: [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONSTRUCTION.md).
+
+## Evidência V — consumo por SortearBola e chamada do comando
+
+O procedimento Proc_15_38_4D0750 consome a matriz produzida por Proc_15_20_4BC830:
+- Me+0x9C corresponde ao contador QtBolaSorteada; o código o incrementa antes de ler.
+- Me+0x90 é o array BSTR de bolas.
+- A posição correspondente é copiada para Me+0xA0, consistente com NBolaAtual.
+- O fluxo converte NBolaAtual de BSTR para inteiro e depois para UI1, formando o argumento BolaSorteada.
+
+Portanto, a permutação é consumida em ordem crescente de índice: A[1], A[2], A[3]... A chamada do consumidor também passa ID_Rodada por referência e os argumentos Fl_Cancelar, Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada ao binder qryBINGO / sp_SORTEIO. Ver P0-BALL-CONSUMER-AND-SP-SORTEIO.md.
+
+O call site confirma a invocação do binder, mas não prova que a chamada de vtable execute o comando nem que ele grave em BolasRodada. O parâmetro BolaNum não aparece entre os sete nomes únicos do binder; sua derivação permanece pendente.

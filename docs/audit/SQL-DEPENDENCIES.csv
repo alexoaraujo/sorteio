@@ -1,5 +1,5 @@
 name,exe_utf16le_offset,domain_hint,dbBingo_definition,dvVideoBingo_definition,status
-sp_SORTEIO,120988,sorteio/rodada,not_found,not_found,REFERENCED_IN_EXE_BODY_NOT_RECOVERED
+sp_SORTEIO,120988,per-ball SortearBola/qryBINGO command,not_found,not_found,CALLSITE_CONFIRMED_BODY_NOT_RECOVERED
 sp_BolaSorteada,121188,bola/persistencia candidata,not_found,not_found,REFERENCED_IN_EXE_BODY_NOT_RECOVERED
 sp_NovaRodada,121224,rodada,not_found,not_found,REFERENCED_IN_EXE_BODY_NOT_RECOVERED
 sp_ProvaveisCartelas,121288,cartelas/premiacao,not_found,not_found,REFERENCED_IN_EXE_BODY_NOT_RECOVERED

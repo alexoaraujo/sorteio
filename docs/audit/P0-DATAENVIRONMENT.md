@@ -76,7 +76,23 @@ Um segundo bloco repete `Cd_Jogada`, `Qt_JogadoresParaBater`, `Cartela` e `FimRo
 
 Os códigos são compatíveis com `DataTypeEnum` do ADO. A compatibilidade de `ID_Rodada/adInteger` com `ID_Rodada int` e de `BolaSorteada/adUnsignedTinyInt` com `BolaSorteada tinyint` em `dbBingo.sql` é uma correspondência estrutural, não uma prova de persistência.
 
-**Não comprovado:** semântica de cada argumento, parâmetros de saída, método COM chamado em cada `Unknown_VTable_Call`, existência de chamada a `Command.Execute`, call site interno de `Proc_11_0` e corpo T-SQL de `sp_SORTEIO`.
+### Call site localizado em SortearBola
+
+`Proc_15_38_4D0750` (contexto `SortearBola`) chama diretamente `Proc_0049EF10`, alvo VA `0x0049EF10`, em `Sorteio.bas` linha 22.384 / VA do chamador `0x004D13CF` (offset de arquivo `0x000D13CF`). O alvo corresponde a `Proc_11_0_49EF10` do objeto `qryBINGO`.
+
+O chamador passa sete referências:
+- `ID_Rodada`: endereço de `Me+0x70`; o binder dereferencia o primeiro argumento e o associa ao parâmetro inteiro.
+- `BolaSorteada`: `var_EC`, obtido de `NBolaAtual` BSTR e convertido para `UI1`.
+- `Fl_Cancelar`: `var_F0`, inicializado em zero no fluxo normal observado.
+- `Cd_Jogada`: `var_30`.
+- `Qt_JogadoresParaBater`: `var_28`.
+- `Cartela`: `var_24`.
+- `FimRodada`: `var_2C`, verificado depois da chamada para decidir a finalização.
+
+Os seis argumentos explícitos são passados por referência. A direção ADO de cada parâmetro (Input/Output/InputOutput) e os valores efetivamente alterados pelo binder ainda não foram resolvidos.
+
+**Ainda não comprovado:** método COM associado aos `Unknown_VTable_Call`, chamada efetiva de `Execute`, DML de `sp_SORTEIO`), corpo T-SQL e vínculo do comando com INSERT/UPDATE em `BolasRodada`. O parâmetro `BolaNum` não aparece entre os sete nomes únicos do binder; sua derivação precisa ser encontrada no SQL ou em outro estado.
+
 
 ## 4. Referências binárias relevantes para a bola sorteada
 
@@ -103,7 +119,7 @@ ORDER BY BolaNum DESC;
 
 Esta consulta é leitura. Filtra por rodada, exclui registros cancelados e busca o maior `BolaNum` acima do cursor posicional informado. Não prova INSERT/UPDATE nem identifica o mecanismo de gravação.
 
-`sp_BolaSorteada` é uma candidata de nome para a operação de bola, mas continua sem corpo, parâmetros e call site. O BAS analisado não contém referência literal a `sp_BolaSorteada` nem a `rsqryVerBolaSorteada`.
+`sp_SORTEIO` é o comando com call site confirmado no fluxo `SortearBola`; o corpo e o DML continuam ausentes. `sp_BolaSorteada` e `rsqryVerBolaSorteada` permanecem referências binárias sem call site identificado. Não os declarar writers.
 
 ## 5. Relação com o estado e o gerador
 
@@ -114,6 +130,14 @@ Esta consulta é leitura. Filtra por rodada, exclui registros cancelados e busca
 - `NBolaAtual`: flag `0x4008`, compatível com `VT_BYREF | VT_BSTR`.
 
 `Proc_15_20_4BC830` (linhas 17.529–17.653; VA `0x004BC830`) foi desmontado estaticamente. O código inicializa uma matriz BSTR em `Me+0x90` com 1..90 e executa Fisher–Yates descendente, calculando `j=Fix(i*Rnd())+1` para `i=90..1`, seguido de troca BSTR entre as posições. A associação do campo `Me+0x90` à propriedade `matBolasSorteadas` é consistente com o VARTYPE `0x6008`, mas ainda requer confirmação de layout/typeinfo. As chamadas aleatórias resolvem para `rtcRandomize` e `rtcRandomNext` sem argumentos explícitos; a saída `Randomize(10)`/`Rnd(10)` do BAS é artefato do descompilador. O corpo não contém chamada ADO nem write SQL.
+
+### Consumidor da matriz
+
+`Proc_15_38_4D0750` incrementa `QtBolaSorteada` em `Me+0x9C`, lê a posição correspondente do array em `Me+0x90` e copia o BSTR para `NBolaAtual` em `Me+0xA0`. A matriz é consumida em ordem crescente A[1], A[2], ... . O valor BSTR de `NBolaAtual` é convertido para `UI1` e enviado como `BolaSorteada` ao binder `qryBINGO/sp_SORTEIO`.
+
+Quando `FimRodada` está ativo, o fluxo chama `Proc_15_40_4D1D50`, que consulta `GanhadoresRodada` com junções a `Jogador` e `CadFranquia`, e constrói atualização de `Jogador.Premios`. Esse efeito de finalização é distinto da persistência da bola em `BolasRodada`.
+
+Detalhamento: [P0-BALL-CONSUMER-AND-SP-SORTEIO.md](P0-BALL-CONSUMER-AND-SP-SORTEIO.md).
 
 O call site em `Proc_15_19` (linha 17.433) é impresso como:
 
@@ -139,7 +163,9 @@ O contexto anterior mostra `var_C8` construído a partir de valores de formataç
 - Execução do comando `sp_SORTEIO`.
 - Corpo/assinatura/call site de `sp_BolaSorteada`.
 - Qual rotina efetivamente grava em `BolasRodada`.
-- Correspondência entre o endereço indexado escrito em `Proc_15_20` e o SAFEARRAY `matBolasSorteadas`.
+- Método ADO efetivamente invocado e corpo T-SQL de `sp_SORTEIO`.
+- DML, transação e derivação de `BolaNum` em `BolasRodada`.
+- Direção e valores de saída dos parâmetros por referência.
 - Ordem de consumo da permutação, quantidade efetivamente utilizada por tipo de rodada e filtros externos.
 - Estado interno/qualidade estatística do PRNG e associação formal do campo Me+0x90 à propriedade matBolasSorteadas.
 
@@ -149,9 +175,9 @@ Detalhamento da reconstrução: [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONS
 
 1. Recuperar o projeto/designer original do DataEnvironment (`.vbp`, `.dsr`, `.frm`, `.frx`) se existir em backup; a árvore atual não contém esses artefatos.
 2. Resolver estaticamente a assinatura e os argumentos de `Proc_15_20` e o layout do array em x86.
-3. Resolver os alvos de vtable do binder `qryBINGO` sem presumir `Execute`.
-4. Localizar os metadados de `sp_BolaSorteada` e `rsqryVerBolaSorteada` no executável/DataEnvironment.
-5. Obter o corpo T-SQL de `sp_BolaSorteada` de uma fonte de banco/backup correspondente.
+3. Resolver os alvos de vtable do binder `qryBINGO` sem presumir `Execute`; call site e slots dos sete parâmetros já foram identificados.
+4. Obter o corpo T-SQL de `sp_SORTEIO` e demonstrar se grava `BolasRodada`; manter `sp_BolaSorteada`/`rsqryVerBolaSorteada` como referências sem call site.
+5. Mapear `BolaNum`, cancelamento, transação e recuperação a partir do corpo SQL e dos call sites.
 6. Demonstrar o writer, transação, ordem, cancelamento e recuperação em `BolasRodada` antes de qualquer teste de equivalência.
 
 Todos os próximos passos permanecem READ-ONLY. Nenhum arquivo histórico foi alterado.

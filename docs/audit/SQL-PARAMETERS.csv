@@ -1,11 +1,11 @@
 command_name,ado_command_object,binding_block,sequence_in_block,parameter_name,ado_datatype_code,ado_datatype_name,source_evidence,confidence,notes
-sp_SORTEIO,qryBINGO,A,1,ID_Rodada,3,adInteger,Proc_11_0_49EF10 lines 9305-9315,INFERRED_FROM_BINDER,first binding block
-sp_SORTEIO,qryBINGO,A,2,BolaSorteada,17,adUnsignedTinyInt,Proc_11_0_49EF10 lines 9327-9336,INFERRED_FROM_BINDER,first binding block
-sp_SORTEIO,qryBINGO,A,3,Fl_Cancelar,11,adBoolean,Proc_11_0_49EF10 lines 9349-9360,INFERRED_FROM_BINDER,first binding block
-sp_SORTEIO,qryBINGO,A,4,Cd_Jogada,2,adSmallInt,Proc_11_0_49EF10 lines 9372-9383,INFERRED_FROM_BINDER,first binding block
-sp_SORTEIO,qryBINGO,A,5,Qt_JogadoresParaBater,2,adSmallInt,Proc_11_0_49EF10 lines 9395-9404,INFERRED_FROM_BINDER,first binding block
-sp_SORTEIO,qryBINGO,A,6,Cartela,8,adBSTR,Proc_11_0_49EF10 lines 9417-9428,INFERRED_FROM_BINDER,first binding block
-sp_SORTEIO,qryBINGO,A,7,FimRodada,11,adBoolean,Proc_11_0_49EF10 lines 9440-9450,INFERRED_FROM_BINDER,first binding block
+sp_SORTEIO,qryBINGO,A,1,ID_Rodada,3,adInteger,Proc_11_0 lines 9305-9315; Proc_15_38 raw 0xD13C6 passes address of Me+0x70; binder dereferences arg_8,OBSERVED_CALLSITE_AND_BINDER,ByRef integer value; ADO direction unresolved
+sp_SORTEIO,qryBINGO,A,2,BolaSorteada,17,adUnsignedTinyInt,Proc_11_0 lines 9327-9336; Proc_15_38 raw 0xD138F-0xD13A3; var_EC,OBSERVED_CALLSITE_AND_BINDER,NBolaAtual BSTR converted to I2 then UI1; passed ByRef; direction unresolved
+sp_SORTEIO,qryBINGO,A,3,Fl_Cancelar,11,adBoolean,Proc_11_0 lines 9349-9360; Proc_15_38 raw 0xD1384; var_F0,OBSERVED_CALLSITE_AND_BINDER,ByRef; initialized to zero in normal SortearBola path; direction unresolved
+sp_SORTEIO,qryBINGO,A,4,Cd_Jogada,2,adSmallInt,Proc_11_0 lines 9372-9383; Proc_15_38 callsite line 22384; var_30,CALLSITE_SLOT_MAPPED_VALUE_UNRESOLVED,ByRef; source value and direction unresolved
+sp_SORTEIO,qryBINGO,A,5,Qt_JogadoresParaBater,2,adSmallInt,Proc_11_0 lines 9395-9404; Proc_15_38 callsite line 22384; var_28,CALLSITE_SLOT_MAPPED_VALUE_UNRESOLVED,ByRef; used after call in UI text "para bater o prêmio"; direction unresolved
+sp_SORTEIO,qryBINGO,A,6,Cartela,8,adBSTR,Proc_11_0 lines 9417-9428; Proc_15_38 callsite line 22384; var_24,CALLSITE_SLOT_MAPPED_VALUE_UNRESOLVED,ByRef; passed to Proc_15_41 for cartela parsing; direction unresolved
+sp_SORTEIO,qryBINGO,A,7,FimRodada,11,adBoolean,Proc_11_0 lines 9440-9450; Proc_15_38 callsite line 22384; var_2C,CALLSITE_SLOT_MAPPED_VALUE_UNRESOLVED,ByRef; checked after call to choose Proc_15_40 finalization; direction unresolved
 sp_SORTEIO,qryBINGO,B,1,Cd_Jogada,,,Proc_11_0_49EF10 lines 9476-9488,NAME_OBSERVED_TYPE_UNRESOLVED,repeated parameter binding
 sp_SORTEIO,qryBINGO,B,2,Qt_JogadoresParaBater,,,Proc_11_0_49EF10 lines 9498-9510,NAME_OBSERVED_TYPE_UNRESOLVED,repeated parameter binding
 sp_SORTEIO,qryBINGO,B,3,Cartela,,,Proc_11_0_49EF10 lines 9520-9532,NAME_OBSERVED_TYPE_UNRESOLVED,repeated parameter binding
