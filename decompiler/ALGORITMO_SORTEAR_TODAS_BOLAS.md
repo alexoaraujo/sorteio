@@ -1,32 +1,55 @@
-# Algoritmo SortearTodasBolas — estado da recuperação
+# Algoritmo SortearTodasBolas — reconstrução estática atualizada
 
-**Conclusão atual:** o nome do procedimento foi recuperado, mas o corpo do algoritmo não foi recuperado nesta primeira passagem.
+## Conclusão
 
-## Evidência
+A lógica principal do embaralhamento foi recuperada com alta confiança a partir do corpo nativo em `0x004BC830`, exportado como `Proc_15_20_4BC830` no objeto `frmSorteioRandomico`. A string `SortearTodasBolas` está preservada no VDD como contexto de erro em `0x00420FEC`; por isso, a associação é forte, mas não é um símbolo nativo original restaurado.
 
-- String UTF-16LE `SortearTodasBolas` em `Sorteio.exe`, offset de arquivo `0x20FEC`.
-- Strings adicionais `SortearBola` e `SortearBolaOLD`.
-- Identificadores relacionados ao estado e contagem de bolas.
-- SQL relacionado à tabela `BolasRodada`.
-- Referência a `dbo.sp_BolaSorteada` com três parâmetros posicionais.
+## Algoritmo observado
 
-## Não há evidência suficiente para afirmar
+1. Inicializa uma matriz de BSTRs em `Me+0x90` com valores de 1 a 90.
+2. Chama `rtcRandomize` sem argumento explícito.
+3. Percorre `i` de 90 até 1.
+4. Obtém `Rnd()` por `rtcRandomNext`.
+5. Calcula `j = Fix(i * Rnd()) + 1`.
+6. Troca `A[i]` e `A[j]`.
 
-- Qual PRNG é usado.
-- Como a semente é obtida.
-- Qual é o intervalo numérico efetivo.
-- Como duplicatas são evitadas.
-- Qual é a ordem de apresentação.
-- Quando a rotina termina.
-- Como cancelamento ou retomada afetam o estado.
+```text
+para i = 1 até 90:
+    A[i] = CStr(i)
 
-## Próximas etapas
+Randomize()
 
-1. Abrir `Sorteio.exe` no Ghidra ou IDA e localizar a referência da string.
-2. Resolver o endereço da função e reconstruir o grafo de fluxo de controle.
-3. Identificar xrefs para variáveis, chamadas SQL e timers.
-4. Seguir as rotinas de chamada até `SortearBola` e procedimentos ODBC/RPC.
-5. Comparar comportamento em laboratório isolado com dados sintéticos.
-6. Registrar todos os caminhos não recuperáveis.
+para i = 90 até 1 passo -1:
+    j = Fix(i * Rnd()) + 1
+    temp = A[i]
+    A[i] = A[j]
+    A[j] = temp
+```
 
-Não existe algoritmo reconstruído com fidelidade suficiente para ser considerado equivalente ao original.
+## Evidências x86
+
+- Rotina: `0x004BC830`.
+- `rtcRandomize`: IAT `0x004010E8`.
+- `rtcRandomNext`: IAT `0x004010D8`.
+- `__vbaFPFix`: IAT `0x0040112C`.
+- `__vbaFpI2`: IAT `0x0040131C`.
+- Contador de loop em `[EBP-0x2C]`; índice `j` em `[EBP-0x24]`; temporário em `[EBP-0x28]`.
+- O campo `Me+0x90` é a matriz compartilhada com o consumidor `Proc_15_38_4D0750`.
+
+O valor 10 visto em chamadas pseudodecompiladas como `Randomize(10)`/`Rnd(10)` é o VARTYPE `VT_ERROR` do argumento opcional ausente, não uma semente explícita 10.
+
+## Continuação até SQL
+
+O consumidor `Proc_15_38_4D0750` lê a matriz, prepara `NBolaAtual` e chama `Proc_11_0_49EF10` em `0x004D13CF`. O binder executa `sp_SORTEIO` como `adCmdStoredProc` e copia quatro parâmetros Output de volta ao chamador.
+
+**Não há caminho de chamada confirmado para `sp_BolaSorteada`.** Essa string existe no binário como referência sem binder-fonte identificado.
+
+## Limites
+
+- Esta é uma reconstrução da lógica nativa, não o arquivo VB6 original.
+- `i`, `j`, `temp` e `A` são rótulos analíticos; nomes locais originais não foram recuperados.
+- Comentários originais não foram recuperados.
+- O corpo SQL de `sp_SORTEIO` permanece ausente.
+- A equivalência funcional ainda não foi testada.
+
+Detalhes completos: `09_SORTEIO/FLUXO_X86_SORTearTodasBolas_SP_SORTEIO.md`.
