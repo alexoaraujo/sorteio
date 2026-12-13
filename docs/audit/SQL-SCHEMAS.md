@@ -70,7 +70,7 @@ A ordem por BolaNum sugere, mas não prova, que BolaNum seja ordinal da sequênc
 
 ## Parâmetros ADO observados para qryBINGO / sp_SORTEIO
 
-A rotina Proc_11_0_49EF10 configura o objeto qryBINGO e identifica sp_SORTEIO no tratamento de erro. Foram recuperados sete nomes de parâmetros e códigos compatíveis com ADO DataTypeEnum:
+A rotina Proc_11_0_49EF10 configura o objeto qryBINGO e identifica sp_SORTEIO no tratamento de erro. Foram recuperados sete nomes únicos no primeiro bloco, com códigos compatíveis com ADO DataTypeEnum. Um segundo bloco repete quatro nomes (Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada), sem códigos de tipo recuperáveis:
 
 - ID_Rodada: 3 / adInteger.
 - BolaSorteada: 17 / adUnsignedTinyInt.
@@ -80,7 +80,7 @@ A rotina Proc_11_0_49EF10 configura o objeto qryBINGO e identifica sp_SORTEIO no
 - Cartela: 8 / adBSTR.
 - FimRodada: 11 / adBoolean.
 
-A ordem e os códigos são reconstrução do binder descompilado, não leitura de um corpo T-SQL. Não há corpo CREATE PROCEDURE correspondente nos DDLs examinados. O inventário detalhado está em SQL-PARAMETERS.csv.
+A ordem e os códigos são reconstrução do binder descompilado, não leitura de um corpo T-SQL. O segundo bloco pode representar parâmetros de saída ou reatribuição, mas isso não foi determinado. Não há corpo CREATE PROCEDURE correspondente nos DDLs examinados. O inventário detalhado está em SQL-PARAMETERS.csv.
 
 Esse comando parece relacionado à avaliação da jogada/bingo; não é prova de que sp_SORTEIO grave BolasRodada. A candidata sp_BolaSorteada permanece sem parâmetros ou corpo recuperados.
 
