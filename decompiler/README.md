@@ -1,0 +1,45 @@
+# SORTEIO — engenharia reversa e reconstrução (primeira passagem)
+
+Esta pasta contém a primeira passagem de inventário e análise estática do arquivo `Loto.7z`, publicado na branch `decompiler` do repositório `alexoaraujo/sorteio`.
+
+## Estado da auditoria
+
+- Extração do arquivo: concluída (40 arquivos; 18.528.284 bytes).
+- Hashes SHA-256: gerados para os arquivos extraídos.
+- Identificação PE32/VB6: realizada nos principais binários.
+- Strings, módulos, formulários, nomes de procedimentos, SQL e variáveis embutidas: extraídos e documentados.
+- Assinaturas de dois controles ActiveX: recuperadas a partir dos dumps textuais incluídos no pacote; stubs de eventos do `AlteraConfig.exe` também foram registrados.
+- Pseudocódigo: esqueleto conservador documentado para `SortearTodasBolas`; corpo original ainda não recuperado.
+- Publicação: documentação técnica e evidências textuais publicadas nesta branch. Binários originais de terceiros não foram incluídos.
+
+## Importante — grau de recuperação
+
+Os arquivos `.cls` e `.bas` são stubs documentais, não código-fonte original nem implementação funcional compilável. Tipos `Variant` e assinaturas incompletas são placeholders. Nomes de variáveis e métodos só são tratados como recuperados quando aparecem em evidências extraídas; nomes locais, comentários originais e corpos de funções não são inventados. Todas as inferências estão identificadas.
+
+## Conteúdo
+
+- `00_INVENTARIO/`: inventário, CSV e hashes.
+- `01_EVIDENCIAS/`: metadados PE e strings relevantes redigidas.
+- `02_CODIGO_RECUPERADO/`: assinaturas e stubs comentados.
+- `03_PSEUDOCODIGO/`: fluxo de rodada, pseudocódigo conservador e contratos ActiveX.
+- `04_SQL/`: consultas e procedures referenciadas.
+- `05_ESTRUTURA/`: estrutura provável e variáveis recuperadas.
+- `06_TESTES/`: matriz PEOS de evidências e estado de validação.
+- `07_LACUNAS/`: bloqueios e pendências.
+- `08_DESASSEMBLY/`: trechos x86 dos dois OCXs com metadados de método.
+
+## Preservação e segurança
+
+- Nenhum binário foi executado.
+- Os arquivos originais foram mantidos sem modificação.
+- Valores de conexão/credenciais e strings potencialmente sensíveis foram redigidos dos documentos.
+- DLLs, OCXs e instaladores de terceiros não foram publicados.
+- A análise é estática e preliminar; não certifica equivalência funcional nem comportamento operacional.
+
+## Próximas etapas técnicas
+
+1. Analisar o VB6 nativo em Ghidra/IDA e recuperar CFG/xrefs dos procedimentos relevantes.
+2. Recuperar corpos de métodos dos OCXs e validar assinaturas COM/TypeLib.
+3. Obter schema e definições das stored procedures SQL em ambiente autorizado.
+4. Reconstruir nomes e tipos locais apenas com evidência de análise de fluxo/dados.
+5. Executar testes de equivalência em ambiente isolado com dados sintéticos.
