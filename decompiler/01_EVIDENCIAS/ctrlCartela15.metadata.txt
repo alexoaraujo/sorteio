@@ -1,0 +1,30 @@
+# Metadados exportados do controle ActiveX
+# Caminho original absoluto removido para evitar divulgar o diretório da máquina de origem.
+# Origem relativa no arquivo: ctrlCartela/ctrlCartela15.ocx
+# Compilação: Native Code
+
+Object: ctrlCartela15
+Private Sub UserControl_UnknownEvent_7 Address: 1100C5E0
+Private Sub UserControl_UnknownEvent_17 Address: 1100B9E0
+Private Sub UserControl_UnknownEvent_1F Address: 1100DD20
+Private Sub UserControl_UnknownEvent_20 Address: 1100C140
+Public Sub Inicializa(p_CorPadrao_Numero, p_CorPadrao_Fundo, p_CorSorteado_Numero, p_CorSorteado_Fundo, p_CorArmado_Numero, p_CorArmado_Fundo) Address: 1100BB40
+Public Sub TrocaCores(p_CorTitulo, p_CorTitulo_Fundo, p_CorPadrao_Numero, p_CorPadrao_Fundo, p_CorSorteado_Numero, p_CorSorteado_Fundo, p_CorArmado_Numero, p_CorArmado_Fundo) Address: 1100BE90
+Public Sub NumerosCartela(p_NumerosBilhete, p_Sorteado, p_Bilhete) Address: 1100C730
+Public Sub Sorteado(p_Numero) Address: 1100CB30
+Public Property Let CorTitulo(pCor, pCor) Address: 1100D3C0
+Public Property Get CorTitulo() Address: 1100D480
+Public Property Let CorTitulo_Fundo(pCor, pCor) Address: 1100D4F0
+Public Property Get CorTitulo_Fundo() Address: 1100D5B0
+Public Property Let CorPadrao_Numero(pCor, Unknown) Address: 1100D620
+Public Property Get CorPadrao_Numero() Address: 1100D790
+Public Property Let CorPadrao_Fundo(pCor, pCor) Address: 1100D800
+Public Property Get CorPadrao_Fundo() Address: 1100D970
+Public Property Let CorSorteado_Numero(pCor, pCor) Address: 1100D9E0
+Public Property Get CorSorteado_Numero() Address: 1100DA40
+Public Property Let CorSorteado_Fundo(pCor, Unknown) Address: 1100DAB0
+Public Property Get CorSorteado_Fundo() Address: 1100DB10
+Public Property Let CorArmado_Numero(pCor, Unknown) Address: 1100DB80
+Public Property Get CorArmado_Numero() Address: 1100DBE0
+Public Property Let CorArmado_Fundo(pCor, p_Numero) Address: 1100DC50
+Public Property Get CorArmado_Fundo() Address: 1100DCB0
