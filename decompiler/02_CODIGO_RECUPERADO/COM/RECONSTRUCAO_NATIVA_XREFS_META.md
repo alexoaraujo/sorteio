@@ -114,16 +114,32 @@ A identificação usa receptor, IID, argumentos e designer. Offset é em bytes; 
 
 Bytes IID _Label em Painel VA 11001DC0 e Cartela VA 11001D68; PictureBox provável em Cartela 11001D78. Referência externa para ordenação de _Label: https://www.vbforums.com/showthread.php?899923-RESOLVED-How-can-I-read-the-value-of-a-label-from-an-external-app-made-in-vb6 (post #11, 01/05/2023, transcrição IDL, não TypeLib local). A contagem de slots confirma Caption 21, BackColor 25, ForeColor 27 e BackStyle 81. Não é um booleano genérico.
 
-## 5. Correlação com frmSorteioRandomico.frm
+## 5. Correlação com frmSorteioRandomico.frm — chamadas confirmadas por DISPID
 
-Designer, blob 325dc3fa76db877deacc3b7f3f4dc51d362e2840:
-- L25–32: Cartela15.ctrlCartela15 Bilhete, FRX 0x0066.
-- L241–248: Painel.ctrlPainel Painel, FRX 0x345F.
-- L38+: CartelaOLD, PictureBox anterior invisível.
-- L42134–42141: comentários com IIDs e CLSIDs próprios.
+A busca literal por endereços nativos não era suficiente porque o formulário usa IDispatch/late binding. A correlação foi refeita pelos DISPIDs recuperados das TypeLibs e pelos getters internos do formulário.
 
-Sorteio.exe blob 5019e05de395fb5f3878bb2cc6ec959b7fc03f49: IID Painel em VA 00414228 e IID Cartela em VA 004150D8, confirmados pelos 16 bytes. Busca literal dos endereços não identificou referências no dump do formulário; chamadas por metadados ou outros identificadores ainda precisam de rastreio. O call +0x7B0 em 004D17E5 usa o próprio formulário (arg_8) e não prova chamada a Cartela.Sorteado. Não confundir vtables. A identificação de callsites individuais do EXE permanece pendente.
+| Procedimento | Getter/objeto | Membro | DISPID | Push VA/bytes | Helper VA/bytes |
+|---|---|---|---:|---|---|
+| Proc_15_21_4BCDF0 | +039C / Bilhete | Inicializa() | 60030009 | 004BDD0F / 68 09 00 03 60 | 004BDD2F / FF 15 44 10 40 00 |
+| Proc_15_21_4BCDF0 | +03D0 / Painel | CorSorteada=&HFFFFFF | 68030002 | 004BDD9D / 68 02 00 03 68 | 004BDDA9 / FF 15 7C 13 40 00 |
+| Proc_15_21_4BCDF0 | +03D0 / Painel | CorUltimaSorteada=&HFFFFFF | 68030001 | 004BDDE7 / 68 01 00 03 68 | 004BDDF3 / FF 15 7C 13 40 00 |
+| Proc_15_21_4BCDF0 | +03D0 / Painel | CorNaoSorteada=&HC0C0C0 | 68030000 | 004BDE31 / 68 00 00 03 68 | 004BDE3D / FF 15 7C 13 40 00 |
+| Proc_15_21_4BCDF0 | +03D0 / Painel | ZeraPainel() | 60030006 | 004BDE4C / 68 06 00 03 60 | 004BDE58 / FF 15 44 10 40 00 |
+| Proc_15_38_4D0750 | +03D0 / Painel | Bola(numero_atual, True) | 60030005 | 004D0BCB / 68 05 00 03 60 | 004D0BEB / FF 15 44 10 40 00 |
+| Proc_15_41_4D38A0 | +039C / Bilhete | NumerosCartela(array15, mask, bilhete) | 6003000D | 004D3C79 / 68 0D 00 03 60 | 004D3C99 / FF 15 44 10 40 00 |
 
+Os bytes foram preservados em \`08_DESASSEMBLY/XREF_META_DISPID_EXE.csv\`. Os helpers são \`__vbaLateIdCall\` (FF 15 44 10 40 00) e \`__vbaLateIdSt\` (FF 15 7C 13 40 00). Os VtableOffsets das TypeLibs não são slots do formulário.
+
+### Argumentos e estado
+
+- \`Bilhete.Inicializa\`: argc=0. A TypeLib declara seis Optional ByRef Variant; o corpo nativo não lê esses parâmetros.
+- \`Painel.Bola\`: VARIANT VT_I2 derivado do campo \`frm+0xA0\` e VT_BOOL=-1 (True). O método do OCX dereferencia Integer e Boolean.
+- \`Bilhete.NumerosCartela\`: SAFEARRAY(BSTR) de 15 elementos (\`VT_ARRAY | VT_BYREF | VT_BSTR\`), máscara Integer (\`VT_BYREF | VT_I2\`) e BSTR opcional (\`VT_BYREF | VT_BSTR\`).
+- O formulário transfere estado entre os controles; não foi observada memória compartilhada direta entre os dois OCXs.
+
+### Chamadas internas/ausências
+
+\`NumerosCartela\` e \`TrocaCores\` chamam \`Sorteado\` internamente pelo slot +07B0, confirmado pela TypeLib como DISPID 6003000E. Não há chamada direta do formulário para TrocaCores/Sorteado no listing recuperado.
 ## 6. Limites
 
 Os arquivos preservam instruções e bytes, sem prometer decompilação original. Não executado Ghidra, não registrado OCX e não testado em ambiente VB6. Nenhuma inferência sobre geração de números, persistência ou pagamentos decorre dessas rotinas visuais.
@@ -132,3 +148,13 @@ Os arquivos preservam instruções e bytes, sem prometer decompilação original
 ## Revisão posterior: contratos e validação
 
 [CONTRATOS_XREFS_E_FONTES_META.md](CONTRATOS_XREFS_E_FONTES_META.md) substitui as pendências de tipos, DISPIDs e callsites: 25 registros extraídos diretamente, 7 chamadas late binding correlacionadas e validação independente com GNU objdump. Slot Cartela +0x7B0 confirmado como Sorteado. Inicializa não lê os seis argumentos. Os getters de imagem são candidatos picSemNumero/picSorteada com recursos preservados. As implementações .ctl são reconstruções novas, ainda não compiladas.
+
+## 7. Contratos TypeLib, slots internos e eventos — 2026-12-13
+
+- ctrlCartela15: Inicializa 60030009/+07A4; TrocaCores 6003000A/+07A8; NumerosCartela 6003000D/+07AC; Sorteado 6003000E/+07B0. Propriedades de cor 68030007..68030000 nos slots +07B4..+07F0.
+- ctrlPainel: CorSorteada 68030002/+07A4; CorUltimaSorteada 68030001/+07A8; CorNaoSorteada 68030000/+07AC; Bola 60030005/+07B0; ZeraPainel 60030006/+07B4.
+- ctrlCartela15 NumerosCartela: ByRef SAFEARRAY(BSTR), Integer, Optional ByRef BSTR; Sorteado: Long.
+- ctrlPainel Bola: ByRef Integer, ByRef Boolean; propriedades de cor ByRef Variant.
+- Slots internos: +040 = Item(Index) do array de controles (inferência forte); _Label +054 Caption put, +064 BackColor put, +06C ForeColor put, +144 BackStyle put; _PictureBox +054 BackColor put, +064 Picture putref, +06C ForeColor put.
+- Eventos: UnknownEvent_7=Resize; UnknownEvent_17=Initialize; UnknownEvent_1F=WriteProperties e UnknownEvent_20=ReadProperties, estes dois últimos classificados pelos métodos PropertyBag chamados nos corpos.
+- Referência IDL VB6.OLB: https://gist.github.com/wqweto/2ed92644768663e3e218333747d4ae1a.
