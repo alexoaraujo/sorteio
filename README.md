@@ -28,10 +28,18 @@ Auditoria técnica READ-ONLY de software legado de sorteios, bingo e jogos.
 - [Registro de evidências](docs/audit/EVIDENCE-REGISTER.csv)
 - [Inventário de 62 objetos SQL](docs/audit/SQL-OBJECTS.csv)
 - [Parâmetros ADO recuperados](docs/audit/SQL-PARAMETERS.csv)
+- [Contrato ADO de sp_SORTEIO — sete parâmetros](docs/audit/SP-SORTEIO-ADO-PARAMETERS.csv)
 - [Inventário de fragmentos SQL inline](docs/audit/SQL-STATEMENTS.csv)
 - [Mapa de binders ADO/procedures](docs/audit/SQL-BINDERS.csv)
 - [Observações de segurança](docs/audit/SECURITY-OBSERVATIONS.md)
 - [Mapa de estado COM do sorteio](docs/audit/SORTEIO-STATE.csv)
+
+## P0 atual — binder qryBINGO / sp_SORTEIO
+
+- ADO Command.Execute confirmado estaticamente nos VAs 0x0049FC95 e 0x004A08EB.
+- Sete parâmetros reconstruídos: três Input e quatro Output; os quatro Outputs são lidos após Execute.
+- O export dbBingo.sql disponível não contém o corpo de sp_SORTEIO. A execução ADO não prova DML em BolasRodada, geração de Chave ou derivação de BolaNum.
+- Próximo gate: rastrear o copyback/coerção dos quatro Outputs e recuperar o corpo T-SQL histórico. Auditoria permanece READ-ONLY.
 
 ## Governança
 
