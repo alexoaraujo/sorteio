@@ -503,3 +503,27 @@ End Function
 Public Function JogoObjSetAdquireReferencia(ByVal Ordinal As Long) As Boolean
     JogoObjSetAdquireReferencia = (Ordinal = 350)
 End Function
+
+' Static x86 EXCEPINFO metadata only; never dereference or free pointers.
+Public Function JogoExcepInfoOffset(ByVal Campo As Integer) As Long
+    JogoExcepInfoOffset = -1
+    Select Case Campo
+        Case 1: JogoExcepInfoOffset = 0
+        Case 2: JogoExcepInfoOffset = 2
+        Case 3 To 9: JogoExcepInfoOffset = (CLng(Campo) - 2) * 4
+    End Select
+End Function
+Public Function JogoExcepInfoTamanho() As Long
+    JogoExcepInfoTamanho = 32
+End Function
+Public Function JogoInvokeFalhou(ByVal HResult As Long) As Boolean
+    JogoInvokeFalhou = (HResult < 0)
+End Function
+' Classification only, not a simulation of Err.Raise.
+Public Function JogoInvokeTemExcepInfo(ByVal HResult As Long) As Boolean
+    JogoInvokeTemExcepInfo = (HResult = &H80020009)
+End Function
+' Candidate reference version from WORDs adjacent to ADODB descriptor.
+Public Function JogoADOVersaoReferenciada() As String
+    JogoADOVersaoReferenciada = "2.5"
+End Function

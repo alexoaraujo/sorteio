@@ -1,0 +1,35 @@
+{
+  "base": "99e16a6149ecea997b99103b6d27501c85df57a7",
+  "dll_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "checks": {
+    "dll_identity": true,
+    "dll_windows": true,
+    "all_ado_guids": true,
+    "ado_descriptor": true,
+    "ado_catalog": true,
+    "tree_complete": true,
+    "ado_binary_not_listed": true,
+    "layout_size": true,
+    "tests": true,
+    "runner": true,
+    "manifest": true
+  },
+  "dll_spans": 22,
+  "excepinfo_bytes": 32,
+  "ado_iids": 8,
+  "ado_typelib_extracted": false,
+  "ado_library_reference_candidate": "2.5",
+  "new_assertions": 18,
+  "assertion_sites": 1349,
+  "expected_evaluations": 1403,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "dsx_pending": 23,
+  "pins": {
+    "slotmap": "de038a03c13b6398ae3e31016ea5eaa7885c715d",
+    "previous_invoke": "2c71528cd35b812659db846dcd02a22f365e3fde",
+    "test": "5f4a8e61b7c8392c797a20a790d752cce250ef46"
+  }
+}
