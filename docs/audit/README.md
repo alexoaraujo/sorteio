@@ -51,6 +51,7 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 7. A varredura UTF-16LE de Sorteio.exe recuperou rsAcompanhaRodada e o SELECT TOP 1 em BolasRodada; também recuperou sp_BolaSorteada e outras 23 referências sp_*.
 8. Gerencial.bas contém duas consultas SELECT adicionais a BolasRodada, ambas filtrando Fl_Cancelada = 0 e ordenando por BolaNum; também mapeia BolaSorteada ao relatório rptResumoRodada.
 9. Sorteio.exe contém 62 objetos de consulta, recordset e procedure nomeados; o inventário está em SQL-OBJECTS.csv.
+10. Proc_11_0 configura sete parâmetros ADO compatíveis com qryBINGO/sp_SORTEIO; o contrato inferido está em SQL-PARAMETERS.csv.
 9. Sorteio.bas não contém referência literal a BolasRodada, PremiosGanhos, TransFinan ou SaldoLiquido; a consulta de BolasRodada está embutida no executável.
 
 ## Limites da evidência
