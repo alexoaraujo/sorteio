@@ -231,6 +231,20 @@ Em seguida lê o campo Dt_Atual do recordset. O tratamento de erro identifica Dt
 
 Não foi encontrado call site estático de Proc_13_0 no BAS. Portanto, não se afirma que o horário do servidor seja usado como semente de Randomize; a relação permanece não demonstrada.
 
+## Tipos COM do estado de frmSorteioRandomico
+
+Proc_15_48_4D7D70 monta um mapa de 26 propriedades do formulário. Os flags de tipo observados são códigos COM VARTYPE:
+- matBolasSorteadas = 0x6008 = VT_ARRAY | VT_BYREF | VT_BSTR.
+- QtBolaSorteada = 0x4002 = VT_BYREF | VT_I2.
+- NBolaAtual = 0x4008 = VT_BYREF | VT_BSTR.
+- Fl_* = 0x400B = VT_BYREF | VT_BOOL.
+- Dt_* = 0x4007 = VT_BYREF | VT_DATE.
+- ID_* e alguns códigos/status = 0x4003 = VT_BYREF | VT_I4.
+- Cd_* = 0x4002 = VT_BYREF | VT_I2.
+- rsProgramacao, qryAtu_DtHrSorteio, sp_Creditos e qryRodada_EmailGanhador = 0x4009 = VT_BYREF | VT_DISPATCH.
+
+O inventário completo está em SORTEIO-STATE.csv. O flag de matBolasSorteadas é consistente com um SAFEARRAY de BSTR passado por referência; o código não revela ainda os limites, número de elementos, índice inicial nem se todos os valores são strings formatadas ou conversões de números. QtBolaSorteada é um I2 por referência, mas seu significado exato (contador, índice ou quantidade restante) não está provado. NBolaAtual é um BSTR, semanticamente compatível com a bola atual, sem prova de formato.
+
 ## Estado interno de frmSorteioRandomico e mapeamento de rotinas
 
 Proc_15_48_4D7D70 (Sorteio.bas, linhas 23.855–24.172) constrói um mapa de propriedades/estado associado ao formulário. Entre os nomes recuperados:
