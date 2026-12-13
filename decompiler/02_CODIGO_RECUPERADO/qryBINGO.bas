@@ -21547,3 +21547,23 @@ Private Sub Proc_11_20_4AF690() '4AF690
   loc_004AFC13: pop ebp
   loc_004AFC14: retn 000Ch
 End Sub
+
+' REVISAO DE AUDITORIA 2026-12-13 — FRONTEIRA DE PERSISTENCIA E FINALIZACAO.
+' Contrato sp_SORTEIO: 3 Input (ID_Rodada adInteger; BolaSorteada
+' adUnsignedTinyInt; Fl_Cancelar adInteger com Variant inicial VT_BOOL)
+' e 4 Output (Cd_Jogada adInteger; Qt_JogadoresParaBater adInteger;
+' Cartela adVarChar(255); FimRodada adInteger com consumo booleano).
+' O binder executa Command.Execute nos ramos 0x0049FC95/0x004A08EB;
+' o bloco comum de readback/copyback inicia em 0x004A095E. Conversoes:
+' __vbaI2Var + escrita WORD para os dois inteiros; __vbaStrVarMove/
+' __vbaStrMove para Cartela; __vbaBoolVar + escrita WORD para FimRodada.
+'
+' Finalizacao: VA 0x004A3EE0 configura sp_FinalizaRodada (adCmdStoredProc)
+' com ID_Rodada adInteger Input; Execute em 0x004A42EB/0x004A4569.
+' Chamado por Proc_15_40_4D1D50 em 0x004D1F3F. O cliente consulta
+' GanhadoresRodada (LEFT JOIN Jogador/CadFranquia) e atualiza
+' Jogador.Premios via SQL dinamico. O export chama VA 0x004A3EE0 de
+' Proc_11_5, enquanto o inventario usa Proc_14_2: identificar por VA.
+'
+' Limite: os corpos T-SQL de sp_SORTEIO/sp_FinalizaRodada nao estao
+' disponiveis; nao afirmar DML em BolasRodada nem atomicidade/transacao.
