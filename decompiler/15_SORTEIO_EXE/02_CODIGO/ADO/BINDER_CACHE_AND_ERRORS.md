@@ -37,7 +37,7 @@ Foram recuperados 15 campos Command e 6 Recordset, total de 21 referências dist
 
 ## Tratamento de erros
 
-O IID A4C466B8-499F-101B-BB78-00AA00383CBB identifica _ErrObject; +1C lê Number, +44 é Raise. O decisor comum 004D89D0 ainda não foi traduzido. Retorno 3 reemite erro; 4 chama __vbaResume(-2); 5 chama __vbaResume(-1). Não atribuir efeito de transação ou idempotência às rotinas de cache. Nenhuma conexão real aberta.
+O IID A4C466B8-499F-101B-BB78-00AA00383CBB identifica _ErrObject; +1C lê Number, +44 é Raise. O decisor comum 004D89D0 foi localizado em modVBGuard.bas. frmVBGuard.cmdAcao_Click grava 004DC024: sair=3 (004DA6AA), tentar=4 (004DA688), ignorar=5 (004DA699). Ver [VBGUARD_RECONSTRUCAO.md](VBGUARD_RECONSTRUCAO.md). Retorno 3 reemite erro; 4 chama __vbaResume(-2); 5 chama __vbaResume(-1). Não atribuir efeito de transação ou idempotência às rotinas de cache. Nenhuma conexão real aberta.
 
 ## Fontes
 
