@@ -2832,3 +2832,8 @@ Quatro novos recortes: Form_Unload (004B6F90), VerRodadaJogoValido (004CFD50), P
 ## Revisão de eventos visuais e binders auxiliares
 
 [REVISAO_EVENTOS_VISUAIS_BINDERS.md](REVISAO_EVENTOS_VISUAIS_BINDERS.md): recortes dos oito procedimentos 004B1690, 004B3B00, 004BCDF0, 004BF5E0, 004CE2B0, 004D38A0, 004D4230 e 004D64C0. [basEventosVisuaisRecuperados.bas](basEventosVisuaisRecuperados.bas) contém formatação, gates, argumentos de comandos e chamadas aos controles próprios em mocks. Não são corpos integrais. A comparação com TypeLib confirma Bilhete.Inicializa/NumerosCartela e Painel.ZeraPainel já mapeados nos OCXs.
+
+
+## Revisão do ciclo e metadados
+
+Consultar [REVISAO_CICLO_METADADOS.md](REVISAO_CICLO_METADADOS.md): seis recortes de ciclo (004B0730, 004B2140, 004B2610, 004BE0F0, 004CD2C0, 004CDC20) e classificação corrigida de 004D7D70 como rotina executável de registro de nomes e referências, com [26 campos comprovados](../../03_CONTRATOS/FORM_VARIAVEIS_NATIVAS.csv). O novo catálogo supera os nomes e tipos provisórios dos flags. O consumidor de 004DC038 permanece não confirmado.
