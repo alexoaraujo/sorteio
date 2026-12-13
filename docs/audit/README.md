@@ -54,6 +54,8 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 9. Sorteio.exe contém 62 objetos de consulta, recordset e procedure nomeados; o inventário está em SQL-OBJECTS.csv.
 10. Proc_11_0 configura sete nomes únicos e repete quatro em um segundo bloco ADO para qryBINGO/sp_SORTEIO; o contrato inferido está em SQL-PARAMETERS.csv.
 11. Motores .NET correlatos confirmam nomes semelhantes, mas usam modelo VideoBingo/JogoSorteio distinto; não foram equiparados a BolasRodada.
+12. Os timers controlam agendamento da rodada e atualizam Rodadas/Rodada_Config; não foi identificado timer individual de bola.
+13. Foram catalogadas 75 linhas SQL-like no BAS e três leituras completas de BolasRodada em SQL-STATEMENTS.csv.
 9. Sorteio.bas não contém referência literal a BolasRodada, PremiosGanhos, TransFinan ou SaldoLiquido; a consulta de BolasRodada está embutida no executável.
 
 ## Limites da evidência
