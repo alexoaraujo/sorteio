@@ -153,10 +153,15 @@
       "entry": "TestarTDBInputs",
       "count": 39,
       "expected": 39
+    },
+    {
+      "entry": "TestarTimerValores",
+      "count": 23,
+      "expected": 23
     }
   ],
-  "assertion_sites": 544,
-  "expected_evaluations": 598,
+  "assertion_sites": 567,
+  "expected_evaluations": 621,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -232,6 +237,12 @@
       "blob": "4441870a43e85461f3367d5b3a4bdd44c7a73a71",
       "assertions": 39,
       "expected_evaluations": 39
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTimerValores.bas",
+      "blob": "c3e11d97dda39a60ddd366ef30e582f2c6a79769",
+      "assertions": 23,
+      "expected_evaluations": 23
     }
   ]
 }
