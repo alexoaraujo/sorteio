@@ -10,7 +10,7 @@ A extração de strings dos recursos TypeLib revelou nomes de interfaces, classe
 
 ### ctrlCartela15
 
-Metadados preservados no `ctrlCartela15.txt` e TypeLib:
+Metadados preservados em `ctrlCartela15.metadata.txt`, TypeLib e export nativo `ctrlCartela15.123`:
 - `Inicializa(p_CorPadrao_Numero, p_CorPadrao_Fundo, p_CorSorteado_Numero, p_CorSorteado_Fundo, p_CorArmado_Numero, p_CorArmado_Fundo)` — VA `0x1100BB40`.
 - `TrocaCores(p_CorTitulo, p_CorTitulo_Fundo, p_CorPadrao_Numero, p_CorPadrao_Fundo, p_CorSorteado_Numero, p_CorSorteado_Fundo, p_CorArmado_Numero, p_CorArmado_Fundo)` — VA `0x1100BE90`.
 - `NumerosCartela(p_NumerosBilhete, p_Sorteado, p_Bilhete)` — VA `0x1100C730`.
@@ -19,10 +19,23 @@ Metadados preservados no `ctrlCartela15.txt` e TypeLib:
 
 ### ctrlPainel
 
-Metadados preservados no `ctrlPainel.txt` e TypeLib:
+Metadados preservados em `ctrlPainel.metadata.txt`, TypeLib e export nativo `ctrlPainel.123`:
 - `Bola(p_NumBola, p_Fl_Sorteada)` — VA `0x1100B230`.
 - `ZeraPainel()` — VA `0x1100B630`.
 - Propriedades `CorSorteada`, `CorUltimaSorteada`, `CorNaoSorteada`.
+
+
+## Comportamento interno parcialmente correlacionado — 2026-12-13
+
+A análise dos exports `.123` e dos excertos objdump recuperou mais do que os nomes do contrato:
+
+- `ctrlPainel.Bola`: testa `p_Fl_Sorteada`, aplica a paleta `CorUltimaSorteada` ao índice atual, reclassifica a bola anteriormente armazenada com `CorSorteada`, e guarda o índice atual em `Me+0x8C`. O ramo zero usa `CorNaoSorteada`. Um slot booleano COM `+0x144` controla ênfase, provavelmente `Font.Bold`; nome do slot ainda não confirmado.
+- `ctrlPainel.ZeraPainel`: zera `Me+0x8C`, percorre 1..90 e restaura a cor de não sorteada.
+- `ctrlCartela15.Inicializa`: percorre 3 grupos x 5 posições, formando índices 11..15, 21..25 e 31..35; zera `Me+0x58`.
+- `ctrlCartela15.NumerosCartela`: lê um SAFEARRAY de 15 posições, monta o título "Bilhete" ou "Bilhete Nº " + identificador e encaminha o argumento `p_Sorteado` por chamada COM indireta.
+- `ctrlCartela15.Sorteado`: interpreta `p_Numero` como máscara de 15 bits; quando quatro ou mais bits estão marcados, uma passagem adicional usa a paleta `CorArmado` nas posições não marcadas.
+
+O documento `03_PSEUDOCODIGO/CONTROLES_ACTIVEX.md` registra offsets, designer, evidências e limites. A presença de chamadas COM/vtable não basta para nomear todos os membros; ainda falta mapear slots para DISPIDs/propriedades e confirmar a semântica de "armado" com os chamadores.
 
 ## TypeLibs de terceiros e runtime
 
@@ -48,7 +61,8 @@ Metadados preservados no `ctrlPainel.txt` e TypeLib:
 ## Observações de ABI e limites
 
 - As assinaturas textuais não contêm os tipos originais de todos os parâmetros.
-- As propriedades `Let` exibem nomes repetidos ou `Unknown` nos dumps; os stubs renomeiam parâmetros apenas para manter sintaxe e não devem ser tratados como nomes originais.
+- Os metadados brutos exibem nomes repetidos ou `Unknown` em Property Let. A listagem nativa `.123` mostra um único argumento explícito por Let (epílogo `retn 8h`); os stubs foram corrigidos para um parâmetro de valor. Tipos e convenção ByVal/ByRef continuam não recuperados.
+- `ctrlCartela15.TrocaCores` testa `rtcIsMissing` para os oito argumentos; os oito são opcionais no stub documental.
 - Chamadas indiretas por vtable foram observadas nos corpos x86 dos dois controles próprios.
 - O TypeLib informa nomes e contratos públicos, mas não revela a implementação interna.
 - Os métodos dos controles de terceiros não foram decompilados integralmente.
