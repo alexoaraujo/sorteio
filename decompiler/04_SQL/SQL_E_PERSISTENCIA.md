@@ -194,11 +194,11 @@ A referência `sp_BolaSorteada` continua classificada como string/command object
 O fluxo de finalização está parcialmente ligado por instruções x86:
 
 - O argumento Output FimRodada é var_2C no call site 0x004D13CF.
-- O consumidor testa var_2C em 0x004D1745–0x004D174B; se não zero, chama método do formulário por dispatch indireto no slot vtable + 0x7B0, em 0x004D17E5.
-- O handler Proc_15_40_4D1D50 existe em 0x004D1D50 e exibe "Rodada Finalizada !!!".
+- O consumidor testa var_2C em 0x004D1745–0x004D1749; JNE em 0x004D174B leva ao ramo não zero e o dispatch indireto ocorre em 0x004D17E5 (slot vtable + 0x7B0).
+- O thunk 0x00417CA5 salta para o handler Proc_15_40_4D1D50 em 0x004D1D50, que exibe "Rodada Finalizada !!!".
 - Proc_15_40 chama o binder em VA 0x004A3EE0 em 0x004D1F3F, passando Me+0x70 (ID_Rodada).
 - O binder configura CommandText="sp_FinalizaRodada", CommandType=4 (adCmdStoredProc) e um parâmetro Input ID_Rodada (adInteger); Execute em 0x004A42EB e 0x004A4569.
-- Depois consulta GanhadoresRodada, com LEFT JOIN em Jogador e CadFranquia, filtrando ID_Rodada. Para cada registo, executa UPDATE Jogador SET Premios = Premios + <Vl_Premio> WHERE Cd_Jogador = <Cd_Jogador>.
+- Depois consulta GanhadoresRodada, com LEFT JOIN em Jogador e CadFranquia, filtrando ID_Rodada. Para cada registo, formata Vl_Premio (normaliza o separador decimal) e concatena SQL dinâmico não parametrizado: UPDATE Jogador SET Premios = Premios + <Vl_Premio> WHERE Cd_Jogador = <Cd_Jogador>.
 
 A consulta de vencedores não contém filtro explícito Fl_Cancelada. O cliente atualiza Premios, não PremioLiquido, nesse bloco. O corpo de sp_FinalizaRodada e a atomicidade permanecem desconhecidos. O dispatch do formulário é indireto, não uma chamada near-call direta.
 
