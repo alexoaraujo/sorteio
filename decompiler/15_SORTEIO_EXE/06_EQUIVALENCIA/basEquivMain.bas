@@ -38,9 +38,12 @@ Public Sub Main()
     Suite9
     Suite10
     Suite11
+    Suite12
+    Suite13
+    Suite14
     Print #F, "TOTAL=" & CStr(Total)
     Print #F, "FAILURES=" & CStr(Falhas)
-    If Falhas = 0 And Total = 282 Then
+    If Falhas = 0 And Total = 314 Then
         Print #F, "RESULT=PASS"
     Else
         Print #F, "RESULT=FAIL"
@@ -203,6 +206,51 @@ Private Sub Suite11()
     InicioSuite = Total
     TestarFluxoFormularioContrato
     If Total - InicioSuite <> 11 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite12()
+    On Error GoTo Falhou
+    NomeSuite = "TestarRecordsetMock"
+    InicioSuite = Total
+    TestarRecordsetMock
+    If Total - InicioSuite <> 10 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite13()
+    On Error GoTo Falhou
+    NomeSuite = "TestarBindersConsultaMock"
+    InicioSuite = Total
+    TestarBindersConsultaMock
+    If Total - InicioSuite <> 19 Then
+        Falhas = Falhas + 1
+        Print #F, "COUNT_MISMATCH|" & NomeSuite
+    End If
+    Exit Sub
+Falhou:
+    Falhas = Falhas + 1
+    Print #F, "ERROR|" & NomeSuite & "|" & CStr(Err.Number) & "|" & Err.Description
+End Sub
+
+Private Sub Suite14()
+    On Error GoTo Falhou
+    NomeSuite = "TestarRuntimeProbes"
+    InicioSuite = Total
+    TestarRuntimeProbes
+    If Total - InicioSuite <> 3 Then
         Falhas = Falhas + 1
         Print #F, "COUNT_MISMATCH|" & NomeSuite
     End If
