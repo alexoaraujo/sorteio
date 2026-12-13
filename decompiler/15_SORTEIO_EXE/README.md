@@ -97,13 +97,74 @@ python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
 A próxima revisão deve priorizar os 37 corpos de frmSorteioRandomico apenas rastreados (Form_Load, tmrHora, inicialização/finalização e premiação) e completar os binders pela distinção dos receptores, branches de cache, parâmetros ByRef e handlers. Os corpos T-SQL continuam ausentes.
 
 
-## Revisão prioritária — estado e configuração do formulário
+## Revisão prioritária — fórmulas, COM, binders e finalização (13/12/2026)
 
-[Relatório de revisão](02_CODIGO/SORTEIO/REVISAO_PRIORITARIA_ESTADO.md). Cinco procedimentos passam de rastreamento para reconstrução parcial: Form_Load, tmrHora_Timer, IniciaRodada, AtuInfoRodada e FinalizarRodada. Fontes adicionais: [estado](02_CODIGO/SORTEIO/basEstadoFormularioRecuperado.bas) e [contratos Form_Load](02_CODIGO/SORTEIO/basContratosFormLoadRecuperado.bas).
+Esta seção substitui as contagens e prioridades da revisão anterior. Os 94 endereços continuam no manifesto; o avanço é de tradução parcial, não de equivalência completa.
 
-- 3 objetos Command e 9 declarações CreateParameter em Form_Load, além dos 16 contratos de acesso a dados e 27 parâmetros anteriormente documentados. Ver [FORM_LOAD_PARAMETROS.csv](03_CONTRATOS/FORM_LOAD_PARAMETROS.csv).
-- 28 janelas de bytes de estado relidas do PE, e 56 constantes Double em oito rotinas CalcValores. [CONSTANTES_CALCVALORES.csv](03_CONTRATOS/CONSTANTES_CALCVALORES.csv) não demonstra as fórmulas completas.
-- [Validação desta revisão](05_TESTES/VALIDACAO_REVISAO_PRIORITARIA.json): nove parâmetros coincidem com o fonte offline, 94 entradas únicas; 50 somente rastreadas (32 no formulário principal), 15 parciais, 8 adaptadores de caminho normal, 5 caminhos sem corpo de negócio, 4 contratos de slot e 12 contratos ADO. Substitui a contagem histórica acima.
-- Nenhum corpo completo certificado; não houve compilação, execução do PE, conexão SQL nem alteração dos binários/exports/Project.vbp. As duas novas unidades VB6 não estão integradas ao projeto original.
+### Estado atualizado
 
-Próxima prioridade: seguir os operandos Currency e destinos das oito rotinas de cálculo, identificar os receptores dos slots dos timers e completar o fluxo de Form_Load, IniciaRodada e FinalizarRodada. Continuar revisão de cache/ByRef/handlers nos binders; o código T-SQL servidor permanece ausente.
+| Classificação | Quantidade |
+|---|---:|
+| Adaptadores de caminho normal | 8 |
+| Caminhos normais sem corpo de negócio | 5 |
+| Reconstrução parcial | 24 |
+| Contratos de slots COM | 4 |
+| Contratos ADO | 11 |
+| Aguardando tradução | 42 |
+| **Total** | **94** |
+
+No formulário `frmSorteioRandomico`, restam 24 procedimentos somente rastreados. Oito rotinas `CalcValores` foram elevadas para reconstrução parcial. Nenhum procedimento está certificado como equivalente ao original.
+
+### 1. Oito rotinas CalcValores
+
+- [basCalcValoresRecuperado.bas](02_CODIGO/SORTEIO/basCalcValoresRecuperado.bas): oito caminhos aritméticos isolados.
+- [CALCVALORES_ANALISE.md](02_CODIGO/SORTEIO/CALCVALORES_ANALISE.md): percentuais, bases, pisos de prêmio garantido e semântica de Currency.
+- [CONSTANTES_CALCVALORES.csv](03_CONTRATOS/CONSTANTES_CALCVALORES.csv): 56 instruções FMUL e respectivos DWORDs.
+- [CALCVALORES_FLUXO.csv](03_CONTRATOS/CALCVALORES_FLUXO.csv): origem, resultado intermediário e campo final.
+- [basTesteCalcValores.bas](05_TESTES/basTesteCalcValores.bas): asserts sintéticos criados, não executados em VB6.
+
+As conversões Currency → Double → Currency acontecem a cada multiplicação; o acumulado usa soma Currency. As quatro rotinas garantidas aplicam o máximo entre o candidato e os mínimos de `Rodada_Config`. Dois produtos por rotina garantida são calculados mas não lidos novamente no corpo. O módulo é um adaptador offline, não um substituto do fonte original.
+
+### 2. Receptores COM e timers
+
+- [COM_VTABLE_SLOTS.md](02_CODIGO/SORTEIO/COM_VTABLE_SLOTS.md): métodos resolvidos por IID e slot.
+- [COM_VTABLE_CALLS_TIMERS_ADO.csv](03_CONTRATOS/COM_VTABLE_CALLS_TIMERS_ADO.csv): 373 chamadas de timers e binders, 29 pares IID/slot.
+- [COM_VTABLE_CALLS_FORM_FLOW.csv](03_CONTRATOS/COM_VTABLE_CALLS_FORM_FLOW.csv): 129 chamadas de Form_Load, IniciaRodada e FinalizarRodada; 38 pares, com duas chamadas à IID 0104BAD2… ainda sem método.
+- [COM_VTABLE_SLOT_MAP.csv](03_CONTRATOS/COM_VTABLE_SLOT_MAP.csv) e [COM_VTABLE_SLOT_MAP_FORM_FLOW.csv](03_CONTRATOS/COM_VTABLE_SLOT_MAP_FORM_FLOW.csv): resumos por interface.
+
+Resolvidos, entre outros: Timer.Enabled, Label.Caption, TextBox.Text, Recordset.BOF/EOF/MoveFirst/MoveNext/Open/Close, Fields.Item, Field.Value, Connection.Execute, Command.Execute/CreateParameter/Parameters, Parameter.Value, Err.Number/Raise e VBGlobal.Load. O slot +44 de `VBA._ErrObject` é **Err.Raise**, não Err.Clear.
+
+### 3. Form_Load, IniciaRodada e FinalizarRodada
+
+- [INICIA_FINALIZA_RODADA.md](02_CODIGO/SORTEIO/INICIA_FINALIZA_RODADA.md): sequência e VAs dos três procedimentos.
+- [basContratosFormLoadRecuperado.bas](02_CODIGO/SORTEIO/basContratosFormLoadRecuperado.bas): três Commands e nove parâmetros criados no Form_Load.
+- [FORM_LOAD_PARAMETROS.csv](03_CONTRATOS/FORM_LOAD_PARAMETROS.csv): tipos, direção, tamanhos e VAs dos parâmetros.
+- [basEstadoFormularioRecuperado.bas](02_CODIGO/SORTEIO/basEstadoFormularioRecuperado.bas): flags e gate de `sp_NovaRodada`.
+- [basFinalizaRodadaClienteRecuperado.bas](02_CODIGO/SORTEIO/basFinalizaRodadaClienteRecuperado.bas): consulta de ganhadores e SQL de atualização de `Jogador.Premios`, sem executar SQL.
+- [basFinalizaRodadaRecuperado.bas](02_CODIGO/ADO/basFinalizaRodadaRecuperado.bas): binder de `sp_FinalizaRodada`, com cache confirmado.
+
+Na finalização, o cliente percorre GanhadoresRodada e executa um UPDATE de `Jogador.Premios` por ganhador. A fila `Rodada_EmailGanhador` é condicional a um membro tardio +3AC / DISPID 0x2F, ainda não identificado.
+
+### 4. Binders, cache, ByRef e erros
+
+- [BINDER_CACHE_AND_ERRORS.md](02_CODIGO/ADO/BINDER_CACHE_AND_ERRORS.md): execução e cache por binder.
+- [COMANDOS_ADO.csv](03_CONTRATOS/COMANDOS_ADO.csv): separa corretamente Command.Execute de Err.Raise.
+- [ADO_BYREF_COPYBACK.csv](03_CONTRATOS/ADO_BYREF_COPYBACK.csv): quatro outputs de `sp_SORTEIO` e três InputOutput de `sp_AtuInfoRodada_Config`.
+- [basAdoCopybacksRecuperados.bas](02_CODIGO/ADO/basAdoCopybacksRecuperados.bas): conversões de saída isoladas.
+- [BINDERS_CORPOS_E_ERROS.md](02_CODIGO/ADO/BINDERS_CORPOS_E_ERROS.md): contratos, métodos e handlers.
+
+Cache de `sp_SORTEIO` e `sp_FinalizaRodada` confirmado por ramos de criação/reutilização. Nos demais comandos com dois Execute, o padrão é compatível com cache, mas o campo de cache ainda deve ser confirmado individualmente. O handler comum 004D89D0 permanece sem corpo recuperado.
+
+### 5. Validação e limites
+
+[VALIDACAO_REVISAO_PRIORITARIA.json](05_TESTES/VALIDACAO_REVISAO_PRIORITARIA.json) e [VALIDACAO_RECONSTRUCAO_20261213.json](05_TESTES/VALIDACAO_RECONSTRUCAO_20261213.json) registram as verificações estruturais. Os testes VB6 foram escritos, mas não compilados ou executados. Nenhum SQL foi executado e nenhuma conexão de produção foi aberta. O PE, exports e `Project.vbp` foram preservados.
+
+### Próximas prioridades
+
+1. Identificar a TypeLib da IID 0104BAD2… e o membro tardio +3AC / DISPID 0x2F.
+2. Confirmar individualmente os offsets de cache dos binders restantes e concluir todos os contratos ByRef/handlers.
+3. Traduzir os 24 procedimentos de `frmSorteioRandomico` ainda somente rastreados, priorizando eventos, timers e sequência de sorteio.
+4. Concluir os demais procedimentos de `frmProgramacao`, `RotinasSQL`, `Rotinas` e DataEnvironment.
+5. Recuperar os corpos T-SQL de fontes SQL/backup da mesma versão. O PE não contém os corpos das procedures do servidor.
+
+A atualização é incremental por commits; não existe processo em segundo plano executando a desmontagem automaticamente.
