@@ -123,3 +123,11 @@ Recuperar construção de vtable de designer em MSVBVM60 e consumidor ObjectInfo
 ## PRÓXIMO PONTO DE RETOMADA
 
 Seguir __vbaNew2 660D9CAF -> 660E3763, distinguir criação de designer e BASIC_CLASS; identificar a vtable específica, resolver aliases e DISPIDs por memória/registrador; completar 23 DSX, mantendo a contagem de bancada e estados até prova. Demais pendências anteriores preservadas.
+
+## Revisão __vbaNew2 e fábrica do designer
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_NEW2_FACTORY.md), [16 sites](03_CONTRATOS/DE_NEW2_CREATION_SITES.csv), [edges](03_CONTRATOS/DE_NEW2_RUNTIME_EDGES.csv), [metadados](03_CONTRATOS/DE_NEW2_INTERFACE_METADATA.json), [validação](06_EQUIVALENCIA/VALIDACAO_DE_NEW2_FACTORY.json). Caminho interno e builder BASIC_CLASS condicionais; +1Ch/+20h derivados para a interface interna, não confirmados para a pública; +6F8/+6FC continuam candidatos. 20/20 checks, 23 DSX pendentes, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Seguir seleção de host em 66068D85, lista 66068E44, associação 660CAC71 e resultado 660D8F49; confirmar interface pública e slots absolutos, rastrear aliases de 16 criações e DISPIDs por registrador/memória. Manter demais prioridades e estados até evidência.

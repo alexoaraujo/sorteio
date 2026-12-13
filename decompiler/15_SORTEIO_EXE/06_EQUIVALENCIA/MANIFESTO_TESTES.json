@@ -437,5 +437,12 @@
     "passed": 17,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_new2_factory": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_NEW2_FACTORY.json",
+    "checks": 20,
+    "passed": 20,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
