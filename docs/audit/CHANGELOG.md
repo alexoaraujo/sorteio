@@ -148,3 +148,11 @@
 - sp_BolaSorteada e rsqryVerBolaSorteada permanecem referências binárias sem call site identificado; sp_SORTEIO é o caminho ativo observado.
 - Atualizados os inventários SQL, estado, parâmetros, matriz PEOS e documentação COM/ADO; criado P0-BALL-CONSUMER-AND-SP-SORTEIO.md.
 - Nenhum binário, fonte original, banco ou branch main foi alterado.
+
+## 2026-12-12 — Evidência X: reconciliação do DDL de BolasRodada
+
+- Reconsultado o arquivo dbBingo.sql da Library, linhas 2412–2418: BolasRodada contém Chave int NOT NULL, ID_Rodada int NOT NULL, BolaNum tinyint NOT NULL, BolaSorteada tinyint NOT NULL e Fl_Cancelada int NOT NULL.
+- O export analisado não declara IDENTITY, DEFAULT, PK, FK ou índice para BolasRodada; a busca no arquivo localizou somente a declaração da tabela e seu cabeçalho de objeto.
+- Correlacionados os parâmetros de sp_SORTEIO: ID_Rodada/adInteger e BolaSorteada/adUnsignedTinyInt têm correspondência direta de tipo; Fl_Cancelar/adBoolean requer reconciliação com Fl_Cancelada/int.
+- Chave e BolaNum não aparecem entre os sete parâmetros do binder; se sp_SORTEIO grava na tabela, a geração de Chave e a derivação de BolaNum devem ocorrer no corpo SQL ou em mecanismo externo ainda não localizado.
+- O corpo T-SQL continua ausente; nenhuma regra de persistência foi inferida apenas pelo nome do procedimento.

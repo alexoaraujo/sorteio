@@ -402,3 +402,14 @@ O procedimento Proc_15_38_4D0750 consome a matriz produzida por Proc_15_20_4BC83
 Portanto, a permutação é consumida em ordem crescente de índice: A[1], A[2], A[3]... A chamada do consumidor também passa ID_Rodada por referência e os argumentos Fl_Cancelar, Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada ao binder qryBINGO / sp_SORTEIO. Ver P0-BALL-CONSUMER-AND-SP-SORTEIO.md.
 
 O call site confirma a invocação do binder, mas não prova que a chamada de vtable execute o comando nem que ele grave em BolasRodada. O parâmetro BolaNum não aparece entre os sete nomes únicos do binder; sua derivação permanece pendente.
+
+## Evidência X — correlação com o DDL de BolasRodada
+
+O arquivo dbBingo.sql (linhas 2412–2418) define BolasRodada com:
+- Chave int NOT NULL;
+- ID_Rodada int NOT NULL;
+- BolaNum tinyint NOT NULL;
+- BolaSorteada tinyint NOT NULL;
+- Fl_Cancelada int NOT NULL.
+
+O export não declara IDENTITY, DEFAULT, PK, FK ou índice para a tabela. O binder de sp_SORTEIO recebe ID_Rodada e BolaSorteada, mas não recebe Chave nem BolaNum. Fl_Cancelar é ADO Boolean, enquanto Fl_Cancelada é int. A geração de Chave, a derivação da posição BolaNum e a conversão da flag só podem ser confirmadas pelo corpo T-SQL ou por outra evidência de persistência.

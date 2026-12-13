@@ -14,24 +14,25 @@ Pendências:
 
 ### P0.2 — Reconstruir SortearTodasBolas, SortearBola e persistência em BolasRodada
 
-**Estado atualizado — Evidência V:** o gerador foi reconstruído estaticamente como Fisher–Yates descendente sobre 1..90. O consumidor incrementa QtBolaSorteada, lê a próxima posição e atualiza NBolaAtual. Foi localizado o call site por bola para qryBINGO / Proc_11_0_49EF10 associado a sp_SORTEIO, com sete parâmetros passados por referência. O DML em BolasRodada ainda não está comprovado.
+**Estado atualizado — Evidências W/X:** o gerador Fisher–Yates e o consumidor por índice crescente estão reconstruídos. O binder configura CommandText=sp_SORTEIO, CommandType=adCmdStoredProc (4), cria sete parâmetros e chama Command.Execute em VA 0x004A08EB. O DDL de BolasRodada define Chave, ID_Rodada, BolaNum, BolaSorteada e Fl_Cancelada; não declara IDENTITY, DEFAULT, PK, FK ou índice. A execução ADO está confirmada, mas o corpo T-SQL e o DML continuam desconhecidos.
 
-**Próximo gate P0.2.1 — resolver o binder ADO:**
-- Desmontar o trecho final de Proc_11_0_49EF10 e identificar a interface/vtable e o método chamado, sem presumir Command.Execute.
-- Determinar a direção de cada parâmetro (Input, Output, InputOutput) e quais valores são alterados pelo binder.
-- Confirmar a semântica de ID_Rodada por referência a Me+0x70, FimRodada por referência e Qt_JogadoresParaBater.
-- Mapear Cd_Jogada e a origem da variável Cartela; confirmar se Fl_Cancelar=0 vale apenas para o fluxo normal observado.
+**Próximo gate P0.2.1 — direção e semântica dos parâmetros:**
+- Determinar Input/Output/InputOutput dos sete parâmetros e mapear quais valores o binder lê de volta após Execute.
+- Confirmar os valores de saída de ID_Rodada, FimRodada, Qt_JogadoresParaBater e Cartela.
+- Mapear a origem de Cd_Jogada e a semântica de Fl_Cancelar fora do fluxo normal (onde var_F0=0).
+- Reconciliar ID_Rodada/adInteger, BolaSorteada/adUnsignedTinyInt e Fl_Cancelar/adBoolean com os tipos da tabela.
 
-**Próximo gate P0.2.2 — demonstrar persistência em BolasRodada:**
-- Recuperar o corpo T-SQL de sp_SORTEIO em backup/banco histórico correspondente.
-- Determinar se sp_SORTEIO insere/atualiza BolasRodada e como deriva BolaNum, já que não há parâmetro explícito com esse nome no binder.
-- Rastrear transação, ordenação, cancelamento, idempotência e recuperação.
-- Manter sp_BolaSorteada e rsqryVerBolaSorteada como referências binárias sem call site até obter nova evidência; não os declarar writers.
+**Próximo gate P0.2.2 — recuperar o corpo T-SQL de sp_SORTEIO:**
+- Obter uma cópia compatível/restaurável do banco histórico, backup .BAK, script de implantação ou fonte SQL original que contenha a definição de sp_SORTEIO.
+- Determinar se o procedimento insere/atualiza BolasRodada e como gera Chave int NOT NULL sem IDENTITY/DEFAULT no DDL exportado.
+- Determinar como deriva BolaNum tinyint, que não aparece como parâmetro explícito no binder.
+- Reconciliar Fl_Cancelar Boolean com Fl_Cancelada int e reconstruir transação, atomicidade, idempotência, cancelamento, rollback e recuperação.
+- Não substituir o corpo ausente por hipótese baseada apenas no nome da procedure ou nos parâmetros.
 
 **Próximo gate P0.2.3 — finalização e equivalência:**
 - Reconstituir o fluxo de FimRodada até Proc_15_40_4D1D50, inclusive consulta a GanhadoresRodada e atualização de Jogador.Premios.
-- Reconciliar a sequência A[1..90] com as linhas persistidas e os campos BolaNum, BolaSorteada e Fl_Cancelada.
-- Separar a prova estática do teste runtime; manter HOLD até evidência do writer e equivalência end-to-end.
+- Reconciliar cada chamada Execute com QtBolaSorteada, NBolaAtual, ID_Rodada e linhas efetivamente persistidas.
+- Separar prova estática de teste runtime; manter HOLD até evidência do writer e equivalência end-to-end.
 
 ### P0.3 — Reconstruir cálculos financeiros
 

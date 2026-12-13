@@ -25,7 +25,7 @@ Em `Sorteio.bas`, `Proc_1_0_47ACD0` (linhas 227–428) manipula propriedades do 
 
 `Proc_11_0_49EF10` (linhas 9.078–9.602) configura o objeto `qryBINGO` por chamadas COM/ADO e apresenta `sp_SORTEIO` como contexto de erro (linhas 9.560–9.564). O primeiro bloco contém sete nomes únicos: `ID_Rodada`, `BolaSorteada`, `Fl_Cancelar`, `Cd_Jogada`, `Qt_JogadoresParaBater`, `Cartela` e `FimRodada`. Um segundo bloco repete quatro deles sem tipos recuperáveis. Os códigos/tipos estão detalhados em `SQL-PARAMETERS.csv`.
 
-O call site interno foi localizado: `Proc_15_38_4D0750` (`SortearBola`) chama diretamente o endereço `0x0049EF10` (`Proc_11_0_49EF10`) em `Sorteio.bas` linha 22.384 / VA `0x004D13CF`. O chamador passa `ID_Rodada` por referência e seis argumentos adicionais; os slots foram correlacionados aos sete parâmetros únicos do binder. O método COM final continua sem resolução: os alvos `Unknown_VTable_Call` não foram mapeados para nomes de métodos, portanto não se declara que um deles seja `Command.Execute`. O corpo T-SQL de `sp_SORTEIO` também não foi recuperado. Consulte [P0-BALL-CONSUMER-AND-SP-SORTEIO.md](P0-BALL-CONSUMER-AND-SP-SORTEIO.md).
+O call site interno foi localizado: `Proc_15_38_4D0750` (`SortearBola`) chama diretamente `Proc_11_0_49EF10` em VA `0x004D13CF`, alvo `0x0049EF10`. O chamador passa ID_Rodada por referência e seis argumentos adicionais. A configuração ADO e a chamada Command.Execute foram resolvidas: CommandText=sp_SORTEIO, CommandType=adCmdStoredProc (4), Execute em VA `0x004A08EB`. Outros alvos Unknown_VTable_Call ainda exigem classificação, mas não impedem a identificação desta execução. O corpo T-SQL de sp_SORTEIO não foi recuperado. Consulte [P0-BALL-CONSUMER-AND-SP-SORTEIO.md](P0-BALL-CONSUMER-AND-SP-SORTEIO.md).
 
 O executável contém as referências binárias `sp_BolaSorteada` (UTF-16LE offset 121.188) e `rsqryVerBolaSorteada` (ASCII offset 101.328). Elas não aparecem como referências literais no BAS analisado e não expõem assinatura, parâmetros, corpo SQL ou call site. `rsAcompanhaRodada` (offset 121.624) e seu `SELECT TOP 1` em `BolasRodada` são um caminho de leitura separado; não comprovam persistência.
 
@@ -109,6 +109,19 @@ STDOLE2.TLB:
 - Arquivo PE32 x86 com assinatura de Type Library MSFT encontrada na área de recursos.
 - Identificado como biblioteca padrão OLE/Automation referenciada por controles.
 - Não é, por si só, a especificação de interfaces de negócio do sistema SORTEIO.
+
+## Execução ADO de sp_SORTEIO — confirmada estaticamente
+
+O binder Proc_11_0_49EF10 configura o objeto ADO Command e executa o procedimento:
+- VA 0x0049F050 / vtable +0x28: put_ActiveConnection;
+- VA 0x0049F0A0 / vtable +0x50: put_CommandType, argumento 4 (adCmdStoredProc);
+- VA 0x0049F0F0 / vtable +0x30: put_CommandText, string sp_SORTEIO no VA 0x0041D89C;
+- VA 0x0049F160 / vtable +0x4C: acesso à coleção Parameters;
+- VA 0x004A08EB / vtable +0x44: Command.Execute no objeto criado pelo binder.
+
+A ordem da vtable foi confrontada com a implementação de referência ADO Command (https://fossies.org/linux/wine/dlls/msado15/command.c); o valor adCmdStoredProc=4 está documentado pelo Microsoft Learn (https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/commandtypeenum).
+
+A execução ADO por bola está confirmada. O corpo T-SQL, o DML em BolasRodada e a direção dos parâmetros continuam pendentes.
 
 ## Dependências COM e riscos
 

@@ -69,7 +69,37 @@ Todos os seis argumentos explícitos e o campo ID_Rodada são passados por refer
 
 O binder tem sete nomes únicos e não inclui um parâmetro chamado BolaNum. O contador QtBolaSorteada existe no formulário, mas não aparece como parâmetro separado nessa chamada. A posição BolaNum pode ser derivada dentro de sp_SORTEIO ou por outro estado SQL; sem o corpo T-SQL não é possível concluir.
 
-## 4. Finalização da rodada
+## 4. Execução ADO do procedimento
+
+O binder não para na preparação dos parâmetros. O objeto ADO Command é configurado e executado:
+
+| Etapa | Evidência x86 | Interpretação |
+|---|---|---|
+| ActiveConnection | VA 0x0049F050; vtable +0x28 | put_ActiveConnection |
+| CommandType | VA 0x0049F0A0; vtable +0x50; argumento 4 | adCmdStoredProc |
+| CommandText | VA 0x0049F0F0; vtable +0x30; ponteiro 0x0041D89C | string literal sp_SORTEIO |
+| Parameters | VA 0x0049F160; vtable +0x4C | acesso à coleção de parâmetros |
+| Execute | VA 0x004A08EB; raw offset 0x000A08EB; vtable +0x44 | execução do Command |
+
+A ordem da vtable foi correlacionada à interface ADO Command em https://fossies.org/linux/wine/dlls/msado15/command.c. O valor 4 para adCmdStoredProc é confirmado em https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/commandtypeenum.
+
+**Conclusão atualizada:** sp_SORTEIO é efetivamente executado por ADO no fluxo SortearBola. O corpo T-SQL ainda não está disponível; portanto, não se afirma que o comando grave em BolasRodada.
+
+## 5. Correlação com o DDL de BolasRodada
+
+dbBingo.sql, linhas 2412–2418, define a tabela com os seguintes campos:
+
+| Campo | Tipo | Correlação com sp_SORTEIO |
+|---|---|---|
+| Chave | int NOT NULL | Não existe parâmetro explícito; geração desconhecida |
+| ID_Rodada | int NOT NULL | Corresponde ao parâmetro adInteger ID_Rodada |
+| BolaNum | tinyint NOT NULL | Não existe parâmetro explícito; derivação desconhecida |
+| BolaSorteada | tinyint NOT NULL | Corresponde ao parâmetro adUnsignedTinyInt BolaSorteada |
+| Fl_Cancelada | int NOT NULL | Possível correspondência com Fl_Cancelar/adBoolean; conversão não comprovada |
+
+O export não declara IDENTITY, DEFAULT, PK, FK ou índice para BolasRodada. Se sp_SORTEIO inserir nessa tabela, o corpo SQL ou outro mecanismo deverá fornecer Chave e BolaNum. Não se deve presumir que Chave seja MAX(Chave)+1 nem que BolaNum seja igual a QtBolaSorteada sem examinar o procedimento.
+
+## 6. Finalização da rodada
 
 Quando FimRodada está ativo, Proc_15_38 chama Proc_15_40_4D1D50.
 
@@ -84,7 +114,7 @@ Isso demonstra construção estática de SQL para atualização de prêmios no e
 
 Proc_15_41_4D38A0, chamada depois do binder, processa a string de cartela e chama MostraBilheteMaisAvancado; é um fluxo separado de processamento/exibição do bilhete.
 
-## 5. Classificação do que foi encontrado
+## 7. Classificação do que foi encontrado
 
 ### Observado estaticamente
 - SortearBola incrementa QtBolaSorteada e consome a matriz em ordem crescente.
@@ -97,21 +127,21 @@ Proc_15_41_4D38A0, chamada depois do binder, processa a string de cartela e cham
 - A finalização consulta ganhadores e constrói atualização de Jogador.Premios.
 
 ### Ainda não comprovado
-- Qual chamada de vtable executa o comando ADO; não atribuir Unknown_VTable_Call a Command.Execute sem resolução da interface.
 - Direção e valores de saída dos parâmetros.
 - Corpo T-SQL de sp_SORTEIO.
-- Se sp_SORTEIO grava em BolasRodada e como calcula BolaNum.
+- Se sp_SORTEIO grava em BolasRodada e como gera Chave e calcula BolaNum.
+- Conversão Fl_Cancelar/adBoolean para Fl_Cancelada/int.
+- Direção e valores de saída dos parâmetros.
 - Transação, atomicidade, idempotência, cancelamento e recuperação.
 - Se sp_BolaSorteada ou rsqryVerBolaSorteada são usados em outro fluxo; ambos permanecem sem call site.
 - Equivalência runtime e estatística do PRNG.
 
-## 6. Próximo gate P0
-
-1. Resolver os alvos de vtable de Proc_11_0_49EF10 e identificar o método ADO final.
-2. Determinar a direção dos sete parâmetros e os valores efetivamente retornados.
-3. Recuperar o corpo T-SQL de sp_SORTEIO do banco/backup histórico.
-4. Demonstrar DML em BolasRodada, incluindo derivação de BolaNum, transação e cancelamento.
-5. Correlacionar cada chamada com QtBolaSorteada, NBolaAtual, ID_Rodada e a finalização de ganhadores.
+## 8. Próximo gate P0
+1. Determinar a direção ADO (Input/Output/InputOutput) e os valores lidos de volta para os sete parâmetros.
+2. Recuperar o corpo T-SQL de sp_SORTEIO do banco histórico, backup ou script de implantação.
+3. Demonstrar o DML em BolasRodada e como são gerados Chave e BolaNum.
+4. Reconciliar Fl_Cancelar com Fl_Cancelada e reconstruir transação, cancelamento, rollback e recuperação.
+5. Correlacionar cada execução com QtBolaSorteada, NBolaAtual, ID_Rodada e finalização de ganhadores.
 6. Só depois preparar testes negativos e de equivalência em ambiente isolado.
 
 A auditoria permanece READ-ONLY. Nenhum arquivo original, banco ou ambiente de produção foi alterado.

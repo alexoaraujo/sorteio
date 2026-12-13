@@ -91,7 +91,7 @@ O chamador passa sete referências:
 
 Os seis argumentos explícitos são passados por referência. A direção ADO de cada parâmetro (Input/Output/InputOutput) e os valores efetivamente alterados pelo binder ainda não foram resolvidos.
 
-**Ainda não comprovado:** método COM associado aos `Unknown_VTable_Call`, chamada efetiva de `Execute`, DML de `sp_SORTEIO`), corpo T-SQL e vínculo do comando com INSERT/UPDATE em `BolasRodada`. O parâmetro `BolaNum` não aparece entre os sete nomes únicos do binder; sua derivação precisa ser encontrada no SQL ou em outro estado.
+**Ainda não comprovado:** corpo T-SQL de sp_SORTEIO, DML em BolasRodada, geração de Chave, derivação de BolaNum, transação e valores/direções de saída dos parâmetros.
 
 
 ## 4. Referências binárias relevantes para a bola sorteada
@@ -131,6 +131,30 @@ Esta consulta é leitura. Filtra por rodada, exclui registros cancelados e busca
 
 `Proc_15_20_4BC830` (linhas 17.529–17.653; VA `0x004BC830`) foi desmontado estaticamente. O código inicializa uma matriz BSTR em `Me+0x90` com 1..90 e executa Fisher–Yates descendente, calculando `j=Fix(i*Rnd())+1` para `i=90..1`, seguido de troca BSTR entre as posições. A associação do campo `Me+0x90` à propriedade `matBolasSorteadas` é consistente com o VARTYPE `0x6008`, mas ainda requer confirmação de layout/typeinfo. As chamadas aleatórias resolvem para `rtcRandomize` e `rtcRandomNext` sem argumentos explícitos; a saída `Randomize(10)`/`Rnd(10)` do BAS é artefato do descompilador. O corpo não contém chamada ADO nem write SQL.
 
+
+
+### Execução ADO confirmada
+
+O binder cria e configura um objeto ADO Command:
+- vtable +0x28: put_ActiveConnection;
+- vtable +0x50: put_CommandType recebe 4 (adCmdStoredProc);
+- vtable +0x30: put_CommandText recebe sp_SORTEIO, string em VA 0x0041D89C;
+- vtable +0x4C: obtém Parameters;
+- vtable +0x44: Command.Execute em VA 0x004A08EB (raw offset 0x000A08EB).
+
+A ordem da interface foi confrontada com https://fossies.org/linux/wine/dlls/msado15/command.c; o valor adCmdStoredProc=4 é documentado em https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/commandtypeenum.
+
+### Correlação com o DDL de BolasRodada
+
+dbBingo.sql, linhas 2412–2418, define:
+- Chave int NOT NULL;
+- ID_Rodada int NOT NULL;
+- BolaNum tinyint NOT NULL;
+- BolaSorteada tinyint NOT NULL;
+- Fl_Cancelada int NOT NULL.
+
+O export não declara IDENTITY, DEFAULT, PK, FK ou índice para a tabela. ID_Rodada/adInteger e BolaSorteada/adUnsignedTinyInt têm correspondência direta de tipo. Fl_Cancelar/adBoolean precisa ser reconciliado com Fl_Cancelada/int. Chave e BolaNum não aparecem entre os sete parâmetros do binder; geração e derivação precisam ser demonstradas no corpo SQL ou em mecanismo externo.
+
 ### Consumidor da matriz
 
 `Proc_15_38_4D0750` incrementa `QtBolaSorteada` em `Me+0x9C`, lê a posição correspondente do array em `Me+0x90` e copia o BSTR para `NBolaAtual` em `Me+0xA0`. A matriz é consumida em ordem crescente A[1], A[2], ... . O valor BSTR de `NBolaAtual` é convertido para `UI1` e enviado como `BolaSorteada` ao binder `qryBINGO/sp_SORTEIO`.
@@ -163,7 +187,7 @@ O contexto anterior mostra `var_C8` construído a partir de valores de formataç
 - Execução do comando `sp_SORTEIO`.
 - Corpo/assinatura/call site de `sp_BolaSorteada`.
 - Qual rotina efetivamente grava em `BolasRodada`.
-- Método ADO efetivamente invocado e corpo T-SQL de `sp_SORTEIO`.
+- Corpo T-SQL e DML de `sp_SORTEIO`; a execução ADO já está confirmada.
 - DML, transação e derivação de `BolaNum` em `BolasRodada`.
 - Direção e valores de saída dos parâmetros por referência.
 - Ordem de consumo da permutação, quantidade efetivamente utilizada por tipo de rodada e filtros externos.
@@ -175,9 +199,9 @@ Detalhamento da reconstrução: [P0-SHUFFLE-RECONSTRUCTION.md](P0-SHUFFLE-RECONS
 
 1. Recuperar o projeto/designer original do DataEnvironment (`.vbp`, `.dsr`, `.frm`, `.frx`) se existir em backup; a árvore atual não contém esses artefatos.
 2. Resolver estaticamente a assinatura e os argumentos de `Proc_15_20` e o layout do array em x86.
-3. Resolver os alvos de vtable do binder `qryBINGO` sem presumir `Execute`; call site e slots dos sete parâmetros já foram identificados.
+3. Determinar direção e valores de saída dos sete parâmetros; Command.Execute já foi confirmado estaticamente.
 4. Obter o corpo T-SQL de `sp_SORTEIO` e demonstrar se grava `BolasRodada`; manter `sp_BolaSorteada`/`rsqryVerBolaSorteada` como referências sem call site.
-5. Mapear `BolaNum`, cancelamento, transação e recuperação a partir do corpo SQL e dos call sites.
+5. Demonstrar geração de `Chave`, derivação de `BolaNum`, conversão `Fl_Cancelar`/`Fl_Cancelada`, transação e recuperação a partir do corpo SQL.
 6. Demonstrar o writer, transação, ordem, cancelamento e recuperação em `BolasRodada` antes de qualquer teste de equivalência.
 
 Todos os próximos passos permanecem READ-ONLY. Nenhum arquivo histórico foi alterado.

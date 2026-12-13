@@ -30,8 +30,8 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 | Sorteio.exe | OBSERVED | PE32 x86, 909.312 bytes, SHA-256 conferido |
 | Código descompilado | OBSERVED | Sorteio.bas, Sorteio.txt e Sorteio.vdd |
 | SortearTodasBolas | PARTIAL | Fisher–Yates 1..90 reconstruído em assembly; consumo, filtros externos e persistência pendentes |
-| BolasRodada | PARTIAL | Consumidor SortearBola chama qryBINGO/sp_SORTEIO por bola; DML, transação e vínculo com BolaNum ainda não comprovados |
-| DataEnvironment / ADO | PARTIAL | Call site Proc_15_38 → Proc_11_0_49EF10; sete parâmetros por referência; vtable de execução e corpo SQL pendentes |
+| BolasRodada | PARTIAL | sp_SORTEIO executado por bola; corpo T-SQL ausente; Chave, BolaNum, Fl_Cancelada, DML e transação não demonstrados |
+| DataEnvironment / ADO | PARTIAL | CommandText sp_SORTEIO; CommandType=adCmdStoredProc (4); Command.Execute confirmado; sete parâmetros por referência; corpo T-SQL pendente |
 | Esquema dbBingo | OBSERVED | 177 tabelas, 1.279 colunas |
 | Esquema dvVideoBingo | OBSERVED | 105 tabelas, 779 colunas |
 | SQL inline do Sorteio.bas | PARTIAL | 45 linhas com tokens SQL; não há referência literal a BolasRodada |
@@ -70,7 +70,9 @@ A branch loto do repositório alexoaraujo/loto foi comparada em modo READ-ONLY: 
 - [P0-BALL-CONSUMER-AND-SP-SORTEIO.md](P0-BALL-CONSUMER-AND-SP-SORTEIO.md) — consumo por QtBolaSorteada, call site ADO e parâmetros de sp_SORTEIO.
 
 17. A desmontagem estática de Proc_15_20 confirma inicialização BSTR de 1 a 90 e Fisher–Yates descendente: j=Fix(i*Rnd())+1. Os ordinais #594/#593 do MSVBVM60.DLL são rtcRandomize/rtcRandomNext; os argumentos opcionais estão omitidos.
-18. Proc_15_38_4D0750 incrementa QtBolaSorteada (Me+0x9C), lê a matriz em Me+0x90, atualiza NBolaAtual (Me+0xA0) e chama Proc_11_0_49EF10/qryBINGO com sp_SORTEIO. O chamador passa ID_Rodada por referência e seis argumentos adicionais; Fl_Cancelar=0 no fluxo normal. O DML em BolasRodada ainda não foi demonstrado.
+18. Proc_15_38_4D0750 incrementa QtBolaSorteada (Me+0x9C), lê a matriz em Me+0x90, atualiza NBolaAtual (Me+0xA0) e chama o binder qryBINGO. O executável configura CommandText=sp_SORTEIO, CommandType=adCmdStoredProc (4) e invoca Command.Execute em VA 0x004A08EB. ID_Rodada e os seis demais parâmetros são passados por referência; Fl_Cancelar=0 no fluxo normal. O DML em BolasRodada ainda não foi demonstrado.
+
+19. dbBingo.sql (linhas 2412–2418) define BolasRodada com Chave int, ID_Rodada int, BolaNum tinyint, BolaSorteada tinyint e Fl_Cancelada int, todos NOT NULL. O export não declara IDENTITY, DEFAULT, PK, FK ou índice para essa tabela. O binder não recebe Chave nem BolaNum como parâmetros explícitos; sua geração/derivação permanece desconhecida.
 
 ## Limites da evidência
 
