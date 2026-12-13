@@ -1,3 +1,12 @@
+' TypeLib MSFT embutida em Sorteio/ctrlCartela15.ocx (PE32 x86).
+' LIBID Cartela15 {F58E820D-BB1C-40E4-8223-6BC5DDE1E398}, versao 5.0, LCID 1033.
+' Interface _ctrlCartela15 IID {0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E}: dispatch, 20 funcs.
+' Coclass ctrlCartela15 CLSID {A727D19C-D32F-49BD-B7AB-F66430D7DAFA}.
+' Interface de eventos __ctrlCartela15 IID {E4049465-83C2-45B3-B5D5-6C440FDBBD6A}: 0 funcs.
+' Quatro metodos + oito pares Property Get/Let = 20 funcoes, conforme TypeLib.
+' Tipos Variant sao placeholders; DISPIDs e corpos nativos nao recuperados.
+' FileVersion PE 1.01; ProductName ctrlCartela15; CompanyName Meta.
+
 ' Reconstituição de assinaturas baseada em ctrlCartela15.txt.
 ' NÃO É O CÓDIGO-FONTE ORIGINAL: os corpos foram compilados em código nativo e não foram recuperados.
 ' Tipos dos parâmetros não aparecem no dump; Variant é apenas placeholder documental.
