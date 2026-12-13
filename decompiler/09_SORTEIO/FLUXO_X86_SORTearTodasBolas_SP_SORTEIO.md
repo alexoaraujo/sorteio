@@ -166,3 +166,19 @@ O fluxo de finalização foi detalhado após reexaminar o consumidor e o binder:
 Limites: o corpo de sp_FinalizaRodada não está recuperado; a consulta de vencedores não contém filtro explícito Fl_Cancelada; o cliente atualiza Premios, não PremioLiquido, nesse bloco. Não há transação explícita identificada no cliente; a atomicidade da procedure permanece desconhecida.
 
 O export qryBINGO.bas rotula o VA 0x004A3EE0 como Proc_11_5, enquanto a matriz/inventário da auditoria o chama Proc_14_2. Usar VA e comportamento como identidade; o prefixo de objeto do export é inconsistente.
+
+
+### Trechos corroborados com GNU objdump
+
+Executável analisado: Sorteio.exe, PE32 x86, SHA-256 73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3.
+
+```asm
+004d1745  movsx eax, WORD PTR [ebp-0x2c]  ; FimRodada
+004d1749  test  eax, eax
+004d174b  jne   0x4d17d5                  ; FimRodada != 0
+004d17e5  call  DWORD PTR [edx+0x7b0]     ; dispatch indireto do formulário
+00417ca5  jmp   0x4d1d50                  ; thunk para Proc_15_40
+004d1f3f  call  0x4a3ee0                  ; binder sp_FinalizaRodada
+```
+
+No binder em 0x004A3EE0, o comando usa CommandType=4 (adCmdStoredProc), CommandText aponta para sp_FinalizaRodada e o parâmetro ID_Rodada é adInteger/Input. Command.Execute ocorre em 0x004A42EB e 0x004A4569 nos ramos de criação/reutilização.
