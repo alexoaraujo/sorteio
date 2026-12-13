@@ -54,3 +54,38 @@ typelib, nao a quantidade de coclasses.
 ## Evidências complementares de binários — 2026-12-13
 
 As strings ANSI dos binários complementam as TypeLibs sem substituir suas assinaturas: ssdw3bo.ocx contém eventos BeforeUpdate/AfterUpdate/CancelUpdate/BatchUpdate; todg6.ocx contém objetos de coluna, seleção, layouts e row buffer; tidate6/tinumb6/titime6 contêm propriedades de validação/data binding; SSLstBar contém SSListBar/SSListItem; SASMTP.dll contém ProgIDs e classes SMTP. Detalhes em [ANALISE_ESTATICA_BINARIOS_2026-12-13.md](ANALISE_ESTATICA_BINARIOS_2026-12-13.md).
+
+## Contratos e DISPIDs recuperados — 2026-12-13
+
+### ctrlCartela15
+
+| Membro | DISPID | VtableOffset |
+|---|---:|---:|
+| Inicializa | 60030009 | 07A4 |
+| TrocaCores | 6003000A | 07A8 |
+| NumerosCartela | 6003000D | 07AC |
+| Sorteado | 6003000E | 07B0 |
+| CorTitulo Let/Get | 68030007 | 07B4 / 07B8 |
+| CorTitulo_Fundo Let/Get | 68030006 | 07BC / 07C0 |
+| CorPadrao_Numero Let/Get | 68030005 | 07C4 / 07C8 |
+| CorPadrao_Fundo Let/Get | 68030004 | 07CC / 07D0 |
+| CorSorteado_Numero Let/Get | 68030003 | 07D4 / 07D8 |
+| CorSorteado_Fundo Let/Get | 68030002 | 07DC / 07E0 |
+| CorArmado_Numero Let/Get | 68030001 | 07E4 / 07E8 |
+| CorArmado_Fundo Let/Get | 68030000 | 07EC / 07F0 |
+
+Assinaturas: Inicializa (6 Optional ByRef Variant); TrocaCores (8 Optional ByRef Variant); NumerosCartela (ByRef SAFEARRAY(BSTR), Integer, Optional ByRef BSTR); Sorteado (Long). Property Let de cores: ByRef OLE_COLOR; Get: Long.
+
+### ctrlPainel
+
+| Membro | DISPID | VtableOffset |
+|---|---:|---:|
+| CorSorteada Let | 68030002 | 07A4 |
+| CorUltimaSorteada Let | 68030001 | 07A8 |
+| CorNaoSorteada Let | 68030000 | 07AC |
+| Bola | 60030005 | 07B0 |
+| ZeraPainel | 60030006 | 07B4 |
+
+Assinaturas: propriedades de cor ByRef Variant; Bola(ByRef Integer, ByRef Boolean); ZeraPainel().
+
+Os VtableOffsets pertencem às interfaces dos OCXs. O formulário chama os membros por IDispatch/DISPID; não se deve confundir esses slots com os do objeto formulário.
