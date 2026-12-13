@@ -1,3 +1,28 @@
+' NOTA DE AUDITORIA ADICIONADA EM 2026-12-13 ‚Äî NAO E COMENTARIO ORIGINAL.
+' Este arquivo e uma listagem x86 gerada pelo VB Decompiler, nao o fonte
+' VB6 original de qryBINGO. Proc_11_0_49EF10 (VA 0x0049EF10) configura
+' CommandText="sp_SORTEIO", CommandType=4 (adCmdStoredProc), cria sete
+' parametros (3 Input / 4 Output) e executa Command.Execute em:
+'   0x0049FC95 (ramo de criacao/inicializacao do Command)
+'   0x004A08EB (ramo de reutilizacao do Command)
+'
+' NOVA CONCLUSAO ESTATICA ‚Äî COPYBACK DOS QUATRO OUTPUTS CONFIRMADO:
+' Os dois ramos convergem para o bloco comum iniciado em 0x004A095E.
+' Apos Parameters.Item / Parameter.get_Value:
+'   Cd_Jogada              -> __vbaI2Var -> WORD em *arg_14 (VA 0x004A0AB0)
+'   Qt_JogadoresParaBater  -> __vbaI2Var -> WORD em *arg_18 (VA 0x004A0C30)
+'   Cartela                -> __vbaStrVarMove/__vbaStrMove em *arg_1C
+'                              (VA 0x004A0DB6)
+'   FimRodada              -> __vbaBoolVar -> WORD em *arg_20
+'                              (VA 0x004A0F30)
+'
+' Mapeamento do chamador em frmSorteioRandomico.frm, VA 0x004D13CF:
+'   arg_8=ID_Rodada; arg_C=BolaSorteada; arg_10=Fl_Cancelar;
+'   arg_14=Cd_Jogada; arg_18=Qt_JogadoresParaBater;
+'   arg_1C=Cartela; arg_20=FimRodada.
+' Isso comprova o copyback estatico para as referencias ByRef do chamador,
+' mas NAO comprova sucesso do provider, corpo T-SQL ou DML em BolasRodada.
+'
 
 Private Function Proc_11_0_49EF10() '49EF10
   loc_0049EF10: push ebp
@@ -17103,7 +17128,7 @@ Private Sub Proc_11_15_4AC310() '4AC310
   loc_004ACEB0: mov var_74, 0000000Ah
   loc_004ACEB7: mov var_5C, 80020004h
   loc_004ACEBE: mov var_64, 0000000Ah
-  loc_004ACEC5: mov var_8C, 0041F3D0h ; "Sorteio RandÙmico"
+  loc_004ACEC5: mov var_8C, 0041F3D0h ; "Sorteio Rand√¥mico"
   loc_004ACECF: mov var_94, 00000008h
   loc_004ACED9: lea edx, var_94
   loc_004ACEDF: lea ecx, var_54
@@ -17375,7 +17400,7 @@ Private Sub Proc_11_15_4AC310() '4AC310
   loc_004AD36E: lea edx, var_94
   loc_004AD374: lea ecx, var_54
   loc_004AD377: call [0040130Ch] ; __vbaVarDup
-  loc_004AD37D: mov var_7C, 0041F480h ; "Par‚metros da Franquia n„o encontrados."
+  loc_004AD37D: mov var_7C, 0041F480h ; "Par√¢metros da Franquia n√£o encontrados."
   loc_004AD384: mov var_84, 00000008h
   loc_004AD38E: lea edx, var_84
   loc_004AD394: lea ecx, var_44
@@ -17500,7 +17525,7 @@ Private Sub Proc_11_15_4AC310() '4AC310
   loc_004AD578: lea edx, var_94
   loc_004AD57E: lea ecx, var_54
   loc_004AD581: call [0040130Ch] ; __vbaVarDup
-  loc_004AD587: mov var_7C, 0041F510h ; "Par‚metros da Franqueadora n„o encontrados."
+  loc_004AD587: mov var_7C, 0041F510h ; "Par√¢metros da Franqueadora n√£o encontrados."
   loc_004AD58E: mov var_84, 00000008h
   loc_004AD598: lea edx, var_84
   loc_004AD59E: lea ecx, var_44
@@ -18369,7 +18394,7 @@ Private Sub Proc_11_16_4ACC40() '4ACC40
   loc_004ACEB0: mov var_74, 0000000Ah
   loc_004ACEB7: mov var_5C, 80020004h
   loc_004ACEBE: mov var_64, 0000000Ah
-  loc_004ACEC5: mov var_8C, 0041F3D0h ; "Sorteio RandÙmico"
+  loc_004ACEC5: mov var_8C, 0041F3D0h ; "Sorteio Rand√¥mico"
   loc_004ACECF: mov var_94, 00000008h
   loc_004ACED9: lea edx, var_94
   loc_004ACEDF: lea ecx, var_54
@@ -18641,7 +18666,7 @@ Private Sub Proc_11_16_4ACC40() '4ACC40
   loc_004AD36E: lea edx, var_94
   loc_004AD374: lea ecx, var_54
   loc_004AD377: call [0040130Ch] ; __vbaVarDup
-  loc_004AD37D: mov var_7C, 0041F480h ; "Par‚metros da Franquia n„o encontrados."
+  loc_004AD37D: mov var_7C, 0041F480h ; "Par√¢metros da Franquia n√£o encontrados."
   loc_004AD384: mov var_84, 00000008h
   loc_004AD38E: lea edx, var_84
   loc_004AD394: lea ecx, var_44
@@ -18766,7 +18791,7 @@ Private Sub Proc_11_16_4ACC40() '4ACC40
   loc_004AD578: lea edx, var_94
   loc_004AD57E: lea ecx, var_54
   loc_004AD581: call [0040130Ch] ; __vbaVarDup
-  loc_004AD587: mov var_7C, 0041F510h ; "Par‚metros da Franqueadora n„o encontrados."
+  loc_004AD587: mov var_7C, 0041F510h ; "Par√¢metros da Franqueadora n√£o encontrados."
   loc_004AD58E: mov var_84, 00000008h
   loc_004AD598: lea edx, var_84
   loc_004AD59E: lea ecx, var_44
