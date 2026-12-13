@@ -83,11 +83,29 @@
       "entry": "TestarEstadoRelogioMock",
       "count": 14,
       "expected": 14
+    },
+    {
+      "entry": "TestarAdoCopybacksMock",
+      "count": 17,
+      "expected": 17
+    },
+    {
+      "entry": "TestarAdoCacheMock",
+      "count": 12,
+      "expected": 12
     }
   ],
-  "assertion_sites": 192,
-  "expected_evaluations": 242,
+  "assertion_sites": 221,
+  "expected_evaluations": 271,
   "compiled": false,
   "executed": false,
-  "original_equivalence_certified": 0
+  "original_equivalence_certified": 0,
+  "additional_test_modules": [
+    {
+      "path": "06_EQUIVALENCIA/basEquivADO.bas",
+      "blob": "88a52f6f8450db6fdf0f8c42c5c10a0c874889b2",
+      "assertions": 29,
+      "expected_evaluations": 29
+    }
+  ]
 }
