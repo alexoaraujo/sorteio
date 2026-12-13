@@ -52,3 +52,13 @@ Formulários:
 A importação do runtime VB6 e os nomes internos constituem evidência forte de aplicação VB6 compilada em código nativo. Os nomes de objetos preservados no binário não permitem recuperar, por si só, a hierarquia de chamadas ou os corpos-fonte.
 
 Não foi obtido um decompilado VB6 de alto nível. A desmontagem x86 do EXE está no ambiente de análise local; os relatórios desta branch apresentam os achados sanitizados.
+
+
+## Export decompilado adicional encontrado na branch de auditoria
+
+A branch `audit/sorteio-readonly-20261212` contém:
+- `Sorteio/decompile/Sorteio.bas`: export VB6 decompilado com procedures renomeadas como `Proc_*` e variáveis locais sintéticas `var_*`.
+- `Sorteio/decompile/Sorteio.txt`: mapa de objetos, eventos e endereços.
+- `Sorteio/decompile/Sorteio.vdd`: projeto/metadados do VB Decompiler.
+
+Esse material permite analisar corpos e offsets com mais profundidade do que strings isoladas. Não é o projeto VB6 original e não recupera comentários ou todos os nomes locais. Também não é output do Ghidra; Ghidra/AnalyzeHeadless ainda não foi executado.
