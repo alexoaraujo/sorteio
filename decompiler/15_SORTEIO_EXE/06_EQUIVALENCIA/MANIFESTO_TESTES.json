@@ -321,5 +321,12 @@
       "assertions": 501,
       "expected_evaluations": 501
     }
-  ]
+  ],
+  "static_dsx_indirect_review": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DSX_INDIRETAS.json",
+    "checks": 7,
+    "passed": 7,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  }
 }

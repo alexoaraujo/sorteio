@@ -1,6 +1,8 @@
 Attribute VB_Name = "basDsxCatalogoRecuperado"
 Option Explicit
 ' Static designer metadata only; no SQL, COM or server connection.
+' DSX indirect review: 11/34 commands, 32 designer sites; 23 pending.
+' Independent ADO binders 004A11E0, 004A9530, 004A7BA0, 004A4860 are not designer aliases.
 Public Function DsXNomeComando(ByVal ID As Long) As String
     Select Case ID
         Case &H000003F3: DsXNomeComando = "sp_NovaRodada"
