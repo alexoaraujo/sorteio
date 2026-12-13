@@ -107,3 +107,11 @@ Consolidar Abre_rsGrid em projeção completa e bancada sintética (incluindo er
 ## PRÓXIMO PONTO DE RETOMADA ATUALIZADO
 
 Rastrear as 11 referências de descritor/ControlInfo até chamadas com receptor envJogoBingo (incluindo base +6F8/+6FC), distinguir 03FE e outros DISPIDs coincidentes de ADO, resolver 12 comandos sem recordset e ampliar argumentos físicos dos 113 sites. Validar variantes de saída e ownership de Abre_rsGrid em VM VB6; executar 1470 avaliações e registrar log; não promover cobertura por teste sintético. Demais lacunas da seção anterior permanecem.
+
+## Revisão de receptores e MethodLinks — scan PE integral
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_DESCRIPTOR_SCAN.md), [11 receptores](03_CONTRATOS/DE_DESCRIPTOR_XREF_FULL.csv), [slots](03_CONTRATOS/DE_METHODLINK_SLOT_SCAN.csv), [12 comandos](03_CONTRATOS/DSX_SEM_RECORDSET_V2.csv), [helpers](03_CONTRATOS/DE_LATEID_RAW_SCAN.csv), [coleções](03_CONTRATOS/DE_COLLECTION_LITERAL_SCAN.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_DESCRIPTOR_SCAN.json). 897024 bytes .text, 273 assinaturas LateId, 32/32 controles positivos, zero novos sites; três slots de outros contextos, dois JMP confirmados. +6F8/+6FC continuam candidatos. 23 DSX pendentes; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Recuperar construção de vtable de designer em MSVBVM60 e consumidor ObjectInfo+68h; resolver dispatch por identificador carregado por registrador/memória e rastrear aliases das coleções/11 descritores. Ampliar rastreamento de 12 comandos sem recordset por contratos de parâmetros; manter binders independentes separados. Preservar demais prioridades e bancada.

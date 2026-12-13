@@ -423,5 +423,12 @@
     "passed": 15,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_descriptor_full_scan": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_DESCRIPTOR_SCAN.json",
+    "checks": 15,
+    "passed": 15,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
