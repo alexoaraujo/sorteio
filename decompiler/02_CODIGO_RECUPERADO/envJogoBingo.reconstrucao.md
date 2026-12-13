@@ -117,3 +117,15 @@ Pendências:
 5. Validar abertura e comandos em VM Windows isolada, com banco sintético e credenciais de teste.
 
 **Preservação:** .dsr, .dsx, .frx, TypeLibs e binários não foram modificados. Esta documentação não contém credenciais.
+
+## Revisão de correlação com binders nativos
+
+| Designer DSX | Binder nativo | Distinção |
+|---|---|---|
+| sp_NovaRodada | 004A11E0 | Cd_Rodada (3,1,0), Dt_IniSorteio (135,1,0); DSX menciona Dt_IniRodada. |
+| sp_AtuInfoRodada_Config | 004A4860 | Data (7,3,0), Id_Programacao (3,3,4), Cd_Rodada (3,3,4); copybacks 004A5772/004A58FC/004A5A88. DSX mostra chamada com um placeholder de entrada. |
+| sp_VenderCartelasPreVenda | 004A5D70 | Nome SQL nativo sp_EfetivaCompraCartelas, quatro inputs; não igual a sp_CompraCartelas do DSX. |
+| qryVerStatusRodada | 004A7BA0 | Consulta nativa também retorna getDate() como Dt. |
+| qryAtuStatusRodada | 004A9530 | Texto UPDATE equivalente; parâmetros nativos (16,1,0), (3,1,0), (3,1,4). |
+
+Tuplas = tipo ADO, direção, Size observado no binder. Referência: ../15_SORTEIO_EXE/02_CODIGO/ADO/basQryBingoContratos.bas. São correlações de contrato, não prova de chamada ao designer. Não copiar esses tipos para registros DSX sem decodificação. Os 34 comandos continuam inventariados; o consumidor de 004DC038 permanece sem resolução. frmProgramacao.frx e frmConfigGeralRodada.frx contêm envTesteBingo e qryCadConfigGeralRodada, sem equivalência comprovada com envJogoBingo.
