@@ -1,4 +1,4 @@
-"procedure","entry_va","call_va","register","interface_guid","interface","slot","method","guid_pointer_va"
+"procedure","entry_va","call_va","receiver_register","interface_guid","interface","slot","method","guid_pointer_va"
 "Form_Load","4B4F50","4B5002","ecx","0104BAD2-9AB4-4207-9093-899F473E8B02","Unresolved","0x50","unresolved","4196DC"
 "Form_Load","4B4F50","4B5090","eax","FCFB3D22-A0FA-1068-A738-08002B3371B5","VB6.VBGlobal","0x14","get_App","419C7C"
 "Form_Load","4B4F50","4B50F0","ecx","33AD4F79-6699-11CF-B70C-00AA0060D393","VB6._App","0xB8","get_Major","41A7A0"
