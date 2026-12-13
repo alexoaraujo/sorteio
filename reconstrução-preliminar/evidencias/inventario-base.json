@@ -1,0 +1,2804 @@
+[
+  {
+    "path": "Sorteio/ASYCFILT.DLL",
+    "mode": "100644",
+    "sha": "dd7163efd695c64075811fbd4a596a1a7360c069",
+    "size": 147728
+  },
+  {
+    "path": "Sorteio/COMCAT.DLL",
+    "mode": "100644",
+    "sha": "613109a1b5f84264da8bc53861422f571304c03e",
+    "size": 22288
+  },
+  {
+    "path": "Sorteio/MDAC_TYP.EXE",
+    "mode": "100644",
+    "sha": "6947edcea1fb1775f866c9a7f75d5cc11fcb824e",
+    "size": 7856352
+  },
+  {
+    "path": "Sorteio/MSDERUN.DLL",
+    "mode": "100644",
+    "sha": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+    "size": 136192
+  },
+  {
+    "path": "Sorteio/MSSTDFMT.DLL",
+    "mode": "100644",
+    "sha": "089e94c2fdac0b3dca563b05c745cdf631134eff",
+    "size": 119808
+  },
+  {
+    "path": "Sorteio/MSVBVM60.DLL",
+    "mode": "100644",
+    "sha": "794c35890febf980e4d86402a72bb58d83139110",
+    "size": 1386496
+  },
+  {
+    "path": "Sorteio/MSVCRT.DLL",
+    "mode": "100644",
+    "sha": "eabeedb36b0b40b5adf511c1b4bfaa5b4d4c27dd",
+    "size": 278581
+  },
+  {
+    "path": "Sorteio/OLEAUT32.DLL",
+    "mode": "100644",
+    "sha": "32fea239ac0fdd4cad7d8b8f344da42b77fecfad",
+    "size": 598288
+  },
+  {
+    "path": "Sorteio/OLEPRO32.DLL",
+    "mode": "100644",
+    "sha": "f68336a938ae2c61356709e6258687225d1eee7e",
+    "size": 164112
+  },
+  {
+    "path": "Sorteio/SASMTP.dll",
+    "mode": "100644",
+    "sha": "72e3e37c9abdc2ac8f8779d95d3750c023e432c5",
+    "size": 188416
+  },
+  {
+    "path": "Sorteio/SETUP1.EXE",
+    "mode": "100644",
+    "sha": "832edb9c8ed1b68d4e3c73fa32280e7a877d67ff",
+    "size": 249856
+  },
+  {
+    "path": "Sorteio/SSLstBar.ocx",
+    "mode": "100644",
+    "sha": "17a87040401751aa2a246cb85dc262cbceba2806",
+    "size": 258840
+  },
+  {
+    "path": "Sorteio/SSPng2.dll",
+    "mode": "100644",
+    "sha": "f2f1b56c21a17a5ceef8666c886aa5da3d3b962a",
+    "size": 66480
+  },
+  {
+    "path": "Sorteio/ST6UNST.EXE",
+    "mode": "100644",
+    "sha": "e146f38e3f5b637cbada0a9a46dcedc5c4d4d990",
+    "size": 73216
+  },
+  {
+    "path": "Sorteio/STDOLE2.TLB",
+    "mode": "100644",
+    "sha": "337294a9cb34b5ed3e217e594943b6bb3997b70e",
+    "size": 17920
+  },
+  {
+    "path": "Sorteio/Sorteio.exe",
+    "mode": "100644",
+    "sha": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "size": 909312
+  },
+  {
+    "path": "Sorteio/VB6STKIT.DLL",
+    "mode": "100644",
+    "sha": "fd87588e3a0a48fc139bf6ff705b4c5bd1dc3a8c",
+    "size": 101888
+  },
+  {
+    "path": "Sorteio/ctrlCartela15.ocx",
+    "mode": "100644",
+    "sha": "fd9527b41b5db3dc44b74282bba3bd766b101dfe",
+    "size": 77824
+  },
+  {
+    "path": "Sorteio/ctrlPainel.ocx",
+    "mode": "100644",
+    "sha": "c4171d9e50eb3aa4cfe016d1a478ea44be3b24a4",
+    "size": 61440
+  },
+  {
+    "path": "Sorteio/ctrlPainel.txt",
+    "mode": "100644",
+    "sha": "7a83ccce81a73e6901e48a7b883d39309d19c095",
+    "size": 549
+  },
+  {
+    "path": "Sorteio/decompile/Sorteio.bas",
+    "mode": "100644",
+    "sha": "633dd994a7db6d281533b3d517be53262a5ba8e3",
+    "size": 976972
+  },
+  {
+    "path": "Sorteio/decompile/Sorteio.txt",
+    "mode": "100644",
+    "sha": "eeb2d5dda63c9fad5c6292e595de07ac8e269f5c",
+    "size": 7429
+  },
+  {
+    "path": "Sorteio/decompile/Sorteio.vdd",
+    "mode": "100644",
+    "sha": "106a6ccb43e27048530cf7dbfcd9096cf6715b0e",
+    "size": 1359436
+  },
+  {
+    "path": "Sorteio/gtdate32.ocx",
+    "mode": "100644",
+    "sha": "05c3be8d8a4a77579758917250b6922303b8c0b9",
+    "size": 183264
+  },
+  {
+    "path": "Sorteio/mfc42.dll",
+    "mode": "100644",
+    "sha": "9fbaf864ffe57c06f4cf1a0ac648852098f7a40f",
+    "size": 995383
+  },
+  {
+    "path": "Sorteio/scrrun.dll",
+    "mode": "100644",
+    "sha": "c7819ae01314bd33e1dea9cde11dc0ac451aca04",
+    "size": 147512
+  },
+  {
+    "path": "Sorteio/ssa3d30.ocx",
+    "mode": "100644",
+    "sha": "099b0c15c3101f40f613ef362c407cddab5cb4e0",
+    "size": 345544
+  },
+  {
+    "path": "Sorteio/ssdw3bo.ocx",
+    "mode": "100644",
+    "sha": "bd35688410c699c0b4c45def08c893efc27fcb65",
+    "size": 898096
+  },
+  {
+    "path": "Sorteio/ssmedt32.dll",
+    "mode": "100644",
+    "sha": "ff80c62bf71b23c456158bc28a01ffb8db6c3060",
+    "size": 61440
+  },
+  {
+    "path": "Sorteio/ssprn32.dll",
+    "mode": "100644",
+    "sha": "38f00b958623d10546b6a35c8d5cb7cc6315f5da",
+    "size": 72192
+  },
+  {
+    "path": "Sorteio/ssr2c.dll",
+    "mode": "100644",
+    "sha": "a7a43c59af33a683af8d7f6491323e1073aeafde",
+    "size": 98304
+  },
+  {
+    "path": "Sorteio/tdbgpp.dll",
+    "mode": "100644",
+    "sha": "db6ef58204907205a1c0121fe154e91ebcff5463",
+    "size": 316344
+  },
+  {
+    "path": "Sorteio/tibase6.dll",
+    "mode": "100644",
+    "sha": "318d503605e7bae16b4b97921a15a51a965d801f",
+    "size": 527024
+  },
+  {
+    "path": "Sorteio/tidate6.ocx",
+    "mode": "100644",
+    "sha": "acf162cf1daa51bd1e88b72743be0de16b5201bc",
+    "size": 274064
+  },
+  {
+    "path": "Sorteio/tinumb6.ocx",
+    "mode": "100644",
+    "sha": "68a52a7249c5dffa2e6678adf8854aaef338f1ec",
+    "size": 245904
+  },
+  {
+    "path": "Sorteio/tishare6.dll",
+    "mode": "100644",
+    "sha": "47f21f218562e13537fa2141678fe7afd5e7de81",
+    "size": 133296
+  },
+  {
+    "path": "Sorteio/titime6.ocx",
+    "mode": "100644",
+    "sha": "b00c834124a6c091d1c12eea22dbe1de1af0c78d",
+    "size": 244880
+  },
+  {
+    "path": "Sorteio/todg6.ocx",
+    "mode": "100644",
+    "sha": "9236497fa1e90fd5f425fa237695ef7aba32f3da",
+    "size": 861128
+  },
+  {
+    "path": "Sorteio/todgub6.dll",
+    "mode": "100644",
+    "sha": "ef0245ce0b0d3e09091b9b3b68885602e828f3f8",
+    "size": 242640
+  },
+  {
+    "path": "decompiler/00_INVENTARIO/INVENTARIO_BINARIOS.md",
+    "mode": "100644",
+    "sha": "e65dde65e59a911cc1eec439026fca14740bfd27",
+    "size": 4233
+  },
+  {
+    "path": "decompiler/00_INVENTARIO/MANIFESTO_SHA256.txt",
+    "mode": "100644",
+    "sha": "038e57311af5b946419a2b4c3f5ab4d589e1b88c",
+    "size": 3489
+  },
+  {
+    "path": "decompiler/00_INVENTARIO/inventario.csv",
+    "mode": "100644",
+    "sha": "eafed63a4623225a3f66ee8717eb98e29872b4c2",
+    "size": 6864
+  },
+  {
+    "path": "decompiler/01_EVIDENCIAS/EVIDENCIAS_STRINGS.md",
+    "mode": "100644",
+    "sha": "d7a9fcf5c5f78527ff2c0089fd96fcc60bf0ca73",
+    "size": 4492
+  },
+  {
+    "path": "decompiler/01_EVIDENCIAS/METADADOS_PE.md",
+    "mode": "100644",
+    "sha": "dab85e3f3cd251573b6629539df054845c9b1c6b",
+    "size": 2502
+  },
+  {
+    "path": "decompiler/01_EVIDENCIAS/REGISTRO_EVIDENCIAS_COM.md",
+    "mode": "100644",
+    "sha": "19b9a7aff1bef4e1bbce2b2843f085f7b97a5d5a",
+    "size": 3570
+  },
+  {
+    "path": "decompiler/01_EVIDENCIAS/ctrlCartela15.metadata.txt",
+    "mode": "100644",
+    "sha": "dd4aa63ca24b330ca8c1f4e2139cbc124f21ed0d",
+    "size": 2876
+  },
+  {
+    "path": "decompiler/01_EVIDENCIAS/ctrlPainel.metadata.txt",
+    "mode": "100644",
+    "sha": "b88218b064ee7d990557932231cf6cefc0e5108e",
+    "size": 1355
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/AlteraConfig.stubs.bas",
+    "mode": "100644",
+    "sha": "30914826ac11b5229f8b5b70bc3287d552b8dd92",
+    "size": 962
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/ANALISE_ESTATICA_BINARIOS_2026-12-13.md",
+    "mode": "100644",
+    "sha": "6c28823ad74f9d61a8e09a1f932acf66e66e0f02",
+    "size": 4598
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/CONTRATOS_XREFS_E_FONTES_META.md",
+    "mode": "100644",
+    "sha": "8efc689d3ba1d075490fd41e1a0860adfb2af23b",
+    "size": 10548
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/CONTROLES_E_USO.md",
+    "mode": "100644",
+    "sha": "0eb23b092cb1369c80281f92948f5ae5ace70b2c",
+    "size": 5457
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/DEPENDENCIAS_E_LIMITES.md",
+    "mode": "100644",
+    "sha": "0be569de3d6ad9891dd8942bfb74fce9ccf6d2ea",
+    "size": 3843
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/INVENTARIO_BINARIOS.csv",
+    "mode": "100644",
+    "sha": "ec9aef5807e56f4bb508fdd4d9185770363ca98f",
+    "size": 6164
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/PSEUDOCODIGO_CONTROLES_META.md",
+    "mode": "100644",
+    "sha": "9591d94498c62edc03ac2c4f41ffb2bf2a00a671",
+    "size": 5141
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/README.md",
+    "mode": "100644",
+    "sha": "7ea901ced67573a13579d7461923fa81f0121fec",
+    "size": 3542
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/RECONSTRUCAO_NATIVA_XREFS_META.md",
+    "mode": "100644",
+    "sha": "666b9300ce7e37334e660b8e1c2d01b58afe7d43",
+    "size": 12049
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/RECUPERACAO_CODIGO_NATIVO.md",
+    "mode": "100644",
+    "sha": "73c06adfe755058863426122fda72d1a66c5a805",
+    "size": 3862
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/REFERENCIAS_BINARIOS.csv",
+    "mode": "100644",
+    "sha": "87ae5da49777d21cd8a97c5972378b5065ee2fd0",
+    "size": 3120
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/SASMTP.typelib.md",
+    "mode": "100644",
+    "sha": "d0b6279dad5bb6d5fd98a50fa9f3a746814b3eeb",
+    "size": 2084
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/SHERIDAN_COMPONENTS.typelib.md",
+    "mode": "100644",
+    "sha": "5ec3513f4dfa3048032d90b9da8c57c84bfe0c5d",
+    "size": 1383
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/TRUE_DB_COMPONENTS.typelib.md",
+    "mode": "100644",
+    "sha": "82bb4df51ea6005aa31a1205485f791db712eb8e",
+    "size": 1847
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/TYPELIBS.md",
+    "mode": "100644",
+    "sha": "54ded4d05dae65dcf52ee98a04408dc66ca02427",
+    "size": 6417
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/TYPELIB_MEMBROS_META.csv",
+    "mode": "100644",
+    "sha": "a48a6d0376ccd1e0ee3639dcae1d76bcbecf2cd7",
+    "size": 4618
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/ctrlCartela15.typelib.md",
+    "mode": "100644",
+    "sha": "ba619a0b5bee6e13f83c1e17b6dcd5fbf3b173c3",
+    "size": 2729
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/COM/ctrlPainel.typelib.md",
+    "mode": "100644",
+    "sha": "55c3768691fcf2d500a965e309cbd7bfe7d87d3b",
+    "size": 1920
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/Project.vbp",
+    "mode": "100644",
+    "sha": "e7325ff2f775f6f66f4678b37fb2a9b1443512c0",
+    "size": 1973
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/README_RECONSTRUCAO.md",
+    "mode": "100644",
+    "sha": "abacba122a35f87f9a56e2bb761dc867311f39e0",
+    "size": 25523
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/Rotinas.bas",
+    "mode": "100644",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "size": 0
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/RotinasSQL.bas",
+    "mode": "100644",
+    "sha": "6d8ccbe283da7e64dede0a414430e454f155a427",
+    "size": 141525
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/basCONST.bas",
+    "mode": "100644",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "size": 0
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/basContratosADO.reconstrucao.bas",
+    "mode": "100644",
+    "sha": "88b78538ace945ea9fa9cb91c5c477d420320845",
+    "size": 3102
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/basRotinasBingo.bas",
+    "mode": "100644",
+    "sha": "5ac2c72553da4c0ed3111c2d7a8dc7252e4cfb1d",
+    "size": 67679
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/basSORTEIO.bas",
+    "mode": "100644",
+    "sha": "f51b2cc35fb39bf45a1aaa510354f98eb73c4b2e",
+    "size": 3112
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/basSORTEIO.reconstrucao.bas",
+    "mode": "100644",
+    "sha": "a96bf53c473dcf11b24651ebc4d8d9659261c46e",
+    "size": 2963
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/basSORTEIO.stubs.bas",
+    "mode": "100644",
+    "sha": "8de5b492929909991fcd73bb70f0049973f1b754",
+    "size": 5765
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/basSenhaMes.bas",
+    "mode": "100644",
+    "sha": "0d729dbdc92e46d1cf0e4c05b6d4474af10c273c",
+    "size": 215693
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/ctrlCartela15.123",
+    "mode": "100644",
+    "sha": "1cfec3fbf553e383d34c5e3888557c15bdf652f1",
+    "size": 128894
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/ctrlCartela15.assinaturas.cls",
+    "mode": "100644",
+    "sha": "1f3232fc9fdd25c830ff674f537255515549d177",
+    "size": 4240
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/ctrlCartela15.ctx",
+    "mode": "100644",
+    "sha": "62d84c66472808c22368e66df9b2cdd48becad16",
+    "size": 33734
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/ctrlCartela15.reconstruido.ctl",
+    "mode": "100644",
+    "sha": "c3cdf034392f71e421ae4f2eabdc398fc70ba475",
+    "size": 16152
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/ctrlPainel.123",
+    "mode": "100644",
+    "sha": "a3545c26d3875b93381763109096812722846ad2",
+    "size": 70796
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/ctrlPainel.assinaturas.cls",
+    "mode": "100644",
+    "sha": "4258695c3ad44831de826e1b2d0c8c4e9c430a79",
+    "size": 1581
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/ctrlPainel.ctx",
+    "mode": "100644",
+    "sha": "ad019ab9093794e2da0776ae3001c68ad2dd8ed2",
+    "size": 30164
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/ctrlPainel.reconstruido.ctl",
+    "mode": "100644",
+    "sha": "0d6b638e216511ed08d201fd87ca32f59891a904",
+    "size": 19810
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/envJogoBingo.comandos.csv",
+    "mode": "100644",
+    "sha": "10132d020a9ea42e7222bf8ce84951c0c9bf0d75",
+    "size": 5694
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/envJogoBingo.dsr",
+    "mode": "100644",
+    "sha": "b52f9302fe6d6075eb014c0a453094045d9ea684",
+    "size": 29170
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/envJogoBingo.dsx",
+    "mode": "100644",
+    "sha": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+    "size": 15356
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/envJogoBingo.reconstrucao.md",
+    "mode": "100644",
+    "sha": "fd3e8510bdad272b2787b04ed8699870b3e07d55",
+    "size": 9534
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmConfigGeralRodada.frm",
+    "mode": "100644",
+    "sha": "e6e84ec231d1133e0a1a15da219cd245cbe30600",
+    "size": 239192
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmConfigGeralRodada.frx",
+    "mode": "100644",
+    "sha": "2b6620c11114bf0006bf036088ba75a5f5b38528",
+    "size": 8663
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmDtIniSorteio.frm",
+    "mode": "100644",
+    "sha": "29c3c3d2ad6cb814c78fa66e99b30f2b71964bda",
+    "size": 33233
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmDtIniSorteio.frx",
+    "mode": "100644",
+    "sha": "f390d95ba2d18cc72974245847f68ae001d0c773",
+    "size": 1578
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmFundo.frm",
+    "mode": "100644",
+    "sha": "29d275bd921eaaaf7e20d9c846036c3e3a4c25ec",
+    "size": 3104
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmFundo.frx",
+    "mode": "100644",
+    "sha": "530326801e31b4d8ff79496b3edbf8732120baeb",
+    "size": 19426
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmImgBola.frm",
+    "mode": "100644",
+    "sha": "47b5a115e9e6b6be2bc7e4c620fae3f5ea124473",
+    "size": 25867
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmImgBola.frx",
+    "mode": "100644",
+    "sha": "84a3b3ff6ddb0b347f08a01ce92a0b1d94620fdd",
+    "size": 211078
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmProgramacao.frm",
+    "mode": "100644",
+    "sha": "42e535ab11414f132102f91edf6b1a81dade9f61",
+    "size": 530046
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmProgramacao.frx",
+    "mode": "100644",
+    "sha": "baf66a26e23938ef88d2143886ca481481204c89",
+    "size": 38395
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmProgramacao.reconstrucao.md",
+    "mode": "100644",
+    "sha": "00f1707442c98cecaca69e1e6ff426569dcb5a7f",
+    "size": 12964
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmSelecConfig.frm",
+    "mode": "100644",
+    "sha": "eee9f96f856e15dc0fd37fb130cdf14cb441c23c",
+    "size": 65282
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmSelecConfig.frx",
+    "mode": "100644",
+    "sha": "797e9d660954de867f208ee36cc8fb330528ad45",
+    "size": 22216
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmSenhaMes.frm",
+    "mode": "100644",
+    "sha": "e38dec5408b03b7ed44fd5655a95d02c7be34db7",
+    "size": 21975
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmSorteioRandomico.frm",
+    "mode": "100644",
+    "sha": "325dc3fa76db877deacc3b7f3f4dc51d362e2840",
+    "size": 1440238
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmSorteioRandomico.frx",
+    "mode": "100644",
+    "sha": "31131ad6ae2b9c251ee160c739b4c26f6fc93779",
+    "size": 14949
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmVBGuard.frm",
+    "mode": "100644",
+    "sha": "38554154dc710dffdeb9489585ce55276a343ea4",
+    "size": 46474
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/frmVBGuard.frx",
+    "mode": "100644",
+    "sha": "b5b9a45f31f86ac6a9b80b0f0b50ee1e8e1ea6ab",
+    "size": 5327
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/modVBGuard.bas",
+    "mode": "100644",
+    "sha": "1499290c8f23caf28a52dd247a9e64f4748b3ef7",
+    "size": 42048
+  },
+  {
+    "path": "decompiler/02_CODIGO_RECUPERADO/qryBINGO.bas",
+    "mode": "100644",
+    "sha": "9611d8c76bc6657c6c6f2aab93a6e7615ff6b147",
+    "size": 745101
+  },
+  {
+    "path": "decompiler/03_PSEUDOCODIGO/CONTROLES_ACTIVEX.md",
+    "mode": "100644",
+    "sha": "2f33058a3e1f1af07436009fd086797e48fbb82b",
+    "size": 10921
+  },
+  {
+    "path": "decompiler/03_PSEUDOCODIGO/CORRELACAO_CONTROLES_FRM_TYPELIB.md",
+    "mode": "100644",
+    "sha": "fd0a94d480aaeb7811ad89a1fad5fec54a7251e0",
+    "size": 7245
+  },
+  {
+    "path": "decompiler/03_PSEUDOCODIGO/FLUXO_RODADA.md",
+    "mode": "100644",
+    "sha": "6857407e17ef20871d2b5473c820d54550e60eb9",
+    "size": 2636
+  },
+  {
+    "path": "decompiler/03_PSEUDOCODIGO/SortearTodasBolas.md",
+    "mode": "100644",
+    "sha": "3c3ab053a3e58fb9509898a4a184b349a65f8e56",
+    "size": 2449
+  },
+  {
+    "path": "decompiler/04_SQL/SQL_E_PERSISTENCIA.md",
+    "mode": "100644",
+    "sha": "934fd19d34a06fb1da30660e1e762bf137e6e0e7",
+    "size": 8495
+  },
+  {
+    "path": "decompiler/05_ESTRUTURA/ESTRUTURA_PROVAVEL.md",
+    "mode": "100644",
+    "sha": "f9b05ddba299dff736233b1c2abbe3e00a43367b",
+    "size": 2505
+  },
+  {
+    "path": "decompiler/05_ESTRUTURA/VARIAVEIS_E_CONTROLES.md",
+    "mode": "100644",
+    "sha": "a3d8ec55a3525915ae3a41f73c569d4ed5881f47",
+    "size": 1678
+  },
+  {
+    "path": "decompiler/06_TESTES/MATRIZ_EVIDENCIAS.md",
+    "mode": "100644",
+    "sha": "21e675e2361b78d62f86a25b5cdadd24a8c8aabd",
+    "size": 7883
+  },
+  {
+    "path": "decompiler/07_LACUNAS/LACUNAS_E_LIMITACOES.md",
+    "mode": "100644",
+    "sha": "8c9550a2a761dd611f4428c893cfcc83a70b5c15",
+    "size": 3106
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/README.md",
+    "mode": "100644",
+    "sha": "7f01e191be7033604c5313b8cea1a915ff5992b6",
+    "size": 1107
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/XREF_META_DISPID_EXE.csv",
+    "mode": "100644",
+    "sha": "58b6c77f01ce07be89e5062795901c8117bb9a4a",
+    "size": 477
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlCartela15.Inicializa.asm.excerpt.txt",
+    "mode": "100644",
+    "sha": "aaa9f4af6de5396c96365122cdd2099557c9a93a",
+    "size": 3053
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlCartela15.NumerosCartela.asm.dump.txt",
+    "mode": "100644",
+    "sha": "11ff8e13ffa3686a35ba188f39fa0389d5136451",
+    "size": 11601
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlCartela15.NumerosCartela.bytes.txt",
+    "mode": "100644",
+    "sha": "89df292b4f6163f8a5b106599cb200d70a43497a",
+    "size": 18667
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlCartela15.Sorteado.asm.dump.txt",
+    "mode": "100644",
+    "sha": "8b3e7475a0984003bd8446c1c5958ae9352af482",
+    "size": 23651
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlCartela15.Sorteado.bytes.txt",
+    "mode": "100644",
+    "sha": "f53eba3f955ae132195e0c723901942fad9caade",
+    "size": 38545
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlPainel.Bola.asm.dump.txt",
+    "mode": "100644",
+    "sha": "7ab9694fdb4268a3732404cb6758c3d614858e9e",
+    "size": 12514
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlPainel.Bola.asm.excerpt.txt",
+    "mode": "100644",
+    "sha": "771cf1ac785018cf7dff6b790fbfe7ad5ae9afea",
+    "size": 5291
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlPainel.Bola.bytes.txt",
+    "mode": "100644",
+    "sha": "feebf7390371f3456f434c9935b5e6f9ecb368e5",
+    "size": 20062
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlPainel.ZeraPainel.asm.dump.txt",
+    "mode": "100644",
+    "sha": "f4220ef0a06f7d8ad12d9cd502c9bd37f9ad6e78",
+    "size": 4895
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/ctrlPainel.ZeraPainel.bytes.txt",
+    "mode": "100644",
+    "sha": "fefd1e5b20085d190f6e9392e04a9840869387a3",
+    "size": 7858
+  },
+  {
+    "path": "decompiler/08_DESASSEMBLY/validar_meta_objdump.py",
+    "mode": "100644",
+    "sha": "f1807140f758e9065d2640fc834ce50143e9677f",
+    "size": 2987
+  },
+  {
+    "path": "decompiler/09_SORTEIO/FLUXO_X86_SORTearTodasBolas_SP_SORTEIO.md",
+    "mode": "100644",
+    "sha": "4bad6f2c590380c7173beb6bb73ff9f3a7919b23",
+    "size": 14149
+  },
+  {
+    "path": "decompiler/09_SORTEIO/SP_SORTEIO_ADO_PARAMETERS.csv",
+    "mode": "100644",
+    "sha": "6f2993b9008115e13680c4af36a88c5588705d00",
+    "size": 1561
+  },
+  {
+    "path": "decompiler/10_COMPONENTES/INDICE_DISASSEMBLY_CONTROLES_PROPRIOS.md",
+    "mode": "100644",
+    "sha": "db0a3c65ea20052491cad525cb576b9181c5d6af",
+    "size": 3445
+  },
+  {
+    "path": "decompiler/10_COMPONENTES/INVENTARIO_DLL_OCX_TLB.md",
+    "mode": "100644",
+    "sha": "c3c4225be549ceb966f067701994b0db7c8e6a13",
+    "size": 5759
+  },
+  {
+    "path": "decompiler/10_COMPONENTES/TYPELIBS_E_CONTRATOS_COM.md",
+    "mode": "100644",
+    "sha": "4cb5742571e562766f40c5d67148059dc5d3ae3b",
+    "size": 7162
+  },
+  {
+    "path": "decompiler/11_SQL/ADO_AUXILIARES_PARAMETROS.csv",
+    "mode": "100644",
+    "sha": "cec6d928716ec991759d49e3913b2d96c0aaf6be",
+    "size": 1260
+  },
+  {
+    "path": "decompiler/11_SQL/BOLASRODADA_E_PROCEDURES.md",
+    "mode": "100644",
+    "sha": "1f9d27af28e38a163c0d26ed0d56c21db715a278",
+    "size": 9742
+  },
+  {
+    "path": "decompiler/11_SQL/CONSOLIDACAO_BRANCHES_20261213.md",
+    "mode": "100644",
+    "sha": "c2beccdc2e83a7d07bd3e9823d96ce415ffefbe5",
+    "size": 5953
+  },
+  {
+    "path": "decompiler/11_SQL/ETAPA_01_SP_INTERROMPERODADA.md",
+    "mode": "100644",
+    "sha": "7704bc951b6eac7e6d8157d99e35dd1bfe50b3c5",
+    "size": 3694
+  },
+  {
+    "path": "decompiler/11_SQL/ETAPA_02_SP_RESTARTAVENDARODADA.md",
+    "mode": "100644",
+    "sha": "7f7fbc2579cd39eac48251c4ca5648cb75f13ba8",
+    "size": 2964
+  },
+  {
+    "path": "decompiler/11_SQL/ETAPA_03_SP_ATUSTATUSRODADA.md",
+    "mode": "100644",
+    "sha": "a7b4c409607309c8f1b7b6589e2f4f7ef5486db0",
+    "size": 4797
+  },
+  {
+    "path": "decompiler/11_SQL/ETAPA_04_RODADAS_PAUSADAS.md",
+    "mode": "100644",
+    "sha": "7e4f456df3abc8c5fe02a2ea4bca5d35f37641f3",
+    "size": 3452
+  },
+  {
+    "path": "decompiler/11_SQL/ETAPA_05_CORRELACAO_BOLASRODADA_INTERRUPCAO.md",
+    "mode": "100644",
+    "sha": "5ef877412bf20bea00c3d51c8c043a58f24fa137",
+    "size": 4003
+  },
+  {
+    "path": "decompiler/11_SQL/ETAPA_06_ATOMICIDADE_CONCORRENCIA.md",
+    "mode": "100644",
+    "sha": "48afb75f646a8f86284444c2e4a40c2b3e51a49c",
+    "size": 5227
+  },
+  {
+    "path": "decompiler/11_SQL/ETAPA_07_SP_SORTEIO_PERSISTENCIA.md",
+    "mode": "100644",
+    "sha": "5453f83fc4bc9b96e1787d6795c402339576e189",
+    "size": 6891
+  },
+  {
+    "path": "decompiler/11_SQL/ETAPA_08_EXECUTAVEL_PROCEDURES_AUXILIARES.md",
+    "mode": "100644",
+    "sha": "9bbb35b6c5eb78ac6ebadc6f645cbce04a0fd240",
+    "size": 5995
+  },
+  {
+    "path": "decompiler/11_SQL/INSPECIONAR_DB_BINGO_READONLY.sql",
+    "mode": "100644",
+    "sha": "2a43401e91176859adf2071964249c11a5f14b93",
+    "size": 7292
+  },
+  {
+    "path": "decompiler/11_SQL/RECUPERACAO_SP_SORTEIO_STATUS.md",
+    "mode": "100644",
+    "sha": "b20fa9018d1f676beebbf4b921f9b9caedfabeba",
+    "size": 11879
+  },
+  {
+    "path": "decompiler/12_TESTES/STATUS_EQUIVALENCIA.md",
+    "mode": "100644",
+    "sha": "4a5ded25f29ec6ae9e70c1af67e42517698ef342",
+    "size": 3461
+  },
+  {
+    "path": "decompiler/13_LACUNAS/RECUPERACAO_PENDENTE.md",
+    "mode": "100644",
+    "sha": "67754802d15ec1bc81547d42d3cf3548e12bbe47",
+    "size": 9405
+  },
+  {
+    "path": "decompiler/14_FERRAMENTAS/README.md",
+    "mode": "100644",
+    "sha": "4d894e02b5797b733a0405ca8e88dcf685fc9864",
+    "size": 941
+  },
+  {
+    "path": "decompiler/14_FERRAMENTAS/analisar_typelib_msft.py",
+    "mode": "100644",
+    "sha": "81e7aaf45015c8e9d8fd0580eccab8c2155ffeba",
+    "size": 11061
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/00_INVENTARIO/COBERTURA_ARQUIVOS.csv",
+    "mode": "100644",
+    "sha": "ddcdc4bdc831d0e4b75441a7bb05fd5bd8b939f2",
+    "size": 4325
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/00_INVENTARIO/INVENTARIO_ESTRUTURAL_SENHA.csv",
+    "mode": "100644",
+    "sha": "77d9f7136176a43ccc7676994a3c8364c5a10e7a",
+    "size": 774
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/00_INVENTARIO/MODULOS.csv",
+    "mode": "100644",
+    "sha": "19803528b1b4e0be86e81614e53fcb98c68f482c",
+    "size": 1971
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/00_INVENTARIO/PROCEDIMENTOS_A.csv",
+    "mode": "100644",
+    "sha": "52a7a9b9708f34795bbad8a61f63a072fd056e0c",
+    "size": 7581
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/00_INVENTARIO/PROCEDIMENTOS_B.csv",
+    "mode": "100644",
+    "sha": "531adb7be60b01157e136420a2734f1378806fcc",
+    "size": 9769
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv",
+    "mode": "100644",
+    "sha": "f11532e9ef327dd77486eec0d94ab5f6ffe4b1f9",
+    "size": 22971
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_A_1.txt",
+    "mode": "100644",
+    "sha": "663f2b98fdd484877a9d7ca879ceb5c57a917616",
+    "size": 336017
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_A_2.txt",
+    "mode": "100644",
+    "sha": "374ed9022861c494c4655333bf127899ec3ea34a",
+    "size": 312250
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_A_3.txt",
+    "mode": "100644",
+    "sha": "9ba3bf684baa6ad6703d36af49556887785a3179",
+    "size": 303598
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_A_4.txt",
+    "mode": "100644",
+    "sha": "92ff3404ef28e7f55b61e9ac1e370f90ddce33ef",
+    "size": 94535
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_B_1.txt",
+    "mode": "100644",
+    "sha": "773e7283b098be2a0ad42ab623cd81af5a54106f",
+    "size": 338862
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_B_2.txt",
+    "mode": "100644",
+    "sha": "9e2c49d69c4e3cfd4d577515b14b56fe16739a29",
+    "size": 346134
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_B_3.txt",
+    "mode": "100644",
+    "sha": "ec905886b8b8951aca4445e024cb22a4c7c2519c",
+    "size": 348091
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_B_4.txt",
+    "mode": "100644",
+    "sha": "13f6d878be67988331901e42bfc96e3c885ef54e",
+    "size": 308428
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_B_5.txt",
+    "mode": "100644",
+    "sha": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "size": 347694
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_B_6.txt",
+    "mode": "100644",
+    "sha": "9750fef80ed2686fbb2e166fafa64079d2d2c046",
+    "size": 19533
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/XREF_REL32_A.csv",
+    "mode": "100644",
+    "sha": "688b711ff03f5e58f1d3273c447f043705b1c975",
+    "size": 56451
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/XREF_REL32_B.csv",
+    "mode": "100644",
+    "sha": "a6df2e80344511d6398914643c52b53c9ce21cb9",
+    "size": 62972
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/BINDERS_CORPOS_E_ERROS.md",
+    "mode": "100644",
+    "sha": "bbd991f429f6f87e413e4dddc51c6fcf13c4a8a4",
+    "size": 28212
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/BINDER_CACHE_AND_ERRORS.md",
+    "mode": "100644",
+    "sha": "14ea1bb8e6cab93ea782d408743c80eb79cbf5b4",
+    "size": 7067
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/RUNTIME_VARIANT_RESUME.md",
+    "mode": "100644",
+    "sha": "1e108eb9871a6b997340a3e89be09411929a598e",
+    "size": 2852
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/VBGUARD_RECONSTRUCAO.md",
+    "mode": "100644",
+    "sha": "c9384c528bfd855194e6d2856483fc654de160f4",
+    "size": 3355
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basAdoCacheRecuperado.bas",
+    "mode": "100644",
+    "sha": "9a5c5f3f2b3563bb9ac9da7573a9f3bf3346ab13",
+    "size": 6916
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basAdoCopybacksRecuperados.bas",
+    "mode": "100644",
+    "sha": "8ccc94d66790167b6d15e1baba3f700233c2b16f",
+    "size": 1638
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basBindersAuxiliaresRecuperados.bas",
+    "mode": "100644",
+    "sha": "d7a4a21b30d89b0ffbe42d667625e5452917b545",
+    "size": 3977
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basBindersComandoRecuperados.bas",
+    "mode": "100644",
+    "sha": "0a94607b24cc4e3133748b25efdf616affe09ea6",
+    "size": 2635
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basBindersConsultaRecuperados.bas",
+    "mode": "100644",
+    "sha": "26028f7b64556ff152ef97e466c259733fa0a831",
+    "size": 4158
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basFinalizaRodadaRecuperado.bas",
+    "mode": "100644",
+    "sha": "4c2e2b1c8fba4239107f51904c765543545d6d2f",
+    "size": 1458
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basQryBingoContratos.bas",
+    "mode": "100644",
+    "sha": "9739f6022c95a2b3e643e7499cd485fd39c36ba3",
+    "size": 6909
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basRetornosADORecuperados.bas",
+    "mode": "100644",
+    "sha": "c5b1be58a75892a293bc61b4478e6303191fe73b",
+    "size": 1684
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basVBGuardRecuperado.bas",
+    "mode": "100644",
+    "sha": "9a4936ac5feb6e91b6154d53f110fec112c96b93",
+    "size": 1159
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/PROCEDIMENTOS_RECONSTRUCAO.md",
+    "mode": "100644",
+    "sha": "8488187c5f04726a23b54eaebd3d9d6d1d63e61a",
+    "size": 2952
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/REVISAO_DE_ALIASES.md",
+    "mode": "100644",
+    "sha": "11fb6dba8ae6d4c45a7955ffa2f59b1104d38524",
+    "size": 2070
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CALL_GRAPH.md",
+    "mode": "100644",
+    "sha": "ec154f570865c2a64eaf5dbf9a64b32b913a2c18",
+    "size": 3555
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/REVISAO_DSX_COMPLETO.md",
+    "mode": "100644",
+    "sha": "0e7dbc9d59e553c797f0ea6744367a10b409ba5f",
+    "size": 6006
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/REVISAO_DSX_PREFIXOS.md",
+    "mode": "100644",
+    "sha": "9f02f620fd74a9c6c151f62fc9de913e1de4bb51",
+    "size": 2356
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/basDsxCatalogoRecuperado.bas",
+    "mode": "100644",
+    "sha": "76623eb671de3fbe91d57bb64c4a4ccd0525a6b4",
+    "size": 16503
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/basEnvJogoBingoRecuperado.bas",
+    "mode": "100644",
+    "sha": "57faeb646dd7517822d463e28539977f69e659d0",
+    "size": 605
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/DECLARACOES_PUBLICAS_CONSOLIDACAO.md",
+    "mode": "100644",
+    "sha": "7238de3597f9745f4fcc26b581506151bb14b105",
+    "size": 798
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/REVISAO_COM_VBGUARD.md",
+    "mode": "100644",
+    "sha": "600927a7f2ff8f8cdc8312aa8a00b24f2797be30",
+    "size": 3053
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/REVISAO_CONTROLINFO_COMPLETO.md",
+    "mode": "100644",
+    "sha": "dad24934e4bc53b7e36357fbf346fe93d8a7bc60",
+    "size": 7675
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/REVISAO_FORMULARIOS_AUX.md",
+    "mode": "100644",
+    "sha": "60ff176593554b9a744e4184c2086a317915525e",
+    "size": 8967
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/REVISAO_FRM_VBGUARD.md",
+    "mode": "100644",
+    "sha": "483e7d2db16fabcb14283910b55c3b3568ce7f55",
+    "size": 3564
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/REVISAO_OBJECTINFO_COM.md",
+    "mode": "100644",
+    "sha": "04940236ebc86d5030608ed6c1c72ce31bc27870",
+    "size": 4048
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/REVISAO_TDB_INPUTS_EXTENDER.md",
+    "mode": "100644",
+    "sha": "edc1f3d76b81ed960e025cab73056dd35cdf5293",
+    "size": 5082
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/REVISAO_VISUAIS_DIAGNOSTICO.md",
+    "mode": "100644",
+    "sha": "a6a17ced1311f6fdfdf0a1cec397baebb977b980",
+    "size": 2811
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/basConfigGeralRecuperado.bas",
+    "mode": "100644",
+    "sha": "e312a29acf37718b19d706295d48cec554373ee6",
+    "size": 2827
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/basDtIniRecuperado.bas",
+    "mode": "100644",
+    "sha": "7263711d3797298c49d640bfda2c76c4e2876262",
+    "size": 981
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/basFrmVBGuardRecuperado.bas",
+    "mode": "100644",
+    "sha": "427b8d9fec8a969efdf8639cf2fca60ae6e1488d",
+    "size": 3272
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/basObjectInfoRecuperado.bas",
+    "mode": "100644",
+    "sha": "16cfa3b94707ad3401405b7aca73518dfd160d16",
+    "size": 11736
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/basSelecConfigRecuperado.bas",
+    "mode": "100644",
+    "sha": "05d12e751d888b91741636fd454b06002332ac16",
+    "size": 2051
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/basVBGuardCOMRecuperado.bas",
+    "mode": "100644",
+    "sha": "8fbbbe4a56a130091435b15970d18d3b5229c0b9",
+    "size": 1844
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/FORMULARIOS_AUX/basVisuaisDiagnosticoRecuperado.bas",
+    "mode": "100644",
+    "sha": "4ece06e76758c444e715d7dc75cfd6045325eac1",
+    "size": 2381
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/INICIALIZACAO/MAIN_RECONSTRUCAO.md",
+    "mode": "100644",
+    "sha": "659a49359279f047bd644e18cc7d9fec82f425b8",
+    "size": 4406
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/INICIALIZACAO/basInicializacaoRecuperada.bas",
+    "mode": "100644",
+    "sha": "70aa98c540cdf64c3b11f7c111b93057e90ddcf8",
+    "size": 1137
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/PROGRAMACAO/PROCEDIMENTOS_RECONSTRUCAO.md",
+    "mode": "100644",
+    "sha": "87d066da65e1c3bf9c420cbf3ccc71e088e7eebc",
+    "size": 39197
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/PROGRAMACAO/REVISAO_PROGRAMACAO_AUXILIARES.md",
+    "mode": "100644",
+    "sha": "0623e6fd8e2f46d9c85abf35397e6529f9a51bc6",
+    "size": 9922
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/PROGRAMACAO/basEventosProgramacaoRecuperados.bas",
+    "mode": "100644",
+    "sha": "c7f8332b6f7744f57084d6bb925e9c12c25955d9",
+    "size": 813
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/PROGRAMACAO/basFluxoProgramacaoRecuperado.bas",
+    "mode": "100644",
+    "sha": "5ede1e10e84d6c393529bf30e89f324c7c2dd463",
+    "size": 3287
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/PROGRAMACAO/basProgramacaoEstadoRecuperado.bas",
+    "mode": "100644",
+    "sha": "7fc236fd270478e3e49600ec35bb5ef3240ed2ec",
+    "size": 5452
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS/PROCEDIMENTOS_RECONSTRUCAO.md",
+    "mode": "100644",
+    "sha": "e0071161d904712069e18de4f488bfbb1b796423",
+    "size": 8293
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS/REVISAO_ROTINAS_BINGO.md",
+    "mode": "100644",
+    "sha": "e2165dabcb6279fc69d718f684741380af6ea56d",
+    "size": 3417
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS/basFSQLRecuperado.bas",
+    "mode": "100644",
+    "sha": "73949090c4dd751b8c7e15fe4bac5aba87972453",
+    "size": 1477
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS/basHexLegadoRecuperado.bas",
+    "mode": "100644",
+    "sha": "c106fb4db50b770b63ecab63cb0bcc5b260ffe48",
+    "size": 727
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS/basRotinasBingoRecuperado.bas",
+    "mode": "100644",
+    "sha": "54af65560d93fd1bf6c3a1571a8c440e1ca4e577",
+    "size": 2614
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS/basRotinasFormatacaoRecuperada.bas",
+    "mode": "100644",
+    "sha": "bfb8875a51ab2ecfe98dbac9355630165035f75c",
+    "size": 1338
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS_SQL/PROCEDIMENTOS_RECONSTRUCAO.md",
+    "mode": "100644",
+    "sha": "0419013e891dbccca5eb074abd3d47c5113bf1e0",
+    "size": 8431
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS_SQL/basConfiguracaoVersaoRecuperado.bas",
+    "mode": "100644",
+    "sha": "9c762e46868f5b181ee0ae6d37dec5615c2d3a94",
+    "size": 1196
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS_SQL/basFormataDataRecuperada.bas",
+    "mode": "100644",
+    "sha": "1122b6db76cf71de10cf181cb7e19058def08117",
+    "size": 541
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/CALCVALORES_ANALISE.md",
+    "mode": "100644",
+    "sha": "e9c1b48ee64a45a2c40252ab3f5d919794e9e615",
+    "size": 4655
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/COM_VTABLE_SLOTS.md",
+    "mode": "100644",
+    "sha": "a183e6f12f710a4343a7cb4a55bac8737a743b97",
+    "size": 8864
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/INICIA_FINALIZA_RODADA.md",
+    "mode": "100644",
+    "sha": "1e26cf1b55c9a6178370275df5eac2b5f4417c37",
+    "size": 5530
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/PROCEDIMENTOS_RECONSTRUCAO.md",
+    "mode": "100644",
+    "sha": "6c44ab2e41564d0ebabee3bdf0b3d16079a4dd2d",
+    "size": 101297
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_ARGUMENTOS.md",
+    "mode": "100644",
+    "sha": "fbc0070870bb07b22c8ebb0c9c819403a08e4491",
+    "size": 2742
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_CFG.md",
+    "mode": "100644",
+    "sha": "db8e8928204a9b4e375a345d3ceb8120bbb5776e",
+    "size": 3051
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_COERCAO.md",
+    "mode": "100644",
+    "sha": "4d6d984ab5116d889dbb0801011078a91e6a551a",
+    "size": 3117
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_FLUXO.md",
+    "mode": "100644",
+    "sha": "811144b7bb393ed71b0f59cad74266335cea4d6d",
+    "size": 3152
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_INTEGRADO.md",
+    "mode": "100644",
+    "sha": "1ff25550746a91b7aab783e2843d47e82dadf11d",
+    "size": 2387
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_REAQUISICAO.md",
+    "mode": "100644",
+    "sha": "3344b03415acb82c289bfe763386cf21a31506bf",
+    "size": 3061
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_RESUME_ERL.md",
+    "mode": "100644",
+    "sha": "36530c789d3257a7cd6f572b22ea18a2e3728cc4",
+    "size": 2471
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_STATE_RESUME.md",
+    "mode": "100644",
+    "sha": "4914f7554751fa60c99d8e34dc27568b4d2c9175",
+    "size": 2810
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_VISUAL.md",
+    "mode": "100644",
+    "sha": "a521d31d00cfe5ed56edcc5a85f44a16e6e4bb77",
+    "size": 2846
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_AGENDA_CONSULTAS.md",
+    "mode": "100644",
+    "sha": "48902e00fdd1a2c795dc18686eee144371cfb17b",
+    "size": 6636
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_AGENDA_METHODLINKS.md",
+    "mode": "100644",
+    "sha": "b0b491c85a3d35e83f2529d5efa435d82615e50e",
+    "size": 5687
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_CICLO_METADADOS.md",
+    "mode": "100644",
+    "sha": "a6bbaa01ac98bb1eaedfc9f3e9177f1ce7d823a3",
+    "size": 7903
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md",
+    "mode": "100644",
+    "sha": "b131c3b944fbff9518c8913e1e909ba57b3656cc",
+    "size": 8334
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_METHODLINKS_RUNTIME.md",
+    "mode": "100644",
+    "sha": "bc9e3a106701bb1aefc664647fe4f05fec91034d",
+    "size": 7892
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_PREDICADOS_ADO_IIDS.md",
+    "mode": "100644",
+    "sha": "aaaf47cb2029b33f963758dde26ac8d52e97557c",
+    "size": 8258
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_PRIORITARIA_ESTADO.md",
+    "mode": "100644",
+    "sha": "b8492d2e9f54b687a1305b7f4635a55d7c8640c5",
+    "size": 9141
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_PROPRIEDADES_AGENDA.md",
+    "mode": "100644",
+    "sha": "4ba303e6533e8973773a421c8a261911ca0c166b",
+    "size": 5962
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_TIMER_FLUXOS.md",
+    "mode": "100644",
+    "sha": "215427d1dfd27e81e77476ec4ccb645229fc07ec",
+    "size": 4624
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_TIMER_VALORES.md",
+    "mode": "100644",
+    "sha": "3a98ebe2e7398d6e3e56e4232d89816d9e3e8c0f",
+    "size": 3710
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_VENDA_VISUAL_DSX.md",
+    "mode": "100644",
+    "sha": "53c2adebb8e2040635be4b7f8d868518d56d4c61",
+    "size": 9634
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basAgendaEstadoRecuperado.bas",
+    "mode": "100644",
+    "sha": "11fbaffffd35f29dc92accd5edf1fd1564ff53d7",
+    "size": 3786
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basAgendaLinksRecuperados.bas",
+    "mode": "100644",
+    "sha": "13617ab8f2cf1644bfaa98ee3752bb1dbfeb4cb1",
+    "size": 3428
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basCalcValoresRecuperado.bas",
+    "mode": "100644",
+    "sha": "39dce5eead1f8e09457f84ec02301147276ae327",
+    "size": 6785
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basCicloRodadaRecuperado.bas",
+    "mode": "100644",
+    "sha": "4f5d99cb4a673393a9f5142cf1605e9d9b988ed0",
+    "size": 4134
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basContratosFormLoadRecuperado.bas",
+    "mode": "100644",
+    "sha": "9fad9a3d883b094c39a6d045274ab7bc989e0677",
+    "size": 2053
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basEstadoFormularioRecuperado.bas",
+    "mode": "100644",
+    "sha": "819104961e77b7f6410d3c3ff49411a7a1145c44",
+    "size": 3572
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basEventosFormularioRecuperados.bas",
+    "mode": "100644",
+    "sha": "3895fd8a45f8e79eb105e4604b2665026e75a8a3",
+    "size": 2035
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basEventosSorteioRecuperados.bas",
+    "mode": "100644",
+    "sha": "0b9e020c0449e1dd38d08b3811a855eb46c35035",
+    "size": 3349
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basEventosVisuaisRecuperados.bas",
+    "mode": "100644",
+    "sha": "f95e8b49a8f7064a3858129e41dc60c26a78d8e9",
+    "size": 21441
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basFinalizaRodadaClienteRecuperado.bas",
+    "mode": "100644",
+    "sha": "abe49871b8c4b176e08a8b241adfaa9cd867f322",
+    "size": 2472
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basMetadadosFormularioRecuperado.bas",
+    "mode": "100644",
+    "sha": "7178529177ab098f57756755e7c1086d8c6d51d7",
+    "size": 6742
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basMethodLinksRecuperados.bas",
+    "mode": "100644",
+    "sha": "857a82b31a452064497339f0da896cd5c9fc2d05",
+    "size": 4347
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basPredicadosAdoRecuperados.bas",
+    "mode": "100644",
+    "sha": "8ad52a8e49d1aa583a1a63fa7073b37b95233b5d",
+    "size": 3563
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basPropriedadesAgendaRecuperadas.bas",
+    "mode": "100644",
+    "sha": "057d0652dbd6a2dc4e8be1ab605e215bcc8f6db5",
+    "size": 6344
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basSequenciaSorteioRecuperada.bas",
+    "mode": "100644",
+    "sha": "f96147da182967f7cf41a0d4c81de3c422e01902",
+    "size": 1746
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basTimerComSlotsRecuperados.bas",
+    "mode": "100644",
+    "sha": "a8b161e39b97af0581e36624e2a262a3d8b76256",
+    "size": 1132
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basTimerFluxoRecuperado.bas",
+    "mode": "100644",
+    "sha": "c855b058ea8ce08e65502599bfaf3a7bd51ec549",
+    "size": 4110
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basTimerValoresRecuperados.bas",
+    "mode": "100644",
+    "sha": "0bcbcde302d82f0ac8ed80685f55b55215adc7d2",
+    "size": 2258
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/basVendaVisualContratos.bas",
+    "mode": "100644",
+    "sha": "e884032b45e37ce4e792b30011e2e974b519482f",
+    "size": 5582
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACCESSORS_CALLS_COMPLETO.csv",
+    "mode": "100644",
+    "sha": "9091bad3673b077d456b553efbd4ebf4acbfd080",
+    "size": 37649
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_ARGUMENTOS.csv",
+    "mode": "100644",
+    "sha": "9709bbd1044a327f9cbe69ab7b70338ada1c4773",
+    "size": 497
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_BRANCHES.csv",
+    "mode": "100644",
+    "sha": "ca34d1e3199dc461b636102e00e90a0f39d28ab0",
+    "size": 4497
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_BYTES.csv",
+    "mode": "100644",
+    "sha": "111442596372d03a2854d65d56e3803aad268e87",
+    "size": 1989
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_CALLS.csv",
+    "mode": "100644",
+    "sha": "bcfe0dbb245d6d8d24716492156f9d992f21016c",
+    "size": 11876
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_CFG_BLOCKS.csv",
+    "mode": "100644",
+    "sha": "0f486e84a7338d4291f4bb0db85031a49621f1ed",
+    "size": 7156
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_CFG_EDGES.csv",
+    "mode": "100644",
+    "sha": "e22616772865523c1cc59a6ad71523b4654f6315",
+    "size": 8397
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_CFG_RUNTIME.csv",
+    "mode": "100644",
+    "sha": "e326530613eaedf79f1311c175d7b6bed8f6ba8c",
+    "size": 829
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_COERCAO_DLL.csv",
+    "mode": "100644",
+    "sha": "e4e603dab922a0c5baf829147dbec4adc1df2bc5",
+    "size": 1261
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_COERCAO_PE.csv",
+    "mode": "100644",
+    "sha": "e6f512091075d817abc6bf88cb89819aefc8b265",
+    "size": 243
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_FLUXO_PE.csv",
+    "mode": "100644",
+    "sha": "813dbef8207a984900a8ac4a6ca71d767160b94c",
+    "size": 3018
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_INTEGRADO_FIXTURES.csv",
+    "mode": "100644",
+    "sha": "1780c74c071eea553ff0cf830f5371b5f2be9763",
+    "size": 1052
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_INTEGRADO_ORDEM.csv",
+    "mode": "100644",
+    "sha": "8c41405158b746659eb40afdf84a85e0dbdb6702",
+    "size": 1098
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_METADATA.csv",
+    "mode": "100644",
+    "sha": "2cb7580a6c5fe9240f2558201fa24d4ce06eb76e",
+    "size": 277
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_REAQUISICAO.csv",
+    "mode": "100644",
+    "sha": "6bcfb824c908e3fbae6bcb5dae3ff31da927e33d",
+    "size": 1110
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_REAQUISICAO_PE.csv",
+    "mode": "100644",
+    "sha": "0adb5085698d32cd68697c81e4dc11619a12a242",
+    "size": 10706
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_RECORDSET_STATE_CLOSE.csv",
+    "mode": "100644",
+    "sha": "7172c2878ddf1c942d92aac91f1431a312704c88",
+    "size": 331
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_RESUME_APP_BYTES.csv",
+    "mode": "100644",
+    "sha": "3156666ba3366cd0d03052d604fdda7d295a46fb",
+    "size": 369
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_RESUME_DLL_BYTES.csv",
+    "mode": "100644",
+    "sha": "fa15ea61d6ec88fcf7000368c7514d74b557630d",
+    "size": 969
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_RESUME_ERL.csv",
+    "mode": "100644",
+    "sha": "1f4347af7c8cc7def8eb4ee6a7daff13458cbd05",
+    "size": 4334
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_SQL_EFEITOS.csv",
+    "mode": "100644",
+    "sha": "d4f6d96448dc654512279b10d663a628e7aab08f",
+    "size": 828
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_STATES.csv",
+    "mode": "100644",
+    "sha": "37824cb71d8dfd7451f08b62b6eea408c7932cf0",
+    "size": 2912
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_STATE_AUX.csv",
+    "mode": "100644",
+    "sha": "f92f2ab402b43a34ac3ad093bad85ee25f20105c",
+    "size": 2762
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_STATE_CLOSE_PE.csv",
+    "mode": "100644",
+    "sha": "a78691a754433c3c9bee587aa5670a88cde529aa",
+    "size": 876
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_STRINGS.csv",
+    "mode": "100644",
+    "sha": "29725e462166284d2a8e4c6b534898518d348d74",
+    "size": 485
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_VISUAL_IMPORTS.csv",
+    "mode": "100644",
+    "sha": "eb0a7b5fca7ab6bad6aa679864ebf5ed837080ab",
+    "size": 477
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_VISUAL_PE.csv",
+    "mode": "100644",
+    "sha": "23c9d96b7bc772de8ff9a5a1dabca459c47c4b35",
+    "size": 1199
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ACHA_JOGO_VISUAL_SETTERS.csv",
+    "mode": "100644",
+    "sha": "b2fdb991a2fa2e07dbda5b5c69d15f9fa3a56c0b",
+    "size": 429
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ADO_BYREF_COPYBACK.csv",
+    "mode": "100644",
+    "sha": "a0eb0e91154ffde101e50aa3cb3a8045f23e1f0f",
+    "size": 1290
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ADO_CACHE_LAYOUT.csv",
+    "mode": "100644",
+    "sha": "f6ca04fa98f19955d903bdb369b6c7d8962e2ac0",
+    "size": 3534
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ADO_VBGUARD_RESUME_XREF.csv",
+    "mode": "100644",
+    "sha": "f5883611d6a8602063c7fc5d2b2a16b4d5cc672a",
+    "size": 2207
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/CALCVALORES_FLUXO.csv",
+    "mode": "100644",
+    "sha": "88a6f735a6a96748d76c06be1a34ab5aa7424f66",
+    "size": 11943
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/COMANDOS_ADO.csv",
+    "mode": "100644",
+    "sha": "3e73d5eea3f22bca40c6067f6f8495b2bd457eeb",
+    "size": 6143
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_DISPIDS_CONTROLES.csv",
+    "mode": "100644",
+    "sha": "3790a7e1455dae22d7dd775decb6432e07f33423",
+    "size": 1576
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_LATEID_CORRELACAO.csv",
+    "mode": "100644",
+    "sha": "043a99f319244475829b16b9ce1101b6dc511da2",
+    "size": 25294
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_LATEID_CORRELACAO_V2.csv",
+    "mode": "100644",
+    "sha": "85ac7a698f61dce424aa78620450a51410e01b1a",
+    "size": 41779
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_VTABLE_CALLS_FORM_FLOW.csv",
+    "mode": "100644",
+    "sha": "f8495a75a127734305d09d02d397db6540dbdc6e",
+    "size": 16446
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_VTABLE_CALLS_TIMERS_ADO.csv",
+    "mode": "100644",
+    "sha": "c0cf11b27ebdf60b410455105f7e599fc62d95fb",
+    "size": 53476
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_VTABLE_SLOT_MAP.csv",
+    "mode": "100644",
+    "sha": "de038a03c13b6398ae3e31016ea5eaa7885c715d",
+    "size": 5139
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_VTABLE_SLOT_MAP_FORM_FLOW.csv",
+    "mode": "100644",
+    "sha": "629d29ebaab48c303316835a7be77ac235639791",
+    "size": 4115
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/CONSTANTES_CALCVALORES.csv",
+    "mode": "100644",
+    "sha": "190fc4c0cd9d159ecfc1a17dd0c52bc08cd29857",
+    "size": 6322
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/CONTROLINFO_EXTRACAO_RESUMO.json",
+    "mode": "100644",
+    "sha": "faddea9ce0494780a952644d5a99d9d08b267746",
+    "size": 1217
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_ALIAS_CALLS.csv",
+    "mode": "100644",
+    "sha": "59adbc38b2692f33475ad2cfd2a789ad5b6d61b4",
+    "size": 1967
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_CALL_GRAPH.csv",
+    "mode": "100644",
+    "sha": "259e40422a3645c7d35663a921bd3f8d8924d9dc",
+    "size": 34149
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_CONNECTION_CALLS.csv",
+    "mode": "100644",
+    "sha": "3c031246d15b6d2080d2faa886c911cd9a3f8b99",
+    "size": 399
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_CONTROLINFO.csv",
+    "mode": "100644",
+    "sha": "50b6d90e53445a6c8198f09a7bada78ce31d396c",
+    "size": 1725
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_GLOBAL_XREF.csv",
+    "mode": "100644",
+    "sha": "45b5b195ed800f475275326d289cdbfd639c629c",
+    "size": 5834
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_CALLS_CORROBORADOS.csv",
+    "mode": "100644",
+    "sha": "7ab2684d4e030db1af86bb456d1609357a5bc4cd",
+    "size": 1934
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_CALLS_CORROBORADOS_V2.csv",
+    "mode": "100644",
+    "sha": "63a008b63831b55aebdf0652f02fda4340c3099e",
+    "size": 3994
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_CALL_COVERAGE.csv",
+    "mode": "100644",
+    "sha": "aed53db90e619b43b322486c07b474af9069e339",
+    "size": 3265
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_COMANDOS_COMPLETO.csv",
+    "mode": "100644",
+    "sha": "b77d54286ef75dc7b0a5e150bb482c3ecbab19d9",
+    "size": 7826
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_COMANDOS_XREF_CANDIDATOS.csv",
+    "mode": "100644",
+    "sha": "4a3ed45c976352171fe909f0005ecd7b15264fe9",
+    "size": 6019
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_PARAMETROS_COMPLETO.csv",
+    "mode": "100644",
+    "sha": "c698f5f8a514e65ac212ac6fef7905b59d5eac35",
+    "size": 19122
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_PARAMETROS_REGISTROS.csv",
+    "mode": "100644",
+    "sha": "7d7b067e3a0990d3b9b0d4372bea0cbfbabdc4bf",
+    "size": 10528
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_PREFIXOS_COMANDO.csv",
+    "mode": "100644",
+    "sha": "94efa41e0d14176375736e0ff9754d9c9c5dc5fa",
+    "size": 11338
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_RECORDSET_COMMANDS.csv",
+    "mode": "100644",
+    "sha": "b1dc2b354f825253dd2e78235f98dcd395dc06e9",
+    "size": 3706
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORMULARIOS_AUX_VARIAVEIS.csv",
+    "mode": "100644",
+    "sha": "6204bbee03ec1367d1f36c575250e92f37658588",
+    "size": 477
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_AGENDA_CALLS.csv",
+    "mode": "100644",
+    "sha": "de310b7ded15d6668ccefb16d16bd87af2a94e65",
+    "size": 1025
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_AGENDA_CALLS_V2.csv",
+    "mode": "100644",
+    "sha": "e3f81e0df40d7653fc00d92d711f177ade4c1640",
+    "size": 345
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_CAPTION_CALLS.csv",
+    "mode": "100644",
+    "sha": "6de0cd4f9713e59dcdab094e6619dc622368dccc",
+    "size": 1709
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_IID_SLOTS_RESOLVIDOS.csv",
+    "mode": "100644",
+    "sha": "d88f4ea108930cd9ffe9467e6a031c892d02bcbf",
+    "size": 458
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_LOAD_PARAMETROS.csv",
+    "mode": "100644",
+    "sha": "6265eee171afe35f57ef7980751a91a5a18c7e7e",
+    "size": 1203
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_METHODLINKS.csv",
+    "mode": "100644",
+    "sha": "1beb928aa46f0cd5683a1c3b33c9b212aaf53136",
+    "size": 9734
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_METHODLINKS_CALLSITE_ANCHORS.csv",
+    "mode": "100644",
+    "sha": "51effb0c4a57feaadb6f091a65917cb434ea121a",
+    "size": 466
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_METHODLINKS_V2.csv",
+    "mode": "100644",
+    "sha": "32e7a60445085183254feb62479b13dd971f40e7",
+    "size": 18213
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_METHODLINKS_V3.csv",
+    "mode": "100644",
+    "sha": "ef51c767917de5ab3867f2cb11a44621ab38c25d",
+    "size": 20073
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_METHODLINKS_V4.csv",
+    "mode": "100644",
+    "sha": "2bf9a7b909127c2ccb49187c8d11c6b5c10b9ab4",
+    "size": 20693
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_PUBLIC_FUNCDESC.csv",
+    "mode": "100644",
+    "sha": "979543490b02a1523ab21f8d043bfac4604e6da7",
+    "size": 392
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_PUBLIC_PROPERTIES.csv",
+    "mode": "100644",
+    "sha": "b23b8c67e354a34faec2c7cd1582ad5e2a39c667",
+    "size": 2145
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_SLOT_CALLS_PRIORITARIOS.csv",
+    "mode": "100644",
+    "sha": "734c13f320bf92f9b903cd143062399345b1f196",
+    "size": 531
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_VARIAVEIS_NATIVAS.csv",
+    "mode": "100644",
+    "sha": "753227c410a0785ba43350b40e8a46531efd8a8b",
+    "size": 2912
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/GLOBAL_004DC038_XREF.csv",
+    "mode": "100644",
+    "sha": "2c3675a06bd971e7dd79d49d8f7f2cc81362466b",
+    "size": 631
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/GRID_DISPIDS.csv",
+    "mode": "100644",
+    "sha": "8eaa69be65030df65fcfc8cbc708aa335a4a7d0f",
+    "size": 538
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/GUI_DEFAULT_IIDS.csv",
+    "mode": "100644",
+    "sha": "82ad85156c617fcf2cb5d30f0471ba86a7a1465b",
+    "size": 1481
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/HABILITAR_0049E0A0.csv",
+    "mode": "100644",
+    "sha": "df3c6badf7fc3021a2086696bb0ce2f0fc953509",
+    "size": 1708
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/IID_PENDENTES_XREF.csv",
+    "mode": "100644",
+    "sha": "22cc804423fa99d72ff2cffc0cab6b5568f11513",
+    "size": 380
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/LABEL_REFRESH_CALLS.csv",
+    "mode": "100644",
+    "sha": "d0f65ed941fdb2532c69e51b020abf2d9ea4f6b9",
+    "size": 1431
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/LIMPA_TELA_EXTRA.csv",
+    "mode": "100644",
+    "sha": "e70827f22a1049dca9d3c728d22869ccc4801ebc",
+    "size": 640
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/OBJECTINFO_CONTROLES.csv",
+    "mode": "100644",
+    "sha": "186a8593367f17db6c91a2f0f3874af954aaf205",
+    "size": 1219
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/OBJECTINFO_CONTROLES_COMPLETO.csv",
+    "mode": "100644",
+    "sha": "2cf9ff72a62d239b2d05789f531102617f755f49",
+    "size": 23897
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/PARAMETROS_ADO.csv",
+    "mode": "100644",
+    "sha": "a4149220073ee6f420f134936cae446b9572a99c",
+    "size": 2696
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/PROGRAMACAO_PARAMETROS.csv",
+    "mode": "100644",
+    "sha": "91b18703bb11dc8cff8d9907f3449d89923758a4",
+    "size": 390
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/PROGRAMACAO_VARIAVEIS_NATIVAS.csv",
+    "mode": "100644",
+    "sha": "577a4c00b33aa8d418a710b2ebc88feb9b8dcb17",
+    "size": 330
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/SHERIDAN_DATAWIDGETS_VARIAVEIS.csv",
+    "mode": "100644",
+    "sha": "654c17de7fca346c47d46e642461f646170e4594",
+    "size": 20932
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/SHERIDAN_TYPELIB_MEMBROS.csv",
+    "mode": "100644",
+    "sha": "f186dcc997b557cb69885fe5f5f0fef2e2d6a90b",
+    "size": 113234
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/SP_SORTEIO_CALL_004D13CF.csv",
+    "mode": "100644",
+    "sha": "8debf654ae14eb383fc42e65c51cf206f6c5b793",
+    "size": 481
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/TDB_INPUT_EXTRACAO_RESUMO.json",
+    "mode": "100644",
+    "sha": "b59ce040972687b82a55265d29e42f2064812f93",
+    "size": 2988
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/TDB_INPUT_MEMBROS.csv",
+    "mode": "100644",
+    "sha": "8b18f8212ba86aedcac5d882e1e5976c3df526ba",
+    "size": 230041
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/TDB_INPUT_TYPEINFOS.csv",
+    "mode": "100644",
+    "sha": "d11fd2789dc2212b27d84383773d00eae6158567",
+    "size": 18930
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/TIMER_ENABLED_VALORES.csv",
+    "mode": "100644",
+    "sha": "d617e7a4c05f9ea79e29919cda37db95292b1ea4",
+    "size": 2310
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/TIMER_FLUXOS.csv",
+    "mode": "100644",
+    "sha": "483c7fd5311c441e0c0345c0d10d462977d20813",
+    "size": 1341
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/TRUE_DB_GRID_MEMBROS_DECODE.csv",
+    "mode": "100644",
+    "sha": "9ca68e102bc1f8d153841d45cf57d90f02b45c0a",
+    "size": 22209
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/TRUE_DB_GRID_MEMBROS_RAW.csv",
+    "mode": "100644",
+    "sha": "0ab9326696400cdbb87e6cca140cf6a9322c80fd",
+    "size": 31420
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/desmontar_pe.py",
+    "mode": "100644",
+    "sha": "9a007ca8c6cc1cb09495ded7472d82dce1c64268",
+    "size": 4052
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/extrair_parametros_dsx.py",
+    "mode": "100644",
+    "sha": "19b6b6d863640a5f9580da62038aaca4d2b107ac",
+    "size": 3107
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py",
+    "mode": "100644",
+    "sha": "eeed755db9ef60fd6f9fc5bc444d0a89bc607273",
+    "size": 1549
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/PE_ESTADO_REVISAO.csv",
+    "mode": "100644",
+    "sha": "6fe059252c31340d1a152103e68942b34c0b54fa",
+    "size": 972
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/PE_EVENTOS_PROGRAMACAO_REVISAO.csv",
+    "mode": "100644",
+    "sha": "b5111446c9008060648723a92501842f86b4c7b5",
+    "size": 1401
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/PE_EVENTOS_VISUAIS_BINDERS.csv",
+    "mode": "100644",
+    "sha": "c3633ddfaf786f2b7324d258b51419725128c22f",
+    "size": 14045
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_AGENDA_CONSULTAS.json",
+    "mode": "100644",
+    "sha": "b9766593c698db24afc7c18284c502137bf541c9",
+    "size": 1395
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_CICLO_METADADOS.json",
+    "mode": "100644",
+    "sha": "34a16f0eabe569fd33c28eeb6d9dc2bc628a9ac4",
+    "size": 1541
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_CONTRATOS.json",
+    "mode": "100644",
+    "sha": "1629250d5ecbac04a4fc94971636b6d0e58a5880",
+    "size": 160
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_DSX_PARAMETROS.json",
+    "mode": "100644",
+    "sha": "e2fdf2ace404a9b1135daa134f786452d39dd992",
+    "size": 524
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_EVENTOS_VISUAIS_BINDERS.json",
+    "mode": "100644",
+    "sha": "bcbd0ccd4bc2807d21c4bd17e94994bda11ceaa9",
+    "size": 1572
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_EVIDENCIAS_142.json",
+    "mode": "100644",
+    "sha": "8ff2c422708809e06427c636e8e6ad50e057f47a",
+    "size": 2375
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_MANIFESTO_142.json",
+    "mode": "100644",
+    "sha": "f43782552cbfee2841d27837dd113bb0c1e3341e",
+    "size": 428
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_MAPAS.json",
+    "mode": "100644",
+    "sha": "76f6b199e9be352b5067479caa7e727f5b1a7880",
+    "size": 1926
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_PROGRAMACAO_AUXILIARES.json",
+    "mode": "100644",
+    "sha": "f2d9f8c85279824a87297d7d3951ef8c78915e42",
+    "size": 1543
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_RECONSTRUCAO_20261213.json",
+    "mode": "100644",
+    "sha": "40f805bbcf29a99c712856b1390ea977610dc829",
+    "size": 1220
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/VALIDACAO_REVISAO_PRIORITARIA.json",
+    "mode": "100644",
+    "sha": "ec1142bf9452572dc5813aa16110af2786451fe1",
+    "size": 1473
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/basTesteCacheVBGuard.bas",
+    "mode": "100644",
+    "sha": "3fe31210e887e75631c80dd9bcc229e0db19d36a",
+    "size": 1563
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/basTesteCalcValores.bas",
+    "mode": "100644",
+    "sha": "3be6d76e0c397c60524578c4d0b1bdef50340ffe",
+    "size": 2448
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/basTesteCicloMetadados.bas",
+    "mode": "100644",
+    "sha": "074a6d1ece6edf7ad26e9d345b3cc84b1f858164",
+    "size": 1930
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/basTesteEventosVisuais.bas",
+    "mode": "100644",
+    "sha": "c65e332a4c3b0ddeb3f5d4191ec8191f15842c9d",
+    "size": 2306
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/basTesteFinalizacao.bas",
+    "mode": "100644",
+    "sha": "6b09ae2f926fbb8b1e5bc93ac74db3614a8cac2c",
+    "size": 778
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/basTesteProgramacaoAuxiliares.bas",
+    "mode": "100644",
+    "sha": "d60d77394945140c9be636ea8a1d85d780fc420b",
+    "size": 2341
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/05_TESTES/basTesteReconstrucao.bas",
+    "mode": "100644",
+    "sha": "8d0ff89fc337fdda899caa69dbfccac88b511468",
+    "size": 1819
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+    "mode": "100644",
+    "sha": "2987f6bad4831f091c063948ac15b4a8463ae3b6",
+    "size": 7994
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/PROBE_RUNTIME/ProbeRuntime.vbp",
+    "mode": "100644",
+    "sha": "8043f3d53f29aeedc0335d385ba9895890243d54",
+    "size": 179
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/PROBE_RUNTIME/basProbeRuntime.bas",
+    "mode": "100644",
+    "sha": "79cc3db292089496cda0c4357cb52e05880fb300",
+    "size": 2014
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/README.md",
+    "mode": "100644",
+    "sha": "734f95bbb902d3608f42a90399fee66deb75b25e",
+    "size": 13543
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/REVISAO_ADO_VBGUARD_DSX_142.md",
+    "mode": "100644",
+    "sha": "96208bd7469e23f35c419d896685e7949f69a2b9",
+    "size": 5543
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/REVISAO_RUNTIME_RECORDSET_DSX.md",
+    "mode": "100644",
+    "sha": "78351dac1695bfb8301fb4f71707535a86fcab3d",
+    "size": 5084
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/SorteioEquivalencia.vbp",
+    "mode": "100644",
+    "sha": "1978f28e7ef61e8c4261d818e17d5ba8826884d7",
+    "size": 5304
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_ARGUMENTOS.json",
+    "mode": "100644",
+    "sha": "855a25b3320cd9acc03c5dbc8fd3747da23a97b4",
+    "size": 758
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_CFG.json",
+    "mode": "100644",
+    "sha": "1701e0083e4d572f9cfd91965ce0decb2a711271",
+    "size": 1144
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_COERCAO.json",
+    "mode": "100644",
+    "sha": "b3c3ba14369612c94ea638f1d1da96dafb8de6b3",
+    "size": 1023
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_FLUXO.json",
+    "mode": "100644",
+    "sha": "516b6baa46bcd18c8a109a16998679d275985b52",
+    "size": 928
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_INTEGRADO.json",
+    "mode": "100644",
+    "sha": "65df57663d9849b77090600f731019d793410ed2",
+    "size": 1057
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_REAQUISICAO.json",
+    "mode": "100644",
+    "sha": "2f29911a3abf209b32da2dd59d62cce690095cec",
+    "size": 1259
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_RESUME_ERL.json",
+    "mode": "100644",
+    "sha": "e9f66658d6880e84b43b76c4cd83fa60ef751431",
+    "size": 1223
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_STATE_RESUME.json",
+    "mode": "100644",
+    "sha": "8519c4f54e539e24b9a656335488759369bf0325",
+    "size": 969
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_VISUAL.json",
+    "mode": "100644",
+    "sha": "c95c2d3fd7b5fac4b1813d7ccf3b05e1c9b00a32",
+    "size": 980
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_AGENDA_METHODLINKS.json",
+    "mode": "100644",
+    "sha": "0d5b4922b46757e60a25d66954028c03b130b616",
+    "size": 844
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_COM_VBGUARD.json",
+    "mode": "100644",
+    "sha": "08035c70606941a3bff5a94a070830b617a3390a",
+    "size": 2636
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_CONTROLINFO_COMPLETO.json",
+    "mode": "100644",
+    "sha": "7a2e846caaad3d039f1d6e078db2712902a66d28",
+    "size": 4765
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_DE_ALIASES.json",
+    "mode": "100644",
+    "sha": "0d86cd33f37e348fe39e719f9fe991b5faf02e59",
+    "size": 932
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_DE_CALL_GRAPH.json",
+    "mode": "100644",
+    "sha": "b3d9310dc28d61c6ffc16905bf98ba7687a60198",
+    "size": 3114
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_DSX_COMPLETO.json",
+    "mode": "100644",
+    "sha": "4db638682729660a4fc27a39733b444a53f09999",
+    "size": 1263
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_DSX_PREFIXOS.json",
+    "mode": "100644",
+    "sha": "8f57a1f00ec4a8cbb77aa58e603b0e9a445526d7",
+    "size": 930
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_FORMULARIOS_AUX.json",
+    "mode": "100644",
+    "sha": "68d574f9151dca9f614a27e0e095463358f5087e",
+    "size": 11628
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_FRM_VBGUARD.json",
+    "mode": "100644",
+    "sha": "83b2226db481332f36c4a685312a78fdcf8cffab",
+    "size": 2818
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_HARNESS.json",
+    "mode": "100644",
+    "sha": "22435d8ca8f6b4de2d86466ec652354992855dad",
+    "size": 2644
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_HARNESS_ADO_FLUXO.json",
+    "mode": "100644",
+    "sha": "98e55ee980e9b1977a3b9ab1ba8f5bf4c7b3da59",
+    "size": 8074
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_HARNESS_RECORDSET.json",
+    "mode": "100644",
+    "sha": "5e84ee088e525601624cef3149621f26652a388b",
+    "size": 10459
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_METHODLINKS_RUNTIME.json",
+    "mode": "100644",
+    "sha": "fd8ab3f9d7843465a3cf87a558602e26e8c64629",
+    "size": 1084
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_MODELO_CURRENCY.json",
+    "mode": "100644",
+    "sha": "5b4a12b8110c4d07403658b5bbd8c67b814966a0",
+    "size": 26190
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_MODULOS.json",
+    "mode": "100644",
+    "sha": "8e15255238ef12488ee9ea0b64a4bb52c959e8ed",
+    "size": 3546
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_OBJECTINFO_COM.json",
+    "mode": "100644",
+    "sha": "b17d49c1ac369595850e5abaa273081cc6dc060c",
+    "size": 4268
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_PREDICADOS_ADO_IIDS.json",
+    "mode": "100644",
+    "sha": "5a575cf62b925637d96c562f232acedf77a61a66",
+    "size": 1072
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_PROPRIEDADES_AGENDA.json",
+    "mode": "100644",
+    "sha": "5b902bd1b6d4b9c2556135e529d500d18d343a47",
+    "size": 1367
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_ROTINAS_BINGO.json",
+    "mode": "100644",
+    "sha": "289d20303af71aff4e4bdca5447ddae462591039",
+    "size": 2435
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_TDB_INPUTS_EXTENDER.json",
+    "mode": "100644",
+    "sha": "da438a6b506d0bc810a87757164974f55a45c953",
+    "size": 6447
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_TIMER_FLUXOS.json",
+    "mode": "100644",
+    "sha": "4348b90180c53729fa0520a49e1ac606dbabe967",
+    "size": 981
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_TIMER_VALORES.json",
+    "mode": "100644",
+    "sha": "fdbccb2f6a3156196c6eda0b2308c909d7c0c60f",
+    "size": 844
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_VENDA_VISUAL_DSX.json",
+    "mode": "100644",
+    "sha": "a91b5f77e7eb959afe135b992c3dad324199c525",
+    "size": 1829
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/VALIDACAO_VISUAIS_DIAGNOSTICO.json",
+    "mode": "100644",
+    "sha": "fa6eda1d9fd3961f3e7d0663ff4200500ba24aed",
+    "size": 1780
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivADO.bas",
+    "mode": "100644",
+    "sha": "cd89cdb276115c2cb69ab9519a3ad4cdf3739388",
+    "size": 5565
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivAgendaLinks.bas",
+    "mode": "100644",
+    "sha": "c7d5fb66c1ede429b5ca0472f147d02d87d3e94f",
+    "size": 5189
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivControlesCompletos.bas",
+    "mode": "100644",
+    "sha": "b1909852a2692708468352f2dfd26a8f2a3a2b7a",
+    "size": 12509
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivDsxCatalogo.bas",
+    "mode": "100644",
+    "sha": "cea6b1d8fab46d342952f766b6592db9dd4ad642",
+    "size": 47255
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivFluxoFormulario.bas",
+    "mode": "100644",
+    "sha": "289bba6e7ed3e49b0acd5826b23234e49d790fdb",
+    "size": 1583
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivFormulariosAux.bas",
+    "mode": "100644",
+    "sha": "b16b2a3c705680df1c3d871236905b3a06067803",
+    "size": 3553
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivFrmVBGuard.bas",
+    "mode": "100644",
+    "sha": "209eb9e9191fd69224f7fa9cd463e063d8ef6d09",
+    "size": 2541
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivMain.bas",
+    "mode": "100644",
+    "sha": "81c5029536e1e7f113f545b0854a019373a2f795",
+    "size": 14023
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivMethodLinks.bas",
+    "mode": "100644",
+    "sha": "9a2c323126c1bfc0af40c3346ac7fa5f46f1f678",
+    "size": 5325
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivObjectInfo.bas",
+    "mode": "100644",
+    "sha": "469c9f45a8eac98091bb97a56e431943533c9dd6",
+    "size": 2222
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivPredicadosAdo.bas",
+    "mode": "100644",
+    "sha": "baaf48d30c6fa78ae3e5743f47560b4b5ff5ff53",
+    "size": 4483
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivPropriedadesAgenda.bas",
+    "mode": "100644",
+    "sha": "a511908cade4cad621c0eb48def9094cca751d73",
+    "size": 6461
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivRecordset.bas",
+    "mode": "100644",
+    "sha": "271bdf29f553efb6488e32db0acf37d4611daefa",
+    "size": 4637
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivRotinasBingo.bas",
+    "mode": "100644",
+    "sha": "fbd5fab94ae525ca7b429551dc4a07f15f1d79cf",
+    "size": 3046
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivRuntimeProbes.bas",
+    "mode": "100644",
+    "sha": "a7757007fb40d823d38a5ef378408bbef64b8321",
+    "size": 1195
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivSuites.bas",
+    "mode": "100644",
+    "sha": "b4af3a6764740bfbaad032f31c19b759ad5a0c8a",
+    "size": 21621
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivTDBInputs.bas",
+    "mode": "100644",
+    "sha": "4441870a43e85461f3367d5b3a4bdd44c7a73a71",
+    "size": 3948
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivTimerFluxo.bas",
+    "mode": "100644",
+    "sha": "ea48050632ef6e5ce40030786c692d20a676ed6e",
+    "size": 3521
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivTimerValores.bas",
+    "mode": "100644",
+    "sha": "c3e11d97dda39a60ddd366ef30e582f2c6a79769",
+    "size": 3634
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivVBGuardCOM.bas",
+    "mode": "100644",
+    "sha": "830b44b1f520ca93cb3584c05e91b34d0a77f93a",
+    "size": 1524
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivVendaVisual.bas",
+    "mode": "100644",
+    "sha": "f05f787928304ea804232340af0a54036f179170",
+    "size": 5765
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/basEquivVisuaisDiagnostico.bas",
+    "mode": "100644",
+    "sha": "0712fd1a5bcbc312d9111e58717847abf11aeac4",
+    "size": 1638
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/clsAdoComandoMock.cls",
+    "mode": "100644",
+    "sha": "f7e407c72741121cb0e9d75b4dae98e4bbf8e5da",
+    "size": 1539
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/clsAdoFabricaMock.cls",
+    "mode": "100644",
+    "sha": "b12471f9cb3c212c207cbf97628e7b17910369af",
+    "size": 957
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/clsAdoFieldMock.cls",
+    "mode": "100644",
+    "sha": "90bb3f245365e326c992802a44c31b3842c726eb",
+    "size": 569
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/clsAdoFieldsMock.cls",
+    "mode": "100644",
+    "sha": "f9dddf02dd3707898d76243ce736ffacadbeb650",
+    "size": 958
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/clsAdoParametroMock.cls",
+    "mode": "100644",
+    "sha": "cd793bc720da5cc9c7176fb2034ea821595fafd9",
+    "size": 713
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/clsAdoParametrosMock.cls",
+    "mode": "100644",
+    "sha": "f587a4d26205da34ce4e869f09a658bfeb149d6e",
+    "size": 872
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/clsAdoRecordsetMock.cls",
+    "mode": "100644",
+    "sha": "e155c1324979e5926da95d19e4dbb00c98f8a99e",
+    "size": 3560
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/clsControleMock.cls",
+    "mode": "100644",
+    "sha": "31d38f6e84e7838ea5d80c525f5f9e3516631c3f",
+    "size": 899
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/README.md",
+    "mode": "100644",
+    "sha": "06d86d66c55346b5c4cc7de3063804c096535f29",
+    "size": 43238
+  },
+  {
+    "path": "decompiler/15_SORTEIO_EXE/ULTIMO_PONTO.md",
+    "mode": "100644",
+    "sha": "982f28998307181fa9688f877a8dbda7b816da60",
+    "size": 12022
+  },
+  {
+    "path": "decompiler/ALGORITMO_SORTEAR_TODAS_BOLAS.md",
+    "mode": "100644",
+    "sha": "bb5e2caf87ba746682509fb22ff3a1e99119836a",
+    "size": 2273
+  },
+  {
+    "path": "decompiler/ENGENHARIA_REVERSA_DLL_COM_ACTIVEX.md",
+    "mode": "100644",
+    "sha": "9fcbbe8f2a74296c64eb3d2ef3d01bd7399af9a9",
+    "size": 1485
+  },
+  {
+    "path": "decompiler/ENGENHARIA_REVERSA_EXE.md",
+    "mode": "100644",
+    "sha": "628ab4a5eafa37cd429d9abb01b2b6a6f7542a6f",
+    "size": 2325
+  },
+  {
+    "path": "decompiler/ENGENHARIA_REVERSA_SQL.md",
+    "mode": "100644",
+    "sha": "ca12fc708d96b1e18ad8afd7fb09a29ebfe3cfe2",
+    "size": 1142
+  },
+  {
+    "path": "decompiler/MAPA_DEPENDENCIAS.md",
+    "mode": "100644",
+    "sha": "b0ac4360deb3d7bb869cef070f55b7e84cdfade4",
+    "size": 1226
+  },
+  {
+    "path": "decompiler/MATRIZ_EQUIVALENCIA.md",
+    "mode": "100644",
+    "sha": "e60058ec639f333e6cf7cc9fac6561d5a8fad6e6",
+    "size": 1347
+  },
+  {
+    "path": "decompiler/MATRIZ_RISCOS.md",
+    "mode": "100644",
+    "sha": "9efeb3b993cf1f79286e71263bf53362751d31bb",
+    "size": 1463
+  },
+  {
+    "path": "decompiler/PERSISTENCIA_BOLAS_RODADA.md",
+    "mode": "100644",
+    "sha": "65531034cec6ea0fd42f8e21ca817f335aafa7df",
+    "size": 1349
+  },
+  {
+    "path": "decompiler/README.md",
+    "mode": "100644",
+    "sha": "6b1981e1e102d93c36a65ae8ef6e8fcbb840719c",
+    "size": 9823
+  },
+  {
+    "path": "decompiler/RECONSTRUCAO_SORTEIO.md",
+    "mode": "100644",
+    "sha": "3396baae312d2aa0d06c28cdbea8e74442ad44e6",
+    "size": 2189
+  },
+  {
+    "path": "decompiler/REGRAS_NEGOCIO.md",
+    "mode": "100644",
+    "sha": "65927bdba368778c48ee71412a5cf69e3aaaf3c3",
+    "size": 1102
+  },
+  {
+    "path": "decompiler/RELATORIO_DESCOMPILACAO.md",
+    "mode": "100644",
+    "sha": "7931160bb9fae0f6eeea2cfed696a3210270ee75",
+    "size": 3314
+  },
+  {
+    "path": "decompiler/RELATORIO_FINAL_AUDITORIA.md",
+    "mode": "100644",
+    "sha": "64a24b4d8aec1b6be225d2fa12635aa71c382377",
+    "size": 6869
+  },
+  {
+    "path": "decompiler/TESTES_REGRESSAO.md",
+    "mode": "100644",
+    "sha": "f6d5a2d933617bc759a76c70f28694fc31474243",
+    "size": 1687
+  }
+]
