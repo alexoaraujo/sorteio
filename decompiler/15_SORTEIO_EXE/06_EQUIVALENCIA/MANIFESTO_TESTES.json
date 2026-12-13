@@ -493,5 +493,12 @@
     "passed": 10,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_msderun_dispatch": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_DISPATCH.json",
+    "slots_resolved": 7,
+    "final_vtable_positions": 10,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

@@ -247,3 +247,12 @@ CreateInstance slot +0Ch em 6606E503. O ramo de 66068EFE que chama 660099B4 pass
 ## PRÓXIMO PONTO DE RETOMADA
 
 Desmontar callback MSDERUN 57204458 e construtor subsequente; localizar QI/IDispatch públicos e consumidores do recurso DE. Rastrear bit1 de arg+28h, identidade entry+74h e fluxo de argumentos, +40/+48/+4Ch; confirmar MethodLinks +6F8/+6FC e resolver 11 receptores e 12 comandos sem recordset. Preservar fontes, demais prioridades e bancada até prova.
+
+
+## Revisão construtor MSDERUN e IDispatch
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_MSDERUN_DISPATCH.md), [slots](03_CONTRATOS/DE_MSDERUN_DISPATCH_SLOTS.csv), [layout](03_CONTRATOS/DE_MSDERUN_OBJECT_LAYOUT.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_DISPATCH.json). 7/7 destinos, 10 vtables finais, GetIDsOfNames e Invoke revisados; coleção +64h/+6Ch com registros 28h. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 previstas/0 executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Desmontar 5720334A, 57203627, 572056E7, 572010A0, 57201465 e localizar produtores da coleção +64h/+6Ch; cruzar nomes e DISPIDs com DSX, revisar QI 57204A04 e GetTypeInfo 5720285C. Manter demais prioridades do marcador anterior.
