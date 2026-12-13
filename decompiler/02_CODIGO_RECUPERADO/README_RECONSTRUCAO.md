@@ -106,3 +106,15 @@ O export qryBINGO.bas rotula o VA 0x004A3EE0 como Proc_11_5, enquanto a matriz/i
 ## Proveniência dos exports
 
 qryBINGO.bas contém 21 procedimentos com endereços que abrangem mais de um objeto/módulo do projeto. O prefixo sintético Proc_11_* do arquivo não coincide sempre com a matriz de objetos (por exemplo, VA 0x004A3EE0 aparece como Proc_11_5 no arquivo e Proc_14_2 no inventário). Para correlação, usar VA, corpo x86 e call sites; não inferir o módulo original apenas pelo nome do arquivo/prefixo.
+
+
+## Atualização dos fontes correlatos — 2026-12-13
+
+Os comentários de auditoria foram propagados para os seguintes fontes textuais, sem alterar instruções x86 recuperadas:
+
+- `basSORTEIO.bas`: placeholder agora registra a sequência gerador → consumidor → binder, os parâmetros de `sp_SORTEIO` e a fronteira de finalização; continua explicitamente sem corpo original.
+- `basSORTEIO.reconstrucao.bas`: esclarece que o helper reproduz apenas a permutação em memória e não implementa persistência ou equivalência end-to-end.
+- `basSORTEIO.stubs.bas`: documenta o consumo por índice crescente, os tipos/direções ADO, copyback ByRef e o caminho `FimRodada` → `sp_FinalizaRodada` → ganhadores/`Jogador.Premios`.
+- `qryBINGO.bas`: registra a matriz corrigida de parâmetros, endereços de Execute/copyback e a rotina de finalização identificada pelo VA 0x004A3EE0.
+
+Os exports `frmSorteioRandomico.frm` e demais arquivos de designer/binários foram preservados byte a byte. Não se inseriram comentários em exports com codificação legada para evitar reserialização/corrupção. O corpo T-SQL de `sp_SORTEIO`, `sp_FinalizaRodada` e o writer efetivo de `BolasRodada` permanecem não recuperados; geração de `Chave`/`BolaNum`, cancelamento, transação e idempotência continuam HOLD.
