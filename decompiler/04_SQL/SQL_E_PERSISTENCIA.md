@@ -177,3 +177,16 @@ Há uma string de conexão ADO/SQLOLEDB embutida no executável e um utilitário
 ## Limitações
 
 Não há MDF/LDF, scripts SQL, backup, schema exportado ou corpos das stored procedures no pacote recebido. Logo, as definições de tabelas, índices, constraints, triggers e procedimentos do servidor permanecem pendentes.
+
+
+## Atualização: binder ADO confirmado
+
+A chamada do fluxo de consumo foi reconstruída com mais precisão:
+- `Proc_15_38_4D0750` chama `Proc_11_0_49EF10` em `0x004D13CF`.
+- O binder configura `CommandText = "sp_SORTEIO"` e `CommandType = 4` (`adCmdStoredProc`).
+- Executa `Command.Execute` em `0x0049FC95` e `0x004A08EB`.
+- Parâmetros: 3 Input e 4 Output. O copyback dos quatro outputs está confirmado em `0x004A0AB0`, `0x004A0C30`, `0x004A0DB6` e `0x004A0F30`.
+
+A referência `sp_BolaSorteada` continua classificada como string/command object binário sem binder identificado; ela não faz parte do caminho de chamada confirmado.
+
+Consulte `09_SORTEIO/FLUXO_X86_SORTearTodasBolas_SP_SORTEIO.md` e `11_SQL/BOLASRODADA_E_PROCEDURES.md`.
