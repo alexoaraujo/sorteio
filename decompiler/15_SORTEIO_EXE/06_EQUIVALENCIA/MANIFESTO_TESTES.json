@@ -138,10 +138,15 @@
       "entry": "TestarVBGuardCOM",
       "count": 15,
       "expected": 15
+    },
+    {
+      "entry": "TestarObjectInfo",
+      "count": 24,
+      "expected": 24
     }
   ],
-  "assertion_sites": 365,
-  "expected_evaluations": 419,
+  "assertion_sites": 389,
+  "expected_evaluations": 443,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -196,9 +201,15 @@
     },
     {
       "path": "06_EQUIVALENCIA/basEquivVBGuardCOM.bas",
-      "blob": "b59f1da2918474375f8adf6b07f62e62fabb9f53",
+      "blob": "830b44b1f520ca93cb3584c05e91b34d0a77f93a",
       "assertions": 15,
       "expected_evaluations": 15
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivObjectInfo.bas",
+      "blob": "469c9f45a8eac98091bb97a56e431943533c9dd6",
+      "assertions": 24,
+      "expected_evaluations": 24
     }
   ]
 }
