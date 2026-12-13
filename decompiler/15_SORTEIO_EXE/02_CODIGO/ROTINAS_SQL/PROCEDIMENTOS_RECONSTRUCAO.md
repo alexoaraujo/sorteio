@@ -203,3 +203,8 @@ Contexto de erro: 00485975 / 00485983. Identificação pelo contexto, não pelo 
 00484D73  push 004193D0h
 ```
 
+
+
+## Consolidação dos auxiliares
+
+[Revisão](../PROGRAMACAO/REVISAO_PROGRAMACAO_AUXILIARES.md): ConfiguraFormSQL 00481A90 — predicados Tag; VersaoModulo 00483880 — composição e comparação textual inicial. [Fonte de teste](basConfiguracaoVersaoRecuperado.bas). Nenhum valor de conexão ou decisão final de controle de versão reproduzido; ambos parciais.
