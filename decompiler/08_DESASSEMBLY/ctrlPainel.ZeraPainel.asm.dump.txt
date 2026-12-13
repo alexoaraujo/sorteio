@@ -1,0 +1,151 @@
+# Recorte integral do dump textual existente (não nova execução de disassembler)
+# Fonte: decompiler/02_CODIGO_RECUPERADO/ctrlPainel.123, blob a3545c26d3875b93381763109096812722846ad2, linhas 2588-2734
+# Preserva as anotações do decompilador; destinos externos e bytes não presentes no dump não foram adicionados.
+
+Public Sub ZeraPainel() '1100B630
+  loc_1100B630: push ebp
+  loc_1100B631: mov ebp, esp
+  loc_1100B633: sub esp, 0000000Ch
+  loc_1100B636: push 11001106h ; __vbaExceptHandler
+  loc_1100B63B: mov eax, fs:[00000000h]
+  loc_1100B641: push eax
+  loc_1100B642: mov fs:[00000000h], esp
+  loc_1100B649: sub esp, 0000002Ch
+  loc_1100B64C: push ebx
+  loc_1100B64D: push esi
+  loc_1100B64E: push edi
+  loc_1100B64F: mov var_C, esp
+  loc_1100B652: mov var_8, 110010F0h
+  loc_1100B659: xor esi, esi
+  loc_1100B65B: mov var_4, esi
+  loc_1100B65E: mov edi, arg_8
+  loc_1100B661: push edi
+  loc_1100B662: mov eax, [edi]
+  loc_1100B664: call [eax+00000004h]
+  loc_1100B667: mov var_1C, esi
+  loc_1100B66A: mov var_20, esi
+  loc_1100B66D: mov [edi+0000008Ch], si
+  loc_1100B674: mov ebx, 00000001h
+  loc_1100B679: mov eax, 0000005Ah
+  loc_1100B67E: mov var_18, ebx
+  loc_1100B681: cmp bx, ax
+  loc_1100B684: jg 1100B781h
+  loc_1100B68A: mov ecx, [edi]
+  loc_1100B68C: push edi
+  loc_1100B68D: call [ecx+000003A8h]
+  loc_1100B693: lea edx, var_1C
+  loc_1100B696: push eax
+  loc_1100B697: push edx
+  loc_1100B698: call [11001024h] ; __vbaObjSet
+  loc_1100B69E: mov esi, eax
+  loc_1100B6A0: lea ecx, var_20
+  loc_1100B6A3: push ecx
+  loc_1100B6A4: push ebx
+  loc_1100B6A5: mov eax, [esi]
+  loc_1100B6A7: push esi
+  loc_1100B6A8: call [eax+00000040h]
+  loc_1100B6AB: test eax, eax
+  loc_1100B6AD: fnclex
+  loc_1100B6AF: jge 1100B6C0h
+  loc_1100B6B1: push 00000040h
+  loc_1100B6B3: push 11001DB0h
+  loc_1100B6B8: push esi
+  loc_1100B6B9: push eax
+  loc_1100B6BA: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B6C0: mov esi, var_20
+  loc_1100B6C3: lea edx, [edi+0000007Ch]
+  loc_1100B6C6: push edx
+  loc_1100B6C7: mov ebx, [esi]
+  loc_1100B6C9: call [11001080h] ; __vbaI4Var
+  loc_1100B6CF: push eax
+  loc_1100B6D0: push esi
+  loc_1100B6D1: call [ebx+0000006Ch]
+  loc_1100B6D4: test eax, eax
+  loc_1100B6D6: fnclex
+  loc_1100B6D8: jge 1100B6E9h
+  loc_1100B6DA: push 0000006Ch
+  loc_1100B6DC: push 11001DC0h
+  loc_1100B6E1: push esi
+  loc_1100B6E2: push eax
+  loc_1100B6E3: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B6E9: lea eax, var_20
+  loc_1100B6EC: lea ecx, var_1C
+  loc_1100B6EF: push eax
+  loc_1100B6F0: push ecx
+  loc_1100B6F1: push 00000002h
+  loc_1100B6F3: call [11001014h] ; __vbaFreeObjList
+  loc_1100B6F9: mov edx, [edi]
+  loc_1100B6FB: add esp, 0000000Ch
+  loc_1100B6FE: push edi
+  loc_1100B6FF: call [edx+000003A8h]
+  loc_1100B705: push eax
+  loc_1100B706: lea eax, var_1C
+  loc_1100B709: push eax
+  loc_1100B70A: call [11001024h] ; __vbaObjSet
+  loc_1100B710: mov ebx, var_18
+  loc_1100B713: mov esi, eax
+  loc_1100B715: lea edx, var_20
+  loc_1100B718: mov ecx, [esi]
+  loc_1100B71A: push edx
+  loc_1100B71B: push ebx
+  loc_1100B71C: push esi
+  loc_1100B71D: call [ecx+00000040h]
+  loc_1100B720: test eax, eax
+  loc_1100B722: fnclex
+  loc_1100B724: jge 1100B735h
+  loc_1100B726: push 00000040h
+  loc_1100B728: push 11001DB0h
+  loc_1100B72D: push esi
+  loc_1100B72E: push eax
+  loc_1100B72F: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B735: mov eax, var_20
+  loc_1100B738: push 00000000h
+  loc_1100B73A: push eax
+  loc_1100B73B: mov esi, eax
+  loc_1100B73D: mov ecx, [eax]
+  loc_1100B73F: call [ecx+00000144h]
+  loc_1100B745: test eax, eax
+  loc_1100B747: fnclex
+  loc_1100B749: jge 1100B75Dh
+  loc_1100B74B: push 00000144h
+  loc_1100B750: push 11001DC0h
+  loc_1100B755: push esi
+  loc_1100B756: push eax
+  loc_1100B757: call [1100101Ch] ; __vbaHresultCheckObj
+  loc_1100B75D: lea edx, var_20
+  loc_1100B760: lea eax, var_1C
+  loc_1100B763: push edx
+  loc_1100B764: push eax
+  loc_1100B765: push 00000002h
+  loc_1100B767: call [11001014h] ; __vbaFreeObjList
+  loc_1100B76D: mov eax, 00000001h
+  loc_1100B772: add esp, 0000000Ch
+  loc_1100B775: add ax, bx
+  loc_1100B778: jo 1100B7BCh
+  loc_1100B77A: mov ebx, eax
+  loc_1100B77C: jmp 1100B679h
+  loc_1100B781: push 1100B79Dh
+  loc_1100B786: jmp 1100B79Ch
+  loc_1100B788: lea ecx, var_20
+  loc_1100B78B: lea edx, var_1C
+  loc_1100B78E: push ecx
+  loc_1100B78F: push edx
+  loc_1100B790: push 00000002h
+  loc_1100B792: call [11001014h] ; __vbaFreeObjList
+  loc_1100B798: add esp, 0000000Ch
+  loc_1100B79B: ret
+  loc_1100B79C: ret
+  loc_1100B79D: mov eax, arg_8
+  loc_1100B7A0: push eax
+  loc_1100B7A1: mov ecx, [eax]
+  loc_1100B7A3: call [ecx+00000008h]
+  loc_1100B7A6: mov eax, var_4
+  loc_1100B7A9: mov ecx, var_14
+  loc_1100B7AC: pop edi
+  loc_1100B7AD: pop esi
+  loc_1100B7AE: mov fs:[00000000h], ecx
+  loc_1100B7B5: pop ebx
+  loc_1100B7B6: mov esp, ebp
+  loc_1100B7B8: pop ebp
+  loc_1100B7B9: retn 0004h
+End Sub
