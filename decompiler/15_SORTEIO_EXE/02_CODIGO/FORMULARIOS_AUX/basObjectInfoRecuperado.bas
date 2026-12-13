@@ -159,6 +159,30 @@ Public Function MembroDispatchRecuperado(ByVal InterfaceNome As String, _
                 Case 9: MembroDispatchRecuperado = "Bookmark"
                 Case &HF&: MembroDispatchRecuperado = "DroppedDown"
             End Select
+        Case "ITDBDate"
+            Select Case DispID
+                Case 0: MembroDispatchRecuperado = "Value"
+                Case &H44&: MembroDispatchRecuperado = "MinDate"
+            End Select
+        Case "ITDBTime"
+            Select Case DispID
+                Case 0: MembroDispatchRecuperado = "Value"
+                Case &H44&: MembroDispatchRecuperado = "SelLength"
+            End Select
+        Case "ITDBNumber"
+            Select Case DispID
+                Case 0: MembroDispatchRecuperado = "Value"
+                Case &H44&: MembroDispatchRecuperado = "Text"
+            End Select
+        Case "ISSCommand", "ISSButtonBase"
+            If DispID = -518 Then MembroDispatchRecuperado = "Caption"
+        Case "_ctrlCartela15"
+            Select Case DispID
+                Case &H60030009: MembroDispatchRecuperado = "Inicializa"
+                Case &H6003000D: MembroDispatchRecuperado = "NumerosCartela"
+            End Select
+        Case "_ctrlPainel"
+            If DispID = &H60030005 Then MembroDispatchRecuperado = "Bola"
         Case "ITrueDBGridCtrl"
             Select Case DispID
                 Case 8: MembroDispatchRecuperado = "Columns"
