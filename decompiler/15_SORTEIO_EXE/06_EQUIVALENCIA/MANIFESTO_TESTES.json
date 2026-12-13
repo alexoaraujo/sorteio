@@ -500,5 +500,14 @@
     "final_vtable_positions": 10,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_msderun_initialization": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_INITIALIZATION.json",
+    "signatures_verified": 17,
+    "edges_verified": 9,
+    "priority_methods_reviewed": 5,
+    "dsx_crosswalk_rows": 23,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

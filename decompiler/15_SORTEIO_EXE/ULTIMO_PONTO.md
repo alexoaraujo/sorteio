@@ -256,3 +256,12 @@ Desmontar callback MSDERUN 57204458 e construtor subsequente; localizar QI/IDisp
 ## PRÓXIMO PONTO DE RETOMADA
 
 Desmontar 5720334A, 57203627, 572056E7, 572010A0, 57201465 e localizar produtores da coleção +64h/+6Ch; cruzar nomes e DISPIDs com DSX, revisar QI 57204A04 e GetTypeInfo 5720285C. Manter demais prioridades do marcador anterior.
+
+
+## Revisão inicialização ADO MSDERUN
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_MSDERUN_INITIALIZATION.md), [assinaturas](03_CONTRATOS/DE_MSDERUN_INIT_SIGNATURES.csv), [edges](03_CONTRATOS/DE_MSDERUN_INIT_EDGES.csv), [cruzamento DSX](03_CONTRATOS/DE_MSDERUN_DSX_CROSSWALK.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_INITIALIZATION.json). 5 destinos analisados; 17/17 assinaturas, 9/9 rel32. 5720334A cria Connection, 57203627 cria Command, 572056E7 ActiveConnection get/putref, 572010A0 construtor seis DWORDs, 57201465 GetIDs/Invoke. Coleção: resets identificados, publicação não nula pendente. 23 DSX cruzados sem novos sites, +6F8/+6FC candidatos, 1470 previstas/0 executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear 5720A48A/5720A536 e 5720E33D/5720E361, origem da coleção não nula +64/+6C por aliases/cópias em bloco e decoder DSX; desmontar 5720384B, 57203D41, 5720154A; revisar QI 57204A04, GetTypeInfo 5720285C e MethodLinks. Preservar 23 pendentes e demais prioridades até prova.
