@@ -1,0 +1,147 @@
+{
+  "base": "6325509ec0a072eea1970d74585e96a302fff94d",
+  "checks": {
+    "procedures": true,
+    "global_occurrences": true,
+    "global_procedures": true,
+    "roots_no_direct_global": true,
+    "root_paths": true,
+    "unique_sites": true,
+    "priority_edges": true
+  },
+  "procedures": 142,
+  "maps": 10,
+  "refs": 64,
+  "global_procedures": [
+    "0047D770",
+    "004BA3C0",
+    "004BF5E0",
+    "004CE2B0",
+    "004D4230",
+    "004D4E40"
+  ],
+  "rel32_total": 1054,
+  "edges": 302,
+  "rel32_edges": 241,
+  "me_slot_edges": 61,
+  "routes": [
+    {
+      "root": "004B4F50",
+      "reachable_including_root": 24,
+      "paths": [
+        {
+          "target": "004BF5E0",
+          "calls": [
+            "004B6988",
+            "004B7D99",
+            "004B4CCA"
+          ]
+        }
+      ]
+    },
+    {
+      "root": "004D1D50",
+      "reachable_including_root": 28,
+      "paths": [
+        {
+          "target": "004BA3C0",
+          "calls": [
+            "004D348C"
+          ]
+        },
+        {
+          "target": "004BF5E0",
+          "calls": [
+            "004D348C",
+            "004BC3FA"
+          ]
+        }
+      ]
+    }
+  ],
+  "priority_edges": [
+    [
+      "004B4CCA",
+      "004BF5E0"
+    ],
+    [
+      "004B4FE0",
+      "00481A90"
+    ],
+    [
+      "004B550E",
+      "004BCDF0"
+    ],
+    [
+      "004B6988",
+      "004B7C50"
+    ],
+    [
+      "004B69DA",
+      "004B7730"
+    ],
+    [
+      "004B6CE8",
+      "004D89D0"
+    ],
+    [
+      "004B7D99",
+      "004B4AA0"
+    ],
+    [
+      "004BC3FA",
+      "004BF5E0"
+    ],
+    [
+      "004D1F3F",
+      "004A3EE0"
+    ],
+    [
+      "004D2CA4",
+      "00487650"
+    ],
+    [
+      "004D2CC4",
+      "004B2140"
+    ],
+    [
+      "004D33FA",
+      "004A1DE0"
+    ],
+    [
+      "004D3444",
+      "004A1DE0"
+    ],
+    [
+      "004D345F",
+      "004D64C0"
+    ],
+    [
+      "004D348C",
+      "004BA3C0"
+    ],
+    [
+      "004D35CE",
+      "004D89D0"
+    ]
+  ],
+  "designer_calls": 15,
+  "designer_commands": 9,
+  "pending_commands": 25,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "pins": {
+    "01_DESMONTAGEM/PE_MAP_A_1.txt": "663f2b98fdd484877a9d7ca879ceb5c57a917616",
+    "01_DESMONTAGEM/PE_MAP_A_2.txt": "374ed9022861c494c4655333bf127899ec3ea34a",
+    "01_DESMONTAGEM/PE_MAP_A_3.txt": "9ba3bf684baa6ad6703d36af49556887785a3179",
+    "01_DESMONTAGEM/PE_MAP_A_4.txt": "92ff3404ef28e7f55b61e9ac1e370f90ddce33ef",
+    "01_DESMONTAGEM/PE_MAP_B_1.txt": "773e7283b098be2a0ad42ab623cd81af5a54106f",
+    "01_DESMONTAGEM/PE_MAP_B_2.txt": "9e2c49d69c4e3cfd4d577515b14b56fe16739a29",
+    "01_DESMONTAGEM/PE_MAP_B_3.txt": "ec905886b8b8951aca4445e024cb22a4c7c2519c",
+    "01_DESMONTAGEM/PE_MAP_B_4.txt": "13f6d878be67988331901e42bfc96e3c885ef54e",
+    "01_DESMONTAGEM/PE_MAP_B_5.txt": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "01_DESMONTAGEM/PE_MAP_B_6.txt": "9750fef80ed2686fbb2e166fafa64079d2d2c046",
+    "methodlinks": "2bf9a7b909127c2ccb49187c8d11c6b5c10b9ab4"
+  }
+}
