@@ -1,0 +1,241 @@
+# P0 — Engenharia reversa do sorteio e persistência
+
+## Escopo desta evidência
+
+Análise estática de Sorteio.exe, Sorteio.bas, Sorteio.txt e Sorteio.vdd. Nenhum executável foi iniciado. Nenhum sorteio foi executado. Nenhum banco foi alterado.
+
+## Fluxo de chamada observado
+
+| Origem | Destino / evidência | Interpretação limitada |
+|---|---|---|
+| tmrSorteio_Timer | chama Proc_15_19_4BA3C0 | Timer encaminha o fluxo para a rotina principal de inicialização/controle |
+| Proc_15_19_4BA3C0 | chama Proc_15_21_4BCDF0 | Atualização da apresentação visual |
+| Proc_15_19_4BA3C0 | chama Proc_15_20_4BC830 | Rotina associada à geração aleatória |
+| Proc_15_19_4BA3C0 | chama Proc_15_23_4BF5E0 | Rotina adicional do fluxo; sem semântica integral confirmada |
+| tmrIniSorteio_Timer | chama Proc_15_19_4BA3C0 em ramo de execução | Timer de início também participa do fluxo |
+| Proc_15_22_4BE0F0 | SELECT em PreReserva | Consulta pré-reservas por data e ordena por Chave |
+
+Referências de linha no arquivo Sorteio.bas:
+- tmrSorteio_Timer: linhas 14097–14206; chamada de Proc_15_19 na linha 14125.
+- tmrIniSorteio_Timer: linhas 14208–14501; chamada de Proc_15_19 na linha 14365.
+- Proc_15_19_4BA3C0: linhas 16947–17527; chamadas para Proc_15_21, Proc_15_20 e Proc_15_23.
+- Proc_15_20_4BC830: linhas 17529–17653.
+- Proc_15_21_4BCDF0: linhas 17655–17958.
+- Proc_15_22_4BE0F0: linhas 17960–18275; consulta PreReserva na linha 18010.
+
+## Identificação de SortearTodasBolas
+
+A rotina descompilada Proc_15_20_4BC830 é a candidata central para SortearTodasBolas:
+
+1. Contém a chamada Randomize.
+2. Contém três ocorrências de Rnd no arquivo completo, incluindo o trecho da rotina.
+3. Calcula um valor com CInt e Rnd.
+4. Escreve um valor em uma estrutura indexada, representada pelo descompilador como eax+ecx*4.
+5. No tratamento de erro, registra o nome SortearTodasBolas e o formulário frmSorteioRandomico.
+6. Sorteio.vdd contém o símbolo 00420FEC: SortearTodasBolas, próximo aos metadados de Proc_15_20 e Proc_15_21.
+7. Sorteio.vdd também contém os símbolos SortearBolaOLD e ProxSorteio, que devem ser mapeados para as rotinas e endereços correspondentes.
+
+Expressão preservada literalmente do descompilador:
+
+    CInt(((var_2C+var_D4+var_DC * Rnd(10)) + 1))
+
+O descompilador também apresenta Randomize(10) e Rnd(10). O sufixo numérico é preservado como anotação do descompilador; não é interpretado como semente explícita ou argumento de negócio sem confirmação em assembly/metadata.
+
+### O que está comprovado
+
+- A rotina usa Randomize e Rnd.
+- Há conversão para inteiro com CInt.
+- Há escrita em memória indexada.
+- O tratamento de erro identifica SortearTodasBolas.
+- O fluxo de timer chama Proc_15_19, que chama Proc_15_20.
+- Proc_15_21 atualiza imgBolaSorteada e lblBolasRecentes, portanto é evidência da apresentação visual da bola.
+
+### O que ainda não está comprovado
+
+- Faixa numérica efetiva e inclusão dos extremos.
+- Se a faixa é 1..N, 0..N-1 ou outra.
+- Semente efetiva e determinismo entre execuções.
+- Algoritmo PRNG exato.
+- Eliminação de repetidas.
+- Exclusões e tratamento de bolas canceladas.
+- Ordem final da sequência.
+- Quantidade máxima por tipo de rodada.
+- Relação com Qt_BolaMaxima e Qt_BolaSuperBingo.
+- Se o array é inicializado, embaralhado ou preenchido por amostragem.
+- Persistência, transação e recuperação após falha.
+
+## Evidência de interface e consultas
+
+Strings recuperadas de Sorteio.exe incluem:
+- rsqryJogadoresBaterBingo
+- rsqryBuscaJogoRodada
+- rsqryNRodadaAtual
+- rsqryBuscaCadJogada
+- rsqryVerBolaSorteada
+- rsqryCadConfigGeralRodada
+- rsqrySeleTodasCartelas
+- rsqryAchaVlArrecRodada
+- rsqrySeleJogadorPreVenda
+- rssp_ProvaveisCartelas_OLD
+- rsqryCadJogoRodadaAtual
+- rsqryCadTipoJogada
+- rsqryBuscaVlConfigRodadaGeral
+- rsqryCadConfigGeralPreVenda
+- rsqryVerStatusRodada
+- rsqryBuscaConfigRodada
+- rsqryBuscaValoresRodada
+- rsqryCartelasRodada
+- rsqryJogadoresBaterLinha
+
+Esses nomes identificam objetos de consulta/procedure referenciados pelo executável, mas não seus corpos SQL.
+
+### Consulta de acompanhamento e dependências SQL recuperadas por UTF-16LE
+
+Uma varredura complementar de strings UTF-16LE em Sorteio.exe recuperou:
+- rsAcompanhaRodada no offset decimal 121.624.
+- Início do SQL no offset decimal 121.664.
+- sp_BolaSorteada no offset decimal 121.188.
+- sp_SORTEIO no offset decimal 120.988.
+
+SQL recuperado:
+
+    SELECT TOP 1 *
+    FROM BolasRodada
+    WHERE ID_Rodada = ?
+      AND Fl_Cancelada = 0
+      AND BolaNum > ?
+    ORDER BY BolaNum DESC;
+
+A consulta é um caminho de leitura confirmado. Os dois parâmetros são posicionais. O filtro elimina registros cancelados e limita a busca à rodada. ORDER BY usa BolaNum em ordem decrescente.
+
+**Inferência a validar:** BolaNum pode representar a posição/ordem da bola na rodada e BolaSorteada o valor sorteado. Essa interpretação é compatível com o filtro e a ordenação, mas depende de recuperar o writer sp_BolaSorteada e seus parâmetros.
+
+O executável contém 24 nomes com prefixo sp_. A lista integral, com offsets, está em SQL-DEPENDENCIES.csv. As referências mais relevantes para o sorteio incluem sp_SORTEIO, sp_BolaSorteada, sp_NovaRodada, sp_ProvaveisCartelas, sp_PausaRodada, sp_FinalizaRodada, sp_AtuTempoRodada, sp_AtuStatusRodada e sp_InterrompeRodada.
+
+Nenhum desses nomes foi encontrado como definição CREATE PROCEDURE nos anexos dbBingo.sql e dvVideoBingo.sql. A consulta rsAcompanhaRodada prova leitura de BolasRodada, não gravação. sp_BolaSorteada é uma candidata natural para o caminho de escrita, mas seu corpo T-SQL, assinatura e chamada de execução ainda não foram recuperados.
+
+Sorteio.bas contém SQL inline direcionado a Programacao, Rodadas, Rodada_Config, Rodadas_Pausadas, Rodada_Jogadas, PreReserva, Cartelas, Usuarios, Versao e Jogador. A ausência de BolasRodada nesse arquivo é compatível com a consulta estar embutida como propriedade de um objeto DataEnvironment/ADO no executável, hipótese ainda a confirmar.
+
+## Persistência — BolasRodada
+
+O DDL de dbBingo.sql define:
+
+| Campo | Tipo | Nulidade |
+|---|---|---|
+| Chave | int | NOT NULL |
+| ID_Rodada | int | NOT NULL |
+| BolaNum | tinyint | NOT NULL |
+| BolaSorteada | tinyint | NOT NULL |
+| Fl_Cancelada | int | NOT NULL |
+
+O trecho está nas linhas 2405–2429 do anexo dbBingo.sql. O DDL não declara chave primária, chave estrangeira ou índice para essa tabela.
+
+Tabelas relacionadas no mesmo DDL:
+- Rodadas: 38 colunas, incluindo ID_Rodada, Qt_BolaMaxima, Qt_BolaSuperBingo, Qt_BolasLinha, Qt_BolasBingo, StatusRodada, Dt_IniSorteio, Fl_Interrompida e ID_Programacao.
+- Programacao: 18 colunas, incluindo Qt_BolaMaxima, Qt_BolaSupoerBingo (grafia do schema), TipoRodada e ID_Programacao.
+- Rodada_Jogadas: ID_Rodada, Cd_Jogada, Ordem e Fl_Jogou.
+- PremiosGanhos: Cd_PremiosGanhos, ID_Rodada, Cd_Jogador, Cd_Jogada e Vl_Premio.
+
+### Resultado da busca estática
+
+Não há referência literal a BolasRodada, PremiosGanhos, TransFinan ou SaldoLiquido em Sorteio.bas. O executável contém a consulta de leitura rsAcompanhaRodada para BolasRodada e a referência sp_BolaSorteada.
+
+Sorteio.bas contém SQL inline direcionado a Programacao, Rodadas, Rodada_Config, Rodada_Jogadas, PreReserva, Cartelas, Usuarios, Versao e Jogador. A ausência de BolasRodada nesse arquivo não prova que não haja persistência por ADO, consulta encapsulada, DLL, OCX, stored procedure ou outro módulo.
+
+## Cruzamento com Gerencial.bas no repositório histórico loto
+
+A branch loto do repositório alexoaraujo/loto contém Gerencial/Gerencial.bas (4.689.630 bytes; Git blob SHA-1 f99358d5a888170a9496b21c73d8aff05ab415a6). O arquivo contém duas consultas adicionais à tabela BolasRodada:
+
+    SELECT *
+    FROM BolasRodada
+    WHERE ID_Rodada = <ID_Rodada>
+      AND Fl_Cancelada = 0
+    ORDER BY BolaNum;
+
+Referências:
+- Proc_52_3_6F4CF0: linhas 57.138–57.142.
+- Proc_56_3_70E2E0: linhas 63.551–63.555.
+
+As duas rotinas também chamam GetSaveFileName, o que é compatível com exportação/relatório. A varredura encontrou exatamente duas ocorrências de BolasRodada no arquivo e ambas são SELECT. Não foi encontrado INSERT/UPDATE/DELETE literal nessa tabela em Gerencial.bas.
+
+O ORDER BY BolaNum sem direção explícita usa ASC por padrão no SQL Server. Em conjunto com a consulta de Sorteio.exe que usa BolaNum > ? e ORDER BY BolaNum DESC, isso fortalece a hipótese de BolaNum ser posição/ordinal da sequência e BolaSorteada ser o valor sorteado. Continua sendo inferência até recuperar o writer e os consumidores.
+
+## Estado interno de frmSorteioRandomico e mapeamento de rotinas
+
+Proc_15_48_4D7D70 (Sorteio.bas, linhas 23.855–24.172) constrói um mapa de propriedades/estado associado ao formulário. Entre os nomes recuperados:
+- Fl_AguardandoInicio
+- Fl_RodadaEmAndamento
+- Fl_SorteioEmAndamento
+- Fl_PrimeiraRodada
+- Dt_IniRodada
+- Dt_IniProxSorteio
+- Dt_IniSorteioAtual
+- Dt_UltSorteio
+- ID_ProgramacaoAtual
+- ID_ProxProgramacao
+- Cd_RodadaProgramacao
+- Cd_RodadaProxProgramacao
+- rsProgramacao
+- Fl_Pausa
+- ID_Rodada
+- Cd_Rodada
+- StatusRodada
+- matBolasSorteadas
+- QtBolaSorteada
+- NBolaAtual
+- qryAtu_DtHrSorteio
+- sp_Creditos
+
+Metadados de tipo preservados no descompilado:
+- matBolasSorteadas: flag &H6008, compatível com array ByRef de BSTR sob VARTYPE OLE Automation; confirmar no typelib/runtime.
+- QtBolaSorteada: flag &H4002, compatível com inteiro ByRef.
+- NBolaAtual: flag &H4008, compatível com BSTR ByRef.
+- qryAtu_DtHrSorteio e sp_Creditos: flag &H4009, compatível com objeto IDispatch ByRef.
+
+Esses valores são metadados de propriedades, não valores em runtime. O executável também contém strings NBolaSorteada, SaiuLinha, HrIniRodada, NRodadaAtual, tQtJogadoresBaterLinha e tQtJogadoresBaterBingo; a associação de cada uma a um campo/propriedade ainda precisa ser reconstruída.
+
+### Separação das rotinas relacionadas
+
+- Proc_15_20_4BC830: rotina candidata a SortearTodasBolas; contém Randomize/Rnd/CInt e escrita em array.
+- Proc_15_39_4D1A90: o corpo descompilado (linhas 22.500–22.557) contém essencialmente tratamento de erro com o rótulo SortearBolaOLD e saída; não foi recuperada lógica de sorteio substantiva nessa rotina.
+- Proc_15_44_4D5EC0: o rótulo ProxSorteio aparece no tratamento de erro; a rotina manipula lblProxSorteio.Backdrop e lblProxSorteio.Standing. Isso é evidência de atualização visual/estado do rótulo, não prova que ela gere a próxima bola.
+- Proc_15_48_4D7D70: monta o mapa de estado e os objetos associados ao formulário.
+
+O call site de Proc_15_20 está em Proc_15_19, linha 17.433, com os argumentos descompilados Me, var_C8, var_54 e Format(8, 9). A semântica e os tipos desses argumentos ainda não foram recuperados; não usar esses valores para inferir o intervalo do sorteio.
+
+O conjunto de nomes matBolasSorteadas, QtBolaSorteada e NBolaAtual sustenta a hipótese de que o formulário mantém uma matriz de bolas, um contador e um valor atual. A relação exata entre a matriz, o array de 32 bits observado em Proc_15_20 e a persistência SQL permanece pendente.
+
+## Contagens estáticas de Sorteio.bas
+
+| Padrão | Ocorrências |
+|---|---:|
+| On Error Resume Next | 137 |
+| DoEvents | 8 |
+| Randomize | 1 |
+| Rnd | 3 |
+| CInt | 34 |
+| SortearTodasBolas | 1 |
+| BolasRodada | 0 |
+| Rodada_Jogadas | 3 |
+| INSERT INTO | 2 |
+| UPDATE | 23 |
+| DELETE FROM | 1 |
+| SELECT | 18 |
+| PremiosGanhos | 0 |
+| TransFinan | 0 |
+| SaldoLiquido | 0 |
+
+As ocorrências de SQL incluem linhas duplicadas, fragments e concatenações; não devem ser interpretadas como 45 comandos independentes executados.
+
+## Próxima extração técnica
+
+1. Reconstruir a assinatura e os parâmetros efetivos de Proc_15_20.
+2. Identificar o array, seu tamanho, inicialização, índice e política de substituição.
+3. Desmontar o fluxo completo entre Proc_15_19, Proc_15_20 e Proc_15_21.
+4. Mapear SortearBolaOLD e ProxSorteio.
+5. Extrair a definição de rsqryVerBolaSorteada e demais objetos ADO.
+6. Rastrear INSERT/UPDATE de BolasRodada em todos os componentes e bibliotecas.
+7. Relacionar cada bola à ordem, cancelamento, ID_Rodada e estado da rodada.
+8. Só então formular testes de unicidade, limites, repetição, cancelamento e recuperação.
+
+Nenhuma regra de sorteio será certificada apenas com base na expressão aleatória descompilada.

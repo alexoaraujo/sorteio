@@ -1,0 +1,152 @@
+# Auditoria dos esquemas SQL históricos
+
+## Fontes e limites
+
+Foram examinados os anexos dbBingo.sql e dvVideoBingo.sql. Os arquivos não estão na árvore Git main e não foram adicionados ao repositório nesta publicação. São scripts DDL; não representam uma captura comprovada do banco em execução e não contêm registros de negócio.
+
+## Contagem de objetos
+
+| Métrica | dbBingo.sql | dvVideoBingo.sql |
+|---|---:|---:|
+| Linhas | 3.148 | 1.924 |
+| Tabelas | 177 | 105 |
+| Colunas | 1.279 | 779 |
+| CREATE PROCEDURE / CREATE PROC | 0 | 0 |
+| CREATE VIEW | 0 | 0 |
+| CREATE TRIGGER | 0 | 0 |
+| CREATE FUNCTION | 0 | 0 |
+| CREATE INDEX | 0 | 0 |
+| PRIMARY KEY | 0 | 0 |
+| FOREIGN KEY | 0 | 0 |
+| IDENTITY | 0 | 0 |
+| INSERT INTO no DDL | 0 | 0 |
+| UPDATE no DDL | 0 | 0 |
+| DELETE FROM no DDL | 0 | 0 |
+| EXEC / EXECUTE | 1 | 1 |
+
+A única ocorrência EXEC em cada script não corresponde à definição de um corpo de stored procedure. A busca de CREATE TABLE confirma que objetos com prefixo view_ foram declarados como tabelas; não são views SQL.
+
+## Comparação entre os esquemas
+
+- 60 nomes de tabela são compartilhados.
+- 117 tabelas aparecem somente em dbBingo.sql.
+- 45 tabelas aparecem somente em dvVideoBingo.sql.
+- Nove tabelas compartilhadas apresentam diferenças de coluna, tipo, tamanho ou nulidade.
+
+### Diferenças de esquema identificadas
+
+| Tabela | dbBingo | dvVideoBingo |
+|---|---|---|
+| TransFinan | Qt_Cartelas int NULL | Qt_Credito int NULL |
+| Saldo | Cd_Jogador, Premios money, PremioLiquido money | cd_jogador, saldoatual int |
+| Param | contém Dt_Ingresso datetime NULL | não contém Dt_Ingresso |
+| JOGADOR | NOME, APELIDO, SENHA, EMAIL e Dt_Cadastro NOT NULL | mesmos campos NULL |
+| IndicacaoItem | Qt_Cartela int NOT NULL | Qt_Credito int NOT NULL |
+| ContaPremiacaoSaque | Correntista varchar(50) NOT NULL | Correntista varchar(50) NULL |
+| ContaCorrenteSaldo | CD_Jogador | Cd_Jogador |
+| ContaCorrente | Qt_Cartela, ID_Rodada, Qt_CartelaMinRodada | Qt_Credito, Cd_SessaoJogo |
+| CadFranquia | ID_Site varchar(50), Dt_Inicio | ID_Site varchar(25), Dt_Ingresso |
+
+Essas divergências impedem tratar os dois scripts como o mesmo esquema ou substituir um pelo outro sem uma reconciliação de versão e finalidade.
+
+## Consultas e comandos SQL embutidos em Sorteio.exe
+
+A análise de strings UTF-16LE do executável recuperou um comando de leitura associado a rsAcompanhaRodada:
+
+    SELECT TOP 1 *
+    FROM BolasRodada
+    WHERE ID_Rodada = ?
+      AND Fl_Cancelada = 0
+      AND BolaNum > ?
+    ORDER BY BolaNum DESC;
+
+Offsets no arquivo Sorteio.exe: rsAcompanhaRodada em 121.624; texto SQL em 121.664. A consulta comprova leitura de BolasRodada, com parâmetros ID_Rodada e limite de BolaNum, filtrando Fl_Cancelada = 0 e selecionando o maior BolaNum acima do limite informado.
+
+O executável também contém 24 nomes com prefixo sp_, incluindo sp_SORTEIO, sp_BolaSorteada, sp_NovaRodada, sp_ProvaveisCartelas, sp_PausaRodada, sp_FinalizaRodada, sp_CompraCartelas, sp_EfetivaCompraCartelas, sp_AtuStatusRodada e sp_InterrompeRodada. A lista integral está em SQL-DEPENDENCIES.csv. O inventário ampliado de 62 objetos de consulta, recordset e procedure está em SQL-OBJECTS.csv.
+
+Esses nomes não são definições de procedure. Nenhum corpo correspondente foi localizado nos dois DDLs. sp_BolaSorteada é candidata a writer de BolasRodada, mas seu contrato e corpo continuam ausentes. A consulta recuperada é somente SELECT; não prova INSERT/UPDATE.
+
+A ordem por BolaNum sugere, mas não prova, que BolaNum seja ordinal da sequência e BolaSorteada o valor extraído. Essa interpretação deve ser confirmada pela assinatura de sp_BolaSorteada e pelos consumidores da tabela.
+
+## Consultas adicionais no módulo Gerencial
+
+O repositório histórico alexoaraujo/loto@loto contém Gerencial/Gerencial.bas. Duas rotinas descompiladas consultam BolasRodada:
+
+    SELECT *
+    FROM BolasRodada
+    WHERE ID_Rodada = <ID_Rodada>
+      AND Fl_Cancelada = 0
+    ORDER BY BolaNum;
+
+- Proc_52_3_6F4CF0, linhas 57.138–57.142.
+- Proc_56_3_70E2E0, linhas 63.551–63.555.
+
+Ambas usam GetSaveFileName no mesmo fluxo, compatível com exportação/relatório. O arquivo Gerencial.bas contém somente essas duas ocorrências de BolasRodada, ambas SELECT. Não foi encontrado write literal nessa tabela no arquivo.
+
+A ordenação ascendente padrão por BolaNum, combinada com a consulta de acompanhamento de Sorteio.exe em ordem DESC, reforça a hipótese de que BolaNum é a posição na sequência. As duas rotinas Gerencial também configuram o campo BolaSorteada e o relatório rptResumoRodada (linhas 57.206, 57.271 e 63.619), apoiando a interpretação de BolaSorteada como valor extraído. Isso ainda não substitui a recuperação do writer sp_BolaSorteada.
+
+## Estruturas do bingo convencional
+
+### BolasRodada
+
+| Campo | Tipo | Nulidade |
+|---|---|---|
+| Chave | int | NOT NULL |
+| ID_Rodada | int | NOT NULL |
+| BolaNum | tinyint | NOT NULL |
+| BolaSorteada | tinyint | NOT NULL |
+| Fl_Cancelada | int | NOT NULL |
+
+Não há PK, FK ou índice declarado no bloco DDL dessa tabela.
+
+### Rodadas
+
+38 colunas. Campos relevantes: ID_Rodada, Qt_BolaMaxima, Qt_BolaSuperBingo, Qt_BolasLinha, Qt_BolasBingo, StatusRodada, Dt_IniSorteio, Fl_Interrompida e ID_Programacao.
+
+### Programacao
+
+18 colunas. Campos relevantes: ID_Programacao, Cd_Rodada, Qt_BolaMaxima, Qt_BolaSupoerBingo, TipoRodada, Situacao e flags de pré-venda. A grafia Qt_BolaSupoerBingo é preservada como aparece no DDL.
+
+### Rodada_Jogadas
+
+Quatro campos: ID_Rodada, Cd_Jogada, Ordem e Fl_Jogou.
+
+### PremiosGanhos
+
+Cinco campos: Cd_PremiosGanhos, ID_Rodada, Cd_Jogador, Cd_Jogada e Vl_Premio.
+
+### Estruturas financeiras
+
+O esquema dbBingo inclui:
+- TransFinan: 20 colunas.
+- JOGADOR: 46 colunas.
+- SaldoLiquido: 3 colunas.
+- Saldo: 3 colunas.
+- ContaPremiacao: 14 colunas.
+- ContaPremiacaoSaque: 16 colunas.
+- ContaPremiacaoSaldo: 4 colunas.
+- ContaCorrente: 11 colunas.
+- ContaCorrenteSaldo: 4 colunas.
+- PremiosGanhos: 5 colunas.
+
+Essas definições documentam estruturas, não as fórmulas nem a ordem transacional de crédito, imposto, prêmio ou saque.
+
+## Estruturas de vídeo-bingo
+
+dvVideoBingo.sql contém, entre outras:
+- Bolas: uma coluna.
+- JogoSorteio: Cd_Sorteio, Cd_Jogo, Ordem e BolaSorteada.
+- JogoSorteio_DadosDuplicados: estrutura semelhante de quatro campos.
+- Jogo e SessaoJogo.
+- ContaPremiacao, ContaPremiacaoSaque e ContaPremiacaoSaldo.
+- recup_JogoSorteio, recup_Jogo, recup_JOGADOR e estruturas recup_*.
+
+Não se deve confundir JogoSorteio do vídeo-bingo com BolasRodada do bingo convencional.
+
+## Conclusões e pendências
+
+1. Os scripts não fornecem corpos T-SQL de procedures, triggers, functions ou views.
+2. Não há PK/FK/indexes declarados na extração examinada; a integridade pode depender de lógica externa, mas isso precisa de evidência.
+3. A relação entre BolasRodada, Rodadas, Programacao e Rodada_Jogadas ainda não está formalmente garantida por constraints.
+4. A persistência de bolas deve ser rastreada em consultas ADO, componentes COM, DLLs e fontes adicionais.
+5. Cálculos financeiros exigem implementação original e fluxos de atualização, não apenas nomes e tipos das colunas.

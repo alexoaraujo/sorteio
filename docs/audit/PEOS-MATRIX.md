@@ -1,0 +1,35 @@
+# Matriz PEOS — equivalência e rastreabilidade SORTEIO
+
+## Legenda
+
+- OBSERVED: diretamente identificado no artefato.
+- PARTIAL: evidência direta, mas reconstrução incompleta.
+- BLOCKED: falta corpo de código, contrato ou dependência essencial.
+- NOT_TESTED: não houve execução ou teste de equivalência.
+- HOLD: não certificável no estado atual.
+
+| ID | Domínio / regra | Evidência original | Implementação observada | Dependências | Risco / lacuna | Estado |
+|---|---|---|---|---|---|---|
+| SRT-ALG-001 | Geração aleatória de bolas | Sorteio.bas Proc_15_20; Proc_15_48 state map; Sorteio.vdd; Sorteio.exe UTF-16LE | Randomize, Rnd, CInt, escrita em array; propriedades matBolasSorteadas, QtBolaSorteada e NBolaAtual | VB6 runtime; frmSorteioRandomico | Call args e tipo efetivo do array; intervalos, semente, repetição e exclusões não decodificados | PARTIAL |
+| SRT-ALG-002 | Sequenciamento e temporização | tmrSorteio_Timer; tmrIniSorteio_Timer; Proc_15_19 | Timers encaminham o fluxo a Proc_15_19 | Timer VB6; controles COM | Ordem e transições completas ainda não formalizadas | PARTIAL |
+| SRT-UI-001 | Exibição da bola sorteada | Proc_15_21; ctrlPainel.txt | imgBolaSorteada, lblBolasRecentes, Bola e ZeraPainel | ctrlPainel.ocx; ctrlCartela15.ocx | Eventos e estados visuais não testados em runtime | PARTIAL |
+| SRT-DB-001 | Persistência da bola por rodada | dbBingo.sql; Sorteio.exe rsAcompanhaRodada; Gerencial.bas Proc_52_3 e Proc_56_3 | SELECTs em BolasRodada; Gerencial mapeia BolaSorteada ao rptResumoRodada; sp_BolaSorteada referenciada | ADO/DataEnvironment; procedure externa | Leitura e semântica provável dos campos observadas; writer, assinatura e transação não recuperados | PARTIAL |
+| SRT-DB-002 | Configuração e estado da rodada | dbBingo.sql Rodadas e Programacao | SQL inline consulta/atualiza Rodadas, Programacao e Rodada_Config | ADO/consultas rsqry | Corpos de consultas e integridade relacional incompletos | PARTIAL |
+| SRT-DB-003 | Jogadas e ordem | dbBingo.sql Rodada_Jogadas | INSERT e SELECT fragmentados em Sorteio.bas | ADO; rotina Proc_15_44/adjacentes a mapear | Sem teste de ordenação, unicidade ou rollback | PARTIAL |
+| SRT-SQL-001 | Contratos SQL | Sorteio.exe UTF-16LE, Sorteio.bas e DDLs | 45 linhas com tokens SQL em BAS; 24 nomes sp_*; consulta rsAcompanhaRodada recuperada | ADO, DataEnvironment, OLE DB, MSDERUN, SQL Server | Corpos T-SQL e parâmetros dos comandos sp_* ausentes | PARTIAL |
+| SRT-FIN-001 | Cálculo de prêmio, IR, acumulado e receita | Campos Vl_IR, Vl_Acumulado, Vl_SuperBingo, Vl_ReceitaBruta e rotinas Proc_15_27 a Proc_15_34 | Campos e rotinas candidatas identificados | Rodadas, PremiosGanhos, JOGADOR, procedures externas | Fórmulas completas e sequência transacional não reconstruídas | BLOCKED |
+| SRT-FIN-002 | Crédito e saque | TransFinan, Saldo, SaldoLiquido, ContaPremiacao e ContaCorrente | Estruturas de dados identificadas no DDL | módulos externos, ADO, bancos e retornos | Nenhum fluxo end-to-end comprovado | BLOCKED |
+| SRT-COM-001 | Controles próprios de cartela e painel | ctrlCartela15.ocx, ctrlPainel.ocx, ctrlPainel.txt | Propriedades e métodos estáticos identificados | VB6 runtime, OLE Automation | CLSID/TypeLib/eventos completos pendentes | PARTIAL |
+| SRT-COM-002 | Controles de terceiros | 8 OCX de terceiros e DLLs associadas | Famílias Sheridan, APEX, GreenTree e Bunka identificadas | COM, OLE DB, MFC, runtimes | Registro, licenças e compatibilidade não testados | PARTIAL |
+| SRT-CFG-001 | Configuração externa | loto@loto Utilitarios/AlteraConfig.exe | PE32 x86; strings META.INI, WIN.INI, Nm_Server, Nm_Database, User, Password, SQL Server, CRIPTO e SMTP | VB6 runtime; arquivos INI; SQL Server | Fluxo real de configuração e algoritmo CRIPTO não reconstruídos | PARTIAL |
+| SRT-CERT-001 | Equivalência funcional | Nenhum conjunto de testes reproduzíveis concluído | Sem runtime autorizado nesta etapa | ambiente isolado e dados sintéticos | Não há prova de equivalência ou certificação | HOLD |
+
+## Critério para avançar
+
+Nenhum item P0 será marcado PASS apenas por existência de tabela, string, nome de função ou import. Cada regra deve ser ligada a:
+1. artefato original e hash;
+2. trecho de código ou contrato;
+3. regra de negócio reconstruída;
+4. dependências e persistência;
+5. teste negativo e positivo reproduzível;
+6. resultado e evidência independente.
