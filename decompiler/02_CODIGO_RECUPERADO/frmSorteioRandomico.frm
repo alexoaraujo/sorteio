@@ -42119,3 +42119,19 @@ Private Sub Proc_15_48_4D7D70() '4D7D70
   loc_004D89C7: pop ebp
   loc_004D89C8: retn 0004h
 End Sub
+
+' REVISAO EXECUTAVEL 2026-12-13  FLUXO DE SORTEIO E FINALIZACAO.
+' Proc_15_38_4D0750 chama o binder sp_SORTEIO (VA 0x0049EF10) no
+' call site 0x004D13CF. O binder usa 3 Input e 4 Output; FimRodada
+' nao-zero leva por dispatch indireto (0x004D17E5 / thunk 0x00417CA5)
+' a Proc_15_40_4D1D50 (VA 0x004D1D50).
+' Proc_15_40 desabilita tmrSorteio, chama sp_FinalizaRodada por
+' 0x004A3EE0 (call 0x004D1F3F, ID_Rodada adInteger Input), consulta
+' GanhadoresRodada LEFT JOIN Jogador/CadFranquia e atualiza Premios
+' individualmente: UPDATE Jogador SET Premios = Premios + Vl_Premio
+' WHERE Cd_Jogador = Cd_Jogador.
+' Procedures auxiliares: sp_NovaRodada, sp_AtuStatusRodada,
+' sp_InterrompeRodada, sp_RestartaVendaRodada, sp_AtuTempoRodada,
+' sp_AtuInfoRodada_Config e sp_AtualizaSituacaoProgramacao.
+' Limite: esta listagem e cliente ADO; nao contem corpos T-SQL,
+' DML em BolasRodada, Chave/BolaNum ou semantica transacional.
