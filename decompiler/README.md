@@ -54,6 +54,18 @@ Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identif
 - `MATRIZ_EQUIVALENCIA.md`
 - `RELATORIO_FINAL_AUDITORIA.md`
 
+## Segunda passagem — novas evidências
+
+- `09_SORTEIO/FLUXO_X86_SORTearTodasBolas_SP_SORTEIO.md`: registradores, Fisher–Yates, consumidor, binder ADO e copyback.
+- `09_SORTEIO/SP_SORTEIO_ADO_PARAMETERS.csv`: parâmetros, tipos, direções, tamanhos e VAs de criação/copyback.
+- `10_COMPONENTES/INVENTARIO_DLL_OCX_TLB.md`: inventário aprofundado de 20 DLLs, 10 OCXs e TLB.
+- `10_COMPONENTES/TYPELIBS_E_CONTRATOS_COM.md`: recursos TypeLib e contratos COM.
+- `11_SQL/BOLASRODADA_E_PROCEDURES.md`: schema parcial, chamada efetiva a `sp_SORTEIO` e lacunas SQL.
+- `12_TESTES/STATUS_EQUIVALENCIA.md`: plano e estado de equivalência.
+- `13_LACUNAS/RECUPERACAO_PENDENTE.md`: resposta atualizada aos oito itens pendentes.
+
+**Correção importante:** o fluxo x86 confirmado executa `sp_SORTEIO`; `sp_BolaSorteada` permanece como referência binária sem binder-fonte identificado.
+
 ## Próximas etapas técnicas
 
 1. Analisar o VB6 nativo em Ghidra/IDA e recuperar CFG/xrefs dos procedimentos relevantes.
