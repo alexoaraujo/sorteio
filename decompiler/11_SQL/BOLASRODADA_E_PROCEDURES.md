@@ -105,3 +105,24 @@ O fluxo de finalização foi detalhado após reexaminar o consumidor e o binder:
 Limites: o corpo de sp_FinalizaRodada não está recuperado; a consulta de vencedores não contém filtro explícito Fl_Cancelada; o cliente atualiza Premios, não PremioLiquido, nesse bloco. Não há transação explícita identificada no cliente; a atomicidade da procedure permanece desconhecida.
 
 O export qryBINGO.bas rotula o VA 0x004A3EE0 como Proc_11_5, enquanto a matriz/inventário da auditoria o chama Proc_14_2. Usar VA e comportamento como identidade; o prefixo de objeto do export é inconsistente.
+
+## Fechamento da sequência de sete etapas — revisão 2026-12-13
+
+Os relatórios por etapa estão em:
+- `11_SQL/ETAPA_01_SP_INTERROMPERODADA.md`
+- `11_SQL/ETAPA_02_SP_RESTARTAVENDARODADA.md`
+- `11_SQL/ETAPA_03_SP_ATUSTATUSRODADA.md`
+- `11_SQL/ETAPA_04_RODADAS_PAUSADAS.md`
+- `11_SQL/ETAPA_05_CORRELACAO_BOLASRODADA_INTERRUPCAO.md`
+- `11_SQL/ETAPA_06_ATOMICIDADE_CONCORRENCIA.md`
+- `11_SQL/ETAPA_07_SP_SORTEIO_PERSISTENCIA.md`
+
+Resultado consolidado:
+- Contratos ADO de interrupção, retomada e atualização de status recuperados do cliente.
+- Encontrado SELECT de `Rodadas_Pausadas` com JOIN em `Usuarios`; escritores não localizados nos clientes examinados.
+- Encontrado SQL inline no timer que define `Rodadas.Fl_Interrompida=-1` para o ID da rodada.
+- Confirmado o caminho cliente por bola até `sp_SORTEIO` e seu contrato de sete parâmetros.
+- Corpos T-SQL das quatro procedures ainda não recuperados.
+- Sem prova de DML em `BolasRodada`, geração de `Chave`, derivação de `BolaNum`, preservação/anti-duplicidade, transação, rollback, concorrência ou idempotência.
+
+**Status final desta rodada de auditoria: HOLD / PARTIAL.** A etapa documental foi concluída, mas a reconstrução server-side está bloqueada pela ausência de backup/script/catálogo SQL consultável da versão correspondente. Não tratar o fluxo como reconstruído funcionalmente.
