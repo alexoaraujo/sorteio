@@ -37,3 +37,13 @@
 - Não há call site interno recuperado para Proc_11_0 nem corpo T-SQL para sp_SORTEIO. Contrato permanece INFERRED_FROM_BINDER.
 - sp_SORTEIO não foi classificada como writer de BolasRodada; sp_BolaSorteada continua separada e sem contrato.
 - Criado SQL-PARAMETERS.csv; atualizados SORTEIO-ALGORITHM.md, SQL-SCHEMAS.md, PEOS-MATRIX.md, EVIDENCE-REGISTER.csv e README.md.
+
+
+## 2026-12-12 — Evidência L: contrato físico de BolasRodada
+
+- dbBingo.sql define BolasRodada com Chave int, ID_Rodada int, BolaNum tinyint, BolaSorteada tinyint e Fl_Cancelada int, todos NOT NULL.
+- O DDL não declara PK, FK ou índice para BolasRodada.
+- ID_Rodada/adInteger e BolaSorteada/adUnsignedTinyInt do binder qryBINGO/sp_SORTEIO são compatíveis com os tipos físicos no DDL.
+- A compatibilidade valida tipos do caller, mas não comprova execução, persistência ou corpo T-SQL.
+- Nenhuma declaração CREATE/ALTER PROCEDURE, VIEW, TRIGGER ou FUNCTION foi encontrada nos dois exports examinados.
+- Atualizados SQL-SCHEMAS.md, SORTEIO-ALGORITHM.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
