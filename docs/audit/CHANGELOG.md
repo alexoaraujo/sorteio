@@ -17,3 +17,12 @@
 - Portanto, argumentos numéricos exibidos pelo descompilador podem ser artefatos/metadata da chamada; não se declara semente fixa 10.
 - Semente, inicialização PRNG e determinismo continuam pendentes de confirmação em assembly/metadata.
 - Atualizados SORTEIO-ALGORITHM.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
+
+
+## 2026-12-12 — Evidência J: separação entre gerador e atualização de interface
+
+- A ordem de chamadas em Proc_15_19 foi confirmada: Proc_15_21 na linha 17.077; Proc_15_20 na linha 17.433; Proc_15_23 na linha 17.460.
+- Proc_15_23 atualiza labels de Vl_Cartela, Vl_Linha, Vl_Bingo, Vl_Acumulado, Vl_SuperBingo, Qt_BolaMaxima, CartelaInicial, CartelaFinal, QtCartelas e QtJogadores.
+- Proc_15_23 chama VerValoresVenda e Proc_15_24; isso é atualização/consulta de valores para interface, não prova de cálculo financeiro.
+- A sequência separa melhor a rotina geradora candidata (Proc_15_20) das rotinas de UI (Proc_15_21 e Proc_15_23).
+- Atualizados SORTEIO-ALGORITHM.md, PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
