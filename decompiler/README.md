@@ -36,6 +36,8 @@ Os arquivos `.cls` e `.bas` são stubs documentais, não código-fonte original 
 - DLLs, OCXs e instaladores de terceiros não foram publicados.
 - A análise é estática e preliminar; não certifica equivalência funcional nem comportamento operacional.
 
+Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identificados como tal; os dumps integrais gerados localmente não foram publicados nesta branch.
+
 ## Próximas etapas técnicas
 
 1. Analisar o VB6 nativo em Ghidra/IDA e recuperar CFG/xrefs dos procedimentos relevantes.
