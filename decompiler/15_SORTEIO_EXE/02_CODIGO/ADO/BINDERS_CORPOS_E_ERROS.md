@@ -690,3 +690,57 @@ Contexto de erro: 004AC9B1 / 004AC9BF. Identificação pelo contexto, não pelo 
 O cache em [004DC138]+38 é testado em 004A3F46. Se Nothing, cria Command (004A3F63), guarda em cache, configura ActiveConnection (+28, 004A402C), CommandType 4 (+50, 004A4085), CommandText (+30, 004A40E1), obtém Parameters (+4C), cria ID_Rodada (3,1,4, valor VT_I4) em 004A41DC, Append (+28 em receptor Parameters, 004A424E) e Execute (+44, 004A42EB). Salto 004A435E -> 004A45DC exclui o segundo ramo. Se cache existe, busca Parameters.Item por nome (+30, 004A442F), atribui Value (+2C, 004A44CC) e Execute 004A4569. Em ambas as execuções há dois Variants Missing e options -1; objeto retornado é liberado. Não há evidência de duas execuções no caminho normal de uma chamada. O adaptador [basFinalizaRodadaRecuperado.bas](basFinalizaRodadaRecuperado.bas) exige fábrica/mock fornecidos pelo teste. O corpo SQL e o tratamento de erro completo ainda faltam.
 
 Para sp_AtuInfoRodada_Config, 004A4FA6 e 004A5591 têm a mesma assinatura do Command.Execute (receptor associado a 0041C3F0). 004A5C1E possui cinco argumentos adicionais e referência de interface 004188D4: **não** classificar como terceiro Execute sem resolver receptor e ramo.
+
+
+## Receptor COM e métodos ADO resolvidos
+
+A matriz de 463 chamadas está em [COM_VTABLE_CALLS_TIMERS_ADO.csv](../../03_CONTRATOS/COM_VTABLE_CALLS_TIMERS_ADO.csv); o resumo de 37 pares IID/slot está em [COM_VTABLE_SLOT_MAP.csv](../../03_CONTRATOS/COM_VTABLE_SLOT_MAP.csv). Para os binders, o caminho Command15 é:
+
+- `+28 put_ActiveConnection`, `+30 put_CommandText`, `+40 put_Prepared`, `+50 put_CommandType`;
+- `+48 CreateParameter`, `+4C get_Parameters`, `+44 Execute`;
+- coleção ADODynaCollection `+28 Append`;
+- Parameters `+30 get_Item`;
+- Parameter `+28 get_Value` e `+2C put_Value`.
+
+O binder `sp_FinalizaRodada` confirma o cache: na primeira chamada cria o Command, configura-o, cria o parâmetro ID_Rodada e faz Append; na reutilização obtém Parameters.Item("ID_Rodada"), faz Parameter.Value e executa. O primeiro e o segundo Execute estão em 004A42EB e 004A4569. Os ramos são mutuamente exclusivos no caminho normal.
+
+## Copybacks ByRef confirmados
+
+[ADO_BYREF_COPYBACK.csv](../../03_CONTRATOS/ADO_BYREF_COPYBACK.csv) registra sete retornos que são escritos de volta nos argumentos do chamador.
+
+### sp_SORTEIO — quatro parâmetros Output
+
+Os quatro parâmetros têm Direction=2 (adParamOutput), não InputOutput:
+
+| Parâmetro | Conversão nativa | Destino | VA |
+|---|---|---|---|
+| Cd_Jogada | __vbaI2Var | arg_14 (Integer) | 004A0ABD |
+| Qt_JogadoresParaBater | __vbaI2Var | arg_18 (Integer) | 004A0C39 |
+| Cartela | __vbaStrVarMove + __vbaStrMove | arg_1C (BSTR/String) | 004A0DB9 |
+| FimRodada | __vbaBoolVar | arg_20 (Boolean) | 004A0F3A |
+
+Os tipos ADO são adInteger para os três parâmetros numéricos e adVarChar(255) para Cartela. ADO adInteger convertido para VB Integer/Boolean é uma conversão observada, não uma inferência de tipo SQL.
+
+### sp_AtuInfoRodada_Config — três parâmetros InputOutput
+
+| Parâmetro | Conversão nativa | Destino | VA |
+|---|---|---|---|
+| Data | __vbaDateVar; fstp real8 | arg_C (Date) | 004A5772 |
+| Id_Programacao | __vbaI4Var | arg_10 (Long) | 004A58FC |
+| Cd_Rodada | __vbaI2Var | arg_14 (Integer) | 004A5A88 |
+
+Os três têm Direction=3 (adParamInputOutput). O binder copia os valores convertidos para o chamador depois de obter os valores dos parâmetros ADO.
+
+## Tratamento de erros corrigido
+
+Os call sites usam IID `A4C466B8-499F-101B-BB78-00AA00383CBB` (`VBA._ErrObject`):
+- slot +1C = Err.Number (getter);
+- slot +44 = Err.Raise, com o número do erro e quatro argumentos Variant Missing para Source, Description, HelpFile e HelpContext.
+
+Portanto, +44 **não** é Err.Clear. No handler 004A0F89, a rotina 004D89D0 recebe os contextos módulo/procedimento e devolve uma decisão numérica. O ramo 3 reemite o erro com Err.Raise; o ramo 4 chama __vbaResume(-2); o ramo 5 chama __vbaResume(-1). O corpo de 004D89D0 ainda não está no export disponível; não atribuir a ele uma interface visual ou nomes de botões sem recuperar seu corpo.
+
+## Outros pontos de contrato
+
+- `sp_CompraCartelas` é o contexto do binder, mas o CommandText configurado é `sp_EfetivaCompraCartelas` (VA 004A5D70). Manter ambos os nomes na documentação; não normalizar a discrepância.
+- `sp_AtualizaSituacaoProgramacao` e `sp_AtuStatusRodada` usam CommandType=1 (adCmdText) e texto UPDATE, não stored procedure.
+- `Dt_Servidor`, `rsPausa`, `rsAcompProgramacao`, `VerStatusRodada`, `rsQtJogadorRodada` e `rsInfoRodadaAtual` usam comandos de texto/Recordset.
