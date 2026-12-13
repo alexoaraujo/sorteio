@@ -35,6 +35,7 @@ A branch audit/sorteio-readonly-20261212 foi mantida somente leitura.
 - 165.602 bytes; 3.148 linhas.
 - A primeira instrução cria Projeto_Auditoria, com arquivos projeto_Data_AUDIT.MDF e projeto_Log_AUDIT.LDF em D:\projeto_new\; não cria dbBingo.
 - Configura compatibility level 80, AUTO_CLOSE ON e AUTO_SHRINK ON.
+- Declara SIZE de 3.082.560 KB para o arquivo de dados (aprox. 3,0 GB) e 136.064 KB para o log (aprox. 133 MB), enquanto o dbBingo.mdf anexado tem 8 MB. Somado ao nome Projeto_Auditoria e ao caminho *_AUDIT, isso reforça que o script e o MDF não são o mesmo artefato restaurável.
 - Contém 177 CREATE TABLE.
 - Não contém CREATE/ALTER PROCEDURE, VIEW, TRIGGER, FUNCTION, INSERT, UPDATE, IDENTITY, DEFAULT, PRIMARY KEY, FOREIGN KEY, CHECK, UNIQUE ou CREATE INDEX.
 - Portanto é um export parcial de DDL/tabelas, não backup lógico completo e não contém corpo de sp_SORTEIO.
