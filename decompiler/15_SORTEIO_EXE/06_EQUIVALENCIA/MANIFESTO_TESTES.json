@@ -479,5 +479,12 @@
     "passed": 6,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_qi_owner_factory": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_QI_OWNER_FACTORY.json",
+    "checks": 9,
+    "passed": 9,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

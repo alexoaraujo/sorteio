@@ -227,3 +227,11 @@ Rastrear 66008A7E e identidade do retorno 6606DA5B, entry+74h, 6606E3BC e cadeia
 ## PRÓXIMO PONTO DE RETOMADA
 
 Identificar produtores da coleção contexto+0C4h, marcador byte +37h e retorno de 6606E3BC; recuperar consumidor alternativo +44=0 e +4Ch do registro, patch owner+1Ch, QI delegado, MethodLinks +6F8/+6FC e 23 DSX. Preservar fontes e bancada até prova.
+
+## Revisão patch owner+1Ch, QI delegado e fábrica COM
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_QI_OWNER_FACTORY.md), [edges](03_CONTRATOS/DE_QI_OWNER_FACTORY_EDGES.csv), [assinaturas](03_CONTRATOS/DE_QI_OWNER_FACTORY_SIGNATURES.csv), [vtables](03_CONTRATOS/DE_QI_OWNER_VTABLES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_QI_OWNER_FACTORY.json). Store final 66009AEB -> 6601AB70, slot +8=6604DF57; ramo IID_IDispatch confirmado. CoGetClassObject e IClassFactory/IClassFactory2 identificados. 17/17 assinaturas, 14/14 edges, 32 DWORDs, 9/9 checks. Identidade owner DE ainda pendente; +6F8/+6FC candidatos, 23 DSX pendentes, 1470 previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear callers 66009A5E e owner efetivo de 66068EFE; expandir IID em 6604DF57 e identificar receptor público do designer. Resolver produtor CLSID DE e consumidores +40/+48/+4Ch, MethodLinks +6F8/+6FC, 11 receptores e 12 comandos sem recordset. Preservar fontes e bancada até prova.
