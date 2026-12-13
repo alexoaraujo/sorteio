@@ -113,10 +113,15 @@
       "entry": "TestarRuntimeProbes",
       "count": 3,
       "expected": 3
+    },
+    {
+      "entry": "TestarFormulariosAux",
+      "count": 28,
+      "expected": 28
     }
   ],
-  "assertion_sites": 260,
-  "expected_evaluations": 314,
+  "assertion_sites": 288,
+  "expected_evaluations": 342,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -144,6 +149,12 @@
       "blob": "a7757007fb40d823d38a5ef378408bbef64b8321",
       "assertions": 3,
       "expected_evaluations": 3
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFormulariosAux.bas",
+      "blob": "b16b2a3c705680df1c3d871236905b3a06067803",
+      "assertions": 28,
+      "expected_evaluations": 28
     }
   ]
 }
