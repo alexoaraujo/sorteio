@@ -41,3 +41,10 @@ Ghidra, IDA, dnSpy, ILSpy, VB Decompiler e ambiente Windows não estavam dispon�
 ## Resultado
 
 Esta é uma primeira passagem de engenharia reversa estática. Não é um projeto VB6 recompilável e não comprova equivalência funcional. Consulte `07_LACUNAS/LACUNAS_E_LIMITACOES.md` e `06_TESTES/MATRIZ_EVIDENCIAS.md`.
+
+
+## Evidência adicional: export VB Decompiler
+
+A auditoria posterior identificou na branch `audit/sorteio-readonly-20261212` um export VB Decompiler composto por `Sorteio.bas`, `Sorteio.txt` e `Sorteio.vdd`. Esse export foi usado para mapear procedimentos e endereços, incluindo `Proc_15_20_4BC830`, `Proc_15_38_4D0750` e `Proc_11_0_49EF10`.
+
+O export não deve ser confundido com fonte original: nomes locais aparecem como `var_*`, procedures como `Proc_*` e comentários originais não estão disponíveis. A análise Ghidra continua pendente; a desmontagem x86 desta sessão usa GNU `objdump`.
