@@ -1,0 +1,44 @@
+{
+  "base": "127dd608fa519316fc7560470124b3f27e70c264",
+  "checks": {
+    "all_step_addresses": true,
+    "order": true,
+    "read_sites": true,
+    "binder": true,
+    "dsx_calls": true,
+    "state_before_cad_gate": true,
+    "main_old_mismatch": true,
+    "runner_suite_counts": true,
+    "runner_total": true,
+    "manifest_total": true,
+    "manifest_sites": true,
+    "source_in_vbp": true,
+    "test_count": true,
+    "fixture_no_external_call": true,
+    "line_lengths": true
+  },
+  "order_landmarks": 21,
+  "cd_jogada_reads": 5,
+  "normal_fixtures": 4,
+  "error_fixtures": 2,
+  "new_assertions": 30,
+  "assertion_sites": 1252,
+  "expected_evaluations": 1306,
+  "runner_before": {
+    "total": 1075,
+    "dsx": 131
+  },
+  "runner_after": {
+    "total": 1306,
+    "dsx": 362
+  },
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "dsx_pending": 23,
+  "pins": {
+    "map": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "old_runner": "3c9d0feac6fcb1a94203bc278b357c841323cde7",
+    "test": "3e03e2f3c76d29ed5ee850443f9208cd47d36a8d"
+  }
+}

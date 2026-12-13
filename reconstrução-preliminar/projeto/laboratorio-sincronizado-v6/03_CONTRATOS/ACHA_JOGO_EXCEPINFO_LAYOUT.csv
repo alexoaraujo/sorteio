@@ -1,0 +1,10 @@
+member,offset,size
+"wCode","0","2"
+"wReserved","2","2"
+"bstrSource","4","4"
+"bstrDescription","8","4"
+"bstrHelpFile","12","4"
+"dwHelpContext","16","4"
+"pvReserved","20","4"
+"pfnDeferredFillIn","24","4"
+"scode","28","4"

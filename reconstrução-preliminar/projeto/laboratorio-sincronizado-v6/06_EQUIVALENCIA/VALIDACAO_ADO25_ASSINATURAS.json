@@ -1,0 +1,39 @@
+{
+  "base": "f8cfabfb0d8ea6ad3353ea518ff11aa9996f31cd",
+  "checks": {
+    "parameters": true,
+    "typedesc": true,
+    "methodSignatures": true,
+    "allReturns": true,
+    "baseMethods": true,
+    "inheritance": true,
+    "dsx": true,
+    "test_count": true,
+    "runner_counts": true,
+    "manifest_totals": true
+  },
+  "raw_parameter_blob": "fd85cfb59a20f348a2b0a0515e0172d016e3fa3d",
+  "typedesc_blob": "b4cbdcf3aa0372c4b1a0c0a50446193161469484",
+  "parameters": 173,
+  "typedesc": 92,
+  "methods": 145,
+  "expanded_slots": 217,
+  "counts": {
+    "retval": 73,
+    "optional": 38,
+    "defaults": 21,
+    "pointer": 78,
+    "input": 97,
+    "output": 76
+  },
+  "dsx_pending": 23,
+  "new_assertions": 5,
+  "assertion_sites": 1391,
+  "expected_evaluations": 1445,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "pins": {
+    "test": "9e011d6dc54709d67ea0584468a4e8813599066f"
+  }
+}

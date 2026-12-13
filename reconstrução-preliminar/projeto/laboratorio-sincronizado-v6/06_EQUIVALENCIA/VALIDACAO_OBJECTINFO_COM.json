@@ -1,0 +1,160 @@
+{
+  "scope": "static PE/ObjectInfo and TypeLib cross-reference plus baseline VBP source audit and delta; not compilation",
+  "base": "7cdaf0335a9d4dbca3625306b84755e41ce8e2c0",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "object_chain": {
+    "vbheader": "0040CEAC",
+    "project_info": "0040D114",
+    "object_table": "00417D20",
+    "descriptors": "00417D74",
+    "object_count": 18,
+    "frmVBGuard_descriptor": "004180A4",
+    "object_info": "0040E73C",
+    "optional_object_info": "0040E774",
+    "control_array": "0040E7F8",
+    "control_count": 10,
+    "control_stride": 40,
+    "inherited_slots": 439,
+    "own_links": 7,
+    "method_links": "0040E988",
+    "runtime_block": "004DCC30"
+  },
+  "guids": {
+    "00422B7C": {
+      "guid": "D49C70ED-68CA-4721-9266-53697EED70A8",
+      "role": "HRESULT check reference; exact role unresolved"
+    },
+    "00422B8C": {
+      "guid": "37E5C2B4-2411-4407-99F8-AA512E9F8213",
+      "role": "CLSID"
+    },
+    "00422B9C": {
+      "guid": "F3E51A2F-3FFC-4B3A-AD4D-2C8420FCF7D0",
+      "role": "GUI"
+    },
+    "00422BAC": {
+      "guid": "C27D95D3-A34C-4A9F-BF58-E7F5076D0FDA",
+      "role": "default IID"
+    }
+  },
+  "true_db": {
+    "blob": "9236497fa1e90fd5f425fa237695ef7aba32f3da",
+    "typelib_raw_offset": 661176,
+    "typeinfo_count": 93,
+    "functions": 55,
+    "variables": 128,
+    "selected_members": 5
+  },
+  "control_rows": 15,
+  "dispatch_rows": 13,
+  "dispatch_named": 12,
+  "control_formula_checked": true,
+  "entries": 142,
+  "unique_va": 142,
+  "status_counts": {
+    "parcial": 93,
+    "contrato_slot": 14,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 10
+  },
+  "manifest_changed_rows": 5,
+  "baseline_audit": {
+    "baseline_vbp_blob": "e2c1adc840e95822a34cf5913bf34c4c3d212433",
+    "sources_retrieved": 49,
+    "attribute_matches": 49,
+    "option_explicit": 49,
+    "procedure_start_end_count_matches": 49,
+    "max_physical_line": 171,
+    "non_ascii_comment_lines_normalized": 8,
+    "assertion_sites": 365,
+    "method": "3 batches of connector reads, regex structural scan; not grammar or type check"
+  },
+  "modules": 43,
+  "classes": 8,
+  "suites": 20,
+  "assertion_sites": 389,
+  "expected_evaluations": 443,
+  "new_sites": 24,
+  "runner_suite_counts": [
+    24,
+    40,
+    76,
+    30,
+    5,
+    30,
+    23,
+    14,
+    17,
+    12,
+    11,
+    10,
+    19,
+    3,
+    28,
+    16,
+    23,
+    23,
+    15,
+    24
+  ],
+  "runner_sum": 443,
+  "runner_matches": true,
+  "new_vbp_references": true,
+  "test_pin_matches": true,
+  "calc_ascii": true,
+  "pins": [
+    {
+      "path": "00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv",
+      "blob": "779fa4ee1fce9c00557941fc224da03058e238b1"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMain.bas",
+      "blob": "e5336c6f6f575644030356a623be67bca601ff2c"
+    },
+    {
+      "path": "06_EQUIVALENCIA/SorteioEquivalencia.vbp",
+      "blob": "941d7719643681c89f528848bdffb29b12ab52c1"
+    },
+    {
+      "path": "06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+      "blob": "0414d3e91a3d272b041e3683a954ba1c69e60e10"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivObjectInfo.bas",
+      "blob": "469c9f45a8eac98091bb97a56e431943533c9dd6"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/basObjectInfoRecuperado.bas",
+      "blob": "75ec343383c8748c8638be1d3a0cbfe650494df2"
+    },
+    {
+      "path": "03_CONTRATOS/OBJECTINFO_CONTROLES.csv",
+      "blob": "186a8593367f17db6c91a2f0f3874af954aaf205"
+    },
+    {
+      "path": "03_CONTRATOS/COM_DISPIDS_CONTROLES.csv",
+      "blob": "3790a7e1455dae22d7dd775decb6432e07f33423"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/REVISAO_OBJECTINFO_COM.md",
+      "blob": "04940236ebc86d5030608ed6c1c72ce31bc27870"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/basVBGuardCOMRecuperado.bas",
+      "blob": "8fbbbe4a56a130091435b15970d18d3b5229c0b9"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVBGuardCOM.bas",
+      "blob": "830b44b1f520ca93cb3584c05e91b34d0a77f93a"
+    },
+    {
+      "path": "02_CODIGO/SORTEIO/basCalcValoresRecuperado.bas",
+      "blob": "39dce5eead1f8e09457f84ec02301147276ae327"
+    }
+  ],
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}

@@ -1,0 +1,36 @@
+{
+  "base_commit": "238148821197c7ae8a4de02345d9cef40b8b466d",
+  "checks": {
+    "runtime_blob": true,
+    "exe_blob": true,
+    "signatures": true,
+    "guid_copies": true,
+    "guid_pointer": true,
+    "descriptor_neighbor": true
+  },
+  "passed": 6,
+  "total": 6,
+  "signatures": 30,
+  "signature_matches": 30,
+  "guid_copies": [
+    {
+      "raw_offset": "0000D900",
+      "verified": true
+    },
+    {
+      "raw_offset": "00018AF4",
+      "verified": true
+    },
+    {
+      "raw_offset": "000283F1",
+      "verified": true
+    }
+  ],
+  "guid_absolute_pointer_hits": [
+    "0000EE58"
+  ],
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

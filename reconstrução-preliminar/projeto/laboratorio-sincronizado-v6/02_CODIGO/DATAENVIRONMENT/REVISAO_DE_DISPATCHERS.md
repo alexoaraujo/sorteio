@@ -1,0 +1,17 @@
+# Dispatchers LateId / LateMem e EVENT_SINK_Invoke
+Base 8533ce325db24cc627cf20e4b3fee7e4dfa2839e. Desmontagem x86 com objdump de recortes lidos da DLL original. Nomes internos são analíticos. 15 janelas brutas, 25 arestas CALL rel32 e 27 assinaturas validadas diretamente contra os bytes. Não executar DLL, EXE ou SQL.
+## 661078E3 — resolução por nome
+Recebe nome e objeto, rejeita objeto nulo (erro interno 0x5B). 661078FC obtém LCID contextual por 660E42A2 (fallback 0409, observado no prefixo). 6610790E chama IDispatch.GetIDsOfNames +14 com IID_NULL 6601AB38 (16 zeros), um nome e saída DISPID no argumento reaproveitado. 66107914 verifica HRESULT. Retorna DISPID em EAX, RET 8. O endereço 660D8F49 é helper de HRESULT ainda não traduzido integralmente.
+## 66107922 — chamada posicional
+Seis argumentos físicos, RET 24. Zera EXCEPINFO (32 bytes), monta DISPPARAMS em quatro DWORDs (-14h a -8h); rgvarg=0 se cArgs=0; cArgs vem de WORD estendido com sinal, cNamedArgs=0, rgdispidNamedArgs=0. 66107970 obtém LCID; 66107981 chama wrapper 660D8DBC, que chama IDispatch.Invoke +18 em 660D8E21, preserva HRESULT e usa SEH; 66107991 chama pós-processamento 66107853. Flags vêm do wrapper: 1 (METHOD) sem retorno, 3 (METHOD|PROPERTYGET) com retorno. Não generalizar o caminho para named args.
+## 6610799B — setter
+RET 20. Para flags 8, valida VT_DISPATCH/VT_UNKNOWN após limpar bit BYREF; outro tipo gera 0x1A8. 661079CD grava DISPID_PROPERTYPUT (-3); incrementa número de argumentos e encaminha a 66107B23. A janela do último tem parâmetros nomeados e outro Invoke; não certifica corpo integral. Flags 4 do LateMemSt/VarLateMemSt.
+## 66108332 — Variant
+RET 24 comum. Lê VARTYPE, remove 4000h somente para comparar; separa VT_DISPATCH 9 (por valor ou ByRef) e VT_RECORD 24h. Ramo IDispatch resolve nome em 66108371, depois teste flags 0Ch: zero -> 66107922, não zero e bit 1 -> 661079EA, senão 6610799B. Máscara 7FFFFFFF preserva flag alta em argumento original. VT_RECORD usa métodos +28/+2C/+30 em interface candidata IRecordInfo, não confundir com IDispatch; tipos e ownership deste ramo continuam pendentes. Caso não suportado em 6610851C chama erro 0x1A8. Caminho 66108515 erro 0x5B. A janela 661079EA contém fallback Invoke flags 4/3, não tradução completa.
+## EVENT_SINK_Invoke
+660C9AFC lê TlsGetValue (IAT 660010B8). Se TLS+34 !=0, WORD +38 !=0 ou byte +A0 bit 1 ativo, retorna S_OK sem delegar. Caso contrário encaminha nove argumentos para 660C98FE; RET 36. 660C98FE compara IID_NULL; IID diferente retorna 80020001. Obtém descritor via 660C96CB. Com tabela presente, conta WORD +10h, array +14h, entradas de 8 bytes, compara DISPID com DWORD inicial. Ao encontrar, usa DWORD +4 da entrada; sem match, flag 10h do descritor determina S_OK ou 80020006. Sem tabela, usa DISPID direto como payload. Chama 660D64B3 com dez argumentos físicos em 660C9996. A semântica da tabela e do corpo final permanece pendente. Os 19 recordsets partilham esse wrapper; não é evidência de execução de cada comando DSX.
+## Integração
+Corrigida truncagem de prefixos da tabela anterior por uma tabela nova de arestas com limites explícitos, incluindo 66108BC9 e 66108D15. Projeção de flags no BAS não chama COM. 52 verificações estáticas executadas, zero VB6; 11/34 comandos, 32 sites, 23 pendentes preservados. Sem aumento de cobertura funcional.
+
+## Complemento
+Ver [REVISAO_DE_NAMED_EVENT.md](REVISAO_DE_NAMED_EVENT.md) para argumentos nomeados, fallback, pós-Invoke, IRecordInfo e evento RET40.

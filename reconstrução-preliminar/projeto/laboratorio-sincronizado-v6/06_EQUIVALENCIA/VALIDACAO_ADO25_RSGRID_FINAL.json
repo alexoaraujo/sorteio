@@ -1,0 +1,22 @@
+{
+  "base_commit": "80d40188cd29b1082ca50670edf6b5cc7ddf496b",
+  "instructions": 519,
+  "bytes": 2045,
+  "direct_branches": 26,
+  "signatures": 31,
+  "checks": {
+    "window_519": true,
+    "contiguous_original": true,
+    "signatures": true,
+    "literals": true,
+    "guard_target": true,
+    "control_label": true,
+    "control_grid": true,
+    "grid_dispid": true,
+    "guard_branches": true
+  },
+  "passed": 9,
+  "dsx_new_sites": 0,
+  "vb6_executed": 0,
+  "limitations": "Static normal-path and handler selection, no SEH or actual VB6 runtime. Original map final RET opcode truncated, 3 bytes verified directly from PE. Labels/grade from recovered control metadata and TypeLib."
+}

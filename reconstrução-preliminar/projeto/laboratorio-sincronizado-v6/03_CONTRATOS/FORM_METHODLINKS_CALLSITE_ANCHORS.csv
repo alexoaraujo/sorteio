@@ -1,0 +1,6 @@
+form,call_va,slot,target_va,signature_evidence
+"frmConfigGeralRodada","0047D82E","708","0047FC00","RET8; Boolean ByRef; HabilitaControles"
+"frmConfigGeralRodada","0048107F","714","00480CE0","RET8; arg_C; txtVl_Cartela_KeyPress"
+"frmProgramacao","0049B84F","72C","0049B170","RET8; arg_C; txtVl_Cartela_KeyPress"
+"frmProgramacao","00491080","738","0049BB10","RET0C; two ByRef; Abre_rsGrid"
+"frmProgramacao","00496C22","73C","0049E0A0","RET8; Boolean ByRef; Habilitar"

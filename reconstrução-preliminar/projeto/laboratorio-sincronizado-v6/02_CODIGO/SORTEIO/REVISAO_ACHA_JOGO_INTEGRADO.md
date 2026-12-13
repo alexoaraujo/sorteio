@@ -1,0 +1,11 @@
+# AchaJogoRodadaAtual — integração normal isolada e sincronização do executor
+
+Base 127dd608fa519316fc7560470124b3f27e70c264. Mapa B5 previamente integralmente conferido contra PE (1702 instruções). Nesta revisão 21 marcos em ordem crescente de VA; cinco origens Cd_Jogada 004CE80D/004CEA0B/004CEC85/004CF238/004CF452. Não reler PE nesta etapa; pins para mapa e evidências anteriores. A comparação de 255 permanece depois do binder e 04F1. Não cachear uma leitura para as cinco ocorrências. State/Close condicionais antes de 04D6 e 04DC; atualização +7C antes do gate do cadastro. Descrições independentes; efeitos visuais reutilizam JogoProjecaoVisual.
+
+## Adaptador e fronteiras
+
+AchaJogoRodadaAtualMock em basEventosVisuaisRecuperados.bas recebe dois clsAdoRecordsetMock tipados e parâmetros ByRef. Open apenas reinicia fixture; nenhum provider, SQL, comando real ou execução do sorteio. Binder e DSX 04F1 registrados com argumentos lógicos, não executados; 04D6/04DC registrados antes de Open. A trilha registra as leituras Field.Value repetidas, etapas e projeção visual agregada após leitura da descrição (não é um trace instrução por instrução nem simulação de Beep anterior à leitura). Não simula efeitos de atualização sobre os recordsets, reacquisição/identidade COM, VT_DISPATCH default member, Null nativo, handler ou DoEvents. Erros de conversão/falha de Close são propagados pela fixture, não o comportamento VBGuard original. O tratamento Null esperado 94 é convenção da conversão CInt VB6; sem execução. Estado +7C e legendas preservados nos ramos anteriores à atribuição. Entradas sintéticas sem dependência de banco.
+
+## Bancada
+
+30 novas asserções: quatro caminhos normais (consulta vazia, 255, cadastro encontrado, cadastro vazio), fechamento/reabertura, argumentos, ordem, duas falhas sintéticas (Null e Close). A comparação das trilhas é declarativa em VB6, não executada aqui. A matriz ACHA_JOGO_INTEGRADO_FIXTURES.csv fornece expectativas. Corrigido basEquivMain: antes total 1075 e suíte DSX 131, manifesto prévio 1276/332 (diferença 201). Agora total 1306 e DSX 362; 30 contagens de suítes verificadas contra manifesto. 15 invariantes estáticos aprovados. Compilação e execução VB6 pendentes; não elevar cobertura estrutural nem funcional; 23 comandos DSX pendentes. Originais intactos.

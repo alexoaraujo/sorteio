@@ -1,0 +1,249 @@
+# ÚLTIMO PONTO — Sorteio Decompiler
+
+Data: 13/12/2026. Branch: decompiler.
+Base da revisão: 9a235a25a8ac26e05c52816a1a90c73e8af74da8.
+Conteúdo desta revisão e marcador publicados no mesmo commit atômico.
+O commit do próprio marcador é consultável no histórico da branch.
+
+## Estado verificado
+
+- 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
+- 61 módulos BAS, 8 classes, 31 suítes, 1416 sites, 1470 avaliações previstas, 0 executadas em VB6.
+- ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
+- TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
+- 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
+- IIDs 0104BAD2... e 00422B7C resolvidos como DefaultIIDs de frmSorteioRandomico e frmVBGuard por GuiTable/ObjectTable; cinco chamadas Form correlacionadas. _Timer.Enabled.put +5C identificado na revisão anterior; 21 valores imediatos recuperados (12 False, 9 True); 20 projeções estáticas em nove procedimentos, predicados locais recuperados; sem prova de satisfatibilidade/efeitos de chamadas. 00422B7C = D49C70ED-68CA-4721-9266-53697EED70A8, duplicado 00423FA5.
+- [Relatório](02_CODIGO/FORMULARIOS_AUX/REVISAO_TDB_INPUTS_EXTENDER.md), [TypeInfos](03_CONTRATOS/TDB_INPUT_TYPEINFOS.csv), [membros](03_CONTRATOS/TDB_INPUT_MEMBROS.csv), [pares V2](03_CONTRATOS/COM_LATEID_CORRELACAO_V2.csv), [Habilitar](03_CONTRATOS/HABILITAR_0049E0A0.csv), [validação](06_EQUIVALENCIA/VALIDACAO_TDB_INPUTS_EXTENDER.json).
+- Originais preservados. Nenhuma execução VB6/PE, COM, SQL, certificação; testes declarativos.
+
+- Revisão de timers: [relatório](02_CODIGO/SORTEIO/REVISAO_TIMER_VALORES.md), [CSV](03_CONTRATOS/TIMER_ENABLED_VALORES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_TIMER_VALORES.json). Nove procedimentos, 15 calls anteriores + seis novos. 004D0A2D excluído.
+
+- [Revisão de fluxo](02_CODIGO/SORTEIO/REVISAO_TIMER_FLUXOS.md), [20 sequências](03_CONTRATOS/TIMER_FLUXOS.csv), [IIDs](03_CONTRATOS/IID_PENDENTES_XREF.csv), [validação](06_EQUIVALENCIA/VALIDACAO_TIMER_FLUXOS.json).
+
+- [Predicados/ADO/IIDs](02_CODIGO/SORTEIO/REVISAO_PREDICADOS_ADO_IIDS.md), [GUI](03_CONTRATOS/GUI_DEFAULT_IIDS.csv), [sete argumentos](03_CONTRATOS/SP_SORTEIO_CALL_004D13CF.csv), [slots](03_CONTRATOS/FORM_IID_SLOTS_RESOLVIDOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_PREDICADOS_ADO_IIDS.json). Qt e ID_Rodada resolvidos, var_2C=FimRodada. <1/<2 candidatos; ABI e Null/erro não certificados. Header RuntimeBuild=8988; Enabled/SetFocus públicos 8001300D/80014000, alias interno ainda não comprovado (58).
+
+- [MethodLinks/runtime](02_CODIGO/SORTEIO/REVISAO_METHODLINKS_RUNTIME.md), [81 links](03_CONTRATOS/FORM_METHODLINKS.csv), [seis calls](03_CONTRATOS/FORM_SLOT_CALLS_PRIORITARIOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_METHODLINKS_RUNTIME.json), [fixture independente](06_EQUIVALENCIA/PROBE_RUNTIME/ProbeRuntime.vbp). +75C=IniciaRodada; +768=ProcessaPreReserva; +7B0=FinalizarRodada. 49 destinos principais, 75 nas três tabelas. Imports por nome verificados, ABI/aliases pendentes. IniciaRodada escreve arg_10; caminho 004BABD8 não zera saída. Não linearizar chamadas aninhadas.
+
+
+- [Agenda e MethodLinks](02_CODIGO/SORTEIO/REVISAO_AGENDA_METHODLINKS.md), [122 links](03_CONTRATOS/FORM_METHODLINKS_V2.csv), [16 chamadas](03_CONTRATOS/FORM_AGENDA_CALLS.csv), [cobertura dos 18 arquivos](00_INVENTARIO/COBERTURA_ARQUIVOS.csv). 104 JMP, 18 acessos de campo; 113/142 parciais ou adaptadores; zero certificados.
+
+
+- [Propriedades/agenda](02_CODIGO/SORTEIO/REVISAO_PROPRIEDADES_AGENDA.md), [18 acessores](03_CONTRATOS/FORM_PUBLIC_PROPERTIES.csv), [122 links V3](03_CONTRATOS/FORM_METHODLINKS_V3.csv), [validação](06_EQUIVALENCIA/VALIDACAO_PROPRIEDADES_AGENDA.json). 9 propriedades, 5 bases ancoradas, +730 cmdPause_Click e +770 CalcValores; 19 Caption vazios e 10 de venda. 004D64C0 separa UPDATE Rodada_Config e legenda/binder 004A3230; comparação semântica pendente. Cobertura atualizada sem elevar status.
+
+
+- [Venda/UI/DSX](02_CODIGO/SORTEIO/REVISAO_VENDA_VISUAL_DSX.md), [ControlInfo DE](03_CONTRATOS/DE_CONTROLINFO.csv), [18 pares DSX](03_CONTRATOS/DSX_RECORDSET_COMMANDS.csv), [MethodLinks V4](03_CONTRATOS/FORM_METHODLINKS_V4.csv), [Refresh](03_CONTRATOS/LABEL_REFRESH_CALLS.csv), [LimpaTela](03_CONTRATOS/LIMPA_TELA_EXTRA.csv), [validação](06_EQUIVALENCIA/VALIDACAO_VENDA_VISUAL_DSX.json). 7 bases corroboradas; 3 candidatas. Índices lblBolasRecentes 1..4; _Label.Refresh +1C8; VerValoresVenda usa 052F/0534 e 0434/04FF; gate NOT BOF OR NOT EOF. 18/34 comandos correlacionados; parâmetros complexos não certificados. Fragmentos de declaração não são formulários compiláveis.
+
+
+- [Catálogo DSX completo](02_CODIGO/DATAENVIRONMENT/REVISAO_DSX_COMPLETO.md), [34 comandos](03_CONTRATOS/DSX_COMANDOS_COMPLETO.csv), [79 parâmetros](03_CONTRATOS/DSX_PARAMETROS_COMPLETO.csv), [15 calls](03_CONTRATOS/DSX_CALLS_CORROBORADOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DSX_COMPLETO.json). 19 recordsets, 15 sem recordset declarado; 34/34 nomes/IDs e 79 registros, não equivalência. 9 comandos com calls diretos corroborados; tamanhos e flags brutos, não garantia do provider. 3 bases MethodLink candidatas preservadas.
+
+- [Prefixos DSX](02_CODIGO/DATAENVIRONMENT/REVISAO_DSX_PREFIXOS.md), [34 blocos](03_CONTRATOS/DSX_PREFIXOS_COMANDO.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DSX_PREFIXOS.json). 34/34 contagens +22h, 19/19 indicadores de recordset +20h/+2Ch, 79/79 descritores conferidos byte a byte. WORD +04 correlacionado com tipo ADO, sem semântica certificada. 35 novas verificações declarativas; cobertura funcional inalterada. 15 sites/9 comandos mantidos.
+
+- [Grafo DE](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CALL_GRAPH.md), [xref](03_CONTRATOS/DE_GLOBAL_XREF.csv), [arestas](03_CONTRATOS/DE_CALL_GRAPH.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_CALL_GRAPH.json). 64 ocorrências, seis procedimentos, 302 arestas, caminhos indiretos Form_Load e FinalizarRodada corroborados estruturalmente; não prova de execução. 057A e 004A4860 têm contratos diferentes. 17 novas asserções, 6 evidências do manifesto atualizadas, cobertura inalterada. 15 sites/9 comandos, 25 pendentes.
+
+- [Aliases DE](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_ALIASES.md), [32 calls V2](03_CONTRATOS/DSX_CALLS_CORROBORADOS_V2.csv), [17 aliases](03_CONTRATOS/DE_ALIAS_CALLS.csv), [cobertura DSX](03_CONTRATOS/DSX_CALL_COVERAGE.csv), [conBingo](03_CONTRATOS/DE_CONNECTION_CALLS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_ALIASES.json). 11/34 comandos com site, 23 pendentes; 6 getters conBingo separados. 24 novas asserções declarativas. Cobertura de procedimentos preservada.
+
+- [AchaJogoRodadaAtual](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_ARGUMENTOS.md), [argumentos](03_CONTRATOS/ACHA_JOGO_ARGUMENTOS.csv), [47 instruções](03_CONTRATOS/ACHA_JOGO_BYTES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_ARGUMENTOS.json). Quatro argumentos em três chamadas: 04D6/04F1 ID VT_BYREF|VT_I4, 04F1/04DC código VT_I4; retorno VT_BOOL copiado por ponteiro. 13 novas asserções, sem elevar cobertura. 32 sites/11 comandos DSX, 23 pendentes.
+
+- [Fluxo AchaJogo](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_FLUXO.md), [89 desvios](03_CONTRATOS/ACHA_JOGO_BRANCHES.csv), [bytes PE](03_CONTRATOS/ACHA_JOGO_FLUXO_PE.csv), [8 strings](03_CONTRATOS/ACHA_JOGO_STRINGS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_FLUXO.json). 255 -> False; Sem Jogo -> True; RET 0Ch; binder 004A9530 e despacho VBGuard 3/4/5 corroborados. 16 novas asserções. Sem elevar cobertura, 23 comandos DSX pendentes.
+
+- [CFG AchaJogo](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_CFG.md), [blocos](03_CONTRATOS/ACHA_JOGO_CFG_BLOCKS.csv), [arestas](03_CONTRATOS/ACHA_JOGO_CFG_EDGES.csv), [estados](03_CONTRATOS/ACHA_JOGO_STATES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_CFG.json). 1702 instruções/6807 bytes, 135 blocos/176 arestas diretas, 83 destinos de estado e 32 stores coerentes. Ret contextual separado. 20 asserções novas; 23 comandos DSX pendentes, cobertura inalterada.
+
+- [State/Close e auxiliar](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_STATE_RESUME.md), [slots](03_CONTRATOS/ACHA_JOGO_RECORDSET_STATE_CLOSE.csv), [83 WORDs](03_CONTRATOS/ACHA_JOGO_STATE_AUX.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_STATE_RESUME.json). 4 sites Recordset15 +DC/+80 corroborados, teste DWORD<>0; tabela auxiliar 83 WORDs, interpretação linha candidata. 26 novos sites declarativos, mock State/Close. Sem elevar cobertura.
+
+- [Resume/Erl](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_RESUME_ERL.md), [matriz](03_CONTRATOS/ACHA_JOGO_RESUME_ERL.csv), [runtime bytes](03_CONTRATOS/ACHA_JOGO_RESUME_DLL_BYTES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_RESUME_ERL.json). Frame +18 estado salvo, +1C corrente; -2 atual/-1 seguinte; Erl índice corrigido +2+2*s (estados 1/2 zero, 3..83 104..151). 32 asserções declarativas. Sem elevar cobertura.
+
+- [Efeitos visuais](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_VISUAL.md), [setters](03_CONTRATOS/ACHA_JOGO_VISUAL_SETTERS.csv), [imports](03_CONTRATOS/ACHA_JOGO_VISUAL_IMPORTS.csv), [bytes](03_CONTRATOS/ACHA_JOGO_VISUAL_PE.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_VISUAL.json). 4 setters de Caption, duas origens Descricao, 4 caminhos normais projetados em VB6, 18 asserções. Sem elevar cobertura.
+
+- [Integração AchaJogo](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_INTEGRADO.md), [ordem](03_CONTRATOS/ACHA_JOGO_INTEGRADO_ORDEM.csv), [fixtures](03_CONTRATOS/ACHA_JOGO_INTEGRADO_FIXTURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_INTEGRADO.json). Adaptador mock dos quatro caminhos normais, cinco leituras Cd_Jogada, 30 novas asserções; basEquivMain corrigido (total 1306, suíte DSX 362). Sem elevar cobertura.
+
+- [Coerção AchaJogo](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_COERCAO.md), [DLL](03_CONTRATOS/ACHA_JOGO_COERCAO_DLL.csv), [PE](03_CONTRATOS/ACHA_JOGO_COERCAO_PE.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_COERCAO.json). Left Variant preserva caminho VT_NULL, conversão final separada; DISPID 0 Field.Value corroborado. 12 asserções novas, executor e manifesto sincronizados. ProbeRuntime expandido, não executado. Cobertura inalterada.
+
+- [Reaquisição AchaJogo](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_REAQUISICAO.md), [15 getters](03_CONTRATOS/ACHA_JOGO_REAQUISICAO.csv), [SQL](03_CONTRATOS/ACHA_JOGO_SQL_EFEITOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_REAQUISICAO.json). 04F1 usa global fresco, binder cache +68 independente; 04F1 altera filtro Fl_Jogou de 04D6. Identidade/refresh real não demonstrados. Roteiro de fixtures por getter, 28 asserções. Cobertura inalterada.
+
+- [Invoke ABI](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_INVOKE.md), [bytes](03_CONTRATOS/ACHA_JOGO_INVOKE_DLL.csv), [ABI](03_CONTRATOS/ACHA_JOGO_INVOKE_ABI.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_INVOKE.json). Invoke +18/RET24, DISPPARAMS zeros, DISPID0/flags3/IID_NULL, LCID contextual, HRESULT e cópia 16 bytes. Probe default member/identidade sintética preparado; 12 asserções de metadados. Sem elevar cobertura.
+
+- [Limpeza Variant/COM](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_FREEVAR.md), [tabela](03_CONTRATOS/ACHA_JOGO_FREEVAR_TIPOS.csv), [DLL](03_CONTRATOS/ACHA_JOGO_FREEVAR_DLL.csv), [call sites](03_CONTRATOS/ACHA_JOGO_FREEVAR_CALLS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_FREEVAR.json). FreeVar ordinal 131, tabela de 18 tipos, BYREF, BSTR, Release, SAFEARRAY, VariantClear; ObjSet/Addref modo 1/0. 62 sites PE, 27 asserções; probe lifetime sintético. Cobertura preservada.
+
+- [EXCEPINFO/Invoke/ADO](02_CODIGO/SORTEIO/REVISAO_ACHA_JOGO_EXCEPINFO_ADO.md), [DLL](03_CONTRATOS/ACHA_JOGO_EXCEPINFO_DLL.csv), [layout](03_CONTRATOS/ACHA_JOGO_EXCEPINFO_LAYOUT.csv), [IIDs](03_CONTRATOS/ACHA_JOGO_ADO_REFERENCIA_PE.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ACHA_JOGO_EXCEPINFO_ADO.json). Limpeza 3 BSTR/32 bytes, transferência TLS+78, deferred callback e erro Invoke; LIBID ADODB 2.5 candidato forte e oito IIDs originais confirmados. TypeLib binária ausente, 18 asserções declarativas. Cobertura inalterada.
+
+- [ADO 2.5 original, callback e pVarResult](02_CODIGO/SORTEIO/REVISAO_ADO25_CALLBACK_PVARRESULT.md), [TypeLib](03_CONTRATOS/ADO_25_ORIGINAL.json), [métodos](03_CONTRATOS/ADO_25_METODOS.csv), [slots](03_CONTRATOS/ADO_25_SLOT_COMPARACAO.csv), [callback](03_CONTRATOS/ACHA_JOGO_DEFERRED_CALLBACK_HEX.txt), [validação](06_EQUIVALENCIA/VALIDACAO_ADO25_CALLBACK_PVARRESULT.json). MDAC original extraído estaticamente; MSADO15.DLL 2.50.4403.9/TypeLib 2.5, 95 TypeInfos, 145 métodos, 24 slots/316 sites corroborados, 405 checksums CAB e checksum PE aprovados. Callback 1156 bytes/404 instruções; aresta negativa pVarResult sem FreeVar explícito. ProbeInvokePartial separado, 37 asserções declarativas. Cobertura preservada.
+
+- [Verificação ADO original × online](02_CODIGO/SORTEIO/REVISAO_ADO25_ONLINE_CONCORDANCIA.md), [145 métodos](03_CONTRATOS/ADO_25_ONLINE_COMPARACAO.csv), [217 slots online](03_CONTRATOS/ADO_ONLINE_VTABLE.csv), [validação independente](06_EQUIVALENCIA/VALIDACAO_ADO25_ONLINE_CONCORDANCIA.json). 145/145 slots/nome/INVOKEKIND; 38 DISPIDs diferentes: preservar os da TypeLib original. 1156 bytes callback reconferidos, IID ITypeInfo2 localizado, aresta pVarResult negativa confirmada. Contagens preservadas; sem duplicar testes.
+
+- [Assinaturas e herança ADO](02_CODIGO/SORTEIO/REVISAO_ADO25_ASSINATURAS.md), [parâmetros](03_CONTRATOS/ADO_25_PARAMETROS.csv), [assinaturas](03_CONTRATOS/ADO_25_ASSINATURAS.csv), [vtable original](03_CONTRATOS/ADO_25_VTABLE_EXPANDIDA.csv), [DSX rescan](03_CONTRATOS/DSX_RESCAN_DISPID_CANDIDATOS.csv). 173 parâmetros, 92 descritores, 145 assinaturas e 217 slots com herdados; 23 DSX pendentes, nenhum novo site corroborado. 5 asserções; cobertura inalterada.
+
+- [DSX indiretas por nome e rotas independentes](02_CODIGO/DATAENVIRONMENT/REVISAO_DSX_INDIRETAS.md), [23 pendentes](03_CONTRATOS/DSX_INDIRETAS_NOMES.csv), [calls](03_CONTRATOS/DSX_INDIRETAS_HELPERS.csv), [raw](03_CONTRATOS/DSX_INDIRETAS_RAW.csv), [binders](03_CONTRATOS/DSX_INDIRETAS_BINDERS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DSX_INDIRETAS.json). 36 sites por nome validados no PE, 5 arestas rel32 independentes, 4 contratos distintos, nenhum novo site do designer. 7 checks estáticos, 1445 avaliações VB6 previstas preservadas.
+
+- [MethodLinks DE e inicialização](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_METHODLINKS_INIT.md), [links](03_CONTRATOS/DE_METHODLINKS_VERIFICADOS.csv), [IIDs](03_CONTRATOS/DE_INIT_IIDS.csv), [14 calls](03_CONTRATOS/DE_INIT_COM_CALLS.csv), [11 descritores](03_CONTRATOS/DE_RECORDSETS_PENDENTES.csv), [9 writes](03_CONTRATOS/DE_GLOBAL_VARIANT_WRITES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_METHODLINKS_INIT.json). 2 destinos confirmados; +6F8/+6FC candidatos; 14 slots, 5 IIDs, 11 backrefs e 9 VarMove; 12 checks estáticos, 23 DSX pendentes, cobertura preservada.
+
+- [MSDERUN e runtime](02_CODIGO/DATAENVIRONMENT/REVISAO_MSDERUN_RUNTIME.md), [TypeLib](03_CONTRATOS/MSDERUN_TYPELIB_ORIGINAL.json), [descritores](03_CONTRATOS/DE_DESCRIPTOR_RUNTIME.csv), [thunks](03_CONTRATOS/DE_EVENT_THUNKS.csv), [helpers](03_CONTRATOS/DE_LATE_HELPERS_RUNTIME.csv), [ErrObject](03_CONTRATOS/VBA_ERROBJECT_ORIGINAL.json), [erros](03_CONTRATOS/DE_INIT_ERROR_SLOTS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_MSDERUN_RUNTIME.json). 7 TypeInfos/15 funções MSDERUN, 19 recordsets com 7 thunks comuns, 13 membros ErrObject/2 slots resolvidos, 12 checks estáticos. Cobertura e 1445 avaliações VB6 preservadas.
+
+- [Dispatchers LateId/LateMem](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_DISPATCHERS.md), [janelas](03_CONTRATOS/DE_DISPATCHER_WINDOWS.csv), [bytes](03_CONTRATOS/DE_DISPATCHER_RAW.txt), [arestas](03_CONTRATOS/DE_DISPATCHER_EDGES.csv), [assinaturas](03_CONTRATOS/DE_DISPATCHER_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_DISPATCHERS.json). 25 CALL rel32, 27 assinaturas, GetIDsOfNames +14/Invoke +18, flags 1/3/4, filtro TLS e tabela de eventos. 23 DSX pendentes; cobertura preservada.
+
+- [Named args, fallback e eventos](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_NAMED_EVENT.md), [bytes](03_CONTRATOS/DE_NAMED_EVENT_RAW.txt), [arestas](03_CONTRATOS/DE_NAMED_EVENT_EDGES.csv), [assinaturas](03_CONTRATOS/DE_NAMED_EVENT_SIGNATURES.csv), [IRecordInfo](03_CONTRATOS/DE_IRECORDINFO_SLOTS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_NAMED_EVENT.json). 2777 bytes em cinco janelas; 107 checks aprovados, named args RET32, fallback condicionado, TLS/EXCEPINFO, 4 sites IRecordInfo, evento RET40. Sem elevar cobertura.
+
+- [ADO 2.5 expandida](02_CODIGO/DATAENVIRONMENT/REVISAO_ADO25_EXPANDIDA.md), [307 métodos](03_CONTRATOS/ADO_25_METODOS_EXPANDIDOS.csv), [parâmetros](03_CONTRATOS/ADO_25_PARAMETROS_EXPANDIDOS.csv), [49 defaults](03_CONTRATOS/ADO_25_DEFAULTS.csv), [8 contratos](03_CONTRATOS/ADO_25_PROPERTY_CONTRATOS.json), [validação](06_EQUIVALENCIA/VALIDACAO_ADO25_EXPANDIDA.json). 95 TypeInfos, +162 registros, 145 reconferidos, 8 sites DE promovidos a TypeLib original, 15 checks, SHA-256 revalidado. Nenhum novo DSX/certificação.
+
+- [Correlação ADO expandida](02_CODIGO/DATAENVIRONMENT/REVISAO_ADO25_CORRELACAO_PE.md), [vtable integral](03_CONTRATOS/ADO_25_VTABLE_INTEGRAL.csv), [sites](03_CONTRATOS/ADO_25_CALLS_PE_V2.csv), [rejeições](03_CONTRATOS/ADO_25_CALLS_PE_REJEITADOS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ADO25_CORRELACAO_PE.json). 34 interfaces, 817 slots, 1102 sites, 19 sites de registros adicionais; cobertura DSX preservada.
+
+- [Argumentos físicos ADO](03_CONTRATOS/ADO_25_ARGUMENTOS_FISICOS.csv), [bytes](03_CONTRATOS/ADO_25_ARGUMENTOS_FISICOS_RAW.txt), [validação](06_EQUIVALENCIA/VALIDACAO_ADO25_ARGUMENTOS_FISICOS.json). 3 Clone LockType=-1; 2 Append FieldValue omitido; 1 Append com tamanho 0 e atributo -1; 14 checks de bytes. Sem novos DSX.
+
+- [Receptores ADO](02_CODIGO/DATAENVIRONMENT/REVISAO_ADO25_RECEPTORES.md), [sufixos](03_CONTRATOS/ADO_25_RECEPTORES_LOCAIS.csv), [janelas 0049BB10](03_CONTRATOS/ADO_25_APPEND_SCHEMA_RAW.txt), [validação](06_EQUIVALENCIA/VALIDACAO_ADO25_RECEPTORES.json). 711/1102 sufixos this/vtable compatíveis; 391 não resolvidos; metadados de Fields.Append e três Clone rastreados. Sem novos DSX.
+
+- [Receptores V2 e Abre_rsGrid](02_CODIGO/DATAENVIRONMENT/REVISAO_ADO25_RECEPTORES_V2.md), [sufixos](03_CONTRATOS/ADO_25_RECEPTORES_V2.csv), [stores](03_CONTRATOS/ADO_25_STORES_CANDIDATOS.csv), [janelas](03_CONTRATOS/ADO_25_ABRE_RSGRID_RAW.txt), [validação](06_EQUIVALENCIA/VALIDACAO_ADO25_RECEPTORES_V2.json). 1102/1102 locais (+391); 410 stores candidatos; rsGrid e rsProgramacao identificados; dois Open e loop esquema recuperados. Sem novos DSX.
+
+- [Cópia de linhas e def-use](02_CODIGO/DATAENVIRONMENT/REVISAO_ADO25_RSGRID_LINHAS.md), [stores CFG](03_CONTRATOS/ADO_25_STORES_CFG.csv), [retornos](03_CONTRATOS/ADO_25_RETVAL_STACK.csv), [links](03_CONTRATOS/ADO_25_RETVAL_LINKS.csv), [bytes](03_CONTRATOS/ADO_25_RSGRID_LINHAS_RAW.txt), [branches](03_CONTRATOS/ADO_25_RSGRID_LINHAS_BRANCHES.csv), [imports](03_CONTRATOS/ADO_25_RSGRID_RUNTIME_IMPORTS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ADO25_RSGRID_LINHAS.json). 734 instruções, 362 stores no mesmo bloco, 417 out/retval, 242 links candidatos; AddNew/Value/Collect/Update/MoveNext, DateDiff em segundos e DoEvents identificados. Sem novos DSX.
+
+- [Finalização Abre_rsGrid](02_CODIGO/PROGRAMACAO/REVISAO_ABRE_RSGRID_FINAL.md), [bytes](03_CONTRATOS/ADO_25_RSGRID_FINAL_RAW.txt), [branches](03_CONTRATOS/ADO_25_RSGRID_FINAL_BRANCHES.csv), [assinaturas](03_CONTRATOS/ADO_25_RSGRID_FINAL_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_ADO25_RSGRID_FINAL.json). 519 instruções, 26 desvios, 31 assinaturas, BOF/EOF, Caption, DataSource, Close e VBGuard 3/4/5. Sem novos DSX.
+
+## PRÓXIMO PONTO DE RETOMADA — prioridade 1
+
+Consolidar Abre_rsGrid em projeção completa e bancada sintética (incluindo erro, limites Integer, datas e ownership); ampliar def-use de retornos COM multiargumento/aliases ByRef e ciclo de vida rsGrid/rsProgramacao; validar argumentos restantes de Open/CreateParameter/Execute; seguir 660D7B78/660D826C/660D6BD9/660D6474 (evento), 660D9076 (fallback), 660D8F49/660D8D0B (pós-Invoke) e ownership IRecordInfo; resolver tabela de eventos e receptores; rastrear coleções Commands/Recordsets e def-use dos 11 recordsets pendentes; confirmar base absoluta envJogoBingo +6F8/+6FC e fluxo de seleção Resume do handler; analisar os helpers por nome e assinaturas brutas ainda não mapeadas; correlacionar defaults ADO com argumentos omitidos e completar aliases. Compilar ProbeRuntime/ProbeInvokePartial x86 em VM isolada; resolver helpers de mensagens de 660CDEEB e significado de 255 por evidência independente. Três bases MethodLink (frmFundo, frmImgBola, envJogoBingo), predicados 004B4CCA/004D348C, ABI/58 aliases. Consolidar fontes/recursos e compilar bancada isolada (1445 avaliações previstas). Sincronizar código, documentação, manifesto, cobertura, testes e marcador.
+
+## Consolidação posterior — Abre_rsGrid / ADO / DSX
+
+- [Relatório](02_CODIGO/PROGRAMACAO/REVISAO_RSGRID_CONSOLIDACAO.md), [ADO 113 sites](03_CONTRATOS/ADO_25_OPEN_EXECUTE_CREATEPARAM_XREF.csv), [23 pendentes](03_CONTRATOS/DSX_PENDENTES_PRIORIDADE_V2.csv), [validação](06_EQUIVALENCIA/VALIDACAO_RSGRID_CONSOLIDACAO.json). Projeção sintética e 25 novas asserções; 62 BAS, 8 classes, 31 suítes, 1416 sites, 1470 avaliações previstas, 0 executadas. A contagem anterior 1445 permanece histórico. Sem novos DSX ou certificação.
+
+## PRÓXIMO PONTO DE RETOMADA ATUALIZADO
+
+Rastrear as 11 referências de descritor/ControlInfo até chamadas com receptor envJogoBingo (incluindo base +6F8/+6FC), distinguir 03FE e outros DISPIDs coincidentes de ADO, resolver 12 comandos sem recordset e ampliar argumentos físicos dos 113 sites. Validar variantes de saída e ownership de Abre_rsGrid em VM VB6; executar 1470 avaliações e registrar log; não promover cobertura por teste sintético. Demais lacunas da seção anterior permanecem.
+
+## Revisão de receptores e MethodLinks — scan PE integral
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_DESCRIPTOR_SCAN.md), [11 receptores](03_CONTRATOS/DE_DESCRIPTOR_XREF_FULL.csv), [slots](03_CONTRATOS/DE_METHODLINK_SLOT_SCAN.csv), [12 comandos](03_CONTRATOS/DSX_SEM_RECORDSET_V2.csv), [helpers](03_CONTRATOS/DE_LATEID_RAW_SCAN.csv), [coleções](03_CONTRATOS/DE_COLLECTION_LITERAL_SCAN.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_DESCRIPTOR_SCAN.json). 897024 bytes .text, 273 assinaturas LateId, 32/32 controles positivos, zero novos sites; três slots de outros contextos, dois JMP confirmados. +6F8/+6FC continuam candidatos. 23 DSX pendentes; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Recuperar construção de vtable de designer em MSVBVM60 e consumidor ObjectInfo+68h; resolver dispatch por identificador carregado por registrador/memória e rastrear aliases das coleções/11 descritores. Ampliar rastreamento de 12 comandos sem recordset por contratos de parâmetros; manter binders independentes separados. Preservar demais prioridades e bancada.
+
+## Revisão runtime MethodLinks/evento DE
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_RUNTIME_METHODLINK_EVENT.md), [assinaturas](03_CONTRATOS/DE_RUNTIME_METHODLINK_EVENT_SIGNATURES.csv), [21 eventos](03_CONTRATOS/DE_CONTROLINFO_EVENT_TABLE.csv), [cadeia](03_CONTRATOS/DE_INITIALIZE_EVENT_CHAIN.json), [validação](06_EQUIVALENCIA/VALIDACAO_DE_RUNTIME_METHODLINK_EVENT.json). Consumidor BASIC_CLASS 660CA189 confirmado, slot 1Ch do evento -6/60030000 -> 0040F870 -> 0040F878 -> 0047ACD0. 19 recordsets e conBingo sem eventos locais declarados. +6F8/+6FC continuam candidatos; 23 DSX pendentes; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Seguir __vbaNew2 660D9CAF -> 660E3763, distinguir criação de designer e BASIC_CLASS; identificar a vtable específica, resolver aliases e DISPIDs por memória/registrador; completar 23 DSX, mantendo a contagem de bancada e estados até prova. Demais pendências anteriores preservadas.
+
+## Revisão __vbaNew2 e fábrica do designer
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_NEW2_FACTORY.md), [16 sites](03_CONTRATOS/DE_NEW2_CREATION_SITES.csv), [edges](03_CONTRATOS/DE_NEW2_RUNTIME_EDGES.csv), [metadados](03_CONTRATOS/DE_NEW2_INTERFACE_METADATA.json), [validação](06_EQUIVALENCIA/VALIDACAO_DE_NEW2_FACTORY.json). Caminho interno e builder BASIC_CLASS condicionais; +1Ch/+20h derivados para a interface interna, não confirmados para a pública; +6F8/+6FC continuam candidatos. 20/20 checks, 23 DSX pendentes, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Seguir seleção de host em 66068D85, lista 66068E44, associação 660CAC71 e resultado 660D8F49; confirmar interface pública e slots absolutos, rastrear aliases de 16 criações e DISPIDs por registrador/memória. Manter demais prioridades e estados até evidência.
+
+## Revisão host/aliases de envJogoBingo
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HOST_ALIAS.md), [edges](03_CONTRATOS/DE_HOST_RUNTIME_EDGES.csv), [assinaturas](03_CONTRATOS/DE_HOST_RUNTIME_SIGNATURES.csv), [GUID/host](03_CONTRATOS/DE_HOST_INTERFACE_METADATA.json), [16 aliases](03_CONTRATOS/DE_NEW2_ALIAS_XREF.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_HOST_ALIAS.json). 17/17 checks. GUID seleciona caminho de lista dinâmica, duas QI IDispatch e saídas base/+1Ch; 16 aliases correlacionados a chamadas já existentes. Sem promoção DSX ou slots públicos. 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear registro da lista de hosts (+2Ch, +44..50, +78), três cópias GUID, 66068EFE/660099B4/6606E3BC; recuperar vtable pública e ownership, confirmar +6F8/+6FC, expandir def-use para os 23 DSX pendentes. Demais prioridades preservadas.
+
+## Revisão fábrica COM e saída de host DE
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HOST_FACTORY_OUTPUT.md), [30 assinaturas](03_CONTRATOS/DE_HOST_FACTORY_OUTPUT_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_HOST_FACTORY_OUTPUT.json). Corrigido ramo 20h; identificadas fábricas IClassFactory/IClassFactory2, saída objeto+78h e referência de descritor 0040EE58. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear consumidor da tabela 0040EE54 e produtor da lista de hosts (context+2Ch, entry+44..50/+78); recuperar 66009740, 66009DA7 e 6600CAD7, distinguir vtable interna de interface pública; confirmar ownership e slots +6F8/+6FC, resolver 11 receptores e 12 DSX sem recordset. Manter demais prioridades e bancada até evidência.
+
+## Revisão registro de hosts e IUnknown interno
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HOST_REGISTRATION_IUNKNOWN.md), [validação e 15 assinaturas](06_EQUIVALENCIA/VALIDACAO_DE_HOST_REGISTRATION_IUNKNOWN.json). 15/15 assinaturas, 4/4 verificações agregadas; produtor 66050C2A e remoção 66050BB2 confirmados; cópia de dois GUIDs em 6606E001; IUnknown interno +78h, QI delegado, AddRef/Release no owner+8. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear caller de 6606DF91 e origem do bloco EBP+4/+14h, correlacionar GUID DE, resolver QI delegado em 6604DF52 e descritor 0040F1B4, ownership/falhas; confirmar vtable pública e +6F8/+6FC, resolver os 11 receptores e 12 comandos restantes. Preservar demais prioridades e bancada.
+
+## Revisão registro indireto, QI delegado e EVENT_SINK
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_REGISTRATION_QI_EVENTSINK.md), [7 tabelas](03_CONTRATOS/DE_REGISTRATION_VTABLES.csv), [14 assinaturas](03_CONTRATOS/DE_REGISTRATION_QI_SIGNATURES.csv), [7 imports](03_CONTRATOS/DE_EVENTSINK_IMPORTS.csv), [12 templates](03_CONTRATOS/DE_EVENTSINK_DESCRIPTOR_TEMPLATES.csv), [23 pendentes](03_CONTRATOS/DSX_PENDENTES_EVENTSINK_V3.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_REGISTRATION_QI_EVENTSINK.json). 9/9 checks. 6606DF91 em slot +30h de sete tabelas; 6604DF52 delega por owner+1Ch, tabela inicial contém candidato a placeholder; 0040F1B4 é metadado de sink confirmado por IAT. +6F8/+6FC candidatos; 23 DSX pendentes; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Localizar dispatch efetiva slot +30h das sete tabelas (66029A80..66029C00) e origem do bloco GUID em 6606DF91; rastrear stores/patches em owner+1Ch, substituição de 6601AD10 e helper 660EA9C1; seguir consumidor EVENT_SINK_Invoke sem confundir com chamadas a comandos. Confirmar vtable pública +6F8/+6FC; def-use de 11 recordsets e 12 comandos sem recordset; preservar bancada e demais prioridades até prova.
+
+## Revisão dispatch de registro e Invoke de sink
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_REGISTRATION_DISPATCH_INVOKE.md), [assinaturas](03_CONTRATOS/DE_REGISTRATION_DISPATCH_INVOKE_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_REGISTRATION_DISPATCH_INVOKE.json). 15/15 assinaturas; 6601F900 dispatch +30h após fábrica; EBX fornece bloco GUID; loop por comprimento prefixado; EVENT_SINK_Invoke encaminha a 0x660C98FE sob gate TLS; placeholder QI ainda sem substituição provada. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear origem EBX no loop 6601F8C0 e layout de registro por comprimento, associar GUID DE; resolver stores calculados de owner+1Ch e helper 0x660D64B3, recuperar argumentos de comandos e MethodLinks +6F8/+6FC. Manter 11 receptores e 12 comandos sem recordset pendentes até prova; preservar bancada e demais prioridades.
+
+## Revisão origem EBX e registro PE do designer
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_DESCRIPTOR_ORIGIN_PE.md), [registros PE](03_CONTRATOS/DE_PE_HOST_RECORDS.csv), [assinaturas](03_CONTRATOS/DE_DESCRIPTOR_ORIGIN_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_DESCRIPTOR_ORIGIN_PE.json). EBX=[ESI+4Ch], contagem WORD [ESI+44h]; 10 registros de 50h, DE 0040D8FC (GUID host, CLSID DataEnvironment, tipo 6). 11/11 assinaturas, 9/9 checks. 23 DSX pendentes, +6F8/+6FC candidatos; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear estrutura ESI+44/+4Ch até tabela 0040D8AC; resolver tipo 6 em 6606DAF0, campos +48/+4Ch de 0040D8FC, vtable pública/owner+1Ch e 660D64B3. Confirmar MethodLinks +6F8/+6FC, resolver 11 receptores e 12 comandos sem Recordset. Manter demais prioridades e bancada.
+
+## Revisão cabeçalho VB6, normalização de tipo e recurso DSX
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HEADER_KIND_DSX.md), [assinaturas](03_CONTRATOS/DE_HEADER_KIND_DSX_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_HEADER_KIND_DSX.json). Cabeçalho VB5! 0040CEAC, +44h=10, +4Ch=0040D8AC. Descritor tipo 6 normalizado para fábrica tipo 7; vtable interna 66029B40, +30h=6606DF91. DSX exportado corresponde ao payload PE 00428487 com inserção de 16 zeros; 15324/15324 bytes no trecho restante. 11/11 assinaturas, 13/13 checks. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Seguir entrada VB5!/ThunRTMain até 66007C00 e ESI; recuperar helper classe 7 e campos +40/+4Ch do registro; resolver owner+1Ch e QI delegado, vtable pública +6F8/+6FC, argumentos dos 11 recordsets e 12 comandos sem recordset. Manter demais prioridades e bancada até prova.
+
+## Revisão cadeia ThunRTMain e construção classe 7
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_STARTUP_KIND7.md), [edges](03_CONTRATOS/DE_STARTUP_KIND7_EDGES.csv), [assinaturas](03_CONTRATOS/DE_STARTUP_KIND7_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_STARTUP_KIND7.json). 8/8 edges, 13/13 assinaturas, 5/5 checks. Cadeia estática de ThunRTMain até 66008D68 e passagem do cabeçalho; fases 6606DD7E/6606DF64 da classe 7. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Confirmar thunk PE/IAT e gates de inicialização; seguir 6606DF64 e campos +40/+4Ch do registro, patch owner+1Ch, QI delegado e vtable pública +6F8/+6FC; resolver 11 receptores e 12 comandos sem recordset. Preservar fontes, demais prioridades e bancada até prova.
+
+## Revisão thunk PE/IAT e gates de inicialização
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_STARTUP_IAT.md), [gates](03_CONTRATOS/DE_STARTUP_IAT_GATES.csv), [geometria](03_CONTRATOS/DE_HOST_RECORD_GEOMETRY.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_STARTUP_IAT.json). Import ordinal 100 por 004012E0, export ThunRTMain 6600357C, binding em disco antigo 6600DE22 com timestamp divergente. Sete gates rel32, dez campos +4Ch geometricamente correlacionados, helper 6600377F via 6606DF79. 10/10 checks agregados; sem execução. 31 suítes/1416 sites/1470 avaliações previstas, 0 executadas, 0 certificadas. 23 DSX pendentes; +6F8/+6FC candidatos.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Seguir 6600377F e seu helper, identificar consumidores +40h/+4Ch do registro DE e patch owner+1Ch; resolver QI delegado, vtable pública +6F8/+6FC e 23 DSX. Verificar handlers alternativos dos gates e rebinding real em Windows x86 isolado. Não elevar equivalência sem execução.
+
+## Revisão helper comum e consumidor condicionado do descritor
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_COMMON_CONSTRUCTOR.md), [assinaturas](03_CONTRATOS/DE_COMMON_CONSTRUCTOR_SIGNATURES.csv), [edges](03_CONTRATOS/DE_COMMON_CONSTRUCTOR_EDGES.csv), [vtables](03_CONTRATOS/DE_COMMON_CONSTRUCTOR_VTABLES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_COMMON_CONSTRUCTOR.json). 14/14 assinaturas, 6/6 destinos, 48 DWORDs, 7/7 checks. 6600377F -> 66002E3D; ramo não zero de 6606E2DF usa bloco +40/+48, mas registro DE original +44=0 retorna antes. +4Ch do registro sem consumidor demonstrado. 23 DSX pendentes; +6F8/+6FC candidatos; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear callers efetivos de 6606E2DF e caminho alternativo +44=0, consumidores +40/+48/+4Ch, patch owner+1Ch, QI delegado e vtable pública +6F8/+6FC. Resolver 11 receptores e 12 comandos sem recordset. Manter demais prioridades e bancada até prova.
+
+## Revisão wrappers do parser e registro tipo 6
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_PARSER_WRAPPERS.md), [wrappers](03_CONTRATOS/DE_PARSER_WRAPPERS.csv), [edges](03_CONTRATOS/DE_PARSER_WRAPPERS_EDGES.csv), [assinaturas](03_CONTRATOS/DE_PARSER_WRAPPERS_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_PARSER_WRAPPERS.json). 12/12 assinaturas, 9/9 edges, 3 células, 9/9 checks. Três callers de 6606E2DF; registro original tipo 6 seleciona 6606E054 e busca CLSID via 6606DA5B, retorno em entry+74h. Classe de fábrica 7 distinta. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear 66008A7E e identidade do retorno 6606DA5B, entry+74h, 6606E3BC e cadeia alternativa +44=0; consumidores +40/+48/+4Ch do registro, owner+1Ch e QI, MethodLinks +6F8/+6FC, 11 receptores e 12 comandos sem recordset. Preservar demais prioridades e bancada até prova.
+
+## Revisão da coleção de hosts e referência de contexto
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HOST_COLLECTION.md), [edges](03_CONTRATOS/DE_HOST_COLLECTION_EDGES.csv), [assinaturas](03_CONTRATOS/DE_HOST_COLLECTION_SIGNATURES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_HOST_COLLECTION.json). 12/12 assinaturas, 13/13 chamadas, 6/6 checks. Busca GUID+byte 20h em 6606DA5B; associação contexto+0C4h em 66008A7E; publicação/limpeza contexto+EBCh em 6606E525/6606E581 distinta de owner+1Ch. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Identificar produtores da coleção contexto+0C4h, marcador byte +37h e retorno de 6606E3BC; recuperar consumidor alternativo +44=0 e +4Ch do registro, patch owner+1Ch, QI delegado, MethodLinks +6F8/+6FC e 23 DSX. Preservar fontes e bancada até prova.
+
+## Revisão patch owner+1Ch, QI delegado e fábrica COM
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_QI_OWNER_FACTORY.md), [edges](03_CONTRATOS/DE_QI_OWNER_FACTORY_EDGES.csv), [assinaturas](03_CONTRATOS/DE_QI_OWNER_FACTORY_SIGNATURES.csv), [vtables](03_CONTRATOS/DE_QI_OWNER_VTABLES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_QI_OWNER_FACTORY.json). Store final 66009AEB -> 6601AB70, slot +8=6604DF57; ramo IID_IDispatch confirmado. CoGetClassObject e IClassFactory/IClassFactory2 identificados. 17/17 assinaturas, 14/14 edges, 32 DWORDs, 9/9 checks. Identidade owner DE ainda pendente; +6F8/+6FC candidatos, 23 DSX pendentes, 1470 previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear callers 66009A5E e owner efetivo de 66068EFE; expandir IID em 6604DF57 e identificar receptor público do designer. Resolver produtor CLSID DE e consumidores +40/+48/+4Ch, MethodLinks +6F8/+6FC, 11 receptores e 12 comandos sem recordset. Preservar fontes e bancada até prova.
+
+### Complemento de precisão
+
+CreateInstance slot +0Ch em 6606E503. O ramo de 66068EFE que chama 660099B4 passa entry não nulo como segundo argumento, desviando em 660099C1 para 6601BA1E. Não equiparar o caminho direto 660099FE -> 66009A5E ao caminho DE sem seguir o seletor por tipo.
+
+## Revisão seletor 20h e fábrica MSDERUN original
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_MSDERUN_FACTORY.md), [assinaturas](03_CONTRATOS/DE_MSDERUN_FACTORY_SIGNATURES.csv), [edges](03_CONTRATOS/DE_MSDERUN_FACTORY_EDGES.csv), [classes](03_CONTRATOS/DE_MSDERUN_CLASSES.csv), [vtables](03_CONTRATOS/DE_MSDERUN_FACTORY_VTABLE.csv), [exports](03_CONTRATOS/DE_MSDERUN_EXPORTS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_FACTORY.json). 16/16 assinaturas, 13/13 destinos, 10/10 checks. Marcador 20h seleciona 66068F4D, condicionado a bit1 de arg+28h; não usa 660099B4 nesse ramo. MSDERUN DllGetClassObject 5720815E, CLSID índice 0, fábrica 57212AB8, callback classe 57204458. 23 DSX pendentes, +6F8/+6FC candidatos, 1470 previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Desmontar callback MSDERUN 57204458 e construtor subsequente; localizar QI/IDispatch públicos e consumidores do recurso DE. Rastrear bit1 de arg+28h, identidade entry+74h e fluxo de argumentos, +40/+48/+4Ch; confirmar MethodLinks +6F8/+6FC e resolver 11 receptores e 12 comandos sem recordset. Preservar fontes, demais prioridades e bancada até prova.

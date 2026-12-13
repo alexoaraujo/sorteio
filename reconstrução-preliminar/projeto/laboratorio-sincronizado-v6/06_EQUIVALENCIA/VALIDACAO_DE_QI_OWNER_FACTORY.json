@@ -1,0 +1,36 @@
+{
+  "base_commit": "baf791ef04a16a08031bcde7dcf55816794c175a",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "checks": {
+    "runtime_blob": true,
+    "signatures": true,
+    "edges": true,
+    "initial_slot": true,
+    "final_slot": true,
+    "initial_table_all_stub": true,
+    "iat_factory": true,
+    "idispatch_iid": true,
+    "factory_iids": true
+  },
+  "signatures_verified": 17,
+  "edges_verified": 14,
+  "table_dwords": 32,
+  "initial_owner_table": "6601AD10",
+  "final_owner_table": "6601AB70",
+  "delegated_target": "6604DF57",
+  "idispatch_branch": "6604E1E2",
+  "owner_de_identity": "pending",
+  "imports": [
+    {
+      "dll": "ole32.dll",
+      "iat": "6600195C",
+      "name": "CoGetClassObject"
+    }
+  ],
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0
+}

@@ -1,0 +1,12 @@
+interface,member,dispid,evidence
+ITrueDBGridCtrl,Columns,08,todg6.ocx MSFT TypeLib
+ITrueDBGridCtrl,Delete,6D,todg6.ocx MSFT TypeLib
+ITrueDBGridCtrl,ReBind,1A,todg6.ocx MSFT TypeLib
+ITrueDBGridCtrl,Update,5B,todg6.ocx MSFT TypeLib
+Columns,Item,00,todg6.ocx MSFT TypeLib
+Column,DataField,08,todg6.ocx MSFT TypeLib
+Column,Caption,05,todg6.ocx MSFT TypeLib
+Column,Value,15,todg6.ocx MSFT TypeLib
+Column,Name,4A,todg6.ocx MSFT TypeLib
+TrueDBGridEvents,AfterDelete,02,todg6.ocx MSFT TypeLib
+TrueDBGridEvents,HeadClick,0A,todg6.ocx MSFT TypeLib

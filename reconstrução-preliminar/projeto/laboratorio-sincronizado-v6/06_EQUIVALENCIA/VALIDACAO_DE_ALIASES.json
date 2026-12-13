@@ -1,0 +1,33 @@
+{
+  "base": "3fdf693d4f8e96d4fdc67581ab0d4b4734d62e9b",
+  "checks": {
+    "alias_initializer": true,
+    "alias_calls": true,
+    "recordset_getters": true,
+    "command_calls": true,
+    "distinct_call_sites": true,
+    "commands_catalog": true,
+    "distinct_commands": true,
+    "connection_calls": true,
+    "cleanup_after_last": true
+  },
+  "old_calls": 15,
+  "new_calls": 17,
+  "total_calls": 32,
+  "distinct_commands": 11,
+  "pending_commands": 23,
+  "connection_calls": 6,
+  "new_assertions": 24,
+  "assertion_sites": 1097,
+  "expected_evaluations": 1151,
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "pins": {
+    "map": "6d7b4564bf2d0ff002317b9df77df5282c92d33d",
+    "init_map": "663f2b98fdd484877a9d7ca879ceb5c57a917616",
+    "old_calls": "7ab2684d4e030db1af86bb456d1609357a5bc4cd",
+    "catalog": "b77d54286ef75dc7b0a5e150bb482c3ecbab19d9",
+    "test": "c854ad013fa29d5d359e8c20962cf25f539cb47c"
+  }
+}

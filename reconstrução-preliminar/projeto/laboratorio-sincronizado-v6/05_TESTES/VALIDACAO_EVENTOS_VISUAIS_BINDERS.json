@@ -1,0 +1,66 @@
+{
+  "manifest_blob": "f4b1a7c2c2fb23f7cc4e1b518a56f33e970f28b2",
+  "entries": 94,
+  "unique_va": 94,
+  "counts": {
+    "parcial": 40,
+    "contrato_slot": 4,
+    "rastreado_sem_traducao": 25,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5
+  },
+  "modules": {
+    "SORTEIO": {
+      "parcial": 35,
+      "contrato_slot": 1,
+      "rastreado_sem_traducao": 7,
+      "adaptador_caminho_normal": 1,
+      "caminho_normal_sem_corpo": 5
+    },
+    "ADO": {
+      "parcial": 3,
+      "adaptador_caminho_normal": 13
+    },
+    "INICIALIZACAO": {
+      "parcial": 1
+    },
+    "ROTINAS_SQL": {
+      "rastreado_sem_traducao": 2,
+      "adaptador_caminho_normal": 1
+    },
+    "ROTINAS": {
+      "adaptador_caminho_normal": 3,
+      "rastreado_sem_traducao": 1
+    },
+    "PROGRAMACAO": {
+      "rastreado_sem_traducao": 15,
+      "contrato_slot": 3,
+      "adaptador_caminho_normal": 1
+    },
+    "DATAENVIRONMENT": {
+      "parcial": 1,
+      "adaptador_caminho_normal": 1
+    }
+  },
+  "changed_entries": [
+    "004B1690",
+    "004B3B00",
+    "004BCDF0",
+    "004BF5E0",
+    "004CE2B0",
+    "004D38A0",
+    "004D4230",
+    "004D64C0",
+    "004A3230",
+    "004A5D70",
+    "004A9530"
+  ],
+  "changed_entries_bad": [],
+  "pe_windows": 119,
+  "unique_window_va": 119,
+  "missing_candidate_label": "004BCF98",
+  "native_window_format_ok": true,
+  "vb6_assertions": 30,
+  "vb6_tests": "created, not executed",
+  "scope": "Static check of changed source links, unique entries and window format; not independent instruction decoding, VB6 compilation or runtime."
+}
