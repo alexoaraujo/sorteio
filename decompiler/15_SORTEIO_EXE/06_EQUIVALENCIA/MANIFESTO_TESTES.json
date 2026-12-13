@@ -458,5 +458,12 @@
     "passed": 10,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_common_constructor": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_COMMON_CONSTRUCTOR.json",
+    "checks": 7,
+    "passed": 7,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

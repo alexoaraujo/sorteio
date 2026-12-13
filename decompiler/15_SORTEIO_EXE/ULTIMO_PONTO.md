@@ -203,3 +203,11 @@ Confirmar thunk PE/IAT e gates de inicialização; seguir 6606DF64 e campos +40/
 ## PRÓXIMO PONTO DE RETOMADA
 
 Seguir 6600377F e seu helper, identificar consumidores +40h/+4Ch do registro DE e patch owner+1Ch; resolver QI delegado, vtable pública +6F8/+6FC e 23 DSX. Verificar handlers alternativos dos gates e rebinding real em Windows x86 isolado. Não elevar equivalência sem execução.
+
+## Revisão helper comum e consumidor condicionado do descritor
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_COMMON_CONSTRUCTOR.md), [assinaturas](03_CONTRATOS/DE_COMMON_CONSTRUCTOR_SIGNATURES.csv), [edges](03_CONTRATOS/DE_COMMON_CONSTRUCTOR_EDGES.csv), [vtables](03_CONTRATOS/DE_COMMON_CONSTRUCTOR_VTABLES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_COMMON_CONSTRUCTOR.json). 14/14 assinaturas, 6/6 destinos, 48 DWORDs, 7/7 checks. 6600377F -> 66002E3D; ramo não zero de 6606E2DF usa bloco +40/+48, mas registro DE original +44=0 retorna antes. +4Ch do registro sem consumidor demonstrado. 23 DSX pendentes; +6F8/+6FC candidatos; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear callers efetivos de 6606E2DF e caminho alternativo +44=0, consumidores +40/+48/+4Ch, patch owner+1Ch, QI delegado e vtable pública +6F8/+6FC. Resolver 11 receptores e 12 comandos sem recordset. Manter demais prioridades e bancada até prova.
