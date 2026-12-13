@@ -48,3 +48,16 @@ Foi gerado um suplemento com desmontagem x86 por faixa de endereço de 25 métod
 - Para reconstruir pseudocódigo completo, ainda é necessária análise de CFG, chamadas COM/vtable e tipos Variant/SAFEARRAY com ferramenta de decompilação apropriada.
 
 O suplemento de desmontagem foi gerado para esta sessão como arquivo `activex_custom_controls_disassembly.zip`.
+
+## Correlação TypeLib/frm — 2026-12-13
+
+| Controle | Método | Native VA | DISPID | Slot TypeLib | Chamador |
+|---|---|---:|---:|---:|---|
+| ctrlCartela15 | Inicializa | 1100BB40 | 60030009 | 07A4 | Proc_15_21_4BCDF0 |
+| ctrlCartela15 | TrocaCores | 1100BE90 | 6003000A | 07A8 | sem chamada direta localizada |
+| ctrlCartela15 | NumerosCartela | 1100C730 | 6003000D | 07AC | Proc_15_41_4D38A0 |
+| ctrlCartela15 | Sorteado | 1100CB30 | 6003000E | 07B0 | chamada interna de NumerosCartela/TrocaCores |
+| ctrlPainel | Bola | 1100B230 | 60030005 | 07B0 | Proc_15_38_4D0750 |
+| ctrlPainel | ZeraPainel | 1100B630 | 60030006 | 07B4 | Proc_15_21_4BCDF0 |
+
+VAs de helpers, getters do formulário e bytes originais estão no relatório \`CORRELACAO_CONTROLES_FRM_TYPELIB.md\` e em \`08_DESASSEMBLY/XREF_META_DISPID_EXE.csv\`.
