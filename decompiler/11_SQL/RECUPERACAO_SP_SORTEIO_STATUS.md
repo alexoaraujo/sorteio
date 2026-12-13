@@ -29,6 +29,8 @@ Foram verificadas todas as branches visíveis:
 
 A branch audit/sorteio-readonly-20261212 foi mantida somente leitura.
 
+Nota de reconciliação: a branch de auditoria é um snapshot read-only e ainda classifica o copyback final dos quatro Outputs como pendente em SRT-EV-050/PEOS-MATRIX. A revisão da listagem x86 na branch decompiler fechou essa lacuna do lado cliente, com stores em 0x004A0ABD, 0x004A0C39, 0x004A0DB9 e 0x004A0F3A. A branch de auditoria não foi modificada.
+
 ### Anexo dbBingo.sql
 
 - SHA-256: a89bebb8b0589bcdcd12e960137b621b1bb7700d00c2d8089aeb85a727201429.
