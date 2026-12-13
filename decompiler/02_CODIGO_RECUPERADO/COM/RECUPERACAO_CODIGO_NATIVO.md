@@ -18,14 +18,14 @@
 
 ## Progresso da tradução para pseudocódigo
 
-Foi adicionado [PSEUDOCODIGO_CONTROLES_META.md](PSEUDOCODIGO_CONTROLES_META.md), com reconstruções parciais baseadas nos excertos x86 disponíveis:
+[RECONSTRUCAO_NATIVA_XREFS_META.md](RECONSTRUCAO_NATIVA_XREFS_META.md) consolida os quatro métodos: Bola, ZeraPainel, NumerosCartela e Sorteado. Foram publicados 1.635 endereços de instruções com bytes dos PE originais em 08_DESASSEMBLY, associados ao dump existente (não nova decodificação independente).
 
-- `ctrlPainel.Bola`: ramificação pelo flag, atualização de cores, estado booleano via chamada COM indireta e armazenamento da última bola.
-- `ctrlPainel.ZeraPainel`: síntese do loop 1..90 documentado no dump `.123`.
-- `ctrlCartela15.Inicializa`: laços externos 10..30 e internos 1..5, com índices 11..15, 21..25 e 31..35.
-- `TrocaCores`, `NumerosCartela` e `Sorteado`: pendências de confirmação do fluxo completo mantidas explicitamente.
+- _Label: Caption, BackColor, ForeColor, BackStyle (short) correlacionados por IID e IDL externa.
+- Sorteado: contador e segunda passagem por grupo de cinco, não total da cartela.
+- NumerosCartela: SAFEARRAY 1..15 e chamada própria +0x7B0 candidata a Sorteado.
+- Formulário: designer e IIDs confirmados; callsites do EXE não resolvidos.
 
-Esses textos são pseudocódigo explicativo, não código-fonte original. Slots COM ainda não mapeados e semântica não demonstrada permanecem em aberto.
+[Pseudocódigo anterior](PSEUDOCODIGO_CONTROLES_META.md) mantido e revisado. Nenhum trecho é código-fonte original.
 
 ## Contratos úteis à reconstrução
 
@@ -41,4 +41,4 @@ Não criar stubs que aparentem ser código original de fornecedor; não atribuir
 
 ## Próxima etapa técnica
 
-Completar desmontagem e xrefs de `ctrlPainel.ocx` e `ctrlCartela15.ocx`, mapear os slots COM `+0x40` e `+0x144`, e correlacionar índices/controles com `frmSorteioRandomico.frm`.
+Decodificar independentemente os bytes, completar destinos de overflow, recuperar TypeLib VB6.OLB local e resolver os callsites do EXE e os getters de imagem.
