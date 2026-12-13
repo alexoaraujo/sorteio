@@ -346,3 +346,7 @@ Fontes VB6 reconstruídos, não originais; a geometria e a integração de event
 ## Consolidação entre branches — contratos ADO
 
 [basContratosADO.reconstrucao.bas](basContratosADO.reconstrucao.bas) consulta offline cinco binders por VA, com 14 parâmetros e três copybacks. Não executa SQL nem integra o Project.vbp. [Relatório e proveniência](../11_SQL/CONSOLIDACAO_BRANCHES_20261213.md). Os comentários de qryBINGO.bas, basSORTEIO.bas e basSORTEIO.stubs.bas foram corrigidos; instruções nativas preservadas.
+
+## Desmontagem integral do inventário exportado e reconstrução incremental
+
+Consultar [15_SORTEIO_EXE](../15_SORTEIO_EXE/README.md). A estrutura nova preserva os exports existentes e indexa 142 entradas nativas, com mapas de bytes relidos do PE. Os novos módulos de referência são [ADO](../15_SORTEIO_EXE/02_CODIGO/ADO/basQryBingoContratos.bas), [sequência](../15_SORTEIO_EXE/02_CODIGO/SORTEIO/basSequenciaSorteioRecuperada.bas) e [formatação](../15_SORTEIO_EXE/02_CODIGO/ROTINAS/basRotinasFormatacaoRecuperada.bas). Não foram compilados, nem vinculados ao Project.vbp.
