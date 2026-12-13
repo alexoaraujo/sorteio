@@ -158,10 +158,15 @@
       "entry": "TestarTimerValores",
       "count": 23,
       "expected": 23
+    },
+    {
+      "entry": "TestarTimerFluxo",
+      "count": 40,
+      "expected": 40
     }
   ],
-  "assertion_sites": 567,
-  "expected_evaluations": 621,
+  "assertion_sites": 607,
+  "expected_evaluations": 661,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -243,6 +248,12 @@
       "blob": "c3e11d97dda39a60ddd366ef30e582f2c6a79769",
       "assertions": 23,
       "expected_evaluations": 23
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTimerFluxo.bas",
+      "blob": "ea48050632ef6e5ce40030786c692d20a676ed6e",
+      "assertions": 40,
+      "expected_evaluations": 40
     }
   ]
 }
