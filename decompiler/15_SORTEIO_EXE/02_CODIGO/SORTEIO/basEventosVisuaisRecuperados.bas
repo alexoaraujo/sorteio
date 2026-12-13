@@ -171,3 +171,63 @@ Public Sub JogoArgumentosStatus(ByVal CodigoCampo As Variant, ByVal IDRodada As 
     FlInterrompida = False
     IDParametro = IDRodada
 End Sub
+
+' Raw state-table lookup: index 1..83, not a Resume implementation.
+Public Function JogoEnderecoEstado(ByVal Indice As Integer) As Long
+    Select Case Indice
+        Case 1: JogoEnderecoEstado = &H004CE2FA
+        Case 2: JogoEnderecoEstado = &H004CE30A
+        Case 3, 4: JogoEnderecoEstado = &H004CE319
+        Case 5, 6: JogoEnderecoEstado = &H004CE365
+        Case 7: JogoEnderecoEstado = &H004CE437
+        Case 8, 9, 10: JogoEnderecoEstado = &H004CE4DE
+        Case 11, 12: JogoEnderecoEstado = &H004CE53E
+        Case 13, 14: JogoEnderecoEstado = &H004CE6AD
+        Case 15, 16: JogoEnderecoEstado = &H004CE6BA
+        Case 17, 18: JogoEnderecoEstado = &H004CE6C7
+        Case 19, 20: JogoEnderecoEstado = &H004CE76C
+        Case 21, 22, 23, 24: JogoEnderecoEstado = &H004CE771
+        Case 25, 26: JogoEnderecoEstado = &H004CE95C
+        Case 27, 28: JogoEnderecoEstado = &H004CEBE9
+        Case 29, 30: JogoEnderecoEstado = &H004CEDDE
+        Case 31, 32: JogoEnderecoEstado = &H004CEDEB
+        Case 33, 34: JogoEnderecoEstado = &H004CEDF8
+        Case 35, 36: JogoEnderecoEstado = &H004CF011
+        Case 37, 38: JogoEnderecoEstado = &H004CF01E
+        Case 39, 40, 41, 42: JogoEnderecoEstado = &H004CF023
+        Case 43: JogoEnderecoEstado = &H004CF0F5
+        Case 44, 45, 46: JogoEnderecoEstado = &H004CF19C
+        Case 47, 48: JogoEnderecoEstado = &H004CF3B6
+        Case 49, 50: JogoEnderecoEstado = &H004CF580
+        Case 51, 52: JogoEnderecoEstado = &H004CF6F2
+        Case 53, 54: JogoEnderecoEstado = &H004CF90B
+        Case 55, 56: JogoEnderecoEstado = &H004CF990
+        Case 57, 58: JogoEnderecoEstado = &H004CF995
+        Case 59, 60, 61, 62: JogoEnderecoEstado = &H004CFA1A
+        Case 63, 64: JogoEnderecoEstado = &H004CFA30
+        Case 65, 66: JogoEnderecoEstado = &H004CFA5A
+        Case 67, 68, 69, 70: JogoEnderecoEstado = &H004CFA5C
+        Case 71, 72, 73: JogoEnderecoEstado = &H004CFA86
+        Case 74, 75: JogoEnderecoEstado = &H004CFA8B
+        Case 76: JogoEnderecoEstado = &H004CFB08
+        Case 77: JogoEnderecoEstado = &H004CFB0D
+        Case 78: JogoEnderecoEstado = &H004CFC6F
+        Case 79: JogoEnderecoEstado = &H004CFC71
+        Case 80: JogoEnderecoEstado = &H004CFC80
+        Case 81: JogoEnderecoEstado = &H004CFC82
+        Case 82, 83: JogoEnderecoEstado = &H004CFC91
+    End Select
+End Function
+
+' Only the three recovered normal-path gates, conditional on successful
+' prior COM calls. Returns destination VA, not a business status.
+Public Function JogoDestinoPredicado(ByVal Site As Long, ByVal Condicao As Boolean) As Long
+    Select Case Site
+        Case &H4CE6A7 ' BOF And EOF
+            If Condicao Then JogoDestinoPredicado = &H4CE6AD Else JogoDestinoPredicado = &H4CE771
+        Case &H4CEDD8 ' Cd_Jogada = 255
+            If Condicao Then JogoDestinoPredicado = &H4CEDDE Else JogoDestinoPredicado = &H4CF023
+        Case &H4CF6EC ' Not (BOF And EOF)
+            If Condicao Then JogoDestinoPredicado = &H4CF6F2 Else JogoDestinoPredicado = &H4CF995
+    End Select
+End Function
