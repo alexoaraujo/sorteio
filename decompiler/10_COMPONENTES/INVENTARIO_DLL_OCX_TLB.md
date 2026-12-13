@@ -21,8 +21,8 @@ Os hashes e tamanhos completos estão em `00_INVENTARIO/MANIFESTO_SHA256.txt` e 
 | `COMCAT.DLL` | Component Categories Manager | Exports COM padrão `DllGetClassObject`, `DllRegisterServer` etc. |
 | `MSDERUN.DLL` | Microsoft Data Environment Runtime | Importa OLEAUT32/OLE32; TypeLib MSFT embutida. |
 | `MSSTDFMT.DLL` | Microsoft Data Formatting Object Library 6.0 | TypeLib MSFT; componente COM de formatação de dados. |
-| `MSVBVM60.DLL` | Runtime Visual Basic 6 | 1.270 exports identificados pelo PE; duas assinaturas MSFT de TypeLib; dependência central do executável e dos controles próprios. |
-| `MSVCRT.DLL` | Microsoft C Runtime | 1.518 exports; depende de KERNEL32. |
+| `MSVBVM60.DLL` | Runtime Visual Basic 6 | Tabela de exports extensa no PE; duas assinaturas MSFT de TypeLib; dependência central do executável e dos controles próprios. |
+| `MSVCRT.DLL` | Microsoft C Runtime | Tabela de exports extensa; depende de KERNEL32. |
 | `OLEAUT32.DLL` | OLE Automation | Grande tabela de exports; contém recursos TypeLib MSFT/SLTG. |
 | `OLEPRO32.DLL` | OLE Property/Type support | TypeLib SLTG; dependência de OLE32/OLEAUT32. |
 | `SASMTP.dll` | ActiveX SMTP/Mail | Importa WSOCK32 e OLE; TypeLib MSFT; interface SMTP identificada por strings/TypeLib. |
@@ -35,7 +35,7 @@ Os hashes e tamanhos completos estão em `00_INVENTARIO/MANIFESTO_SHA256.txt` e 
 | `tishare6.dll` | Apex/TDB shared library | TypeLib MSFT; exports COM padrão. |
 | `todgub6.dll` | True DBGrid user/runtime support | PE32 DLL; exports COM padrão. |
 | `VB6STKIT.DLL` | Visual Basic 6 Setup Toolkit | Bibliotecas de suporte à instalação VB6. |
-| `mfc42.dll` | Microsoft Foundation Classes 4.2 | 6.395 exports no PE; dependência MSVCRT. |
+| `mfc42.dll` | Microsoft Foundation Classes 4.2 | Tabela de exports extensa (predominantemente por ordinal); dependência MSVCRT. |
 | `scrrun.dll` | Microsoft Scripting Runtime | TypeLib MSFT; exports `DLLGetDocumentation` e COM padrão. |
 
 ## OCXs (10)
