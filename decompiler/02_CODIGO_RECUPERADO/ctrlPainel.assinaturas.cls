@@ -1,3 +1,12 @@
+' TypeLib MSFT embutida em Sorteio/ctrlPainel.ocx (PE32 x86).
+' LIBID Painel {7B417555-4E53-480C-80E6-392698EC5235}, versao 2.0, LCID 1033.
+' Interface _ctrlPainel IID {2490DFF7-10CB-4411-8094-7A394BAE4669}: dispatch, 5 funcs.
+' Coclass ctrlPainel CLSID {759428A0-DF83-42C4-97B1-506EE538E17A}.
+' Interface de eventos __ctrlPainel IID {0D8B5359-0764-4E9E-BA58-FA867D4E3CD4}: 0 funcs.
+' O TypeLib confirma 3 TypeInfos; ctrlPainel.txt confirma os 5 membros abaixo.
+' Tipos Variant sao placeholders; VARTYPE/DISPID e corpos nativos nao recuperados.
+' FileVersion PE 1.00; ProductName ctrlPainel; CompanyName Meta.
+
 ' Reconstituição de assinaturas baseada em Sorteio/ctrlPainel.txt.
 ' NÃO É O CÓDIGO-FONTE ORIGINAL. Corpos não recuperados.
 ' Tipos Variant são placeholders porque os tipos originais não constam no dump.
