@@ -81,8 +81,10 @@ Os arquivos de desmontagem publicados em `08_DESASSEMBLY/` são excertos identif
 
 ## Próximas etapas técnicas
 
-1. Analisar o VB6 nativo em Ghidra/IDA e recuperar CFG/xrefs dos procedimentos relevantes.
-2. Recuperar corpos de métodos dos OCXs e validar assinaturas COM/TypeLib.
-3. Obter schema e definições das stored procedures SQL em ambiente autorizado.
-4. Reconstruir nomes e tipos locais apenas com evidência de análise de fluxo/dados.
-5. Executar testes de equivalência em ambiente isolado com dados sintéticos.
+1. **Prioridade imediata:** obter o corpo T-SQL histórico de `sp_SORTEIO` (backup `.BAK`, script de implantação ou fonte SQL da mesma versão); o DDL disponível não contém a definição.
+2. Demonstrar DML em `BolasRodada`, geração de `Chave`, derivação de `BolaNum`, conversão `Fl_Cancelar`/`Fl_Cancelada` e transação.
+3. Correlacionar os Outputs `FimRodada`, `Cd_Jogada`, `Qt_JogadoresParaBater` e `Cartela` com os efeitos e a finalização da rodada.
+4. Rodar Ghidra headless para completar CFG/xrefs de `Sorteio.exe` e dos controles próprios; a análise `objdump` já fechou o fluxo ADO e o copyback estático.
+5. Executar testes de equivalência em VM Windows/SQL Server descartáveis com dados sintéticos; manter HOLD até aprovação reproduzível.
+
+A pasta `02_CODIGO_RECUPERADO/README_RECONSTRUCAO.md` documenta os artefatos revisados e o helper VB6 de referência que não foi integrado ao `Project.vbp`.
