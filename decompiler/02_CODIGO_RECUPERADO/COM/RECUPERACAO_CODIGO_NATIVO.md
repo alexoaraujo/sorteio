@@ -42,3 +42,8 @@ Não criar stubs que aparentem ser código original de fornecedor; não atribuir
 ## Próxima etapa técnica
 
 Decodificar independentemente os bytes, completar destinos de overflow, recuperar TypeLib VB6.OLB local e resolver os callsites do EXE e os getters de imagem.
+
+
+## Nova etapa: fontes e validação
+
+[Contratos, xrefs e fontes Meta](CONTRATOS_XREFS_E_FONTES_META.md): 25 registros COM extraídos, 7 callsites correlacionados via DISPID, quatro fatias desmontadas independentemente com GNU objdump e dois UserControls .ctl reconstruídos. Ghidra e testes VB6 permanecem pendentes. Não substituir os OCXs originais.
