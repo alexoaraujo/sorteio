@@ -110,3 +110,17 @@ End Sub
 ' int NOT NULL. A conversao e os efeitos dependem do corpo T-SQL ausente.
 ' Sem dados/procedure nao ha como inferir Chave, BolaNum, cancelamento,
 ' rollback, atomicidade, concorrencia ou idempotencia.
+
+' REVISAO EXECUTAVEL 2026-12-13 — AUXILIARES E LIMITES.
+' Call sites adicionais no Sorteio.exe:
+'   0x004CE92D -> sp_AtuStatusRodada(StatusRodada, Fl_Interrompida,
+'       ID_Rodada); 0x004B0D9A -> sp_InterrompeRodada(ID_Rodada);
+'   0x004BBF3B -> sp_RestartaVendaRodada(ID_Rodada);
+'   0x004B9AE4 -> sp_AtuTempoRodada(ID_Rodada);
+'   0x004BABF2 -> sp_NovaRodada(Cd_Rodada, Dt_IniSorteio);
+'   0x004D5F47/0x004D6E29 -> sp_AtuInfoRodada_Config.
+' Esses sao contratos e chamadas ADO, nao implementacoes T-SQL.
+' sp_BolaSorteada aparece apenas como string no binario; sem call site
+' confirmado. Nao atribuir a ela a persistencia por bola.
+' A listagem Sorteio/decompile/Sorteio.bas nao contem corpo de
+' sp_SORTEIO/sp_FinalizaRodada, nem DML textual em BolasRodada.
