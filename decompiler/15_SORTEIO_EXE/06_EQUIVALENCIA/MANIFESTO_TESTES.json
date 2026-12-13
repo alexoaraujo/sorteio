@@ -356,5 +356,12 @@
     "passed": 107,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_ado25_full_records": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_EXPANDIDA.json",
+    "checks": 15,
+    "passed": 15,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

@@ -15,3 +15,6 @@ Cada descritor ControlInfo tem backref ao registro e owner ObjectInfo 0040EDDC; 
 
 ## Continuidade
 23 comandos pendentes, 32 sites/11 comandos corroborados. Priorizar descritores de recordset e wrappers genéricos MSVBVM60/MSDERUN, ampliar análise def-use incluindo deslocamentos disp32 e endereçamento indireto, extrair métodos originais Property/Properties/_Connection e investigar erros 0047B720/787. 12 verificações estáticas; avaliações VB6 previstas preservadas.
+
+## Complemento ADO original
+Os oito sites Item/Value antes correlacionados via IDL foram confirmados na TypeLib original; ver [REVISAO_ADO25_EXPANDIDA.md](REVISAO_ADO25_EXPANDIDA.md) e DE_INIT_COM_CALLS.csv atualizado.

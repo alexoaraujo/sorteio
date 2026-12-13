@@ -57,3 +57,13 @@ End Function
 Public Function SlotsRecordInfoRecuperados() As Variant
     SlotsRecordInfoRecuperados = Array(&H28&, &H2C&, &H30&)
 End Function
+
+' ADO 2.5 original FUNCDESC: Properties.Item +28h, Property.Value Let +20h.
+Public Function SlotsPropriedadeAdoOriginal() As Variant
+    SlotsPropriedadeAdoOriginal = Array(&H28&, &H1C&, &H20&)
+End Function
+
+' Connection15.Open: original explicit TypeLib defaults, not connection values.
+Public Function DefaultsOpenAdoOriginal() As Variant
+    DefaultsOpenAdoOriginal = Array("", "", "", -1&)
+End Function
