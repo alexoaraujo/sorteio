@@ -71,3 +71,6 @@ Ver [revisão](../DATAENVIRONMENT/REVISAO_ADO25_RECEPTORES_V2.md) para os dois O
 
 ## Cópia de linhas
 Ver [revisão de linhas](../DATAENVIRONMENT/REVISAO_ADO25_RSGRID_LINHAS.md) para AddNew/Value/Collect/Update/MoveNext, DateDiff em segundos de data e DoEvents. Limite 420s, não valor absoluto.
+
+## Finalização
+Ver [REVISAO_ABRE_RSGRID_FINAL.md](REVISAO_ABRE_RSGRID_FINAL.md) para BOF/EOF, RecordCount, lblQt_Rodada, grd.DataSource, Close e VBGuard.

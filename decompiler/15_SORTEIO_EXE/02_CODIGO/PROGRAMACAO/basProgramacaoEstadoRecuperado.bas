@@ -148,3 +148,17 @@ Public Function FlagInconsistenciaRsGrid(ByVal DataAnteriorZero As Boolean, ByVa
         If Segundos < 420 Then FlagInconsistenciaRsGrid = -1
     End If
 End Function
+
+' 0049D943..0049D95F: predicate only, both getters evaluated by caller.
+Public Function RsGridDeveMoveFirst(ByVal BOF As Boolean, ByVal EOF As Boolean) As Boolean
+    RsGridDeveMoveFirst = (Not BOF) Or (Not EOF)
+End Function
+
+' 0049DA22..0049DBB7: native StrI2 and plural/zero conditions.
+Public Function TextoQuantidadeRsGrid(ByVal RecordCount As Long) As String
+    Dim Qt_Rodada As Integer
+    Qt_Rodada = CInt(RecordCount)
+    If Qt_Rodada = 0 Then Exit Function
+    TextoQuantidadeRsGrid = Str$(Qt_Rodada) & " Rodada"
+    If Qt_Rodada > 1 Then TextoQuantidadeRsGrid = TextoQuantidadeRsGrid & "s"
+End Function
