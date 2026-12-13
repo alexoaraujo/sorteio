@@ -384,5 +384,12 @@
     "passed": 3,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_ado25_receptores_v2": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_RECEPTORES_V2.json",
+    "checks": 5,
+    "passed": 5,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

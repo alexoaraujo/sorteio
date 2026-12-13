@@ -1,0 +1,10 @@
+# ADO — receptores locais V2, nomes originais e Abre_rsGrid
+Base 5e5474c35602038f3ccc56f0fab8b72ab826090f. Leitura estática, sem executar o original. 
+## Sufixos e stores
+O algoritmo anterior podia incluir MOV de escrita não suportado antes do sufixo de cargas e rejeitar toda a sequência. A versão 2 recua somente por MOV decodificável, até 12 instruções. Valida os bytes e a contiguidade. 1102/1102 matches (391 adicionais), 0 pendentes. 1010 receptores de frame: 410 candidatos ao store explícito anterior em até 64 linhas; 116 sem call ou branch interveniente. Não são reaching definitions: podem existir writes indiretos, reuso de stack, caminhos alternativos e aliases. Não inferir identidade COM apenas pelo slot. 
+## Identidade
+PROGRAMACAO_VARIAVEIS_NATIVAS.csv: rsGrid +34h 4009, nome 0049ECD5, field 0049ED01, tipo 0049ED21. FORM_VARIAVEIS_NATIVAS.csv: rsProgramacao +68h 4009, nome 004D8349, field 004D836E, tipo 004D8395. Clone 004918E8 -> rsGrid; 004B8124 -> rsProgramacao; 004A2F20 -> cache rsPausa. 
+## Abre_rsGrid 0049BB10
+Objeto origem local [EBP-1B8h] recebe atribuição em 0049BBB4; Me+34h recebe outro objeto em 0049C218. Configura origem CursorLocation=3, CursorType=1, LockType=4 (revisão anterior). Open 0049C109: dois VARIANTs VT_ERROR/80020004 para Source/ActiveConnection, CursorType=-1, LockType=-1, Options=-1. ActiveConnection put 0049C1A6 recebe VT_DISPATCH com ponteiro 0. Loop esquema Count-1 (0049C2E2/2E8), limite convertido a Integer, início 0 (0049C307), passo 1 (0049C2FE), comparação signed JG 0049C338. Fields.Append 0049C95E copia quatro metadados; 0049CAA4 adiciona Fl_Inconsistente. Open destino 0049CB90: Source/ActiveConnection omitidos, CursorType=-1, LockType=4, Options=-1. MoveNext origem 0049D842 e salto 0049D889. Sete janelas, 171 instruções conferidas. O fluxo de cópia de valores, tratamento de erros e propriedades do destino não foi integralmente traduzido.
+## Retomada
+Rastrear stores e retornos COM com CFG, resolver argumentos físicos restantes, completar cópia de linhas 0049CBF4..0049D889, testar bancada. 23 comandos DSX pendentes; sem alterar cobertura nem execução VB6.

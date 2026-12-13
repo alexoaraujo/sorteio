@@ -1,0 +1,28 @@
+{
+  "base_commit": "5e5474c35602038f3ccc56f0fab8b72ab826090f",
+  "sites": 1102,
+  "previous_matches": 711,
+  "local_matches": 1102,
+  "newly_matched": 391,
+  "remaining": 0,
+  "classes": {
+    "frame_local": 1010,
+    "Me_slot": 72,
+    "ADO_cache_slot": 20
+  },
+  "frame_local_sites": 1010,
+  "nearest_explicit_store_candidates": 410,
+  "candidates_without_intervening_calls_or_branches": 116,
+  "checked_target_windows": 7,
+  "checked_target_instructions": 171,
+  "checks": {
+    "inventory": true,
+    "prior_matches_preserved": true,
+    "rsGrid_name": true,
+    "rsProgramacao_name": true,
+    "target_windows_verified": true
+  },
+  "dsx_new_sites": 0,
+  "vb6_executed": 0,
+  "limitations": "Linear suffix and nearest explicit frame store only; aliases, implicit ByRef stores, reachability and ownership not established. No runtime certification."
+}

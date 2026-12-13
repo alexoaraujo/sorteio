@@ -132,3 +132,12 @@ End Function
 Public Function ContratoComboIniciaRodada() As Variant
     ContratoComboIniciaRodada = Array(&H3A0&, &H8001000D, &HB&, -1)
 End Function
+
+' Abre_rsGrid normal-path projections; not actual ADO calls.
+Public Function OpcoesOpenOrigemRsGrid() As Variant
+    OpcoesOpenOrigemRsGrid = Array(-1&, -1&, -1&)
+End Function
+
+Public Function OpcoesOpenDestinoRsGrid() As Variant
+    OpcoesOpenDestinoRsGrid = Array(-1&, 4&, -1&)
+End Function
