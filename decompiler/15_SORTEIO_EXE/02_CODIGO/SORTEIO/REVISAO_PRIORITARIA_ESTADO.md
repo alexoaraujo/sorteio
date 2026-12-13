@@ -51,3 +51,21 @@ Form_Load lê App.Major/Minor/Revision e cria três Commands com nove parâmetro
 O binder sp_SORTEIO tem dois ramos de Execute (criação/reutilização) e quatro copybacks Output; sp_AtuInfoRodada_Config tem três copybacks InputOutput. Ver [ADO_BYREF_COPYBACK.csv](../../03_CONTRATOS/ADO_BYREF_COPYBACK.csv) e [BINDER_CACHE_AND_ERRORS.md](../ADO/BINDER_CACHE_AND_ERRORS.md).
 
 O manifesto atualizado registra 24 procedimentos parciais, 8 adaptadores, 5 caminhos sem corpo de negócio, 4 contratos de slot, 11 contratos ADO e 42 procedimentos aguardando tradução. Os testes novos de fórmulas e finalização foram criados, mas não executados em VB6.
+
+## Retomada após interrupção — revisão de cache e VBGuard
+
+Os 16 testes de cache ADO de 004DC138 foram verificados no PE, incluindo 15 campos Command, 6 Recordset, MOV e deslocamento de JZ. Ver [ADO_CACHE_LAYOUT.csv](../../03_CONTRATOS/ADO_CACHE_LAYOUT.csv), [BINDER_CACHE_AND_ERRORS.md](../ADO/BINDER_CACHE_AND_ERRORS.md) e [basAdoCacheRecuperado.bas](../ADO/basAdoCacheRecuperado.bas). Novos adaptadores de caminho normal: sp_NovaRodada, sp_InterrompeRodada, sp_RestartaVendaRodada, sp_AtuTempoRodada. A data retornada por VerStatusRodada é escrita em arg_C por DateVar em 004A869B; caller cmdVerVenda_Click passa 004DC284 em 004B4B12.
+
+O corpo do decisor de erros 004D89D0 foi localizado em modVBGuard.bas. O formulário frmVBGuard.cmdAcao_Click grava o Long 004DC024: 3 sair, 4 tentar, 5 ignorar. 004D9483 lê o retorno. Ver [VBGUARD_RECONSTRUCAO.md](../ADO/VBGUARD_RECONSTRUCAO.md). A afirmação histórica de que o corpo não havia sido localizado está superada; não há tradução completa do diálogo.
+
+### Cinco eventos adicionais do formulário principal
+
+- 004AFC20 cboProgramacao_CloseUp: acessa Recordset no campo +68; se Not EOF Or Not BOF, lê o membro +3A0 (DISPID 9, 004AFDA7) e atribui Recordset.Bookmark (+3C, 004AFDE3); caso ambos True, não atribui. Nome do membro tardio não confirmado.
+- 004B00D0 cboProgramacao_KeyPress: atribui Variant Boolean True ao DISPID 0F do membro +3A0 (004B0190). O nome do membro e seu efeito visual não estão confirmados.
+- 004B12A0 cmdConfRodada_Click: inicializa instância padrão em 004DC0E8 se ausente, chama slot +2B0 com I2=1 e Missing em 004B13D2 (Show modal candidato).
+- 004B46B0 cmdProgramaDia_Click: mesmo padrão com global 004DC1B0 e 004B47E2 (Show modal candidato).
+- 004B4AA0 cmdVerVenda_Click: chama VerStatusRodada(+70, 004DC284 ByRef). Status -1: dois Beep e aviso de rodada inexistente; status >=10: dois Beep e aviso de jogo iniciado; caso contrário chama slot +76C (004B4CCA). Título VER VALORES VENDA e estilo de MsgBox 0x40. Nome do slot ainda não confirmado nesta revisão.
+
+Adaptadores isolados: [basEventosFormularioRecuperados.bas](basEventosFormularioRecuperados.bas); testes [basTesteCacheVBGuard.bas](../../05_TESTES/basTesteCacheVBGuard.bas). Nenhum teste VB6 foi executado; o export original não foi alterado.
+
+Inventário de escopo anterior (94 entradas): parcial=29, contrato_slot=4, rastreado_sem_traducao=37, adaptador_caminho_normal=12, caminho_normal_sem_corpo=5, contrato_ADO=7. Os procedimentos VBGuard estão documentados à parte nesta revisão, sem inflar as 94 entradas originais.
