@@ -1,0 +1,61 @@
+{
+  "manifest_blob": "d0f50f9db170bcd3da6c4f1759255efb507a8f49",
+  "entries": 94,
+  "unique_va": 94,
+  "counts": {
+    "parcial": 31,
+    "contrato_slot": 4,
+    "rastreado_sem_traducao": 33,
+    "adaptador_caminho_normal": 18,
+    "caminho_normal_sem_corpo": 5,
+    "contrato_ADO": 3
+  },
+  "modules": {
+    "SORTEIO": {
+      "parcial": 27,
+      "contrato_slot": 1,
+      "rastreado_sem_traducao": 15,
+      "adaptador_caminho_normal": 1,
+      "caminho_normal_sem_corpo": 5
+    },
+    "ADO": {
+      "parcial": 2,
+      "adaptador_caminho_normal": 11,
+      "contrato_ADO": 3
+    },
+    "INICIALIZACAO": {
+      "parcial": 1
+    },
+    "ROTINAS_SQL": {
+      "rastreado_sem_traducao": 2,
+      "adaptador_caminho_normal": 1
+    },
+    "ROTINAS": {
+      "adaptador_caminho_normal": 3,
+      "rastreado_sem_traducao": 1
+    },
+    "PROGRAMACAO": {
+      "rastreado_sem_traducao": 15,
+      "contrato_slot": 3,
+      "adaptador_caminho_normal": 1
+    },
+    "DATAENVIRONMENT": {
+      "parcial": 1,
+      "adaptador_caminho_normal": 1
+    }
+  },
+  "changed_entries": [
+    "004B6F90",
+    "004CFD50",
+    "004D5EC0",
+    "004D6DA0",
+    "004A1DE0",
+    "004A25E0",
+    "004A7190",
+    "004A7BA0",
+    "004A8C20",
+    "004AC310"
+  ],
+  "changed_entries_bad": [],
+  "scope": "Manifest counts and changed references only; full reread exceeded tool call limit. No VB6 compilation or execution."
+}
