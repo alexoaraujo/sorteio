@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "base_commit": "167abba4c0fbed69460d857f6fea4c555a10261f",
+  "method": "GitHub fetch_file base64; byte decode; independent JS SHA-256 validated with abc; PE header little-endian; compared against decompiler/00_INVENTARIO/inventario.csv",
+  "date": "2026-12-13",
+  "status": "PARTIAL",
+  "executed_binaries": 0,
+  "components": [
+    {
+      "name": "MSDERUN.DLL",
+      "path": "Sorteio/MSDERUN.DLL",
+      "size": 136192,
+      "sha256": "b49a5bdd1fd88de34d807d68a8e18068ef906844d925d3a486f5bea4a031ee84",
+      "git_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+      "image_base": "0x57200000",
+      "entry_rva": "0x9af0",
+      "sections": 5,
+      "architecture": "x86",
+      "format": "PE32",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "MSVBVM60.DLL",
+      "path": "Sorteio/MSVBVM60.DLL",
+      "size": 1386496,
+      "sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+      "git_blob": "794c35890febf980e4d86402a72bb58d83139110",
+      "image_base": "0x66000000",
+      "entry_rva": "0x1aec",
+      "sections": 5,
+      "architecture": "x86",
+      "format": "PE32",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "ctrlCartela15.ocx",
+      "path": "Sorteio/ctrlCartela15.ocx",
+      "size": 77824,
+      "sha256": "f6e8dc45b880101344aa4453bf03a7c8373ca3d73eafd17914efc7f730ff1fdd",
+      "git_blob": "fd9527b41b5db3dc44b74282bba3bd766b101dfe",
+      "image_base": "0x11000000",
+      "entry_rva": "0x1344",
+      "sections": 4,
+      "architecture": "x86",
+      "format": "PE32",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "ctrlPainel.ocx",
+      "path": "Sorteio/ctrlPainel.ocx",
+      "size": 61440,
+      "sha256": "44cd65083ab9f51e94c3445163dc9477369128655a9666c40d7c556043109a1b",
+      "git_blob": "c4171d9e50eb3aa4cfe016d1a478ea44be3b24a4",
+      "image_base": "0x11000000",
+      "entry_rva": "0x11fc",
+      "sections": 4,
+      "architecture": "x86",
+      "format": "PE32",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "ssdw3bo.ocx",
+      "path": "Sorteio/ssdw3bo.ocx",
+      "size": 898096,
+      "sha256": "252848027d55415f24bacd84954f920dcfc4423d229824a9777af460afb4aade",
+      "git_blob": "bd35688410c699c0b4c45def08c893efc27fcb65",
+      "image_base": "0x27800000",
+      "entry_rva": "0x907b9",
+      "sections": 5,
+      "architecture": "x86",
+      "format": "PE32",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "ssa3d30.ocx",
+      "path": "Sorteio/ssa3d30.ocx",
+      "size": 345544,
+      "sha256": "455461ca3f246c07f8b7f8c1e56719e7b21f5ff0d30710d857f1e2da7e733845",
+      "git_blob": "099b0c15c3101f40f613ef362c407cddab5cb4e0",
+      "image_base": "0x24100000",
+      "entry_rva": "0x29f5b",
+      "sections": 5,
+      "architecture": "x86",
+      "format": "PE32",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "todg6.ocx",
+      "path": "Sorteio/todg6.ocx",
+      "size": 861128,
+      "sha256": "0e98d7aa3e01e3a8fe4958a656d49b0e267417510972f690e898aab192909cf9",
+      "git_blob": "9236497fa1e90fd5f425fa237695ef7aba32f3da",
+      "image_base": "0x10000000",
+      "entry_rva": "0x889c6",
+      "sections": 5,
+      "architecture": "x86",
+      "format": "PE32",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "tidate6.ocx",
+      "path": "Sorteio/tidate6.ocx",
+      "size": 274064,
+      "sha256": "916d58eb77db1b587431fb49f92b97311ddf8b73a3ccd3ea7ae91ea002ce7ecd",
+      "git_blob": "acf162cf1daa51bd1e88b72743be0de16b5201bc",
+      "image_base": "0x10000000",
+      "entry_rva": "0x1c320",
+      "sections": 5,
+      "architecture": "x86",
+      "format": "PE32",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "MSADO15.DLL",
+      "path": "Sorteio/MSADO15.DLL",
+      "status": "BLOCKED",
+      "reason": "HTTP 404 at pinned ref; not in historical inventory; default-branch code search returned no results; history not exhausted"
+    }
+  ]
+}
