@@ -25,3 +25,18 @@ Option Explicit
 ' nao presumir mapeamento direto para Fl_Cancelada.
 ' O inventario SQL nao recuperou corpo de procedure, parametro de
 ' Chave/BolaNum ou DML. O helper deste repositorio nao e writer.
+
+' REVISAO EXECUTAVEL 2026-12-13 — PROCEDURES AUXILIARES OBSERVADAS.
+' O cliente chama, alem de sp_SORTEIO:
+'   sp_FinalizaRodada(ID_Rodada) no fluxo de finalizacao;
+'   sp_NovaRodada(Cd_Rodada, Dt_IniSorteio);
+'   sp_AtuStatusRodada(StatusRodada, Fl_Interrompida, ID_Rodada);
+'   sp_InterrompeRodada(ID_Rodada);
+'   sp_RestartaVendaRodada(ID_Rodada);
+'   sp_AtuTempoRodada(ID_Rodada);
+'   sp_AtuInfoRodada_Config(Data, Id_Programacao, Cd_Rodada);
+'   sp_AtualizaSituacaoProgramacao(Data, Situacao).
+' As assinaturas acima sao contratos ADO do cliente, nao corpos SQL.
+' O export do Sorteio.exe nao contem T-SQL de implementacao, nem literais
+' BolasRodada/BolaNum/Fl_Cancelada na listagem principal. Nenhum writer
+' direto em BolasRodada foi recuperado. Este modulo segue placeholder.
