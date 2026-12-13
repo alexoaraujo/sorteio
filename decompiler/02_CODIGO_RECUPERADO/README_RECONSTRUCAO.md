@@ -245,3 +245,47 @@ Nota de preservacao: `frmSorteioRandomico.frm` e uma listagem/export
 descompilado com bytes legados. A revisao anexou somente comentario ASCII
 ao fim, preservando integralmente os bytes anteriores; nao foi convertido
 nem reserializado como UTF-8.
+
+
+## Revisao COM/ActiveX — 2026-12-13
+
+Analise estatica dos 31 artefatos binarios em Sorteio/ com extensoes .OCX,
+.DLL e .TLB: 30 PE32 x86 e um Type Library standalone (STDOLE2.TLB).
+Foram extraidos cabecalhos PE, imports/exports, VERSIONINFO, strings COM e
+14 bibliotecas MSFT TypeLib embutidas ou standalone.
+
+### Project.vbp resolvido
+
+Os oito Object= tinham GUIDs nulos no VBP reconstruido. Foram substituidos
+pelos LIBIDs e versoes extraidos dos TypeLibs:
+- tidate6.ocx: TDBDate6 1.0, {A49CE0E0-C0F9-11D2-B0EA-00A024695830}
+- titime6.ocx: TDBTime6 1.0, {66A5AC41-25A9-11D2-9BBF-00A024695830}
+- tinumb6.ocx: TDBNumber6 1.0, {49CBFCC0-1337-11D2-9BBF-00A024695830}
+- ssa3d30.ocx: Threed 3.0, {065E6FD1-1BF9-11D2-BAE8-00104B9E0792}
+- ctrlPainel.ocx: Painel 2.0, {7B417555-4E53-480C-80E6-392698EC5235}
+- ssdw3bo.ocx: SSDataWidgets_B_OLEDB 3.0, {4A4AA691-3E6F-11D2-822F-00104B9E07A1}
+- todg6.ocx: TrueOleDBGrid60 6.0, {0D6234D1-DBA2-11D1-B5DF-0060976089D0}
+- ctrlCartela15.ocx: Cartela15 5.0, {F58E820D-BB1C-40E4-8223-6BC5DDE1E398}
+
+A referencia MSDERUN foi resolvida para LIBID
+{3D5C6BF0-69A3-11D0-B393-00A0C9055D8E}, versao 1.0. A referencia stdole 2.0
+ja possuia GUID valido.
+
+### Controles usados nas forms
+
+frmSorteioRandomico instancia Cartela15.ctrlCartela15 (Bilhete),
+Painel.ctrlPainel (Painel), Threed.SSPanel/SSCommand/SSCheck e
+SSDataWidgets_B_OLEDB.SSOleDBCombo.
+frmProgramacao usa TDBDate, TDBTime, TDBNumber, SSOleDBCombo e TDBGrid.
+frmConfigGeralRodada usa TDBDate, TDBTime, TDBNumber, SSOleDBCombo e Threed.
+frmDtIniSorteio usa TDBDate, TDBTime e Threed.
+frmSelecConfig usa TrueOleDBGrid60.TDBGrid.
+
+### Limites
+
+TypeLib recupera interfaces, coclasses, GUIDs e contagens de membros, nao
+os corpos nativos. ctrlPainel.txt e o mapa VB Decompiler disponivel.
+O diretorio Sorteio/main nao contem dump textual ctrlCartela15.txt; o stub
+existente foi mantido e validado contra as 20 funcoes do TypeLib.
+Os componentes de terceiros foram inventariados estaticamente; nao foram
+executados, registrados, alterados ou recompilados. Ver os relatorios em COM/.
