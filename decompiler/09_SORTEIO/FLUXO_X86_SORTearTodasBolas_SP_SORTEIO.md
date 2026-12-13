@@ -1,0 +1,144 @@
+# Fluxo x86 — geração da sequência até o comando ADO
+
+## Proveniência e escopo
+
+- Binário: `Sorteio/Sorteio.exe`.
+- SHA-256: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`.
+- Formato: PE32 x86, VB6 nativo.
+- Export de descompilação VB6 já existente: `Sorteio/decompile/Sorteio.bas`, `Sorteio.txt` e `Sorteio.vdd`.
+- Desmontagem usada nesta análise: GNU `objdump -D -Mintel`; nenhum binário foi executado.
+
+## Identidade das rotinas
+
+| Rotina exportada | VA | Papel observado |
+|---|---:|---|
+| `Proc_15_20_4BC830` | `0x004BC830` | Preenche e embaralha a matriz de bolas |
+| `Proc_15_38_4D0750` | `0x004D0750` | Consome a próxima posição da matriz e prepara a bola atual |
+| `Proc_11_0_49EF10` | `0x0049EF10` | Configura/reutiliza `ADODB.Command` e executa `sp_SORTEIO` |
+| `tmrSorteio_Timer` | `0x004B9E10` | Evento de timer listado no mapa de objetos |
+| `Proc_15_40_4D1D50` | `0x004D1D50` | Rotina de finalização chamada quando `FimRodada` é verdadeiro |
+
+A string `SortearTodasBolas` está preservada no VDD como contexto de erro em `0x00420FEC`. O mapa de objetos, porém, nomeia o corpo nativo como `Proc_15_20_4BC830`. Portanto, a associação entre esse corpo e `SortearTodasBolas` é forte, mas o nome original da procedure não foi restaurado como símbolo nativo.
+
+## 1. Geração da matriz — `0x004BC830`
+
+### Estado e registradores
+
+- `[EBP+0x08]`: referência ao objeto `Me`.
+- `Me+0x90`: campo que contém a matriz de BSTRs; mapeado como `matBolasSorteadas` no material de auditoria.
+- `[EBP-0x2C]`: contador do loop; usado primeiro de 1 a 90 e depois de 90 a 1.
+- `[EBP-0x24]`: índice aleatório `j`.
+- `[EBP-0x28]`: valor temporário da troca.
+- `[EBP-0xC0]`: valor aleatório em ponto flutuante.
+- `[EBP-0x104]`: conversão de `i` para ponto flutuante.
+- `EAX/ECX/EDX`: base da matriz, índice e ponteiro BSTR durante as leituras/escritas.
+- `ST(0)`: resultado de `rtcRandomNext` e intermediários da multiplicação.
+
+Os nomes `i`, `j`, `temp` e `random_value` usados na explicação são rótulos analíticos, não nomes locais recuperados.
+
+### Inicialização
+
+A desmontagem mostra:
+1. Limite superior `0x5A` (90), limite inferior 1 e incremento 1.
+2. Loop que converte cada inteiro de 1 a 90 em BSTR por `__vbaStrI2`.
+3. Escrita do BSTR no vetor em `Me+0x90` por `__vbaStrCopy`.
+
+Assim, a matriz é inicializada com os valores textuais `"1"` a `"90"`, indexados de 1 a 90.
+
+### Semente e Fisher–Yates
+
+O código chama `rtcRandomize` no IAT `0x004010E8` e `rtcRandomNext` no IAT `0x004010D8`. O argumento opcional é representado por `VT_ERROR / DISP_E_PARAMNOTFOUND`; o valor decimal 10 visto no pseudocódigo exportado é o VARTYPE `VT_ERROR`, não uma semente explícita 10.
+
+No loop descendente:
+- `i` começa em 90 e decrementa até 1.
+- `rtcRandomNext` fornece um valor de ponto flutuante.
+- O código multiplica `i` pelo aleatório, aplica `__vbaFPFix` (IAT `0x0040112C`), soma 1 e converte para inteiro de 16 bits por `__vbaFpI2` (IAT `0x0040131C`).
+- O resultado é `j = Fix(i * Rnd()) + 1`.
+- O código troca os BSTRs `A[i]` e `A[j]` usando `__vbaI2Str`, `__vbaStrCopy` e rotinas de movimentação/liberação de BSTR.
+
+Pseudocódigo reconstruído:
+
+```text
+para i = 1 até 90:
+    A[i] = CStr(i)
+
+Randomize()   // sem argumento explícito
+
+para i = 90 até 1 passo -1:
+    j = Fix(i * Rnd()) + 1
+    temp = A[i]
+    A[i] = A[j]
+    A[j] = temp
+```
+
+**Conclusão:** a lógica de geração da sequência está reconstruída com alta confiança como Fisher–Yates descendente sobre 1..90. O corpo original em VB6, com nomes e comentários do autor, não foi recuperado.
+
+## 2. Consumo por posição — `0x004D0750`
+
+O consumidor é uma procedure separada. Não existe chamada direta observada de `Proc_15_20` para `Proc_15_38`; a relação é por estado compartilhado e fluxo dirigido por eventos/timer.
+
+A desmontagem de `Proc_15_38_4D0750` mostra:
+1. Incremento de `Me+0x9C` em 1.
+2. Uso do valor atualizado como índice na matriz em `Me+0x90`.
+3. Cópia do BSTR encontrado para `Me+0xA0`, associado a `NBolaAtual`.
+4. Conversão do valor atual para o byte usado no parâmetro `BolaSorteada`.
+5. Preparação dos demais argumentos e chamada ao binder em `0x004D13CF`.
+
+O mapeamento de `Me+0x9C` como contador de bolas e `Me+0xA0` como bola atual é sustentado pelos nomes/estado do export VB6 e pelos acessos x86; os offsets são evidência direta.
+
+## 3. Chamada ao binder — `0x004D13CF`
+
+O chamador prepara sete referências ByRef e executa `call 0x0049EF10`. A ordem lógica é:
+
+1. `ID_Rodada` — `Me+0x70`
+2. `BolaSorteada` — valor atual convertido para UI1
+3. `Fl_Cancelar` — flag local inicializada em zero
+4. `Cd_Jogada` — saída
+5. `Qt_JogadoresParaBater` — saída
+6. `Cartela` — saída BSTR
+7. `FimRodada` — saída booleana
+
+A pilha x86 recebe esses argumentos na ordem inversa, como esperado para a convenção de chamada observada. O endereço do call é `0x004D13CF`.
+
+## 4. Configuração ADO e execução — `0x0049EF10`
+
+O binder cria/reutiliza um `ADODB.Command`, configura conexão e parâmetros, e define:
+- `CommandText = "sp_SORTEIO"`.
+- `CommandType = 4`, isto é, `adCmdStoredProc`.
+- `Prepared = True` no caminho de inicialização.
+- Sete parâmetros por `Command.CreateParameter`, seguidos de `Parameters.Append`.
+- `Command.Execute` nos endereços `0x0049FC95` (caminho de inicialização) e `0x004A08EB` (caminho de reutilização).
+
+Os slots de vtable usados são compatíveis com a interface ADO `_Command`: `put_ActiveConnection` +0x28, `put_CommandText` +0x30, `get_Parameters` +0x4C, `CreateParameter` +0x48, `put_CommandType` +0x50 e `Execute` +0x44. A coleção `Parameters.Append` é chamada pelo slot +0x28 do objeto coleção.
+
+A documentação Microsoft confirma a assinatura `CreateParameter(Name, Type, Direction, Size, Value)` e os valores das enumerações ADO. Ver `SP_SORTEIO_ADO_PARAMETERS.csv` e as referências no relatório final.
+
+## 5. Copyback dos quatro parâmetros Output
+
+A leitura de `Parameters.Item(...).Value` após `Execute` e a cópia de volta para os argumentos do chamador estão visíveis na desmontagem:
+
+| Saída | Conversão/runtime | VA | Destino ByRef |
+|---|---|---:|---|
+| `Cd_Jogada` | `__vbaI2Var` | `0x004A0AB0` | `[EBP+0x14]`, grava WORD |
+| `Qt_JogadoresParaBater` | `__vbaI2Var` | `0x004A0C30` | `[EBP+0x18]`, grava WORD |
+| `Cartela` | `__vbaVarMove` + `__vbaStrMove` | `0x004A0DB6` | `[EBP+0x1C]`, grava BSTR |
+| `FimRodada` | `__vbaBoolVar` | `0x004A0F30` | `[EBP+0x20]`, grava WORD Boolean |
+
+Isso fecha o gate de marshalling/copyback que constava como pendente na auditoria. A conversão e escrita no chamador estão confirmadas; o significado de negócio dos valores retornados ainda depende do corpo T-SQL.
+
+O chamador testa `FimRodada`: se diferente de zero, chama `Proc_15_40_4D1D50`; caso contrário, habilita novamente `tmrSorteio`.
+
+## 6. `sp_BolaSorteada` versus `sp_SORTEIO`
+
+**Correção importante do grafo de chamadas:** o caminho x86 efetivamente reconstruído chama `sp_SORTEIO`, não `sp_BolaSorteada`.
+
+- `sp_SORTEIO`: CommandText e CommandType configurados em `Proc_11_0_49EF10`; Execute confirmado em dois endereços.
+- `sp_BolaSorteada`: string UTF-16LE encontrada no binário (offset de arquivo `0x1D964)); a matriz SQL classifica-a como referência binária sem binder recuperado em `Sorteio.bas`.
+
+Não há evidência suficiente para inserir `sp_BolaSorteada` entre `SortearTodasBolas` e `BolasRodada`. Referências homônimas em assemblies .NET de VideoBingo pertencem a outro modelo e não demonstram equivalência com o VB6.
+
+## 7. O que está e não está provado
+
+**Provado estaticamente:** inicialização 1..90, Fisher–Yates descendente, consumo sequencial da matriz, chamada ADO para `sp_SORTEIO`, sete parâmetros, três Input, quatro Output e copyback dos quatro Outputs.
+
+**Ainda não provado:** corpo de `sp_SORTEIO`, DML em `BolasRodada`, geração de `Chave` e `BolaNum`, transação, cancelamento/rollback, idempotência e equivalência runtime.
