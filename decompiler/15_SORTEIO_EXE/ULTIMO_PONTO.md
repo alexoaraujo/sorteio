@@ -8,7 +8,7 @@ O commit do próprio marcador é consultável no histórico da branch.
 ## Estado verificado
 
 - 142 VAs únicas; 93 parciais, 20 adaptadores, 14 contratos, 5 caminhos sem corpo, 10 rastreados sem tradução (inventário estrutural); 132 abordados, 0 certificados.
-- 61 módulos BAS, 8 classes, 30 suítes, 1391 sites, 1445 avaliações previstas, 0 executadas em VB6.
+- 61 módulos BAS, 8 classes, 31 suítes, 1416 sites, 1470 avaliações previstas, 0 executadas em VB6.
 - ControlInfo anterior: 122 registros, 119 accessors. 306 candidatos, 305 padrão arg_8, 152 pares tardios. Revisão V2: 94 nomes candidatos (35 anteriores + 59), 58 pendentes (54 ID 8001000D e quatro 80011000).
 - TDB inputs: 131 TypeInfos, 999 registros MSFT, 331 funções principais. ITDBDate/Time/Number DISPID 0 Value, Number 44h Text, Date 44h MinDate, Time 44h SelLength. ISSCommand Caption herdado de ISSButtonBase; três membros de ctrlCartela15/ctrlPainel corroborados diretamente.
 - 0049E0A0 Habilitar: 22 atribuições ordenadas, quatro VT_BOOL NOT(arg_C), 18 VT_BYREF|VT_BOOL. 004BBFC0: cboProgramacao, ID 8001000D, VT_BOOL True. Enabled e SetFocus (80011000) hipóteses fortes, sem ID exato confirmado; tentativa de obter Sorteio/msvbvm60.dll retornou 404. Não confundir com HRESULT.
@@ -195,3 +195,11 @@ Seguir entrada VB5!/ThunRTMain até 66007C00 e ESI; recuperar helper classe 7 e 
 ## PRÓXIMO PONTO DE RETOMADA
 
 Confirmar thunk PE/IAT e gates de inicialização; seguir 6606DF64 e campos +40/+4Ch do registro, patch owner+1Ch, QI delegado e vtable pública +6F8/+6FC; resolver 11 receptores e 12 comandos sem recordset. Preservar fontes, demais prioridades e bancada até prova.
+
+## Revisão thunk PE/IAT e gates de inicialização
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_STARTUP_IAT.md), [gates](03_CONTRATOS/DE_STARTUP_IAT_GATES.csv), [geometria](03_CONTRATOS/DE_HOST_RECORD_GEOMETRY.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_STARTUP_IAT.json). Import ordinal 100 por 004012E0, export ThunRTMain 6600357C, binding em disco antigo 6600DE22 com timestamp divergente. Sete gates rel32, dez campos +4Ch geometricamente correlacionados, helper 6600377F via 6606DF79. 10/10 checks agregados; sem execução. 31 suítes/1416 sites/1470 avaliações previstas, 0 executadas, 0 certificadas. 23 DSX pendentes; +6F8/+6FC candidatos.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Seguir 6600377F e seu helper, identificar consumidores +40h/+4Ch do registro DE e patch owner+1Ch; resolver QI delegado, vtable pública +6F8/+6FC e 23 DSX. Verificar handlers alternativos dos gates e rebinding real em Windows x86 isolado. Não elevar equivalência sem execução.
