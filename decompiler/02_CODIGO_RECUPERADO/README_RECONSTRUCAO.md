@@ -18,10 +18,10 @@ assinaturas COM e arquivos de designer. Nem todo arquivo com extensão .bas/.frm
   do módulo original e apontam para o helper separado.
 - `qryBINGO.bas`: cabeçalho de auditoria registra a fronteira ADO e o
   copyback estático dos quatro parâmetros Output.
-- `frmSorteioRandomico.frm`: preservado sem alteração; é export/listagem
-  descompilada. Os trechos relevantes estão nas linhas 16.884–17.053
-  (gerador), 34.829–35.655 (consumidor/call site) e 41.858–41.915
-  (mapa de estado).
+- `frmSorteioRandomico.frm`: listagem/export descompilado com bytes legados;
+  a revisao adiciona apenas comentarios ASCII ao fim, preservando os bytes
+  originais. Trechos relevantes: linhas 16.884–17.053 (gerador),
+  34.829–35.655 (consumidor/call site) e 41.858–41.915 (mapa de estado).
 
 ## Reconstrução do fluxo
 
@@ -175,3 +175,73 @@ Relatórios anteriores em `decompiler/11_SQL` mencionam um anexo `dbBingo.mdf` d
 - `README_RECONSTRUCAO.md`: esta consolidação e reconciliação da proveniência.
 
 Arquivos de designer/recursos e exports não relacionados à persistência foram preservados; não houve alteração em binários, MDF/BAK ou no banco.
+ 
+## Revisao do executavel e procedures auxiliares — 2026-12-13
+
+Fonte principal: `Sorteio/Sorteio.exe` e a listagem VB Decompiler existente em
+`Sorteio/decompile/Sorteio.bas` (24.574 linhas). O executavel e PE32 x86,
+VB6 Native Code; o SHA-256 do binario registrado na auditoria e
+`73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`.
+O identificador `5019e05de395fb5f3878bb2cc6ec959b7fc03f49` e o Git blob SHA
+do arquivo no repositorio, nao o SHA-1 do conteudo do PE.
+
+### Chamada por bola e contrato ADO
+
+`Proc_15_38_4D0750` chama o binder `Proc_11_0_49EF10` em
+`0x004D13CF`. O binder configura `CommandText=sp_SORTEIO`,
+`CommandType=4 (adCmdStoredProc)`, executa nos ramos
+`0x0049FC95`/`0x004A08EB` e faz readback/copyback dos quatro Outputs.
+O contrato completo esta em `09_SORTEIO/SP_SORTEIO_ADO_PARAMETERS.csv`.
+
+### Procedures auxiliares com binder/call site no export
+
+| CommandText | Binder VA | Call site(s) no cliente | Parametros ADO recuperados |
+|---|---:|---|---|
+| `sp_FinalizaRodada` | `0x004A3EE0` | `0x004D1F3F` | `ID_Rodada` adInteger Input |
+| `sp_NovaRodada` | `0x004A11E0` | `0x004BABF2` | `Cd_Rodada` adSmallInt; `Dt_IniSorteio` adDate |
+| `sp_AtuStatusRodada` | `0x004A9530` | `0x004CE92D` | `StatusRodada` adSmallInt; `Fl_Interrompida` adBoolean; `ID_Rodada` adInteger |
+| `sp_InterrompeRodada` | `0x004AA570` | `0x004B0D9A` | `ID_Rodada` adInteger |
+| `sp_RestartaVendaRodada` | `0x004AAF50` | `0x004BBF3B` | `ID_Rodada` adInteger |
+| `sp_AtuTempoRodada` | `0x004AB930` | `0x004B9AE4` | `ID_Rodada` adInteger |
+| `sp_AtuInfoRodada_Config` | `0x004A4860` | `0x004D5F47`, `0x004D6E29` | `Data` adDate; `Id_Programacao` adInteger; `Cd_Rodada` adSmallInt |
+| `sp_AtualizaSituacaoProgramacao` | `0x004A3230` | `0x004B85DE`, `0x004B894E`, `0x004B9558`, `0x004B9771`, `0x004B0D68`, `0x004BC36C`, `0x004D6B09` | `Data` adDate; `Situacao` adSmallInt |
+| `sp_CompraCartelas` | `0x004A5D70` | `0x004BE95A`, `0x004BF158` | Parametros nao consolidados nesta revisao |
+
+`sp_Creditos` aparece como string/CommandText na listagem, mas nao foi
+encontrado caller no export examinado. `sp_BolaSorteada` permanece
+referencia de string binaria sem binder/call site confirmado; nao atribuir
+a ela o caminho de sorteio por bola.
+
+### Finalizacao e efeitos no cliente
+
+Quando o Output `FimRodada` fica diferente de zero, o consumidor faz
+dispatch indireto do formulario (slot vtable `+0x7B0`, call
+`0x004D17E5`; thunk `0x00417CA5`) para
+`Proc_15_40_4D1D50`. Essa rotina chama `sp_FinalizaRodada` com
+`ID_Rodada`, consulta `GanhadoresRodada` com LEFT JOIN em `Jogador` e
+`CadFranquia`, e em seguida emite um UPDATE por ganhador:
+`Jogador.Premios = Premios + Vl_Premio`, filtrado por `Cd_Jogador`.
+A consulta nao mostra filtro explicito `Fl_Cancelada`; o cliente atualiza
+`Premios`, nao `PremioLiquido`, nesse bloco.
+
+### O que o PE nao fornece
+
+A listagem `Sorteio/decompile/Sorteio.bas` nao contem
+`CREATE PROCEDURE`/`ALTER PROCEDURE`, corpo T-SQL de
+`sp_SORTEIO` ou `sp_FinalizaRodada`, nem literais
+`BolasRodada`, `BolaNum` ou `Fl_Cancelada`. O unico caminho comprovado
+do executavel para a persistencia de bolas e a chamada remota
+`sp_SORTEIO`. As leituras de `BolasRodada` documentadas em outros
+artefatos pertencem ao Gerencial correlato, nao devem ser atribuidas ao
+`Sorteio.exe`.
+
+Logo, o executavel permite recuperar contrato ADO, call sites, fluxo de
+finalizacao e SQL inline do cliente, mas nao os corpos server-side.
+Continuam pendentes: INSERT/UPDATE real em `BolasRodada`, geracao de
+`Chave` e `BolaNum`, semantica de cancelamento, transacao, rollback,
+atomicidade, concorrencia e idempotencia.
+
+Nota de preservacao: `frmSorteioRandomico.frm` e uma listagem/export
+descompilado com bytes legados. A revisao anexou somente comentario ASCII
+ao fim, preservando integralmente os bytes anteriores; nao foi convertido
+nem reserializado como UTF-8.
