@@ -94,3 +94,12 @@
 - Recuperados parâmetros/tipos de sp_NovaRodada, sp_FinalizaRodada, sp_AtualizaSituacaoProgramacao, sp_AtuInfoRodada_Config, sp_AtuStatusRodada, sp_InterrompeRodada, sp_RestartaVendaRodada e sp_AtuTempoRodada, além do binder sp_SORTEIO.
 - qryBINGO é reutilizado para comandos diferentes, incluindo sp_SORTEIO e SELECT getDate() as Dt_Atual.
 - Criados SQL-BINDERS.csv e atualização de SQL-PARAMETERS.csv; atualizados SQL-SCHEMAS.md, PEOS-MATRIX.md, README.md e EVIDENCE-REGISTER.csv.
+
+
+## 2026-12-12 — Evidência R: configuração de conexão e credenciais
+
+- basRotinasBingo.Proc_5_0 usa GetSetting/SaveSetting para EMail e Conexao.
+- Identificados User, Password, Nm_Server, Nm_Database e StrConexao, além de string SQL Server com UID/PWD.
+- Proc_004AE070 é chamado para transformar valores, mas seu corpo não foi recuperado; removida qualquer classificação não comprovada como XOR/criptografia.
+- On Error Resume Next observado; proteção em repouso e criptografia de transporte não certificadas.
+- Criado SECURITY-OBSERVATIONS.md; atualizados PEOS-MATRIX.md e EVIDENCE-REGISTER.csv.
