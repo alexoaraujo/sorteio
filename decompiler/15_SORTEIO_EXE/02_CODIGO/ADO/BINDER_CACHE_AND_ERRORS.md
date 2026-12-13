@@ -52,3 +52,8 @@ O IID A4C466B8-499F-101B-BB78-00AA00383CBB identifica _ErrObject; +1C lê Number
 ## Três adaptadores restantes
 
 [Revisão dos eventos visuais e binders](../SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md): 004A3230 e 004A9530 têm adaptadores de caminho normal; 004A5D70 permanece parcial, pois o conteúdo do Variant de retorno não foi recuperado. Na criação de 004A5D70 os flags são VT_BOOL; no reuso são VT_I2 via IIf(-1,0) em 004A6B89/004A6D72. 004A3230 cria Situacao antes de Data, mas no reuso escreve Data antes de Situacao. Ver [basBindersAuxiliaresRecuperados.bas](basBindersAuxiliaresRecuperados.bas). Nenhum handler integral recuperado; usar somente mocks.
+
+
+## Revisão do retorno de 004A5D70
+
+[REVISAO_CICLO_METADADOS.md](../SORTEIO/REVISAO_CICLO_METADADOS.md) registra as referências locais do Variant de retorno, a ausência de atribuição explícita no listing e o descarte do retorno pelos dois call sites de ProcessaPreReserva. Empty é hipótese, não conclusão; falta provar inicialização do frame e excluir aliases. Handler usa 004D89D0, Raise e os sentinelas -2/-1 de __vbaResume. Mantida classificação parcial.
