@@ -106,3 +106,10 @@ End Property
 Public Property Get CorArmado_Fundo() As Variant
     ' VA 0x1100DCB0.
 End Property
+
+' Revisao estatica 2026-12-13:
+' ctrlCartela15.ocx e PE32 x86, importa MSVBVM60.DLL e contem strings
+' UserControl/VB6.OLB. Isso confirma a origem VB6 do controle Meta.
+' O dump .123 permanece a fonte de offsets e instrucoes; a TypeLib confirma
+' quatro metodos e oito pares Get/Let, totalizando vinte membros.
+' Inventario/analise: COM/ANALISE_ESTATICA_BINARIOS_2026-12-13.md.
