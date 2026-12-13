@@ -149,3 +149,29 @@ Como evidência correlata, o módulo separado Gerencial.bas contém INSERT em Ga
 3. Executar INSPECIONAR_DB_BINGO_READONLY.sql nesta pasta para extrair definições de sp_SORTEIO, sp_FinalizaRodada, parâmetros, triggers, dependências, índices e constraints.
 4. Se as procedures não estiverem no catálogo, procurar scripts de implantação/backup do mesmo build; verificar módulos criptografados e permissões.
 5. Só depois modelar DML, cancelamento, transação, idempotência e testes de equivalência.
+
+
+## Revisao complementar do PE — procedures auxiliares
+
+A listagem VB6 recupera os seguintes comandos ADO adicionais e seus
+call sites:
+
+| CommandText | Binder VA | Call site(s) | Parametros conhecidos |
+|---|---:|---|---|
+| `sp_NovaRodada` | `0x004A11E0` | `0x004BABF2` | `Cd_Rodada` smallint; `Dt_IniSorteio` date |
+| `sp_AtuStatusRodada` | `0x004A9530` | `0x004CE92D` | `StatusRodada` smallint; `Fl_Interrompida` boolean; `ID_Rodada` int |
+| `sp_InterrompeRodada` | `0x004AA570` | `0x004B0D9A` | `ID_Rodada` int |
+| `sp_RestartaVendaRodada` | `0x004AAF50` | `0x004BBF3B` | `ID_Rodada` int |
+| `sp_AtuTempoRodada` | `0x004AB930` | `0x004B9AE4` | `ID_Rodada` int |
+| `sp_AtuInfoRodada_Config` | `0x004A4860` | `0x004D5F47`, `0x004D6E29` | `Data` date; `Id_Programacao` int; `Cd_Rodada` smallint |
+| `sp_AtualizaSituacaoProgramacao` | `0x004A3230` | sete callers; ver etapa 8 | `Data` date; `Situacao` smallint |
+| `sp_CompraCartelas` | `0x004A5D70` | `0x004BE95A`, `0x004BF158` | nao consolidado |
+
+`sp_Creditos` aparece como string/CommandText, sem caller recuperado.
+`sp_BolaSorteada` permanece referencia binaria sem binder/call site.
+Nenhum desses nomes fornece o corpo T-SQL. A busca textual no export
+nao encontrou `CREATE/ALTER PROCEDURE` nem DML em `BolasRodada`.
+
+As consultas de leitura de `BolasRodada` conhecidas pertencem ao
+Gerencial correlato, nao ao `Sorteio.exe`; no executavel, o caminho de
+bola e o comando remoto `sp_SORTEIO`.
