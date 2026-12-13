@@ -68,3 +68,9 @@ As contagens até o RET coincidem com os quatro dumps existentes. Novos blocos: 
 Implementações VB6 novas, não fontes originais. Designer substitui SSPanel por controles VB nativos, geometria aproximada, nomes de UserControl distintos e sem promessa de compatibilidade binária, CLSID ou DISPIDs gerados pelo VB6. A cartela referencia o .ctx original (validar carregamento no IDE). Não há compilação/registro VB6 nem teste de paridade em runtime nesta etapa. As assinaturas documentais são mantidas separadamente; não substituir OCXs de produção nem Project.vbp.
 
 Próximo passo: abrir em VM VB6 isolada, criar projeto de teste separado, validar recursos e chamadas com dados sintéticos; executar Ghidra headless quando disponível e resolver thunks/getters privados. Não inferir regras de sorteio, banco ou premiação a partir dos controles visuais.
+
+## Evidências adicionais verificadas
+
+- [XREF_META_DISPID_EXE.csv](../../08_DESASSEMBLY/XREF_META_DISPID_EXE.csv): os 7 pushes de DISPIDs e as 7 chamadas de runtime foram conferidos diretamente nos bytes do Sorteio.exe (blob 5019e05de395fb5f3878bb2cc6ec959b7fc03f49).
+- GNU objdump 2.44: sequência dos endereços até o RET conferida por contagem e FNV-1a de 32 bits dos endereços em little-endian: Bola 484ccbd1; ZeraPainel 7f2d7ce3; NumerosCartela 4c50ede0; Sorteado b2bcd3ad. Todos coincidiram com o dump anterior. Não equivale a comparação de semântica de cada instrução.
+- [validar_meta_objdump.py](../../08_DESASSEMBLY/validar_meta_objdump.py): utilitário para reproduzir a extração PE e comparar as listas completas de endereços diretamente no checkout. Executar `python decompiler/08_DESASSEMBLY/validar_meta_objdump.py --output /tmp/meta-asm`. O utilitário publicado ainda não foi executado de ponta a ponta no checkout completo; a execução independente descrita acima foi feita sobre as fatias extraídas.
