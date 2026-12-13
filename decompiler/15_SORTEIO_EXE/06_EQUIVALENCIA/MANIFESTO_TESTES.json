@@ -163,10 +163,15 @@
       "entry": "TestarTimerFluxo",
       "count": 40,
       "expected": 40
+    },
+    {
+      "entry": "TestarPredicadosAdo",
+      "count": 43,
+      "expected": 43
     }
   ],
-  "assertion_sites": 607,
-  "expected_evaluations": 661,
+  "assertion_sites": 650,
+  "expected_evaluations": 704,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -254,6 +259,12 @@
       "blob": "ea48050632ef6e5ce40030786c692d20a676ed6e",
       "assertions": 40,
       "expected_evaluations": 40
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivPredicadosAdo.bas",
+      "blob": "baaf48d30c6fa78ae3e5743f47560b4b5ff5ff53",
+      "assertions": 43,
+      "expected_evaluations": 43
     }
   ]
 }
