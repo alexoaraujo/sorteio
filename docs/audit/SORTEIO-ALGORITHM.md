@@ -221,6 +221,16 @@ Em VideoBingo.dll, VideoBingoOp.SortearTodasBolas tem 257 bytes de IL/128 instru
 
 O DDL de Projeto_VideoBingo.dbo.JogoSorteio usa Ordem tinyint e BolaSorteada char(2), enquanto Projeto_Auditoria.dbo.BolasRodada usa BolaNum tinyint e BolaSorteada tinyint. Os nomes sugerem semântica semelhante, mas os modelos são distintos e o mapa PEOS v10 mantém BolasRodada BLOQUEADO. Não importar nem equiparar automaticamente.
 
+## basSORTEIO.Proc_13_0 — relógio do servidor
+
+Sorteio.txt identifica o objeto basSORTEIO e Proc_13_0_4A1DE0. O corpo descompilado (linhas 9.798–9.930) configura o objeto qryBINGO com o texto:
+
+    Select getDate() as Dt_Atual
+
+Em seguida lê o campo Dt_Atual do recordset. O tratamento de erro identifica Dt_Servidor/qryBINGO. Isso caracteriza um helper de obtenção da data/hora do SQL Server, não a rotina geradora de bolas.
+
+Não foi encontrado call site estático de Proc_13_0 no BAS. Portanto, não se afirma que o horário do servidor seja usado como semente de Randomize; a relação permanece não demonstrada.
+
 ## Estado interno de frmSorteioRandomico e mapeamento de rotinas
 
 Proc_15_48_4D7D70 (Sorteio.bas, linhas 23.855–24.172) constrói um mapa de propriedades/estado associado ao formulário. Entre os nomes recuperados:
