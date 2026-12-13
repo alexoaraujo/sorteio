@@ -155,3 +155,11 @@ Rastrear consumidor da tabela 0040EE54 e produtor da lista de hosts (context+2Ch
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear caller de 6606DF91 e origem do bloco EBP+4/+14h, correlacionar GUID DE, resolver QI delegado em 6604DF52 e descritor 0040F1B4, ownership/falhas; confirmar vtable pública e +6F8/+6FC, resolver os 11 receptores e 12 comandos restantes. Preservar demais prioridades e bancada.
+
+## Revisão registro indireto, QI delegado e EVENT_SINK
+
+- [Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_REGISTRATION_QI_EVENTSINK.md), [7 tabelas](03_CONTRATOS/DE_REGISTRATION_VTABLES.csv), [14 assinaturas](03_CONTRATOS/DE_REGISTRATION_QI_SIGNATURES.csv), [7 imports](03_CONTRATOS/DE_EVENTSINK_IMPORTS.csv), [12 templates](03_CONTRATOS/DE_EVENTSINK_DESCRIPTOR_TEMPLATES.csv), [23 pendentes](03_CONTRATOS/DSX_PENDENTES_EVENTSINK_V3.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_REGISTRATION_QI_EVENTSINK.json). 9/9 checks. 6606DF91 em slot +30h de sete tabelas; 6604DF52 delega por owner+1Ch, tabela inicial contém candidato a placeholder; 0040F1B4 é metadado de sink confirmado por IAT. +6F8/+6FC candidatos; 23 DSX pendentes; 1470 avaliações previstas, zero executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Localizar dispatch efetiva slot +30h das sete tabelas (66029A80..66029C00) e origem do bloco GUID em 6606DF91; rastrear stores/patches em owner+1Ch, substituição de 6601AD10 e helper 660EA9C1; seguir consumidor EVENT_SINK_Invoke sem confundir com chamadas a comandos. Confirmar vtable pública +6F8/+6FC; def-use de 11 recordsets e 12 comandos sem recordset; preservar bancada e demais prioridades até prova.
