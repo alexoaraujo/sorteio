@@ -1,0 +1,157 @@
+{
+  "base_commit": "6185168990e8ca12802b39c0423b8bff8f62b6f3",
+  "source": {
+    "path": "Sorteio/MSDERUN.DLL",
+    "blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+    "image_base": "57200000"
+  },
+  "method": "PE section mapping; static JS byte assertions; manual x86 interpretation",
+  "slots": [
+    {
+      "slot": "00",
+      "thunk": "57205768",
+      "hex": "836C24041CE9F8EDFFFF",
+      "target": "5720456A",
+      "method": "QueryInterface",
+      "verified": true
+    },
+    {
+      "slot": "04",
+      "thunk": "57205772",
+      "hex": "836C24041CE905EEFFFF",
+      "target": "57204581",
+      "method": "AddRef",
+      "verified": true
+    },
+    {
+      "slot": "08",
+      "thunk": "5720577C",
+      "hex": "836C24041CE90BEEFFFF",
+      "target": "57204591",
+      "method": "Release",
+      "verified": true
+    },
+    {
+      "slot": "0C",
+      "thunk": "57205786",
+      "hex": "836C24043CE9AD1C0000",
+      "target": "5720743D",
+      "method": "GetTypeInfoCount",
+      "verified": true
+    },
+    {
+      "slot": "10",
+      "thunk": "57205790",
+      "hex": "836C24043CE9C2D0FFFF",
+      "target": "5720285C",
+      "method": "GetTypeInfo",
+      "verified": true
+    },
+    {
+      "slot": "14",
+      "thunk": "5720579A",
+      "hex": "836C24043CE95CD1FFFF",
+      "target": "57202900",
+      "method": "GetIDsOfNames",
+      "verified": true
+    },
+    {
+      "slot": "18",
+      "thunk": "572057A4",
+      "hex": "836C24043CE9E4D2FFFF",
+      "target": "57202A92",
+      "method": "Invoke",
+      "verified": true
+    }
+  ],
+  "calls": [
+    {
+      "site": "57202995",
+      "hex": "E8B6730000",
+      "target": "57209D50",
+      "verified": true
+    },
+    {
+      "site": "572029AF",
+      "hex": "E89C730000",
+      "target": "57209D50",
+      "verified": true
+    },
+    {
+      "site": "572029E9",
+      "hex": "E862730000",
+      "target": "57209D50",
+      "verified": true
+    },
+    {
+      "site": "57202A14",
+      "hex": "E837730000",
+      "target": "57209D50",
+      "verified": true
+    },
+    {
+      "site": "57202B77",
+      "hex": "E8CE070000",
+      "target": "5720334A",
+      "verified": true
+    },
+    {
+      "site": "57202B7E",
+      "hex": "E8A40A0000",
+      "target": "57203627",
+      "verified": true
+    },
+    {
+      "site": "57202BA5",
+      "hex": "E83D2B0000",
+      "target": "572056E7",
+      "verified": true
+    },
+    {
+      "site": "57202C43",
+      "hex": "E858E4FFFF",
+      "target": "572010A0",
+      "verified": true
+    },
+    {
+      "site": "57202C61",
+      "hex": "E8FFE7FFFF",
+      "target": "57201465",
+      "verified": true
+    },
+    {
+      "site": "57202CD1",
+      "hex": "E87A010000",
+      "target": "57202E50",
+      "verified": true
+    }
+  ],
+  "iid_idispatch": {
+    "va": "57213020",
+    "hex": "0004020000000000C000000000000046",
+    "verified": true
+  },
+  "iid_null": {
+    "va": "57213010",
+    "hex": "00000000000000000000000000000000",
+    "verified": true
+  },
+  "dsx": {
+    "catalog_blob": "b77d54286ef75dc7b0a5e150bb482c3ecbab19d9",
+    "coverage_blob": "aed53db90e619b43b322486c07b474af9069e339",
+    "commands": 34,
+    "recordsets": 19,
+    "all_command_ids_ge_1000": true,
+    "all_recordset_ids_ge_1000": true,
+    "corroborated_commands": 11,
+    "corroborated_sites": 32,
+    "pending": 23,
+    "pending_with_recordset": 11,
+    "pending_without_recordset": 12,
+    "new_corroborated_sites": 0
+  },
+  "planned_vb6": 1470,
+  "executed_vb6": 0,
+  "certified_va": 0,
+  "next": "Find producer of base+64/base+6C through Load/Init and DSX parser; prove record layout and correlate receivers."
+}
