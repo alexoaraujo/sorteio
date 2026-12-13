@@ -143,10 +143,15 @@
       "entry": "TestarObjectInfo",
       "count": 24,
       "expected": 24
+    },
+    {
+      "entry": "TestarControlesCompletos",
+      "count": 114,
+      "expected": 114
     }
   ],
-  "assertion_sites": 389,
-  "expected_evaluations": 443,
+  "assertion_sites": 503,
+  "expected_evaluations": 557,
   "compiled": false,
   "executed": false,
   "original_equivalence_certified": 0,
@@ -210,6 +215,12 @@
       "blob": "469c9f45a8eac98091bb97a56e431943533c9dd6",
       "assertions": 24,
       "expected_evaluations": 24
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivControlesCompletos.bas",
+      "blob": "c8de941af76ba744a2538f8adc885fe30ee228c6",
+      "assertions": 114,
+      "expected_evaluations": 114
     }
   ]
 }
