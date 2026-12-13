@@ -83,3 +83,10 @@ Public Sub EstadoProximaProgramacao(ByRef E As EstadoAgendaRecuperado, _
         Legenda = "Pr" & ChrW$(243) & "x " & Format$(E.D44, "dd/mm") & " - " & Format$(E.D44, "hh:mm:ss")
     End If
 End Sub
+
+' Form_Load 004B5002..004B5412: BSTR get/put no proprio Me.
+' Caption e o nome candidato; Major/Minor/Revision em Integer.
+Public Function TituloComVersaoRecuperado(ByVal TituloAnterior As String, _
+    ByVal Major As Integer, ByVal Minor As Integer, ByVal Revision As Integer) As String
+    TituloComVersaoRecuperado = TituloAnterior & " (" & CStr(Major) & "." & CStr(Minor) & "." & CStr(Revision) & ")"
+End Function
