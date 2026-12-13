@@ -83,3 +83,32 @@ O +44 de `_ErrObject` é `Raise`, não `Clear`: o caller prepara o número do er
 ## Limites
 
 Os nomes dos métodos foram obtidos por IID + posição do slot e confrontados com a TypeLib. Os endereços de membro do formulário são offsets de acesso aos controles, não offsets de memória do objeto Timer. O CSV mantém cada chamada individual. O mapeamento de +310 para um controle Label é certo pelo IID, mas o nome do controle não foi recuperado. A chamada VBGlobal.Load é distinta de ADO.
+
+
+## Form_Load, IniciaRodada e FinalizarRodada
+
+O inventário separado contém [129 chamadas COM](../../03_CONTRATOS/COM_VTABLE_CALLS_FORM_FLOW.csv), resumidas em [38 pares IID/slot](../../03_CONTRATOS/COM_VTABLE_SLOT_MAP_FORM_FLOW.csv). Foram resolvidas 36 famílias de métodos; duas chamadas da interface `0104BAD2-9AB4-4207-9093-899F473E8B02` permanecem sem TypeLib identificado (slots +50 e +54 em Form_Load).
+
+| Interface | Slot | Método | Evidência |
+|---|---:|---|---|
+| VB6.VBGlobal / FCFB3D22… | +0C | Load | 004AD922 |
+| VB6.VBGlobal / FCFB3D22… | +14 | get_App | 004B5090, 004B5187, 004B527E |
+| VB6._App / 33AD4F79… | +B8 | get_Major | 004B50F0 |
+| VB6._App / 33AD4F79… | +C0 | get_Minor | 004B51E7 |
+| VB6._App / 33AD4F79… | +C8 | get_Revision | 004B52DE |
+| VB6._Label / 33AD4ED9… | +50 | get_Caption | 004BBC7D, 004D2D4D, 004D2E76, 004D2FED |
+| VB6._Label / 33AD4ED9… | +6C | put_Left | 004B6ADC, 004B6BE6 |
+| VB6._Label / 33AD4ED9… | +7C | put_Width | 004BBD32, 004BBE47 |
+| VB6._Label / 33AD4ED9… | +8C | put_Enabled | 004BBDB7, 004BBECC |
+| VB6._Label / 33AD4ED9… | +EC | put_DragMode | 004B6C68 |
+| ADODB.Recordset15 / 0000050E… | +90 | MoveNext | 004D28C5 |
+| ADODB.Recordset15 / 0000050E… | +A0 | Open | 004D22E4 |
+| ADODB.Recordset15 / 0000050E… | +80 | Close | 004D2927 |
+| ADODB.Connection15 / 00000515… | +40 | Execute | 004D284F |
+| ADODB.Command15 / 00000508… | +4C | get_Parameters | 004D2A21 |
+| ADODB.Parameters / 0000050D… | +30 | get_Item | 004D2AC4 |
+| ADODB.Parameter / 0000050C… | +2C | put_Value | 004D2B62 |
+| ADODB.Command15 / 00000508… | +44 | Execute | 004D2C0B |
+
+O GUID de VBGlobal e o método `get_App` (+14) são documentados na referência de análise VB6 [w32 Changeup](https://www.scribd.com/document/560723821/w32-changeup-12-en), que também lista `_App.get_Major` (+B8), `get_Minor` (+C0) e `get_Revision` (+C8). O código de Form_Load lê esses três valores; não se trata de uma chamada ADO.
+
