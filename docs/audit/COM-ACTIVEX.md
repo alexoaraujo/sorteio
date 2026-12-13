@@ -112,16 +112,20 @@ STDOLE2.TLB:
 
 ## Execução ADO de sp_SORTEIO — confirmada estaticamente
 
-O binder Proc_11_0_49EF10 configura o objeto ADO Command e executa o procedimento:
+O binder Proc_11_0_49EF10 configura e executa o ADO Command:
 - VA 0x0049F050 / vtable +0x28: put_ActiveConnection;
-- VA 0x0049F0A0 / vtable +0x50: put_CommandType, argumento 4 (adCmdStoredProc);
-- VA 0x0049F0F0 / vtable +0x30: put_CommandText, string sp_SORTEIO no VA 0x0041D89C;
-- VA 0x0049F160 / vtable +0x4C: acesso à coleção Parameters;
-- VA 0x004A08EB / vtable +0x44: Command.Execute no objeto criado pelo binder.
+- VA 0x0049F0A0 / vtable +0x50: put_CommandType=4 (adCmdStoredProc);
+- VA 0x0049F0F0 / vtable +0x30: put_CommandText=sp_SORTEIO;
+- VA 0x0049F160 / vtable +0x4C: get_Parameters;
+- VAs 0x0049F207–0x0049FB21 / vtable +0x48: sete chamadas CreateParameter;
+- VA 0x0049FC0B / vtable +0x40: put_Prepared=True;
+- VAs 0x0049FC95 e 0x004A08EB / vtable +0x44: Command.Execute.
 
-A ordem da vtable foi confrontada com a implementação de referência ADO Command (https://fossies.org/linux/wine/dlls/msado15/command.c); o valor adCmdStoredProc=4 está documentado pelo Microsoft Learn (https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/commandtypeenum).
+As direções ADO reconstruídas são três adParamInput(1) e quatro adParamOutput(2). Os quatro Outputs são lidos depois de Execute. O binder usa Options=-1 e deixa RecordsAffected e Parameters opcionais como VT_ERROR/DISP_E_PARAMNOTFOUND.
 
-A execução ADO por bola está confirmada. O corpo T-SQL, o DML em BolasRodada e a direção dos parâmetros continuam pendentes.
+A ordem da vtable foi confrontada com Wine msado15 IDL e MinGW adoint.h; tipos e direções com DataTypeEnum, ParameterDirectionEnum e CreateParameter na documentação Microsoft Learn.
+
+A execução ADO por bola está confirmada estaticamente. O corpo T-SQL, o DML em BolasRodada, a geração de Chave/BolaNum e o copyback final para as referências do chamador continuam pendentes.
 
 ## Dependências COM e riscos
 
