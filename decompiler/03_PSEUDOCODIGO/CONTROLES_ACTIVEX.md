@@ -48,16 +48,16 @@ Os valores de cor presentes no designer sao apenas o estado inicial; os metodos 
 Evidencias do corpo x86:
 
 1. O segundo argumento `p_Fl_Sorteada` e lido como WORD e comparado com zero.
-2. No ramo nao zero, o controle da bola indicada recebe a cor `CorUltimaSorteada` e uma propriedade booleana de enfase e ativada (slot COM `+0x144`; ainda sem nome (a hipótese `Font.Bold` não foi confirmada)).
+2. No ramo nao zero, o controle da bola indicada recebe `CorUltimaSorteada` nos slots de cor observados (`+0x6C` e `+0x64`); o slot booleano COM `+0x144` recebe 1, mas seu nome nao foi identificado.
 3. Se existe uma ultima bola armazenada, ela e recolorida com `CorSorteada`. O ramo nao mostra reset explicito do slot booleano `+0x144` para essa bola anterior.
 4. O numero atual e guardado no campo interno `Me+0x8C`.
-5. No ramo zero, o numero indicado recebe `CorNaoSorteada` e a enfase e desativada.
+5. No ramo zero, o numero indicado recebe `CorNaoSorteada` e o slot booleano COM `+0x144` recebe 0.
 
-A identificacao do slot `+0x144` como `Font.Bold` e inferencia; o nome do membro COM ainda precisa ser confirmado pela correlacao TypeLib/DISPID/vtable. A distincao entre as tres cores e sustentada pelos nomes das propriedades e pelos campos que o metodo le.
+Nao atribuir o slot `+0x144` a `Font.Bold` sem confirmacao por TypeLib/DISPID/vtable. A distincao entre as tres cores e sustentada pelos nomes das propriedades e pelos campos que o metodo le.
 
 ### 2.4 Metodo ZeraPainel — VA 0x1100B630
 
-O metodo zera `Me+0x8C`, percorre os indices 1..90, aplica `CorNaoSorteada` e desativa a propriedade booleana de enfase. O trecho examinado nao apaga as legendas 01..90.
+O metodo zera `Me+0x8C`, percorre os indices 1..90, aplica `CorNaoSorteada` e escreve zero no slot booleano COM `+0x144` de cada controle. O trecho examinado nao apaga as legendas 01..90.
 
 ## 3. ctrlCartela15
 
