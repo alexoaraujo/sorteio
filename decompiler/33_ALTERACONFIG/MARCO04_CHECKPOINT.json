@@ -1,0 +1,35 @@
+{
+  "milestone": "04",
+  "component": "AlteraConfig.exe",
+  "state": "PARTIAL",
+  "local_graph": "PASS",
+  "ci": "PENDING",
+  "observed_commit": "2798cd5bdf9c7fd19b4aaddf17d5c1593b182fa3",
+  "source_artifact": 16800562688,
+  "source_archive_sha256": "1f7586b434fb06099adb48d95bf7296a228792b376036ec8ed877ca0f48d862a",
+  "graph_metrics": {
+    "indirect_edges": 297,
+    "indirect_calls": 260,
+    "indirect_jumps": 37,
+    "owned_agreement_edges": 198,
+    "owned_agreement_calls": 192,
+    "unowned_edges": 99,
+    "memory_slot_candidates": 110,
+    "register_calls": 82,
+    "confirmed_receivers": 0
+  },
+  "metadata_objects": 3,
+  "declared_slots": 33,
+  "event_entry_mappings_confirmed": 0,
+  "local_csv_sha256": "fb6af1c7040be0cdeae1808c19f7edaca442b6562f7d16901d80223007e2e334",
+  "local_summary_sha256": "91aa09c744768a3a7af6653c57e56d6db419a79dbca309fd554d19bdb65f76a0",
+  "local_script_sha256": "b9d2a20abee5a5541f89be4929d13fc96d17b8e43f98cff818441d2d5ea1c325",
+  "semantic_equivalence": false,
+  "next": [
+    "CI readback",
+    "receiver def-use for +A0/+A4 and +6F8/+6FC",
+    "recover event table and error handlers",
+    "resolve registry argument provenance",
+    "SQL boundary"
+  ]
+}

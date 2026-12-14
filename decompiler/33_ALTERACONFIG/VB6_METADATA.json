@@ -1,0 +1,97 @@
+{
+  "source_blob": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+  "base_va": "00400000",
+  "startup": {
+    "va": "00401D68",
+    "bytes": "6804244000e8f0ffffff",
+    "header_va": "00402404",
+    "runtime_stub": "00401D62"
+  },
+  "vb_header": {
+    "va": "00402404",
+    "signature": "VB5!",
+    "runtime_build_word": 9782,
+    "project_info_pointer_field": "00402434",
+    "project_info_va": "004024A4"
+  },
+  "project_info": {
+    "object_table_pointer_field": "004024A8",
+    "object_table_va": "00403C94",
+    "code_range_candidates": [
+      "004071E0",
+      "0040D7A0"
+    ]
+  },
+  "object_table": {
+    "descriptor_pointer_field": "00403CC4",
+    "descriptor_array_va": "00403CE8",
+    "stride": 48,
+    "objects": [
+      {
+        "name": "frmConfigura",
+        "descriptor_va": "00403CE8",
+        "object_info_va": "00402D80",
+        "name_pointer": "00403DE8",
+        "declared_slots": 7,
+        "named_method_slots": [
+          {
+            "index": 3,
+            "name": "CRIPTO",
+            "name_va": "0040406C"
+          }
+        ]
+      },
+      {
+        "name": "modVBGuard",
+        "descriptor_va": "00403D18",
+        "object_info_va": "004022A8",
+        "name_pointer": "00403DF8",
+        "declared_slots": 5,
+        "named_method_slots": []
+      },
+      {
+        "name": "frmVBGuard",
+        "descriptor_va": "00403D48",
+        "object_info_va": "004026E0",
+        "name_pointer": "00403E04",
+        "declared_slots": 21,
+        "named_method_slots": [
+          {
+            "index": 17,
+            "name": "SetProgrammerData",
+            "name_va": "00405214"
+          },
+          {
+            "index": 18,
+            "name": "ErrDetails",
+            "name_va": "00405228"
+          }
+        ]
+      }
+    ]
+  },
+  "event_name_contexts": [
+    {
+      "name": "cmdOk_Click",
+      "pointer_rva": "81A7",
+      "instruction_rva": "81A6",
+      "strcopy_site_rva": "81AE",
+      "owner": "unresolved"
+    },
+    {
+      "name": "Form_Load",
+      "pointer_rva": "8905",
+      "instruction_rva": "8904",
+      "strcopy_site_rva": "890C",
+      "owner": "unresolved"
+    },
+    {
+      "name": "RecuperaRegistro",
+      "pointer_rva": "A327",
+      "instruction_rva": "A326",
+      "strcopy_site_rva": "A32E",
+      "owner": "unresolved"
+    }
+  ],
+  "notes": "Descriptor names and pointers decoded directly from original Git blob; slot counts are declared metadata, not verified function bodies. Event literals are moved into EDX and copied via __vbaStrCopy, not proof of entry mapping. No secret values recorded."
+}

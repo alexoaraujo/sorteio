@@ -1,0 +1,36 @@
+name: AlteraConfig COM candidate graph
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/33_ALTERACONFIG/alteraconfig_graph.py'
+      - '.github/workflows/22-alteraconfig-com.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Download pinned knowledge artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16800562688/zip" > "$RUNNER_TEMP/knowledge.zip"
+      - name: Build isolated graph
+        run: python decompiler/33_ALTERACONFIG/alteraconfig_graph.py --archive "$RUNNER_TEMP/knowledge.zip" --out "$RUNNER_TEMP/utility-graph"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-com-candidates
+          path: ${{ runner.temp }}/utility-graph/
+          if-no-files-found: error
+      - name: Preserve originals
+        if: always()
+        run: git diff --exit-code HEAD -- decompiler/sorteio_original 'decompiler/utilitários' decompiler/MDAC_TYP_extraido

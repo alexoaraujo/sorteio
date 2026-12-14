@@ -1,9 +1,9 @@
 {
   "milestone": "03",
   "component": "AlteraConfig.exe",
-  "state": "PARTIAL",
+  "state": "PASS",
   "local_index": "PASS",
-  "ci": "PENDING",
+  "ci": "PASS",
   "observed_commit": "d3f4cce30633fd540fe046481dc68004cfaa1d2d",
   "artifact_commit": "e859c1a26e7e2466d6ceca9af21fb94707e9fc20",
   "archives_verified": 5,
@@ -56,5 +56,11 @@
     "complete registry arguments",
     "COM indirect calls",
     "dbBingo SQL boundary"
-  ]
+  ],
+  "ci_run": 49374092759,
+  "ci_job": 151954535763,
+  "ci_artifact": 16800562688,
+  "ci_archive_sha256": "1f7586b434fb06099adb48d95bf7296a228792b376036ec8ed877ca0f48d862a",
+  "ci_independent_readback": true,
+  "ci_sqlite_equal_local": true
 }

@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Validate Marco 03 CI and resolve VB6 event metadata, registry argument provenance and COM calls",
+    "next": "Validate Marco 04 CI; recover COM receiver provenance, event stubs and setting argument ABI",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -270,13 +270,30 @@
       "pseudocode_candidates": 5
     },
     "marco03": {
-      "state": "PARTIAL",
+      "state": "PASS",
       "local_index": "PASS",
-      "automation_ci": "PENDING",
+      "automation_ci": "PASS",
       "records": 3588,
       "setting_calls": 29,
       "archives_verified": 5,
-      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO03_CHECKPOINT.json"
+      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO03_CHECKPOINT.json",
+      "run_id": 49374092759,
+      "artifact_id": 16800562688,
+      "independent_readback": true
+    },
+    "marco04": {
+      "state": "PARTIAL",
+      "priority": "P0",
+      "local_graph": "PASS",
+      "ci": "PENDING",
+      "indirect_edges": 297,
+      "owned_edges": 198,
+      "owned_calls": 192,
+      "memory_slot_candidates": 110,
+      "register_calls": 82,
+      "confirmed_receivers": 0,
+      "object_descriptors": 3,
+      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO04_CHECKPOINT.json"
     }
   }
 }
