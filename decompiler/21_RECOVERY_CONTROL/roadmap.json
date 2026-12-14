@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "9f9876ae7c1048cdff80dbde2d3fa8ac0dd8e697",
+  "observed_commit": "ea1c93ab685f72e6698d281ee692dfb523b7ef6e",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -91,7 +91,13 @@
     "historical_audit_run": 49347972834,
     "historical_archives_verified": 49,
     "historical_phase_checkpoints_verified": 41,
-    "historical_phase_checkpoints_expected": 42
+    "historical_phase_checkpoints_expected": 42,
+    "p0_continuation_ci": "PENDING_READBACK",
+    "p0_secondary_constructor": "66096912",
+    "p0_secondary_factory_second_caller": "66098A2B",
+    "p0_secondary_factory_second_publication": "66098A38",
+    "p0_record_index_38": "6610DCB8",
+    "p0_record_cache_write": "660080DD"
   },
   "milestones": [
     {
@@ -127,7 +133,7 @@
       "priority": "P0",
       "name": "DSX",
       "state": "PARTIAL",
-      "evidence": "49347730775 / 151860140009 / artifact 16787213123: 4 new complete bodies, 2 prefixes, 1032 bytes; 250 local contexts (234 prior CFG, 16 linear only), 32/32 anchored and 16/32 expanded entry controls; 7 descriptor observations all 0040EDDC, zero 0040D8FC; no new confirmed receivers or DSX"
+      "evidence": "49347730775 / 151860140009 / artifact 16787213123: 4 new complete bodies, 2 prefixes, 1032 bytes; 250 local contexts (234 prior CFG, 16 linear only), 32/32 anchored and 16/32 expanded entry controls; 7 descriptor observations all 0040EDDC, zero 0040D8FC; no new confirmed receivers or DSX; continuation: original-byte objdump review of 66096912, second call 66098A2B, cache 66008097/660080DD; workflow 16 pending readback; 23 DSX unchanged"
     },
     {
       "id": "06",

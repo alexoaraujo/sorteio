@@ -1,0 +1,10 @@
+{
+  "run": 49347730775,
+  "commit": "b0e0052ac252b2201a0017d7a28ac7716ace3925",
+  "artifact": {
+    "id": 16787213123,
+    "name": "recovery-residual-receivers",
+    "size": 34357723,
+    "sha256": "7b5e8a241a8f18c7a549f5076e1512151183011308b0dbe66fd6165820e2240b"
+  }
+}
