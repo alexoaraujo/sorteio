@@ -1,0 +1,863 @@
+VERSION 5.00
+Begin {C0E45035-5775-11D0-B388-00A0C9055D8E} envJogoBingo
+  OleObjectBlob = "envJogoBingo.dsx":0000
+  ClientLeft = 0
+  ClientTop = 0
+  ClientWidth = 9225
+  ClientHeight = 7110
+End
+
+Attribute VB_Name = "envJogoBingo"
+
+
+Private Sub Proc_1_0_47ACD0() '47ACD0
+  loc_0047ACD0: push ebp
+  loc_0047ACD1: mov ebp, esp
+  loc_0047ACD3: sub esp, 00000018h
+  loc_0047ACD6: push 0040C696h ; __vbaExceptHandler
+  loc_0047ACDB: mov eax, fs:[00000000h]
+  loc_0047ACE1: push eax
+  loc_0047ACE2: mov fs:[00000000h], esp
+  loc_0047ACE9: mov eax, 0000010Ch
+  loc_0047ACEE: call 0040C690h ; __vbaChkstk
+  loc_0047ACF3: push ebx
+  loc_0047ACF4: push esi
+  loc_0047ACF5: push edi
+  loc_0047ACF6: mov var_18, esp
+  loc_0047ACF9: mov var_14, 004015E8h
+  loc_0047AD00: mov eax, arg_8
+  loc_0047AD03: and eax, 00000001h
+  loc_0047AD06: mov var_10, eax
+  loc_0047AD09: mov ecx, arg_8
+  loc_0047AD0C: and ecx, FFFFFFFEh
+  loc_0047AD0F: mov arg_8, ecx
+  loc_0047AD12: mov var_C, 00000000h
+  loc_0047AD19: mov edx, arg_8
+  loc_0047AD1C: mov eax, [edx]
+  loc_0047AD1E: mov ecx, arg_8
+  loc_0047AD21: push ecx
+  loc_0047AD22: call [eax+00000004h]
+  loc_0047AD25: mov var_4, 00000001h
+  loc_0047AD2C: mov var_4, 00000002h
+  loc_0047AD33: push 00000001h
+  loc_0047AD35: call [004010F8h] ; __vbaOnError
+  loc_0047AD3B: mov var_4, 00000004h
+  loc_0047AD42: push 00418EB4h
+  loc_0047AD47: push 00000000h
+  loc_0047AD49: push 000003E9h
+  loc_0047AD4E: mov edx, arg_8
+  loc_0047AD51: push edx
+  loc_0047AD52: lea eax, var_44
+  loc_0047AD55: push eax
+  loc_0047AD56: call [004011D4h] ; __vbaLateIdCallLd
+  loc_0047AD5C: add esp, 00000010h
+  loc_0047AD5F: push eax
+  loc_0047AD60: call [004011C4h] ; __vbaCastObjVar
+  loc_0047AD66: push eax
+  loc_0047AD67: lea ecx, var_2C
+  loc_0047AD6A: push ecx
+  loc_0047AD6B: call [004010FCh] ; __vbaObjSet
+  loc_0047AD71: mov var_BC, eax
+  loc_0047AD77: lea edx, var_30
+  loc_0047AD7A: push edx
+  loc_0047AD7B: mov eax, var_BC
+  loc_0047AD81: mov ecx, [eax]
+  loc_0047AD83: mov edx, var_BC
+  loc_0047AD89: push edx
+  loc_0047AD8A: call [ecx+0000001Ch]
+  loc_0047AD8D: fnclex
+  loc_0047AD8F: mov var_C0, eax
+  loc_0047AD95: cmp var_C0, 00000000h
+  loc_0047AD9C: jge 0047ADC1h
+  loc_0047AD9E: push 0000001Ch
+  loc_0047ADA0: push 00418EC4h
+  loc_0047ADA5: mov eax, var_BC
+  loc_0047ADAB: push eax
+  loc_0047ADAC: mov ecx, var_C0
+  loc_0047ADB2: push ecx
+  loc_0047ADB3: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047ADB9: mov var_EC, eax
+  loc_0047ADBF: jmp 0047ADCBh
+  loc_0047ADC1: mov var_EC, 00000000h
+  loc_0047ADCB: mov edx, var_30
+  loc_0047ADCE: mov var_C4, edx
+  loc_0047ADD4: mov var_7C, 00418E9Ch ; "Data Source"
+  loc_0047ADDB: mov var_84, 00000008h
+  loc_0047ADE5: lea eax, var_34
+  loc_0047ADE8: push eax
+  loc_0047ADE9: mov eax, 00000010h
+  loc_0047ADEE: call 0040C690h ; __vbaChkstk
+  loc_0047ADF3: mov ecx, esp
+  loc_0047ADF5: mov edx, var_84
+  loc_0047ADFB: mov [ecx], edx
+  loc_0047ADFD: mov eax, var_80
+  loc_0047AE00: mov [ecx+00000004h], eax
+  loc_0047AE03: mov edx, var_7C
+  loc_0047AE06: mov [ecx+00000008h], edx
+  loc_0047AE09: mov eax, var_78
+  loc_0047AE0C: mov [ecx+0000000Ch], eax
+  loc_0047AE0F: mov ecx, var_C4
+  loc_0047AE15: mov edx, [ecx]
+  loc_0047AE17: mov eax, var_C4
+  loc_0047AE1D: push eax
+  loc_0047AE1E: call [edx+00000028h]
+  loc_0047AE21: fnclex
+  loc_0047AE23: mov var_C8, eax
+  loc_0047AE29: cmp var_C8, 00000000h
+  loc_0047AE30: jge 0047AE55h
+  loc_0047AE32: push 00000028h
+  loc_0047AE34: push 00418ED4h
+  loc_0047AE39: mov ecx, var_C4
+  loc_0047AE3F: push ecx
+  loc_0047AE40: mov edx, var_C8
+  loc_0047AE46: push edx
+  loc_0047AE47: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047AE4D: mov var_F0, eax
+  loc_0047AE53: jmp 0047AE5Fh
+  loc_0047AE55: mov var_F0, 00000000h
+  loc_0047AE5F: mov eax, var_34
+  loc_0047AE62: mov var_CC, eax
+  loc_0047AE68: mov ecx, [004DC0B0h]
+  loc_0047AE6E: mov var_8C, ecx
+  loc_0047AE74: mov var_94, 00000008h
+  loc_0047AE7E: mov eax, 00000010h
+  loc_0047AE83: call 0040C690h ; __vbaChkstk
+  loc_0047AE88: mov edx, esp
+  loc_0047AE8A: mov eax, var_94
+  loc_0047AE90: mov [edx], eax
+  loc_0047AE92: mov ecx, var_90
+  loc_0047AE98: mov [edx+00000004h], ecx
+  loc_0047AE9B: mov eax, var_8C
+  loc_0047AEA1: mov [edx+00000008h], eax
+  loc_0047AEA4: mov ecx, var_88
+  loc_0047AEAA: mov [edx+0000000Ch], ecx
+  loc_0047AEAD: mov edx, var_CC
+  loc_0047AEB3: mov eax, [edx]
+  loc_0047AEB5: mov ecx, var_CC
+  loc_0047AEBB: push ecx
+  loc_0047AEBC: call [eax+00000020h]
+  loc_0047AEBF: fnclex
+  loc_0047AEC1: mov var_D0, eax
+  loc_0047AEC7: cmp var_D0, 00000000h
+  loc_0047AECE: jge 0047AEF3h
+  loc_0047AED0: push 00000020h
+  loc_0047AED2: push 00418EE4h
+  loc_0047AED7: mov edx, var_CC
+  loc_0047AEDD: push edx
+  loc_0047AEDE: mov eax, var_D0
+  loc_0047AEE4: push eax
+  loc_0047AEE5: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047AEEB: mov var_F4, eax
+  loc_0047AEF1: jmp 0047AEFDh
+  loc_0047AEF3: mov var_F4, 00000000h
+  loc_0047AEFD: lea ecx, var_34
+  loc_0047AF00: push ecx
+  loc_0047AF01: lea edx, var_30
+  loc_0047AF04: push edx
+  loc_0047AF05: lea eax, var_2C
+  loc_0047AF08: push eax
+  loc_0047AF09: push 00000003h
+  loc_0047AF0B: call [00401058h] ; __vbaFreeObjList
+  loc_0047AF11: add esp, 00000010h
+  loc_0047AF14: lea ecx, var_44
+  loc_0047AF17: call [00401034h] ; __vbaFreeVar
+  loc_0047AF1D: mov var_4, 00000006h
+  loc_0047AF24: push 00418EB4h
+  loc_0047AF29: push 00000000h
+  loc_0047AF2B: push 000003E9h
+  loc_0047AF30: mov ecx, arg_8
+  loc_0047AF33: push ecx
+  loc_0047AF34: lea edx, var_44
+  loc_0047AF37: push edx
+  loc_0047AF38: call [004011D4h] ; __vbaLateIdCallLd
+  loc_0047AF3E: add esp, 00000010h
+  loc_0047AF41: push eax
+  loc_0047AF42: call [004011C4h] ; __vbaCastObjVar
+  loc_0047AF48: push eax
+  loc_0047AF49: lea eax, var_2C
+  loc_0047AF4C: push eax
+  loc_0047AF4D: call [004010FCh] ; __vbaObjSet
+  loc_0047AF53: mov var_BC, eax
+  loc_0047AF59: lea ecx, var_30
+  loc_0047AF5C: push ecx
+  loc_0047AF5D: mov edx, var_BC
+  loc_0047AF63: mov eax, [edx]
+  loc_0047AF65: mov ecx, var_BC
+  loc_0047AF6B: push ecx
+  loc_0047AF6C: call [eax+0000001Ch]
+  loc_0047AF6F: fnclex
+  loc_0047AF71: mov var_C0, eax
+  loc_0047AF77: cmp var_C0, 00000000h
+  loc_0047AF7E: jge 0047AFA3h
+  loc_0047AF80: push 0000001Ch
+  loc_0047AF82: push 00418EC4h
+  loc_0047AF87: mov edx, var_BC
+  loc_0047AF8D: push edx
+  loc_0047AF8E: mov eax, var_C0
+  loc_0047AF94: push eax
+  loc_0047AF95: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047AF9B: mov var_F8, eax
+  loc_0047AFA1: jmp 0047AFADh
+  loc_0047AFA3: mov var_F8, 00000000h
+  loc_0047AFAD: mov ecx, var_30
+  loc_0047AFB0: mov var_C4, ecx
+  loc_0047AFB6: mov var_7C, 00418EF8h ; "Initial Catalog"
+  loc_0047AFBD: mov var_84, 00000008h
+  loc_0047AFC7: lea edx, var_34
+  loc_0047AFCA: push edx
+  loc_0047AFCB: mov eax, 00000010h
+  loc_0047AFD0: call 0040C690h ; __vbaChkstk
+  loc_0047AFD5: mov eax, esp
+  loc_0047AFD7: mov ecx, var_84
+  loc_0047AFDD: mov [eax], ecx
+  loc_0047AFDF: mov edx, var_80
+  loc_0047AFE2: mov [eax+00000004h], edx
+  loc_0047AFE5: mov ecx, var_7C
+  loc_0047AFE8: mov [eax+00000008h], ecx
+  loc_0047AFEB: mov edx, var_78
+  loc_0047AFEE: mov [eax+0000000Ch], edx
+  loc_0047AFF1: mov eax, var_C4
+  loc_0047AFF7: mov ecx, [eax]
+  loc_0047AFF9: mov edx, var_C4
+  loc_0047AFFF: push edx
+  loc_0047B000: call [ecx+00000028h]
+  loc_0047B003: fnclex
+  loc_0047B005: mov var_C8, eax
+  loc_0047B00B: cmp var_C8, 00000000h
+  loc_0047B012: jge 0047B037h
+  loc_0047B014: push 00000028h
+  loc_0047B016: push 00418ED4h
+  loc_0047B01B: mov eax, var_C4
+  loc_0047B021: push eax
+  loc_0047B022: mov ecx, var_C8
+  loc_0047B028: push ecx
+  loc_0047B029: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B02F: mov var_FC, eax
+  loc_0047B035: jmp 0047B041h
+  loc_0047B037: mov var_FC, 00000000h
+  loc_0047B041: mov edx, var_34
+  loc_0047B044: mov var_CC, edx
+  loc_0047B04A: mov eax, [004DC0B4h]
+  loc_0047B04F: mov var_8C, eax
+  loc_0047B055: mov var_94, 00000008h
+  loc_0047B05F: mov eax, 00000010h
+  loc_0047B064: call 0040C690h ; __vbaChkstk
+  loc_0047B069: mov ecx, esp
+  loc_0047B06B: mov edx, var_94
+  loc_0047B071: mov [ecx], edx
+  loc_0047B073: mov eax, var_90
+  loc_0047B079: mov [ecx+00000004h], eax
+  loc_0047B07C: mov edx, var_8C
+  loc_0047B082: mov [ecx+00000008h], edx
+  loc_0047B085: mov eax, var_88
+  loc_0047B08B: mov [ecx+0000000Ch], eax
+  loc_0047B08E: mov ecx, var_CC
+  loc_0047B094: mov edx, [ecx]
+  loc_0047B096: mov eax, var_CC
+  loc_0047B09C: push eax
+  loc_0047B09D: call [edx+00000020h]
+  loc_0047B0A0: fnclex
+  loc_0047B0A2: mov var_D0, eax
+  loc_0047B0A8: cmp var_D0, 00000000h
+  loc_0047B0AF: jge 0047B0D4h
+  loc_0047B0B1: push 00000020h
+  loc_0047B0B3: push 00418EE4h
+  loc_0047B0B8: mov ecx, var_CC
+  loc_0047B0BE: push ecx
+  loc_0047B0BF: mov edx, var_D0
+  loc_0047B0C5: push edx
+  loc_0047B0C6: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B0CC: mov var_100, eax
+  loc_0047B0D2: jmp 0047B0DEh
+  loc_0047B0D4: mov var_100, 00000000h
+  loc_0047B0DE: lea eax, var_34
+  loc_0047B0E1: push eax
+  loc_0047B0E2: lea ecx, var_30
+  loc_0047B0E5: push ecx
+  loc_0047B0E6: lea edx, var_2C
+  loc_0047B0E9: push edx
+  loc_0047B0EA: push 00000003h
+  loc_0047B0EC: call [00401058h] ; __vbaFreeObjList
+  loc_0047B0F2: add esp, 00000010h
+  loc_0047B0F5: lea ecx, var_44
+  loc_0047B0F8: call [00401034h] ; __vbaFreeVar
+  loc_0047B0FE: mov var_4, 00000008h
+  loc_0047B105: push 00418EB4h
+  loc_0047B10A: push 00000000h
+  loc_0047B10C: push 000003E9h
+  loc_0047B111: mov eax, arg_8
+  loc_0047B114: push eax
+  loc_0047B115: lea ecx, var_44
+  loc_0047B118: push ecx
+  loc_0047B119: call [004011D4h] ; __vbaLateIdCallLd
+  loc_0047B11F: add esp, 00000010h
+  loc_0047B122: push eax
+  loc_0047B123: call [004011C4h] ; __vbaCastObjVar
+  loc_0047B129: push eax
+  loc_0047B12A: lea edx, var_2C
+  loc_0047B12D: push edx
+  loc_0047B12E: call [004010FCh] ; __vbaObjSet
+  loc_0047B134: mov var_BC, eax
+  loc_0047B13A: lea eax, var_30
+  loc_0047B13D: push eax
+  loc_0047B13E: mov ecx, var_BC
+  loc_0047B144: mov edx, [ecx]
+  loc_0047B146: mov eax, var_BC
+  loc_0047B14C: push eax
+  loc_0047B14D: call [edx+0000001Ch]
+  loc_0047B150: fnclex
+  loc_0047B152: mov var_C0, eax
+  loc_0047B158: cmp var_C0, 00000000h
+  loc_0047B15F: jge 0047B184h
+  loc_0047B161: push 0000001Ch
+  loc_0047B163: push 00418EC4h
+  loc_0047B168: mov ecx, var_BC
+  loc_0047B16E: push ecx
+  loc_0047B16F: mov edx, var_C0
+  loc_0047B175: push edx
+  loc_0047B176: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B17C: mov var_104, eax
+  loc_0047B182: jmp 0047B18Eh
+  loc_0047B184: mov var_104, 00000000h
+  loc_0047B18E: mov eax, var_30
+  loc_0047B191: mov var_C4, eax
+  loc_0047B197: mov var_7C, 00418F1Ch ; "User ID"
+  loc_0047B19E: mov var_84, 00000008h
+  loc_0047B1A8: lea ecx, var_34
+  loc_0047B1AB: push ecx
+  loc_0047B1AC: mov eax, 00000010h
+  loc_0047B1B1: call 0040C690h ; __vbaChkstk
+  loc_0047B1B6: mov edx, esp
+  loc_0047B1B8: mov eax, var_84
+  loc_0047B1BE: mov [edx], eax
+  loc_0047B1C0: mov ecx, var_80
+  loc_0047B1C3: mov [edx+00000004h], ecx
+  loc_0047B1C6: mov eax, var_7C
+  loc_0047B1C9: mov [edx+00000008h], eax
+  loc_0047B1CC: mov ecx, var_78
+  loc_0047B1CF: mov [edx+0000000Ch], ecx
+  loc_0047B1D2: mov edx, var_C4
+  loc_0047B1D8: mov eax, [edx]
+  loc_0047B1DA: mov ecx, var_C4
+  loc_0047B1E0: push ecx
+  loc_0047B1E1: call [eax+00000028h]
+  loc_0047B1E4: fnclex
+  loc_0047B1E6: mov var_C8, eax
+  loc_0047B1EC: cmp var_C8, 00000000h
+  loc_0047B1F3: jge 0047B218h
+  loc_0047B1F5: push 00000028h
+  loc_0047B1F7: push 00418ED4h
+  loc_0047B1FC: mov edx, var_C4
+  loc_0047B202: push edx
+  loc_0047B203: mov eax, var_C8
+  loc_0047B209: push eax
+  loc_0047B20A: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B210: mov var_108, eax
+  loc_0047B216: jmp 0047B222h
+  loc_0047B218: mov var_108, 00000000h
+  loc_0047B222: mov ecx, var_34
+  loc_0047B225: mov var_CC, ecx
+  loc_0047B22B: mov edx, [004DC0B8h]
+  loc_0047B231: mov var_8C, edx
+  loc_0047B237: mov var_94, 00000008h
+  loc_0047B241: mov eax, 00000010h
+  loc_0047B246: call 0040C690h ; __vbaChkstk
+  loc_0047B24B: mov eax, esp
+  loc_0047B24D: mov ecx, var_94
+  loc_0047B253: mov [eax], ecx
+  loc_0047B255: mov edx, var_90
+  loc_0047B25B: mov [eax+00000004h], edx
+  loc_0047B25E: mov ecx, var_8C
+  loc_0047B264: mov [eax+00000008h], ecx
+  loc_0047B267: mov edx, var_88
+  loc_0047B26D: mov [eax+0000000Ch], edx
+  loc_0047B270: mov eax, var_CC
+  loc_0047B276: mov ecx, [eax]
+  loc_0047B278: mov edx, var_CC
+  loc_0047B27E: push edx
+  loc_0047B27F: call [ecx+00000020h]
+  loc_0047B282: fnclex
+  loc_0047B284: mov var_D0, eax
+  loc_0047B28A: cmp var_D0, 00000000h
+  loc_0047B291: jge 0047B2B6h
+  loc_0047B293: push 00000020h
+  loc_0047B295: push 00418EE4h
+  loc_0047B29A: mov eax, var_CC
+  loc_0047B2A0: push eax
+  loc_0047B2A1: mov ecx, var_D0
+  loc_0047B2A7: push ecx
+  loc_0047B2A8: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B2AE: mov var_10C, eax
+  loc_0047B2B4: jmp 0047B2C0h
+  loc_0047B2B6: mov var_10C, 00000000h
+  loc_0047B2C0: lea edx, var_34
+  loc_0047B2C3: push edx
+  loc_0047B2C4: lea eax, var_30
+  loc_0047B2C7: push eax
+  loc_0047B2C8: lea ecx, var_2C
+  loc_0047B2CB: push ecx
+  loc_0047B2CC: push 00000003h
+  loc_0047B2CE: call [00401058h] ; __vbaFreeObjList
+  loc_0047B2D4: add esp, 00000010h
+  loc_0047B2D7: lea ecx, var_44
+  loc_0047B2DA: call [00401034h] ; __vbaFreeVar
+  loc_0047B2E0: mov var_4, 0000000Ah
+  loc_0047B2E7: push 00418EB4h
+  loc_0047B2EC: push 00000000h
+  loc_0047B2EE: push 000003E9h
+  loc_0047B2F3: mov edx, arg_8
+  loc_0047B2F6: push edx
+  loc_0047B2F7: lea eax, var_44
+  loc_0047B2FA: push eax
+  loc_0047B2FB: call [004011D4h] ; __vbaLateIdCallLd
+  loc_0047B301: add esp, 00000010h
+  loc_0047B304: push eax
+  loc_0047B305: call [004011C4h] ; __vbaCastObjVar
+  loc_0047B30B: push eax
+  loc_0047B30C: lea ecx, var_2C
+  loc_0047B30F: push ecx
+  loc_0047B310: call [004010FCh] ; __vbaObjSet
+  loc_0047B316: mov var_BC, eax
+  loc_0047B31C: lea edx, var_30
+  loc_0047B31F: push edx
+  loc_0047B320: mov eax, var_BC
+  loc_0047B326: mov ecx, [eax]
+  loc_0047B328: mov edx, var_BC
+  loc_0047B32E: push edx
+  loc_0047B32F: call [ecx+0000001Ch]
+  loc_0047B332: fnclex
+  loc_0047B334: mov var_C0, eax
+  loc_0047B33A: cmp var_C0, 00000000h
+  loc_0047B341: jge 0047B366h
+  loc_0047B343: push 0000001Ch
+  loc_0047B345: push 00418EC4h
+  loc_0047B34A: mov eax, var_BC
+  loc_0047B350: push eax
+  loc_0047B351: mov ecx, var_C0
+  loc_0047B357: push ecx
+  loc_0047B358: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B35E: mov var_110, eax
+  loc_0047B364: jmp 0047B370h
+  loc_0047B366: mov var_110, 00000000h
+  loc_0047B370: mov edx, var_30
+  loc_0047B373: mov var_C4, edx
+  loc_0047B379: mov var_7C, 00418F30h ; "Password"
+  loc_0047B380: mov var_84, 00000008h
+  loc_0047B38A: lea eax, var_34
+  loc_0047B38D: push eax
+  loc_0047B38E: mov eax, 00000010h
+  loc_0047B393: call 0040C690h ; __vbaChkstk
+  loc_0047B398: mov ecx, esp
+  loc_0047B39A: mov edx, var_84
+  loc_0047B3A0: mov [ecx], edx
+  loc_0047B3A2: mov eax, var_80
+  loc_0047B3A5: mov [ecx+00000004h], eax
+  loc_0047B3A8: mov edx, var_7C
+  loc_0047B3AB: mov [ecx+00000008h], edx
+  loc_0047B3AE: mov eax, var_78
+  loc_0047B3B1: mov [ecx+0000000Ch], eax
+  loc_0047B3B4: mov ecx, var_C4
+  loc_0047B3BA: mov edx, [ecx]
+  loc_0047B3BC: mov eax, var_C4
+  loc_0047B3C2: push eax
+  loc_0047B3C3: call [edx+00000028h]
+  loc_0047B3C6: fnclex
+  loc_0047B3C8: mov var_C8, eax
+  loc_0047B3CE: cmp var_C8, 00000000h
+  loc_0047B3D5: jge 0047B3FAh
+  loc_0047B3D7: push 00000028h
+  loc_0047B3D9: push 00418ED4h
+  loc_0047B3DE: mov ecx, var_C4
+  loc_0047B3E4: push ecx
+  loc_0047B3E5: mov edx, var_C8
+  loc_0047B3EB: push edx
+  loc_0047B3EC: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B3F2: mov var_114, eax
+  loc_0047B3F8: jmp 0047B404h
+  loc_0047B3FA: mov var_114, 00000000h
+  loc_0047B404: mov eax, var_34
+  loc_0047B407: mov var_CC, eax
+  loc_0047B40D: mov ecx, [004DC0BCh]
+  loc_0047B413: mov var_8C, ecx
+  loc_0047B419: mov var_94, 00000008h
+  loc_0047B423: mov eax, 00000010h
+  loc_0047B428: call 0040C690h ; __vbaChkstk
+  loc_0047B42D: mov edx, esp
+  loc_0047B42F: mov eax, var_94
+  loc_0047B435: mov [edx], eax
+  loc_0047B437: mov ecx, var_90
+  loc_0047B43D: mov [edx+00000004h], ecx
+  loc_0047B440: mov eax, var_8C
+  loc_0047B446: mov [edx+00000008h], eax
+  loc_0047B449: mov ecx, var_88
+  loc_0047B44F: mov [edx+0000000Ch], ecx
+  loc_0047B452: mov edx, var_CC
+  loc_0047B458: mov eax, [edx]
+  loc_0047B45A: mov ecx, var_CC
+  loc_0047B460: push ecx
+  loc_0047B461: call [eax+00000020h]
+  loc_0047B464: fnclex
+  loc_0047B466: mov var_D0, eax
+  loc_0047B46C: cmp var_D0, 00000000h
+  loc_0047B473: jge 0047B498h
+  loc_0047B475: push 00000020h
+  loc_0047B477: push 00418EE4h
+  loc_0047B47C: mov edx, var_CC
+  loc_0047B482: push edx
+  loc_0047B483: mov eax, var_D0
+  loc_0047B489: push eax
+  loc_0047B48A: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B490: mov var_118, eax
+  loc_0047B496: jmp 0047B4A2h
+  loc_0047B498: mov var_118, 00000000h
+  loc_0047B4A2: lea ecx, var_34
+  loc_0047B4A5: push ecx
+  loc_0047B4A6: lea edx, var_30
+  loc_0047B4A9: push edx
+  loc_0047B4AA: lea eax, var_2C
+  loc_0047B4AD: push eax
+  loc_0047B4AE: push 00000003h
+  loc_0047B4B0: call [00401058h] ; __vbaFreeObjList
+  loc_0047B4B6: add esp, 00000010h
+  loc_0047B4B9: lea ecx, var_44
+  loc_0047B4BC: call [00401034h] ; __vbaFreeVar
+  loc_0047B4C2: mov var_4, 0000000Ch
+  loc_0047B4C9: push 00418EB4h
+  loc_0047B4CE: push 00000000h
+  loc_0047B4D0: push 000003E9h
+  loc_0047B4D5: mov ecx, arg_8
+  loc_0047B4D8: push ecx
+  loc_0047B4D9: lea edx, var_54
+  loc_0047B4DC: push edx
+  loc_0047B4DD: call [004011D4h] ; __vbaLateIdCallLd
+  loc_0047B4E3: add esp, 00000010h
+  loc_0047B4E6: push eax
+  loc_0047B4E7: call [004011C4h] ; __vbaCastObjVar
+  loc_0047B4ED: push eax
+  loc_0047B4EE: lea eax, var_30
+  loc_0047B4F1: push eax
+  loc_0047B4F2: call [004010FCh] ; __vbaObjSet
+  loc_0047B4F8: mov var_C4, eax
+  loc_0047B4FE: push 00418EB4h
+  loc_0047B503: push 00000000h
+  loc_0047B505: push 000003E9h
+  loc_0047B50A: mov ecx, arg_8
+  loc_0047B50D: push ecx
+  loc_0047B50E: lea edx, var_44
+  loc_0047B511: push edx
+  loc_0047B512: call [004011D4h] ; __vbaLateIdCallLd
+  loc_0047B518: add esp, 00000010h
+  loc_0047B51B: push eax
+  loc_0047B51C: call [004011C4h] ; __vbaCastObjVar
+  loc_0047B522: push eax
+  loc_0047B523: lea eax, var_2C
+  loc_0047B526: push eax
+  loc_0047B527: call [004010FCh] ; __vbaObjSet
+  loc_0047B52D: mov var_BC, eax
+  loc_0047B533: lea ecx, var_24
+  loc_0047B536: push ecx
+  loc_0047B537: mov edx, var_BC
+  loc_0047B53D: mov eax, [edx]
+  loc_0047B53F: mov ecx, var_BC
+  loc_0047B545: push ecx
+  loc_0047B546: call [eax+00000020h]
+  loc_0047B549: fnclex
+  loc_0047B54B: mov var_C0, eax
+  loc_0047B551: cmp var_C0, 00000000h
+  loc_0047B558: jge 0047B57Dh
+  loc_0047B55A: push 00000020h
+  loc_0047B55C: push 00418F44h
+  loc_0047B561: mov edx, var_BC
+  loc_0047B567: push edx
+  loc_0047B568: mov eax, var_C0
+  loc_0047B56E: push eax
+  loc_0047B56F: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B575: mov var_11C, eax
+  loc_0047B57B: jmp 0047B587h
+  loc_0047B57D: mov var_11C, 00000000h
+  loc_0047B587: push FFFFFFFFh
+  loc_0047B589: push 00418F58h
+  loc_0047B58E: push 00418F58h
+  loc_0047B593: mov ecx, var_24
+  loc_0047B596: push ecx
+  loc_0047B597: mov edx, var_C4
+  loc_0047B59D: mov eax, [edx]
+  loc_0047B59F: mov ecx, var_C4
+  loc_0047B5A5: push ecx
+  loc_0047B5A6: call [eax+00000050h]
+  loc_0047B5A9: fnclex
+  loc_0047B5AB: mov var_C8, eax
+  loc_0047B5B1: cmp var_C8, 00000000h
+  loc_0047B5B8: jge 0047B5DDh
+  loc_0047B5BA: push 00000050h
+  loc_0047B5BC: push 00418F44h
+  loc_0047B5C1: mov edx, var_C4
+  loc_0047B5C7: push edx
+  loc_0047B5C8: mov eax, var_C8
+  loc_0047B5CE: push eax
+  loc_0047B5CF: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B5D5: mov var_120, eax
+  loc_0047B5DB: jmp 0047B5E7h
+  loc_0047B5DD: mov var_120, 00000000h
+  loc_0047B5E7: lea ecx, var_24
+  loc_0047B5EA: call [004013A8h] ; __vbaFreeStr
+  loc_0047B5F0: lea ecx, var_30
+  loc_0047B5F3: push ecx
+  loc_0047B5F4: lea edx, var_2C
+  loc_0047B5F7: push edx
+  loc_0047B5F8: push 00000002h
+  loc_0047B5FA: call [00401058h] ; __vbaFreeObjList
+  loc_0047B600: add esp, 0000000Ch
+  loc_0047B603: lea eax, var_54
+  loc_0047B606: push eax
+  loc_0047B607: lea ecx, var_44
+  loc_0047B60A: push ecx
+  loc_0047B60B: push 00000002h
+  loc_0047B60D: call [0040104Ch] ; __vbaFreeVarList
+  loc_0047B613: add esp, 0000000Ch
+  loc_0047B616: jmp 0047B818h
+  loc_0047B61B: mov var_4, 0000000Fh
+  loc_0047B622: mov edx, 00418E04h ; "DataEnvironment_Initialize"
+  loc_0047B627: lea ecx, var_28
+  loc_0047B62A: call [004012B8h] ; __vbaStrCopy
+  loc_0047B630: mov edx, 004183D8h ; "envJogoBingo"
+  loc_0047B635: lea ecx, var_24
+  loc_0047B638: call [004012B8h] ; __vbaStrCopy
+  loc_0047B63E: lea edx, var_28
+  loc_0047B641: push edx
+  loc_0047B642: lea eax, var_24
+  loc_0047B645: push eax
+  loc_0047B646: call 004D89D0h
+  loc_0047B64B: mov var_D4, eax
+  loc_0047B651: lea ecx, var_28
+  loc_0047B654: push ecx
+  loc_0047B655: lea edx, var_24
+  loc_0047B658: push edx
+  loc_0047B659: push 00000002h
+  loc_0047B65B: call [004012C8h] ; __vbaFreeStrList
+  loc_0047B661: add esp, 0000000Ch
+  loc_0047B664: mov eax, var_D4
+  loc_0047B66A: mov var_124, eax
+  loc_0047B670: cmp var_124, 00000003h
+  loc_0047B677: jz 0047B69Dh
+  loc_0047B679: cmp var_124, 00000004h
+  loc_0047B680: jz 0047B7F8h
+  loc_0047B686: cmp var_124, 00000005h
+  loc_0047B68D: jz 0047B809h
+  loc_0047B693: jmp 0047B818h
+  loc_0047B698: jmp 0047B818h
+  loc_0047B69D: mov var_4, 00000011h
+  loc_0047B6A4: call [004012DCh] ; rtcErrObj
+  loc_0047B6AA: push eax
+  loc_0047B6AB: lea ecx, var_30
+  loc_0047B6AE: push ecx
+  loc_0047B6AF: call [004010FCh] ; __vbaObjSet
+  loc_0047B6B5: mov var_C4, eax
+  loc_0047B6BB: mov var_6C, 80020004h
+  loc_0047B6C2: mov var_74, 0000000Ah
+  loc_0047B6C9: mov var_5C, 80020004h
+  loc_0047B6D0: mov var_64, 0000000Ah
+  loc_0047B6D7: mov var_4C, 80020004h
+  loc_0047B6DE: mov var_54, 0000000Ah
+  loc_0047B6E5: mov var_3C, 80020004h
+  loc_0047B6EC: mov var_44, 0000000Ah
+  loc_0047B6F3: call [004012DCh] ; rtcErrObj
+  loc_0047B6F9: push eax
+  loc_0047B6FA: lea edx, var_2C
+  loc_0047B6FD: push edx
+  loc_0047B6FE: call [004010FCh] ; __vbaObjSet
+  loc_0047B704: mov var_BC, eax
+  loc_0047B70A: lea eax, var_B8
+  loc_0047B710: push eax
+  loc_0047B711: mov ecx, var_BC
+  loc_0047B717: mov edx, [ecx]
+  loc_0047B719: mov eax, var_BC
+  loc_0047B71F: push eax
+  loc_0047B720: call [edx+0000001Ch]
+  loc_0047B723: fnclex
+  loc_0047B725: mov var_C0, eax
+  loc_0047B72B: cmp var_C0, 00000000h
+  loc_0047B732: jge 0047B757h
+  loc_0047B734: push 0000001Ch
+  loc_0047B736: push 004188D4h
+  loc_0047B73B: mov ecx, var_BC
+  loc_0047B741: push ecx
+  loc_0047B742: mov edx, var_C0
+  loc_0047B748: push edx
+  loc_0047B749: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B74F: mov var_128, eax
+  loc_0047B755: jmp 0047B761h
+  loc_0047B757: mov var_128, 00000000h
+  loc_0047B761: lea eax, var_74
+  loc_0047B764: push eax
+  loc_0047B765: lea ecx, var_64
+  loc_0047B768: push ecx
+  loc_0047B769: lea edx, var_54
+  loc_0047B76C: push edx
+  loc_0047B76D: lea eax, var_44
+  loc_0047B770: push eax
+  loc_0047B771: mov ecx, var_B8
+  loc_0047B777: push ecx
+  loc_0047B778: mov edx, var_C4
+  loc_0047B77E: mov eax, [edx]
+  loc_0047B780: mov ecx, var_C4
+  loc_0047B786: push ecx
+  loc_0047B787: call [eax+00000044h]
+  loc_0047B78A: fnclex
+  loc_0047B78C: mov var_C8, eax
+  loc_0047B792: cmp var_C8, 00000000h
+  loc_0047B799: jge 0047B7BEh
+  loc_0047B79B: push 00000044h
+  loc_0047B79D: push 004188D4h
+  loc_0047B7A2: mov edx, var_C4
+  loc_0047B7A8: push edx
+  loc_0047B7A9: mov eax, var_C8
+  loc_0047B7AF: push eax
+  loc_0047B7B0: call [004010A8h] ; __vbaHresultCheckObj
+  loc_0047B7B6: mov var_12C, eax
+  loc_0047B7BC: jmp 0047B7C8h
+  loc_0047B7BE: mov var_12C, 00000000h
+  loc_0047B7C8: lea ecx, var_30
+  loc_0047B7CB: push ecx
+  loc_0047B7CC: lea edx, var_2C
+  loc_0047B7CF: push edx
+  loc_0047B7D0: push 00000002h
+  loc_0047B7D2: call [00401058h] ; __vbaFreeObjList
+  loc_0047B7D8: add esp, 0000000Ch
+  loc_0047B7DB: lea eax, var_74
+  loc_0047B7DE: push eax
+  loc_0047B7DF: lea ecx, var_64
+  loc_0047B7E2: push ecx
+  loc_0047B7E3: lea edx, var_54
+  loc_0047B7E6: push edx
+  loc_0047B7E7: lea eax, var_44
+  loc_0047B7EA: push eax
+  loc_0047B7EB: push 00000004h
+  loc_0047B7ED: call [0040104Ch] ; __vbaFreeVarList
+  loc_0047B7F3: add esp, 00000014h
+  loc_0047B7F6: jmp 0047B818h
+  loc_0047B7F8: mov var_4, 00000013h
+  loc_0047B7FF: push FFFFFFFEh
+  loc_0047B801: call [0040107Ch] ; __vbaResume
+  loc_0047B807: jmp 0047B818h
+  loc_0047B809: mov var_4, 00000015h
+  loc_0047B810: push FFFFFFFFh
+  loc_0047B812: call [0040107Ch] ; __vbaResume
+  loc_0047B818: call [004010E0h] ; __vbaExitProc
+  loc_0047B81E: push 0047B86Ch
+  loc_0047B823: jmp 0047B86Bh
+  loc_0047B825: lea ecx, var_28
+  loc_0047B828: push ecx
+  loc_0047B829: lea edx, var_24
+  loc_0047B82C: push edx
+  loc_0047B82D: push 00000002h
+  loc_0047B82F: call [004012C8h] ; __vbaFreeStrList
+  loc_0047B835: add esp, 0000000Ch
+  loc_0047B838: lea eax, var_34
+  loc_0047B83B: push eax
+  loc_0047B83C: lea ecx, var_30
+  loc_0047B83F: push ecx
+  loc_0047B840: lea edx, var_2C
+  loc_0047B843: push edx
+  loc_0047B844: push 00000003h
+  loc_0047B846: call [00401058h] ; __vbaFreeObjList
+  loc_0047B84C: add esp, 00000010h
+  loc_0047B84F: lea eax, var_74
+  loc_0047B852: push eax
+  loc_0047B853: lea ecx, var_64
+  loc_0047B856: push ecx
+  loc_0047B857: lea edx, var_54
+  loc_0047B85A: push edx
+  loc_0047B85B: lea eax, var_44
+  loc_0047B85E: push eax
+  loc_0047B85F: push 00000004h
+  loc_0047B861: call [0040104Ch] ; __vbaFreeVarList
+  loc_0047B867: add esp, 00000014h
+  loc_0047B86A: ret
+  loc_0047B86B: ret
+  loc_0047B86C: mov ecx, arg_8
+  loc_0047B86F: mov edx, [ecx]
+  loc_0047B871: mov eax, arg_8
+  loc_0047B874: push eax
+  loc_0047B875: call [edx+00000008h]
+  loc_0047B878: mov eax, var_10
+  loc_0047B87B: mov ecx, var_20
+  loc_0047B87E: mov fs:[00000000h], ecx
+  loc_0047B885: pop edi
+  loc_0047B886: pop esi
+  loc_0047B887: pop ebx
+  loc_0047B888: mov esp, ebp
+  loc_0047B88A: pop ebp
+  loc_0047B88B: retn 0004h
+End Sub
+
+Private Sub Proc_1_1_47B890() '47B890
+  loc_0047B890: push ebp
+  loc_0047B891: mov ebp, esp
+  loc_0047B893: sub esp, 00000008h
+  loc_0047B896: push 0040C696h ; __vbaExceptHandler
+  loc_0047B89B: mov eax, fs:[00000000h]
+  loc_0047B8A1: push eax
+  loc_0047B8A2: mov fs:[00000000h], esp
+  loc_0047B8A9: sub esp, 00000028h
+  loc_0047B8AC: push ebx
+  loc_0047B8AD: push esi
+  loc_0047B8AE: push edi
+  loc_0047B8AF: mov var_8, esp
+  loc_0047B8B2: mov var_4, 004016B8h
+  loc_0047B8B9: xor esi, esi
+  loc_0047B8BB: lea eax, var_24
+  loc_0047B8BE: push esi
+  loc_0047B8BF: push esi
+  loc_0047B8C0: push 00000001h
+  loc_0047B8C2: push esi
+  loc_0047B8C3: push eax
+  loc_0047B8C4: push 00000010h
+  loc_0047B8C6: push 00000880h
+  loc_0047B8CB: mov var_20, esi
+  loc_0047B8CE: mov var_24, esi
+  loc_0047B8D1: mov var_34, esi
+  loc_0047B8D4: call [004011E0h] ; __vbaRedim
+  loc_0047B8DA: mov eax, var_24
+  loc_0047B8DD: mov var_2C, 00418F60h ; "Empty"
+  loc_0047B8E4: mov var_34, 00000008h
+  loc_0047B8EB: add esp, 0000001Ch
+  loc_0047B8EE: mov ecx, [eax+00000014h]
+  loc_0047B8F1: lea edx, var_34
+  loc_0047B8F4: shl ecx, 04h
+  loc_0047B8F7: mov edi, ecx
+  loc_0047B8F9: mov ecx, [eax+0000000Ch]
+  loc_0047B8FC: sub ecx, edi
+  loc_0047B8FE: call [00401330h] ; __vbaVarCopy
+  loc_0047B904: lea edx, var_24
+  loc_0047B907: lea eax, var_20
+  loc_0047B90A: push edx
+  loc_0047B90B: push eax
+  loc_0047B90C: call [004011F8h] ; rtcArray
+  loc_0047B912: lea ecx, var_24
+  loc_0047B915: push ecx
+  loc_0047B916: push esi
+  loc_0047B917: call [00401154h] ; __vbaErase
+  loc_0047B91D: lea edx, var_20
+  loc_0047B920: mov ecx, 004DC038h
+  loc_0047B925: call [00401028h] ; __vbaVarMove
+  loc_0047B92B: push 0047B949h
+  loc_0047B930: jmp 0047B948h
+  loc_0047B932: lea ecx, var_20
+  loc_0047B935: call [00401034h] ; __vbaFreeVar
+  loc_0047B93B: lea edx, var_24
+  loc_0047B93E: push edx
+  loc_0047B93F: push 00000000h
+  loc_0047B941: call [004010C4h] ; __vbaAryDestruct
+  loc_0047B947: ret
+  loc_0047B948: ret
+  loc_0047B949: mov ecx, var_10
+  loc_0047B94C: pop edi
+  loc_0047B94D: pop esi
+  loc_0047B94E: xor eax, eax
+  loc_0047B950: mov fs:[00000000h], ecx
+  loc_0047B957: pop ebx
+  loc_0047B958: mov esp, ebp
+  loc_0047B95A: pop ebp
+  loc_0047B95B: retn 0004h
+End Sub

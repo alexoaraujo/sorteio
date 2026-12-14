@@ -1,0 +1,1017 @@
+
+Public Sub Proc_3_0_481A90
+  Dim var_24 As Me
+  Dim var_58 As Me
+  Dim var_118 As Me
+  loc_00481AB9: var_14 = &H402218
+  loc_00481AC0: var_10 = 0
+  loc_00481AC7: var_C = 0
+  loc_00481ACE: var_4 = 1
+  loc_00481AD5: var_4 = 2
+  loc_00481ADE: On Error Resume Next
+  loc_00481AE4: var_4 = 4
+  loc_00481AED: On Error Resume Next
+  loc_00481AF3: var_4 = 7
+  loc_00481B18: var_34 = Me.Controls
+  loc_00481B20: var_114 = var_34
+  loc_00481B2D: If var_34 >= 0 Then GoTo loc_00481B55
+  loc_00481B53: GoTo loc_00481B5F
+  loc_00481B55: var_174 = 0
+  loc_00481B5F: 
+  loc_00481B62: var_150 = var_34
+  loc_00481B68: var_34 = 0
+  loc_00481B7D: Set var_120 = 0
+  loc_00481B94: For Each var_24 In GUID(4301324)
+  loc_00481B9A: var_14C = For Each var_24 In GUID(4301324)
+  loc_00481BA0: GoTo loc_004830FE
+  loc_00481BA5: var_4 = 9
+  loc_00481BC9: var_58 = Ucase(var_24."Tag")
+  loc_00481BCF: var_D0 = "ISGDATA"
+  loc_00481BD9: var_D8 = 8
+  loc_00481BE3: var_E0 = 0
+  loc_00481BED: var_E8 = &H8002
+  loc_00481C0A: call InStr(var_68, 00000001h, 8, var_58, 00000001h, 00000000h, Me, 00418928h, 00000218h)
+  loc_00481C18: call __vbaVarTextTstGt(&H8002, InStr(var_68, 00000001h, 8, var_58, 00000001h, 00000000h, Me, 00418928h, 00000218h))
+  loc_00481C1E: var_110 = __vbaVarTextTstGt(&H8002, InStr(var_68, 00000001h, 8, var_58, 00000001h, 00000000h, Me, 00418928h, 00000218h))
+  loc_00481C45: If Me = 0 Then GoTo loc_00481D1E
+  loc_00481C4B: var_4 = 11
+  loc_00481C57: var_D0 = 4DC0ACh
+  loc_00481C5D: var_D8 = 8
+  loc_00481C9F: var_24."ConnectionOptions" = var_CC
+  loc_00481CA5: var_4 = 13
+  loc_00481CAC: var_D0 = FFFFFFFFh
+  loc_00481CB6: var_D8 = 11
+  loc_00481CF8: var_24."DataSpecificationChanged" = "ISGDATA"
+  loc_00481CFE: var_4 = 15
+  loc_00481D10: var_24.Refresh
+  loc_00481D19: GoTo loc_004830DB
+  loc_00481D1E: var_4 = &H11
+  loc_00481D42: var_58 = Ucase(var_24."Tag")
+  loc_00481D48: var_D0 = "TRUEDBGRID"
+  loc_00481D52: var_D8 = 8
+  loc_00481D5C: var_E0 = 0
+  loc_00481D66: var_E8 = &H8002
+  loc_00481D93: var_98 = Ucase(var_24."Tag")
+  loc_00481D99: var_F0 = "TDBGRID"
+  loc_00481DA3: var_F8 = 8
+  loc_00481DAD: var_100 = 0
+  loc_00481DB7: var_108 = &H8002
+  loc_00481DD4: call InStr(var_68, 00000001h, 8, var_58, 00000001h, 00000000h, 00000000h, 00000000h, var_68)
+  loc_00481DE6: call __vbaVarTextCmpGt(var_78, &H8002, InStr(var_68, 00000001h, 8, var_58, 00000001h, 00000000h, 00000000h, 00000000h, var_68))
+  loc_00481E06: call InStr(var_A8, 00000001h, 8, var_98, 00000001h, __vbaVarTextCmpGt(var_78, &H8002, InStr(var_68, 00000001h, 8, var_58, 00000001h, 00000000h, 00000000h, 00000000h, var_68)))
+  loc_00481E1B: call __vbaVarTextCmpGt(var_B8, &H8002, InStr(var_A8, 00000001h, 8, var_98, 00000001h, __vbaVarTextCmpGt(var_78, &H8002, InStr(var_68, 00000001h, 8, var_58, 00000001h, 00000000h, 00000000h, 00000000h, var_68))))
+  loc_00481E29: call Or(var_C8, __vbaVarTextCmpGt(var_B8, &H8002, InStr(var_A8, 00000001h, 8, var_98, 00000001h, __vbaVarTextCmpGt(var_78, &H8002, InStr(var_68, 00000001h, 8, var_58, 00000001h, 00000000h, 00000000h, 00000000h, var_68)))))
+  loc_00481E36: var_110 = CBool(Or(var_C8, __vbaVarTextCmpGt(var_B8, &H8002, InStr(var_A8, 00000001h, 8, var_98, 00000001h, __vbaVarTextCmpGt(var_78, &H8002, InStr(var_68, 00000001h, 8, var_58, 00000001h, 00000000h, 00000000h, 00000000h, var_68))))))
+  loc_00481E72: If Me = 0 Then GoTo loc_00481F81
+  loc_00481E78: var_4 = &H13
+  loc_00481E8A: Set var_128 = var_24
+  loc_00481E90: var_4 = &H15
+  loc_00481E97: var_D0 = FFFFFFFFh
+  loc_00481EA1: var_D8 = 11
+  loc_00481EE6: var_128."AlternatingRowStyle" = var_128
+  loc_00481EEC: var_4 = &H17
+  loc_00481EF3: var_D0 = "MZê"
+  loc_00481EFD: var_D8 = 3
+  loc_00481F57: call __vbaVarLateMemSt(var_128."EvenRowStyle", 00000000h, "BackColor", var_A8)
+  loc_00481F66: var_4 = &H19
+  loc_00481F76: Set var_128 = 0
+  loc_00481F7C: GoTo loc_004830DB
+  loc_00481F81: var_4 = &H1B
+  loc_00481F91: call __vbaCheckType(var_24, 0041A1C0h)
+  loc_00481F9C: If __vbaCheckType(var_24, 0041A1C0h) = 0 Then GoTo loc_00481FF4
+  loc_00481F9E: var_4 = &H1D
+  loc_00481FA5: var_D0 = &H4185A8
+  loc_00481FAF: var_D8 = &H8008
+  loc_00481FC8: var_48 = var_24."Tag"
+  loc_00481FD9: call __vbaVarTextTstEq(8, var_48, 00000000h)
+  loc_00481FDF: var_110 = __vbaVarTextTstEq(8, var_48, 00000000h)
+  loc_00481FEF: GoTo loc_004830DB
+  loc_00481FF4: var_4 = &H21
+  loc_00482004: call __vbaCheckType(var_24, "=ÙîD˝OIMÅçÜ‡?ÍÚ3__vbaVarCmpEq")
+  loc_0048200F: If __vbaCheckType(var_24, "=ÙîD˝OIMÅçÜ‡?ÍÚ3__vbaVarCmpEq") = 0 Then GoTo loc_004825DC
+  loc_00482015: var_4 = &H23
+  loc_0048201C: var_D0 = "MZê"
+  loc_00482026: var_D8 = 3
+  loc_00482068: var_24."BackColorOdd" = var_24
+  loc_0048206E: var_4 = &H25
+  loc_00482075: var_D0 = 0
+  loc_0048207F: var_D8 = 2
+  loc_004820C1: var_24."ForeColorEven" = var_CC
+  loc_004820C7: var_4 = &H27
+  loc_004820CE: var_D0 = 1
+  loc_004820D8: var_D8 = 2
+  loc_0048211A: var_24."SelectTypeRow" = "ISGDATA"
+  loc_00482120: var_4 = &H29
+  loc_00482127: var_D0 = "F=0"
+  loc_00482131: var_D8 = 8
+  loc_0048213B: var_E0 = 0
+  loc_00482145: var_E8 = &H8002
+  loc_00482160: var_48 = var_24."Tag"
+  loc_00482177: call InStr(var_58, 00000001h, 8, var_48, 00000000h, 00000001h)
+  loc_00482185: call __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_48, 00000000h, 00000001h))
+  loc_0048218B: var_110 = __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_48, 00000000h, 00000001h))
+  loc_004821AE: If Me = 0 Then GoTo loc_00482552
+  loc_004821B4: var_4 = &H2B
+  loc_004821BB: var_D0 = "Fundo0"
+  loc_004821C5: var_D8 = 8
+  loc_00482225: var_24."StyleSets".Refresh
+  loc_00482237: var_4 = &H2D
+  loc_00482257: var_178 = &H4DC110
+  loc_00482261: GoTo loc_0048226D
+  loc_00482263: var_178 = &H4DC110
+  loc_0048226D: 
+  loc_0048228B: Set 0 = 0
+  loc_00482291: var_110 = 0
+  loc_004822AA: var_38 = frmFundo.picFundo0.Picture
+  loc_004822AF: var_114 = var_38
+  loc_004822BC: If 0 >= 0 Then GoTo loc_004822E1
+  loc_004822DF: GoTo loc_004822EB
+  loc_004822E1: var_17C = 0
+  loc_004822EB: 
+  loc_004822EE: var_154 = var_38
+  loc_004822F4: var_38 = 0
+  loc_00482304: var_48 = 9
+  loc_0048230B: var_D0 = "Fundo0"
+  loc_00482315: var_D8 = 8
+  loc_00482385: var_58 = var_24."StyleSets"
+  loc_0048238F: call __vbaVarLateMemSt(var_58, 00000001h, "Picture", 0, Me, 0041A1C0h, 00000060h, 00000060h, 00000060h)
+  loc_004823B1: var_4 = &H2F
+  loc_004823B8: var_F0 = 5
+  loc_004823C2: var_F8 = 2
+  loc_004823CC: var_D0 = "Fundo0"
+  loc_004823D6: var_D8 = 8
+  loc_00482452: 9 = var_24."StyleSets"
+  loc_0048245C: call __vbaVarLateMemSt(9, 00000001h, "AlignmentPicture", var_58)
+  loc_0048246B: var_4 = &H32
+  loc_00482481: var_58 = var_24."Columns"
+  loc_00482499: Set var_12C = var_58
+  loc_004824B0: For Each var_28 In GUID(4297960)
+  loc_004824B6: var_158 = For Each var_28 In GUID(4297960)
+  loc_004824C5: GoTo loc_00482540
+  loc_004824C7: var_4 = &H34
+  loc_004824CE: var_D0 = "Fundo0"
+  loc_004824D8: var_D8 = 8
+  loc_00482517: Me.DispID_22
+  loc_0048251D: var_4 = &H36
+  loc_00482534: Next var_28
+  loc_00482547: If For Each var_28 In GUID(4297960) <> 0 Then GoTo loc_004824C7
+  loc_0048254D: GoTo loc_004825D7
+  loc_00482552: var_4 = &H38
+  loc_00482559: var_D0 = "F=1"
+  loc_00482563: var_D8 = 8
+  loc_0048256D: var_E0 = 0
+  loc_00482577: var_E8 = &H8002
+  loc_00482592: 9 = var_24."Tag"
+  loc_004825A9: call InStr(var_58, 00000001h, 8, var_24, 00000000h, 00000001h)
+  loc_004825B7: call __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_24, 00000000h, 00000001h))
+  loc_004825BD: var_110 = __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_24, 00000000h, 00000001h))
+  loc_004825D7: GoTo loc_004830DB
+  loc_004825DC: var_4 = &H3C
+  loc_004825EC: call __vbaCheckType(var_24, 0041A434h)
+  loc_004825F7: If __vbaCheckType(var_24, 0041A434h) = 0 Then GoTo loc_004826B4
+  loc_004825FD: var_4 = &H3E
+  loc_00482604: var_D0 = "MZê"
+  loc_0048260E: var_D8 = 3
+  loc_00482650: var_24."BackColorOdd" = var_CC
+  loc_00482656: var_4 = &H40
+  loc_0048265D: var_D0 = 0
+  loc_00482667: var_D8 = 2
+  loc_004826A9: var_24."ForeColorEven" = "ISGDATA"
+  loc_004826AF: GoTo loc_004830DB
+  loc_004826B4: var_4 = &H42
+  loc_004826C4: call __vbaCheckType(var_24, 0041A444h)
+  loc_004826CF: If __vbaCheckType(var_24, 0041A444h) = 0 Then GoTo loc_0048278C
+  loc_004826D5: var_4 = &H44
+  loc_004826DC: var_D0 = "MZê"
+  loc_004826E6: var_D8 = 3
+  loc_00482728: var_24."BackColorOdd" = "ISGDATA"
+  loc_0048272E: var_4 = &H46
+  loc_00482735: var_D0 = 0
+  loc_0048273F: var_D8 = 2
+  loc_00482781: var_24."ForeColorEven" = var_24
+  loc_00482787: GoTo loc_004830DB
+  loc_0048278C: var_4 = &H48
+  loc_0048279C: call __vbaCheckType(var_24, 0041A454h)
+  loc_004827A9: esi = __vbaCheckType(var_24, 0041A454h) + 1
+  loc_004827B3: call __vbaCheckType(var_24, 0041A464h)
+  loc_004827C0: eax = __vbaCheckType(var_24, 0041A464h) + 1
+  loc_004827C1: esi = __vbaCheckType(var_24, 0041A454h) + 1 And __vbaCheckType(var_24, 0041A464h) + 1
+  loc_004827C5: If __vbaCheckType(var_24, 0041A454h) + 1 And __vbaCheckType(var_24, 0041A464h) + 1 <> 0 Then GoTo loc_00482B2D
+  loc_004827CB: var_4 = &H4A
+  loc_004827D2: var_D0 = "F=0"
+  loc_004827DC: var_D8 = 8
+  loc_004827E6: var_E0 = 0
+  loc_004827F0: var_E8 = &H8002
+  loc_0048280B: 9 = var_24."Tag"
+  loc_00482822: call InStr(var_58, 00000001h, 8, __vbaCheckType(var_24, 0041A464h) + 1, 00000000h, 00000001h)
+  loc_00482830: call __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, __vbaCheckType(var_24, 0041A464h) + 1, 00000000h, 00000001h))
+  loc_00482836: var_110 = __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, __vbaCheckType(var_24, 0041A464h) + 1, 00000000h, 00000001h))
+  loc_00482859: If Me = 0 Then GoTo loc_0048297C
+  loc_0048285F: var_4 = &H4C
+  loc_0048287F: var_180 = &H4DC110
+  loc_00482889: GoTo loc_00482895
+  loc_0048288B: var_180 = &H4DC110
+  loc_00482895: 
+  loc_004828B3: Set 0 = eax
+  loc_004828D2: 0 = frmFundo.picFundo0.Picture
+  loc_004828E4: If 0 >= 0 Then GoTo loc_00482909
+  loc_00482907: GoTo loc_00482913
+  loc_00482909: var_184 = 0
+  loc_00482913: 
+  loc_0048291C: var_38 = 0
+  loc_00482929: var_40 = var_15C
+  loc_0048292C: var_48 = 9
+  loc_0048295F: var_24."PictureBackground" = var_24
+  loc_00482977: GoTo loc_00482B28
+  loc_0048297C: var_4 = &H4E
+  loc_00482983: var_D0 = "F=1"
+  loc_0048298D: var_D8 = 8
+  loc_00482997: var_E0 = 0
+  loc_004829A1: var_E8 = &H8002
+  loc_004829BC: 9 = var_24."Tag"
+  loc_004829D3: call InStr(var_58, 00000001h, 8, var_24."PictureBackground", 00000000h, 00000001h, 0, Me, 0041A1C0h)
+  loc_004829E1: call __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_24."PictureBackground", 00000000h, 00000001h, 0, Me, 0041A1C0h))
+  loc_004829E7: var_110 = __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_24."PictureBackground", 00000000h, 00000001h, 0, Me, 0041A1C0h))
+  loc_00482A0A: If Me = 0 Then GoTo loc_00482B28
+  loc_00482A10: var_4 = &H50
+  loc_00482A30: var_188 = &H4DC110
+  loc_00482A3A: GoTo loc_00482A46
+  loc_00482A3C: var_188 = &H4DC110
+  loc_00482A46: 
+  loc_00482A64: Set 0 = eax
+  loc_00482A83: 0 = frmFundo.picFundo1.Picture
+  loc_00482A95: If 0 >= 0 Then GoTo loc_00482ABA
+  loc_00482AB8: GoTo loc_00482AC4
+  loc_00482ABA: var_18C = 0
+  loc_00482AC4: 
+  loc_00482ACD: var_38 = 0
+  loc_00482ADA: var_40 = var_160
+  loc_00482ADD: var_48 = 9
+  loc_00482B10: var_24."PictureBackground" = var_24
+  loc_00482B28: GoTo loc_004830DB
+  loc_00482B2D: var_4 = &H54
+  loc_00482B3D: call __vbaCheckType(var_24, 0041A498h, 0, Me, 0041A1C0h, 00000060h, var_24."PictureBackground")
+  loc_00482B48: If __vbaCheckType(var_24, 0041A498h, 0, Me, 0041A1C0h, 00000060h, var_24."PictureBackground") = 0 Then GoTo loc_004830DB
+  loc_00482B4E: var_4 = &H56
+  loc_00482B55: var_D0 = "F=0"
+  loc_00482B5F: var_D8 = 8
+  loc_00482B69: var_E0 = 0
+  loc_00482B73: var_E8 = &H8002
+  loc_00482B8E: 9 = var_24."Tag"
+  loc_00482BA5: call InStr(var_58, 00000001h, 8, var_24, 00000000h, 00000001h)
+  loc_00482BB3: call __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_24, 00000000h, 00000001h))
+  loc_00482BB9: var_110 = __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_24, 00000000h, 00000001h))
+  loc_00482BDC: If Me = 0 Then GoTo loc_00482E17
+  loc_00482BE2: var_4 = &H58
+  loc_00482C02: var_190 = &H4DC110
+  loc_00482C0C: GoTo loc_00482C18
+  loc_00482C0E: var_190 = &H4DC110
+  loc_00482C18: 
+  loc_00482C36: Set 0 = 0
+  loc_00482C3C: var_110 = 0
+  loc_00482C55: 0 = frmFundo.picFundo0.Picture
+  loc_00482C67: If 0 >= 0 Then GoTo loc_00482C8C
+  loc_00482C8A: GoTo loc_00482C96
+  loc_00482C8C: var_194 = 0
+  loc_00482C96: 
+  loc_00482CAC: var_40 = var_164
+  loc_00482CAF: var_48 = 9
+  loc_00482CE2: var_24."Picture" = 0
+  loc_00482CFA: var_4 = &H5A
+  loc_00482D1A: var_198 = &H4DC110
+  loc_00482D24: GoTo loc_00482D30
+  loc_00482D26: var_198 = &H4DC110
+  loc_00482D30: 
+  loc_00482D4E: Set 0 = eax
+  loc_00482D6D: 0 = frmFundo.picFundo0.Picture
+  loc_00482D7F: If 0 >= 0 Then GoTo loc_00482DA4
+  loc_00482DA2: GoTo loc_00482DAE
+  loc_00482DA4: var_19C = 0
+  loc_00482DAE: 
+  loc_00482DB7: var_38 = 0
+  loc_00482DC4: var_40 = var_168
+  loc_00482DC7: var_48 = 9
+  loc_00482DFA: var_24."PictureDisabled" = var_24
+  loc_00482E12: GoTo loc_004830DB
+  loc_00482E17: var_4 = &H5C
+  loc_00482E1E: var_D0 = "F=1"
+  loc_00482E28: var_D8 = 8
+  loc_00482E32: var_E0 = 0
+  loc_00482E3C: var_E8 = &H8002
+  loc_00482E57: 9 = var_24."Tag"
+  loc_00482E6E: call InStr(var_58, 00000001h, 8, var_24."PictureDisabled", 00000000h, 00000001h, 0, Me, 0041A1C0h)
+  loc_00482E7C: call __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_24."PictureDisabled", 00000000h, 00000001h, 0, Me, 0041A1C0h))
+  loc_00482E82: var_110 = __vbaVarTextTstGt(&H8002, InStr(var_58, 00000001h, 8, var_24."PictureDisabled", 00000000h, 00000001h, 0, Me, 0041A1C0h))
+  loc_00482EA5: If Me = 0 Then GoTo loc_004830DB
+  loc_00482EAB: var_4 = &H5E
+  loc_00482ECB: var_1A0 = &H4DC110
+  loc_00482ED5: GoTo loc_00482EE1
+  loc_00482ED7: var_1A0 = &H4DC110
+  loc_00482EE1: 
+  loc_00482EFF: Set 0 = eax
+  loc_00482F1E: 0 = frmFundo.picFundo1.Picture
+  loc_00482F30: If 0 >= 0 Then GoTo loc_00482F55
+  loc_00482F53: GoTo loc_00482F5F
+  loc_00482F55: var_1A4 = 0
+  loc_00482F5F: 
+  loc_00482F68: var_38 = 0
+  loc_00482F75: var_40 = var_16C
+  loc_00482F78: var_48 = 9
+  loc_00482FAB: var_24."Picture" = var_24
+  loc_00482FC3: var_4 = &H60
+  loc_00482FE3: var_1A8 = &H4DC110
+  loc_00482FED: GoTo loc_00482FF9
+  loc_00482FEF: var_1A8 = &H4DC110
+  loc_00482FF9: 
+  loc_00483017: Set 0 = 0
+  loc_0048301D: var_110 = 0
+  loc_00483036: 0 = frmFundo.picFundo1.Picture
+  loc_00483048: If 0 >= 0 Then GoTo loc_0048306D
+  loc_0048306B: GoTo loc_00483077
+  loc_0048306D: var_1AC = 0
+  loc_00483077: 
+  loc_00483080: var_38 = 0
+  loc_0048308D: var_40 = var_170
+  loc_00483090: var_48 = 9
+  loc_004830C3: var_24."PictureDisabled" = var_34
+  loc_004830DB: var_4 = &H66
+  loc_004830F2: Next var_24
+  loc_00483105: If For Each var_24 In GUID(4301324) <> 0 Then GoTo loc_00481BA5
+  loc_0048310B: var_4 = &H68
+  loc_00483114: On Error Resume Next
+  loc_0048311A: GoTo loc_0048331C
+  loc_0048311F: var_4 = &H6B
+  loc_0048312E: var_30 = "ConfiguraFormSQL"
+  loc_0048313C: var_2C = "RotinasSQL"
+  loc_0048314A: Proc_004D89D0(var_2C, var_2C, var_30)
+  loc_0048314F: var_134 = Proc_004D89D0(var_2C, var_2C, var_30)
+  loc_0048316E: var_1B0 = Proc_004D89D0(var_2C, var_2C, var_30)
+  loc_0048317B: If Proc_004D89D0(var_2C, var_2C, var_30) = 0 Then GoTo loc_004831A1
+  loc_00483184: If Proc_004D89D0(var_2C, var_2C, var_30) = 0 Then GoTo loc_004832FC
+  loc_00483191: If Proc_004D89D0(var_2C, var_2C, var_30) = 0 Then GoTo loc_0048330D
+  loc_004831A8: call Err(00000001h, 0, Me, 0041A1C0h)
+  loc_004831B3: Set 0 = Err(00000001h, 0, Me, 0041A1C0h)
+  loc_004831BF: var_70 = 80020004h
+  loc_004831C6: var_78 = 10
+  loc_004831CD: var_60 = 80020004h
+  loc_004831D4: var_68 = 10
+  loc_004831DB: var_50 = 80020004h
+  loc_004831E2: var_58 = 10
+  loc_004831E9: var_40 = 80020004h
+  loc_004831F0: var_48 = 10
+  loc_004831F7: call Err
+  loc_00483202: Set 0 = Err
+  loc_00483224: Me.%x3 = PropBag.ReadProperty(var_10C, %x2)
+  loc_00483236: If 0 >= 0 Then GoTo loc_0048325B
+  loc_00483259: GoTo loc_00483265
+  loc_0048325B: var_1B4 = 0
+  loc_00483265: 
+  loc_0048328B: Me = var_10C
+  loc_00483290: var_11C = var_118
+  loc_0048329D: If var_118 >= 0 Then GoTo loc_004832C2
+  loc_004832BA: var_1B8 = var_118
+  loc_004832C0: GoTo loc_004832CC
+  loc_004832C2: var_1B8 = 0
+  loc_004832CC: 
+  loc_004832FA: GoTo loc_0048331C
+  loc_004832FC: var_4 = &H6F
+  loc_00483305: Resume
+  loc_0048330B: GoTo loc_0048331C
+  loc_0048330D: var_4 = &H71
+  loc_00483316: Resume
+  loc_0048331C: call Exit Sub(FFFFFFFFh, FFFFFFFEh, 10, var_118, 004188D4h, 00000044h, 9, var_118, 004188D4h)
+  loc_00483327: GoTo loc_0048338E
+  loc_0048338D: Exit Sub
+  loc_0048338E: 
+End Sub
+
+Public Sub Proc_3_1_4833F0
+  Dim var_C8 As Me
+  Dim var_40 As Me
+  loc_00483419: var_14 = &H402510
+  loc_00483420: var_10 = 0
+  loc_00483427: var_C = 0
+  loc_0048342E: var_4 = 1
+  loc_00483435: var_4 = 2
+  loc_0048343E: On Error Resume Next
+  loc_00483444: var_4 = 4
+  loc_0048344B: var_98 = "hhmmss"
+  loc_00483455: var_A0 = 8
+  loc_00483471: var_88 = arg_C
+  loc_00483477: var_90 = &H4007
+  loc_004834A2: var_34 = CStr(Format(&H4007, 8))
+  loc_004834B5: fcomp real8 ptr [004025E0h] ; 
+  loc_004834C2: var_F0 = 1
+  loc_004834CC: GoTo loc_004834D8
+  loc_004834CE: var_F0 = 0
+  loc_004834D8: 
+  loc_0048350C: If word ptr var_C8 = 0 Then GoTo loc_0048357B
+  loc_0048350E: var_4 = 6
+  loc_00483515: var_98 = "mm/dd/yyyy hh:mm:ss"
+  loc_0048351F: var_A0 = 8
+  loc_0048353B: var_88 = arg_C
+  loc_00483541: var_90 = &H4007
+  loc_0048356A: var_30 = Format(&H4007, 8)
+  loc_00483579: GoTo loc_004835E6
+  loc_0048357B: var_4 = 10
+  loc_00483582: var_98 = "mm/dd/yyyy"
+  loc_0048358C: var_A0 = 8
+  loc_004835A8: var_88 = arg_C
+  loc_004835AE: var_90 = &H4007
+  loc_004835D7: var_30 = Format(&H4007, 8)
+  loc_004835E6: GoTo loc_004837E8
+  loc_004835EB: var_4 = 15
+  loc_004835FA: var_38 = "FormataData"
+  loc_00483608: var_34 = "RotinasSQL"
+  loc_00483616: Proc_004D89D0(var_38, edx, var_34)
+  loc_0048361B: var_D8 = Proc_004D89D0(var_38, edx, var_34)
+  loc_0048363A: var_F4 = Proc_004D89D0(var_38, edx, var_34)
+  loc_00483647: If Proc_004D89D0(var_38, edx, var_34) = 0 Then GoTo loc_0048366D
+  loc_00483650: If Proc_004D89D0(var_38, edx, var_34) = 0 Then GoTo loc_004837C8
+  loc_0048365D: If Proc_004D89D0(var_38, edx, var_34) = 0 Then GoTo loc_004837D9
+  loc_00483674: call Err(00000001h, 00000001h, 00000001h, 00000001h)
+  loc_0048367F: Set var_40 = Err(00000001h, 00000001h, 00000001h, 00000001h)
+  loc_00483685: var_D0 = var_40
+  loc_0048368B: var_78 = 80020004h
+  loc_00483692: var_80 = 10
+  loc_00483699: var_68 = 80020004h
+  loc_004836A0: var_70 = 10
+  loc_004836A7: var_58 = 80020004h
+  loc_004836AE: var_60 = 10
+  loc_004836B5: var_48 = 80020004h
+  loc_004836BC: var_50 = 10
+  loc_004836C3: call Err
+  loc_004836D4: var_C8 = Err
+  loc_004836F0: var_C8.%x3 = PropBag.ReadProperty(var_C4, %x2)
+  loc_004836F5: var_CC = var_C8.%x3
+  loc_00483702: If var_C8.%x3 >= 0 Then GoTo loc_00483727
+  loc_0048371F: var_F8 = var_C8.%x3
+  loc_00483725: GoTo loc_00483731
+  loc_00483727: var_F8 = 0
+  loc_00483731: 
+  loc_00483757: Me = var_C4
+  loc_0048375C: var_D4 = var_40
+  loc_00483769: If var_40 >= 0 Then GoTo loc_0048378E
+  loc_00483786: var_FC = var_40
+  loc_0048378C: GoTo loc_00483798
+  loc_0048378E: var_FC = 0
+  loc_00483798: 
+  loc_004837C6: GoTo loc_004837E8
+  loc_004837C8: var_4 = &H13
+  loc_004837D1: Resume
+  loc_004837D7: GoTo loc_004837E8
+  loc_004837E2: Resume
+  loc_004837E8: call Exit Sub(FFFFFFFFh, FFFFFFFEh, 10, var_40, 004188D4h, 00000044h, 10, var_40, 004188D4h)
+  loc_004837F4: GoTo loc_0048384B
+  loc_004837F9: edx = 0 And 00000004h
+  loc_0048384A: Exit Sub
+  loc_0048384B: Exit Sub
+End Sub
+
+Public Sub Proc_3_2_483880
+  Dim var_28C As Me
+  Dim var_294 As Global
+  Dim var_68 As Me
+  Dim var_6C As Global
+  Dim var_2AC As Me
+  Dim var_2F0 As Me
+  Dim var_74 As Me
+  Dim var_70 As Me
+  Dim var_78 As Me
+  Dim var_7C As Me
+  Dim var_80 As Me
+  loc_004838A9: var_14 = &H4025E8
+  loc_004838B0: var_10 = 0
+  loc_004838B7: var_C = 0
+  loc_004838BE: var_4 = 1
+  loc_004838C5: var_4 = 2
+  loc_004838CE: On Error Resume Next
+  loc_004838D4: var_4 = 4
+  loc_004838DD: On Error Resume Next
+  loc_004838E3: var_4 = 6
+  loc_004838EA: var_1D8 = &H418F58
+  loc_004838F4: var_1E0 = 8
+  loc_00483948: var_38 = GetSetting("META.INI",Me,"Cliente",2)
+  loc_00483954: call __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx)
+  loc_00483962: var_284 = __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx)
+  loc_0048397B: If __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx) = 0 Then GoTo loc_00485767
+  loc_00483981: var_4 = 9
+  loc_004839A0: var_30C = var_24
+  loc_004839A6: GoTo loc_004839B1
+  loc_004839A8: 
+  loc_004839AB: var_30C = var_24
+  loc_004839B1: 
+  loc_004839C1: Set var_2F0 = var_24
+  loc_004839E7: var_310 = &H4DC0A8
+  loc_004839F1: GoTo loc_004839FD
+  loc_004839F3: var_310 = &H4DC0A8
+  loc_004839FD: 
+  loc_00483A05: var_1D8 = &H4DC0A8
+  loc_00483A0B: var_1E0 = 9
+  loc_00483A53: Unknown_VTable_Call[eax+2Ch]
+  loc_00483A65: If __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx) >= 0 Then GoTo loc_00483A8A
+  loc_00483A82: var_314 = __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx)
+  loc_00483A88: GoTo loc_00483A94
+  loc_00483A8A: var_314 = 0
+  loc_00483A94: var_4 = 13
+  loc_00483A9B: var_1D8 = 80020004h
+  loc_00483AA5: var_1E0 = 10
+  loc_00483AC5: var_38 = "Select * From Versao Where Modulo = '" & arg_C
+  loc_00483AD7: var_88 = var_38 & 4302672
+  loc_00483ADD: var_90 = 8
+  loc_00483B5A: Unknown_VTable_Call[ecx+000000A0h]
+  loc_00483B6F: If __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx) >= 0 Then GoTo loc_00483B97
+  loc_00483B8F: var_318 = var_2F0
+  loc_00483B95: GoTo loc_00483BA1
+  loc_00483B97: var_318 = 0
+  loc_00483BA1: 
+  loc_00483BB6: var_4 = 15
+  loc_00483BD3: Unknown_VTable_Call[ecx+34h]
+  loc_00483BE5: If __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx) >= 0 Then GoTo loc_00483C0A
+  loc_00483C02: var_31C = var_2F0
+  loc_00483C08: GoTo loc_00483C14
+  loc_00483C0A: var_31C = 0
+  loc_00483C14: 
+  loc_00483C2A: Unknown_VTable_Call[ecx+50h]
+  loc_00483C3C: If var_288 >= 0 Then GoTo loc_00483C61
+  loc_00483C59: var_320 = var_2F0
+  loc_00483C5F: GoTo loc_00483C6B
+  loc_00483C61: var_320 = 0
+  loc_00483C6B: 
+  loc_00483C76: edx = word ptr var_274 + 1
+  loc_00483C82: eax = word ptr var_278 + 1
+  loc_00483C83: edx = word ptr var_274 + 1 Or word ptr var_278 + 1
+  loc_00483C87: If word ptr var_274 + 1 Or word ptr var_278 + 1 = 0 Then GoTo loc_004856F2
+  loc_00483C8D: var_4 = &H12
+  loc_00483CA7: Unknown_VTable_Call[eax+54h]
+  loc_00483CB9: If __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx) >= 0 Then GoTo loc_00483CDE
+  loc_00483CD6: var_324 = __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx)
+  loc_00483CDC: GoTo loc_00483CE8
+  loc_00483CDE: var_324 = 0
+  loc_00483CE8: 
+  loc_00483CF1: var_1D8 = "VersaoMaior"
+  loc_00483CFB: var_1E0 = 8
+  loc_00483D47: Unknown_VTable_Call[ecx+28h]
+  loc_00483D59: If var_28C >= 0 Then GoTo loc_00483D7E
+  loc_00483D76: var_328 = var_60
+  loc_00483D7C: GoTo loc_00483D88
+  loc_00483D7E: var_328 = 0
+  loc_00483D88: 
+  loc_00483D8B: var_290 = var_64
+  loc_00483DA7: Unknown_VTable_Call[edx+34h]
+  loc_00483DB9: If var_294 >= 0 Then GoTo loc_00483DDE
+  loc_00483DDC: GoTo loc_00483DE8
+  loc_00483DDE: var_32C = 0
+  loc_00483DE8: var_1E8 = &H4193D0
+  loc_00483DF2: var_1F0 = 8
+  loc_00483E0F: Unknown_VTable_Call[edx+54h]
+  loc_00483E21: If var_298 >= 0 Then GoTo loc_00483E46
+  loc_00483E44: GoTo loc_00483E50
+  loc_00483E46: var_330 = 0
+  loc_00483E50: 
+  loc_00483E53: var_29C = var_68
+  loc_00483E59: var_1F8 = "VersaoMenor"
+  loc_00483E63: var_200 = 8
+  loc_00483EAF: Unknown_VTable_Call[eax+28h]
+  loc_00483EC1: If var_2A0 >= 0 Then GoTo loc_00483EE6
+  loc_00483EDE: var_334 = var_2A0
+  loc_00483EE4: GoTo loc_00483EF0
+  loc_00483EE6: var_334 = 0
+  loc_00483EF0: 
+  loc_00483EF3: var_2A4 = var_6C
+  loc_00483F0F: Unknown_VTable_Call[ecx+34h]
+  loc_00483F21: If var_2A8 >= 0 Then GoTo loc_00483F46
+  loc_00483F3E: var_338 = var_6C
+  loc_00483F44: GoTo loc_00483F50
+  loc_00483F46: var_338 = 0
+  loc_00483F50: var_208 = &H4193D0
+  loc_00483F5A: var_210 = 8
+  loc_00483F77: Unknown_VTable_Call[ecx+54h]
+  loc_00483F89: If var_2AC >= 0 Then GoTo loc_00483FAE
+  loc_00483FA6: var_33C = var_2F0
+  loc_00483FAC: GoTo loc_00483FB8
+  loc_00483FAE: var_33C = 0
+  loc_00483FB8: 
+  loc_00483FBB: var_2B0 = var_70
+  loc_00483FC1: var_218 = "Revisao"
+  loc_00483FCB: var_220 = 8
+  loc_00484017: Unknown_VTable_Call[edx+28h]
+  loc_00484029: If var_2B4 >= 0 Then GoTo loc_0048404E
+  loc_0048404C: GoTo loc_00484058
+  loc_0048404E: var_340 = 0
+  loc_00484058: 
+  loc_0048405B: var_2B8 = var_74
+  loc_00484077: Unknown_VTable_Call[eax+34h]
+  loc_00484089: If var_2BC >= 0 Then GoTo loc_004840AE
+  loc_004840A6: var_344 = var_2BC
+  loc_004840AC: GoTo loc_004840B8
+  loc_004840AE: var_344 = 0
+  loc_004840B8: 
+  loc_0048410C: var_F0 = 8 & var_2BC & var_2BC & var_2BC & var_2BC
+  loc_00484113: var_D0 = var_E0
+  loc_0048411E: ecx = var_D0
+  loc_00484183: var_4 = &H14
+  loc_004841A3: var_348 = &H4DCB20
+  loc_004841AD: GoTo loc_004841B9
+  loc_004841AF: var_348 = &H4DCB20
+  loc_004841B9: 
+  loc_004841C1: var_284 = &H4DCB20
+  loc_004841DA: var_60 = Global.App
+  loc_004841DF: var_288 = var_60
+  loc_004841EC: If var_288 >= 0 Then GoTo loc_00484211
+  loc_00484209: var_34C = var_288
+  loc_0048420F: GoTo loc_0048421B
+  loc_00484211: var_34C = 0
+  loc_0048421B: 
+  loc_0048423A: var_274 = Me.FontBold
+  loc_00484242: var_290 = var_274
+  loc_0048424F: If var_64 >= 0 Then GoTo loc_00484277
+  loc_0048426F: var_350 = var_60
+  loc_00484275: GoTo loc_00484281
+  loc_00484277: var_350 = 0
+  loc_0048429A: var_354 = &H4DCB20
+  loc_004842A4: GoTo loc_004842B0
+  loc_004842A6: var_354 = &H4DCB20
+  loc_004842B0: 
+  loc_004842B8: var_294 = &H4DCB20
+  loc_004842D1: var_64 = Global.App
+  loc_004842D6: var_298 = var_64
+  loc_004842E3: If var_298 >= 0 Then GoTo loc_00484308
+  loc_00484300: var_358 = var_298
+  loc_00484306: GoTo loc_00484312
+  loc_00484308: var_358 = 0
+  loc_00484312: 
+  loc_00484315: var_29C = var_64
+  loc_00484331: var_278 = Me.FontItalic
+  loc_00484346: If var_278 >= 0 Then GoTo loc_0048436E
+  loc_00484366: var_35C = var_68
+  loc_0048436C: GoTo loc_00484378
+  loc_0048436E: var_35C = 0
+  loc_00484391: var_360 = &H4DCB20
+  loc_0048439B: GoTo loc_004843A7
+  loc_0048439D: var_360 = &H4DCB20
+  loc_004843A7: 
+  loc_004843AF: var_2A4 = &H4DCB20
+  loc_004843C8: var_68 = Global.App
+  loc_004843CD: var_2A8 = var_68
+  loc_004843DA: If var_2A8 >= 0 Then GoTo loc_004843FF
+  loc_004843F7: var_364 = var_2A8
+  loc_004843FD: GoTo loc_00484409
+  loc_004843FF: var_364 = 0
+  loc_00484409: 
+  loc_0048440C: var_2AC = var_68
+  loc_00484428: var_27C = Me.FontStrikethru
+  loc_00484430: var_2B0 = var_27C
+  loc_0048443D: If var_70 >= 0 Then GoTo loc_00484465
+  loc_0048445D: var_368 = var_2AC
+  loc_00484463: GoTo loc_0048446F
+  loc_00484465: var_368 = 0
+  loc_0048446F: 
+  loc_00484477: call __vbaStrI2(var_274, var_2AC, 0041A7A0h, 000000C8h, var_6C, 00419C7Ch, 00000014h, 0041A7A0h, 000000C0h)
+  loc_00484482: var_38 = __vbaStrI2(var_274, var_2AC, 0041A7A0h, 000000C8h, var_6C, 00419C7Ch, 00000014h, 0041A7A0h, 000000C0h)
+  loc_00484499: var_3C = var_38 & 4297680
+  loc_004844A8: call __vbaStrI2(var_278, var_3C)
+  loc_004844DC: var_48 = %StkVar2 & __vbaStrI2(var_278, var_3C) & 4297680
+  loc_004844EB: call __vbaStrI2(var_27C, var_48)
+  loc_00484508: ecx = %StkVar2 & __vbaStrI2(var_27C, var_48)
+  loc_00484548: var_4 = &H16
+  loc_00484557: call __vbaStrTextCmp(=__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx), ="")
+  loc_0048455F: If __vbaStrTextCmp(=__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx) = 0 Then GoTo loc_004856F0
+  loc_00484565: var_4 = &H18
+  loc_0048456C: call Beep
+  loc_00484572: var_4 = &H1A
+  loc_00484592: var_36C = &H4DCB20
+  loc_0048459C: GoTo loc_004845A8
+  loc_0048459E: var_36C = &H4DCB20
+  loc_004845A8: 
+  loc_004845B0: var_284 = &H4DCB20
+  loc_004845C9: var_60 = Global.App
+  loc_004845DB: If var_60 >= 0 Then GoTo loc_00484600
+  loc_004845F8: var_370 = var_60
+  loc_004845FE: GoTo loc_0048460A
+  loc_00484600: var_370 = 0
+  loc_0048460A: 
+  loc_0048460D: var_28C = var_60
+  loc_00484629: var_274 = Me.FontBold
+  loc_00484631: var_290 = var_274
+  loc_0048463E: If var_64 >= 0 Then GoTo loc_00484666
+  loc_0048465E: var_374 = var_64
+  loc_00484664: GoTo loc_00484670
+  loc_00484666: var_374 = 0
+  loc_00484689: var_378 = &H4DCB20
+  loc_00484693: GoTo loc_0048469F
+  loc_00484695: var_378 = &H4DCB20
+  loc_0048469F: 
+  loc_004846A7: var_294 = &H4DCB20
+  loc_004846C0: var_64 = Global.App
+  loc_004846D2: If var_64 >= 0 Then GoTo loc_004846F7
+  loc_004846EF: var_37C = var_64
+  loc_004846F5: GoTo loc_00484701
+  loc_004846F7: var_37C = 0
+  loc_00484701: 
+  loc_00484704: var_29C = var_64
+  loc_00484720: var_278 = Me.FontItalic
+  loc_00484728: var_2A0 = var_278
+  loc_00484735: If var_2A0 >= 0 Then GoTo loc_0048475D
+  loc_00484755: var_380 = var_2A0
+  loc_0048475B: GoTo loc_00484767
+  loc_0048475D: var_380 = 0
+  loc_00484780: var_384 = &H4DCB20
+  loc_0048478A: GoTo loc_00484796
+  loc_0048478C: var_384 = &H4DCB20
+  loc_00484796: 
+  loc_0048479E: var_2A4 = &H4DCB20
+  loc_004847B7: var_68 = Global.App
+  loc_004847C9: If var_68 >= 0 Then GoTo loc_004847EE
+  loc_004847E6: var_388 = var_68
+  loc_004847EC: GoTo loc_004847F8
+  loc_004847EE: var_388 = 0
+  loc_004847F8: 
+  loc_004847FB: var_2AC = var_68
+  loc_00484817: var_27C = Me.FontStrikethru
+  loc_0048481F: var_2B0 = var_27C
+  loc_0048482C: If var_70 >= 0 Then GoTo loc_00484854
+  loc_0048484C: var_38C = var_70
+  loc_00484852: GoTo loc_0048485E
+  loc_00484854: var_38C = 0
+  loc_0048485E: 
+  loc_00484867: 8 = Chr(13)
+  loc_00484880: Me.Caption = var_6C
+  loc_00484892: If var_2F0 >= 0 Then GoTo loc_004848B7
+  loc_004848AF: var_390 = var_2F0
+  loc_004848B5: GoTo loc_004848C1
+  loc_004848B7: var_390 = 0
+  loc_004848C1: 
+  loc_004848C4: var_2B8 = var_6C
+  loc_004848CA: var_1E8 = "VersaoMaior"
+  loc_004848D4: var_1F0 = 8
+  loc_00484920: Me.var_70 = Forms
+  loc_00484932: If var_74 >= 0 Then GoTo loc_00484957
+  loc_0048494F: var_394 = var_74
+  loc_00484955: GoTo loc_00484961
+  loc_00484957: var_394 = 0
+  loc_00484961: 
+  loc_00484964: var_2C0 = var_70
+  loc_00484980: call Me.SaveProp(var_D0, var_74, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_2AC)
+  loc_00484985: var_2C4 = Me.SaveProp(var_D0, var_74, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_2AC)
+  loc_00484992: If Me.SaveProp(var_D0, var_74, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_2AC) >= 0 Then GoTo loc_004849B7
+  loc_004849AF: var_398 = Me.SaveProp(var_D0, var_74, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_2AC)
+  loc_004849B5: GoTo loc_004849C1
+  loc_004849B7: var_398 = 0
+  loc_004849C1: 
+  loc_004849D4: Me.Caption = var_74
+  loc_004849D9: var_2C8 = var_2F0
+  loc_004849E6: If var_2F0 >= 0 Then GoTo loc_00484A0B
+  loc_00484A03: var_39C = var_2F0
+  loc_00484A09: GoTo loc_00484A15
+  loc_00484A0B: var_39C = 0
+  loc_00484A15: 
+  loc_00484A18: var_2CC = var_74
+  loc_00484A1E: var_208 = "VersaoMenor"
+  loc_00484A28: var_210 = 8
+  loc_00484A74: Me.var_78 = Forms
+  loc_00484A79: var_2D0 = var_74
+  loc_00484A86: If var_74 >= 0 Then GoTo loc_00484AAB
+  loc_00484AA3: var_3A0 = var_74
+  loc_00484AA9: GoTo loc_00484AB5
+  loc_00484AAB: var_3A0 = 0
+  loc_00484AB5: 
+  loc_00484AB8: var_2D4 = var_78
+  loc_00484AD4: call Me.SaveProp(var_100, var_74, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_70)
+  loc_00484AD9: var_2D8 = Me.SaveProp(var_100, var_74, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_70)
+  loc_00484AE6: If Me.SaveProp(var_100, var_74, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_70) >= 0 Then GoTo loc_00484B0B
+  loc_00484B03: var_3A4 = Me.SaveProp(var_100, var_74, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_70)
+  loc_00484B09: GoTo loc_00484B15
+  loc_00484B0B: var_3A4 = 0
+  loc_00484B15: 
+  loc_00484B28: Me.Caption = var_7C
+  loc_00484B2D: var_2DC = var_2F0
+  loc_00484B3A: If var_2F0 >= 0 Then GoTo loc_00484B5F
+  loc_00484B57: var_3A8 = var_2F0
+  loc_00484B5D: GoTo loc_00484B69
+  loc_00484B5F: var_3A8 = 0
+  loc_00484B69: 
+  loc_00484B6C: var_2E0 = var_7C
+  loc_00484B72: var_228 = "Revisao"
+  loc_00484B7C: var_230 = 8
+  loc_00484BC8: Me.var_80 = Forms
+  loc_00484BCD: var_2E4 = var_7C
+  loc_00484BDA: If var_7C >= 0 Then GoTo loc_00484BFF
+  loc_00484BF7: var_3AC = var_7C
+  loc_00484BFD: GoTo loc_00484C09
+  loc_00484BFF: var_3AC = 0
+  loc_00484C09: 
+  loc_00484C0C: var_2E8 = var_80
+  loc_00484C28: call Me.SaveProp(var_130, var_7C, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_78)
+  loc_00484C2D: var_2EC = Me.SaveProp(var_130, var_7C, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_78)
+  loc_00484C3A: If Me.SaveProp(var_130, var_7C, 00419D9Ch, 00000028h, var_2F0, 00419CCCh, 00000054h, var_78) >= 0 Then GoTo loc_00484C5F
+  loc_00484C57: var_3B0 = var_80
+  loc_00484C5D: GoTo loc_00484C69
+  loc_00484C5F: var_3B0 = 0
+  loc_00484C69: 
+  loc_00484C72: var_160 = Chr(13)
+  loc_00484C81: var_180 = Chr(13)
+  loc_00484C87: var_1C8 = 80020004h
+  loc_00484C91: var_1D0 = 10
+  loc_00484C9B: var_1B8 = 80020004h
+  loc_00484CA5: var_1C0 = 10
+  loc_00484CC0: var_1A8 = "Controle de Vers„o -" & arg_C
+  loc_00484CC6: var_1B0 = 8
+  loc_00484CE6: ecx = "A vers„o atual do" & arg_C
+  loc_00484CFD: var_3C = "A vers„o atual do" & arg_C & 4302816
+  loc_00484D0C: call __vbaStrI2(var_274, var_3C, var_80, 00419CDCh, 00000034h)
+  loc_00484D40: var_48 = %StkVar2 & __vbaStrI2(var_274, var_3C, var_80, 00419CDCh, 00000034h) & 4297680
+  loc_00484D4F: call __vbaStrI2(var_278, var_48)
+  loc_00484D83: var_54 = %StkVar2 & __vbaStrI2(var_278, var_48) & 4297680
+  loc_00484D92: call __vbaStrI2(var_27C, var_54)
+  loc_00484DC1: var_98 = %StkVar2 & __vbaStrI2(var_27C, var_54) & 4302828
+  loc_00484DC7: var_A0 = 8
+  loc_00484DD1: var_1D8 = "est· diferente da ˙ltima vers„o enviada ("
+  loc_00484DDB: var_1E0 = 8
+  loc_00484DE5: var_1F8 = &H4193D0
+  loc_00484DEF: var_200 = 8
+  loc_00484DF9: var_218 = &H4193D0
+  loc_00484E03: var_220 = 8
+  loc_00484E0D: var_238 = ")."
+  loc_00484E17: var_240 = 8
+  loc_00484E21: var_248 = "Informe o administrador de Sistemas."
+  loc_00484E2B: var_250 = 8
+  loc_00484E61: var_B0 = 8 & "Informe o administrador de Sistemas."
+  loc_00484E76: var_C0 = var_B0 & "Informe o administrador de Sistemas."
+  loc_00484EA0: var_F0 = var_C0 & "Informe o administrador de Sistemas." & "Informe o administrador de Sistemas."
+  loc_00484EDF: var_140 = var_F0 & "Informe o administrador de Sistemas." & "Informe o administrador de Sistemas." & "Informe o administrador de Sistemas."
+  loc_00484F1E: var_190 = var_140 & "Informe o administrador de Sistemas." & "Informe o administrador de Sistemas." & "Informe o administrador de Sistemas."
+  loc_00484F3A: MsgBox var_190 & "Informe o administrador de Sistemas.", 48, 8, 10, 10
+  loc_00485040: var_4 = &H1D
+  loc_00485054: call InStr(00000001h, 004193D0h, ="", 00000001h, 00000015h, 8, 8, var_B0, var_C0)
+  loc_0048505A: InStr(00000001h, 004193D0h, ="", 00000001h, 00000015h, 8, 8, var_B0, var_C0) = InStr(00000001h, 004193D0h, ="", 00000001h, 00000015h, 8, 8, var_B0, var_C0) - 00000001h
+  loc_00485063: var_88 = InStr(00000001h, 004193D0h, ="", 00000001h, 00000015h, 8, 8, var_B0, var_C0)
+  loc_00485069: var_90 = 3
+  loc_0048507C: var_1E0 = &H4008
+  loc_0048509D: 8 = Mid$(8, 1, 8)
+  loc_004850C1: Proc_004ADD10(var_B0, 8, var_274)
+  loc_004850C6: var_B8 = 80020004h
+  loc_004850D0: var_C0 = 10
+  loc_004850E3: var_200 = &H4008
+  loc_00485101: call InStr(00000001h, 004193D0h, ="", 00000001h, 10, var_B0, 8, var_274)
+  loc_00485107: InStr(00000001h, 004193D0h, ="", 00000001h, 10, var_B0, 8, var_274) = InStr(00000001h, 004193D0h, ="", 00000001h, 10, var_B0, 8, var_274) + 00000001h
+  loc_0048511F: var_D0 = Mid$(8, InStr(00000001h, 004193D0h, ="", 00000001h, 10, var_B0, 8, var_274), %StkVar4)
+  loc_0048513A: var_E0 = var_B0 & ""
+  loc_0048514C: ecx = var_E0
+  loc_00485187: var_4 = &H1F
+  loc_0048519B: call InStr(00000001h, 004193D0h, =var_70, 00000001h, var_E0, var_E0)
+  loc_004851A1: InStr(00000001h, 004193D0h, =var_70, 00000001h, var_E0, var_E0) = InStr(00000001h, 004193D0h, =var_70, 00000001h, var_E0, var_E0) - 00000004h
+  loc_004851AA: var_98 = InStr(00000001h, 004193D0h, =var_70, 00000001h, var_E0, var_E0)
+  loc_004851B0: var_A0 = 3
+  loc_004851C3: var_1F0 = &H4008
+  loc_004851E4: var_B0 = Mid$(8, 4, 8)
+  loc_004851F3: var_210 = &H4008
+  loc_00485216: call InStr(00000001h, 004193D0h, =var_70, 00000001h)
+  loc_0048521C: Len(=var_70) = Len(=var_70) - InStr(00000001h, 004193D0h, =var_70, 00000001h)
+  loc_00485242: var_1E0 = &H4008
+  loc_0048525C: 8 = Left(8, 3)
+  loc_00485280: Proc_004ADD10(10, var_B0, var_274)
+  loc_004852A3: Proc_004ADD10(var_F0, Right(8, Len(=var_70)), var_278)
+  loc_004852D2: var_100 = 8 & "" & ""
+  loc_004852D9: var_F0 = var_100
+  loc_004852E4: ecx = var_F0
+  loc_0048532D: var_4 = &H21
+  loc_00485341: call InStr(00000001h, 004193D0h, =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx), 00000001h, var_100, 8, var_B0, 8, 10)
+  loc_00485347: InStr(00000001h, 004193D0h, =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx), 00000001h, var_100, 8, var_B0, 8, 10) = InStr(00000001h, 004193D0h, =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx), 00000001h, var_100, 8, var_B0, 8, 10) - 00000001h
+  loc_00485350: var_88 = InStr(00000001h, 004193D0h, =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx), 00000001h, var_100, 8, var_B0, 8, 10)
+  loc_00485356: var_90 = 3
+  loc_00485363: var_1D8 = =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx)
+  loc_00485369: var_1E0 = &H4008
+  loc_0048538A: 8 = Mid$(8, 1, 8)
+  loc_004853AE: Proc_004ADD10(var_B0, 8, var_274)
+  loc_004853B3: var_B8 = 80020004h
+  loc_004853BD: var_C0 = 10
+  loc_004853CA: var_1F8 = =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx)
+  loc_004853D0: var_200 = &H4008
+  loc_004853EE: call InStr(00000001h, 004193D0h, =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx), 00000001h, 10, var_B0, 8, var_274)
+  loc_004853F4: InStr(00000001h, 004193D0h, =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx), 00000001h, 10, var_B0, 8, var_274) = InStr(00000001h, 004193D0h, =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx), 00000001h, 10, var_B0, 8, var_274) + 00000001h
+  loc_0048540C: var_D0 = Mid$(8, InStr(00000001h, 004193D0h, =__vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx), 00000001h, 10, var_B0, 8, var_274), %StkVar4)
+  loc_00485427: var_E0 = var_B0 &
+  loc_00485439: ecx = var_E0
+  loc_00485474: var_4 = &H23
+  loc_00485488: call InStr(00000001h, 004193D0h, =var_24, 00000001h, var_E0, var_E0)
+  loc_0048548E: InStr(00000001h, 004193D0h, =var_24, 00000001h, var_E0, var_E0) = InStr(00000001h, 004193D0h, =var_24, 00000001h, var_E0, var_E0) - 00000004h
+  loc_00485497: var_98 = InStr(00000001h, 004193D0h, =var_24, 00000001h, var_E0, var_E0)
+  loc_0048549D: var_A0 = 3
+  loc_004854B0: var_1F0 = &H4008
+  loc_004854D1: var_B0 = Mid$(8, 4, 8)
+  loc_004854E0: var_210 = &H4008
+  loc_00485503: call InStr(00000001h, 004193D0h, =var_24, 00000001h)
+  loc_00485509: Len(=var_24) = Len(=var_24) - InStr(00000001h, 004193D0h, =var_24, 00000001h)
+  loc_00485520: var_E0 = Right(8, Len(=var_24))
+  loc_0048552F: var_1E0 = &H4008
+  loc_00485549: 8 = Left(8, 3)
+  loc_0048556D: Proc_004ADD10(10, var_B0, var_274)
+  loc_00485590: Proc_004ADD10(var_F0, var_E0, var_278)
+  loc_004855AA: var_D0 = 8 & ""
+  loc_004855BF: var_100 = var_D0 & ""
+  loc_004855D1: ecx = var_100
+  loc_0048561A: var_4 = &H25
+  loc_00485629: call __vbaStrTextCmp(=var_24, =var_70, var_100, 8, var_B0, 8, 10, var_E0, var_D0)
+  loc_00485631: If __vbaStrTextCmp(<>var_24, <>var_70, var_100, 8, var_B0, 8, 10, var_E0, var_D0) < 0 Then GoTo loc_004856F0
+  loc_00485637: var_4 = &H27
+  loc_0048563E: var_A8 = 80020004h
+  loc_00485648: var_B0 = 10
+  loc_00485652: var_98 = 80020004h
+  loc_0048565C: var_A0 = 10
+  loc_00485669: var_1E8 = arg_C
+  loc_0048566F: var_1F0 = &H4008
+  loc_00485679: var_1D8 = "N√O ser· possÌvel acessar o MÛdulo"
+  loc_00485683: var_1E0 = 8
+  loc_00485699: ecx = 8
+  loc_004856BD: MsgBox 8, 48, 8, 8, 10
+  loc_004856E3: var_4 = &H29
+  loc_004856EA: End
+  loc_004856F0: GoTo loc_004856F4
+  loc_004856F2: GoTo loc_0048576C
+  loc_004856F4: var_4 = &H35
+  loc_0048570A: 10 = Me.Width
+  loc_00485712: var_284 = var_2F0
+  loc_0048571F: If __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx) >= 0 Then GoTo loc_00485747
+  loc_0048573F: var_3B4 = var_2F0
+  loc_00485745: GoTo loc_00485751
+  loc_00485747: var_3B4 = 0
+  loc_00485751: var_4 = &H37
+  loc_00485761: Set var_2F0 = 0
+  loc_00485767: GoTo loc_0048595A
+  loc_0048576C: var_4 = &H3F
+  loc_00485773: call Beep(00419CCCh, 00000080h)
+  loc_00485779: var_4 = &H41
+  loc_00485789: 8 = Chr(13)
+  loc_00485798: var_D0 = Chr(13)
+  loc_004857A7: var_F0 = Chr(13)
+  loc_004857AD: var_138 = 80020004h
+  loc_004857B7: var_140 = 10
+  loc_004857C1: var_128 = 80020004h
+  loc_004857CB: var_130 = 10
+  loc_004857D5: var_218 = "Controle de Vers„o"
+  loc_004857DF: var_220 = 8
+  loc_004857FB: var_1D8 = "Erro Interno !!!"
+  loc_00485805: var_1E0 = 8
+  loc_0048580F: var_1E8 = "Controle de Vers„o -"
+  loc_00485819: var_1F0 = 8
+  loc_00485828: var_1F8 = arg_C
+  loc_0048582E: var_200 = 8
+  loc_00485838: var_208 = "Informe a Meta Sistemas"
+  loc_00485842: var_210 = 8
+  loc_00485878: 8 = 8 & "Informe a Meta Sistemas"
+  loc_0048588D: 10 = 8 & "Informe a Meta Sistemas"
+  loc_004858A2: 10 = 10 & "Informe a Meta Sistemas"
+  loc_004858E8: MsgBox 10 & "Informe a Meta Sistemas" & "Informe a Meta Sistemas" & "Informe a Meta Sistemas", 48, 8, 10, 10
+  loc_0048594D: var_4 = &H43
+  loc_00485954: End
+  loc_0048595A: var_4 = &H47
+  loc_00485963: On Error Resume Next
+  loc_00485969: GoTo loc_00485B9B
+  loc_0048596E: var_4 = &H4A
+  loc_0048597D: var_3C = "VersaoModulo"
+  loc_0048598B: ecx = "RotinasSQL"
+  loc_00485999: Proc_004D89D0(var_3C, edx, =var_2A0)
+  loc_004859BD: var_3B8 = var_2F4
+  loc_004859CA: If var_2F4 = 0 Then GoTo loc_004859F0
+  loc_004859D3: If var_2F4 = 0 Then GoTo loc_00485B7B
+  loc_004859E0: If var_2F4 = 0 Then GoTo loc_00485B8C
+  loc_004859F7: call Err(00000001h, 0000000Ch, 8, 8)
+  loc_00485A02: Set var_64 = Err(00000001h, 0000000Ch, 8, 8)
+  loc_00485A08: var_28C = var_64
+  loc_00485A0E: var_B8 = 80020004h
+  loc_00485A18: var_C0 = 10
+  loc_00485A22: var_A8 = 80020004h
+  loc_00485A2C: var_B0 = 10
+  loc_00485A36: var_98 = 80020004h
+  loc_00485A40: var_A0 = 10
+  loc_00485A4A: var_88 = 80020004h
+  loc_00485A54: var_90 = 10
+  loc_00485A5E: call Err
+  loc_00485A6F: var_284 = Err
+  loc_00485A8B: Me.%x3 = PropBag.ReadProperty(var_280, %x2)
+  loc_00485A90: var_288 = __vbaStrTextCmp("META_SISTEMAS", var_38, 00000001h, edi, esi, ebx)
+  loc_00485A9D: If var_288 >= 0 Then GoTo loc_00485AC2
+  loc_00485ABA: var_3BC = var_288
+  loc_00485AC0: GoTo loc_00485ACC
+  loc_00485AC2: var_3BC = 0
+  loc_00485ACC: 
+  loc_00485AFE: Me = var_280
+  loc_00485B03: var_290 = var_28C
+  loc_00485B10: If var_64 >= 0 Then GoTo loc_00485B35
+  loc_00485B2D: var_3C0 = var_28C
+  loc_00485B33: GoTo loc_00485B3F
+  loc_00485B35: var_3C0 = 0
+  loc_00485B3F: 
+  loc_00485B79: GoTo loc_00485B9B
+  loc_00485B7B: var_4 = &H4E
+  loc_00485B84: Resume
+  loc_00485B8A: GoTo loc_00485B9B
+  loc_00485B95: Resume
+  loc_00485B9B: call Exit Sub(FFFFFFFFh, FFFFFFFEh, 10, var_28C, 004188D4h, 00000044h, 8, var_28C, 004188D4h)
+  loc_00485BA6: GoTo loc_00485CAC
+  loc_00485CAB: Exit Sub
+  loc_00485CAC: 
+  loc_00485CE5: Exit Sub
+End Sub
+
