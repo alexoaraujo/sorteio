@@ -49,6 +49,14 @@ with tempfile.TemporaryDirectory() as tmp:
                         result[p.relative_to(base).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
             return result
         expected, current = snapshot(work), snapshot(dest)
+        # Preserve historical manifest bytes. Only the source relocation is equivalent.
+        old_manifest = json.loads((dest/"manifest.json").read_text())
+        new_manifest = json.loads((work/"manifest.json").read_text())
+        if old_manifest.get("source") == "Sorteio/MDAC_TYP.EXE":
+            old_manifest["source"] = "decompiler/sorteio_original/MDAC_TYP.EXE"
+        if old_manifest == new_manifest:
+            expected.pop("manifest.json", None)
+            current.pop("manifest.json", None)
         if expected != current:
             changes = sorted(k for k in expected.keys() | current.keys() if expected.get(k) != current.get(k))
             raise ValueError("Existing extraction differs; preserved without overwrite: " + ", ".join(changes))

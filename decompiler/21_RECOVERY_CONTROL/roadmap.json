@@ -1,0 +1,101 @@
+{
+  "as_of": "2026-12-14",
+  "observed_commit": "e87db710c8eec2dc1cbdff97b8a9d9516c210aba",
+  "metrics": {
+    "binaries": 35,
+    "evidence_files": 413,
+    "evidence_csv_rows": 19534,
+    "procedures": 142,
+    "relative_edges_verified_unique": 550,
+    "methodlink_pointers_match": 122,
+    "dsx_commands": 34,
+    "dsx_pending": 23,
+    "vb6_evaluations_planned": 1470
+  },
+  "milestones": [
+    {
+      "id": "01",
+      "priority": "P0",
+      "name": "Auditoria",
+      "state": "PASS",
+      "evidence": "49310943001"
+    },
+    {
+      "id": "02",
+      "priority": "P0",
+      "name": "Desmontagem",
+      "state": "HOLD",
+      "evidence": "13/14 jobs; custódia incompleta"
+    },
+    {
+      "id": "03",
+      "priority": "P0",
+      "name": "Base de conhecimento",
+      "state": "PARTIAL",
+      "evidence": "49310943010 aprovado; integração global pendente"
+    },
+    {
+      "id": "04",
+      "priority": "P0",
+      "name": "COM",
+      "state": "PARTIAL",
+      "evidence": "49310943083 aprovado; receptores e MethodLinks em aberto"
+    },
+    {
+      "id": "05",
+      "priority": "P0",
+      "name": "DSX",
+      "state": "PARTIAL",
+      "evidence": "11 corroborados; 23 inconclusivos"
+    },
+    {
+      "id": "06",
+      "priority": "P0",
+      "name": "VB6",
+      "state": "BLOCKED",
+      "evidence": "VM licenciada e runner isolado não verificados"
+    },
+    {
+      "id": "07",
+      "priority": "P1",
+      "name": "Tradução",
+      "state": "PARTIAL",
+      "evidence": "113 candidatos/adaptadores históricos; sem promoção"
+    },
+    {
+      "id": "08",
+      "priority": "P1",
+      "name": "Visual",
+      "state": "PARTIAL",
+      "evidence": "Validação dinâmica pendente"
+    },
+    {
+      "id": "09",
+      "priority": "P1",
+      "name": "SQL",
+      "state": "PARTIAL",
+      "evidence": "Contratos cliente; corpos servidor dependem de fonte histórica"
+    },
+    {
+      "id": "10",
+      "priority": "P1",
+      "name": "Equivalência",
+      "state": "BLOCKED",
+      "evidence": "0/1470 avaliações executadas no manifesto"
+    },
+    {
+      "id": "11",
+      "priority": "P1",
+      "name": "Sincronização",
+      "state": "PARTIAL",
+      "evidence": "Espelhos e CI; automação integral pendente"
+    },
+    {
+      "id": "12",
+      "priority": "P2",
+      "name": "Dashboard",
+      "state": "PARTIAL",
+      "evidence": "Catálogo de marcos inicial"
+    }
+  ]
+}
