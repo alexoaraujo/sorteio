@@ -1,0 +1,40 @@
+{
+  "as_of": "2026-12-14",
+  "commit": "1477000ec0e978b279c5db0772d7595d07c44417",
+  "run": 49339150803,
+  "job": 151829211600,
+  "artifact": {
+    "id": 16781279958,
+    "name": "recovery-dsx-focused",
+    "size": 34008143,
+    "sha256": "0be3d14d602c2e8f078d5391942ed0c8764cb099796edd3e43815b3546951723"
+  },
+  "pipeline": "PASS",
+  "semantic_status": "PARTIAL",
+  "methodlink_structural": 2,
+  "methodlink_other_receiver_candidates": 3,
+  "methodlink_base_confirmed": false,
+  "runtime_direct_chain_verified": 7,
+  "reader_slot30_pointer_verified": true,
+  "runtime_receiver_confirmed": false,
+  "istream_slots_verified": 14,
+  "msderun_stream_calls": 5,
+  "descriptor_stream_producer_confirmed": false,
+  "operand_references": {
+    "Sorteio.exe": 16,
+    "MSVBVM60.DLL": 19,
+    "MSDERUN.DLL": 7
+  },
+  "descriptor_literal_refs": 0,
+  "dsx_pending": 23,
+  "dsx_literal_candidates": 0,
+  "new_confirmed_dsx_calls": 0,
+  "equivalence_certified": false,
+  "next": [
+    "Track actual stores of vtable 6602AE88 and other candidate vtables; prove arg2 def-use at 6606D4F3",
+    "Trace consumer of 6610DCB8/6610DCF8 +14h and registration path",
+    "Resolve descriptor 0040D8FC via computed offsets and Load/Init/ownership",
+    "Trace designer MethodLinks construction separately from BASIC_CLASS event sink",
+    "Propagate DISPIDs through register/memory/descriptor; validate scan with historical corroborated sites; retain inconclusive status absent receiver proof"
+  ]
+}

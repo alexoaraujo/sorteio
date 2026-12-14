@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "9d7b4da2a6f5b92ee885782b502d26d6ec8a9f66",
+  "observed_commit": "1477000ec0e978b279c5db0772d7595d07c44417",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -35,7 +35,15 @@
     "global_call_site_agreement": 107810,
     "global_historical_overlaps": 505,
     "global_local_export_candidates": 333,
-    "global_new_confirmed_receivers": 0
+    "global_new_confirmed_receivers": 0,
+    "focused_operand_references": 42,
+    "focused_methodlink_structural": 2,
+    "focused_methodlink_other_receiver_candidates": 3,
+    "focused_runtime_direct_chain_verified": 7,
+    "focused_istream_slots_verified": 14,
+    "focused_msderun_stream_calls": 5,
+    "focused_descriptor_literal_refs": 0,
+    "focused_dsx_literal_candidates": 0
   },
   "milestones": [
     {
@@ -71,7 +79,7 @@
       "priority": "P0",
       "name": "DSX",
       "state": "PARTIAL",
-      "evidence": "Focused receiver/DSX review implemented over global graph; 11 corroborated, 23 inconclusive; CI pending"
+      "evidence": "49339150803 / 151829211600 / artifact 16781279958: focused pipeline PASS, 42 operand references, 14 IStream slots, 7 direct calls; 23 DSX unresolved; no literal-proximity candidates"
     },
     {
       "id": "06",
