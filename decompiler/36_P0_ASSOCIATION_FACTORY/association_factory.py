@@ -95,7 +95,7 @@ def main():
     require(rt.read_raw(0x6604deca,7)==bytes.fromhex("c7461cd0890266"),"final type20 subinterface store")
     require(rt.read_raw(0x6601ba84,6)==bytes.fromhex("8b35c8e61066"),"type20 selector allocation")
     require(rd32(exe,0x40d8fc+0x44)==0 and rd32(exe,0x40d8fc+0x48)==0x4283ec,"payload gate input")
-    require(rt.read_raw(0x6606e2eb,10)==bytes.fromhex("83784400750433c05ec3"),"zero payload gate")
+    require(rt.read_raw(0x6606e2ec,10)==bytes.fromhex("83784400750433c05ec3"),"zero payload gate")
     require(rd32(de,0x572126b4)==0x57204c4c,"MSDERUN Load slot")
     require(rd16(exe,0x40eddc+0x60)==2 and rd16(exe,0x40eddc+0x62)==0 and rd32(exe,0x40eddc+0x68)==0x40f1a8,"MethodLinks input")
     require(rd32(exe,0x40f1a8)==0x40f878 and rd32(exe,0x40f1ac)==0x40f885,"MethodLinks pointer cells")
