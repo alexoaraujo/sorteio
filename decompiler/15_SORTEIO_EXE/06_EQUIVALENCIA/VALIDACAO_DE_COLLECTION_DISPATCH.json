@@ -1,0 +1,23 @@
+{
+  "base_commit": "cd43d3f5853d8f60a18f81b0c2e011fae809144a",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "exe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "signatures_verified": 23,
+  "edges_verified": 18,
+  "shared_dispatcher_raw_refs": 29,
+  "message_handler_rel32_candidates": 39,
+  "collection_snapshot_verified": true,
+  "original_collection_producer_verified": false,
+  "factory_consumer_verified": false,
+  "slot30_receiver_verified": false,
+  "de_stream_verified": false,
+  "dsx_pending": 23,
+  "dsx_ids_scanned": 34,
+  "dsx_c7_memory_candidates": 0,
+  "dsx_new_sites": 0,
+  "methodlinks_raw_slot_candidates": 3,
+  "methodlinks_new_confirmed": 0,
+  "vb6_expected": 1470,
+  "executed_vb6": 0,
+  "affects_vb6_counts": false
+}

@@ -597,5 +597,12 @@
     "callback_names_resolved": 2,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_collection_dispatch": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_COLLECTION_DISPATCH.json",
+    "signatures_verified": 23,
+    "edges_verified": 18,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
