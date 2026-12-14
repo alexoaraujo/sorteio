@@ -283,3 +283,12 @@ Rastrear caller efetivo de 57204C4C via MSVBVM60 e stream DE; mapear 23 DISPIDs/
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear origem do buffer e objeto em 6607CD25/6604556F/660751D6 até registro 0040D8FC, seguir builder 660E3763 e confirmar MethodLinks, def-use de 23 DISPIDs e receptores. Preservar fonte funcional até prova.
+
+
+## Revisão chamadores Load e criação designer
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_LOAD_CALLERS.md), [edges](03_CONTRATOS/DE_LOAD_CALLER_EDGES.csv), [assinaturas](03_CONTRATOS/DE_LOAD_CALLER_SIGNATURES.csv), [scan IDs](03_CONTRATOS/DE_PENDING_PUSH_SCAN.csv), [refs MethodLinks](03_CONTRATOS/DE_METHODLINK_RAW_XREF.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_LOAD_CALLERS.json). 9 edges, 15 assinaturas, 8 checks; 660E3763 contém InitNew, não builder MethodLinks comprovado. 34 IDs pendentes sem PUSH imm32 bruto; controles positivos. 23 chamadas e +6F8/+6FC pendentes, 1470/0 VB6.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear helper de stream em 66045534, flags/callers 66044A97/66044CA4, origem dos buffers de 66074D25/6607CE8E até 0040D8FC. Localizar builder real do designer, confirmar MethodLinks e def-use dos 23 DSX. Preservar demais prioridades e fontes funcionais até prova.

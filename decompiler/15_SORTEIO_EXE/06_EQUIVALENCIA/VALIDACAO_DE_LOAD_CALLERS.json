@@ -1,0 +1,34 @@
+{
+  "base_commit": "6bb08005860ffaf72c077427fdb66a0280ed23ad",
+  "blobs": {
+    "runtime": "794c35890febf980e4d86402a72bb58d83139110",
+    "pe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49"
+  },
+  "checks": {
+    "edges": true,
+    "signatures": true,
+    "pending": true,
+    "ids": true,
+    "raw_push_hits": true,
+    "positive_controls": true,
+    "methodlink_refs": true,
+    "resource": true
+  },
+  "edges_verified": 9,
+  "signatures_verified": 15,
+  "raw_pending_ids": 34,
+  "raw_push_hits": 0,
+  "positive_control_counts": {
+    "00000458": 1,
+    "000004F1": 1,
+    "00000581": 1,
+    "00000596": 1
+  },
+  "methodlink_raw_refs": 42,
+  "dsx_new_sites": 0,
+  "dsx_pending_calls": 23,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0
+}

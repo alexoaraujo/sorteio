@@ -527,5 +527,13 @@
     "passed": 8,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_load_callers": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_LOAD_CALLERS.json",
+    "edges_verified": 9,
+    "signatures_verified": 15,
+    "checks": 8,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
