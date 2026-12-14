@@ -1,0 +1,10 @@
+{
+  "run": 49339150803,
+  "commit": "1477000ec0e978b279c5db0772d7595d07c44417",
+  "artifact": {
+    "id": 16781279958,
+    "name": "recovery-dsx-focused",
+    "size": 34008143,
+    "sha256": "0be3d14d602c2e8f078d5391942ed0c8764cb099796edd3e43815b3546951723"
+  }
+}

@@ -1,0 +1,6 @@
+# P0 — fluxo de dados / Marco 05
+Fonte fixada: run 49339150803, artifact 16781279958, SHA-256 0be3d14d602c2e8f078d5391942ed0c8764cb099796edd3e43815b3546951723. 23 DSX pendentes; nenhuma resolução semântica promovida.
+
+Análise local x86 conservadora: MOV/LEA, ADD/SUB, XOR-zero, PUSH/POP, memória DWORD exata; invalida aliases em stores, estado em chamadas, saltos, destinos conhecidos e instruções não modeladas. Mantém expressões simbólicas, constantes e locais de definição. Não avalia memória mutável do PE como estado runtime. Usa 32 controles positivos com janelas históricas e mede separadamente cobertura da varredura linear. A varredura registra candidatos, não CFG completo, ABI, identidade ou alcance. Janelas de 6606D4F3, 6605AF0C, 66064883, lookup do registro e cópia MethodLinks; xrefs incluindo deslocamentos indexados; stores de vtables; chamadas de fábrica e IStream; DISPIDs propagados até CALLs do grafo.
+
+Próximo: validar workflow 12, confrontar instaladores de 6602AE88 com o receptor de 6606D4F3; seguir consumidor de +14h, criação designer, Load/Init/0040D8FC; ampliar para CFG e análise interprocedural com ABI e aliases. Manter 1470 avaliações VB6 previstas/0 executadas. Não alterar fontes funcionais, binários ou histórico; marcador local evita disparar desmontagem integral.
