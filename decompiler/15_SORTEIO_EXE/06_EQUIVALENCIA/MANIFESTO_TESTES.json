@@ -543,5 +543,13 @@
     "edges_verified": 10,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_constructor_receiver": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_CONSTRUCTOR_RECEIVER.json",
+    "checks": 11,
+    "signatures_verified": 8,
+    "edges_verified": 10,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

@@ -1,0 +1,38 @@
+{
+  "base_commit": "c071ad0dfecb52801457bbd5a8154c60df911dc9",
+  "checks": {
+    "edges": true,
+    "signatures": true,
+    "late_count": true,
+    "late_bytes": true,
+    "prior_known": true,
+    "connection": true,
+    "raw_count": true,
+    "raw_bytes": true,
+    "raw_jcc": true,
+    "receiver_anchor": true,
+    "slots": true
+  },
+  "signatures": 8,
+  "edges": 10,
+  "late_classification": {
+    "connection_previous": 6,
+    "no_near_push_unresolved": 104,
+    "previously_corroborated": 32
+  },
+  "raw_classification": {
+    "controlinfo_region": 22,
+    "pre_native_inventory_unresolved": 41,
+    "embedded_dsx": 34,
+    "jcc_rel32": 2
+  },
+  "receiver_004D9256": {
+    "objectinfo": "0040E73C",
+    "global": "004DC298",
+    "name": "frmVBGuard"
+  },
+  "pending_dsx": 23,
+  "new_sites": 0,
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

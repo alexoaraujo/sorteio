@@ -301,3 +301,12 @@ Rastrear helper de stream em 66045534, flags/callers 66044A97/66044CA4, origem d
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear origem do IStream por 660454BC/66074D0B, desmontar 660693AC/660CAAD9/660CAC71, resolver receptor 004D9256, analisar 142 late calls e 99 coincidências com decoder alinhado; vincular 0040D8FC e confirmar MethodLinks. Preservar fontes funcionais até prova.
+
+
+## Revisão construtores e receptor 004D9256
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CONSTRUCTOR_RECEIVER.md), [edges](03_CONTRATOS/DE_CONSTRUCTOR_RECEIVER_EDGES.csv), [assinaturas](03_CONTRATOS/DE_CONSTRUCTOR_RECEIVER_SIGNATURES.csv), [late binding](03_CONTRATOS/DE_LATE_CALL_TRIAGE.csv), [DWORD](03_CONTRATOS/DE_PENDING_DWORD_TRIAGE.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_CONSTRUCTOR_RECEIVER.json). 004D9256 receptor 0040E73C/004DC298, não DE. 142 sites triados, 99 DWORD verificados, dois Jcc excluídos. 23 DSX e +6F8/+6FC pendentes; 1470/0 VB6.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Desmontar 66033014, 660CC8BF, 660CA411, 660CA747; rastrear IStream antes de 66044A97/66044CA4 e 66074D25; def-use dos 104 candidatos late binding restantes e 11 descritores Recordset. Manter prioridade de MethodLinks DE e ligação stream a 0040D8FC até prova.
