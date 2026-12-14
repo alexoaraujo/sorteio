@@ -4,7 +4,7 @@
   "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
   "raw_readback": "PASS",
   "local_objdump_review": "PASS",
-  "pipeline": "PASS",
+  "pipeline": "PASS_PRIOR_PENDING_REVISION3",
   "semantic_status": "PARTIAL",
   "direct_call_edges_reviewed": 11,
   "receiver_wrapper_sites": [
@@ -77,5 +77,29 @@
     "stream_cfg_stops": 0,
     "dsx_pending": 23,
     "new_confirmed_dsx_calls": 0
+  },
+  "revision3_ci": "PENDING",
+  "revision3_raw_readback": "PASS",
+  "revision3_observed_commit": "08641ddf9803ede77bf6bff5e4845b045349ce13",
+  "path_specific_receiver": {
+    "outer_entry": "6600672E",
+    "outer_installer": "660067AC",
+    "outer_vtable": "6601A020",
+    "wrapper": "66006880",
+    "factory": "66006944",
+    "receiver_writer": "66006A6A",
+    "candidate_dispatch_site": "6601FC19",
+    "candidate_target": "6600749B",
+    "target_bytes": "c21000",
+    "scope": "constructed object path; actual call reachability and all alternate producers unresolved"
+  },
+  "slot30_caller": "6605AF0C",
+  "slot30_caller_arg2": "[EBP+8] of 6605AE3D",
+  "stream_read_helper_end_exclusive": "6607D272",
+  "safearray_import_export_crosswalk": {
+    "15": "SafeArrayCreate",
+    "18": "SafeArrayGetElemsize",
+    "23": "SafeArrayAccessData",
+    "24": "SafeArrayUnaccessData"
   }
 }
