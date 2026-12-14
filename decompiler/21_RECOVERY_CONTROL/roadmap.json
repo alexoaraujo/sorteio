@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "c561cc2cdf3b3018acff63b70a8945cc795ff4a1",
+  "observed_commit": "340fd8d26b0e51841c6054c7db1533cb42ae6773",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -51,7 +51,14 @@
     "def_use_vtable_store_candidates": 6,
     "def_use_reader_installer_candidate": "660850D8",
     "def_use_factory_consumer_candidates": 0,
-    "def_use_dsx_candidates": 0
+    "def_use_dsx_candidates": 0,
+    "reader_vtable_installer_verified": "660850D8",
+    "reader_vtable_base": "6602AE88",
+    "reader_factory_constructor_call": "6608515D",
+    "reader_constructor": "660850C6",
+    "reader_vtable_raw_refs": 1,
+    "runtime_slot14_candidates": 250,
+    "metadata_near_slot14_candidates": 0
   },
   "milestones": [
     {
@@ -87,7 +94,7 @@
       "priority": "P0",
       "name": "DSX",
       "state": "PARTIAL",
-      "evidence": "49340797036 / 151835199454 / artifact 16784346674: def-use PASS, 32/32 controls, reader installer candidate 660850D8; 23 DSX unresolved; targeted verification pending"
+      "evidence": "49340797036: def-use PASS 32/32 controls; 49341304315 / 151837019831 / artifact 16784521724: 660850D8 installs 6602AE88, 6608515D -> 660850C6; 250 slot14 candidates, no proven consumer or receiver; 23 DSX unresolved"
     },
     {
       "id": "06",

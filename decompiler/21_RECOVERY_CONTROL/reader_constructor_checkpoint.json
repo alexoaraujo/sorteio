@@ -1,0 +1,36 @@
+{
+  "as_of": "2026-12-14",
+  "commit": "340fd8d26b0e51841c6054c7db1533cb42ae6773",
+  "run": 49341304315,
+  "job": 151837019831,
+  "artifact": {
+    "id": 16784521724,
+    "name": "recovery-reader-constructor",
+    "size": 34018935,
+    "sha256": "8c7f87d76af105b577dbd887e73ca74d9400eae57a3b063b33b9f4144486d20f"
+  },
+  "pipeline": "PASS",
+  "semantic_status": "PARTIAL",
+  "installer": "660850D8",
+  "bytes": "C70688AE0266",
+  "instruction": "mov dword ptr [esi], 0x6602ae88",
+  "constructor": "660850C6",
+  "constructor_input": "ECX copied to ESI at 660850C7; call 660693AC at 660850D1; runtime ABI not certified",
+  "factory_call": "6608515D",
+  "reader_slot30_target": "660851EF",
+  "raw_vtable_reference": "660850DA",
+  "direct_callers_candidates": 6,
+  "runtime_slot14_candidates": 250,
+  "near_metadata_slot14_candidates": 0,
+  "record_factory_consumer_confirmed": false,
+  "receiver_confirmed": false,
+  "designer_base_confirmed": false,
+  "descriptor_stream_producer_confirmed": false,
+  "dsx_pending": 23,
+  "equivalence_certified": false,
+  "next": [
+    "Analyze 660693AC and constructor/factory object publication; trace receiver across collection producer and selector",
+    "Rank 250 slot14 calls by backward slicing from record identity and indirect callback paths; no proximity proof",
+    "Add interprocedural CFG propagation for designer, Load/Init, computed descriptor offsets and DSX"
+  ]
+}
