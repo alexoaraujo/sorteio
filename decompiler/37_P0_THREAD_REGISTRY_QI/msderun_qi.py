@@ -31,6 +31,9 @@ def main():
         b=d.read_raw(va(site),5);require(b[0]==0xe8 and (va(site)+5+struct.unpack_from("<i",b,1)[0])&0xffffffff==va(target),"edge "+site)
     for site,target in E["cells"].items():require(rd32(d,va(site))==va(target),"cell "+site)
     for name,a in E["anchors"].items():require(d.read_raw(va(a["site"]),len(bytes.fromhex(a["bytes"])))==bytes.fromhex(a["bytes"]),"anchor "+name)
+    for site,target in E["runtime_edges"].items():
+        b=rt.read_raw(va(site),5);require(b[0]==0xe8 and (va(site)+5+struct.unpack_from("<i",b,1)[0])&0xffffffff==va(target),"runtime edge "+site)
+    for name,a in E["runtime_anchors"].items():require(rt.read_raw(va(a["site"]),len(bytes.fromhex(a["bytes"])))==bytes.fromhex(a["bytes"]),"runtime anchor "+name)
     require(x.read_raw(0x40d8fc,0x50)==bytes.fromhex(E["descriptor_hex"]),"descriptor")
     clsid=bytes.fromhex(E["iid_hex"]["clsid"])
     require(x.read_raw(0x40d92c,16)==clsid==d.read_raw(0x57212540,16),"CLSID equality")
@@ -43,7 +46,7 @@ def main():
     require(guid_scan(rt,clsid)==[],"CLSID not embedded in runtime raw sections")
     critical=tuple(flows)
     for name in critical:require(not flows[name]["stops"] and not flows[name]["budget_exhausted"],"CFG "+name+": "+str(flows[name]["stops"]))
-    summary={"semantic_status":"PARTIAL","locks":len(E["locks"])+len(E["runtime_locks"]),"direct_edges_verified":len(E["edges"]),"pointer_cells_verified":len(E["cells"]),"semantic_anchors":len(E["anchors"]),"guid_occurrences":actual,"cfg":{n:{"instructions":len(f["instructions"]),"edges":len(f["edges"]),"stops":f["stops"],"budget_exhausted":f["budget_exhausted"]} for n,f in flows.items()},"original_class_callback":"57204458","factory_return_subobject_offset":"0C","nondelegating_iunknown_vtable":"57212998","dispatch_offset":"3C","dispatch_vtable":"57212740","persist_stream_init_offset":"48","persist_stream_init_vtable":"572126A0","persist_load_target":"57204C4C","hidden_iid_direct_qi_rejected_for_original_class":True,"effective_runtime_instance_confirmed":False,"first_unclosed":6,"dsx_pending":23,"new_confirmed_dsx_calls":0,"equivalence_certified":False}
+    summary={"semantic_status":"PARTIAL","locks":len(E["locks"])+len(E["runtime_locks"]),"direct_edges_verified":len(E["edges"]),"pointer_cells_verified":len(E["cells"]),"semantic_anchors":len(E["anchors"]),"runtime_edges_verified":len(E["runtime_edges"]),"runtime_anchors_verified":len(E["runtime_anchors"]),"external_idispatch_publication_conditional":True,"guid_occurrences":actual,"cfg":{n:{"instructions":len(f["instructions"]),"edges":len(f["edges"]),"stops":f["stops"],"budget_exhausted":f["budget_exhausted"]} for n,f in flows.items()},"original_class_callback":"57204458","factory_return_subobject_offset":"0C","nondelegating_iunknown_vtable":"57212998","dispatch_offset":"3C","dispatch_vtable":"57212740","persist_stream_init_offset":"48","persist_stream_init_vtable":"572126A0","persist_load_target":"57204C4C","hidden_iid_direct_qi_rejected_for_original_class":True,"effective_runtime_instance_confirmed":False,"first_unclosed":6,"dsx_pending":23,"new_confirmed_dsx_calls":0,"equivalence_certified":False}
     for name,v in (("summary",summary),("flows",flows)):
         (out/(name+".json")).write_text(json.dumps(v,indent=2,sort_keys=True)+chr(10),encoding="utf-8")
     print(json.dumps(summary,indent=2))

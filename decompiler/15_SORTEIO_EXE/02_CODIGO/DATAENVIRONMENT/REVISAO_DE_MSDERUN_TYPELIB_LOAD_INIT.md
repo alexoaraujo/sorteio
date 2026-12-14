@@ -35,3 +35,6 @@ A TypeLib prova o contrato público: Load produz pvtIStream como VARIANT* [out, 
 ## Próximo passo
 
 Resolver os thunks/métodos Load e Init no vtable real do coclass, ligar a saída VARIANT de Load à entrada VARIANT de Init e rastrear o caminho específico do descriptor 0040D8FC. Depois validar os contratos ADO externos importados (msado25.tlb) e continuar DSX/MethodLinks.
+
+## Errata — revisão 3 do objetivo 6 (2026-12-14)
+A análise da QI e construtor do MSDERUN original comprovou que 57212778 é a tabela principal, não uma vtable IStream; contém QI interno 57204A04 e rotinas de IDispatch. A tabela 572126A0 é IPersistStreamInit, cujo slot +14h=57204C4C é o Load de persistência, distinto de _HDataEnvironment::Load da TypeLib. A interface IDispatch fica em base+3Ch/57212740 e o IUnknown não delegante em base+0Ch/57212998. O IID _HDataEnvironment direto é rejeitado no QI original (cadeia 57204A04->5720797B->572073F5->57207F5C), não demonstrando inacessibilidade por Automation. Ver ../../../../37_P0_THREAD_REGISTRY_QI/README.md (workflow 49422124478). Não atribuir o stream específico ao recurso sem def-use.

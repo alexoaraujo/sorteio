@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "63358b47abfcc8f379c7cf1dd00cbd78ad21ae2b",
-  "pipeline": "PASS_PRIOR_PENDING_MSDERUN_QI_REV3",
+  "pipeline": "PASS_PRIOR_PENDING_MSDERUN_QI_REV4",
   "semantic_status": "PARTIAL",
   "ordered_objectives": {
     "1": "STATIC_PROOF",
@@ -179,5 +179,115 @@
     },
     "first_unclosed": 6
   },
-  "msderun_qi_revision3_ci": "PENDING"
+  "msderun_qi_revision3_ci": "PASS",
+  "msderun_qi_revision3": {
+    "validated_commit": "724ee2818811b791a1c1acab8897e40b69e6deab",
+    "run": 49422124478,
+    "job": 152124988481,
+    "artifact": {
+      "id": 16825222257,
+      "size": 21789,
+      "published_sha256": "f32122a280ec65d9caf49c3f6b474d8d3eb91f442215bc80f1df2150763be474",
+      "independent_zip_readback": false
+    },
+    "locks": 19,
+    "direct_edges_verified": 10,
+    "pointer_cells_verified": 8,
+    "semantic_anchors": 8,
+    "cfg": {
+      "class_export": {
+        "instructions": 49,
+        "edges": 52,
+        "stops": 0
+      },
+      "class_lookup": {
+        "instructions": 26,
+        "edges": 29,
+        "stops": 0
+      },
+      "factory_constructor": {
+        "instructions": 11,
+        "edges": 10,
+        "stops": 0
+      },
+      "factory_create": {
+        "instructions": 31,
+        "edges": 33,
+        "stops": 0
+      },
+      "creation_callback": {
+        "instructions": 14,
+        "edges": 14,
+        "stops": 0
+      },
+      "object_constructor": {
+        "instructions": 50,
+        "edges": 49,
+        "stops": 0
+      },
+      "base_constructor": {
+        "instructions": 22,
+        "edges": 21,
+        "stops": 0
+      },
+      "nondelegating_qi": {
+        "instructions": 31,
+        "edges": 32,
+        "stops": 0
+      },
+      "class_qi": {
+        "instructions": 130,
+        "edges": 151,
+        "stops": 0
+      },
+      "fallback1": {
+        "instructions": 34,
+        "edges": 35,
+        "stops": 0
+      },
+      "fallback2": {
+        "instructions": 31,
+        "edges": 32,
+        "stops": 0
+      },
+      "fallback_final": {
+        "instructions": 4,
+        "edges": 3,
+        "stops": 0
+      },
+      "typeinfo": {
+        "instructions": 58,
+        "edges": 62,
+        "stops": 0
+      },
+      "factory_common": {
+        "instructions": 64,
+        "edges": 70,
+        "stops": 0
+      },
+      "nondelegating_constructor": {
+        "instructions": 17,
+        "edges": 17,
+        "stops": 0
+      }
+    },
+    "cfgs": 15,
+    "closed_cfgs": 15,
+    "instructions": 572,
+    "edges": 610,
+    "first_unclosed": 6
+  },
+  "msderun_qi_revision4_ci": "PENDING",
+  "conditional_external_dispatch_trace": {
+    "request": "660CAA2C",
+    "host": "66068D85",
+    "factory": "6606E3BC",
+    "publication": "66068FD5",
+    "association": "660CAAAE",
+    "external_qi": "660CACDD",
+    "external_dispatch_field": "+10h",
+    "internal_qi": "660CAD09",
+    "internal_dispatch_field": "+18h",
+    "condition": "request GUID nonzero and successful external class path; registry alias unresolved"
+  }
 }
