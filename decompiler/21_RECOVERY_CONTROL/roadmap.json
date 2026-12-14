@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "340fd8d26b0e51841c6054c7db1533cb42ae6773",
+  "observed_commit": "efdadd6d2713e5b5338ff2ab31a9dd24eb1f60d2",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -58,7 +58,11 @@
     "reader_constructor": "660850C6",
     "reader_vtable_raw_refs": 1,
     "runtime_slot14_candidates": 250,
-    "metadata_near_slot14_candidates": 0
+    "metadata_near_slot14_candidates": 0,
+    "reader_constructor_complete_bodies_reviewed": 3,
+    "reader_factory_publication_site": "66085177",
+    "reader_factory_allocation_request": 248,
+    "reader_constructor_table_fields": 8
   },
   "milestones": [
     {
@@ -94,7 +98,7 @@
       "priority": "P0",
       "name": "DSX",
       "state": "PARTIAL",
-      "evidence": "49340797036: def-use PASS 32/32 controls; 49341304315 / 151837019831 / artifact 16784521724: 660850D8 installs 6602AE88, 6608515D -> 660850C6; 250 slot14 candidates, no proven consumer or receiver; 23 DSX unresolved"
+      "evidence": "Original PE bytes: complete 660693AC/660850C6/66085131 bodies; publication at 66085177; bounded CFG implementation awaiting CI, 23 DSX unresolved"
     },
     {
       "id": "06",

@@ -1,0 +1,10 @@
+{
+  "run": 49341304315,
+  "commit": "340fd8d26b0e51841c6054c7db1533cb42ae6773",
+  "artifact": {
+    "id": 16784521724,
+    "name": "recovery-reader-constructor",
+    "size": 34018935,
+    "sha256": "8c7f87d76af105b577dbd887e73ca74d9400eae57a3b063b33b9f4144486d20f"
+  }
+}
