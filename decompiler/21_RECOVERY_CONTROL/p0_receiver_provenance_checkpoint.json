@@ -4,7 +4,7 @@
   "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
   "raw_readback": "PASS",
   "local_objdump_review": "PASS",
-  "pipeline": "PENDING",
+  "pipeline": "PASS_FIRST_REVISION_PENDING_SECOND",
   "semantic_status": "PARTIAL",
   "direct_call_edges_reviewed": 8,
   "receiver_wrapper_sites": [
@@ -25,5 +25,37 @@
   "ownership_confirmed": false,
   "designer_base_confirmed": false,
   "descriptor_stream_producer_confirmed": false,
-  "equivalence_certified": false
+  "equivalence_certified": false,
+  "validated_commit": "7cf48f038f1e2b43052cd9bc8b1024db3cea0d11",
+  "run": 49399132125,
+  "job": 152043773350,
+  "artifact": {
+    "id": 16811972110,
+    "size": 8460,
+    "published_sha256": "4b082640285bb72f59a3dbf4c620aedf082f6eb6d37b6e8944a73c97c52e1d77",
+    "independent_zip_readback": false
+  },
+  "stream_cfg_instructions": 177,
+  "stream_cfg_edges": 201,
+  "stream_cfg_stops": 0,
+  "stream_cfg_budget_exhausted": false,
+  "raw_rel32_candidates": 33,
+  "methodlinks_pointers_verified": 122,
+  "revision2_raw_objdump": "PASS",
+  "revision2_ci": "PENDING",
+  "receiver_producer": {
+    "factory": "66006944",
+    "initializer": "660069A0",
+    "vtable_store": "660069AA",
+    "vtable": "6601A098",
+    "subobject_offset": "04",
+    "wrapper_slot": "1C",
+    "writer": "66006A6A",
+    "writer_argument": 2,
+    "addref_slot_site": "66006A65",
+    "publication": "66006A6D",
+    "factory_call_site": "660068E8",
+    "factory_arg2_local": "[EBP+0Ch]",
+    "receiver_identity_confirmed": false
+  }
 }

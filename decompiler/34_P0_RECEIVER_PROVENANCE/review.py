@@ -50,6 +50,13 @@ def main():
         "residual_wrapper_b":own.structural_cfg(rt,0x660c7fc2,[(0x660c7fc2,0x660c8015)]),
         "stream_read_helper":own.structural_cfg(rt,0x6607d117,[(0x6607d117,0x6607d270)]),
     }
+    flows["initializer"]=own.structural_cfg(rt,0x660069a0,[(0x660069a0,0x66006a16)])
+    flows["writer"]=own.structural_cfg(rt,0x66006a16,[(0x66006a16,0x66006a76),(0x6601fad0,0x6601faed)])
+    require(rt.read_raw(0x660069aa,7)==bytes.fromhex("c7400498a00166"),"vtable installer")
+    require(rt.read_raw(0x66006a65,3)==bytes.fromhex("ff5004"),"arg2 reference helper")
+    require(rt.read_raw(0x66006a6a,3)==bytes.fromhex("895e1c"),"receiver field writer")
+    require(rt.read_raw(0x66006a6d,2)==bytes.fromhex("8937"),"publication")
+    require(struct.unpack("<I",rt.read_raw(0x6601a098+0x1c,4))[0]==0x660c7fc2,"wrapper slot")
     md=own.cfg.decoder()
     # Report field references, not proof of object identity or reaching definitions.
     fields=[]
@@ -61,7 +68,7 @@ def main():
                     fields.append({"scope":label,"va":hx(addr),"instruction":i.mnemonic+" "+i.op_str,"displacement":op.mem.disp,"access":op.access,"semantic_status":"candidate"})
     links=methodlinks(exe);require(len(links)==122 and all(x["pointer_matches"] for x in links),"MethodLinks regression")
     pending=list(rows(CONTRACTS/"DSX_PENDENTES_PRIORIDADE_V2.csv"));require(len(pending)==23,"DSX queue regression")
-    summary={"source_blob":blob,"locks":len(E["locks"]),"direct_calls_verified":len(E["direct_calls"]),"raw_rel32_candidates":sum(map(len,observed.values())),"stream_cfg_stops":flows["stream_caller"]["stops"],"stream_cfg_budget_exhausted":flows["stream_caller"]["budget_exhausted"],"stream_cfg_instructions":len(flows["stream_caller"]["instructions"]),"stream_cfg_edges":len(flows["stream_caller"]["edges"]),"stream_qi_iid":str(uuid.UUID(bytes_le=rt.read_raw(0x66030710,16))),"methodlinks_pointers_verified":len(links),"dsx_pending":len(pending),"new_confirmed_dsx_calls":0,"receiver_confirmed":False,"ownership_confirmed":False,"descriptor_stream_producer_confirmed":False,"designer_base_confirmed":False,"semantic_status":"PARTIAL"}
+    summary={"source_blob":blob,"locks":len(E["locks"]),"direct_calls_verified":len(E["direct_calls"]),"raw_rel32_candidates":sum(map(len,observed.values())),"stream_cfg_stops":flows["stream_caller"]["stops"],"stream_cfg_budget_exhausted":flows["stream_caller"]["budget_exhausted"],"stream_cfg_instructions":len(flows["stream_caller"]["instructions"]),"stream_cfg_edges":len(flows["stream_caller"]["edges"]),"stream_qi_iid":str(uuid.UUID(bytes_le=rt.read_raw(0x66030710,16))),"methodlinks_pointers_verified":len(links),"dsx_pending":len(pending),"new_confirmed_dsx_calls":0,"receiver_confirmed":False,"ownership_confirmed":False,"descriptor_stream_producer_confirmed":False,"designer_base_confirmed":False,"semantic_status":"PARTIAL","residual_wrapper_vtable":"6601A098","residual_receiver_writer":"66006A6A","residual_writer_arg":2,"initializer_cfg_stops":flows["initializer"]["stops"]}
     for name,val in (("summary",summary),("flows",flows),("field_candidates",fields),("raw_rel32_candidates",observed),("methodlinks_env",[x for x in links if x["form"]=="envJogoBingo"]),("dsx_pending",pending)):
         (out/(name+".json")).write_text(json.dumps(val,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print(json.dumps(summary,indent=2))
