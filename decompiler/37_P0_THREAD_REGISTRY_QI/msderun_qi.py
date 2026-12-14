@@ -40,7 +40,8 @@ def main():
     require(actual==E["iid_occurrences"],"GUID occurrence inventory")
     require(all(z["section"]==".rsrc" for z in actual["hidden"]) and len(actual["hidden"])==1,"hidden IID only resource")
     flows={name:own.structural_cfg(d,start,[(start,end)]) for name,(start,end) in E["ranges"].items()}
-    critical=("creation_callback","object_constructor","nondelegating_qi","class_qi","fallback1","fallback2","fallback_final","typeinfo")
+    require(guid_scan(rt,clsid)==[],"CLSID not embedded in runtime raw sections")
+    critical=tuple(flows)
     for name in critical:require(not flows[name]["stops"] and not flows[name]["budget_exhausted"],"CFG "+name+": "+str(flows[name]["stops"]))
     summary={"semantic_status":"PARTIAL","locks":len(E["locks"])+len(E["runtime_locks"]),"direct_edges_verified":len(E["edges"]),"pointer_cells_verified":len(E["cells"]),"semantic_anchors":len(E["anchors"]),"guid_occurrences":actual,"cfg":{n:{"instructions":len(f["instructions"]),"edges":len(f["edges"]),"stops":f["stops"],"budget_exhausted":f["budget_exhausted"]} for n,f in flows.items()},"original_class_callback":"57204458","factory_return_subobject_offset":"0C","nondelegating_iunknown_vtable":"57212998","dispatch_offset":"3C","dispatch_vtable":"57212740","persist_stream_init_offset":"48","persist_stream_init_vtable":"572126A0","persist_load_target":"57204C4C","hidden_iid_direct_qi_rejected_for_original_class":True,"effective_runtime_instance_confirmed":False,"first_unclosed":6,"dsx_pending":23,"new_confirmed_dsx_calls":0,"equivalence_certified":False}
     for name,v in (("summary",summary),("flows",flows)):

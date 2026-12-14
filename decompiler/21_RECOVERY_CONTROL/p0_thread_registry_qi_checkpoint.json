@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "63358b47abfcc8f379c7cf1dd00cbd78ad21ae2b",
-  "pipeline": "PASS_PRIOR_PENDING_MSDERUN_QI",
+  "pipeline": "PASS_PRIOR_PENDING_MSDERUN_QI_REV3",
   "semantic_status": "PARTIAL",
   "ordered_objectives": {
     "1": "STATIC_PROOF",
@@ -139,7 +139,7 @@
     "new_confirmed_dsx_calls": 0
   },
   "initial_failed_run": 49420613568,
-  "msderun_qi_ci": "PENDING",
+  "msderun_qi_ci": "PASS",
   "msderun_qi_static_conditional": {
     "class_callback": "57204458",
     "nondelegating_iunknown": "57212998",
@@ -149,5 +149,35 @@
     "hidden_iid_direct_qi": "E_NOINTERFACE",
     "effective_class_unproven": true,
     "registry_alias_unproven": true
-  }
+  },
+  "msderun_qi_revision2": {
+    "validated_commit": "e2631b6f8bf31286b7a12fe1462788d72eaf8c40",
+    "run": 49421895725,
+    "job": 152124196469,
+    "artifact": {
+      "id": 16824722114,
+      "size": 21588,
+      "published_sha256": "566d3dc9cc27af0daaf80694990b86ff9c354f0ccb19af7bdd404c9f73f23966",
+      "independent_zip_readback": false
+    },
+    "locks": 18,
+    "direct_edges_verified": 10,
+    "pointer_cells_verified": 8,
+    "semantic_anchors": 7,
+    "cfgs": 14,
+    "closed_cfgs": 13,
+    "stops": 1,
+    "class_qi": {
+      "instructions": 130,
+      "edges": 151,
+      "stops": 0
+    },
+    "nondelegating_qi": {
+      "instructions": 31,
+      "edges": 32,
+      "stops": 0
+    },
+    "first_unclosed": 6
+  },
+  "msderun_qi_revision3_ci": "PENDING"
 }
