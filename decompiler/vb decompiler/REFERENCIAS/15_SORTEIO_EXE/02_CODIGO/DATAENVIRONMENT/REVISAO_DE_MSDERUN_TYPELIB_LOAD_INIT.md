@@ -1,6 +1,6 @@
 # TypeLib original do DERuntime — contratos Load, Init e IStream
 
-Base branch 89ce396d785e7808a38135e9067499febe5b495f. Origem: recurso TYPELIB/1/1033 embutido em Sorteio/MSDERUN.DLL (blob c5c130af8992bc7558a7863a546f5d4fa3bd965b). DLL size 136194 bytes; resource RVA 1B2E0h, raw 182E0h, size 4792 bytes; formato MSFT; LCID 0409h; TypeLib DERuntimeObjects, versão 1.0, GUID {3D5C6BF0-69A3-11D0-B393-00A0C9055D8E}; 7 TypeInfos. Extração preserva bytes originais do recurso em 04_TYPELIBS/MSDERUN_TYPELIB_1_1033.tlb.
+Base branch 89ce396d785e7808a38135e9067499febe5b495f. Origem: recurso TYPELIB/1/1033 embutido em Sorteio/MSDERUN.DLL (blob c5c130af8992bc7558a7863a546f5d4fa3bd965b). DLL size 136192 bytes; resource RVA 1B2E0h, raw 182E0h, size 4792 bytes; formato MSFT; LCID 0409h; TypeLib DERuntimeObjects, versão 1.0, GUID {3D5C6BF0-69A3-11D0-B393-00A0C9055D8E}; 7 TypeInfos. Extração preserva bytes originais do recurso em 04_TYPELIBS/MSDERUN_TYPELIB_1_1033.tlb.
 
 ## Identidade do descriptor 0040D8FC
 

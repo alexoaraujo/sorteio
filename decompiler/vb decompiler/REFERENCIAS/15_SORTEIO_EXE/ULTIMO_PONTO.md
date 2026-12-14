@@ -463,3 +463,8 @@ Resolver CFG e ABI do callback 66050EC1, validar entradas sobrepostas F12/F04/EE
 ## Correção de integridade do artefato TypeLib
 
 Corrigidos tamanho e blob de origem de Sorteio/MSDERUN.DLL na validação: 136194 bytes, blob c5c130af8992bc7558a7863a546f5d4fa3bd965b. O recurso extraído permanece TYPELIB/1/1033, 4792 bytes, blob ea3a650f3a6a9c704f2cbe5da4e64f99b033053b. Nenhuma mudança no binário original.
+
+
+## Correção final do tamanho PE MSDERUN
+
+O tamanho de arquivo confirmado pelo Git tree é 136192 bytes (blob c5c130af8992bc7558a7863a546f5d4fa3bd965b). Corrigido o relatório/JSON; tamanho do recurso TypeLib continua 4792 bytes.
