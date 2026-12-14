@@ -519,5 +519,13 @@
     "dsx_structural_entries": 35,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_persist_stream": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_PERSIST_STREAM.json",
+    "signatures_verified": 14,
+    "checks": 8,
+    "passed": 8,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

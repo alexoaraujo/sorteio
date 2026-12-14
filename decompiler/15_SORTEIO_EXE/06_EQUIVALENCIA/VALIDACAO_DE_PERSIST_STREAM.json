@@ -1,0 +1,30 @@
+{
+  "base_commit": "c9bd55dd1a55771d3ae9fe030f6264463d1e838c",
+  "blobs": {
+    "runtime": "794c35890febf980e4d86402a72bb58d83139110",
+    "pe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "dsx": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+    "msderun": "c5c130af8992bc7558a7863a546f5d4fa3bd965b"
+  },
+  "checks": {
+    "signatures": true,
+    "iid_unique": true,
+    "references": true,
+    "embedded_dsx": true,
+    "edges": true,
+    "methodlinks": true,
+    "entries": true,
+    "pending": true
+  },
+  "signatures_verified": 14,
+  "relative_edges": 2,
+  "iid_refs": 18,
+  "stream_bytes": 15356,
+  "stream_entries": 35,
+  "dsx_pending_calls": 23,
+  "dsx_new_sites": 0,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0
+}

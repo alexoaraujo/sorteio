@@ -274,3 +274,12 @@ Rastrear 5720A48A/5720A536 e 5720E33D/5720E361, origem da coleção não nula +6
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear caller efetivo de 57204C4C via MSVBVM60 e stream DE; mapear 23 DISPIDs/recepções do PE, MethodLinks +6F8/+6FC, helpers de 57203D41, cleanup 5720154A e QI. Preservar distinção estrutura/call site e fonte funcional até prova.
+
+
+## Revisão IPersistStreamInit e stream DE
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_PERSIST_STREAM.md), [assinaturas](03_CONTRATOS/DE_PERSIST_STREAM_SIGNATURES.csv), [referências](03_CONTRATOS/DE_PERSIST_STREAM_IID_XREF.csv), [mapa PE](03_CONTRATOS/DE_DSX_EMBEDDED_RUNTIME_MAP.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_PERSIST_STREAM.json). IID resolvido, 57204C4C = Load; 18 xrefs runtime; caminhos Load 6604556F/660751D6/6607CB05/6607CBB9. DSX integral normalizado, 35 entradas mapeadas ao PE. Caller específico, +6F8/+6FC e 23 call sites pendentes; 1470 avaliações/0 executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear origem do buffer e objeto em 6607CD25/6604556F/660751D6 até registro 0040D8FC, seguir builder 660E3763 e confirmar MethodLinks, def-use de 23 DISPIDs e receptores. Preservar fonte funcional até prova.
