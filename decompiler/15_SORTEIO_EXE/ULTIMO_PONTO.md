@@ -337,3 +337,11 @@ Rastrear ramo não zero 6600950D, 660CA381, 6603488A/66084D9A/660516EB e xrefs d
 ## PRÓXIMO PONTO DE RETOMADA
 
 Desmontar 660DA398/6601B1F8, 660D8351/6600E194, consumidor de FindConnectionPoint e Advise, 660850C6 e caller indireto de slot +30h; rastrear produtor IStream, ISSColumn 10h, 3 resíduos, 23 DSX e MethodLinks. Preservar fontes funcionais até prova.
+
+## Revisão descritores, Advise, EXCEPINFO e membros Variant
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_DESCRIPTOR_ADVISE.md), [pseudocódigo](02_CODIGO/DATAENVIRONMENT/PSEUDOCODIGO_DE_DESCRIPTOR_ADVISE.md), [assinaturas](03_CONTRATOS/DE_DESCRIPTOR_ADVISE_SIGNATURES.csv), [edges](03_CONTRATOS/DE_DESCRIPTOR_ADVISE_EDGES.csv), [cadeias V2](03_CONTRATOS/DE_VARIANT_MEMBER_CANDIDATES_V2.csv), [resíduos V2](03_CONTRATOS/DE_RESIDUAL_CALLS_V2.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_DESCRIPTOR_ADVISE.json). 20/20 assinaturas, 14/14 rel32; Advise 660CA4C1, EnumConnections 660CA5EC; cleanup EXCEPINFO completo, ISSColumn.Value 10h, 16/16 nomes candidatos. 3 resíduos com nomes (MoveNext alias local). 23 DSX e MethodLinks pendentes, 1470 previstas/0 executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear callers 66085131, completar tabela 6601B243 e blocos 6602105A/6602106E/66021084, 660DB9A9, enumerador 660CA605/660CA63D e caller do Advise; identificar despacho indireto 6602AE88+30h e produtor IStream até 0040D8FC. Resolver 23 comandos DSX e MethodLinks +6F8/+6FC. Preservar fontes funcionais e bancada até prova.

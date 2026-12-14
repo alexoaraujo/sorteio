@@ -1,0 +1,23 @@
+{
+  "base_commit": "99c8987cd6513f2c2dddae194f450a1c54834b5a",
+  "source_blobs": {
+    "runtime": "794c35890febf980e4d86402a72bb58d83139110",
+    "exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "sheridan": "bd35688410c699c0b4c45def08c893efc27fcb65",
+    "oleaut32": "32fea239ac0fdd4cad7d8b8f344da42b77fecfad"
+  },
+  "signatures_verified": 20,
+  "edges_verified": 14,
+  "variant_member_candidates": 16,
+  "dsx_callsites_new": 0,
+  "dsx_pending": 23,
+  "methodlinks_confirmed_new": 0,
+  "vb6_expected_evaluations": 1470,
+  "executed_vb6": 0,
+  "affects_vb6_counts": false,
+  "limitations": [
+    "No VB6/COM/SQL execution",
+    "MoveNext alias local only",
+    "stream producer and DE identity not established"
+  ]
+}

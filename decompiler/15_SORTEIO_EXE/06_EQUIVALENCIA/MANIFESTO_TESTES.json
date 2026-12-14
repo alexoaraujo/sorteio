@@ -575,5 +575,12 @@
     "edges_verified": 17,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_descriptor_advise": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_DESCRIPTOR_ADVISE.json",
+    "signatures_verified": 20,
+    "edges_verified": 14,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
