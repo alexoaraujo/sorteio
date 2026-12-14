@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "de3927609832a4baa048bfdfa8d956bbcd35386b",
-  "pipeline": "PASS_PRIOR_PENDING_REVISION2",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
   "descriptor_static_startup_provenance_confirmed": true,
   "descriptor_root": {
@@ -102,7 +102,7 @@
       }
     }
   },
-  "revision2_ci": "PENDING",
+  "revision2_ci": "PASS",
   "revision2_raw_readback": "PASS",
   "type6_lookup": {
     "entry": "6606DA5B",
@@ -118,5 +118,71 @@
     "type_expected": "20h",
     "registration_consumer": "66008A7E",
     "success_nonnull_not_proven": true
+  },
+  "revision2": {
+    "validated_commit": "54a4478c5ed9d5a405389dd51dfbdc7f97a06088",
+    "run": 49407748569,
+    "job": 152074414809,
+    "artifact": {
+      "id": 16817160633,
+      "size": 12242,
+      "published_sha256": "5fc7f80b19b6feb0e96aba05f236d5b9e402985087cd4ac772901421e34c6147",
+      "independent_zip_readback": false
+    },
+    "locks": 33,
+    "direct_edges_verified": 35,
+    "table_installers_verified": 5,
+    "descriptor_count": 10,
+    "descriptor_index": 1,
+    "methodlinks_pointers_verified": 122,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0,
+    "cfg": {
+      "storage_open": {
+        "instructions": 81,
+        "edges": 86,
+        "stops": 0
+      },
+      "stream_wrapper_a": {
+        "instructions": 33,
+        "edges": 34,
+        "stops": 0
+      },
+      "stream_wrapper_b": {
+        "instructions": 39,
+        "edges": 41,
+        "stops": 0
+      },
+      "selector7_factory": {
+        "instructions": 162,
+        "edges": 181,
+        "stops": 0
+      },
+      "type6_handler_fragment": {
+        "instructions": 52,
+        "edges": 51,
+        "stops": 0
+      },
+      "child_selector": {
+        "instructions": 19,
+        "edges": 22,
+        "stops": 0
+      },
+      "guid_type_lookup": {
+        "instructions": 55,
+        "edges": 62,
+        "stops": 0
+      },
+      "registration_consumer_prefix": {
+        "instructions": 49,
+        "edges": 52,
+        "stops": 3
+      },
+      "slot30_caller": {
+        "instructions": 32,
+        "edges": 34,
+        "stops": 0
+      }
+    }
   }
 }
