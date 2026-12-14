@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "b29390016174ab97932d8da93f4ca6619919874e",
+  "observed_commit": "b2d7f9e91f575ddc34bf93d89760c2b2410f425e",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -12,14 +12,17 @@
     "dsx_pending": 23,
     "vb6_evaluations_planned": 1470,
     "artifacts_verified": 49,
-    "phase_checkpoints_verified": 41,
+    "phase_checkpoints_verified": 42,
     "phase_checkpoints_expected": 42,
     "integrated_records": 1416,
     "com_calls": 502,
     "historical_edges": 660,
     "pe_dependencies": 95,
     "residual_instruction_count": 169,
-    "residual_pseudocode_candidates": 0
+    "residual_pseudocode_candidates": 0,
+    "batch_artifacts_available": 44,
+    "msvbvm60_ghidra_candidates": 4793,
+    "msvbvm60_autoanalysis": "timeout"
   },
   "milestones": [
     {
@@ -33,15 +36,15 @@
       "id": "02",
       "priority": "P0",
       "name": "Desmontagem",
-      "state": "HOLD",
-      "evidence": "49325059793: 169 instructions verified; both residual functions timeout; 41/42 HOLD"
+      "state": "PASS",
+      "evidence": "49331508314 / 151811866672: 42/42 custody PASS; MSVBVM60 semantic analysis partial (timeout)"
     },
     {
       "id": "03",
       "priority": "P0",
       "name": "Base de conhecimento",
       "state": "PARTIAL",
-      "evidence": "49325059793: integrated SQLite approved, 1416 typed records"
+      "evidence": "49325059793: 1416 historical records; new pinned batch import implemented, CI pending"
     },
     {
       "id": "04",

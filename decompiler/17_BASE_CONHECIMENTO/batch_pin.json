@@ -1,0 +1,276 @@
+{
+  "run_id": 49331508314,
+  "commit": "b2d7f9e91f575ddc34bf93d89760c2b2410f425e",
+  "base": {
+    "id": 16774104126,
+    "name": "recovery-integrated-graph",
+    "size": 1071053,
+    "sha256": "b8c6b8a4b4ea71fce14f01d6a8392d6c5394a3ccea262047eb037b81e5c4f330"
+  },
+  "artifacts": [
+    {
+      "id": 16781225928,
+      "name": "custody-report-1",
+      "size": 2780,
+      "sha256": "74d568b0f20834dfe85d085cdaa19cf6a7375048f083269cd072e26a6c8362cc"
+    },
+    {
+      "id": 16776748191,
+      "name": "dependency-plan",
+      "size": 2301,
+      "sha256": "c7d7b8edf33ee4a8d1ee77b16345419a2d1e3fbb09512116c7060f8eb8b421a2"
+    },
+    {
+      "id": 16776174783,
+      "name": "recovery-ctrlCartela15.ocx-contracts",
+      "size": 2029,
+      "sha256": "46e011ce341fd315dec60ccf74b662e5e92913e12831722d8347830b890a9e90"
+    },
+    {
+      "id": 16777054017,
+      "name": "recovery-ctrlCartela15.ocx-decompilation",
+      "size": 28895,
+      "sha256": "0aab4705d4dcefc555c5d9ba577b8ccc8e5997ce360c3dcfe4c152950abc6f17"
+    },
+    {
+      "id": 16776524206,
+      "name": "recovery-ctrlCartela15.ocx-disassembly",
+      "size": 1398482,
+      "sha256": "38aa90a07d15dfce0df5da5be58d3bb135b9a3bb3ff07046b51a70a29da55383"
+    },
+    {
+      "id": 16775779959,
+      "name": "recovery-ctrlPainel.ocx-contracts",
+      "size": 1900,
+      "sha256": "faafdca78f21f57f33b03d8a36ada64fb868c9caa0b14e01dfdd1f36b4a9402c"
+    },
+    {
+      "id": 16778076384,
+      "name": "recovery-ctrlPainel.ocx-decompilation",
+      "size": 12801,
+      "sha256": "be381aee44242b903748c305e2190e2e8881c31df53c63bccb04287bbfaaa65d"
+    },
+    {
+      "id": 16778301197,
+      "name": "recovery-ctrlPainel.ocx-disassembly",
+      "size": 1314131,
+      "sha256": "cdc23fa8a1bbb432828c33c0688f155e80ffad9337957099ea2202d5db8abfa3"
+    },
+    {
+      "id": 16776959163,
+      "name": "recovery-gtdate32.ocx-contracts",
+      "size": 5844,
+      "sha256": "6d05a6bd2a3920f0d5403e1a8d4d27f918dc79c708d7f45abd44de6a4a904937"
+    },
+    {
+      "id": 16779350477,
+      "name": "recovery-gtdate32.ocx-decompilation",
+      "size": 35546,
+      "sha256": "312f9680b01dce0f29bb783cc5a331f28b63e2417b70365124dfbf3e65726aa7"
+    },
+    {
+      "id": 16779475289,
+      "name": "recovery-gtdate32.ocx-disassembly",
+      "size": 2009130,
+      "sha256": "5d6001a9385605f8b581811da75d49c88c33addeb29f5e6a2533317b75be6d9b"
+    },
+    {
+      "id": 16775809638,
+      "name": "recovery-MSADO15.DLL-contracts",
+      "size": 3429,
+      "sha256": "daed0da06005df162c1d72ed4246f98fd5df1d6cfca9886e3eb618c303c6e80b"
+    },
+    {
+      "id": 16779470947,
+      "name": "recovery-MSADO15.DLL-decompilation",
+      "size": 146735,
+      "sha256": "491caeda194d525095432e36d7d323b192485e50b553fe0155185e33639548f0"
+    },
+    {
+      "id": 16776533981,
+      "name": "recovery-MSADO15.DLL-disassembly",
+      "size": 4740057,
+      "sha256": "64cfdbfcbe840383df3a5a27de3aa79a54d93448a8b8d35f9eafdbddb6a1d437"
+    },
+    {
+      "id": 16778880552,
+      "name": "recovery-MSDERUN.DLL-contracts",
+      "size": 2879,
+      "sha256": "3d9a00c693889949f93069849e45faf70a0eaa5efebe7868eb68d51fdeff3842"
+    },
+    {
+      "id": 16779930054,
+      "name": "recovery-MSDERUN.DLL-decompilation",
+      "size": 30707,
+      "sha256": "fb741e295d784a9edad5e1bba883b04eb6f5fa0aff79758c6fe05629ed03a7b0"
+    },
+    {
+      "id": 16779815041,
+      "name": "recovery-MSDERUN.DLL-disassembly",
+      "size": 1728571,
+      "sha256": "8252373d0afffd717fba895c16e5d2d3ad39a643fccbb745ae2c8247b760c536"
+    },
+    {
+      "id": 16778845577,
+      "name": "recovery-MSVBVM60.DLL-contracts",
+      "size": 18346,
+      "sha256": "d89c1359d49a6d8cd64c6978764a6c990ef33f9d94faa8f37fc6ee87dcd535b7"
+    },
+    {
+      "id": 16778226007,
+      "name": "recovery-MSVBVM60.DLL-decompilation",
+      "size": 433151,
+      "sha256": "2396f44e3a386f050a958f274ba8596a79d1778c162e208681f28674cd4fb1c0"
+    },
+    {
+      "id": 16775709722,
+      "name": "recovery-MSVBVM60.DLL-disassembly",
+      "size": 12130345,
+      "sha256": "0775f49711d178de90b2e5953737147359fce8847b8852b5ed567caa8db513d6"
+    },
+    {
+      "id": 16779140410,
+      "name": "recovery-Sorteio.exe-contracts",
+      "size": 3370,
+      "sha256": "261442ca924542699516f6ad9f86f932528a4e31a478e49b1b4a983377304e9b"
+    },
+    {
+      "id": 16780065169,
+      "name": "recovery-Sorteio.exe-decompilation",
+      "size": 348821,
+      "sha256": "a600745c8bdeb64d2abae61dd1c4a4eb840d431d3f7f798cfacc8c51d0a9c7ff"
+    },
+    {
+      "id": 16778490378,
+      "name": "recovery-Sorteio.exe-disassembly",
+      "size": 11240537,
+      "sha256": "a813b5f27e47176d0db9f0e97b52ed8bbc93981ddf80db4649e7fee8012c36e6"
+    },
+    {
+      "id": 16778366316,
+      "name": "recovery-ssa3d30.ocx-contracts",
+      "size": 5361,
+      "sha256": "b07fef9cc7645be110a329ceddbf350212216c6fa938a1e4d1f7bc5c734ddbda"
+    },
+    {
+      "id": 16778916874,
+      "name": "recovery-ssa3d30.ocx-decompilation",
+      "size": 85381,
+      "sha256": "7469f30eb1027d7cf0890fbc00efe49ce0726cee4f51ec7088de576f1664446a"
+    },
+    {
+      "id": 16778221591,
+      "name": "recovery-ssa3d30.ocx-disassembly",
+      "size": 3104190,
+      "sha256": "f51a96bce6a4e6a3bbb6ab81f80b88c8fe9174a0725acb33b97da824a071025a"
+    },
+    {
+      "id": 16779626167,
+      "name": "recovery-ssdw3bo.ocx-contracts",
+      "size": 9115,
+      "sha256": "8b84b5ac2665a3d1cf1753ba04fc3d823cde8b4ce75cfbe30d5d0978e4fd8dd0"
+    },
+    {
+      "id": 16777044535,
+      "name": "recovery-ssdw3bo.ocx-decompilation",
+      "size": 249301,
+      "sha256": "67971b16ba6e942db4da3e9fc00304bdd07842256de591cf4144c572cfbcb704"
+    },
+    {
+      "id": 16779266735,
+      "name": "recovery-ssdw3bo.ocx-disassembly",
+      "size": 6714962,
+      "sha256": "4518c338491ad38fadfac6afc61fa59a71b27d00bcdee8815fb7fe1178104ccb"
+    },
+    {
+      "id": 16777841713,
+      "name": "recovery-SSLstBar.ocx-contracts",
+      "size": 5196,
+      "sha256": "863e6c7d3bdbaec7c1aa87f234de57a2ff186373a5e377b0f63e811251e379cf"
+    },
+    {
+      "id": 16779835875,
+      "name": "recovery-SSLstBar.ocx-decompilation",
+      "size": 71602,
+      "sha256": "4d580f6d425d85bba615c13d8349e18a8c1dee76bd88794323298faaad94b8e8"
+    },
+    {
+      "id": 16778836699,
+      "name": "recovery-SSLstBar.ocx-disassembly",
+      "size": 2633172,
+      "sha256": "2bdfe4f5fc04c9cdd989adfac9ccd29688c81000ac9a4e105fa824977c64df1b"
+    },
+    {
+      "id": 16778936930,
+      "name": "recovery-tidate6.ocx-contracts",
+      "size": 4636,
+      "sha256": "dc6ce3fb12492a34bdc015abae1bccbc9abd2cd2df3c047f4c5ed1a54516d7fd"
+    },
+    {
+      "id": 16778907305,
+      "name": "recovery-tidate6.ocx-decompilation",
+      "size": 63223,
+      "sha256": "5414c9bd8c592ad7a22476e2e7ab634b5eedac7286a7cac53c4e26c3804646c8"
+    },
+    {
+      "id": 16779611467,
+      "name": "recovery-tidate6.ocx-disassembly",
+      "size": 2583755,
+      "sha256": "5f81f3e646d5962311239a4a29c4fab280ce44db67422b73302ffa909aa25323"
+    },
+    {
+      "id": 16778181948,
+      "name": "recovery-tinumb6.ocx-contracts",
+      "size": 4618,
+      "sha256": "4f7f067dc3a4650335266c7a59c26a4ad487fd3024d8bb445e819098460b5d41"
+    },
+    {
+      "id": 16779037217,
+      "name": "recovery-tinumb6.ocx-decompilation",
+      "size": 58281,
+      "sha256": "83629edae3e855aedf2f4fd894cff0aa07b445a37ce32a30374a1cae6ba31dcb"
+    },
+    {
+      "id": 16780001152,
+      "name": "recovery-tinumb6.ocx-disassembly",
+      "size": 2435578,
+      "sha256": "74f7ab5c17895e55756b4ebfe7e2a12d666f7cdb62f55c621612cb59dde02fb7"
+    },
+    {
+      "id": 16777074710,
+      "name": "recovery-titime6.ocx-contracts",
+      "size": 4555,
+      "sha256": "c801e3cb599622a03b9ddaf533dc3044263330381b06a3a16d5fc0c7e391156a"
+    },
+    {
+      "id": 16782440067,
+      "name": "recovery-titime6.ocx-decompilation",
+      "size": 58247,
+      "sha256": "8068f46e3c977e3e8ccce1cd3c90e904b96f63e9ef242066c3bcdeb11b8eb453"
+    },
+    {
+      "id": 16779761555,
+      "name": "recovery-titime6.ocx-disassembly",
+      "size": 2430910,
+      "sha256": "a94396201db50f56e5256f02169cc40d8b56ef93d8faac837673a3962d55578c"
+    },
+    {
+      "id": 16780965260,
+      "name": "recovery-todg6.ocx-contracts",
+      "size": 6288,
+      "sha256": "28c9b9589747b7c9ea225661544a75ab6bb224c553bb840287c8970809e2a092"
+    },
+    {
+      "id": 16781265874,
+      "name": "recovery-todg6.ocx-decompilation",
+      "size": 278342,
+      "sha256": "815007543a57d199fa2a1ae6324f2cc2a05834d49db696fcecea7d94079b8434"
+    },
+    {
+      "id": 16779811711,
+      "name": "recovery-todg6.ocx-disassembly",
+      "size": 7307888,
+      "sha256": "b4f20684fb5915462c4f1a446409623bd42cdbe3feff81e7ae7e80f5bb1992e9"
+    }
+  ]
+}

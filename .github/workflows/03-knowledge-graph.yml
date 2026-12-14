@@ -8,6 +8,7 @@ on:
       - '.github/workflows/03-knowledge-graph.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   graph:
     runs-on: ubuntu-latest
@@ -28,4 +29,26 @@ jobs:
         with:
           name: recovery-historical-graph
           path: ${{ runner.temp }}/historical-graph/
+          if-no-files-found: error
+  batch:
+    if: github.ref == 'refs/heads/decompiler'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Batch custody unit tests
+        run: python -m unittest discover -s decompiler/17_BASE_CONHECIMENTO -p 'test_batch_knowledge.py' -v
+      - name: Revalidate 42 checkpoints and integrate candidate graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python decompiler/17_BASE_CONHECIMENTO/batch_knowledge.py --out "$RUNNER_TEMP/batch-knowledge"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: recovery-batch-knowledge
+          path: ${{ runner.temp }}/batch-knowledge/
           if-no-files-found: error
