@@ -1,0 +1,165 @@
+{
+  "source_artifact": 16792867656,
+  "artifact_independently_verified": true,
+  "zip_members": 11,
+  "zip_crc": "PASS",
+  "sqlite_integrity": "ok",
+  "observations": [
+    {
+      "id": "000003F3",
+      "command": "sp_NovaRodada",
+      "va": 4959218,
+      "target": 4854240,
+      "caller": 4957120,
+      "bytes": "e8e965feff",
+      "classification": "historical_binder",
+      "receiver_confirmed": false
+    },
+    {
+      "id": "0000046F",
+      "command": "qryAtuStatusRodada",
+      "va": 5040429,
+      "target": 4887856,
+      "caller": 5038768,
+      "bytes": "e8feabfdff",
+      "classification": "historical_binder",
+      "receiver_confirmed": false
+    },
+    {
+      "id": "00000478",
+      "command": "qryVerStatusRodada",
+      "va": 4934430,
+      "target": 4881312,
+      "caller": 4934304,
+      "bytes": "e87d30ffff",
+      "classification": "historical_binder",
+      "receiver_confirmed": false
+    },
+    {
+      "id": "000004CD",
+      "command": "qryCadJogoRodadaAtual",
+      "va": 4525662,
+      "target": null,
+      "caller": null,
+      "bytes": "eab82034acd504",
+      "classification": "non_argument_far_jump",
+      "receiver_confirmed": false
+    },
+    {
+      "id": "000004F7",
+      "command": "sp_ProvaveisCartelas_OLD",
+      "va": 4407289,
+      "target": null,
+      "caller": null,
+      "bytes": "caf704",
+      "classification": "non_argument_far_return",
+      "receiver_confirmed": false
+    },
+    {
+      "id": "0000057A",
+      "command": "sp_AtuInfoRodada_Config",
+      "va": 5070663,
+      "target": 4868192,
+      "caller": 5070528,
+      "bytes": "e814e9fcff",
+      "classification": "historical_binder",
+      "receiver_confirmed": false
+    },
+    {
+      "id": "0000057A",
+      "command": "sp_AtuInfoRodada_Config",
+      "va": 5074473,
+      "target": 4868192,
+      "caller": 5074336,
+      "bytes": "e832dafcff",
+      "classification": "historical_binder",
+      "receiver_confirmed": false
+    }
+  ],
+  "residual": {
+    "entry": 1711304350,
+    "site": 1711406105,
+    "bytes": "ff5214",
+    "reverse_nodes": 71,
+    "ghidra_owner": "6e9e",
+    "receiver_confirmed": false
+  },
+  "iid_values": [
+    {
+      "va": 1711474928,
+      "iid": "0000010F-0000-0000-C000-000000000046",
+      "bytes": "0f01000000000000c000000000000046"
+    },
+    {
+      "va": 1711474912,
+      "iid": "00000114-0000-0000-C000-000000000046",
+      "bytes": "1401000000000000c000000000000046"
+    },
+    {
+      "va": 1711474896,
+      "iid": "00000118-0000-0000-C000-000000000046",
+      "bytes": "1801000000000000c000000000000046"
+    },
+    {
+      "va": 1711474880,
+      "iid": "00000119-0000-0000-C000-000000000046",
+      "bytes": "1901000000000000c000000000000046"
+    },
+    {
+      "va": 1711475504,
+      "iid": "00000125-0000-0000-C000-000000000046",
+      "bytes": "2501000000000000c000000000000046"
+    },
+    {
+      "va": 1711475328,
+      "iid": "B722BCC7-4E68-101B-A2BC-00AA00404770",
+      "bytes": "c7bc22b7684e1b10a2bc00aa00404770"
+    },
+    {
+      "va": 1711474816,
+      "iid": "B196B289-BAB4-101A-B69C-00AA00341D07",
+      "bytes": "89b296b1b4ba1a10b69c00aa00341d07"
+    },
+    {
+      "va": 1711444416,
+      "iid": "9BFBBC01-EFF1-101A-84ED-00AA00341D07",
+      "bytes": "01bcfb9bf1ef1a1084ed00aa00341d07"
+    },
+    {
+      "va": 1711443392,
+      "iid": "91733A60-3F4C-101B-A3F6-00AA0034E4E9",
+      "bytes": "603a73914c3f1b10a3f600aa0034e4e9"
+    },
+    {
+      "va": 1711474848,
+      "iid": "6D5140C1-7436-11CE-8034-00AA006009FA",
+      "bytes": "c140516d3674ce11803400aa006009fa"
+    },
+    {
+      "va": 1711443360,
+      "iid": "40A050A0-3C31-101B-A82E-08002B2B2337",
+      "bytes": "a050a040313c1b10a82e08002b2b2337"
+    },
+    {
+      "va": 1711474448,
+      "iid": "00020400-0000-0000-C000-000000000046",
+      "bytes": "0004020000000000c000000000000046"
+    },
+    {
+      "va": 1711474656,
+      "iid": "0000010A-0000-0000-C000-000000000046",
+      "bytes": "0a01000000000000c000000000000046"
+    },
+    {
+      "va": 1711474672,
+      "iid": "00000109-0000-0000-C000-000000000046",
+      "bytes": "0901000000000000c000000000000046"
+    },
+    {
+      "va": 1711474688,
+      "iid": "7FD52380-4E07-101B-AE2D-08002B2EC713",
+      "bytes": "8023d57f074e1b10ae2d08002b2ec713"
+    }
+  ],
+  "stream_caller_entry": 1711786974
+}

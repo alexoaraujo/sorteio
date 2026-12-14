@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-12-14",
+  "observed_commit": "ab3d01bb0cf46253b8240846b40f351d96b45301",
+  "source_artifact": 16792867656,
+  "source_artifact_independent_verified": true,
+  "pipeline": "PENDING_READBACK",
+  "semantic_status": "PARTIAL",
+  "locked_regions": 11,
+  "locked_bytes": 2360,
+  "historical_binder_commands": 4,
+  "historical_binder_calls": 5,
+  "non_argument_observations": 2,
+  "residual_entry": "66006E9E",
+  "residual_call": "6601FC19",
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "receiver_confirmed": false,
+  "ownership_confirmed": false,
+  "designer_base_confirmed": false,
+  "descriptor_stream_producer_confirmed": false,
+  "equivalence_certified": false
+}

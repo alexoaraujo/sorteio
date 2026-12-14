@@ -1,0 +1,11 @@
+{
+  "run": 49356968810,
+  "job": 151893319494,
+  "commit": "3167b761f06ab7e302b25397eaf518688993f15c",
+  "artifact": {
+    "id": 16792867656,
+    "name": "recovery-p0-qi-lifetime",
+    "size": 34458697,
+    "sha256": "b7fbef8bba82a499128d567d7ad26c1176cbe909195f7821632d6ddb415b6f27"
+  }
+}

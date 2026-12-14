@@ -79,5 +79,9 @@
   "dsx_payload_bytes_verified": 15340,
   "dsx_commands_with_operand_observations": 6,
   "stream_contexts": 3,
-  "artifact_digest_source": "GitHub API; ZIP not independently downloaded in this review"
+  "artifact_digest_source": "independent ZIP download and SHA-256 calculation; size, CRC and SQLite integrity verified",
+  "artifact_independent_verified": true,
+  "artifact_zip_members": 11,
+  "artifact_zip_crc": "PASS",
+  "artifact_sqlite_integrity": "ok"
 }
