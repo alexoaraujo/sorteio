@@ -1,0 +1,95 @@
+{
+  "as_of": "2026-12-14",
+  "commit": "b0e0052ac252b2201a0017d7a28ac7716ace3925",
+  "run": 49347730775,
+  "job": 151860140009,
+  "artifact": {
+    "id": 16787213123,
+    "name": "recovery-residual-receivers",
+    "size": 34357723,
+    "sha256": "7b5e8a241a8f18c7a549f5076e1512151183011308b0dbe66fd6165820e2240b"
+  },
+  "pipeline": "PASS",
+  "semantic_status": "PARTIAL",
+  "new_complete_bodies": [
+    "66084BEE",
+    "66084CA3",
+    "660516EB",
+    "6609871E"
+  ],
+  "partial_prefixes": [
+    "66033098",
+    "66074B39"
+  ],
+  "new_locked_bytes": 1032,
+  "slot14_total": 250,
+  "slot14_cfg_covered": 234,
+  "slot14_linear_only": 16,
+  "local_contexts": 250,
+  "factory_direct_calls": 0,
+  "factory_local_candidates": 0,
+  "record_index_site": "66008097",
+  "factory_raw_references": [
+    "6610DCCC",
+    "6610DD0C"
+  ],
+  "secondary_factory": {
+    "entry": "6609871E",
+    "allocation_bytes": 252,
+    "constructor": "66096912",
+    "constructor_call": "6609874F",
+    "publication": "66098760",
+    "consumer": "66084C19",
+    "object_offset": "D0",
+    "back_reference_offset": "E4",
+    "ownership_confirmed": false
+  },
+  "error_converter": {
+    "entry": "660516EB",
+    "map": {
+      "7": "8007000E",
+      "FFFFFFFF": "80004005",
+      "other": "value OR 800A0000"
+    }
+  },
+  "direct_calls_by_target": {
+    "66033098": 28,
+    "66096912": 1,
+    "66084BEE": 1,
+    "66074B39": 1,
+    "660516EB": 224,
+    "6609871E": 2
+  },
+  "controls": {
+    "anchored": 32,
+    "entry_previous": 7,
+    "entry_expanded": 16,
+    "total": 32
+  },
+  "descriptor_sites": [
+    "0047D84E",
+    "004BF664",
+    "004CE333",
+    "004D42C3",
+    "004D4763",
+    "004D4EBA",
+    "004D4F09"
+  ],
+  "descriptor_value": "0040EDDC",
+  "exact_0040D8FC_observations": 0,
+  "stream_contexts": 3,
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "receiver_confirmed": false,
+  "record_factory_consumer_confirmed": false,
+  "descriptor_stream_producer_confirmed": false,
+  "designer_base_confirmed": false,
+  "equivalence_certified": false,
+  "next": [
+    "Recover 66096912 and second caller of 6609871E; resolve object +E4h back-reference and +D0h ownership",
+    "Complete 66033098 and 66074B39 including branch destinations and error propagation",
+    "Trace 66008097 indexed record through cache and indirect register dispatch; classify 16 linear-only sites without claiming CFG reachability",
+    "Trace 7 ObjectInfo 0040EDDC callsites to 0040D8FC and designer/MethodLinks",
+    "Improve 16 remaining function-entry DSX controls with ABI and interprocedural summaries; preserve 23 unresolved DSX"
+  ]
+}
