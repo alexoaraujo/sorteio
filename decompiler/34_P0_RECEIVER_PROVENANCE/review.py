@@ -34,7 +34,7 @@ def cstring(img,a):
     out=bytearray()
     for i in range(256):
         b=img.read_raw(a+i,1)
-        if b==b"\\0": return out.decode("ascii")
+        if b==bytes(1): return out.decode("ascii")
         out.extend(b)
     raise ValueError("unterminated string")
 def dir_rva(img,idx):
@@ -100,7 +100,7 @@ def main():
     require(rt.read_raw(0x660067ac,6)==bytes.fromhex("c70020a00166"),"outer table installer")
     require(rd32(rt,0x6601a020+0x14)==0x6600749b and rt.read_raw(0x6600749b,3)==bytes.fromhex("c21000"),"conditional receiver slot")
     ole=PEImage(ROOT/"decompiler/sorteio_original/OLEAUT32.DLL")
-    require(hashlib.sha1(("blob "+str(len(ole.data))+"\\0").encode()+ole.data).hexdigest()==E["oleaut_blob"],"OLEAUT blob")
+    require(hashlib.sha1(("blob "+str(len(ole.data))+chr(0)).encode()+ole.data).hexdigest()==E["oleaut_blob"],"OLEAUT blob")
     imports=import_ordinals(rt);exports=export_names(ole)
     require(imports==E["safearray_imports"] and exports==E["oleaut_exports"],"SAFEARRAY import/export crosswalk")
     md=own.cfg.decoder()
