@@ -4,7 +4,7 @@
   "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
   "raw_readback": "PASS",
   "local_objdump_review": "PASS",
-  "pipeline": "PASS_PRIOR_PENDING_REVISION3",
+  "pipeline": "PASS_PRIOR_PENDING_REVISION4",
   "semantic_status": "PARTIAL",
   "direct_call_edges_reviewed": 11,
   "receiver_wrapper_sites": [
@@ -78,7 +78,7 @@
     "dsx_pending": 23,
     "new_confirmed_dsx_calls": 0
   },
-  "revision3_ci": "PENDING",
+  "revision3_ci": "PASS",
   "revision3_raw_readback": "PASS",
   "revision3_observed_commit": "08641ddf9803ede77bf6bff5e4845b045349ce13",
   "path_specific_receiver": {
@@ -101,5 +101,42 @@
     "18": "SafeArrayGetElemsize",
     "23": "SafeArrayAccessData",
     "24": "SafeArrayUnaccessData"
+  },
+  "revision3": {
+    "validated_commit": "8fd9e15bfc6b1b77df550473325c629b296d57d8",
+    "run": 49401841919,
+    "job": 152053482169,
+    "artifact": {
+      "id": 16811429399,
+      "size": 13275,
+      "published_sha256": "c8be065ac18310a75ebb745ce559fe1a9d35be354801d342883ba2f524f1073d",
+      "independent_zip_readback": false
+    },
+    "locks": 27,
+    "direct_calls_verified": 16,
+    "stream_read_helper_instructions": 130,
+    "stream_read_helper_stops": 0,
+    "safearray_imports_verified": 4,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0
+  },
+  "revision4_ci": "PENDING",
+  "revision4_raw_readback": "PASS",
+  "hglobal_local_producer": {
+    "vtable": "6602A438",
+    "initializer": "6607C43C",
+    "stream_attach": "6607C459",
+    "stream_field": "+04h",
+    "producer_entry": "6607C97B",
+    "globalalloc_call": "6607CA2C",
+    "writer": "6607CA34",
+    "source_read_site": "6607CA4A",
+    "buffer_publication": "6607CA58",
+    "reset": "6607CA5D",
+    "reset_globalfree": "6607CA6F",
+    "destructor": "6607C483",
+    "destructor_globalfree": "6607C4A1",
+    "caller": "6607CDDC",
+    "original_descriptor_proven": false
   }
 }
