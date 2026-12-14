@@ -1,0 +1,11 @@
+site,operation,evidence,interpretation,status
+66008097,"load type record","mov eax,[edi*4+6601A2C0]","record pointer by index","verified"
+660080B9,"load cache","mov esi,[edi*4+6610F080]","cache by index","verified"
+660080C8,"cache miss","push edi; push eax; call 66008109","build metadata object","verified"
+66008109,"wrapper","calls 6600811E with five args","metadata initializer wrapper","verified"
+6600811E,"allocation","HeapAlloc(6610E6C8,8,114h)","new zeroed metadata object","verified"
+660088AA,"new object field","mov ecx,[ebx+14h]","method-link pointer array of new object","verified"
+660088BD,"resolve item","push edi; push ebx; call 66008C0A","resolve indexed method entry","verified"
+66008C0A,"method lookup","[object vtable+20h][index], flags at object+E8h","method-link resolver","verified"
+6610DCCC,"static record +14h","66085131","factory pointer; no consumer in this path","pending"
+6610DD0C,"static record +14h","66085131","factory pointer; no consumer in this path","pending"

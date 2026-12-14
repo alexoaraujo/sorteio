@@ -1,0 +1,18 @@
+{
+  "base": "69bbb3596d2cb9633e4f41a317ad85f116067fe4",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "lookup": "66008097",
+  "initializer_wrapper": "66008109",
+  "initializer": "6600811E",
+  "method_link_resolver": "66008C0A",
+  "heap_alloc_iat": "660010D0",
+  "heap_size": "0x114",
+  "heap_flags": "0x8",
+  "new_object_method_array_offset": "0x14",
+  "static_record_factory_fields": [
+    "6610DCCC",
+    "6610DD0C"
+  ],
+  "static_record_factory_consumer": "unresolved",
+  "dynamic_execution": false
+}

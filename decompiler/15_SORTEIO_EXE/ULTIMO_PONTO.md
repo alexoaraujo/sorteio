@@ -430,3 +430,18 @@ Identificar import 660019E0 e fallback QI do callback; CFG 6606CAFB/6606C74D; co
 ## PRÓXIMO PONTO DE RETOMADA
 
 Resolver CFG e ABI do callback 66050EC1, validar entradas sobrepostas F12/F04/EE4 e comparar call sites 6605114C/66051183/66051266/660512E2; rastrear def-use do campo +14h 6610DCCC/6610DD0C até seu call indireto; desmontar 6606D4F3 e receptor; seguir 6605A3E8/6605A403 até descriptor 0040D8FC e IStream. Depois continuar 23 comandos DSX e MethodLinks +6F8/+6FC. 1470 avaliações VB6 previstas/0 executadas. Preservar fontes funcionais, binários e histórico.
+
+
+## Rastreio do cache de MethodLinks e do call site 6606D4F3
+
+[Cache/MethodLinks](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_FACTORY_CACHE_CONSUMER.md), [trace](03_CONTRATOS/DE_FACTORY_CACHE_CONSUMER_TRACE.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_FACTORY_CACHE_CONSUMER.json). 66008097 lê registros de 6601A2C0 e cache 6610F080; 6600811E cria objeto 114h e popula array novo+14h via 66008C0A. Isso NÃO prova consumo dos campos estáticos 6610DCCC/6610DD0C; +14h factory ainda pendente.
+
+[Receptor dinâmico](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_DYNAMIC_VTABLE_6606D4F3.md), [cadeia](03_CONTRATOS/DE_DYNAMIC_VTABLE_6606D4F3_TRACE.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_DYNAMIC_VTABLE_6606D4F3.json). Corrigido: 6606D4F3 é CALL [EAX+30h] dentro de 6606D477, não vtable. Companion slot +34h em 6606D4D7. Chamador 6605AF0C -> 6605AE3D -> 6606484B; receptor é retorno de 660A5D65 a partir de [ESI+34h]. IID ainda pendente.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+1. Resolver IID/contrato do objeto retornado por 660A5D65 e slots dinâmicos +30h/+34h.
+2. Encontrar o consumidor real dos campos estáticos +14h 6610DCCC/6610DD0C, sem confundir com o array +14h do objeto novo em 6600811E.
+3. Desmontar 6605A3E8/6605A403 até descriptor 0040D8FC e completar o vínculo IStream.
+4. Retomar 23 comandos DSX e MethodLinks +6F8/+6FC.
+5. Validar equivalência VB6: 1470 previstas/0 executadas. Preservar fontes funcionais, binários e histórico; sincronizar os dois espelhos.

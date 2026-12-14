@@ -1,0 +1,8 @@
+site,operation,caller,receiver_source,argument,status
+6606D4D7,"call [EAX+34h]",6606D477,"[EBP+0Ch] resolved pointer","0x2D plus local pointer","verified call site"
+6606D4F3,"call [EAX+30h]",6606D477,"[EBP+0Ch] resolved pointer","0x2D plus local pointer","verified call site"
+6606D477,"function RET 0Ch",6605AF0C,"two identical resolved pointers","args at +8/+0C","verified"
+6605AE3D,"function",66064895,"EDI=[EBP+8], result of 660A5D65","result pointer passed twice to 6606D477","verified"
+6606484B,"resolver caller",66064895,"base object [ESI+34h] -> 660A5D65","WORD [ESI+0CCh] also passed","verified"
+660A5D65,"metadata lookup","6606484B","pointer from [ESI+34h]","returns indexed metadata pointer","partial"
+6606D4F3,"old label","n/a","not a vtable address","indirect call [EAX+30h]","corrected"

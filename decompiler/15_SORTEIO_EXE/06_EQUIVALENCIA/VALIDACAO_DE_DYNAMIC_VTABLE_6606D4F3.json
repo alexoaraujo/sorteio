@@ -1,0 +1,19 @@
+{
+  "base": "69bbb3596d2cb9633e4f41a317ad85f116067fe4",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "callsite": "6606D4F3",
+  "enclosing_function": "6606D477",
+  "slot_offset": "0x30",
+  "companion_callsite": "6606D4D7",
+  "companion_slot": "0x34",
+  "direct_callers_6606d477": [
+    "6605AF0C"
+  ],
+  "direct_callers_6605ae3d": [
+    "66064895"
+  ],
+  "receiver_resolver": "660A5D65",
+  "receiver_iid": "unresolved",
+  "old_vtable_label": "withdrawn",
+  "dynamic_execution": false
+}
