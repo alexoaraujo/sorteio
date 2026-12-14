@@ -1,0 +1,33 @@
+{
+  "as_of": "2026-12-14",
+  "observed_commit": "4066173989347db56fc7b8aa69633691555dd06a",
+  "pipeline": "PENDING",
+  "semantic_status": "PARTIAL",
+  "priority_status": {
+    "cold_1_3": "RAW_REVIEWED_CI_PENDING",
+    "lookup_4": "RAW_REVIEWED_CI_PENDING",
+    "insertion_5": "RAW_REVIEWED_CI_PENDING",
+    "host_creation_6": "PARTIAL_CONDITIONAL",
+    "factory_7": "PARTIAL_CONDITIONAL",
+    "nonnull_allocator_8": "TYPE20_CONDITIONAL_RAW_REVIEWED",
+    "resource_9": "BLOCKED_LINK",
+    "methodlinks_10": "PUBLIC_BASE_UNRESOLVED",
+    "dsx_11": "23_PENDING"
+  },
+  "type20_owner": {
+    "constructor": "6604DE99",
+    "table": "66028A80",
+    "owner_subinterface_offset": 28,
+    "owner_subinterface_table": "660289D0",
+    "owner_init": "6604F2D3",
+    "owner_qi_delegate": "6604DF57",
+    "conditional": true
+  },
+  "descriptor_stream_producer_confirmed": false,
+  "receiver_confirmed": false,
+  "ownership_confirmed": false,
+  "designer_base_confirmed": false,
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "equivalence_certified": false
+}
