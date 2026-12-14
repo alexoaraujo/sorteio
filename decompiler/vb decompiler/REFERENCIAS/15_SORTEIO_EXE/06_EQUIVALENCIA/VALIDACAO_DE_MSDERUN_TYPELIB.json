@@ -1,6 +1,6 @@
 {
   "base": "89ce396d785e7808a38135e9067499febe5b495f",
-  "msderun_blob": "5e61fcca430e93a4e7c420c31d1dcbb63446d534",
+  "msderun_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
   "resource": {
     "type": "TYPELIB",
     "id": 1,
@@ -63,5 +63,6 @@
   "dsx_pending": 23,
   "methodlinks_pending": 2,
   "vb6_planned": 1470,
-  "vb6_executed": 0
+  "vb6_executed": 0,
+  "msderun_size": 136194
 }

@@ -458,3 +458,8 @@ Resolver CFG e ABI do callback 66050EC1, validar entradas sobrepostas F12/F04/EE
 3. Vincular o caminho específico ao descriptor 0040D8FC e aos 6605A3E8/6605A403.
 4. Resolver consumidor +14h dos registros 6610DCCC/6610DD0C, receptor 6606D4F3 (call site) e IID dinâmico de 660A5D65.
 5. Continuar 23 comandos DSX, MethodLinks +6F8/+6FC e 1470 avaliações VB6 (0 executadas). Preservar código funcional, binários e histórico.
+
+
+## Correção de integridade do artefato TypeLib
+
+Corrigidos tamanho e blob de origem de Sorteio/MSDERUN.DLL na validação: 136194 bytes, blob c5c130af8992bc7558a7863a546f5d4fa3bd965b. O recurso extraído permanece TYPELIB/1/1033, 4792 bytes, blob ea3a650f3a6a9c704f2cbe5da4e64f99b033053b. Nenhuma mudança no binário original.
