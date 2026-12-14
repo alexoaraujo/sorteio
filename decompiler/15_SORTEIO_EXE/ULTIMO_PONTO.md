@@ -310,3 +310,12 @@ Rastrear origem do IStream por 660454BC/66074D0B, desmontar 660693AC/660CAAD9/66
 ## PRÓXIMO PONTO DE RETOMADA
 
 Desmontar 66033014, 660CC8BF, 660CA411, 660CA747; rastrear IStream antes de 66044A97/66044CA4 e 66074D25; def-use dos 104 candidatos late binding restantes e 11 descritores Recordset. Manter prioridade de MethodLinks DE e ligação stream a 0040D8FC até prova.
+
+
+## Revisão auxiliares de construção e Recordset
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CONTROL_MEMBER.md), [pseudocódigo](02_CODIGO/DATAENVIRONMENT/PSEUDOCODIGO_DE_CONTROL_MEMBER.md), [edges](03_CONTRATOS/DE_CONTROL_MEMBER_EDGES.csv), [assinaturas](03_CONTRATOS/DE_CONTROL_MEMBER_SIGNATURES.csv), [late binding](03_CONTRATOS/DE_LATE_CALL_FLOW_SHAPES.csv), [Recordsets](03_CONTRATOS/DE_RECORDSET_MEMBER_MAP.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_CONTROL_MEMBER.json). 660CA20E lê ControlInfo[i-1]+0Ch, 11/11 descritores estruturais confirmados; 85/16/3 formas das 104 chamadas, sem novos sites DSX. 23 pendentes, +6F8/+6FC candidatos, 1470/0 VB6.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Desmontar 66009740, 6600950D, 660CA22C, 660CC866, 660CC8A1, 66085219; rastrear origem do IStream antes de 66044A56/66074B39; resolver 16 cadeias Variant, 3 casos residuais e 85 formas de controle. Vincular os 11 Recordsets aos receptores e 12 comandos sem Recordset aos sites; MethodLinks DE ainda candidatos. Preservar demais prioridades e fontes funcionais.

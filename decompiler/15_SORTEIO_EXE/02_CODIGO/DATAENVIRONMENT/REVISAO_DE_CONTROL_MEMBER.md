@@ -1,0 +1,18 @@
+# Revisão auxiliares de construção e Recordset
+Base deea80f18e69c4aca20f45823f56c822da973e17. Runtime 794c35890febf980e4d86402a72bb58d83139110; PE 5019e05de395fb5f3878bb2cc6ec959b7fc03f49. Leitura estática de recortes x86, cálculo rel32 e padrões de instruções em janelas. Nenhuma execução COM/SQL/VB6. Não é CFG completo.
+## 66033014
+Chama 66009740 em 66033017. ESI=this; grava arg1 em +28h e arg2 em +30h. Instala vtables finais +0=660281F0, +4=660281E0, +0C=660281D0, +10=660281C0, +14=660281A8, +18=66028190, +1C=66028180, +20=66028170, precedidas de stores temporários; chama auxiliar e retorna this, RET 8. Não prova builder de designer.
+## 660CC8BF
+Lê [this+8] ObjectInfo, segue [ObjectInfo+4] e tabela +30h, índice WORD +2, stride 30h; lê campos +8/+0Ch da entrada. Chama 6600950D nos caminhos 660CC8E6/660CC946 e 6600653D em 660CC919; publica ponteiro em [ESI]. Caminho falha/limpeza chama 6600B0D0. Sem nomes COM atribuídos aos helpers não resolvidos.
+## 660CA411 e 660CA20E
+660CA42A -> 660CA20E: índice de controle baseado em 1; índice 0 retorna FFFFFFFF. Para índice i não zero, lê DWORD [ObjectInfo+5Ch][i*28h-1Ch], equivalente a ControlInfo[i-1]+0Ch. Isso identifica o membro (DISPID ou identificador codificado), não o slot absoluto de MethodLinks. 660CA435/441 consultam filtros 660CC866/660CC8A1; caminhos de interface e 660CA4A9 -> 660CA22C com temporários e Release. Contrato completo das interfaces ainda pendente.
+## 660CA747
+Enumera registros de ObjectInfo (WORD +58h, tabela +5Ch, stride 28h); testa DISPID -1 e flags em registro; 660CA7B2 -> 660CC866. Há chamadas indiretas +18h com argumento IID_NULL, membro negativo, flags e temporários, compatíveis com IDispatch::Invoke em caminho de inicialização/evento, sem atribuição definitiva de receptor. Caminhos 660CA840/845, 660CA85B/864 e 660CA902/907/921/936 catalogados. Não confundir evento com comando DSX.
+## IStream
+660458DE -> 66044A56, repassa stream [EBP+0Ch], seletor EBX e &local -8. Caminho 660458C8 -> 66044B21 antes disso. 66085219 -> 66074B39, cujo arg2 [EBP+0Ch] é entregue ao auxiliar AddRef 66054389 em 66074D0B; 66074D25 repassa referência a 66075130. Origem antes desses frames e ligação 0040D8FC ainda pendentes.
+## 104 late binding
+85 padrões diretos de acesso por Me ([EBP+8], carga vtable, push receptor, CALL disp32, __vbaObjSet, late helper); 85 têm checagem de consistência de registradores pelo padrão restrito; 61 associados a controles no catálogo completo de três formulários. 16 cadeias de Variant (__vba... IAT 004011C4 seguida por 004010FC), 3 outros padrões. Imediatos de 8/32 bits registrados como candidatos; não afirmar significado de propriedade sem ABI. Inventário B complementa módulo de 11 linhas antes sem nome. Nenhum novo site DSX comprovado.
+## 11 Recordsets
+Todos os 11 pendentes com Recordset declarada vinculados por membro, índice 1-based, offset de instância, registro e descriptor com owner 0040EDDC. 11/11 checagens de campos originais, inclusive cópia do membro em +24h e backrefs descriptor+4/+8. O contrato 660CA20E explica a leitura do membro; não prova uma chamada concreta. 12 restantes não têm Recordset declarado. 23 pendentes, 32 sites/11 comandos anteriores, +6F8/+6FC candidatos, 1470 avaliações previstas/0 executadas. Fontes funcionais preservadas.
+## Retomada
+66009740, 6600950D, 660CA22C, 660CC866, 660CC8A1 e 66085219; seguir origem do IStream antes de 660457D0/66074B39, revisar 16 cadeias Variant e 3 casos residuais e confirmar semântica das 85 formas de controle. Ligar owner real aos 11 Recordsets e 12 comandos sem Recordset. Preservar MethodLinks pendentes.
