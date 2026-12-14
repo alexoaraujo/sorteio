@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-12-14",
+  "observed_commit": "da4a5696478b6f308d1be30d800bf969249fdfd7",
+  "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "previous_artifact": 16791601594,
+  "local_validation": "original PE bytes, relative destination arithmetic, GUID reads and embedded DSX comparison; no local Capstone/objdump run",
+  "pipeline": "PENDING_READBACK",
+  "semantic_status": "PARTIAL",
+  "locked_regions": 19,
+  "locked_bytes": 2295,
+  "iid_values": [
+    {
+      "va": "0x6601a0f0",
+      "iid": "00000000-0000-0000-C000-000000000046"
+    },
+    {
+      "va": "0x66030710",
+      "iid": "00020400-0000-0000-C000-000000000046"
+    },
+    {
+      "va": "0x66030760",
+      "iid": "9BFBBC02-EFF1-101A-84ED-00AA00341D07"
+    },
+    {
+      "va": "0x66030ab0",
+      "iid": "0000010E-0000-0000-C000-000000000046"
+    },
+    {
+      "va": "0x66030820",
+      "iid": "0000010D-0000-0000-C000-000000000046"
+    },
+    {
+      "va": "0x660307e0",
+      "iid": "0000010A-0000-0000-C000-000000000046"
+    },
+    {
+      "va": "0x66030910",
+      "iid": "0000011B-0000-0000-C000-000000000046"
+    }
+  ],
+  "descriptor_readback": {
+    "va": "0040D8FC",
+    "length": 80,
+    "resource_pointer": "0x4283ec",
+    "payload_va": "00428487",
+    "dsx_size": 15356,
+    "pe_payload_size": 15340,
+    "dsx_inserted_zero_bytes": 16,
+    "byte_differences": 0,
+    "objectinfo": "0040EDDC",
+    "methodlink_table": "0x40f1a8",
+    "methodlink_count": 2
+  },
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "ownership_confirmed": false,
+  "receiver_confirmed": false,
+  "designer_base_confirmed": false,
+  "descriptor_stream_producer_confirmed": false,
+  "equivalence_certified": false
+}

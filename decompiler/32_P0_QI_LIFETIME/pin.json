@@ -1,0 +1,11 @@
+{
+  "run": 49352475758,
+  "job": 151877226164,
+  "commit": "da4a5696478b6f308d1be30d800bf969249fdfd7",
+  "artifact": {
+    "id": 16791601594,
+    "name": "recovery-p0-ownership",
+    "size": 34420506,
+    "sha256": "e17bca28743bbcd8f8a1fa5d80dbb8a01bf3e6cc78ee8e7184e71328ebb074b9"
+  }
+}

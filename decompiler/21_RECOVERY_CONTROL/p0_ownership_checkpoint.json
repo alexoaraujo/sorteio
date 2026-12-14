@@ -4,7 +4,7 @@
   "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
   "previous_artifact": 16791765104,
   "local_validation": "objdump on fetched original ranges; PE import and vtable reads",
-  "pipeline": "PENDING_READBACK",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
   "locked_regions": 14,
   "locked_bytes": 925,
@@ -25,5 +25,26 @@
   "receiver_confirmed": false,
   "designer_base_confirmed": false,
   "descriptor_stream_producer_confirmed": false,
-  "equivalence_certified": false
+  "equivalence_certified": false,
+  "validated_commit": "da4a5696478b6f308d1be30d800bf969249fdfd7",
+  "run": 49352475758,
+  "job": 151877226164,
+  "artifact": {
+    "id": 16791601594,
+    "name": "recovery-p0-ownership",
+    "size": 34420506,
+    "sha256": "e17bca28743bbcd8f8a1fa5d80dbb8a01bf3e6cc78ee8e7184e71328ebb074b9"
+  },
+  "tests_passed": 4,
+  "complete_body_regions": 8,
+  "imports_verified": 6,
+  "vtable_pointers_verified": 12,
+  "focus_cfg_entries": 4,
+  "focus_cfg_stops": 0,
+  "residual_sites": 16,
+  "residual_structural_hits": 0,
+  "methodlink_pointers_verified": 122,
+  "dsx_entry_controls_previous": 16,
+  "stream_contexts": 3,
+  "artifact_digest_source": "GitHub API; independent ZIP rehash pending workflow 18"
 }
