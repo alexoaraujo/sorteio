@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "b2d7f9e91f575ddc34bf93d89760c2b2410f425e",
+  "observed_commit": "e579f8d67381b9cf54a56faae38da7e229020cff",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -22,7 +22,13 @@
     "residual_pseudocode_candidates": 0,
     "batch_artifacts_available": 44,
     "msvbvm60_ghidra_candidates": 4793,
-    "msvbvm60_autoanalysis": "timeout"
+    "msvbvm60_autoanalysis": "timeout",
+    "batch_artifacts_verified": 44,
+    "batch_records": 559952,
+    "ghidra_functions": 20206,
+    "ghidra_flows": 236132,
+    "linear_edges": 293161,
+    "typed_records_total": 561368
   },
   "milestones": [
     {
@@ -43,15 +49,15 @@
       "id": "03",
       "priority": "P0",
       "name": "Base de conhecimento",
-      "state": "PARTIAL",
-      "evidence": "49325059793: 1416 historical records; new pinned batch import implemented, CI pending"
+      "state": "PASS",
+      "evidence": "49335812003 / 151817188937 / artifact 16779543513: 44/44 archives, 42/42 checkpoints, 559952 batch + 1416 historical records"
     },
     {
       "id": "04",
       "priority": "P0",
       "name": "COM",
       "state": "PARTIAL",
-      "evidence": "49310943083 aprovado; receptores e MethodLinks em aberto"
+      "evidence": "Global candidate graph implemented over verified Marco 03; CI pending; no receiver promotion"
     },
     {
       "id": "05",

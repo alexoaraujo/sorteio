@@ -1,0 +1,16 @@
+{
+  "source_commit": "e579f8d67381b9cf54a56faae38da7e229020cff",
+  "source_run": 49335812003,
+  "knowledge": {
+    "id": 16779543513,
+    "name": "recovery-batch-knowledge",
+    "size": 27040141,
+    "sha256": "8c79c0d3d0be6d58e699c593f1a4bdfd57faea0718aefacefa47810df712925f"
+  },
+  "receiver": {
+    "id": 16775355386,
+    "name": "recovery-receiver-review",
+    "size": 1073312,
+    "sha256": "9f6584594306a043f062ca246fc658c39b7162d32e23247c156f684a32c3a65e"
+  }
+}

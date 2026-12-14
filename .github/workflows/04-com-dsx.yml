@@ -8,9 +8,11 @@ on:
       - 'decompiler/17_BASE_CONHECIMENTO/test_com_dsx_graph.py'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/**'
       - 'decompiler/sorteio_original/Sorteio.exe'
+      - 'decompiler/24_COM_GLOBAL/**'
       - '.github/workflows/04-com-dsx.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   graph:
     runs-on: ubuntu-latest
@@ -31,4 +33,27 @@ jobs:
         with:
           name: recovery-com-dsx
           path: ${{ runner.temp }}/com-dsx/
+          if-no-files-found: error
+  global:
+    if: github.ref == 'refs/heads/decompiler'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Global COM tests
+        run: python -m unittest discover -s decompiler/24_COM_GLOBAL -p 'test_*.py' -v
+      - name: Build global COM candidate graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python decompiler/24_COM_GLOBAL/global_com.py --out "$RUNNER_TEMP/com-global"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: recovery-com-global
+          path: ${{ runner.temp }}/com-global/
           if-no-files-found: error
