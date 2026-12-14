@@ -28,6 +28,14 @@
     "Sorteio/MSDERUN.DLL",
     "decompiler/MDAC_TYP_extraido/internos/externo/mdactwo/MSADO15.DLL",
     "Sorteio/ctrlCartela15.ocx",
-    "Sorteio/ctrlPainel.ocx"
+    "Sorteio/ctrlPainel.ocx",
+    "Sorteio/SSLstBar.ocx",
+    "Sorteio/gtdate32.ocx",
+    "Sorteio/ssa3d30.ocx",
+    "Sorteio/ssdw3bo.ocx",
+    "Sorteio/tidate6.ocx",
+    "Sorteio/tinumb6.ocx",
+    "Sorteio/titime6.ocx",
+    "Sorteio/todg6.ocx"
   ]
 }

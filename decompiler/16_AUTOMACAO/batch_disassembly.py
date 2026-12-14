@@ -12,6 +12,7 @@ import sqlite3
 import subprocess
 import sys
 import capstone as cs
+from evidence_checkpoint import seal, verify, checkout, dump_json
 from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_INVALID
 import pefile
 from recovery_engine import build, digest, require, rows
@@ -72,13 +73,13 @@ def flow(ins, base, size, imports):
             "target_va": target, "target_rva": dst, "iat_rva": iat, "import_symbol": symbol,
             "bytes": bytes(ins.bytes).hex(), "operand": ins.op_str}
 
-def analyze(path, out, objdump, db, historical, ghidra):
+def disassemble(path, out, objdump, db):
     sha = digest(path)
     pe = pefile.PE(str(path))
     require(pe.FILE_HEADER.Machine == 0x14c and pe.OPTIONAL_HEADER.Magic == 0x10b, "expected x86 PE32")
     base, size = pe.OPTIONAL_HEADER.ImageBase, pe.OPTIONAL_HEADER.SizeOfImage
     imports = iat_map(pe)
-    out.mkdir(parents=True, exist_ok=False)
+    out.mkdir(parents=True, exist_ok=True)
     text = subprocess.check_output([objdump, "-D", "-Mintel", "--insn-width=16", str(path)], text=True, errors="replace")
     (out / "objdump.asm").write_text(text, encoding="utf-8")
     independent = objdump_bytes(text)
@@ -126,64 +127,100 @@ def analyze(path, out, objdump, db, historical, ghidra):
     (out / "seeds.json").write_text(json.dumps(seeds, indent=2), encoding="utf-8")
     seed_file = out / "seeds.txt"
     seed_file.write_text("".join(f"{x['rva']:X}\n" for x in seeds), encoding="ascii")
-    # Ghidra analysis is read-only with respect to original. Use one disposable project per binary.
+    return {"binary_sha256":sha,"path":path.relative_to(ROOT).as_posix(),
+            "image_base":base,"image_size":size,"imports":len(imports),"linear_edges":edge_count,
+            "inventoried_entries":len(seeds),**counts}
+
+def decompile(path,out,ghidra,disassembly):
+    verify(disassembly,ROOT,path.relative_to(ROOT).as_posix(),"disassembly")
     projects = out / "ghidra_project"
     projects.mkdir()
-    with (out / "ghidra.log").open("w", encoding="utf-8") as log:
-        subprocess.run([ghidra, str(projects), "recovery", "-import", str(path),
-                        "-scriptPath", str(HERE), "-analysisTimeoutPerFile", "300",
-                        "-postScript", "RecoveryExport.java", str(out), str(seed_file),
-                        "-deleteProject"], stdout=log, stderr=subprocess.STDOUT, check=True, timeout=900)
-    require((out / "ghidra_functions.tsv").is_file() and (out / "ghidra_complete.txt").is_file(),
-            "Ghidra export missing; inspect ghidra.log")
-    gcount = sum(1 for _ in (out / "ghidra_functions.tsv").open(encoding="utf-8")) - 1
-    require(gcount > 0, "Ghidra returned no functions")
-    return {"binary_sha256":sha,"path":str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
-            "image_base":base,"image_size":size,"imports":len(imports),"linear_edges":edge_count,
-            "inventoried_entries":len(seeds),"ghidra_functions":gcount,**counts}
+    with (out / "ghidra.log").open("w",encoding="utf-8") as log:
+        subprocess.run([ghidra,str(projects),"recovery","-import",str(path),
+                        "-scriptPath",str(HERE),"-analysisTimeoutPerFile","300",
+                        "-postScript","RecoveryExport.java",str(out),str(disassembly/"seeds.txt"),
+                        "-deleteProject"],stdout=log,stderr=subprocess.STDOUT,check=True,timeout=900)
+    require((out/"ghidra_functions.tsv").is_file() and (out/"ghidra_complete.txt").is_file(),"incomplete Ghidra")
+    import shutil
+    shutil.rmtree(projects)
+    with (out/"ghidra_functions.tsv").open(encoding="utf-8") as f:
+        count = sum(1 for _ in f)-1
+    require(count>0,"Ghidra returned no functions")
+    return {"ghidra_functions":count,"scope":"candidate pseudocode, not certified source"}
+
+def contracts(path,out):
+    pe = pefile.PE(str(path))
+    require(pe.FILE_HEADER.Machine==0x14c and pe.OPTIONAL_HEADER.Magic==0x10b,"expected x86 PE32")
+    imports = [{"iat_va":va,"symbol":name} for va,name in sorted(iat_map(pe).items())]
+    exports = [{"ordinal":x.ordinal,"rva":x.address,
+                "name":x.name.decode("ascii","replace") if x.name else None,
+                "forwarder":x.forwarder.decode("ascii","replace") if x.forwarder else None}
+               for x in getattr(getattr(pe,"DIRECTORY_ENTRY_EXPORT",None),"symbols",[])]
+    resources = []
+    def walk(directory,parts):
+        for entry in directory.entries:
+            names = parts+[str(entry.name) if entry.name is not None else str(entry.id)]
+            if hasattr(entry,"directory"):
+                walk(entry.directory,names)
+            elif hasattr(entry,"data"):
+                data = entry.data.struct
+                resources.append({"path":names,"rva":data.OffsetToData,"size":data.Size})
+    if hasattr(pe,"DIRECTORY_ENTRY_RESOURCE"):
+        walk(pe.DIRECTORY_ENTRY_RESOURCE,[])
+    dump_json(out/"contracts.json",{"imports":imports,"exports":exports,"resources":resources,
+              "scope":"PE declarations and resource locations only; COM signatures not inferred"})
+    return {"imports":len(imports),"exports":len(exports),"resources":len(resources)}
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", required=True, type=pathlib.Path)
-    ap.add_argument("--objdump", required=True)
-    ap.add_argument("--ghidra", required=True)
+    ap.add_argument("--out",required=True,type=pathlib.Path)
+    ap.add_argument("--target",required=True,choices=LOCK["targets"])
+    ap.add_argument("--phase",required=True,choices=("contracts","disassembly","decompilation"))
+    ap.add_argument("--objdump")
+    ap.add_argument("--ghidra")
+    ap.add_argument("--disassembly",type=pathlib.Path)
     args = ap.parse_args()
+    path = ROOT/args.target
+    require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT),"invalid source")
     out = args.out.resolve()
-    require(not out.is_relative_to(ROOT), "batch output must be external to the repository")
-    require(not out.exists(), "use a fresh output directory")
-    out.mkdir()
+    require(not out.is_relative_to(ROOT) and not out.exists(),"use fresh external output")
+    before,commit = digest(path),checkout(ROOT)
+    out.mkdir(parents=True)
     versions = check_python_toolchain()
-    print(json.dumps(versions), flush=True)
-    objver = subprocess.check_output([args.objdump,"--version"], text=True).splitlines()[0]
-    require(re.search(r"\b2\.47\b", objver), "objdump version mismatch")
-    versions.update(python=sys.version, objdump=objver, ghidra_expected=LOCK["ghidra"]["version"])
-    (out / "versions.json").write_text(json.dumps(versions, indent=2), encoding="utf-8")
-    summary = build(ROOT, out / "inventory")
-    # Existing verified map and procedure disassembly remain an independent gate.
-    subprocess.run([sys.executable, str(ROOT / "decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/desmontar_pe.py"),
-                    "--exe", str(ROOT / "Sorteio/Sorteio.exe"), "--output", str(out / "historical_objdump"),
-                    "--objdump", args.objdump], check=True)
-    db = sqlite3.connect(out / "inventory/recovery.sqlite")
-    results = []
-    try:
-        db.execute("CREATE TABLE IF NOT EXISTS batch_edges (binary_sha256 TEXT, source_rva INTEGER, kind TEXT, classification TEXT, target_rva INTEGER, import_symbol TEXT, data TEXT)")
-        db.execute("CREATE INDEX IF NOT EXISTS batch_edges_src ON batch_edges(binary_sha256,source_rva)")
-        for name in LOCK["targets"]:
-            p = ROOT / name
-            result = analyze(p, out / p.name, args.objdump, db, out / "historical_objdump", args.ghidra)
-            results.append(result)
-            with (out / p.name / "edges.csv").open(encoding="utf-8", newline="") as f:
+    versions.update(python=sys.version,ghidra_expected=LOCK["ghidra"]["version"])
+    if args.phase=="contracts":
+        result = contracts(path,out)
+    elif args.phase=="disassembly":
+        require(args.objdump,"--objdump required")
+        objver = subprocess.check_output([args.objdump,"--version"],text=True).splitlines()[0]
+        require(re.search(r"\b2\.47\b",objver),"objdump version mismatch")
+        versions["objdump"] = objver
+        build(ROOT,out/"inventory")
+        if args.target=="Sorteio/Sorteio.exe":
+            subprocess.run([sys.executable,str(ROOT/"decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/desmontar_pe.py"),
+                            "--exe",str(path),"--output",str(out/"historical_objdump"),"--objdump",args.objdump],check=True)
+        db = sqlite3.connect(out/"inventory/recovery.sqlite")
+        try:
+            result = disassemble(path,out,args.objdump,db)
+            db.execute("CREATE TABLE batch_edges (binary_sha256 TEXT, source_rva INTEGER, kind TEXT, classification TEXT, target_rva INTEGER, import_symbol TEXT, data TEXT)")
+            db.execute("CREATE INDEX batch_edges_src ON batch_edges(binary_sha256,source_rva)")
+            with (out/"edges.csv").open(encoding="utf-8",newline="") as f:
                 db.executemany("INSERT INTO batch_edges VALUES(?,?,?,?,?,?,?)",
                                ((r["binary_sha256"],int(r["source_rva"]),r["kind"],r["classification"],
                                  int(r["target_rva"]) if r["target_rva"] else None,r["import_symbol"],json.dumps(r))
                                 for r in csv.DictReader(f)))
             db.commit()
-            print(json.dumps(result), flush=True)
-        require(db.execute("PRAGMA integrity_check").fetchone()[0] == "ok", "SQLite integrity")
-    finally:
-        db.close()
-    result = {"inventory":summary,"binaries":results,"scope":"linear candidates and Ghidra analysis; indirect targets unresolved; no runtime execution or equivalence"}
-    (out / "batch_summary.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+            require(db.execute("PRAGMA integrity_check").fetchone()[0]=="ok","SQLite integrity")
+        finally:
+            db.close()
+    else:
+        require(args.ghidra and args.disassembly,"--ghidra and --disassembly required")
+        result = decompile(path,out,args.ghidra,args.disassembly.resolve())
+    dump_json(out/"versions.json",versions)
+    dump_json(out/"summary.json",result)
+    seal(out,ROOT,args.target,args.phase,before,commit)
+    verify(out,ROOT,args.target,args.phase)
+    print(json.dumps(result),flush=True)
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
