@@ -1,0 +1,352 @@
+{
+  "source_commit": "63358b47abfcc8f379c7cf1dd00cbd78ad21ae2b",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "ranges": {
+    "forwarder": [
+      [
+        1711606953,
+        1711606965
+      ]
+    ],
+    "thread_key": [
+      [
+        1711314524,
+        1711314549
+      ]
+    ],
+    "lookup": [
+      [
+        1711314549,
+        1711314635
+      ],
+      [
+        1711402080,
+        1711402089
+      ]
+    ],
+    "bucket_factory": [
+      [
+        1711287869,
+        1711287894
+      ]
+    ],
+    "bucket_insert": [
+      [
+        1711290446,
+        1711290477
+      ],
+      [
+        1711388762,
+        1711388770
+      ]
+    ],
+    "next_node": [
+      [
+        1711289691,
+        1711289695
+      ]
+    ],
+    "record_factory": [
+      [
+        1711606965,
+        1711607032
+      ]
+    ],
+    "record_init": [
+      [
+        1711308597,
+        1711308655
+      ],
+      [
+        1711389958,
+        1711389970
+      ]
+    ],
+    "registry_insert": [
+      [
+        1711308369,
+        1711308509
+      ],
+      [
+        1711402046,
+        1711402080
+      ]
+    ],
+    "registered_constructor": [
+      [
+        1711769204,
+        1711769259
+      ]
+    ],
+    "registration_pair": [
+      [
+        1711652194,
+        1711652391
+      ]
+    ],
+    "find_registration": [
+      [
+        1711655247,
+        1711655279
+      ]
+    ],
+    "registration_caller": [
+      [
+        1711767561,
+        1711767779
+      ]
+    ],
+    "qi": [
+      [
+        1711595351,
+        1711596324
+      ]
+    ]
+  },
+  "locks": {
+    "66009675": "558bec515356578bf98d4dfc33f68d472450e8a09effff8b5d088bc383e0078b4c870485c974148b01ff50108bf085f67409395e140f85b05501008b450c8d4dfc8930e8a29effff33c05f85f65e5b0f95c0c9c20800",
+    "66032176": "e82eeb010085c074108b45148b402085c0740650e8ea2202008bc65e5dc21000558bec83ec3c538b5d0c56578d45f433ff508bcb897d",
+    "66078009": "558bec83ec0c8b4d088365fc008d45f8568b711050e82a16f9ff85c0750ab805000a805ec9c204008b45f8578b7e5453c7402801000000897df48b3785f60f848c00000003f7f646392074148b4d088d46146a1350e8f859ffff8bd885db75048b36ebd88b3dc8e610666a206a0857ff15d010006685c0744c893883c00485c07443668b4e38518bc8ff7508ff7610e8d70500008bf885ff742f5753e8b83cfeffff7610ff7508e89a48feff804b2c048947148b076a0157ff50108b368b7df4e977ffffff33ffebcdc745fc0e0007808b45fc5b5fe949ffffff",
+    "66078674": "8bc1668b4c240c668948108b4c24088948188b4c2404c7400498a10266c70070a10266c7400450a1026689480cc7400801000000c20c00",
+    "66050CA9": "ff742404e8aa89fbffc20400",
+    "6600965C": "568bf1ff15c8100066ff7424088bce50e8040000005ec20400",
+    "6601EC60": "8b068bcee935aafeff",
+    "66002E3D": "837c2404008bc17407c740046893016683600800c700409301",
+    "6600384E": "8b44240485c074148b510889410885d28950080f85f37f010089480cc20400",
+    "6601B85A": "89420ce90580feff",
+    "6600355B": "8b4108c3",
+    "66050CB5": "5356578b3dc8e610666a286a088bd957ff15d01000668bf033c03bf07421893e83c6043bf0741850538bcec74604208b0266e84972fbffc706e88a02668bc65f5e5bc3",
+    "66007F35": "837c240800568bf10f85c33d01006a008bcee833b8ffff8b442408894610ff15c8100066894614c7461801000000c70688a201668bc65ec20800",
+    "6601BD06": "c74604288b0266e931c2feff",
+    "66007E51": "558bec5153568bf1578b06ff108bd885db0f84ee6d01008d46248d4dfc50e8b8b6ffffff15c810006683e007837c8604008d74860475398b3dc8e610666a106a0857ff15d010006685c00f849d6d0100893883c00485c00f84906d01006a018bc8e886afffff85c089060f84846d01008b0e538b01ff50048d4dfce88eb6ffff8b038bcbff50305f5e5bc9c3",
+    "6601EC3E": "33c0e97292feff8b036a018bcbff50208d4dfce80949feffb80e000780e97892feff",
+    "6605BD62": "558bec51568d45fc5750b970e41066e8119bfaff85c074548b750856ff75fce80e04fbff8b7d0c85c00f858e00000085ff0f84890000008b45fc8b88e80400003988ec040000755b8b80e404000085c075228d04cd28000000506a00ff35c8e61066ff15d010006685c0752133c05f5ec9c208008d0ccd2800000051506a00ff35c8e61066ff1528120066ebdb8b4dfc8981e40400008b45fc8380e8040000058b45fc8b90ec0400008d88ec0400008b80e40400008d04d042891189308978046a0158eba9",
+    "6605C94F": "8b4424048b402c85c074118b88880000003b4c240874078b4078ebeb33c0c208",
+    "6604DF57": "558bec8b450c53568b75088b10578b7d10b9000402008327003bd10f87420100003bd10f84010100008bca81e9140100000f84d2000000490f84aa00000049747683e9047448490f85520100008b48043b0d140903660f85f30000008b48083b0d180903660f85e40000008b400c3b051c0903660f85d50000008b45088d48e483c0f8f7d91bc923c8e97f0200008b48043b0d040903660f85b20000008b48083b0d080903660f85a30000008b400c3b050c090366ebbd8b48043b0d440803660f85890000008b48083b0d48080366757e8b400c3b054c08036675738b450805c00000008907eb678b48043b0d34080366755c8b48083b0d3808036675518b400c3b053c080366ebd18b48043b0de4080366753b8b48083b0de808036675308b400c3b05ec080366ebb08b48043b0d14070366751a8b48083b0d18070366750f8b400c3b051c0703660f843c0100008b3f85ff0f8567020000b802400080e9f400000081faf00402000f84f301000081fae074f0400f84ac01000081fa84b296b10f844901000081fa31845dd30f840201000081fac1d73ae90f84bf0000008b763c8b4e748b098a493780f90a743480f911759b8b0d38f110663b91ac00000075218b58043b99b000000075168b58083b99b4000000750b8b580c3b99b8000000745c8b0d48f110663b91ac00000075218b58043b99b000000075168b58083b99b4000000750b8b580c3b99b8000000742d3b56540f8534ffffff8b48043b4e580f8528ffffff8b48083b4e5c0f851cffffff8b400c3b46600f8510ffffff8b75088b46648d4e5c3bc1743f8b0857681007036650ff115f5e5b5dc20c008b48043b0d248e02660f85e2feffff8b48083b0d288e02660f85d3feffff8b400c3b052c8e02660f85c4feffff83c6e48937e9bafeffff8b48043b0d348e02660f85abfeffff8b48083b0d388e02660f859cfeffff8b400c3b053c8e02660f858dfeffff8b45088d48e483c0f0e9b3fdffff8b48043b0d840703660f8570feffff8b48083b0d880703660f8561feffff8b400c3b058c0703660f8552feffff8b45088b888400000085c9740a83c118890fe93bfeffff8b80cc00000083c0108bc883c008e95cfdffff8b48043b0d84e802660f8519feffff8b48083b0d88e802660f850afeffff8b400c3b058ce802660f85fbfdffff8b45088d48e483c0f4e921fdffff8b4d088b918400000085d20f84dcfdffff8b52288b12807a37200f84cdfdffff8b50043b15e4e802660f85befdffff8b50083b15e8e802660f85affdffff8b400c3b05ece802660f85a0fdffff8d41e483c1fcf7d81bc023c1e924fdffff8b0757ff500433c0e98afeffff",
+    "6601BA24": "e88052030085c075086a0558e922e0feff8b43743b0538f110667517397d1075128b450c39781c740ab8aa010000e900e0feff3bdf0f8468dffeff",
+    "6601BB75": "e82f51030085c0750ab805000a80e9e1e0feff8b038b401c8946208b0389781c8b463c059000000050ff15a8100066834e0c40e9bae0feff",
+    "6601D70F": "e89535030085c074408b46748b008a40373c1d743c3c1f74388365fc008b45088b401c85c07422f64022088b783c741333c9394dfc74053948087f075150e862f2feff85ff8bc775de8b7678e92adcfeff",
+    "6601D76F": "e83535030085c074198b45088b401c85c0740f8b783c50e8c515030085ff8bc775f18b7678e9fcdbfeff",
+    "6601D79F": "e80535030085c0741b8b45088b401c85c074118b783c6a0150e840f3feff85ff8bc775ef8b7678e9d5dbfeff",
+    "66031FA1": "e803ed010085c075058b7678ebdd8b4d088b411c85c0740af6402208753385c075106a016a006a0056e8a9dd03008bd8eb128b491c8d55fc528b01ff501c85c07c1733db85db75098b450cc700010000",
+    "6603201B": "e889ec010085c0750a6a05585f5e5bc9c20c008b45fc837820008d4820751a8b477c518b4020ff7040ff7048e8142c020085c00f8ce80000008b45fc6a008b7020568975f8e84823020085c00f8ccf0000008b45fcff7020e8d2c5030085c00f",
+    "660321AD": "e8f7ea010085c0750a6a05585f5e5bc9c21400397d1475138d4514506a0153ff7508e8e077fdff3bc775e18b4514508b08ff51048b451483482010f6839900000010746fff75148d45f850ff7508e879fdffff397df88b4d148bd089550c74268b4120a810751fc1e81383e001518bf08b01ff50088bc6f7d81bc066",
+    "660325FD": "e8a7e6010085c0750a6a05585f5e5bc9c208008b45ec568b5820e8a859fdff5753898680000000e8bf23020089450c8d45f457508d45f0508d45d45053ff767ce8960100003bc70f85f80000008d45e850ff75f4ff7508e8308f020085c00f85",
+    "6604ED28": "e87c1f000085c0741b8b45088b401c85c07411568b703c50e81dffffff85f68bc675f15e5dc20400",
+    "66068EA8": "e8fc7dfeff85c074498b45088b701c85f6740ff646220874058b763cebf185f6750cb8ffff00805f5e5b5dc2040056e822b9ffff8bf885ff7c148b4374f6402e01740b8b8ea0000000e8eb21feff",
+    "660A1218": "e88cfafaff85c00f849e0000008b45f08b481c3bcb894df8747b8b81a00000003bc374678b50288b12807a3720745c8bb8900100003bfb745266391f895dfc764a0fb775fc8b470c8b5508c1",
+    "660A1988": "e81cf3faff85c0740d8b45fc8b401c85c0894508752e837d1000753f8b4330f640222075368d45086a01506a0156e8bde3fcff85c0742d8b7678eb9756e89368fdffeba4837d10008bb8a0000000750b85ff74078b078bcfff50588bc75f5e5bc9c20c008b45088bb8a0000000ebec51"
+  },
+  "direct_edges": {
+    "66009687": "6600352C",
+    "66032176": "66050CA9",
+    "66078098": "66078674",
+    "66050CAD": "6600965C",
+    "6600966C": "66009675",
+    "660096B8": "6600355F",
+    "66007E6F": "6600352C",
+    "66007EB2": "66002E3D",
+    "66007ECC": "6600355F",
+    "66050C72": "66007E51",
+    "66050CE7": "66007F35",
+    "66007F47": "6600377F",
+    "6607801E": "6600964D",
+    "6607805E": "6606DA5B",
+    "660780A5": "6605BD62",
+    "660780B0": "6605C94F",
+    "6601D74D": "6600C9B4",
+    "6601D786": "6604ED50",
+    "6601D7B8": "6600CAFD",
+    "6604ED40": "6604EC62",
+    "66068ED7": "660647FE",
+    "6601BA24": "66050CA9",
+    "6601BB75": "66050CA9",
+    "6601D70F": "66050CA9",
+    "6601D76F": "66050CA9",
+    "6601D79F": "66050CA9",
+    "66031FA1": "66050CA9",
+    "6603201B": "66050CA9",
+    "660321AD": "66050CA9",
+    "660325FD": "66050CA9",
+    "6604ED28": "66050CA9",
+    "66068EA8": "66050CA9",
+    "660A1218": "66050CA9",
+    "660A1988": "66050CA9"
+  },
+  "pointer_cells": {
+    "66019344": "6600384E",
+    "66019350": "6600355B",
+    "66028AE4": "66050CB5",
+    "66028AF8": "6600355B",
+    "6602A180": "66078173",
+    "660289D8": "6604DF57"
+  },
+  "raw_rel32_caller_inventory": [
+    "6601BA24",
+    "6601BB75",
+    "6601D70F",
+    "6601D76F",
+    "6601D79F",
+    "66031FA1",
+    "6603201B",
+    "66032176",
+    "660321AD",
+    "660325FD",
+    "6604ED28",
+    "66068EA8",
+    "660A1218",
+    "660A1988"
+  ],
+  "callers": {
+    "66032176": {
+      "kind": "other_record_field",
+      "note": "uses record+20h in inspected prefix; no direct +1Ch read established"
+    },
+    "6601BA24": {
+      "kind": "compare_backlink",
+      "read": "6601BA42",
+      "note": "tests the saved backlink against EDI under the metadata gate"
+    },
+    "6601BB75": {
+      "kind": "writer",
+      "read": "6601BB8A",
+      "write": "6601BB92",
+      "note": "save old link and replace with adjusted owner"
+    },
+    "6601D70F": {
+      "kind": "walk_owner_chain",
+      "read": "6601D72F",
+      "call": "6601D74D",
+      "target": "6600C9B4"
+    },
+    "6601D76F": {
+      "kind": "walk_owner_chain",
+      "read": "6601D77B",
+      "call": "6601D786",
+      "target": "6604ED50"
+    },
+    "6601D79F": {
+      "kind": "walk_owner_chain",
+      "read": "6601D7AB",
+      "call": "6601D7B8",
+      "target": "6600CAFD"
+    },
+    "66031FA1": {
+      "kind": "owner_dispatch",
+      "read": "66031FB2",
+      "note": "uses owner or creates via alternate branch; raw local prefix"
+    },
+    "6603201B": {
+      "kind": "other_record_field",
+      "note": "uses record+20h in inspected prefix; no direct +1Ch read established"
+    },
+    "660321AD": {
+      "kind": "lookup_other_flow",
+      "note": "uses out pointer and additional calls; no direct +1Ch read established"
+    },
+    "660325FD": {
+      "kind": "other_record_field",
+      "note": "uses record+20h in inspected prefix; no direct +1Ch read established"
+    },
+    "6604ED28": {
+      "kind": "walk_owner_chain",
+      "read": "6604ED34",
+      "call": "6604ED40",
+      "target": "6604EC62"
+    },
+    "66068EA8": {
+      "kind": "owner_selection",
+      "read": "66068EB4",
+      "call": "66068ED7",
+      "target": "660647FE",
+      "note": "skip owners with bit3 in +22h, follow +3Ch"
+    },
+    "660A1218": {
+      "kind": "owner_metadata",
+      "read": "660A1228",
+      "note": "owner+A0h then nested tag and list checks"
+    },
+    "660A1988": {
+      "kind": "owner_selection",
+      "note": "reads record+1Ch; conditional access to owner+A0h"
+    }
+  },
+  "qi_guid_table": [
+    [
+      "66030910",
+      "0000011B-0000-0000-C000-000000000046",
+      "owner+14h, null guard"
+    ],
+    [
+      "66030900",
+      "0000011A-0000-0000-C000-000000000046",
+      "owner+14h, null guard"
+    ],
+    [
+      "66030840",
+      "00000116-0000-0000-C000-000000000046",
+      "owner+DCh"
+    ],
+    [
+      "66030830",
+      "00000115-0000-0000-C000-000000000046",
+      "owner+DCh"
+    ],
+    [
+      "660308E0",
+      "00000114-0000-0000-C000-000000000046",
+      "owner+DCh"
+    ],
+    [
+      "66030710",
+      "00020400-0000-0000-C000-000000000046",
+      "owner"
+    ],
+    [
+      "66028E20",
+      "E93AD7C1-C347-11D1-A3E2-00A0C90AEA82",
+      "owner"
+    ],
+    [
+      "66028E30",
+      "D35D8431-C2BB-11D1-A3E2-00A0C90AEA82",
+      "owner+0Ch, null guard"
+    ],
+    [
+      "66030780",
+      "B196B284-BAB4-101A-B69C-00AA00341D07",
+      "[this+84h]+18h or adjusted [this+CCh] fallback"
+    ],
+    [
+      "6602E880",
+      "40F074E0-4700-11CF-80F9-00AA004BA1C8",
+      "owner+10h, null guard"
+    ],
+    [
+      "6602E8E0",
+      "000204F0-0000-0000-C000-000000000046",
+      "owner+18h only when nested tag !=20h and [this+84h] nonzero"
+    ]
+  ],
+  "qi_type20_designer_gate": {
+    "iid": "C0E45033-5775-11D0-B388-00A0C9055D8E",
+    "fallback_site": "6604E0F6",
+    "type_gate": "6604E101",
+    "type_reject": "6604E109",
+    "failure": "80004002",
+    "conditional": true
+  },
+  "ordered_objectives": {
+    "1": "STATIC_PROOF",
+    "2": "STATIC_PROOF",
+    "3": "STATIC_PROOF",
+    "4": "STATIC_LAYOUT_AND_REGISTRATION",
+    "5": "DIRECT_CONSUMER_TRACE",
+    "6": "PARTIAL_ACTUAL_INTERFACE_UNPROVEN",
+    "7": "NOT_ADVANCED",
+    "8": "NOT_ADVANCED",
+    "9": "NOT_ADVANCED",
+    "10": "NOT_ADVANCED",
+    "11": "NOT_ADVANCED"
+  }
+}

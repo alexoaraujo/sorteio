@@ -1,0 +1,31 @@
+{
+  "as_of": "2026-12-14",
+  "observed_commit": "63358b47abfcc8f379c7cf1dd00cbd78ad21ae2b",
+  "pipeline": "PENDING",
+  "semantic_status": "PARTIAL",
+  "ordered_objectives": {
+    "1": "STATIC_PROOF",
+    "2": "STATIC_PROOF",
+    "3": "STATIC_PROOF",
+    "4": "STATIC_LAYOUT_AND_REGISTRATION",
+    "5": "DIRECT_CONSUMER_TRACE",
+    "6": "PARTIAL_ACTUAL_INTERFACE_UNPROVEN",
+    "7": "NOT_ADVANCED",
+    "8": "NOT_ADVANCED",
+    "9": "NOT_ADVANCED",
+    "10": "NOT_ADVANCED",
+    "11": "NOT_ADVANCED"
+  },
+  "first_unclosed": 6,
+  "thread_registry_provenance_static": true,
+  "registered_object_layout_static": true,
+  "direct_caller_candidates": 14,
+  "actual_de_instance_confirmed": false,
+  "qi_fixed_iids": 11,
+  "qi_actual_interface_confirmed": false,
+  "descriptor_stream_producer_confirmed": false,
+  "designer_base_confirmed": false,
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "equivalence_certified": false
+}
