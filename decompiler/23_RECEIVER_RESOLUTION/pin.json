@@ -1,0 +1,36 @@
+{
+  "commit": "b29390016174ab97932d8da93f4ca6619919874e",
+  "run": 49325059793,
+  "artifacts": [
+    {
+      "id": 16774104126,
+      "name": "recovery-integrated-graph",
+      "size": 1071053,
+      "sha256": "b8c6b8a4b4ea71fce14f01d6a8392d6c5394a3ccea262047eb037b81e5c4f330"
+    },
+    {
+      "id": 16774812361,
+      "name": "residual-103c99-normalize",
+      "size": 3005,
+      "sha256": "a098db87a4d39a651ed5a602b67297ac148e9b4f594aa0c89c5a3d14ce0ad502"
+    },
+    {
+      "id": 16773839695,
+      "name": "residual-103c99-decompile",
+      "size": 2996,
+      "sha256": "5ec15c7dc31253666987316f150008e57ad7606091efaba6a9765877571ff6a1"
+    },
+    {
+      "id": 16773804235,
+      "name": "residual-fd05d-decompile",
+      "size": 7380,
+      "sha256": "169ca089b18ed733398b3b6e47bff6dc97b23257fe27f70b7623ad2ef3eeee52"
+    },
+    {
+      "id": 16773488774,
+      "name": "residual-fd05d-normalize",
+      "size": 7389,
+      "sha256": "5cfef1c887eca94749c94f0c8839f8fa2b2bb7177b87cbce2e7fd6167aafe896"
+    }
+  ]
+}

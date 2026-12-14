@@ -1,0 +1,32 @@
+name: Sorteio residual CFG and receiver evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/23_RECEIVER_RESOLUTION/**'
+      - '.github/workflows/10-receiver-resolution.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Verify residual control flow and receiver metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python decompiler/23_RECEIVER_RESOLUTION/review.py --out "$RUNNER_TEMP/receiver-review"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: recovery-receiver-review
+          path: ${{ runner.temp }}/receiver-review/
+          if-no-files-found: error

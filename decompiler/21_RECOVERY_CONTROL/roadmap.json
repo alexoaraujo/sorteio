@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "257207eda818b194775528c3dc3777bc8a5b5a1c",
+  "observed_commit": "b29390016174ab97932d8da93f4ca6619919874e",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -13,7 +13,13 @@
     "vb6_evaluations_planned": 1470,
     "artifacts_verified": 49,
     "phase_checkpoints_verified": 41,
-    "phase_checkpoints_expected": 42
+    "phase_checkpoints_expected": 42,
+    "integrated_records": 1416,
+    "com_calls": 502,
+    "historical_edges": 660,
+    "pe_dependencies": 95,
+    "residual_instruction_count": 169,
+    "residual_pseudocode_candidates": 0
   },
   "milestones": [
     {
@@ -28,14 +34,14 @@
       "priority": "P0",
       "name": "Desmontagem",
       "state": "HOLD",
-      "evidence": "49323765681: 49/49 archives; 41/42 phase checkpoints; residual MSVBVM60 decompilation HOLD"
+      "evidence": "49325059793: 169 instructions verified; both residual functions timeout; 41/42 HOLD"
     },
     {
       "id": "03",
       "priority": "P0",
       "name": "Base de conhecimento",
       "state": "PARTIAL",
-      "evidence": "49310943010 aprovado; integração global pendente"
+      "evidence": "49325059793: integrated SQLite approved, 1416 typed records"
     },
     {
       "id": "04",
