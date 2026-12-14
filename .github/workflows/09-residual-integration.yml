@@ -1,0 +1,73 @@
+name: Sorteio residual recovery and graph integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/22_RESIDUAL_INTEGRATION/**'
+      - '.github/workflows/09-residual-integration.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  SCRIPTS: decompiler/22_RESIDUAL_INTEGRATION
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Integrate audited evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$SCRIPTS/integrate.py" --out "$RUNNER_TEMP/integrated"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: recovery-integrated-graph
+          path: ${{ runner.temp }}/integrated/
+          if-no-files-found: error
+  residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        rva: [fd05d, '103c99']
+        style: [decompile, normalize]
+    env:
+      RVA: ${{ matrix.rva }}
+      STYLE: ${{ matrix.style }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Restore pinned original project
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python decompiler/19_MSVBVM60_RESUME/resume.py restore "$RUNNER_TEMP/project"
+      - run: bash decompiler/18_MSVBVM60_RECOVERY/install-ghidra.sh
+      - name: Recover only residual function
+        run: |
+          mkdir -p "$RUNNER_TEMP/result"
+          timeout --signal=TERM --kill-after=10s 240s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -process MSVBVM60.DLL -noanalysis -readOnly -max-cpu 2 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript ResidualEvidence.java "$RUNNER_TEMP/result" "$RVA" "$STYLE" > "$RUNNER_TEMP/result/ghidra.log" 2>&1
+          python "$SCRIPTS/validate_residual.py" "$RUNNER_TEMP/result" "$RVA" "$STYLE"
+          python decompiler/19_MSVBVM60_RESUME/resume.py seal "$RUNNER_TEMP/result" --kind "residual-$RVA-$STYLE"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: residual-${{ matrix.rva }}-${{ matrix.style }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: warn

@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "e87db710c8eec2dc1cbdff97b8a9d9516c210aba",
+  "observed_commit": "257207eda818b194775528c3dc3777bc8a5b5a1c",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -10,7 +10,10 @@
     "methodlink_pointers_match": 122,
     "dsx_commands": 34,
     "dsx_pending": 23,
-    "vb6_evaluations_planned": 1470
+    "vb6_evaluations_planned": 1470,
+    "artifacts_verified": 49,
+    "phase_checkpoints_verified": 41,
+    "phase_checkpoints_expected": 42
   },
   "milestones": [
     {
@@ -25,7 +28,7 @@
       "priority": "P0",
       "name": "Desmontagem",
       "state": "HOLD",
-      "evidence": "13/14 jobs; custódia incompleta"
+      "evidence": "49323765681: 49/49 archives; 41/42 phase checkpoints; residual MSVBVM60 decompilation HOLD"
     },
     {
       "id": "03",
