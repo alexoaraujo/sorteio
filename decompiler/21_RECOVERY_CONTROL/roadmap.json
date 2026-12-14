@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "e579f8d67381b9cf54a56faae38da7e229020cff",
+  "observed_commit": "9d7b4da2a6f5b92ee885782b502d26d6ec8a9f66",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -28,7 +28,14 @@
     "ghidra_functions": 20206,
     "ghidra_flows": 236132,
     "linear_edges": 293161,
-    "typed_records_total": 561368
+    "typed_records_total": 561368,
+    "global_com_calls": 124538,
+    "global_vtable_candidates": 19656,
+    "global_iat_call_candidates": 27423,
+    "global_call_site_agreement": 107810,
+    "global_historical_overlaps": 505,
+    "global_local_export_candidates": 333,
+    "global_new_confirmed_receivers": 0
   },
   "milestones": [
     {
@@ -56,15 +63,15 @@
       "id": "04",
       "priority": "P0",
       "name": "COM",
-      "state": "PARTIAL",
-      "evidence": "Global candidate graph implemented over verified Marco 03; CI pending; no receiver promotion"
+      "state": "PASS",
+      "evidence": "49337713853 / 151824014096 / artifact 16781533201: global graph PASS, 124538 calls; receiver def-use remains partial"
     },
     {
       "id": "05",
       "priority": "P0",
       "name": "DSX",
       "state": "PARTIAL",
-      "evidence": "11 corroborados; 23 inconclusivos"
+      "evidence": "Focused receiver/DSX review implemented over global graph; 11 corroborated, 23 inconclusive; CI pending"
     },
     {
       "id": "06",
