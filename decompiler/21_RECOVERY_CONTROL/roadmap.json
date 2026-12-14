@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "1477000ec0e978b279c5db0772d7595d07c44417",
+  "observed_commit": "c561cc2cdf3b3018acff63b70a8945cc795ff4a1",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -43,7 +43,15 @@
     "focused_istream_slots_verified": 14,
     "focused_msderun_stream_calls": 5,
     "focused_descriptor_literal_refs": 0,
-    "focused_dsx_literal_candidates": 0
+    "focused_dsx_literal_candidates": 0,
+    "def_use_controls": 32,
+    "def_use_anchored_controls_matched": 32,
+    "def_use_whole_image_controls_matched": 32,
+    "def_use_operand_references": 40,
+    "def_use_vtable_store_candidates": 6,
+    "def_use_reader_installer_candidate": "660850D8",
+    "def_use_factory_consumer_candidates": 0,
+    "def_use_dsx_candidates": 0
   },
   "milestones": [
     {
@@ -79,7 +87,7 @@
       "priority": "P0",
       "name": "DSX",
       "state": "PARTIAL",
-      "evidence": "49339150803 / 151829211600 / artifact 16781279958: focused pipeline PASS, 42 operand references, 14 IStream slots, 7 direct calls; 23 DSX unresolved; no literal-proximity candidates"
+      "evidence": "49340797036 / 151835199454 / artifact 16784346674: def-use PASS, 32/32 controls, reader installer candidate 660850D8; 23 DSX unresolved; targeted verification pending"
     },
     {
       "id": "06",

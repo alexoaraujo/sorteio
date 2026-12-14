@@ -1,0 +1,11 @@
+{
+  "run": 49340797036,
+  "job": 151835199454,
+  "commit": "c561cc2cdf3b3018acff63b70a8945cc795ff4a1",
+  "artifact": {
+    "id": 16784346674,
+    "name": "recovery-def-use",
+    "size": 34012864,
+    "sha256": "faddb499c2adbae4e8349234e8b30ce9d348d444a85641e79f18ab6e2191b2b1"
+  }
+}

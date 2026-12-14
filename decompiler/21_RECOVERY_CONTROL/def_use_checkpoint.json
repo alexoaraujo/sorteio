@@ -1,0 +1,29 @@
+{
+  "run": 49340797036,
+  "job": 151835199454,
+  "commit": "c561cc2cdf3b3018acff63b70a8945cc795ff4a1",
+  "artifact": {
+    "id": 16784346674,
+    "name": "recovery-def-use",
+    "size": 34012864,
+    "sha256": "faddb499c2adbae4e8349234e8b30ce9d348d444a85641e79f18ab6e2191b2b1"
+  },
+  "as_of": "2026-12-14",
+  "pipeline": "PASS",
+  "semantic_status": "PARTIAL",
+  "positive_controls": 32,
+  "anchored_controls_matched": 32,
+  "whole_image_controls_matched": 32,
+  "operand_references": 40,
+  "vtable_store_candidates": 6,
+  "reader_vtable_store_candidate": "660850D8",
+  "factory_consumer_candidates": 0,
+  "stream_call_contexts": 5,
+  "dsx_def_use_candidates": 0,
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "receiver_confirmed": false,
+  "designer_base_confirmed": false,
+  "descriptor_stream_producer_confirmed": false,
+  "equivalence_certified": false
+}
