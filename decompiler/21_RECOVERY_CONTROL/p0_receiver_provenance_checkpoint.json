@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-12-14",
+  "observed_commit": "6a88b883eda2c73e4d419f4fa1d1371ac43b76bf",
+  "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "raw_readback": "PASS",
+  "local_objdump_review": "PASS",
+  "pipeline": "PENDING",
+  "semantic_status": "PARTIAL",
+  "direct_call_edges_reviewed": 8,
+  "receiver_wrapper_sites": [
+    "66006E4D",
+    "660C7FFE"
+  ],
+  "residual_wrapper_b_receiver_root": "[arg1+18h]",
+  "stream_caller_end_exclusive": "6607CD99",
+  "prior_stream_boundary_stops_explained": [
+    "6607CD8D",
+    "6607CD92"
+  ],
+  "stream_qi_iid": "00020400-0000-0000-C000-000000000046",
+  "slot30_receiver_local_root": "[EBP+0Ch]",
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "receiver_confirmed": false,
+  "ownership_confirmed": false,
+  "designer_base_confirmed": false,
+  "descriptor_stream_producer_confirmed": false,
+  "equivalence_certified": false
+}
