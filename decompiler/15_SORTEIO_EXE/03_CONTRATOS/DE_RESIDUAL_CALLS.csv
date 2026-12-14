@@ -1,0 +1,4 @@
+va,form,slot,origin,immediate,status,context
+"00493F26","frmProgramacao","0000038C","local [EBP-E4h] from accessor +38C","6A6C","candidate_member","FF51FF15FC104000C745FC140000006A006A6C8B951CFFFFFF528D45A450FF15D4114000"
+"004944B3","frmProgramacao","0000038C","same local [EBP-E4h], no intervening direct store checked only local window","6A69","candidate_member","516A03FF154C10400083C410C745FC2D0000006A006A698B951CFFFFFF52FF1544104000"
+"004BDE58","frmSorteioRandomico","","local [EBP-C8h], previous __vbaLateIdSt with same local","6806000360","receiver_origin_pending","FFFF51FF157C134000C745FC400000006A0068060003608B9538FFFFFF52FF1544104000"

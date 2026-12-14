@@ -1,0 +1,25 @@
+{
+  "base_commit": "7605393a5b1f23f82f234a614338d767c682690d",
+  "checks": {
+    "edges": true,
+    "signatures": true,
+    "controls": true,
+    "mapping": true,
+    "imports": true,
+    "chains": true,
+    "residual": true,
+    "methodlinks": true
+  },
+  "signatures": 6,
+  "edges": 7,
+  "control_descriptors": 41,
+  "new_named_sites": 24,
+  "total_named_sites": 85,
+  "variant_chains": 16,
+  "residual_cases": 3,
+  "dsx_pending": 23,
+  "new_dsx_sites": 0,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

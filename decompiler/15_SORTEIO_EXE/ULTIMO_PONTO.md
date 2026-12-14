@@ -319,3 +319,12 @@ Desmontar 66033014, 660CC8BF, 660CA411, 660CA747; rastrear IStream antes de 6604
 ## PRÓXIMO PONTO DE RETOMADA
 
 Desmontar 66009740, 6600950D, 660CA22C, 660CC866, 660CC8A1, 66085219; rastrear origem do IStream antes de 66044A56/66074B39; resolver 16 cadeias Variant, 3 casos residuais e 85 formas de controle. Vincular os 11 Recordsets aos receptores e 12 comandos sem Recordset aos sites; MethodLinks DE ainda candidatos. Preservar demais prioridades e fontes funcionais.
+
+
+## Revisão filtros ControlInfo e cadeias Variant
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CONTROL_FILTERS.md), [pseudocódigo](02_CODIGO/DATAENVIRONMENT/PSEUDOCODIGO_DE_CONTROL_FILTERS.md), [edges](03_CONTRATOS/DE_CONTROL_FILTER_EDGES.csv), [assinaturas](03_CONTRATOS/DE_CONTROL_FILTER_SIGNATURES.csv), [controles](03_CONTRATOS/DE_AUX_CONTROL_MAP.csv), [cadeias](03_CONTRATOS/DE_VARIANT_CHAIN_MAP.csv), [resíduos](03_CONTRATOS/DE_RESIDUAL_CALLS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_CONTROL_FILTERS.json). 24/24 associações nominais novas, total 85/85; 16 cadeias CastObjVar/ObjSet; 3 resíduos parciais; 23 DSX e bases MethodLinks pendentes, 1470/0 VB6.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear ramo não zero 6600950D, 660CA381, 6603488A/66084D9A/660516EB e xrefs de 660851EF; recuperar produtor do IStream, argumentos dos 16 casts, 3 resíduos e receptores dos 23 DSX. Manter MethodLinks candidatos e fontes funcionais até prova.

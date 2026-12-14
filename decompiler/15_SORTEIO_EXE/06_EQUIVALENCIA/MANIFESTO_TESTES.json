@@ -559,5 +559,13 @@
     "edges_verified": 23,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_control_filters": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_CONTROL_FILTERS.json",
+    "checks": 8,
+    "signatures_verified": 6,
+    "edges_verified": 7,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
