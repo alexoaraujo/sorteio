@@ -1,0 +1,13 @@
+{
+  "base": "fe0638440172c1c40d880ac40d6fcac091311683",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "method_slots": 7,
+  "raw_windows": 13,
+  "iid": "00020404-0000-0000-C000-000000000046",
+  "analysis": "manual_static_partial",
+  "new_dsx_calls": 0,
+  "dsx_pending": 23,
+  "methodlinks_pending": 2,
+  "vb6_planned": 1470,
+  "vb6_executed": 0
+}

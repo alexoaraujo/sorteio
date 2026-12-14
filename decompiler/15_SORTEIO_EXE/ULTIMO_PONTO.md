@@ -399,3 +399,12 @@ Desmontar 6606CAFB/6606C74D/66050E7C, seguir 6605A3E8/6605A403 e 6602D3D8/6602D3
 ## PRÓXIMO PONTO DE RETOMADA
 
 Desmontar alinhadamente 6606CAFB/6606C74D e 660510F8, seguir argumentos de snapshot e produtores da coleção, consumidor +14h 6610DCB8/DCF8, vtable 6606D4F3, GUID host, IStream 0040D8FC, 23 DSX e 2 MethodLinks. Manter fontes e equivalência até prova.
+
+
+## Revisão enumerador auxiliar 66028B40
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_ENUM_AUX.md), [recortes](03_CONTRATOS/DE_ENUM_AUX_RAW.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_ENUM_AUX.json). 7 slots, IID IEnumVARIANT confirmado para 66050E7C; callback 66050EC1 e layout 660510F8 identificados parcialmente. Sem execução VB6.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Completar modos do callback 66050EC1 e IID 66030710; CFG 6606CAFB/6606C74D; seguir snapshot e 6602D3D8/6602D3C8, consumidor +14h 6610DCB8/DCF8, vtable 6606D4F3, GUID host, IStream 0040D8FC, 23 DSX e MethodLinks. Preservar fontes e equivalência.
