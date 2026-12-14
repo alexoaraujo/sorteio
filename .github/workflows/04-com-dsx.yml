@@ -1,0 +1,34 @@
+name: Sorteio COM and DSX evidence graph
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/17_BASE_CONHECIMENTO/com_dsx_graph.py'
+      - 'decompiler/17_BASE_CONHECIMENTO/test_com_dsx_graph.py'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/**'
+      - 'Sorteio/Sorteio.exe'
+      - '.github/workflows/04-com-dsx.yml'
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: COM graph unit tests
+        run: python -m unittest discover -s decompiler/17_BASE_CONHECIMENTO -p 'test_com_dsx_graph.py' -v
+      - name: Correlate COM slots, MethodLinks and DSX
+        run: python decompiler/17_BASE_CONHECIMENTO/com_dsx_graph.py --out "$RUNNER_TEMP/com-dsx"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: recovery-com-dsx
+          path: ${{ runner.temp }}/com-dsx/
+          if-no-files-found: error
