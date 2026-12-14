@@ -1,0 +1,28 @@
+{
+  "base": "95add5175c2874cffd098dfdbdbcb3066963593f",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "raw_windows": [
+    {
+      "va": "6606cafb",
+      "raw": 445179,
+      "length": 1280
+    },
+    {
+      "va": "6606c74d",
+      "raw": 444237,
+      "length": 942
+    },
+    {
+      "va": "66050e7c",
+      "raw": 331388,
+      "length": 320
+    }
+  ],
+  "raw_windows_extracted": 3,
+  "full_disassembly": false,
+  "new_dsx_calls": 0,
+  "dsx_pending": 23,
+  "methodlinks_pending": 2,
+  "vb6_planned": 1470,
+  "vb6_executed": 0
+}

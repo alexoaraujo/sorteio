@@ -390,3 +390,12 @@ Rastrear 6605A3E8/6605A403 até descriptor 0040D8FC e tipo de filho, 6602D3D8/66
 ## PRÓXIMO PONTO DE RETOMADA
 
 Desmontar 6606CAFB/6606C74D/66050E7C, seguir 6605A3E8/6605A403 e 6602D3D8/6602D3C8; consumidor +14h dos registros 6610DCB8/6610DCF8, receptor efetivo 6606D4F3, caller de 6606DF91 e GUID concreto, QI delegado, IStream até 0040D8FC, 23 DSX e MethodLinks +6F8/+6FC. Não reabrir 004D9256 sem evidência contraditória. Preservar fontes funcionais e histórico.
+
+
+## Revisão recortes de transferência tipada
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_TRANSFER_RAW.md), [bytes](03_CONTRATOS/DE_TRANSFER_RAW.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_TRANSFER_RAW.json). Três recortes originais extraídos; 66050E7C chama 66050E39/660510F8, RET 8. Sem CFG integral, sem novas chamadas DSX.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Desmontar alinhadamente 6606CAFB/6606C74D e 660510F8, seguir argumentos de snapshot e produtores da coleção, consumidor +14h 6610DCB8/DCF8, vtable 6606D4F3, GUID host, IStream 0040D8FC, 23 DSX e 2 MethodLinks. Manter fontes e equivalência até prova.
