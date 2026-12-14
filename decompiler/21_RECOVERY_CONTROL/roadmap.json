@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Validate focused review CI; recover CRIPTO and MethodLinks target bodies, event dispatch metadata, remaining receiver CFG and exact registry values",
+    "next": "Validate revision 2 CI; resolve runtime-populated method tables and CRIPTO semantics; keep Marco 05 partial",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -306,9 +306,17 @@
       "complete_interface_identities": 0,
       "setting_calls_key_section": 29,
       "unique_setting_keys": 14,
-      "event_entry_candidates": 3,
-      "ci": "PENDING",
-      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO05_CHECKPOINT.json"
+      "event_entry_candidates": 6,
+      "ci": "PASS",
+      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO05_CHECKPOINT.json",
+      "run_id": 49376249493,
+      "artifact_id": 16802281718,
+      "independent_readback": true,
+      "native_thunks": 14,
+      "metadata_pointer_links": 8,
+      "slot704_sites": 4,
+      "runtime_additional_exports": 4,
+      "revision2_ci": "PENDING"
     }
   }
 }

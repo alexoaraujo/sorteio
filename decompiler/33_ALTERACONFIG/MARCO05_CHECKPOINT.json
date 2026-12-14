@@ -3,7 +3,7 @@
   "component": "AlteraConfig.exe",
   "state": "PARTIAL",
   "local_review": "PASS",
-  "ci": "PENDING",
+  "ci": "PASS",
   "observed_commit": "4110ea88d53af522735ca1a1f749eda9a771ea68",
   "source_artifacts": [
     16802460141,
@@ -14,7 +14,7 @@
   "unique_setting_keys": 14,
   "guid_groups": 3,
   "complete_interface_identities": 0,
-  "event_entry_candidates": 3,
+  "event_entry_candidates": 6,
   "event_dispatch_confirmed": 0,
   "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
   "local_review_csv_sha256": "6cdfdb540b5c1d2113f97fd1cb944e918142a63e28803ac3481cbc309ef085a3",
@@ -25,11 +25,26 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "CI original byte and GUID checks",
-    "full event table and CRIPTO entry",
-    "resolve +704, +6F8 and +6FC targets",
-    "recover 00408430 and 0040A5B0 full CFG",
-    "remaining 262 indirect transfers",
-    "dbBingo SQL boundary"
-  ]
+    "validate revision 2 CI",
+    "resolve runtime-populated method tables for +704/+6F8/+6FC",
+    "recover remaining event descriptors and complete CFG",
+    "resolve CRIPTO optional argument and arithmetic",
+    "dbBingo boundary"
+  ],
+  "ci_run": 49376249493,
+  "ci_artifact": 16802281718,
+  "ci_archive_sha256": "b6a936d47649cab11f30565e886c98edc80638edeba8d896d29a18e6a70b07de",
+  "ci_independent_readback": true,
+  "ci_original_bytes_checked": true,
+  "event_thunk_pointer_links": 4,
+  "native_thunks": 14,
+  "metadata_pointer_links": 8,
+  "slot704_sites": 4,
+  "runtime_additional_exports": 4,
+  "revision2": {
+    "state": "PARTIAL",
+    "ci": "PENDING",
+    "evidence": "MARCO05_REV2_EVIDENCE.json",
+    "exact_slot_destinations_confirmed": 0
+  }
 }

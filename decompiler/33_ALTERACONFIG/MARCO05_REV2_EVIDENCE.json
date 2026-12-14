@@ -1,0 +1,268 @@
+{
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "source_commit": "dcb3b186ceb3b12db27bec29534cd75b090a8358",
+  "prior_ci": {
+    "run": 49376249493,
+    "artifact": 16802281718,
+    "sha256": "b6a936d47649cab11f30565e886c98edc80638edeba8d896d29a18e6a70b07de",
+    "original_bytes_checked": true,
+    "priority_calls": 35,
+    "setting_calls": 29,
+    "event_guard_calls": 3
+  },
+  "thunks": [
+    {
+      "rva": 11556,
+      "adjustment": 79,
+      "target_rva": 50992,
+      "pointer_rva": 11052,
+      "object_group": "frmVBGuard",
+      "pointer_status": "original absolute pointer"
+    },
+    {
+      "rva": 11569,
+      "adjustment": 65535,
+      "target_rva": 52864,
+      "pointer_rva": null,
+      "object_group": "frmVBGuard",
+      "pointer_status": "not located in metadata scan"
+    },
+    {
+      "rva": 11582,
+      "adjustment": 59,
+      "target_rva": 53760,
+      "pointer_rva": 10592,
+      "object_group": "frmVBGuard",
+      "pointer_status": "original absolute pointer"
+    },
+    {
+      "rva": 11595,
+      "adjustment": 65535,
+      "target_rva": 54064,
+      "pointer_rva": null,
+      "object_group": "frmVBGuard",
+      "pointer_status": "not located in metadata scan"
+    },
+    {
+      "rva": 11608,
+      "adjustment": 65535,
+      "target_rva": 54384,
+      "pointer_rva": null,
+      "object_group": "frmVBGuard",
+      "pointer_status": "not located in metadata scan"
+    },
+    {
+      "rva": 11621,
+      "adjustment": 95,
+      "target_rva": 54576,
+      "pointer_rva": 11488,
+      "object_group": "frmVBGuard",
+      "pointer_status": "original absolute pointer"
+    },
+    {
+      "rva": 11634,
+      "adjustment": 91,
+      "target_rva": 54720,
+      "pointer_rva": 11364,
+      "object_group": "frmVBGuard",
+      "pointer_status": "original absolute pointer"
+    },
+    {
+      "rva": 15416,
+      "adjustment": 155,
+      "target_rva": 29168,
+      "pointer_rva": 14460,
+      "object_group": "frmConfigura",
+      "pointer_status": "original absolute pointer"
+    },
+    {
+      "rva": 15429,
+      "adjustment": 143,
+      "target_rva": 33840,
+      "pointer_rva": 14116,
+      "object_group": "frmConfigura",
+      "pointer_status": "original absolute pointer"
+    },
+    {
+      "rva": 15442,
+      "adjustment": 65535,
+      "target_rva": 35744,
+      "pointer_rva": null,
+      "object_group": "frmConfigura",
+      "pointer_status": "not located in metadata scan"
+    },
+    {
+      "rva": 15455,
+      "adjustment": 65535,
+      "target_rva": 42416,
+      "pointer_rva": null,
+      "object_group": "frmConfigura",
+      "pointer_status": "not located in metadata scan"
+    },
+    {
+      "rva": 15468,
+      "adjustment": 131,
+      "target_rva": 43824,
+      "pointer_rva": 13752,
+      "object_group": "frmConfigura",
+      "pointer_status": "original absolute pointer"
+    },
+    {
+      "rva": 15481,
+      "adjustment": 147,
+      "target_rva": 44592,
+      "pointer_rva": 14240,
+      "object_group": "frmConfigura",
+      "pointer_status": "original absolute pointer"
+    },
+    {
+      "rva": 15494,
+      "adjustment": 65535,
+      "target_rva": 45360,
+      "pointer_rva": null,
+      "object_group": "frmConfigura",
+      "pointer_status": "not located in metadata scan"
+    }
+  ],
+  "events": [
+    {
+      "name": "cmdOk_Click",
+      "body_rva": 29168,
+      "thunk_rva": 15416,
+      "pointer_rva": 14460,
+      "literal_rva": 16552,
+      "guard_call_rva": 33226
+    },
+    {
+      "name": "Form_Load",
+      "body_rva": 33840,
+      "thunk_rva": 15429,
+      "pointer_rva": 14116,
+      "literal_rva": 17612,
+      "guard_call_rva": 35112
+    },
+    {
+      "name": "RecuperaRegistro",
+      "body_rva": 35744,
+      "thunk_rva": 15442,
+      "pointer_rva": null,
+      "literal_rva": 17768,
+      "guard_call_rva": 41802
+    },
+    {
+      "name": "CRIPTO",
+      "body_rva": 42416,
+      "thunk_rva": 15455,
+      "pointer_rva": null,
+      "literal_rva": 18112,
+      "guard_call_rva": 43172
+    },
+    {
+      "name": "optLoto_Click",
+      "body_rva": 43824,
+      "thunk_rva": 15468,
+      "pointer_rva": 13752,
+      "literal_rva": 18148,
+      "guard_call_rva": 44001
+    },
+    {
+      "name": "optLotoMania_Click",
+      "body_rva": 44592,
+      "thunk_rva": 15481,
+      "pointer_rva": 14240,
+      "literal_rva": 18180,
+      "guard_call_rva": 44769
+    }
+  ],
+  "slot704": [
+    {
+      "site_rva": 35058,
+      "owner_rva": 33840,
+      "root": "[EBP+8]",
+      "stack_arguments": 1,
+      "bytes": "ff9204070000"
+    },
+    {
+      "site_rva": 43947,
+      "owner_rva": 43824,
+      "root": "[EBP+8]",
+      "stack_arguments": 1,
+      "bytes": "ff9004070000"
+    },
+    {
+      "site_rva": 44715,
+      "owner_rva": 44592,
+      "root": "[EBP+8]",
+      "stack_arguments": 1,
+      "bytes": "ff9004070000"
+    },
+    {
+      "site_rva": 53913,
+      "owner_rva": 53760,
+      "root": "ESI",
+      "stack_arguments": 2,
+      "bytes": "ff9004070000"
+    }
+  ],
+  "cripto": {
+    "name_table_rva": 15748,
+    "name_rva": 16492,
+    "body_rva": 42416,
+    "return_rva": 43801,
+    "callee_stack_cleanup": 16,
+    "output_pointer_stack_offset": 20,
+    "loop_range": [
+      42672,
+      43100
+    ],
+    "runtime_contracts": [
+      {
+        "ordinal": 516,
+        "name": "rtcAnsiValueBstr",
+        "rva": 943483
+      },
+      {
+        "ordinal": 592,
+        "name": "rtcIsMissing",
+        "rva": 904126
+      },
+      {
+        "ordinal": 608,
+        "name": "rtcVarBstrFromAnsi",
+        "rva": 918536
+      },
+      {
+        "ordinal": 631,
+        "name": "rtcMidCharBstr",
+        "rva": 943270
+      }
+    ],
+    "semantic_status": "name/body strongly supported; signature and exact transformation not certified"
+  },
+  "frmconfigura_slot_6f8": {
+    "sites": [
+      29970,
+      30283,
+      36451,
+      36723,
+      39972,
+      40232
+    ],
+    "stack_arguments_including_receiver": 4,
+    "target_candidate_rva": 42416,
+    "status": "ABI-compatible candidate, no vtable mapping"
+  },
+  "frmvbguard_slots": {
+    "sites": [
+      48691,
+      48873
+    ],
+    "stack_arguments_including_receiver": 2,
+    "status": "separate interface and unresolved destinations"
+  },
+  "runtime_archive": {
+    "id": 16798509711,
+    "sha256": "cbaf28fc76cc2102eb725d0cc113bb1e38ebca1d9900ba3ed6390ea63df65c54"
+  },
+  "semantic_equivalence": false
+}

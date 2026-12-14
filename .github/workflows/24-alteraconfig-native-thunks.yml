@@ -1,0 +1,37 @@
+name: AlteraConfig native thunk verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/33_ALTERACONFIG/MARCO05_REV2_EVIDENCE.json'
+      - 'decompiler/33_ALTERACONFIG/verify_marco05_rev2.py'
+      - '.github/workflows/24-alteraconfig-native-thunks.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Download pinned runtime contracts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16798509711/zip" > "$RUNNER_TEMP/runtime.zip"
+      - name: Verify native thunks and slot call bytes
+        run: python decompiler/33_ALTERACONFIG/verify_marco05_rev2.py --binary 'decompiler/utilitários/AlteraConfig.exe' --runtime "$RUNNER_TEMP/runtime.zip" --out "$RUNNER_TEMP/native"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-native-thunks
+          path: ${{ runner.temp }}/native/
+          if-no-files-found: error
+      - name: Preserve originals
+        if: always()
+        run: git diff --exit-code HEAD -- decompiler/sorteio_original 'decompiler/utilitários' decompiler/MDAC_TYP_extraido
