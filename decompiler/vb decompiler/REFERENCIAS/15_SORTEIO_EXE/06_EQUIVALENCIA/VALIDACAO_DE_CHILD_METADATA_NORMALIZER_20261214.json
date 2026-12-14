@@ -1,0 +1,44 @@
+{
+  "base": "bfe16c549fbb854660d06a66fb384672b67cc823",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "method": "static original PE bytes and manual x86 reading",
+  "raw_recortes": 13,
+  "rel32_edges": 17,
+  "local_signatures": 4,
+  "imports": [
+    {
+      "iat": "660010D4",
+      "dll": "KERNEL32.dll",
+      "name": "HeapFree"
+    },
+    {
+      "iat": "660019A0",
+      "dll": "ole32.dll",
+      "name": "IIDFromString"
+    }
+  ],
+  "field_38_stores": [
+    "6605A392",
+    "6605A3CD",
+    "6605A228"
+  ],
+  "normalizer": {
+    "address": "6605B589",
+    "guid_lookup": "6606DA5B",
+    "types": [
+      "20h",
+      "13h"
+    ],
+    "nominal_types": "unproven",
+    "full_cfg": "partial"
+  },
+  "descriptor_specific_def_use": "unproven",
+  "pending_dsx": 23,
+  "pending_methodlinks": [
+    "6F8h",
+    "6FCh"
+  ],
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "affects_vb6_counts": false
+}

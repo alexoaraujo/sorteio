@@ -496,3 +496,11 @@ O tamanho de arquivo confirmado pelo Git tree é 136192 bytes (blob c5c130af8992
 1. Rastrear os wrappers 66032935/6605A483/6605AEB8 e produtores de objeto+38h em 6605A390/6605A3CD, completar 6605B589 e ligar ao descritor 0040D8FC por def-use.
 2. Mapear Load/Init e ownership IStream, consumidor estático +14h 6610DCCC/6610DD0C, IID do receptor 660A5D65 e destino de 6606D4F3.
 3. Continuar 23 DSX, MethodLinks +6F8/+6FC e corpos SQL históricos. 1470 avaliações VB6 previstas/0 executadas. Preservar código funcional, binários e histórico e sincronizar espelho.
+
+## 2026-12-14 — chamadores, produtores +38h e normalizador
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CHILD_METADATA_NORMALIZER_20261214.md), [recortes](03_CONTRATOS/DE_CHILD_METADATA_NORMALIZER_RAW_20261214.csv), [arestas](03_CONTRATOS/DE_CHILD_METADATA_NORMALIZER_EDGES_20261214.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_CHILD_METADATA_NORMALIZER_20261214.json). 17 CALL rel32, 4 assinaturas locais, 13 recortes e 2 IATs confirmados. Chamadores 66032935/6605A483/6605AEB8 rastreados; stores +38h em 6605A392/6605A3CD/6605A228. 6605B589 busca por tabela ou IIDFromString -> 6606DA5B (GUID e tipo 20h/13h); tipos nominais/CFG residual e vínculo DE não comprovados.
+
+## PRÓXIMO PONTO DE RETOMADA
+1. Rastrear população de contexto+24h/+0C4h, registro de 660327D8 e tipo 6 em 6606DAF0; provar def-use dos GUIDs em 0040D8FC+04h/+30h até wrapper 6605A425. Completar casos residuais de 6605B589.
+2. Mapear Load/Init/ownership IStream, consumidor estático +14h 6610DCCC/6610DD0C, IID do receptor 660A5D65 e destino 6606D4F3.
+3. Continuar 23 DSX, MethodLinks +6F8/+6FC e corpos SQL históricos. 1470 avaliações VB6 previstas/0 executadas. Preservar código funcional, binários e histórico e sincronizar espelho.

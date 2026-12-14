@@ -621,5 +621,14 @@
     "descriptor_layout_corrected": true,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_child_metadata_normalizer_20261214": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_CHILD_METADATA_NORMALIZER_20261214.json",
+    "edges_verified": 17,
+    "raw_recortes": 13,
+    "local_signatures_verified": 4,
+    "iat_entries_verified": 2,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
