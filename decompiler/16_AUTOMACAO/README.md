@@ -20,3 +20,6 @@ O snapshot baseline_8792e0a.json resulta da leitura dos CSVs e do manifesto via 
 5. Em paralelo, provisionar VM Windows licenciada e runner isolado; executar testes diferenciais com dados sintéticos.
  
 A política é não publicar tradução gerada automaticamente nem elevar maturidade sem evidências. A base existente de scripts e relatórios permanece intacta.
+
+## Marco 02
+O workflow `02-disassembly.yml` instala versões fixadas em `toolchain.lock.json`, verifica SHA-256 de Ghidra/binutils e executa `batch_disassembly.py` em seis PEs. `test_batch_disassembly.py` exige as dependências de `requirements-disassembly.txt`. O SQLite inclui candidatos de CALL/JMP por hash/RVA; Ghidra exporta funções, fluxos e pseudocódigo candidato de entradas reconhecidas e até 100 funções de cada OCX próprio. A comparação de bytes e limites com objdump não confirma semântica. A varredura linear pode interpretar dados como código. A saída fica em artifacts; não altera originais. Não atribuir L7; pendências DSX/COM e testes VB6 permanecem.

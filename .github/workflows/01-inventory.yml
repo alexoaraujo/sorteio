@@ -15,19 +15,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.12'
+          python-version: '3.15.3'
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '26.15.0'
       - name: Unit tests
-        run: python -m unittest discover -s decompiler/16_AUTOMACAO -p 'test_*.py' -v
+        run: python -m unittest discover -s decompiler/16_AUTOMACAO -p 'test_recovery_engine.py' -v
       - name: Existing structural validation
         run: python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
       - name: Build read-only index
         run: python decompiler/16_AUTOMACAO/recovery_engine.py --out "$RUNNER_TEMP/recovery"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: recovery-inventory
           path: ${{ runner.temp }}/recovery/

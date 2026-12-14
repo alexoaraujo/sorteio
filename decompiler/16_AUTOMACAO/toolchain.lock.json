@@ -1,0 +1,33 @@
+{
+  "as_of": "2026-12-14",
+  "node": "26.15.0",
+  "python": "3.15.3",
+  "java": "25",
+  "actions": {
+    "checkout": "v7.0.1",
+    "setup-python": "v7.1.0",
+    "setup-node": "v7.2.0",
+    "setup-java": "v6.3.0",
+    "upload-artifact": "v7.0.2"
+  },
+  "capstone": "5.0.9",
+  "pefile": "2024.8.26",
+  "ghidra": {
+    "version": "12.2",
+    "url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
+    "sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67"
+  },
+  "binutils": {
+    "version": "2.47",
+    "url": "https://sourceware.org/pub/binutils/releases/binutils-2.47.tar.xz",
+    "sha256": "154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff"
+  },
+  "targets": [
+    "Sorteio/Sorteio.exe",
+    "Sorteio/MSVBVM60.DLL",
+    "Sorteio/MSDERUN.DLL",
+    "decompiler/MDAC_TYP_extraido/internos/externo/mdactwo/MSADO15.DLL",
+    "Sorteio/ctrlCartela15.ocx",
+    "Sorteio/ctrlPainel.ocx"
+  ]
+}
