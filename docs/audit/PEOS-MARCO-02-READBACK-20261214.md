@@ -16,3 +16,14 @@ O artefato de Sorteio.exe registra duas importações de MSVBVM60.DLL por ordina
 BolasRodada: mantém-se a classificação HOLD server-side da Etapa 5. O contrato cliente ADO não prova INSERT, transação, unicidade ou retomada. Necessários corpo SQL original ou evidência equivalente e testes em banco isolado. Não preencher lacunas com código inventado.
 ## Gate
 Custódia parcial: 3/42 checkpoints validados independentemente, mais inventário. Matriz e custódia final ainda não concluídas no momento deste readback. Não publicar resultados derivados como fontes originais. Sem alterações nos binários originais.
+
+## Segundo readback — 8/42 checkpoints
+Cinco ZIPs adicionais baixados e verificados: CRC, SHA-256 externo conforme GitHub, conjunto interno de arquivos/tamanhos/SHA-256, commit e hash de origem. Para MSADO15.DLL, fora do inventário Sorteio, a origem foi reconciliada com decompiler/MDAC_TYP_extraido/manifest.json (754d488ff976343d4dd102b785a4274666c58c837e0bec84ca8f507d47527726).
+| Artefato | ID | SHA-256 |
+|---|---:|---|
+| MSDERUN-disassembly | 16753720661 | 7b42e7d35b970b573387b4cb58b393dcf3c51fbfd41165475eec8b25ea2d519f |
+| MSDERUN-decompilation | 16753680853 | 44c75c18efb9e4cba9245625229b67e153e6763efb4a6b19633cddfb3a7933be |
+| MSADO15-contracts | 16753275849 | b19d22e1e08d58d73554e142f377f08988e9e10f7083ef25efdb8553cb8a18d3 |
+| MSVBVM60-disassembly | 16752856066 | 20b4e31829e102b8034219799e8adfb708fb1a37f0cc228cb7c5ae26b636eab2 |
+| Sorteio-disassembly | 16752346073 | 64943c1091710b45489a8f38557e5e4667c04baca9d96c7b9187e728085abc3b |
+MSDERUN completou as 3 fases: 25.733 instruções, 25.731 limites coincidentes e 455 funções candidatas Ghidra. Sorteio: 305.884 instruções, 282.648 coincidências, 23.236 divergências/ausências; 142 entradas inventariadas. MSVBVM60: 381.428 instruções, 376.370 coincidências, 5.058 divergências/ausências. MSADO15: 154 imports, 18 exports, 3 recursos. O inventário e oito checkpoints foram validados, não a equivalência semântica. Restantes 34 checkpoints ainda não validados neste snapshot. A execução matriz continua; não há aprovação global de custódia.
