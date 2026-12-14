@@ -265,3 +265,12 @@ Desmontar 5720334A, 57203627, 572056E7, 572010A0, 57201465 e localizar produtore
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear 5720A48A/5720A536 e 5720E33D/5720E361, origem da coleção não nula +64/+6C por aliases/cópias em bloco e decoder DSX; desmontar 5720384B, 57203D41, 5720154A; revisar QI 57204A04, GetTypeInfo 5720285C e MethodLinks. Preservar 23 pendentes e demais prioridades até prova.
+
+
+## Revisão produtor coleção MSDERUN e DSX
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_MSDERUN_COLLECTION.md), [assinaturas](03_CONTRATOS/DE_MSDERUN_COLLECTION_SIGNATURES.csv), [edges](03_CONTRATOS/DE_MSDERUN_COLLECTION_EDGES.csv), [mapa runtime](03_CONTRATOS/DE_MSDERUN_DSX_RUNTIME_LAYOUT.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_COLLECTION.json). 57204C4C produtor comprovado via this+48h: stores +1C/+24 = base+64/+6C; 572030D7 parser de comandos, 5720306C terceiro grupo. DSX 1/34/0, 79 params, EOF 3BFC, 35 entradas, 23 novos vínculos estruturais sem novos sites PE. 4 candidatos descartados, 3 auxiliares revisados. 1470 VB6 previstas/0 executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear caller efetivo de 57204C4C via MSVBVM60 e stream DE; mapear 23 DISPIDs/recepções do PE, MethodLinks +6F8/+6FC, helpers de 57203D41, cleanup 5720154A e QI. Preservar distinção estrutura/call site e fonte funcional até prova.
