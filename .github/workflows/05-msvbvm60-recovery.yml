@@ -1,0 +1,155 @@
+name: Sorteio MSVBVM60 targeted recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - '.github/workflows/05-msvbvm60-recovery.yml'
+      - 'decompiler/18_MSVBVM60_RECOVERY/**'
+permissions:
+  contents: read
+  actions: read
+env:
+  SCRIPTS: decompiler/18_MSVBVM60_RECOVERY
+jobs:
+  historical:
+    if: github.ref == 'refs/heads/decompiler'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Validate 41 archived checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$SCRIPTS/custody.py" history "$RUNNER_TEMP/historical"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: msvbvm60-historical
+          path: ${{ runner.temp }}/historical/historical-report.json
+          if-no-files-found: error
+  project:
+    if: github.ref == 'refs/heads/decompiler'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Restore previous custody evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$SCRIPTS/custody.py" restore "$RUNNER_TEMP/prior"
+      - run: bash "$SCRIPTS/install-ghidra.sh"
+      - name: Bounded autoanalysis and durable project
+        run: |
+          mkdir -p "$RUNNER_TEMP/project" "$RUNNER_TEMP/project-evidence"
+          cp "$RUNNER_TEMP/prior/historical-report.json" "$RUNNER_TEMP/project-evidence/"
+          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 220s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -import "$GITHUB_WORKSPACE/Sorteio/MSVBVM60.DLL" -max-cpu 2 -analysisTimeoutPerFile 120 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript RuntimeIndex.java "$RUNNER_TEMP/project-evidence" > "$RUNNER_TEMP/project-evidence/analysis.log" 2>&1
+          test -s "$RUNNER_TEMP/project-evidence/functions.tsv"
+          test -s "$RUNNER_TEMP/project-evidence/analysis-status.txt"
+          test -f "$RUNNER_TEMP/project/recovery.gpr"
+          tar -C "$RUNNER_TEMP/project" -czf "$RUNNER_TEMP/project-evidence/project.tar.gz" recovery.gpr recovery.rep
+          echo '3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e  Sorteio/MSVBVM60.DLL' | sha256sum -c -
+          python "$SCRIPTS/custody.py" seal "$RUNNER_TEMP/project-evidence"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: msvbvm60-project
+          path: ${{ runner.temp }}/project-evidence/
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: msvbvm60-project-diagnostic-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/project-evidence/analysis.log
+          if-no-files-found: warn
+  shard:
+    needs: project
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Restore verified project
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name msvbvm60-project --dir "$RUNNER_TEMP/project-evidence"
+          python "$SCRIPTS/custody.py" verify "$RUNNER_TEMP/project-evidence"
+          mkdir -p "$RUNNER_TEMP/project"
+          tar -C "$RUNNER_TEMP/project" -xzf "$RUNNER_TEMP/project-evidence/project.tar.gz"
+      - run: bash "$SCRIPTS/install-ghidra.sh"
+      - name: Export shard without repeating autoanalysis
+        run: |
+          mkdir -p "$RUNNER_TEMP/shard"
+          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 220s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -process MSVBVM60.DLL -noanalysis -readOnly -max-cpu 2 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript RuntimeShard.java "$RUNNER_TEMP/shard" "$PART" > "$RUNNER_TEMP/shard/export.log" 2>&1
+          test "$(cat "$RUNNER_TEMP/shard/complete.txt")" = "$PART"
+          python "$SCRIPTS/custody.py" seal "$RUNNER_TEMP/shard"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: msvbvm60-shard-${{ matrix.part }}
+          path: ${{ runner.temp }}/shard/
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: msvbvm60-diagnostic-${{ matrix.part }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/shard/export.log
+          if-no-files-found: warn
+  consolidate:
+    if: ${{ !cancelled() && needs.project.result == 'success' && needs.historical.result == 'success' }}
+    needs: [historical,project,shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Download evidence and reconcile function inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/report"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'msvbvm60-*' --dir "$RUNNER_TEMP/evidence"
+          python "$SCRIPTS/custody.py" consolidate "$RUNNER_TEMP/evidence" --out "$RUNNER_TEMP/report"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: msvbvm60-final-report-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/report/
+          if-no-files-found: warn
