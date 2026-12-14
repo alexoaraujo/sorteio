@@ -1,0 +1,114 @@
+{
+  "scope": "Explicit historical DE edge tables only. Source module is explicit by table/row. No inferred cross-module addresses.",
+  "tables": [
+    {
+      "file": "DE_CHILD_METADATA_NORMALIZER_EDGES_20261214.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_COLLECTION_DISPATCH_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_COLLECTION_LAYOUT_VTABLE_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_COMMON_CONSTRUCTOR_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_CONSTRUCTOR_RECEIVER_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_CONTROL_FILTER_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_CONTROL_MEMBER_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_DESCRIPTOR_ADVISE_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_DISPATCHER_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_FACTORY_CACHE_CALLBACKS_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_HOST_COLLECTION_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_HOST_RUNTIME_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_LOAD_CALLER_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_NAMED_EVENT_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_NEW2_RUNTIME_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_PARSER_WRAPPERS_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_PERSIST_STREAM_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_PROPERTY_GET_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_QI_OWNER_FACTORY_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_READER_STREAM_FACTORY_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_STARTUP_KIND7_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_STREAM_ALIAS_EDGES.csv",
+      "module": "MSVBVM60"
+    },
+    {
+      "file": "DE_MSDERUN_COLLECTION_EDGES.csv",
+      "module": "MSDERUN"
+    },
+    {
+      "file": "DE_MSDERUN_INIT_EDGES.csv",
+      "module": "MSDERUN"
+    },
+    {
+      "file": "DE_MSDERUN_FACTORY_EDGES.csv",
+      "module": "row"
+    },
+    {
+      "file": "DE_CALL_GRAPH.csv",
+      "module": "SORTEIO"
+    }
+  ],
+  "modules": {
+    "MSVBVM60": "Sorteio/MSVBVM60.DLL",
+    "MSDERUN": "Sorteio/MSDERUN.DLL",
+    "SORTEIO": "Sorteio/Sorteio.exe"
+  }
+}

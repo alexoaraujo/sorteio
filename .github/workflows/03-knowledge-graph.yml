@@ -1,0 +1,31 @@
+name: Sorteio historical reference graph
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/17_BASE_CONHECIMENTO/**'
+      - '.github/workflows/03-knowledge-graph.yml'
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Graph unit tests
+        run: python -m unittest discover -s decompiler/17_BASE_CONHECIMENTO -p 'test_historical_graph.py' -v
+      - name: Verify historical edges and build SQLite
+        run: python decompiler/17_BASE_CONHECIMENTO/historical_graph.py --out "$RUNNER_TEMP/historical-graph"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: recovery-historical-graph
+          path: ${{ runner.temp }}/historical-graph/
+          if-no-files-found: error
