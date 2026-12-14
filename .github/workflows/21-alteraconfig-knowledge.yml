@@ -1,0 +1,41 @@
+name: AlteraConfig knowledge index
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/33_ALTERACONFIG/index_alteraconfig.py'
+      - '.github/workflows/21-alteraconfig-knowledge.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Fetch pinned archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/alteraconfig-input"
+          for id in 16799040482 16797424078 16796404688 16797354357 16798509711; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/alteraconfig-input/github-actions-artifact-$id.zip"
+          done
+      - name: Build and verify isolated SQLite
+        run: |
+          python decompiler/33_ALTERACONFIG/index_alteraconfig.py --archives "$RUNNER_TEMP/alteraconfig-input" --out "$RUNNER_TEMP/alteraconfig-index"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-knowledge
+          path: ${{ runner.temp }}/alteraconfig-index/
+          if-no-files-found: error
+      - name: Preserve original binaries
+        if: always()
+        run: git diff --exit-code HEAD -- decompiler/sorteio_original 'decompiler/utilitários' decompiler/MDAC_TYP_extraido

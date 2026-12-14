@@ -1,0 +1,60 @@
+{
+  "milestone": "03",
+  "component": "AlteraConfig.exe",
+  "state": "PARTIAL",
+  "local_index": "PASS",
+  "ci": "PENDING",
+  "observed_commit": "d3f4cce30633fd540fe046481dc68004cfaa1d2d",
+  "artifact_commit": "e859c1a26e7e2466d6ceca9af21fb94707e9fc20",
+  "archives_verified": 5,
+  "artifact_ids": [
+    16799040482,
+    16797424078,
+    16796404688,
+    16797354357,
+    16798509711
+  ],
+  "records": {
+    "flow": 1038,
+    "focus": 17,
+    "function": 24,
+    "import": 116,
+    "linear_edge": 2380,
+    "pseudocode_metadata": 5,
+    "resource": 5,
+    "runtime_export": 3
+  },
+  "record_total": 3588,
+  "sqlite_integrity": "ok",
+  "setting_calls": 29,
+  "get_setting_calls": 11,
+  "save_setting_calls": 18,
+  "focus_unresolved": 3,
+  "runtime_exports": [
+    {
+      "ordinal": 100,
+      "name": "ThunRTMain",
+      "rva": 13692
+    },
+    {
+      "ordinal": 689,
+      "name": "rtcGetSetting",
+      "rva": 1010108
+    },
+    {
+      "ordinal": 690,
+      "name": "rtcSaveSetting",
+      "rva": 1010546
+    }
+  ],
+  "semantic_equivalence": false,
+  "local_index_sha256": "0a9085bb9fb321b7d51c014718c7649bb13fc3cec9fcea3359f27b30c57eb174",
+  "local_script_sha256": "c647412d1650dd362048bfd57d71a075e3ecf26667a009bbec5209a3b4a7796d",
+  "next": [
+    "CI readback",
+    "VBHeader and event table",
+    "complete registry arguments",
+    "COM indirect calls",
+    "dbBingo SQL boundary"
+  ]
+}

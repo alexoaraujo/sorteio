@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Marco 03 + targeted semantic review; no direct SQL or source equivalence promoted",
+    "next": "Validate Marco 03 CI and resolve VB6 event metadata, registry argument provenance and COM calls",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -270,9 +270,13 @@
       "pseudocode_candidates": 5
     },
     "marco03": {
-      "state": "PENDING",
-      "priority": "P0",
-      "next": "Index isolated AlteraConfig records by SHA-256/RVA, verify VB6 descriptors and resolve ordinal ABI"
+      "state": "PARTIAL",
+      "local_index": "PASS",
+      "automation_ci": "PENDING",
+      "records": 3588,
+      "setting_calls": 29,
+      "archives_verified": 5,
+      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO03_CHECKPOINT.json"
     }
   }
 }
