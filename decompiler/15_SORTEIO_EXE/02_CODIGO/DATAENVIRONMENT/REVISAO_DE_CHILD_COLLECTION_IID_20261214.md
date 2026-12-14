@@ -1,0 +1,17 @@
+# Continuidade P0 — IID da coleção filha e contratos DSX
+Data: 2026-12-14. Base: 6583d723a77293df216dd07663c963eb8dfa6410. Análise exclusivamente estática.
+## Nova evidência: interface secundária ISupportErrorInfo
+Fonte: Sorteio/MSVBVM60.DLL, blob 794c35890febf980e4d86402a72bb58d83139110, 1386496 bytes, ImageBase 66000000h. Bytes extraídos do PE por mapeamento da tabela de seções, sem executar o binário.
+- Vtable secundária 6602D3C8: QI 660A5E88, AddRef 660A5F0A, Release 660A5F26, quarto slot 66078173.
+- Vtable principal 6602D3D8: QI 660A5E8D, AddRef 660A5F0F, Release 660A5F2B. Os três thunks secundários começam com 83 6C 24 04 04 (sub DWORD PTR [esp+4],4), ajustando this para o subobjeto principal.
+- QI em 660A5E8D compara Data1 do IID; ramo 660A5EC1 (JE 6606529B) para DF0B3D60, compara os 12 bytes restantes contra 66030934/38/3C, e armazena this+4 no ponteiro de saída, se this não nulo. Ramo de sucesso segue ao AddRef; saída nula leva E_NOINTERFACE.
+- GUID em 66030930, bytes 60 3D 0B DF 8F 54 1B 10 8E 65 08 00 2B 2B D1 19 = DF0B3D60-548F-101B-8E65-08002B2BD119 (ISupportErrorInfo). Confirmação nominal: https://learn.microsoft.com/en-us/dotnet/api/microsoft.sqlserver.dts.tasks.executepackagetask.isupporterrorinfo
+- Slot +0Ch 66078173: 33 C0 C2 08 00 (xor eax,eax; ret 8): implementação compatível com InterfaceSupportsErrorInfo(this,riid), retorna S_OK sem consultar riid nesse trecho.
+- Outros comparadores GUID: 6601A0F0 IUnknown; 66030710 IDispatch; 66030780 B196B284-BAB4-101A-B69C-00AA00341D07; 66028E20 E93AD7C1-C347-11D1-A3E2-00A0C90AEA82. Não atribuir esses últimos a interfaces expostas pelo mesmo subobjeto sem rastrear o retorno.
+## Receptor dinâmico
+660A5D65 lê array [arg1+18h], count [arg1+10h], procura primeiro elemento não nulo com bit 1 de byte [child+26h] ligado; retorna o elemento ou zero (RET 4). Isso reforça que o receptor dos slots +30h/+34h é selecionado de coleção, não uma vtable estática. O IID do receptor permanece pendente; não confundir com ISupportErrorInfo acima.
+## Reconciliação P0 de persistência
+Fonte DSX envJogoBingo.dsx, blob cb29b8f2043ce0500117d80394c4c1df02243f5a, 15356 bytes. Reextraídos diretamente os comprimentos, strings UTF-16LE, DISPIDs e quatro descritores de sp_BolaSorteada: nome 0306h, DISPID 03F9h, recordset FFFFFFFFh; CALL dbo.sp_BolaSorteada com três entradas e retorno. RETURN_VALUE 039Ch type3 dir4; Id_Rodada 03E4h type3 dir1; @BolaSorteada 0426h type17 dir1; Cancelar 0470h type3 dir1. Fim 04B0h. Size bruto 0 nos quatro; não representa tamanho negociado. O catálogo DSX_CALL_COVERAGE.csv ainda informa zero sites corroborados para 03F9. O comando tem assinatura de designer, não é apenas string sem parâmetros. Não afirmar que grava BolasRodada.
+ADO_BYREF_COPYBACK.csv da branch já documenta 4 devoluções de sp_SORTEIO: 004A0ABD/004A0C39 I2, 004A0DB9 BSTR, 004A0F3A Boolean. Não repetir gate de direção. Corpos SQL e equivalência dinâmica ausentes.
+## Limites e próximos passos
+IID secundário fechado estaticamente; significado de arg2/arg3 do construtor 660A5B6A, descriptor 0040D8FC, Load/Init/ownership IStream, consumidor 6610DCCC/6610DD0C e IID do receptor 660A5D65 permanecem abertos. 23 comandos DSX sem call site corroborado; 1470 avaliações previstas, zero executadas em VB6 conforme último marcador, sem alteração de cobertura ou certificação. Não alterar fontes funcionais. Não executar SQL nem binários.

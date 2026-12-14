@@ -481,3 +481,10 @@ O tamanho de arquivo confirmado pelo Git tree é 136192 bytes (blob c5c130af8992
 3. Mapear implementação Load/Init do _HDataEnvironment na MSDERUN.DLL e fechar VARIANT pvtIStream -> vtIStream com ownership.
 4. Resolver consumidor +14h 6610DCCC/6610DD0C e IID do objeto retornado por 660A5D65; 6606D4F3 continua sendo call site slot +30h.
 5. Completar 23 DSX, MethodLinks +6F8/+6FC e executar 1470 avaliações VB6 (0 executadas). Preservar fontes, binários e histórico.
+
+## 2026-12-14 — IID secundário e reconciliação P0
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CHILD_COLLECTION_IID_20261214.md), [evidências](03_CONTRATOS/DE_CHILD_COLLECTION_IID_20261214.csv). ISupportErrorInfo em 6602D3C8 demonstrado por QI, comparação GUID e retorno this+4; slot +0Ch retorna S_OK. 660A5D65 seleciona elemento da coleção com bit 1 de child+26h; IID dinâmico ainda não provado. DSX 03F9 sp_BolaSorteada revalidado nos bytes (3 Input, 1 ReturnValue); call site e corpo SQL pendentes. Copyback de sp_SORTEIO já documentado. Sem alteração de fontes funcionais, cobertura ou equivalência.
+## PRÓXIMO PONTO DE RETOMADA
+1. Rastrear significado dos argumentos 2/3 de 660A5B6A a partir de 6605A425 e 6605AC87 e vínculo com 0040D8FC.
+2. Mapear Load/Init e ownership IStream, consumidor +14h 6610DCCC/6610DD0C e IID do receptor 660A5D65.
+3. Continuar 23 DSX, MethodLinks +6F8/+6FC e recuperar corpos SQL históricos, mantendo 1470 avaliações previstas/0 executadas até validação real.
