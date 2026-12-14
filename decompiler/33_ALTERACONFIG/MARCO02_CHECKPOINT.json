@@ -1,0 +1,13 @@
+{
+  "milestone": "02",
+  "component": "AlteraConfig.exe",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "state": "PENDING",
+  "workflow": ".github/workflows/20-alteraconfig-disassembly.yml",
+  "historical_matrix_unchanged": true,
+  "expected_checkpoints": 3,
+  "verified_checkpoints": 0,
+  "focus_raw_occurrences": 17,
+  "scope": "PE declarations, linear candidates with objdump comparison, Ghidra functions and focus owner candidates; no semantic promotion",
+  "next": "verify run, artifact hashes and focus owners before translation"
+}

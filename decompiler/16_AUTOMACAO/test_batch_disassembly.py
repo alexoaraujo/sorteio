@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import capstone as cs
-from batch_disassembly import objdump_bytes, flow, check_python_toolchain, LOCK, ghidra_command
+from batch_disassembly import objdump_bytes, flow, check_python_toolchain, LOCK, ghidra_command, utility_focus, UTILITY, ROOT
 
 class BatchTests(unittest.TestCase):
     def test_toolchain_distribution(self):
@@ -31,4 +31,15 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(flow(ins,0x400000,0x20000,{0x402000:"x!f"})["classification"],"iat_candidate")
         ins=next(m.disasm(bytes.fromhex("ffd0"),0x401000))
         self.assertEqual(flow(ins,0x400000,0x20000,{})["classification"],"indirect_unresolved")
+    def test_utility_focus_pointers(self):
+        import pefile
+        path = ROOT / UTILITY
+        pe = pefile.PE(str(path))
+        try:
+            focus = utility_focus(path, pe)
+            self.assertEqual(len(focus), 17)
+            self.assertEqual(len(set(focus)), 17)
+            self.assertIn((0x774d, 0x4154), focus)
+        finally:
+            pe.close()
 if __name__=="__main__": unittest.main()

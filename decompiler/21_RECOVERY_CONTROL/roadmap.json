@@ -241,14 +241,21 @@
   "alteraconfig": {
     "milestone": "01",
     "priority": "P0",
-    "state": "PARTIAL",
+    "state": "PASS",
     "custody": "PASS",
-    "automation_ci": "PENDING",
+    "automation_ci": "PASS",
     "semantic_recovery": "PARTIAL",
     "checkpoint": "decompiler/33_ALTERACONFIG/MARCO01_CHECKPOINT.json",
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Marco 02: focused disassembly and VB6 metadata/CFG"
+    "next": "Verify dedicated Marco 02 artifacts and recover VB6 metadata/CFG",
+    "marco02": {
+      "state": "PENDING",
+      "workflow": "20-alteraconfig-disassembly.yml",
+      "expected_checkpoints": 3,
+      "verified_checkpoints": 0,
+      "semantic_recovery": "PARTIAL"
+    }
   }
 }

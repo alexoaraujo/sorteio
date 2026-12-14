@@ -20,6 +20,25 @@ public class RecoveryExport extends HeadlessScript {
             if (!s.isBlank()) seeds.add(Long.parseUnsignedLong(s.trim(),16));
         Address base = currentProgram.getImageBase();
         Path pseudo = Files.createDirectories(out.resolve("pseudocode"));
+        Path focus = Paths.get(args[1]).resolveSibling("focus.tsv");
+        if (Files.isRegularFile(focus)) {
+            try (BufferedWriter m = Files.newBufferedWriter(out.resolve("ghidra_focus.tsv"))) {
+                m.write("pointer_rva\tliteral_rva\tinstruction_rva\towner_rva\tstatus\n");
+                for (String row : Files.readAllLines(focus, StandardCharsets.US_ASCII)) {
+                    if (row.isBlank()) continue;
+                    String[] parts = row.split("\t");
+                    long site = Long.parseUnsignedLong(parts[0],16);
+                    Address at = base.add(site);
+                    Instruction inst = currentProgram.getListing().getInstructionContaining(at);
+                    Function owner = inst == null ? null : currentProgram.getFunctionManager().getFunctionContaining(inst.getAddress());
+                    String insRva = inst == null ? "" : Long.toHexString(inst.getAddress().subtract(base));
+                    String ownerRva = owner == null ? "" : Long.toHexString(owner.getEntryPoint().subtract(base));
+                    if (owner != null) seeds.add(owner.getEntryPoint().subtract(base));
+                    m.write(parts[0]+"\t"+parts[1]+"\t"+insRva+"\t"+ownerRva+"\t"+
+                            (owner == null ? "unresolved" : "owner_candidate")+"\n");
+                }
+            }
+        }
         // Match the timeout-status contract already used by RuntimeIndex.
         java.lang.reflect.Method statusMethod;
         try { statusMethod = HeadlessScript.class.getMethod("analysisTimeoutOccurred"); }

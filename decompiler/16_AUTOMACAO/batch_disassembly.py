@@ -15,11 +15,33 @@ import capstone as cs
 from evidence_checkpoint import seal, verify, checkout, dump_json
 from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_INVALID
 import pefile
-from recovery_engine import build, digest, require, rows
+from recovery_engine import build, digest, require, rows, utility_inventory
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 LOCK = json.loads((HERE / "toolchain.lock.json").read_text())
+UTILITY = "decompiler/utilitários/AlteraConfig.exe"
+# File offsets in .text; raw pointer occurrences, not verified instruction boundaries.
+UTILITY_FOCUS = {
+    0x40a8: [0x81a7], 0x44cc: [0x8905], 0x4568: [0xa327],
+    0x4154: [0x774d, 0x9148], 0x4170: [0x781f, 0x92ae],
+    0x4238: [0x7b46, 0x9096], 0x427c: [0x7c86, 0xa2ee],
+    0x43a4: [0x7f79, 0xa02e], 0x4590: [0x8db8],
+    0x45e0: [0x9058], 0x5464: [0xcfa1], 0x5530: [0xd60c],
+}
+
+def utility_focus(path, pe):
+    data = path.read_bytes()
+    base = pe.OPTIONAL_HEADER.ImageBase
+    result = []
+    for literal_offset, occurrences in sorted(UTILITY_FOCUS.items()):
+        literal_rva = pe.get_rva_from_offset(literal_offset)
+        for operand_offset in occurrences:
+            require(data[operand_offset:operand_offset+4] == (base+literal_rva).to_bytes(4, "little"),
+                    "utility focus pointer mismatch")
+            result.append((pe.get_rva_from_offset(operand_offset), literal_rva))
+    return result
+
 LINE = re.compile(r"^\s*([0-9a-fA-F]+):\s*((?:[0-9a-fA-F]{2}(?:\s+|$))+)")
 
 def check_python_toolchain():
@@ -124,6 +146,15 @@ def disassemble(path, out, objdump, db):
         seeds.append({"rva":rva,"va":va,"component_id":component_id,"evidence":record["evidence"],
                       "first_bytes":bytes(one.bytes).hex(),"mnemonic":one.mnemonic,
                       "objdump_same_boundary":independent.get(base+rva)==bytes(one.bytes)})
+    if path.relative_to(ROOT).as_posix() == UTILITY:
+        record = utility_inventory(ROOT)[0]
+        rva = record["entry_rva"]
+        one = next(md.disasm(pe.get_data(rva,15), base+rva, count=1), None)
+        require(one is not None and one.id != 0, "utility entry undecodable")
+        seeds.append({"rva":rva,"va":f"{base+rva:08X}","component_id":record["component_id"],
+                      "evidence":"PE AddressOfEntryPoint","first_bytes":bytes(one.bytes).hex(),
+                      "mnemonic":one.mnemonic,"objdump_same_boundary":independent.get(base+rva)==bytes(one.bytes)})
+        (out / "focus.tsv").write_text("".join(f"{site:X}\t{literal:X}\n" for site,literal in utility_focus(path,pe)),encoding="ascii")
     (out / "seeds.json").write_text(json.dumps(seeds, indent=2), encoding="utf-8")
     seed_file = out / "seeds.txt"
     seed_file.write_text("".join(f"{x['rva']:X}\n" for x in seeds), encoding="ascii")
@@ -196,7 +227,7 @@ def contracts(path,out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out",required=True,type=pathlib.Path)
-    ap.add_argument("--target",required=True,choices=LOCK["targets"])
+    ap.add_argument("--target",required=True,choices=[*LOCK["targets"], UTILITY])
     ap.add_argument("--phase",required=True,choices=("contracts","disassembly","decompilation"))
     ap.add_argument("--objdump")
     ap.add_argument("--ghidra")
@@ -206,6 +237,8 @@ def main():
     require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT),"invalid source")
     out = args.out.resolve()
     require(not out.is_relative_to(ROOT) and not out.exists(),"use fresh external output")
+    if args.target == UTILITY:
+        utility_inventory(ROOT)
     before,commit = digest(path),checkout(ROOT)
     out.mkdir(parents=True)
     versions = check_python_toolchain()

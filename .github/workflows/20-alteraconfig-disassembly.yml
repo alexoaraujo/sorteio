@@ -1,0 +1,82 @@
+name: AlteraConfig recovery disassembly
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/utilitários/**'
+      - 'decompiler/16_AUTOMACAO/batch_disassembly.py'
+      - 'decompiler/16_AUTOMACAO/RecoveryExport.java'
+      - 'decompiler/16_AUTOMACAO/toolchain.lock.json'
+      - 'decompiler/16_AUTOMACAO/install_disassembly.sh'
+      - '.github/workflows/20-alteraconfig-disassembly.yml'
+permissions:
+  contents: read
+jobs:
+  utility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      TARGET: decompiler/utilitários/AlteraConfig.exe
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Unit tests and structural gate
+        run: |
+          python -m unittest discover -s decompiler/16_AUTOMACAO -p 'test_*.py' -v
+          python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
+      - name: Contracts
+        run: python decompiler/16_AUTOMACAO/batch_disassembly.py --target "$TARGET" --phase contracts --out "$RUNNER_TEMP/contracts"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-contracts
+          path: ${{ runner.temp }}/contracts/
+          if-no-files-found: error
+      - name: Install verified tools
+        run: bash decompiler/16_AUTOMACAO/install_disassembly.sh
+      - name: Disassembly
+        run: python decompiler/16_AUTOMACAO/batch_disassembly.py --target "$TARGET" --phase disassembly --out "$RUNNER_TEMP/disassembly" --objdump "$RECOVERY_OBJDUMP"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-disassembly
+          path: ${{ runner.temp }}/disassembly/
+          if-no-files-found: error
+      - name: Ghidra export
+        run: python decompiler/16_AUTOMACAO/batch_disassembly.py --target "$TARGET" --phase decompilation --out "$RUNNER_TEMP/decompilation" --disassembly "$RUNNER_TEMP/disassembly" --ghidra "$RECOVERY_GHIDRA"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-decompilation
+          path: ${{ runner.temp }}/decompilation/
+          if-no-files-found: error
+      - name: Verify all utility checkpoints
+        run: |
+          PYTHONPATH=decompiler/16_AUTOMACAO python - <<'PY'
+          import os, pathlib
+          from evidence_checkpoint import ROOT, verify, digest, dump_json
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          target = os.environ["TARGET"]
+          records = []
+          for phase in ("contracts", "disassembly", "decompilation"):
+              m = verify(temp/phase, ROOT, target, phase)
+              records.append({"phase":phase,"source_sha256":m["source_sha256"],"checkpoint_sha256":digest(temp/phase/"checkpoint.json"),"status":"PASS"})
+          out = temp/"utility-custody"
+          out.mkdir()
+          dump_json(out/"report.json", {"commit":m["commit"],"target":target,"expected":3,"verified":len(records),"records":records,"equivalence_certified":False})
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-custody
+          path: ${{ runner.temp }}/utility-custody/
+          if-no-files-found: error
+      - name: Preserve tracked originals
+        if: always()
+        run: git diff --exit-code HEAD -- decompiler/sorteio_original decompiler/MDAC_TYP_extraido 'decompiler/utilitários'

@@ -28,7 +28,7 @@
     "byte_count": "PASS",
     "pe32_x86": "PASS",
     "entry_rva_bounds": "PASS",
-    "ci": "PENDING",
+    "ci": "PASS",
     "semantic_equivalence": "HOLD"
   },
   "method": "Independent SHA-256 over decoded Git blob; SHA-256 implementation checked against abc test vector. PE fields read from same bytes. Existing Python engine integration to be validated by CI.",
@@ -43,5 +43,12 @@
     "Marco 02 disassembly",
     "VB6 metadata and CFG",
     "resolve META.INI/registry and SQL contracts"
-  ]
+  ],
+  "ci": {
+    "commit": "5c0f10ca3ccb07cba812ea03dba15a1cc693284f",
+    "run_id": 49365891075,
+    "artifact_id": 16796991637,
+    "status": "success",
+    "artifact_content_independently_verified": false
+  }
 }
