@@ -445,3 +445,16 @@ Resolver CFG e ABI do callback 66050EC1, validar entradas sobrepostas F12/F04/EE
 3. Desmontar 6605A3E8/6605A403 até descriptor 0040D8FC e completar o vínculo IStream.
 4. Retomar 23 comandos DSX e MethodLinks +6F8/+6FC.
 5. Validar equivalência VB6: 1470 previstas/0 executadas. Preservar fontes funcionais, binários e histórico; sincronizar os dois espelhos.
+
+
+## TypeLib MSDERUN original e contrato IStream Load/Init
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_MSDERUN_TYPELIB_LOAD_INIT.md), [interfaces](03_CONTRATOS/DE_MSDERUN_TYPELIB_INTERFACES.csv), [calls IStream](03_CONTRATOS/DE_MSDERUN_STREAM_FACTORY_CALLS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_TYPELIB.json). Extraído TYPELIB/1/1033 de MSDERUN.DLL para 04_TYPELIBS/MSDERUN_TYPELIB_1_1033.tlb (4792 bytes). TypeLib DERuntimeObjects 1.0; _HDataEnvironment IID C0E45033...; Load(memid12: BSTR path, BSTR filename, VARIANT* pvtIStream out/retval); Init(memid13: VARIANT vtIStream in). Descriptor 0040D8FC+2Ch contém CLSID DataEnvironment 3D5C6BF2... . IATs OLE32 CreateStreamOnHGlobal/ GetHGlobalFromStream e cinco call sites confirmados; vtable IStream compatível 57212778 com 14 slots.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+1. Identificar os thunks/implementações reais de _HDataEnvironment.Load e Init no coclass, sem atribuir call sites por semelhança apenas.
+2. Rastrear a VARIANT pvtIStream de Load até vtIStream de Init, confirmando o ownership/Release e fDeleteOnRelease.
+3. Vincular o caminho específico ao descriptor 0040D8FC e aos 6605A3E8/6605A403.
+4. Resolver consumidor +14h dos registros 6610DCCC/6610DD0C, receptor 6606D4F3 (call site) e IID dinâmico de 660A5D65.
+5. Continuar 23 comandos DSX, MethodLinks +6F8/+6FC e 1470 avaliações VB6 (0 executadas). Preservar código funcional, binários e histórico.

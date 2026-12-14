@@ -1,0 +1,10 @@
+typeinfo,kind,iid_or_clsid,member,memid,vtable_offset,return,parameters
+_HDataEnvironment,INTERFACE,C0E45033-5775-11D0-B388-00A0C9055D8E,Recordsets,11,0,HRESULT,"ppRecordsets: IDispatch** [out,retval]"
+_HDataEnvironment,INTERFACE,C0E45033-5775-11D0-B388-00A0C9055D8E,Connections,10,4,HRESULT,"ppConnections: IDispatch** [out,retval]"
+_HDataEnvironment,INTERFACE,C0E45033-5775-11D0-B388-00A0C9055D8E,Commands,20,8,HRESULT,"ppCommands: IDispatch** [out,retval]"
+_HDataEnvironment,INTERFACE,C0E45033-5775-11D0-B388-00A0C9055D8E,Load,12,12,HRESULT,"pbstrPath: BSTR [in]; pbstrFilename: BSTR [in]; pvtIStream: VARIANT* [out,retval]"
+_HDataEnvironment,INTERFACE,C0E45033-5775-11D0-B388-00A0C9055D8E,Init,13,16,HRESULT,"vtIStream: VARIANT [in]"
+_HDataEnvironment,INTERFACE,C0E45033-5775-11D0-B388-00A0C9055D8E,AboutBox,-552,20,HRESULT,""
+_DataEnvironment,DISPATCH,C0E4503B-5775-11D0-B388-00A0C9055D8E,,,,,
+DDEDesignerEvents,DISPATCH,C0E45034-5775-11D0-B388-00A0C9055D8E,,,,,
+DataEnvironment,COCLASS,3D5C6BF2-69A3-11D0-B393-00A0C9055D8E,,,,,

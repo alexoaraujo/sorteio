@@ -15,3 +15,10 @@ Reconciliados 23 comandos pendentes (11 com Recordset e 12 sem Recordset) com DS
 
 ## Errata da revisão seguinte
 Em 6605AF0C, arg2 de 6606D477 é [EBP+8] de 6605AE3D (não [EBP+10h]); no ramo ambos arg1 e arg2 recebem o mesmo ponteiro. Origem rastreada a 660A5D65 e callbacks 6610ED8C/6610ED94 nomeados SafeArraySetRecordInfo/SafeArraySetIID. Ver REVISAO_DE_FACTORY_CACHE_CALLBACKS.md. Não confirma vtable do receptor nem DE.
+
+
+## TypeLib original MSDERUN — Load/Init e IStream
+
+A extração original TYPELIB/1/1033 de MSDERUN.DLL está em 04_TYPELIBS/MSDERUN_TYPELIB_1_1033.tlb. A TypeLib DERuntimeObjects 1.0 identifica CLSID DataEnvironment {3D5C6BF2-69A3-11D0-B393-00A0C9055D8E}, o mesmo GUID em 0040D8FC+2Ch. _HDataEnvironment IID {C0E45033-5775-11D0-B388-00A0C9055D8E}: Load(memid 12) recebe BSTR path, BSTR filename e retorna VARIANT* pvtIStream; Init(memid 13) recebe VARIANT vtIStream. Ver REVISAO_DE_MSDERUN_TYPELIB_LOAD_INIT.md.
+
+MSDERUN.DLL importa OLE32 CreateStreamOnHGlobal (IAT 572121D4) e GetHGlobalFromStream (IAT 572121D0); call sites 5720518D/572052DD/57205643 e 572051C2/57205623. A tabela 57212778 contém 14 slots compatíveis com IStream. O contrato público Load/Init e a criação de IStream estão confirmados; a atribuição de cada call site à implementação Load ou Init permanece pendente.

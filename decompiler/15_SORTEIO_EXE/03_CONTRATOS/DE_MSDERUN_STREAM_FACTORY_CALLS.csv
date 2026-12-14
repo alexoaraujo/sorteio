@@ -1,0 +1,7 @@
+va,dll,iat,function,observed_behavior,status
+5720518D,OLE32.dll,572121D4,CreateStreamOnHGlobal,"creates in-memory IStream; fDeleteOnRelease=1",verified
+572051C2,OLE32.dll,572121D0,GetHGlobalFromStream,"extracts HGLOBAL from stream",verified
+572052DD,OLE32.dll,572121D4,CreateStreamOnHGlobal,"creates second in-memory IStream; fDeleteOnRelease=1",verified
+57205623,OLE32.dll,572121D0,GetHGlobalFromStream,"extracts HGLOBAL from input stream",verified
+57205643,OLE32.dll,572121D4,CreateStreamOnHGlobal,"wraps existing HGLOBAL; fDeleteOnRelease=0",verified
+57212778,MSDERUN.DLL,rdata,IStream vtable,"14 slots: IUnknown + Read/Write/Seek/SetSize/CopyTo/Commit/Revert/Lock/Unlock/Stat/Clone",compatible_confirmed

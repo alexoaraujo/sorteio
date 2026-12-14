@@ -1,0 +1,67 @@
+{
+  "base": "89ce396d785e7808a38135e9067499febe5b495f",
+  "msderun_blob": "5e61fcca430e93a4e7c420c31d1dcbb63446d534",
+  "resource": {
+    "type": "TYPELIB",
+    "id": 1,
+    "language": 1033,
+    "rva": "0x1B2E0",
+    "raw": "0x182E0",
+    "size": 4792,
+    "format": "MSFT"
+  },
+  "extracted_tlb_git_blob": "ea3a650f3a6a9c704f2cbe5da4e64f99b033053b",
+  "typelib": {
+    "name": "DERuntimeObjects",
+    "guid": "3D5C6BF0-69A3-11D0-B393-00A0C9055D8E",
+    "version": "1.0",
+    "lcid": "0x0409",
+    "typeinfos": 7
+  },
+  "class": {
+    "name": "DataEnvironment",
+    "clsid": "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E",
+    "descriptor_va": "0040D8FC",
+    "descriptor_guid_offset": "+2Ch"
+  },
+  "interface": {
+    "name": "_HDataEnvironment",
+    "iid": "C0E45033-5775-11D0-B388-00A0C9055D8E",
+    "Load": {
+      "memid": 12,
+      "parameters": [
+        "BSTR pbstrPath [in]",
+        "BSTR pbstrFilename [in]",
+        "VARIANT* pvtIStream [out,retval]"
+      ]
+    },
+    "Init": {
+      "memid": 13,
+      "parameters": [
+        "VARIANT vtIStream [in]"
+      ]
+    }
+  },
+  "istream": {
+    "iid": "0000000C-0000-0000-C000-000000000046",
+    "create_stream_iat": "572121D4",
+    "get_hglobal_iat": "572121D0",
+    "create_calls": [
+      "5720518D",
+      "572052DD",
+      "57205643"
+    ],
+    "get_hglobal_calls": [
+      "572051C2",
+      "57205623"
+    ],
+    "vtable": "57212778",
+    "slots": 14
+  },
+  "load_init_implementation_addresses": "not yet assigned",
+  "dynamic_execution": false,
+  "dsx_pending": 23,
+  "methodlinks_pending": 2,
+  "vb6_planned": 1470,
+  "vb6_executed": 0
+}
