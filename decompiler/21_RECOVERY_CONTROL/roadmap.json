@@ -249,13 +249,30 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Verify dedicated Marco 02 artifacts and recover VB6 metadata/CFG",
+    "next": "Marco 03 + targeted semantic review; no direct SQL or source equivalence promoted",
     "marco02": {
-      "state": "PENDING",
+      "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
       "expected_checkpoints": 3,
-      "verified_checkpoints": 0,
-      "semantic_recovery": "PARTIAL"
+      "verified_checkpoints": 3,
+      "semantic_recovery": "PARTIAL",
+      "run_id": 49369328843,
+      "artifact_ids": [
+        16799040482,
+        16797424078,
+        16796404688,
+        16797354357
+      ],
+      "independent_readback": true,
+      "ghidra_functions": 24,
+      "focus_owner_candidates": 14,
+      "focus_unresolved": 3,
+      "pseudocode_candidates": 5
+    },
+    "marco03": {
+      "state": "PENDING",
+      "priority": "P0",
+      "next": "Index isolated AlteraConfig records by SHA-256/RVA, verify VB6 descriptors and resolve ordinal ABI"
     }
   }
 }

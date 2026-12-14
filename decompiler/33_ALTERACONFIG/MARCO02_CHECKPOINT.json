@@ -2,12 +2,67 @@
   "milestone": "02",
   "component": "AlteraConfig.exe",
   "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
-  "state": "PENDING",
+  "state": "PASS",
   "workflow": ".github/workflows/20-alteraconfig-disassembly.yml",
   "historical_matrix_unchanged": true,
   "expected_checkpoints": 3,
-  "verified_checkpoints": 0,
+  "verified_checkpoints": 3,
   "focus_raw_occurrences": 17,
   "scope": "PE declarations, linear candidates with objdump comparison, Ghidra functions and focus owner candidates; no semantic promotion",
-  "next": "verify run, artifact hashes and focus owners before translation"
+  "next": "Marco 03: index isolated utility graph, resolve VB6 event metadata and runtime ordinals 689/690",
+  "semantic_recovery": "PARTIAL",
+  "run_id": 49369328843,
+  "job_id": 151937565988,
+  "commit": "e859c1a26e7e2466d6ceca9af21fb94707e9fc20",
+  "archives_verified": 4,
+  "manifest_payloads_verified": 33,
+  "independent_readback": true,
+  "artifacts": [
+    {
+      "phase": "contracts",
+      "id": 16799040482,
+      "sha256": "ff98470da0dbece88c9f25a0c2d32055fdf01ffa54bc79b6f6d44d13c45113c2",
+      "manifest_files": 3,
+      "checkpoint_sha256": "9abbaa7159a8815a931747743f61df2fcad9bec41f34edb217932f14258b134b"
+    },
+    {
+      "phase": "disassembly",
+      "id": 16797424078,
+      "sha256": "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b",
+      "manifest_files": 16,
+      "checkpoint_sha256": "3a9df370e156ea887afb50e4106cbfd78ab1f850783cd4b940d8185b7b06944c"
+    },
+    {
+      "phase": "decompilation",
+      "id": 16796404688,
+      "sha256": "b5e028e61b748ca454b4f379e291bc78490a00abcce279d573bdcbafd8b87316",
+      "manifest_files": 14,
+      "checkpoint_sha256": "35343fe145be579992dd5de21abb374d1f34f545d9559e63fdb5a27990aee609"
+    },
+    {
+      "phase": "custody",
+      "id": 16797354357,
+      "sha256": "97f4ce6aa878c4446c6f485694cf1c947e7e7af6c5059f990c26df0a7e972ffc"
+    }
+  ],
+  "metrics": {
+    "imports": 116,
+    "exports": 0,
+    "resources": 5,
+    "instructions": 18779,
+    "same_bytes_boundary": 16161,
+    "different_or_missing_boundary": 2618,
+    "skipdata_bytes": 255,
+    "linear_edges": 2380,
+    "direct_in_image": 1190,
+    "iat_candidates": 859,
+    "indirect_unresolved": 297,
+    "direct_outside_image": 34,
+    "ghidra_functions": 24,
+    "ghidra_flows": 1038,
+    "ghidra_analysis_status": "complete",
+    "pseudocode_candidates": 5,
+    "focus_owner_candidates": 14,
+    "focus_unresolved": 3
+  }
 }
