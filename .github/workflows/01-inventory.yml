@@ -1,0 +1,34 @@
+name: Sorteio recovery inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'Sorteio/**'
+      - 'decompiler/15_SORTEIO_EXE/**'
+      - 'decompiler/16_AUTOMACAO/**'
+      - '.github/workflows/01-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s decompiler/16_AUTOMACAO -p 'test_*.py' -v
+      - name: Existing structural validation
+        run: python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
+      - name: Build read-only index
+        run: python decompiler/16_AUTOMACAO/recovery_engine.py --out "$RUNNER_TEMP/recovery"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-inventory
+          path: ${{ runner.temp }}/recovery/
+          if-no-files-found: error

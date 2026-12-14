@@ -504,3 +504,6 @@ O tamanho de arquivo confirmado pelo Git tree é 136192 bytes (blob c5c130af8992
 1. Rastrear população de contexto+24h/+0C4h, registro de 660327D8 e tipo 6 em 6606DAF0; provar def-use dos GUIDs em 0040D8FC+04h/+30h até wrapper 6605A425. Completar casos residuais de 6605B589.
 2. Mapear Load/Init/ownership IStream, consumidor estático +14h 6610DCCC/6610DD0C, IID do receptor 660A5D65 e destino 6606D4F3.
 3. Continuar 23 DSX, MethodLinks +6F8/+6FC e corpos SQL históricos. 1470 avaliações VB6 previstas/0 executadas. Preservar código funcional, binários e histórico e sincronizar espelho.
+
+## 2026-12-14 — Recovery Engine / Marco 01
+Base 8792e0a: inventário central e CI estática em `decompiler/16_AUTOMACAO`. Preservar todos os pontos anteriores; nenhuma tradução ou equivalência promovida. Snapshot: 142 procedimentos, 34 DSX/79 parâmetros, 11 corroborados/23 inconclusivos, 1470 avaliações previstas/0 executadas. Próximo marco: verificar execução do workflow 01-inventory, corrigir eventuais falhas de ingestão e integrar desmontagem em lote; provisionar bancada VB6 em paralelo.

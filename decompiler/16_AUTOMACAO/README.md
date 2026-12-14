@@ -1,0 +1,22 @@
+# Sorteio Recovery Engine — Marco 01
+Base histórica: 8792e0a2b387d57d291e582ce89e1dc33013f3fb. Implementação incremental, sem substituir fontes históricas.
+ 
+## Executar
+Python 3.10+ (biblioteca padrão), a partir da raiz:
+ 
+    python -m unittest discover -s decompiler/16_AUTOMACAO -p 'test_*.py' -v
+    python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
+    python decompiler/16_AUTOMACAO/recovery_engine.py --out decompiler/17_BASE_CONHECIMENTO/generated
+ 
+O índice contém inventário SHA-256 dos EXE/DLL/OCX/TLB sob Sorteio, identidade PE32/RVA dos procedimentos, evidências e linhas CSV canônicas, comandos e parâmetros DSX e fila inicial. A saída JSON e SQLite é regenerável. Não executa binários, não altera VB6, não resolve chamadas indiretas e não atribui nível L7. A fila inicial usa prioridades fixas P0/P1 e não substitui ULTIMO_PONTO.md. Os 23 DSX sem chamada corroborada ficam inconclusivos, nunca declarados não utilizados.
+ 
+O snapshot baseline_8792e0a.json resulta da leitura dos CSVs e do manifesto via GitHub, não de execução da bancada. A CI executa teste unitário, validador anterior e geração de índice, sem permissão de escrita. A aprovação da CI deve ser consultada após publicação. Não há runner Windows/VB6 nesta etapa. 
+ 
+## Continuidade
+1. Confirmar CI e SHA-256 reais, resolver eventuais incompatibilidades de CSV.
+2. Marco 02: integrar desmontar_pe.py, Capstone, Ghidra e verificação objdump.
+3. Marco 03: normalizar arestas com hash/RVA e proveniência por binário; evitar unir VAs de DLLs distintas.
+4. Marco 04/05: resolver COM e DSX, preservando os pontos de retomada de 6605B589, 0040D8FC, IStream e MethodLinks +6F8/+6FC.
+5. Em paralelo, provisionar VM Windows licenciada e runner isolado; executar testes diferenciais com dados sintéticos.
+ 
+A política é não publicar tradução gerada automaticamente nem elevar maturidade sem evidências. A base existente de scripts e relatórios permanece intacta.

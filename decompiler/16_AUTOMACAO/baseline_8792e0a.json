@@ -1,0 +1,23 @@
+{
+  "base_commit": "8792e0a2b387d57d291e582ce89e1dc33013f3fb",
+  "procedures": 142,
+  "statuses": {
+    "parcial": 93,
+    "adaptador_caminho_normal": 20,
+    "contrato_slot": 14,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 10
+  },
+  "structural_coverage": 132,
+  "partial_or_adapter": 113,
+  "dsx_commands": 34,
+  "dsx_parameters": 79,
+  "dsx_corroborated_static": 11,
+  "dsx_inconclusive": 23,
+  "assertion_sites": 1416,
+  "expected_evaluations": 1470,
+  "compiled_reported": false,
+  "executed_reported": false,
+  "equivalence_certified_reported": 0,
+  "scope": "Remote CSV and manifest reconciliation; not a binary hash run or functional test."
+}
