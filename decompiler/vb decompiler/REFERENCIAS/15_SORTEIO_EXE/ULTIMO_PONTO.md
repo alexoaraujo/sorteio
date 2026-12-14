@@ -373,3 +373,11 @@ Desmontar 66063087 e helper anterior à chamada de snapshot, helper de contagem 
 ## Sincronização documental VB Decompiler — 14/12/2026
 
 Base 93dbb73468d62a746e00bf6341e78a4bca151588. 32 arquivos históricos preservados, VBP normalizado nos dois diretórios, 18 exports órfãos reintegrados fisicamente; 142/142 VAs cruzadas sem promoção de status. Espelhos integrais 02 e 15 em vb decompiler/REFERENCIAS. [Relatório](00_INVENTARIO/RELATORIO_SINCRONIZACAO_VB_DECOMPILER.md), [diferenças](00_INVENTARIO/DIFERENCAS_VB_DECOMPILER.csv), [mapa 142](00_INVENTARIO/MAPA_VB_DECOMPILER_142.csv), [validação](06_EQUIVALENCIA/VALIDACAO_SINCRONIZACAO_VB_DECOMPILER.json). Sem compilação ou execução VB6; 1470 previstas, zero executadas, 23 DSX pendentes. Próxima revisão técnica permanece integralmente a seção PRÓXIMO PONTO DE RETOMADA imediatamente anterior.
+
+## Revisão layout da coleção e vtables compartilhadas
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_COLLECTION_LAYOUT_VTABLE.md), [pseudocódigo](02_CODIGO/DATAENVIRONMENT/PSEUDOCODIGO_DE_COLLECTION_LAYOUT_VTABLE.md), [assinaturas](03_CONTRATOS/DE_COLLECTION_LAYOUT_VTABLE_SIGNATURES.csv), [edges](03_CONTRATOS/DE_COLLECTION_LAYOUT_VTABLE_EDGES.csv), [vtables](03_CONTRATOS/DE_SHARED_DISPATCH_VTABLES.csv), [layout](03_CONTRATOS/DE_COLLECTION_LAYOUT_WRITES.csv), [xref DE](03_CONTRATOS/DE_DESCRIPTOR_LITERAL_XREF.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_COLLECTION_LAYOUT_VTABLE.json). 27/27 assinaturas, 22/22 rel32, 29/29 tabelas instaladas slot +18h. Corrigidos +10h=capacidade, +18h=vetor, +34h=referência pai do filho. Produtores 660A5B6A/660A5C58/660A5CD0; 23 DSX, 2 MethodLinks pendentes; 1470 previstas/0 executadas. Espelho REFERENCIAS/15_SORTEIO_EXE sincronizado dos arquivos alterados.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear 6605A3E8/6605A403 até descriptor 0040D8FC e tipo de filho, 6602D3D8/6602D3C8, completar 6606CAFB/6606C74D e 66050E7C; resolver consumidor +14h dos registros 6610DCB8/6610DCF8, vtable efetiva de 6606D4F3, origem [EBP-130h] em 004D9256, vínculo IStream e 23 DSX/MethodLinks +6F8/+6FC. Preservar fontes VB6 funcionais e histórico; sincronizar espelhos.

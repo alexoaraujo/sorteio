@@ -604,5 +604,13 @@
     "edges_verified": 19,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_collection_layout_vtable": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_COLLECTION_LAYOUT_VTABLE.json",
+    "signatures_verified": 27,
+    "edges_verified": 22,
+    "vtable_cells_verified": 29,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

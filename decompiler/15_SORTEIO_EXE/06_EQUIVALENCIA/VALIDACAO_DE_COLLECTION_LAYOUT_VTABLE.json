@@ -1,0 +1,30 @@
+{
+  "base_commit": "ba4b46f215894b3a4e25be935249f2f47b30a5f6",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "exe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "signatures_verified": 27,
+  "edges_verified": 22,
+  "dispatcher_vtable_cells_verified": 29,
+  "dispatcher_slot30_groups": {
+    "6603488A": 21,
+    "66081E3B": 3,
+    "6608635A": 1,
+    "66087A65": 1,
+    "660A79A1": 1,
+    "660B059F": 1,
+    "660B37A6": 1
+  },
+  "collection_layout_corrected": true,
+  "collection_constructor_and_growth_verified": true,
+  "child_parent_store_verified": true,
+  "exact_receiver_vtable_verified": false,
+  "factory_consumer_verified": false,
+  "de_stream_verified": false,
+  "exe_descriptor_raw_refs": 40,
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "methodlinks_new_confirmed": 0,
+  "vb6_expected": 1470,
+  "executed_vb6": 0,
+  "affects_vb6_counts": false
+}

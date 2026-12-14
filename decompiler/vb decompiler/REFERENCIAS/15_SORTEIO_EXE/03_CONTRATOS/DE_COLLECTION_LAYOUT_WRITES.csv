@@ -1,0 +1,9 @@
+va,field,operation,status
+"660A5B6A","collection+10h/+18h","zero_initialize","constructor_verified"
+"660A5CC6","collection+18h","publish_vector","verified"
+"660A5CC9","collection+10h","publish_capacity","verified"
+"660A5D03","child+34h","publish_parent","verified"
+"660A5D06","vector[index]","insert_child","verified"
+"660A5D0E","collection+24h","conditional_copy_child_CE","verified"
+"660A5D1A","vector[index]","clear_child","verified"
+"660A5D35","collection+10h/+18h","count_eligible","verified"
