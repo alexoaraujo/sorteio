@@ -1,0 +1,236 @@
+{
+  "source_commit": "2ad104f98afae33fc3cdb26d9afe68d8bfd8732e",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "runtime_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+  "artifact_commit": "e859c1a26e7e2466d6ceca9af21fb94707e9fc20",
+  "archives": [
+    {
+      "id": 16797424078,
+      "sha256": "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b"
+    },
+    {
+      "id": 16798509711,
+      "sha256": "cbaf28fc76cc2102eb725d0cc113bb1e38ebca1d9900ba3ed6390ea63df65c54"
+    },
+    {
+      "id": 16798995959,
+      "sha256": "6e75e889ddccc473d3ec1c2adbee651bdc693893a02e76d9aa9154785c476c8e"
+    }
+  ],
+  "functions": [
+    {
+      "entry_rva": 29168,
+      "descriptor_load_rva": 29209,
+      "descriptor_rva": 4568,
+      "flags": 119,
+      "frame_word": 20,
+      "handler_table_rva": 4944,
+      "handler_entry_rva": 33183,
+      "guard_rva": 33226,
+      "normal_reached": 1021,
+      "handler_seeded_reached": 1147
+    },
+    {
+      "entry_rva": 33840,
+      "descriptor_load_rva": 33881,
+      "descriptor_rva": 5136,
+      "flags": 117,
+      "frame_word": 20,
+      "handler_table_rva": 5248,
+      "handler_entry_rva": 35069,
+      "guard_rva": 35112,
+      "normal_reached": 325,
+      "handler_seeded_reached": 451
+    },
+    {
+      "entry_rva": 35744,
+      "descriptor_load_rva": 35785,
+      "descriptor_rva": 5304,
+      "flags": 118,
+      "frame_word": 20,
+      "handler_table_rva": 5744,
+      "handler_entry_rva": 41759,
+      "guard_rva": 41802,
+      "normal_reached": 1503,
+      "handler_seeded_reached": 1629
+    },
+    {
+      "entry_rva": 42416,
+      "descriptor_load_rva": 42457,
+      "descriptor_rva": 5968,
+      "flags": 127,
+      "frame_word": 20,
+      "handler_table_rva": 6160,
+      "handler_entry_rva": 43129,
+      "guard_rva": 43172,
+      "normal_reached": 199,
+      "handler_seeded_reached": 325
+    },
+    {
+      "entry_rva": 43824,
+      "descriptor_load_rva": 43865,
+      "descriptor_rva": 6256,
+      "flags": 117,
+      "frame_word": 20,
+      "handler_table_rva": 6360,
+      "handler_entry_rva": 43958,
+      "guard_rva": 44001,
+      "normal_reached": 55,
+      "handler_seeded_reached": 181
+    },
+    {
+      "entry_rva": 44592,
+      "descriptor_load_rva": 44633,
+      "descriptor_rva": 6416,
+      "flags": 117,
+      "frame_word": 20,
+      "handler_table_rva": 6520,
+      "handler_entry_rva": 44726,
+      "guard_rva": 44769,
+      "normal_reached": 55,
+      "handler_seeded_reached": 181
+    },
+    {
+      "entry_rva": 45360,
+      "descriptor_load_rva": 45397,
+      "descriptor_rva": 6576,
+      "flags": 4,
+      "frame_word": 4,
+      "handler_table_rva": null,
+      "handler_entry_rva": null,
+      "guard_rva": null,
+      "normal_reached": 268,
+      "handler_seeded_reached": 268
+    },
+    {
+      "entry_rva": 46544,
+      "descriptor_load_rva": 46585,
+      "descriptor_rva": 6592,
+      "flags": 38,
+      "frame_word": 20,
+      "handler_table_rva": null,
+      "handler_entry_rva": null,
+      "guard_rva": null,
+      "normal_reached": 673,
+      "handler_seeded_reached": 673
+    },
+    {
+      "entry_rva": 53760,
+      "descriptor_load_rva": 53794,
+      "descriptor_rva": 6760,
+      "flags": 7,
+      "frame_word": 8,
+      "handler_table_rva": null,
+      "handler_entry_rva": null,
+      "guard_rva": null,
+      "normal_reached": 93,
+      "handler_seeded_reached": 93
+    }
+  ],
+  "overflow": {
+    "iat_rva": 4424,
+    "name": "__vbaErrorOverflow",
+    "ordinal": 217,
+    "export_rva": 844782,
+    "sites": [
+      {
+        "rva": 42405,
+        "old_stop_rva": 42411,
+        "branch_rvas": [
+          37162,
+          37287,
+          37520,
+          37645,
+          38301,
+          39216
+        ]
+      },
+      {
+        "rva": 43804,
+        "old_stop_rva": 43810,
+        "branch_rvas": [
+          42683,
+          43083
+        ]
+      }
+    ],
+    "runtime_chain": [
+      844782,
+      843187,
+      843061,
+      854318,
+      854352
+    ],
+    "exception_code": "C000008F",
+    "exception_flags": 1
+  },
+  "runtime_checks": [
+    {
+      "rva": 844782,
+      "bytes": "6a06"
+    },
+    {
+      "rva": 844784,
+      "bytes": "e8bef9ffff"
+    },
+    {
+      "rva": 843278,
+      "bytes": "e822ffffff"
+    },
+    {
+      "rva": 843178,
+      "bytes": "e87f2b0000"
+    },
+    {
+      "rva": 854345,
+      "bytes": "6a01"
+    },
+    {
+      "rva": 854347,
+      "bytes": "688f0000c0"
+    },
+    {
+      "rva": 854352,
+      "bytes": "ff1528100066"
+    },
+    {
+      "rva": 934055,
+      "bytes": "8b4a10"
+    },
+    {
+      "rva": 934125,
+      "bytes": "8b4cf108"
+    },
+    {
+      "rva": 934110,
+      "bytes": "e8c9fc0100"
+    },
+    {
+      "rva": 1064373,
+      "bytes": "8b6510"
+    },
+    {
+      "rva": 1064376,
+      "bytes": "8b6d0c"
+    },
+    {
+      "rva": 1064381,
+      "bytes": "ffe3"
+    }
+  ],
+  "totals": {
+    "prior": 4194,
+    "normal": 4192,
+    "handler_seeded": 4948,
+    "handler_only": 756,
+    "handler_entries": 6,
+    "guard_calls_reached": 6,
+    "normal_stops": 0,
+    "handler_seeded_stops": 0,
+    "handler_seeded_objdump_equal": 4948
+  },
+  "original_blob_selected_checks": "PASS",
+  "exact_slot_destinations_confirmed": 0,
+  "semantic_equivalence": false,
+  "limits": "Handler entries seeded conditionally; not all SEH edges or stack behavior proved. Excludes normal overflow fallthrough, not exception recovery. No dynamic execution."
+}

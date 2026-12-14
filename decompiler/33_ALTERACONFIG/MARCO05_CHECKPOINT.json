@@ -25,10 +25,10 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "Recover SEH and noreturn edges for complete CFG",
-    "Resolve runtime-installed vtables and receiver def-use",
-    "Disambiguate +704 candidates; resolve +6F8/+6FC targets",
-    "Resolve SQL boundary and descriptor consumers"
+    "Validate workflow 27 and its readback",
+    "Trace runtime installation of vtables and resolve +704/+6F8/+6FC",
+    "Recover exact exceptional transfer conditions and stack behavior",
+    "Resolve global 0040E038 consumers and SQL boundary"
   ],
   "ci_run": 49376249493,
   "ci_artifact": 16802281718,
@@ -97,5 +97,22 @@
     "stops": 2,
     "exact_slot_destinations_confirmed": 0,
     "ci": "NOT_RUN"
+  },
+  "revision7": {
+    "state": "PARTIAL",
+    "local_review": "PASS",
+    "ci": "PENDING",
+    "evidence": "MARCO05_REV7_SEH.json",
+    "prior": 4194,
+    "normal": 4192,
+    "handler_seeded": 4948,
+    "handler_only": 756,
+    "handler_entries": 6,
+    "guard_calls_reached": 6,
+    "normal_stops": 0,
+    "handler_seeded_stops": 0,
+    "handler_seeded_objdump_equal": 4948,
+    "overflow_branches": 8,
+    "exact_slot_destinations_confirmed": 0
   }
 }

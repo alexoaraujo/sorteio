@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Marco 05: SEH, runtime vtable population and exact receivers; Marco 06 remains blocked on licensed isolated compiler",
+    "next": "Verify SEH CI; prioritize runtime vtable initialization, full exception semantics and descriptor consumers",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -334,7 +334,13 @@
       "revision5_artifact_id": 16804775978,
       "revision6_state": "PARTIAL",
       "cleanup_candidates": 9,
-      "expanded_candidate_instructions": 4194
+      "expanded_candidate_instructions": 4194,
+      "revision7_state": "PARTIAL",
+      "revision7_ci": "PENDING",
+      "handler_entries": 6,
+      "handler_seeded_instructions": 4948,
+      "normal_stops": 0,
+      "overflow_branches": 8
     },
     "marco06": {
       "state": "BLOCKED",
