@@ -1,0 +1,76 @@
+{
+  "base": "8bb3d1d48aee63cf5469dc3f7cb092bf9e37bda5",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "exe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "method": "static original PE bytes and manual x86 instruction reading",
+  "rel32_edges": [
+    {
+      "site": "6605A432",
+      "target": "6605B589",
+      "verified": true
+    },
+    {
+      "site": "6605A456",
+      "target": "6605A11F",
+      "verified": true
+    },
+    {
+      "site": "6605AC87",
+      "target": "6605A11F",
+      "verified": true
+    },
+    {
+      "site": "6605A403",
+      "target": "660A5B6A",
+      "verified": true
+    },
+    {
+      "site": "66067598",
+      "target": "6605A425",
+      "verified": true
+    },
+    {
+      "site": "66032935",
+      "target": "6605A425",
+      "verified": true
+    },
+    {
+      "site": "6605A483",
+      "target": "6605A425",
+      "verified": true
+    },
+    {
+      "site": "6605AEB8",
+      "target": "6605A425",
+      "verified": true
+    }
+  ],
+  "raw_recortes": 10,
+  "vtable_slot": {
+    "address": "6602D418",
+    "offset": "40h",
+    "target": "6606752A"
+  },
+  "constructor_arg2_field": "20h",
+  "constructor_arg3_field": "14h",
+  "descriptor": {
+    "address": "0040D8FC",
+    "clsid_offset": "30h",
+    "offset_2c_dword": 0,
+    "raw_literal_hits": 0,
+    "def_use": "unproven"
+  },
+  "pending": {
+    "dsx_calls": 23,
+    "methodlinks": [
+      "6F8h",
+      "6FCh"
+    ],
+    "factory_static_field_consumer": true,
+    "stream_ownership": true,
+    "dynamic_receiver_iid": true
+  },
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "affects_vb6_counts": false
+}

@@ -612,5 +612,14 @@
     "vtable_cells_verified": 29,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_child_collection_args_20261214": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_CHILD_COLLECTION_ARGS_20261214.json",
+    "edges_verified": 8,
+    "raw_recortes": 10,
+    "vtable_cells_verified": 1,
+    "descriptor_layout_corrected": true,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

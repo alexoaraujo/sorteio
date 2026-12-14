@@ -488,3 +488,11 @@ O tamanho de arquivo confirmado pelo Git tree é 136192 bytes (blob c5c130af8992
 1. Rastrear significado dos argumentos 2/3 de 660A5B6A a partir de 6605A425 e 6605AC87 e vínculo com 0040D8FC.
 2. Mapear Load/Init e ownership IStream, consumidor +14h 6610DCCC/6610DD0C e IID do receptor 660A5D65.
 3. Continuar 23 DSX, MethodLinks +6F8/+6FC e recuperar corpos SQL históricos, mantendo 1470 avaliações previstas/0 executadas até validação real.
+
+## 2026-12-14 — argumentos da coleção filha e correção de descritor
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CHILD_COLLECTION_ARGS_20261214.md), [recortes](03_CONTRATOS/DE_CHILD_COLLECTION_ARGS_RAW_20261214.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_CHILD_COLLECTION_ARGS_20261214.json). Oito CALL rel32 confirmados; wrapper 6605A425 chama normalizador 6605B589 e 6605A11F pelo site 6605A456. Consumidor de child+20h/+14h provado em 6606752A, vtable 6602D3D8+40h, chamada 66067598. CLSID em 0040D8FC+30h, +2Ch=0; GUID +04h EE42864D-B17A-4963-A5C4-2B75BD3A2894. Vínculo do descritor ao construtor não provado; zero DWORD literal no PE. Nenhum novo site DSX, sem promoção de cobertura.
+
+## PRÓXIMO PONTO DE RETOMADA
+1. Rastrear os wrappers 66032935/6605A483/6605AEB8 e produtores de objeto+38h em 6605A390/6605A3CD, completar 6605B589 e ligar ao descritor 0040D8FC por def-use.
+2. Mapear Load/Init e ownership IStream, consumidor estático +14h 6610DCCC/6610DD0C, IID do receptor 660A5D65 e destino de 6606D4F3.
+3. Continuar 23 DSX, MethodLinks +6F8/+6FC e corpos SQL históricos. 1470 avaliações VB6 previstas/0 executadas. Preservar código funcional, binários e histórico e sincronizar espelho.
