@@ -567,5 +567,13 @@
     "edges_verified": 7,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_property_get": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_PROPERTY_GET.json",
+    "checks": 9,
+    "signatures_verified": 13,
+    "edges_verified": 17,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

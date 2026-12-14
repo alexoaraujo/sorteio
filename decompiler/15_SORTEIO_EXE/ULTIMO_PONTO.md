@@ -328,3 +328,12 @@ Desmontar 66009740, 6600950D, 660CA22C, 660CC866, 660CC8A1, 66085219; rastrear o
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear ramo não zero 6600950D, 660CA381, 6603488A/66084D9A/660516EB e xrefs de 660851EF; recuperar produtor do IStream, argumentos dos 16 casts, 3 resíduos e receptores dos 23 DSX. Manter MethodLinks candidatos e fontes funcionais até prova.
+
+
+## Revisão getter IDispatch, leitor e cadeias Variant
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_PROPERTY_GET.md), [pseudocódigo](02_CODIGO/DATAENVIRONMENT/PSEUDOCODIGO_DE_PROPERTY_GET.md), [edges](03_CONTRATOS/DE_PROPERTY_GET_EDGES.csv), [assinaturas](03_CONTRATOS/DE_PROPERTY_GET_SIGNATURES.csv), [cadeias](03_CONTRATOS/DE_VARIANT_MEMBER_CANDIDATES.csv), [xref leitor](03_CONTRATOS/DE_STREAM_READER_XREF.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_PROPERTY_GET.json). 660CA381 PROPERTYGET, 660851EF slot +30h tabela 6602AE88; 16 sites Variant com pilha/casts, 15 nomes candidatos. 23 DSX e MethodLinks pendentes, 1470/0 VB6.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Desmontar 660DA398/6601B1F8, 660D8351/6600E194, consumidor de FindConnectionPoint e Advise, 660850C6 e caller indireto de slot +30h; rastrear produtor IStream, ISSColumn 10h, 3 resíduos, 23 DSX e MethodLinks. Preservar fontes funcionais até prova.
