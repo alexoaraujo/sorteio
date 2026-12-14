@@ -408,3 +408,12 @@ Desmontar alinhadamente 6606CAFB/6606C74D e 660510F8, seguir argumentos de snaps
 ## PRÓXIMO PONTO DE RETOMADA
 
 Completar modos do callback 66050EC1 e IID 66030710; CFG 6606CAFB/6606C74D; seguir snapshot e 6602D3D8/6602D3C8, consumidor +14h 6610DCB8/DCF8, vtable 6606D4F3, GUID host, IStream 0040D8FC, 23 DSX e MethodLinks. Preservar fontes e equivalência.
+
+
+## Revisão callback IDispatch e subinterfaces
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_ENUM_COLLECTION_INTERFACES.md), [recortes](03_CONTRATOS/DE_ENUM_COLLECTION_INTERFACES_RAW.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_ENUM_COLLECTION_INTERFACES.json). IID 66030710=IDispatch; 8 slots lidos, 3 adjustor thunks confirmados. 15 recortes. Sem promoção DSX ou equivalência.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Identificar import 660019E0 e fallback QI do callback; CFG 6606CAFB/6606C74D; completar subinterfaces e consumidor +14h 6610DCB8/DCF8, vtable 6606D4F3, GUID host, IStream 0040D8FC, 23 DSX e MethodLinks. Preservar fontes e histórico.

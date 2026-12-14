@@ -1,0 +1,13 @@
+{
+  "base": "a362ab2ffc183b719fa20b75dbbbc259568387e0",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "raw_windows": 15,
+  "iid_confirmed": "IDispatch",
+  "subinterface_slots_read": 8,
+  "adjustor_thunks_confirmed": 3,
+  "full_cfg": false,
+  "dsx_pending": 23,
+  "methodlinks_pending": 2,
+  "vb6_planned": 1470,
+  "vb6_executed": 0
+}
