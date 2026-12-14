@@ -4,7 +4,7 @@
   "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
   "previous_artifact": 16787213123,
   "local_validation": "objdump: constructor, second caller fragment, indexed loop",
-  "pipeline": "PENDING_READBACK",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
   "constructor": "66096912",
   "second_factory_call": "66098A2B",
@@ -17,5 +17,25 @@
   "receiver_confirmed": false,
   "designer_base_confirmed": false,
   "descriptor_stream_producer_confirmed": false,
-  "equivalence_certified": false
+  "equivalence_certified": false,
+  "validated_commit": "9d4bd34e5a6025d448079146882aa0e4fe518a3e",
+  "run": 49350630057,
+  "job": 151870612856,
+  "artifact": {
+    "id": 16791765104,
+    "name": "recovery-p0-continuation",
+    "size": 34382689,
+    "sha256": "e5dd1387cd1118a96e114484522f1712fd263bc9d6c33c59a28dbcd7f788b024"
+  },
+  "tests_passed": 3,
+  "locked_regions": 10,
+  "locked_bytes": 2893,
+  "new_cfg_candidates": 0,
+  "residual_sites": 16,
+  "dsx_entry_matches": 16,
+  "new_entry_candidate_matches": 0,
+  "methodlink_pointers_verified": 122,
+  "methodlink_site_candidates": 3,
+  "stream_contexts": 3,
+  "artifact_digest_source": "GitHub API; independent ZIP rehash pending workflow 17"
 }

@@ -1,0 +1,11 @@
+{
+  "run": 49350630057,
+  "job": 151870612856,
+  "commit": "9d4bd34e5a6025d448079146882aa0e4fe518a3e",
+  "artifact": {
+    "id": 16791765104,
+    "name": "recovery-p0-continuation",
+    "size": 34382689,
+    "sha256": "e5dd1387cd1118a96e114484522f1712fd263bc9d6c33c59a28dbcd7f788b024"
+  }
+}

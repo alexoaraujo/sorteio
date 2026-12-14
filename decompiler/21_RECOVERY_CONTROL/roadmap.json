@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "ea1c93ab685f72e6698d281ee692dfb523b7ef6e",
+  "observed_commit": "9d4bd34e5a6025d448079146882aa0e4fe518a3e",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -92,12 +92,23 @@
     "historical_archives_verified": 49,
     "historical_phase_checkpoints_verified": 41,
     "historical_phase_checkpoints_expected": 42,
-    "p0_continuation_ci": "PENDING_READBACK",
+    "p0_continuation_ci": "PASS",
     "p0_secondary_constructor": "66096912",
     "p0_secondary_factory_second_caller": "66098A2B",
     "p0_secondary_factory_second_publication": "66098A38",
     "p0_record_index_38": "6610DCB8",
-    "p0_record_cache_write": "660080DD"
+    "p0_record_cache_write": "660080DD",
+    "p0_continuation_run": 49350630057,
+    "p0_continuation_artifact": 16791765104,
+    "p0_continuation_locked_bytes": 2893,
+    "p0_continuation_new_cfg_candidates": 0,
+    "p0_continuation_new_entry_matches": 0,
+    "p0_ownership_ci": "PENDING_READBACK",
+    "p0_reference_counter_offset": "28h",
+    "p0_aux_reference_counter_offset": "08h",
+    "p0_subobject_reference_counter_offset": "04h",
+    "p0_visual_wrapper": "6604C559",
+    "p0_record_builder": "6600811E"
   },
   "milestones": [
     {
@@ -133,7 +144,7 @@
       "priority": "P0",
       "name": "DSX",
       "state": "PARTIAL",
-      "evidence": "49347730775 / 151860140009 / artifact 16787213123: 4 new complete bodies, 2 prefixes, 1032 bytes; 250 local contexts (234 prior CFG, 16 linear only), 32/32 anchored and 16/32 expanded entry controls; 7 descriptor observations all 0040EDDC, zero 0040D8FC; no new confirmed receivers or DSX; continuation: original-byte objdump review of 66096912, second call 66098A2B, cache 66008097/660080DD; workflow 16 pending readback; 23 DSX unchanged"
+      "evidence": "49347730775 / 151860140009 / artifact 16787213123: 4 new complete bodies, 2 prefixes, 1032 bytes; 250 local contexts (234 prior CFG, 16 linear only), 32/32 anchored and 16/32 expanded entry controls; 7 descriptor observations all 0040EDDC, zero 0040D8FC; no new confirmed receivers or DSX; continuation: original-byte objdump review of 66096912, second call 66098A2B, cache 66008097/660080DD; workflow 16 pending readback; 23 DSX unchanged; workflow 16 PASS 49350630057 / 151870612856 / artifact 16791765104 (2893 bytes, 0 new CFG, 0 new DSX); ownership helpers and visual wrapper reviewed, cold CFG workflow 17 pending readback; 23 DSX unchanged"
     },
     {
       "id": "06",

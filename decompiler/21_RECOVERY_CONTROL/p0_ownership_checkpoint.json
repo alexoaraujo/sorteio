@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-12-14",
+  "observed_commit": "9d4bd34e5a6025d448079146882aa0e4fe518a3e",
+  "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "previous_artifact": 16791765104,
+  "local_validation": "objdump on fetched original ranges; PE import and vtable reads",
+  "pipeline": "PENDING_READBACK",
+  "semantic_status": "PARTIAL",
+  "locked_regions": 14,
+  "locked_bytes": 925,
+  "reference_helpers": [
+    "6609825A",
+    "66098139",
+    "660996DE",
+    "660996F0",
+    "66098205",
+    "660982F0"
+  ],
+  "visual_wrapper": "6604C559",
+  "visual_body": "6604C56F",
+  "record_builder": "6600811E",
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "ownership_confirmed": false,
+  "receiver_confirmed": false,
+  "designer_base_confirmed": false,
+  "descriptor_stream_producer_confirmed": false,
+  "equivalence_certified": false
+}

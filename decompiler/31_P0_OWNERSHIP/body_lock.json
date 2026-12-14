@@ -1,0 +1,104 @@
+{
+  "git_blob_sha": "794c35890febf980e4d86402a72bb58d83139110",
+  "source_path": "decompiler/sorteio_original/MSVBVM60.DLL",
+  "ranges": [
+    {
+      "name": "subobject_initializer",
+      "va": "0x6609825a",
+      "kind": "code",
+      "scope": "complete_body",
+      "hex": "8bc18b4c240483600400c70010cf0266894808c20400"
+    },
+    {
+      "name": "aux_constructor",
+      "va": "0x66098139",
+      "kind": "code",
+      "scope": "complete_body",
+      "hex": "8bc18b4c24048948048b4c2408c700f0ce026689480cc7400801000000c20800"
+    },
+    {
+      "name": "reference_increment",
+      "va": "0x660996de",
+      "kind": "code",
+      "scope": "complete_body",
+      "hex": "8b442404ff40288b4028c20400"
+    },
+    {
+      "name": "reference_decrement",
+      "va": "0x660996f0",
+      "kind": "code",
+      "scope": "complete_body",
+      "hex": "8b4c2404ff49288b4128750d85c974076a01e88dd8ffff33c0c20400"
+    },
+    {
+      "name": "aux_decrement",
+      "va": "0x66098205",
+      "kind": "code",
+      "scope": "complete_body",
+      "hex": "8b4c2404ff49088b410875108d41fc506a00ff30ff15d410006633c0c20400"
+    },
+    {
+      "name": "subobject_decrement",
+      "va": "0x660982f0",
+      "kind": "code",
+      "scope": "complete_body",
+      "hex": "8b4c24048b410485c076084885c0894104750233c0c20400"
+    },
+    {
+      "name": "visual_wrapper",
+      "va": "0x6604c559",
+      "kind": "code",
+      "scope": "complete_body",
+      "hex": "6a01ff742410ff742410ff742410e803000000c20c00"
+    },
+    {
+      "name": "visual_dispatch",
+      "va": "0x6604c56f",
+      "kind": "code",
+      "scope": "complete_body",
+      "hex": "558bec83ec10538b5d0856578b43308b7b3c8b48208bc1c1e804a80175678b43248bd0c1ea19f6c201747d837d14007404a8047450f6c1107406837b500074458b43508b750c85f68b403c894508753c8d45f05053e811ffffff8d75f00fbf83c600000050508d45f050ff15101400668b5b508b7d0885ff7433ff75105657ff157c1400665f5e5bc9c210008d7df08d45f0a5a5a5a5ff736c8d75f0ff736850ff1520150066ebb58b750cebc98b43288b008078371d75cd8b4330f680660100000274c185f674278b1500e710668b4b5ce87aae00008b1504e710668b4b588bf8e86aae0000575056ff1520150066ff75108b4b3056e858020400eb88"
+    },
+    {
+      "name": "record_builder_prefix",
+      "va": "0x6600811e",
+      "kind": "code",
+      "scope": "prefix_only",
+      "hex": "558bec83ec1c8365fc005356578b7d1885ff0f853f45010068140100006a08ff35c8e61066ff15d01000668bd885db0f8436450100837d10018b750c0f84464501008b450c8b3d30100066be30f110668b400856894518ffd7ff75188945f8ffd70fb77df80fb7c08945f4897df88d443802506a00ff35c8e61066ff15d01000668bcf8bf88bd1894324c1e902f3a58bca03c283e103f3a48b4df48b7518c6002e40418943208bf88bc1c1e902f3a58bc883e103f3a48b750c837d10008b4d147555be70a301668d7de4a5a5a5a58b45e48dbb9c0000008d75e48d04c88945e4a5a5a5a5ff45e48dbbac0000008d75e4a5a5a5a5ff45e48dbbbc0000008d75e4a5a5a5a5ff45e48dbbcc0000008d75e4a5a5a5a58b750c668b462e8933663d00020f82784401000fb6563689533c663d00030f8273440100"
+    },
+    {
+      "name": "replacement_entry",
+      "va": "0x6609879e",
+      "kind": "code",
+      "scope": "fragment",
+      "hex": "558bec8b450853568b750c33db573bf375068bb0d00000008b7e383bfb897d0c740c399ec0000000740b804e71105f5e5b5dc20c003bc374118b4828f6412a4075086a0150e80c820000"
+    },
+    {
+      "name": "replacement_call",
+      "va": "0x66098a20",
+      "kind": "code",
+      "scope": "fragment",
+      "hex": "0f84a6fdffff8d45085057e8eefcffff85c074268b4508568987d00000008b06895e2c899ee4000000ff50086a015357e8043bfbffe972fdffff5356ff15a8190066"
+    },
+    {
+      "name": "primary_table",
+      "va": "0x6602ce10",
+      "kind": "raw",
+      "scope": "static_data",
+      "hex": "75960966de960966f0960966b76f0966"
+    },
+    {
+      "name": "aux_table",
+      "va": "0x6602cef0",
+      "kind": "raw",
+      "scope": "static_data",
+      "hex": "59810966e56a006605820966259e0866"
+    },
+    {
+      "name": "subobject_table",
+      "va": "0x6602cf10",
+      "kind": "raw",
+      "scope": "static_data",
+      "hex": "77820966106e0066f08209661a840966"
+    }
+  ]
+}
