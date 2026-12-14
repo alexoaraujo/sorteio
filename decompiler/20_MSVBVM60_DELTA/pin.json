@@ -1,0 +1,26 @@
+{
+  "commit": "31aa14b900578a8f14a5727ce35465a3de074f35",
+  "run": 49297463438,
+  "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+  "project_sha256": "4d83ddaf081ff7b4b951fc795bc740cb11ea2ad4328023c7a61a1b26c3a038e9",
+  "artifacts": [
+    {
+      "id": 16755708837,
+      "name": "resume-analysis",
+      "size": 6727101,
+      "sha256": "2f4ca61d8844568dc33de8d52093ceda9e168a426a8facf0793bf8337b2c1583"
+    },
+    {
+      "id": 16756053791,
+      "name": "resume-report-1",
+      "size": 1341,
+      "sha256": "be9ddf965f06dd93a79a685c62c533bb3025945fe5e1c3a2a383f1bc62b2b141"
+    },
+    {
+      "id": 16755583138,
+      "name": "resume-baseline",
+      "size": 29472,
+      "sha256": "0cd9b664c2157106e5230ab9b9c7beebf21416a83a2396da0d473d1cd684ea26"
+    }
+  ]
+}
