@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Verify static vtable installer in CI; expand remaining receiver def-use and global consumers; SQL and equivalence remain open",
+    "next": "Complete SEH selector/unwind, global consumers and SQL boundary; continue receiver analysis and licensed VB6 lab",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -342,11 +342,21 @@
       "normal_stops": 0,
       "overflow_branches": 8,
       "revision7_artifact_id": 16804454505,
-      "revision8_ci": "PENDING",
+      "revision8_ci": "PASS",
       "static_slots": 14,
       "priority_calls_static_targets": 12,
       "confirmed_global_consumers": 0,
-      "reviewed_steps": 11
+      "reviewed_steps": 11,
+      "revision8_run_id": 49386097573,
+      "revision8_artifact_id": 16807240470,
+      "revision8_independent_readback": true,
+      "static_steps_resolved": 7,
+      "partial_steps": [
+        2,
+        4,
+        10,
+        11
+      ]
     },
     "marco06": {
       "state": "BLOCKED",

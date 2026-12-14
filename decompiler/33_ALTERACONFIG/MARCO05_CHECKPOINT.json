@@ -25,11 +25,11 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "Verify workflow 28 installer and slots against original PE bytes",
-    "Expand receiver def-use for other indirect calls",
-    "Prove unwind conditions and stack behavior",
-    "Resolve global 0040E038 consumers and SQL boundary",
-    "Continue licensed VB6 lab"
+    "Complete SEH handler selection conditions at 660E408D",
+    "Complete unwind and stack proof at 660E3F47",
+    "Trace computed/indirect consumers of 0040E038",
+    "Establish dbBingo boundary with dataflow or isolated synthetic tests",
+    "Expand remaining indirect receiver analysis"
   ],
   "ci_run": 49376249493,
   "ci_artifact": 16802281718,
@@ -123,12 +123,26 @@
   "exact_slot_destinations_confirmed": 5,
   "revision8": {
     "state": "PARTIAL",
-    "ci": "PENDING",
+    "ci": "PASS",
     "evidence": "MARCO05_REV8_VTABLES.json",
     "static_slots": 14,
     "exact_slot_destinations_confirmed": 5,
     "priority_calls": 12,
     "confirmed_global_consumers": 0,
-    "reviewed_steps": 11
+    "reviewed_steps": 11,
+    "run_id": 49386097573,
+    "artifact_id": 16807240470,
+    "archive_sha256": "4d95a37687554ed3bbe9fb297257a4f8854b59ce7fe11c334c3a59980efe048e",
+    "independent_readback": true,
+    "original_bytes_verified": true,
+    "runtime_instruction_checks": 43,
+    "dynamic_validation": false,
+    "static_steps_resolved": 7,
+    "partial_steps": [
+      2,
+      4,
+      10,
+      11
+    ]
   }
 }
