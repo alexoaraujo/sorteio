@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "63358b47abfcc8f379c7cf1dd00cbd78ad21ae2b",
-  "pipeline": "PASS_PRIOR_PENDING_MSDERUN_QI_REV4",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
   "ordered_objectives": {
     "1": "STATIC_PROOF",
@@ -277,7 +277,7 @@
     "edges": 610,
     "first_unclosed": 6
   },
-  "msderun_qi_revision4_ci": "PENDING",
+  "msderun_qi_revision4_ci": "PASS",
   "conditional_external_dispatch_trace": {
     "request": "660CAA2C",
     "host": "66068D85",
@@ -289,5 +289,34 @@
     "internal_qi": "660CAD09",
     "internal_dispatch_field": "+18h",
     "condition": "request GUID nonzero and successful external class path; registry alias unresolved"
+  },
+  "msderun_qi_revision4": {
+    "validated_commit": "ac8739fa026258abe4cc2b4d2b7a078b394d6933",
+    "run": 49422417448,
+    "job": 152126006246,
+    "artifact": {
+      "id": 16825212497,
+      "size": 21824,
+      "published_sha256": "adb6487810fb1ec1caf556b0029427ff665cdb43fc8d6e6230bd1de01e34c6a5",
+      "independent_zip_readback": false
+    },
+    "locks": 22,
+    "direct_edges_verified": 10,
+    "runtime_edges_verified": 4,
+    "pointer_cells_verified": 8,
+    "semantic_anchors": 8,
+    "runtime_anchors_verified": 5,
+    "cfgs": 15,
+    "closed_cfgs": 15,
+    "aggregate_cfg": {
+      "instructions": 572,
+      "edges": 610,
+      "stops": 0
+    },
+    "effective_runtime_instance_confirmed": false,
+    "first_unclosed": 6,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0,
+    "equivalence_certified": false
   }
 }
