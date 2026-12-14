@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "63358b47abfcc8f379c7cf1dd00cbd78ad21ae2b",
-  "pipeline": "PENDING",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
   "ordered_objectives": {
     "1": "STATIC_PROOF",
@@ -27,5 +27,116 @@
   "designer_base_confirmed": false,
   "dsx_pending": 23,
   "new_confirmed_dsx_calls": 0,
-  "equivalence_certified": false
+  "equivalence_certified": false,
+  "validation": {
+    "validated_commit": "566466310550aaaf306718a44460ca28a13e100e",
+    "run": 49420802917,
+    "job": 152120397326,
+    "artifact": {
+      "id": 16824471285,
+      "size": 12321,
+      "published_sha256": "1efe110c8e60e75a76e67730162201ad5dfa337ba4a8015c391c046972068a58",
+      "independent_zip_readback": false
+    },
+    "locks": 32,
+    "semantic_anchors": 22,
+    "direct_edges_verified": 34,
+    "pointer_cells_verified": 6,
+    "raw_direct_caller_candidates": 14,
+    "qi_fixed_iids_verified": 11,
+    "cfg": {
+      "forwarder": {
+        "instructions": 3,
+        "edges": 2,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "thread_key": {
+        "instructions": 9,
+        "edges": 8,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "lookup": {
+        "instructions": 40,
+        "edges": 42,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "bucket_factory": {
+        "instructions": 7,
+        "edges": 7,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "bucket_insert": {
+        "instructions": 12,
+        "edges": 13,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "next_node": {
+        "instructions": 2,
+        "edges": 1,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "record_factory": {
+        "instructions": 28,
+        "edges": 29,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "record_init": {
+        "instructions": 18,
+        "edges": 18,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "registry_insert": {
+        "instructions": 62,
+        "edges": 66,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "registered_constructor": {
+        "instructions": 12,
+        "edges": 11,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "registration_pair": {
+        "instructions": 62,
+        "edges": 67,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "find_registration": {
+        "instructions": 11,
+        "edges": 12,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "registration_caller": {
+        "instructions": 80,
+        "edges": 86,
+        "stops": 0,
+        "budget_exhausted": false
+      },
+      "qi": {
+        "instructions": 251,
+        "edges": 311,
+        "stops": 0,
+        "budget_exhausted": false
+      }
+    },
+    "aggregate_cfg": {
+      "instructions": 597,
+      "edges": 673
+    },
+    "methodlinks_pointers_verified": 122,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0
+  },
+  "initial_failed_run": 49420613568
 }
