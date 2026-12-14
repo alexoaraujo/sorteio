@@ -89,12 +89,14 @@ jobs:
           if-no-files-found: error
           overwrite: true
       - name: Failure diagnostics
-        if: failure()
+        if: ${{ always() && (failure() || cancelled()) }}
         uses: actions/upload-artifact@v7.0.2
         with:
           name: diagnostic-${{ matrix.name }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/decompilation/ghidra.log
-          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/decompilation/ghidra.log
+            ${{ runner.temp }}/decompilation/analysis-status.txt
+          if-no-files-found: warn
       - name: Preserve tracked originals
         if: always()
         run: git diff --exit-code HEAD -- decompiler/sorteio_original decompiler/MDAC_TYP_extraido

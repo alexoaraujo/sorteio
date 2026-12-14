@@ -1,7 +1,8 @@
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 import capstone as cs
-from batch_disassembly import objdump_bytes, flow, check_python_toolchain, LOCK
+from batch_disassembly import objdump_bytes, flow, check_python_toolchain, LOCK, ghidra_command
 
 class BatchTests(unittest.TestCase):
     def test_toolchain_distribution(self):
@@ -10,6 +11,16 @@ class BatchTests(unittest.TestCase):
         with patch("batch_disassembly.version", return_value="0.0.0"):
             with self.assertRaisesRegex(ValueError, "distribution mismatch"):
                 check_python_toolchain()
+    def test_runtime_deadlines(self):
+        cmd, deadline = ghidra_command(Path("MSVBVM60.DLL"), Path("/tmp/output"), "ghidra", Path("/tmp/dis"))
+        self.assertEqual(cmd[:5], ["timeout", "--signal=TERM", "--kill-after=10s", "200s", "ghidra"])
+        self.assertEqual(cmd[cmd.index("-analysisTimeoutPerFile")+1], "120")
+        self.assertEqual(cmd[cmd.index("-max-cpu")+1], "2")
+        self.assertEqual(deadline, 220)
+        regular, deadline = ghidra_command(Path("Sorteio.exe"), Path("/tmp/output"), "ghidra", Path("/tmp/dis"))
+        self.assertEqual(regular[0], "ghidra")
+        self.assertEqual(regular[regular.index("-analysisTimeoutPerFile")+1], "300")
+        self.assertEqual(deadline, 900)
     def test_objdump(self):
         self.assertEqual(objdump_bytes("  401000: e8 01 00 00 00   call 401006\n"), {0x401000:bytes.fromhex("e801000000")})
     def test_relative_and_iat(self):

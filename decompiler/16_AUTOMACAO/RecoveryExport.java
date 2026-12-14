@@ -1,6 +1,6 @@
 // Export analysis candidates, not certified source.
 // @category Sorteio
-import ghidra.app.script.GhidraScript;
+import ghidra.app.util.headless.HeadlessScript;
 import ghidra.app.decompiler.DecompInterface;
 import ghidra.app.decompiler.DecompileResults;
 import ghidra.program.model.address.Address;
@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.io.*;
 import java.util.*;
 
-public class RecoveryExport extends GhidraScript {
+public class RecoveryExport extends HeadlessScript {
     private String clean(String s) { return s.replace('\t',' ').replace('\n',' ').replace('\r',' '); }
     @Override public void run() throws Exception {
         String[] args = getScriptArgs();
@@ -20,8 +20,19 @@ public class RecoveryExport extends GhidraScript {
             if (!s.isBlank()) seeds.add(Long.parseUnsignedLong(s.trim(),16));
         Address base = currentProgram.getImageBase();
         Path pseudo = Files.createDirectories(out.resolve("pseudocode"));
-        DecompInterface dec = new DecompInterface();
-        if (!dec.openProgram(currentProgram)) throw new IOException("decompiler open failed");
+        // Match the timeout-status contract already used by RuntimeIndex.
+        java.lang.reflect.Method statusMethod;
+        try { statusMethod = HeadlessScript.class.getMethod("analysisTimeoutOccurred"); }
+        catch (NoSuchMethodException e) { statusMethod = HeadlessScript.class.getMethod("getHeadlessAnalysisTimeoutStatus"); }
+        boolean timedOut = (Boolean) statusMethod.invoke(this);
+        Files.writeString(out.resolve("analysis-status.txt"), timedOut ? "timeout\n" : "complete\n");
+        boolean own = currentProgram.getName().toLowerCase(Locale.ROOT).startsWith("ctrl");
+        // Runtime has no inventoried seeds: do not start native decompiler unnecessarily.
+        DecompInterface dec = (!seeds.isEmpty() || own) ? new DecompInterface() : null;
+        if (dec != null && !dec.openProgram(currentProgram)) {
+            dec.dispose();
+            throw new IOException("decompiler open failed");
+        }
         try (BufferedWriter f = Files.newBufferedWriter(out.resolve("ghidra_functions.tsv"));
              BufferedWriter e = Files.newBufferedWriter(out.resolve("ghidra_flows.tsv"));
              BufferedWriter d = Files.newBufferedWriter(out.resolve("ghidra_decompilation.tsv"))) {
@@ -30,7 +41,6 @@ public class RecoveryExport extends GhidraScript {
             d.write("entry_rva\tstatus\n");
             FunctionIterator it = currentProgram.getFunctionManager().getFunctions(true);
             int ownCount = 0;
-            boolean own = currentProgram.getName().toLowerCase(Locale.ROOT).startsWith("ctrl");
             while (it.hasNext()) {
                 monitor.checkCancelled();
                 Function fn = it.next();
@@ -56,7 +66,8 @@ public class RecoveryExport extends GhidraScript {
                 }
             }
             for (long missing: seeds) d.write(Long.toHexString(missing)+"\tnot_recognized_as_function\n");
-        } finally { dec.dispose(); }
+        } finally { if (dec != null) dec.dispose(); }
+        monitor.checkCancelled();
         Files.writeString(out.resolve("ghidra_complete.txt"),"Export completed; does not prove analysis completeness.\n");
     }
 }

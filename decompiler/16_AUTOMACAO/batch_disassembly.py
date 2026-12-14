@@ -131,22 +131,44 @@ def disassemble(path, out, objdump, db):
             "image_base":base,"image_size":size,"imports":len(imports),"linear_edges":edge_count,
             "inventoried_entries":len(seeds),**counts}
 
+def ghidra_command(path, out, ghidra, disassembly):
+    runtime = path.name.lower() == "msvbvm60.dll"
+    # The hosted runner repeatedly terminated this runtime around 250 s.
+    # Bound autoanalysis separately from the whole export; allow time to upload.
+    cmd = [ghidra, str(out / "ghidra_project"), "recovery", "-import", str(path)]
+    if runtime:
+        cmd += ["-max-cpu", "2"]
+    cmd += ["-scriptPath", str(HERE), "-analysisTimeoutPerFile", "120" if runtime else "300",
+            "-postScript", "RecoveryExport.java", str(out), str(disassembly / "seeds.txt"),
+            "-deleteProject"]
+    if runtime:
+        cmd = ["timeout", "--signal=TERM", "--kill-after=10s", "200s", *cmd]
+    return cmd, 220 if runtime else 900
+
 def decompile(path,out,ghidra,disassembly):
     verify(disassembly,ROOT,path.relative_to(ROOT).as_posix(),"disassembly")
     projects = out / "ghidra_project"
     projects.mkdir()
-    with (out / "ghidra.log").open("w",encoding="utf-8") as log:
-        subprocess.run([ghidra,str(projects),"recovery","-import",str(path),
-                        "-scriptPath",str(HERE),"-analysisTimeoutPerFile","300",
-                        "-postScript","RecoveryExport.java",str(out),str(disassembly/"seeds.txt"),
-                        "-deleteProject"],stdout=log,stderr=subprocess.STDOUT,check=True,timeout=900)
+    cmd, deadline = ghidra_command(path, out, ghidra, disassembly)
+    print(f"Ghidra export: {path.name}; process deadline={deadline}s", flush=True)
+    try:
+        with (out / "ghidra.log").open("w",encoding="utf-8") as log:
+            subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=deadline)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        from collections import deque
+        with (out / "ghidra.log").open(encoding="utf-8", errors="replace") as log:
+            print("".join(deque(log, maxlen=40)), file=sys.stderr, flush=True)
+        raise
     require((out/"ghidra_functions.tsv").is_file() and (out/"ghidra_complete.txt").is_file(),"incomplete Ghidra")
+    analysis_status = (out/"analysis-status.txt").read_text(encoding="utf-8").strip()
+    require(analysis_status in ("complete", "timeout"), "unknown Ghidra analysis status")
     import shutil
     shutil.rmtree(projects)
     with (out/"ghidra_functions.tsv").open(encoding="utf-8") as f:
         count = sum(1 for _ in f)-1
     require(count>0,"Ghidra returned no functions")
-    return {"ghidra_functions":count,"scope":"candidate pseudocode, not certified source"}
+    return {"ghidra_functions":count,"ghidra_analysis_status":analysis_status,
+            "scope":"exported analysis candidates; autoanalysis may be partial, not certified source"}
 
 def contracts(path,out):
     pe = pefile.PE(str(path))
