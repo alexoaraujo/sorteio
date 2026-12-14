@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Validate revision 3 CI; trace descriptor global and runtime vtable population; keep semantic recovery partial",
+    "next": "Trace computed references and runtime object initialization; resolve global array consumers and SQL boundary",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -319,10 +319,14 @@
       "revision2_ci": "PASS",
       "revision2_run_id": 49377621530,
       "revision2_artifact_id": 16803495325,
-      "revision3_ci": "PENDING",
+      "revision3_ci": "PASS",
       "configuration_descriptor_pairs": 10,
       "additional_descriptor_keys": 4,
-      "exact_slot_destinations_confirmed": 0
+      "exact_slot_destinations_confirmed": 0,
+      "revision3_run_id": 49378794348,
+      "revision3_artifact_id": 16801619158,
+      "revision4_state": "PARTIAL",
+      "literal_reference_scan": true
     }
   }
 }

@@ -25,11 +25,10 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "Validate revision 3 CI",
-    "Trace runtime initialization of method tables and global 0040E038",
-    "Resolve remaining event descriptors and full CFG",
-    "Confirm four descriptor-only configuration keys against historical consumers",
-    "dbBingo boundary"
+    "Trace computed references and runtime object initialization",
+    "Resolve global array consumers",
+    "Confirm four descriptor keys against historical SQL schema",
+    "Recover full CFG and method slots"
   ],
   "ci_run": 49376249493,
   "ci_artifact": 16802281718,
@@ -53,12 +52,23 @@
   },
   "revision3": {
     "state": "PARTIAL",
-    "ci": "PENDING",
+    "ci": "PASS",
     "configuration_descriptor_pairs": 10,
     "additional_descriptor_keys": 4,
     "variant_array_elements": 20,
     "descriptor_pointer_checks": 6,
     "exact_slot_destinations_confirmed": 0,
-    "evidence": "MARCO05_REV3_EVIDENCE.json"
+    "evidence": "MARCO05_REV3_EVIDENCE.json",
+    "run_id": 49378794348,
+    "artifact_id": 16801619158,
+    "archive_sha256": "2a946b5d74760731adc4a436a2b7cccd11d91a90f22ce5b56ecb293782546a06",
+    "independent_readback": true
+  },
+  "revision4": {
+    "state": "PARTIAL",
+    "evidence": "MARCO05_REV4_EVIDENCE.json",
+    "literal_reference_scan": true,
+    "descriptor_words_recorded": 32,
+    "exact_slot_destinations_confirmed": 0
   }
 }

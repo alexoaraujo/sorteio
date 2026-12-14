@@ -1,0 +1,72 @@
+{
+  "source_commit": "9d0ca5e05bd68a03ebf7941be814dce4e698ea75",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "scan_scope": "all raw file offsets, unaligned little-endian DWORD equality; not semantic xrefs",
+  "references": [
+    {
+      "va": "0040E038",
+      "raw_offsets": [
+        "0000B58A"
+      ]
+    },
+    {
+      "va": "00406ED4",
+      "raw_offsets": [
+        "00007078"
+      ]
+    },
+    {
+      "va": "00406EDC",
+      "raw_offsets": []
+    },
+    {
+      "va": "0040B130",
+      "raw_offsets": []
+    }
+  ],
+  "descriptor_words": [
+    {
+      "rva": "00006F94",
+      "words": [
+        "00000000",
+        "00402D80",
+        "FFFFFFFF",
+        "00000000",
+        "0000000B",
+        "00000000",
+        "00406EE0",
+        "00000000",
+        "00406F68",
+        "00406EB4",
+        "00406EB4",
+        "00000000",
+        "00000000",
+        "00000000",
+        "000000C8",
+        "00000004"
+      ]
+    },
+    {
+      "rva": "00006FD4",
+      "words": [
+        "00000000",
+        "004026E0",
+        "FFFFFFFF",
+        "00000000",
+        "00000035",
+        "00000003",
+        "00407014",
+        "00000000",
+        "00407104",
+        "00406EB4",
+        "00406EC8",
+        "00000000",
+        "00000000",
+        "00000000",
+        "0000006C",
+        "00000004"
+      ]
+    }
+  ],
+  "limitations": "No direct literal consumer found beyond known global assignment; computed, relative and runtime references not excluded. No slot destination or SQL mapping confirmed."
+}
