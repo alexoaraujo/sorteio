@@ -1,0 +1,24 @@
+{
+  "milestone": "06",
+  "component": "AlteraConfig.exe",
+  "state": "BLOCKED",
+  "preparation": "IMPLEMENTED",
+  "priority": "P0",
+  "static_ci": "PENDING",
+  "windows_vm_verified": false,
+  "licensed_compiler_verified": false,
+  "runtime_verified": false,
+  "smoke_compile_executed": false,
+  "original_executed": false,
+  "semantic_equivalence": false,
+  "source_commit": "5fbfab51da86078a2a4abb6b549a36e883133086",
+  "blocker": "No verified licensed VB6 compiler or isolated Windows VM available",
+  "project": "MARCO06_LAB/AlteraConfigLab.vbp",
+  "gates": [
+    "static CI and readback",
+    "operator attestation and isolated snapshot",
+    "approved VB6.EXE SHA256 and x86 runtime",
+    "compile smoke test",
+    "independent report and output verification"
+  ]
+}

@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Trace computed references and runtime object initialization; resolve global array consumers and SQL boundary",
+    "next": "Validate workflow 26; provision licensed isolated Windows VM; continue runtime descriptor and SQL analysis in parallel",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -326,7 +326,18 @@
       "revision3_run_id": 49378794348,
       "revision3_artifact_id": 16801619158,
       "revision4_state": "PARTIAL",
-      "literal_reference_scan": true
+      "literal_reference_scan": true,
+      "revision5_state": "PARTIAL",
+      "relocations_stripped": true,
+      "descriptor_words": 48
+    },
+    "marco06": {
+      "state": "BLOCKED",
+      "preparation": "IMPLEMENTED",
+      "priority": "P0",
+      "static_ci": "PENDING",
+      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO06_CHECKPOINT.json",
+      "blocker": "No verified licensed VB6 compiler or isolated Windows VM available"
     }
   }
 }

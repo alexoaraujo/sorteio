@@ -25,10 +25,10 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "Trace computed references and runtime object initialization",
-    "Resolve global array consumers",
-    "Confirm four descriptor keys against historical SQL schema",
-    "Recover full CFG and method slots"
+    "validate workflow 26",
+    "trace runtime vtable population",
+    "resolve global 0040E038 consumers",
+    "continue CFG and SQL boundary in parallel with VB6 lab"
   ],
   "ci_run": 49376249493,
   "ci_artifact": 16802281718,
@@ -70,5 +70,14 @@
     "literal_reference_scan": true,
     "descriptor_words_recorded": 32,
     "exact_slot_destinations_confirmed": 0
+  },
+  "revision5": {
+    "state": "PARTIAL",
+    "evidence": "MARCO05_REV5_EVIDENCE.json",
+    "relocations_stripped": true,
+    "descriptor_tables": 4,
+    "descriptor_words": 48,
+    "exact_slot_destinations_confirmed": 0,
+    "ci": "PENDING"
   }
 }

@@ -1,0 +1,10 @@
+Type=Exe
+Form=frmConfigura.frm
+Form=frmVBGuard.frm
+Module=modVBGuard; modVBGuard.bas
+Startup="Sub Main"
+Name="AlteraConfigLab"
+ExeName32="AlteraConfigLab.exe"
+CompilationType=0
+OptimizationType=0
+Unattended=0

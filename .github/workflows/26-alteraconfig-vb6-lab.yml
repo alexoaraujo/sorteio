@@ -1,0 +1,30 @@
+name: AlteraConfig VB6 lab static preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/33_ALTERACONFIG/MARCO06_LAB/**'
+      - 'decompiler/33_ALTERACONFIG/MARCO05_REV5_EVIDENCE.json'
+      - '.github/workflows/26-alteraconfig-vb6-lab.yml'
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - run: python decompiler/33_ALTERACONFIG/MARCO06_LAB/validate_static.py --out "$RUNNER_TEMP/vb6-lab/summary.json"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-vb6-static-preflight
+          path: ${{ runner.temp }}/vb6-lab/
+          if-no-files-found: error
+      - name: Preserve originals
+        if: always()
+        run: git diff --exit-code HEAD -- decompiler/sorteio_original 'decompiler/utilitários' decompiler/MDAC_TYP_extraido
