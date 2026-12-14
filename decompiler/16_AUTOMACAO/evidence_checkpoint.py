@@ -61,7 +61,7 @@ def main():
     targets = LOCK["targets"]
     names = [pathlib.Path(t).name for t in targets]
     require(len(set(names))==len(names),"duplicate artifact basename")
-    require({x.name for x in (ROOT/"Sorteio").glob("*") if x.suffix.lower()==".ocx"}
+    require({x.name for x in (ROOT/"decompiler/sorteio_original").glob("*") if x.suffix.lower()==".ocx"}
             =={pathlib.Path(t).name for t in targets if t.lower().endswith(".ocx")},"OCX inventory mismatch")
     if a.mode=="matrix":
         for t in targets:

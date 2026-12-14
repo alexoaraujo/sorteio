@@ -41,7 +41,7 @@ def run_objdump(tool, args, output):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--exe", type=pathlib.Path, default=pathlib.Path("Sorteio/Sorteio.exe"))
+    ap.add_argument("--exe", type=pathlib.Path, default=pathlib.Path("decompiler/sorteio_original/Sorteio.exe"))
     ap.add_argument("--output", type=pathlib.Path, required=True)
     ap.add_argument("--objdump", default="objdump")
     args = ap.parse_args()

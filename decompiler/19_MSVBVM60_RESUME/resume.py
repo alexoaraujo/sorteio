@@ -3,6 +3,9 @@
 import argparse,collections,csv,hashlib,io,json,os,pathlib,re,subprocess,tarfile,zipfile
 HERE=pathlib.Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+import sys
+sys.path.insert(0, str(ROOT / "decompiler/16_AUTOMACAO"))
+from original_custody import verify_relocation, historical_target
 PIN=json.loads((HERE/"prior-artifacts.json").read_text())
 SHA=PIN["source_sha256"]
 PENDING={"fd05d","103c99"}
@@ -15,8 +18,8 @@ def bsha(b): return hashlib.sha256(b).hexdigest()
 def dump(p,data):
     p.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n",encoding="utf-8")
 def source_guard():
-    subprocess.run(["git","diff","--exit-code",PIN["commit"],"HEAD","--","Sorteio","decompiler/MDAC_TYP_extraido"],cwd=ROOT,check=True)
-    need(digest(ROOT/"Sorteio/MSVBVM60.DLL")==SHA,"source SHA mismatch")
+    verify_relocation(ROOT, PIN["commit"])
+    need(digest(ROOT/"decompiler/sorteio_original/MSVBVM60.DLL")==SHA,"source SHA mismatch")
 def read_rows(b):
     r=list(csv.DictReader(io.StringIO(b.decode("utf-8")),delimiter="\t"))
     need(all(None not in x and None not in x.values() for x in r),"malformed table")

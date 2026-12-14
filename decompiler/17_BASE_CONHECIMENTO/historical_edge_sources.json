@@ -107,8 +107,8 @@
     }
   ],
   "modules": {
-    "MSVBVM60": "Sorteio/MSVBVM60.DLL",
-    "MSDERUN": "Sorteio/MSDERUN.DLL",
-    "SORTEIO": "Sorteio/Sorteio.exe"
+    "MSVBVM60": "decompiler/sorteio_original/MSVBVM60.DLL",
+    "MSDERUN": "decompiler/sorteio_original/MSDERUN.DLL",
+    "SORTEIO": "decompiler/sorteio_original/Sorteio.exe"
   }
 }

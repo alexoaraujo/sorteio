@@ -150,7 +150,7 @@ def main():
     require(not out.is_relative_to(ROOT) and not out.exists(),"use fresh external directory")
     out.mkdir()
     inventory=build(ROOT,out/"inventory")
-    image=PEImage(ROOT/"Sorteio/Sorteio.exe")
+    image=PEImage(ROOT/"decompiler/sorteio_original/Sorteio.exe")
     dsx=join_dsx(image); links=methodlinks(image); com=com_calls(image)
     slot_candidates=[]
     for i,r in enumerate(table("DE_METHODLINK_SLOT_SCAN.csv"),2):

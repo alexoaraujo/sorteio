@@ -1,0 +1,7 @@
+# Migração dos originais — 2026-12-14
+
+ 
+## 2026-12-14 — migração dos originais e retomada dos marcos 01/02
+Base 2bf7f8e. Diretório canônico: decompiler/sorteio_original. Transferência preservou os 36 blobs do pai fd23cfe e a árvore Git cf051365ff75e106e57c3fa9b6408104a48e8ccf. Run 49307118251: inventário aprovado e artifact 16761048595. Run 49307118290: 13 alvos aprovados, Ghidra do MSVBVM60 com falha observada; não declarar conclusão integral. Após migração, runs 49308729544/49308729733/49308729546/49308729841 falharam. Corrigir referências ativas, manter hashes/pins históricos e adicionar índice de imports PE com resolução local explícita. Três arquivos derivados de decompile (Sorteio.bas/.txt/.vdd) já haviam saído da árvore antes da migração; custódia histórica permite apenas essa exceção e o ajuste do extractor MDAC, sem liberar mudanças nos binários. Próximo: confirmar CI no novo caminho, checkpoints, reutilização de artifacts e revisão seletiva MSVBVM60; preservar pendências COM/DSX, MethodLinks, SQL e VB6. Nenhum nível de equivalência promovido.
+
+O índice dependency-plan considera 14 alvos definidos no lock, cataloga todos os EXE/DLL/OCX/TLB originais e resolve nomes de imports sem inferir carregamento dinâmico. Ambiguidades e bibliotecas externas são explícitas. Os checkpoints antigos permanecem imutáveis. O novo workflow é executado novamente por commit; reaproveitamento automático entre commits ainda não foi implementado.

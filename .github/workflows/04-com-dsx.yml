@@ -7,7 +7,7 @@ on:
       - 'decompiler/17_BASE_CONHECIMENTO/com_dsx_graph.py'
       - 'decompiler/17_BASE_CONHECIMENTO/test_com_dsx_graph.py'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/**'
-      - 'Sorteio/Sorteio.exe'
+      - 'decompiler/sorteio_original/Sorteio.exe'
       - '.github/workflows/04-com-dsx.yml'
 permissions:
   contents: read

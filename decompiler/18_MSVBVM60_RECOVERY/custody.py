@@ -3,9 +3,12 @@
 import argparse,csv,hashlib,json,pathlib,subprocess,zipfile,os
 HERE=pathlib.Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+import sys
+sys.path.insert(0, str(ROOT / "decompiler/16_AUTOMACAO"))
+from original_custody import verify_relocation, historical_target
 PIN=json.loads((HERE/"historical-artifacts.json").read_text())
 LOCK=json.loads((ROOT/"decompiler/16_AUTOMACAO/toolchain.lock.json").read_text())
-TARGET="Sorteio/MSVBVM60.DLL"
+TARGET="decompiler/sorteio_original/MSVBVM60.DLL"
 SHA="3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e"
 
 def require(ok,msg):
@@ -15,7 +18,7 @@ def digest(p):
 def pack(p,data):
     p.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n",encoding="utf-8")
 def source_guard():
-    subprocess.run(["git","diff","--exit-code",PIN["commit"],"HEAD","--","Sorteio","decompiler/MDAC_TYP_extraido"],cwd=ROOT,check=True)
+    verify_relocation(ROOT, PIN["commit"])
     require(digest(ROOT/TARGET)==SHA,"DLL source digest")
 def verify_zip(path,record,target,phase):
     require(path.stat().st_size==record["size"] and digest(path)==record["sha256"],"archive size or digest")
@@ -25,7 +28,7 @@ def verify_zip(path,record,target,phase):
         require(z.testzip() is None,"CRC failure")
         m=json.loads(z.read("checkpoint.json"))
         require(m["schema"]==1 and m["status"]=="complete" and m["commit"]==PIN["commit"],"historical identity")
-        require(m["target"]==target and m["phase"]==phase,"target/phase mismatch")
+        require(m["target"]==historical_target(target) and m["phase"]==phase,"target/phase mismatch")
         require(m["source_sha256"]==digest(ROOT/target),"source mismatch")
         require(set(names)==set(m["files"])|{"checkpoint.json"},"file set mismatch")
         for n,v in m["files"].items():

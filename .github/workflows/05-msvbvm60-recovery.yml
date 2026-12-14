@@ -59,12 +59,12 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/project" "$RUNNER_TEMP/project-evidence"
           cp "$RUNNER_TEMP/prior/historical-report.json" "$RUNNER_TEMP/project-evidence/"
-          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 220s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -import "$GITHUB_WORKSPACE/Sorteio/MSVBVM60.DLL" -max-cpu 2 -analysisTimeoutPerFile 120 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript RuntimeIndex.java "$RUNNER_TEMP/project-evidence" > "$RUNNER_TEMP/project-evidence/analysis.log" 2>&1
+          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 220s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -import "$GITHUB_WORKSPACE/decompiler/sorteio_original/MSVBVM60.DLL" -max-cpu 2 -analysisTimeoutPerFile 120 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript RuntimeIndex.java "$RUNNER_TEMP/project-evidence" > "$RUNNER_TEMP/project-evidence/analysis.log" 2>&1
           test -s "$RUNNER_TEMP/project-evidence/functions.tsv"
           test -s "$RUNNER_TEMP/project-evidence/analysis-status.txt"
           test -f "$RUNNER_TEMP/project/recovery.gpr"
           tar -C "$RUNNER_TEMP/project" -czf "$RUNNER_TEMP/project-evidence/project.tar.gz" recovery.gpr recovery.rep
-          echo '3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e  Sorteio/MSVBVM60.DLL' | sha256sum -c -
+          echo '3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e  decompiler/sorteio_original/MSVBVM60.DLL' | sha256sum -c -
           python "$SCRIPTS/custody.py" seal "$RUNNER_TEMP/project-evidence"
       - uses: actions/upload-artifact@v7.0.2
         with:

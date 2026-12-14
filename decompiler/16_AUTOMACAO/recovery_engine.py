@@ -70,11 +70,11 @@ def build(root, out):
     root = root.resolve()
     d = root / "decompiler/15_SORTEIO_EXE"
     inv, contracts = d / "00_INVENTARIO", d / "03_CONTRATOS"
-    original = root / "Sorteio/Sorteio.exe"
+    original = root / "decompiler/sorteio_original/Sorteio.exe"
     image_base, image_size = pe_identity(original)
     exe_hash = digest(original)
     binaries = [{"path": p.relative_to(root).as_posix(), "sha256": digest(p), "size": p.stat().st_size}
-                for p in sorted((root / "Sorteio").rglob("*"))
+                for p in sorted((root / "decompiler/sorteio_original").rglob("*"))
                 if p.is_file() and p.suffix.lower() in {".exe", ".dll", ".ocx", ".tlb"}]
     procedures = keyed(rows(inv / "PROGRESSO_RECONSTRUCAO.csv"), "entry_va")
     index = keyed(rows(inv / "PROCEDIMENTOS_A.csv") + rows(inv / "PROCEDIMENTOS_B.csv"), "entry_va")
@@ -149,7 +149,7 @@ def build(root, out):
         summary["checkout_commit"] = None
         summary["checkout_dirty"] = None
     out = out.resolve()
-    require(not out.is_relative_to(d.resolve()) and not out.is_relative_to((root / "Sorteio").resolve()),
+    require(not out.is_relative_to(d.resolve()) and not out.is_relative_to((root / "decompiler/sorteio_original").resolve()),
             "output cannot overwrite original/canonical evidence")
     require(out != root and (not out.is_relative_to(root) or
             out.is_relative_to((root / "decompiler/17_BASE_CONHECIMENTO/generated").resolve())),

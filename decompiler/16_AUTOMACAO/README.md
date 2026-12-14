@@ -8,7 +8,7 @@ Python 3.10+ (biblioteca padrão), a partir da raiz:
     python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
     python decompiler/16_AUTOMACAO/recovery_engine.py --out decompiler/17_BASE_CONHECIMENTO/generated
  
-O índice contém inventário SHA-256 dos EXE/DLL/OCX/TLB sob Sorteio, identidade PE32/RVA dos procedimentos, evidências e linhas CSV canônicas, comandos e parâmetros DSX e fila inicial. A saída JSON e SQLite é regenerável. Não executa binários, não altera VB6, não resolve chamadas indiretas e não atribui nível L7. A fila inicial usa prioridades fixas P0/P1 e não substitui ULTIMO_PONTO.md. Os 23 DSX sem chamada corroborada ficam inconclusivos, nunca declarados não utilizados.
+O índice contém inventário SHA-256 dos EXE/DLL/OCX/TLB sob decompiler/sorteio_original, identidade PE32/RVA dos procedimentos, evidências e linhas CSV canônicas, comandos e parâmetros DSX e fila inicial. A saída JSON e SQLite é regenerável. Não executa binários, não altera VB6, não resolve chamadas indiretas e não atribui nível L7. A fila inicial usa prioridades fixas P0/P1 e não substitui ULTIMO_PONTO.md. Os 23 DSX sem chamada corroborada ficam inconclusivos, nunca declarados não utilizados.
  
 O snapshot baseline_8792e0a.json resulta da leitura dos CSVs e do manifesto via GitHub, não de execução da bancada. A CI executa teste unitário, validador anterior e geração de índice, sem permissão de escrita. A aprovação da CI deve ser consultada após publicação. Não há runner Windows/VB6 nesta etapa. 
  
@@ -22,7 +22,7 @@ O snapshot baseline_8792e0a.json resulta da leitura dos CSVs e do manifesto via 
 A política é não publicar tradução gerada automaticamente nem elevar maturidade sem evidências. A base existente de scripts e relatórios permanece intacta.
 
 ## Marco 02
-O workflow `02-disassembly.yml` instala versões fixadas em `toolchain.lock.json`, verifica SHA-256 de Ghidra/binutils e executa `batch_disassembly.py` em seis PEs. `test_batch_disassembly.py` exige as dependências de `requirements-disassembly.txt`. O SQLite inclui candidatos de CALL/JMP por hash/RVA; Ghidra exporta funções, fluxos e pseudocódigo candidato de entradas reconhecidas e até 100 funções de cada OCX próprio. A comparação de bytes e limites com objdump não confirma semântica. A varredura linear pode interpretar dados como código. A saída fica em artifacts; não altera originais. Não atribuir L7; pendências DSX/COM e testes VB6 permanecem.
+O workflow `02-disassembly.yml` instala versões fixadas em `toolchain.lock.json`, verifica SHA-256 de Ghidra/binutils e executa `batch_disassembly.py` em 14 PEs. `test_batch_disassembly.py` exige as dependências de `requirements-disassembly.txt`. O SQLite inclui candidatos de CALL/JMP por hash/RVA; Ghidra exporta funções, fluxos e pseudocódigo candidato de entradas reconhecidas e até 100 funções de cada OCX próprio. A comparação de bytes e limites com objdump não confirma semântica. A varredura linear pode interpretar dados como código. A saída fica em artifacts; não altera originais. Não atribuir L7; pendências DSX/COM e testes VB6 permanecem.
 
 A verificação de versões Python compara os metadados de distribuição com os pins e a ABI Capstone nativa com a API esperada pelo binding; `versions.json` registra as três identificações separadamente.
 

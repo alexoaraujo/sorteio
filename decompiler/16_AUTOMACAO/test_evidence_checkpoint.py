@@ -3,8 +3,14 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from evidence_checkpoint import digest,seal,verify
+from original_custody import historical_target, original_entries
 
 class Checkpoints(unittest.TestCase):
+    def test_relocation_mapping(self):
+        self.assertEqual(historical_target("decompiler/sorteio_original/MSVBVM60.DLL"), "Sorteio/MSVBVM60.DLL")
+        self.assertEqual(historical_target("decompiler/MDAC_TYP_extraido/a.dll"), "decompiler/MDAC_TYP_extraido/a.dll")
+        self.assertEqual(original_entries({"decompile/Sorteio.bas":b"derived","other.dll":b"original"}), {"other.dll":b"original"})
+
     def test_tamper_and_missing(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = pathlib.Path(tmp)

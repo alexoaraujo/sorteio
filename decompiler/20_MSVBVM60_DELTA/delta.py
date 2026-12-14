@@ -2,6 +2,9 @@
 import argparse,collections,csv,hashlib,io,json,os,pathlib,re,subprocess,tarfile,zipfile
 HERE=pathlib.Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+import sys
+sys.path.insert(0, str(ROOT / "decompiler/16_AUTOMACAO"))
+from original_custody import verify_relocation, historical_target
 PIN=json.loads((HERE/"pin.json").read_text())
 PENDING={"fd05d","103c99"}
 def need(ok,msg):
@@ -20,8 +23,8 @@ def rows(data):
         out[k]=x
     return out
 def guard():
-    subprocess.run(["git","diff","--exit-code",PIN["commit"],"HEAD","--","Sorteio","decompiler/MDAC_TYP_extraido"],cwd=ROOT,check=True)
-    need(digest(ROOT/"Sorteio/MSVBVM60.DLL")==PIN["source_sha256"],"source changed")
+    verify_relocation(ROOT, PIN["commit"])
+    need(digest(ROOT/"decompiler/sorteio_original/MSVBVM60.DLL")==PIN["source_sha256"],"source changed")
 def fetch(record,out):
     p=out/(record["name"]+".zip")
     with p.open("wb") as f:

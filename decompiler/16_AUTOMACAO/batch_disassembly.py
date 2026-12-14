@@ -196,7 +196,7 @@ def main():
         require(re.search(r"\b2\.47\b",objver),"objdump version mismatch")
         versions["objdump"] = objver
         build(ROOT,out/"inventory")
-        if args.target=="Sorteio/Sorteio.exe":
+        if args.target=="decompiler/sorteio_original/Sorteio.exe":
             subprocess.run([sys.executable,str(ROOT/"decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/desmontar_pe.py"),
                             "--exe",str(path),"--output",str(out/"historical_objdump"),"--objdump",args.objdump],check=True)
         db = sqlite3.connect(out/"inventory/recovery.sqlite")

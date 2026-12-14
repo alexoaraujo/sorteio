@@ -23,19 +23,19 @@
     "sha256": "154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff"
   },
   "targets": [
-    "Sorteio/Sorteio.exe",
-    "Sorteio/MSVBVM60.DLL",
-    "Sorteio/MSDERUN.DLL",
+    "decompiler/sorteio_original/Sorteio.exe",
+    "decompiler/sorteio_original/MSVBVM60.DLL",
+    "decompiler/sorteio_original/MSDERUN.DLL",
     "decompiler/MDAC_TYP_extraido/internos/externo/mdactwo/MSADO15.DLL",
-    "Sorteio/ctrlCartela15.ocx",
-    "Sorteio/ctrlPainel.ocx",
-    "Sorteio/SSLstBar.ocx",
-    "Sorteio/gtdate32.ocx",
-    "Sorteio/ssa3d30.ocx",
-    "Sorteio/ssdw3bo.ocx",
-    "Sorteio/tidate6.ocx",
-    "Sorteio/tinumb6.ocx",
-    "Sorteio/titime6.ocx",
-    "Sorteio/todg6.ocx"
+    "decompiler/sorteio_original/ctrlCartela15.ocx",
+    "decompiler/sorteio_original/ctrlPainel.ocx",
+    "decompiler/sorteio_original/SSLstBar.ocx",
+    "decompiler/sorteio_original/gtdate32.ocx",
+    "decompiler/sorteio_original/ssa3d30.ocx",
+    "decompiler/sorteio_original/ssdw3bo.ocx",
+    "decompiler/sorteio_original/tidate6.ocx",
+    "decompiler/sorteio_original/tinumb6.ocx",
+    "decompiler/sorteio_original/titime6.ocx",
+    "decompiler/sorteio_original/todg6.ocx"
   ]
 }

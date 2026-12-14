@@ -4,7 +4,7 @@ on:
   push:
     branches: [decompiler]
     paths:
-      - 'Sorteio/**'
+      - 'decompiler/sorteio_original/**'
       - 'decompiler/16_AUTOMACAO/**'
       - 'decompiler/15_SORTEIO_EXE/**'
       - 'decompiler/MDAC_TYP_extraido/internos/externo/mdactwo/MSADO15.DLL'
@@ -31,6 +31,13 @@ jobs:
         run: |
           python -m unittest discover -s decompiler/16_AUTOMACAO -p 'test_*.py' -v
           python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
+      - name: Dependency inventory
+        run: python decompiler/16_AUTOMACAO/dependency_plan.py --out "$RUNNER_TEMP/dependency-plan/plan.json"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dependency-plan
+          path: ${{ runner.temp }}/dependency-plan/
+          if-no-files-found: error
       - id: matrix
         run: echo "matrix=$(python decompiler/16_AUTOMACAO/evidence_checkpoint.py matrix)" >> "$GITHUB_OUTPUT"
   component:
@@ -90,7 +97,7 @@ jobs:
           if-no-files-found: ignore
       - name: Preserve tracked originals
         if: always()
-        run: git diff --exit-code HEAD -- Sorteio decompiler/MDAC_TYP_extraido
+        run: git diff --exit-code HEAD -- decompiler/sorteio_original decompiler/MDAC_TYP_extraido
   custody:
     if: ${{ !cancelled() && needs.prepare.result == 'success' }}
     needs: [prepare, component]

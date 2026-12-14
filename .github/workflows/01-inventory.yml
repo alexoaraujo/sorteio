@@ -4,7 +4,7 @@ on:
   push:
     branches: [decompiler]
     paths:
-      - 'Sorteio/**'
+      - 'decompiler/sorteio_original/**'
       - 'decompiler/15_SORTEIO_EXE/**'
       - 'decompiler/16_AUTOMACAO/**'
       - '.github/workflows/01-inventory.yml'

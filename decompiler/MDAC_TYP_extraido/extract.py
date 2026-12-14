@@ -2,7 +2,7 @@
 """Extract the original installer without executing its PE code."""
 import hashlib, json, pathlib, struct, subprocess, tempfile, shutil
 root=pathlib.Path(__file__).resolve().parents[2]
-source=root/"Sorteio/MDAC_TYP.EXE"
+source=root/"decompiler/sorteio_original/MDAC_TYP.EXE"
 dest=pathlib.Path(__file__).resolve().parent
 data=source.read_bytes()
 assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()=="6947edcea1fb1775f866c9a7f75d5cc11fcb824e", "Unexpected source blob"
