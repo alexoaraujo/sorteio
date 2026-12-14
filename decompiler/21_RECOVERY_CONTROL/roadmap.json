@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "efdadd6d2713e5b5338ff2ab31a9dd24eb1f60d2",
+  "observed_commit": "5e22438040e8e2f37565e19b11840867472cb7e8",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -59,10 +59,21 @@
     "reader_vtable_raw_refs": 1,
     "runtime_slot14_candidates": 250,
     "metadata_near_slot14_candidates": 0,
-    "reader_constructor_complete_bodies_reviewed": 3,
+    "reader_constructor_complete_bodies_reviewed": 6,
     "reader_factory_publication_site": "66085177",
     "reader_factory_allocation_request": 248,
-    "reader_constructor_table_fields": 8
+    "reader_constructor_table_fields": 8,
+    "reader_constructor_body_bytes_verified": 530,
+    "cfg_entries": 333,
+    "cfg_slot14_covered": 234,
+    "cfg_slot14_uncovered": 16,
+    "cfg_anchored_controls_matched": 32,
+    "cfg_function_entry_controls_matched": 7,
+    "cfg_descriptor_operand_candidates": 24,
+    "cfg_descriptor_call_candidates": 7,
+    "cfg_stream_contexts": 3,
+    "cfg_new_confirmed_receivers": 0,
+    "cfg_new_confirmed_dsx_calls": 0
   },
   "milestones": [
     {
@@ -98,7 +109,7 @@
       "priority": "P0",
       "name": "DSX",
       "state": "PARTIAL",
-      "evidence": "Original PE bytes: complete 660693AC/660850C6/66085131 bodies; publication at 66085177; bounded CFG implementation awaiting CI, 23 DSX unresolved"
+      "evidence": "49344050047 / 151846891352 / artifact 16786096518: pipeline PASS, 6 bodies 530 bytes, 333 CFG entries, 234/250 slot14 sites, 32/32 anchored and 7/32 function-entry controls, 7 descriptor candidates; factory consumer, receiver and 23 DSX unresolved"
     },
     {
       "id": "06",

@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-14",
+  "commit": "5e22438040e8e2f37565e19b11840867472cb7e8",
+  "run": 49344050047,
+  "job": 151846891352,
+  "artifact": {
+    "id": 16786096518,
+    "name": "recovery-cfg-interprocedural",
+    "size": 34644982,
+    "sha256": "c7cb681088b61880ac61efefc57da327dd5b06912de1170cb82be3ae8381740b"
+  },
+  "pipeline": "PASS",
+  "semantic_status": "PARTIAL",
+  "previous_run": {
+    "id": 49343673962,
+    "artifact": 16787945033,
+    "function_entry_controls_matched": 0
+  },
+  "locked_bodies": 6,
+  "locked_body_bytes": 530,
+  "body_entries": [
+    "66033014",
+    "660693AC",
+    "66085060",
+    "660850C6",
+    "66085131",
+    "660851EF"
+  ],
+  "factory": {
+    "allocation_import": "660010D0 KERNEL32.dll!HeapAlloc",
+    "allocation_bytes": 248,
+    "flags": 8,
+    "heap_cell": "6610E6C8",
+    "header_store": "6608514A",
+    "object_adjust": "6608514C",
+    "constructor_call": "6608515D",
+    "publication": "66085177",
+    "error": "8007000E",
+    "ownership_confirmed": false
+  },
+  "cfg_entries": 333,
+  "cfg_budget_exhausted": 0,
+  "slot14_total": 250,
+  "slot14_covered": 234,
+  "slot14_uncovered": 16,
+  "confirmed_factory_consumers": 0,
+  "descriptor_operand_candidates": 24,
+  "descriptor_call_candidates": 7,
+  "stream_contexts": 3,
+  "anchored_controls": {
+    "matched": 32,
+    "total": 32
+  },
+  "function_entry_controls": {
+    "matched": 7,
+    "total": 32
+  },
+  "dsx_pending": 23,
+  "dsx_candidate_observations": 0,
+  "new_confirmed_dsx_calls": 0,
+  "receiver_confirmed": false,
+  "designer_base_confirmed": false,
+  "descriptor_stream_producer_confirmed": false,
+  "equivalence_certified": false,
+  "next": [
+    "Resolve 66085177 output aliases through caller, 66084BEE and 66033098",
+    "Inspect 16 uncovered slot14 sites; classify 234 CFG sites by backward slice and ABI",
+    "Trace 6606D477 arg2 through collection construction and factory dispatch; correlate 66074B39",
+    "Analyze 660E3763 branches and 660CA189 MethodLinks copy; resolve designer interface",
+    "Inspect 7 descriptor call observations and 3 IStream contexts; distinguish central descriptors from 0040D8FC",
+    "Improve function-entry DSX control coverage 7/32 -> 32/32 with summaries, frame and alias modeling; preserve 23 pending"
+  ]
+}
