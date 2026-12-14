@@ -1,0 +1,415 @@
+{
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "source_blob": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+  "source_commit": "eee318b37d6aaebeebdb05c9e15324ff0f7bff70",
+  "prior_revision": {
+    "run_id": 49377621530,
+    "artifact_id": 16803495325,
+    "archive_sha256": "6491218dd0a1e10eb279494a90ab48cd4290c5381467f4a80e083b4d32888eb1",
+    "thunks": 14,
+    "metadata_pointer_links": 8,
+    "named_body_candidates": 6,
+    "runtime_exports_verified": 4,
+    "slot704_sites": 4,
+    "exact_slot_destinations_confirmed": 0
+  },
+  "procedure": {
+    "entry_rva": 45360,
+    "thunk_rva": 15494,
+    "return_rva": 46532,
+    "classification": "configuration descriptor array builder; original name unknown",
+    "array_elements": 20,
+    "global_va": 4251704,
+    "pairs": [
+      {
+        "key": "Nm_Server",
+        "literal_rva": 16860,
+        "field_offset": 52,
+        "variant_type": 16392,
+        "array_indices": [
+          0,
+          1
+        ],
+        "key_instruction": {
+          "rva": 45543,
+          "bytes": "c745d4dc414000"
+        },
+        "field_instruction": {
+          "rva": 45597,
+          "bytes": "8d5334"
+        },
+        "type_instruction": {
+          "rva": 45590,
+          "bytes": "c745bc08400000"
+        },
+        "copy_instruction": {
+          "rva": 45582,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 45632,
+          "bytes": "ff15ac104000"
+        }
+      },
+      {
+        "key": "Nm_Database",
+        "literal_rva": 16884,
+        "field_offset": 56,
+        "variant_type": 16392,
+        "array_indices": [
+          2,
+          3
+        ],
+        "key_instruction": {
+          "rva": 45646,
+          "bytes": "c745b4f4414000"
+        },
+        "field_instruction": {
+          "rva": 45677,
+          "bytes": "8d4b38"
+        },
+        "type_instruction": {
+          "rva": 45688,
+          "bytes": "c7459c08400000"
+        },
+        "copy_instruction": {
+          "rva": 45672,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 45707,
+          "bytes": "ff15ac104000"
+        }
+      },
+      {
+        "key": "User",
+        "literal_rva": 16912,
+        "field_offset": 60,
+        "variant_type": 16392,
+        "array_indices": [
+          4,
+          5
+        ],
+        "key_instruction": {
+          "rva": 45721,
+          "bytes": "c7459410424000"
+        },
+        "field_instruction": {
+          "rva": 45752,
+          "bytes": "8d533c"
+        },
+        "type_instruction": {
+          "rva": 45763,
+          "bytes": "c7857cffffff08400000"
+        },
+        "copy_instruction": {
+          "rva": 45747,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 45788,
+          "bytes": "ff15ac104000"
+        }
+      },
+      {
+        "key": "Password",
+        "literal_rva": 16928,
+        "field_offset": 64,
+        "variant_type": 16392,
+        "array_indices": [
+          6,
+          7
+        ],
+        "key_instruction": {
+          "rva": 45802,
+          "bytes": "c78574ffffff20424000"
+        },
+        "field_instruction": {
+          "rva": 45839,
+          "bytes": "8d4340"
+        },
+        "type_instruction": {
+          "rva": 45856,
+          "bytes": "c7855cffffff08400000"
+        },
+        "copy_instruction": {
+          "rva": 45837,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 45881,
+          "bytes": "ff15ac104000"
+        }
+      },
+      {
+        "key": "StrConexao",
+        "literal_rva": 16952,
+        "field_offset": 68,
+        "variant_type": 16392,
+        "array_indices": [
+          8,
+          9
+        ],
+        "key_instruction": {
+          "rva": 45895,
+          "bytes": "c78554ffffff38424000"
+        },
+        "field_instruction": {
+          "rva": 45931,
+          "bytes": "8d4b44"
+        },
+        "type_instruction": {
+          "rva": 45945,
+          "bytes": "c7853cffffff08400000"
+        },
+        "copy_instruction": {
+          "rva": 45926,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 45970,
+          "bytes": "ff15ac104000"
+        }
+      },
+      {
+        "key": "AbreDialogoImpressao",
+        "literal_rva": 18224,
+        "field_offset": 72,
+        "variant_type": 16392,
+        "array_indices": [
+          10,
+          11
+        ],
+        "key_instruction": {
+          "rva": 45984,
+          "bytes": "c78534ffffff30474000"
+        },
+        "field_instruction": {
+          "rva": 46024,
+          "bytes": "8d5348"
+        },
+        "type_instruction": {
+          "rva": 46038,
+          "bytes": "c7851cffffff08400000"
+        },
+        "copy_instruction": {
+          "rva": 46019,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 46063,
+          "bytes": "ff15ac104000"
+        }
+      },
+      {
+        "key": "ImprimeNotaAbaixoColorida",
+        "literal_rva": 18272,
+        "field_offset": 76,
+        "variant_type": 16392,
+        "array_indices": [
+          12,
+          13
+        ],
+        "key_instruction": {
+          "rva": 46069,
+          "bytes": "c78514ffffff60474000"
+        },
+        "field_instruction": {
+          "rva": 46114,
+          "bytes": "8d434c"
+        },
+        "type_instruction": {
+          "rva": 46131,
+          "bytes": "c785fcfeffff08400000"
+        },
+        "copy_instruction": {
+          "rva": 46112,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 46156,
+          "bytes": "ff15ac104000"
+        }
+      },
+      {
+        "key": "PathFotos",
+        "literal_rva": 18328,
+        "field_offset": 80,
+        "variant_type": 16392,
+        "array_indices": [
+          14,
+          15
+        ],
+        "key_instruction": {
+          "rva": 46170,
+          "bytes": "c785f4feffff98474000"
+        },
+        "field_instruction": {
+          "rva": 46210,
+          "bytes": "8d4b50"
+        },
+        "type_instruction": {
+          "rva": 46224,
+          "bytes": "c785dcfeffff08400000"
+        },
+        "copy_instruction": {
+          "rva": 46205,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 46249,
+          "bytes": "ff15ac104000"
+        }
+      },
+      {
+        "key": "LayOutPlano",
+        "literal_rva": 18356,
+        "field_offset": 84,
+        "variant_type": 16392,
+        "array_indices": [
+          16,
+          17
+        ],
+        "key_instruction": {
+          "rva": 46263,
+          "bytes": "c785d4feffffb4474000"
+        },
+        "field_instruction": {
+          "rva": 46303,
+          "bytes": "8d5354"
+        },
+        "type_instruction": {
+          "rva": 46317,
+          "bytes": "c785bcfeffff08400000"
+        },
+        "copy_instruction": {
+          "rva": 46298,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 46342,
+          "bytes": "ff15ac104000"
+        }
+      },
+      {
+        "key": "Cd_Cliente",
+        "literal_rva": 17044,
+        "field_offset": 88,
+        "variant_type": 16386,
+        "array_indices": [
+          18,
+          19
+        ],
+        "key_instruction": {
+          "rva": 46356,
+          "bytes": "c785b4feffff94424000"
+        },
+        "field_instruction": {
+          "rva": 46396,
+          "bytes": "83c358"
+        },
+        "type_instruction": {
+          "rva": 46405,
+          "bytes": "c7859cfeffff02400000"
+        },
+        "copy_instruction": {
+          "rva": 46391,
+          "bytes": "ffd7"
+        },
+        "zero_instruction": {
+          "rva": 46439,
+          "bytes": "ff15ac104000"
+        }
+      }
+    ]
+  },
+  "instruction_checks": [
+    {
+      "rva": 45410,
+      "bytes": "6a13"
+    },
+    {
+      "rva": 45412,
+      "bytes": "6a01"
+    },
+    {
+      "rva": 45416,
+      "bytes": "6a10"
+    },
+    {
+      "rva": 45418,
+      "bytes": "6880080000"
+    },
+    {
+      "rva": 45534,
+      "bytes": "ff15e4104000"
+    },
+    {
+      "rva": 45576,
+      "bytes": "8b3d9c114000"
+    },
+    {
+      "rva": 46453,
+      "bytes": "ff15f0104000"
+    },
+    {
+      "rva": 46464,
+      "bytes": "ff15a4104000"
+    },
+    {
+      "rva": 46473,
+      "bytes": "b938e04000"
+    },
+    {
+      "rva": 46478,
+      "bytes": "ff1518104000"
+    },
+    {
+      "rva": 46532,
+      "bytes": "c20400"
+    },
+    {
+      "rva": 42866,
+      "bytes": "6633f0"
+    }
+  ],
+  "descriptor_pointer_checks": [
+    {
+      "rva": 11660,
+      "value": 4222868
+    },
+    {
+      "rva": 28372,
+      "value": 4222868
+    },
+    {
+      "rva": 28568,
+      "value": 4205952
+    },
+    {
+      "rva": 9964,
+      "value": 4222932
+    },
+    {
+      "rva": 28380,
+      "value": 4222932
+    },
+    {
+      "rva": 28632,
+      "value": 4204256
+    }
+  ],
+  "additional_runtime_export": {
+    "ordinal": 601,
+    "name": "rtcArray",
+    "archive_id": 16798509711,
+    "archive_sha256": "cbaf28fc76cc2102eb725d0cc113bb1e38ebca1d9900ba3ed6390ea63df65c54"
+  },
+  "limitations": [
+    "No proven runtime vtable installation or exact slot destinations",
+    "No certified original name of B130",
+    "Four new descriptor keys are not confirmed GetSetting/SaveSetting keys",
+    "No credential values or complete CRIPTO transform published",
+    "No new direct SQL calls or runtime equivalence"
+  ]
+}

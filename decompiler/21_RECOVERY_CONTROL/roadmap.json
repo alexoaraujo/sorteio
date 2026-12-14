@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Validate revision 2 CI; resolve runtime-populated method tables and CRIPTO semantics; keep Marco 05 partial",
+    "next": "Validate revision 3 CI; trace descriptor global and runtime vtable population; keep semantic recovery partial",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -316,7 +316,13 @@
       "metadata_pointer_links": 8,
       "slot704_sites": 4,
       "runtime_additional_exports": 4,
-      "revision2_ci": "PENDING"
+      "revision2_ci": "PASS",
+      "revision2_run_id": 49377621530,
+      "revision2_artifact_id": 16803495325,
+      "revision3_ci": "PENDING",
+      "configuration_descriptor_pairs": 10,
+      "additional_descriptor_keys": 4,
+      "exact_slot_destinations_confirmed": 0
     }
   }
 }

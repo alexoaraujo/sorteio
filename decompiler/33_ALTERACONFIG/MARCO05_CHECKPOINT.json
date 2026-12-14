@@ -25,10 +25,10 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "validate revision 2 CI",
-    "resolve runtime-populated method tables for +704/+6F8/+6FC",
-    "recover remaining event descriptors and complete CFG",
-    "resolve CRIPTO optional argument and arithmetic",
+    "Validate revision 3 CI",
+    "Trace runtime initialization of method tables and global 0040E038",
+    "Resolve remaining event descriptors and full CFG",
+    "Confirm four descriptor-only configuration keys against historical consumers",
     "dbBingo boundary"
   ],
   "ci_run": 49376249493,
@@ -43,8 +43,22 @@
   "runtime_additional_exports": 4,
   "revision2": {
     "state": "PARTIAL",
-    "ci": "PENDING",
+    "ci": "PASS",
     "evidence": "MARCO05_REV2_EVIDENCE.json",
-    "exact_slot_destinations_confirmed": 0
+    "exact_slot_destinations_confirmed": 0,
+    "run_id": 49377621530,
+    "artifact_id": 16803495325,
+    "archive_sha256": "6491218dd0a1e10eb279494a90ab48cd4290c5381467f4a80e083b4d32888eb1",
+    "independent_readback": true
+  },
+  "revision3": {
+    "state": "PARTIAL",
+    "ci": "PENDING",
+    "configuration_descriptor_pairs": 10,
+    "additional_descriptor_keys": 4,
+    "variant_array_elements": 20,
+    "descriptor_pointer_checks": 6,
+    "exact_slot_destinations_confirmed": 0,
+    "evidence": "MARCO05_REV3_EVIDENCE.json"
   }
 }
