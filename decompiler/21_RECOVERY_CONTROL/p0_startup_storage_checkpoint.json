@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "de3927609832a4baa048bfdfa8d956bbcd35386b",
-  "pipeline": "PENDING",
+  "pipeline": "PASS_PRIOR_PENDING_REVISION2",
   "semantic_status": "PARTIAL",
   "descriptor_static_startup_provenance_confirmed": true,
   "descriptor_root": {
@@ -39,7 +39,9 @@
     "intermediate": "6605AE3D",
     "next_site": "6605AF0C",
     "indirect_site": "6606D4F3",
-    "identity_confirmed": false
+    "identity_confirmed": false,
+    "child_predicate": "non-null and (byte[child+26h] & 2) != 0",
+    "child_selector_end_exclusive": "660A5D94"
   },
   "descriptor_stream_producer_confirmed": false,
   "receiver_confirmed": false,
@@ -47,5 +49,74 @@
   "designer_base_confirmed": false,
   "dsx_pending": 23,
   "new_confirmed_dsx_calls": 0,
-  "equivalence_certified": false
+  "equivalence_certified": false,
+  "revision1_ci": "PASS",
+  "revision1": {
+    "validated_commit": "f4e4f68a95c3d02d7abb15d0e437e93675202624",
+    "run": 49407440985,
+    "job": 152073326306,
+    "artifact": {
+      "id": 16816740542,
+      "size": 9770,
+      "published_sha256": "5b76b482e626823de430322dfa5f9a4f7de978fb2e050730083a09bd81441209",
+      "independent_zip_readback": false
+    },
+    "locks": 32,
+    "direct_edges_verified": 27,
+    "table_installers_verified": 5,
+    "cfg": {
+      "storage_open": {
+        "instructions": 81,
+        "edges": 86,
+        "stops": 0
+      },
+      "stream_wrapper_a": {
+        "instructions": 33,
+        "edges": 34,
+        "stops": 0
+      },
+      "stream_wrapper_b": {
+        "instructions": 39,
+        "edges": 41,
+        "stops": 0
+      },
+      "selector7_factory": {
+        "instructions": 162,
+        "edges": 181,
+        "stops": 0
+      },
+      "type6_handler_fragment": {
+        "instructions": 20,
+        "edges": 20,
+        "stops": 1
+      },
+      "child_selector": {
+        "instructions": 16,
+        "edges": 20,
+        "stops": 2
+      },
+      "slot30_caller": {
+        "instructions": 32,
+        "edges": 34,
+        "stops": 0
+      }
+    }
+  },
+  "revision2_ci": "PENDING",
+  "revision2_raw_readback": "PASS",
+  "type6_lookup": {
+    "entry": "6606DA5B",
+    "context_list_offset": "C4h",
+    "context_guard_offset": "DCh",
+    "guid_fields": [
+      "84h",
+      "88h",
+      "8Ch",
+      "90h"
+    ],
+    "type_source": "byte[[record]+37h]",
+    "type_expected": "20h",
+    "registration_consumer": "66008A7E",
+    "success_nonnull_not_proven": true
+  }
 }
