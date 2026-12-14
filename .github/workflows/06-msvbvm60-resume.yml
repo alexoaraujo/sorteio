@@ -1,0 +1,150 @@
+name: Sorteio MSVBVM60 selective resume
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - '.github/workflows/06-msvbvm60-resume.yml'
+      - 'decompiler/19_MSVBVM60_RESUME/**'
+permissions:
+  contents: read
+  actions: read
+env:
+  SCRIPTS: decompiler/19_MSVBVM60_RESUME
+  PREVIOUS: decompiler/18_MSVBVM60_RECOVERY
+jobs:
+  baseline:
+    if: github.ref == 'refs/heads/decompiler'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Negative and manifest tests
+        run: python -m unittest discover -s "$SCRIPTS" -p 'test_*.py' -v
+      - name: Reconcile 19 pinned archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python "$SCRIPTS/resume.py" baseline "$RUNNER_TEMP/baseline"
+          python "$SCRIPTS/resume.py" seal "$RUNNER_TEMP/baseline" --kind baseline
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: resume-baseline
+          path: ${{ runner.temp }}/baseline/
+          if-no-files-found: error
+  retry:
+    needs: baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        rva: [fd05d, '103c99']
+    env:
+      RVA: ${{ matrix.rva }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Restore pinned original project
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$SCRIPTS/resume.py" restore "$RUNNER_TEMP/project"
+      - run: bash "$PREVIOUS/install-ghidra.sh"
+      - name: Retry one function with diagnostics
+        run: |
+          mkdir -p "$RUNNER_TEMP/result"
+          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 150s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -process MSVBVM60.DLL -noanalysis -readOnly -max-cpu 2 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript RetryFunction.java "$RUNNER_TEMP/result" "$RVA" > "$RUNNER_TEMP/result/retry.log" 2>&1
+          test -s "$RUNNER_TEMP/result/result.tsv"
+          python "$SCRIPTS/resume.py" seal "$RUNNER_TEMP/result" --kind "retry-$RVA"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: resume-retry-${{ matrix.rva }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: resume-diagnostic-${{ matrix.rva }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: warn
+  analysis:
+    needs: baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Restore independent project copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$SCRIPTS/resume.py" restore "$RUNNER_TEMP/project"
+      - run: bash "$PREVIOUS/install-ghidra.sh"
+      - name: Reanalyze existing project with bounded timeout
+        run: |
+          mkdir -p "$RUNNER_TEMP/result"
+          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 225s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -process MSVBVM60.DLL -max-cpu 2 -analysisTimeoutPerFile 180 -scriptPath "$GITHUB_WORKSPACE/$PREVIOUS" -postScript RuntimeIndex.java "$RUNNER_TEMP/result" > "$RUNNER_TEMP/result/analysis.log" 2>&1
+          test -s "$RUNNER_TEMP/result/functions.tsv"
+          test -s "$RUNNER_TEMP/result/analysis-status.txt"
+          tar -C "$RUNNER_TEMP/project" -czf "$RUNNER_TEMP/result/project.tar.gz" recovery.gpr recovery.rep
+          python "$SCRIPTS/resume.py" seal "$RUNNER_TEMP/result" --kind analysis
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: resume-analysis
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: resume-analysis-diagnostic
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: warn
+  consolidate:
+    if: ${{ !cancelled() && needs.baseline.result == 'success' }}
+    needs: [baseline,retry,analysis]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Consolidate separate snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence" "$RUNNER_TEMP/report"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'resume-*' --dir "$RUNNER_TEMP/evidence"
+          python "$SCRIPTS/resume.py" consolidate "$RUNNER_TEMP/evidence" --out "$RUNNER_TEMP/report"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: resume-report-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/report/
+          if-no-files-found: warn

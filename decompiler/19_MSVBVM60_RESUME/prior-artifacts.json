@@ -1,0 +1,122 @@
+{
+  "run": 49293726999,
+  "commit": "d23aaa6d54d61f6251a31ac4d05388aa43e60f63",
+  "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+  "project_sha256": "0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab",
+  "artifacts": [
+    {
+      "id": 16756265310,
+      "name": "msvbvm60-final-report-1",
+      "size": 651,
+      "sha256": "8b1aca2c7740eb551fb215947a6bba5bb90e8a2576d342e7b743a5484d84abbd"
+    },
+    {
+      "id": 16753983404,
+      "name": "msvbvm60-historical",
+      "size": 3279,
+      "sha256": "09550cf91ed258eed40406e9e84ef68b54b3818f8858d6028f16885e06d54b6a"
+    },
+    {
+      "id": 16754611361,
+      "name": "msvbvm60-project",
+      "size": 6577190,
+      "sha256": "6d72259e649b3ffd6aaa969d91fdbc7b9f2a8ba1e3265ee2edd55896d18b738c"
+    },
+    {
+      "id": 16755240509,
+      "name": "msvbvm60-shard-0",
+      "size": 180827,
+      "sha256": "324dca31194e3c2bfa3430c003fdb6156fb9f6a0dd52fb2171209448234e9a4b"
+    },
+    {
+      "id": 16755880128,
+      "name": "msvbvm60-shard-1",
+      "size": 184517,
+      "sha256": "77a11299d85969f576b01bd80b1e8425c476616a86d73b706696ce0d61d1f963"
+    },
+    {
+      "id": 16754182743,
+      "name": "msvbvm60-shard-10",
+      "size": 186423,
+      "sha256": "1454cfe7d9e6110d3d133ab488ceec15bba01e704499201fa71d8decdbe5fe08"
+    },
+    {
+      "id": 16755096063,
+      "name": "msvbvm60-shard-11",
+      "size": 171463,
+      "sha256": "8241831a8c0a95134ad67e9970b81ad99a5cfdd842cdbcfcf15414d02b97ef72"
+    },
+    {
+      "id": 16754192868,
+      "name": "msvbvm60-shard-12",
+      "size": 189296,
+      "sha256": "bb0fa4ef17d300f2f7ac22d4b158d66ff5cb1c4c6ead6d204336fed21097d711"
+    },
+    {
+      "id": 16754572234,
+      "name": "msvbvm60-shard-13",
+      "size": 175676,
+      "sha256": "4294b147984d38e64424a62a8d8a2c2bb5c9a46f20bbf7f206da28265e6038df"
+    },
+    {
+      "id": 16754607117,
+      "name": "msvbvm60-shard-14",
+      "size": 185913,
+      "sha256": "607cd11fbaf7e4247f5d3a34b7790ac214c9b4dc9fd2e34d509fc34e5f0d182a"
+    },
+    {
+      "id": 16755465993,
+      "name": "msvbvm60-shard-15",
+      "size": 187136,
+      "sha256": "13028893aee4c4799bda6e342cdba8943687718222a902279ba06825c5b2501f"
+    },
+    {
+      "id": 16754182275,
+      "name": "msvbvm60-shard-2",
+      "size": 174363,
+      "sha256": "ebae0ac87ae387a69134c22eea660123cac1db41938ac7798bdffe9cd66c66fb"
+    },
+    {
+      "id": 16755710735,
+      "name": "msvbvm60-shard-3",
+      "size": 176500,
+      "sha256": "256ac0d0f54c74c118f2f0b1e4f4a4fe6be7c5a065476e7fecf5dd3cbe68ca9c"
+    },
+    {
+      "id": 16755190428,
+      "name": "msvbvm60-shard-4",
+      "size": 170977,
+      "sha256": "f689bff1551c764b1f3d35ebaf6aba30c62201da243ca36ad7b8ba87a2409cb7"
+    },
+    {
+      "id": 16755425569,
+      "name": "msvbvm60-shard-5",
+      "size": 169251,
+      "sha256": "f58bfc7755934dbf801878ddf0aabda82509c8d48b216c38935add4aed2827d4"
+    },
+    {
+      "id": 16755490404,
+      "name": "msvbvm60-shard-6",
+      "size": 183106,
+      "sha256": "de042c75ce89b201c733bd395f09131a72e8a574621b284387fd65a7d9983077"
+    },
+    {
+      "id": 16755420715,
+      "name": "msvbvm60-shard-7",
+      "size": 167554,
+      "sha256": "e31e021df6538e2d30c0a40a0976f8e9442c8c60b0feeed5c0fb0a78d9b662a4"
+    },
+    {
+      "id": 16754257674,
+      "name": "msvbvm60-shard-8",
+      "size": 186164,
+      "sha256": "502caadf3990bb5ef4d0e8255dc8068daf5f59fd762d83f91e879ea271468129"
+    },
+    {
+      "id": 16754212739,
+      "name": "msvbvm60-shard-9",
+      "size": 186229,
+      "sha256": "03891ef6101579b925bf6637b44c3acb61f14f022a07e62637b7894ee90023e4"
+    }
+  ]
+}
