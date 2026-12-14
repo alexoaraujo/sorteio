@@ -1,18 +1,18 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "4066173989347db56fc7b8aa69633691555dd06a",
-  "pipeline": "PENDING",
+  "pipeline": "PASS_PRIOR_PENDING_REVISION2",
   "semantic_status": "PARTIAL",
   "priority_status": {
-    "cold_1_3": "RAW_REVIEWED_CI_PENDING",
-    "lookup_4": "RAW_REVIEWED_CI_PENDING",
-    "insertion_5": "RAW_REVIEWED_CI_PENDING",
-    "host_creation_6": "PARTIAL_CONDITIONAL",
-    "factory_7": "PARTIAL_CONDITIONAL",
-    "nonnull_allocator_8": "TYPE20_CONDITIONAL_RAW_REVIEWED",
+    "cold_1_3": "PASS_CFG",
+    "lookup_4": "PASS_CFG",
+    "insertion_5": "PASS_CFG",
+    "host_creation_6": "PARTIAL_CONDITIONAL_CFG_PASS",
+    "factory_7": "PARTIAL_CONDITIONAL_CFG_PASS",
+    "nonnull_allocator_8": "TYPE20_CONDITIONAL_CFG_PASS",
     "resource_9": "BLOCKED_LINK",
     "methodlinks_10": "PUBLIC_BASE_UNRESOLVED",
-    "dsx_11": "23_PENDING"
+    "dsx_11": "AUDIT_PASS_23_PENDING"
   },
   "type20_owner": {
     "constructor": "6604DE99",
@@ -21,7 +21,13 @@
     "owner_subinterface_table": "660289D0",
     "owner_init": "6604F2D3",
     "owner_qi_delegate": "6604DF57",
-    "conditional": true
+    "conditional": true,
+    "base_init": "66009BF6",
+    "base_init_entry_save": "6601BB32",
+    "record_lookup": "6601BB75",
+    "old_link_save": "6601BB8D",
+    "backlink_patch": "6601BB92",
+    "linked_record_identity_confirmed": false
   },
   "descriptor_stream_producer_confirmed": false,
   "receiver_confirmed": false,
@@ -29,5 +35,92 @@
   "designer_base_confirmed": false,
   "dsx_pending": 23,
   "new_confirmed_dsx_calls": 0,
-  "equivalence_certified": false
+  "equivalence_certified": false,
+  "revision1_ci": "PASS",
+  "revision1": {
+    "validated_commit": "246077507694d79b51495cd75b7892e3b9743b88",
+    "run": 49416066667,
+    "job": 152103805918,
+    "artifact": {
+      "id": 16820086622,
+      "size": 15713,
+      "published_sha256": "d8007a35ddc192ce5adb7b0e2ef8d4d2b340a2fd43cff1731d7afe872be592eb",
+      "independent_zip_readback": false
+    },
+    "locks": 31,
+    "direct_calls_verified": 22,
+    "cold_jumps_verified": 4,
+    "cfg": {
+      "association": {
+        "instructions": 59,
+        "edges": 63,
+        "stops": 0
+      },
+      "lookup": {
+        "instructions": 29,
+        "edges": 33,
+        "stops": 0
+      },
+      "insertion": {
+        "instructions": 67,
+        "edges": 71,
+        "stops": 0
+      },
+      "host_creation": {
+        "instructions": 101,
+        "edges": 107,
+        "stops": 0
+      },
+      "com_factory": {
+        "instructions": 142,
+        "edges": 154,
+        "stops": 0
+      },
+      "nonnull_allocator": {
+        "instructions": 141,
+        "edges": 162,
+        "stops": 0
+      },
+      "type20_constructor": {
+        "instructions": 13,
+        "edges": 12,
+        "stops": 0
+      },
+      "type20_init": {
+        "instructions": 19,
+        "edges": 19,
+        "stops": 0
+      },
+      "payload_gate": {
+        "instructions": 61,
+        "edges": 66,
+        "stops": 0
+      },
+      "basic_methodlinks_builder": {
+        "instructions": 41,
+        "edges": 42,
+        "stops": 0
+      }
+    },
+    "dsx_audit": {
+      "roots": 142,
+      "reachable_helper_sites": 309,
+      "positive_controls": 15,
+      "positive_controls_reached": 15,
+      "positive_controls_value_observed": 15,
+      "pending_candidate_observations": 0,
+      "new_confirmed_dsx_calls": 0
+    },
+    "dsx_pending": 23
+  },
+  "revision2_ci": "PENDING",
+  "dsx_audit": {
+    "roots": 142,
+    "reachable_helper_sites": 309,
+    "positive_controls": 15,
+    "positive_controls_reached": 15,
+    "positive_controls_value_observed": 15,
+    "pending_candidate_observations": 0,
+    "new_confirmed_dsx_calls": 0
+  }
 }
