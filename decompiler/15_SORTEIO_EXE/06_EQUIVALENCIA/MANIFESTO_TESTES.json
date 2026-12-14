@@ -582,5 +582,12 @@
     "edges_verified": 14,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_reader_stream_factory": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_READER_STREAM_FACTORY.json",
+    "signatures_verified": 24,
+    "edges_verified": 17,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }

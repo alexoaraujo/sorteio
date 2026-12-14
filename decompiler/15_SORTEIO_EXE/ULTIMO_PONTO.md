@@ -345,3 +345,11 @@ Desmontar 660DA398/6601B1F8, 660D8351/6600E194, consumidor de FindConnectionPoin
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear callers 66085131, completar tabela 6601B243 e blocos 6602105A/6602106E/66021084, 660DB9A9, enumerador 660CA605/660CA63D e caller do Advise; identificar despacho indireto 6602AE88+30h e produtor IStream até 0040D8FC. Resolver 23 comandos DSX e MethodLinks +6F8/+6FC. Preservar fontes funcionais e bancada até prova.
+
+## Revisão leitor, fábrica, SAFEARRAY e produtor IStream
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_READER_STREAM_FACTORY.md), [pseudocódigo](02_CODIGO/DATAENVIRONMENT/PSEUDOCODIGO_DE_READER_STREAM_FACTORY.md), [assinaturas](03_CONTRATOS/DE_READER_STREAM_FACTORY_SIGNATURES.csv), [edges](03_CONTRATOS/DE_READER_STREAM_FACTORY_EDGES.csv), [tamanhos](03_CONTRATOS/DE_DESCRIPTOR_SIZE_TABLE.csv), [IStream](03_CONTRATOS/DE_ISTREAM_VTABLE.csv), [xref](03_CONTRATOS/DE_READER_FACTORY_XREF.csv), [slot30](03_CONTRATOS/DE_READER_SLOT30_CANDIDATES.csv), [DSX](03_CONTRATOS/DE_DSX_READER_PENDING.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_READER_STREAM_FACTORY.json). 24/24 assinaturas, 17/17 rel32; 11 destinos de tamanho; duas referências .data à fábrica; Unadvise 660CA63A; IStream criado por 66054C60/66053E8B; candidato 6606D4F3 (2Dh), receptor não comprovado. 23 DSX, +6F8/+6FC pendentes; 1470 previstas/0 executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Desmontar 66008109 e 6608526D; resolver consumidor +14h de 6610DCB8/6610DCF8 e cache 6610F080; rastrear arg2 de 6605AF0C e slot +30h em 6606D4F3 até 6602AE88, vincular IStream a 0040D8FC/Load MSDERUN, confirmar 23 comandos DSX e bases MethodLinks +6F8/+6FC. Nomear callbacks 6610ED8C/6610ED94 e revisar demais ramos 6606D477. Preservar fontes funcionais e bancada até prova.

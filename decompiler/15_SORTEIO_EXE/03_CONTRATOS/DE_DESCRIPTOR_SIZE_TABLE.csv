@@ -1,0 +1,12 @@
+type_low_nibble,table_cell,destination,size_formula
+"1","6601B2B0","6601B26E","max(min, flag2000?8:4)"
+"2","6601B2B4","6601B26E","max(min, flag2000?8:4)"
+"3","6601B2B8","6601B26E","max(min, flag2000?8:4)"
+"4","6601B2BC","66020BC0","max(min,10)"
+"5","6601B2C0","66020BE4","conditional descriptor size"
+"6","6601B2C4","6601B277","max(min,4)"
+"7","6601B2C8","66020C72","0"
+"8","6601B2CC","66020BD8","6"
+"9","6601B2D0","66020BE0","28"
+"10","6601B2D4","66020BC0","max(min,10)"
+"11","6601B2D8","6601B26E","max(min, flag2000?8:4)"
