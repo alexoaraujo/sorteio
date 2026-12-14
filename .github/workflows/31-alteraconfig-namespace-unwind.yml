@@ -1,0 +1,41 @@
+name: AlteraConfig namespace and unwind verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/33_ALTERACONFIG/MARCO05_REV11_NAMESPACE_UNWIND.json'
+      - 'decompiler/33_ALTERACONFIG/verify_marco05_rev11.py'
+      - '.github/workflows/31-alteraconfig-namespace-unwind.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Download pinned evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/input"
+          for id in 16797424078 16797358864 16798995959 16798509711; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/input/github-actions-artifact-$id.zip"
+          done
+      - name: Verify namespaces and normal cleanup stack
+        run: python decompiler/33_ALTERACONFIG/verify_marco05_rev11.py --archives "$RUNNER_TEMP/input" --repo . --out "$RUNNER_TEMP/summary.json"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-namespace-unwind
+          path: ${{ runner.temp }}/summary.json
+          if-no-files-found: error
+      - name: Preserve originals
+        if: always()
+        run: git diff --exit-code HEAD -- decompiler/sorteio_original 'decompiler/utilitários' decompiler/MDAC_TYP_extraido

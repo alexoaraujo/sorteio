@@ -1,0 +1,155 @@
+{
+  "source_commit": "7150c94370688df027414f6f5f9f2a5935e0f698",
+  "prior_ci": {
+    "run_id": 49391678673,
+    "artifact_id": 16808548871,
+    "archive_sha256": "62b9fad572c504c992f13f162cb1249dd8a45e6fc3088d4b37b012eba447f8d8",
+    "independent_readback": true
+  },
+  "local_artifacts_verified": 4,
+  "local_verifier_sha256": "a4e7f6b235c63802250706bc93181d9f683af409de46cf0fef9459d8237708e7",
+  "local_summary_sha256": "a85380f2527aaa93b4d8131dba655d3b981b0a6097c70b8d082dbb5ef0751630",
+  "local_original_bytes_verified": false,
+  "namespace": {
+    "utility": [
+      "LOTO",
+      "LOTOMANIA"
+    ],
+    "selector": "rtcImmediateIf ordinal 681",
+    "save_selector_va": 4223821,
+    "save_store_va": 4223842,
+    "read_selector_va": 4230377,
+    "read_store_va": 4230398,
+    "sites": 20,
+    "sorteio_global_va": 5095620,
+    "sorteio_default": "LOTO",
+    "default_check_va": 4742797,
+    "default_assignment_va": 4742847,
+    "scope": "conditional common namespace; not proof of every startup path or actual registry content"
+  },
+  "ado": {
+    "iid": "00000515-0000-0010-8000-00aa006d2ea4",
+    "setter_va": 4902267,
+    "open_va": 4902371,
+    "open_arguments": [
+      "",
+      "",
+      "",
+      -1
+    ],
+    "empty_bstr_va": 4296536,
+    "state_va": 4902465,
+    "state_slot": 136,
+    "state_test_va": 4902536,
+    "database_default": "dbBINGO",
+    "database_get_va": 4230659,
+    "sorteio_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "ado_table_blob": "ddef51f603805b2952323d0000534cd64e580215",
+    "live_sql_verified": false
+  },
+  "callbacks": [
+    {
+      "entry_va": 4228009,
+      "end_va": 4228079,
+      "instructions": 28,
+      "bytes": 70,
+      "sha256": "e74e84925a5b74d0dfae3ef626007e5d30f7924b5a0094ffde790e72586f39d0",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4228079,
+      "end_va": 4228101,
+      "instructions": 5,
+      "bytes": 22,
+      "sha256": "cd35041b24f75e5c103c41682fce60166e62af9fd9f12531a602b01ce707b380",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4229907,
+      "end_va": 4230008,
+      "instructions": 42,
+      "bytes": 101,
+      "sha256": "20e3c8899ababac63a917a2f18af9992836c73b63a046e3932c7e18134c9c4d4",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4236585,
+      "end_va": 4236669,
+      "instructions": 32,
+      "bytes": 84,
+      "sha256": "452188e4c201a3fd2bb074a4ef8fed132637d43908e985b236a9fc2875204ebb",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4236669,
+      "end_va": 4236688,
+      "instructions": 5,
+      "bytes": 19,
+      "sha256": "6e44b41df095b1ee17501069a315d54957f767bee816a2a40fb942d67216e676",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4237964,
+      "end_va": 4238056,
+      "instructions": 34,
+      "bytes": 92,
+      "sha256": "2f7ff8cc7d8312cb0d8034853d988825f369568f1ad3639a536c91816821636e",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4238056,
+      "end_va": 4238066,
+      "instructions": 3,
+      "bytes": 10,
+      "sha256": "133040773b864f0051d460eeb2fffd10dcfbcd7098f49eb5146ebe5f0fe493f4",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4238784,
+      "end_va": 4238850,
+      "instructions": 26,
+      "bytes": 66,
+      "sha256": "3ef11fb81165c2f86270c7e897ee3ffcf767ee6c1e5a11e91d510ea5b46f7950",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4239552,
+      "end_va": 4239618,
+      "instructions": 26,
+      "bytes": 66,
+      "sha256": "3ef11fb81165c2f86270c7e897ee3ffcf767ee6c1e5a11e91d510ea5b46f7950",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4246911,
+      "end_va": 4247037,
+      "instructions": 36,
+      "bytes": 126,
+      "sha256": "79e799a1713ee36716ef66c6a528b204acca1ef0357e626e46931fbc14364f27",
+      "normal_return_stack_delta": 0
+    },
+    {
+      "entry_va": 4247037,
+      "end_va": 4247123,
+      "instructions": 22,
+      "bytes": 86,
+      "sha256": "8e038b4381d3f3560a30d5ba052956846c2b8ac0f0a6595d6429deb60095dc04",
+      "normal_return_stack_delta": 0
+    }
+  ],
+  "metrics": {
+    "callbacks": 11,
+    "callback_instructions": 259,
+    "callback_bytes": 742,
+    "normal_stack_balance": true,
+    "global_producer_explicit_call_sites": 0,
+    "confirmed_global_consumers": 0
+  },
+  "limits": [
+    "No proof of indirect mutation, exceptional nonlocal transfers or resource validity.",
+    "The normal stack model uses observed callee return cleanup at eight runtime return sites; not complete proof of all branches of the callees.",
+    "No explicit +710 or direct call to B130 in the linear code region; indirect consumers not excluded.",
+    "No live SQL, actual registry content or functional equivalence verified."
+  ],
+  "semantic_equivalence": false
+}

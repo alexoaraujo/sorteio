@@ -25,11 +25,10 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "Validate workflow 30",
-    "Prove selector context invariants and unwind callback effects",
-    "Resolve computed consumers of AlteraConfig 0040E038",
-    "Establish application namespace identity and downstream SQL contracts from Sorteio Connection15",
-    "Validate isolated runtime with synthetic settings"
+    "Verify workflow 31 against original PEs",
+    "Prove indirect consumers/callers of 0040E038 and +710 or establish bounded nonreachability",
+    "Complete exceptional handler and unwind invariants",
+    "Verify registry and SQL in licensed isolated VB6 lab"
   ],
   "ci_run": 49376249493,
   "ci_artifact": 16802281718,
@@ -168,7 +167,7 @@
   },
   "revision10": {
     "state": "PARTIAL",
-    "ci": "PENDING",
+    "ci": "PASS",
     "evidence": "MARCO05_REV10_RESUME_SQL.json",
     "runtime_regions": 9,
     "runtime_instructions": 176,
@@ -187,6 +186,31 @@
       10,
       11
     ],
-    "confirmed_global_consumers": 0
+    "confirmed_global_consumers": 0,
+    "run_id": 49391678673,
+    "artifact_id": 16808548871,
+    "archive_sha256": "62b9fad572c504c992f13f162cb1249dd8a45e6fc3088d4b37b012eba447f8d8",
+    "independent_readback": true
+  },
+  "revision11": {
+    "state": "PARTIAL",
+    "ci": "PENDING",
+    "evidence": "MARCO05_REV11_NAMESPACE_UNWIND.json",
+    "registry_application_sites": 20,
+    "shared_namespace_default": "LOTO",
+    "database_default": "dbBINGO",
+    "ado_methods": 3,
+    "callbacks": 11,
+    "callback_instructions": 259,
+    "callback_bytes": 742,
+    "normal_stack_balance": true,
+    "confirmed_global_consumers": 0,
+    "partial_steps": [
+      2,
+      4,
+      10,
+      11
+    ],
+    "static_steps_resolved": 7
   }
 }
