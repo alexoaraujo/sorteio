@@ -1,0 +1,138 @@
+{
+  "base_commit": "0e7029fe5d29829b07b87e90ef5d7247450d75af",
+  "blobs": {
+    "msderun": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+    "dsx": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+    "exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "catalog": "b77d54286ef75dc7b0a5e150bb482c3ecbab19d9",
+    "parameters": "c698f5f8a514e65ac212ac6fef7905b59d5eac35"
+  },
+  "parser_windows": [
+    {
+      "va": "5720306C",
+      "hex": "558BEC5153568B7508578BF98B1D702121578B068B0883C004894D0889060FB7C9894DFCD1E95150FFD385C0741D8B4DFC010E8B4F708B57688904CA0FB7450AD1E850FF36FFD385C07507B80E000780EB120FB74D0A010E8B4F708B57688944CA0433C05F5E5BC9C20400558BEC83EC505356576A406A08894DF8FF35688F2157FF15C820215785C08945FC0F84450200008B5D086A10598D7DB08B33F3A50FB77DE08303408B038B35702121578BCFD1E95150FFD6013B8945080FB77DE28B038BCFD1E95150FFD6013B8945F40FB77DE48B038BCFD1E95150FFD68B4DF8013B8945F08B45FC8B516C8B71648B7DE86A0C8D14928944D6208B516C8B71648D1492897CD6108B516C8B71648B7DEC8D1492897CD6148B516C8B71648B7D088D1492897CD60C8B516C8B49648D75B08D14928BF8C744D1180500000059F3A58B4DF48948308B4DF085C97403894834668B4DD26685C90F841F0100000FB7F1668948228975F08D0476C1E004506A08FF35688F2157FF15C82021578B7DFC85C089473C0F84FE0000008365F80085F60F8EE600000033C08945088B136A0C598BF28D7DC083C230F3A58B75FC89138B55C0668B7DD08B4E3C66837DE8008914088B563C8B4DCC894C100C8B563C66897C10108B563C894C100C8B4E3C8A55C4885408048B4E3C8A55C5885408058B4E3C8B55C8895408088B4E3C8D75D88D7C0818A5A5A5A5742C0FB775E88BC6D1E850FF33FF15702121578B55FC8B4D088B7A3C894439288B423C837C012800745501338BC166837DEA00742C0FB775EA8BC6D1E850FF33FF15702121578B55FC8B4D088B7A3C8944392C8B423C837C012C00742201338BC1FF45F883C0308B4DF88945083B4DF00F8C1FFFFFFF33C05F5E5BC9C208008B7DFC33F639773C74498B45F83BC67E2D8B1D782121578945088B473C8B44062885C0740350FFD38B473C8B44062C85C0740350FFD383C630FF4D0875DCFF773C6A00FF35688F2157FF15B820215783673C00B80E000780EB9F"
+    }
+  ],
+  "signatures": [
+    {
+      "va": "57203109",
+      "expected": "F3A5",
+      "actual": "F3A5"
+    },
+    {
+      "va": "5720310F",
+      "expected": "830340",
+      "actual": "830340"
+    },
+    {
+      "va": "57203161",
+      "expected": "8944D620",
+      "actual": "8944D620"
+    },
+    {
+      "va": "5720316E",
+      "expected": "897CD610",
+      "actual": "897CD610"
+    },
+    {
+      "va": "5720317E",
+      "expected": "897CD614",
+      "actual": "897CD614"
+    },
+    {
+      "va": "5720318E",
+      "expected": "897CD60C",
+      "actual": "897CD60C"
+    },
+    {
+      "va": "572031A0",
+      "expected": "C744D11805000000",
+      "actual": "C744D11805000000"
+    },
+    {
+      "va": "572031AE",
+      "expected": "894830",
+      "actual": "894830"
+    },
+    {
+      "va": "572031B8",
+      "expected": "894834",
+      "actual": "894834"
+    },
+    {
+      "va": "572031CB",
+      "expected": "66894822",
+      "actual": "66894822"
+    },
+    {
+      "va": "572031D2",
+      "expected": "8D0476C1E004",
+      "actual": "8D0476C1E004"
+    },
+    {
+      "va": "572031EC",
+      "expected": "89473C",
+      "actual": "89473C"
+    },
+    {
+      "va": "57203210",
+      "expected": "83C230",
+      "actual": "83C230"
+    },
+    {
+      "va": "5720328D",
+      "expected": "89443928",
+      "actual": "89443928"
+    },
+    {
+      "va": "572032C0",
+      "expected": "8944392C",
+      "actual": "8944392C"
+    },
+    {
+      "va": "572032D5",
+      "expected": "83C030",
+      "actual": "83C030"
+    },
+    {
+      "va": "572030A5",
+      "expected": "8904CA",
+      "actual": "8904CA"
+    },
+    {
+      "va": "572030CA",
+      "expected": "8944CA04",
+      "actual": "8944CA04"
+    },
+    {
+      "va": "57203343",
+      "expected": "B80E000780",
+      "actual": "B80E000780"
+    }
+  ],
+  "connection": {
+    "header_offset": "00000034",
+    "first_string_bytes": 16,
+    "second_string_bytes": 204
+  },
+  "command_start": "00000128",
+  "end": "00003BFC",
+  "commands": 34,
+  "parameters": 79,
+  "recordsets": 19,
+  "secondary": 0,
+  "checks": {
+    "blobs": true,
+    "header": true,
+    "connection_cursor": true,
+    "commands": true,
+    "recordsets": true,
+    "parameters": true,
+    "command_catalog": true,
+    "parameter_catalog": true,
+    "eof": true,
+    "pe_payload": true,
+    "native_signatures": true,
+    "coverage": true
+  }
+}

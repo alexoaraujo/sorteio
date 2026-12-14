@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "blobs": true,
+    "header": true,
+    "connection_cursor": true,
+    "commands": true,
+    "recordsets": true,
+    "parameters": true,
+    "command_catalog": true,
+    "parameter_catalog": true,
+    "eof": true,
+    "pe_payload": true,
+    "native_signatures": true,
+    "coverage": true
+  },
+  "passed": 12,
+  "total": 12,
+  "native_signatures": 19,
+  "decoder": "GNU objdump i386 on copied window",
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "vb6_planned": 1470,
+  "vb6_executed": 0,
+  "certified": 0,
+  "source_compiled": false
+}

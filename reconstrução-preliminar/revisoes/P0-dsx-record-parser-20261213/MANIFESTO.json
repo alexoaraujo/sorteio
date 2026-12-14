@@ -1,0 +1,14 @@
+{
+  "base_commit": "0e7029fe5d29829b07b87e90ef5d7247450d75af",
+  "files": [
+    "RELATORIO.md",
+    "REGISTROS_DSX.csv",
+    "PARAMETROS_DSX.csv",
+    "EVIDENCIAS.json",
+    "VALIDACAO.json",
+    "basDSXRecordParserP0.bas",
+    "MANIFESTO.json"
+  ],
+  "originals_preserved": true,
+  "dsx_pending": 23
+}
