@@ -4,9 +4,9 @@
   "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
   "raw_readback": "PASS",
   "local_objdump_review": "PASS",
-  "pipeline": "PASS_FIRST_REVISION_PENDING_SECOND",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
-  "direct_call_edges_reviewed": 8,
+  "direct_call_edges_reviewed": 11,
   "receiver_wrapper_sites": [
     "66006E4D",
     "660C7FFE"
@@ -42,7 +42,7 @@
   "raw_rel32_candidates": 33,
   "methodlinks_pointers_verified": 122,
   "revision2_raw_objdump": "PASS",
-  "revision2_ci": "PENDING",
+  "revision2_ci": "PASS",
   "receiver_producer": {
     "factory": "66006944",
     "initializer": "660069A0",
@@ -57,5 +57,25 @@
     "factory_call_site": "660068E8",
     "factory_arg2_local": "[EBP+0Ch]",
     "receiver_identity_confirmed": false
+  },
+  "revision2": {
+    "validated_commit": "971f58ee4495e5ea02a63c773518ff58d570c9ce",
+    "run": 49399465100,
+    "job": 152044986589,
+    "artifact": {
+      "id": 16812068040,
+      "size": 9821,
+      "published_sha256": "15114912620651b1e2fa53393fa66be8a29dac2ed71ec33ed34aa751e3ca57be",
+      "independent_zip_readback": false
+    },
+    "locks": 16,
+    "direct_calls_verified": 11,
+    "raw_rel32_candidates": 33,
+    "initializer_cfg_stops": 0,
+    "stream_cfg_instructions": 177,
+    "stream_cfg_edges": 201,
+    "stream_cfg_stops": 0,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0
   }
 }
