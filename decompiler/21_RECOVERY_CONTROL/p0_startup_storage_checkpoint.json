@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-12-14",
+  "observed_commit": "de3927609832a4baa048bfdfa8d956bbcd35386b",
+  "pipeline": "PENDING",
+  "semantic_status": "PARTIAL",
+  "descriptor_static_startup_provenance_confirmed": true,
+  "descriptor_root": {
+    "header": "0040CEAC",
+    "count": 10,
+    "list": "0040D8AC",
+    "de_index": 1,
+    "de_descriptor": "0040D8FC",
+    "payload": "004283EC",
+    "type": 6,
+    "selector": 7,
+    "factory_vtable": "66029B40",
+    "slot": 48,
+    "slot_target": "6606DF91",
+    "type6_dispatch": "6606E054"
+  },
+  "external_storage_contents_producer_confirmed": true,
+  "external_storage": {
+    "iat": "660019C8",
+    "import_name": "StgOpenStorage",
+    "name_va": "6602B348",
+    "name": "CONTENTS",
+    "caller": "66088A41",
+    "open_stream_site": "66088A91",
+    "consumer": "6608AC26",
+    "source_attach": "6608AC3C",
+    "hglobal_producer": "6608AC44",
+    "descriptor_stream_producer_confirmed": false
+  },
+  "slot30": {
+    "caller": "6606484B",
+    "child_selector": "660A5D65",
+    "selected_child_call": "66064883",
+    "pass_site": "66064895",
+    "intermediate": "6605AE3D",
+    "next_site": "6605AF0C",
+    "indirect_site": "6606D4F3",
+    "identity_confirmed": false
+  },
+  "descriptor_stream_producer_confirmed": false,
+  "receiver_confirmed": false,
+  "ownership_confirmed": false,
+  "designer_base_confirmed": false,
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "equivalence_certified": false
+}
