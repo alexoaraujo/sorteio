@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Validate Marco 04 CI; recover COM receiver provenance, event stubs and setting argument ABI",
+    "next": "Validate focused review CI; recover CRIPTO and MethodLinks target bodies, event dispatch metadata, remaining receiver CFG and exact registry values",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -282,10 +282,10 @@
       "independent_readback": true
     },
     "marco04": {
-      "state": "PARTIAL",
+      "state": "PASS",
       "priority": "P0",
       "local_graph": "PASS",
-      "ci": "PENDING",
+      "ci": "PASS",
       "indirect_edges": 297,
       "owned_edges": 198,
       "owned_calls": 192,
@@ -293,7 +293,22 @@
       "register_calls": 82,
       "confirmed_receivers": 0,
       "object_descriptors": 3,
-      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO04_CHECKPOINT.json"
+      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO04_CHECKPOINT.json",
+      "run_id": 49375062744,
+      "artifact_id": 16802460141,
+      "independent_readback": true
+    },
+    "marco05": {
+      "state": "PARTIAL",
+      "priority": "P0",
+      "priority_calls_structural": 35,
+      "interface_guid_groups": 3,
+      "complete_interface_identities": 0,
+      "setting_calls_key_section": 29,
+      "unique_setting_keys": 14,
+      "event_entry_candidates": 3,
+      "ci": "PENDING",
+      "checkpoint": "decompiler/33_ALTERACONFIG/MARCO05_CHECKPOINT.json"
     }
   }
 }

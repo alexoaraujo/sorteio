@@ -1,9 +1,9 @@
 {
   "milestone": "04",
   "component": "AlteraConfig.exe",
-  "state": "PARTIAL",
+  "state": "PASS",
   "local_graph": "PASS",
-  "ci": "PENDING",
+  "ci": "PASS",
   "observed_commit": "2798cd5bdf9c7fd19b4aaddf17d5c1593b182fa3",
   "source_artifact": 16800562688,
   "source_archive_sha256": "1f7586b434fb06099adb48d95bf7296a228792b376036ec8ed877ca0f48d862a",
@@ -31,5 +31,10 @@
     "recover event table and error handlers",
     "resolve registry argument provenance",
     "SQL boundary"
-  ]
+  ],
+  "ci_run": 49375062744,
+  "ci_artifact": 16802460141,
+  "ci_archive_sha256": "e50f4f7a9c5eb3587cd5a9061e7a73cace555335d18ae86b6408db03223c6306",
+  "ci_independent_readback": true,
+  "ci_csv_and_summary_equal_local": true
 }

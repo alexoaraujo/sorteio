@@ -1,0 +1,201 @@
+{
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "source_commit": "4110ea88d53af522735ca1a1f749eda9a771ea68",
+  "base_va": "00400000",
+  "guid_groups": [
+    {
+      "rva": "4140",
+      "guid": "33ad4ee1-6699-11cf-b70c-00aa0060d393",
+      "slots": {
+        "A0": [
+          "7497",
+          "75D0",
+          "76FB",
+          "77CD",
+          "79D7",
+          "7A82",
+          "7B93",
+          "7DD7",
+          "7E82",
+          "7F2D",
+          "7FD8",
+          "8083",
+          "C914",
+          "C95F",
+          "CFFE",
+          "D07A",
+          "D101"
+        ],
+        "A4": [
+          "9AFA",
+          "9B87",
+          "9C79",
+          "9D7D",
+          "9E78",
+          "9F6A",
+          "A05C",
+          "A14E",
+          "A240",
+          "D4C9"
+        ]
+      },
+      "root": "ObjSet return/local temporary; bounded predecessor, no complete def-use"
+    },
+    {
+      "rva": "3E78",
+      "guid": "882d0d6d-68d3-42e9-a418-273805dd8a9e",
+      "slots": {
+        "6F8": [
+          "7512",
+          "764B",
+          "8E63",
+          "8F73",
+          "9C24",
+          "9D28"
+        ]
+      },
+      "root": "[EBP+8]"
+    },
+    {
+      "rva": "4D90",
+      "guid": "fb35299d-da65-4ce0-918e-538de6aaede0",
+      "slots": {
+        "6F8": [
+          "BE33"
+        ],
+        "6FC": [
+          "BEE9"
+        ]
+      },
+      "root": "global 0040E054, conditional __vbaNew2 using descriptor 004026E0 (frmVBGuard)"
+    }
+  ],
+  "setting_groups": [
+    {
+      "section": "Conexao",
+      "section_rva": "41C8",
+      "keys": [
+        "Nm_Server",
+        "Nm_Database",
+        "User",
+        "Password",
+        "StrConexao"
+      ],
+      "key_rvas": [
+        "41DC",
+        "41F4",
+        "4210",
+        "4220",
+        "4238"
+      ],
+      "save": [
+        "7A30",
+        "7ADB",
+        "7B0F",
+        "7B31",
+        "7B53"
+      ],
+      "get": [
+        "8D83",
+        "8E03",
+        "8EF6",
+        "9006",
+        "90A3"
+      ]
+    },
+    {
+      "section": "EMail",
+      "section_rva": "4360",
+      "keys": [
+        "FromName",
+        "FromAddress",
+        "RemoteHost",
+        "HTM",
+        "TXT"
+      ],
+      "key_rvas": [
+        "4370",
+        "4388",
+        "43A4",
+        "43C0",
+        "43CC"
+      ],
+      "save": [
+        "7E30",
+        "7EDB",
+        "7F86",
+        "8031",
+        "80DC"
+      ],
+      "get": [
+        "9E57",
+        "9F49",
+        "A03B",
+        "A12D",
+        "A21F"
+      ]
+    },
+    {
+      "section": "LOTO",
+      "application": "META.INI",
+      "section_rva": "40D4",
+      "keys": [
+        "Cd_Cliente",
+        "Cliente",
+        "CopyRight",
+        "Sistema"
+      ],
+      "key_rvas": [
+        "4294",
+        "42B0",
+        "42DC",
+        "430C"
+      ],
+      "save": [
+        "7C8A",
+        "7CB4",
+        "7CD5",
+        "7CF6",
+        "7D2B",
+        "7D55",
+        "7D76",
+        "7D97"
+      ],
+      "get": [
+        "A2F2"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "cmdOk_Click",
+      "candidate_entry_rva": "71F0",
+      "literal_rva": "40A8",
+      "copy_rva": "81AE",
+      "guard_call_rva": "81CA",
+      "epilogue_ret_rva": "8424"
+    },
+    {
+      "name": "Form_Load",
+      "candidate_entry_rva": "8430",
+      "literal_rva": "44CC",
+      "copy_rva": "890C",
+      "guard_call_rva": "8928",
+      "epilogue_ret_rva": "8B98",
+      "additional_call_rva": "88F2",
+      "additional_slot": "704"
+    },
+    {
+      "name": "RecuperaRegistro",
+      "candidate_entry_rva": "8BA0",
+      "literal_rva": "4568",
+      "copy_rva": "A32E",
+      "guard_call_rva": "A34A",
+      "epilogue_ret_rva": "A5A2"
+    }
+  ],
+  "event_mapping_status": "strong candidates; dispatch table not verified",
+  "guard_target_rva": "B5D0",
+  "values_and_defaults": "not exported; full ABI and reaching definitions pending",
+  "sql_direct_calls_new": 0
+}

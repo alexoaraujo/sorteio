@@ -1,0 +1,35 @@
+{
+  "milestone": "05",
+  "component": "AlteraConfig.exe",
+  "state": "PARTIAL",
+  "local_review": "PASS",
+  "ci": "PENDING",
+  "observed_commit": "4110ea88d53af522735ca1a1f749eda9a771ea68",
+  "source_artifacts": [
+    16802460141,
+    16797424078
+  ],
+  "priority_calls": 35,
+  "setting_sites": 29,
+  "unique_setting_keys": 14,
+  "guid_groups": 3,
+  "complete_interface_identities": 0,
+  "event_entry_candidates": 3,
+  "event_dispatch_confirmed": 0,
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "local_review_csv_sha256": "6cdfdb540b5c1d2113f97fd1cb944e918142a63e28803ac3481cbc309ef085a3",
+  "local_setting_csv_sha256": "770b2b8dc0bb7bb6bf4d9c0bebf3c6023c60b34ed9384ab5b4f66228295db0ad",
+  "local_summary_sha256": "34c531dc9b0d6e4b230fc7e0ef0270e9312e0ee3a25b6fc27b7a305f47b8a699",
+  "local_script_sha256": "35a291aa06575b02bfb8e1339872daf17a4040dd153745e0ab7e86d909450192",
+  "local_script_binary_recheck": false,
+  "guid_bytes_independent_readback": true,
+  "semantic_equivalence": false,
+  "next": [
+    "CI original byte and GUID checks",
+    "full event table and CRIPTO entry",
+    "resolve +704, +6F8 and +6FC targets",
+    "recover 00408430 and 0040A5B0 full CFG",
+    "remaining 262 indirect transfers",
+    "dbBingo SQL boundary"
+  ]
+}

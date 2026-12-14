@@ -1,0 +1,41 @@
+name: AlteraConfig focused contracts
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/33_ALTERACONFIG/MARCO05_EVIDENCE.json'
+      - 'decompiler/33_ALTERACONFIG/verify_marco05.py'
+      - '.github/workflows/23-alteraconfig-contracts.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Download pinned evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/input"
+          for id in 16802460141 16797424078; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/input/github-actions-artifact-$id.zip"
+          done
+      - name: Verify original instruction and GUID bytes
+        run: python decompiler/33_ALTERACONFIG/verify_marco05.py --archives "$RUNNER_TEMP/input" --binary 'decompiler/utilitários/AlteraConfig.exe' --out "$RUNNER_TEMP/focused"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-focused-contracts
+          path: ${{ runner.temp }}/focused/
+          if-no-files-found: error
+      - name: Preserve originals
+        if: always()
+        run: git diff --exit-code HEAD -- decompiler/sorteio_original 'decompiler/utilitários' decompiler/MDAC_TYP_extraido
