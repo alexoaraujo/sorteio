@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Complete SEH selector/unwind, global consumers and SQL boundary; continue receiver analysis and licensed VB6 lab",
+    "next": "Validate workflow 29; prove selector/unwind invariants and matrix consumers, then SQL boundary",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -356,7 +356,11 @@
         4,
         10,
         11
-      ]
+      ],
+      "revision9_state": "PARTIAL",
+      "revision9_ci": "PENDING",
+      "runtime_residual_regions": 7,
+      "runtime_residual_instructions": 144
     },
     "marco06": {
       "state": "BLOCKED",

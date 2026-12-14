@@ -1,0 +1,179 @@
+{
+  "source_commit": "1630cb7fb554b3732bd253f2046bcc530158a2cd",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "runtime_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+  "archives": [
+    {
+      "id": 16798995959,
+      "sha256": "6e75e889ddccc473d3ec1c2adbee651bdc693893a02e76d9aa9154785c476c8e"
+    },
+    {
+      "id": 16797424078,
+      "sha256": "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b"
+    }
+  ],
+  "regions": [
+    {
+      "start_rva": 934029,
+      "end_rva": 934134,
+      "instructions": 41,
+      "sha256": "04063210bdb11eea81f8731f43422703856ca2ccbd9cea7a0ee82c6e8312cf24"
+    },
+    {
+      "start_rva": 933703,
+      "end_rva": 933843,
+      "instructions": 53,
+      "sha256": "3f0ea206830db85810868736e94aa0c71a774af1051126917e7e3f2b1ede417a"
+    },
+    {
+      "start_rva": 1064341,
+      "end_rva": 1064364,
+      "instructions": 15,
+      "sha256": "62eb2d5f3b288996960b76c63b3a224962a16ba392b987d931b15978e565f187"
+    },
+    {
+      "start_rva": 933316,
+      "end_rva": 933339,
+      "instructions": 9,
+      "sha256": "37857c4701ef89150f8d3dcdf10d24de5ba60073da759ed62cd9879aa2e4686e"
+    },
+    {
+      "start_rva": 933152,
+      "end_rva": 933171,
+      "instructions": 10,
+      "sha256": "ac53c6acd8d2d03f1676cff609bac5605a47c219fa8c0db13e9e0aab44b25785"
+    },
+    {
+      "start_rva": 933264,
+      "end_rva": 933286,
+      "instructions": 10,
+      "sha256": "39853cc587cca0a1666858b24a733af5a3e24b308c5fd11595fd50d1c84c0343"
+    },
+    {
+      "start_rva": 933451,
+      "end_rva": 933463,
+      "instructions": 6,
+      "sha256": "a0f6ee8fb77d0f2a5367812f9bc518c03999fbb19fc9b5368adbbcc3ed24f5d8"
+    }
+  ],
+  "metrics": {
+    "regions": 7,
+    "instructions": 144,
+    "bytes": 344,
+    "objdump_matches": 144
+  },
+  "selector": {
+    "entry": 934029,
+    "caller": 933334,
+    "count": "signed DWORD at table+0",
+    "record_stride": 8,
+    "first_label_offset": 4,
+    "first_target_offset": 8,
+    "match": "first label == context[+14h]",
+    "no_match": "destination remains 0; transfer still requested; reachability not established",
+    "pre_dispatch_special_labels": [
+      -2,
+      -1,
+      0
+    ],
+    "context_updates": [
+      "context[+18h] = context[+1Ch]",
+      "context[+10h] |= 2"
+    ],
+    "restored_esp": "context[+8]",
+    "restored_ebp": "context+0Ch+sign_extend(descriptor[+2h])",
+    "callback": 933843
+  },
+  "unwind": {
+    "entry": 933703,
+    "return_stack_bytes": 20,
+    "call_sites": [
+      933166,
+      933281,
+      933458
+    ],
+    "arguments": [
+      "context",
+      "descriptor",
+      "a3",
+      "a4",
+      "a5"
+    ],
+    "small_frame_predicate": "-12 <= signed_word(descriptor+2) <= 4",
+    "large_frame_state": "save context[+10h]; set it to 4 if a5 != 0 else 0; restore if final frame predicate remains large",
+    "first_callback": "(a5 != 0 && flags & 8) || (a4 != 0 && flags & 4)",
+    "first_callback_pointer_offset": 12,
+    "second_callback": "a3 != 0 && flags & 2",
+    "second_callback_pointer_offset": 8,
+    "callback_frame": "context+0Ch+sign_extend(context[+0Ch][+2h])",
+    "helper": 1064341,
+    "limits": "callback side effects, exceptional unwinding, pointer validity and stack proof remain open"
+  },
+  "global_scan": {
+    "code_start": 29152,
+    "code_end": 55200,
+    "global_start_va": 4251648,
+    "global_end_va": 4251800,
+    "operand_occurrences": {
+      "0x40e038": [
+        46473
+      ],
+      "0x40e054": [
+        48185,
+        48194,
+        48210,
+        48222,
+        48781,
+        48790,
+        48806,
+        48818,
+        48960,
+        48969,
+        48985,
+        48997
+      ],
+      "0x40e024": [
+        49248,
+        53848,
+        53865,
+        53882
+      ]
+    },
+    "confirmed_consumers": 0,
+    "limitation": "linear Capstone absolute operand scan; computed and indirect references not excluded"
+  },
+  "sql": {
+    "export": "dbBingo.sql",
+    "size": 165602,
+    "lines": 3148,
+    "exact_missing": [
+      "AbreDialogoImpressao",
+      "ImprimeNotaAbaixoColorida",
+      "PathFotos",
+      "LayOutPlano",
+      "StrConexao",
+      "Nm_Server",
+      "Nm_Database"
+    ],
+    "create_proc_view_function_trigger_matches": 0,
+    "imports": 116,
+    "import_dlls": [
+      "MSVBVM60.DLL"
+    ],
+    "direct_sql_imports": 0,
+    "nominal_candidates": [
+      {
+        "table": "PARAMEMPRESA",
+        "column": "CD_CLIENTE",
+        "line": 991
+      },
+      {
+        "table": "CadFranquia",
+        "column": "Cd_Franquia",
+        "line": 2298
+      }
+    ],
+    "direct_sql_calls_confirmed": 0
+  },
+  "semantic_equivalence": false
+}

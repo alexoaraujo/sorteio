@@ -1,0 +1,40 @@
+name: AlteraConfig residual SEH and global verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/33_ALTERACONFIG/MARCO05_REV9_RESIDUAL.json'
+      - 'decompiler/33_ALTERACONFIG/verify_marco05_rev9.py'
+      - '.github/workflows/29-alteraconfig-residual.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Download pinned evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/input"
+          for id in 16798995959 16797424078; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/input/github-actions-artifact-$id.zip"
+          done
+      - name: Verify original runtime regions and global inventory
+        run: python decompiler/33_ALTERACONFIG/verify_marco05_rev9.py --archives "$RUNNER_TEMP/input" --binary 'decompiler/utilitários/AlteraConfig.exe' --runtime decompiler/sorteio_original/MSVBVM60.DLL --out "$RUNNER_TEMP/residual"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: alteraconfig-residual-seh-global
+          path: ${{ runner.temp }}/residual/
+          if-no-files-found: error
+      - name: Preserve originals
+        if: always()
+        run: git diff --exit-code HEAD -- decompiler/sorteio_original 'decompiler/utilitários' decompiler/MDAC_TYP_extraido
