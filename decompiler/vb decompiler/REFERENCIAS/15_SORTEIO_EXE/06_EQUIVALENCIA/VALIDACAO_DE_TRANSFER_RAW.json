@@ -24,5 +24,33 @@
   "dsx_pending": 23,
   "methodlinks_pending": 2,
   "vb6_planned": 1470,
-  "vb6_executed": 0
+  "vb6_executed": 0,
+  "selected_function_disassembly": "complete_aligned",
+  "disassembly_details": "REVISAO_DE_TRANSFER_CFG.md",
+  "cfg_semantics_complete": false,
+  "function_ranges": [
+    {
+      "va": "6606C74D",
+      "end_exclusive": "6606CACD",
+      "instructions": 307,
+      "branches": 71,
+      "calls": 20,
+      "ret": "14h"
+    },
+    {
+      "va": "6606CACD",
+      "end_exclusive": "6606CAFB",
+      "instructions": 18,
+      "calls": 1,
+      "ret": "0Ch"
+    },
+    {
+      "va": "6606CAFB",
+      "end_exclusive": "6606CFF3",
+      "instructions": 429,
+      "branches": 94,
+      "calls": 34,
+      "ret": "10h"
+    }
+  ]
 }

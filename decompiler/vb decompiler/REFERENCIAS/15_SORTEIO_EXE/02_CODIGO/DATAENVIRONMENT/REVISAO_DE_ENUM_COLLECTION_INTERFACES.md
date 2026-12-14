@@ -13,3 +13,8 @@ Base a362ab2ffc183b719fa20b75dbbbc259568387e0; runtime blob 794c35890febf980e4d8
 
 ## Pendências
 Completar 6606CAFB/6606C74D com decoder alinhado, identificar IAT 660019E0 e fallback QI, rastrear consumidor +14h, receptor 6606D4F3, GUID host, IStream 0040D8FC e comandos DSX/MethodLinks. 23 DSX e 2 bases pendentes; 1470 avaliações previstas, zero executadas. Nenhuma alteração funcional VB6.
+
+
+## Errata — callback e CFG
+
+A identificação do IID 66030710 como IDispatch está confirmada pelo GUID, mas não confirma por si só que o slot +0 seja QueryInterface padrão. A atribuição anterior de modo 3 a VariantClear fica retirada. Os JEs de 66050EC1 compartilham ZF e criam entradas sobrepostas; o fluxo linear conflita com os quatro call sites. Ver REVISAO_DE_ENUM_CALLBACK_CFG.md e DE_ENUM_CALLBACK_CFG.csv. Subinterfaces +8 slots e 3 adjustor thunks permanecem apenas evidência estrutural.

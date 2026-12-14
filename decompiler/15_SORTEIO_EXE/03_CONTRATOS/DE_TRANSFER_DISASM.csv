@@ -1,0 +1,4 @@
+va,raw,length,role,args,ret,instructions,branches,calls,notes
+6606C74D,444237,896,descriptor-driven conversion,5,14h,307,71,20,"descriptor=[EBP+14], destination=[EBP+10], type=(flags&3Fh)"
+6606CACD,445133,46,indexed descriptor resolver,3,0Ch,18,0,1,"reads [object+28] then [vtable+1Ch][index], calls 6606C74D"
+6606CAFB,445179,1272,outer typed transfer wrapper,4,10h,429,94,34,"calls 6606CACD; descriptor sentinel 660100A0 -> 800A017C"

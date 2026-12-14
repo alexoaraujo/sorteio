@@ -1,0 +1,7 @@
+iat_va,dll,ordinal,export_name,verified
+660019D4,OLEAUT32.dll,7,SysStringLen,true
+660019D8,OLEAUT32.dll,421,OleTranslateColor,true
+660019DC,OLEAUT32.dll,8,VariantInit,true
+660019E0,OLEAUT32.dll,9,VariantClear,true
+660019E8,OLEAUT32.dll,6,SysFreeString,true
+66001A08,OLEAUT32.dll,4,SysAllocStringLen,true

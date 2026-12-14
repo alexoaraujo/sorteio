@@ -16,3 +16,8 @@ Dispatch por argumento 1: modo 0 consulta interface do ponteiro fonte, com camin
 
 ## Estado
 23 DSX, duas bases MethodLinks, consumidor +14h 6610DCB8/DCF8, receptor 6606D4F3, IStream 0040D8FC e 6606CAFB/6606C74D integrais pendentes. 1470 previstas/0 executadas. Nenhuma promoção VB6 funcional.
+
+
+## Errata de CFG — callback 66050EC1 (supersede a atribuição anterior)
+
+A atribuição anterior dos modos 0=QI, 1=Release, 2=VT_DISPATCH e 3=VariantClear fica retirada. O import 660019E0 é VariantClear (OLEAUT32 ordinal 9) e 660019DC é VariantInit (ordinal 8), mas o CFG linear do callback tem ramos sobrepostos e contradiz os call sites 6605114C/66051183/66051266/660512E2. Consultar REVISAO_DE_ENUM_CALLBACK_CFG.md. Sem equivalência dinâmica; os modos permanecem não resolvidos.

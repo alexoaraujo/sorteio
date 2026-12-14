@@ -1,0 +1,44 @@
+{
+  "base": "c550c2f89f5906c6111bbd6db62ba6a52ed437a7",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "records": [
+    {
+      "base": "6610DCB8",
+      "dispatcher": "6608526D",
+      "factory": "66085131"
+    },
+    {
+      "base": "6610DCF8",
+      "dispatcher": "6608526D",
+      "factory": "66085131"
+    }
+  ],
+  "dispatcher": {
+    "va": "6608526D",
+    "end_exclusive": "66085787",
+    "raw": 545389,
+    "length": 1306,
+    "args": 5,
+    "ret": "0x14",
+    "instructions": 395,
+    "branches": 110,
+    "calls": 34
+  },
+  "factory": {
+    "va": "66085131",
+    "end_exclusive": "6608517D",
+    "raw": 544049,
+    "length": 76,
+    "args": 3,
+    "ret": "0x0C",
+    "instructions": 27,
+    "branches": 5,
+    "calls": 2,
+    "heap_alloc_iat": "660010D0",
+    "size": "0xF8",
+    "flags": "0x8",
+    "initializer": "660850C6"
+  },
+  "consumer_plus14": "unresolved",
+  "dynamic_execution": false
+}

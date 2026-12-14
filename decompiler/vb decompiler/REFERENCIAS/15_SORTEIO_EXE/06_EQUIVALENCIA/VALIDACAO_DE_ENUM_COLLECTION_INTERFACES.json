@@ -9,5 +9,8 @@
   "dsx_pending": 23,
   "methodlinks_pending": 2,
   "vb6_planned": 1470,
-  "vb6_executed": 0
+  "vb6_executed": 0,
+  "callback_mode_map": "unresolved_due_overlapping_branches",
+  "previous_mode3_variantclear_claim": "withdrawn",
+  "iid_66030710": "IDispatch_confirmed_guid_only"
 }

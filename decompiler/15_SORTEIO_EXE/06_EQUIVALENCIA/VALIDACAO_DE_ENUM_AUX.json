@@ -9,5 +9,9 @@
   "dsx_pending": 23,
   "methodlinks_pending": 2,
   "vb6_planned": 1470,
-  "vb6_executed": 0
+  "vb6_executed": 0,
+  "callback_cfg_status": "unresolved_due_overlapping_branches",
+  "previous_mode_mapping": "withdrawn",
+  "variant_clear_iat": "660019E0",
+  "variant_init_iat": "660019DC"
 }

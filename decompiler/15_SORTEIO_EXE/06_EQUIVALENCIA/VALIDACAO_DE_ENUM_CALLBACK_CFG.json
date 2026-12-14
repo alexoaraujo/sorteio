@@ -1,0 +1,24 @@
+{
+  "base": "c550c2f89f5906c6111bbd6db62ba6a52ed437a7",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "oleaut32_blob": "32fea239ac0fdd4cad7d8b8f344da42b77fecfad",
+  "imports_confirmed": 6,
+  "callback_call_sites": 4,
+  "selectors": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "iid_66030710": "IDispatch",
+  "variant_clear_iat": "660019E0",
+  "variant_init_iat": "660019DC",
+  "linear_cfg": "overlapping_and_contradictory",
+  "mode_semantics": "unresolved",
+  "previous_mode_assignment": "withdrawn",
+  "dynamic_execution": false,
+  "dsx_pending": 23,
+  "methodlinks_pending": 2,
+  "vb6_planned": 1470,
+  "vb6_executed": 0
+}

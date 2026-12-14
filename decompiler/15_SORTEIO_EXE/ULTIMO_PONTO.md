@@ -417,3 +417,16 @@ Completar modos do callback 66050EC1 e IID 66030710; CFG 6606CAFB/6606C74D; segu
 ## PRÓXIMO PONTO DE RETOMADA
 
 Identificar import 660019E0 e fallback QI do callback; CFG 6606CAFB/6606C74D; completar subinterfaces e consumidor +14h 6610DCB8/DCF8, vtable 6606D4F3, GUID host, IStream 0040D8FC, 23 DSX e MethodLinks. Preservar fontes e histórico.
+
+
+## Revisão CFG do enumerador, conversão tipada e factory records
+
+[Callback CFG](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_ENUM_CALLBACK_CFG.md), [call sites/branches](03_CONTRATOS/DE_ENUM_CALLBACK_CFG.csv), [imports OLEAUT32](03_CONTRATOS/DE_OLEAUT32_IMPORTS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_ENUM_CALLBACK_CFG.json). Confirmados imports 660019E0=VariantClear, 660019DC=VariantInit, 660019E8=SysFreeString, 660019D4=SysStringLen, 66001A08=SysAllocStringLen e 660019D8=OleTranslateColor. Call sites selectors 0/1/2/3 identificados; CFG 66050EC1 contraditório/sobreposto; mapping de modos retirado e pendente.
+
+[Transferência tipada](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_TRANSFER_CFG.md), [limites e contagens](03_CONTRATOS/DE_TRANSFER_DISASM.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_TRANSFER_CFG.json). Desmontados 6606C74D, 6606CACD e 6606CAFB com limites de função e RET 14h/0Ch/10h; conversão por descriptor+4, tabela via object+28/vtable+1Ch, sentinel 660100A0 -> 800A017C. Sem equivalência dinâmica.
+
+[Dispatcher/factory](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_FACTORY_SELECTOR_DISPATCH.md), [tabela](03_CONTRATOS/DE_FACTORY_SELECTOR_DISPATCH.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_FACTORY_SELECTOR_DISPATCH.json). Pares 6610DCB8/DCF8: +10h=6608526D e +14h=66085131; factory aloca F8h e chama 660850C6. Consumidor do campo +14h ainda não provado; 6608526D não contém chamada direta ao factory.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Resolver CFG e ABI do callback 66050EC1, validar entradas sobrepostas F12/F04/EE4 e comparar call sites 6605114C/66051183/66051266/660512E2; rastrear def-use do campo +14h 6610DCCC/6610DD0C até seu call indireto; desmontar 6606D4F3 e receptor; seguir 6605A3E8/6605A403 até descriptor 0040D8FC e IStream. Depois continuar 23 comandos DSX e MethodLinks +6F8/+6FC. 1470 avaliações VB6 previstas/0 executadas. Preservar fontes funcionais, binários e histórico.

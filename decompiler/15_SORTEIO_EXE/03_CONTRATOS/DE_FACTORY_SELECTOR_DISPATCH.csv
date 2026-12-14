@@ -1,0 +1,8 @@
+record_base,field_va,offset,value,role,status
+6610DCB8,6610DCC8,+10h,6608526D,dispatcher,verified
+6610DCB8,6610DCCC,+14h,66085131,factory,verified_value_consumer_pending
+6610DCF8,6610DD08,+10h,6608526D,dispatcher,verified
+6610DCF8,6610DD0C,+14h,66085131,factory,verified_value_consumer_pending
+6608526D,6608526D,[EBP+10h],selector,5-argument dispatcher,verified
+66085131,66085131,HeapAlloc,0xF8/HEAP_ZERO_MEMORY,object factory,verified
+66085131,6608515D,CALL,660850C6,initializer,verified

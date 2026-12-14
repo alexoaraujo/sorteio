@@ -10,3 +10,8 @@ Prólogos e recortes confirmam acesso ao DWORD descriptor+4, máscara 3Fh e trat
 
 ## Próximo
 Decoder x86 alinhado e CFG dos dois corpos; 660510F8 e argumentos do snapshot; consumidor +14h, vtable 6606D4F3, GUID host, IStream/0040D8FC, DSX e MethodLinks. 23 DSX, 2 bases pendentes; 1470 previstas/0 executadas. Nenhuma alteração VB6 funcional.
+
+
+## Desmontagem alinhada concluída para os corpos selecionados
+
+A janela x86 foi desmontada nos limites [6606C74D,6606CACD), [6606CACD,6606CAFB) e [6606CAFB,6606CFF3). A primeira função usa RET 14h e descriptor+4/flags; o helper resolve [object+28] -> [vtable+1Ch][index]; a terceira função usa RET 10h e chama o helper. Ver REVISAO_DE_TRANSFER_CFG.md e DE_TRANSFER_DISASM.csv. "Integral" aqui significa instruções dos intervalos selecionados; semântica e equivalência dinâmica de todos os ramos ainda não validadas.

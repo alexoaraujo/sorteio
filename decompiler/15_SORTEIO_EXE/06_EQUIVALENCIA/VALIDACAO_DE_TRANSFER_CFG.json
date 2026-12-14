@@ -1,0 +1,48 @@
+{
+  "base": "c550c2f89f5906c6111bbd6db62ba6a52ed437a7",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "disassembler": "GNU objdump i386 Intel",
+  "va_to_raw": "validated .text RVA/raw 0x1000",
+  "functions": [
+    {
+      "va": "6606C74D",
+      "end_exclusive": "6606CACD",
+      "raw": 444237,
+      "length": 896,
+      "args": 5,
+      "ret": "0x14",
+      "instructions": 307,
+      "branches": 71,
+      "calls": 20
+    },
+    {
+      "va": "6606CACD",
+      "end_exclusive": "6606CAFB",
+      "raw": 445133,
+      "length": 46,
+      "args": 3,
+      "ret": "0x0C",
+      "instructions": 18,
+      "branches": 0,
+      "calls": 1
+    },
+    {
+      "va": "6606CAFB",
+      "end_exclusive": "6606CFF3",
+      "raw": 445179,
+      "length": 1272,
+      "args": 4,
+      "ret": "0x10",
+      "instructions": 429,
+      "branches": 94,
+      "calls": 34
+    }
+  ],
+  "descriptor_sentinel": "660100A0",
+  "sentinel_hresult": "0x800A017C",
+  "dynamic_equivalence": false,
+  "dsx_pending": 23,
+  "methodlinks_pending": 2,
+  "vb6_planned": 1470,
+  "vb6_executed": 0
+}
