@@ -2,7 +2,7 @@ name: Extract original MDAC package
 on:
   push:
     branches: [decompiler]
-    paths: ['.github/workflows/extract-mdac-original.yml']
+    paths: ['.github/workflows/extract-mdac-original.yml', 'decompiler/MDAC_TYP_extraido/extract.py', 'Sorteio/MDAC_TYP.EXE']
   workflow_dispatch:
 permissions:
   contents: write

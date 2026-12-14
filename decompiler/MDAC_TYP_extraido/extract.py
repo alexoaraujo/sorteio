@@ -32,9 +32,28 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(seen)>=5
     files=[{"path":p.relative_to(work).as_posix(),"size":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(work.rglob("*")) if p.is_file()]
     (work/"manifest.json").write_text(json.dumps({"source":str(source.relative_to(root)),"source_sha256":hashlib.sha256(data).hexdigest(),"cab_offset":offset,"cab_size":size,"internal_cabs":len(seen),"files":files},indent=2)+"\n")
-    for name in ("MDAC_TYP.cab","externo","internos","manifest.json"):
-        target=dest/name
-        if target.exists(): raise FileExistsError(target)
-    for name in ("MDAC_TYP.cab","externo","internos","manifest.json"):
-        shutil.move(str(work/name),str(dest/name))
+    names = ("MDAC_TYP.cab","externo","internos","manifest.json")
+    present = [name for name in names if (dest/name).exists()]
+    if present:
+        if len(present) != len(names):
+            raise FileExistsError("Partial extraction exists; refusing to overwrite: " + ", ".join(present))
+        def snapshot(base):
+            result = {}
+            for name in names:
+                path = base/name
+                entries = [path] if path.is_file() else sorted(path.rglob("*"))
+                for p in entries:
+                    if p.is_symlink():
+                        raise ValueError("Unexpected symlink: " + str(p))
+                    if p.is_file():
+                        result[p.relative_to(base).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+            return result
+        expected, current = snapshot(work), snapshot(dest)
+        if expected != current:
+            changes = sorted(k for k in expected.keys() | current.keys() if expected.get(k) != current.get(k))
+            raise ValueError("Existing extraction differs; preserved without overwrite: " + ", ".join(changes))
+        print(f"Verified existing extraction: {len(files)} files from {len(seen)} internal CABs")
+    else:
+        for name in names:
+            shutil.move(str(work/name),str(dest/name))
     print(f"Extracted {len(files)} files from {len(seen)} internal CABs")
