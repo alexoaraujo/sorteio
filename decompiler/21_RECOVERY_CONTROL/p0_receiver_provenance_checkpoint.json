@@ -4,9 +4,9 @@
   "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
   "raw_readback": "PASS",
   "local_objdump_review": "PASS",
-  "pipeline": "PASS_PRIOR_PENDING_REVISION4",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
-  "direct_call_edges_reviewed": 11,
+  "direct_call_edges_reviewed": 21,
   "receiver_wrapper_sites": [
     "66006E4D",
     "660C7FFE"
@@ -120,7 +120,7 @@
     "dsx_pending": 23,
     "new_confirmed_dsx_calls": 0
   },
-  "revision4_ci": "PENDING",
+  "revision4_ci": "PASS",
   "revision4_raw_readback": "PASS",
   "hglobal_local_producer": {
     "vtable": "6602A438",
@@ -138,5 +138,30 @@
     "destructor_globalfree": "6607C4A1",
     "caller": "6607CDDC",
     "original_descriptor_proven": false
+  },
+  "revision4": {
+    "validated_commit": "4d8b63a472bae21e660764df752697940e129cc0",
+    "run": 49402229833,
+    "job": 152054861378,
+    "artifact": {
+      "id": 16814360844,
+      "size": 15915,
+      "published_sha256": "f58b8cd648892955392b91b5da2f011fe6fcf255a1c44d593f9c0b70964a8007",
+      "independent_zip_readback": false
+    },
+    "locks": 33,
+    "direct_calls_verified": 21,
+    "raw_rel32_candidates": 33,
+    "hglobal_producer_cfg_instructions": 90,
+    "hglobal_producer_cfg_stops": 0,
+    "hglobal_named_imports_verified": 3,
+    "hglobal_local_producer_confirmed": true,
+    "stream_read_helper_instructions": 130,
+    "stream_read_helper_stops": 0,
+    "stream_cfg_instructions": 177,
+    "stream_cfg_edges": 201,
+    "stream_cfg_stops": 0,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0
   }
 }
