@@ -1,0 +1,24 @@
+{
+  "source_blob_sha": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+  "checks": {
+    "single_body_prologue": true,
+    "three_create_stream_sites": true,
+    "stream_setsize_slot18": true,
+    "get_hglobal_two_sites": true,
+    "copyto_slot1c": true,
+    "variant_vt_unknown": true,
+    "variant_pointer_store": true,
+    "seek_slot14": true,
+    "distinct_receiver_call14": true
+  },
+  "checks_passed": 9,
+  "checks_total": 9,
+  "static_only": true,
+  "dsx_new_sites": 0,
+  "dsx_pending": 23,
+  "methodlinks_confirmed_thunks": 2,
+  "methodlinks_base_offsets_pending": true,
+  "vb6_planned": 1470,
+  "vb6_executed": 0,
+  "va_certified": 0
+}

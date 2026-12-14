@@ -1,0 +1,86 @@
+{
+  "revision": "P0-istream-owner-20261213",
+  "base_commit": "ad19bf5d9d89309682ef85e03a14818a1c2bd101",
+  "source_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+  "image_base": "57200000",
+  "function_boundary": {
+    "prologue": "57204EA7",
+    "bytes": "558BEC8B450C8D550C526A008B086A106A00686850215750FF511085C07C1E",
+    "scan_interval": [
+      "57204E00",
+      "57205800"
+    ],
+    "intervening_standard_frame_prologues": [],
+    "conclusion": "all three CreateStreamOnHGlobal sites lie in one native function body"
+  },
+  "sites": [
+    {
+      "va": "5720518D",
+      "call": "FF15D4212157",
+      "out": "[EBP-10h]",
+      "effect": "CreateStreamOnHGlobal"
+    },
+    {
+      "va": "572051AE",
+      "call": "FF5218",
+      "effect": "IStream::SetSize"
+    },
+    {
+      "va": "572051C2",
+      "call": "FF15D0212157",
+      "effect": "GetHGlobalFromStream"
+    },
+    {
+      "va": "572052DD",
+      "call": "FF15D4212157",
+      "out": "[EBP-18h]",
+      "effect": "CreateStreamOnHGlobal"
+    },
+    {
+      "va": "57205307",
+      "call": "FF561C",
+      "effect": "IStream::CopyTo"
+    },
+    {
+      "va": "57205319",
+      "bytes": "66C7000D00",
+      "effect": "VARIANT VT_UNKNOWN"
+    },
+    {
+      "va": "5720531E",
+      "bytes": "894808",
+      "effect": "store interface pointer at +8"
+    },
+    {
+      "va": "57205623",
+      "call": "FF15D0212157",
+      "effect": "GetHGlobalFromStream"
+    },
+    {
+      "va": "57205643",
+      "call": "FF15D4212157",
+      "out": "[EBP+18h]",
+      "effect": "CreateStreamOnHGlobal"
+    },
+    {
+      "va": "57205661",
+      "call": "FF5614",
+      "effect": "IStream::Seek"
+    },
+    {
+      "va": "57205676",
+      "call": "FF5114",
+      "receiver": "ECX=[EAX], EAX derived from [EBP+08]",
+      "effect": "indirect call on separate receiver interface; contract unknown"
+    }
+  ],
+  "limitations": [
+    "no complete def-use of VARIANT to receiver",
+    "no IID or vtable contract for receiver +14h",
+    "no proven edge to Load/Init DSX",
+    "no proof of population of [base+64]/[base+6C]",
+    "23 DSX designer call sites remain pending",
+    "MethodLinks bases +6F8/+6FC remain candidates",
+    "VB6 tests 1470 planned, 0 run, 0 certified"
+  ]
+}

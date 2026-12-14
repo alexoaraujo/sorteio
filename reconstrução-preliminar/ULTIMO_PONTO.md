@@ -19,3 +19,9 @@
 - [Relatório](revisoes/P0-dsx-defuse-20261213/RELATORIO.md), [23 comandos](revisoes/P0-dsx-defuse-20261213/DSX_23_STATUS.csv), [evidências](revisoes/P0-dsx-defuse-20261213/EVIDENCIAS.json), [validação](revisoes/P0-dsx-defuse-20261213/VALIDACAO.json), [manifesto](revisoes/P0-dsx-defuse-20261213/MANIFESTO.json), [projeção BAS](revisoes/P0-dsx-defuse-20261213/basDsxDefUseP0.bas).
 - 34/34 metadados DSX vs PE, 23/23 pendentes, 11/11 descritores, 32/32 sites prévios reconferidos. 0509/0513 SQL idêntico em rotas ADO independentes; nenhum novo site designer, 11/34 comandos, 23 pendentes.
 - 3 CreateStreamOnHGlobal MSDERUN; 572052DD -> CopyTo 57205307 -> VT_UNKNOWN 57205319. Próximo: rastrear consumidor VT_UNKNOWN e slot +14h 57205676, ligar a Load/Init e tabela 28h. MethodLinks dois JMP confirmados, bases +6F8/+6FC candidatas. Manter outras prioridades P0. 1470 previstas / 0 executadas / 0 certificadas.
+
+
+## Revisão P0 — delimitação do corpo proprietário de IStream
+- [Relatório](revisoes/P0-istream-owner-20261213/RELATORIO.md), [evidências](revisoes/P0-istream-owner-20261213/EVIDENCIAS.json), [validação](revisoes/P0-istream-owner-20261213/VALIDACAO.json), [manifesto](revisoes/P0-istream-owner-20261213/MANIFESTO.json).
+- Os três CreateStreamOnHGlobal (5720518D, 572052DD, 57205643) pertencem ao mesmo corpo iniciado em 57204EA7; nenhum prólogo 55 8B EC intermediário até 572056E7. Confirmados SetSize +18, GetHGlobalFromStream, CopyTo +1C, VT_UNKNOWN=13, Seek +14. Call 57205676 usa outro objeto/interface +14h, contrato desconhecido.
+- Próximo: resolver this [EBP+08] e o contrato/IID do receptor 57205676, correlacionar com saída VT_UNKNOWN, seguir para Load/Init e produtor da tabela [base+64]/[base+6C]. Sem novos sites DSX; 23 pendentes. +6F8/+6FC candidatos. 1470 previstas/0 executadas/0 certificadas.
