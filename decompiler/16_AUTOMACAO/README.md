@@ -23,3 +23,5 @@ A política é não publicar tradução gerada automaticamente nem elevar maturi
 
 ## Marco 02
 O workflow `02-disassembly.yml` instala versões fixadas em `toolchain.lock.json`, verifica SHA-256 de Ghidra/binutils e executa `batch_disassembly.py` em seis PEs. `test_batch_disassembly.py` exige as dependências de `requirements-disassembly.txt`. O SQLite inclui candidatos de CALL/JMP por hash/RVA; Ghidra exporta funções, fluxos e pseudocódigo candidato de entradas reconhecidas e até 100 funções de cada OCX próprio. A comparação de bytes e limites com objdump não confirma semântica. A varredura linear pode interpretar dados como código. A saída fica em artifacts; não altera originais. Não atribuir L7; pendências DSX/COM e testes VB6 permanecem.
+
+A verificação de versões Python compara os metadados de distribuição com os pins e a ABI Capstone nativa com a API esperada pelo binding; `versions.json` registra as três identificações separadamente.

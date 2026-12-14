@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+from importlib.metadata import version
 import json
 import os
 import pathlib
@@ -19,6 +20,18 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 LOCK = json.loads((HERE / "toolchain.lock.json").read_text())
 LINE = re.compile(r"^\s*([0-9a-fA-F]+):\s*((?:[0-9a-fA-F]{2}(?:\s+|$))+)")
+
+def check_python_toolchain():
+    """Validate distribution pins and native API separately."""
+    installed = {name: version(name) for name in ("capstone", "pefile")}
+    for name, actual in installed.items():
+        require(actual == LOCK[name], f"{name} distribution mismatch: {actual} != {LOCK[name]}")
+    native = cs.cs_version()
+    expected_api = (cs.CS_API_MAJOR, cs.CS_API_MINOR)
+    require(tuple(native[:2]) == expected_api, f"Capstone native API mismatch: {native} != {expected_api}")
+    return {**installed, "capstone_binding_version": str(cs.__version__),
+            "capstone_native_api": list(native), "pefile_module_version": str(pefile.__version__)}
+
 def objdump_bytes(text):
     result = {}
     for line in text.splitlines():
@@ -139,12 +152,11 @@ def main():
     require(not out.is_relative_to(ROOT), "batch output must be external to the repository")
     require(not out.exists(), "use a fresh output directory")
     out.mkdir()
-    require(cs.__version__ == LOCK["capstone"], "Capstone version mismatch")
-    require(pefile.__version__ == LOCK["pefile"], "pefile version mismatch")
+    versions = check_python_toolchain()
+    print(json.dumps(versions), flush=True)
     objver = subprocess.check_output([args.objdump,"--version"], text=True).splitlines()[0]
     require(re.search(r"\b2\.47\b", objver), "objdump version mismatch")
-    versions = {"python":sys.version,"capstone":cs.__version__,"pefile":pefile.__version__,
-                "objdump":objver,"ghidra_expected":LOCK["ghidra"]["version"]}
+    versions.update(python=sys.version, objdump=objver, ghidra_expected=LOCK["ghidra"]["version"])
     (out / "versions.json").write_text(json.dumps(versions, indent=2), encoding="utf-8")
     summary = build(ROOT, out / "inventory")
     # Existing verified map and procedure disassembly remain an independent gate.

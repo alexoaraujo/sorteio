@@ -1,8 +1,15 @@
 import unittest
+from unittest.mock import patch
 import capstone as cs
-from batch_disassembly import objdump_bytes, flow
+from batch_disassembly import objdump_bytes, flow, check_python_toolchain, LOCK
 
 class BatchTests(unittest.TestCase):
+    def test_toolchain_distribution(self):
+        result = check_python_toolchain()
+        self.assertEqual(result["capstone"], LOCK["capstone"])
+        with patch("batch_disassembly.version", return_value="0.0.0"):
+            with self.assertRaisesRegex(ValueError, "distribution mismatch"):
+                check_python_toolchain()
     def test_objdump(self):
         self.assertEqual(objdump_bytes("  401000: e8 01 00 00 00   call 401006\n"), {0x401000:bytes.fromhex("e801000000")})
     def test_relative_and_iat(self):
