@@ -1,0 +1,227 @@
+{
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "source_commit": "0761a3561317f1bb237caf1e464f9988f9836ed4",
+  "source_archive": 16797424078,
+  "archive_sha256": "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b",
+  "prior_revision_validation": {
+    "run_id": 49381177962,
+    "artifact_id": 16804775978,
+    "archive_sha256": "70bac571ccddcce640976502dd83bb35d5a3ef594cca756e60d8dbe9890cb100",
+    "independent_readback": true
+  },
+  "scope": "Bounded CFG traversal of linear Capstone candidates, direct branch and fallthrough; calls fall through. Second pass adds candidate continuation for in-range PUSH immediate followed by JMP with matching objdump bytes. No stack proof, no exception edges or noreturn model.",
+  "functions": [
+    {
+      "entry_rva": "71F0",
+      "end_exclusive_rva": "8430",
+      "baseline_reached": 1007,
+      "expanded_candidate_reached": 1021,
+      "objdump_equal": 1021,
+      "cleanup_candidate": {
+        "push_rva": "83A2",
+        "jump_rva": "83A7",
+        "target_rva": "83EF",
+        "continuation_rva": "8405"
+      },
+      "internal_ret_rva": "8404",
+      "epilogue_ret_rva": "8424",
+      "stops": [],
+      "selected_sites": {
+        "81CA": false
+      }
+    },
+    {
+      "entry_rva": "8430",
+      "end_exclusive_rva": "8BA0",
+      "baseline_reached": 311,
+      "expanded_candidate_reached": 325,
+      "objdump_equal": 325,
+      "cleanup_candidate": {
+        "push_rva": "8B0C",
+        "jump_rva": "8B11",
+        "target_rva": "8B78",
+        "continuation_rva": "8B79"
+      },
+      "internal_ret_rva": "8B78",
+      "epilogue_ret_rva": "8B98",
+      "stops": [],
+      "selected_sites": {
+        "8928": false,
+        "88F2": true
+      }
+    },
+    {
+      "entry_rva": "8BA0",
+      "end_exclusive_rva": "A5B0",
+      "baseline_reached": 1495,
+      "expanded_candidate_reached": 1504,
+      "objdump_equal": 1504,
+      "cleanup_candidate": {
+        "push_rva": "A522",
+        "jump_rva": "A527",
+        "target_rva": "A57D",
+        "continuation_rva": "A590"
+      },
+      "internal_ret_rva": "A58F",
+      "epilogue_ret_rva": "A5A2",
+      "stops": [
+        "A5AB"
+      ],
+      "selected_sites": {
+        "A34A": false
+      }
+    },
+    {
+      "entry_rva": "A5B0",
+      "end_exclusive_rva": "AB30",
+      "baseline_reached": 183,
+      "expanded_candidate_reached": 200,
+      "objdump_equal": 200,
+      "cleanup_candidate": {
+        "push_rva": "AA85",
+        "jump_rva": "AA8A",
+        "target_rva": "AAE8",
+        "continuation_rva": "AAF2"
+      },
+      "internal_ret_rva": "AAF1",
+      "epilogue_ret_rva": "AB19",
+      "stops": [
+        "AB22"
+      ],
+      "selected_sites": {
+        "A8A4": false
+      }
+    },
+    {
+      "entry_rva": "AB30",
+      "end_exclusive_rva": "AE30",
+      "baseline_reached": 41,
+      "expanded_candidate_reached": 55,
+      "objdump_equal": 55,
+      "cleanup_candidate": {
+        "push_rva": "ADB9",
+        "jump_rva": "ADBE",
+        "target_rva": "AE02",
+        "continuation_rva": "AE03"
+      },
+      "internal_ret_rva": "AE02",
+      "epilogue_ret_rva": "AE22",
+      "stops": [],
+      "selected_sites": {
+        "ABAB": true
+      }
+    },
+    {
+      "entry_rva": "AE30",
+      "end_exclusive_rva": "B130",
+      "baseline_reached": 41,
+      "expanded_candidate_reached": 55,
+      "objdump_equal": 55,
+      "cleanup_candidate": {
+        "push_rva": "B0B9",
+        "jump_rva": "B0BE",
+        "target_rva": "B102",
+        "continuation_rva": "B103"
+      },
+      "internal_ret_rva": "B102",
+      "epilogue_ret_rva": "B122",
+      "stops": [],
+      "selected_sites": {
+        "AEAB": true
+      }
+    },
+    {
+      "entry_rva": "B130",
+      "end_exclusive_rva": "B5D0",
+      "baseline_reached": 259,
+      "expanded_candidate_reached": 268,
+      "objdump_equal": 268,
+      "cleanup_candidate": {
+        "push_rva": "B594",
+        "jump_rva": "B599",
+        "target_rva": "B5B1",
+        "continuation_rva": "B5B2"
+      },
+      "internal_ret_rva": "B5B1",
+      "epilogue_ret_rva": "B5C4",
+      "stops": [],
+      "selected_sites": {
+        "B58E": true
+      }
+    },
+    {
+      "entry_rva": "B5D0",
+      "end_exclusive_rva": "C150",
+      "baseline_reached": 664,
+      "expanded_candidate_reached": 673,
+      "objdump_equal": 673,
+      "cleanup_candidate": {
+        "push_rva": "C069",
+        "jump_rva": "C06E",
+        "target_rva": "C130",
+        "continuation_rva": "C13A"
+      },
+      "internal_ret_rva": "C139",
+      "epilogue_ret_rva": "C14D",
+      "stops": [],
+      "selected_sites": {}
+    },
+    {
+      "entry_rva": "D200",
+      "end_exclusive_rva": "D330",
+      "baseline_reached": 80,
+      "expanded_candidate_reached": 93,
+      "objdump_equal": 93,
+      "cleanup_candidate": {
+        "push_rva": "D2F6",
+        "jump_rva": "D2FB",
+        "target_rva": "D307",
+        "continuation_rva": "D311"
+      },
+      "internal_ret_rva": "D310",
+      "epilogue_ret_rva": "D32D",
+      "stops": [],
+      "selected_sites": {
+        "D299": true
+      }
+    }
+  ],
+  "totals": {
+    "functions": 9,
+    "baseline_reached": 4081,
+    "expanded_candidate_reached": 4194,
+    "objdump_equal_expanded": 4194,
+    "cleanup_candidates": 9,
+    "newly_reached": 113,
+    "stops": 2
+  },
+  "sql_export": {
+    "name": "dbBingo.sql",
+    "size": 165602,
+    "lines": 3148,
+    "exact_search_case_insensitive": [
+      "AbreDialogoImpressao",
+      "ImprimeNotaAbaixoColorida",
+      "PathFotos",
+      "LayOutPlano"
+    ],
+    "matches": 0,
+    "other_candidates": [
+      {
+        "table": "PARAMEMPRESA",
+        "column": "CD_CLIENTE",
+        "type": "int NULL",
+        "line": 991
+      },
+      {
+        "table": "CadFranquia",
+        "column": "Cd_Franquia",
+        "type": "int NOT NULL",
+        "line": 2298
+      }
+    ],
+    "direct_sql_calls_confirmed": 0
+  },
+  "exact_slot_destinations_confirmed": 0,
+  "semantic_equivalence": false
+}

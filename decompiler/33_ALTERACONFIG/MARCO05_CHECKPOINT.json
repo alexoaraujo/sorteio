@@ -25,10 +25,10 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "validate workflow 26",
-    "trace runtime vtable population",
-    "resolve global 0040E038 consumers",
-    "continue CFG and SQL boundary in parallel with VB6 lab"
+    "Recover SEH and noreturn edges for complete CFG",
+    "Resolve runtime-installed vtables and receiver def-use",
+    "Disambiguate +704 candidates; resolve +6F8/+6FC targets",
+    "Resolve SQL boundary and descriptor consumers"
   ],
   "ci_run": 49376249493,
   "ci_artifact": 16802281718,
@@ -78,6 +78,24 @@
     "descriptor_tables": 4,
     "descriptor_words": 48,
     "exact_slot_destinations_confirmed": 0,
-    "ci": "PENDING"
+    "ci": "PASS",
+    "run_id": 49381177962,
+    "artifact_id": 16804775978,
+    "archive_sha256": "70bac571ccddcce640976502dd83bb35d5a3ef594cca756e60d8dbe9890cb100",
+    "independent_readback": true
+  },
+  "revision6": {
+    "state": "PARTIAL",
+    "evidence": "MARCO05_REV6_AUDIT.json",
+    "local_review": "PASS",
+    "functions": 9,
+    "baseline_reached": 4081,
+    "expanded_candidate_reached": 4194,
+    "objdump_equal_expanded": 4194,
+    "cleanup_candidates": 9,
+    "newly_reached": 113,
+    "stops": 2,
+    "exact_slot_destinations_confirmed": 0,
+    "ci": "NOT_RUN"
   }
 }

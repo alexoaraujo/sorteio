@@ -4,7 +4,7 @@
   "state": "BLOCKED",
   "preparation": "IMPLEMENTED",
   "priority": "P0",
-  "static_ci": "PENDING",
+  "static_ci": "PASS",
   "windows_vm_verified": false,
   "licensed_compiler_verified": false,
   "runtime_verified": false,
@@ -20,5 +20,9 @@
     "approved VB6.EXE SHA256 and x86 runtime",
     "compile smoke test",
     "independent report and output verification"
-  ]
+  ],
+  "static_ci_run_id": 49381177962,
+  "static_ci_artifact_id": 16804775978,
+  "static_ci_archive_sha256": "70bac571ccddcce640976502dd83bb35d5a3ef594cca756e60d8dbe9890cb100",
+  "static_ci_independent_readback": true
 }
