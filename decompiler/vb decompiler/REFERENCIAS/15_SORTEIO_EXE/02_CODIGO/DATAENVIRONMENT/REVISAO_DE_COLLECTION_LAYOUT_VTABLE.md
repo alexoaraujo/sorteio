@@ -14,3 +14,8 @@ Os campos anteriores estavam invertidos: coleção+10h = capacidade DWORD, cole�
 6606C74D lê descriptor arg4+4, tipo low6 e flags; usa arg3 destino, arg2 índice e arg5 controle/saída; ramos de tipos escalares, máscaras de bits, cópia WORD/DWORD, BSTR (OLEAUT32 ord7 SysStringLen, ord4 SysAllocStringLen), interfaces AddRef/QI e flags de callback. Corpo parcial, não equivalência completa. 6606CFF3(obj,index,value): percorre [obj+28h]->[+0]->[+1Ch], empilha descriptor[index],value,index,obj; 6606D00C chama 6606CAFB, RET 0Ch. 6606CAFB começa com layout de descriptor, flags, metadados de objeto; ainda não integralmente reconstruído.
 ## IStream, DSX, MethodLinks
 Revarredura DWORD literal no EXE dos quatro endereços 0040D8FC/004283EC/00428487/0040EDDC: 40 ocorrências; 0040D944 aponta 004283EC, nenhum literal de 0040D8FC ou 00428487; indireção por tabela/offset continua possível. 004D9256 FF91F8060000 receptor [EBP-130h] e argumento &[EBP-A4h], 004D930C FF90FC060000 receptor global 004DC298, ObjectInfo 0040E73C; não promover a DE. 23 DSX pendentes, 32 sites de 11 comandos preservados, nenhum novo callsite confirmado. 2 bases MethodLinks e vínculo stream DE pendentes. 1470 previstas/0 executadas; fontes VB6 funcionais preservadas.
+
+
+## Produtores diretos confirmados
+
+6605A3E8/6605A403 são call sites dentro de 6605A11F. 660A5B6A constrói filho 2Ch e instala vtables 6602D3D8/6602D3C8; 660A5CD0 registra filho por índice e grava parent+18[index], child+34=parent, parent+24. Ver REVISAO_DE_CHILD_COLLECTION_PRODUCERS.md. O vínculo ao descriptor 0040D8FC ainda não está provado.

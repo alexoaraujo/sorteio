@@ -1,0 +1,41 @@
+{
+  "base": "8e7b1aead9691278575f836ca2160b730a77403a",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "enclosing_routine": "6605A11F",
+  "callers": [
+    "6605A425",
+    "6605AC87"
+  ],
+  "call_sites": {
+    "attach_existing": "6605A3E8",
+    "create_child": "6605A403"
+  },
+  "constructor": {
+    "address": "660A5B6A",
+    "heap_size": "0x2C",
+    "heap_flags": "0x8",
+    "ret": "0x0C",
+    "vtables": [
+      "6602D3D8",
+      "6602D3C8"
+    ],
+    "parent_offset": "0x0C",
+    "arg3_offset": "0x14",
+    "arg2_offset": "0x20",
+    "sibling_offset": "0x1C",
+    "parent_child_head_offset": "0x60"
+  },
+  "attach": {
+    "address": "660A5CD0",
+    "ret": "0x8",
+    "count_offset": "0x10",
+    "array_offset": "0x18",
+    "child_index_offset": "0xCC",
+    "child_selector_offset": "0xCE",
+    "backpointer_offset": "0x34",
+    "parent_state_offset": "0x24"
+  },
+  "secondary_iid": "unresolved",
+  "descriptor_0040D8FC_specific_argument": "unproven",
+  "dynamic_execution": false
+}

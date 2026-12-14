@@ -468,3 +468,16 @@ Corrigidos tamanho e blob de origem de Sorteio/MSDERUN.DLL na validação: 13619
 ## Correção final do tamanho PE MSDERUN
 
 O tamanho de arquivo confirmado pelo Git tree é 136192 bytes (blob c5c130af8992bc7558a7863a546f5d4fa3bd965b). Corrigido o relatório/JSON; tamanho do recurso TypeLib continua 4792 bytes.
+
+
+## Produtores diretos da coleção filha resolvidos
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_CHILD_COLLECTION_PRODUCERS.md), [call graph](03_CONTRATOS/DE_CHILD_COLLECTION_PRODUCERS.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_CHILD_COLLECTION_PRODUCERS.json). 6605A3E8/6605A403 são call sites em 6605A11F; 660A5B6A cria filho e 660A5CD0 anexa filho existente. Campos count +10, array +18 e backpointer child+34 confirmados. IID secundário e vínculo específico ao 0040D8FC pendentes.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+1. Identificar IID da segunda interface 6602D3D8/6602D3C8 e significado dos args2/arg3 de 660A5B6A.
+2. Provar se o descriptor 0040D8FC entra em 6605A11F e por qual chamador.
+3. Mapear implementação Load/Init do _HDataEnvironment na MSDERUN.DLL e fechar VARIANT pvtIStream -> vtIStream com ownership.
+4. Resolver consumidor +14h 6610DCCC/6610DD0C e IID do objeto retornado por 660A5D65; 6606D4F3 continua sendo call site slot +30h.
+5. Completar 23 DSX, MethodLinks +6F8/+6FC e executar 1470 avaliações VB6 (0 executadas). Preservar fontes, binários e histórico.

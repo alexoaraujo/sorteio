@@ -1,0 +1,8 @@
+site,target,operation,args,field_effect,status
+6605A3E8,660A5CD0,"register existing child","ESI=child; [EBP+10]=parent-table","parent+18[index]=child; child+34=parent; parent+24 state","verified"
+6605A403,660A5B6A,"construct new child","EBX=parent; [EBP+18]=arg2; [EAX+38]=arg3","child vtables 6602D3D8/6602D3C8; child+0C/+14/+20; parent+60 linked list","verified"
+660A5B6A,66009740,"initialize COM base","ECX=new child","base COM initialization","verified"
+660A5CD0,660A5C58,"grow collection table","parent-table and child index","parent+10 count; parent+18 array growth","verified"
+6605A11F,6605A425,"caller","two shared construction branches","routine called directly","verified"
+6605A11F,6605AC87,"caller","alternate construction path","routine called directly","verified"
+0040D8FC,CLSID,"DataEnvironment class descriptor","CLSID at +2Ch","specific argument linkage to 6605A11F not proven","pending"
