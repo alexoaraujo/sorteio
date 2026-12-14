@@ -3,7 +3,7 @@
   "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
   "exe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
   "signatures_verified": 23,
-  "edges_verified": 18,
+  "edges_verified": 19,
   "shared_dispatcher_raw_refs": 29,
   "message_handler_rel32_candidates": 39,
   "collection_snapshot_verified": true,
