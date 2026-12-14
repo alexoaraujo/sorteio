@@ -629,6 +629,7 @@
     "local_signatures_verified": 4,
     "iat_entries_verified": 2,
     "executed_vb6": 0,
-    "affects_vb6_counts": false
+    "affects_vb6_counts": false,
+    "short_branches_verified": 8
   }
 }

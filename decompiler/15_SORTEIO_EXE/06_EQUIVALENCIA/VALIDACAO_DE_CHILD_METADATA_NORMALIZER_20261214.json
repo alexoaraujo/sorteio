@@ -30,7 +30,47 @@
       "13h"
     ],
     "nominal_types": "unproven",
-    "full_cfg": "partial"
+    "full_cfg": "partial",
+    "branches_verified": [
+      {
+        "site": "6605B5A5",
+        "target": "6605B5BA"
+      },
+      {
+        "site": "6605B5B5",
+        "target": "6605B5C8"
+      },
+      {
+        "site": "6605B5D0",
+        "target": "6605B644"
+      },
+      {
+        "site": "6605B646",
+        "target": "6605B5F8"
+      },
+      {
+        "site": "6605B605",
+        "target": "6605B631"
+      },
+      {
+        "site": "6605B616",
+        "target": "6605B629"
+      },
+      {
+        "site": "6605B627",
+        "target": "6605B631"
+      },
+      {
+        "site": "6605B62F",
+        "target": "6605B5BA"
+      }
+    ],
+    "output_paths": {
+      "classifier": "EAX",
+      "bucket": "[EAX+0Ch]",
+      "guid": "EAX after type check",
+      "hiword_zero": "direct ESI argument to IIDFromString; validity unproven"
+    }
   },
   "descriptor_specific_def_use": "unproven",
   "pending_dsx": 23,
