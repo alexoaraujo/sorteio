@@ -1,0 +1,30 @@
+{
+  "base_commit": "50befa828c7f8519d0346bcfb2981429fc9196e6",
+  "checks": {
+    "blob_matches": true,
+    "all_rel32": true,
+    "rel32_count": 16,
+    "vtable_slot_30": true,
+    "constructor_store": true,
+    "iid_error_info": true,
+    "dsx_34": true,
+    "dsx_23_pending": true,
+    "dsx_11_with_rs": true,
+    "dsx_12_without_rs": true,
+    "dsx_32_sites": true,
+    "methodlinks_2_candidates": true
+  },
+  "static_status": "PASS_CHECKS_LISTED",
+  "local_disassembly": "6 windows objdump, remaining windows raw only",
+  "new_vb6_tests_executed": 0,
+  "historical_vb6_expected": 1470,
+  "historical_vb6_executed": 0,
+  "certified_vas": 0,
+  "dsx_new_sites": 0,
+  "indirect_caller": "OPEN",
+  "advise_callsite": "OPEN",
+  "isscolumn_dispid_10": "OPEN",
+  "istream_producer_to_load": "OPEN",
+  "methodlinks_public_base": "OPEN",
+  "source_projection_compiled": false
+}

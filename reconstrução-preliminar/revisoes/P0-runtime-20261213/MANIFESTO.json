@@ -1,0 +1,19 @@
+{
+  "revision": "P0-runtime-20261213",
+  "base_commit": "50befa828c7f8519d0346bcfb2981429fc9196e6",
+  "originals_preserved": true,
+  "historical_manifest": "reconstrução-preliminar/projeto/laboratorio-sincronizado-v6/06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+  "files": [
+    "RELATORIO.md",
+    "EVIDENCIAS_RUNTIME.json",
+    "DSX_PENDENTES.csv",
+    "METHODLINKS_BASELINE.csv",
+    "analisar_runtime.py",
+    "basRuntimeP0Contratos.bas",
+    "VALIDACAO.json"
+  ],
+  "historical_assessments_expected": 1470,
+  "executed": 0,
+  "certified": 0,
+  "scope": "incremental; no changes to V6 or original binaries"
+}

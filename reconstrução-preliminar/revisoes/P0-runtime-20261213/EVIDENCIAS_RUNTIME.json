@@ -1,0 +1,269 @@
+{
+  "revision": "P0-runtime-20261213",
+  "base_commit": "50befa828c7f8519d0346bcfb2981429fc9196e6",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "image_base": "66000000",
+  "windows": [
+    {
+      "va": "660DA398",
+      "end_exclusive": "660DA47E",
+      "file_offset": 893848,
+      "hex": "558BEC53568B750C578BD9668B46026689450C8A450C83E00F83E8040F8481000000487557F6450D017551F6450C807406F6450D0274458BCEE8E60900008BF88B45148BCBFF30FF750856E8E00DF4FF8BD8668B4702A82074268D45145056E839FFFFFF85C07C658B4514505753E89E15000085C07C568B4510FF0033C0EB4DA840740B8BCEE8C60900008B00EBDCA880740C8BCEE8970900000FB700EBCC33C0EBC88B45148BCBFF30FF750856E87D0DF4FF8BF80FB74608506A00FF15081A006685C08907750CB80E0007805F5E5B5DC210000FB74E08516A0050E8AD78000083C40CEB91"
+    },
+    {
+      "va": "6601B1F8",
+      "end_exclusive": "6601B243",
+      "file_offset": 111096,
+      "hex": "558BEC51568BF18A4602240F3C050F844E5E00008A4602240F3C050F84555E000033C08A4E0280E10F80F9050F845A5E0000668B4E0250668B460266894DFCFF75FC50E8030000005EC9C3"
+    },
+    {
+      "va": "660D8351",
+      "end_exclusive": "660D83F1",
+      "file_offset": 885585,
+      "hex": "558BEC51518D45FC50FF15141A006685C00F8C85000000568B75088B461885C0740756FFD0836618008B45FC6838AB0166508B08FF510C8B45FCFF76048B0850FF51108B45FCFF76088B0850FF51148B45FCFF760C8B0850FF51188B45FCFF76108B0850FF511C8B45FC8D55F85268A00903668B0850FF1185C07C14FF75F86A00FF15041A00668B45F8508B08FF51088B45FC508B08FF510833C05EC9C20400"
+    },
+    {
+      "va": "6600E194",
+      "end_exclusive": "6600E1BF",
+      "file_offset": 57748,
+      "hex": "578B7C240885FF741E568B35E8190066FF7704FFD6FF7708FFD6FF770CFFD66A0833C0595EF3AB5FC20400"
+    },
+    {
+      "va": "660850C6",
+      "end_exclusive": "6608511A",
+      "file_offset": 544966,
+      "hex": "568BF1FF74240CFF74240CE8D642FEFF8BCEC70688AE0266C7460478AE0266C7460C68AE0266C7461058AE0266C7461440AE0266C7461828AE0266C7461C18AE0266C7462008AE0266E84CFFFFFF8BC65EC20800"
+    },
+    {
+      "va": "660851EF",
+      "end_exclusive": "6608522A",
+      "file_offset": 545263,
+      "hex": "558BEC837D082D741D837D0844FF750C740CFF7508E881F6FAFF5DC2080051E887FBFFFFEBF4FF750C51E81BF9FEFF85C074E750E8C3C4FCFFEBDF"
+    },
+    {
+      "va": "6602105A",
+      "end_exclusive": "6602108D",
+      "file_offset": 135258,
+      "hex": "F64603010F85A8A1FFFFE8539D0B00E99EA1FFFFF64603010F85A1A1FFFF8BCEE83D9D0B00E997A1FFFF668B4E08E9A1A1FFFF"
+    },
+    {
+      "va": "6601B243",
+      "end_exclusive": "6601B27B",
+      "file_offset": 111171,
+      "hex": "558BEC538B5D0833C956F6C7040F855B5900008AC36A0A83E00F5A483BC20F870B5A0000FF2485B0B20166F6C7200F85425900006A04583B"
+    }
+  ],
+  "rel32": [
+    {
+      "site": "660DA3D1",
+      "target": "660DADBC",
+      "hex": "E8E6090000",
+      "pass": true
+    },
+    {
+      "site": "660DA3E3",
+      "target": "6601B1C8",
+      "hex": "E8E00DF4FF",
+      "pass": true
+    },
+    {
+      "site": "660DA3F7",
+      "target": "660DA335",
+      "hex": "E839FFFFFF",
+      "pass": true
+    },
+    {
+      "site": "660DA406",
+      "target": "660DB9A9",
+      "hex": "E89E150000",
+      "pass": true
+    },
+    {
+      "site": "660DA41E",
+      "target": "660DADE9",
+      "hex": "E8C6090000",
+      "pass": true
+    },
+    {
+      "site": "660DA42D",
+      "target": "660DADC9",
+      "hex": "E897090000",
+      "pass": true
+    },
+    {
+      "site": "660DA446",
+      "target": "6601B1C8",
+      "hex": "E87D0DF4FF",
+      "pass": true
+    },
+    {
+      "site": "660DA474",
+      "target": "660E1D26",
+      "hex": "E8AD780000",
+      "pass": true
+    },
+    {
+      "site": "6601B23B",
+      "target": "6601B243",
+      "hex": "E803000000",
+      "pass": true
+    },
+    {
+      "site": "660850D1",
+      "target": "660693AC",
+      "hex": "E8D642FEFF",
+      "pass": true
+    },
+    {
+      "site": "6608510F",
+      "target": "66085060",
+      "hex": "E84CFFFFFF",
+      "pass": true
+    },
+    {
+      "site": "6608515D",
+      "target": "660850C6",
+      "hex": "E864FFFFFF",
+      "pass": true
+    },
+    {
+      "site": "66085204",
+      "target": "6603488A",
+      "hex": "E881F6FAFF",
+      "pass": true
+    },
+    {
+      "site": "6608520E",
+      "target": "66084D9A",
+      "hex": "E887FBFFFF",
+      "pass": true
+    },
+    {
+      "site": "66085219",
+      "target": "66074B39",
+      "hex": "E81BF9FEFF",
+      "pass": true
+    },
+    {
+      "site": "66085223",
+      "target": "660516EB",
+      "hex": "E8C3C4FCFF",
+      "pass": true
+    }
+  ],
+  "vtable": [
+    {
+      "offset": "0",
+      "target": "66069877"
+    },
+    {
+      "offset": "4",
+      "target": "66034B01"
+    },
+    {
+      "offset": "8",
+      "target": "66034B3A"
+    },
+    {
+      "offset": "C",
+      "target": "660697E8"
+    },
+    {
+      "offset": "10",
+      "target": "6606981E"
+    },
+    {
+      "offset": "14",
+      "target": "660694D8"
+    },
+    {
+      "offset": "18",
+      "target": "6606965E"
+    },
+    {
+      "offset": "1C",
+      "target": "660683D6"
+    },
+    {
+      "offset": "20",
+      "target": "66033393"
+    },
+    {
+      "offset": "24",
+      "target": "6608517D"
+    },
+    {
+      "offset": "28",
+      "target": "660851B6"
+    },
+    {
+      "offset": "2C",
+      "target": "6607F99D"
+    },
+    {
+      "offset": "30",
+      "target": "660851EF"
+    },
+    {
+      "offset": "34",
+      "target": "66089E25"
+    },
+    {
+      "offset": "38",
+      "target": "6608522A"
+    },
+    {
+      "offset": "3C",
+      "target": "6608511A"
+    }
+  ],
+  "iat": [
+    {
+      "address": "66001A08",
+      "ordinal": 4,
+      "name": "SysAllocStringLen"
+    },
+    {
+      "address": "660019E8",
+      "ordinal": 6,
+      "name": "SysFreeString"
+    },
+    {
+      "address": "66001A04",
+      "ordinal": 201,
+      "name": "SetErrorInfo"
+    },
+    {
+      "address": "66001A14",
+      "ordinal": 202,
+      "name": "CreateErrorInfo"
+    }
+  ],
+  "oleaut32_blob": "32fea239ac0fdd4cad7d8b8f344da42b77fecfad",
+  "iid_error_info": {
+    "va": "660309A0",
+    "hex": "20B1F21C7D541B108E6508002B2BD119"
+  },
+  "stream_candidates": {
+    "MSVBVM60": {
+      "iat": "66001948",
+      "sites": [
+        "6607A046",
+        "6607CA92",
+        "6607CC1F",
+        "6608ACCC",
+        "6609FA89",
+        "660C2967"
+      ]
+    },
+    "MSDERUN": {
+      "iat": "572121D4",
+      "sites": [
+        "5720518D",
+        "572052DD",
+        "57205643"
+      ]
+    }
+  },
+  "note": "IStream: candidatos de encoding FF15/FF25, nao def-use comprovado. Janelas sao limites locais; 6601B1F8 possui tres desvios fora da janela."
+}

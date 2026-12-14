@@ -8,3 +8,9 @@
 - 34/34 IDs de comando e 19/19 de Recordset elegíveis ao ramo >=1000; 11/34 comandos e 32 sites previamente corroborados, 23 pendentes (11 com Recordset, 12 sem). Nenhum novo site certificado.
 - Próximo: produtor da tabela em Load/Init e parser DSX; correlacionar registros reais, seguir 5720334A/57203627 e 57201465, resolver +6F8/+6FC. Depois ampliar sites DSX por def-use. Não executar SQL nem alterar originais.
 - 1470 avaliações VB6 previstas; 0 executadas e 0 VAs certificadas. Corpos de negócio e T-SQL não recuperados por esta revisão.
+
+## Revisão incremental P0 — runtime, 13/12/2026
+
+- [Relatório](revisoes/P0-runtime-20261213/RELATORIO.md), [bytes/rel32](revisoes/P0-runtime-20261213/EVIDENCIAS_RUNTIME.json), [validação](revisoes/P0-runtime-20261213/VALIDACAO.json), [manifesto](revisoes/P0-runtime-20261213/MANIFESTO.json), [código de contratos](revisoes/P0-runtime-20261213/basRuntimeP0Contratos.bas), [reprodutor](revisoes/P0-runtime-20261213/analisar_runtime.py).
+- Cinco corpos desmontados e slot 6602AE88+30h=660851EF; 16/16 CALL rel32 confirmados. 660D8351 constrói IErrorInfo; 6600E194 libera três BSTRs e zera 32 bytes. 23 DSX pendentes, dois slots MethodLinks candidatos. Zero novos sites DSX, zero VAs certificadas, 1470 avaliações VB6 previstas, 0 executadas.
+- Próximo: fechar chamador indireto do slot 30h, receptor e cookie Advise, ISSColumn DISPID 10h (não offset 10h), def-use do IStream até Load/Init, casos residuais 6602105A/6E/84 e 6601B243, 11 recordsets/12 comandos DSX, base pública MethodLinks. Não promover equivalência sem evidência.
