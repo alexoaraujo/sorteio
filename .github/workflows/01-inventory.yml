@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Unit tests
@@ -27,7 +27,7 @@ jobs:
         run: python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
       - name: Build read-only index
         run: python decompiler/16_AUTOMACAO/recovery_engine.py --out "$RUNNER_TEMP/recovery"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: recovery-inventory
           path: ${{ runner.temp }}/recovery/
