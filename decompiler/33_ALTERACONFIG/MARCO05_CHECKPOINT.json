@@ -25,10 +25,11 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "Validate workflow 27 and its readback",
-    "Trace runtime installation of vtables and resolve +704/+6F8/+6FC",
-    "Recover exact exceptional transfer conditions and stack behavior",
-    "Resolve global 0040E038 consumers and SQL boundary"
+    "Verify workflow 28 installer and slots against original PE bytes",
+    "Expand receiver def-use for other indirect calls",
+    "Prove unwind conditions and stack behavior",
+    "Resolve global 0040E038 consumers and SQL boundary",
+    "Continue licensed VB6 lab"
   ],
   "ci_run": 49376249493,
   "ci_artifact": 16802281718,
@@ -101,7 +102,7 @@
   "revision7": {
     "state": "PARTIAL",
     "local_review": "PASS",
-    "ci": "PENDING",
+    "ci": "PASS",
     "evidence": "MARCO05_REV7_SEH.json",
     "prior": 4194,
     "normal": 4192,
@@ -113,6 +114,21 @@
     "handler_seeded_stops": 0,
     "handler_seeded_objdump_equal": 4948,
     "overflow_branches": 8,
-    "exact_slot_destinations_confirmed": 0
+    "exact_slot_destinations_confirmed": 0,
+    "run_id": 49383218243,
+    "artifact_id": 16804454505,
+    "archive_sha256": "a2c2392620f36ea41d48d3f0c0c60bbaceb6215699678012135cc84fa1b6998d",
+    "independent_readback": true
+  },
+  "exact_slot_destinations_confirmed": 5,
+  "revision8": {
+    "state": "PARTIAL",
+    "ci": "PENDING",
+    "evidence": "MARCO05_REV8_VTABLES.json",
+    "static_slots": 14,
+    "exact_slot_destinations_confirmed": 5,
+    "priority_calls": 12,
+    "confirmed_global_consumers": 0,
+    "reviewed_steps": 11
   }
 }

@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Verify SEH CI; prioritize runtime vtable initialization, full exception semantics and descriptor consumers",
+    "next": "Verify static vtable installer in CI; expand remaining receiver def-use and global consumers; SQL and equivalence remain open",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -322,7 +322,7 @@
       "revision3_ci": "PASS",
       "configuration_descriptor_pairs": 10,
       "additional_descriptor_keys": 4,
-      "exact_slot_destinations_confirmed": 0,
+      "exact_slot_destinations_confirmed": 5,
       "revision3_run_id": 49378794348,
       "revision3_artifact_id": 16801619158,
       "revision4_state": "PARTIAL",
@@ -336,11 +336,17 @@
       "cleanup_candidates": 9,
       "expanded_candidate_instructions": 4194,
       "revision7_state": "PARTIAL",
-      "revision7_ci": "PENDING",
+      "revision7_ci": "PASS",
       "handler_entries": 6,
       "handler_seeded_instructions": 4948,
       "normal_stops": 0,
-      "overflow_branches": 8
+      "overflow_branches": 8,
+      "revision7_artifact_id": 16804454505,
+      "revision8_ci": "PENDING",
+      "static_slots": 14,
+      "priority_calls_static_targets": 12,
+      "confirmed_global_consumers": 0,
+      "reviewed_steps": 11
     },
     "marco06": {
       "state": "BLOCKED",

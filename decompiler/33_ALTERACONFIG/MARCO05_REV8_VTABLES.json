@@ -1,0 +1,484 @@
+{
+  "source_commit": "e02c589816aae21594d53a77800cd9f625fefaf9",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "runtime_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+  "prior_ci": {
+    "run_id": 49383218243,
+    "artifact_id": 16804454505,
+    "archive_sha256": "a2c2392620f36ea41d48d3f0c0c60bbaceb6215699678012135cc84fa1b6998d",
+    "independent_readback": true
+  },
+  "installer_rva": 827785,
+  "installer_call_rva": 830275,
+  "object_vtable_publication_rva": 830387,
+  "tables": [
+    {
+      "name": "frmConfigura",
+      "descriptor": 11648,
+      "secondary_descriptor": 28564,
+      "source": 12776,
+      "storage": 60344,
+      "methods": [
+        {
+          "slot": 1784,
+          "source_rva": 12776,
+          "jump_rva": 15463,
+          "body_rva": 42416,
+          "name": "CRIPTO",
+          "destination_rva": 62140
+        },
+        {
+          "slot": 1788,
+          "source_rva": 12780,
+          "jump_rva": 15424,
+          "body_rva": 29168,
+          "name": "cmdOk_Click",
+          "destination_rva": 62144
+        },
+        {
+          "slot": 1792,
+          "source_rva": 12784,
+          "jump_rva": 15437,
+          "body_rva": 33840,
+          "name": "Form_Load",
+          "destination_rva": 62148
+        },
+        {
+          "slot": 1796,
+          "source_rva": 12788,
+          "jump_rva": 15450,
+          "body_rva": 35744,
+          "name": "RecuperaRegistro",
+          "destination_rva": 62152
+        },
+        {
+          "slot": 1800,
+          "source_rva": 12792,
+          "jump_rva": 15476,
+          "body_rva": 43824,
+          "name": "optLoto_Click",
+          "destination_rva": 62156
+        },
+        {
+          "slot": 1804,
+          "source_rva": 12796,
+          "jump_rva": 15489,
+          "body_rva": 44592,
+          "name": "optLotoMania_Click",
+          "destination_rva": 62160
+        },
+        {
+          "slot": 1808,
+          "source_rva": 12800,
+          "jump_rva": 15502,
+          "body_rva": 45360,
+          "name": null,
+          "destination_rva": 62164
+        }
+      ],
+      "count": 7,
+      "base_stub_count": 439,
+      "vtable_rva": 60356
+    },
+    {
+      "name": "frmVBGuard",
+      "descriptor": 9952,
+      "secondary_descriptor": 28628,
+      "source": 10540,
+      "storage": 58520,
+      "methods": [
+        {
+          "slot": 1784,
+          "source_rva": 10540,
+          "jump_rva": 11603,
+          "body_rva": 54064,
+          "name": null,
+          "destination_rva": 60316
+        },
+        {
+          "slot": 1788,
+          "source_rva": 10544,
+          "jump_rva": 11616,
+          "body_rva": 54384,
+          "name": null,
+          "destination_rva": 60320
+        },
+        {
+          "slot": 1792,
+          "source_rva": 10548,
+          "jump_rva": 11564,
+          "body_rva": 50992,
+          "name": null,
+          "destination_rva": 60324
+        },
+        {
+          "slot": 1796,
+          "source_rva": 10552,
+          "jump_rva": 11577,
+          "body_rva": 52864,
+          "name": null,
+          "destination_rva": 60328
+        },
+        {
+          "slot": 1800,
+          "source_rva": 10556,
+          "jump_rva": 11590,
+          "body_rva": 53760,
+          "name": null,
+          "destination_rva": 60332
+        },
+        {
+          "slot": 1804,
+          "source_rva": 10560,
+          "jump_rva": 11629,
+          "body_rva": 54576,
+          "name": null,
+          "destination_rva": 60336
+        },
+        {
+          "slot": 1808,
+          "source_rva": 10564,
+          "jump_rva": 11642,
+          "body_rva": 54720,
+          "name": null,
+          "destination_rva": 60340
+        }
+      ],
+      "count": 7,
+      "base_stub_count": 439,
+      "vtable_rva": 58532
+    }
+  ],
+  "calls": [
+    {
+      "rva": 35058,
+      "table": "frmConfigura",
+      "slot": 1796,
+      "bytes": "ff9204070000",
+      "static_target_rva": 35744
+    },
+    {
+      "rva": 43947,
+      "table": "frmConfigura",
+      "slot": 1796,
+      "bytes": "ff9004070000",
+      "static_target_rva": 35744
+    },
+    {
+      "rva": 44715,
+      "table": "frmConfigura",
+      "slot": 1796,
+      "bytes": "ff9004070000",
+      "static_target_rva": 35744
+    },
+    {
+      "rva": 53913,
+      "table": "frmVBGuard",
+      "slot": 1796,
+      "bytes": "ff9004070000",
+      "static_target_rva": 52864
+    },
+    {
+      "rva": 29970,
+      "table": "frmConfigura",
+      "slot": 1784,
+      "bytes": "ff91f8060000",
+      "static_target_rva": 42416
+    },
+    {
+      "rva": 30283,
+      "table": "frmConfigura",
+      "slot": 1784,
+      "bytes": "ff91f8060000",
+      "static_target_rva": 42416
+    },
+    {
+      "rva": 36451,
+      "table": "frmConfigura",
+      "slot": 1784,
+      "bytes": "ff92f8060000",
+      "static_target_rva": 42416
+    },
+    {
+      "rva": 36723,
+      "table": "frmConfigura",
+      "slot": 1784,
+      "bytes": "ff92f8060000",
+      "static_target_rva": 42416
+    },
+    {
+      "rva": 39972,
+      "table": "frmConfigura",
+      "slot": 1784,
+      "bytes": "ff92f8060000",
+      "static_target_rva": 42416
+    },
+    {
+      "rva": 40232,
+      "table": "frmConfigura",
+      "slot": 1784,
+      "bytes": "ff92f8060000",
+      "static_target_rva": 42416
+    },
+    {
+      "rva": 48691,
+      "table": "frmVBGuard",
+      "slot": 1784,
+      "bytes": "ff91f8060000",
+      "static_target_rva": 54064
+    },
+    {
+      "rva": 48873,
+      "table": "frmVBGuard",
+      "slot": 1788,
+      "bytes": "ff90fc060000",
+      "static_target_rva": 54384
+    }
+  ],
+  "runtime_checks": [
+    {
+      "rva": 827785,
+      "bytes": "56"
+    },
+    {
+      "rva": 827786,
+      "bytes": "8b7108"
+    },
+    {
+      "rva": 827790,
+      "bytes": "0fb75662"
+    },
+    {
+      "rva": 827794,
+      "bytes": "8b466c"
+    },
+    {
+      "rva": 827797,
+      "bytes": "83c207"
+    },
+    {
+      "rva": 827810,
+      "bytes": "c7400c906b0066"
+    },
+    {
+      "rva": 827852,
+      "bytes": "c740246fa00c66"
+    },
+    {
+      "rva": 827873,
+      "bytes": "8919"
+    },
+    {
+      "rva": 827875,
+      "bytes": "83c104"
+    },
+    {
+      "rva": 827878,
+      "bytes": "83c308"
+    },
+    {
+      "rva": 827885,
+      "bytes": "0fb74e60"
+    },
+    {
+      "rva": 827889,
+      "bytes": "8b7668"
+    },
+    {
+      "rva": 827892,
+      "bytes": "8d7c900c"
+    },
+    {
+      "rva": 827896,
+      "bytes": "c1e102"
+    },
+    {
+      "rva": 827904,
+      "bytes": "f3a5"
+    },
+    {
+      "rva": 830275,
+      "bytes": "e841f6ffff"
+    },
+    {
+      "rva": 830306,
+      "bytes": "8b440808"
+    },
+    {
+      "rva": 830378,
+      "bytes": "8b436c"
+    },
+    {
+      "rva": 830383,
+      "bytes": "83c00c"
+    },
+    {
+      "rva": 830387,
+      "bytes": "8906"
+    },
+    {
+      "rva": 934055,
+      "bytes": "8b4a10"
+    },
+    {
+      "rva": 934068,
+      "bytes": "8b5814"
+    },
+    {
+      "rva": 934071,
+      "bytes": "3b1f"
+    },
+    {
+      "rva": 934078,
+      "bytes": "83c708"
+    },
+    {
+      "rva": 934125,
+      "bytes": "8b4cf108"
+    },
+    {
+      "rva": 934110,
+      "bytes": "e8c9fc0100"
+    },
+    {
+      "rva": 1064367,
+      "bytes": "8b4d14"
+    },
+    {
+      "rva": 1064370,
+      "bytes": "8b5d08"
+    },
+    {
+      "rva": 1064373,
+      "bytes": "8b6510"
+    },
+    {
+      "rva": 1064376,
+      "bytes": "8b6d0c"
+    },
+    {
+      "rva": 1064379,
+      "bytes": "ffd1"
+    },
+    {
+      "rva": 1064381,
+      "bytes": "ffe3"
+    },
+    {
+      "rva": 933749,
+      "bytes": "f60608"
+    },
+    {
+      "rva": 933760,
+      "bytes": "f60604"
+    },
+    {
+      "rva": 933780,
+      "bytes": "e8fcfd0100"
+    },
+    {
+      "rva": 933791,
+      "bytes": "f60602"
+    },
+    {
+      "rva": 933811,
+      "bytes": "e8ddfd0100"
+    },
+    {
+      "rva": 933828,
+      "bytes": "895f10"
+    },
+    {
+      "rva": 933835,
+      "bytes": "c21400"
+    },
+    {
+      "rva": 1064348,
+      "bytes": "8b4508"
+    },
+    {
+      "rva": 1064351,
+      "bytes": "8b6d0c"
+    },
+    {
+      "rva": 1064354,
+      "bytes": "ffd0"
+    },
+    {
+      "rva": 1064361,
+      "bytes": "c20800"
+    }
+  ],
+  "seh": {
+    "selector": 934029,
+    "table_offset": 16,
+    "active_label_offset": 20,
+    "record_stride": 8,
+    "transfer": 1064364,
+    "transfer_stack_order": [
+      "destination",
+      "restored_ebp",
+      "restored_esp",
+      "callback"
+    ],
+    "cleanup": 933703,
+    "cleanup_callback": 1064341,
+    "cleanup_flags": [
+      8,
+      4,
+      2
+    ],
+    "callee_cleanup": 20,
+    "scope": "static instruction contracts; no full unwind proof"
+  },
+  "global_array": {
+    "rva": 57400,
+    "producer": 45360,
+    "producer_slot": 1808,
+    "assignment_rva": 46478,
+    "absolute_operand_offsets": [
+      46474
+    ],
+    "project_global_base": 57352,
+    "project_info_pointer_rva": 9404,
+    "relative_offset": 48,
+    "confirmed_consumers": 0
+  },
+  "sql": {
+    "file": "dbBingo.sql",
+    "size": 165602,
+    "lines": 3148,
+    "exact_missing": [
+      "AbreDialogoImpressao",
+      "ImprimeNotaAbaixoColorida",
+      "PathFotos",
+      "LayOutPlano",
+      "StrConexao",
+      "Nm_Server",
+      "Nm_Database"
+    ],
+    "create_proc_view_function_trigger_matches": 0,
+    "nominal_candidates": [
+      {
+        "table": "PARAMEMPRESA",
+        "column": "CD_CLIENTE",
+        "line": 991
+      },
+      {
+        "table": "CadFranquia",
+        "column": "Cd_Franquia",
+        "line": 2298
+      }
+    ],
+    "direct_sql_calls_confirmed": 0
+  },
+  "metrics": {
+    "reviewed_steps": 11,
+    "static_slots": 14,
+    "priority_slot_groups": 5,
+    "priority_calls": 12,
+    "complete_interface_identities": 0,
+    "dynamic_validation": false
+  },
+  "semantic_equivalence": false
+}
