@@ -292,3 +292,12 @@ Rastrear origem do buffer e objeto em 6607CD25/6604556F/660751D6 até registro 0
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear helper de stream em 66045534, flags/callers 66044A97/66044CA4, origem dos buffers de 66074D25/6607CE8E até 0040D8FC. Localizar builder real do designer, confirmar MethodLinks e def-use dos 23 DSX. Preservar demais prioridades e fontes funcionais até prova.
+
+
+## Revisão correção helper e aliases DE
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_STREAM_ALIASES.md), [edges](03_CONTRATOS/DE_STREAM_ALIAS_EDGES.csv), [assinaturas](03_CONTRATOS/DE_STREAM_ALIAS_SIGNATURES.csv), [scan](03_CONTRATOS/DE_PENDING_DWORD_SCAN.csv), [slots](03_CONTRATOS/DE_METHODLINK_SLOT_CANDIDATES.csv), [late calls](03_CONTRATOS/DE_LATE_CALL_CANDIDATES.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_STREAM_ALIASES.json). Corrigido 66045534 -> 66054389 (AddRef, não cria stream); 66044389 construtor distinto. 9 xrefs helper, 99 coincidências DWORD, 142 candidatos late call, 3 slots (2 outros ObjectInfo). 23 comandos e +6F8/+6FC pendentes, 1470/0 VB6.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear origem do IStream por 660454BC/66074D0B, desmontar 660693AC/660CAAD9/660CAC71, resolver receptor 004D9256, analisar 142 late calls e 99 coincidências com decoder alinhado; vincular 0040D8FC e confirmar MethodLinks. Preservar fontes funcionais até prova.

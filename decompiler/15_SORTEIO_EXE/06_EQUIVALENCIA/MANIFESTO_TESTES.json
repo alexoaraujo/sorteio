@@ -535,5 +535,13 @@
     "checks": 8,
     "executed_vb6": 0,
     "affects_vb6_counts": false
+  },
+  "static_de_stream_aliases": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_STREAM_ALIASES.json",
+    "checks": 10,
+    "signatures_verified": 9,
+    "edges_verified": 10,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
   }
 }
