@@ -5,6 +5,9 @@ on:
     branches: [decompiler]
     paths:
       - 'decompiler/sorteio_original/**'
+      - 'decompiler/utilitários/**'
+      - 'decompiler/00_INVENTARIO/MANIFESTO_SHA256.txt'
+      - 'decompiler/33_ALTERACONFIG/**'
       - 'decompiler/15_SORTEIO_EXE/**'
       - 'decompiler/16_AUTOMACAO/**'
       - '.github/workflows/01-inventory.yml'

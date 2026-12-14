@@ -28,3 +28,6 @@ A verificação de versões Python compara os metadados de distribuição com os
 
 ## Marco 02 — custódia por fase
 Ver `PEOS_MARCO_02_CUSTODIA.md`. O comando batch agora exige `--target` e `--phase`; a fase decompilation exige checkpoint disassembly do mesmo commit. O workflow publica três checkpoints por alvo e valida todos em custody. Retomada seletiva por job; sem restauro automático entre runners.
+
+## Marco 01 — extensão AlteraConfig
+O motor valida o utilitário relocado contra a entrada histórica `Utilitarios/AlteraConfig.exe` do manifesto SHA-256, com PE32/RVA e identidade por hash. Publica `utilities.json` e tabela SQLite `utility_binaries`, sem misturar endereços ou alterar `binary_count` do acervo Sorteio. `combined_binary_count` soma os dois escopos. Falha se o hash divergir; a evidência estática não certifica equivalência nem execução. Ver `33_ALTERACONFIG/MARCO01_CHECKPOINT.json`.

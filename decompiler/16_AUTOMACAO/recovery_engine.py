@@ -66,6 +66,29 @@ def safe_source(root, name):
     require(p.is_relative_to(root.resolve()) and p.is_file(), f"invalid reference {name}")
     return p
 
+def utility_inventory(root):
+    """Verify the relocated utility against the historical archive manifest."""
+    historical = "Utilitarios/AlteraConfig.exe"
+    current = "decompiler/utilitários/AlteraConfig.exe"
+    manifest = root / "decompiler/00_INVENTARIO/MANIFESTO_SHA256.txt"
+    matches = [line.split(maxsplit=1)[0] for line in manifest.read_text(encoding="utf-8-sig").splitlines()
+               if len(line.split(maxsplit=1)) == 2 and line.split(maxsplit=1)[1] == historical]
+    require(len(matches) == 1 and re.fullmatch(r"[0-9a-f]{64}", matches[0]), "utility manifest entry invalid")
+    path = safe_source(root, current)
+    actual = digest(path)
+    require(actual == matches[0], "AlteraConfig SHA-256 mismatch")
+    base, image_size = pe_identity(path)
+    with path.open("rb") as f:
+        f.seek(0x3c)
+        offset = struct.unpack("<I", f.read(4))[0]
+        f.seek(offset + 24 + 16)
+        entry = struct.unpack("<I", f.read(4))[0]
+    require(0 <= entry < image_size, "utility entry outside image")
+    return [{"path": current, "historical_path": historical, "sha256": actual,
+             "size": path.stat().st_size, "image_base": base, "image_size": image_size,
+             "entry_rva": entry, "component_id": f"{actual}:AlteraConfig.exe:{entry:08X}",
+             "custody": "verified", "semantic_status": "partial"}]
+
 def build(root, out):
     root = root.resolve()
     d = root / "decompiler/15_SORTEIO_EXE"
@@ -76,6 +99,7 @@ def build(root, out):
     binaries = [{"path": p.relative_to(root).as_posix(), "sha256": digest(p), "size": p.stat().st_size}
                 for p in sorted((root / "decompiler/sorteio_original").rglob("*"))
                 if p.is_file() and p.suffix.lower() in {".exe", ".dll", ".ocx", ".tlb"}]
+    utilities = utility_inventory(root)
     procedures = keyed(rows(inv / "PROGRESSO_RECONSTRUCAO.csv"), "entry_va")
     index = keyed(rows(inv / "PROCEDIMENTOS_A.csv") + rows(inv / "PROCEDIMENTOS_B.csv"), "entry_va")
     require(procedures.keys() == index.keys(), "procedure inventory mismatch")
@@ -137,7 +161,8 @@ def build(root, out):
         "assertion_sites": manifest["assertion_sites"], "expected_evaluations": expected,
         "compiled_reported": manifest["compiled"], "executed_reported": manifest["executed"],
         "equivalence_certified_reported": manifest["original_equivalence_certified"],
-        "binary_count": len(binaries), "original_sha256": exe_hash,
+        "binary_count": len(binaries), "utility_binary_count": len(utilities),
+        "combined_binary_count": len(binaries) + len(utilities), "original_sha256": exe_hash,
         "warning": "Historical status is not a certified maturity level or new execution."
     }
     try:
@@ -162,6 +187,7 @@ def build(root, out):
             db.executescript("""
                 PRAGMA foreign_keys=ON;
                 CREATE TABLE binaries(path TEXT PRIMARY KEY, sha256 TEXT NOT NULL, size INTEGER NOT NULL);
+                CREATE TABLE utility_binaries(path TEXT PRIMARY KEY, sha256 TEXT NOT NULL, size INTEGER NOT NULL, data TEXT NOT NULL);
                 CREATE TABLE procedures(component_id TEXT PRIMARY KEY, binary_sha256 TEXT NOT NULL,
                     rva INTEGER NOT NULL, va TEXT NOT NULL, module TEXT NOT NULL, status TEXT NOT NULL, data TEXT NOT NULL);
                 CREATE TABLE dsx(dispid TEXT PRIMARY KEY, classification TEXT NOT NULL, data TEXT NOT NULL);
@@ -175,6 +201,7 @@ def build(root, out):
             """)
             pack = lambda x: json.dumps(x, ensure_ascii=False, sort_keys=True)
             db.executemany("INSERT INTO binaries VALUES(?,?,?)", ((r["path"],r["sha256"],r["size"]) for r in binaries))
+            db.executemany("INSERT INTO utility_binaries VALUES(?,?,?,?)", ((r["path"],r["sha256"],r["size"],pack(r)) for r in utilities))
             db.executemany("INSERT INTO procedures VALUES(?,?,?,?,?,?,?)", ((r["component_id"],exe_hash,r["rva"],r["entry_va"],r["module"],r["status"],pack(r)) for r in records))
             db.executemany("INSERT INTO dsx VALUES(?,?,?)", ((r["command_dispid"],r["classification"],pack(r)) for r in dsx))
             db.executemany("INSERT INTO dsx_parameters VALUES(?,?,?)", ((r["command_dispid"],r["position"],pack(r)) for r in params))
@@ -196,7 +223,7 @@ def build(root, out):
         finally:
             db.close()
         for name, obj in {"summary.json":summary, "components.json":records, "binaries.json":binaries,
-                          "dsx.json":dsx, "pending_tasks.json":pending}.items():
+                          "dsx.json":dsx, "utilities.json":utilities, "pending_tasks.json":pending}.items():
             (stage / name).write_text(json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True)+"\n",encoding="utf-8")
         for p in sorted(stage.iterdir()):
             p.replace(out / p.name)

@@ -1,0 +1,47 @@
+{
+  "milestone": "01",
+  "component": "AlteraConfig.exe",
+  "observed_commit": "40ce91986cb645e088089a515491e49302f6ac8f",
+  "origin": {
+    "repo": "alexoaraujo/loto",
+    "commit": "53e5e573a06f91397d48d923c377052b27e44139",
+    "path": "Utilitarios/AlteraConfig.exe"
+  },
+  "path": "decompiler/utilitários/AlteraConfig.exe",
+  "blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+  "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "expected_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "sha256_matches": true,
+  "size": 65536,
+  "pe": {
+    "machine": 332,
+    "magic": 267,
+    "subsystem": 2,
+    "image_base": 4194304,
+    "image_size": 69632,
+    "entry_rva": 7528,
+    "entry_va": 4201832
+  },
+  "checks": {
+    "source_blob_match": "PASS",
+    "historical_sha256": "PASS",
+    "byte_count": "PASS",
+    "pe32_x86": "PASS",
+    "entry_rva_bounds": "PASS",
+    "ci": "PENDING",
+    "semantic_equivalence": "HOLD"
+  },
+  "method": "Independent SHA-256 over decoded Git blob; SHA-256 implementation checked against abc test vector. PE fields read from same bytes. Existing Python engine integration to be validated by CI.",
+  "dbbingo": {
+    "export": "Projeto_Auditoria / dbBingo_Data",
+    "live": "NOT_FOUND",
+    "confirmed_direct_sql_calls": 0,
+    "semantic_mapping": "CadFranquia email fields only, direct access not proved"
+  },
+  "next": [
+    "CI readback",
+    "Marco 02 disassembly",
+    "VB6 metadata and CFG",
+    "resolve META.INI/registry and SQL contracts"
+  ]
+}
