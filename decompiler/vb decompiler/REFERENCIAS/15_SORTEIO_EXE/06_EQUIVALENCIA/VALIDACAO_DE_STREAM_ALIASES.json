@@ -1,0 +1,25 @@
+{
+  "base_commit": "d249beb44b003621934bc4aee754fd237443997e",
+  "checks": {
+    "edges": true,
+    "signatures": true,
+    "pending": true,
+    "ids": true,
+    "raw_hits": true,
+    "immediate_forms": true,
+    "slots": true,
+    "helper_xrefs": true,
+    "late_calls": true,
+    "resource": true
+  },
+  "signatures_verified": 9,
+  "edges_verified": 10,
+  "helper_xrefs": 9,
+  "raw_pending_hits": 99,
+  "late_call_candidates": 142,
+  "dsx_pending": 23,
+  "new_corroborated_sites": 0,
+  "methodlinks": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

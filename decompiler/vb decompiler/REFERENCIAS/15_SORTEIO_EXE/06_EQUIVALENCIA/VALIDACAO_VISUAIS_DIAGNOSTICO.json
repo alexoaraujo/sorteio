@@ -1,0 +1,65 @@
+{
+  "scope": "static delta validation; no VB6 compile or execution",
+  "base": "1f055b7c027fff6a2194cb3ac679d01ba9f8a5a2",
+  "manifest_blob": "d1e95dc3b20bc5db05299efc1904630195138b5f",
+  "entries": 142,
+  "unique_va": 142,
+  "status_counts": {
+    "parcial": 84,
+    "contrato_slot": 13,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 20
+  },
+  "changed_entries": [
+    "00485D00",
+    "00489790",
+    "00489A70",
+    "004D9580",
+    "004D96F0"
+  ],
+  "missing_va": [],
+  "modules": 35,
+  "classes": 8,
+  "suites": 16,
+  "assertion_sites": 304,
+  "expected_evaluations": 358,
+  "new_sites": 16,
+  "new_test_blob_matches": true,
+  "new_vbp_references": true,
+  "runner_matches": true,
+  "pins": [
+    {
+      "path": "00_INVENTARIO/PROGRESSO_RECONSTRUCAO.csv",
+      "blob": "d1e95dc3b20bc5db05299efc1904630195138b5f"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMain.bas",
+      "blob": "46bfef283d22a937ab9b9944352f63097cddf7f1"
+    },
+    {
+      "path": "06_EQUIVALENCIA/SorteioEquivalencia.vbp",
+      "blob": "2562180848e4f04ff010ddd769598a1ae55bafd8"
+    },
+    {
+      "path": "06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+      "blob": "b6c81e52abd613eb2cf3fde284d058fdc1e6ffe0"
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVisuaisDiagnostico.bas",
+      "blob": "0712fd1a5bcbc312d9111e58717847abf11aeac4"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/basVisuaisDiagnosticoRecuperado.bas",
+      "blob": "4ece06e76758c444e715d7dc75cfd6045325eac1"
+    },
+    {
+      "path": "02_CODIGO/FORMULARIOS_AUX/REVISAO_VISUAIS_DIAGNOSTICO.md",
+      "blob": "a6a17ced1311f6fdfdf0a1cec397baebb977b980"
+    }
+  ],
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0
+}

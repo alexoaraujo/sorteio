@@ -1,0 +1,13 @@
+name,descriptor,controlinfo,owner,table_start,verified,status
+"rsqryJogadoresBaterBingo","0040F1B0","0040EE60","0040EDDC","0040F1BC","true","event_sink_metadata_not_command_receiver"
+"qryVerBolaSorteada","0040F300","0040EF00","0040EDDC","0040F30C","true","event_sink_metadata_not_command_receiver"
+"qryBuscaConfigRodada","0040F6D4","0040F0E0","0040EDDC","0040F6E0","true","event_sink_metadata_not_command_receiver"
+"qryVerStatusRodada","0040F680","0040F0B8","0040EDDC","0040F68C","true","event_sink_metadata_not_command_receiver"
+"qryCadConfigGeralPreVenda","0040F62C","0040F090","0040EDDC","0040F638","true","event_sink_metadata_not_command_receiver"
+"qryBuscaVlConfigRodadaGeral","0040F5D8","0040F068","0040EDDC","0040F5E4","true","event_sink_metadata_not_command_receiver"
+"qryCadTipoJogada","0040F584","0040F040","0040EDDC","0040F590","true","event_sink_metadata_not_command_receiver"
+"qryCadJogoRodadaAtual","0040F530","0040F018","0040EDDC","0040F53C","true","event_sink_metadata_not_command_receiver"
+"sp_ProvaveisCartelas_OLD","0040F4DC","0040EFF0","0040EDDC","0040F4E8","true","event_sink_metadata_not_command_receiver"
+"qrySeleJogadorPreVenda","0040F488","0040EFC8","0040EDDC","0040F494","true","event_sink_metadata_not_command_receiver"
+"qryAchaVlArrecRodada","0040F434","0040EFA0","0040EDDC","0040F440","true","event_sink_metadata_not_command_receiver"
+"qrySeleTodasCartelas","0040F3E0","0040EF78","0040EDDC","0040F3EC","true","event_sink_metadata_not_command_receiver"

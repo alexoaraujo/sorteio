@@ -1,0 +1,8 @@
+"binder_va","binder","parameter","ado_type","direction_enum","copyback_va","conversion","caller_argument","vb6_target_type","evidence"
+"0049EF10","sp_SORTEIO","Cd_Jogada","3","2","004A0ABD","__vbaI2Var","arg_14","Integer (16-bit)","Output parameter; stores AX after Variant-to-Integer conversion"
+"0049EF10","sp_SORTEIO","Qt_JogadoresParaBater","3","2","004A0C39","__vbaI2Var","arg_18","Integer (16-bit)","Output parameter; stores AX after Variant-to-Integer conversion"
+"0049EF10","sp_SORTEIO","Cartela","200","2","004A0DB9","__vbaStrVarMove + __vbaStrMove","arg_1C","String/BSTR","Output parameter; moves returned BSTR into caller argument"
+"0049EF10","sp_SORTEIO","FimRodada","3","2","004A0F3A","__vbaBoolVar","arg_20","Boolean (16-bit)","Output parameter; ADO adInteger converted to VB Boolean"
+"004A4860","sp_AtuInfoRodada_Config","Data","7","3","004A5772","__vbaDateVar + fstp real8","arg_C","Date (8-byte)","InputOutput parameter; Date returned to caller"
+"004A4860","sp_AtuInfoRodada_Config","Id_Programacao","3","3","004A58FC","__vbaI4Var","arg_10","Long (32-bit)","InputOutput parameter; stores EAX"
+"004A4860","sp_AtuInfoRodada_Config","Cd_Rodada","3","3","004A5A88","__vbaI2Var","arg_14","Integer (16-bit)","InputOutput parameter; stores AX after Variant-to-Integer conversion"

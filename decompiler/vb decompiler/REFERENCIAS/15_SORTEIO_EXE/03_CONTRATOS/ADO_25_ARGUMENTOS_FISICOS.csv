@@ -1,0 +1,10 @@
+call_va,member,argument,evidence_va,bytes,physical_value,interpretation
+"004918E8","Recordset20.Clone","LockType","004918D7","6AFF","explicit -1","equals typelib default"
+"004A2F20","Recordset20.Clone","LockType","004A2F09","6AFF","explicit -1","equals typelib default"
+"004B8124","Recordset20.Clone","LockType","004B8113","6AFF","explicit -1","equals typelib default"
+"0049C95E","Fields.Append","FieldValue","0049C8F3","C785C4FEFFFF04000280","DISP_E_PARAMNOTFOUND","paired VT_ERROR and 16-byte stack copy"
+"0049C95E","Fields.Append","FieldValue.vt","0049C8FD","C785BCFEFFFF0A000000","VT_ERROR","no explicit typelib default"
+"0049CAA4","Fields.Append","FieldValue","0049CA47","C78504FFFFFF04000280","DISP_E_PARAMNOTFOUND","paired VT_ERROR and 16-byte stack copy"
+"0049CAA4","Fields.Append","FieldValue.vt","0049CA51","C785FCFEFFFF0A000000","VT_ERROR","no explicit typelib default"
+"0049CAA4","Fields.Append","DefinedSize","0049CA8C","6A00","explicit 0","equals typelib default"
+"0049CAA4","Fields.Append","Attrib","0049CA8A","6AFF","explicit -1","equals typelib default"

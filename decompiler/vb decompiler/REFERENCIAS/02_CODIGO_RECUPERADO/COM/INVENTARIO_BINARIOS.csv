@@ -1,0 +1,32 @@
+arquivo;tipo;bytes;arquitetura;file_version;product_version;fabricante;descricao;typelib;libid;typelib_version;uso_no_projeto;git_blob_sha
+ASYCFILT.DLL;DLL;147728;PE32 x86;2.40.4275;2.40.4275;Microsoft Corporation;Microsoft OLE 2.40;—;—;—;runtime OLE;dd7163efd695c64075811fbd4a596a1a7360c069
+COMCAT.DLL;DLL;22288;PE32 x86;4.71;4.71;Microsoft Corporation;Component Category Manager Library;—;—;—;runtime COM;613109a1b5f84264da8bc53861422f571304c03e
+MSDERUN.DLL;DLL;136192;PE32 x86;6.00.8804;6.00.8804;Microsoft Corporation;Data Environment Runtime;DERuntimeObjects;{3D5C6BF0-69A3-11D0-B393-00A0C9055D8E};1.0;Reference em Project.vbp e Designer envJogoBingo.dsr;c5c130af8992bc7558a7863a546f5d4fa3bd965b
+MSSTDFMT.DLL;DLL;119808;PE32 x86;6.01.9782;6.01.9782;Microsoft Corporation;Standard Data Formatting Object Library;StdFormat;{6B263850-900B-11D0-9484-00A0C91110ED};1.0;runtime/indireto;089e94c2fdac0b3dca563b05c745cdf631134eff
+MSVBVM60.DLL;DLL;1386496;PE32 x86;6.00.9782;6.00.9782;Microsoft Corporation;Visual Basic Virtual Machine;—;—;—;runtime VB6;794c35890febf980e4d86402a72bb58d83139110
+MSVCRT.DLL;DLL;278581;PE32 x86;6.00.9782.0;6.00.9782.0;Microsoft Corporation;C Runtime Library;—;—;—;runtime C/C++;eabeedb36b0b40b5adf511c1b4bfaa5b4d4c27dd
+OLEAUT32.DLL;DLL;598288;PE32 x86;2.40.4275;2.40.4275;Microsoft Corporation;OLE Automation;—;—;—;runtime COM/Automation;32fea239ac0fdd4cad7d8b8f344da42b77fecfad
+OLEPRO32.DLL;DLL;164112;PE32 x86;5.0.4275;2.40;Microsoft Corporation;OLE Property support;—;—;—;runtime COM/Property;f68336a938ae2c61356709e6258687225d1eee7e
+SASMTP.dll;DLL;188416;PE32 x86;1, 0, 1, 0;1, 0, 1, 0;SoftArtisans, Inc.;SA-SMTPMail;SASMTPLib;{258FA12C-45E4-11D3-9678-0090273F1EE9};1.0;sem referencia VBP ou uso confirmado no codigo;72e3e37c9abdc2ac8f8779d95d3750c023e432c5
+SSLstBar.ocx;OCX;258840;PE32 x86;1.02.0005;1.0.0000;Sheridan Software Systems, Inc.;ActiveListBar Control;Listbar;{15138B51-7EB6-11D0-9BB7-0000C0F04C96};1.0;nao referenciado no VBP/forms; referencia textual a SSPng2.dll;17a87040401751aa2a246cb85dc262cbceba2806
+SSPng2.dll;DLL;66480;PE32 x86;1, 0, 1, 1;1, 0, 1, 1;Infragistics, Inc.;PNG support (SSPng);—;—;—;dependencia textual de SSLstBar;f2f1b56c21a17a5ceef8666c886aa5da3d3b962a
+STDOLE2.TLB;TLB;17920;MSFT TypeLib Win32;—;2.0;Microsoft;Standard OLE Types;stdole;{00020430-0000-0000-C000-000000000046};2.0;Reference em Project.vbp;337294a9cb34b5ed3e217e594943b6bb3997b70e
+VB6STKIT.DLL;DLL;101888;PE32 x86;6.00.8450;6.00.8450;Microsoft Corporation;Visual Basic Setup Toolkit;—;—;—;runtime/instalador;fd87588e3a0a48fc139bf6ff705b4c5bd1dc3a8c
+ctrlCartela15.ocx;OCX;77824;PE32 x86;1.01;1.01;Meta;Controle de cartela;Cartela15;{F58E820D-BB1C-40E4-8223-6BC5DDE1E398};5.0;Object VBP e frmSorteioRandomico.Bilhete;fd9527b41b5db3dc44b74282bba3bd766b101dfe
+ctrlPainel.ocx;OCX;61440;PE32 x86;1.00;1.00;Meta;Painel de bolas;Painel;{7B417555-4E53-480C-80E6-392698EC5235};2.0;Object VBP e frmSorteioRandomico.Painel;c4171d9e50eb3aa2a246cb85dc262cbceba2806
+gtdate32.ocx;OCX;183264;PE32 x86;1.00.524;1.00.000;GreenTree Technologies, Inc.;GreenTree DataMask trial;nao identificado;—;—;sem referencia VBP/forms;05c3be8d8a4a77579758917250b6922303b8c0b9
+mfc42.dll;DLL;995383;PE32 x86;6.00.8665.0;6.0.400;Microsoft Corporation;MFC Shared Library;—;—;—;runtime para controles MFC;9fbaf864ffe57c06f4cf1a0ac648852098f7a40f
+scrrun.dll;DLL;147512;PE32 x86;5.6.0.6626;5.6.0.6626;Microsoft Corporation;Microsoft Script Runtime;Scripting;{420B2830-E718-11CF-893D-00A0C9054228};1.0;sem referencia direta confirmada;c7819ae01314bd33e1dea9cde11dc0ac451aca04
+ssa3d30.ocx;OCX;345544;PE32 x86;3.02.0005;3.0.0000;Sheridan Software Systems, Inc.;ActiveThreed Plus Controls;Threed;{065E6FD1-1BF9-11D2-BAE8-00104B9E0792};3.0;Object VBP e varias forms;099b0c15c3101f40f613ef362c407cddab5cb4e0
+ssdw3bo.ocx;OCX;898096;PE32 x86;3.13.0021;3.0.000;Infragistics, Inc.;Data Widgets OCX;SSDataWidgets_B_OLEDB;{4A4AA691-3E6F-11D2-822F-00104B9E07A1};3.0;Object VBP e SSOleDBCombo em forms;bd35688410c699c0b4c45def08c893efc27fcb65
+ssmedt32.dll;DLL;61440;PE32 x86;1, 0, 0, 39;1, 0, 0, 39;Sheridan Software Systems, Inc.;Masked Edit Interface Library;—;—;—;helper Sheridan;ff80c62bf71b23c456158bc28a01ffb8db6c3060
+ssprn32.dll;DLL;72192;PE32 x86;1, 0, 0, 34;1, 0, 0, 34;Sheridan Software Systems, Inc.;SSPrint;—;—;—;helper de impressao;38f00b958623d10546b6a35c8d5cb7cc6315f5da
+ssr2c.dll;DLL;98304;PE32 x86;1.0.2.14;1.0.2.14;Sheridan Software Systems, Inc.;SSR2C;—;—;—;helper OLE DB/rowset;a7a43c59af33a683af8d7f6491323e1073aeafde
+tdbgpp.dll;DLL;316344;PE32 x86;1.0.17.7;1.0.17.7;Apex Software Corporation;True DBGrid Print Module;—;—;—;helper impressao True DBGrid;db6ef58204907205a1c0121fe154e91ebcff5463
+tibase6.dll;DLL;527024;PE32 x86;6.0.1.1;6.0.1.1;APEX Software Corporation;True DBInput Base Module;—;—;—;runtime True DBInput;318d503605e7bae16b4b97921a15a51a965d801f
+tidate6.ocx;OCX;274064;PE32 x86;6.0.1.1;6.0.1.1;APEX Software Corporation;True DBInput TDBDate;TDBDate6;{A49CE0E0-C0F9-11D2-B0EA-00A024695830};1.0;Object VBP e forms;acf162cf1daa51bd1e88b72743be0de16b5201bc
+tinumb6.ocx;OCX;245904;PE32 x86;6.0.1.1;6.0.1.1;APEX Software Corporation;True DBInput TDBNumber;TDBNumber6;{49CBFCC0-1337-11D2-9BBF-00A024695830};1.0;Object VBP e forms;68a52a7249c5dffa2e6678adf8854aaef338f1ec
+tishare6.dll;DLL;133296;PE32 x86;6.0.1.1;6.0.1.1;APEX Software Corporation;True DBInput Shared Module;—;—;—;runtime True DBInput;47f21f218562e13537fa2141678fe7afd5e7de81
+titime6.ocx;OCX;244880;PE32 x86;6.0.1.1;6.0.1.1;APEX Software Corporation;True DBInput TDBTime;TDBTime6;{66A5AC41-25A9-11D2-9BBF-00A024695830};1.0;Object VBP e forms;b00c834124a6c091d1c12eea22dbe1de1af0c78d
+todg6.ocx;OCX;861128;PE32 x86;6.0.0253;6.0.0253;APEX Software Corporation;True OLE DBGrid Data Bound Grid;TrueOleDBGrid60;{0D6234D1-DBA2-11D1-B5DF-0060976089D0};6.0;Object VBP e forms;9236497fa1e90fd5f425fa237695ef7aba32f3da
+todgub6.dll;DLL;242640;PE32 x86;6.0.0.11;6.0.0.11;APEX Software Corporation;OLE DB Data Source for unbound mode;—;—;—;helper True OLE DBGrid;ef0245ce0b0d3e09091b9b3b68885602e828f3f8

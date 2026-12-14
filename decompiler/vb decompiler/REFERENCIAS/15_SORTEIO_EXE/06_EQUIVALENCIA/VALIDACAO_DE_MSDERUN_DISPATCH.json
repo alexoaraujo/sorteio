@@ -1,0 +1,14 @@
+{
+  "base_commit": "167abba4c0fbed69460d857f6fea4c555a10261f",
+  "msderun_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+  "method": "PE sections, extracted byte windows, x86 objdump, rel32",
+  "slots_resolved": 7,
+  "final_vtable_positions": 10,
+  "dispatch_bodies_reviewed": 2,
+  "dsx_new_sites": 0,
+  "dsx_pending": 23,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0
+}

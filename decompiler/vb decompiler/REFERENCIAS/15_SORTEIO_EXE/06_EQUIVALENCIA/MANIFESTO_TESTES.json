@@ -1,0 +1,608 @@
+{
+  "original_tests": [
+    {
+      "path": "05_TESTES/basTesteCacheVBGuard.bas",
+      "blob": "3fe31210e887e75631c80dd9bcc229e0db19d36a",
+      "assertions": 24,
+      "expected_evaluations": 24
+    },
+    {
+      "path": "05_TESTES/basTesteCalcValores.bas",
+      "blob": "3be6d76e0c397c60524578c4d0b1bdef50340ffe",
+      "assertions": 40,
+      "expected_evaluations": 40
+    },
+    {
+      "path": "05_TESTES/basTesteCicloMetadados.bas",
+      "blob": "074a6d1ece6edf7ad26e9d345b3cc84b1f858164",
+      "assertions": 26,
+      "expected_evaluations": 76
+    },
+    {
+      "path": "05_TESTES/basTesteEventosVisuais.bas",
+      "blob": "c65e332a4c3b0ddeb3f5d4191ec8191f15842c9d",
+      "assertions": 30,
+      "expected_evaluations": 30
+    },
+    {
+      "path": "05_TESTES/basTesteFinalizacao.bas",
+      "blob": "6b09ae2f926fbb8b1e5bc93ac74db3614a8cac2c",
+      "assertions": 5,
+      "expected_evaluations": 5
+    },
+    {
+      "path": "05_TESTES/basTesteProgramacaoAuxiliares.bas",
+      "blob": "d60d77394945140c9be636ea8a1d85d780fc420b",
+      "assertions": 30,
+      "expected_evaluations": 30
+    },
+    {
+      "path": "05_TESTES/basTesteReconstrucao.bas",
+      "blob": "8d0ff89fc337fdda899caa69dbfccac88b511468",
+      "assertions": 23,
+      "expected_evaluations": 23
+    }
+  ],
+  "suites": [
+    {
+      "entry": "TestarCacheVBGuardEventos",
+      "count": 24,
+      "expected": 24
+    },
+    {
+      "entry": "TestarOitoCalcValores",
+      "count": 40,
+      "expected": 40
+    },
+    {
+      "entry": "TestarCicloMetadados",
+      "count": 26,
+      "expected": 76
+    },
+    {
+      "entry": "TestarEventosVisuaisRecuperados",
+      "count": 30,
+      "expected": 30
+    },
+    {
+      "entry": "TestarMontagemFinalizacao",
+      "count": 5,
+      "expected": 5
+    },
+    {
+      "entry": "TestarProgramacaoAuxiliares",
+      "count": 30,
+      "expected": 30
+    },
+    {
+      "entry": "TestarCaminhosRecuperados",
+      "count": 23,
+      "expected": 23
+    },
+    {
+      "entry": "TestarEstadoRelogioMock",
+      "count": 14,
+      "expected": 14
+    },
+    {
+      "entry": "TestarAdoCopybacksMock",
+      "count": 17,
+      "expected": 17
+    },
+    {
+      "entry": "TestarAdoCacheMock",
+      "count": 12,
+      "expected": 12
+    },
+    {
+      "entry": "TestarFluxoFormularioContrato",
+      "count": 11,
+      "expected": 11
+    },
+    {
+      "entry": "TestarRecordsetMock",
+      "count": 10,
+      "expected": 10
+    },
+    {
+      "entry": "TestarBindersConsultaMock",
+      "count": 15,
+      "expected": 19
+    },
+    {
+      "entry": "TestarRuntimeProbes",
+      "count": 3,
+      "expected": 3
+    },
+    {
+      "entry": "TestarFormulariosAux",
+      "count": 28,
+      "expected": 28
+    },
+    {
+      "entry": "TestarVisuaisDiagnostico",
+      "count": 16,
+      "expected": 16
+    },
+    {
+      "entry": "TestarRotinasBingo",
+      "count": 23,
+      "expected": 23
+    },
+    {
+      "entry": "TestarFrmVBGuard",
+      "count": 23,
+      "expected": 23
+    },
+    {
+      "entry": "TestarVBGuardCOM",
+      "count": 15,
+      "expected": 15
+    },
+    {
+      "entry": "TestarObjectInfo",
+      "count": 24,
+      "expected": 24
+    },
+    {
+      "entry": "TestarControlesCompletos",
+      "count": 116,
+      "expected": 116
+    },
+    {
+      "entry": "TestarTDBInputs",
+      "count": 39,
+      "expected": 39
+    },
+    {
+      "entry": "TestarTimerValores",
+      "count": 23,
+      "expected": 23
+    },
+    {
+      "entry": "TestarTimerFluxo",
+      "count": 40,
+      "expected": 40
+    },
+    {
+      "entry": "TestarPredicadosAdo",
+      "count": 43,
+      "expected": 43
+    },
+    {
+      "entry": "TestarMethodLinks",
+      "count": 67,
+      "expected": 67
+    },
+    {
+      "entry": "TestarAgendaLinks",
+      "count": 45,
+      "expected": 45
+    },
+    {
+      "entry": "TestarPropriedadesAgenda",
+      "count": 67,
+      "expected": 67
+    },
+    {
+      "entry": "TestarVendaVisual",
+      "count": 61,
+      "expected": 61
+    },
+    {
+      "entry": "TestarDsxCatalogo",
+      "count": 501,
+      "expected": 501
+    },
+    {
+      "entry": "TestarAbreRsGrid",
+      "count": 25,
+      "expected": 25
+    }
+  ],
+  "assertion_sites": 1416,
+  "expected_evaluations": 1470,
+  "compiled": false,
+  "executed": false,
+  "original_equivalence_certified": 0,
+  "additional_test_modules": [
+    {
+      "path": "06_EQUIVALENCIA/basEquivADO.bas",
+      "blob": "cd89cdb276115c2cb69ab9519a3ad4cdf3739388",
+      "assertions": 29,
+      "expected_evaluations": 29
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFluxoFormulario.bas",
+      "blob": "289bba6e7ed3e49b0acd5826b23234e49d790fdb",
+      "assertions": 11,
+      "expected_evaluations": 11
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRecordset.bas",
+      "blob": "271bdf29f553efb6488e32db0acf37d4611daefa",
+      "assertions": 25,
+      "expected_evaluations": 29
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRuntimeProbes.bas",
+      "blob": "a7757007fb40d823d38a5ef378408bbef64b8321",
+      "assertions": 3,
+      "expected_evaluations": 3
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFormulariosAux.bas",
+      "blob": "b16b2a3c705680df1c3d871236905b3a06067803",
+      "assertions": 28,
+      "expected_evaluations": 28
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVisuaisDiagnostico.bas",
+      "blob": "0712fd1a5bcbc312d9111e58717847abf11aeac4",
+      "assertions": 16,
+      "expected_evaluations": 16
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRotinasBingo.bas",
+      "blob": "fbd5fab94ae525ca7b429551dc4a07f15f1d79cf",
+      "assertions": 23,
+      "expected_evaluations": 23
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivFrmVBGuard.bas",
+      "blob": "209eb9e9191fd69224f7fa9cd463e063d8ef6d09",
+      "assertions": 23,
+      "expected_evaluations": 23
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVBGuardCOM.bas",
+      "blob": "830b44b1f520ca93cb3584c05e91b34d0a77f93a",
+      "assertions": 15,
+      "expected_evaluations": 15
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivObjectInfo.bas",
+      "blob": "469c9f45a8eac98091bb97a56e431943533c9dd6",
+      "assertions": 24,
+      "expected_evaluations": 24
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivControlesCompletos.bas",
+      "blob": "b1909852a2692708468352f2dfd26a8f2a3a2b7a",
+      "assertions": 116,
+      "expected_evaluations": 116
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTDBInputs.bas",
+      "blob": "4441870a43e85461f3367d5b3a4bdd44c7a73a71",
+      "assertions": 39,
+      "expected_evaluations": 39
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTimerValores.bas",
+      "blob": "c3e11d97dda39a60ddd366ef30e582f2c6a79769",
+      "assertions": 23,
+      "expected_evaluations": 23
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivTimerFluxo.bas",
+      "blob": "ea48050632ef6e5ce40030786c692d20a676ed6e",
+      "assertions": 40,
+      "expected_evaluations": 40
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivPredicadosAdo.bas",
+      "blob": "baaf48d30c6fa78ae3e5743f47560b4b5ff5ff53",
+      "assertions": 43,
+      "expected_evaluations": 43
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivMethodLinks.bas",
+      "blob": "9a2c323126c1bfc0af40c3346ac7fa5f46f1f678",
+      "assertions": 67,
+      "expected_evaluations": 67
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivAgendaLinks.bas",
+      "blob": "c7d5fb66c1ede429b5ca0472f147d02d87d3e94f",
+      "assertions": 45,
+      "expected_evaluations": 45
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivPropriedadesAgenda.bas",
+      "blob": "a511908cade4cad621c0eb48def9094cca751d73",
+      "assertions": 67,
+      "expected_evaluations": 67
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivVendaVisual.bas",
+      "blob": "f05f787928304ea804232340af0a54036f179170",
+      "assertions": 61,
+      "expected_evaluations": 61
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivDsxCatalogo.bas",
+      "blob": "9e011d6dc54709d67ea0584468a4e8813599066f",
+      "assertions": 501,
+      "expected_evaluations": 501
+    },
+    {
+      "path": "06_EQUIVALENCIA/basEquivRsGrid.bas",
+      "blob": "d6ce5188cf914113717ccfc739aedbd240d094c9",
+      "assertions": 25,
+      "expected_evaluations": 25
+    }
+  ],
+  "static_dsx_indirect_review": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DSX_INDIRETAS.json",
+    "checks": 7,
+    "passed": 7,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_methodlinks_init": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_METHODLINKS_INIT.json",
+    "checks": 12,
+    "passed": 12,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_msderun_runtime": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_MSDERUN_RUNTIME.json",
+    "checks": 12,
+    "passed": 12,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_dispatchers": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_DISPATCHERS.json",
+    "checks": 52,
+    "passed": 52,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_named_event": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_NAMED_EVENT.json",
+    "checks": 107,
+    "passed": 107,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_ado25_full_records": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_EXPANDIDA.json",
+    "checks": 15,
+    "passed": 15,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_ado25_correlacao_pe": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_CORRELACAO_PE.json",
+    "checks": 4,
+    "passed": 4,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_ado25_argumentos_fisicos": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_ARGUMENTOS_FISICOS.json",
+    "checks": 14,
+    "passed": 14,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_ado25_receptores": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_RECEPTORES.json",
+    "checks": 3,
+    "passed": 3,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_ado25_receptores_v2": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_RECEPTORES_V2.json",
+    "checks": 5,
+    "passed": 5,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_ado25_rsgrid_linhas": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_RSGRID_LINHAS.json",
+    "checks": 4,
+    "passed": 4,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_ado25_rsgrid_final": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_ADO25_RSGRID_FINAL.json",
+    "checks": 9,
+    "passed": 9,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_ado25_rsgrid_consolidacao": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_RSGRID_CONSOLIDACAO.json",
+    "checks": 15,
+    "passed": 15,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_descriptor_full_scan": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_DESCRIPTOR_SCAN.json",
+    "checks": 15,
+    "passed": 15,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_runtime_methodlink_event": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_RUNTIME_METHODLINK_EVENT.json",
+    "checks": 17,
+    "passed": 17,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_new2_factory": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_NEW2_FACTORY.json",
+    "checks": 20,
+    "passed": 20,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_host_alias": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_HOST_ALIAS.json",
+    "checks": 17,
+    "passed": 17,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_startup_iat": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_STARTUP_IAT.json",
+    "checks": 10,
+    "passed": 10,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_common_constructor": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_COMMON_CONSTRUCTOR.json",
+    "checks": 7,
+    "passed": 7,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_parser_wrappers": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_PARSER_WRAPPERS.json",
+    "checks": 9,
+    "passed": 9,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_host_collection": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_HOST_COLLECTION.json",
+    "checks": 6,
+    "passed": 6,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_qi_owner_factory": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_QI_OWNER_FACTORY.json",
+    "checks": 9,
+    "passed": 9,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_msderun_factory": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_FACTORY.json",
+    "checks": 10,
+    "passed": 10,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_msderun_dispatch": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_DISPATCH.json",
+    "slots_resolved": 7,
+    "final_vtable_positions": 10,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_msderun_initialization": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_INITIALIZATION.json",
+    "signatures_verified": 17,
+    "edges_verified": 9,
+    "priority_methods_reviewed": 5,
+    "dsx_crosswalk_rows": 23,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_msderun_collection": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_MSDERUN_COLLECTION.json",
+    "signatures_verified": 28,
+    "edges_verified": 7,
+    "checks": 9,
+    "passed": 9,
+    "dsx_structural_entries": 35,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_persist_stream": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_PERSIST_STREAM.json",
+    "signatures_verified": 14,
+    "checks": 8,
+    "passed": 8,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_load_callers": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_LOAD_CALLERS.json",
+    "edges_verified": 9,
+    "signatures_verified": 15,
+    "checks": 8,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_stream_aliases": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_STREAM_ALIASES.json",
+    "checks": 10,
+    "signatures_verified": 9,
+    "edges_verified": 10,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_constructor_receiver": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_CONSTRUCTOR_RECEIVER.json",
+    "checks": 11,
+    "signatures_verified": 8,
+    "edges_verified": 10,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_control_member": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_CONTROL_MEMBER.json",
+    "checks": 8,
+    "signatures_verified": 7,
+    "edges_verified": 23,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_control_filters": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_CONTROL_FILTERS.json",
+    "checks": 8,
+    "signatures_verified": 6,
+    "edges_verified": 7,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_property_get": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_PROPERTY_GET.json",
+    "checks": 9,
+    "signatures_verified": 13,
+    "edges_verified": 17,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_descriptor_advise": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_DESCRIPTOR_ADVISE.json",
+    "signatures_verified": 20,
+    "edges_verified": 14,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_reader_stream_factory": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_READER_STREAM_FACTORY.json",
+    "signatures_verified": 24,
+    "edges_verified": 17,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_factory_cache_callbacks": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_FACTORY_CACHE_CALLBACKS.json",
+    "signatures_verified": 28,
+    "edges_verified": 15,
+    "callback_names_resolved": 2,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  },
+  "static_de_collection_dispatch": {
+    "path": "06_EQUIVALENCIA/VALIDACAO_DE_COLLECTION_DISPATCH.json",
+    "signatures_verified": 23,
+    "edges_verified": 19,
+    "executed_vb6": 0,
+    "affects_vb6_counts": false
+  }
+}

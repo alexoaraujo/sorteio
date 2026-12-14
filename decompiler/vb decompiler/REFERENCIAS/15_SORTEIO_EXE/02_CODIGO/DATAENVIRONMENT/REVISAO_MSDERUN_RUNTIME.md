@@ -1,0 +1,12 @@
+# MSDERUN / MSVBVM60 — contratos originais e despacho
+Base 2f65ed71bde66a123b9750375149b8c6fb2dacfc. Binários originais, análise estática. Nenhuma conexão, COM, VB6 ou DLL executada.
+## MSDERUN
+TYPELIB/1/1033, RVA 1B2E0, raw 182E0, 4792 bytes, LIBID 3D5C6BF0-69A3-11D0-B393-00A0C9055D8E, versão 1.0. Sete TypeInfos, 15 funções. CLSID DataEnvironment 3D5C6BF2-69A3-11D0-B393-00A0C9055D8E coincide com GuiTable 0040D92C. Coleções Connections, Recordsets, Commands: Count +1C DISPID 60020000; Item +20 DISPID 0; _NewEnum +24 DISPID FFFFFFFC. _HDataEnvironment registra Recordsets (0B), Connections (0A), Commands (14), Load (0C), Init (0D), AboutBox (FFFFFDD8). Offsets brutos 0..14h da interface oculta não são slots absolutos do objeto do designer. Nenhuma correspondência automática a DISPID 03F3..0581. O EXE importa somente MSVBVM60 (237 entradas), não MSDERUN diretamente.
+## Descritores
+Os 19 recordsets têm os mesmos sete thunks do runtime: QueryInterface, AddRef, Release, Zombie_GetTypeInfoCount, Zombie_GetTypeInfo, GetIDsOfNames, Invoke. Os 21 backrefs e owner foram conferidos, incluindo os dois registros não-recordset. A tabela não contém ponteiros exclusivos de comandos; os sete thunks são suporte de evento e não executores de SQL. Os dois Zombie retornam HRESULT 80010007 e RET 8/10h respectivamente, conforme bytes do runtime. A classificação não prova que toda instância esteja em estado zombie. Ver DE_DESCRIPTOR_RUNTIME.csv e DE_EVENT_THUNKS.csv.
+## Runtime VB6
+Sete helpers LateId/LateMem ligados por nome IAT do EXE -> ordinal e VA exportada. Prefixos e candidatos rel32 registrados (scan de bytes, não desassemblagem completa). EVENT_SINK_GetIDsOfNames 660C9ADE; EVENT_SINK_Invoke 660C9AFC. A origem do receptor ainda não é resolvida pelos wrappers genéricos. Os 23 DSX continuam pendentes.
+## ErrObject
+TypeLib original VBA (LIBID 000204EF-0000-0000-C000-000000000046), raw 12F088, TypeInfo _ErrObject, 13 métodos. 0047B720 +1C é Number get e 0047B787 +44 é Raise. Quatro VARIANT VT_ERROR/DISP_E_PARAMNOTFOUND 80020004 em 0047B6BB..0047B6EC; Raise recebe número lido e quatro opcionais omitidos. 0047B801/812 Resume -2/-1 preservados, ainda sem prova completa da seleção do handler. Nenhum valor de configuração foi incluído.
+## Continuidade
+Extrair contratos originais ADO Property/Properties/_Connection, seguir corpo do EVENT_SINK_Invoke e dispatcher genérico, rastrear origem dos receptores/coleções por def-use. 12 verificações estáticas; 11/34 comandos, 32 sites, 23 pendentes; 1445 avaliações VB6 previstas preservadas.

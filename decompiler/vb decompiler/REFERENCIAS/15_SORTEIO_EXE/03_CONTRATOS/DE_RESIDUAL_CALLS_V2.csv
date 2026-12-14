@@ -1,0 +1,4 @@
+va,receiver,dispid,member,status,evidence
+"00493F26","grd +38C","0000006C","EOF","static","COM_DISPIDS_CONTROLES.csv; getter +38C to EBP-E4"
+"004944B3","grd +38C candidate","00000069","MoveNext","local_alias_candidate","TRUE_DB_GRID_MEMBROS_DECODE.csv 00017690; EBP-E4; 0 args"
+"004BDE58","Painel +3D0","60030006","ZeraPainel","static","004BDD51/004BDD5F EBP-C8; three color setters; ctrlPainel.typelib.md"

@@ -369,3 +369,7 @@ Rastrear produtor da coleção +10h/+18h de 660A5D65 e origem [ESI+34h] em 66064
 ## PRÓXIMO PONTO DE RETOMADA
 
 Desmontar 66063087 e helper anterior à chamada de snapshot, helper de contagem 660A5D35, 6606748E, 660642F7, 6606C74D, 6606CFF3 e slots do dispatcher compartilhado 66065C45; rastrear escrita original +10h/+18h e +34h, consumidor +14h 6610DCB8/6610DCF8, vtable 6606D4F3, IStream 0040D8FC, 23 DSX e MethodLinks +6F8/+6FC. Preservar fontes funcionais e validar dinamicamente somente com ambiente apropriado.
+
+## Sincronização documental VB Decompiler — 14/12/2026
+
+Base 93dbb73468d62a746e00bf6341e78a4bca151588. 32 arquivos históricos preservados, VBP normalizado nos dois diretórios, 18 exports órfãos reintegrados fisicamente; 142/142 VAs cruzadas sem promoção de status. Espelhos integrais 02 e 15 em vb decompiler/REFERENCIAS. [Relatório](00_INVENTARIO/RELATORIO_SINCRONIZACAO_VB_DECOMPILER.md), [diferenças](00_INVENTARIO/DIFERENCAS_VB_DECOMPILER.csv), [mapa 142](00_INVENTARIO/MAPA_VB_DECOMPILER_142.csv), [validação](06_EQUIVALENCIA/VALIDACAO_SINCRONIZACAO_VB_DECOMPILER.json). Sem compilação ou execução VB6; 1470 previstas, zero executadas, 23 DSX pendentes. Próxima revisão técnica permanece integralmente a seção PRÓXIMO PONTO DE RETOMADA imediatamente anterior.

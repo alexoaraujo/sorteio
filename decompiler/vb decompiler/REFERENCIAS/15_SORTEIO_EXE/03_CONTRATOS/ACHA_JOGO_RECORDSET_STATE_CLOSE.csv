@@ -1,0 +1,5 @@
+call_va,slot,member,recordset_dispid,iid_va,branch_site,query_site
+"004CE3BA","DC","get_State","0583","00419CCC","004CE431","004CE535"
+"004CE485","80","Close","0583","00419CCC","004CE431","004CE535"
+"004CF078","DC","get_State","04E1","00419CCC","004CF0EF","004CF383"
+"004CF143","80","Close","04E1","00419CCC","004CF0EF","004CF383"

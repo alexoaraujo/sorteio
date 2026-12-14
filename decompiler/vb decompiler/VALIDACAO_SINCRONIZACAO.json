@@ -1,0 +1,53 @@
+{
+  "base_commit": "93dbb73468d62a746e00bf6341e78a4bca151588",
+  "scope": "static_reconciliation_prepublication",
+  "checks": {
+    "raw_files_32": true,
+    "txt_142": true,
+    "txt_unique_142": true,
+    "manifest_142": true,
+    "join_all": true,
+    "orphan_18": true,
+    "vbp_single_type": true,
+    "vbp_9_forms": true,
+    "vbp_8_modules": true,
+    "vbp_1_designer": true,
+    "vbp_8_objects": true,
+    "vbp_no_null_guid": true,
+    "vbp_all_paths_present": true,
+    "dsx_unchanged": true,
+    "all_source_references_exist": true,
+    "relative_reference_targets": true,
+    "manifest_unchanged": true
+  },
+  "passed": 17,
+  "total": 17,
+  "history_expected_files": 32,
+  "catalog_addresses": 142,
+  "matched_addresses": 142,
+  "orphan_export_declarations": 18,
+  "linked_before": 124,
+  "linked_after": 142,
+  "source_status_counts": {
+    "parcial": 93,
+    "contrato_slot": 14,
+    "adaptador_caminho_normal": 20,
+    "caminho_normal_sem_corpo": 5,
+    "rastreado_sem_traducao": 10
+  },
+  "comparison_base": {
+    "same": 7,
+    "different": 21,
+    "exclusive": 4
+  },
+  "compiled": false,
+  "executed": false,
+  "certified": 0,
+  "expected_vb6_evaluations": 1470,
+  "dsx_pending": 23,
+  "limitations": [
+    "VBP normalized but native exports remain non-compilable",
+    "no execution",
+    "snapshot tree identity to be verified after publication"
+  ]
+}

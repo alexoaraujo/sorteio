@@ -1,0 +1,28 @@
+{
+  "base_commit": "deea80f18e69c4aca20f45823f56c822da973e17",
+  "checks": {
+    "edges": true,
+    "signatures": true,
+    "late_total": true,
+    "late_shapes": true,
+    "recordsets": true,
+    "recordset_bytes": true,
+    "pending_total": true,
+    "methodlinks_pointer": true
+  },
+  "edges": 23,
+  "signatures": 7,
+  "late_shapes": {
+    "direct_me_control_shape": 85,
+    "chained_variant": 16,
+    "other": 3
+  },
+  "register_consistent": 85,
+  "mapped_controls": 61,
+  "recordsets_structural": 11,
+  "recordsets_calls_new": 0,
+  "dsx_pending": 23,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

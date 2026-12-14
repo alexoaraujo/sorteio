@@ -1,0 +1,22 @@
+{
+  "base_commit": "29f02fbadc95f9263ed78dbffe0969e2eb4d478c",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "signatures_verified": 24,
+  "edges_verified": 17,
+  "size_jump_entries": 11,
+  "istream_vtable_slots": 14,
+  "raw_slot30_candidates": 56,
+  "reader_factory_data_refs": 2,
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "methodlinks_confirmed_new": 0,
+  "executed_vb6": 0,
+  "expected_vb6": 1470,
+  "affects_vb6_counts": false,
+  "limitations": [
+    "No runtime execution",
+    "IStream producer confirmed for generic selector 2D path only",
+    "Reader slot call receiver not proven",
+    "DE stream and MethodLinks unresolved"
+  ]
+}

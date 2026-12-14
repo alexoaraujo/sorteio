@@ -1,0 +1,33 @@
+{
+  "base_commit": "98b6a9c8514182c6c76f1b4e3ebdae7f62decbee",
+  "msderun_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+  "dsx_blob": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+  "checks": {
+    "signatures": true,
+    "edges": true,
+    "magic": true,
+    "payload": true,
+    "counts": true,
+    "eof": true,
+    "params": true,
+    "catalog": true,
+    "connection_index": true
+  },
+  "signatures_verified": 28,
+  "edges_verified": 7,
+  "collection_producer": "57204C4C",
+  "alias": "base+48h",
+  "connection_count": 1,
+  "command_count": 34,
+  "parameter_count": 79,
+  "projected_entries": 35,
+  "projected_bytes": 1400,
+  "parsed_end": "00003BFC",
+  "dsx_new_structural_mappings": 23,
+  "dsx_new_call_sites": 0,
+  "dsx_pending_calls": 23,
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0,
+  "python_replay": "provided_not_executed"
+}

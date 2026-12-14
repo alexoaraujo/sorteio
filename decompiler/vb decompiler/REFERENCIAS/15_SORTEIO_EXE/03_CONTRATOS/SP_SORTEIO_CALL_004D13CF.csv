@@ -1,0 +1,8 @@
+position,callee_stack_arg,parameter,caller_storage,push_va,vb6_type,direction,copyback_va
+1,arg_8,ID_Rodada,Me+70,004D13CE,Long,input,
+2,arg_C,BolaSorteada,var_EC,004D13C7,Byte,input,
+3,arg_10,Fl_Cancelar,var_F0,004D13C0,Boolean,input,
+4,arg_14,Cd_Jogada,var_30,004D13B9,Integer,output,004A0ABD
+5,arg_18,Qt_JogadoresParaBater,var_28,004D13B5,Integer,output,004A0C39
+6,arg_1C,Cartela,var_24,004D13B1,String,output,004A0DB9
+7,arg_20,FimRodada,var_2C,004D13AD,Boolean,output,004A0F3A

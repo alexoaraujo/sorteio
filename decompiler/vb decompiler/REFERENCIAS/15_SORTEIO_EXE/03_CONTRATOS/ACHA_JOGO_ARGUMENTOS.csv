@@ -1,0 +1,5 @@
+call_va,command_dispid,position,parameter,variant_type_hex,origin,origin_va,type_va,ado_direction,ado_type,ado_size
+"004CE535","000004D6","1","ID_Rodada","4003","[EBP+0C]","004CE4E5","004CE4EE","1","3","4"
+"004CEBB6","000004F1","1","pID_Rodada","4003","[EBP+0C]","004CE963","004CE96C","1","3","4"
+"004CEBB6","000004F1","2","pCd_Jogada","0003","Field.Value -> I4","004CEB03","004CEB0F","1","3","4"
+"004CF383","000004DC","1","pCd_Jogada","0003","Field.Value -> I4","004CF330","004CF33C","1","3","4"

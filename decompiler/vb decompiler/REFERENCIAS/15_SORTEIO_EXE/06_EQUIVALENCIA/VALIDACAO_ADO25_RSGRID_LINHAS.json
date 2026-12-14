@@ -1,0 +1,20 @@
+{
+  "base_commit": "426ec2785ad43424c7d01013a002322c584614fb",
+  "explicit_store_candidates": 410,
+  "same_basic_block": 362,
+  "same_block_without_intervening_call": 116,
+  "direct_branch_instructions_checked": 5252,
+  "single_retval_stack_addresses": 417,
+  "nearest_retval_links": 242,
+  "target_instructions": 734,
+  "target_branches": 51,
+  "checks": {
+    "store_inventory": true,
+    "target_window_734": true,
+    "accepted_branch_bytes": true,
+    "producer_bytes": true
+  },
+  "dsx_new_sites": 0,
+  "vb6_executed": 0,
+  "limitations": "Basic blocks from direct branches only, no exceptional/indirect edges, no reaching-definitions proof; single-retval address evidence does not prove HRESULT success. No runtime execution."
+}

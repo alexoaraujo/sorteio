@@ -1,0 +1,23 @@
+{
+  "base_commit": "7d480d17c76d3add8c7056b19a97c6b385d5d104",
+  "checks": {
+    "edges": true,
+    "signatures": true,
+    "branch": true,
+    "xref": true,
+    "vtable": true,
+    "iids": true,
+    "chains": true,
+    "typelibs": true,
+    "methodlinks": true
+  },
+  "signatures": 13,
+  "edges": 17,
+  "variant_sites": 16,
+  "named_method_candidates": 15,
+  "dsx_pending": 23,
+  "new_dsx_sites": 0,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0
+}

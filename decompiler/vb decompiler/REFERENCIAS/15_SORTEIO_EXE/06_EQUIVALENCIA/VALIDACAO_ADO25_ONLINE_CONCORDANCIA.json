@@ -1,0 +1,74 @@
+{
+  "base": "123a451363925c2244122034353789f410edfb4f",
+  "checks": {
+    "source_media": true,
+    "previous_validation": true,
+    "library_identity": true,
+    "idl_pin": true,
+    "all_methods": true,
+    "dispid_difference": true,
+    "online_slots": true,
+    "callback_bytes": true,
+    "callback_iid_typeinfo2": true,
+    "negative_edge": true,
+    "manifest_pin": true
+  },
+  "idl_blob": "0171ce492bf85a15fb1ea33c90c3c3c39dec6061",
+  "original_methods_blob": "076424c48b2501730949cf623596f93286b222c9",
+  "original_metadata_blob": "c613fe79aa6af4c0f2201db709beaa90438b200c",
+  "callback_blob": "b17130cb23612b07e3c8b41782e84d14f2383fb2",
+  "original_validation_blob": "9186f9e21e4aa020586139aa4d07594545442265",
+  "callback_bytes": 1156,
+  "online_slots": 217,
+  "compared_methods": 145,
+  "slot_invkind_name_matches": 145,
+  "dispid_matches": 107,
+  "dispid_differences": 38,
+  "by_interface": {
+    "_DynaCollection": {
+      "methods": 2,
+      "dispid_match": 2,
+      "dispid_diff": 0
+    },
+    "Command15": {
+      "methods": 16,
+      "dispid_match": 1,
+      "dispid_diff": 15
+    },
+    "Connection15": {
+      "methods": 28,
+      "dispid_match": 28,
+      "dispid_diff": 0
+    },
+    "Recordset15": {
+      "methods": 60,
+      "dispid_match": 60,
+      "dispid_diff": 0
+    },
+    "Fields15": {
+      "methods": 1,
+      "dispid_match": 1,
+      "dispid_diff": 0
+    },
+    "Field20": {
+      "methods": 20,
+      "dispid_match": 12,
+      "dispid_diff": 8
+    },
+    "_Parameter": {
+      "methods": 17,
+      "dispid_match": 2,
+      "dispid_diff": 15
+    },
+    "Parameters": {
+      "methods": 1,
+      "dispid_match": 1,
+      "dispid_diff": 0
+    }
+  },
+  "assertion_sites": 1386,
+  "expected_evaluations": 1440,
+  "compiled": false,
+  "executed": false,
+  "certified": 0
+}

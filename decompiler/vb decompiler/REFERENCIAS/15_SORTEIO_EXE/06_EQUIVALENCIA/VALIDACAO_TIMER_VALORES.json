@@ -1,0 +1,31 @@
+{
+  "scope": "static listing extraction and declarative test integration",
+  "base": "1cac374ad19357fca13c1aa3c4f3a025f49fe2c7",
+  "listing_blob": "325dc3fa76db877deacc3b7f3f4dc51d362e2840",
+  "rows": 21,
+  "previous_selected": 15,
+  "additional": 6,
+  "false": 12,
+  "true": 9,
+  "procedures": 9,
+  "excluded": "004D0A2D",
+  "source_pins": {
+    "csv": "d617e7a4c05f9ea79e29919cda37db95292b1ea4",
+    "code": "0bcbcde302d82f0ac8ed80685f55b55215adc7d2",
+    "test": "c3e11d97dda39a60ddd366ef30e582f2c6a79769"
+  },
+  "entries": 142,
+  "covered": 132,
+  "manifest_evidence_updates": 9,
+  "modules": 47,
+  "classes": 8,
+  "suites": 23,
+  "assertion_sites": 567,
+  "expected_evaluations": 621,
+  "runner_sum": 621,
+  "compiled": false,
+  "executed_vb6": false,
+  "executed_original_pe": false,
+  "certified": 0,
+  "unresolved_extender_pairs": 58
+}

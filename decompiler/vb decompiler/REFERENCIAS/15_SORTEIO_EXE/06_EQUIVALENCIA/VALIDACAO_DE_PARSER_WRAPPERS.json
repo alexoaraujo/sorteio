@@ -1,0 +1,32 @@
+{
+  "base_commit": "5a90a51d0ce2606055323d300408918b93dfb85f",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "checks": {
+    "runtime_blob": true,
+    "pe_blob": true,
+    "signatures": true,
+    "edges": true,
+    "wrapper_table_cells": true,
+    "parser_raw_calls": true,
+    "original_kind6": true,
+    "registration_kind6_target": true,
+    "original_gate_zero": true
+  },
+  "signatures_verified": 12,
+  "edges_verified": 9,
+  "wrapper_cells": 3,
+  "raw_parser_calls": [
+    "6606E185",
+    "6606E20C",
+    "6606E28A"
+  ],
+  "descriptor_original_kind": 6,
+  "descriptor_original_gate": 0,
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0
+}

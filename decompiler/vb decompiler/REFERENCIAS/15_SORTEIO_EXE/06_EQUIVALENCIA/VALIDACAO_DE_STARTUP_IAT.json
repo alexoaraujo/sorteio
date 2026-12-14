@@ -1,0 +1,44 @@
+{
+  "base_commit": "577dcd454b340c5be9d7009c14fe058e35bb296e",
+  "pe_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "entry": {
+    "va": "0040CC20",
+    "call": "0040CC25",
+    "thunk": "0040CC18",
+    "iat": "004012E0",
+    "ilt": "004DAEDC",
+    "ordinal": 100,
+    "export": "ThunRTMain",
+    "export_va": "6600357C",
+    "bound_iat": "6600DE22",
+    "bound_timestamp": "39A17C05",
+    "runtime_coff_timestamp": "403ACFEC",
+    "binding_matches": false
+  },
+  "gates_verified": 7,
+  "record_geometry_verified": 10,
+  "helper_call": {
+    "va": "6606DF79",
+    "bytes": "E80158F9FF",
+    "target": "6600377F"
+  },
+  "checks": {
+    "pe_entry": true,
+    "entry_call_target": true,
+    "iat_thunk": true,
+    "ordinal_import": true,
+    "ordinal_export": true,
+    "bound_timestamp_mismatch": true,
+    "header_fields": true,
+    "seven_gates": true,
+    "ten_records_geometry": true,
+    "constructor_helper": true
+  },
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "methodlinks_status": "candidate",
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0
+}

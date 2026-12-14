@@ -1,0 +1,1166 @@
+{
+  "scope": "Executed independent decimal-integer reference and restricted interpreter of VB6 arithmetic assignments; not execution of VB6 or PE, not x87 binary rounding verification. Rounding model: exact decimal factors, half-even at scale 10000. Midpoints flagged for runtime verification. Guaranteed routines only compare persisted fields.",
+  "source_blob": "a8472dd75a0aef94bfdf148b820e14154211050c",
+  "flow_blob": "88a6f735a6a96748d76c06be1a34ab5aa7424f66",
+  "native_fmul_constants": 56,
+  "constant_binary64_mismatches": [],
+  "routines": 8,
+  "vectors": 64,
+  "field_comparisons": 320,
+  "mismatches": [],
+  "midpoint_vectors": 14,
+  "cases": [
+    {
+      "va": "4C1B80",
+      "adapter": "CalcPadraoOLD",
+      "input_scaled_10000": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C1B80",
+      "adapter": "CalcPadraoOLD",
+      "input_scaled_10000": [
+        "1000000",
+        "100000",
+        "120000",
+        "400000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "105000",
+        "Vl_Bingo": "393750",
+        "Vl_Acumulado": "126250",
+        "Vl_IR": "225000",
+        "Vl_Meta": "100000",
+        "Vl_Clube": "70000",
+        "Vl_ReceitaBruta": "80000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C1B80",
+      "adapter": "CalcPadraoOLD",
+      "input_scaled_10000": [
+        "1234567",
+        "500001",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "129630",
+        "Vl_Bingo": "486111",
+        "Vl_Acumulado": "532408",
+        "Vl_IR": "277778",
+        "Vl_Meta": "123457",
+        "Vl_Clube": "86420",
+        "Vl_ReceitaBruta": "98765"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C1B80",
+      "adapter": "CalcPadraoOLD",
+      "input_scaled_10000": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "1",
+        "Vl_Acumulado": "0",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C1B80",
+      "adapter": "CalcPadraoOLD",
+      "input_scaled_10000": [
+        "12345",
+        "1",
+        "20000",
+        "30000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "1296",
+        "Vl_Bingo": "4861",
+        "Vl_Acumulado": "325",
+        "Vl_IR": "2778",
+        "Vl_Meta": "1234",
+        "Vl_Clube": "864",
+        "Vl_ReceitaBruta": "988"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C1B80",
+      "adapter": "CalcPadraoOLD",
+      "input_scaled_10000": [
+        "999999999",
+        "10000",
+        "1",
+        "1"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "105000000",
+        "Vl_Bingo": "393749999",
+        "Vl_Acumulado": "26260000",
+        "Vl_IR": "225000000",
+        "Vl_Meta": "100000000",
+        "Vl_Clube": "70000000",
+        "Vl_ReceitaBruta": "80000000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C1B80",
+      "adapter": "CalcPadraoOLD",
+      "input_scaled_10000": [
+        "10000",
+        "0",
+        "10000",
+        "10000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "1050",
+        "Vl_Bingo": "3938",
+        "Vl_Acumulado": "262",
+        "Vl_IR": "2250",
+        "Vl_Meta": "1000",
+        "Vl_Clube": "700",
+        "Vl_ReceitaBruta": "800"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C1B80",
+      "adapter": "CalcPadraoOLD",
+      "input_scaled_10000": [
+        "-12345",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "-1296",
+        "Vl_Bingo": "-4861",
+        "Vl_Acumulado": "-324",
+        "Vl_IR": "-2778",
+        "Vl_Meta": "-1234",
+        "Vl_Clube": "-864",
+        "Vl_ReceitaBruta": "-988"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C31C0",
+      "adapter": "CalcPadraoComIR",
+      "input_scaled_10000": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C31C0",
+      "adapter": "CalcPadraoComIR",
+      "input_scaled_10000": [
+        "1000000",
+        "100000",
+        "120000",
+        "400000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "110000",
+        "Vl_Bingo": "385000",
+        "Vl_Acumulado": "105000",
+        "Vl_IR": "150000",
+        "Vl_Meta": "35000",
+        "Vl_Clube": "24500",
+        "Vl_ReceitaBruta": "1000000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C31C0",
+      "adapter": "CalcPadraoComIR",
+      "input_scaled_10000": [
+        "1234567",
+        "500001",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "135802",
+        "Vl_Bingo": "475309",
+        "Vl_Acumulado": "506174",
+        "Vl_IR": "185185",
+        "Vl_Meta": "43210",
+        "Vl_Clube": "30247",
+        "Vl_ReceitaBruta": "1234567"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C31C0",
+      "adapter": "CalcPadraoComIR",
+      "input_scaled_10000": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "1"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C31C0",
+      "adapter": "CalcPadraoComIR",
+      "input_scaled_10000": [
+        "12345",
+        "1",
+        "20000",
+        "30000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "1358",
+        "Vl_Bingo": "4752",
+        "Vl_Acumulado": "63",
+        "Vl_IR": "1852",
+        "Vl_Meta": "432",
+        "Vl_Clube": "302",
+        "Vl_ReceitaBruta": "12345"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C31C0",
+      "adapter": "CalcPadraoComIR",
+      "input_scaled_10000": [
+        "999999999",
+        "10000",
+        "1",
+        "1"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "110000000",
+        "Vl_Bingo": "385000000",
+        "Vl_Acumulado": "5010000",
+        "Vl_IR": "150000000",
+        "Vl_Meta": "35000000",
+        "Vl_Clube": "24500000",
+        "Vl_ReceitaBruta": "999999999"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C31C0",
+      "adapter": "CalcPadraoComIR",
+      "input_scaled_10000": [
+        "10000",
+        "0",
+        "10000",
+        "10000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "1100",
+        "Vl_Bingo": "3850",
+        "Vl_Acumulado": "50",
+        "Vl_IR": "1500",
+        "Vl_Meta": "350",
+        "Vl_Clube": "245",
+        "Vl_ReceitaBruta": "10000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C31C0",
+      "adapter": "CalcPadraoComIR",
+      "input_scaled_10000": [
+        "-12345",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "-1358",
+        "Vl_Bingo": "-4752",
+        "Vl_Acumulado": "-62",
+        "Vl_IR": "-1852",
+        "Vl_Meta": "-432",
+        "Vl_Clube": "-302",
+        "Vl_ReceitaBruta": "-12345"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C4800",
+      "adapter": "CalcPadraoSemIR",
+      "input_scaled_10000": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C4800",
+      "adapter": "CalcPadraoSemIR",
+      "input_scaled_10000": [
+        "1000000",
+        "100000",
+        "120000",
+        "400000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "130000",
+        "Vl_Bingo": "513500",
+        "Vl_Acumulado": "106500",
+        "Vl_IR": "0",
+        "Vl_Meta": "35000",
+        "Vl_Clube": "24500",
+        "Vl_ReceitaBruta": "1000000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C4800",
+      "adapter": "CalcPadraoSemIR",
+      "input_scaled_10000": [
+        "1234567",
+        "500001",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "160494",
+        "Vl_Bingo": "633951",
+        "Vl_Acumulado": "508026",
+        "Vl_IR": "0",
+        "Vl_Meta": "43210",
+        "Vl_Clube": "30247",
+        "Vl_ReceitaBruta": "1234567"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C4800",
+      "adapter": "CalcPadraoSemIR",
+      "input_scaled_10000": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "1",
+        "Vl_Acumulado": "0",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "1"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C4800",
+      "adapter": "CalcPadraoSemIR",
+      "input_scaled_10000": [
+        "12345",
+        "1",
+        "20000",
+        "30000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "1605",
+        "Vl_Bingo": "6339",
+        "Vl_Acumulado": "81",
+        "Vl_IR": "0",
+        "Vl_Meta": "432",
+        "Vl_Clube": "302",
+        "Vl_ReceitaBruta": "12345"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C4800",
+      "adapter": "CalcPadraoSemIR",
+      "input_scaled_10000": [
+        "999999999",
+        "10000",
+        "1",
+        "1"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "130000000",
+        "Vl_Bingo": "513499999",
+        "Vl_Acumulado": "6510000",
+        "Vl_IR": "0",
+        "Vl_Meta": "35000000",
+        "Vl_Clube": "24500000",
+        "Vl_ReceitaBruta": "999999999"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C4800",
+      "adapter": "CalcPadraoSemIR",
+      "input_scaled_10000": [
+        "10000",
+        "0",
+        "10000",
+        "10000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "1300",
+        "Vl_Bingo": "5135",
+        "Vl_Acumulado": "65",
+        "Vl_IR": "0",
+        "Vl_Meta": "350",
+        "Vl_Clube": "245",
+        "Vl_ReceitaBruta": "10000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C4800",
+      "adapter": "CalcPadraoSemIR",
+      "input_scaled_10000": [
+        "-12345",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "-1605",
+        "Vl_Bingo": "-6339",
+        "Vl_Acumulado": "-80",
+        "Vl_IR": "0",
+        "Vl_Meta": "-432",
+        "Vl_Clube": "-302",
+        "Vl_ReceitaBruta": "-12345"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C5E40",
+      "adapter": "CalcPadraoSemIRAntigo",
+      "input_scaled_10000": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C5E40",
+      "adapter": "CalcPadraoSemIRAntigo",
+      "input_scaled_10000": [
+        "1000000",
+        "100000",
+        "120000",
+        "400000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "130000",
+        "Vl_Bingo": "487500",
+        "Vl_Acumulado": "132500",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "350000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C5E40",
+      "adapter": "CalcPadraoSemIRAntigo",
+      "input_scaled_10000": [
+        "1234567",
+        "500001",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "160494",
+        "Vl_Bingo": "601852",
+        "Vl_Acumulado": "540124",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "432098"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C5E40",
+      "adapter": "CalcPadraoSemIRAntigo",
+      "input_scaled_10000": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "1",
+        "Vl_Acumulado": "0",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C5E40",
+      "adapter": "CalcPadraoSemIRAntigo",
+      "input_scaled_10000": [
+        "12345",
+        "1",
+        "20000",
+        "30000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "1605",
+        "Vl_Bingo": "6018",
+        "Vl_Acumulado": "402",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "4321"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C5E40",
+      "adapter": "CalcPadraoSemIRAntigo",
+      "input_scaled_10000": [
+        "999999999",
+        "10000",
+        "1",
+        "1"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "130000000",
+        "Vl_Bingo": "487499999",
+        "Vl_Acumulado": "32510000",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "350000000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C5E40",
+      "adapter": "CalcPadraoSemIRAntigo",
+      "input_scaled_10000": [
+        "10000",
+        "0",
+        "10000",
+        "10000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "1300",
+        "Vl_Bingo": "4875",
+        "Vl_Acumulado": "325",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "3500"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C5E40",
+      "adapter": "CalcPadraoSemIRAntigo",
+      "input_scaled_10000": [
+        "-12345",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "-1605",
+        "Vl_Bingo": "-6018",
+        "Vl_Acumulado": "-401",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "-4321"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C7480",
+      "adapter": "CalcGarantido",
+      "input_scaled_10000": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C7480",
+      "adapter": "CalcGarantido",
+      "input_scaled_10000": [
+        "1000000",
+        "100000",
+        "120000",
+        "400000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "120000",
+        "Vl_Bingo": "400000",
+        "Vl_Acumulado": "126250"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C7480",
+      "adapter": "CalcGarantido",
+      "input_scaled_10000": [
+        "1234567",
+        "500001",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "129630",
+        "Vl_Bingo": "486111",
+        "Vl_Acumulado": "532408"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C7480",
+      "adapter": "CalcGarantido",
+      "input_scaled_10000": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "1",
+        "Vl_Acumulado": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C7480",
+      "adapter": "CalcGarantido",
+      "input_scaled_10000": [
+        "12345",
+        "1",
+        "20000",
+        "30000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "20000",
+        "Vl_Bingo": "30000",
+        "Vl_Acumulado": "325"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C7480",
+      "adapter": "CalcGarantido",
+      "input_scaled_10000": [
+        "999999999",
+        "10000",
+        "1",
+        "1"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "105000000",
+        "Vl_Bingo": "393749999",
+        "Vl_Acumulado": "26260000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C7480",
+      "adapter": "CalcGarantido",
+      "input_scaled_10000": [
+        "10000",
+        "0",
+        "10000",
+        "10000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "10000",
+        "Vl_Bingo": "10000",
+        "Vl_Acumulado": "262"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C7480",
+      "adapter": "CalcGarantido",
+      "input_scaled_10000": [
+        "-12345",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "-324"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C8C10",
+      "adapter": "CalcGarantidoComIR",
+      "input_scaled_10000": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C8C10",
+      "adapter": "CalcGarantidoComIR",
+      "input_scaled_10000": [
+        "1000000",
+        "100000",
+        "120000",
+        "400000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "120000",
+        "Vl_Bingo": "400000",
+        "Vl_Acumulado": "105000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C8C10",
+      "adapter": "CalcGarantidoComIR",
+      "input_scaled_10000": [
+        "1234567",
+        "500001",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "135802",
+        "Vl_Bingo": "475309",
+        "Vl_Acumulado": "506174"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C8C10",
+      "adapter": "CalcGarantidoComIR",
+      "input_scaled_10000": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C8C10",
+      "adapter": "CalcGarantidoComIR",
+      "input_scaled_10000": [
+        "12345",
+        "1",
+        "20000",
+        "30000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "20000",
+        "Vl_Bingo": "30000",
+        "Vl_Acumulado": "63"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C8C10",
+      "adapter": "CalcGarantidoComIR",
+      "input_scaled_10000": [
+        "999999999",
+        "10000",
+        "1",
+        "1"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "110000000",
+        "Vl_Bingo": "385000000",
+        "Vl_Acumulado": "5010000"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4C8C10",
+      "adapter": "CalcGarantidoComIR",
+      "input_scaled_10000": [
+        "10000",
+        "0",
+        "10000",
+        "10000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "10000",
+        "Vl_Bingo": "10000",
+        "Vl_Acumulado": "50"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4C8C10",
+      "adapter": "CalcGarantidoComIR",
+      "input_scaled_10000": [
+        "-12345",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "-62"
+      },
+      "contains_decimal_midpoint": true
+    },
+    {
+      "va": "4CA3A0",
+      "adapter": "CalcGarantidoSemIR",
+      "input_scaled_10000": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CA3A0",
+      "adapter": "CalcGarantidoSemIR",
+      "input_scaled_10000": [
+        "1000000",
+        "100000",
+        "120000",
+        "400000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "130000",
+        "Vl_Bingo": "513500",
+        "Vl_Acumulado": "106500"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CA3A0",
+      "adapter": "CalcGarantidoSemIR",
+      "input_scaled_10000": [
+        "1234567",
+        "500001",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "160494",
+        "Vl_Bingo": "633951",
+        "Vl_Acumulado": "508026"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CA3A0",
+      "adapter": "CalcGarantidoSemIR",
+      "input_scaled_10000": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "1",
+        "Vl_Acumulado": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CA3A0",
+      "adapter": "CalcGarantidoSemIR",
+      "input_scaled_10000": [
+        "12345",
+        "1",
+        "20000",
+        "30000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "20000",
+        "Vl_Bingo": "30000",
+        "Vl_Acumulado": "81"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CA3A0",
+      "adapter": "CalcGarantidoSemIR",
+      "input_scaled_10000": [
+        "999999999",
+        "10000",
+        "1",
+        "1"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "130000000",
+        "Vl_Bingo": "513499999",
+        "Vl_Acumulado": "6510000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CA3A0",
+      "adapter": "CalcGarantidoSemIR",
+      "input_scaled_10000": [
+        "10000",
+        "0",
+        "10000",
+        "10000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "10000",
+        "Vl_Bingo": "10000",
+        "Vl_Acumulado": "65"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CA3A0",
+      "adapter": "CalcGarantidoSemIR",
+      "input_scaled_10000": [
+        "-12345",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "-80"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CBB30",
+      "adapter": "CalcGarantidoSemIRAntigo",
+      "input_scaled_10000": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CBB30",
+      "adapter": "CalcGarantidoSemIRAntigo",
+      "input_scaled_10000": [
+        "1000000",
+        "100000",
+        "120000",
+        "400000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "130000",
+        "Vl_Bingo": "487500",
+        "Vl_Acumulado": "132500"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CBB30",
+      "adapter": "CalcGarantidoSemIRAntigo",
+      "input_scaled_10000": [
+        "1234567",
+        "500001",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "160494",
+        "Vl_Bingo": "601852",
+        "Vl_Acumulado": "540124"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CBB30",
+      "adapter": "CalcGarantidoSemIRAntigo",
+      "input_scaled_10000": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "1",
+        "Vl_Acumulado": "0"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CBB30",
+      "adapter": "CalcGarantidoSemIRAntigo",
+      "input_scaled_10000": [
+        "12345",
+        "1",
+        "20000",
+        "30000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "20000",
+        "Vl_Bingo": "30000",
+        "Vl_Acumulado": "402"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CBB30",
+      "adapter": "CalcGarantidoSemIRAntigo",
+      "input_scaled_10000": [
+        "999999999",
+        "10000",
+        "1",
+        "1"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "130000000",
+        "Vl_Bingo": "487499999",
+        "Vl_Acumulado": "32510000"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CBB30",
+      "adapter": "CalcGarantidoSemIRAntigo",
+      "input_scaled_10000": [
+        "10000",
+        "0",
+        "10000",
+        "10000"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "10000",
+        "Vl_Bingo": "10000",
+        "Vl_Acumulado": "325"
+      },
+      "contains_decimal_midpoint": false
+    },
+    {
+      "va": "4CBB30",
+      "adapter": "CalcGarantidoSemIRAntigo",
+      "input_scaled_10000": [
+        "-12345",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_scaled_10000": {
+        "Vl_Linha": "0",
+        "Vl_Bingo": "0",
+        "Vl_Acumulado": "-401"
+      },
+      "contains_decimal_midpoint": false
+    }
+  ]
+}

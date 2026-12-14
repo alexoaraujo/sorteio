@@ -1,0 +1,23 @@
+{
+  "base_commit": "a8df59b70ff370b07f026b1a217f4926256d5830",
+  "msderun_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+  "msderun_size": 136192,
+  "checks": {
+    "signatures": true,
+    "rel32": true,
+    "dsx_crosswalk": true
+  },
+  "signatures_verified": 17,
+  "edges_verified": 9,
+  "priority_methods_reviewed": 5,
+  "complete_small_constructor": 1,
+  "dsx_crosswalk_rows": 23,
+  "recordset_declared": 11,
+  "no_recordset": 12,
+  "collection_nonnull_producer": "unresolved",
+  "dsx_new_sites": 0,
+  "dsx_pending": 23,
+  "vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified_va": 0
+}
