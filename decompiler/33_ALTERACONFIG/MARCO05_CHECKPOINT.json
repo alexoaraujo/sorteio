@@ -25,11 +25,11 @@
   "guid_bytes_independent_readback": true,
   "semantic_equivalence": false,
   "next": [
-    "Validate workflow 29 original runtime bytes and operand scan",
-    "Prove caller invariants for selector unmatched label",
-    "Trace unwind callbacks and exceptional stack effects",
-    "Resolve computed and indirect matrix consumers",
-    "Prove SQL boundary with historical consumers or isolated tests"
+    "Validate workflow 30",
+    "Prove selector context invariants and unwind callback effects",
+    "Resolve computed consumers of AlteraConfig 0040E038",
+    "Establish application namespace identity and downstream SQL contracts from Sorteio Connection15",
+    "Validate isolated runtime with synthetic settings"
   ],
   "ci_run": 49376249493,
   "ci_artifact": 16802281718,
@@ -147,12 +147,39 @@
   },
   "revision9": {
     "state": "PARTIAL",
-    "ci": "PENDING",
+    "ci": "PASS",
     "evidence": "MARCO05_REV9_RESIDUAL.json",
     "runtime_regions": 7,
     "runtime_instructions": 144,
     "runtime_bytes": 344,
     "objdump_matches": 144,
+    "static_steps_resolved": 7,
+    "partial_steps": [
+      2,
+      4,
+      10,
+      11
+    ],
+    "confirmed_global_consumers": 0,
+    "run_id": 49389039560,
+    "artifact_id": 16807042776,
+    "archive_sha256": "69981d2f9058cd72854dc58b23edb60d8892fc9d80da2e535fb749ca4f929ba5",
+    "independent_readback": true
+  },
+  "revision10": {
+    "state": "PARTIAL",
+    "ci": "PENDING",
+    "evidence": "MARCO05_REV10_RESUME_SQL.json",
+    "runtime_regions": 9,
+    "runtime_instructions": 176,
+    "runtime_bytes": 536,
+    "handlers": 7,
+    "resume_tables": 6,
+    "resume_entries": 267,
+    "index_writes": 119,
+    "registry_keys_shared": 5,
+    "sorteio_setting_sites": 10,
+    "ado_boundary_calls": 2,
     "static_steps_resolved": 7,
     "partial_steps": [
       2,

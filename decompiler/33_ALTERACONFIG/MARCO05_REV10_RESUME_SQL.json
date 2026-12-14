@@ -1,0 +1,332 @@
+{
+  "source_commit": "55542b019799734647e826f1c4d04d9eeeff241c",
+  "artifact_commit": "e859c1a26e7e2466d6ceca9af21fb94707e9fc20",
+  "prior_ci": {
+    "run_id": 49389039560,
+    "artifact_id": 16807042776,
+    "archive_sha256": "69981d2f9058cd72854dc58b23edb60d8892fc9d80da2e535fb749ca4f929ba5",
+    "independent_readback": true
+  },
+  "archives": [
+    {
+      "id": 16798995959,
+      "sha256": "6e75e889ddccc473d3ec1c2adbee651bdc693893a02e76d9aa9154785c476c8e",
+      "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e"
+    },
+    {
+      "id": 16797424078,
+      "sha256": "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b",
+      "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
+    },
+    {
+      "id": 16797358864,
+      "sha256": "c0925ea8c61fbb1a0ea6f17cb7a9f55a143b4ee1cfa92346509cc158735d756e",
+      "source_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3"
+    }
+  ],
+  "regions": [
+    {
+      "start": 933843,
+      "end": 933944,
+      "instructions": 36,
+      "sha256": "ec7d7dc20a2b9bbfd9d6e67ee972567aff06115e656e8f134fca24d1767262cd"
+    },
+    {
+      "start": 933944,
+      "end": 933987,
+      "instructions": 12,
+      "sha256": "02da05c80f01a7008be22b5380d6fb530b429637ee3a35f0cf2a7d5d9d8fbe7c"
+    },
+    {
+      "start": 933987,
+      "end": 934029,
+      "instructions": 12,
+      "sha256": "405749d4041108a72048947c53ba7ba643794eb837f303e54c088975b0af20c6"
+    },
+    {
+      "start": 933474,
+      "end": 933542,
+      "instructions": 21,
+      "sha256": "a64825c49af44ed9956277912ec78d01f93e94e5adffd974751ab9dc3977fd8c"
+    },
+    {
+      "start": 933542,
+      "end": 933645,
+      "instructions": 35,
+      "sha256": "8c117bf4bf147389cd94db2e63bea19afcede0b47dd1ada630c1a9a06a1d43d9"
+    },
+    {
+      "start": 933645,
+      "end": 933703,
+      "instructions": 19,
+      "sha256": "db246644409555b623f2418fe75dec85169c3964309f83dcc2030e1b292550a9"
+    },
+    {
+      "start": 934134,
+      "end": 934177,
+      "instructions": 12,
+      "sha256": "574dc9c5db3ee2270744ec01d8f51177353770cfb32ca2e1fd380af10b1646ff"
+    },
+    {
+      "start": 934177,
+      "end": 934236,
+      "instructions": 21,
+      "sha256": "b39a5c1c5cf8495a4e5da8c80890e4586cd3826a14469fc1a6582d4abfde462f"
+    },
+    {
+      "start": 1064364,
+      "end": 1064383,
+      "instructions": 8,
+      "sha256": "11635e9948d96577240f469842d3b0ded24158801a300b44d3bf4125ad42755a"
+    }
+  ],
+  "descriptors": [
+    {
+      "start": 29168,
+      "end": 33840,
+      "descriptor": 4568,
+      "handler_table": 4944,
+      "handler": 33183,
+      "resume_table": 4600,
+      "count": 83,
+      "index_writes": 38,
+      "max_index": 81,
+      "on_error": 29269,
+      "resume_minus2": 33669,
+      "resume_minus1": 33686,
+      "callback1": 33705,
+      "callback2": 33775,
+      "table_sha256": "ab8e445c4d3f81f4f4401c1da9dfecd068872948fd129efec61d072eb3b428b1"
+    },
+    {
+      "start": 33840,
+      "end": 35744,
+      "descriptor": 5136,
+      "handler_table": 5248,
+      "handler": 35069,
+      "resume_table": 5168,
+      "count": 17,
+      "index_writes": 8,
+      "max_index": 15,
+      "on_error": 33941,
+      "resume_minus2": 35567,
+      "resume_minus1": 35584,
+      "callback1": 35603,
+      "callback2": 0,
+      "table_sha256": "f280134d9145f2a02a874b1646f6d5969f2bb3744809692ff466d2fc72bdee56"
+    },
+    {
+      "start": 35744,
+      "end": 42416,
+      "descriptor": 5304,
+      "handler_table": 5744,
+      "handler": 41759,
+      "resume_table": 5336,
+      "count": 99,
+      "index_writes": 42,
+      "max_index": 97,
+      "on_error": 35822,
+      "resume_minus2": 42245,
+      "resume_minus1": 42262,
+      "callback1": 42281,
+      "callback2": 42365,
+      "table_sha256": "6f25a5077ae3aaee4352effd8426e987e1ed35bc06c33668b19966e109703d62"
+    },
+    {
+      "start": 42416,
+      "end": 43824,
+      "descriptor": 5968,
+      "handler_table": 6160,
+      "handler": 43129,
+      "resume_table": 6000,
+      "count": 38,
+      "index_writes": 17,
+      "max_index": 36,
+      "on_error": 42515,
+      "resume_minus2": 43624,
+      "resume_minus1": 43641,
+      "callback1": 43660,
+      "callback2": 43752,
+      "table_sha256": "d632e69c7417b3ce606d2e0c78ff0d82db2a45db516f1b7f4b4dd6ca894b6760"
+    },
+    {
+      "start": 43824,
+      "end": 44592,
+      "descriptor": 6256,
+      "handler_table": 6360,
+      "handler": 43958,
+      "resume_table": 6288,
+      "count": 15,
+      "index_writes": 7,
+      "max_index": 13,
+      "on_error": 43925,
+      "resume_minus2": 44444,
+      "resume_minus1": 44461,
+      "callback1": 44480,
+      "callback2": 0,
+      "table_sha256": "261879e47f1499d6cbdcbbe88b0a00917f83b512d8645b6a9725bd6dc1f78837"
+    },
+    {
+      "start": 44592,
+      "end": 45360,
+      "descriptor": 6416,
+      "handler_table": 6520,
+      "handler": 44726,
+      "resume_table": 6448,
+      "count": 15,
+      "index_writes": 7,
+      "max_index": 13,
+      "on_error": 44693,
+      "resume_minus2": 45212,
+      "resume_minus1": 45229,
+      "callback1": 45248,
+      "callback2": 0,
+      "table_sha256": "611c6c9d92381ed4e888e9da099859053fde6f896477cb40b0e847a381b8c408"
+    },
+    {
+      "start": 50992,
+      "end": 52864,
+      "descriptor": 6704,
+      "handler_table": 6728,
+      "handler": 52210,
+      "resume_table": null,
+      "count": 0,
+      "index_writes": 0,
+      "on_error": 51217,
+      "callback1": 52607,
+      "callback2": 52733
+    }
+  ],
+  "metrics": {
+    "runtime_regions": 9,
+    "runtime_instructions": 176,
+    "runtime_bytes": 536,
+    "handlers": 7,
+    "resume_tables": 6,
+    "resume_entries": 267,
+    "index_writes": 119,
+    "registry_keys_shared": 5,
+    "sorteio_setting_sites": 10,
+    "ado_boundary_calls": 2
+  },
+  "runtime_contracts": {
+    "on_error": 933474,
+    "resume": 933542,
+    "exit_proc": 933645,
+    "transfer": 1064364,
+    "callback": 933843,
+    "callback_imports": {
+      "tls_get_value": 4280,
+      "virtual_protect": 4424
+    },
+    "resume_minus1": "descriptor[+14h][index+1]",
+    "resume_minus2": "descriptor[+14h][index]",
+    "selector_precondition": "observed explicit OnError(1) for seven procedures; all label tables have one matching entry. No proof of indirect mutation or all exceptional paths."
+  },
+  "global_array": {
+    "producer": 45360,
+    "slot": 1808,
+    "rva": 57400,
+    "confirmed_consumers": 0
+  },
+  "sorteio": {
+    "section": "Conexao",
+    "section_rva": 112272,
+    "app_global_va": 5095620,
+    "get_iat_rva": 4844,
+    "save_iat_rva": 4112,
+    "calls": [
+      {
+        "key": "User",
+        "literal_rva": 112292,
+        "get": 549078,
+        "save": 549466
+      },
+      {
+        "key": "Password",
+        "literal_rva": 102192,
+        "get": 549187,
+        "save": 549503
+      },
+      {
+        "key": "Nm_Server",
+        "literal_rva": 112320,
+        "get": 549599,
+        "save": 549695
+      },
+      {
+        "key": "Nm_Database",
+        "literal_rva": 112364,
+        "get": 549792,
+        "save": 549888
+      },
+      {
+        "key": "StrConexao",
+        "literal_rva": 112412,
+        "get": 549985,
+        "save": 550304
+      }
+    ],
+    "connection_global_va": 5095596,
+    "registry_get": 549985,
+    "global_assignment": 549998,
+    "ado_iid_rva": 102212,
+    "ado_iid": "00000515-0000-0010-8000-00aa006d2ea4",
+    "ado_table": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/ADO_25_VTABLE_INTEGRAL.csv",
+    "ado_table_blob": "ddef51f603805b2952323d0000534cd64e580215",
+    "boundary": [
+      {
+        "rva": 707963,
+        "slot": 36,
+        "member": "ConnectionString",
+        "invkind": 4
+      },
+      {
+        "rva": 708067,
+        "slot": 80,
+        "member": "Open",
+        "invkind": 1
+      }
+    ],
+    "instruction_checks": [
+      {
+        "rva": 549991,
+        "bytes": "8bd0"
+      },
+      {
+        "rva": 549993,
+        "bytes": "b9acc04d00"
+      },
+      {
+        "rva": 549998,
+        "bytes": "ff1558134000"
+      },
+      {
+        "rva": 707941,
+        "bytes": "8b15acc04d00"
+      },
+      {
+        "rva": 707947,
+        "bytes": "52"
+      },
+      {
+        "rva": 707963,
+        "bytes": "ff5124"
+      },
+      {
+        "rva": 707985,
+        "bytes": "68448f4100"
+      },
+      {
+        "rva": 708067,
+        "bytes": "ff5050"
+      },
+      {
+        "rva": 708089,
+        "bytes": "68448f4100"
+      }
+    ],
+    "limits": "Static path via common registry section/key; application namespace equality, intervening writes, live connection/actual SQL and indirect utility matrix consumers not established. No credentials exported."
+  },
+  "semantic_equivalence": false
+}

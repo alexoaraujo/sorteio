@@ -249,7 +249,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Validate workflow 29; prove selector/unwind invariants and matrix consumers, then SQL boundary",
+    "next": "Verify workflow 30; prove remaining SEH invariants, global consumers and registry application identity; SQL execution unverified",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -358,9 +358,18 @@
         11
       ],
       "revision9_state": "PARTIAL",
-      "revision9_ci": "PENDING",
+      "revision9_ci": "PASS",
       "runtime_residual_regions": 7,
-      "runtime_residual_instructions": 144
+      "runtime_residual_instructions": 144,
+      "revision9_artifact_id": 16807042776,
+      "revision10_state": "PARTIAL",
+      "revision10_ci": "PENDING",
+      "resume_entries": 267,
+      "resume_index_writes": 119,
+      "handler_entries_observed": 7,
+      "shared_registry_keys": 5,
+      "sorteio_setting_sites": 10,
+      "ado_boundary_calls": 2
     },
     "marco06": {
       "state": "BLOCKED",
