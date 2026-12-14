@@ -16,3 +16,20 @@ Os seis comandos do relatório anterior são quatro binders históricos (cinco C
 
 ## Gate
 Workflow 19 fixa o ZIP, compara observações com tabela histórica, checa PE/SQLite, reavalia callers e CFG residual por intervalos disjuntos, registra os contratos de persistência e preserva MethodLinks/23 DSX. Nenhuma promoção sem prova de receptor. Arquivos e binários históricos preservados. CI pendente de readback.
+
+## Readback Workflow 19 — PASS
+Run 49364738884, job 151921203862, artifact 16796790941; 34454838 bytes, SHA-256 recalculado eaf7ea2231fd231d4fd2ebc347db07036b4dec3f5b17fc81d5b462e81c417789, 13 membros, CRC íntegro, SQLite integrity_check ok. 4 testes, 11 regiões/2360 bytes, 2 corpos, 15 IIDs, 5/5 CALLs históricos alcançados a partir de entradas de caller; 0 novos DSX. CFG de 660E3763 e 6607CA7D sem stops; caller 6607CBDE tem stops 6607CD8D (boundary) e 6607CD92 (outside window).
+
+### Nova origem local do receptor residual
+CFG de 66006E9E: 89 instruções, 95 arestas, zero stops, site 6601FC19 alcançado. Os únicos predecessores registrados do bloco 6601FC07 são 66006F13 e 66006F1B; ambos passam pela carga 66006F02. Pseudocódigo estrutural:
+
+```text
+66006EAA  [EBP-4] = ECX       # entrada salva
+66006EEB  ESI = [EBP-4]
+66006F02  EAX = [ESI+1Ch]
+          if EAX != 0 and selected_condition:
+6601FC0E      EDX = [EAX]
+6601FC19      call [EDX+14h](EAX, [EBX+0Ch], EBX+10h, EBX==EDI)
+```
+
+Raiz local [ECX de entrada+1Ch], sem identidade de interface/vtable. Não confundir cobertura estrutural (1 novo dos 16 residuais) com confirmação do receptor; a série histórica 234/250 CFG mantém sua métrica, 15 outros sites não alcançados. A interpretação do slot IStream +14h como Seek substitui a descrição Write em REVISAO_DE_PERSIST_STREAM.md sem alterar aquele documento histórico indexado. O produtor do HGLOBAL ainda não demonstrado. Próximo: callers 66006E9E, writers do campo +1Ch, 660CA95C/660CC845/660DEBF6/660D82E9, 6607CBDE (completar janela), 6607D117, produtor [contexto+28h], MethodLinks e 23 DSX.

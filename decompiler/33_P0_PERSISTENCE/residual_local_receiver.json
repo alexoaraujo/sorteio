@@ -1,0 +1,17 @@
+{
+  "entry": "66006E9E",
+  "site": "6601FC19",
+  "instruction": "call dword ptr [edx+14h]",
+  "cfg_instructions": 89,
+  "cfg_edges": 95,
+  "cfg_stops": 0,
+  "predecessors": [
+    "66006F13",
+    "66006F1B"
+  ],
+  "local_receiver_load": "66006F02: mov eax,[esi+1Ch]",
+  "esi_provenance": "66006EEB: mov esi,[ebp-4]; 66006EAA: mov [ebp-4],ecx",
+  "vtable_load": "6601FC0E: mov edx,[eax]",
+  "receiver_root": "[saved incoming ECX + 1Ch]",
+  "receiver_identity_confirmed": false
+}
