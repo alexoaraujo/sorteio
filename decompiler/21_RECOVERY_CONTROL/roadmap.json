@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "b0e0052ac252b2201a0017d7a28ac7716ace3925",
+  "observed_commit": "9f9876ae7c1048cdff80dbde2d3fa8ac0dd8e697",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -87,7 +87,11 @@
     "residual_exact_descriptor_0040D8FC": 0,
     "residual_descriptor_objectinfo_candidates": 7,
     "secondary_reader_factory": "6609871E",
-    "secondary_reader_publication": "66098760"
+    "secondary_reader_publication": "66098760",
+    "historical_audit_run": 49347972834,
+    "historical_archives_verified": 49,
+    "historical_phase_checkpoints_verified": 41,
+    "historical_phase_checkpoints_expected": 42
   },
   "milestones": [
     {
@@ -95,28 +99,28 @@
       "priority": "P0",
       "name": "Auditoria",
       "state": "PASS",
-      "evidence": "49310943001"
+      "evidence": "49331508268 / 151801659424 / artifact 16779185275: inventory PASS; 413 evidence files, 19534 CSV records"
     },
     {
       "id": "02",
       "priority": "P0",
       "name": "Desmontagem",
       "state": "PASS",
-      "evidence": "49331508314 / 151811866672: 42/42 custody PASS; MSVBVM60 semantic analysis partial (timeout)"
+      "evidence": "49331508314 / 151811866672 / artifact 16781225928: new batch custody 42/42 PASS, 14/14 components, 16/16 jobs; MSVBVM60 semantic analysis partial (timeout). Separate historical audit 49347972834 / artifact 16788798948: 49 archives verified, 41/42 historical checkpoints; not merged."
     },
     {
       "id": "03",
       "priority": "P0",
       "name": "Base de conhecimento",
       "state": "PASS",
-      "evidence": "49335812003 / 151817188937 / artifact 16779543513: 44/44 archives, 42/42 checkpoints, 559952 batch + 1416 historical records"
+      "evidence": "49335812003 / 151817188937 / artifact 16779543513: 44/44 archives, 42/42 batch checkpoints, 559952 batch + 1416 historical records; indexing PASS, no semantic promotion"
     },
     {
       "id": "04",
       "priority": "P0",
       "name": "COM",
       "state": "PASS",
-      "evidence": "49337713853 / 151824014096 / artifact 16781533201: global graph PASS, 124538 calls; receiver def-use remains partial"
+      "evidence": "49337713853 / 151824014096 / artifact 16781533201: global graph PASS, 124538 indexed calls; 0 new confirmed receivers, receiver def-use remains partial"
     },
     {
       "id": "05",
@@ -165,7 +169,7 @@
       "priority": "P1",
       "name": "Sincronização",
       "state": "PARTIAL",
-      "evidence": "Espelhos e CI; automação integral pendente"
+      "evidence": "Espelhos e CI; auditoria histórica 49347972834 / 151861019658 / artifact 16788798948: 49 archives verified, 41/42 historical checkpoints; automação integral pendente"
     },
     {
       "id": "12",
