@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "63358b47abfcc8f379c7cf1dd00cbd78ad21ae2b",
-  "pipeline": "PASS",
+  "pipeline": "PASS_PRIOR_PENDING_MSDERUN_QI",
   "semantic_status": "PARTIAL",
   "ordered_objectives": {
     "1": "STATIC_PROOF",
@@ -138,5 +138,16 @@
     "dsx_pending": 23,
     "new_confirmed_dsx_calls": 0
   },
-  "initial_failed_run": 49420613568
+  "initial_failed_run": 49420613568,
+  "msderun_qi_ci": "PENDING",
+  "msderun_qi_static_conditional": {
+    "class_callback": "57204458",
+    "nondelegating_iunknown": "57212998",
+    "dispatch": "57212740",
+    "persist_stream_init": "572126A0",
+    "persist_load": "57204C4C",
+    "hidden_iid_direct_qi": "E_NOINTERFACE",
+    "effective_class_unproven": true,
+    "registry_alias_unproven": true
+  }
 }
