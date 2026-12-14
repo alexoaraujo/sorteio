@@ -4,7 +4,7 @@
   "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
   "previous_artifact": 16791601594,
   "local_validation": "original PE bytes, relative destination arithmetic, GUID reads and embedded DSX comparison; no local Capstone/objdump run",
-  "pipeline": "PENDING_READBACK",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
   "locked_regions": 19,
   "locked_bytes": 2295,
@@ -57,5 +57,27 @@
   "receiver_confirmed": false,
   "designer_base_confirmed": false,
   "descriptor_stream_producer_confirmed": false,
-  "equivalence_certified": false
+  "equivalence_certified": false,
+  "validated_commit": "3167b761f06ab7e302b25397eaf518688993f15c",
+  "run": 49356968810,
+  "job": 151893319494,
+  "artifact": {
+    "id": 16792867656,
+    "name": "recovery-p0-qi-lifetime",
+    "size": 34458697,
+    "sha256": "b7fbef8bba82a499128d567d7ad26c1176cbe909195f7821632d6ddb415b6f27"
+  },
+  "tests_passed": 3,
+  "complete_body_regions": 5,
+  "iid_values_verified": 7,
+  "primary_qi_cfg_stops": 0,
+  "primary_qi_budget_exhausted": false,
+  "residual_sites": 16,
+  "residual_reverse_entry_candidates": 1,
+  "residual_reverse_truncated": 0,
+  "methodlink_pointers_verified": 122,
+  "dsx_payload_bytes_verified": 15340,
+  "dsx_commands_with_operand_observations": 6,
+  "stream_contexts": 3,
+  "artifact_digest_source": "GitHub API; ZIP not independently downloaded in this review"
 }

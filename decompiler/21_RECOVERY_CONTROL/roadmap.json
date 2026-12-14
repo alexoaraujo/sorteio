@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-14",
-  "observed_commit": "da4a5696478b6f308d1be30d800bf969249fdfd7",
+  "observed_commit": "8920a82704675253c184c9f2a58cfaa62af578ef",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -114,11 +114,21 @@
     "p0_ownership_locked_bytes": 925,
     "p0_ownership_focus_cfg_without_stops": 4,
     "p0_ownership_residual_structural_hits": 0,
-    "p0_qi_lifetime_ci": "PENDING_READBACK",
+    "p0_qi_lifetime_ci": "PASS",
     "p0_qi_iid_values_read": 7,
     "p0_qi_lifetime_locked_bytes": 2295,
     "p0_dsx_payload_readback_bytes": 15340,
-    "p0_dsx_payload_readback_differences": 0
+    "p0_dsx_payload_readback_differences": 0,
+    "p0_qi_lifetime_run": 49356968810,
+    "p0_qi_lifetime_artifact": 16792867656,
+    "p0_qi_lifetime_complete_body_regions": 5,
+    "p0_qi_iid_values_verified": 7,
+    "p0_qi_cfg_stops": 0,
+    "p0_qi_cfg_budget_exhausted": false,
+    "p0_residual_reverse_entry_candidates": 1,
+    "p0_residual_reverse_truncated": 0,
+    "p0_dsx_commands_with_operand_observations": 6,
+    "p0_dsx_payload_bytes_verified": 15340
   },
   "milestones": [
     {
@@ -154,7 +164,7 @@
       "priority": "P0",
       "name": "DSX",
       "state": "PARTIAL",
-      "evidence": "49347730775 / 151860140009 / artifact 16787213123: 4 new complete bodies, 2 prefixes, 1032 bytes; 250 local contexts (234 prior CFG, 16 linear only), 32/32 anchored and 16/32 expanded entry controls; 7 descriptor observations all 0040EDDC, zero 0040D8FC; no new confirmed receivers or DSX; continuation: original-byte objdump review of 66096912, second call 66098A2B, cache 66008097/660080DD; workflow 16 pending readback; 23 DSX unchanged; workflow 16 PASS 49350630057 / 151870612856 / artifact 16791765104 (2893 bytes, 0 new CFG, 0 new DSX); ownership helpers and visual wrapper reviewed, cold CFG workflow 17 pending readback; 23 DSX unchanged; workflow 17 PASS 49352475758 / 151877226164 / artifact 16791601594 (925 bytes, 4 structural CFG no stops, 0 residual hits); QI/lifetime and reverse CFG workflow 18 pending; embedded DSX 15340 bytes rechecked; 23 DSX unchanged"
+      "evidence": "49347730775 / 151860140009 / artifact 16787213123: 4 new complete bodies, 2 prefixes, 1032 bytes; 250 local contexts (234 prior CFG, 16 linear only), 32/32 anchored and 16/32 expanded entry controls; 7 descriptor observations all 0040EDDC, zero 0040D8FC; no new confirmed receivers or DSX; continuation: original-byte objdump review of 66096912, second call 66098A2B, cache 66008097/660080DD; workflow 16 pending readback; 23 DSX unchanged; workflow 16 PASS 49350630057 / 151870612856 / artifact 16791765104 (2893 bytes, 0 new CFG, 0 new DSX); ownership helpers and visual wrapper reviewed, cold CFG workflow 17 pending readback; 23 DSX unchanged; workflow 17 PASS 49352475758 / 151877226164 / artifact 16791601594 (925 bytes, 4 structural CFG no stops, 0 residual hits); QI/lifetime and reverse CFG workflow 18 pending; embedded DSX 15340 bytes rechecked; 23 DSX unchanged; workflow 18 PASS 49356968810 / 151893319494 / artifact 16792867656 (19 regions, 2295 bytes, 5 complete body regions, 7 IIDs, primary QI structural CFG 0 stops, 1/16 reverse entry candidate, 6/23 commands with operand observations, 0 new confirmed DSX; 23 pending)."
     },
     {
       "id": "06",
