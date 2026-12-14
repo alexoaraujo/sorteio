@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "4066173989347db56fc7b8aa69633691555dd06a",
-  "pipeline": "PASS_PRIOR_PENDING_REVISION2",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
   "priority_status": {
     "cold_1_3": "PASS_CFG",
@@ -9,7 +9,7 @@
     "insertion_5": "PASS_CFG",
     "host_creation_6": "PARTIAL_CONDITIONAL_CFG_PASS",
     "factory_7": "PARTIAL_CONDITIONAL_CFG_PASS",
-    "nonnull_allocator_8": "TYPE20_CONDITIONAL_CFG_PASS",
+    "nonnull_allocator_8": "TYPE20_AND_OWNER_BACKLINK_CONDITIONAL_CFG_PASS",
     "resource_9": "BLOCKED_LINK",
     "methodlinks_10": "PUBLIC_BASE_UNRESOLVED",
     "dsx_11": "AUDIT_PASS_23_PENDING"
@@ -113,7 +113,7 @@
     },
     "dsx_pending": 23
   },
-  "revision2_ci": "PENDING",
+  "revision2_ci": "PASS",
   "dsx_audit": {
     "roots": 142,
     "reachable_helper_sites": 309,
@@ -122,5 +122,93 @@
     "positive_controls_value_observed": 15,
     "pending_candidate_observations": 0,
     "new_confirmed_dsx_calls": 0
-  }
+  },
+  "revision2": {
+    "validated_commit": "542fb8c6d42f74627e24bfd197f34d95528fa893",
+    "run": 49416527052,
+    "job": 152105422052,
+    "artifact": {
+      "id": 16821700511,
+      "size": 18396,
+      "published_sha256": "b44fb97e22a602fc1594dc5ae421d1a81ad33bc080291201a4fe06f5e2e19b1f",
+      "independent_zip_readback": false
+    },
+    "locks": 37,
+    "direct_calls_verified": 35,
+    "cold_jumps_verified": 4,
+    "cfg": {
+      "association": {
+        "instructions": 59,
+        "edges": 63,
+        "stops": 0
+      },
+      "lookup": {
+        "instructions": 29,
+        "edges": 33,
+        "stops": 0
+      },
+      "insertion": {
+        "instructions": 67,
+        "edges": 71,
+        "stops": 0
+      },
+      "host_creation": {
+        "instructions": 101,
+        "edges": 107,
+        "stops": 0
+      },
+      "com_factory": {
+        "instructions": 142,
+        "edges": 154,
+        "stops": 0
+      },
+      "nonnull_allocator": {
+        "instructions": 141,
+        "edges": 162,
+        "stops": 0
+      },
+      "type20_constructor": {
+        "instructions": 13,
+        "edges": 12,
+        "stops": 0
+      },
+      "type20_init": {
+        "instructions": 19,
+        "edges": 19,
+        "stops": 0
+      },
+      "payload_gate": {
+        "instructions": 61,
+        "edges": 66,
+        "stops": 0
+      },
+      "basic_methodlinks_builder": {
+        "instructions": 41,
+        "edges": 42,
+        "stops": 0
+      },
+      "owner_base_init": {
+        "instructions": 91,
+        "edges": 101,
+        "stops": 0
+      },
+      "owner_registration": {
+        "instructions": 80,
+        "edges": 86,
+        "stops": 0
+      }
+    },
+    "dsx_audit": {
+      "roots": 142,
+      "reachable_helper_sites": 309,
+      "positive_controls": 15,
+      "positive_controls_reached": 15,
+      "positive_controls_value_observed": 15,
+      "pending_candidate_observations": 0,
+      "new_confirmed_dsx_calls": 0
+    },
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0
+  },
+  "owner_record_identity_confirmed": false
 }
