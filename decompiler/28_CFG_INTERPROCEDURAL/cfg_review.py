@@ -37,6 +37,13 @@ def address(i,m,reg):
         v=integer(reg.get(i.reg_name(m.index)))
         a=add(a,num(v*m.scale)) if v is not None else None
     return add(a,num(m.disp))
+def static_address(a):
+    if a and a[0].startswith("static_cell:"):
+        base=STATIC.get(int(a[0].split(":")[1],16))
+        return (base+a[1])&MASK if base is not None else None
+    return integer(a)
+def stack_root(v):
+    return v is not None and (v[0]=="in:esp" or v[0].startswith("stack:"))
 def read(i,o,reg,mem):
     if o.type==X86_OP_IMM:return num(o.imm)
     if o.type==X86_OP_REG:return reg.get(i.reg_name(o.reg))
@@ -45,15 +52,19 @@ def read(i,o,reg,mem):
         if a is None:return None
         if a in mem:return mem[a]
         # Static cells are kept symbolic, never interpreted as runtime content.
-        if integer(a) in STATIC:return ("static_cell:"+hex(integer(a)),0)
+        cell=static_address(a)
+        if cell in STATIC:return ("static_cell:"+hex(cell),0)
         if a[0].startswith("in:") or a[0]=="#":
             return ("load:"+a[0]+":"+hex(a[1]),0)
     return None
 def store(a,v,mem):
     # Only exact incoming-stack slots survive; unknown/non-stack writes may alias.
-    if a is None or a[0]!="in:esp":mem.clear();return
-    if v is None:mem.pop(a,None)
-    else:mem[a]=v
+    if not stack_root(a):mem.clear();return
+    for k in list(mem):
+        # Different symbolic stack roots may alias; overlapping DWORDs must not survive.
+        if k[0]!=a[0] or any(((k[1]+i)&MASK)==((a[1]+j)&MASK) for i in range(4) for j in range(4)):
+            mem.pop(k,None)
+    if v is not None:mem[a]=v
 def target_hint(v):
     if v and v[0].startswith("static_cell:") and v[1]==0:
         return STATIC.get(int(v[0].split(":")[1],16))
@@ -70,12 +81,15 @@ def transfer(i,state):
                 # Partial register writes cannot retain the previous full value.
                 aliases={"al":"eax","ah":"eax","ax":"eax","bl":"ebx","bh":"ebx","bx":"ebx","cl":"ecx","ch":"ecx","cx":"ecx","dl":"edx","dh":"edx","dx":"edx","si":"esi","di":"edi","sp":"esp","bp":"ebp"}
                 if n in aliases:reg[aliases[n]]=None
-        elif o.type==X86_OP_MEM:store(address(i,o.mem,reg),v if o.size==4 else None,mem)
+        elif o.type==X86_OP_MEM:
+            if o.size!=4:mem.clear()
+            else:store(address(i,o.mem,reg),v,mem)
     if i.group(cs.CS_GRP_CALL):
         v=get(op[0]) if op else None; hint=target_hint(v);sp=reg["esp"]
         args=[mem.get(add(sp,num(j*4))) if sp is not None else None for j in range(8)]
         event={"target":show(v),"static_or_direct_target_hint":hint,"ecx":show(reg["ecx"]),
-               "args":[show(x) for x in args],"memory_displacement":op[0].mem.disp if op and op[0].type==X86_OP_MEM else None,
+               "args":[show(x) for x in args],"registers":{r:show(reg[r]) for r in REGS},
+               "memory_displacement":op[0].mem.disp if op and op[0].type==X86_OP_MEM else None,
                "effective_address":show(address(i,op[0].mem,reg)) if op and op[0].type==X86_OP_MEM else None,
                "callee_summary":None}
         # The three constructors return input ECX; the locked bodies end in RET 8.
@@ -86,7 +100,7 @@ def transfer(i,state):
         elif op and op[0].type==X86_OP_IMM and hint==0x66085131:
             event["callee_summary"]="factory_out_arg3_on_success_ret12"
             event["out_argument"]=show(args[2]);result=None;newsp=add(sp,num(12))
-        else:result=None;newsp=None
+        else:result=None;newsp=("stack:after_call:"+hex(i.address),0)
         # Preserve conventional nonvolatile registers only as a stated x86 ABI hypothesis.
         # Invalidate all tracked memory across calls; no fabricated output on failure.
         reg.update(eax=result,ecx=None,edx=None,esp=newsp);mem.clear()
@@ -95,15 +109,25 @@ def transfer(i,state):
     elif m in ("add","sub") and len(op)==2:put(op[0],add(get(op[0]),get(op[1]),1 if m=="add" else -1))
     elif m=="xor" and len(op)==2 and op[0].type==op[1].type==X86_OP_REG and op[0].reg==op[1].reg:put(op[0],num(0))
     elif m=="push" and len(op)==1:
-        v=get(op[0]);reg["esp"]=add(reg["esp"],num(4),-1);store(reg["esp"],v,mem)
+        v=get(op[0])
+        if reg["esp"] is None:reg["esp"]=("stack:before_push:"+hex(i.address),0);mem.clear()
+        reg["esp"]=add(reg["esp"],num(4),-1);store(reg["esp"],v,mem)
     elif m=="pop" and len(op)==1:
         sp=reg["esp"];v=mem.pop(sp,None);reg["esp"]=add(sp,num(4));put(op[0],v)
     elif m=="leave":
         reg["esp"]=reg["ebp"];reg["ebp"]=mem.pop(reg["esp"],None);reg["esp"]=add(reg["esp"],num(4))
     elif m in ("cmp","test","nop","cld") or i.group(cs.CS_GRP_JUMP) or i.group(cs.CS_GRP_RET):pass
     else:
-        # Unknown instruction: invalidate registers and memory rather than invent effects.
-        reg={r:None for r in REGS};mem.clear()
+        # Capstone reports explicit and implicit writes; never keep a partial-register value.
+        # Conservatively drop memory for every unmodeled instruction.
+        alias={"al":"eax","ah":"eax","ax":"eax","bl":"ebx","bh":"ebx","bx":"ebx","cl":"ecx","ch":"ecx","cx":"ecx","dl":"edx","dh":"edx","dx":"edx","si":"esi","di":"edi","sp":"esp","bp":"ebp"}
+        try:
+            _,writes=i.regs_access()
+            for rid in writes:
+                n=i.reg_name(rid);n=alias.get(n,n)
+                if n in REGS:reg[n]=None
+        except cs.CsError:reg={r:None for r in REGS}
+        mem.clear()
     # Finite domain: cap tracked cells so loops cannot grow an unbounded map.
     if len(mem)>32:mem.clear()
     return (reg,mem),event
@@ -207,7 +231,17 @@ def main():
             if row.get("slot") in (0x6f8,0x6fc):selected["Sorteio.exe"].update(owner_entries(row,exe))
         for rva, in db.execute("SELECT rva FROM batch_evidence WHERE binary_sha256=? AND kind='inventory_seed'",(exe.sha,)):
             if rva is not None:selected["Sorteio.exe"].add(exe.base+rva)
-        controls={int(r["call_va"],16):int(r["pushed_dispid_candidate"],16) for r in rows(CONTRACTS/"DSX_RESCAN_DISPID_CANDIDATOS.csv")}
+        control_rows=list(rows(CONTRACTS/"DSX_RESCAN_DISPID_CANDIDATOS.csv"))
+        controls={int(r["call_va"],16):int(r["pushed_dispid_candidate"],16) for r in control_rows}
+        anchored=[]
+        for row in control_rows:
+            site=int(row["call_va"],16);begin=int(row["push_va"],16);raw=bytes.fromhex(row["call_hex"])
+            require(exe.read(site,len(raw))==raw,"control call bytes")
+            result=cfg(exe,begin,site+len(raw))
+            event=result["calls"].get(site)
+            found=bool(event and any(x and x["constant"]==controls[site] for x in event["args"]))
+            anchored.append({"call_va":site,"push_va":begin,"dispid":controls[site],"matched":found,"event":event})
+        require(len(anchored)==32 and all(x["matched"] for x in anchored),"anchored positive control regression")
         for va in controls:
             selected["Sorteio.exe"].update(owner_entries(graph["Sorteio.exe"].get(va,{}),exe))
         # Metadata literal references are discovery seeds, not proof of a function entry.
@@ -249,15 +283,17 @@ def main():
                 if name=="MSDERUN.DLL" and graph[name][va].get("iat_rva") in (0x572121D0-de.base,0x572121D4-de.base):stream.append({"va":va,**event})
                 if name=="Sorteio.exe":
                     if controls.get(va) in vals:matched_controls.add(va)
-                    for v in vals & (set(ids)|set(metadata)):
+                    # Register constants are separate observations, not proof of argument position.
+                    regvals={v["constant"] for v in event["registers"].values() if v is not None and v["constant"] is not None}
+                    for v in (vals|regvals) & (set(ids)|set(metadata)):
                         for k in ids.get(v,set())|metadata.get(v,set()):
-                            dsx.append({"va":va,"dispid":k,"value":v,**event,"status":"candidate_not_receiver_proof"})
-                    if vals&{0x40D8FC,0x40D900,0x40D92C,0x40EDDC}:descriptor.append({"va":va,**event})
+                            dsx.append({"va":va,"dispid":k,"value":v,"location":"stack_candidate" if v in vals else "register_candidate",**event,"status":"candidate_not_receiver_proof"})
+                    if (vals|regvals)&{0x40D8FC,0x40D900,0x40D92C,0x40EDDC}:descriptor.append({"va":va,**event})
         # Every candidate is persisted with its entry and source address.
         outputs={"locked_bodies":bodies,"slot14_review":slot14,"factory_candidates":factory,"descriptor_xrefs":xrefs,
                  "descriptor_call_candidates":descriptor,"stream_contexts":stream,"dsx_candidates":dsx,
                  "cfg_reports":[{"module":n,**v,"calls":[{"va":site,**event} for site,event in v["calls"].items()]} for (n,e),v in analyses.items()],
-                 "dsx_pending":queue}
+                 "positive_controls":anchored,"dsx_pending":queue}
         db.execute("CREATE TABLE cfg_interprocedural_evidence(kind TEXT,ordinal INTEGER,data TEXT NOT NULL,PRIMARY KEY(kind,ordinal))")
         for kind,v in outputs.items():
             write(out/(kind+".json"),v)
@@ -269,10 +305,10 @@ def main():
                  "slot14_total":len(slot14),"slot14_classes":dict(collections.Counter(x["classification"] for x in slot14)),
                  "factory_candidates":len(factory),"descriptor_operand_candidates":len(xrefs),"descriptor_call_candidates":len(descriptor),
                  "stream_contexts":len(stream),"dsx_candidate_observations":len(dsx),"dsx_commands_with_candidates":len({x["dispid"] for x in dsx}),
-                 "historical_controls_total":len(controls),"cfg_controls_matched":len(matched_controls),
+                 "historical_controls_total":len(controls),"anchored_controls_matched":sum(x["matched"] for x in anchored),"cfg_controls_matched":len(matched_controls),
                  "dsx_pending":23,"new_confirmed_dsx_calls":0,"receiver_confirmed":False,"record_factory_consumer_confirmed":False,
                  "designer_base_confirmed":False,"descriptor_stream_producer_confirmed":False,"equivalence_certified":False,
-                 "scope":"bounded CFG must-join; selected roots; conventional nonvolatile-register hypothesis; unknown calls invalidate memory/ESP; direct constructor summaries only; not whole-program proof"}
+                 "scope":"bounded CFG must-join; selected roots; conventional nonvolatile-register hypothesis; unknown calls invalidate prior memory and use a fresh relative stack root; direct constructor summaries only; not whole-program proof"}
         write(out/"summary.json",summary);print(json.dumps(summary,indent=2))
     finally:db.close()
 if __name__=="__main__":main()

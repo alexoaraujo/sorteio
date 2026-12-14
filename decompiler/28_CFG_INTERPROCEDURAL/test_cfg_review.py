@@ -17,6 +17,10 @@ class CFGTests(unittest.TestCase):
         img=Image("7407b8f3030000eb05b8f903000050ffd2c3")
         r=cfg(img,0,len(img.data))
         self.assertIsNone(r["calls"][15]["args"][0])
+    def test_fresh_stack_after_unknown_call(self):
+        img=Image("ffd268f3030000ffd2c3")
+        r=cfg(img,0,len(img.data))
+        self.assertEqual(r["calls"][7]["args"][0]["constant"],0x3f3)
     def test_static_cell_and_affine(self):
         self.assertEqual(target_hint(("static_cell:0x6610dccc",0)),0x66085131)
         self.assertEqual(add(("in:esp",0),num(4),-1),("in:esp",0xfffffffc))
