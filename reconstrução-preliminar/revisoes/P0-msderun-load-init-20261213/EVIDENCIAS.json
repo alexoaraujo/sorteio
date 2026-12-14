@@ -1,0 +1,410 @@
+{
+  "base_commit": "d32cfc354c06824ba6a273bdc27226d1ebc9a326",
+  "blobs": {
+    "msderun": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+    "dsx": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+    "exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "typelib_inventory": "d5fded00551b47b70f175465b9d8f73fab96f64d"
+  },
+  "checks": {
+    "msderun_blob": {
+      "pass": true,
+      "actual": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+      "expected": "c5c130af8992bc7558a7863a546f5d4fa3bd965b"
+    },
+    "dsx_blob": {
+      "pass": true,
+      "actual": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+      "expected": "cb29b8f2043ce0500117d80394c4c1df02243f5a"
+    },
+    "exe_blob": {
+      "pass": true,
+      "actual": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+      "expected": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49"
+    },
+    "constructor_interfaces": {
+      "pass": true,
+      "actual": "C74648A0262157C7464C78262157C7465058262157C7465448262157C7465830262157",
+      "expected": "C74648A0262157C7464C78262157C7465058262157C7465448262157C7465830262157"
+    },
+    "hidden_load": {
+      "pass": true,
+      "actual": "57205376",
+      "expected": "57205376"
+    },
+    "hidden_init": {
+      "pass": true,
+      "actual": "572055CF",
+      "expected": "572055CF"
+    },
+    "base_load_helper": {
+      "pass": true,
+      "actual": "572050CB",
+      "expected": "572050CB"
+    },
+    "internal_parser": {
+      "pass": true,
+      "actual": "57204C4C",
+      "expected": "57204C4C"
+    },
+    "load_adjust_and_call": {
+      "pass": true,
+      "actual": "8B4508FF751483C0A8FF75108B0850FF5134",
+      "expected": "8B4508FF751483C0A8FF75108B0850FF5134"
+    },
+    "init_adjust_and_call": {
+      "pass": true,
+      "actual": "8B4508FF751883C0F0508B08FF5114",
+      "expected": "8B4508FF751883C0F0508B08FF5114"
+    },
+    "parser_header_read": {
+      "pass": true,
+      "actual": "6A008D4DD86A0C5153FF500C",
+      "expected": "6A008D4DD86A0C5153FF500C"
+    },
+    "parser_magic": {
+      "pass": true,
+      "actual": "817DD817340827",
+      "expected": "817DD817340827"
+    },
+    "parser_version": {
+      "pass": true,
+      "actual": "817DDC01000200",
+      "expected": "817DDC01000200"
+    },
+    "dsx_magic": {
+      "pass": true,
+      "actual": "27083417",
+      "expected": "27083417"
+    },
+    "dsx_version": {
+      "pass": true,
+      "actual": "00020001",
+      "expected": "00020001"
+    },
+    "pe_magic": {
+      "pass": true,
+      "actual": "27083417",
+      "expected": "27083417"
+    },
+    "pe_version": {
+      "pass": true,
+      "actual": "00020001",
+      "expected": "00020001"
+    },
+    "header_payload_equal": {
+      "pass": true,
+      "actual": "1734082701000200D83B0000000000000100000022000000000000001E0000000F000000E9030000",
+      "expected": "1734082701000200D83B0000000000000100000022000000000000001E0000000F000000E9030000"
+    },
+    "dsx_connections": {
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    "dsx_commands": {
+      "pass": true,
+      "actual": 34,
+      "expected": 34
+    },
+    "dsx_extra_count": {
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    "record_size_multiply": {
+      "pass": true,
+      "actual": "8D0480C1E003",
+      "expected": "8D0480C1E003"
+    },
+    "record_pointer_store": {
+      "pass": true,
+      "actual": "89431C",
+      "expected": "89431C"
+    },
+    "count_connection": {
+      "pass": true,
+      "actual": "FF4324",
+      "expected": "FF4324"
+    },
+    "count_command": {
+      "pass": true,
+      "actual": "FF4324",
+      "expected": "FF4324"
+    },
+    "extra_count": {
+      "pass": true,
+      "actual": "FF4328",
+      "expected": "FF4328"
+    },
+    "rel32_57204E35": {
+      "pass": true,
+      "actual": "572030D7",
+      "expected": "572030D7"
+    },
+    "rel32_57204E66": {
+      "pass": true,
+      "actual": "5720306C",
+      "expected": "5720306C"
+    },
+    "create1": {
+      "pass": true,
+      "actual": "FF15D4212157",
+      "expected": "FF15D4212157"
+    },
+    "create2": {
+      "pass": true,
+      "actual": "FF15D4212157",
+      "expected": "FF15D4212157"
+    },
+    "create3": {
+      "pass": true,
+      "actual": "FF15D4212157",
+      "expected": "FF15D4212157"
+    },
+    "seh_load_helper_entry": {
+      "pass": true,
+      "actual": "B8701A2157E8BB400000",
+      "expected": "B8701A2157E8BB400000"
+    },
+    "seh_load_entry": {
+      "pass": true,
+      "actual": "B8841A2157E8103E0000",
+      "expected": "B8841A2157E8103E0000"
+    },
+    "seh_init_entry": {
+      "pass": true,
+      "actual": "B8A01A2157E8B73B0000",
+      "expected": "B8A01A2157E8B73B0000"
+    },
+    "typelib_methods": {
+      "pass": true,
+      "actual": "Recordsets:00000000|Connections:00000004|Commands:00000008|Load:0000000C|Init:00000010|AboutBox:00000014",
+      "expected": "Recordsets:00000000|Connections:00000004|Commands:00000008|Load:0000000C|Init:00000010|AboutBox:00000014"
+    }
+  },
+  "hidden_methods": [
+    {
+      "interface": "_HDataEnvironment",
+      "member": "Recordsets",
+      "dispid": "0000000B",
+      "slot": "00000000",
+      "invkind": 2,
+      "argc": 1,
+      "params": [
+        {
+          "type": "00000070",
+          "name": "ppRecordsets",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "0000115C"
+    },
+    {
+      "interface": "_HDataEnvironment",
+      "member": "Connections",
+      "dispid": "0000000A",
+      "slot": "00000004",
+      "invkind": 2,
+      "argc": 1,
+      "params": [
+        {
+          "type": "00000088",
+          "name": "ppConnections",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "00001188"
+    },
+    {
+      "interface": "_HDataEnvironment",
+      "member": "Commands",
+      "dispid": "00000014",
+      "slot": "00000008",
+      "invkind": 2,
+      "argc": 1,
+      "params": [
+        {
+          "type": "000000A0",
+          "name": "ppCommands",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "000011B4"
+    },
+    {
+      "interface": "_HDataEnvironment",
+      "member": "Load",
+      "dispid": "0000000C",
+      "slot": "0000000C",
+      "invkind": 1,
+      "argc": 3,
+      "params": [
+        {
+          "type": "80080008",
+          "name": "pbstrPath",
+          "flags": "00000001"
+        },
+        {
+          "type": "80080008",
+          "name": "pbstrFilename",
+          "flags": "00000001"
+        },
+        {
+          "type": "00000008",
+          "name": "pvtIStream",
+          "flags": "0000000A"
+        }
+      ],
+      "record": "000011E0"
+    },
+    {
+      "interface": "_HDataEnvironment",
+      "member": "Init",
+      "dispid": "0000000D",
+      "slot": "00000010",
+      "invkind": 1,
+      "argc": 1,
+      "params": [
+        {
+          "type": "800C000C",
+          "name": "vtIStream",
+          "flags": "00000001"
+        }
+      ],
+      "record": "00001224"
+    },
+    {
+      "interface": "_HDataEnvironment",
+      "member": "AboutBox",
+      "dispid": "FFFFFDD8",
+      "slot": "00000014",
+      "invkind": 1,
+      "argc": 0,
+      "params": [],
+      "record": "00001250"
+    }
+  ],
+  "hidden_table": [
+    {
+      "slot": "00000000",
+      "target": "57205019"
+    },
+    {
+      "slot": "00000004",
+      "target": "57204F8F"
+    },
+    {
+      "slot": "00000008",
+      "target": "57205072"
+    },
+    {
+      "slot": "0000000C",
+      "target": "57205376"
+    },
+    {
+      "slot": "00000010",
+      "target": "572055CF"
+    },
+    {
+      "slot": "00000014",
+      "target": "57204C31"
+    }
+  ],
+  "receiver_table": [
+    {
+      "slot": "00000000",
+      "target": "572057EA"
+    },
+    {
+      "slot": "00000004",
+      "target": "572057F4"
+    },
+    {
+      "slot": "00000008",
+      "target": "572057FE"
+    },
+    {
+      "slot": "0000000C",
+      "target": "57204C36"
+    },
+    {
+      "slot": "00000010",
+      "target": "57204EA1"
+    },
+    {
+      "slot": "00000014",
+      "target": "57204C4C"
+    },
+    {
+      "slot": "00000018",
+      "target": "57204F62"
+    },
+    {
+      "slot": "0000001C",
+      "target": "57204E9C"
+    },
+    {
+      "slot": "00000020",
+      "target": "57204C31"
+    }
+  ],
+  "parser_window": {
+    "va": "57204C4C",
+    "end_exclusive": "57204E9C",
+    "hex": "558BEC83EC40538B5D0C56578B036A008D4DD86A0C5153FF500C85C00F8C27020000817DD8173408277509817DDC01000200740AB8FFFF0080E90B020000FF75E08B35C82021576A00FF35688F2157FFD68BF885FF897DEC750AB80E000780E9E50100008B036A00FF75E05753FF500C8B5D088945FC85C07553897D0C8B0789432C8D470489450C8B0883C00489450C894DF88B1083C0048955F489450C8B1083C00489450C8B45F403C18955F08D0480C1E003506A08FF35688F2157FFD685C089431C7526C745FC0E0007808D4BB8E82BFAFFFF576A00FF35688F2157FF15B82021578B45FCE95D0100008B45F0C1E003506A08FF35688F2157FFD683650800837DF8008943200F8EC5000000EB068B35C82021576A146A08FF35688F2157FFD685C08945E874A48B750C6A06598D7DC0F3A50FB77DCE83450C188B35702121578BC7D1E850FF750CFFD6017D0C8945E40FB77DCC8BC7D1E850FF750CFFD68B4DE88B55C0017D0C8B75C889118B55C48951048B55D08941088B45D489510C8941108B43248B531C8B7DEC8D04808974C2108B43248B531C8B75E48D04808974C20C8B43248B531C8D0480C744C218010000008B43248B531C8D0480894CC224FF4324FF45088B45083B45F80F8C3DFFFFFF83650800837DF4007E2A8D73B8FF75F88D450C8BCE50E89DE2FFFFFF43248945FC85C00F8CD1FEFFFFFF45088B45083B45F47CD983650800837DF0007E278D73B88D450C8BCE50E801E2FFFFFF43288945FC85C00F8CA0FEFFFFFF45088B45083B45F07CDC576A00FF35688F2157FF15B820215733C05F5E5BC9C20800"
+  },
+  "load_call_window": {
+    "va": "57205587",
+    "hex": "8B4508FF751483C0A8FF75108B0850FF5134"
+  },
+  "init_call_window": {
+    "va": "5720566A",
+    "hex": "8B4508FF751883C0F0508B08FF5114"
+  },
+  "dsx_header": {
+    "raw_offset": "00000018",
+    "pe_va": "0042848F",
+    "bytes": "1734082701000200D83B0000000000000100000022000000000000001E0000000F000000E9030000",
+    "connections": 1,
+    "commands": 34,
+    "additional": 0,
+    "expected_records": 35,
+    "record_stride": 40,
+    "expected_allocation": 1400
+  },
+  "record_mapping": [
+    {
+      "receiver": "1C",
+      "base": "64",
+      "role": "array_pointer"
+    },
+    {
+      "receiver": "20",
+      "base": "68",
+      "role": "secondary_array_pointer"
+    },
+    {
+      "receiver": "24",
+      "base": "6C",
+      "role": "populated_primary_count"
+    },
+    {
+      "receiver": "28",
+      "base": "70",
+      "role": "populated_secondary_count"
+    },
+    {
+      "receiver": "2C",
+      "base": "74",
+      "role": "first_header_dword"
+    }
+  ],
+  "correction": "57204EA7 is a different method; absence of standard EBP prologue did not prove common body. SEH prologues distinguish 572050CB, 57205376 and 572055CF.",
+  "limits": [
+    "caller of hidden Load and Init in EXE not proven",
+    "runtime execution not performed",
+    "record contents and field-by-field command parser pending",
+    "23 DSX designer calls and MethodLinks bases remain pending"
+  ]
+}

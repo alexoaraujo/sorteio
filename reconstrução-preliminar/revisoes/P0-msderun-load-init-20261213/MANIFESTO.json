@@ -1,0 +1,17 @@
+{
+  "base_commit": "d32cfc354c06824ba6a273bdc27226d1ebc9a326",
+  "revision": "P0-msderun-load-init-20261213",
+  "files": [
+    "RELATORIO.md",
+    "EVIDENCIAS.json",
+    "VALIDACAO.json",
+    "basMSDERunLoadInitP0.bas",
+    "MANIFESTO.json"
+  ],
+  "originals_preserved": true,
+  "previous_review_corrected": "P0-istream-owner-20261213",
+  "dsx_pending": 23,
+  "planned_vb6": 1470,
+  "executed": 0,
+  "certified": 0
+}
