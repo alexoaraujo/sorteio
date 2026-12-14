@@ -1,0 +1,9 @@
+va,kind,origin_or_target,status
+"660664C5","call","6606484B","rel32_verified"
+"66064883","call","660A5D65","rel32_verified"
+"660A5D65","return","collection+10h/+18h, first eligible","static"
+"66064895","call","6605AE3D arg1=EAX","rel32_and_push_verified"
+"6605AF0C","call","6606D477 arg1=arg2=6605AE3D.arg1","rel32_and_push_verified"
+"6606D4F3","indirect","[arg2.vtable+30h], selector 2Dh","vtable_pending"
+"6602AEB8","table","660851EF","static_not_linked_to_receiver"
+"0040D8FC","DE_record","IStream producer link","pending"

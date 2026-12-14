@@ -1,0 +1,3 @@
+slot,lookup_va,name_va,member,store_operand,call_operand,status
+"6610ED8C","660050EF","66019C00","SafeArraySetRecordInfo","660050FA","660DBA2D","GetProcAddress_string_store_verified"
+"6610ED94","66005119","66019BE0","SafeArraySetIID","66005124","660DBA46","GetProcAddress_string_store_verified"

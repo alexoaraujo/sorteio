@@ -353,3 +353,11 @@ Rastrear callers 66085131, completar tabela 6601B243 e blocos 6602105A/6602106E/
 ## PRÓXIMO PONTO DE RETOMADA
 
 Desmontar 66008109 e 6608526D; resolver consumidor +14h de 6610DCB8/6610DCF8 e cache 6610F080; rastrear arg2 de 6605AF0C e slot +30h em 6606D4F3 até 6602AE88, vincular IStream a 0040D8FC/Load MSDERUN, confirmar 23 comandos DSX e bases MethodLinks +6F8/+6FC. Nomear callbacks 6610ED8C/6610ED94 e revisar demais ramos 6606D477. Preservar fontes funcionais e bancada até prova.
+
+## Revisão fábrica, cache, dispatcher e callbacks SAFEARRAY
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_FACTORY_CACHE_CALLBACKS.md), [pseudocódigo](02_CODIGO/DATAENVIRONMENT/PSEUDOCODIGO_DE_FACTORY_CACHE_CALLBACKS.md), [assinaturas](03_CONTRATOS/DE_FACTORY_CACHE_CALLBACKS_SIGNATURES.csv), [edges](03_CONTRATOS/DE_FACTORY_CACHE_CALLBACKS_EDGES.csv), [xref](03_CONTRATOS/DE_FACTORY_CACHE_XREF.csv), [callbacks](03_CONTRATOS/DE_SAFEARRAY_CALLBACKS.csv), [receptores](03_CONTRATOS/DE_SLOT30_RECEIVER_TRACE.csv), [validação](06_EQUIVALENCIA/VALIDACAO_DE_FACTORY_CACHE_CALLBACKS.json). 28/28 assinaturas, 15/15 rel32, 2 callbacks nomeados, cache indexado e origem de arg2 rastreada até coleção, corrigida ordem dos PUSHs de 6605AF0C. Consumidor +14h da fábrica e vtable efetiva pendentes; 23 DSX, +6F8/+6FC pendentes, 1470 previstas/0 executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Rastrear produtor da coleção +10h/+18h de 660A5D65 e origem [ESI+34h] em 6606484B; seguir 660664C5 e 660674C7, resolver consumidor +14h de 6610DCB8/6610DCF8 e vtable efetiva de 6606D4F3. Completar handlers 66084B25/6605D24D e os ramos de 6606D477, vincular IStream a 0040D8FC/Load MSDERUN, confirmar 23 DSX e MethodLinks +6F8/+6FC. Preservar fontes funcionais e bancada até prova.

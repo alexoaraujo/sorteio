@@ -1,0 +1,19 @@
+{
+  "base_commit": "25ecc9095f3480735d06c737c9190932a6bddfb7",
+  "runtime_blob": "794c35890febf980e4d86402a72bb58d83139110",
+  "signatures_verified": 28,
+  "edges_verified": 15,
+  "callback_names_resolved": 2,
+  "callback_raw_dword_references": 18,
+  "cache_lookup_store_clear_get": true,
+  "factory_consumer_resolved": false,
+  "receiver_origin_extended": true,
+  "receiver_vtable_confirmed": false,
+  "de_stream_confirmed": false,
+  "dsx_pending": 23,
+  "dsx_new_sites": 0,
+  "methodlinks_new_confirmed": 0,
+  "vb6_expected": 1470,
+  "executed_vb6": 0,
+  "affects_vb6_counts": false
+}
