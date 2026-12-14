@@ -1,0 +1,12 @@
+{
+  "base": "0116977a594201bb9d6d73ad9f2c117576b05c11",
+  "scope": "auditoria_documental",
+  "new_binary_signatures": 0,
+  "new_call_sites": 0,
+  "receiver_004D9256": "frmVBGuard; evidência anterior",
+  "dsx_pending": 23,
+  "methodlinks_pending": 2,
+  "vb6_planned": 1470,
+  "vb6_executed": 0,
+  "source_changed": false
+}

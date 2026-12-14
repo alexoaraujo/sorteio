@@ -381,3 +381,12 @@ Base 93dbb73468d62a746e00bf6341e78a4bca151588. 32 arquivos históricos preservad
 ## PRÓXIMO PONTO DE RETOMADA
 
 Rastrear 6605A3E8/6605A403 até descriptor 0040D8FC e tipo de filho, 6602D3D8/6602D3C8, completar 6606CAFB/6606C74D e 66050E7C; resolver consumidor +14h dos registros 6610DCB8/6610DCF8, vtable efetiva de 6606D4F3, origem [EBP-130h] em 004D9256, vínculo IStream e 23 DSX/MethodLinks +6F8/+6FC. Preservar fontes VB6 funcionais e histórico; sincronizar espelhos.
+
+
+## Auditoria de continuidade — host DE
+
+[Relatório](02_CODIGO/DATAENVIRONMENT/REVISAO_DE_HOST_CONTINUIDADE.md), [validação documental](06_EQUIVALENCIA/VALIDACAO_DE_HOST_CONTINUIDADE.json). Corrigida pendência redundante de 004D9256 (frmVBGuard, não DE). Nenhuma nova assinatura binária ou chamada DSX. 1470 previstas/0 executadas.
+
+## PRÓXIMO PONTO DE RETOMADA
+
+Desmontar 6606CAFB/6606C74D/66050E7C, seguir 6605A3E8/6605A403 e 6602D3D8/6602D3C8; consumidor +14h dos registros 6610DCB8/6610DCF8, receptor efetivo 6606D4F3, caller de 6606DF91 e GUID concreto, QI delegado, IStream até 0040D8FC, 23 DSX e MethodLinks +6F8/+6FC. Não reabrir 004D9256 sem evidência contraditória. Preservar fontes funcionais e histórico.
