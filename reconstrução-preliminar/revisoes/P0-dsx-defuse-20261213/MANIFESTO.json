@@ -1,0 +1,17 @@
+{
+  "revision": "P0-dsx-defuse-20261213",
+  "base_commit": "dcc8b91d02f1cee40c737198bad5efedcb2a44cc",
+  "files": [
+    "RELATORIO.md",
+    "DSX_23_STATUS.csv",
+    "EVIDENCIAS.json",
+    "VALIDACAO.json",
+    "basDsxDefUseP0.bas",
+    "MANIFESTO.json"
+  ],
+  "originals_preserved": true,
+  "prior_historical_manifest": "reconstrução-preliminar/projeto/laboratorio-sincronizado-v6/06_EQUIVALENCIA/MANIFESTO_TESTES.json",
+  "historical_vb6_expected": 1470,
+  "vb6_executed": 0,
+  "certified": 0
+}

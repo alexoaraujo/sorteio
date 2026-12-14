@@ -1,0 +1,1282 @@
+{
+  "base_commit": "dcc8b91d02f1cee40c737198bad5efedcb2a44cc",
+  "blobs": {
+    "exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "dsx": "cb29b8f2043ce0500117d80394c4c1df02243f5a",
+    "msderun": "c5c130af8992bc7558a7863a546f5d4fa3bd965b"
+  },
+  "metadata": [
+    {
+      "id": "000003F3",
+      "command": "sp_NovaRodada",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00000168",
+      "pe_name_va": "004285DF",
+      "length_fields": [
+        26,
+        34,
+        72
+      ],
+      "expected_lengths": [
+        26,
+        34,
+        72
+      ],
+      "pass": true,
+      "placeholder_count": "3"
+    },
+    {
+      "id": "000003F9",
+      "command": "sp_BolaSorteada",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00000306",
+      "pe_name_va": "0042877D",
+      "length_fields": [
+        30,
+        38,
+        82
+      ],
+      "expected_lengths": [
+        30,
+        38,
+        82
+      ],
+      "pass": true,
+      "placeholder_count": "4"
+    },
+    {
+      "id": "000003FE",
+      "command": "qryNRodadaAtual",
+      "recordset_id": "00000596",
+      "dsx_name_offset": "000004F0",
+      "pe_name_va": "00428967",
+      "length_fields": [
+        30,
+        304,
+        0
+      ],
+      "expected_lengths": [
+        30,
+        304,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "0000042B",
+      "command": "qryVerBolaSorteada",
+      "recordset_id": "00000433",
+      "dsx_name_offset": "0000067E",
+      "pe_name_va": "00428AF5",
+      "length_fields": [
+        36,
+        198,
+        0
+      ],
+      "expected_lengths": [
+        36,
+        198,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "2"
+    },
+    {
+      "id": "00000434",
+      "command": "qryCartelasRodada",
+      "recordset_id": "000004FF",
+      "dsx_name_offset": "00000820",
+      "pe_name_va": "00428C97",
+      "length_fields": [
+        34,
+        368,
+        0
+      ],
+      "expected_lengths": [
+        34,
+        368,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "00000448",
+      "command": "qryJogadoresBaterLinha",
+      "recordset_id": "00000500",
+      "dsx_name_offset": "000009F2",
+      "pe_name_va": "00428E69",
+      "length_fields": [
+        44,
+        278,
+        0
+      ],
+      "expected_lengths": [
+        44,
+        278,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "0000044E",
+      "command": "qryJogadoresBaterBingo",
+      "recordset_id": "00000501",
+      "dsx_name_offset": "00000B74",
+      "pe_name_va": "00428FEB",
+      "length_fields": [
+        44,
+        254,
+        0
+      ],
+      "expected_lengths": [
+        44,
+        254,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "00000458",
+      "command": "sp_IniciarVenda",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00000CDE",
+      "pe_name_va": "00429155",
+      "length_fields": [
+        30,
+        36,
+        54
+      ],
+      "expected_lengths": [
+        30,
+        36,
+        54
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "0000045A",
+      "command": "qryBuscaConfigRodada",
+      "recordset_id": "00000517",
+      "dsx_name_offset": "00000D96",
+      "pe_name_va": "0042920D",
+      "length_fields": [
+        40,
+        84,
+        0
+      ],
+      "expected_lengths": [
+        40,
+        84,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "1"
+    },
+    {
+      "id": "0000046D",
+      "command": "qryAtuConfigRodadRES",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00000E8E",
+      "pe_name_va": "00429305",
+      "length_fields": [
+        40,
+        380,
+        0
+      ],
+      "expected_lengths": [
+        40,
+        380,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "10"
+    },
+    {
+      "id": "0000046F",
+      "command": "qryAtuStatusRodada",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "000012CC",
+      "pe_name_va": "00429743",
+      "length_fields": [
+        36,
+        152,
+        0
+      ],
+      "expected_lengths": [
+        36,
+        152,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "3"
+    },
+    {
+      "id": "00000478",
+      "command": "qryVerStatusRodada",
+      "recordset_id": "0000047D",
+      "dsx_name_offset": "000014A0",
+      "pe_name_va": "00429917",
+      "length_fields": [
+        36,
+        104,
+        0
+      ],
+      "expected_lengths": [
+        36,
+        104,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "1"
+    },
+    {
+      "id": "000004A8",
+      "command": "qryCadConfigGeralPreVenda",
+      "recordset_id": "0000053B",
+      "dsx_name_offset": "000015B0",
+      "pe_name_va": "00429A27",
+      "length_fields": [
+        50,
+        66,
+        0
+      ],
+      "expected_lengths": [
+        50,
+        66,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "000004AC",
+      "command": "qryCadConfigGeralRodada",
+      "recordset_id": "00000558",
+      "dsx_name_offset": "00001664",
+      "pe_name_va": "00429ADB",
+      "length_fields": [
+        46,
+        54,
+        0
+      ],
+      "expected_lengths": [
+        46,
+        54,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "000004C0",
+      "command": "qryBuscaVlConfigRodadaGeral",
+      "recordset_id": "000004C9",
+      "dsx_name_offset": "00001708",
+      "pe_name_va": "00429B7F",
+      "length_fields": [
+        54,
+        54,
+        0
+      ],
+      "expected_lengths": [
+        54,
+        54,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "000004CA",
+      "command": "qryCadTipoJogada",
+      "recordset_id": "000004CC",
+      "dsx_name_offset": "000017B4",
+      "pe_name_va": "00429C2B",
+      "length_fields": [
+        32,
+        46,
+        0
+      ],
+      "expected_lengths": [
+        32,
+        46,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "000004CD",
+      "command": "qryCadJogoRodadaAtual",
+      "recordset_id": "000004D5",
+      "dsx_name_offset": "00001842",
+      "pe_name_va": "00429CB9",
+      "length_fields": [
+        42,
+        96,
+        0
+      ],
+      "expected_lengths": [
+        42,
+        96,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "1"
+    },
+    {
+      "id": "000004D6",
+      "command": "qryBuscaJogoRodada",
+      "recordset_id": "00000583",
+      "dsx_name_offset": "00001950",
+      "pe_name_va": "00429DC7",
+      "length_fields": [
+        36,
+        570,
+        0
+      ],
+      "expected_lengths": [
+        36,
+        570,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "1"
+    },
+    {
+      "id": "000004DC",
+      "command": "qryBuscaCadJogada",
+      "recordset_id": "000004E1",
+      "dsx_name_offset": "00001C30",
+      "pe_name_va": "0042A0A7",
+      "length_fields": [
+        34,
+        86,
+        0
+      ],
+      "expected_lengths": [
+        34,
+        86,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "1"
+    },
+    {
+      "id": "000004E4",
+      "command": "qryInserirGanhadorRodada",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00001D2C",
+      "pe_name_va": "0042A1A3",
+      "length_fields": [
+        48,
+        184,
+        0
+      ],
+      "expected_lengths": [
+        48,
+        184,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "4"
+    },
+    {
+      "id": "000004E6",
+      "command": "qryAtuConfigGeralPreVenda",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00001F44",
+      "pe_name_va": "0042A3BB",
+      "length_fields": [
+        50,
+        352,
+        0
+      ],
+      "expected_lengths": [
+        50,
+        352,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "9"
+    },
+    {
+      "id": "000004E8",
+      "command": "qryAtuConfigGeralRodada",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00002332",
+      "pe_name_va": "0042A7A9",
+      "length_fields": [
+        46,
+        430,
+        0
+      ],
+      "expected_lengths": [
+        46,
+        430,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "11"
+    },
+    {
+      "id": "000004F1",
+      "command": "qryAtuJogoRodadaAtual",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00002854",
+      "pe_name_va": "0042ACCB",
+      "length_fields": [
+        42,
+        154,
+        0
+      ],
+      "expected_lengths": [
+        42,
+        154,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "2"
+    },
+    {
+      "id": "000004F7",
+      "command": "sp_ProvaveisCartelas_OLD",
+      "recordset_id": "0000058E",
+      "dsx_name_offset": "000029E0",
+      "pe_name_va": "0042AE57",
+      "length_fields": [
+        48,
+        32,
+        70
+      ],
+      "expected_lengths": [
+        48,
+        32,
+        70
+      ],
+      "pass": true,
+      "placeholder_count": "3"
+    },
+    {
+      "id": "00000509",
+      "command": "qrySeleJogadorPreVenda",
+      "recordset_id": "00000512",
+      "dsx_name_offset": "00002B8A",
+      "pe_name_va": "0042B001",
+      "length_fields": [
+        44,
+        130,
+        0
+      ],
+      "expected_lengths": [
+        44,
+        130,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "00000510",
+      "command": "sp_VenderCartelasPreVenda",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00002C78",
+      "pe_name_va": "0042B0EF",
+      "length_fields": [
+        50,
+        42,
+        80
+      ],
+      "expected_lengths": [
+        50,
+        42,
+        80
+      ],
+      "pass": true,
+      "placeholder_count": "3"
+    },
+    {
+      "id": "00000513",
+      "command": "qryExcluirJogadorPreVenda",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00002E24",
+      "pe_name_va": "0042B29B",
+      "length_fields": [
+        50,
+        84,
+        0
+      ],
+      "expected_lengths": [
+        50,
+        84,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "00000528",
+      "command": "qryAchaVlArrecRodada",
+      "recordset_id": "0000052D",
+      "dsx_name_offset": "00002EEA",
+      "pe_name_va": "0042B361",
+      "length_fields": [
+        40,
+        168,
+        0
+      ],
+      "expected_lengths": [
+        40,
+        168,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "1"
+    },
+    {
+      "id": "0000052F",
+      "command": "qryBuscaValoresRodada",
+      "recordset_id": "00000534",
+      "dsx_name_offset": "0000303E",
+      "pe_name_va": "0042B4B5",
+      "length_fields": [
+        42,
+        250,
+        0
+      ],
+      "expected_lengths": [
+        42,
+        250,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "1"
+    },
+    {
+      "id": "00000535",
+      "command": "qrySeleTodasCartelas",
+      "recordset_id": "00000537",
+      "dsx_name_offset": "000031E6",
+      "pe_name_va": "0042B65D",
+      "length_fields": [
+        40,
+        44,
+        0
+      ],
+      "expected_lengths": [
+        40,
+        44,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "0"
+    },
+    {
+      "id": "00000556",
+      "command": "qryAtuConfigRodada",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "0000327A",
+      "pe_name_va": "0042B6F1",
+      "length_fields": [
+        36,
+        496,
+        0
+      ],
+      "expected_lengths": [
+        36,
+        496,
+        0
+      ],
+      "pass": true,
+      "placeholder_count": "13"
+    },
+    {
+      "id": "00000560",
+      "command": "sp_Chat",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00003860",
+      "pe_name_va": "0042BCD7",
+      "length_fields": [
+        14,
+        22,
+        54
+      ],
+      "expected_lengths": [
+        14,
+        22,
+        54
+      ],
+      "pass": true,
+      "placeholder_count": "2"
+    },
+    {
+      "id": "0000057A",
+      "command": "sp_AtuInfoRodada_Config",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00003980",
+      "pe_name_va": "0042BDF7",
+      "length_fields": [
+        46,
+        54,
+        86
+      ],
+      "expected_lengths": [
+        46,
+        54,
+        86
+      ],
+      "pass": true,
+      "placeholder_count": "2"
+    },
+    {
+      "id": "00000581",
+      "command": "sp_AtuConfigRodadaEmVenda",
+      "recordset_id": "FFFFFFFF",
+      "dsx_name_offset": "00003AF6",
+      "pe_name_va": "0042BF6D",
+      "length_fields": [
+        50,
+        58,
+        82
+      ],
+      "expected_lengths": [
+        50,
+        58,
+        82
+      ],
+      "pass": true,
+      "placeholder_count": "1"
+    }
+  ],
+  "descriptors": [
+    {
+      "id": "0000042B",
+      "recordset_id": "00000433",
+      "record_va": "0040EF00",
+      "descriptor_va": "0040F300",
+      "object_offset": "00000044",
+      "name": "rsqryVerBolaSorteada",
+      "record_hex": "08000B0044000000148B410033040000000000000000000000F34000301D1805D08B410033040000",
+      "descriptor_hex": "0000000000EF4000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "0000045A",
+      "recordset_id": "00000517",
+      "record_va": "0040F0E0",
+      "descriptor_va": "0040F6D4",
+      "object_offset": "00000074",
+      "name": "rsqryBuscaConfigRodada",
+      "record_hex": "08000B0074000000148B4100170500000000000000000000D4F64000301D18055C8D410017050000",
+      "descriptor_hex": "00000000E0F04000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "00000478",
+      "recordset_id": "0000047D",
+      "record_va": "0040F0B8",
+      "descriptor_va": "0040F680",
+      "object_offset": "00000070",
+      "name": "rsqryVerStatusRodada",
+      "record_hex": "08000B0070000000148B41007D040000000000000000000080F64000301D1805448D41007D040000",
+      "descriptor_hex": "00000000B8F04000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "000004A8",
+      "recordset_id": "0000053B",
+      "record_va": "0040F090",
+      "descriptor_va": "0040F62C",
+      "object_offset": "0000006C",
+      "name": "rsqryCadConfigGeralPreVenda",
+      "record_hex": "08000B006C000000148B41003B05000000000000000000002CF64000301D1805288D41003B050000",
+      "descriptor_hex": "0000000090F04000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "000004C0",
+      "recordset_id": "000004C9",
+      "record_va": "0040F068",
+      "descriptor_va": "0040F5D8",
+      "object_offset": "00000068",
+      "name": "rsqryBuscaVlConfigRodadaGeral",
+      "record_hex": "08000B0068000000148B4100C90400000000000000000000D8F54000301D1805088D4100C9040000",
+      "descriptor_hex": "0000000068F04000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "000004CA",
+      "recordset_id": "000004CC",
+      "record_va": "0040F040",
+      "descriptor_va": "0040F584",
+      "object_offset": "00000064",
+      "name": "rsqryCadTipoJogada",
+      "record_hex": "08000B0064000000148B4100CC040000000000000000000084F54000301D1805F48C4100CC040000",
+      "descriptor_hex": "0000000040F04000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "000004CD",
+      "recordset_id": "000004D5",
+      "record_va": "0040F018",
+      "descriptor_va": "0040F530",
+      "object_offset": "00000060",
+      "name": "rsqryCadJogoRodadaAtual",
+      "record_hex": "08000B0060000000148B4100D5040000000000000000000030F54000301D1805DC8C4100D5040000",
+      "descriptor_hex": "0000000018F04000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "000004F7",
+      "recordset_id": "0000058E",
+      "record_va": "0040EFF0",
+      "descriptor_va": "0040F4DC",
+      "object_offset": "0000005C",
+      "name": "rssp_ProvaveisCartelas_OLD",
+      "record_hex": "08000B005C000000148B41008E0500000000000000000000DCF44000301D1805C08C41008E050000",
+      "descriptor_hex": "00000000F0EF4000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "00000509",
+      "recordset_id": "00000512",
+      "record_va": "0040EFC8",
+      "descriptor_va": "0040F488",
+      "object_offset": "00000058",
+      "name": "rsqrySeleJogadorPreVenda",
+      "record_hex": "08000B0058000000148B410012050000000000000000000088F44000301D1805A48C410012050000",
+      "descriptor_hex": "00000000C8EF4000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "00000528",
+      "recordset_id": "0000052D",
+      "record_va": "0040EFA0",
+      "descriptor_va": "0040F434",
+      "object_offset": "00000054",
+      "name": "rsqryAchaVlArrecRodada",
+      "record_hex": "08000B0054000000148B41002D050000000000000000000034F44000301D18058C8C41002D050000",
+      "descriptor_hex": "00000000A0EF4000DCED4000",
+      "pass": true
+    },
+    {
+      "id": "00000535",
+      "recordset_id": "00000537",
+      "record_va": "0040EF78",
+      "descriptor_va": "0040F3E0",
+      "object_offset": "00000050",
+      "name": "rsqrySeleTodasCartelas",
+      "record_hex": "08000B0050000000148B4100370500000000000000000000E0F34000301D1805748C410037050000",
+      "descriptor_hex": "0000000078EF4000DCED4000",
+      "pass": true
+    }
+  ],
+  "immediate_scan": {
+    "scope": ".text raw 00401000..004DC000, opcode prefix heuristic, not complete def-use",
+    "ids": [
+      "000003F3",
+      "000003F9",
+      "0000042B",
+      "00000433",
+      "0000045A",
+      "00000517",
+      "0000046D",
+      "0000046F",
+      "00000478",
+      "0000047D",
+      "000004A8",
+      "0000053B",
+      "000004C0",
+      "000004C9",
+      "000004CA",
+      "000004CC",
+      "000004CD",
+      "000004D5",
+      "000004E4",
+      "000004E6",
+      "000004E8",
+      "000004F7",
+      "0000058E",
+      "00000509",
+      "00000512",
+      "00000510",
+      "00000513",
+      "00000528",
+      "0000052D",
+      "00000535",
+      "00000537",
+      "00000556",
+      "00000560",
+      "0000057A"
+    ],
+    "matches": [],
+    "raw_code_interval": "0047ACD0..004DC000",
+    "raw": [
+      {
+        "id": "0000057A",
+        "va": "004A8C93",
+        "hex": "85D20F847A050000C745FC08",
+        "kind": "jcc_rel32_not_dispid"
+      },
+      {
+        "id": "000004E8",
+        "va": "004D2425",
+        "hex": "85C00F85E8040000C745FC23",
+        "kind": "jcc_rel32_not_dispid"
+      }
+    ],
+    "positive": [
+      {
+        "va": "004CEBB6",
+        "id": "000004F1",
+        "helper": "Call",
+        "push_sites": [
+          "004CEBA8"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004D4EE6",
+        "id": "00000581",
+        "helper": "Call",
+        "push_sites": [
+          "004D4ED8"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004D4F3E",
+        "id": "00000596",
+        "helper": "CallLd",
+        "push_sites": [
+          "004D4F2C"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004D5075",
+        "id": "000003FE",
+        "helper": "Call",
+        "push_sites": [
+          "004D5067"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004BC2AA",
+        "id": "00000458",
+        "helper": "Call",
+        "push_sites": [
+          "004BC29C"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004BF699",
+        "id": "00000534",
+        "helper": "CallLd",
+        "push_sites": [
+          "004BF687"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004BF809",
+        "id": "0000052F",
+        "helper": "Call",
+        "push_sites": [
+          "004BF7FB"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004C05FD",
+        "id": "000004FF",
+        "helper": "CallLd",
+        "push_sites": [
+          "004C05EB"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004C0734",
+        "id": "00000434",
+        "helper": "Call",
+        "push_sites": [
+          "004C0726"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004D42F8",
+        "id": "00000500",
+        "helper": "CallLd",
+        "push_sites": [
+          "004D42E6"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004D442F",
+        "id": "00000448",
+        "helper": "Call",
+        "push_sites": [
+          "004D4421"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004D4798",
+        "id": "00000501",
+        "helper": "CallLd",
+        "push_sites": [
+          "004D4786"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004D48CF",
+        "id": "0000044E",
+        "helper": "Call",
+        "push_sites": [
+          "004D48C1"
+        ],
+        "pass": true
+      },
+      {
+        "va": "0047D883",
+        "id": "00000558",
+        "helper": "CallLd",
+        "push_sites": [
+          "0047D871"
+        ],
+        "pass": true
+      },
+      {
+        "va": "0047D9BA",
+        "id": "000004AC",
+        "helper": "Call",
+        "push_sites": [
+          "0047D9AC"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CE383",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CE373"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CE455",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CE445"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CE535",
+        "id": "000004D6",
+        "helper": "Call",
+        "push_sites": [
+          "004CE529"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CE55C",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CE54C"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CE5EB",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CE5DB"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CE78F",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CE77F"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CE98D",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CE97D"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CEC07",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CEBF7"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CEE16",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CEE06"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CF041",
+        "id": "000004E1",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CF031"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CF113",
+        "id": "000004E1",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CF103"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CF1BA",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CF1AA"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CF383",
+        "id": "000004DC",
+        "helper": "Call",
+        "push_sites": [
+          "004CF377"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CF3D4",
+        "id": "00000583",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CF3C4"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CF59E",
+        "id": "000004E1",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CF58E"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CF62D",
+        "id": "000004E1",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CF61D"
+        ],
+        "pass": true
+      },
+      {
+        "va": "004CF710",
+        "id": "000004E1",
+        "helper": "CallLd",
+        "push_sites": [
+          "004CF700"
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "sql_exact": {
+    "id0509": {
+      "fragments": [
+        {
+          "va": "00421178",
+          "text": "Select Cd_Jogador, Qt_Cartela "
+        },
+        {
+          "va": "004211BC",
+          "text": "From PreVenda Where Cd_Prevenda = 0"
+        }
+      ],
+      "match": true
+    },
+    "id0513": {
+      "va": "00421208",
+      "text": "Delete From PreVenda Where Cd_PreVenda = 0",
+      "match": true
+    }
+  },
+  "route_windows": [
+    {
+      "va": "004BEB24",
+      "hex": "6878114200",
+      "role": "0509_fragment_1"
+    },
+    {
+      "va": "004BEB38",
+      "hex": "FF5270",
+      "role": "0509_put_Source"
+    },
+    {
+      "va": "004BEB93",
+      "hex": "FF5274",
+      "role": "0509_get_Source"
+    },
+    {
+      "va": "004BEBD4",
+      "hex": "C78574FFFFFFBC114200C7856CFFFFFF08000000",
+      "role": "0509_fragment_2"
+    },
+    {
+      "va": "004BEBF7",
+      "hex": "FF156C124000",
+      "role": "0509_concat"
+    },
+    {
+      "va": "004BEC18",
+      "hex": "FF5270",
+      "role": "0509_put_Source_final"
+    },
+    {
+      "va": "004BED17",
+      "hex": "FF90A0000000",
+      "role": "0509_Open"
+    },
+    {
+      "va": "004BF256",
+      "hex": "6808124200",
+      "role": "0513_SQL_push"
+    },
+    {
+      "va": "004BF26A",
+      "hex": "FF5240",
+      "role": "0513_Execute"
+    },
+    {
+      "va": "004BF280",
+      "hex": "68448F4100",
+      "role": "0513_IID"
+    },
+    {
+      "va": "004D0012",
+      "hex": "FF5270",
+      "role": "0478_Source"
+    },
+    {
+      "va": "004D0108",
+      "hex": "FF90A0000000",
+      "role": "0478_Open"
+    },
+    {
+      "va": "004C1E02",
+      "hex": "FF5270",
+      "role": "0528_Source_fragment"
+    },
+    {
+      "va": "004C1F19",
+      "hex": "FF5070",
+      "role": "0528_Source_final"
+    },
+    {
+      "va": "0047BE66",
+      "hex": "6874934100",
+      "role": "04E8_SQL_prefix"
+    },
+    {
+      "va": "0047CC08",
+      "hex": "FF5040",
+      "role": "04E8_Execute_candidate"
+    }
+  ],
+  "methodlinks": [
+    {
+      "link": "0040F1A8",
+      "thunk": "0040F878",
+      "target": "0047ACD0",
+      "bytes": "E953B40600",
+      "slot_candidate": "000006F8",
+      "slot_status": "candidate_base",
+      "verified": "true",
+      "link_bytes": "78F84000",
+      "thunk_bytes": "E953B40600",
+      "pass": true
+    },
+    {
+      "link": "0040F1AC",
+      "thunk": "0040F885",
+      "target": "0047B890",
+      "bytes": "E906C00600",
+      "slot_candidate": "000006FC",
+      "slot_status": "candidate_base",
+      "verified": "true",
+      "link_bytes": "85F84000",
+      "thunk_bytes": "E906C00600",
+      "pass": true
+    }
+  ],
+  "stream": [
+    {
+      "site": "5720518D",
+      "out": "[EBP-10h]",
+      "setsize": "572051AE",
+      "get_hglobal": "572051C2",
+      "call_hex": "FF15D4212157",
+      "window_va": "57205175",
+      "window_hex": "21573BC68945EC74743BC30F849D0100008D45F0506A0153FF15D42121578BF03BF30F85880100008B45EC8B4DF08945C0895DC48B11535051FF52188BF03BF30F856A0100008D45E450FF75F0FF15D02121578BF03BF30F8553010000FF75E4FF157C20"
+    },
+    {
+      "site": "572052DD",
+      "out": "[EBP-18h]",
+      "copyto": "57205307",
+      "vt_unknown": "57205319",
+      "pointer": "5720531E",
+      "call_hex": "FF15D4212157",
+      "window_va": "572052C5",
+      "window_hex": "75CC8B08FF75C850FF51148BF03BF3754F8D45E8506A0153FF15D42121578BF03BF3753C395DE874378B45D08B4DD42B45C88B55F053531B4DCC8B325150FF75E852FF561C8BF03BF375158B45108B4DE8895DE866C7000D00894808EB0233F6837DE0FF"
+    },
+    {
+      "site": "57205643",
+      "out": "[EBP+18h]",
+      "seek": "57205661",
+      "consumer": "57205676",
+      "call_hex": "FF15D4212157",
+      "window_va": "5720562B",
+      "window_hex": "3BF3755C395DEC7457895D188D4518C645FC015053FF75ECFF15D42121578BF03BF3752C8B45183BC374288B3033D25333C953525150FF56148BF03BF375118B4508FF751883C0F0508B08FF51148BF08B45183BC3885DFC74068B0850FF51088B45F083"
+    }
+  ]
+}
