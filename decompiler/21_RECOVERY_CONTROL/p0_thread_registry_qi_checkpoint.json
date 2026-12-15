@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "63358b47abfcc8f379c7cf1dd00cbd78ad21ae2b",
-  "pipeline": "PASS_PRIOR_PENDING_CLASS_REGISTRY",
+  "pipeline": "PASS",
   "semantic_status": "PARTIAL",
   "ordered_objectives": {
     "1": "STATIC_PROOF",
@@ -319,7 +319,7 @@
     "new_confirmed_dsx_calls": 0,
     "equivalence_certified": false
   },
-  "class_registry_ci": "PENDING",
+  "class_registry_ci": "PASS",
   "class_registry": {
     "external_records": 12,
     "initial_de_records": [
@@ -339,5 +339,61 @@
     "cache": "context+4E4h",
     "cache_key": "metadata pointer",
     "cache_value": "pair+4"
+  },
+  "class_registry_validation": {
+    "validated_commit": "ecfa30191660f07a634618a5ca379b2f82a7fbe3",
+    "run": 49425859051,
+    "job": 152137911816,
+    "artifact": {
+      "id": 16826288023,
+      "size": 28222,
+      "published_sha256": "7a8eebcd558d8383242700b89875daadc083ee01ecf1334bb2de3e4688a3177e",
+      "independent_zip_readback": false
+    },
+    "locks": 22,
+    "edges_verified": 16,
+    "anchors": 17,
+    "cfg": {
+      "normalizer": {
+        "instructions": 118,
+        "edges": 127,
+        "stops": 0
+      },
+      "selector": {
+        "instructions": 15,
+        "edges": 15,
+        "stops": 0
+      },
+      "copy_metadata": {
+        "instructions": 109,
+        "edges": 111,
+        "stops": 0
+      },
+      "cache_get": {
+        "instructions": 19,
+        "edges": 20,
+        "stops": 0
+      },
+      "cache_find": {
+        "instructions": 23,
+        "edges": 25,
+        "stops": 0
+      },
+      "cache_put": {
+        "instructions": 62,
+        "edges": 67,
+        "stops": 0
+      }
+    },
+    "aggregate_cfg": {
+      "instructions": 346,
+      "edges": 365,
+      "stops": 0
+    },
+    "external_records": 12,
+    "dataenvironment_records": 2,
+    "first_unclosed": 6,
+    "actual_alias_at_factory_proven": false,
+    "actual_server_identity_proven": false
   }
 }
