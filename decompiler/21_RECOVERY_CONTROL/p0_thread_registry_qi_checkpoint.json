@@ -913,5 +913,18 @@
     "actual_sorteio_instance_confirmed": false,
     "first_unclosed": 6,
     "dsx_pending": 23
+  },
+  "native_log_readback": {
+    "status": "LOG_READBACK_CONFIRMED_CI_PENDING",
+    "review_base": "4989f7b24c38ccbf860514e1c7e6d857f2593ad3",
+    "run": 49465174424,
+    "job": 152271727144,
+    "artifact_id": 16845125368,
+    "artifact_metadata_matches": true,
+    "artifact_bytes_rehashed_in_this_review": false,
+    "scope": "native class only; actual application instance not proven",
+    "first_unclosed": 6,
+    "dsx_pending": 23,
+    "validator": "decompiler/37_P0_THREAD_REGISTRY_QI/validate_native_readback.py"
   }
 }

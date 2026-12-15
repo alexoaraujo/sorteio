@@ -1,0 +1,29 @@
+name: Sorteio objective 6 native evidence readback
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/37_P0_THREAD_REGISTRY_QI/*readback*'
+      - 'decompiler/21_RECOVERY_CONTROL/marco05_checkpoint.json'
+      - 'decompiler/21_RECOVERY_CONTROL/p0_thread_registry_qi_checkpoint.json'
+      - 'decompiler/21_RECOVERY_CONTROL/roadmap.json'
+      - '.github/workflows/39-sorteio-native-readback.yml'
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify captured native evidence and scope
+        working-directory: decompiler/37_P0_THREAD_REGISTRY_QI
+        run: |
+          python validate_native_readback.py
+          python -m unittest -v test_native_readback.py

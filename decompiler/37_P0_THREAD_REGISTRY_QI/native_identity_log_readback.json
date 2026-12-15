@@ -1,0 +1,169 @@
+{
+  "source": {
+    "kind": "github_actions_job_log_json",
+    "run": 49465174424,
+    "job": 152271727144,
+    "commit": "d00567e3c549dd6f581323b9bf40d5293c610167",
+    "artifact_id": 16845125368,
+    "artifact_published_sha256": "71bca58de284981c42ab734a052a9d39df6edf4be83a03159681da2663f0a70d",
+    "artifact_size": 768,
+    "artifact_bytes_rehashed_in_this_review": false
+  },
+  "native": {
+    "status": "PASS_NATIVE_QI_TOPOLOGY",
+    "scope": "independent_native_class_only",
+    "actual_sorteio_instance_confirmed": false,
+    "first_unclosed": 6,
+    "original_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+    "factory_hresult": "00000000",
+    "nonaggregated": {
+      "aggregation": false,
+      "interfaces": {
+        "IDispatch": {
+          "hresult": "00000000",
+          "vtable_rva": "00012740",
+          "delta_from_inner": 48,
+          "controlling_unknown_matches": true
+        },
+        "IPersistStreamInit": {
+          "hresult": "00000000",
+          "vtable_rva": "000126A0",
+          "delta_from_inner": 60,
+          "controlling_unknown_matches": true
+        },
+        "IPersistStorage": {
+          "hresult": "00000000",
+          "vtable_rva": "00012678",
+          "delta_from_inner": 64,
+          "controlling_unknown_matches": true,
+          "slot_rvas": [
+            "00005808",
+            "00005812",
+            "0000581C",
+            "00005826",
+            "00005830",
+            "00004E9C",
+            "00004EA7",
+            "00004F62",
+            "00004F6A",
+            "00004C31"
+          ]
+        }
+      },
+      "actual_sorteio_instance_confirmed": false,
+      "create_hresult": "00000000",
+      "inner_vtable_rva": "00012998",
+      "hidden_iid_hresult": "80004002",
+      "cross_qi": [
+        {
+          "from": "IDispatch",
+          "to": "IDispatch",
+          "hresult": "00000000",
+          "same_subobject": true
+        },
+        {
+          "from": "IDispatch",
+          "to": "IPersistStreamInit",
+          "hresult": "00000000",
+          "same_subobject": true
+        },
+        {
+          "from": "IDispatch",
+          "to": "IPersistStorage",
+          "hresult": "00000000",
+          "same_subobject": true
+        },
+        {
+          "from": "IPersistStreamInit",
+          "to": "IDispatch",
+          "hresult": "00000000",
+          "same_subobject": true
+        },
+        {
+          "from": "IPersistStreamInit",
+          "to": "IPersistStreamInit",
+          "hresult": "00000000",
+          "same_subobject": true
+        },
+        {
+          "from": "IPersistStreamInit",
+          "to": "IPersistStorage",
+          "hresult": "00000000",
+          "same_subobject": true
+        },
+        {
+          "from": "IPersistStorage",
+          "to": "IDispatch",
+          "hresult": "00000000",
+          "same_subobject": true
+        },
+        {
+          "from": "IPersistStorage",
+          "to": "IPersistStreamInit",
+          "hresult": "00000000",
+          "same_subobject": true
+        },
+        {
+          "from": "IPersistStorage",
+          "to": "IPersistStorage",
+          "hresult": "00000000",
+          "same_subobject": true
+        }
+      ],
+      "status": "PASS",
+      "outer_calls": {
+        "qi": 0,
+        "addref": 0,
+        "release": 0
+      },
+      "outer_final_reference_count": 1
+    },
+    "aggregated": {
+      "aggregation": true,
+      "interfaces": {
+        "IDispatch": {
+          "hresult": "00000000",
+          "vtable_rva": "00012740",
+          "delta_from_inner": 48,
+          "controlling_unknown_matches": true
+        },
+        "IPersistStreamInit": {
+          "hresult": "00000000",
+          "vtable_rva": "000126A0",
+          "delta_from_inner": 60,
+          "controlling_unknown_matches": true
+        },
+        "IPersistStorage": {
+          "hresult": "00000000",
+          "vtable_rva": "00012678",
+          "delta_from_inner": 64,
+          "controlling_unknown_matches": true,
+          "slot_rvas": [
+            "00005808",
+            "00005812",
+            "0000581C",
+            "00005826",
+            "00005830",
+            "00004E9C",
+            "00004EA7",
+            "00004F62",
+            "00004F6A",
+            "00004C31"
+          ]
+        }
+      },
+      "actual_sorteio_instance_confirmed": false,
+      "create_hresult": "00000000",
+      "inner_vtable_rva": "00012998",
+      "hidden_iid_hresult": "80004002",
+      "cross_qi": [],
+      "status": "PASS",
+      "outer_calls": {
+        "qi": 3,
+        "addref": 3,
+        "release": 6
+      },
+      "outer_final_reference_count": 1
+    }
+  }
+}
