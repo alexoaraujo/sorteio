@@ -576,5 +576,49 @@
     },
     "first_unclosed": 6
   },
-  "windows_x86_lab_revision6": "PENDING"
+  "windows_x86_lab_revision6": {
+    "validated_commit": "72af0dbb1c74c90f84d023549142987fbc031f93",
+    "run": 49431241906,
+    "job": 152156642868,
+    "artifact": {
+      "id": 16828677085,
+      "size": 3608,
+      "published_sha256": "b6714ff94d8031ef10b9fde6bfba2f79030f4ce1eac9a9e30c57ae90bad33119",
+      "independent_zip_readback": false
+    },
+    "pipeline": "PASS",
+    "direct_probe": "PASS",
+    "baseline": {
+      "events": 13,
+      "application": "LOTO",
+      "section": "Conexao",
+      "key": "StrConexao",
+      "get_setting_length": 0,
+      "connection_shape_length": 76,
+      "open_hresult": "80004005"
+    },
+    "fixture": {
+      "events": 34,
+      "localdb_available": true,
+      "local_pipe": true,
+      "ado_preflight": true,
+      "synthetic_rows": 1,
+      "connection_shape_length": 140,
+      "open_hresult": "00000000",
+      "server_date_site_reached": true,
+      "recordset_error": {
+        "hresult": "80040E37",
+        "iid": "0000050E-0000-0010-8000-00AA006D2EA4",
+        "slot": "A0h",
+        "site": "00489EE4",
+        "return_address": "00489F19",
+        "member": "Recordset15.Open",
+        "procedure": "basSenhaMes"
+      },
+      "external_factory_hits": 0,
+      "actual_de_instance_confirmed": false
+    },
+    "first_unclosed": 6
+  },
+  "windows_x86_lab_revision7": "PENDING"
 }

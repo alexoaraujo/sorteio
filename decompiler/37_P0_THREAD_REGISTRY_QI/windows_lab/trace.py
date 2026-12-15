@@ -46,12 +46,12 @@ def bstr(proc,ptr):
 def connection_shape(value):
     return {"characters":len(value),"has_data_source":bool(re.search(r"(?:data source|server|address)\s*=",value,re.I)),"has_catalog":bool(re.search(r"(?:initial catalog|database)\s*=",value,re.I)),"has_user_key":bool(re.search(r"(?:user id|uid)\s*=",value,re.I)),"has_password_key":bool(re.search(r"(?:password|pwd)\s*=",value,re.I)),"integrated_security":bool(re.search(r"integrated security\s*=\s*(?:sspi|true|yes)",value,re.I)),"lab_database":bool(re.search(r"(?:initial catalog|database)\s*=\s*dbBingoLab(?:;|$)",value,re.I))}
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--lab",type=pathlib.Path,required=True);ap.add_argument("--out",type=pathlib.Path,required=True);ap.add_argument("--seconds",type=int,default=45);ap.add_argument("--stop-after-open",action="store_true");a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--lab",type=pathlib.Path,required=True);ap.add_argument("--out",type=pathlib.Path,required=True);ap.add_argument("--seconds",type=int,default=45);ap.add_argument("--stop-after-open",action="store_true");ap.add_argument("--stop-after-tab-open",action="store_true");a=ap.parse_args()
     z={"status":"PARTIAL","scope":"isolated_sorteio_process","actual_sorteio_instance_confirmed":False,"modules":[],"events":[],"matched_chain":None}
     save(a.out,z);p=None;key_created=False;breaks={};stepping={};loaded={};last={};pending={};regpath=r"Software\Classes\CLSID\{"+str(CLSID).upper()+r"}\InprocServer32"
     specs={0x6e3d1:("alias",bytes.fromhex("8b4804")),0x68fd5:("publish",bytes.fromhex("8908")),0xcacdd:("qi_before",bytes.fromhex("ff10")),0xcacdf:("qi_after",bytes.fromhex("8bf8")),0x68f10:("host_selector",bytes.fromhex("80783720")),0x68f65:("factory_call",bytes.fromhex("e852540000")),0x69002:("internal_publication",bytes.fromhex("8901")),0x4df52:("delegate_qi",bytes.fromhex("ff5208")),0x6e054:("descriptor_type6",bytes.fromhex("8b4b10")),0x09a9f:("internal_vtable_install",bytes.fromhex("c74678f0ac0166")),0x6e065:("descriptor_lookup_result",bytes.fromhex("8b4d28")),0x6e088:("descriptor_associate",bytes.fromhex("e8f1a9f9ff")),0x6e08d:("descriptor_associate_result",bytes.fromhex("e96cffffff"))}
     specs.update({0xce3d5:("vba_error",bytes.fromhex("8b4424043dffff0000")),0xd9cde:("hresult_check",bytes.fromhex("6a00ff742408")),0xd9cec:("hresult_check_obj",bytes.fromhex("ff357cee1066")),0xd9d31:("hresult_nonvirt",bytes.fromhex("33c0505050ff742410"))})
-    exe_specs={0xacc40:("main_enter",bytes.fromhex("558bec83ec18")),0xaccf7:("main_init_call",bytes.fromhex("e8d490fdff")),0x85dd0:("main_init_enter",bytes.fromhex("558bec83ec18")),0xadb0e:("main_error_handler",bytes.fromhex("ff15dc124000")),0x7b720:("de_error_number",bytes.fromhex("ff521c")),0x86461:("get_connection_setting",bytes.fromhex("ff15ec124000")),0x86467:("get_connection_result",bytes.fromhex("8bd0b9acc04d00")),0xacd7b:("ado_set_connection",bytes.fromhex("ff5124")),0xacde3:("ado_open_before",bytes.fromhex("ff5050")),0xacde6:("ado_open_after",bytes.fromhex("dbe2898540ff")),0xacf65:("main_server_date",bytes.fromhex("e8764effff"))}
+    exe_specs={0xacc40:("main_enter",bytes.fromhex("558bec83ec18")),0xaccf7:("main_init_call",bytes.fromhex("e8d490fdff")),0x85dd0:("main_init_enter",bytes.fromhex("558bec83ec18")),0xadb0e:("main_error_handler",bytes.fromhex("ff15dc124000")),0x7b720:("de_error_number",bytes.fromhex("ff521c")),0x86461:("get_connection_setting",bytes.fromhex("ff15ec124000")),0x86467:("get_connection_result",bytes.fromhex("8bd0b9acc04d00")),0xacd7b:("ado_set_connection",bytes.fromhex("ff5124")),0xacde3:("ado_open_before",bytes.fromhex("ff5050")),0xacde6:("ado_open_after",bytes.fromhex("dbe2898540ff")),0xacf65:("main_server_date",bytes.fromhex("e8764effff")),0x89ee4:("tab_recordset_open_before",bytes.fromhex("ff92a0000000")),0x89eea:("tab_recordset_open_after",bytes.fromhex("dbe2898584fe"))}
     try:
         check_lab(a.lab)
         # Do not overwrite an existing COM registration. Only a disposable runner's HKCU is touched.
@@ -122,6 +122,15 @@ def main():
                                 elif label=="ado_open_after":
                                     row.update(hresult=h(eax))
                                     if a.stop_after_open:done=True
+                                elif label=="tab_recordset_open_before":
+                                    sp=ctx[49];vt=struct.unpack("<H",read(proc,sp+4,2))[0]
+                                    row.update(source_vartype=vt)
+                                    if vt==8:
+                                        src=bstr(proc,u32(proc,sp+12))
+                                        row.update(source_characters=len(src),expected_tab_query=bool(re.fullmatch(r"\s*SELECT\s+\*\s+FROM\s+(?:dbo\.)?_TabCod\s+WHERE\s+Chave\s*=\s*'Cd_Meta'\s*;?\s*",src,re.I)))
+                                elif label=="tab_recordset_open_after":
+                                    row.update(hresult=h(eax))
+                                    if a.stop_after_tab_open:done=True
                                 elif label=="main_server_date":
                                     row.update(reached=True)
                                 elif label=="descriptor_type6":

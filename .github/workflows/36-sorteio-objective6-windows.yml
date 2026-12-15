@@ -41,6 +41,11 @@ jobs:
         continue-on-error: true
         run: |
           python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/probe.py --lab "$env:OBJECTIVE6_LAB" --out "$env:OBJECTIVE6_OUT/probe.json"
+      - name: Registered original-class aggregation probe
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/aggregate_probe.py --lab "$env:OBJECTIVE6_LAB" --out "$env:OBJECTIVE6_OUT/aggregate_probe.json"
       - name: Observe original Sorteio process
         shell: pwsh
         continue-on-error: true

@@ -35,8 +35,8 @@ try {
   $q=$conn.CreateCommand();$q.CommandText='CREATE DATABASE [dbBingoLab]';[void]$q.ExecuteNonQuery()
   $conn.ChangeDatabase('dbBingoLab')
   $q=$conn.CreateCommand()
-  $q.CommandText='CREATE TABLE dbo.CadFranquia (Cd_Franquia int NOT NULL PRIMARY KEY, Fl_Ativo smallint NOT NULL, Fl_Matriz smallint NOT NULL); INSERT dbo.CadFranquia (Cd_Franquia,Fl_Ativo,Fl_Matriz) VALUES (1,-1,-1);'
-  [void]$q.ExecuteNonQuery();$z.synthetic_rows=1;$conn.Close()
+  $q.CommandText='CREATE TABLE dbo.CadFranquia (Cd_Franquia int NOT NULL PRIMARY KEY, Fl_Ativo smallint NOT NULL, Fl_Matriz smallint NOT NULL); INSERT dbo.CadFranquia (Cd_Franquia,Fl_Ativo,Fl_Matriz) VALUES (1,-1,-1); CREATE TABLE dbo.[_TabCod] (CHAVE varchar(50) NOT NULL, ULTIMO varchar(50) NULL);'
+  [void]$q.ExecuteNonQuery();$z.synthetic_rows=1;$z.tabcod_schema_only=$true;$z.tabcod_rows=0;$conn.Close()
   $env:OBJECTIVE6_LOCAL_CONNECTION="Provider=SQLOLEDB;Data Source=$pipe;Initial Catalog=dbBingoLab;Integrated Security=SSPI;Connect Timeout=5;"
   $ps32=Join-Path $env:WINDIR 'SysWOW64\WindowsPowerShell\v1.0\powershell.exe'
   if(-not(Test-Path $ps32)){throw 'x86 PowerShell unavailable'}
@@ -62,11 +62,13 @@ try {
     New-ItemProperty -Path $registryPath -Name $pair.Key -Value $pair.Value -PropertyType String -Force | Out-Null
   }
   $z.trace_started=$true;Save-Result
-  python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/trace.py --lab $Lab --out (Join-Path $Out 'fixture_trace.json') --seconds 60
+  python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/trace.py --lab $Lab --out (Join-Path $Out 'fixture_trace.json') --seconds 60 --stop-after-tab-open
   $z.trace_exit=$LASTEXITCODE
   $trace=Get-Content -LiteralPath (Join-Path $Out 'fixture_trace.json') -Raw | ConvertFrom-Json
   $z.actual_sorteio_instance_confirmed=$trace.actual_sorteio_instance_confirmed
   $z.ado_open_results=@($trace.events | Where-Object kind -eq 'ado_open_after' | ForEach-Object hresult)
+  $z.tab_open_results=@($trace.events | Where-Object kind -eq 'tab_recordset_open_after' | ForEach-Object hresult)
+  $z.stops_before_authorization_evaluation=$true
   $z.status=if($trace.actual_sorteio_instance_confirmed){'PASS_LAB_INSTANCE'}else{'PARTIAL'}
 } catch {
   $z.error_type=$_.Exception.GetType().Name
