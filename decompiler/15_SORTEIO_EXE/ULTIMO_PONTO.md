@@ -761,3 +761,5 @@ Workflow50 49653310580 / job 152931737107 / artifact 16934035711 PASS: v2 47 loc
 P0 descriptor callback rev4: 25/25 local constructor candidates forward two args and install 25 distinct primary tables; DE records 302/304 equal, tail offsets 12C/25C; stream producer validates B293h, not found in bounded raw resource interval; 6607CAB1 is Seek not Write. Actual registry alias/callback/stream unresolved; original objectives6/7 open, 23 DSX pending. New CI pending.
 
 Mandatory P0: identify tail DWORD consumer and actual duplicate record selection, context/alias at 6605B60F/6605A310, stream input +4 and resource transport to original MSDERUN. Original objectives6/7 OPEN, 23 DSX pending.
+
+Workflow50 revision4 PASS 49656318436 / job 152942555266 / artifact 16934990733: v2/v3/v4 validators passed; v4 25 constructor candidates, 25 distinct tables, 302 equal bytes and 19 stream/lookup anchors. Logs and artifact metadata verified, ZIP not independently extracted; 23 DSX pending and original objectives6/7 remain OPEN.

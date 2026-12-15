@@ -19,3 +19,6 @@ O intervalo bruto [004283EC,0042C089) de 3C9Dh bytes (comprimento de busca tomad
 
 ## Gate
 Objetivos locais 1 e 2 encerrados no escopo de distinção binária e classificação dos candidatos; 3–6 continuam abertos; 7 parcial (produtor local e Seek); 8 aberto quanto à instância. 23 DSX pendentes, 0 novos certificados. Próximo: consumidor do DWORD relativo final dos registros, ordem/deduplicação na lista do resolvedor, produtores do stream +4 e transporte do recurso para MSDERUN. Não alterar código VB6 nem dados de autorização.
+
+## Readback CI
+Workflow50 revision4 PASS 49656318436 / job 152942555266 / artifact 16934990733: v2/v3/v4 validators passed; v4 25 constructor candidates, 25 distinct tables, 302 equal bytes and 19 stream/lookup anchors. Logs and artifact metadata verified, ZIP not independently extracted; 23 DSX pending and original objectives6/7 remain OPEN.
