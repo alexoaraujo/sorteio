@@ -52,7 +52,7 @@ def main():
     require(rt.read_raw(0x6601A0F0, 16) == IID_IUNKNOWN, "created object IID_IUnknown")
 
     exact(rt, 0x6606E493, "ff51108b45fc", "IClassFactory::LockServer slot +10h")
-    exact(rt, 0x6606E49F, "83b9940000000074", "metadata +94h branch")
+    exact(rt, 0x6606E49F, "83b99400000000", "metadata +94h branch")
     exact(rt, 0x6606E4A8, "744c8d55f85268c007036650ff1185c07c92", "IClassFactory2 QueryInterface branch")
     exact(rt, 0x6606E4DA, "ff511c8bf0", "IClassFactory2::CreateInstanceLic slot +1Ch")
     exact(rt, 0x6606E503, "ff510c85c0", "IClassFactory::CreateInstance slot +0Ch")
