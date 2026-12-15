@@ -1,0 +1,43 @@
+{
+  "mode": [
+    "AWS_ONLY",
+    "CLOUD_ONLY",
+    "FREE_ONLY",
+    "PLAN_ONLY"
+  ],
+  "repository": "alexoaraujo/sorteio",
+  "base_branch": "decompiler",
+  "codex": {
+    "environment": "Sorteio-Decompiler-AWS",
+    "os": "linux",
+    "python": "3.12",
+    "privacy": "private",
+    "network": "package_managers_only",
+    "aws_credentials": false,
+    "published": false
+  },
+  "aws": {
+    "region": "us-east-2",
+    "toolkit_region": "us-east-1",
+    "profile": "peos-winre",
+    "experience": "new",
+    "auth": "PENDING",
+    "access": "READ_ONLY_REQUIRED",
+    "deployment_enabled": false,
+    "account_plan": "UNVERIFIED",
+    "source_revision": "417c8c2819a906255211f65317a225418c7c700f"
+  },
+  "windows": {
+    "runner": "windows-2022",
+    "runtime_original_authorized": false,
+    "verified_run": 49552858600
+  },
+  "milestone05": {
+    "dsx_total": 34,
+    "dsx_pending": 23,
+    "methodlinks_confirmed": false,
+    "istream_producer_confirmed": false,
+    "external_receiver_confirmed": false,
+    "semantic_promotion": false
+  }
+}

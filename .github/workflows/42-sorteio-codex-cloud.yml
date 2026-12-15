@@ -1,0 +1,29 @@
+name: Sorteio Codex Cloud static preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'AGENTS.md'
+      - 'decompiler/CODEX_CLOUD/**'
+      - '.github/workflows/42-sorteio-codex-cloud.yml'
+permissions:
+  contents: read
+concurrency:
+  group: sorteio-codex-cloud-preflight
+  cancel-in-progress: true
+jobs:
+  static-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Prepare static tools
+        run: bash decompiler/CODEX_CLOUD/setup.sh
+      - name: Check policy and original PE hashes without execution
+        run: bash decompiler/CODEX_CLOUD/check.sh
