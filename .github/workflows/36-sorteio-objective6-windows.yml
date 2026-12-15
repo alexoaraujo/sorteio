@@ -34,6 +34,8 @@ jobs:
           if (-not (Get-NetFirewallProfile | Where-Object { $_.Enabled -eq $true })) { throw 'Firewall not enabled; refuse execution' }
           "OBJECTIVE6_LAB=$lab" >> $env:GITHUB_ENV
           "OBJECTIVE6_OUT=$out" >> $env:GITHUB_ENV
+          "OBJECTIVE6_LOTO_EXISTED=$(Test-Path 'HKCU:\Software\VB and VBA Program Settings\LOTO\Conexao')" >> $env:GITHUB_ENV
+          "OBJECTIVE6_SORTEIO_EXISTED=$(Test-Path 'HKCU:\Software\VB and VBA Program Settings\Sorteio\Conexao')" >> $env:GITHUB_ENV
       - name: Native original-class probe
         shell: pwsh
         continue-on-error: true
@@ -43,7 +45,11 @@ jobs:
         shell: pwsh
         continue-on-error: true
         run: |
-          python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/trace.py --lab "$env:OBJECTIVE6_LAB" --out "$env:OBJECTIVE6_OUT/trace.json" --seconds 60
+          python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/trace.py --lab "$env:OBJECTIVE6_LAB" --out "$env:OBJECTIVE6_OUT/baseline.json" --seconds 45 --stop-after-open
+      - name: Try fresh local SQL Server fixture only if installed
+        shell: pwsh
+        run: |
+          & decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/local_fixture.ps1 -Lab "$env:OBJECTIVE6_LAB" -Out "$env:OBJECTIVE6_OUT"
       - name: Report observed evidence (not a semantic pass)
         if: always()
         shell: pwsh

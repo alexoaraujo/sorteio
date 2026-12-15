@@ -540,5 +540,41 @@
     },
     "first_unclosed": 6
   },
-  "windows_x86_lab_revision5": "PENDING"
+  "windows_x86_lab_revision5": {
+    "validated_commit": "2b3063319ca145253ff9c9b63bf83403e64a4295",
+    "run": 49430540035,
+    "job": 152154222434,
+    "artifact": {
+      "id": 16829491393,
+      "size": 1985,
+      "published_sha256": "05bc8dedf707a6502a40c1de731d303bfe6908dbf226f67512ee78996fde4ded",
+      "independent_zip_readback": false
+    },
+    "pipeline": "PASS",
+    "direct_probe": "PASS",
+    "trace": {
+      "status": "PARTIAL",
+      "events": 28,
+      "main_enter": "004ACC40",
+      "main_init": "00485DD0",
+      "error": {
+        "site": "660D9CEC",
+        "return_address": "004ACE12",
+        "call_site": "004ACDE3",
+        "hresult": "80004005",
+        "iid": "00000515-0000-0010-8000-00AA006D2EA4",
+        "slot": "50h",
+        "interface": "Connection15",
+        "member": "Open",
+        "provider": "SQLOLEDB"
+      },
+      "descriptor_lookup_alias_zero": true,
+      "descriptor_association_result": 1,
+      "external_factory_hits": 0,
+      "msderun_load_observed": false,
+      "error_form": true
+    },
+    "first_unclosed": 6
+  },
+  "windows_x86_lab_revision6": "PENDING"
 }
