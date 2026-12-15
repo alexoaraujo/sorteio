@@ -53,3 +53,8 @@ Próxima fronteira: CFG integral de 660036F0, inicialização 660036AB, chamador
 [Workflow49 49609097777](https://github.com/alexoaraujo/sorteio/actions/runs/49609097777), 2/2 jobs PASS após correção do hash FRX. 12: Workflow49 corrected FRX hashing error; rerun 2/2 jobs approved and readback synchronized. 05: Workflow49 PASS: constructor 660036F0 CFG 37/37/0, initializer 660037A6 CFG 30/31 with cold stop 6601E684. HeapAlloc at 660037CF, local store 660037FA to [ESI+2C], conditional startup path to TLS publication and read. Actual COM instance unobserved, 23 DSX pending. 08: Workflow49 PASS: 184 referenced FRX offset intervals hashed, 104 original MethodLink native jump anchors match manifest targets and objects, 50 name-based event candidates. Serialized values and dynamic event dispatch not verified.
 
 Próxima fronteira: ramo frio 6601E684; callee 6600377F; consumidores da alocação +2C, receptor COM, MethodLinks/IStream e DSX. Sem certificação dinâmica; ZIPs não reextraídos. Readback: decompiler/46_P0_TLS_CONTEXT_WRITER/readback.json.
+
+
+## Auditoria integral estrutural — 15/12/2026
+
+Workflow 50 [49613544736](https://github.com/alexoaraujo/sorteio/actions/runs/49613544736): 2.041/2.041 caminhos, 1.279 blobs, 6/6 testes, cinco alertas (dois CSV e três vazios), sem promoção semântica. Correções de inventário COM propostas em PR #5; validação pós-correção pendente. [Readback](../47_INTEGRAL_AUDIT/readback.json).

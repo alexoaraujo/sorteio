@@ -21,3 +21,10 @@ python decompiler/47_INTEGRAL_AUDIT/audit_tree.py --commit 6f1de6166558d813a173a
 ```
 
 Lê cada blob original em Git, verifica identidade e calcula SHA-256, analisa JSON, AST Python, CSV e referências locais VBP, registra candidatos a revisão. Não executa originais nem código recuperado, não acessa AWS, não imprime conteúdos, não publica automaticamente o relatório. Extensões não contempladas pelos validadores especializados recebem apenas verificação de identidade/hash. Alertas são candidatos, não defeitos automaticamente confirmados. O script foi adicionado nesta revisão; execução integral do checkout ainda não observada. Acesso por conector permitiu ler os checkpoints e metadados; clone local indisponível. Não há promoção de maturidade ou declaração de equivalência.
+
+
+## Execução integral e correções propostas — 15/12/2026
+
+[Workflow 50](https://github.com/alexoaraujo/sorteio/actions/runs/49613544736), job 152789127051: PASS, 6/6 testes sintéticos; 2.041/2.041 blobs por caminho lidos e SHA-256 calculado, 1.279 objetos únicos, 81.929.332 bytes. Nenhum JSON inválido, chave JSON duplicada, erro AST Python ou referência VBP ausente detectado. Cinco alertas: dois caminhos CSV idênticos e três arquivos vazios. Leitura individual adicional de 13 VBP: 272 referências locais, zero ausentes. Artefato 16915775823; readback de logs e metadados, ZIP não reextraído.
+
+Comparação das 31 entradas do inventário COM com a árvore original: 30 coincidiam em tamanho e hash Git; ctrlPainel.ocx tinha tamanho correto (61.440), mas hash incorreto. Corrigidos o ponto e vírgula sem aspas em SSLstBar.ocx e o hash Git de ctrlPainel.ocx nas duas cópias de inventário COM fora de HISTORICO. Não alterar binários nem preencher arquivos vazios sem evidência. A aprovação pós-correção ainda depende da nova execução. O resultado estrutural não promove marcos semânticos. Ver readback.json.

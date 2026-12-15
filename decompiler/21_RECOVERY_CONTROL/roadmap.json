@@ -526,7 +526,13 @@
     "visual_native_jump_anchors": 104,
     "visual_manifest_target_matches": 104,
     "visual_manifest_object_matches": 104,
-    "visual_event_name_candidates": 50
+    "visual_event_name_candidates": 50,
+    "integral_audit_baseline_files": 2041,
+    "integral_audit_unique_blobs": 1279,
+    "integral_audit_sha256_coverage": 2041,
+    "integral_audit_run": 49613544736,
+    "integral_audit_status": "PASS_STRUCTURAL_AUDIT",
+    "integral_audit_baseline_alert_paths": 5
   },
   "milestones": [
     {
