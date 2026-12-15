@@ -28,3 +28,7 @@ Descritor original: +44h=0, +48h=004283EC. Recurso começa FF CC 31 00 00, segui
 
 ## Gate
 1 e 4: contratos locais estáticos fechados; 6: layout e prefixos estáticos fechados; 2,3,5: parcial quanto à proveniência global; 7,8: identidade e stream não certificados. Objetivos originais 6 e 7 do Marco05 OPEN, DSX 0/23 novos, 23 pendentes. Sem alteração dos binários, VB6 ou equivalência. Reexecutar validate_v2.py e validate_v3.py; novo CI ainda não confirmado. Próximo: identificar seleção das duas entradas DE, demonstrar se entry+74h chega a 6605B60F/6605A310, capturar alias e ponteiros efetivos sem contornar autorização e rastrear produtor IStream. Preservar demais fronteiras.
+
+## Readback CI
+
+Workflow50 49653310580 / job 152931737107 / artifact 16934035711 PASS: v2 47 locks/20 edges/2 templates; v3 61 locks/14 edges/54 cells; both validators executed on original blobs. Log and artifact metadata readback verified; ZIP not independently extracted. No actual receiver, callback or stream proof; original objective6/7 OPEN, 23 DSX pending.

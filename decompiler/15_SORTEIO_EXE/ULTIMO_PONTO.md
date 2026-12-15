@@ -753,3 +753,5 @@ P0 descriptor callback rev3: 61 locks, 14 rel32, 54 table prefix cells. 66050C2A
 Mandatory P0: resolve exact DE record selection, alias and context at 6605B60F/6605A310, distinguish entry+74h from object+28h; certify stream producer from 004283EC to original MSDERUN. Original objectives6/7 OPEN, 23 DSX pending; preserve TLS and other boundaries.
 
 Evidências: decompiler/47_P0_DESCRIPTOR_CALLBACK/REVISAO_03.md.
+
+Workflow50 49653310580 / job 152931737107 / artifact 16934035711 PASS: v2 47 locks/20 edges/2 templates; v3 61 locks/14 edges/54 cells; both validators executed on original blobs. Log and artifact metadata readback verified; ZIP not independently extracted. No actual receiver, callback or stream proof; original objective6/7 OPEN, 23 DSX pending.

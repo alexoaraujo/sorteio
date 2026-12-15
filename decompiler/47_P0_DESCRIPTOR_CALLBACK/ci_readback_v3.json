@@ -1,0 +1,37 @@
+{
+  "validated_commit": "19425807e75b3eb675ef19e109d6ad534dc77326",
+  "run": 49653310580,
+  "job": 152931737107,
+  "conclusion": "success",
+  "artifact": {
+    "id": 16934035711,
+    "name": "sorteio-descriptor-callback",
+    "size": 528,
+    "published_digest": "sha256:c515a66ec946a6b0a667feed76634d9ce36d195388a9ddae2c86b6195f6fa200"
+  },
+  "scope": "CI job log JSON and GitHub artifact metadata; ZIP not independently retrieved or hashed.",
+  "v2": {
+    "status": "PASS_STATIC_LOCAL_CONTRACTS_CONDITIONAL_CALLBACK",
+    "locks": 47,
+    "edges": 20,
+    "templates": 2,
+    "guid_hits": [
+      "0040D92C",
+      "004131D8",
+      "00413308"
+    ],
+    "dsx_pending": 23,
+    "first_open_original_objective": 6
+  },
+  "v3": {
+    "status": "PASS_STATIC_SEPARATE_LAYOUTS_CONDITIONAL_CONSTRUCTOR",
+    "locks": 61,
+    "edges": 14,
+    "table_cells": 54,
+    "dsx_pending": 23
+  },
+  "actual_descriptor_receiver_proven": false,
+  "actual_callback_target_proven": false,
+  "descriptor_stream_producer_confirmed": false,
+  "new_confirmed_dsx_calls": 0
+}
