@@ -395,5 +395,12 @@
     "first_unclosed": 6,
     "actual_alias_at_factory_proven": false,
     "actual_server_identity_proven": false
+  },
+  "windows_x86_lab": {
+    "pipeline": "PENDING",
+    "scope": "disposable runner; no database credentials",
+    "direct_probe": "PENDING",
+    "actual_instance_trace": "PENDING",
+    "first_unclosed": 6
   }
 }

@@ -1,0 +1,59 @@
+name: Sorteio objective 6 isolated Windows x86 lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/**'
+      - '.github/workflows/36-sorteio-objective6-windows.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-x86:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: x86
+      - name: Prepare disposable lab and block outbound for test processes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lab = Join-Path $env:RUNNER_TEMP 'objective6-lab'
+          $out = Join-Path $env:RUNNER_TEMP 'objective6-result'
+          New-Item -ItemType Directory -Path $lab,$out | Out-Null
+          foreach ($n in @('Sorteio.exe','MSVBVM60.DLL','MSDERUN.DLL')) { Copy-Item "decompiler/sorteio_original/$n" $lab }
+          $python = (Get-Command python).Source
+          New-NetFirewallRule -DisplayName 'Sorteio objective6 Python outbound block' -Direction Outbound -Action Block -Program $python -Profile Any | Out-Null
+          New-NetFirewallRule -DisplayName 'Sorteio objective6 exe outbound block' -Direction Outbound -Action Block -Program (Join-Path $lab 'Sorteio.exe') -Profile Any | Out-Null
+          if (-not (Get-NetFirewallProfile | Where-Object { $_.Enabled -eq $true })) { throw 'Firewall not enabled; refuse execution' }
+          "OBJECTIVE6_LAB=$lab" >> $env:GITHUB_ENV
+          "OBJECTIVE6_OUT=$out" >> $env:GITHUB_ENV
+      - name: Native original-class probe
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/probe.py --lab "$env:OBJECTIVE6_LAB" --out "$env:OBJECTIVE6_OUT/probe.json"
+      - name: Observe original Sorteio process
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/trace.py --lab "$env:OBJECTIVE6_LAB" --out "$env:OBJECTIVE6_OUT/trace.json" --seconds 45
+      - name: Report observed evidence (not a semantic pass)
+        if: always()
+        shell: pwsh
+        run: |
+          if ($env:OBJECTIVE6_OUT) {
+            Get-ChildItem $env:OBJECTIVE6_OUT -Filter '*.json' | ForEach-Object { Get-Content $_.FullName -Raw }
+          }
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: sorteio-objective6-windows-evidence
+          path: ${{ runner.temp }}/objective6-result/
+          if-no-files-found: warn
