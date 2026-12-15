@@ -40,8 +40,28 @@
       "decompiler/02_CODIGO_RECUPERADO/COM/INVENTARIO_BINARIOS.csv",
       "decompiler/vb decompiler/REFERENCIAS/02_CODIGO_RECUPERADO/COM/INVENTARIO_BINARIOS.csv"
     ],
-    "post_correction_ci_observed": false
+    "post_correction_ci_observed": true
   },
   "semantic_equivalence_certified": false,
-  "dsx_pending": 23
+  "dsx_pending": 23,
+  "post_correction": {
+    "validated_commit": "407f3a24aec8b8c5ef2f87c4570eed01ebca7122",
+    "run": 49613814806,
+    "job": 152790090847,
+    "status": "PASS",
+    "files": 2046,
+    "unique_blobs": 1284,
+    "bytes": 82187917,
+    "issues": {
+      "empty_file": 3
+    },
+    "com_inventory_rows_verified": 31,
+    "identical_copies": 2,
+    "artifact": {
+      "id": 16914682728,
+      "size": 323632,
+      "digest": "sha256:e336c44e332485f5114d572c22cd6803e745d6a0fab23dc6523b167acca7b906"
+    },
+    "independent_zip_readback": false
+  }
 }

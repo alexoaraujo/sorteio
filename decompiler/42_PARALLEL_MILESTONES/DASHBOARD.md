@@ -58,3 +58,6 @@ Próxima fronteira: ramo frio 6601E684; callee 6600377F; consumidores da alocaç
 ## Auditoria integral estrutural — 15/12/2026
 
 Workflow 50 [49613544736](https://github.com/alexoaraujo/sorteio/actions/runs/49613544736): 2.041/2.041 caminhos, 1.279 blobs, 6/6 testes, cinco alertas (dois CSV e três vazios), sem promoção semântica. Correções de inventário COM propostas em PR #5; validação pós-correção pendente. [Readback](../47_INTEGRAL_AUDIT/readback.json).
+
+
+[Workflow 50 — pós-correção](https://github.com/alexoaraujo/sorteio/actions/runs/49613814806), job 152790090847 PASS: 2.046/2.046 caminhos do commit 407f3a24aec8b8c5ef2f87c4570eed01ebca7122; 1.284 blobs únicos, 82.187.917 bytes, 31/31 entradas COM com tamanho/hash corretos, duas cópias idênticas, zero alertas CSV; três arquivos vazios preservados. Artefato 16914682728, metadados e logs verificados, ZIP não reextraído. Não certifica compilação ou equivalência.

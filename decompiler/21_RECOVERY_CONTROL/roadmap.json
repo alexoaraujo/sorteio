@@ -532,7 +532,13 @@
     "integral_audit_sha256_coverage": 2041,
     "integral_audit_run": 49613544736,
     "integral_audit_status": "PASS_STRUCTURAL_AUDIT",
-    "integral_audit_baseline_alert_paths": 5
+    "integral_audit_baseline_alert_paths": 5,
+    "integral_audit_post_correction_run": 49613814806,
+    "integral_audit_post_correction_files": 2046,
+    "integral_audit_post_correction_status": "PASS",
+    "integral_audit_post_correction_csv_alerts": 0,
+    "integral_audit_com_rows_verified": 31,
+    "integral_audit_remaining_empty_paths": 3
   },
   "milestones": [
     {

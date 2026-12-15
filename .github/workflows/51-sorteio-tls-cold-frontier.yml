@@ -1,0 +1,29 @@
+name: Sorteio TLS cold frontier static audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit/decompiler-integral-20261215, decompiler]
+    paths:
+      - 'decompiler/48_P0_TLS_COLD_FRONTIER/**'
+      - '.github/workflows/51-sorteio-tls-cold-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - run: python decompiler/48_P0_TLS_COLD_FRONTIER/cold_frontier.py --out "$RUNNER_TEMP/tls51"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-tls-cold-frontier
+          path: ${{ runner.temp }}/tls51/
+          retention-days: 7
+          if-no-files-found: error
