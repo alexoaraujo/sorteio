@@ -1,0 +1,53 @@
+{
+  "status": "PASS_STATIC_FACTORY_BINDING",
+  "scope": "original-byte static proof; no COM activation or application execution",
+  "source_blobs": {
+    "sorteio_exe": "5019e05de395fb5f3878bb2cc6ec959b7fc39110",
+    "msvbvm60": "794c35890febf980e4d86402a72bb58d83139110",
+    "msderun": "c5c130af8992bc7558a7863a546f5d4fa3bd965b"
+  },
+  "caller": {
+    "entry": "66068EFE",
+    "factory_call": "66068F65",
+    "target": "6606E3BC",
+    "condition": "record tag 20h and request bit 1 set"
+  },
+  "factory": "6606E3BC",
+  "factory_cfg": {
+    "instructions": 142,
+    "edges": 154,
+    "stops": [],
+    "budget_exhausted": false
+  },
+  "cocreate": {
+    "wrapper": "6606FF18",
+    "iat": "6600195C",
+    "api": "ole32!CoGetClassObject",
+    "clsctx": "1 (CLSCTX_INPROC_SERVER)",
+    "requested_iid": "IClassFactory",
+    "clsid_source": "selected record +84h"
+  },
+  "clsid": "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E",
+  "msderun_static_class_entry": {
+    "descriptor": "572150C0",
+    "guid": "57212540",
+    "creation_callback": "57204458",
+    "factory_vtable": "57212AB8",
+    "create_instance": "57208950",
+    "lock_server": "572089BD",
+    "create_instance_lic": "57208A80"
+  },
+  "factory_modes": {
+    "standard": "IClassFactory::CreateInstance (+0Ch)",
+    "licensed": "QI IClassFactory2 then CreateInstanceLic (+1Ch)",
+    "selector": "metadata +94h"
+  },
+  "lock_server": "LockServer(TRUE) via slot +10h",
+  "published_object_field": "context +0EBCh",
+  "registered_server_identity_confirmed": false,
+  "runtime_factory_call_observed": false,
+  "actual_sorteio_instance_confirmed": false,
+  "objective6_remains_open": true,
+  "objective7_status": "STATIC_FACTORY_BINDING_CONFIRMED_RUNTIME_SERVER_UNPROVEN",
+  "next_gate": "observe CoGetClassObject resolution and factory result on the actual original application instance in isolated lab"
+}

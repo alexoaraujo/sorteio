@@ -30,14 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": [
-    "Track actual stores of vtable 6602AE88 and other candidate vtables; prove arg2 def-use at 6606D4F3",
-    "Trace consumer of 6610DCB8/6610DCF8 +14h and registration path",
-    "Resolve descriptor 0040D8FC via computed offsets and Load/Init/ownership",
-    "Trace designer MethodLinks construction separately from BASIC_CLASS event sink",
-    "Propagate DISPIDs through register/memory/descriptor; validate scan with historical corroborated sites; retain inconclusive status absent receiver proof",
-    "Run dbBingo MDF schema crosswalk in CI; retain 23 DSX pending until callsites/receptors are proven."
-  ],
+  "next": "Keep objective 6 as first unclosed: prove actual Sorteio instance and effective registered COM server; objective 7 static factory binding passed CI but runtime activation remains unproven; do not advance objective 8. DSX 23 pending.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -296,5 +289,47 @@
     "validation_job": 152296508378,
     "validated_commit": "dd8512a36243b4541fa37e22d451155e7b6f72a0",
     "tests_passed": 5
+  },
+  "objective7_factory": {
+    "status": "STATIC_FACTORY_BINDING_CONFIRMED_RUNTIME_SERVER_UNPROVEN",
+    "validated_commit": "6ec01f4be3f5ca1781323124d46dbb768aa92716",
+    "run": 49475353670,
+    "job": 152305501704,
+    "artifact": {
+      "id": 16849810656,
+      "size": 1101,
+      "published_sha256": "559373ee117801070044caf3bf5b36be4c492f6cfcb036da1f9b9a9b8617e750",
+      "independent_zip_readback": false
+    },
+    "factory": "6606E3BC",
+    "caller": "66068F65",
+    "clsid": "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E",
+    "api": "ole32!CoGetClassObject",
+    "clsctx": "CLSCTX_INPROC_SERVER",
+    "requested_iid": "IClassFactory",
+    "clsid_source": "selected record +84h",
+    "msderun_static_class_entry": "572150C0",
+    "creation_callback": "57204458",
+    "factory_vtable": "57212AB8",
+    "factory_cfg": {
+      "instructions": 142,
+      "edges": 154,
+      "stops": 0,
+      "budget_exhausted": false
+    },
+    "methods": {
+      "lock_server": "+10h",
+      "create_instance": "+0Ch",
+      "create_instance_lic": "+1Ch",
+      "selector": "metadata +94h"
+    },
+    "published_object_field": "context +0EBCh",
+    "registered_server_identity_confirmed": false,
+    "runtime_factory_call_observed": false,
+    "actual_sorteio_instance_confirmed": false,
+    "objective6_remains_open": true,
+    "first_unclosed": 6,
+    "objective8_held": true,
+    "unit_tests_passed": 5
   }
 }
