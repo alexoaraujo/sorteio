@@ -54939,5 +54939,507 @@
       "digest": "sha256:53979936988189055ee156a64aaa59a966ec2a346bdb9088ac41ebd41eb6145b"
     },
     "independent_zip_readback": false
+  },
+  "revision23": {
+    "validated_commit": "4521fbc297fe4ec344250147f27212a1cc9060e5",
+    "run": 49636338214,
+    "job": 152870907560,
+    "conclusion": "success",
+    "summary": {
+      "specific_record_final_probe": {
+        "rooted_cache": {
+          "entry": "66008035",
+          "instructions": 82,
+          "edges": 93,
+          "stops": [],
+          "incoming": {
+            "66008035": [
+              "66007D1C",
+              "66008DEC"
+            ]
+          }
+        },
+        "getter_caller_review": [
+          {
+            "site": "6601F2DA",
+            "roots": []
+          },
+          {
+            "site": "66032654",
+            "roots": [
+              {
+                "entry": "660325B2",
+                "incoming_raw_calls": 4,
+                "aligned_pointer_cells": [],
+                "instructions": 191,
+                "edges": 211,
+                "stops": [],
+                "budget_exhausted": false
+              }
+            ]
+          },
+          {
+            "site": "6605A432",
+            "roots": [
+              {
+                "entry": "6605A425",
+                "incoming_raw_calls": 4,
+                "aligned_pointer_cells": [],
+                "instructions": 21,
+                "edges": 21,
+                "stops": [],
+                "budget_exhausted": false
+              }
+            ]
+          }
+        ],
+        "interior_literal_refs": [
+          {
+            "record": "6610DCB8",
+            "offset": 0,
+            "refs": [
+              "6601A358"
+            ]
+          },
+          {
+            "record": "6610DCB8",
+            "offset": 56,
+            "refs": [
+              "66002B29"
+            ]
+          },
+          {
+            "record": "6610DCF8",
+            "offset": 56,
+            "refs": [
+              "66002B34"
+            ]
+          }
+        ],
+        "scope": "literal byte references and bounded root candidates; computed references not excluded",
+        "second_record_selection_proven": false,
+        "actual_callback14_dispatch_proven": false
+      }
+    },
+    "artifact": {
+      "id": 16923653974,
+      "size": 78841,
+      "digest": "sha256:3cd77fda76184e7b1497f6b7f38789c8c8d709655c2e80243654f20b6cd1197f"
+    },
+    "independent_zip_readback": false,
+    "scope": "selected summary fields from verified workflow logs and artifact metadata; full summary in artifact"
+  },
+  "revision24": {
+    "validated_commit": "eada9115f48e980d4c985830cb0d05dac941725f",
+    "run": 49636610436,
+    "job": 152871887384,
+    "conclusion": "success",
+    "summary": {
+      "specific_record_activation_probe": {
+        "routines": {
+          "activation": {
+            "entry": "6605A11F",
+            "instructions": 254,
+            "edges": 286,
+            "stops": [],
+            "calls": [
+              {
+                "va": 1711644994,
+                "bytes": "e842ffffff",
+                "target": 1711644809,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645004,
+                "bytes": "e8be75ffff",
+                "target": 1711609615,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645622,
+                "bytes": "ff15d4100066",
+                "target": null,
+                "memory_displacement": 1711280340
+              },
+              {
+                "va": 1711645456,
+                "bytes": "ff5214",
+                "target": null,
+                "memory_displacement": 20
+              },
+              {
+                "va": 1711645145,
+                "bytes": "ff503c",
+                "target": null,
+                "memory_displacement": 60
+              },
+              {
+                "va": 1711645135,
+                "bytes": "e8fff9faff",
+                "target": 1711315923,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645466,
+                "bytes": "e8fe73ffff",
+                "target": 1711609629,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645516,
+                "bytes": "e882f8faff",
+                "target": 1711315923,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645637,
+                "bytes": "e84b890000",
+                "target": 1711680789,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645578,
+                "bytes": "e82c8b0000",
+                "target": 1711681211,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645256,
+                "bytes": "e8923bffff",
+                "target": 1711594975,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645699,
+                "bytes": "e862b70400",
+                "target": 1711954794,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645672,
+                "bytes": "e8e3b80400",
+                "target": 1711955152,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645312,
+                "bytes": "e8f185fdff",
+                "target": 1711482998,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645715,
+                "bytes": "e8c739ffff",
+                "target": 1711594975,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645406,
+                "bytes": "e81c750100",
+                "target": 1711740927,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711645399,
+                "bytes": "ff5210",
+                "target": null,
+                "memory_displacement": 16
+              }
+            ],
+            "returns": [
+              "6605A323"
+            ],
+            "slot14_slices": [
+              {
+                "site": "6605A310",
+                "expression": "load32((edx_in+0x14))",
+                "definitions": [
+                  1711645456
+                ],
+                "chain": [
+                  "6605A1B2",
+                  "6605A1B6",
+                  "6605A307",
+                  "6605A30A",
+                  "6605A30D",
+                  "6605A30E",
+                  "6605A30F",
+                  "6605A310"
+                ],
+                "instruction": "call dword ptr [edx + 0x14]",
+                "actual_record_alias_proven": false
+              }
+            ],
+            "budget_exhausted": false
+          },
+          "getter_caller": {
+            "entry": "660325B2",
+            "instructions": 191,
+            "edges": 211,
+            "stops": [],
+            "calls": [
+              {
+                "va": 1711482319,
+                "bytes": "e835faffff",
+                "target": 1711480841,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482365,
+                "bytes": "e8a7e60100",
+                "target": 1711606953,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482391,
+                "bytes": "e8a859fdff",
+                "target": 1711308740,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482404,
+                "bytes": "e8bf230200",
+                "target": 1711622632,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482429,
+                "bytes": "e896010000",
+                "target": 1711482840,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482695,
+                "bytes": "e89fef0100",
+                "target": 1711609579,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482452,
+                "bytes": "e8308f0200",
+                "target": 1711650185,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482796,
+                "bytes": "e84a070300",
+                "target": 1711681275,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482717,
+                "bytes": "e8ecb0fdff",
+                "target": 1711331406,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482804,
+                "bytes": "e856ef0100",
+                "target": 1711609615,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482527,
+                "bytes": "e85564fdff",
+                "target": 1711311609,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482570,
+                "bytes": "e879210200",
+                "target": 1711622216,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482762,
+                "bytes": "e8bfb0fdff",
+                "target": 1711331406,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482651,
+                "bytes": "e8c8220200",
+                "target": 1711622632,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482677,
+                "bytes": "e89e000000",
+                "target": 1711482840,
+                "memory_displacement": null
+              }
+            ],
+            "returns": [
+              "6603260D"
+            ],
+            "slot14_slices": [],
+            "budget_exhausted": false
+          },
+          "descriptor_lookup": {
+            "entry": "660327D8",
+            "instructions": 48,
+            "edges": 49,
+            "stops": [],
+            "calls": [
+              {
+                "va": 1711482898,
+                "bytes": "e83e000000",
+                "target": 1711482965,
+                "memory_displacement": null
+              },
+              {
+                "va": 1711482958,
+                "bytes": "e802000000",
+                "target": 1711482965,
+                "memory_displacement": null
+              }
+            ],
+            "returns": [
+              "66032843"
+            ],
+            "slot14_slices": [],
+            "budget_exhausted": false
+          }
+        },
+        "initialization_sites": [
+          {
+            "record_field": "6610DCF0",
+            "instruction": {
+              "va": "66002B28",
+              "bytes": "a3f0dc1066",
+              "instruction": "mov dword ptr [0x6610dcf0], eax",
+              "imported_call": null,
+              "fields": []
+            },
+            "roots": [
+              {
+                "root": "66002B23",
+                "instructions": 3,
+                "stops": [],
+                "incoming_raw_calls": 0,
+                "aligned_pointer_cells": [
+                  "6610C674"
+                ]
+              }
+            ]
+          },
+          {
+            "record_field": "6610DD30",
+            "instruction": {
+              "va": "66002B33",
+              "bytes": "a330dd1066",
+              "instruction": "mov dword ptr [0x6610dd30], eax",
+              "imported_call": null,
+              "fields": []
+            },
+            "roots": [
+              {
+                "root": "66002B2E",
+                "instructions": 3,
+                "stops": [],
+                "incoming_raw_calls": 0,
+                "aligned_pointer_cells": [
+                  "6610C678"
+                ]
+              }
+            ]
+          }
+        ],
+        "cold_getter_fragments": [
+          {
+            "entry": "6601F2CF",
+            "incoming_branch_sites": [
+              "6601F326"
+            ],
+            "instructions": 38,
+            "stops": [
+              [
+                "6600AAEC",
+                "outside_ranges"
+              ]
+            ]
+          },
+          {
+            "entry": "6601F2CA",
+            "incoming_branch_sites": [
+              "6600AAE6"
+            ],
+            "instructions": 41,
+            "stops": [
+              [
+                "6600AAEC",
+                "outside_ranges"
+              ]
+            ]
+          }
+        ],
+        "second_record_selection_proven": false,
+        "actual_callback14_dispatch_proven": false,
+        "scope": "rooted static instructions and local slices; not live record identity"
+      }
+    },
+    "artifact": {
+      "id": 16925082956,
+      "size": 81319,
+      "digest": "sha256:1bb9e55fb6cf55dd7fc52065c5e347b24c66a13cb0f9f0df6a376de1911d9e14"
+    },
+    "independent_zip_readback": false,
+    "scope": "selected summary fields from verified workflow logs and artifact metadata; full summary in artifact"
+  },
+  "revision25": {
+    "validated_commit": "d7fcfabac158b782830502f30d8db0d241eaa6d9",
+    "run": 49636905375,
+    "job": 152872946711,
+    "conclusion": "success",
+    "summary": {
+      "generic_factory_dispatch_proof": {
+        "call": "6605A310",
+        "function": "6605A11F",
+        "metadata_arg": "physical arg5 [EBP+18h]",
+        "record_load": "6605A166",
+        "record_expression": "DWORD[DWORD[EBP+18h]]",
+        "target_expression": "DWORD[DWORD[DWORD[EBP+18h]]+14h]",
+        "eax_must_def": "6605A15B",
+        "edx_must_def": "6605A166",
+        "pushed_arguments": [
+          "metadata pointer",
+          "object/context EBX",
+          "out &arg3"
+        ],
+        "conditional_static_targets": [
+          {
+            "record": "6610DCB8",
+            "target": "66085131"
+          },
+          {
+            "record": "6610DCF8",
+            "target": "66085131"
+          },
+          {
+            "record": "6610E3D0",
+            "target": "6604A2DC"
+          },
+          {
+            "record": "6610E410",
+            "target": "6604A2DC"
+          },
+          {
+            "record": "6610F600",
+            "target": "660444E9"
+          }
+        ],
+        "generic_dispatch_proven": true,
+        "particular_record_at_call_proven": false,
+        "second_record_selection_proven": false,
+        "actual_com_receiver_proven": false
+      }
+    },
+    "artifact": {
+      "id": 16925651037,
+      "size": 82080,
+      "digest": "sha256:893877a026801384fe2752806d424b647c4bedb25c3720f9775093fdd55950b3"
+    },
+    "independent_zip_readback": false,
+    "scope": "selected summary fields from verified workflow logs and artifact metadata; full summary in artifact"
   }
 }
