@@ -1,0 +1,329 @@
+{
+  "source_commit": "f40b76cfb4da5b518c538308c5abd7815392584e",
+  "blobs": {
+    "MSVBVM60.DLL": "794c35890febf980e4d86402a72bb58d83139110",
+    "Sorteio.exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49"
+  },
+  "status": "PASS_STATIC_NORMALIZER_ORIGINS_AND_COPYBACK",
+  "scope": "Pinned PE byte read and local x86 disassembly; conditional static contracts, no execution.",
+  "locks": {
+    "660C6363": "8b0e8bf88bd1c1e902f3a58bca83e103f3a4",
+    "660C6375": "8b4d0c33ff8b51048d340a8b512803d189338953248b512c03d18953048b513003d18b4820894b2c8b48243bcf895308",
+    "660C6445": "6a01894330585f5e5b5dc20800",
+    "660C6459": "03c8e95dffffff",
+    "6607A0CE": "8b45fc5757ff75f88b08ff75f4ff750c50ff511c",
+    "6608AD4F": "8b45fc5757ff75f48b08ff75f0ff750850ff511c",
+    "6607A0B2": "ff5114",
+    "6607A0C5": "ff5114",
+    "6608AD33": "ff5114",
+    "6608AD46": "ff5114",
+    "6607A101": "ff5108",
+    "6608AD72": "ff5108"
+  },
+  "windows": {
+    "660C6334": "558bec53568b750c8b5d08576a0d5933c0ff368bfbf3ab50ff35c8e61066ff15d010006685c08945080f84e80000008b0e8bf88bd1c1e902f3a58bca83e103f3a48b4d0c33ff8b51048d340a8b512803d189338953248b512c03d18953048b513003d18b4820894b2c8b48243bcf8953080f85a700000033c9894b0c8b481c3bcf0f859e00000033c9894b288b48083bcf0f859500000033c9894b188b480c3bcf0f858c00000033c9894b1c8b48103bcf0f858300000033c9894b108b48143bcf757e33c9894b148b48183bcf757633d20fb78e920000003bcf8953208d3449897d0c8d34f276298b43205689740710ff1530100066ff450c8d7406018b0383c7180fb7809200000039450c72da8b45086a01894330585f5e5b5dc2080003c8e954ffffff03c8e95dffffff03c8e966ffffff03c8e96fffffff03c8e978ffffff03c8eb808d1408eb87",
+    "6607A00D": "c9c20800558bec83ec445356578d4dbce81a2400008b450c8d75f4566a018b105b33c933ff53515750897dfcff521485c07d168d45fc505357ff15481900668bf03bf70f8c9e0000008b45fc3bc775038b450c53508d4dbce8ef2300008d4dbce8372400008bf03bf77c7c8b4d086800080366578d45bc5750e8cb0100008bf03bf77c638d4dbce8692400008bf03bf77c558b45fc3bc774428b088d55f4525333db535750ff51148bf03bf77c398b45fc5757538b085750ff51148bf03bf77c268b45fc5757ff75f88b08ff75f4ff750c50ff511c8bf03bf77c0c397d1074078b450883601cfe8b45fc3bc77409897dfc8b0850ff51088d4dbce8772300008bc65f5e5bc9c20c00",
+    "6608AC8A": "c7e8f317ffff33c0ebc5558bec83ec4853894df856578d4db8e89417ffff8b45088d75f0566a018b105b33c933ff53515750897dfcff521485c07d168d45fc505357ff15481900668bf03bf70f8c890000008b45fc3bc775038b450853508d4db8e86917ffff8d4db8e8b117ffff8bf03bf77c678b4df8578d45b85750e8730300008bf03bf77c538d4db8e8e817ffff8bf03bf77c458b45fc3bc7743e8b088d55f0525333db535750ff51148bf03bf77c298b45fc5757538b085750ff51148bf03bf77c168b45fc5757ff75f48b08ff75f0ff750850ff511c8bf08b45fc3bc77409897dfc8b0850ff51088d4db8e80617ffff8bc65f5e5bc9c20400"
+  },
+  "header": {
+    "base": "004131A0",
+    "count": 12
+  },
+  "rows": [
+    {
+      "base": "004131A0",
+      "size": 304,
+      "last_dword": "0000012C",
+      "self_offset_hits": [
+        300
+      ]
+    },
+    {
+      "base": "004132D0",
+      "size": 304,
+      "last_dword": "0000025C",
+      "self_offset_hits": [
+        0,
+        300
+      ]
+    },
+    {
+      "base": "00413400",
+      "size": 576,
+      "last_dword": "00049900",
+      "self_offset_hits": [
+        302,
+        308,
+        420,
+        569
+      ]
+    },
+    {
+      "base": "00413640",
+      "size": 656,
+      "last_dword": "072A0000",
+      "self_offset_hits": [
+        298,
+        308,
+        412,
+        650
+      ]
+    },
+    {
+      "base": "004138D0",
+      "size": 728,
+      "last_dword": "00000A04",
+      "self_offset_hits": [
+        300,
+        308,
+        724
+      ]
+    },
+    {
+      "base": "00413BA8",
+      "size": 504,
+      "last_dword": "000BF900",
+      "self_offset_hits": [
+        306,
+        315,
+        388,
+        497
+      ]
+    },
+    {
+      "base": "00413DA0",
+      "size": 536,
+      "last_dword": "00000E14",
+      "self_offset_hits": [
+        308,
+        315,
+        532
+      ]
+    },
+    {
+      "base": "00413FB8",
+      "size": 536,
+      "last_dword": "2B000010",
+      "self_offset_hits": [
+        308,
+        315,
+        531
+      ]
+    },
+    {
+      "base": "004141D0",
+      "size": 288,
+      "last_dword": "006C656E",
+      "self_offset_hits": []
+    },
+    {
+      "base": "004142F0",
+      "size": 736,
+      "last_dword": "2F006F62",
+      "self_offset_hits": [
+        298,
+        307,
+        396
+      ]
+    },
+    {
+      "base": "004145D0",
+      "size": 2736,
+      "last_dword": "001EDD00",
+      "self_offset_hits": [
+        404,
+        417
+      ]
+    },
+    {
+      "base": "00415080",
+      "size": 304,
+      "last_dword": "00353161",
+      "self_offset_hits": []
+    }
+  ],
+  "de": [
+    {
+      "base": "004131A0",
+      "size": 304,
+      "metadata": "004131D8",
+      "out_original": {
+        "+00": "004131D8",
+        "+24": "00413270",
+        "+04": "004132AE",
+        "+08": "004132C2"
+      },
+      "out_copy": {
+        "+28": 208,
+        "+30": 0
+      },
+      "out_scalar_2c": "FFFFFFFF",
+      "count_metadata_92": 0,
+      "raw_18": 0,
+      "tail_relative": "0000012C"
+    },
+    {
+      "base": "004132D0",
+      "size": 304,
+      "metadata": "00413308",
+      "out_original": {
+        "+00": "00413308",
+        "+24": "004133A0",
+        "+04": "004133DE",
+        "+08": "004133F2"
+      },
+      "out_copy": {
+        "+28": 208,
+        "+30": 0
+      },
+      "out_scalar_2c": "FFFFFFFF",
+      "count_metadata_92": 0,
+      "raw_18": 0,
+      "tail_relative": "0000025C"
+    }
+  ],
+  "stream_copyback": [
+    {
+      "site": "6607A0DF",
+      "source": "[EBP-4]",
+      "destination": "[EBP+0C]",
+      "length": "[EBP-8]:[EBP-0C]",
+      "slot": "1C",
+      "cleanup": "6607A101"
+    },
+    {
+      "site": "6608AD60",
+      "source": "[EBP-4]",
+      "destination": "[EBP+08]",
+      "length": "[EBP-0C]:[EBP-10]",
+      "slot": "1C",
+      "cleanup": "6608AD72"
+    }
+  ],
+  "tail_consumer_confirmed": false,
+  "actual_descriptor_receiver_proven": false,
+  "actual_callback_target_proven": false,
+  "descriptor_stream_producer_confirmed": false,
+  "methodlink_base_confirmed": false,
+  "original_objective6_closed": false,
+  "original_objective7_closed": false,
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "pending": [
+    {
+      "dispid": "000003F3",
+      "name": "sp_NovaRodada",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "000003F9",
+      "name": "sp_BolaSorteada",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "0000042B",
+      "name": "qryVerBolaSorteada",
+      "recordset": "00000433"
+    },
+    {
+      "dispid": "0000045A",
+      "name": "qryBuscaConfigRodada",
+      "recordset": "00000517"
+    },
+    {
+      "dispid": "0000046D",
+      "name": "qryAtuConfigRodadRES",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "0000046F",
+      "name": "qryAtuStatusRodada",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "00000478",
+      "name": "qryVerStatusRodada",
+      "recordset": "0000047D"
+    },
+    {
+      "dispid": "000004A8",
+      "name": "qryCadConfigGeralPreVenda",
+      "recordset": "0000053B"
+    },
+    {
+      "dispid": "000004C0",
+      "name": "qryBuscaVlConfigRodadaGeral",
+      "recordset": "000004C9"
+    },
+    {
+      "dispid": "000004CA",
+      "name": "qryCadTipoJogada",
+      "recordset": "000004CC"
+    },
+    {
+      "dispid": "000004CD",
+      "name": "qryCadJogoRodadaAtual",
+      "recordset": "000004D5"
+    },
+    {
+      "dispid": "000004E4",
+      "name": "qryInserirGanhadorRodada",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "000004E6",
+      "name": "qryAtuConfigGeralPreVenda",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "000004E8",
+      "name": "qryAtuConfigGeralRodada",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "000004F7",
+      "name": "sp_ProvaveisCartelas_OLD",
+      "recordset": "0000058E"
+    },
+    {
+      "dispid": "00000509",
+      "name": "qrySeleJogadorPreVenda",
+      "recordset": "00000512"
+    },
+    {
+      "dispid": "00000510",
+      "name": "sp_VenderCartelasPreVenda",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "00000513",
+      "name": "qryExcluirJogadorPreVenda",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "00000528",
+      "name": "qryAchaVlArrecRodada",
+      "recordset": "0000052D"
+    },
+    {
+      "dispid": "00000535",
+      "name": "qrySeleTodasCartelas",
+      "recordset": "00000537"
+    },
+    {
+      "dispid": "00000556",
+      "name": "qryAtuConfigRodada",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "00000560",
+      "name": "sp_Chat",
+      "recordset": "FFFFFFFF"
+    },
+    {
+      "dispid": "0000057A",
+      "name": "sp_AtuInfoRodada_Config",
+      "recordset": "FFFFFFFF"
+    }
+  ]
+}
