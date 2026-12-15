@@ -69,17 +69,27 @@ Copy-Item -LiteralPath $proc64 -Destination (Join-Path $OutDir 'tools\sysinterna
 $manifest.tools.process_monitor = @{ product='Microsoft Sysinternals Process Monitor'; version=(Get-Item $proc64).VersionInfo.FileVersion; signer=$procSigner; sha256=(Get-FileHash $proc64 -Algorithm SHA256).Hash.ToLowerInvariant(); executable='tools/sysinternals/Procmon64.exe' }
 
 if (-not $SkipSqlServer) {
-  $localDbMsi = Join-Path $env:RUNNER_TEMP 'SqlLocalDB.msi'
   $localDbExe = Get-ChildItem 'C:\Program Files\Microsoft SQL Server' -Filter 'SqlLocalDB.exe' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
   if (-not $localDbExe) {
-    $localDbUrl = 'https://download.microsoft.com/download/E/F/2/EF23C21D-7860-4F05-88CE-39AA114B014B/SqlLocalDB.msi'
-    Invoke-WebRequest -Uri $localDbUrl -OutFile $localDbMsi
-    $localDbSigner = Assert-MicrosoftSignature -Path $localDbMsi -Label 'SQL Server 2017 Express LocalDB'
-    $quotedMsi = '"' + $localDbMsi + '"'
-    $msiProc = Start-Process -FilePath 'msiexec.exe' -ArgumentList "/i $quotedMsi /qn /norestart" -Wait -PassThru -NoNewWindow
+    $sqlBootstrapper = Join-Path $env:RUNNER_TEMP 'SQLServer2017-SSEI-Expr.exe'
+    $sqlUrl = 'https://download.microsoft.com/download/6c9ea8c2-2512-4368-a9a3-3c6901a6e78c/SQLServer2017-SSEI-Expr.exe'
+    Invoke-WebRequest -Uri $sqlUrl -OutFile $sqlBootstrapper
+    $bootstrapperSigner = Assert-MicrosoftSignature -Path $sqlBootstrapper -Label 'SQL Server 2017 Express bootstrapper'
+    $mediaPath = Join-Path $env:RUNNER_TEMP 'sql2017-localdb-media'
+    New-Item -ItemType Directory -Force -Path $mediaPath | Out-Null
+    $downloadArgs = "/ACTION=Download /MEDIAPATH=$mediaPath /MEDIATYPE=LocalDB /QUIET"
+    $downloadProc = Start-Process -FilePath $sqlBootstrapper -ArgumentList $downloadArgs -Wait -PassThru -NoNewWindow
+    if ($downloadProc.ExitCode -notin @(0,3010)) { throw "SQL Server LocalDB media download failed with exit code $($downloadProc.ExitCode)." }
+    $localDbMsi = Get-ChildItem $mediaPath -Filter 'SqlLocalDB.msi' -Recurse | Select-Object -First 1
+    if (-not $localDbMsi) { throw 'Official SQL Server 2017 media did not contain SqlLocalDB.msi.' }
+    $localDbSigner = Assert-MicrosoftSignature -Path $localDbMsi.FullName -Label 'SQL Server 2017 Express LocalDB MSI'
+    $quotedMsi = '"' + $localDbMsi.FullName + '"'
+    $msiArgs = "/i $quotedMsi IACCEPTSQLLOCALDBLICENSETERMS=YES /qn /norestart"
+    $msiProc = Start-Process -FilePath 'msiexec.exe' -ArgumentList $msiArgs -Wait -PassThru -NoNewWindow
     if ($msiProc.ExitCode -notin @(0,3010)) { throw "SQL Server 2017 Express LocalDB MSI failed with exit code $($msiProc.ExitCode)." }
     $localDbExe = Get-ChildItem 'C:\Program Files\Microsoft SQL Server' -Filter 'SqlLocalDB.exe' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
     if (-not $localDbExe) { throw 'SqlLocalDB.exe not found after MSI installation.' }
+    $localDbSigner = "$bootstrapperSigner; $localDbSigner"
   } else {
     $localDbSigner = 'already-installed'
   }
