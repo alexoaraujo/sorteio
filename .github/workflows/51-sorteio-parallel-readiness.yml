@@ -1,0 +1,28 @@
+name: 51 - Parallel VB6 recovery readiness
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/42_PARALLEL_MILESTONES/execution_plan_v1.json'
+      - 'decompiler/42_PARALLEL_MILESTONES/audit_execution_plan.py'
+      - 'decompiler/15_SORTEIO_EXE/00_INVENTARIO/**'
+      - '.github/workflows/51-sorteio-parallel-readiness.yml'
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        wave: [A, B, C, D, E]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Audit wave against original inventory
+        run: python3 decompiler/42_PARALLEL_MILESTONES/audit_execution_plan.py --wave ${{ matrix.wave }} --output "$RUNNER_TEMP/readiness/${{ matrix.wave }}.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: readiness-wave-${{ matrix.wave }}
+          path: ${{ runner.temp }}/readiness/${{ matrix.wave }}.json
+          if-no-files-found: error
