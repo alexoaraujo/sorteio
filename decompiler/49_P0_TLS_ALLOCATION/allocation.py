@@ -267,6 +267,100 @@ def main():
         additional_roots_examined=len(extra_cache),actual_owner_proven=False)
     summary["factory_caller_review"]=dict(site="66068F65",target="6606E3BC",
         owner_candidates=factory_owners,actual_owner_proven=False)
+    # Cross-check the previous association audit, rather than treating the
+    # already known type-20 path as a newly recovered runtime observation.
+    assoc=json.loads((ROOT/"decompiler/36_P0_ASSOCIATION_FACTORY/evidence.json").read_text())
+    for addr in ("66068EFE","660099B4","6604DE99"):
+        if addr in assoc["rt_locks"]:
+            data=bytes.fromhex(assoc["rt_locks"][addr])
+            require(rt.read_raw(int(addr,16),len(data))==data,"association lock "+addr)
+    for site,target in [(0x66068E7B,0x66068EFE),(0x66068F27,0x660099B4),
+                        (0x6601BAA7,0x6604DE99),(0x6604DE9C,0x66009A5E)]:
+        direct(site,target)
+    assoc_flows={}
+    for name in ("host_creation","nonnull_allocator","type20_constructor","type20_init"):
+        ranges=assoc["ranges"][name]
+        f=own.structural_cfg(rt,ranges[0][0],ranges,budget=2048)
+        assoc_flows[name]=dict(entry=hx(f["entry"]),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            budget_exhausted=f["budget_exhausted"])
+    summary["association_revalidation"]=dict(cfg=assoc_flows,host_caller="66068E7B",
+        descriptor_call="66068F27",type20_constructor="6604DE99",
+        type20_main_table="66028A80",type20_secondary_table="660289D0",
+        conditional_static_path=True,actual_receiver_proven=False)
+    # Determine the contiguous run of executable pointer cells around the
+    # confirmed cell. A run is not itself a vtable boundary.
+    def is_exec(v):
+        return any(b<=v<b+len(raw) for b,raw in executable)
+    anchor=0x660288FC
+    require(rd32(rt,anchor)==0x6604B0AA,"owner cell")
+    lo=hi=anchor
+    for _ in range(256):
+        if not is_exec(rd32(rt,lo-4)): break
+        lo-=4
+    for _ in range(256):
+        if not is_exec(rd32(rt,hi+4)): break
+        hi+=4
+    table_values={v:rd32(rt,v) for v in range(lo,hi+4,4)}
+    # Identify exact immediate instruction encodings with an absolute pointer
+    # in the contiguous run. Try bounded backwards decode at each raw reference.
+    # Only direct MOV mem,imm can be a store; MOV reg,imm needs later def-use.
+    refs_to_run=defaultdict(list)
+    for base,raw in executable:
+        for offset in range(len(raw)-3):
+            val=struct.unpack_from("<I",raw,offset)[0]
+            if val not in table_values: continue
+            site=base+offset
+            for start in range(max(base,site-8),site):
+                window=raw[start-base:start-base+15]
+                i=next(md.disasm(window,start,count=1),None)
+                if i is None or i.mnemonic!="mov" or len(i.operands)!=2: continue
+                if i.operands[1].type!=X86_OP_IMM or i.imm_size!=4 or i.address+i.imm_offset!=site: continue
+                if (i.operands[1].imm&0xffffffff)!=val: continue
+                dest=i.operands[0]
+                kind="direct_memory_store" if dest.type==X86_OP_MEM else "register_load"
+                refs_to_run[val].append(dict(site=hx(start),imm_site=hx(site),kind=kind,
+                    instruction=i.mnemonic+" "+i.op_str,bytes=bytes(i.bytes).hex(),
+                    base_reg=i.reg_name(dest.mem.base) if dest.type==X86_OP_MEM else None,
+                    displacement=dest.mem.disp if dest.type==X86_OP_MEM else None))
+    # Corroborate memory stores from bounded direct CFGs starting at raw call
+    # or aligned pointer seeds. Keep candidate roots distinct from proven ABI.
+    def roots_for_instruction(site,expected):
+        hits=[]
+        end=bisect_right(union,site)
+        for entry in reversed(union[max(0,end-32):end]):
+            if site-entry>2048: continue
+            if entry not in extra_cache:
+                extra_cache[entry]=own.structural_cfg(rt,entry,[(entry,entry+4096)],budget=1500)
+            f=extra_cache[entry]
+            if f["instructions"].get(site)==expected:
+                hits.append(dict(root=hx(entry),instructions=len(f["instructions"]),
+                    stops=[[hx(a),b] for a,b in f["stops"]],
+                    incoming_raw_calls=len(all_call_targets[entry]),
+                    aligned_pointer_cells=[hx(v) for v in all_aligned_targets[entry]]))
+        return hits
+    table_refs=[]
+    for base,rr in sorted(refs_to_run.items()):
+        for row in rr:
+            row["candidate_roots"]=roots_for_instruction(int(row["site"],16),row["bytes"])
+            row["base_candidate"]=hx(base)
+            row["slot_for_anchor"]=anchor-base if base<=anchor else None
+            table_refs.append(row)
+    summary["owner_table_review"]=dict(anchor=hx(anchor),target=hx(table_values[anchor]),
+        pointer_run_start=hx(lo),pointer_run_end=hx(hi),pointer_cells=len(table_values),
+        direct_store_candidates=[r for r in table_refs if r["kind"]=="direct_memory_store"],
+        register_load_candidates=[r for r in table_refs if r["kind"]=="register_load"],
+        installed_base_runtime_proven=False)
+    (out/"owner_table.json").write_text(json.dumps(dict(cells={hx(k):hx(v) for k,v in table_values.items()},
+        references=table_refs),indent=2)+"\n")
+    # Broader bounded search only for the previously unclassified candidates.
+    last=[r for r in residual if not r["expanded_root_observations"]]
+    for row in last:
+        row["third_root_observations"]=candidate_hits(int(row["site"],16),0x66005887,8192,48)
+    third=sum(bool(r["third_root_observations"]) for r in last)
+    summary["third_reader_review"]=dict(previously_unreached=len(last),new_candidate_hits=third,
+        remaining_no_hit=len(last)-third,total_reached=len(reader_candidates)-len(last)+third,
+        actual_owner_proven=False)
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
     for n,v in (("summary",summary),("flows",flows),("windows",windows)):
