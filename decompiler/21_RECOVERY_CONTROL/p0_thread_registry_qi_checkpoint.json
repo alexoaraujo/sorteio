@@ -475,5 +475,46 @@
     "actual_de_instance_confirmed": false,
     "first_unclosed": 6
   },
-  "windows_x86_lab_revision3": "PENDING"
+  "windows_x86_lab_revision3": {
+    "validated_commit": "d00bf80c624521d04a0f2fb5c907455f407f3836",
+    "run": 49429958484,
+    "job": 152152186612,
+    "artifact": {
+      "id": 16827589000,
+      "size": 1867,
+      "published_sha256": "47b8d5c7ba40914ec4aafbb9ab89a560597603e9ebf9794a98d5327d2dbf4908",
+      "independent_zip_readback": false
+    },
+    "pipeline": "PASS",
+    "direct_probe": "PASS",
+    "trace": {
+      "status": "PARTIAL",
+      "events": 24,
+      "descriptor_lookup_result": {
+        "site": "6606E065",
+        "nonnull": true,
+        "record": "02DB8258",
+        "entry": "02DBC71C",
+        "tag": 32,
+        "alias": "00000000",
+        "clsid": "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E"
+      },
+      "descriptor_association": {
+        "site": "6606E088",
+        "return_site": "6606E08D",
+        "result": 1,
+        "record_preserved": true
+      },
+      "internal_selector_tag": 10,
+      "external_factory_hits": 0,
+      "msderun_load_observed": false,
+      "error_form": true,
+      "timeout": true
+    },
+    "alias_at_descriptor_lookup_confirmed": true,
+    "alias_at_factory_proven": false,
+    "actual_de_instance_confirmed": false,
+    "first_unclosed": 6
+  },
+  "windows_x86_lab_revision4": "PENDING"
 }

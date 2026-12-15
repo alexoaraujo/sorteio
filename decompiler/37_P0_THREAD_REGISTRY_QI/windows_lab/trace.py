@@ -2,7 +2,7 @@
 Only software breakpoints on the pinned runtime blob; never writes record fields.
 A lab observation does not certify an arbitrary deployed installation.
 """
-import argparse, ctypes as C, pathlib, struct, subprocess, time, winreg
+import argparse, ctypes as C, pathlib, re, struct, subprocess, time, winreg
 from lab_common import *
 K=C.WinDLL("kernel32",use_last_error=True)
 def api(name,ret,args):
@@ -182,7 +182,23 @@ def main():
                             U.GetClassNameW(ch,kind,len(kind))
                             if kind.value not in ("Edit","ThunderRT6TextBox"):
                                 U.SendMessageTimeoutW(ch,0x000D,len(text),C.cast(text,P),2,150,C.byref(result))
-                            children.append({"class":kind.value,"text":text.value})
+                            if kind.value in ("Edit","ThunderRT6TextBox"):
+                                # Read only in this isolated error window. Emit bounded diagnostic categories
+                                # and error-number labels, never arbitrary textbox text or connection strings.
+                                U.SendMessageTimeoutW(ch,0x000D,len(text),C.cast(text,P),2,150,C.byref(result))
+                                raw=text.value
+                                nums=re.findall(r"(?:erro|error|number|n[uú]mero|c[oó]digo|hresult)\s*(?:n[.º°o]*\s*)?[:=\-]?\s*(-?\d{1,12}|0x[0-9a-f]{8})\b",raw,re.I)
+                                tags=[key for key,pattern in {
+                                    "class_not_registered":r"classe.{0,12}n[aã]o registrada|class not registered|80040154",
+                                    "missing_component":r"component.{0,80}(?:registered|missing)|componente.{0,80}(?:registro|registrado|ausente)|\b339\b",
+                                    "activex_creation":r"activex.{0,80}(?:create|criar)|\b429\b",
+                                    "database_connection":r"conex[aã]o|connection|sql server|odbc|oledb",
+                                    "file_not_found":r"arquivo.{0,30}n[aã]o encontrado|file not found",
+                                    "type_mismatch":r"type mismatch|tipos incompat[ií]veis",
+                                    "invalid_procedure":r"invalid procedure|chamada.{0,40}inv[aá]lida"
+                                }.items() if re.search(pattern,raw,re.I)]
+                                children.append({"class":kind.value,"error_numbers":sorted(set(nums))[:10],"diagnostic_categories":tags,"characters":len(raw)})
+                            else:children.append({"class":kind.value,"text":text.value})
                             return 1
                         U.EnumChildWindows(hwnd,child,None);item["children"]=children
                     windows.append(item)
