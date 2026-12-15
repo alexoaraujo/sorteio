@@ -177,7 +177,7 @@
     "status": "PASS_RESTORED_CUSTODY"
   },
   "msderun_payload_prologue": {
-    "status": "STATIC_PROLOGUE_OBSERVED_CI_PENDING",
+    "status": "PASS_STATIC_PROLOGUE",
     "source_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
     "source_artifact": 16839779956,
     "source_artifact_sha256": "20bf8e0dae7477980398344e2064c1c67506c8d35fea4976782cf7ff838c5207",
@@ -202,7 +202,13 @@
       "5720306C"
     ],
     "runtime_load_confirmed": false,
-    "semantic_status": "PARTIAL"
+    "semantic_status": "PARTIAL",
+    "run": 49461257180,
+    "job": 152258602587,
+    "artifact_id": 16841873644,
+    "size": 7067,
+    "published_sha256": "d99ba5f2f6be91523027a10d27c3817931e6ae9225782340f764734cc4b4e846",
+    "independent_zip_readback": false
   },
   "com_global_custody_revalidation": {
     "status": "PASS_RESTORED_CUSTODY",
@@ -223,5 +229,18 @@
     "historical_evidence_files": 413,
     "confirmed_receiver_rows": 0,
     "graph_job": 152257923719
+  },
+  "native_persistence_identity": {
+    "status": "CI_PENDING",
+    "scope": "independent native class; direct factory, no application or database",
+    "interfaces": [
+      "IDispatch",
+      "IPersistStreamInit",
+      "IPersistStorage"
+    ],
+    "cross_qi_nonaggregated": 9,
+    "storage_slots_expected": 10,
+    "actual_sorteio_instance_confirmed": false,
+    "first_unclosed": 6
   }
 }

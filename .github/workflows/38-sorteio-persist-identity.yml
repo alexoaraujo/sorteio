@@ -1,0 +1,40 @@
+name: Sorteio objective 6 native persistence identity
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/37_P0_THREAD_REGISTRY_QI/persist_identity_probe.py'
+      - '.github/workflows/38-sorteio-persist-identity.yml'
+permissions:
+  contents: read
+jobs:
+  native-qi:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: x86
+      - name: Native class only, blocked outbound
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lab = Join-Path $env:RUNNER_TEMP 'persist-identity'
+          New-Item -ItemType Directory -Path $lab | Out-Null
+          Copy-Item decompiler/sorteio_original/MSDERUN.DLL $lab
+          $python = (Get-Command python).Source
+          New-NetFirewallRule -DisplayName 'Sorteio persistence identity outbound block' -Direction Outbound -Action Block -Program $python -Profile Any | Out-Null
+          if (-not (Get-NetFirewallProfile | Where-Object { $_.Enabled -eq $true })) { throw 'Firewall not enabled' }
+          python decompiler/37_P0_THREAD_REGISTRY_QI/persist_identity_probe.py --dll "$lab/MSDERUN.DLL" --out "$lab/result.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Native identity proof failed' }
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: sorteio-native-persistence-identity
+          path: ${{ runner.temp }}/persist-identity/result.json
+          if-no-files-found: error
