@@ -25,6 +25,10 @@ def main():
               "unicorn": getattr(unicorn, "__version__", "unknown"), "pefile": getattr(pefile, "__version__", "unknown"),
               "binaries": []}
     for path in targets:
+        raw = path.read_bytes()
+        blob_hash = hashlib.sha1(f"blob {len(raw)}\\0".encode("ascii") + raw).hexdigest()
+        if blob_hash != expected_blobs[path.name]:
+            raise RuntimeError(f"{path.name}: original Git blob hash mismatch: {blob_hash}")
         pe = pefile.PE(str(path), fast_load=True)
         machine = pe.FILE_HEADER.Machine
         if machine != 0x14c:
