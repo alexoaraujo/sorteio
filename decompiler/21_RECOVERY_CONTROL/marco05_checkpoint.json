@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Trace TLS set-value producer and thread context +2C, confirm effective COM ownership and receiver. MethodLinks, IStream and 23 DSX remain open.",
+  "next": "Resolve instruction boundaries and index/value provenance at the 11 TlsSetValue call candidates, prioritize 66003835 and context +2C. Actual COM receiver, MethodLinks, IStream and 23 DSX remain unresolved.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -861,5 +861,34 @@
     "writer": "660034CA",
     "reader": "66005887",
     "runtime_confirmed": false
+  },
+  "tls_set_call_inventory": {
+    "run": 49600507735,
+    "job": 152742195077,
+    "artifact": 16907089493,
+    "status": "PASS_TLS_SET_CALL_INVENTORY",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "iat": "66001194",
+    "exact_indirect_call_count": 11,
+    "sites": [
+      "66001E1D",
+      "66003835",
+      "66006343",
+      "6600EE3F",
+      "6601E9A1",
+      "660201E0",
+      "660229AD",
+      "66072D66",
+      "660CE87B",
+      "660EB35E",
+      "660EE057"
+    ],
+    "reader": "66005887",
+    "context_field_reader": "6600589E",
+    "context_field_offset": 44,
+    "actual_thread_value_proven": false,
+    "actual_context_writer_proven": false,
+    "actual_com_receiver_proven": false,
+    "dsx_pending": 23
   }
 }

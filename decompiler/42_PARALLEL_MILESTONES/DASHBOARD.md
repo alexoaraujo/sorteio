@@ -18,3 +18,10 @@
 | 12 — Dashboard | PARTIAL | Parallel workflow emits TLS and contract JSON metrics; dashboard updated from verified result. |
 
 [Readback](parallel_readback.json).
+
+
+## Continuidade paralela — 15/12/2026
+
+Workflow45 [49600507735](https://github.com/alexoaraujo/sorteio/actions/runs/49600507735), 4/4 jobs PASS. 11: 16 divergent VB source pairs audited by declaration inventory: 116 shared occurrences, 21 only in each variant; both preserved, no source changes. 12: Four parallel jobs PASS, new JSON readback synchronized. 05: 11 exact FF15 IAT TlsSetValue encodings in executable sections; predecessor boundaries and runtime context unproven; 23 DSX pending. 07: 10 routine entries without source references remain traced without translation; no semantic promotion.
+
+Próxima fronteira: 66003835 e demais candidatos TlsSetValue; confirmar origem dos argumentos e campo +2C. ZIPs não reextraídos, sem execução original, sem alteração de status semântico, sem provisionamento AWS.

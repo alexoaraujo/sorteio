@@ -1,0 +1,94 @@
+{
+  "validated_commit": "c9e6a2602051034eb108aac81987784104aecfc9",
+  "run": 49600507735,
+  "jobs": [
+    {
+      "id": 152742195077,
+      "name": "recovery (tls_context)",
+      "conclusion": "success"
+    },
+    {
+      "id": 152742195479,
+      "name": "recovery (tls)",
+      "conclusion": "success"
+    },
+    {
+      "id": 152742195522,
+      "name": "recovery (reconcile)",
+      "conclusion": "success"
+    },
+    {
+      "id": 152742195766,
+      "name": "recovery (contracts)",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16909012626,
+      "name": "sorteio-parallel-contracts",
+      "size": 4755,
+      "published_digest": "sha256:263aa0819457cfa3086d7ff33d18503fd14d4823ebef25a2ffa624992ec579b8"
+    },
+    {
+      "id": 16908454183,
+      "name": "sorteio-parallel-reconcile",
+      "size": 2037,
+      "published_digest": "sha256:ed679be38d87d24e92706345386bfe88e11d4b0ed9e80244c2b0b345c6765074"
+    },
+    {
+      "id": 16908423128,
+      "name": "sorteio-parallel-tls",
+      "size": 12595,
+      "published_digest": "sha256:f82476c47a8dba574577a2660a436dca46e454f2d19a0245f64362d8eb8537c5"
+    },
+    {
+      "id": 16907089493,
+      "name": "sorteio-parallel-tls_context",
+      "size": 5007,
+      "published_digest": "sha256:3451e27fb41a9db06ac1c0748f2f14a7b726ab9fb7c2aef983bee9e7f6336739"
+    }
+  ],
+  "independent_zip_readback": false,
+  "evidence_scope": "successful job logs and GitHub artifact metadata",
+  "tls_context": {
+    "status": "PASS_TLS_SET_CALL_INVENTORY",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "iat": "66001194",
+    "exact_indirect_call_count": 11,
+    "sites": [
+      "66001E1D",
+      "66003835",
+      "66006343",
+      "6600EE3F",
+      "6601E9A1",
+      "660201E0",
+      "660229AD",
+      "66072D66",
+      "660CE87B",
+      "660EB35E",
+      "660EE057"
+    ],
+    "reader": "66005887",
+    "context_field_reader": "6600589E",
+    "context_field_offset": 44,
+    "actual_thread_value_proven": false,
+    "actual_context_writer_proven": false,
+    "actual_com_receiver_proven": false,
+    "dsx_pending": 23
+  },
+  "reconcile": {
+    "status": "PASS_DECLARATION_RECONCILIATION",
+    "pairs": 18,
+    "distinct_pairs": 16,
+    "shared_declarations": 116,
+    "only_recovered": 21,
+    "only_historical": 21,
+    "missing_source_count": 10,
+    "missing_source_status_counts": {
+      "rastreado_sem_traducao": 10
+    },
+    "source_files_modified": 0,
+    "semantic_promotions": 0
+  }
+}
