@@ -784,6 +784,49 @@
     "global_dependency_on_marco05": false,
     "certified": 0,
     "evaluations_executed": 0,
-    "ci": "PENDING_READBACK"
+    "ci": {
+      "validated_commit": "7bb7185e31eb7de1cf44fb2383be3f824431e987",
+      "run": 49675790435,
+      "conclusion": "success",
+      "status": "PASS_STATIC_PLAN",
+      "scope": "5 job logs and artifact metadata verified, ZIP contents not independently extracted",
+      "waves": [
+        {
+          "wave": "A",
+          "routines": 3,
+          "job": 153011702058,
+          "artifact": 16944200293
+        },
+        {
+          "wave": "B",
+          "routines": 9,
+          "job": 153011702270,
+          "artifact": 16942882878
+        },
+        {
+          "wave": "C",
+          "routines": 28,
+          "job": 153011702132,
+          "artifact": 16942348389
+        },
+        {
+          "wave": "D",
+          "routines": 80,
+          "job": 153011702122,
+          "artifact": 16943981120
+        },
+        {
+          "wave": "E",
+          "routines": 22,
+          "job": 153011701700,
+          "artifact": 16943831471
+        }
+      ],
+      "total": 142,
+      "certified": 0,
+      "dsx_pending": 23,
+      "evaluations_executed": 0,
+      "original_objectives_6_7": "OPEN"
+    }
   }
 }
