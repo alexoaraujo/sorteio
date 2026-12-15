@@ -16,7 +16,7 @@ def main():
             f=(path.parent/m.group(1)).resolve();off=int(m.group(2),16)
             require(f.is_relative_to(path.parent.resolve()) and f.is_file(),"FRX path")
             b=f.read_bytes();require(off<len(b),"FRX bounds")
-            refs.append({"file":f.name,"offset":off,"blob":blob(f),"size":len(b)})
+            refs.append({"file":f.name,"offset":off,"blob":hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest(),"size":len(b)})
         groups=collections.defaultdict(set)
         for r in refs:groups[r["file"]].add(r["offset"])
         # Hash bounded intervals between successive referenced offsets, not
