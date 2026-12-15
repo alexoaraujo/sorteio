@@ -2,7 +2,7 @@
   "status": "PASS_STATIC_FACTORY_BINDING",
   "scope": "original-byte static proof; no COM activation or application execution",
   "source_blobs": {
-    "sorteio_exe": "5019e05de395fb5f3878bb2cc6ec959b7fc39110",
+    "sorteio_exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
     "msvbvm60": "794c35890febf980e4d86402a72bb58d83139110",
     "msderun": "c5c130af8992bc7558a7863a546f5d4fa3bd965b"
   },
