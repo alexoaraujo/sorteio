@@ -1,0 +1,377 @@
+{
+  "validated_commit": "81dd73b03917591869dd7209352a077796de78a3",
+  "run": 49615144793,
+  "job": 152794903776,
+  "conclusion": "success",
+  "summary": {
+    "status": "PASS_BOUNDED_TLS_ALLOCATION_AUDIT",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "flows": {
+      "initializer": {
+        "instructions": 32,
+        "edges": 33,
+        "stops": [],
+        "returns": [
+          "6600380D"
+        ],
+        "budget_exhausted": false
+      },
+      "startup": {
+        "instructions": 62,
+        "edges": 67,
+        "stops": [
+          [
+            "6601E9DB",
+            "outside_ranges"
+          ],
+          [
+            "6601E9E2",
+            "outside_ranges"
+          ],
+          [
+            "6601E9E9",
+            "outside_ranges"
+          ],
+          [
+            "6601EA2D",
+            "outside_ranges"
+          ]
+        ],
+        "returns": [
+          "660036ED"
+        ],
+        "budget_exhausted": false
+      },
+      "wrapper_a": {
+        "instructions": 70,
+        "edges": 78,
+        "stops": [],
+        "returns": [
+          "66072A38"
+        ],
+        "budget_exhausted": false
+      },
+      "wrapper_b": {
+        "instructions": 68,
+        "edges": 71,
+        "stops": [
+          [
+            "66072D88",
+            "outside_ranges"
+          ]
+        ],
+        "returns": [
+          "66072D1E"
+        ],
+        "budget_exhausted": false
+      },
+      "setter": {
+        "instructions": 23,
+        "edges": 22,
+        "stops": [],
+        "returns": [
+          "6600384B"
+        ],
+        "budget_exhausted": false
+      }
+    },
+    "raw_rel32_candidates": {
+      "66003810": [
+        "660036BE",
+        "66072A50",
+        "66072D5D"
+      ],
+      "66005887": [
+        "660035FF",
+        "6600586D",
+        "660061CA",
+        "66006748",
+        "66007855",
+        "660078E8",
+        "66009C32",
+        "66009DC8",
+        "66009FE3",
+        "6600A56F",
+        "6600A605",
+        "6600A755",
+        "6600A802",
+        "6600AE28",
+        "6600AE75",
+        "6600B321",
+        "6600B3C3",
+        "6600B489",
+        "6600C172",
+        "6600C241",
+        "6600C790",
+        "6600CB45",
+        "6600D277",
+        "6600D434",
+        "6600D679",
+        "6600DA0E",
+        "6600DB73",
+        "6600DBB4",
+        "6600DBDD",
+        "6600DC0A",
+        "6600DC33",
+        "6600DCB1",
+        "6600DDE9",
+        "6600DE38",
+        "6600DF2E",
+        "6600DF5C",
+        "6600E2F2",
+        "6600E801",
+        "6600EC6F",
+        "6601B747",
+        "6601B7AA",
+        "6601DFA6",
+        "6601E068",
+        "6601E0B0",
+        "6601E147",
+        "6601E19A",
+        "6601E409",
+        "6601E4D7",
+        "6601F80D",
+        "66020055",
+        "66030CBE",
+        "66030D3D",
+        "66030F5C",
+        "6603118A",
+        "66031255",
+        "660317E1",
+        "66031956",
+        "66031C0E",
+        "660336AD",
+        "66033770",
+        "66033C3D",
+        "660488DE",
+        "6604A553",
+        "6604A642",
+        "6604A7BE",
+        "6604D446",
+        "6604D48B",
+        "6604D68D",
+        "6604D80F",
+        "6604E4A8",
+        "6604E708",
+        "6604FF19",
+        "66052029",
+        "66052201",
+        "6605230E",
+        "6605391C",
+        "66053983",
+        "6605B12F",
+        "6605BD71",
+        "6605C7EC",
+        "6605CA7D",
+        "6605CBF6",
+        "6605CCCC",
+        "6605F66C",
+        "6605F867",
+        "66060B3F",
+        "66060CCC",
+        "660611D7",
+        "66061D25",
+        "66061E2E",
+        "66062201",
+        "660625E0",
+        "660626A8",
+        "6606298E",
+        "660629F9",
+        "66062B12",
+        "66062B67",
+        "66062FC1",
+        "660632FE",
+        "6606335F",
+        "660633F5",
+        "660636BE",
+        "66063968",
+        "66063A56",
+        "6606728B",
+        "66067D89",
+        "66067E3F",
+        "6606816B",
+        "66069073",
+        "6606C306",
+        "6606C34E",
+        "6606C3D9",
+        "6606C53A",
+        "6606C606",
+        "6606E392",
+        "6606E517",
+        "6606E551",
+        "6606E58E",
+        "6606EDAC",
+        "6606F226",
+        "6606F4B9",
+        "6606F6A9",
+        "6606F7A8",
+        "6606F838",
+        "6606F8FB",
+        "6606F9EE",
+        "6606FBB9",
+        "6606FCB3",
+        "66070E4E",
+        "66074A0E",
+        "66074A8C",
+        "66074F2F",
+        "66079715",
+        "6607FA12",
+        "66080EF5",
+        "660820AB",
+        "66089FD0",
+        "6608A0C2",
+        "66093CBB",
+        "66094017",
+        "66094426",
+        "660972CE",
+        "66097964",
+        "66097E66",
+        "66097EC2",
+        "66098061",
+        "66098FE9",
+        "6609B024",
+        "6609E02E",
+        "6609E127",
+        "6609E780",
+        "6609F6CF",
+        "660A05DD",
+        "660A6C05",
+        "660AA22E",
+        "660AF45D",
+        "660B6268",
+        "660B6BBF",
+        "660B742C",
+        "660B751C",
+        "660B7543",
+        "660B75F3",
+        "660B7980",
+        "660B8221",
+        "660B8E46",
+        "660B8F6F",
+        "660B92D3",
+        "660B943E",
+        "660B9B98",
+        "660BA325",
+        "660BBE95",
+        "660BC145",
+        "660BC442",
+        "660BC4E2",
+        "660BCCA9",
+        "660BD343",
+        "660BDE90",
+        "660BE31F",
+        "660BE351",
+        "660BE412",
+        "660BFA87",
+        "660BFD39",
+        "660BFDA6",
+        "660BFDD8",
+        "660BFE1B",
+        "660BFE6E",
+        "660C0D0F",
+        "660C0DBD",
+        "660C0E08",
+        "660C0E80",
+        "660C0F67",
+        "660C0F87",
+        "660C0FD6",
+        "660C1110",
+        "660C12D7",
+        "660C1A9D",
+        "660C2514",
+        "660C261D",
+        "660C29F2",
+        "660C2F6F",
+        "660C3553",
+        "660C3AE4",
+        "660C3C63",
+        "660C3E1D",
+        "660C4063",
+        "660C874B"
+      ],
+      "660037A6": [
+        "660036AB"
+      ],
+      "660729C0": [
+        "66093AB4"
+      ],
+      "66072CD6": [
+        "66072E1C"
+      ]
+    },
+    "local_field_accesses": {
+      "initializer": [
+        {
+          "va": "660037AA",
+          "bytes": "c7463001000000",
+          "instruction": "mov dword ptr [esi + 0x30], 1",
+          "imported_call": null,
+          "fields": [
+            {
+              "operand": 0,
+              "base": "esi",
+              "index": null,
+              "displacement": 48,
+              "access": 2
+            }
+          ]
+        },
+        {
+          "va": "660037FA",
+          "bytes": "89462c",
+          "instruction": "mov dword ptr [esi + 0x2c], eax",
+          "imported_call": null,
+          "fields": [
+            {
+              "operand": 0,
+              "base": "esi",
+              "index": null,
+              "displacement": 44,
+              "access": 2
+            }
+          ]
+        }
+      ],
+      "startup": [],
+      "wrapper_a": [],
+      "wrapper_b": [],
+      "setter": []
+    },
+    "actual_com_receiver_proven": false,
+    "actual_context_alias_proven": false,
+    "methodlinks_base_proven": false,
+    "descriptor_stream_producer_proven": false,
+    "dsx_pending": 23
+  },
+  "artifact": {
+    "id": 16915787559,
+    "size": 8349,
+    "digest": "sha256:c356a19aec44f3e18e1ef374532d3865b87bb8fe3685b2ab9bc3ceaaf20078c7"
+  },
+  "independent_zip_readback": false,
+  "scope": "job logs and artifact metadata",
+  "allocation_contract": {
+    "site": "660037CF",
+    "heap_global": "6610E6C8",
+    "flags": 8,
+    "size": 3780,
+    "heap_header_store": "660037DD",
+    "payload_adjust": "660037DF",
+    "backlink_store": "660037EA",
+    "field_write": "660037FA",
+    "field_value": "allocation+4 on success, zero on cold failure",
+    "zero_payload_offsets": [
+      168,
+      196
+    ],
+    "status_return": "S_OK if payload nonzero; E_OUTOFMEMORY if zero"
+  },
+  "reader_contract": {
+    "entry": "66005887",
+    "tls_get": "66005890",
+    "field_read": "6600589E",
+    "out_write": "660058A3",
+    "raw_rel32_candidates": 206,
+    "scope": "raw references, not verified instruction boundaries"
+  }
+}

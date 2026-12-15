@@ -41,9 +41,13 @@ def main():
     require(rt.read_raw(0x6600589E,3) == bytes.fromhex("8b402c"), "field read")
     specs = {
         "initializer": (0x660037A6, [(0x660037A6,0x66003810),(0x6601E684,0x6601E704)]),
-        "startup": (0x66003634, [(0x66003634,0x660036F0)]),
+        "startup": (0x66003634, [(0x66003634,0x660036F0),(0x6601E9DB,0x6601EA80)]),
         "wrapper_a": (0x660729C0, [(0x660729C0,0x66072A6D)]),
-        "wrapper_b": (0x66072CD6, [(0x66072CD6,0x66072D88)]),
+        "wrapper_b": (0x66072CD6, [(0x66072CD6,0x66072DC0)]),
+        "helper_a": (0x660724AD, [(0x660724AD,0x66072513)]),
+        "helper_b": (0x660723CA, [(0x660723CA,0x660724AD)]),
+        "getter_existing": (0x660034EB, [(0x660034EB,0x6600352C)]),
+        "reader": (0x66005887, [(0x66005887,0x660058C0)]),
         "setter": (0x66003810, [(0x66003810,0x6600384E)]),
     }
     def fmt(va, raw):
@@ -76,7 +80,7 @@ def main():
                            ("incoming_a",0x66093AB4,0x66093AE4),
                            ("incoming_b",0x66072E1C,0x66072E4C)]:
         windows[name] = [fmt(i.address,bytes(i.bytes).hex()) for i in md.disasm(rt.read_raw(start,end-start),start)]
-    targets = ["660037A6","66003810","660729C0","66072CD6","66005887"]
+    targets = ["660037A6","66003810","660729C0","66072CD6","66005887","660724AD","660723CA","660034EB"]
     refs = raw_rel32(rt,targets)
     summary = dict(status="PASS_BOUNDED_TLS_ALLOCATION_AUDIT",source_blob=blob(rt),
                    flows={n:dict(instructions=len(f["instructions"]),edges=len(f["edges"]),stops=f["stops"],returns=f["returns"],budget_exhausted=f["budget_exhausted"]) for n,f in flows.items()},
