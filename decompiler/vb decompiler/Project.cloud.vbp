@@ -1,0 +1,66 @@
+Type=Exe
+Reference=*\G{00020430-0000-0000-C000-000000000046}#2.0#0#..\sorteio_original\STDOLE2.TLB#OLE Automation
+Reference=*\G{3D5C6BF0-69A3-11D0-B393-00A0C9055D8E}#1.0#0#..\sorteio_original\MSDERUN.DLL#DERuntime
+Object={A49CE0E0-C0F9-11D2-B0EA-00A024695830}#1.0#0; tidate6.ocx
+Object={66A5AC41-25A9-11D2-9BBF-00A024695830}#1.0#0; titime6.ocx
+Object={49CBFCC0-1337-11D2-9BBF-00A024695830}#1.0#0; tinumb6.ocx
+Object={065E6FD1-1BF9-11D2-BAE8-00104B9E0792}#3.0#0; ssa3d30.ocx
+Object={7B417555-4E53-480C-80E6-392698EC5235}#2.0#0; ctrlPainel.ocx
+Object={4A4AA691-3E6F-11D2-822F-00104B9E07A1}#3.0#0; ssdw3bo.ocx
+Object={0D6234D1-DBA2-11D1-B5DF-0060976089D0}#6.0#0; todg6.ocx
+Object={F58E820D-BB1C-40E4-8223-6BC5DDE1E398}#5.0#0; ctrlCartela15.ocx
+Form=frmDtIniSorteio.frm
+Designer=envJogoBingo.dsr
+Form=frmConfigGeralRodada.frm
+Module=RotinasSQL; RotinasSQL.bas
+Form=frmFundo.frm
+Module=basRotinasBingo; basRotinasBingo.bas
+Form=frmSelecConfig.frm
+Form=frmImgBola.frm
+Module=basSenhaMes; basSenhaMes.bas
+Form=frmSenhaMes.frm
+Form=frmProgramacao.frm
+Module=qryBINGO; qryBINGO.bas
+Module=basCONST; basCONST.bas
+Module=basSORTEIO; basSORTEIO.bas
+Module=Rotinas; Rotinas.bas
+Form=frmSorteioRandomico.frm
+Module=modVBGuard; modVBGuard.bas
+Form=frmVBGuard.frm
+Startup="Sub Main"
+HelpFile=""
+ExeName32="Sorteio.exe"
+Name="Sorteio"
+Title="Sorteio"
+VersionCompanyName="Meta"
+MajorVer=2
+MinorVer=04
+RevisionVer=0
+Command32 = ""
+HelpContextID = "0"
+CompatibleMode = "0"
+AutoIncrementVer = 0
+ServerSupportFiles = 0
+CompilationType = 0
+OptimizationType = 0
+FavorPentiumPro(tm) = 0
+CodeViewDebugInfo = 0
+NoAliasing = 0
+BoundsCheck = 0
+OverflowCheck = -1
+FlPointCheck = 0
+FDIVCheck = 0
+UnroundedFP = 0
+StartMode = 0
+Unattended = 0
+Retained = 0
+ThreadPerObject = 0
+MaxNumberOfThreads = 1
+
+[MS Transaction Server]
+AutoRefresh = 1
+
+[VB Decompiler]
+Build = 26.6.9813.1670
+Date = 13/12/2026
+
