@@ -1,0 +1,10 @@
+{
+  "profile": "peos-winre",
+  "region": "us-east-2",
+  "toolkit": "us-east-1",
+  "cost": "FREE_ONLY",
+  "mode": "PLAN_ONLY",
+  "deploy": false,
+  "aws_login_ci": false,
+  "execute_original": false
+}
