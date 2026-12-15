@@ -588,14 +588,14 @@
     },
     {
       "id": "09",
-      "priority": "P1",
+      "priority": "P0",
       "name": "SQL",
       "state": "PARTIAL",
       "evidence": "Contratos cliente; corpos servidor dependem de fonte histórica; uploaded PostgreSQL 18.6 dump SHA-256 2e79adfc07740eafec2e3149e0329580d0b37800ae71dbf539e348f3e61f28e3: schema-only 177 tables/1279 columns/527 NOT NULL/752 nullable/261 type-emulation CHECK; no routines, views, triggers, indexes, PK/FK or data rows; state remains PARTIAL.; 49591049852: Historical SQL audit snapshot integrated; no live restore.; workflow45 49593242378 PASS: Historical snapshots agree on 177 tables/1279 columns; no restore."
     },
     {
       "id": "10",
-      "priority": "P1",
+      "priority": "P0",
       "name": "Equivalência",
       "state": "BLOCKED",
       "evidence": "0/1470 avaliações executadas no manifesto; 49591049852: 31 suites, 1416 assertion sites, 1470 evaluations planned, 28/28 manifest hashes match; 0 executed.; workflow45 49593242378 PASS: 31 suite entry/count pairs match harness and manifest; 1470 planned, zero executed."
@@ -764,5 +764,26 @@
       "blocker": "No verified licensed VB6 compiler or isolated Windows VM available",
       "static_ci_artifact_id": 16804775978
     }
+  },
+  "parallel_execution": {
+    "plan": "decompiler/42_PARALLEL_MILESTONES/execution_plan_v1.json",
+    "report": "decompiler/42_PARALLEL_MILESTONES/PLANO_EXECUCAO_PARALELA.md",
+    "validator": "decompiler/42_PARALLEL_MILESTONES/audit_execution_plan.py",
+    "workflow": ".github/workflows/51-sorteio-parallel-readiness.yml",
+    "baseline_commit": "78187be7b40f5cbad46efacf8ce5d3efe37a2203",
+    "lanes": 13,
+    "p0": 6,
+    "p1": 7,
+    "waves": {
+      "A": 3,
+      "B": 9,
+      "C": 28,
+      "D": 80,
+      "E": 22
+    },
+    "global_dependency_on_marco05": false,
+    "certified": 0,
+    "evaluations_executed": 0,
+    "ci": "PENDING_READBACK"
   }
 }
