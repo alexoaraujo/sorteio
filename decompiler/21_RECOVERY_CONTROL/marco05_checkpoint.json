@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Mandatory P0: resolve exact DE record selection, alias and context at 6605B60F/6605A310, distinguish entry+74h from object+28h; certify stream producer from 004283EC to original MSDERUN. Original objectives6/7 OPEN, 23 DSX pending; preserve TLS and other boundaries.",
+  "next": "Mandatory P0: identify tail DWORD consumer and actual duplicate record selection, context/alias at 6605B60F/6605A310, stream input +4 and resource transport to original MSDERUN. Original objectives6/7 OPEN, 23 DSX pending.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -1587,5 +1587,17 @@
       "descriptor_stream_producer_confirmed": false,
       "new_confirmed_dsx_calls": 0
     }
+  },
+  "descriptor_callback_v4": {
+    "source_commit": "cf980fa9d506fe12cfce6a2ffc0ec1f5f2b660d7",
+    "status": "PASS_STATIC_DUPLICATE_RECORD_AND_CONSTRUCTOR_FAMILY",
+    "evidence": "decompiler/47_P0_DESCRIPTOR_CALLBACK/evidence_v4.json",
+    "constructor_candidates": 25,
+    "distinct_tables": 25,
+    "record_equal_bytes": 302,
+    "actual_descriptor_receiver_proven": false,
+    "actual_callback_target_proven": false,
+    "descriptor_stream_producer_confirmed": false,
+    "dsx_pending": 23
   }
 }

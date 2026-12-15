@@ -1,0 +1,239 @@
+{
+  "source_commit": "cf980fa9d506fe12cfce6a2ffc0ec1f5f2b660d7",
+  "blobs": {
+    "MSVBVM60.DLL": "794c35890febf980e4d86402a72bb58d83139110",
+    "Sorteio.exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49"
+  },
+  "status": "PASS_STATIC_DUPLICATE_RECORD_AND_CONSTRUCTOR_FAMILY",
+  "record_diff": {
+    "a": "004131A0",
+    "b": "004132D0",
+    "size": 304,
+    "differing_byte_offsets": [
+      300,
+      301
+    ],
+    "tail_offset": 300,
+    "tail_values": [
+      300,
+      604
+    ],
+    "interpretation": "relative position of each trailing DWORD in original external class table; runtime consumer not established"
+  },
+  "constructor_candidates": [
+    {
+      "site": "660693B7",
+      "entry": "660693AC",
+      "primary_store": "660693BC",
+      "primary_table": "66029910",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "6607E5B5",
+      "entry": "6607E5AA",
+      "primary_store": "6607E5BC",
+      "primary_table": "6602AB68",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "6607F261",
+      "entry": "6607F256",
+      "primary_store": "6607F268",
+      "primary_table": "6602AC28",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "66081AF6",
+      "entry": "66081AEB",
+      "primary_store": "66081B08",
+      "primary_table": "6602ADB8",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660865A9",
+      "entry": "6608659E",
+      "primary_store": "660865BB",
+      "primary_table": "6602B110",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "66088148",
+      "entry": "6608813D",
+      "primary_store": "6608814F",
+      "primary_table": "6602B308",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660A5F90",
+      "entry": "660A5F85",
+      "primary_store": "660A5F97",
+      "primary_table": "6602D4A8",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660A688E",
+      "entry": "660A6883",
+      "primary_store": "660A6895",
+      "primary_table": "6602D568",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660A6E1C",
+      "entry": "660A6E11",
+      "primary_store": "660A6E23",
+      "primary_table": "6602D628",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660A984E",
+      "entry": "660A9843",
+      "primary_store": "660A9855",
+      "primary_table": "6602D6E8",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660AAB17",
+      "entry": "660AAB0C",
+      "primary_store": "660AAB1E",
+      "primary_table": "6602D7B0",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660ABAC8",
+      "entry": "660ABABD",
+      "primary_store": "660ABACF",
+      "primary_table": "6602D888",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660AD0FF",
+      "entry": "660AD0F4",
+      "primary_store": "660AD106",
+      "primary_table": "6602D948",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660AE5D4",
+      "entry": "660AE5C9",
+      "primary_store": "660AE5DB",
+      "primary_table": "6602DA18",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660AE95A",
+      "entry": "660AE94F",
+      "primary_store": "660AE961",
+      "primary_table": "6602DAD8",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660AF684",
+      "entry": "660AF679",
+      "primary_store": "660AF68B",
+      "primary_table": "6602DB98",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660AFC8A",
+      "entry": "660AFC7F",
+      "primary_store": "660AFC91",
+      "primary_table": "6602DC58",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660B1A9C",
+      "entry": "660B1A91",
+      "primary_store": "660B1AA3",
+      "primary_table": "6602DD18",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660B2DC4",
+      "entry": "660B2DB9",
+      "primary_store": "660B2DCB",
+      "primary_table": "6602DEA0",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660B3679",
+      "entry": "660B366E",
+      "primary_store": "660B368B",
+      "primary_table": "6602DF60",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660B45A4",
+      "entry": "660B4599",
+      "primary_store": "660B45AB",
+      "primary_table": "6602E100",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660B60B8",
+      "entry": "660B60AD",
+      "primary_store": "660B60D9",
+      "primary_table": "6602E1C8",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660BAB95",
+      "entry": "660BAB8A",
+      "primary_store": "660BAB9C",
+      "primary_table": "6602E338",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660BB5A3",
+      "entry": "660BB598",
+      "primary_store": "660BB5AA",
+      "primary_table": "6602E3F8",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    },
+    {
+      "site": "660BBC08",
+      "entry": "660BBBFD",
+      "primary_store": "660BBC0F",
+      "primary_table": "6602E4B8",
+      "scope": "exact local forwarding prefix and subsequent store, not global reachability"
+    }
+  ],
+  "checks": {
+    "660089EA": "893cc1ff460c",
+    "6600C152": "83790c00750333c0c38b4104836108008b00c3",
+    "6606DA8B": "8b86840000003b07",
+    "6606DAB8": "0fb6403739450c",
+    "6607CA2C": "ff1564120066",
+    "6607CA34": "894628",
+    "6607CA4A": "ff520c",
+    "6607CA58": "894618",
+    "6607CA92": "ff1548190066",
+    "6607CAB1": "ff5614",
+    "6607CAC6": "ff1504190066",
+    "6607CB05": "ff5114",
+    "6607CB36": "ff1504190066",
+    "6607CBB9": "ff5114",
+    "6607CDDc": "e89afbffff",
+    "6607CD25": "e853fdffff",
+    "6607CE8E": "e84bfdffff",
+    "6607CDE1": "8b4318",
+    "6607C995": "ffff8b46046a008d55f86a088b085250ff510c85c07c188b45f88bc881e1ffff000081f993b200007409"
+  },
+  "stream": {
+    "resource_start": "004283EC",
+    "scan_length": 15517,
+    "magic": "B293",
+    "raw_matches": [],
+    "scope": "bounded raw bytes; not evidence of absence of transformed or separate stream",
+    "seek_slot": "6607CAB1",
+    "hglobal_store": "6607CA34",
+    "source_read": "6607CA4A",
+    "cursor_store": "6607CA58"
+  },
+  "actual_descriptor_receiver_proven": false,
+  "actual_callback_target_proven": false,
+  "descriptor_stream_producer_confirmed": false,
+  "original_objective6_closed": false,
+  "original_objective7_closed": false,
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0
+}
