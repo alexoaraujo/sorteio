@@ -10,7 +10,7 @@ A bancada instala e valida:
 |---|---|---|
 | P0 | Windows VM isolada | Runner Windows descartável; checkout read-only; sem credenciais persistidas |
 | P0 | x32dbg | Snapshot oficial mais recente; SHA-256 do release validado |
-| P0 | WinDbg | Pacote Microsoft.WinDbg via WinGet; versão registrada |
+| P0 | WinDbg | WinDbg x86/x64 pelo componente OptionId.WindowsDesktopDebuggers do Windows SDK; versão registrada |
 | P0 | Unicorn Engine | Binding Python x86/x64; smoke test x86 |
 | P0 | angr | Instalação Python isolada; carregamento estático dos três binários principais |
 | P0 | Process Monitor | Sysinternals oficial; assinatura Authenticode validada |
