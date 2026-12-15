@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Mandatory: prove descriptor 0040D8FC -> child+74h vs child+28h -> actual arg5 at 6605B589/6605A11F -> callback 6605A310; validate alias +4, effective metadata table, IStream and MSDERUN. Preserve TLS cold branch and other unresolved work. Original objectives 6/7 OPEN; 23 DSX pending.",
+  "next": "Mandatory P0: resolve exact DE record selection, alias and context at 6605B60F/6605A310, distinguish entry+74h from object+28h; certify stream producer from 004283EC to original MSDERUN. Original objectives6/7 OPEN, 23 DSX pending; preserve TLS and other boundaries.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -1530,6 +1530,25 @@
     },
     "actual_descriptor_receiver_proven": false,
     "actual_callback_target_proven": false,
+    "dsx_pending": 23
+  },
+  "descriptor_callback_v3": {
+    "source_commit": "147ab46cbfdd80c68b4cd92ab5a5b2399a568791",
+    "status": "PASS_STATIC_SEPARATE_LAYOUTS_CONDITIONAL_CONSTRUCTOR",
+    "evidence": "decompiler/47_P0_DESCRIPTOR_CALLBACK/evidence_v3.json",
+    "objectives": {
+      "1": "PASS_STATIC_PUBLICATION_AND_HISTORICAL_TRACE",
+      "2": "PASS_LOCAL_PRODUCER_GLOBAL_IDENTITY_OPEN",
+      "3": "PARTIAL_GUID_CONTEXT_UNOBSERVED",
+      "4": "PASS_STATIC_TAG13_REJECTED_IF_STABLE",
+      "5": "PARTIAL_ALIAS_SELECTION_INITIAL_ZERO_HISTORICAL_USE_UNOBSERVED",
+      "6": "PASS_STATIC_10_OVERRIDES_1_INHERITED",
+      "7": "OPEN_ACTUAL_CALLBACK",
+      "8": "PASS_STATIC_FORMAT_DYNAMIC_PRODUCER_OPEN"
+    },
+    "actual_descriptor_receiver_proven": false,
+    "actual_callback_target_proven": false,
+    "descriptor_stream_producer_confirmed": false,
     "dsx_pending": 23
   }
 }

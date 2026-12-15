@@ -1,0 +1,291 @@
+{
+  "source_commit": "147ab46cbfdd80c68b4cd92ab5a5b2399a568791",
+  "blobs": {
+    "MSVBVM60.DLL": "794c35890febf980e4d86402a72bb58d83139110",
+    "Sorteio.exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "MSDERUN.DLL": "c5c130af8992bc7558a7863a546f5d4fa3bd965b"
+  },
+  "status": "PASS_STATIC_SEPARATE_LAYOUTS_CONDITIONAL_CONSTRUCTOR",
+  "locks": {
+    "MSVBVM60.DLL": {
+      "66008136": "68140100006a08",
+      "66008239": "8933",
+      "66033053": "894630",
+      "66044394": "e813500200",
+      "6606DF98": "e88d2cfeff",
+      "6606DF9F": "894318",
+      "6606DFBB": "896b20",
+      "6606E054": "8b4b108b73188d45306a2050",
+      "6606E060": "e8f6f9ffff",
+      "6606E071": "894674",
+      "6606E080": "8b4b108807ff7674",
+      "6606E088": "e8f1a9f9ff",
+      "66050C32": "68a00000006a0857",
+      "66050C57": "c706e48a0266",
+      "66050C61": "89467c",
+      "66050C6A": "89702c894e78",
+      "66050C72": "e8da71fbff",
+      "6605B5FD": "ff15a0190066",
+      "6605B607": "8d45f06a20508bcb",
+      "6605B60F": "e847240100",
+      "6605B618": "8d45f06a13508bcb",
+      "6605B620": "e836240100",
+      "6605B629": "8b08807937207489",
+      "6605B631": "56be6b01000056",
+      "6604A2E2": "8b470485c074028bf8",
+      "6604A2F1": "68a00100006a0856",
+      "6604A2F9": "ff15d0100066",
+      "6604A303": "893083c004",
+      "6604A313": "e84bffffff",
+      "6604A32E": "8901",
+      "6604A26E": "e816a1ffff",
+      "660693B7": "e8589cfcff",
+      "6603301C": "8b442408",
+      "6603303C": "894628",
+      "6603303F": "8b44240c",
+      "6603308D": "e806000000",
+      "660443CE": "c70028840266",
+      "6604A275": "c706a0880266",
+      "6604A27B": "c7460490880266",
+      "6604A282": "c7460c80880266",
+      "6604A289": "c7461070880266",
+      "6604A290": "c7461458880266",
+      "6604A297": "c7461840880266",
+      "6604A29E": "c7461c30880266",
+      "6604A2A5": "c7462020880266",
+      "6604A2AC": "c786d000000000880266",
+      "6604A2B6": "c786d4000000e8870266",
+      "6604A2C0": "e853ffffff",
+      "6604A218": "5733c08db974010000abababab",
+      "6606E2EC": "83784400750433c05ec3",
+      "6606E2F6": "8b48408b4048",
+      "6605A310": "ff5214",
+      "6605A30D": "505356",
+      "6605B93C": "6810e41066"
+    },
+    "Sorteio.exe": {
+      "0040D8FC": "500000004d8642ee7ab16349a5c42b75bd3a289400000000000000000000000000000000010000000600000000000000f26b5c3da369d011b39300a0c9055d8e9d3c000000000000ec8342009c000000",
+      "004283EC": "ffcc3100004d8642ee7ab16349a5c42b75bd3a28948d7880d04c42fd4495a9a531b3aaaffafd9838937a60524894eeb7f7b996cf3b0000000000000000000000",
+      "0042848F": "1734082701000200d83b0000"
+    },
+    "MSDERUN.DLL": {
+      "57213060": "0a01000000000000c000000000000046",
+      "57213090": "8023d57f074e1b10ae2d08002b2ec713",
+      "57204EA7": "558bec8b450c8d550c526a008b086a106a00686850215750ff511085c07c1e8b450856ff750c83c0fc8b0850ff51148bf08b450c508b08ff51088bc65e5dc20800",
+      "57204C4C": "558bec83ec40538b5d0c56578b036a008d4dd86a0c5153ff500c85c00f8c27020000817dd8173408277509817ddc01000200"
+    }
+  },
+  "edges": {
+    "66033017": "66009740",
+    "66044394": "660693AC",
+    "6606DF98": "66050C2A",
+    "66050C72": "66007E51",
+    "6606E060": "6606DA5B",
+    "6606E088": "66008A7E",
+    "6605B60F": "6606DA5B",
+    "6605B620": "6606DA5B",
+    "6604A313": "6604A263",
+    "6604A26E": "66044389",
+    "660693B7": "66033014",
+    "6603308D": "66033098",
+    "6604A2C0": "6604A218",
+    "6607CD25": "6607CA7D"
+  },
+  "layout": [
+    {
+      "offset": "00",
+      "table": "660288A0",
+      "slots": [
+        "66049E5E",
+        "66049EEC",
+        "66049EFD",
+        "660697E8",
+        "6606981E",
+        "660694D8"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "04",
+      "table": "66028890",
+      "slots": [
+        "66049E59",
+        "66049EE7",
+        "66049EF8",
+        "66078173"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "0C",
+      "table": "66028880",
+      "slots": [
+        "66049F09",
+        "66049F13",
+        "66049F1A",
+        "660687E3"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "10",
+      "table": "66028870",
+      "slots": [
+        "66049F21",
+        "66049F2B",
+        "66049F32",
+        "66068854"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "14",
+      "table": "66028858",
+      "slots": [
+        "66049F39",
+        "66049F43",
+        "66049F4A",
+        "6606873C",
+        "66068770",
+        "660687A4"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "18",
+      "table": "66028840",
+      "slots": [
+        "66049F51",
+        "66049F5B",
+        "66049F62",
+        "66089E25",
+        "66044780"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "1C",
+      "table": "66028830",
+      "slots": [
+        "66049F69",
+        "66049F73",
+        "66049F7D",
+        "66034931"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "20",
+      "table": "66028820",
+      "slots": [
+        "66049F87",
+        "66049F91",
+        "66049F9B",
+        "6604E324"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "D0",
+      "table": "66028800",
+      "slots": [
+        "66049FA5",
+        "66049FB2",
+        "66049FBF",
+        "660445B2",
+        "660445FF",
+        "66044649"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "D4",
+      "table": "660287E8",
+      "slots": [
+        "66049FCC",
+        "66049FD9",
+        "66049FE6",
+        "6604798C",
+        "660479A5"
+      ],
+      "inherited": false
+    },
+    {
+      "offset": "11C",
+      "table": "66028428",
+      "slots": [
+        "66048D46",
+        "66006E10",
+        "66048DF0",
+        "66089E25",
+        "6604F2CB",
+        "660E23B1"
+      ],
+      "inherited": true
+    }
+  ],
+  "pointer_checks": [
+    [
+      "0040D940",
+      0
+    ],
+    [
+      "0040D944",
+      4359148
+    ],
+    [
+      "57212690",
+      1461735079
+    ],
+    [
+      "572126B4",
+      1461734476
+    ]
+  ],
+  "raw_base_constructor_call_candidates": [
+    "660693B7",
+    "6607E5B5",
+    "6607F261",
+    "66081AF6",
+    "660865A9",
+    "66088148",
+    "660A5F90",
+    "660A688E",
+    "660A6E1C",
+    "660A984E",
+    "660AAB17",
+    "660ABAC8",
+    "660AD0FF",
+    "660AE5D4",
+    "660AE95A",
+    "660AF684",
+    "660AFC8A",
+    "660B1A9C",
+    "660B2DC4",
+    "660B3679",
+    "660B45A4",
+    "660B60B8",
+    "660BAB95",
+    "660BB5A3",
+    "660BBC08"
+  ],
+  "objectives": {
+    "1": "PASS_STATIC_PUBLICATION_AND_HISTORICAL_TRACE",
+    "2": "PASS_LOCAL_PRODUCER_GLOBAL_IDENTITY_OPEN",
+    "3": "PARTIAL_GUID_CONTEXT_UNOBSERVED",
+    "4": "PASS_STATIC_TAG13_REJECTED_IF_STABLE",
+    "5": "PARTIAL_ALIAS_SELECTION_INITIAL_ZERO_HISTORICAL_USE_UNOBSERVED",
+    "6": "PASS_STATIC_10_OVERRIDES_1_INHERITED",
+    "7": "OPEN_ACTUAL_CALLBACK",
+    "8": "PASS_STATIC_FORMAT_DYNAMIC_PRODUCER_OPEN"
+  },
+  "actual_descriptor_receiver_proven": false,
+  "actual_callback_target_proven": false,
+  "descriptor_stream_producer_confirmed": false,
+  "original_objective6_closed": false,
+  "original_objective7_closed": false,
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0,
+  "ci_run": null,
+  "scope": "Rechecked original PE bytes via connector, rel32/table cell checks; local objdump of selected extracted windows. No new dynamic observation."
+}

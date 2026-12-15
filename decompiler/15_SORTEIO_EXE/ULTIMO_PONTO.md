@@ -745,3 +745,11 @@ Próxima fronteira: ramo frio 6601E684; callee 6600377F; consumidores da alocaç
 Mandatory: prove descriptor 0040D8FC -> child+74h vs child+28h -> actual arg5 at 6605B589/6605A11F -> callback 6605A310; validate alias +4, effective metadata table, IStream and MSDERUN. Preserve TLS cold branch and other unresolved work. Original objectives 6/7 OPEN; 23 DSX pending.
 
 Evidências: decompiler/47_P0_DESCRIPTOR_CALLBACK/REVISAO_02.md.
+
+## P0 — proveniência obrigatória 0040D8FC (revisão 3)
+
+P0 descriptor callback rev3: 61 locks, 14 rel32, 54 table prefix cells. 66050C2A entry A0h distinct from 6604A2DC object 1A0h; 6603303C stores effective metadata/alias in +28h, +30h parent. tag13 fallback rejects stable tag13. Ten constructor table overrides plus inherited +11C. Original resource format/IPersistStorage and IPersistStreamInit rechecked; actual instance/callback/stream unresolved, 23 DSX pending; CI unverified.
+
+Mandatory P0: resolve exact DE record selection, alias and context at 6605B60F/6605A310, distinguish entry+74h from object+28h; certify stream producer from 004283EC to original MSDERUN. Original objectives6/7 OPEN, 23 DSX pending; preserve TLS and other boundaries.
+
+Evidências: decompiler/47_P0_DESCRIPTOR_CALLBACK/REVISAO_03.md.
