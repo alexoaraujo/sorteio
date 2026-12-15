@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-15",
-  "observed_commit": "22aa59ff60111c1de3f9afdf672a21aebbe14d99",
+  "observed_commit": "cbf4bea5e99ca65fd708279d4e22c572706f25cb",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -547,7 +547,7 @@
     "p0_tls_constructor_helper_cfg_instructions": 7,
     "p0_tls_constructor_helper_cfg_edges": 7,
     "p0_tls_constructor_helper_cfg_stops": 0,
-    "p0_tls_allocation_run": 49616722173,
+    "p0_tls_allocation_run": 49616967606,
     "p0_tls_payload_alloc_bytes": 3780,
     "p0_tls_object_alloc_bytes": 260,
     "p0_tls_payload_header_bytes": 4,
@@ -572,9 +572,9 @@
     "p0_tls_payload_heapfree_site": "6600EEBB",
     "p0_tls_reader_raw_call_candidates": 206,
     "p0_tls_reader_raw_jump_candidates": 0,
-    "p0_tls_reader_cfg_reached_candidates": 147,
+    "p0_tls_reader_cfg_reached_candidates": 179,
     "p0_tls_reader_reviewed_root_hits": 3,
-    "p0_tls_reader_no_root_hit": 59,
+    "p0_tls_reader_no_root_hit": 27,
     "p0_tls_reader_candidate_roots_examined": 547,
     "p0_tls_payload_usable_bytes": 3776,
     "p0_tls_payload_ebc_fits": true,
@@ -584,7 +584,14 @@
     "p0_tls_accessor_owner_proven": false,
     "p0_tls_accessor_followup_cfg_instructions": 20,
     "p0_tls_accessor_followup_cfg_stops": 0,
-    "p0_tls_accessor_fallback_cfg_stops": 4
+    "p0_tls_accessor_fallback_cfg_stops": 0,
+    "p0_tls_reader_expanded_roots_examined": 373,
+    "p0_tls_accessor_fallback_cfg_instructions": 175,
+    "p0_tls_accessor_fallback_cfg_edges": 195,
+    "p0_tls_accessor_owner_pointer_cell": "660288FC",
+    "p0_tls_factory_caller_candidate": "66068EFE",
+    "p0_tls_factory_caller_candidate_cfg_instructions": 101,
+    "p0_tls_factory_caller_candidate_proven": false
   },
   "milestones": [
     {
