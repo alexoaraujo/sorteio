@@ -1028,6 +1028,53 @@ def main():
         getter_caller_review=getter_caller_review,interior_literal_refs=interior,
         scope="literal byte references and bounded root candidates; computed references not excluded",
         second_record_selection_proven=False,actual_callback14_dispatch_proven=False)
+    # Objective 6: examine the activation wrapper that consumes the returned
+    # metadata pointer, plus the actual initialization of both record windows.
+    direct(0x6605A456,0x6605A11F)
+    direct(0x66032654,0x6605B589)
+    direct(0x6601F2DA,0x6605B589)
+    activation={}
+    for name,entry,ranges in [
+        ("activation",0x6605A11F,[(0x6605A11F,0x6605A425)]),
+        ("getter_caller",0x660325B2,[(0x660325B2,0x660327D8)]),
+        ("descriptor_lookup",0x660327D8,[(0x660327D8,0x66032AD8)])]:
+        f=own.structural_cfg(rt,entry,ranges,budget=2048)
+        activation[name]=dict(entry=hx(entry),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            calls=f["calls"],returns=[hx(v) for v in f["returns"]],slot14_slices=slices(f),
+            budget_exhausted=f["budget_exhausted"])
+        for va,b in sorted(f["instructions"].items()):
+            print("record_activation_"+name,json.dumps(fmt(va,b),separators=(",",":")))
+    init_sites=[]
+    for address,operand in [(0x6610DCF0,0x66002B29),(0x6610DD30,0x66002B34)]:
+        require(rd32(rt,operand)==address,"record field literal")
+        for va in range(operand-8,operand):
+            i=next(md.disasm(rt.read_raw(va,15),va,count=1),None)
+            if not i or i.disp_size!=4 or va+i.disp_offset!=operand:continue
+            if not any(o.type==X86_OP_MEM and (o.mem.disp&0xffffffff)==address for o in i.operands):continue
+            hits=roots_for_instruction(va,bytes(i.bytes).hex())
+            if not hits:continue
+            init_sites.append(dict(record_field=hx(address),instruction=fmt(va,bytes(i.bytes).hex()),roots=hits))
+            for h in hits:
+                f=extra_cache[int(h["root"],16)]
+                for v,b in sorted(f["instructions"].items()):
+                    if abs(v-va)<64:print("record_init_"+h["root"],json.dumps(fmt(v,b),separators=(",",":")))
+    # Revisit cold call as a candidate fragment, and relate to hot incoming
+    # branches rather than claiming a new function based on a raw edge.
+    site=0x6601F2DA
+    fragments=[]
+    for entry in reversed(branch_seeds[max(0,bisect_right(branch_seeds,site)-64):bisect_right(branch_seeds,site)]):
+        if entry==site or site-entry>512:continue
+        f=own.structural_cfg(rt,entry,[(entry,entry+1024)],budget=512)
+        if not any(c["va"]==site and c["target"]==0x6605B589 for c in f["calls"]):continue
+        fragments.append(dict(entry=hx(entry),incoming_branch_sites=[hx(v) for v in sorted(branch_targets[entry])],
+            instructions=len(f["instructions"]),stops=[[hx(v),r] for v,r in f["stops"]]))
+        for v,b in sorted(f["instructions"].items()):
+            if abs(v-site)<96:print("record_cold_getter_"+hx(entry),json.dumps(fmt(v,b),separators=(",",":")))
+    summary["specific_record_activation_probe"]=dict(routines=activation,initialization_sites=init_sites,
+        cold_getter_fragments=fragments,second_record_selection_proven=False,actual_callback14_dispatch_proven=False,
+        scope="rooted static instructions and local slices; not live record identity")
+    (out/"specific_record_activation_probe.json").write_text(json.dumps(summary["specific_record_activation_probe"],indent=2)+"\n")
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
