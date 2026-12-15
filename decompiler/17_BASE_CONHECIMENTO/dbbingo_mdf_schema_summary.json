@@ -1,0 +1,77 @@
+{
+  "database_name": "dbBingo",
+  "files": [
+    {
+      "file_id": 1,
+      "file_type": "DATA",
+      "growth": 128,
+      "logical_name": "dbBingo",
+      "size_pages": 288
+    },
+    {
+      "file_id": 2,
+      "file_type": "LOG",
+      "growth": 10,
+      "logical_name": "dbBingo_log",
+      "size_pages": 104
+    }
+  ],
+  "neon_comparison": {
+    "branch": "main",
+    "check_constraint_categories": {
+      "not_null_emulation": 527,
+      "numeric_range": 261
+    },
+    "check_constraints": 788,
+    "columns": 1279,
+    "database": "dbbingo",
+    "exact_column_schema_match": true,
+    "foreign_keys": 0,
+    "indexes": 0,
+    "not_null_columns": 527,
+    "note": "Neon CHECK constraints are PostgreSQL-side guards/emulations; preserve pending semantic review rather than treating them as original SQL Server business rules.",
+    "nullable_columns": 752,
+    "project": "sorteio",
+    "read_only": true,
+    "routines": 0,
+    "schema_full_normalized_md5": "0fbb925807214ee58777e5afb6c0614a",
+    "schema_name_order_md5": "39fdcc4f191d2046678b73300d1b5ddc",
+    "tables": 177,
+    "views": 0
+  },
+  "nonheap_index_rows": 0,
+  "not_null_columns": 527,
+  "nullable_columns": 752,
+  "object_type_counts": {
+    "IT": 5,
+    "S": 45,
+    "SQ": 3,
+    "U": 177
+  },
+  "page_count": 288,
+  "page_id_mismatches": 0,
+  "page_size_bytes": 8192,
+  "procedure_view_bodies_exported": false,
+  "schema_full_normalized_md5": "0fbb925807214ee58777e5afb6c0614a",
+  "schema_name_order_md5": "39fdcc4f191d2046678b73300d1b5ddc",
+  "scope": "Metadata only. No user table row values, passwords, PII, or connection secrets were read or exported.",
+  "separate_log_file_referenced_but_not_supplied": true,
+  "source_file": "dbBingo.mdf",
+  "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
+  "source_size_bytes": 2359296,
+  "sql_server_internal_version": 661,
+  "sql_server_version_name": "SQL Server 2008 R2",
+  "supplied_files": [
+    "dbBingo.mdf"
+  ],
+  "user_allocunits": 199,
+  "user_columns": 1279,
+  "user_data_pages": 0,
+  "user_index_stat_rows": 177,
+  "user_rows_estimate": 0,
+  "user_rows_exported": false,
+  "user_rowsets": 177,
+  "user_tables": 177,
+  "user_tables_with_data_pages": 0,
+  "user_tables_with_rows": 0
+}

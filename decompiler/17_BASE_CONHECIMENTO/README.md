@@ -10,3 +10,11 @@ Gerar com `python decompiler/16_AUTOMACAO/recovery_engine.py --out decompiler/17
 
 ## 2026-12-14 — Marco 02 revalidado / Marco 03 em integração
 Run 49331508314 / custody 151811866672 / artifact 16781225928: 42/42 checkpoints, 14/14 componentes, 16/16 jobs. MSVBVM60: 4793 funções candidatas, autoanalysis timeout, 81321 referências lineares, 5058 limites divergentes. A custódia não prova completude semântica. Novo `batch_knowledge.py` fixa 44 ZIPs por ID, tamanho e SHA-256, cruza os manifestos com o relatório de custódia e os originais atuais, verifica bytes das arestas lineares, incorpora registros em SQLite sobre o snapshot integrado 16774104126 (1416 registros históricos). Índices por hash/RVA e proveniência por membro/linha; candidatos Ghidra e divergências permanecem separados de evidências históricas. CI do Marco 03 deve comprovar a ingestão real antes de declarar PASS. Não repetir desmontagem nem promover 23 DSX inconclusivos; próximo passo: integrar a saída aos resolvedores COM/MethodLinks e DSX.
+
+
+## Auditoria do dbBingo.mdf original
+Foi recebido um MDF SQL Server 2008 R2 e analisado somente o catálogo do sistema. O hash SHA-256 é 4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af. Foram confirmadas 177 tabelas/1.279 colunas e correspondência exata de schema com Neon main (MD5 normalizado 0fbb925807214ee58777e5afb6c0614a). O snapshot contém 0 linhas estimadas e 0 páginas de dados de usuário; há referência a um LDF separado não fornecido. Consulte DBBINGO_MDF_SCHEMA_AUDIT.md, dbbingo_mdf_schema_summary.json e dbbingo_mdf_dsx_schema.json. A crosswalk de DSX é estritamente estrutural e não confirma chamadas runtime.
+
+
+## Auditoria do dbBingo.mdf original
+Foi recebido um MDF SQL Server 2008 R2 e analisado somente o catálogo do sistema. O hash SHA-256 é 4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af. Foram confirmadas 177 tabelas/1.279 colunas e correspondência exata de schema com Neon main (MD5 normalizado 0fbb925807214ee58777e5afb6c0614a). O snapshot contém 0 linhas estimadas e 0 páginas de dados de usuário; há referência a um LDF separado não fornecido. Consulte DBBINGO_MDF_SCHEMA_AUDIT.md, dbbingo_mdf_schema_summary.json e dbbingo_mdf_dsx_schema.json. A crosswalk de DSX é estritamente estrutural e não confirma chamadas runtime.

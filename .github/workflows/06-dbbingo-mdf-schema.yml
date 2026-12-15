@@ -1,0 +1,60 @@
+name: dbBingo MDF schema and DSX crosswalk
+on:
+  push:
+    branches: [decompiler]
+    paths:
+      - ".github/workflows/06-dbbingo-mdf-schema.yml"
+      - "decompiler/17_BASE_CONHECIMENTO/dbbingo_mdf_schema_summary.json"
+      - "decompiler/17_BASE_CONHECIMENTO/dbbingo_mdf_dsx_schema.json"
+      - "decompiler/17_BASE_CONHECIMENTO/dsx_schema_crosswalk.py"
+      - "decompiler/17_BASE_CONHECIMENTO/test_dsx_schema_crosswalk.py"
+      - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_CALL_COVERAGE.csv"
+      - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_COMANDOS_COMPLETO.csv"
+      - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_PENDENTES_PRIORIDADE_V2.csv"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema-crosswalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15.3"
+          cache: false
+      - name: Validate metadata-only MDF evidence
+        run: |
+          python - <<'PY'
+          import json
+          p="decompiler/17_BASE_CONHECIMENTO/dbbingo_mdf_schema_summary.json"
+          x=json.load(open(p,encoding="utf-8"))
+          assert x["source_sha256"]=="4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af"
+          assert x["user_tables"]==177 and x["user_columns"]==1279
+          assert x["not_null_columns"]==527 and x["nullable_columns"]==752
+          assert x["schema_full_normalized_md5"]=="0fbb925807214ee58777e5afb6c0614a"
+          assert x["neon_comparison"]["exact_column_schema_match"] is True
+          assert x["user_rows_estimate"]==0 and x["user_data_pages"]==0
+          s=json.load(open("decompiler/17_BASE_CONHECIMENTO/dbbingo_mdf_dsx_schema.json",encoding="utf-8"))
+          assert len(s["tables"])==9 and sum(map(len,s["tables"].values()))==109
+          print("MDF schema evidence PASS; metadata only")
+          PY
+      - name: Compile and unit-test crosswalk
+        run: |
+          python -m py_compile decompiler/17_BASE_CONHECIMENTO/dsx_schema_crosswalk.py
+          python -m unittest discover -s decompiler/17_BASE_CONHECIMENTO -p "test_dsx_schema_crosswalk.py" -v
+      - name: Cross-check pending DSX SQL contracts against MDF schema
+        run: |
+          mkdir -p "$RUNNER_TEMP/dbbingo"
+          python decompiler/17_BASE_CONHECIMENTO/dsx_schema_crosswalk.py \
+            --contracts decompiler/15_SORTEIO_EXE/03_CONTRATOS \
+            --schema decompiler/17_BASE_CONHECIMENTO/dbbingo_mdf_dsx_schema.json \
+            --out "$RUNNER_TEMP/dbbingo/dsx_schema_crosswalk.json"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: dbbingo-mdf-schema-crosswalk
+          path: "$RUNNER_TEMP/dbbingo/dsx_schema_crosswalk.json"
+          if-no-files-found: warn
+          retention-days: 90

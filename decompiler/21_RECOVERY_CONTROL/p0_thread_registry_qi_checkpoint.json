@@ -671,5 +671,37 @@
       "actual_de_instance_confirmed": false
     },
     "first_unclosed": 6
+  },
+  "dbbingo_mdf_schema_audit": {
+    "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
+    "source_size_bytes": 2359296,
+    "sql_server_version": "2008 R2 (internal 661)",
+    "page_count": 288,
+    "tables": 177,
+    "columns": 1279,
+    "not_null_columns": 527,
+    "nullable_columns": 752,
+    "schema_md5": "0fbb925807214ee58777e5afb6c0614a",
+    "neon_exact_schema_match": true,
+    "user_rowsets": 177,
+    "user_rows_estimate": 0,
+    "user_data_pages": 0,
+    "user_index_rows": 177,
+    "nonheap_indexes": 0,
+    "separate_log_file_referenced": true,
+    "log_file_supplied": false,
+    "read_only_neon_comparison": true,
+    "scope": "metadata_only_no_user_rows_or_credentials"
+  },
+  "dsx_schema_crosswalk": {
+    "status": "PENDING_CI",
+    "pending_total": 23,
+    "recordset_declared": 11,
+    "command_only": 12,
+    "sql_commands_expected": 18,
+    "stored_procedure_commands_expected": 5,
+    "promotion_to_resolved": false,
+    "runtime_call_sites_confirmed": 0,
+    "note": "Schema crosswalk is corroborative only; no runtime receiver/callsite promotion."
   }
 }
