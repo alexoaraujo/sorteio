@@ -1,0 +1,15 @@
+{
+  "configuration.inherits": "Defaults",
+  "project.appTitle": "Sorteio Lote A isolated probe",
+  "project.buildPath": "${SourcePath}\\Build\\${ProjectName}_${Architecture}.${FileExtension}",
+  "project.buildType": "Standard EXE",
+  "project.exportPathIsV2": true,
+  "project.id": "{C39496C6-75EF-44E7-819D-E3975BC58074}",
+  "project.isConsoleApplication": false,
+  "project.name": "SorteioLoteA",
+  "project.optionExplicit": true,
+  "project.references": [],
+  "project.settingsVersion": 1,
+  "project.startupObject": "Sub Main",
+  "project.warnings": {"errors":[],"hints":[],"ignored":[],"info":[],"warnings":[]}
+}
