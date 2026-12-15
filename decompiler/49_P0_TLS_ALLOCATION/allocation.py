@@ -852,6 +852,47 @@ def main():
     summary["hash_implementation_review"]=dict(routines=hash_impl,
         cell="6610EC38",static_targets=["66063D9D","6600490E"],
         runtime_choice_proven=False,callback14_dispatch_proven=False)
+    # Ordered review 1: locale helper; review 2: rooted caller of installer.
+    direct(0x66003D32,0x66004838)
+    for site in (0x6601DB65,0x6601DB79,0x6601DB93):
+        direct(site,0x66063D28)
+    locale=own.structural_cfg(rt,0x66063D28,[(0x66063D28,0x66063D9D)],budget=512)
+    caller_candidates=candidate_hits(0x66003D32,0x66004838,8192,48)
+    for va,b in sorted(locale["instructions"].items()):
+        print("locale_helper",json.dumps(fmt(va,b),separators=(",",":")))
+    for h in caller_candidates:
+        f=extra_cache[int(h["entry"],16)]
+        for va,b in sorted(f["instructions"].items()):
+            if abs(va-0x66003D32)<=100 or va<int(h["entry"],16)+32:
+                print("locale_caller_"+h["entry"],json.dumps(fmt(va,b),separators=(",",":")))
+    # Ordered 3-5: exact operand references for table producers, plus immutable
+    # table bytes. The signed-byte lookup uses addresses base-128..base+127.
+    table_review=[]
+    for base,size in [(0x661108B4,2),(0x661106B0,512),(0x66019738,256)]:
+        start=base-128 if base==0x66019738 else base
+        raw=rt.read_raw(start,size)
+        refs_review=[]
+        for operand in own.raw_refs(rt,base):
+            if not is_exec(operand):continue
+            for va in range(operand-8,operand):
+                try:i=next(md.disasm(rt.read_raw(va,15),va,count=1),None)
+                except (ValueError,struct.error):continue
+                if not i:continue
+                if not ((i.disp_size==4 and va+i.disp_offset==operand) or
+                        (i.imm_size==4 and va+i.imm_offset==operand)):continue
+                if not any((o.type==X86_OP_MEM and (o.mem.disp&0xffffffff)==base) or
+                           (o.type==X86_OP_IMM and (o.imm&0xffffffff)==base) for o in i.operands):continue
+                row=fmt(va,bytes(i.bytes).hex())
+                row["roots"]=roots_for_instruction(va,row["bytes"])
+                if row["roots"]: refs_review.append(row)
+        table_review.append(dict(base=hx(base),file_start=hx(start),length=size,raw_hex=raw.hex(),
+            rooted_literal_references=refs_review,live_value_proven=False))
+    summary["locale_table_review"]=dict(helper=dict(entry="66063D28",instructions=len(locale["instructions"]),
+        edges=len(locale["edges"]),stops=[[hx(v),r] for v,r in locale["stops"]],
+        calls=locale["calls"],returns=[hx(v) for v in locale["returns"]],budget_exhausted=locale["budget_exhausted"]),
+        installer_caller_candidates=caller_candidates,tables=table_review,
+        actual_callback14_dispatch_proven=False)
+    (out/"locale_table_review.json").write_text(json.dumps(summary["locale_table_review"],indent=2)+"\n")
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
