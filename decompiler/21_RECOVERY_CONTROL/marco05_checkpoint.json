@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Resolve instruction boundaries and index/value provenance at the 11 TlsSetValue call candidates, prioritize 66003835 and context +2C. Actual COM receiver, MethodLinks, IStream and 23 DSX remain unresolved.",
+  "next": "Trace ECX/ESI selector and stack argument provenance at 660036BE, 66072A50, 66072D5D; distinguish global TLS indices 6610C050/6610EE7C/6610F974 and register EAX path. Resolve writer to TLS value+2C and actual COM receiver; MethodLinks, IStream and 23 DSX remain open.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -889,6 +889,299 @@
     "actual_thread_value_proven": false,
     "actual_context_writer_proven": false,
     "actual_com_receiver_proven": false,
+    "dsx_pending": 23
+  },
+  "tls_local_arguments": {
+    "run": 49602776442,
+    "job": 152750359363,
+    "artifact": 16911050500,
+    "status": "PASS_TLS_LOCAL_ARGUMENT_CONTRACTS",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "local_contracts": 11,
+    "first_target": {
+      "entry": "66003810",
+      "site": "66003835",
+      "index": "this+4",
+      "value": "stack argument 1",
+      "cfg": {
+        "instructions": 23,
+        "edges": 22,
+        "stops": []
+      },
+      "raw_callers": [
+        "660036BE",
+        "66072A50",
+        "66072D5D"
+      ]
+    },
+    "restore_candidate": {
+      "get": "66072D52",
+      "setter": "66072D5D",
+      "set": "66072D66",
+      "saved_value": "EBX",
+      "same_local_index": "[ESI+4]",
+      "scope": "bounded static sequence; assumes intervening call preserves EBX and ESI as observed/ABI; actual selector and execution unproven",
+      "listing": [
+        {
+          "va": "66072D4F",
+          "bytes": "ff7604",
+          "instruction": "push dword ptr [esi + 4]"
+        },
+        {
+          "va": "66072D52",
+          "bytes": "ff15b8100066",
+          "instruction": "call dword ptr [0x660010b8]"
+        },
+        {
+          "va": "66072D58",
+          "bytes": "57",
+          "instruction": "push edi"
+        },
+        {
+          "va": "66072D59",
+          "bytes": "8bce",
+          "instruction": "mov ecx, esi"
+        },
+        {
+          "va": "66072D5B",
+          "bytes": "8bd8",
+          "instruction": "mov ebx, eax"
+        },
+        {
+          "va": "66072D5D",
+          "bytes": "e8ae0af9ff",
+          "instruction": "call 0x66003810"
+        },
+        {
+          "va": "66072D62",
+          "bytes": "53",
+          "instruction": "push ebx"
+        },
+        {
+          "va": "66072D63",
+          "bytes": "ff7604",
+          "instruction": "push dword ptr [esi + 4]"
+        },
+        {
+          "va": "66072D66",
+          "bytes": "ff1594110066",
+          "instruction": "call dword ptr [0x66001194]"
+        }
+      ]
+    },
+    "contracts": [
+      {
+        "site": "66003835",
+        "suffix_start": "6600382F",
+        "index_local_source": "[ESI+4]",
+        "value_local_source": "[EBP+8]",
+        "pushes_in_order": [
+          {
+            "va": "6600382F",
+            "bytes": "ff7508",
+            "instruction": "push dword ptr [ebp + 8]"
+          },
+          {
+            "va": "66003832",
+            "bytes": "ff7604",
+            "instruction": "push dword ptr [esi + 4]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "66001E1D",
+        "suffix_start": "66001E16",
+        "index_local_source": "[6610C050]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "66001E1B",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "66001E1C",
+            "bytes": "50",
+            "instruction": "push eax"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "66006343",
+        "suffix_start": "6600633C",
+        "index_local_source": "[6610EE7C]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "6600633C",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "6600633D",
+            "bytes": "ff357cee1066",
+            "instruction": "push dword ptr [0x6610ee7c]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "6600EE3F",
+        "suffix_start": "6600EE3B",
+        "index_local_source": "[ESI+4]",
+        "value_local_source": "EBX",
+        "pushes_in_order": [
+          {
+            "va": "6600EE3B",
+            "bytes": "53",
+            "instruction": "push ebx"
+          },
+          {
+            "va": "6600EE3C",
+            "bytes": "ff7604",
+            "instruction": "push dword ptr [esi + 4]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "6601E9A1",
+        "suffix_start": "6601E99D",
+        "index_local_source": "[ESI+4]",
+        "value_local_source": "EAX",
+        "pushes_in_order": [
+          {
+            "va": "6601E99D",
+            "bytes": "50",
+            "instruction": "push eax"
+          },
+          {
+            "va": "6601E99E",
+            "bytes": "ff7604",
+            "instruction": "push dword ptr [esi + 4]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660201E0",
+        "suffix_start": "660201DE",
+        "index_local_source": "EAX",
+        "value_local_source": "EDI",
+        "pushes_in_order": [
+          {
+            "va": "660201DE",
+            "bytes": "57",
+            "instruction": "push edi"
+          },
+          {
+            "va": "660201DF",
+            "bytes": "50",
+            "instruction": "push eax"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660229AD",
+        "suffix_start": "660229A5",
+        "index_local_source": "[6610C050]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "660229AB",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "660229AC",
+            "bytes": "51",
+            "instruction": "push ecx"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "66072D66",
+        "suffix_start": "66072D62",
+        "index_local_source": "[ESI+4]",
+        "value_local_source": "EBX",
+        "pushes_in_order": [
+          {
+            "va": "66072D62",
+            "bytes": "53",
+            "instruction": "push ebx"
+          },
+          {
+            "va": "66072D63",
+            "bytes": "ff7604",
+            "instruction": "push dword ptr [esi + 4]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660CE87B",
+        "suffix_start": "660CE874",
+        "index_local_source": "[6610F974]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "660CE874",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "660CE875",
+            "bytes": "ff3574f91066",
+            "instruction": "push dword ptr [0x6610f974]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660EB35E",
+        "suffix_start": "660EB357",
+        "index_local_source": "[6610C050]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "660EB357",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "660EB35D",
+            "bytes": "50",
+            "instruction": "push eax"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660EE057",
+        "suffix_start": "660EE04F",
+        "index_local_source": "[6610C050]",
+        "value_local_source": "0",
+        "pushes_in_order": [
+          {
+            "va": "660EE054",
+            "bytes": "6a00",
+            "instruction": "push 0"
+          },
+          {
+            "va": "660EE056",
+            "bytes": "50",
+            "instruction": "push eax"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      }
+    ],
+    "context_plus_2c_writer_confirmed": false,
+    "actual_receiver_confirmed": false,
     "dsx_pending": 23
   }
 }

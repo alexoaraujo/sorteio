@@ -1,0 +1,414 @@
+{
+  "validated_commit": "41084f6f6db4e6f505546c7feff94be8df8a1cd0",
+  "run": 49602776442,
+  "jobs": [
+    {
+      "id": 152750358547,
+      "name": "audit (visual)",
+      "conclusion": "success"
+    },
+    {
+      "id": 152750359363,
+      "name": "audit (arguments)",
+      "conclusion": "success"
+    }
+  ],
+  "independent_zip_readback": false,
+  "evidence_scope": "CI job log JSON and GitHub artifact metadata",
+  "visual": {
+    "status": "PASS_FORM_SELF_CLASSIFICATION",
+    "forms": [
+      {
+        "form": "frmConfigGeralRodada",
+        "catalog_available": false,
+        "form_self_rows": 0,
+        "catalog_control_names": 0,
+        "matched_names": 0,
+        "missing_names": [],
+        "scope": "unique declaration names only; arrays collapsed"
+      },
+      {
+        "form": "frmDtIniSorteio",
+        "catalog_available": false,
+        "form_self_rows": 0,
+        "catalog_control_names": 0,
+        "matched_names": 0,
+        "missing_names": [],
+        "scope": "unique declaration names only; arrays collapsed"
+      },
+      {
+        "form": "frmFundo",
+        "catalog_available": false,
+        "form_self_rows": 0,
+        "catalog_control_names": 0,
+        "matched_names": 0,
+        "missing_names": [],
+        "scope": "unique declaration names only; arrays collapsed"
+      },
+      {
+        "form": "frmImgBola",
+        "catalog_available": false,
+        "form_self_rows": 0,
+        "catalog_control_names": 0,
+        "matched_names": 0,
+        "missing_names": [],
+        "scope": "unique declaration names only; arrays collapsed"
+      },
+      {
+        "form": "frmProgramacao",
+        "catalog_available": true,
+        "form_self_rows": 1,
+        "catalog_control_names": 42,
+        "matched_names": 42,
+        "missing_names": [],
+        "scope": "unique declaration names only; arrays collapsed"
+      },
+      {
+        "form": "frmSelecConfig",
+        "catalog_available": false,
+        "form_self_rows": 0,
+        "catalog_control_names": 0,
+        "matched_names": 0,
+        "missing_names": [],
+        "scope": "unique declaration names only; arrays collapsed"
+      },
+      {
+        "form": "frmSenhaMes",
+        "catalog_available": false,
+        "form_self_rows": 0,
+        "catalog_control_names": 0,
+        "matched_names": 0,
+        "missing_names": [],
+        "scope": "unique declaration names only; arrays collapsed"
+      },
+      {
+        "form": "frmSorteioRandomico",
+        "catalog_available": true,
+        "form_self_rows": 1,
+        "catalog_control_names": 68,
+        "matched_names": 68,
+        "missing_names": [],
+        "scope": "unique declaration names only; arrays collapsed"
+      },
+      {
+        "form": "frmVBGuard",
+        "catalog_available": true,
+        "form_self_rows": 1,
+        "catalog_control_names": 9,
+        "matched_names": 9,
+        "missing_names": [],
+        "scope": "unique declaration names only; arrays collapsed"
+      }
+    ],
+    "catalog_covered": 3,
+    "catalog_unavailable": 6,
+    "control_names": 119,
+    "matched_names": 119,
+    "form_self_rows": 3,
+    "visual_equivalence": false
+  },
+  "tls": {
+    "status": "PASS_TLS_LOCAL_ARGUMENT_CONTRACTS",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "local_contracts": 11,
+    "first_target": {
+      "entry": "66003810",
+      "site": "66003835",
+      "index": "this+4",
+      "value": "stack argument 1",
+      "cfg": {
+        "instructions": 23,
+        "edges": 22,
+        "stops": []
+      },
+      "raw_callers": [
+        "660036BE",
+        "66072A50",
+        "66072D5D"
+      ]
+    },
+    "restore_candidate": {
+      "get": "66072D52",
+      "setter": "66072D5D",
+      "set": "66072D66",
+      "saved_value": "EBX",
+      "same_local_index": "[ESI+4]",
+      "scope": "bounded static sequence; assumes intervening call preserves EBX and ESI as observed/ABI; actual selector and execution unproven",
+      "listing": [
+        {
+          "va": "66072D4F",
+          "bytes": "ff7604",
+          "instruction": "push dword ptr [esi + 4]"
+        },
+        {
+          "va": "66072D52",
+          "bytes": "ff15b8100066",
+          "instruction": "call dword ptr [0x660010b8]"
+        },
+        {
+          "va": "66072D58",
+          "bytes": "57",
+          "instruction": "push edi"
+        },
+        {
+          "va": "66072D59",
+          "bytes": "8bce",
+          "instruction": "mov ecx, esi"
+        },
+        {
+          "va": "66072D5B",
+          "bytes": "8bd8",
+          "instruction": "mov ebx, eax"
+        },
+        {
+          "va": "66072D5D",
+          "bytes": "e8ae0af9ff",
+          "instruction": "call 0x66003810"
+        },
+        {
+          "va": "66072D62",
+          "bytes": "53",
+          "instruction": "push ebx"
+        },
+        {
+          "va": "66072D63",
+          "bytes": "ff7604",
+          "instruction": "push dword ptr [esi + 4]"
+        },
+        {
+          "va": "66072D66",
+          "bytes": "ff1594110066",
+          "instruction": "call dword ptr [0x66001194]"
+        }
+      ]
+    },
+    "contracts": [
+      {
+        "site": "66003835",
+        "suffix_start": "6600382F",
+        "index_local_source": "[ESI+4]",
+        "value_local_source": "[EBP+8]",
+        "pushes_in_order": [
+          {
+            "va": "6600382F",
+            "bytes": "ff7508",
+            "instruction": "push dword ptr [ebp + 8]"
+          },
+          {
+            "va": "66003832",
+            "bytes": "ff7604",
+            "instruction": "push dword ptr [esi + 4]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "66001E1D",
+        "suffix_start": "66001E16",
+        "index_local_source": "[6610C050]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "66001E1B",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "66001E1C",
+            "bytes": "50",
+            "instruction": "push eax"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "66006343",
+        "suffix_start": "6600633C",
+        "index_local_source": "[6610EE7C]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "6600633C",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "6600633D",
+            "bytes": "ff357cee1066",
+            "instruction": "push dword ptr [0x6610ee7c]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "6600EE3F",
+        "suffix_start": "6600EE3B",
+        "index_local_source": "[ESI+4]",
+        "value_local_source": "EBX",
+        "pushes_in_order": [
+          {
+            "va": "6600EE3B",
+            "bytes": "53",
+            "instruction": "push ebx"
+          },
+          {
+            "va": "6600EE3C",
+            "bytes": "ff7604",
+            "instruction": "push dword ptr [esi + 4]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "6601E9A1",
+        "suffix_start": "6601E99D",
+        "index_local_source": "[ESI+4]",
+        "value_local_source": "EAX",
+        "pushes_in_order": [
+          {
+            "va": "6601E99D",
+            "bytes": "50",
+            "instruction": "push eax"
+          },
+          {
+            "va": "6601E99E",
+            "bytes": "ff7604",
+            "instruction": "push dword ptr [esi + 4]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660201E0",
+        "suffix_start": "660201DE",
+        "index_local_source": "EAX",
+        "value_local_source": "EDI",
+        "pushes_in_order": [
+          {
+            "va": "660201DE",
+            "bytes": "57",
+            "instruction": "push edi"
+          },
+          {
+            "va": "660201DF",
+            "bytes": "50",
+            "instruction": "push eax"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660229AD",
+        "suffix_start": "660229A5",
+        "index_local_source": "[6610C050]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "660229AB",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "660229AC",
+            "bytes": "51",
+            "instruction": "push ecx"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "66072D66",
+        "suffix_start": "66072D62",
+        "index_local_source": "[ESI+4]",
+        "value_local_source": "EBX",
+        "pushes_in_order": [
+          {
+            "va": "66072D62",
+            "bytes": "53",
+            "instruction": "push ebx"
+          },
+          {
+            "va": "66072D63",
+            "bytes": "ff7604",
+            "instruction": "push dword ptr [esi + 4]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660CE87B",
+        "suffix_start": "660CE874",
+        "index_local_source": "[6610F974]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "660CE874",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "660CE875",
+            "bytes": "ff3574f91066",
+            "instruction": "push dword ptr [0x6610f974]"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660EB35E",
+        "suffix_start": "660EB357",
+        "index_local_source": "[6610C050]",
+        "value_local_source": "ESI",
+        "pushes_in_order": [
+          {
+            "va": "660EB357",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "660EB35D",
+            "bytes": "50",
+            "instruction": "push eax"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      },
+      {
+        "site": "660EE057",
+        "suffix_start": "660EE04F",
+        "index_local_source": "[6610C050]",
+        "value_local_source": "0",
+        "pushes_in_order": [
+          {
+            "va": "660EE054",
+            "bytes": "6a00",
+            "instruction": "push 0"
+          },
+          {
+            "va": "660EE056",
+            "bytes": "50",
+            "instruction": "push eax"
+          }
+        ],
+        "scope": "conditional local instruction sequence; upstream boundary and actual values not proven"
+      }
+    ],
+    "context_plus_2c_writer_confirmed": false,
+    "actual_receiver_confirmed": false,
+    "dsx_pending": 23
+  },
+  "artifacts": [
+    {
+      "id": 16911050500,
+      "name": "sorteio-tls-arguments",
+      "size": 2276,
+      "published_digest": "sha256:fd39692d817c02dea1122b1916787557b4bd9681ff41727cb2ef1f94b68ad82a"
+    },
+    {
+      "id": 16910750871,
+      "name": "sorteio-tls-visual",
+      "size": 508,
+      "published_digest": "sha256:595f69b3e0ab8447d31a3bcd98ea1cb388c4634112f44964981b9cdf9b699d8a"
+    }
+  ]
+}
