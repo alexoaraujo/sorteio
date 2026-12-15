@@ -694,14 +694,25 @@
     "scope": "metadata_only_no_user_rows_or_credentials"
   },
   "dsx_schema_crosswalk": {
-    "status": "PENDING_CI",
+    "status": "PASS_SCHEMA_ONLY",
+    "run": 49441556070,
+    "artifact_id": 16833189487,
+    "artifact_sha256": "2588fd73dbfeaff02489c298e0a6c9e1da92236560785368e69d49fe3e8c06a2",
     "pending_total": 23,
     "recordset_declared": 11,
     "command_only": 12,
-    "sql_commands_expected": 17,
-    "stored_procedure_commands_expected": 6,
-    "promotion_to_resolved": false,
-    "runtime_call_sites_confirmed": 0,
-    "note": "17 SQL commands receive schema corroboration; 6 stored-procedure signatures have no bodies in MDF. No runtime promotion."
+    "sql_commands": 17,
+    "stored_procedure_commands": 6,
+    "sql_schema_matched": 17,
+    "sql_schema_mismatched": 0,
+    "missing_tables": 0,
+    "missing_qualified_columns": 0,
+    "missing_dml_columns": 0,
+    "placeholder_count_mismatches": 0,
+    "procedure_bodies_available_in_mdf": 0,
+    "new_confirmed_dsx_calls": 0,
+    "runtime_receivers_confirmed": 0,
+    "semantic_status": "PARTIAL",
+    "promotion_to_resolved": false
   }
 }
