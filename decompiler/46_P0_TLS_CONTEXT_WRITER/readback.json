@@ -1,0 +1,182 @@
+{
+  "validated_commit": "fe6f4e152368ab93a9bb01476861ea7f2ee3cb1e",
+  "run": 49609097777,
+  "jobs": [
+    {
+      "id": 152773150456,
+      "name": "audit (resources_events)",
+      "conclusion": "success"
+    },
+    {
+      "id": 152773151151,
+      "name": "audit (context_writer)",
+      "conclusion": "success"
+    }
+  ],
+  "prior_failed_run": 49608932351,
+  "correction": "FRX raw-byte hash instead of PE image helper",
+  "independent_zip_readback": false,
+  "evidence_scope": "CI job log JSON and GitHub artifact metadata",
+  "visual": {
+    "status": "PASS_FRX_INTERVAL_AND_METHODLINK_ANCHORS",
+    "source_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "forms": [
+      {
+        "form": "frmConfigGeralRodada",
+        "references": 26,
+        "unique_offsets": 26,
+        "files": 1
+      },
+      {
+        "form": "frmDtIniSorteio",
+        "references": 5,
+        "unique_offsets": 5,
+        "files": 1
+      },
+      {
+        "form": "frmFundo",
+        "references": 2,
+        "unique_offsets": 2,
+        "files": 1
+      },
+      {
+        "form": "frmImgBola",
+        "references": 90,
+        "unique_offsets": 90,
+        "files": 1
+      },
+      {
+        "form": "frmProgramacao",
+        "references": 25,
+        "unique_offsets": 25,
+        "files": 1
+      },
+      {
+        "form": "frmSelecConfig",
+        "references": 4,
+        "unique_offsets": 4,
+        "files": 1
+      },
+      {
+        "form": "frmSenhaMes",
+        "references": 0,
+        "unique_offsets": 0,
+        "files": 0
+      },
+      {
+        "form": "frmSorteioRandomico",
+        "references": 29,
+        "unique_offsets": 29,
+        "files": 1
+      },
+      {
+        "form": "frmVBGuard",
+        "references": 3,
+        "unique_offsets": 3,
+        "files": 1
+      }
+    ],
+    "frx_references": 184,
+    "unique_offset_intervals": 184,
+    "native_jump_anchors": 104,
+    "manifest_target_matches": 104,
+    "manifest_object_matches": 104,
+    "event_name_candidates": 50,
+    "serialized_property_values_verified": false,
+    "actual_event_dispatch_verified": false,
+    "visual_equivalence": false
+  },
+  "tls": {
+    "status": "PASS_TLS_STARTUP_CONTEXT_WRITER",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "constructor": {
+      "instructions": 37,
+      "edges": 37,
+      "stops": [],
+      "returns": [
+        "6600377C"
+      ],
+      "calls": [
+        {
+          "va": 1711290118,
+          "bytes": "e874000000",
+          "target": 1711290239,
+          "memory_displacement": null
+        }
+      ],
+      "budget_exhausted": false
+    },
+    "initializer": {
+      "instructions": 30,
+      "edges": 31,
+      "stops": [
+        [
+          "6601E684",
+          "outside_ranges"
+        ]
+      ],
+      "returns": [
+        "6600380D"
+      ],
+      "calls": [
+        {
+          "va": 1711290289,
+          "bytes": "ff15c8100066",
+          "target": null,
+          "memory_displacement": 1711280328
+        },
+        {
+          "va": 1711290319,
+          "bytes": "ff15d0100066",
+          "target": null,
+          "memory_displacement": 1711280336
+        }
+      ],
+      "budget_exhausted": false
+    },
+    "initializer_allocator": {
+      "site": "660037CF",
+      "iat": "660010D0",
+      "import": [
+        "kernel32.dll",
+        "HeapAlloc"
+      ]
+    },
+    "startup_chain": {
+      "selector": "6610E470",
+      "constructor": "660036F0",
+      "return_register": "EAX",
+      "saved_in": "EBX",
+      "initializer_call": "660036AB",
+      "initializer": "660037A6",
+      "field_writer": "660037FA",
+      "field": "[ESI+2C]",
+      "setter_call": "660036BE",
+      "setter": "66003835",
+      "reader": "6600589E",
+      "scope": "conditional local startup path; assumes successful branches and preserved nonvolatile registers, actual runtime instance unobserved"
+    },
+    "other_wrapper_edges": [
+      "66093AB4->660729C0",
+      "66072E1C->66072CD6"
+    ],
+    "local_context_field_writer_confirmed": true,
+    "actual_context_writer_observed": false,
+    "actual_com_receiver_proven": false,
+    "dsx_pending": 23
+  },
+  "artifacts": [
+    {
+      "id": 16913716080,
+      "name": "sorteio-context49-resources_events",
+      "size": 12234,
+      "published_digest": "sha256:844d7af1ecd702e5f757db1c4ab9c2bd8ff99eebe361f24afd7b840e5bd14121"
+    },
+    {
+      "id": 16911279869,
+      "name": "sorteio-context49-context_writer",
+      "size": 3231,
+      "published_digest": "sha256:b5fac341be9dd16b72b5f92d3287ec7b1e320a0dd3a8a1c54821c96ab40c616d"
+    }
+  ]
+}
