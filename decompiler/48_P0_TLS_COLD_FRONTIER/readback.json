@@ -1,0 +1,169 @@
+{
+  "validated_commit": "c89055ac3a26df9162c865be281bfef0948a49ea",
+  "run": 49614110211,
+  "job": 152791166479,
+  "conclusion": "success",
+  "summary": {
+    "status": "PASS_BOUNDED_STATIC_FRONTIERS",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "prior_cold_stop": "6601E684",
+    "constructor_callee": "6600377F",
+    "results": {
+      "initializer_extended": {
+        "instructions": 32,
+        "edges": 33,
+        "stops": [],
+        "returns": [
+          "6600380D"
+        ],
+        "calls": [
+          {
+            "va": 1711290289,
+            "bytes": "ff15c8100066",
+            "target": null,
+            "memory_displacement": 1711280328
+          },
+          {
+            "va": 1711290319,
+            "bytes": "ff15d0100066",
+            "target": null,
+            "memory_displacement": 1711280336
+          }
+        ],
+        "structural_closure": true
+      },
+      "constructor_callee": {
+        "instructions": 12,
+        "edges": 12,
+        "stops": [
+          [
+            "6601B84E",
+            "outside_ranges"
+          ]
+        ],
+        "returns": [
+          "660037A3"
+        ],
+        "calls": [
+          {
+            "va": 1711290257,
+            "bytes": "e8a7f6ffff",
+            "target": 1711287869,
+            "memory_displacement": null
+          }
+        ],
+        "structural_closure": false
+      }
+    },
+    "actual_com_receiver_proven": false,
+    "methodlinks_base_proven": false,
+    "descriptor_stream_producer_proven": false,
+    "dsx_pending": 23,
+    "semantic_equivalence_certified": false
+  },
+  "artifact": {
+    "id": 16913014719,
+    "size": 2524,
+    "digest": "sha256:190c62c603f80be4d258269d6d6d0a810b70305a835a14c54358aae8efa213e8"
+  },
+  "independent_zip_readback": false,
+  "scope": "job logs and artifact metadata",
+  "revision2": {
+    "validated_commit": "a495a66f826ea8c68e0bde6afdf24f6f7a9174d2",
+    "run": 49614328951,
+    "job": 152791942446,
+    "conclusion": "success",
+    "summary": {
+      "status": "PASS_BOUNDED_STATIC_FRONTIERS",
+      "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+      "prior_cold_stop": "6601E684",
+      "constructor_callee": "6600377F",
+      "results": {
+        "initializer_extended": {
+          "instructions": 32,
+          "edges": 33,
+          "stops": [],
+          "returns": [
+            "6600380D"
+          ],
+          "calls": [
+            {
+              "va": 1711290289,
+              "bytes": "ff15c8100066",
+              "target": null,
+              "memory_displacement": 1711280328
+            },
+            {
+              "va": 1711290319,
+              "bytes": "ff15d0100066",
+              "target": null,
+              "memory_displacement": 1711280336
+            }
+          ],
+          "structural_closure": true
+        },
+        "constructor_callee": {
+          "instructions": 12,
+          "edges": 12,
+          "stops": [
+            [
+              "6601B84E",
+              "outside_ranges"
+            ]
+          ],
+          "returns": [
+            "660037A3"
+          ],
+          "calls": [
+            {
+              "va": 1711290257,
+              "bytes": "e8a7f6ffff",
+              "target": 1711287869,
+              "memory_displacement": null
+            }
+          ],
+          "structural_closure": false
+        },
+        "constructor_callee_extended": {
+          "instructions": 14,
+          "edges": 14,
+          "stops": [],
+          "returns": [
+            "660037A3"
+          ],
+          "calls": [
+            {
+              "va": 1711290257,
+              "bytes": "e8a7f6ffff",
+              "target": 1711287869,
+              "memory_displacement": null
+            }
+          ],
+          "structural_closure": true
+        },
+        "helper_66002E3D": {
+          "instructions": 7,
+          "edges": 7,
+          "stops": [],
+          "returns": [
+            "66002E57"
+          ],
+          "calls": [],
+          "structural_closure": true
+        }
+      },
+      "actual_com_receiver_proven": false,
+      "methodlinks_base_proven": false,
+      "descriptor_stream_producer_proven": false,
+      "dsx_pending": 23,
+      "semantic_equivalence_certified": false
+    },
+    "artifact": {
+      "id": 16913713971,
+      "size": 3832,
+      "digest": "sha256:b0c202ce495ea645c033676f67b9fd53d7c1272b7afc137134e99335a471a0fc"
+    },
+    "independent_zip_readback": false,
+    "scope": "job logs and artifact metadata"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "baseline": "6f1de6166558d813a173a4df6fe8de579a16b157",
+  "validated_commit": "30030f9ff042786e4cbd78e7315356db521e7ab0",
+  "run": 49613544736,
+  "job": 152789127051,
+  "status": "PASS_STRUCTURAL_AUDIT",
+  "synthetic_tests_passed": 6,
+  "files": 2041,
+  "unique_blobs": 1279,
+  "bytes": 81929332,
+  "sha256_coverage": 2041,
+  "issues": {
+    "csv_variable_row_width_review": 2,
+    "empty_file": 3
+  },
+  "artifact": {
+    "id": 16915775823,
+    "digest": "sha256:5dcb6f3d0ebda98255f0d9a9b72477108d712bec45cb99f16217a14d4652ac37",
+    "size": 161652
+  },
+  "independent_zip_readback": false,
+  "vbp": {
+    "files": 13,
+    "local_source_references": 272,
+    "missing": 0,
+    "external": 0
+  },
+  "csv_original_comparison": {
+    "rows": 31,
+    "matching_before": 30,
+    "delimiter_defect": "SSLstBar.ocx: unquoted semicolon in usage field",
+    "hash_defect": {
+      "file": "ctrlPainel.ocx",
+      "old": "c4171d9e50eb3aa2a246cb85dc262cbceba2806",
+      "original_git_blob": "c4171d9e50eb3aa4cfe016d1a478ea44be3b24a4",
+      "original_bytes": 61440
+    },
+    "corrections_proposed": 2,
+    "paths": [
+      "decompiler/02_CODIGO_RECUPERADO/COM/INVENTARIO_BINARIOS.csv",
+      "decompiler/vb decompiler/REFERENCIAS/02_CODIGO_RECUPERADO/COM/INVENTARIO_BINARIOS.csv"
+    ],
+    "post_correction_ci_observed": true
+  },
+  "semantic_equivalence_certified": false,
+  "dsx_pending": 23,
+  "post_correction": {
+    "validated_commit": "407f3a24aec8b8c5ef2f87c4570eed01ebca7122",
+    "run": 49613814806,
+    "job": 152790090847,
+    "status": "PASS",
+    "files": 2046,
+    "unique_blobs": 1284,
+    "bytes": 82187917,
+    "issues": {
+      "empty_file": 3
+    },
+    "com_inventory_rows_verified": 31,
+    "identical_copies": 2,
+    "artifact": {
+      "id": 16914682728,
+      "size": 323632,
+      "digest": "sha256:e336c44e332485f5114d572c22cd6803e745d6a0fab23dc6523b167acca7b906"
+    },
+    "independent_zip_readback": false
+  }
+}

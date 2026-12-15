@@ -1,0 +1,584 @@
+#!/usr/bin/env python3
+"""Static TLS allocation, local field provenance and wrapper CFG audit."""
+import argparse
+import json
+import pathlib
+import struct
+import sys
+
+import capstone as cs
+from capstone.x86_const import X86_OP_MEM, X86_OP_IMM, X86_REG_INVALID
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "decompiler/35_P0_STARTUP_STORAGE"))
+from startup_storage import PEImage, blob, require, own, import_at
+from review import raw_rel32, rd32
+
+def hx(v):
+    return f"{v:08X}"
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--out", required=True, type=pathlib.Path)
+    a = p.parse_args()
+    out = a.out.resolve()
+    require(not out.is_relative_to(ROOT) and not out.exists(), "fresh external output")
+    out.mkdir(parents=True)
+    rt = PEImage(ROOT / "decompiler/sorteio_original/MSVBVM60.DLL")
+    require(blob(rt) == "794c35890febf980e4d86402a72bb58d83139110", "original blob")
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
+    def direct(site, target):
+        b = rt.read_raw(site, 5)
+        require(b[0] == 0xe8 and (site+5+struct.unpack_from("<i", b, 1)[0]) & 0xffffffff == target, "edge "+hx(site))
+    for site, target in [(0x66093AB4,0x660729C0),(0x66072E1C,0x66072CD6),
+                         (0x660036AB,0x660037A6),(0x66072A01,0x660036F0),
+                         (0x66072D0A,0x660036F0),(0x66072A50,0x66003810),
+                         (0x66072D5D,0x66003810)]:
+        direct(site,target)
+    require(import_at(rt,0x660010D0) == ("kernel32.dll","HeapAlloc"), "HeapAlloc IAT")
+    require(rt.read_raw(0x660037FA,3) == bytes.fromhex("89462c"), "field write")
+    require(rt.read_raw(0x6600589E,3) == bytes.fromhex("8b402c"), "field read")
+    specs = {
+        "initializer": (0x660037A6, [(0x660037A6,0x66003810),(0x6601E684,0x6601E704)]),
+        "startup": (0x66003634, [(0x66003634,0x660036F0),(0x6601E9DB,0x6601EA80)]),
+        "wrapper_a": (0x660729C0, [(0x660729C0,0x66072A6D)]),
+        "wrapper_b": (0x66072CD6, [(0x66072CD6,0x66072DC0)]),
+        "helper_a": (0x660724AD, [(0x660724AD,0x66072513)]),
+        "helper_b": (0x660723CA, [(0x660723CA,0x660724AD)]),
+        "getter_existing": (0x660034EB, [(0x660034EB,0x6600352C),(0x6601EB7A,0x6601EBB0)]),
+        "cleanup_a": (0x6600EDD0, [(0x6600EDD0,0x6600EE63),(0x6601EB83,0x6601EC30)]),
+        "cleanup_b": (0x6600EE63, [(0x6600EE63,0x6600EF63),(0x6601E68B,0x6601E790)]),
+        "factory": (0x6606E3BC, [(0x6606E3BC,0x6606E544)]),
+        "accessor": (0x6606E544, [(0x6606E544,0x6606E581)]),
+        "accessor_followup": (0x6606E581, [(0x6606E581,0x6606E681)]),
+        "accessor_fallback": (0x66044F4B, [(0x66044F4B,0x66045180)]),
+        "reader": (0x66005887, [(0x66005887,0x660058C0)]),
+        "setter": (0x66003810, [(0x66003810,0x6600384E)]),
+    }
+    def fmt(va, raw):
+        i = next(md.disasm(bytes.fromhex(raw), va))
+        imp = None
+        if i.group(cs.CS_GRP_CALL) and i.operands and i.operands[0].type == X86_OP_MEM:
+            m = i.operands[0].mem
+            if m.base == X86_REG_INVALID and m.index == X86_REG_INVALID:
+                try:
+                    imp = list(import_at(rt,m.disp & 0xffffffff))
+                except (ValueError,struct.error):
+                    pass
+        fields = [{"operand":j,"base":i.reg_name(o.mem.base),"index":i.reg_name(o.mem.index),
+                   "displacement":o.mem.disp,"access":o.access}
+                  for j,o in enumerate(i.operands) if o.type == X86_OP_MEM and o.mem.disp in (0x2c,0x30,0xebc)]
+        return dict(va=hx(va),bytes=raw,instruction=i.mnemonic+" "+i.op_str,imported_call=imp,fields=fields)
+    flows = {}
+    for name,(entry,ranges) in specs.items():
+        f = own.structural_cfg(rt,entry,ranges,budget=1024)
+        flows[name] = dict(instructions=[fmt(va,b) for va,b in sorted(f["instructions"].items())],
+                           edges=[[hx(x),hx(y)] for x,y in f["edges"]],
+                           stops=[[hx(x),y] for x,y in f["stops"]],
+                           returns=[hx(x) for x in f["returns"]],calls=f["calls"],
+                           budget_exhausted=f["budget_exhausted"])
+    require(not flows["initializer"]["stops"], "initializer regression")
+    require(any(x["va"]=="660037CF" and x["imported_call"]==["kernel32.dll","HeapAlloc"] for x in flows["initializer"]["instructions"]), "allocation")
+    # Reader and incoming caller sites are known instruction boundaries, not presumed function entries.
+    windows = {}
+    for name,start,end in [("reader_suffix",0x66005887,0x660058B0),
+                           ("incoming_a",0x66093AB4,0x66093AE4),
+                           ("incoming_b",0x66072E1C,0x66072E4C),
+                           ("accessor_caller_suffix",0x6604B0C1,0x6604B105),
+                           ("startup_reader_suffix",0x660035FF,0x66003634)]:
+        windows[name] = [fmt(i.address,bytes(i.bytes).hex()) for i in md.disasm(rt.read_raw(start,end-start),start)]
+    targets = ["660037A6","66003810","660729C0","66072CD6","66005887","660724AD","660723CA","660034EB"]
+    refs = raw_rel32(rt,targets)
+    summary = dict(status="PASS_BOUNDED_TLS_ALLOCATION_AUDIT",source_blob=blob(rt),
+                   flows={n:dict(instructions=len(f["instructions"]),edges=len(f["edges"]),stops=f["stops"],returns=f["returns"],budget_exhausted=f["budget_exhausted"]) for n,f in flows.items()},
+                   raw_rel32_candidates=refs,local_field_accesses={n:[x for x in f["instructions"] if x["fields"]] for n,f in flows.items()},
+                   actual_com_receiver_proven=False,actual_context_alias_proven=False,
+                   methodlinks_base_proven=False,descriptor_stream_producer_proven=False,dsx_pending=23)
+    # Classify raw rel32 opcodes and immediate successor instructions. No caller
+    # boundary / alias proof is inferred from a candidate or a suffix decode.
+    reader_candidates = []
+    for site_hex in refs["66005887"]:
+        site = int(site_hex,16)
+        raw = rt.read_raw(site,5)
+        require(raw[0] in (0xe8,0xe9), "raw candidate opcode")
+        tail = [fmt(i.address,bytes(i.bytes).hex()) for i in md.disasm(rt.read_raw(site+5,20),site+5)]
+        reader_candidates.append(dict(site=site_hex,opcode="CALL" if raw[0]==0xe8 else "JMP",
+                                      suffix=tail[:4],boundary_proven=False))
+    # Independent code-root candidates: exact rel32 targets in executable
+    # sections whose first bytes are a conventional EBP frame prologue.
+    # Neither raw source encodings nor prologues certify function ownership.
+    from bisect import bisect_right
+    from collections import defaultdict
+    roots = defaultdict(list)
+    pe = struct.unpack_from("<I", rt.data, 60)[0]
+    sec = pe + 24 + struct.unpack_from("<H", rt.data, pe+20)[0]
+    executable = []
+    for idx in range(struct.unpack_from("<H",rt.data,pe+6)[0]):
+        off = sec+40*idx
+        rva,n,raw_off = struct.unpack_from("<III",rt.data,off+12)
+        flags = struct.unpack_from("<I",rt.data,off+36)[0]
+        if flags & 0x20000000:
+            executable.append((rt.base+rva,rt.data[raw_off:raw_off+n]))
+    for base,raw in executable:
+        pos=0
+        while (j:=raw.find(b"\xe8",pos)) >= 0:
+            pos=j+1
+            if j+5>len(raw): continue
+            target=(base+j+5+struct.unpack_from("<i",raw,j+1)[0]) & 0xffffffff
+            if base<=target<=base+len(raw)-3 and raw[target-base:target-base+3]==b"\x55\x8b\xec":
+                roots[target].append(base+j)
+    sorted_roots=sorted(roots)
+    cached={}
+    proven_roots={name:int(spec[0]) for name,spec in specs.items()}
+    root_reports=[]
+    for row in reader_candidates:
+        site=int(row["site"],16)
+        hits=[]
+        for name,f in flows.items():
+            if any(c["va"]==site and c["target"]==0x66005887 for c in f["calls"]):
+                hits.append(dict(root=hx(proven_roots[name]),kind="existing_review_root",name=name))
+        end=bisect_right(sorted_roots,site)
+        for entry in reversed(sorted_roots[max(0,end-6):end]):
+            if site-entry>4096: continue
+            if entry not in cached:
+                f=own.structural_cfg(rt,entry,[(entry,entry+4096)],budget=1500)
+                cached[entry]=f
+            f=cached[entry]
+            if any(c["va"]==site and c["target"]==0x66005887 for c in f["calls"]):
+                hits.append(dict(root=hx(entry),kind="raw_rel32_target_ebp_prologue_candidate",
+                                 incoming_raw_refs=len(roots[entry]),stops=len(f["stops"]),
+                                 budget_exhausted=f["budget_exhausted"]))
+        row["rooted_observations"]=hits
+        row["structural_candidate_reached"]=bool(hits)
+        row["boundary_proven"]=any(h["kind"]=="existing_review_root" for h in hits)
+    summary["reader_root_review"] = dict(raw_sites=len(reader_candidates),
+        reached_from_reviewed_roots=sum(x["boundary_proven"] for x in reader_candidates),
+        reached_from_candidate_roots=sum(x["structural_candidate_reached"] for x in reader_candidates),
+        no_root_hit=sum(not x["structural_candidate_reached"] for x in reader_candidates),
+        candidate_root_count=len(cached),owner_identity_proven=False,
+        scope="bounded direct CFG from reviewed or raw rel32/prologue candidate roots")
+    direct(0x6606E551,0x66005887)
+    direct(0x6604B0C1,0x6606E544)
+    require(rt.read_raw(0x6606E525,6)==bytes.fromhex("8981bc0e0000"),"factory EBC write")
+    require(rt.read_raw(0x6606E55D,6)==bytes.fromhex("8b80bc0e0000"),"accessor EBC read")
+    summary["ebc_bridge"] = dict(factory_writer="6606E525",accessor_reader="6606E55D",
+        accessor_reader_call="6606E551",accessor_incoming_call="6604B0C1",
+        payload_bytes=0xEC0,field_end=0xEBC+4,field_fits_payload=True,
+        actual_context_alias_proven=False,actual_receiver_proven=False)
+    # Targeted owner search, including frame-less functions: raw call target
+    # and aligned pointer-cell candidates within 512 bytes of the accessor caller.
+    target_site=0x6604B0C1
+    owner_seeds=defaultdict(set)
+    for base,raw in executable:
+        pos=0
+        while (j:=raw.find(b"\xe8",pos)) >= 0:
+            pos=j+1
+            if j+5>len(raw): continue
+            dest=(base+j+5+struct.unpack_from("<i",raw,j+1)[0]) & 0xffffffff
+            if target_site-512<=dest<=target_site:
+                owner_seeds[dest].add("raw_call_target")
+    for rva,n,off in rt.raw_sections:
+        raw=rt.data[off:off+n]
+        for j in range((-rva)%4,len(raw)-3,4):
+            dest=struct.unpack_from("<I",raw,j)[0]
+            if target_site-512<=dest<=target_site:
+                owner_seeds[dest].add("aligned_pointer_cell")
+    owner_hits=[]
+    for entry,origins in sorted(owner_seeds.items()):
+        f=own.structural_cfg(rt,entry,[(entry,entry+2048)],budget=1024)
+        if not any(c["va"]==target_site and c["target"]==0x6606E544 for c in f["calls"]): continue
+        listing=[fmt(v,b) for v,b in sorted(f["instructions"].items())]
+        owner_hits.append(dict(entry=hx(entry),origins=sorted(origins),instructions=len(listing),
+                               edges=len(f["edges"]),stops=[[hx(x),y] for x,y in f["stops"]],
+                               budget_exhausted=f["budget_exhausted"],listing=listing))
+    summary["accessor_owner_candidates"] = dict(seeds=len(owner_seeds),
+        hits=[{k:v for k,v in h.items() if k!="listing"} for h in owner_hits],
+        actual_owner_proven=False)
+    (out/"accessor_owner_candidates.json").write_text(json.dumps(owner_hits,indent=2)+"\n")
+    for h in owner_hits:
+        for row in h["listing"]:
+            print("owner_candidate_"+h["entry"],json.dumps(row,separators=(",",":")))
+    summary["factory_and_followup_raw_refs"] = raw_rel32(rt,["6606E3BC","6606E544","6606E581","66044F4B"])
+    import uuid
+    summary["factory_guid_cells"] = {hx(va):str(uuid.UUID(bytes_le=rt.read_raw(va,16))) for va in (0x660307C0,0x6601A0F0)}
+    # Record exact pointer cells, not merely a matching value. Adjacent words
+    # are context only and do not by themselves identify a vtable or installer.
+    pointer_cells=[]
+    pointer_bytes=struct.pack("<I",0x6604B0AA)
+    for rva,n,off in rt.raw_sections:
+        raw=rt.data[off:off+n]
+        for j in range((-rva)%4,len(raw)-3,4):
+            if raw[j:j+4]!=pointer_bytes: continue
+            cell=rt.base+rva+j
+            neighbors=[dict(va=hx(rt.base+rva+k),value=hx(struct.unpack_from("<I",raw,k)[0]))
+                       for k in range(max(0,j-16),min(len(raw)-3,j+20),4)]
+            pointer_cells.append(dict(cell=hx(cell),neighbors=neighbors))
+    require(pointer_cells,"owner pointer cells")
+    summary["accessor_owner_pointer_cells"]=pointer_cells
+    # A raw factory call candidate is revalidated as a direct instruction
+    # encoding; search bounded possible owner roots independently.
+    direct(0x66068F65,0x6606E3BC)
+    all_call_targets=defaultdict(list)
+    for base,raw in executable:
+        pos=0
+        while (j:=raw.find(b"\xe8",pos))>=0:
+            pos=j+1
+            if j+5>len(raw): continue
+            dest=(base+j+5+struct.unpack_from("<i",raw,j+1)[0])&0xffffffff
+            if base<=dest<base+len(raw):
+                all_call_targets[dest].append(base+j)
+    all_aligned_targets=defaultdict(list)
+    for rva,n,off in rt.raw_sections:
+        raw=rt.data[off:off+n]
+        for j in range((-rva)%4,len(raw)-3,4):
+            dest=struct.unpack_from("<I",raw,j)[0]
+            if any(base<=dest<base+len(data) for base,data in executable):
+                all_aligned_targets[dest].append(rt.base+rva+j)
+    union=sorted(set(all_call_targets)|set(all_aligned_targets))
+    extra_cache={}
+    def candidate_hits(site,dest,max_distance=2048,limit=12):
+        hits=[]
+        end=bisect_right(union,site)
+        for entry in reversed(union[max(0,end-limit):end]):
+            if entry==site or site-entry>max_distance: continue
+            if entry not in extra_cache:
+                extra_cache[entry]=own.structural_cfg(rt,entry,[(entry,entry+4096)],budget=1500)
+            f=extra_cache[entry]
+            if any(c["va"]==site and c["target"]==dest for c in f["calls"]):
+                hits.append(dict(entry=hx(entry),incoming_raw_calls=len(all_call_targets[entry]),
+                    aligned_pointer_cells=[hx(v) for v in all_aligned_targets[entry]],
+                    instructions=len(f["instructions"]),edges=len(f["edges"]),
+                    stops=[[hx(v),reason] for v,reason in f["stops"]],
+                    budget_exhausted=f["budget_exhausted"]))
+        return hits
+    factory_owners=candidate_hits(0x66068F65,0x6606E3BC,4096,24)
+    for h in factory_owners:
+        f=extra_cache[int(h["entry"],16)]
+        for va,b in sorted(f["instructions"].items()):
+            if abs(va-0x66068F65)<=80:
+                print("factory_owner_"+h["entry"],json.dumps(fmt(va,b),separators=(",",":")))
+    residual=[r for r in reader_candidates if not r["structural_candidate_reached"]]
+    for row in residual:
+        row["expanded_root_observations"]=candidate_hits(int(row["site"],16),0x66005887)
+    recovered=sum(bool(r["expanded_root_observations"]) for r in residual)
+    summary["expanded_reader_roots"]=dict(previously_unreached=len(residual),
+        new_candidate_hits=recovered,remaining_no_hit=len(residual)-recovered,
+        additional_roots_examined=len(extra_cache),actual_owner_proven=False)
+    summary["factory_caller_review"]=dict(site="66068F65",target="6606E3BC",
+        owner_candidates=factory_owners,actual_owner_proven=False)
+    # Cross-check the previous association audit, rather than treating the
+    # already known type-20 path as a newly recovered runtime observation.
+    assoc=json.loads((ROOT/"decompiler/36_P0_ASSOCIATION_FACTORY/evidence.json").read_text())
+    for addr in ("66068EFE","660099B4","6604DE99"):
+        if addr in assoc["rt_locks"]:
+            data=bytes.fromhex(assoc["rt_locks"][addr])
+            require(rt.read_raw(int(addr,16),len(data))==data,"association lock "+addr)
+    for site,target in [(0x66068E7B,0x66068EFE),(0x66068F27,0x660099B4),
+                        (0x6601BAA7,0x6604DE99),(0x6604DE9C,0x66009A5E)]:
+        direct(site,target)
+    assoc_flows={}
+    for name in ("host_creation","nonnull_allocator","type20_constructor","type20_init"):
+        ranges=assoc["ranges"][name]
+        f=own.structural_cfg(rt,ranges[0][0],ranges,budget=2048)
+        assoc_flows[name]=dict(entry=hx(f["entry"]),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            budget_exhausted=f["budget_exhausted"])
+    summary["association_revalidation"]=dict(cfg=assoc_flows,host_caller="66068E7B",
+        descriptor_call="66068F27",type20_constructor="6604DE99",
+        type20_main_table="66028A80",type20_secondary_table="660289D0",
+        conditional_static_path=True,actual_receiver_proven=False)
+    # Determine the contiguous run of executable pointer cells around the
+    # confirmed cell. A run is not itself a vtable boundary.
+    def is_exec(v):
+        return any(b<=v<b+len(raw) for b,raw in executable)
+    anchor=0x660288FC
+    require(rd32(rt,anchor)==0x6604B0AA,"owner cell")
+    lo=hi=anchor
+    for _ in range(256):
+        if not is_exec(rd32(rt,lo-4)): break
+        lo-=4
+    for _ in range(256):
+        if not is_exec(rd32(rt,hi+4)): break
+        hi+=4
+    table_values={v:rd32(rt,v) for v in range(lo,hi+4,4)}
+    # Identify exact immediate instruction encodings with an absolute pointer
+    # in the contiguous run. Try bounded backwards decode at each raw reference.
+    # Only direct MOV mem,imm can be a store; MOV reg,imm needs later def-use.
+    refs_to_run=defaultdict(list)
+    for base,raw in executable:
+        for offset in range(len(raw)-3):
+            val=struct.unpack_from("<I",raw,offset)[0]
+            if val not in table_values: continue
+            site=base+offset
+            for start in range(max(base,site-8),site):
+                window=raw[start-base:start-base+15]
+                i=next(md.disasm(window,start,count=1),None)
+                if i is None or i.mnemonic!="mov" or len(i.operands)!=2: continue
+                if i.operands[1].type!=X86_OP_IMM or i.imm_size!=4 or i.address+i.imm_offset!=site: continue
+                if (i.operands[1].imm&0xffffffff)!=val: continue
+                dest=i.operands[0]
+                kind="direct_memory_store" if dest.type==X86_OP_MEM else "register_load"
+                refs_to_run[val].append(dict(site=hx(start),imm_site=hx(site),kind=kind,
+                    instruction=i.mnemonic+" "+i.op_str,bytes=bytes(i.bytes).hex(),
+                    base_reg=i.reg_name(dest.mem.base) if dest.type==X86_OP_MEM else None,
+                    displacement=dest.mem.disp if dest.type==X86_OP_MEM else None))
+    # Corroborate memory stores from bounded direct CFGs starting at raw call
+    # or aligned pointer seeds. Keep candidate roots distinct from proven ABI.
+    def roots_for_instruction(site,expected):
+        hits=[]
+        end=bisect_right(union,site)
+        for entry in reversed(union[max(0,end-32):end]):
+            if site-entry>2048: continue
+            if entry not in extra_cache:
+                extra_cache[entry]=own.structural_cfg(rt,entry,[(entry,entry+4096)],budget=1500)
+            f=extra_cache[entry]
+            if f["instructions"].get(site)==expected:
+                hits.append(dict(root=hx(entry),instructions=len(f["instructions"]),
+                    stops=[[hx(a),b] for a,b in f["stops"]],
+                    incoming_raw_calls=len(all_call_targets[entry]),
+                    aligned_pointer_cells=[hx(v) for v in all_aligned_targets[entry]]))
+        return hits
+    table_refs=[]
+    for base,rr in sorted(refs_to_run.items()):
+        for row in rr:
+            row["candidate_roots"]=roots_for_instruction(int(row["site"],16),row["bytes"])
+            row["base_candidate"]=hx(base)
+            row["slot_for_anchor"]=anchor-base if base<=anchor else None
+            table_refs.append(row)
+    summary["owner_table_review"]=dict(anchor=hx(anchor),target=hx(table_values[anchor]),
+        pointer_run_start=hx(lo),pointer_run_end=hx(hi),pointer_cells=len(table_values),
+        direct_store_candidates=[r for r in table_refs if r["kind"]=="direct_memory_store"],
+        register_load_candidates=[r for r in table_refs if r["kind"]=="register_load"],
+        installed_base_runtime_proven=False)
+    (out/"owner_table.json").write_text(json.dumps(dict(cells={hx(k):hx(v) for k,v in table_values.items()},
+        references=table_refs),indent=2)+"\n")
+    # Broader bounded search only for the previously unclassified candidates.
+    last=[r for r in residual if not r["expanded_root_observations"]]
+    for row in last:
+        row["third_root_observations"]=candidate_hits(int(row["site"],16),0x66005887,8192,48)
+    third=sum(bool(r["third_root_observations"]) for r in last)
+    summary["third_reader_review"]=dict(previously_unreached=len(last),new_candidate_hits=third,
+        remaining_no_hit=len(last)-third,total_reached=len(reader_candidates)-len(last)+third,
+        actual_owner_proven=False)
+    # Pin the observed installers and inspect the full rooted constructor.
+    stores=[(0x6604A275,"c706a0880266"),(0x6604A27B,"c7460490880266"),
+        (0x6604A282,"c7460c80880266"),(0x6604A289,"c7461070880266"),
+        (0x6604A290,"c7461458880266")]
+    ctor=own.structural_cfg(rt,0x6604A263,[(0x6604A263,0x6604A330)],budget=256)
+    for site,expected in stores:
+        require(ctor["instructions"].get(site)==expected,"rooted installer "+hx(site))
+    require(0x660288A0+0x5C==anchor,"slot arithmetic")
+    constructor_refs=raw_rel32(rt,["6604A263"])
+    constructor_owners=[]
+    for ss in constructor_refs["6604A263"]:
+        site=int(ss,16)
+        hit=candidate_hits(site,0x6604A263,8192,48)
+        descriptor_hit=[]
+        for name in ("host_creation","nonnull_allocator","type20_constructor","type20_init"):
+            ranges=assoc["ranges"][name]
+            f=own.structural_cfg(rt,ranges[0][0],ranges,budget=2048)
+            if any(c["va"]==site and c["target"]==0x6604A263 for c in f["calls"]):
+                descriptor_hit.append(name)
+                for v,b in sorted(f["instructions"].items()):
+                    if abs(v-site)<100:
+                        print("descriptor_ctor_caller_"+name,json.dumps(fmt(v,b),separators=(",",":")))
+        for h in hit:
+            f=extra_cache[int(h["entry"],16)]
+            for v,b in sorted(f["instructions"].items()):
+                if abs(v-site)<100:
+                    print("ctor_owner_"+h["entry"],json.dumps(fmt(v,b),separators=(",",":")))
+        constructor_owners.append(dict(site=ss,root_candidates=hit,association_cfg_hits=descriptor_hit))
+    summary["owner_constructor_review"]=dict(entry="6604A263",instructions=len(ctor["instructions"]),
+        edges=len(ctor["edges"]),stops=[[hx(v),r] for v,r in ctor["stops"]],
+        budget_exhausted=ctor["budget_exhausted"],calls=ctor["calls"],incoming=constructor_owners,
+        main_table="660288A0",slot_candidate=0x5c,
+        runtime_instance_proven=False)
+    for v,b in sorted(ctor["instructions"].items()):
+        print("owner_constructor",json.dumps(fmt(v,b),separators=(",",":")))
+    # Candidate cold fragments: seed only destinations of raw direct branches
+    # or conventional prologues. A hit is weaker than a function-root hit.
+    branch_targets=defaultdict(set)
+    for base,raw in executable:
+        for j in range(len(raw)-5):
+            op=raw[j]
+            if op==0xe9:
+                dest=(base+j+5+struct.unpack_from("<i",raw,j+1)[0])&0xffffffff
+            elif op==0x0f and 0x80<=raw[j+1]<=0x8f:
+                dest=(base+j+6+struct.unpack_from("<i",raw,j+2)[0])&0xffffffff
+            elif op==0xeb or 0x70<=op<=0x7f:
+                dest=base+j+2+struct.unpack_from("<b",raw,j+1)[0]
+            else:
+                continue
+            if base<=dest<base+len(raw):
+                branch_targets[dest].add(base+j)
+    branch_seeds=sorted(branch_targets)
+    remaining=[r for r in last if not r["third_root_observations"]]
+    fragment_cache={}
+    for row in remaining:
+        site=int(row["site"],16)
+        end=bisect_right(branch_seeds,site)
+        hits=[]
+        for entry in reversed(branch_seeds[max(0,end-40):end]):
+            if entry==site or site-entry>512: continue
+            if entry not in fragment_cache:
+                fragment_cache[entry]=own.structural_cfg(rt,entry,[(entry,entry+1024)],budget=512)
+            f=fragment_cache[entry]
+            if any(c["va"]==site and c["target"]==0x66005887 for c in f["calls"]):
+                hits.append(dict(entry=hx(entry),incoming_raw_branch_count=len(branch_targets[entry]),
+                    instructions=len(f["instructions"]),stops=len(f["stops"]),
+                    budget_exhausted=f["budget_exhausted"]))
+        row["cold_fragment_candidates"]=hits
+    summary["reader_fragment_review"]=dict(sites=len(remaining),
+        sites_with_candidate_fragment=sum(bool(r["cold_fragment_candidates"]) for r in remaining),
+        fragment_roots_examined=len(fragment_cache),function_owner_proven=False,
+        scope="raw branch destination only; does not increase function-root coverage")
+    # Confirm the callback cells and preserve the distinction between a
+    # proposed 0x40-byte record layout and a proved dispatch.
+    direct(0x6604A313,0x6604A263)
+    direct(0x6604A26E,0x66044389)
+    direct(0x6604A2C0,0x6604A218)
+    allocator=own.structural_cfg(rt,0x6604A2DC,[(0x6604A2DC,0x6604A334)],budget=256)
+    require(any(c["va"]==0x6604A313 and c["target"]==0x6604A263 for c in allocator["calls"]),"allocator edge")
+    require(not allocator["stops"] and not allocator["budget_exhausted"],"allocator closure")
+    require(rt.read_raw(0x6604A2F1,5)==bytes.fromhex("68a0010000"),"allocation size")
+    require(rt.read_raw(0x6604A32E,2)==bytes.fromhex("8901"),"out publication")
+    records=[]
+    clsid="3d5c6bf2-69a3-11d0-b393-00a0c9055d8e"
+    for cell in (0x6610E3E4,0x6610E424):
+        require(rd32(rt,cell)==0x6604A2DC,"callback cell "+hx(cell))
+        base=cell-0x14
+        fields=[]
+        for address in range(base,base+0x40,4):
+            value=rd32(rt,address)
+            fields.append(dict(offset=address-base,va=hx(address),value=hx(value),
+                points_to_code=is_exec(value),literal_references=[hx(v) for v in own.raw_refs(rt,address)]))
+        guid_at_base=str(uuid.UUID(bytes_le=rt.read_raw(base,16)))
+        records.append(dict(callback_cell=hx(cell),candidate_base=hx(base),
+            candidate_guid=guid_at_base,equals_de_clsid=(guid_at_base==clsid),fields=fields,
+            layout_proven=False))
+    helper_review={}
+    for name,entry,limit in [("base_helper",0x66044389,0x66044789),
+                              ("derived_helper",0x6604A218,0x6604A263)]:
+        f=own.structural_cfg(rt,entry,[(entry,limit)],budget=1024)
+        helper_review[name]=dict(entry=hx(entry),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            calls=f["calls"],budget_exhausted=f["budget_exhausted"])
+        for va,b in sorted(f["instructions"].items()):
+            print("owner_"+name,json.dumps(fmt(va,b),separators=(",",":")))
+    summary["owner_callback_review"]=dict(allocator_cfg=dict(instructions=len(allocator["instructions"]),
+        edges=len(allocator["edges"]),stops=allocator["stops"]),record_candidates=records,
+        helpers=helper_review,actual_dispatch_proven=False)
+    (out/"callback_records.json").write_text(json.dumps(records,indent=2)+"\n")
+    # Decode exact references to candidate record bases and their +38 cells,
+    # retaining roots and operand positions; do not equate raw bytes with xrefs.
+    record_xrefs=[]
+    for literal,operand_site in [(0x6610E410,0x6605B93D),(0x6610E3D0,0x6605B94C),
+                                  (0x6610E408,0x66002D2E),(0x6610E448,0x66002D39)]:
+        require(rd32(rt,operand_site)==literal,"record raw ref "+hx(operand_site))
+        decoded=[]
+        for start in range(operand_site-10,operand_site):
+            i=next(md.disasm(rt.read_raw(start,15),start,count=1),None)
+            if i is None: continue
+            imm=i.imm_size==4 and i.address+i.imm_offset==operand_site
+            disp=i.disp_size==4 and i.address+i.disp_offset==operand_site
+            if not (imm or disp): continue
+            row=fmt(start,bytes(i.bytes).hex())
+            row["operand_kind"]="immediate" if imm else "displacement"
+            row["roots"]=roots_for_instruction(start,row["bytes"])
+            decoded.append(row)
+            for hit in row["roots"]:
+                f=extra_cache[int(hit["root"],16)]
+                for v,b in sorted(f["instructions"].items()):
+                    if abs(v-start)<=90:
+                        print("record_root_"+hit["root"],json.dumps(fmt(v,b),separators=(",",":")))
+        record_xrefs.append(dict(literal=hx(literal),operand_site=hx(operand_site),decodes=decoded))
+    callbacks={}
+    for name,entry,limit in [("callback10",0x6604A455,0x6604AA00),
+                              ("callback18",0x6604A334,0x6604A348),
+                              ("callback18_target",0x6604A348,0x6604A455),
+                              ("selector",0x6605B922,0x6605B952),
+                              ("metadata_builder",0x6600811E,0x6600899A)]:
+        ranges=[(entry,limit)]
+        if name=="metadata_builder": ranges.append((0x6601C675,0x6601C720))
+        f=own.structural_cfg(rt,entry,ranges,budget=4096)
+        listing=[fmt(v,b) for v,b in sorted(f["instructions"].items())]
+        callbacks[name]=dict(entry=hx(entry),instructions=len(listing),edges=len(f["edges"]),
+            stops=[[hx(v),r] for v,r in f["stops"]],calls=f["calls"],
+            returns=[hx(v) for v in f["returns"]],budget_exhausted=f["budget_exhausted"])
+        for row in listing:
+            print(name,json.dumps(row,separators=(",",":")))
+    # Check the known indexed type table as an independent source of record
+    # addresses. A matching cell is static evidence, not the invocation.
+    table_candidates=[]
+    for record in (0x6610E3D0,0x6610E410,0x6610DCB8,0x6610DCF8):
+        cells=[]
+        for index in range(0x2b):
+            va=0x6601A2C0+index*4
+            if rd32(rt,va)==record:
+                cells.append(dict(index=index,cell=hx(va)))
+        table_candidates.append(dict(record=hx(record),indexed_cells=cells,
+             raw_refs=[hx(v) for v in own.raw_refs(rt,record)]))
+    summary["record_consumer_review"]=dict(xrefs=record_xrefs,callbacks=callbacks,
+        indexed_table=table_candidates,actual_dispatch_proven=False)
+    (out/"record_consumers.json").write_text(json.dumps(summary["record_consumer_review"],indent=2)+"\n")
+    # Record selection and builder chain. Record identity after builder
+    # requires def-use, not merely the presence of +14 memory operands.
+    direct(0x6605B943,0x6600811E)
+    direct(0x6604A340,0x6604A348)
+    selector_incoming=raw_rel32(rt,["6605B922"])
+    selector_owners=[]
+    for ss in selector_incoming["6605B922"]:
+        site=int(ss,16)
+        hits=candidate_hits(site,0x6605B922,8192,48)
+        selector_owners.append(dict(site=ss,hits=hits))
+        for h in hits:
+            f=extra_cache[int(h["entry"],16)]
+            for va,b in sorted(f["instructions"].items()):
+                if abs(va-site)<=80:
+                    print("record_selector_owner_"+h["entry"],json.dumps(fmt(va,b),separators=(",",":")))
+    builder=own.structural_cfg(rt,0x6600811E,[(0x6600811E,0x6600899A),(0x6601C675,0x6601C720)],budget=4096)
+    field_candidates=[]
+    for va,b in sorted(builder["instructions"].items()):
+        i=next(md.disasm(bytes.fromhex(b),va))
+        if any(o.type==X86_OP_MEM and o.mem.disp in (0x10,0x14,0x18,0x38) for o in i.operands):
+            field_candidates.append(fmt(va,b))
+    summary["record_builder_review"]=dict(selector_incoming=selector_owners,
+        field_candidates=field_candidates,scope="displacement only, not proven record alias",
+        callback14_dispatch_proven=False)
+    (out/"record_builder.json").write_text(json.dumps(summary["record_builder_review"],indent=2)+"\n")
+    direct(0x6601F88E,0x6605B922)
+    # Backward branch targets are candidate fragment roots, not function owners.
+    selector_fragments=[]
+    site=0x6601F88E
+    end=bisect_right(branch_seeds,site)
+    for entry in reversed(branch_seeds[max(0,end-64):end]):
+        if entry==site or site-entry>512: continue
+        f=own.structural_cfg(rt,entry,[(entry,entry+1024)],budget=512)
+        if any(c["va"]==site and c["target"]==0x6605B922 for c in f["calls"]):
+            selector_fragments.append(dict(entry=hx(entry),instructions=len(f["instructions"]),
+                edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+                incoming_branch_sites=[hx(v) for v in sorted(branch_targets[entry])]))
+            for va,b in sorted(f["instructions"].items()):
+                if abs(va-site)<=64:
+                    print("selector_fragment_"+hx(entry),json.dumps(fmt(va,b),separators=(",",":")))
+    summary["selector_fragment_review"]=dict(site=hx(site),hits=selector_fragments,
+        function_owner_proven=False)
+    # Map cold exits back to main function, independently of field aliases.
+    summary["builder_cold_edges"]=[[hx(a),hx(b)] for a,b in builder["edges"]
+        if a>=0x6601C675 and a<0x6601C720 or b>=0x6601C675 and b<0x6601C720]
+    summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
+    summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
+    (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
+    for n,v in (("summary",summary),("flows",flows),("windows",windows)):
+        (out/(n+".json")).write_text(json.dumps(v,indent=2)+"\n")
+    print(json.dumps(summary,separators=(",",":")))
+    for name,f in flows.items():
+        for i in f["instructions"]:
+            print(name,json.dumps(i,separators=(",",":")))
+    for name,ins in windows.items():
+        for i in ins:
+            print(name,json.dumps(i,separators=(",",":")))
+
+if __name__ == "__main__":
+    main()

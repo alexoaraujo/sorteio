@@ -1,4 +1,17 @@
-# SORTEIO — engenharia reversa e reconstrução (duas passagens estáticas)
+# SORTEIO — engenharia reversa e reconstrução
+
+## Estado atual — 15/12/2026
+
+A documentação abaixo preserva as duas primeiras passagens como registro histórico; suas afirmações sobre ausência de binários publicados e cobertura de diretórios não descrevem a árvore atual. A branch passou a conter `sorteio_original/`, `MDAC_TYP_extraido/`, `utilitários/` e `vb decompiler/`, além das etapas incrementais 15–46. Não publicar novos binários ou dados privados.
+
+- [Inventário integral e revisão](47_INTEGRAL_AUDIT/README.md) — 2.041 arquivos no commit-base, 1.279 blobs distintos.
+- [Inventário por caminho](47_INTEGRAL_AUDIT/baseline_git_inventory.csv).
+- [Roadmap de recuperação](21_RECOVERY_CONTROL/roadmap.json) e [checkpoint Marco 05](21_RECOVERY_CONTROL/marco05_checkpoint.json).
+- [Último ponto semântico](15_SORTEIO_EXE/ULTIMO_PONTO.md), [dashboard](42_PARALLEL_MILESTONES/DASHBOARD.md) e [workflow 49 readback](46_P0_TLS_CONTEXT_WRITER/readback.json).
+- [Política Codex Cloud](CODEX_CLOUD/README.md): AWS_ONLY / CLOUD_ONLY / FREE_ONLY / PLAN_ONLY.
+- Estados do roadmap: 01–04 PASS; 05, 07–09, 11–12 PARTIAL; 06 e 10 BLOCKED. O inventário não certifica recuperação semântica ou equivalência.
+
+## Registro histórico — duas passagens estáticas
 
 Esta pasta consolida duas passagens de análise estática do `Loto.7z` e evidências adicionais da branch `audit/sorteio-readonly-20261212` do repositório `alexoaraujo/sorteio`.
 
