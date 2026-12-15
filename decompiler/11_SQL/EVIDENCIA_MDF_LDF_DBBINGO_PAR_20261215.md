@@ -99,3 +99,19 @@ Relatório completo: [RECONCILIACAO_CATALOGO_SQLSERVER_NEON_DBBINGO_20261215.md]
 Scripts:
 - [VALIDAR_NEON_CATALOGO_DBBINGO_READONLY_20261215.sql](VALIDAR_NEON_CATALOGO_DBBINGO_READONLY_20261215.sql)
 - [CHECKDB_DBBINGO_AUDIT_COM_RESUMO_SQLSERVER2008R2.sql](CHECKDB_DBBINGO_AUDIT_COM_RESUMO_SQLSERVER2008R2.sql)
+
+## 9. Joins de aplicação recuperados no código Gerencial
+
+A análise do arquivo original/descompilado `alexoaraujo/loto/Gerencial/Gerencial.bas`, branch `loto`, blob SHA `f99358d5a888170a9496b21c73d8aff05ab415a6`, recuperou joins explícitos de:
+- `GanhadoresRodada.ID_Rodada` com `Rodadas.ID_Rodada`;
+- `GanhadoresRodada.Cd_Jogador` com `JOGADOR.CD_JOGADOR`;
+- `TransFinan.Cd_Jogador` com `JOGADOR.CD_JOGADOR`;
+- `TransFinan.Cd_Pagador` com `CadConta.Cd_Conta`;
+- `TransFinan.Cd_Franquia` com `CadFranquia.Cd_Franquia`;
+- `TransFinan.Cd_UsuLiberacao` com `USUARIOS.CD_USUARIO`.
+
+O código de `BolasRodada` seleciona por `ID_Rodada`, filtra canceladas e ordena por `BolaNum`. Isso é evidência de consulta, não declaração de FK ou chave composta.
+
+A matriz detalhada, com referências de linha e tipos/nulabilidade, está em [MATRIZ_RELACIONAMENTOS_LOGICOS_GERENCIAL_SORTEIO_20261215.md](MATRIZ_RELACIONAMENTOS_LOGICOS_GERENCIAL_SORTEIO_20261215.md). O profiling de unicidade e órfãos, em SELECTs, está em [VALIDAR_RELACIONAMENTOS_DADOS_READONLY_SQLSERVER2008R2.sql](VALIDAR_RELACIONAMENTOS_DADOS_READONLY_SQLSERVER2008R2.sql).
+
+**Estado:** joins de aplicação recuperados; PK/FK/UNIQUE/índices formais não constam no catálogo; profiling dos dados pendente. Neon permanece sem alterações.
