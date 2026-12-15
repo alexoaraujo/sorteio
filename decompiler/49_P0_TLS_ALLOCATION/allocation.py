@@ -632,6 +632,35 @@ def main():
         scope="literal and stack operand observations only",
         callback14_dispatch_proven=False)
     (out/"record_comparison_extended.json").write_text(json.dumps(summary["record_comparison_extended"],indent=2)+"\n")
+    # Targeted continuation: the local metadata return is not an object
+    # identity proof. Preserve the observed store and trace downstream calls.
+    direct(0x6601C6A8,0x6605BADB)
+    direct(0x66008AC8,0x66008AF9)
+    direct(0x66008ADA,0x6600899A)
+    require(builder["instructions"].get(0x66008239)=="8933","record pointer store")
+    require(builder["instructions"].get(0x66008833)=="8bc3","metadata return")
+    require(rd32(rt,0x6610F614)==0x660444E9,"alternate factory cell")
+    downstream={}
+    for name,entry,ranges in [
+        ("association_allocator",0x66008AF9,[(0x66008AF9,0x66008D68)]),
+        ("collection_insert",0x6600899A,assoc["ranges"]["insertion"]),
+        ("metadata_initializer",0x6605BADB,[(0x6605BADB,0x6605BDDB)]),
+        ("alternative_factory",0x660444E9,[(0x660444E9,0x66044600)])]:
+        f=own.structural_cfg(rt,entry,ranges,budget=2048)
+        indirect=[]
+        for va,b in sorted(f["instructions"].items()):
+            i=next(md.disasm(bytes.fromhex(b),va))
+            if i.group(cs.CS_GRP_CALL) and i.operands and i.operands[0].type==X86_OP_MEM:
+                indirect.append(fmt(va,b))
+            print("record_downstream_"+name,json.dumps(fmt(va,b),separators=(",",":")))
+        downstream[name]=dict(entry=hx(entry),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            calls=f["calls"],returns=[hx(v) for v in f["returns"]],
+            indirect_candidates=indirect,budget_exhausted=f["budget_exhausted"])
+    summary["record_downstream_review"]=dict(routines=downstream,
+        metadata_store="66008239",metadata_return="66008833",
+        actual_callback14_dispatch_proven=False,actual_receiver_proven=False)
+    (out/"record_downstream_review.json").write_text(json.dumps(summary["record_downstream_review"],indent=2)+"\n")
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
