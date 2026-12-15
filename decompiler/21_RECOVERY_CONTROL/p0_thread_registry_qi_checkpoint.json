@@ -809,5 +809,48 @@
     "revised_path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/REVISAO_DE_METHODLINKS_INIT_REV2.md",
     "revised_blob": "0c6eee249952f4b3d95ff7b126b361559184f9ee",
     "status": "RESTORED_PINNED_BLOB_CI_PENDING"
+  },
+  "msderun_payload_prologue": {
+    "status": "STATIC_PROLOGUE_OBSERVED_CI_PENDING",
+    "source_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "source_artifact": 16839779956,
+    "source_artifact_sha256": "20bf8e0dae7477980398344e2064c1c67506c8d35fea4976782cf7ff838c5207",
+    "header_va": "0042848F",
+    "payload_start": "0042849B",
+    "payload_end_exclusive": "0042C073",
+    "payload_bytes": 15320,
+    "prologue_dwords": [
+      0,
+      1,
+      34,
+      0
+    ],
+    "first_entry": "004284AB",
+    "last_inventory_entry": "0042BF2D",
+    "inventory_entries": 35,
+    "connection_entries": 1,
+    "command_entries": 34,
+    "third_group_count": 0,
+    "parser_targets": [
+      "572030D7",
+      "5720306C"
+    ],
+    "runtime_load_confirmed": false,
+    "semantic_status": "PARTIAL"
+  },
+  "com_global_custody_revalidation": {
+    "status": "PASS_RESTORED_CUSTODY",
+    "run": 49461054634,
+    "job": 152257923397,
+    "artifact_id": 16841054219,
+    "size": 33996552,
+    "published_sha256": "5b12732b6f8b277844de582a1e98f72b973da33a4bfa763b823abe84aa441af6",
+    "independent_zip_readback": false,
+    "calls": 124538,
+    "vtable_candidates": 19656,
+    "historical_overlaps": 505,
+    "phase_checkpoints": 42,
+    "new_confirmed_receivers": 0,
+    "new_confirmed_dsx_calls": 0
   }
 }

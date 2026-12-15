@@ -82,6 +82,16 @@ def main():
     first=next(x for x in dsx if x["name"].casefold()=="conbingo"); first_va=num(first["pe_va"])
     verify(checks,"first embedded DSX command follows stream header",first_va==0x004284AB and first_va-header_va==0x1C,
            {"first_command":f"{first_va:08X}","header":f"{header_va:08X}"})
+    # Read the four DWORDs consumed by the decompiled persistence parser.
+    payload_start=header_va+12
+    payload_end=payload_start+payload
+    prologue=struct.unpack("<IIII",exe.read(payload_start,16))
+    verify(checks,"payload prologue DWORDs",prologue==(0,1,34,0),list(prologue))
+    verify(checks,"entire payload raw-backed",len(exe.read(payload_start,payload))==payload,payload)
+    verify(checks,"embedded inventory matches parser counts",len(dsx)==prologue[1]+prologue[2],len(dsx))
+    addresses=[num(r["pe_va"]) for r in dsx]
+    verify(checks,"entries ordered inside declared payload",addresses==sorted(set(addresses)) and all(payload_start+16<=x<payload_end for x in addresses),[f"{x:08X}" for x in addresses])
+    verify(checks,"entry identities unique",len({num(r["dispid"]) for r in dsx})==len(dsx),len(dsx))
     load_type=next(x for x in funcs if x["member"]=="Load"); init_type=next(x for x in funcs if x["member"]=="Init")
     summary={"status":"PASS_STATIC_RESOURCE_STREAM_FORMAT","source":{"msderun_sha256":ms.sha(),"sorteio_sha256":exe.sha()},
       "persiststorage":{"iid":iid,"vtable_va":f"{storage_va:08X}","load_va":f"{storage[6]:08X}","save_va":f"{storage[7]:08X}","qi_anchor":"57204B63","constructor":"57204517"},
@@ -89,6 +99,7 @@ def main():
       "persiststreaminit":{"vtable_va":f"{persist_va:08X}","load_va":f"{persist[5]:08X}","load_reads_istream":True},
       "storage_stream":{"method":"IStorage::OpenStream candidate","name":stream_name,"callsite":"57204EBF","mode":"00000010"},
       "resource":{"descriptor_va":"0040D8FC","pointer_field":"0040D944","resource_va":f"{resource:08X}","header_va":f"{header_va:08X}","magic":f"{magic:08X}","version":f"{version:08X}","declared_payload_size":f"{payload:08X}","first_dsx_command":f"{first_va:08X}"},
+      "payload_prologue":{"start_va":f"{payload_start:08X}","end_exclusive_va":f"{payload_end:08X}","dwords":list(prologue),"inventory_entries":len(dsx),"scope":"static bytes and inventory agreement, not successful deserialization"},
       "abi_discrepancy":{"status":"RESOLVED_WRONG_INTERFACE_ATTRIBUTION","hidden_typelib_load_argc":load_type["argc"],"hidden_typelib_init_argc":init_type["argc"],"storage_load_ret_cleanup_bytes":8,"storage_save_ret_cleanup_bytes":12,"hidden_native_implementation_unproven":True},
       "runtime_callsite_confirmed":False,"actual_sorteio_external_receiver_confirmed":False,"semantic_status":"PARTIAL","checks":checks}
     a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
