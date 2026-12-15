@@ -35,27 +35,28 @@ def main():
     ms=PE(root/"decompiler/sorteio_original/MSDERUN.DLL"); exe=PE(root/"decompiler/sorteio_original/Sorteio.exe")
     verify(checks,"MSDERUN PE32 image base",ms.image_base==0x57200000,f"{ms.image_base:08X}")
     verify(checks,"Sorteio PE32 image base",exe.image_base==0x00400000,f"{exe.image_base:08X}")
-    hidden_va=0x57212678; persist_va=0x572126A0
-    hidden=[ms.dword(hidden_va+4*i) for i in range(9)]
-    hidden_expected=[0x57205808,0x57205812,0x5720581C,0x57205826,0x57205830,0x57204E9C,0x57204EA7,0x57204F62,0x57204F6A]
-    verify(checks,"_HDataEnvironment vtable bytes",hidden==hidden_expected,[f"{x:08X}" for x in hidden])
+    storage_va=0x57212678; persist_va=0x572126A0
+    storage=[ms.dword(storage_va+4*i) for i in range(10)]
+    storage_expected=[0x57205808,0x57205812,0x5720581C,0x57205826,0x57205830,0x57204E9C,0x57204EA7,0x57204F62,0x57204F6A,0x57204C31]
+    verify(checks,"IPersistStorage ten vtable slots",storage==storage_expected,[f"{x:08X}" for x in storage])
     persist=[ms.dword(persist_va+4*i) for i in range(9)]
     persist_expected=[0x572057EA,0x572057F4,0x572057FE,0x57204C36,0x57204EA1,0x57204C4C,0x57204F62,0x57204E9C,0x57204C31]
     verify(checks,"IPersistStreamInit vtable bytes",persist==persist_expected,[f"{x:08X}" for x in persist])
     layout=rows(root/"decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_MSDERUN_OBJECT_LAYOUT.csv")
     layout_map={num(x["offset"]):num(x["vtable"]) for x in layout}
     verify(checks,"object +48 IPersistStreamInit",layout_map.get(0x48)==persist_va,layout_map)
-    verify(checks,"object +4C hidden interface",layout_map.get(0x4C)==hidden_va,layout_map)
+    verify(checks,"object +4C IPersistStorage",layout_map.get(0x4C)==storage_va,layout_map)
+    iid=str(uuid.UUID(bytes_le=ms.read(0x57213060,16))).upper()
+    verify(checks,"IPersistStorage IID",iid=="0000010A-0000-0000-C000-000000000046",iid)
+    verify(checks,"QI compares IID and selects +4C",ms.read(0x57204B63,26)==bytes.fromhex("390d60302157751b6a10bf603021575933dbf3a6750d8bca83c24c"),"57204B63")
+    verify(checks,"constructor installs IPersistStorage",ms.read(0x57204517,7)==bytes.fromhex("c7464c78262157"),"57204517")
     tlb=json.loads((root/"decompiler/15_SORTEIO_EXE/03_CONTRATOS/MSDERUN_TYPELIB_ORIGINAL.json").read_text(encoding="utf-8"))
     h=next(x for x in tlb["types"] if x["name"]=="_HDataEnvironment")
     verify(checks,"TypeLib _HDataEnvironment IID",h["iid"]=="C0E45033-5775-11D0-B388-00A0C9055D8E",h)
     funcs=[x for x in tlb["funcs"] if x["interface"]=="_HDataEnvironment"]
-    target_by_name={"Recordsets":hidden[3],"Connections":hidden[4],"Commands":hidden[5],"Load":hidden[6],"Init":hidden[7],"AboutBox":hidden[8]}
-    for f in funcs:
-        absolute=0x0C+int(f["slot"],16); slot=absolute//4
-        verify(checks,f"TypeLib slot {f['member']}",hidden[slot]==target_by_name[f["member"]],
-               {"typeinfo_relative_slot":f["slot"],"absolute_vtable_offset":f"{absolute:02X}","target":f"{hidden[slot]:08X}"})
-    verify(checks,"hidden Load entry",ms.read(0x57204EA7,3)==bytes.fromhex("558bec"),ms.read(0x57204EA7,8).hex())
+    verify(checks,"distinct hidden TypeLib IID",h["iid"]!=iid,h["iid"])
+    # No native target is inferred from the unrelated TypeLib relative slots.
+    verify(checks,"IPersistStorage Load entry",ms.read(0x57204EA7,3)==bytes.fromhex("558bec"),ms.read(0x57204EA7,8).hex())
     verify(checks,"IStorage::OpenStream slot call",ms.read(0x57204EBF,3)==bytes.fromhex("ff5110"),ms.read(0x57204EBF,3).hex())
     stream_name=ms.read(0x57215068,34).decode("utf-16-le").rstrip("\0")
     verify(checks,"named storage stream",stream_name=="RuntimeSaveStream",stream_name)
@@ -64,8 +65,11 @@ def main():
     verify(checks,"IPersistStreamInit::Load reads IStream",ms.read(0x57204C63,3)==bytes.fromhex("ff500c"),ms.read(0x57204C63,3).hex())
     verify(checks,"loader checks stream magic",ms.read(0x57204C6E,7)==bytes.fromhex("817dd817340827"),ms.read(0x57204C6E,7).hex())
     verify(checks,"loader checks stream version",ms.read(0x57204C77,7)==bytes.fromhex("817ddc01000200"),ms.read(0x57204C77,7).hex())
-    verify(checks,"hidden Init/Save stub returns E_NOTIMPL",ms.read(0x57204F62,8)==bytes.fromhex("b801400080c20c00"),ms.read(0x57204F62,8).hex())
-    verify(checks,"hidden Load stack cleanup",ms.read(0x57204EE5,3)==bytes.fromhex("c20800"),ms.read(0x57204EE5,3).hex())
+    verify(checks,"IPersistStorage Save / IPersistStreamInit Save returns E_NOTIMPL",ms.read(0x57204F62,8)==bytes.fromhex("b801400080c20c00"),ms.read(0x57204F62,8).hex())
+    verify(checks,"IPersistStorage Load stack cleanup",ms.read(0x57204EE5,3)==bytes.fromhex("c20800"),ms.read(0x57204EE5,3).hex())
+    verify(checks,"IPersistStorage InitNew ret8",ms.read(0x57204E9C,5)==bytes.fromhex("33c0c20800"),"57204E9C")
+    verify(checks,"IPersistStorage SaveCompleted ret8",ms.read(0x57204F6A,8)==bytes.fromhex("b801400080c20800"),"57204F6A")
+    verify(checks,"IPersistStorage HandsOffStorage ret4",ms.read(0x57204C31,5)==bytes.fromhex("33c0c20400"),"57204C31")
     descriptor=0x0040D8FC; resource=exe.dword(descriptor+0x48)
     verify(checks,"descriptor resource pointer",resource==0x004283EC,f"{resource:08X}")
     clsid=str(uuid.UUID(bytes_le=exe.read(descriptor+0x30,16))).upper()
@@ -80,11 +84,12 @@ def main():
            {"first_command":f"{first_va:08X}","header":f"{header_va:08X}"})
     load_type=next(x for x in funcs if x["member"]=="Load"); init_type=next(x for x in funcs if x["member"]=="Init")
     summary={"status":"PASS_STATIC_RESOURCE_STREAM_FORMAT","source":{"msderun_sha256":ms.sha(),"sorteio_sha256":exe.sha()},
-      "hidden_interface":{"iid":h["iid"],"vtable_va":f"{hidden_va:08X}","load_va":f"{hidden[6]:08X}","init_va":f"{hidden[7]:08X}"},
+      "persiststorage":{"iid":iid,"vtable_va":f"{storage_va:08X}","load_va":f"{storage[6]:08X}","save_va":f"{storage[7]:08X}","qi_anchor":"57204B63","constructor":"57204517"},
+      "hidden_interface":{"iid":h["iid"],"native_vtable_confirmed":False},
       "persiststreaminit":{"vtable_va":f"{persist_va:08X}","load_va":f"{persist[5]:08X}","load_reads_istream":True},
       "storage_stream":{"method":"IStorage::OpenStream candidate","name":stream_name,"callsite":"57204EBF","mode":"00000010"},
       "resource":{"descriptor_va":"0040D8FC","pointer_field":"0040D944","resource_va":f"{resource:08X}","header_va":f"{header_va:08X}","magic":f"{magic:08X}","version":f"{version:08X}","declared_payload_size":f"{payload:08X}","first_dsx_command":f"{first_va:08X}"},
-      "abi_discrepancy":{"typelib_load_argc":load_type["argc"],"raw_load_ret_cleanup_bytes":8,"typelib_init_argc":init_type["argc"],"raw_init_ret_cleanup_bytes":12,"requires_targeted_decompilation":True},
+      "abi_discrepancy":{"status":"RESOLVED_WRONG_INTERFACE_ATTRIBUTION","hidden_typelib_load_argc":load_type["argc"],"hidden_typelib_init_argc":init_type["argc"],"storage_load_ret_cleanup_bytes":8,"storage_save_ret_cleanup_bytes":12,"hidden_native_implementation_unproven":True},
       "runtime_callsite_confirmed":False,"actual_sorteio_external_receiver_confirmed":False,"semantic_status":"PARTIAL","checks":checks}
     a.out.parent.mkdir(parents=True,exist_ok=True); a.out.write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in summary.items() if k!="checks"},indent=2))

@@ -717,9 +717,6 @@
   },
   "msderun_resource_stream": {
     "status": "PASS_STATIC_FORMAT_LINK",
-    "hidden_vtable": "57212678",
-    "hidden_load": "57204EA7",
-    "hidden_init": "57204F62",
     "persiststreaminit_vtable": "572126A0",
     "persiststreaminit_load": "57204C4C",
     "resource_descriptor": "0040D8FC",
@@ -729,22 +726,37 @@
     "version": "00020001",
     "payload_size": "00003BD8",
     "runtime_callsite_confirmed": false,
-    "abi_discrepancy": true
+    "abi_discrepancy": false,
+    "persiststorage_vtable": "57212678",
+    "persiststorage_load": "57204EA7",
+    "persiststorage_save": "57204F62",
+    "hidden_native_vtable_confirmed": false,
+    "abi_discrepancy_status": "RESOLVED_WRONG_INTERFACE_ATTRIBUTION"
   },
   "objective9_static_status": "PASS_STATIC_FORMAT_LINK",
   "objective9_runtime_status": "PENDING",
   "msderun_resource_stream_validation": {
-    "status": "STATIC_STEP_PASS_GHIDRA_FAILED",
-    "run": 49451349599,
-    "job": 152225343709,
-    "artifact_id": 16838047305,
-    "published_sha256": "366bd2c93738d409de69ccc4664702b59e41b348816abdd90e117aecd94590f6",
+    "status": "PASS_PREVIOUS_VALIDATOR_AND_GHIDRA",
+    "run": 49451609428,
+    "job": 152226177845,
+    "artifact_id": 16838342012,
+    "size": 6635,
+    "published_sha256": "fac3a6ce3714f8dbbfbe18764f9be46c317aa93c348b18d77a1b41b2a5ac322f",
     "independent_zip_readback": false,
-    "ghidra_error": "project directory not found",
+    "previous_checks": 29,
+    "previous_interface_attribution_superseded": true,
     "runtime_callsite_confirmed": false
   },
   "methodlinks_scope": {
-    "status": "RAW_SCAN_CI_PENDING",
+    "status": "PASS_POINTERS_AND_NEGATIVE_SCOPE",
+    "run": 49451609503,
+    "job": 152226178245,
+    "artifact_id": 16837509855,
+    "size": 730,
+    "published_sha256": "7608d530494a645f5848dec5a7284b401d4fe3b5b0091c97a867a34bf3e9f383",
+    "independent_zip_readback": false,
+    "pointers": 122,
+    "objects": 10,
     "candidate_base": "0040EAB0",
     "literal_base_references": 0,
     "raw_disp32_calls": [
@@ -754,5 +766,22 @@
     ],
     "env_default_iid_calls": 0,
     "actual_base_confirmed": false
+  },
+  "msderun_persiststorage_identity": {
+    "status": "STATIC_IDENTITY_CONFIRMED",
+    "interface": "IPersistStorage",
+    "iid": "0000010A-0000-0000-C000-000000000046",
+    "iid_va": "57213060",
+    "qi_anchor": "57204B63",
+    "constructor": "57204517",
+    "object_offset": "4C",
+    "vtable": "57212678",
+    "slots": 10,
+    "load": "57204EA7",
+    "save": "57204F62",
+    "hidden_native_vtable_confirmed": false,
+    "abi_discrepancy_status": "RESOLVED_WRONG_INTERFACE_ATTRIBUTION",
+    "corrected_validator_ci": "PENDING",
+    "runtime_callsite_confirmed": false
   }
 }

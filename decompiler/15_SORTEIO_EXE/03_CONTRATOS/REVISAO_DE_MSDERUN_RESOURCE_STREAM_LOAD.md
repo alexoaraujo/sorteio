@@ -1,3 +1,5 @@
+> **Correção de 15/12/2026:** a atribuição histórica de 57212678 a _HDataEnvironment foi refutada por QueryInterface. Leia a correção ao final deste documento; o contrato atual é IPersistStorage.
+
 # MSDERUN — vínculo estático entre recurso embutido e persistência
 
 ## Vtables originais
@@ -35,3 +37,9 @@ A ordem da vtable, os destinos originais, a chamada IStorage::OpenStream → IPe
 Há uma discrepância ABI a resolver: o TypeLib descreve _HDataEnvironment.Load com três parâmetros e Init com um, enquanto os destinos de vtable apresentam limpezas de pilha ret 8 e ret 0Ch, respectivamente. Não normalizar nem corrigir o TypeLib por inferência. A análise Ghidra focada foi adicionada para decompilar 57204EA7, 57204F62 e 57204C4C.
 
 O objetivo 9 recebe status PASS_STATIC_FORMAT_LINK, mas continua aberto quanto ao callsite/runtime. Objetivo 6 continua sendo a primeira fronteira P0 não encerrada; objetivos 7–11 não são promovidos.
+
+
+## 15/12/2026 — correção de identidade COM e readback CI
+A vtable 57212678 é IPersistStorage (IID 0000010A-0000-0000-C000-000000000046), não _HDataEnvironment. Prova independente dos slots: bytes originais em 57213060 = 0A01000000000000C000000000000046; QI 57204B63 = 390D60302157751B6A10BF603021575933DBF3A6750D8BCA83C24C compara o GUID e seleciona objeto+4C; construtor 57204517 = C7464C78262157 instala a tabela. Dez slots confirmados nos bytes, incluindo +24 HandsOffStorage. Load +18=57204EA7 ret8 (this,IStorage*); Save +1C=57204F62 ret0C (this,IStorage*,BOOL) retorna E_NOTIMPL. InitNew +14=57204E9C ret8; SaveCompleted +20=57204F6A ret8/E_NOTIMPL; HandsOffStorage +24=57204C31 ret4. A aparente divergência de ABI era atribuição indevida da TypeLib de outra interface. O IID oculto permanece documentado, mas seu destino nativo não está provado. Ver DE_MSDERUN_IPERSISTSTORAGE_VTABLE.csv; CSV HIDDEN anterior é hipótese refutada. Referência de ABI: https://learn.microsoft.com/en-us/windows/win32/api/objidl/nn-objidl-ipersiststorage. O vínculo estático RuntimeSaveStream -> IPersistStreamInit::Load e cabeçalho do recurso permanece válido; produtor efetivo e instância do Sorteio não observados.
+
+CI 49451609428/job 152226177845: 29/29 verificações do validador anterior PASS, Ghidra e arquivos obrigatórios PASS, artefato 16838342012, 6635 bytes, SHA-256 publicado fac3a6ce3714f8dbbfbe18764f9be46c317aa93c348b18d77a1b41b2a5ac322f; não implica identidade da interface (os antigos testes de slots eram tautológicos). CI 49451609503/job 152226178245: 122 ponteiros/10 objetos PASS; 3 candidatos FF /2 disp32, nenhum com IID default de envJogoBingo; base 0040EAB0 não demonstrada. Artefato 16837509855, 730 bytes, SHA-256 publicado 7608d530494a645f5848dec5a7284b401d4fe3b5b0091c97a867a34bf3e9f383. ZIPs não rehashados. Validador corrigido nesta revisão, CI nova pendente. Primeiro objetivo não encerrado 6; 23 DSX pendentes; nenhuma promoção runtime ou alteração dos binários/banco/autorização.

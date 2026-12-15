@@ -27,7 +27,7 @@ public class MSDERUNLoadInit extends HeadlessScript {
         StringBuilder instructions = new StringBuilder("target_va\taddress\tbytes\tmnemonic\toperands\tflow\n");
         StringBuilder references = new StringBuilder("target_va\tfrom_va\tfrom_function\treference_type\tprimary\n");
         long[] rvas = {0x4EA7L, 0x4F62L, 0x4C4CL};
-        String[] labels = {"HDataEnvironment_Load", "HDataEnvironment_Init_IPersistStream_Save", "IPersistStreamInit_Load"};
+        String[] labels = {"IPersistStorage_Load", "IPersistStorage_Save_IPersistStreamInit_Save", "IPersistStreamInit_Load"};
         boolean requiredOk = true;
         DecompInterface decomp = new DecompInterface();
         if (!decomp.openProgram(currentProgram)) throw new IllegalStateException("DecompInterface openProgram failed");
