@@ -827,6 +827,17 @@
       "dsx_pending": 23,
       "evaluations_executed": 0,
       "original_objectives_6_7": "OPEN"
+    },
+    "alternative_compiler": {
+      "name": "twinBASIC",
+      "arch": "win32",
+      "scope": "3 isolated partial Lote A adapters, 12 new checks, not original VB6 suite",
+      "workflow": ".github/workflows/52-sorteio-twinbasic-lote-a.yml",
+      "source_commit": "12cdcfc26431a2977f1730bec66be0c6e9b69502",
+      "harness_commit": "0c98fbfd6514222a537dc6d6b7ae07a5225ec4b8",
+      "status": "PENDING_READBACK",
+      "certified_files": 0,
+      "original_vb6_evaluations": 0
     }
   }
 }
