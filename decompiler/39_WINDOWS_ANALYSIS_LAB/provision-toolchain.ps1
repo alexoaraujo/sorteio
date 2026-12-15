@@ -40,14 +40,22 @@ $x32 = Get-ChildItem -LiteralPath (Join-Path $OutDir 'tools\x32dbg') -Filter 'x3
 if (-not $x32) { throw 'x32dbg.exe not found in the verified official release.' }
 $manifest.tools.x32dbg = @{ source='https://github.com/x64dbg/x64dbg'; release=$release.tag_name; asset=$asset.name; sha256=$xactual; executable=$x32.FullName }
 
-$winget = Get-Command winget.exe -ErrorAction SilentlyContinue
-if (-not $winget) { throw 'WinGet is unavailable on this Windows image; cannot verify WinDbg installation.' }
-$wg = Start-Process -FilePath $winget.Source -ArgumentList @('install','--id','Microsoft.WinDbg','--exact','--silent','--accept-package-agreements','--accept-source-agreements') -Wait -PassThru -NoNewWindow
-if ($wg.ExitCode -ne 0) { throw "WinDbg WinGet installation failed with exit code $($wg.ExitCode)." }
-$windbgPackage = Get-AppxPackage -Name 'Microsoft.WinDbg' | Select-Object -First 1
-if (-not $windbgPackage) { $windbgPackage = Get-AppxPackage -AllUsers -Name 'Microsoft.WinDbg' | Select-Object -First 1 }
-if (-not $windbgPackage) { throw 'WinDbg installation returned success but the Microsoft.WinDbg package is not registered.' }
-$manifest.tools.windbg = @{ package='Microsoft.WinDbg'; version=$windbgPackage.Version.ToString(); package_full_name=$windbgPackage.PackageFullName; install_location=$windbgPackage.InstallLocation; source='Microsoft WinGet / Microsoft Learn' }
+$sdkSetup = Join-Path $env:RUNNER_TEMP 'winsdksetup.exe'
+Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/?linkid=2389013' -OutFile $sdkSetup
+$sdkSigner = Assert-MicrosoftSignature -Path $sdkSetup -Label 'Windows SDK debugger installer'
+$sdkProc = Start-Process -FilePath $sdkSetup -ArgumentList '/features OptionId.WindowsDesktopDebuggers /q /norestart /ceip off' -Wait -PassThru -NoNewWindow
+if ($sdkProc.ExitCode -notin @(0,3010)) { throw "Windows SDK Debugging Tools installation failed with exit code $($sdkProc.ExitCode)." }
+$debuggerRoot = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\Debuggers'
+$windbg32 = Join-Path $debuggerRoot 'x86\windbg.exe'
+$windbg64 = Join-Path $debuggerRoot 'x64\windbg.exe'
+$deadline = (Get-Date).AddMinutes(3)
+do {
+  if ((Test-Path -LiteralPath $windbg32) -and (Test-Path -LiteralPath $windbg64)) { break }
+  Start-Sleep -Seconds 5
+} while ((Get-Date) -lt $deadline)
+if (-not (Test-Path -LiteralPath $windbg32)) { throw 'WinDbg x86 was not installed by Windows SDK Debugging Tools.' }
+if (-not (Test-Path -LiteralPath $windbg64)) { throw 'WinDbg x64 was not installed by Windows SDK Debugging Tools.' }
+$manifest.tools.windbg = @{ package='Windows SDK Debugging Tools'; sdk_installer_signer=$sdkSigner; installer_exit_code=$sdkProc.ExitCode; x86=$windbg32; x64=$windbg64; x86_version=(Get-Item $windbg32).VersionInfo.FileVersion; x64_version=(Get-Item $windbg64).VersionInfo.FileVersion; source='Microsoft Windows SDK / OptionId.WindowsDesktopDebuggers' }
 
 $procZip = Join-Path $env:RUNNER_TEMP 'ProcessMonitor.zip'
 Invoke-WebRequest -Uri 'https://download.sysinternals.com/files/ProcessMonitor.zip' -OutFile $procZip
