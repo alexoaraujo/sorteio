@@ -35,6 +35,16 @@ def main():
                         if absolute or immediate:
                             dec[hx(i.address)]={"va":hx(i.address),"bytes":bytes(i.bytes).hex(),"instruction":i.mnemonic+" "+i.op_str,"kind":"absolute_mem" if absolute else "immediate","read":bool(o.access&cs.CS_AC_READ),"write":bool(o.access&cs.CS_AC_WRITE)}
                 refs[label].append({"operand_location":hx(base+off),"candidate_decodes":list(dec.values())})
+    # Decode forward from each exact indirect CALL encoding to the allocator.
+    # This is local instruction evidence, not a proven function root or path.
+    allocation_windows=[]
+    for r in refs["TlsAlloc"]:
+        for c in r["candidate_decodes"]:
+            if c["bytes"]!="ff15"+struct.pack("<I",imports["TlsAlloc"]).hex():continue
+            site=int(c["va"],16)
+            listing=[{"va":hx(i.address),"bytes":bytes(i.bytes).hex(),"instruction":i.mnemonic+" "+i.op_str}
+                     for i in md.disasm(img.read_raw(site,96),site)]
+            allocation_windows.append({"site":hx(site),"listing":listing})
     # Recheck an exact known helper; do not infer writer from a literal occurrence.
     require(img.read_raw(0x66005887,8)==bytes.fromhex("8b410483f8ff741a"),"helper index read")
     require(img.read_raw(0x66005890,6)==bytes.fromhex("ff15b8100066"),"helper TLS call")
@@ -42,7 +52,7 @@ def main():
     f=own.structural_cfg(img,0x66005887,[(0x66005887,0x660058B8)],budget=128)
     require(not f["stops"] and not f["budget_exhausted"],"helper closure")
     require(any(c["va"]=="66005890" for r in refs["TlsGetValue"] for c in r["candidate_decodes"]),"scan positive control")
-    summary={"status":"PASS_TLS_REFERENCE_INVENTORY","source_blob":blob(img),"imports":{k:hx(v) for k,v in imports.items()},"raw_operand_counts":{k:len(v) for k,v in refs.items()},"direct_index_write_candidates":[c for r in refs["tls_index_field"] for c in r["candidate_decodes"] if c["kind"]=="absolute_mem" and c["write"]],"selector_candidate_sites":[c for r in refs["context_selector"] for c in r["candidate_decodes"] if c["kind"]=="immediate"],"helper":{"entry":"66005887","iat":"TlsGetValue","index":"selector+4","thread_context":"TLS value+2C","cfg":[len(f["instructions"]),len(f["edges"])]},"runtime_tls_index_writer_confirmed":False,"actual_com_receiver_confirmed":False,"dsx_pending":23,"scope":"raw operand matches and possible instruction boundaries; register-computed references not excluded"}
+    summary={"status":"PASS_TLS_REFERENCE_INVENTORY","source_blob":blob(img),"imports":{k:hx(v) for k,v in imports.items()},"raw_operand_counts":{k:len(v) for k,v in refs.items()},"direct_index_write_candidates":[c for r in refs["tls_index_field"] for c in r["candidate_decodes"] if c["kind"]=="absolute_mem" and c["write"]],"selector_candidate_sites_count":sum(c["kind"]=="immediate" for r in refs["context_selector"] for c in r["candidate_decodes"]),"allocation_windows":allocation_windows,"helper":{"entry":"66005887","iat":"TlsGetValue","index":"selector+4","thread_context":"TLS value+2C","cfg":[len(f["instructions"]),len(f["edges"])]},"runtime_tls_index_writer_confirmed":False,"actual_com_receiver_confirmed":False,"dsx_pending":23,"scope":"raw operand matches and possible instruction boundaries; register-computed references not excluded"}
     (out/"tls_references.json").write_text(json.dumps({"summary":summary,"refs":refs},indent=2)+"\n")
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary,indent=2))
