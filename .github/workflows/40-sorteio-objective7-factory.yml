@@ -27,6 +27,8 @@ jobs:
         run: |
           python decompiler/38_P0_OBJECTIVE7_FACTORY/objective7_factory.py --out "$RUNNER_TEMP/objective7"
           cp "$RUNNER_TEMP/objective7/objective7_factory.json" decompiler/38_P0_OBJECTIVE7_FACTORY/objective7_factory.json
+      - name: Audit caller branches and alias/cache original bytes
+        run: python decompiler/38_P0_OBJECTIVE7_FACTORY/factory_branch_audit.py --out "$RUNNER_TEMP/factory-branches"
       - name: Unit tests
         working-directory: decompiler/38_P0_OBJECTIVE7_FACTORY
         run: python -m unittest -v test_objective7_factory.py
@@ -34,5 +36,7 @@ jobs:
         if: always()
         with:
           name: sorteio-objective7-factory-binding
-          path: decompiler/38_P0_OBJECTIVE7_FACTORY/objective7_factory.json
+          path: |
+            decompiler/38_P0_OBJECTIVE7_FACTORY/objective7_factory.json
+            ${{ runner.temp }}/factory-branches/factory_branch_audit.json
           if-no-files-found: error
