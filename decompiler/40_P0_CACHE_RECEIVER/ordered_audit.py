@@ -105,7 +105,19 @@ def main():
     # This is a local listing, not a proven function entry or reachable execution.
     following=[{"va":hx(i.address),"bytes":bytes(i.bytes).hex(),"instruction":i.mnemonic+" "+i.op_str}
                for i in md.disasm(rt.read_raw(0x6606E544,0x50),0x6606E544)]
-    stage(4,"6606E525","PARTIAL_CONSUMER_CANDIDATES",{"context_field":"EBC","candidate_count":len(consumers),"candidates":candidate_detail,"following_factory_window":following,"scope":"possible instruction starts with disp32 EBC; no interprocedural ownership proof","actual_consumer_confirmed":False})
+    # Closed accessor body, starting at the prologue following the factory.
+    accessor=cfg(rt,0x6606E544,[(0x6606E544,0x6606E581)])
+    anchor(rt,0x6606E54B,"b970e41066")
+    anchor(rt,0x6606E551,"e83173f9ff")
+    anchor(rt,0x6606E55D,"8b80bc0e0000")
+    anchor(rt,0x6606E563,"8b4d0885c08901")
+    anchor(rt,0x6606E56C,"8b0850ff5104")
+    anchor(rt,0x6606E578,"33c0ebe76a0158ebf3")
+    # Factory publication uses same context selector and helper, not a runtime equality proof.
+    require(any(i["bytes"]=="b970e41066" and 0x6606E499<=int(i["va"],16)<0x6606E525 for i in factory["listing"]),"same context selector in publication path")
+    from review import raw_rel32
+    accessor_refs=raw_rel32(rt,["6606E544"])["6606E544"]
+    stage(4,"6606E525","PASS_STATIC_ACCESSOR_RUNTIME_UNPROVEN",{"context_field":"EBC","candidate_count":len(consumers),"candidates":candidate_detail,"following_factory_window":following,"accessor_cfg":accessor,"raw_rel32_accessor_references":accessor_refs,"scope":"possible instruction starts with disp32 EBC; no interprocedural ownership proof","actual_consumer_confirmed":False})
     # 5. Conditional IDispatch QI; independent original class proof.
     run_script("decompiler/37_P0_THREAD_REGISTRY_QI/msderun_qi.py","--out",out/"qi")
     anchor(rt,0x660CACD1,QI["runtime_anchors"]["external_qi"]["bytes"])
@@ -135,6 +147,9 @@ def main():
     per=[]
     for r in pending:
         refs={k:raw_refs(exe,int(r[k],16)) for k in ("descriptor","controlinfo") if r[k]}
+        if r["descriptor"] and r["controlinfo"]:
+            desc=int(r["descriptor"],16); ctrl=int(r["controlinfo"],16)
+            require(rd32(exe,ctrl+0x18)==desc and rd32(exe,desc+4)==ctrl,"reciprocal descriptor/controlinfo "+r["id"])
         metadata_xrefs={}
         for k,sites in refs.items():
             metadata_xrefs[k]=[va for va in sites if 0x40EDDC<=int(va,16)<0x40F878]
@@ -147,6 +162,9 @@ def main():
     summary={k:v for k,v in report.items() if k!="steps"}
     summary["steps"]=[{"order":s["order"],"target":s["target"],"status":s["status"]} for s in steps]
     summary.update({"cache_get_cfg":[cache_get["instructions"],cache_get["edges"]],"cache_find_cfg":[find["instructions"],find["edges"]],"cache_put_cfg":[put["instructions"],put["edges"]],"factory_post_join_instructions":len(post),"context_ebc_candidates":len(consumers),"context_ebc_candidate_sites":[c["va"] for c in consumers],"methodlink_candidate_counts":{k:len(v) for k,v in slot_candidates.items()},"methodlink_literal_refs":extra,"stream_checks":len(stream["checks"]),"pending_recordsets":sum(r["recordset_id"]!="FFFFFFFF" for r in pending),"pending_command_only":sum(r["recordset_id"]=="FFFFFFFF" for r in pending),"pending_descriptor_raw_refs":sum(len(v) for r in per for v in r["raw_pointer_operand_locations"].values()),"sql_schema_matched":schema["sql_schema_matched"]})
+    summary["accessor_cfg"]=[accessor["instructions"],accessor["edges"]]
+    summary["raw_rel32_accessor_references"]=accessor_refs
+    summary["dsx_reciprocal_pairs_verified"]=sum(bool(r["descriptor"] and r["controlinfo"]) for r in pending)
     summary["context_ebc_candidate_detail"]=candidate_detail
     summary["following_factory_window"]=following
     summary["methodlink_confirmed_metadata_cells"]=metadata_cells
