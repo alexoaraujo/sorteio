@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Recover cold branch 6601E684 and constructor callee 6600377F; trace HeapAlloc block and context+2C consumers, validate wrapper 66093AB4/66072E1C ownership. Actual COM identity, MethodLinks base, IStream producer and 23 DSX remain unresolved.",
+  "next": "Mandatory: prove descriptor 0040D8FC -> child+74h vs child+28h -> actual arg5 at 6605B589/6605A11F -> callback 6605A310; validate alias +4, effective metadata table, IStream and MSDERUN. Preserve TLS cold branch and other unresolved work. Original objectives 6/7 OPEN; 23 DSX pending.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -1512,6 +1512,24 @@
     "local_context_field_writer_confirmed": true,
     "actual_context_writer_observed": false,
     "actual_com_receiver_proven": false,
+    "dsx_pending": 23
+  },
+  "descriptor_callback_v2": {
+    "source_commit": "83d6ea91a2372aac33df85a08c56a9c361e5a8aa",
+    "status": "PASS_STATIC_LOCAL_CONTRACTS_CONDITIONAL_CALLBACK",
+    "evidence": "decompiler/47_P0_DESCRIPTOR_CALLBACK/evidence_v2.json",
+    "local_objectives": {
+      "1": "STATIC_COMPLETE",
+      "2": "LOCAL_PRODUCERS_CONFIRMED",
+      "3": "LOCAL_OUT_AND_CLEANUP_CONFIRMED",
+      "4": "LOCAL_RECEIVER_SOURCE_CONFIRMED",
+      "5": "LOCAL_CACHE_AND_SLOT4_CONFIRMED",
+      "6": "LOCAL_ALTERNATE_ROUTE_CONFIRMED",
+      "7": "OPEN_SPECIFIC_PROVENANCE",
+      "8": "CONDITIONAL_TARGET_6604A2DC"
+    },
+    "actual_descriptor_receiver_proven": false,
+    "actual_callback_target_proven": false,
     "dsx_pending": 23
   }
 }

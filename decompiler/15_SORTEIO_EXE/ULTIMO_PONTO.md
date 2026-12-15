@@ -737,3 +737,11 @@ Próxima fronteira: CFG integral de 660036F0, inicialização 660036AB, chamador
 [Workflow49 49609097777](https://github.com/alexoaraujo/sorteio/actions/runs/49609097777), 2/2 jobs PASS após correção do hash FRX. 12: Workflow49 corrected FRX hashing error; rerun 2/2 jobs approved and readback synchronized. 05: Workflow49 PASS: constructor 660036F0 CFG 37/37/0, initializer 660037A6 CFG 30/31 with cold stop 6601E684. HeapAlloc at 660037CF, local store 660037FA to [ESI+2C], conditional startup path to TLS publication and read. Actual COM instance unobserved, 23 DSX pending. 08: Workflow49 PASS: 184 referenced FRX offset intervals hashed, 104 original MethodLink native jump anchors match manifest targets and objects, 50 name-based event candidates. Serialized values and dynamic event dispatch not verified.
 
 Próxima fronteira: ramo frio 6601E684; callee 6600377F; consumidores da alocação +2C, receptor COM, MethodLinks/IStream e DSX. Sem certificação dinâmica; ZIPs não reextraídos. Readback: decompiler/46_P0_TLS_CONTEXT_WRITER/readback.json.
+
+## P0 — proveniência obrigatória 0040D8FC (revisão 2)
+
+15/12/2026: P0 descriptor callback revision 2, original PE readback: 1–6 local contracts, two tag20 templates +14h -> 6604A2DC conditional allocation/constructor. GUID at 0040D92C/004131D8/00413308; exact child+28h vs child+74h def-use unresolved. Objective6/7 open, 23 DSX pending, no new CI.
+
+Mandatory: prove descriptor 0040D8FC -> child+74h vs child+28h -> actual arg5 at 6605B589/6605A11F -> callback 6605A310; validate alias +4, effective metadata table, IStream and MSDERUN. Preserve TLS cold branch and other unresolved work. Original objectives 6/7 OPEN; 23 DSX pending.
+
+Evidências: decompiler/47_P0_DESCRIPTOR_CALLBACK/REVISAO_02.md.
