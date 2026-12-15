@@ -494,8 +494,11 @@ def main():
                         print("record_root_"+hit["root"],json.dumps(fmt(v,b),separators=(",",":")))
         record_xrefs.append(dict(literal=hx(literal),operand_site=hx(operand_site),decodes=decoded))
     callbacks={}
-    for name,entry,limit in [("callback10",0x6604A455,0x6604A855),
-                              ("callback18",0x6604A334,0x6604A455)]:
+    for name,entry,limit in [("callback10",0x6604A455,0x6604A900),
+                              ("callback18",0x6604A334,0x6604A348),
+                              ("callback18_target",0x6604A348,0x6604A455),
+                              ("selector",0x6605B922,0x6605B952),
+                              ("metadata_builder",0x6600811E,0x6600899A)]:
         f=own.structural_cfg(rt,entry,[(entry,limit)],budget=2048)
         listing=[fmt(v,b) for v,b in sorted(f["instructions"].items())]
         callbacks[name]=dict(entry=hx(entry),instructions=len(listing),edges=len(f["edges"]),
@@ -517,6 +520,31 @@ def main():
     summary["record_consumer_review"]=dict(xrefs=record_xrefs,callbacks=callbacks,
         indexed_table=table_candidates,actual_dispatch_proven=False)
     (out/"record_consumers.json").write_text(json.dumps(summary["record_consumer_review"],indent=2)+"\n")
+    # Record selection and builder chain. Record identity after builder
+    # requires def-use, not merely the presence of +14 memory operands.
+    direct(0x6605B943,0x6600811E)
+    direct(0x6604A340,0x6604A348)
+    selector_incoming=raw_rel32(rt,["6605B922"])
+    selector_owners=[]
+    for ss in selector_incoming["6605B922"]:
+        site=int(ss,16)
+        hits=candidate_hits(site,0x6605B922,8192,48)
+        selector_owners.append(dict(site=ss,hits=hits))
+        for h in hits:
+            f=extra_cache[int(h["entry"],16)]
+            for va,b in sorted(f["instructions"].items()):
+                if abs(va-site)<=80:
+                    print("record_selector_owner_"+h["entry"],json.dumps(fmt(va,b),separators=(",",":")))
+    builder=own.structural_cfg(rt,0x6600811E,[(0x6600811E,0x6600899A)],budget=3000)
+    field_candidates=[]
+    for va,b in sorted(builder["instructions"].items()):
+        i=next(md.disasm(bytes.fromhex(b),va))
+        if any(o.type==X86_OP_MEM and o.mem.disp in (0x10,0x14,0x18,0x38) for o in i.operands):
+            field_candidates.append(fmt(va,b))
+    summary["record_builder_review"]=dict(selector_incoming=selector_owners,
+        field_candidates=field_candidates,scope="displacement only, not proven record alias",
+        callback14_dispatch_proven=False)
+    (out/"record_builder.json").write_text(json.dumps(summary["record_builder_review"],indent=2)+"\n")
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
