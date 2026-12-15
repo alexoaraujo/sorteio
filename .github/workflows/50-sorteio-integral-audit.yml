@@ -1,0 +1,50 @@
+name: Sorteio integral static audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit/decompiler-integral-20261215, decompiler]
+    paths:
+      - 'decompiler/47_INTEGRAL_AUDIT/**'
+      - '.github/workflows/50-sorteio-integral-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Synthetic tests
+        run: python -m unittest discover -s decompiler/47_INTEGRAL_AUDIT -p 'test_*.py' -v
+      - name: Read every pinned baseline blob
+        run: python decompiler/47_INTEGRAL_AUDIT/audit_tree.py --commit 6f1de6166558d813a173a4df6fe8de579a16b157 --out "$RUNNER_TEMP/decompiler-audit.json"
+      - name: Verify complete coverage and emit candidate paths
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "decompiler-audit.json"
+          if not p.exists():
+              raise SystemExit("Audit report missing")
+          d = json.loads(p.read_text())
+          assert (d["files"], d["unique_objects"], d["bytes"]) == (2041, 1279, 81929332)
+          assert all(x["sha256"] and len(x["sha256"]) == 64 for x in d["entries"])
+          print("COVERAGE_OK", d["files"], d["unique_objects"])
+          for row in d["entries"]:
+              if row["issues"]:
+                  print(json.dumps({"path": row["path"], "issues": row["issues"]}, ensure_ascii=True))
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: sorteio-integral-audit-baseline
+          path: ${{ runner.temp }}/decompiler-audit.json
+          retention-days: 7
+          if-no-files-found: error
