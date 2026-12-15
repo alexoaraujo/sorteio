@@ -18,7 +18,7 @@ AS_ALIAS = re.compile(r"\bAS\s+([A-Za-z_][A-Za-z0-9_$#]*)", re.I)
 
 def need(ok, message):
     if not ok:
-        raise ValueEError(message)
+        raise ValueError(message)
 
 def read_csv(path):
     with path.open("r",encoding="utf-8-sig",newline="") as f:
@@ -31,7 +31,7 @@ def norm_dispid(value):
 
 def clean_sql(sql):
     # Remove literals and comments before token-level schema inspection.
-    sql=re.sub(r"'?(?:'|'[^']*)'"," ",sql)
+    sql=re.sub(r"'(?:''|[^'])*'"," ",sql)
     sql=re.sub(r"--[^\r\n]*"," ",sql)
     sql=re.sub(r"/\*.*?\*/"," ",sql,flags=re.S)
     return sql
@@ -124,9 +124,9 @@ def command_contract(row, schema):
     # Check UPDATE Assignments and INSERT target column lists explicitly.
     for m in SET_CLAUSE.finditer(cleaned):
         # SET clauses in this DSX are comma-separated simple column = value pairs.
-        for sm in re.finditer(r"(?:^|,)s)\*\[?([A-Za-z_][A-Za-z0-9_$#]*)\]?s*\=",m.group(1)):
+        for sm in re.finditer(r"(?:^|,)\s*\[?([A-Za-z_][A-Za-z0-9_$#]*)\]?\s*=",m.group(1)):
             col=sm.group(1)
-            targets=[schema[n.casefold()] for n: in unique_refs if n: name in schema]
+            targets=[schema[n.casefold()] for n in unique_refs if n.casefold() in schema]
             if not any(col.casefold() in t["columns"] for t in targets):
                 result["missing_dml_columns"].append({"column":col,"context":"UPDATE SET"})
     for m in INSERT_COLS.finditer(cleaned):
@@ -139,7 +139,7 @@ def command_contract(row, schema):
     # Tokens not classified as SQL keywords, table names, aliases, or schema
     # columns are retained as review hints, never silently promoted to columns.
     aliases_declared={m.group(1).casefold() for m in AS_ALIAS.finditer(cleaned)}
-    table_keys={n.casefold() for n: in unique_refs}
+    table_keys={n.casefold() for n in unique_refs}
     unclassified=[]
     for token in IDENT.findall(cleaned):
         k=token.casefold()
