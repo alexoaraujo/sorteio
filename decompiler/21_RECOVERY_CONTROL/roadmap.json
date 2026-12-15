@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-15",
-  "observed_commit": "621a13599435f8c7abb25ecb82688ffe8d2aea36",
+  "observed_commit": "fb98c80eb7141d365f4c98a273e78d584a4cd44c",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -547,7 +547,7 @@
     "p0_tls_constructor_helper_cfg_instructions": 7,
     "p0_tls_constructor_helper_cfg_edges": 7,
     "p0_tls_constructor_helper_cfg_stops": 0,
-    "p0_tls_allocation_run": 49622065408,
+    "p0_tls_allocation_run": 49625635329,
     "p0_tls_payload_alloc_bytes": 3780,
     "p0_tls_object_alloc_bytes": 260,
     "p0_tls_payload_header_bytes": 4,
@@ -646,7 +646,15 @@
     "p0_tls_record_alt_factory": "660444E9",
     "p0_tls_record_metadata_pointer_store": "66008239",
     "p0_tls_record_metadata_return": "66008833",
-    "p0_tls_record_association_call": "6601F89B"
+    "p0_tls_record_association_call": "6601F89B",
+    "p0_tls_association_allocator_cfg_instructions": 24,
+    "p0_tls_association_allocator_cfg_stops": 0,
+    "p0_tls_collection_insert_cfg_instructions": 67,
+    "p0_tls_metadata_initializer_cfg_instructions": 109,
+    "p0_tls_metadata_initializer_cfg_stops": 0,
+    "p0_tls_alternative_factory_cfg_instructions": 27,
+    "p0_tls_alternative_factory_cfg_stops": 0,
+    "p0_tls_alternative_factory_alloc_bytes": 368
   },
   "milestones": [
     {
