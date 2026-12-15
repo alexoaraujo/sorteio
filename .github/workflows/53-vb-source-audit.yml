@@ -1,0 +1,32 @@
+name: VB decompiler integral static review
+on:
+  push:
+    branches: [audit/vb-decompiler-ci-20261215]
+    paths:
+      - 'decompiler/50_VB_SOURCE_AUDIT/**'
+      - 'decompiler/vb decompiler/**'
+      - '.github/workflows/53-vb-source-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python3 -I tools/sorteio/check.py
+      - run: python decompiler/50_VB_SOURCE_AUDIT/audit.py --baseline 6f0ce763e6bb5e262810179ea97729c87166cc92 --out "$RUNNER_TEMP/vb-audit"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: vb-source-audit
+          path: ${{ runner.temp }}/vb-audit/
+          retention-days: 7
+          if-no-files-found: error
