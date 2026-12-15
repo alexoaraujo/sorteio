@@ -61,3 +61,8 @@ Workflow 50 [49613544736](https://github.com/alexoaraujo/sorteio/actions/runs/49
 
 
 [Workflow 50 — pós-correção](https://github.com/alexoaraujo/sorteio/actions/runs/49613814806), job 152790090847 PASS: 2.046/2.046 caminhos do commit 407f3a24aec8b8c5ef2f87c4570eed01ebca7122; 1.284 blobs únicos, 82.187.917 bytes, 31/31 entradas COM com tamanho/hash corretos, duas cópias idênticas, zero alertas CSV; três arquivos vazios preservados. Artefato 16914682728, metadados e logs verificados, ZIP não reextraído. Não certifica compilação ou equivalência.
+
+
+## Fronteiras TLS — workflow 51 (15/12/2026)
+
+[49614110211](https://github.com/alexoaraujo/sorteio/actions/runs/49614110211) PASS, job 152791166479: 6601E684 `xor eax,eax`; 6601E686 `jmp 660037FA`, convergindo para escrita `[ESI+2C]` com zero. Inicializador 660037A6: 32 instruções / 33 arestas / 0 stops. Callee 6600377F: 12/12/1, ramo frio 6601B84E pendente, chamada 66002E3D em 66003791, escrita da tabela 66019508 em 6600379A. Sem prova de receptor efetivo ou equivalência. 23 DSX pendentes. Próxima revisão: ampliar 6601B84E e analisar 66002E3D, mantendo fronteiras explícitas. Readback de logs, sem reextração independente do ZIP.

@@ -38,8 +38,12 @@ def main():
     ranges = init_ranges + [(0x6601E684, 0x6601E704)]
     cold = own.structural_cfg(rt, 0x660037A6, ranges, budget=512)
     callee = own.structural_cfg(rt, 0x6600377F, [(0x6600377F, 0x660037A6)], budget=256)
-    require(0x6601E684 in cold["instructions"], "cold target decoded")
-    require(0x6600377F in callee["instructions"], "callee decoded")
+    require(0x6601E684 in cold["instructions"] and not cold["stops"], "initializer closure")
+    require((0x6601B84E, "outside_ranges") in callee["stops"], "callee cold frontier")
+    callee_extended = own.structural_cfg(rt, 0x6600377F, [(0x6600377F, 0x660037A6), (0x6601B84E, 0x6601B8CE)], budget=512)
+    require(0x6601B84E in callee_extended["instructions"], "callee cold target decoded")
+    helper = own.structural_cfg(rt, 0x66002E3D, [(0x66002E3D, 0x66002F3D)], budget=512)
+    require(0x66002E3D in helper["instructions"], "helper entry decoded")
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
     md.detail = True
     def serialize(flow):
@@ -62,7 +66,7 @@ def main():
                     returns=[hx(x) for x in flow["returns"]],
                     calls=flow["calls"], budget_exhausted=flow["budget_exhausted"],
                     structural_closure=not flow["stops"] and not flow["budget_exhausted"])
-    results = {"initializer_extended": serialize(cold), "constructor_callee": serialize(callee)}
+    results = {"initializer_extended": serialize(cold), "constructor_callee": serialize(callee), "constructor_callee_extended": serialize(callee_extended), "helper_66002E3D": serialize(helper)}
     summary = dict(status="PASS_BOUNDED_STATIC_FRONTIERS", source_blob=blob(rt),
                    prior_cold_stop="6601E684", constructor_callee="6600377F",
                    results={name: dict(instructions=len(x["instructions"]), edges=len(x["edges"]),
@@ -77,7 +81,7 @@ def main():
     print(json.dumps(summary, separators=(",", ":")))
     for name,x in results.items():
         for i in x["instructions"]:
-            if name == "constructor_callee" or int(i["va"],16) >= 0x6601E684:
+            if name != "initializer_extended" or int(i["va"],16) >= 0x6601E684:
                 print(name, json.dumps(i, separators=(",", ":")))
 
 

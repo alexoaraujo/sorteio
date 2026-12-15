@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-15",
-  "observed_commit": "fe6f4e152368ab93a9bb01476861ea7f2ee3cb1e",
+  "observed_commit": "c89055ac3a26df9162c865be281bfef0948a49ea",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -516,9 +516,9 @@
     "p0_tls_constructor_cfg_instructions": 37,
     "p0_tls_constructor_cfg_edges": 37,
     "p0_tls_constructor_cfg_stops": 0,
-    "p0_tls_initializer_cfg_instructions": 30,
-    "p0_tls_initializer_cfg_edges": 31,
-    "p0_tls_initializer_cold_destinations": 1,
+    "p0_tls_initializer_cfg_instructions": 32,
+    "p0_tls_initializer_cfg_edges": 33,
+    "p0_tls_initializer_cold_destinations": 0,
     "p0_tls_context_local_writer": "660037FA",
     "p0_tls_context_local_writer_confirmed": true,
     "p0_tls_context_writer_observed": false,
@@ -538,7 +538,12 @@
     "integral_audit_post_correction_status": "PASS",
     "integral_audit_post_correction_csv_alerts": 0,
     "integral_audit_com_rows_verified": 31,
-    "integral_audit_remaining_empty_paths": 3
+    "integral_audit_remaining_empty_paths": 3,
+    "p0_tls_cold_frontier_run": 49614110211,
+    "p0_tls_initializer_cold_zero_write": true,
+    "p0_tls_constructor_callee_cfg_instructions": 12,
+    "p0_tls_constructor_callee_cfg_edges": 12,
+    "p0_tls_constructor_callee_cfg_stops": 1
   },
   "milestones": [
     {
