@@ -43,7 +43,7 @@ jobs:
         shell: pwsh
         continue-on-error: true
         run: |
-          python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/trace.py --lab "$env:OBJECTIVE6_LAB" --out "$env:OBJECTIVE6_OUT/trace.json" --seconds 12
+          python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/trace.py --lab "$env:OBJECTIVE6_LAB" --out "$env:OBJECTIVE6_OUT/trace.json" --seconds 60
       - name: Report observed evidence (not a semantic pass)
         if: always()
         shell: pwsh

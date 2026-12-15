@@ -516,5 +516,29 @@
     "actual_de_instance_confirmed": false,
     "first_unclosed": 6
   },
-  "windows_x86_lab_revision4": "PENDING"
+  "windows_x86_lab_revision4": {
+    "validated_commit": "c40f5a58a56fa565d0ae4fad956e5d8ab8f49e2d",
+    "run": 49430171040,
+    "job": 152152926817,
+    "artifact": {
+      "id": 16828058408,
+      "size": 1182,
+      "published_sha256": "9cd8f5ba3d916854df4c267719bee8272aef25eac8b7eaa1252c705aa4f0d8f8",
+      "independent_zip_readback": false
+    },
+    "pipeline": "PASS",
+    "direct_probe": "PASS",
+    "trace": {
+      "status": "PARTIAL",
+      "events": 5,
+      "descriptor_lookup_alias_zero": true,
+      "descriptor_association_result": 1,
+      "external_factory_hits": 0,
+      "msderun_load_observed": false,
+      "timeout_seconds": 12,
+      "visible_error_form": false
+    },
+    "first_unclosed": 6
+  },
+  "windows_x86_lab_revision5": "PENDING"
 }

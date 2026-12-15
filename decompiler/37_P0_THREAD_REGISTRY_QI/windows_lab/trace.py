@@ -43,6 +43,8 @@ def main():
     z={"status":"PARTIAL","scope":"isolated_sorteio_process","actual_sorteio_instance_confirmed":False,"modules":[],"events":[],"matched_chain":None}
     save(a.out,z);p=None;key_created=False;breaks={};stepping={};loaded={};last={};pending={};regpath=r"Software\Classes\CLSID\{"+str(CLSID).upper()+r"}\InprocServer32"
     specs={0x6e3d1:("alias",bytes.fromhex("8b4804")),0x68fd5:("publish",bytes.fromhex("8908")),0xcacdd:("qi_before",bytes.fromhex("ff10")),0xcacdf:("qi_after",bytes.fromhex("8bf8")),0x68f10:("host_selector",bytes.fromhex("80783720")),0x68f65:("factory_call",bytes.fromhex("e852540000")),0x69002:("internal_publication",bytes.fromhex("8901")),0x4df52:("delegate_qi",bytes.fromhex("ff5208")),0x6e054:("descriptor_type6",bytes.fromhex("8b4b10")),0x09a9f:("internal_vtable_install",bytes.fromhex("c74678f0ac0166")),0x6e065:("descriptor_lookup_result",bytes.fromhex("8b4d28")),0x6e088:("descriptor_associate",bytes.fromhex("e8f1a9f9ff")),0x6e08d:("descriptor_associate_result",bytes.fromhex("e96cffffff"))}
+    specs.update({0xce3d5:("vba_error",bytes.fromhex("8b4424043dffff0000")),0xd9cde:("hresult_check",bytes.fromhex("6a00ff742408")),0xd9cec:("hresult_check_obj",bytes.fromhex("ff357cee1066")),0xd9d31:("hresult_nonvirt",bytes.fromhex("33c0505050ff742410"))})
+    exe_specs={0xacc40:("main_enter",bytes.fromhex("558bec83ec18")),0xaccf7:("main_init_call",bytes.fromhex("e8d490fdff")),0x85dd0:("main_init_enter",bytes.fromhex("558bec83ec18")),0xadb0e:("main_error_handler",bytes.fromhex("ff15dc124000")),0x7b720:("de_error_number",bytes.fromhex("ff521c"))}
     try:
         check_lab(a.lab)
         # Do not overwrite an existing COM registration. Only a disposable runner's HKCU is touched.
@@ -72,8 +74,8 @@ def main():
                             n=path.name.lower();digest=blob(path);ok=digest==BLOBS[n]
                             z["modules"].append({"name":n,"base":h(base),"blob":digest,"matches":ok})
                             if ok:loaded[n]=base
-                            if n=="msvbvm60.dll" and ok:
-                                for rva,(label,expect) in specs.items():
+                            if n in ("msvbvm60.dll","sorteio.exe") and ok:
+                                for rva,(label,expect) in (specs if n=="msvbvm60.dll" else exe_specs).items():
                                     addr=base+rva
                                     if read(proc,addr,len(expect))!=expect:raise RuntimeError("runtime anchor mismatch "+label)
                                     breaks[addr]=(label,expect[:1]);write(proc,addr,b"\xcc")
@@ -92,7 +94,16 @@ def main():
                             eax,esi,edi=ctx[44],ctx[40],ctx[39]
                             row={"kind":label,"tid":tid,"site":h(addr),"index":len(z["events"])}
                             try:
-                                if label=="descriptor_type6":
+                                if label in ("vba_error","hresult_check","hresult_check_obj","hresult_nonvirt"):
+                                    sp=ctx[49];ret=u32(proc,sp);code=u32(proc,sp+4)
+                                    row.update(return_address=h(ret),error_code=h(code),signed_error=struct.unpack("<i",struct.pack("<I",code))[0])
+                                    if label=="hresult_check_obj":
+                                        row.update(object=h(u32(proc,sp+8)),slot=h(u32(proc,sp+16)))
+                                        try:row["iid"]=guidat(proc,u32(proc,sp+12))
+                                        except OSError:pass
+                                elif label in ("main_enter","main_init_call","main_init_enter","main_error_handler","de_error_number"):
+                                    row.update(stack=h(ctx[49]))
+                                elif label=="descriptor_type6":
                                     row.update(descriptor_clsid=guidat(proc,ctx[45]+0x30))
                                 elif label=="descriptor_lookup_result":
                                     row.update(record=h(eax),entry=h(esi),nonnull=bool(eax),descriptor_clsid=guidat(proc,ctx[45]+0x30))
