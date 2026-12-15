@@ -1,0 +1,113 @@
+name: Sorteio Windows analysis lab toolchain
+on:
+  workflow_dispatch:
+    inputs:
+      run_original:
+        description: "Execute o Sorteio original no runner descartável e capture Procmon PML"
+        required: true
+        type: boolean
+        default: false
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/39_WINDOWS_ANALYSIS_LAB/**'
+      - '.github/workflows/41-sorteio-windows-analysis-lab.yml'
+permissions:
+  contents: read
+jobs:
+  windows-toolchain:
+    runs-on: windows-2022
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: x64
+          cache: pip
+      - name: Provision x32dbg, WinDbg, Process Monitor and SQL Server Express
+        shell: pwsh
+        run: |
+          ./decompiler/39_WINDOWS_ANALYSIS_LAB/provision-toolchain.ps1 -RepoRoot "$env:GITHUB_WORKSPACE" -OutDir "$env:RUNNER_TEMP/sorteio-lab"
+      - name: Install angr, Unicorn, Capstone and PE parser in isolated venv
+        shell: pwsh
+        run: |
+          $venv = Join-Path $env:RUNNER_TEMP 'sorteio-re-venv'
+          python -m venv $venv
+          & "$venv/Scripts/python.exe" -m pip install --upgrade pip
+          & "$venv/Scripts/python.exe" -m pip install angr unicorn capstone pefile
+          "SORTEIO_RE_PYTHON=$venv/Scripts/python.exe" >> $env:GITHUB_ENV
+      - name: Verify x86 tools and statically load original binaries
+        shell: pwsh
+        run: |
+          & $env:SORTEIO_RE_PYTHON decompiler/39_WINDOWS_ANALYSIS_LAB/verify_toolchain.py --repo "$env:GITHUB_WORKSPACE" --out "$env:RUNNER_TEMP/sorteio-lab/toolchain-smoke.json"
+      - name: Publish provisioning manifest
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path "$env:RUNNER_TEMP/sorteio-lab") {
+            Get-ChildItem "$env:RUNNER_TEMP/sorteio-lab" -Filter '*.json' | ForEach-Object { Get-Content $_.FullName -Raw }
+          }
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: sorteio-windows-analysis-toolchain
+          path: \${{ runner.temp }}/sorteio-lab/
+          if-no-files-found: warn
+  runtime-observation:
+    if: \${{ github.event_name == 'workflow_dispatch' && inputs.run_original == true }}
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: x86
+      - name: Prepare disposable copy, firewall blocks and Process Monitor
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lab = Join-Path $env:RUNNER_TEMP 'sorteio-runtime-lab'
+          $out = Join-Path $env:RUNNER_TEMP 'sorteio-runtime-evidence'
+          New-Item -ItemType Directory -Force -Path $lab,$out | Out-Null
+          Copy-Item 'decompiler/sorteio_original/*' $lab -Recurse -Force
+          $python = (Get-Command python).Source
+          $paths = @($python) + @(Get-ChildItem $lab -Filter '*.exe' -Recurse | ForEach-Object FullName)
+          foreach ($p in $paths) {
+            $name = 'Sorteio isolated outbound block ' + [Math]::Abs($p.GetHashCode())
+            New-NetFirewallRule -DisplayName $name -Direction Outbound -Action Block -Program $p -Profile Any | Out-Null
+          }
+          if (-not (Get-NetFirewallProfile | Where-Object Enabled -eq $true)) { throw 'Firewall is not enabled; refusing original execution.' }
+          $zip = Join-Path $env:RUNNER_TEMP 'procmon.zip'
+          Invoke-WebRequest 'https://download.sysinternals.com/files/ProcessMonitor.zip' -OutFile $zip
+          Expand-Archive $zip (Join-Path $env:RUNNER_TEMP 'procmon') -Force
+          $procmon = Join-Path $env:RUNNER_TEMP 'procmon/Procmon64.exe'
+          $sig = Get-AuthenticodeSignature $procmon
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'Microsoft') { throw 'Procmon Authenticode validation failed.' }
+          "SORTEIO_LAB=$lab" >> $env:GITHUB_ENV
+          "SORTEIO_OUT=$out" >> $env:GITHUB_ENV
+          "SORTEIO_PROCMON=$procmon" >> $env:GITHUB_ENV
+      - name: Capture process, file and registry activity while observing original
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $pml = Join-Path $env:SORTEIO_OUT 'sorteio-original.pml'
+          & $env:SORTEIO_PROCMON /AcceptEula /Quiet /Minimized /BackingFile $pml
+          Start-Sleep -Seconds 2
+          python decompiler/37_P0_THREAD_REGISTRY_QI/windows_lab/trace.py --lab "$env:SORTEIO_LAB" --out "$env:SORTEIO_OUT/trace.json" --seconds 60 --stop-after-open
+          $traceExit = $LASTEXITCODE
+          & $env:SORTEIO_PROCMON /Terminate /Quiet
+          "Trace exit code: $traceExit"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: sorteio-windows-runtime-procmon
+          path: \${{ runner.temp }}/sorteio-runtime-evidence/
+          if-no-files-found: warn
