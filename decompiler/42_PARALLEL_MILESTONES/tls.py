@@ -45,6 +45,33 @@ def main():
             listing=[{"va":hx(i.address),"bytes":bytes(i.bytes).hex(),"instruction":i.mnemonic+" "+i.op_str}
                      for i in md.disasm(img.read_raw(site,96),site)]
             allocation_windows.append({"site":hx(site),"listing":listing})
+    # Find raw CALL/JMP rel32 into the allocator's immediately preceding window.
+    # Only promote a local chain if the exact selector load and direct target agree.
+    allocator_targets={}
+    for sec in pe.sections:
+        if not sec.Characteristics&0x20000000:continue
+        data=sec.get_data();base=pe.OPTIONAL_HEADER.ImageBase+sec.VirtualAddress
+        for off in range(len(data)-4):
+            if data[off] not in (0xE8,0xE9):continue
+            va=base+off
+            target=(va+5+struct.unpack_from("<i",data,off+1)[0])&0xffffffff
+            if 0x66003490<=target<=0x660034C1:
+                allocator_targets.setdefault(target,[]).append(va)
+    chains=[]
+    for target,sites in sorted(allocator_targets.items()):
+        body=list(md.disasm(img.read_raw(target,0x660034D7-target),target))
+        if not any(i.address==0x660034C1 for i in body):continue
+        chain={"entry":hx(target),"body":[{"va":hx(i.address),"instruction":i.mnemonic+" "+i.op_str,"bytes":bytes(i.bytes).hex()} for i in body],"raw_rel32_sites":[hx(v) for v in sites],"selector_call_candidates":[]}
+        for va in sites:
+            for delta in range(5,21):
+                start=va-delta
+                try: ins=list(md.disasm(img.read_raw(start,delta+5),start))
+                except Exception:continue
+                if not ins or ins[-1].address!=va or ins[-1].mnemonic!="call":continue
+                if ins[0].mnemonic=="mov" and ins[0].op_str=="ecx, 0x6610e470":
+                    chain["selector_call_candidates"].append({"site":hx(va),"listing":[{"va":hx(i.address),"bytes":bytes(i.bytes).hex(),"instruction":i.mnemonic+" "+i.op_str} for i in ins]})
+        chains.append(chain)
+    require(img.read_raw(0x660034C1,12)==bytes.fromhex("ff159c11006683f8ff894604"),"allocator return store")
     # Recheck an exact known helper; do not infer writer from a literal occurrence.
     require(img.read_raw(0x66005887,8)==bytes.fromhex("8b410483f8ff741a"),"helper index read")
     require(img.read_raw(0x66005890,6)==bytes.fromhex("ff15b8100066"),"helper TLS call")
@@ -52,7 +79,7 @@ def main():
     f=own.structural_cfg(img,0x66005887,[(0x66005887,0x660058B8)],budget=128)
     require(not f["stops"] and not f["budget_exhausted"],"helper closure")
     require(any(c["va"]=="66005890" for r in refs["TlsGetValue"] for c in r["candidate_decodes"]),"scan positive control")
-    summary={"status":"PASS_TLS_REFERENCE_INVENTORY","source_blob":blob(img),"imports":{k:hx(v) for k,v in imports.items()},"raw_operand_counts":{k:len(v) for k,v in refs.items()},"direct_index_write_candidates":[c for r in refs["tls_index_field"] for c in r["candidate_decodes"] if c["kind"]=="absolute_mem" and c["write"]],"selector_candidate_sites_count":sum(c["kind"]=="immediate" for r in refs["context_selector"] for c in r["candidate_decodes"]),"allocation_windows":allocation_windows,"helper":{"entry":"66005887","iat":"TlsGetValue","index":"selector+4","thread_context":"TLS value+2C","cfg":[len(f["instructions"]),len(f["edges"])]},"runtime_tls_index_writer_confirmed":False,"actual_com_receiver_confirmed":False,"dsx_pending":23,"scope":"raw operand matches and possible instruction boundaries; register-computed references not excluded"}
+    summary={"status":"PASS_TLS_REFERENCE_INVENTORY","source_blob":blob(img),"imports":{k:hx(v) for k,v in imports.items()},"raw_operand_counts":{k:len(v) for k,v in refs.items()},"direct_index_write_candidates":[c for r in refs["tls_index_field"] for c in r["candidate_decodes"] if c["kind"]=="absolute_mem" and c["write"]],"selector_candidate_sites_count":sum(c["kind"]=="immediate" for r in refs["context_selector"] for c in r["candidate_decodes"]),"allocation_windows":allocation_windows,"allocator_entry_candidates":chains,"allocator_local_store":"660034CA [ESI+4] = TlsAlloc return","helper":{"entry":"66005887","iat":"TlsGetValue","index":"selector+4","thread_context":"TLS value+2C","cfg":[len(f["instructions"]),len(f["edges"])]},"runtime_tls_index_writer_confirmed":False,"actual_com_receiver_confirmed":False,"dsx_pending":23,"scope":"raw operand matches and possible instruction boundaries; register-computed references not excluded"}
     (out/"tls_references.json").write_text(json.dumps({"summary":summary,"refs":refs},indent=2)+"\n")
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary,indent=2))
