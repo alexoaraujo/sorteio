@@ -27,7 +27,6 @@ jobs:
         with:
           python-version: '3.12'
           architecture: x64
-          cache: pip
       - name: Provision x32dbg, WinDbg, Process Monitor and SQL Server Express
         shell: pwsh
         run: |
@@ -55,10 +54,10 @@ jobs:
         if: always()
         with:
           name: sorteio-windows-analysis-toolchain
-          path: \${{ runner.temp }}/sorteio-lab/
+          path: ${{ runner.temp }}/sorteio-lab/
           if-no-files-found: warn
   runtime-observation:
-    if: \${{ github.event_name == 'workflow_dispatch' && inputs.run_original == true }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_original == true }}
     runs-on: windows-2022
     timeout-minutes: 15
     steps:
@@ -109,5 +108,5 @@ jobs:
         if: always()
         with:
           name: sorteio-windows-runtime-procmon
-          path: \${{ runner.temp }}/sorteio-runtime-evidence/
+          path: ${{ runner.temp }}/sorteio-runtime-evidence/
           if-no-files-found: warn
