@@ -494,7 +494,7 @@ def main():
                         print("record_root_"+hit["root"],json.dumps(fmt(v,b),separators=(",",":")))
         record_xrefs.append(dict(literal=hx(literal),operand_site=hx(operand_site),decodes=decoded))
     callbacks={}
-    for name,entry,limit in [("callback10",0x6604A455,0x6604AA00),
+    for name,entry,limit in [("callback10",0x6604A455,0x6604AC80),
                               ("callback18",0x6604A334,0x6604A348),
                               ("callback18_target",0x6604A348,0x6604A455),
                               ("selector",0x6605B922,0x6605B952),
@@ -567,6 +567,47 @@ def main():
     # Map cold exits back to main function, independently of field aliases.
     summary["builder_cold_edges"]=[[hx(a),hx(b)] for a,b in builder["edges"]
         if a>=0x6601C675 and a<0x6601C720 or b>=0x6601C675 and b<0x6601C720]
+    # Recover the hot owner and its explicitly linked cold regions, without
+    # promoting a raw branch target to a verified entry or an indirect call
+    # displacement to an identified callback.
+    direct(0x6601F871,0x660C6334)
+    direct(0x6601F8AD,0x6605B909)
+    direct(0x6601F89B,0x66008A7E)
+    hot=0x66008D98
+    cold_ranges=[(0x6601F800,0x6601F8C0)]
+    hot_seeds=[v for v in union if hot-0x800<=v<=hot]
+    hot_owners=[]
+    for entry in hot_seeds:
+        f=own.structural_cfg(rt,entry,[(entry,0x66008F00)]+cold_ranges,budget=2048)
+        if (hot,0x6601F86C) not in f["edges"]: continue
+        if not any(c["va"]==0x6601F88E and c["target"]==0x6605B922 for c in f["calls"]): continue
+        hot_owners.append(dict(entry=hx(entry),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            calls=f["calls"],incoming_raw_calls=len(all_call_targets[entry]),
+            aligned_pointer_cells=[hx(v) for v in all_aligned_targets[entry]],
+            budget_exhausted=f["budget_exhausted"]))
+        for v,b in sorted(f["instructions"].items()):
+            if v>=0x6601F800 or abs(v-hot)<=100 or v<entry+36:
+                print("hot_owner_"+hx(entry),json.dumps(fmt(v,b),separators=(",",":")))
+    selector_extended={}
+    for name,entry,limit in [("alternative",0x6605B909,0x6605B922),
+            ("metadata_source",0x660C6334,0x660C6734),
+            ("association_target",0x66008A7E,0x66008D00)]:
+        f=own.structural_cfg(rt,entry,[(entry,limit)],budget=2048)
+        indirect=[]
+        for v,b in sorted(f["instructions"].items()):
+            i=next(md.disasm(bytes.fromhex(b),v))
+            if i.group(cs.CS_GRP_CALL) and i.operands and i.operands[0].type==X86_OP_MEM and i.operands[0].mem.disp in (0x10,0x14,0x18):
+                indirect.append(fmt(v,b))
+            print("selector_extended_"+name,json.dumps(fmt(v,b),separators=(",",":")))
+        selector_extended[name]=dict(entry=hx(entry),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            calls=f["calls"],returns=[hx(v) for v in f["returns"]],
+            candidate_callback_displacements=indirect,budget_exhausted=f["budget_exhausted"])
+    summary["selector_owner_extended"]=dict(hot_site=hx(hot),candidate_seeds=len(hot_seeds),
+        owners=hot_owners,helpers=selector_extended,callback14_dispatch_proven=False,
+        function_owner_runtime_proven=False)
+    (out/"selector_owner_extended.json").write_text(json.dumps(summary["selector_owner_extended"],indent=2)+"\n")
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
