@@ -52,7 +52,7 @@ def main():
         "factory": (0x6606E3BC, [(0x6606E3BC,0x6606E544)]),
         "accessor": (0x6606E544, [(0x6606E544,0x6606E581)]),
         "accessor_followup": (0x6606E581, [(0x6606E581,0x6606E681)]),
-        "accessor_fallback": (0x66044F4B, [(0x66044F4B,0x6604504B)]),
+        "accessor_fallback": (0x66044F4B, [(0x66044F4B,0x66045180)]),
         "reader": (0x66005887, [(0x66005887,0x660058C0)]),
         "setter": (0x66003810, [(0x66003810,0x6600384E)]),
     }
@@ -202,6 +202,71 @@ def main():
     summary["factory_and_followup_raw_refs"] = raw_rel32(rt,["6606E3BC","6606E544","6606E581","66044F4B"])
     import uuid
     summary["factory_guid_cells"] = {hx(va):str(uuid.UUID(bytes_le=rt.read_raw(va,16))) for va in (0x660307C0,0x6601A0F0)}
+    # Record exact pointer cells, not merely a matching value. Adjacent words
+    # are context only and do not by themselves identify a vtable or installer.
+    pointer_cells=[]
+    pointer_bytes=struct.pack("<I",0x6604B0AA)
+    for rva,n,off in rt.raw_sections:
+        raw=rt.data[off:off+n]
+        for j in range((-rva)%4,len(raw)-3,4):
+            if raw[j:j+4]!=pointer_bytes: continue
+            cell=rt.base+rva+j
+            neighbors=[dict(va=hx(rt.base+rva+k),value=hx(struct.unpack_from("<I",raw,k)[0]))
+                       for k in range(max(0,j-16),min(len(raw)-3,j+20),4)]
+            pointer_cells.append(dict(cell=hx(cell),neighbors=neighbors))
+    require(pointer_cells,"owner pointer cells")
+    summary["accessor_owner_pointer_cells"]=pointer_cells
+    # A raw factory call candidate is revalidated as a direct instruction
+    # encoding; search bounded possible owner roots independently.
+    direct(0x66068F65,0x6606E3BC)
+    all_call_targets=defaultdict(list)
+    for base,raw in executable:
+        pos=0
+        while (j:=raw.find(b"\xe8",pos))>=0:
+            pos=j+1
+            if j+5>len(raw): continue
+            dest=(base+j+5+struct.unpack_from("<i",raw,j+1)[0])&0xffffffff
+            if base<=dest<base+len(raw):
+                all_call_targets[dest].append(base+j)
+    all_aligned_targets=defaultdict(list)
+    for rva,n,off in rt.raw_sections:
+        raw=rt.data[off:off+n]
+        for j in range((-rva)%4,len(raw)-3,4):
+            dest=struct.unpack_from("<I",raw,j)[0]
+            if any(base<=dest<base+len(data) for base,data in executable):
+                all_aligned_targets[dest].append(rt.base+rva+j)
+    union=sorted(set(all_call_targets)|set(all_aligned_targets))
+    extra_cache={}
+    def candidate_hits(site,dest,max_distance=2048,limit=12):
+        hits=[]
+        end=bisect_right(union,site)
+        for entry in reversed(union[max(0,end-limit):end]):
+            if entry==site or site-entry>max_distance: continue
+            if entry not in extra_cache:
+                extra_cache[entry]=own.structural_cfg(rt,entry,[(entry,entry+4096)],budget=1500)
+            f=extra_cache[entry]
+            if any(c["va"]==site and c["target"]==dest for c in f["calls"]):
+                hits.append(dict(entry=hx(entry),incoming_raw_calls=len(all_call_targets[entry]),
+                    aligned_pointer_cells=[hx(v) for v in all_aligned_targets[entry]],
+                    instructions=len(f["instructions"]),edges=len(f["edges"]),
+                    stops=[[hx(v),reason] for v,reason in f["stops"]],
+                    budget_exhausted=f["budget_exhausted"]))
+        return hits
+    factory_owners=candidate_hits(0x66068F65,0x6606E3BC,4096,24)
+    for h in factory_owners:
+        f=extra_cache[int(h["entry"],16)]
+        for va,b in sorted(f["instructions"].items()):
+            if abs(va-0x66068F65)<=80:
+                print("factory_owner_"+h["entry"],json.dumps(fmt(va,b),separators=(",",":")))
+    residual=[r for r in reader_candidates if not r["structural_candidate_reached"]]
+    for row in residual:
+        row["expanded_root_observations"]=candidate_hits(int(row["site"],16),0x66005887)
+    recovered=sum(bool(r["expanded_root_observations"]) for r in residual)
+    summary["expanded_reader_roots"]=dict(previously_unreached=len(residual),
+        new_candidate_hits=recovered,remaining_no_hit=len(residual)-recovered,
+        additional_roots_examined=len(extra_cache),actual_owner_proven=False)
+    summary["factory_caller_review"]=dict(site="66068F65",target="6606E3BC",
+        owner_candidates=factory_owners,actual_owner_proven=False)
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
     for n,v in (("summary",summary),("flows",flows),("windows",windows)):
