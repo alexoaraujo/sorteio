@@ -27,6 +27,19 @@ jobs:
         with:
           python-version: '3.12'
           architecture: x64
+      - name: Validate PowerShell lab scripts
+        shell: pwsh
+        run: |
+          $files = @(
+            'decompiler/39_WINDOWS_ANALYSIS_LAB/provision-toolchain.ps1',
+            'decompiler/39_WINDOWS_ANALYSIS_LAB/restore_dbbingo.ps1'
+          )
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $env:GITHUB_WORKSPACE $file), [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) { throw ($errors | Out-String) }
+          }
       - name: Provision x32dbg, WinDbg, Process Monitor and SQL Server Express
         shell: pwsh
         run: |
