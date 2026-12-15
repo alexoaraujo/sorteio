@@ -763,3 +763,9 @@ P0 descriptor callback rev4: 25/25 local constructor candidates forward two args
 Mandatory P0: identify tail DWORD consumer and actual duplicate record selection, context/alias at 6605B60F/6605A310, stream input +4 and resource transport to original MSDERUN. Original objectives6/7 OPEN, 23 DSX pending.
 
 Workflow50 revision4 PASS 49656318436 / job 152942555266 / artifact 16934990733: v2/v3/v4 validators passed; v4 25 constructor candidates, 25 distinct tables, 302 equal bytes and 19 stream/lookup anchors. Logs and artifact metadata verified, ZIP not independently extracted; 23 DSX pending and original objectives6/7 remain OPEN.
+
+## P0 — revisão 5
+
+P0 rev5: raw selector 660C647E first DE match 004131A0 with original header/CLSID; runtime collection dedup pointer equality (hit increments count per pair, miss appends), five stream attach call sites classified. Tail consumer and actual heap identity/callback/stream still open; 23 DSX pending. CI pending.
+
+Mandatory P0: tail DWORD consumer, actual normalized record insertion and heap context at 6605B60F/6605A310, IStream resource transport to MSDERUN. Original objectives6/7 OPEN; 23 DSX pending. Authorized test environment required for actual instance observation.

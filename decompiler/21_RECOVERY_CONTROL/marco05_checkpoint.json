@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Mandatory P0: identify tail DWORD consumer and actual duplicate record selection, context/alias at 6605B60F/6605A310, stream input +4 and resource transport to original MSDERUN. Original objectives6/7 OPEN, 23 DSX pending.",
+  "next": "Mandatory P0: tail DWORD consumer, actual normalized record insertion and heap context at 6605B60F/6605A310, IStream resource transport to MSDERUN. Original objectives6/7 OPEN; 23 DSX pending. Authorized test environment required for actual instance observation.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -1623,5 +1623,16 @@
       "descriptor_stream_producer_confirmed": false,
       "new_confirmed_dsx_calls": 0
     }
+  },
+  "descriptor_callback_v5": {
+    "source_commit": "18f1726fce31dd09871e594d29c59c3ea492848c",
+    "status": "PASS_STATIC_RAW_FIRST_MATCH_AND_STREAM_ATTACH",
+    "evidence": "decompiler/47_P0_DESCRIPTOR_CALLBACK/evidence_v5.json",
+    "raw_first_match": "004131A0",
+    "tail_consumer_confirmed": false,
+    "actual_descriptor_receiver_proven": false,
+    "actual_callback_target_proven": false,
+    "descriptor_stream_producer_confirmed": false,
+    "dsx_pending": 23
   }
 }

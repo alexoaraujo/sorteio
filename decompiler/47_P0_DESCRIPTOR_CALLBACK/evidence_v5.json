@@ -1,0 +1,188 @@
+{
+  "source_commit": "18f1726fce31dd09871e594d29c59c3ea492848c",
+  "blobs": {
+    "MSVBVM60.DLL": "794c35890febf980e4d86402a72bb58d83139110",
+    "Sorteio.exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49"
+  },
+  "status": "PASS_STATIC_RAW_FIRST_MATCH_AND_STREAM_ATTACH",
+  "locks": {
+    "660C647E": "8b44240c5356570fb750468b40508bca4a85c974268b78048b7424106a1003f85933dbf3a674040300ebe350ff742418e881feffff5f5e5bc20c0033c0ebf6",
+    "66008D85": "8b7e500fb75e46",
+    "6601F86C": "8d45c05750e8be6a0a0085c0743a8b45c08a8086000000c0e807a8018d45c050741de88fc0030085c0741d8b4d0c50e8de91feff85c07410033fe9e894feff",
+    "66008A3F": "8b41088b510c568b7424083bc2577d088b79043934c7741c33c085d27e0f8b49043931740f4083c1083bc27cf433c05f5ec208008b4c24106a01890158ebf0",
+    "6600899A": "558bec5151568bf185f6570f84b63e01008d4618508d4dfce875abffff8b7d088d45f850578bcee87900000085c00f859a3e01008b461039460c742a8b460c8b4e04c744c104010000008b460c8b4e04893cc1ff460c8d4dfce867abffff33c05f5ec9c20400",
+    "6601C868": "8b46048b4df8ff44c8048d44c804e975c1feff",
+    "6600C152": "83790c00750333c0c38b4104836108008b00c3",
+    "6600C1B1": "558bec8d450856508bf1ff7508e87cc8ffff85c0741a8b4508403b460c894508740e8b4e048946088b04",
+    "6606DA5B": "558bec51538d99c4000000565785db74748d81dc000000508d4dfce8b15af9ff8bcbe8d0e6f9ff8bf085f674478b7d088b86840000003b07752c8b86880000003b470475218b868c0000003b470875168b86900000003b470c750b8b060fb6403739450c7423568bcbe8e8e6f9ff8bf085f675bc8d4dfce8885af9ff33c05f5e5bc9c2080033c0eb8e8d4dfce8735af9ff8bc6ebe9",
+    "6606E432": "e847800500",
+    "6606E415": "3dc9020a807555",
+    "6607C459": "8b442404568bf1508b08894604ff51048b44240c8366280083662c00894608c74630010000005ec20800",
+    "66079FB4": "558bec83ec38566a00ff750c8d4dc8c745c838a40266e88a240000",
+    "6608AC26": "558bec83ec38566a00ff750c8d4dc8c745c838a40266e81818ffff",
+    "6607A038": "fcff521485c07d168d45fc505357ff15481900668bf03bf70f8c9e0000008b45fc3bc775038b450c53508d4dbce8ef230000",
+    "6608ACC0": "521485c07d168d45fc505357ff15481900668bf03bf70f8c890000008b45fc3bc775038b450853508d4db8e86917ffff",
+    "6609FA85": "6a016a00ff154819006685c07ce78b1dc8e610668b3dd01000666a3c6a0853ffd78bf085f6746f891e83c60485f674668b45fc6a02508bcec70638a40266e891c9fdff",
+    "66088A91": "ff5110",
+    "66088AA5": "e87c210000"
+  },
+  "edges": {
+    "66045593": "660C647E",
+    "66045884": "660C647E",
+    "6601F871": "660C6334",
+    "660C64AE": "660C6334",
+    "66044DAB": "660C647E",
+    "6606E432": "660C647E",
+    "6607345F": "660C647E",
+    "660089C1": "66008A3F",
+    "6600C1BE": "66008A3F",
+    "66008ADA": "6600899A",
+    "66079FCA": "6607C459",
+    "6607A065": "6607C459",
+    "6608AC3C": "6607C459",
+    "6608ACEB": "6607C459",
+    "6609FAC3": "6607C459",
+    "66088AA5": "6608AC26",
+    "6605B60F": "6606DA5B",
+    "6606E060": "6606DA5B"
+  },
+  "header": {
+    "va": "0040CEAC",
+    "count": 12,
+    "base": "004131A0"
+  },
+  "rows": [
+    {
+      "index": 0,
+      "base": "004131A0",
+      "size": 304,
+      "metadata": "004131D8",
+      "guid": "f26b5c3da369d011b39300a0c9055d8e"
+    },
+    {
+      "index": 1,
+      "base": "004132D0",
+      "size": 304,
+      "metadata": "00413308",
+      "guid": "f26b5c3da369d011b39300a0c9055d8e"
+    },
+    {
+      "index": 2,
+      "base": "00413400",
+      "size": 576,
+      "metadata": "00413438",
+      "guid": "e4e09ca4f9c0d211b0ea00a024695830"
+    },
+    {
+      "index": 3,
+      "base": "00413640",
+      "size": 656,
+      "metadata": "00413678",
+      "guid": "44aca566a925d2119bbf00a024695830"
+    },
+    {
+      "index": 4,
+      "base": "004138D0",
+      "size": 728,
+      "metadata": "00413908",
+      "guid": "c2fccb493713d2119bbf00a024695830"
+    },
+    {
+      "index": 5,
+      "base": "00413BA8",
+      "size": 504,
+      "metadata": "00413BE0",
+      "guid": "dc6f5e06f91bd211bae800104b9e0792"
+    },
+    {
+      "index": 6,
+      "base": "00413DA0",
+      "size": 536,
+      "metadata": "00413DD8",
+      "guid": "e36f5e06f91bd211bae800104b9e0792"
+    },
+    {
+      "index": 7,
+      "base": "00413FB8",
+      "size": 536,
+      "metadata": "00413FF0",
+      "guid": "e96f5e06f91bd211bae800104b9e0792"
+    },
+    {
+      "index": 8,
+      "base": "004141D0",
+      "size": 288,
+      "metadata": "00414208",
+      "guid": "a028947583dfc44297b1506ee538e17a"
+    },
+    {
+      "index": 9,
+      "base": "004142F0",
+      "size": 736,
+      "metadata": "00414328",
+      "guid": "9aa64a4a6f3ed211822f00104b9e07a1"
+    },
+    {
+      "index": 10,
+      "base": "004145D0",
+      "size": 2736,
+      "metadata": "00414608",
+      "guid": "d034620da2dbd111b5df0060976089d0"
+    },
+    {
+      "index": 11,
+      "base": "00415080",
+      "size": 304,
+      "metadata": "004150B8",
+      "guid": "9cd127a72fd3bd49b7abf66430d7dafa"
+    }
+  ],
+  "lookup": {
+    "guid": "f26b5c3da369d011b39300a0c9055d8e",
+    "matches": [
+      "004131A0",
+      "004132D0"
+    ],
+    "first": "004131A0",
+    "scope": "660C647E with original header and DE GUID; not runtime 6606DA5B identity"
+  },
+  "collection": {
+    "dedup": "pointer equality, increment pair+4 on hit; append on miss",
+    "order": "insertion order; actual sequence not observed"
+  },
+  "stream_attach": [
+    {
+      "site": "66079FCA",
+      "source": "arg2 of 66079FB4",
+      "mode": 0
+    },
+    {
+      "site": "6607A065",
+      "source": "selected temporary or original arg2 of wrapper",
+      "mode": 0
+    },
+    {
+      "site": "6608AC3C",
+      "source": "arg2 of 6608AC26; external CONTENTS route",
+      "mode": 0
+    },
+    {
+      "site": "6608ACEB",
+      "source": "selected temporary or original arg1 of wrapper",
+      "mode": 0
+    },
+    {
+      "site": "6609FAC3",
+      "source": "new CreateStreamOnHGlobal(NULL,TRUE)",
+      "mode": 2
+    }
+  ],
+  "tail_consumer_confirmed": false,
+  "actual_descriptor_receiver_proven": false,
+  "actual_callback_target_proven": false,
+  "descriptor_stream_producer_confirmed": false,
+  "original_objective6_closed": false,
+  "original_objective7_closed": false,
+  "dsx_pending": 23,
+  "new_confirmed_dsx_calls": 0
+}
