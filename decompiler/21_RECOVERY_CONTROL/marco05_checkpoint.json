@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Objective 6 remains first unclosed: prove actual original application receiver and registered COM server. Objective 7 branch audit proves both bit paths reach factory structurally, cache hit bypasses activation; no runtime proof. Objective 8 held, 23 DSX pending.",
+  "next": "Recover caller provenance at raw rel32 candidate 6604B0C1 -> 6606E544, resolve runtime context selector 6610E470/66005887 and actual association+10h IDispatch identity. MethodLinks and stream runtime binding unproven; 23 DSX pending. No semantic promotion.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -397,5 +397,441 @@
     "runtime_confirmed": false,
     "first_unclosed": 6,
     "dsx_pending": 23
+  },
+  "ordered_cache_receiver_audit": {
+    "validated_commit": "53b48f88a7362fb16284dad0a6e8e7a21318c9a0",
+    "run": 49588234041,
+    "job": 152698020571,
+    "artifact": {
+      "id": 16904950088,
+      "size": 27489,
+      "published_sha256": "9fd20a86e67bc52ab589f26890be5c11daa6a0ed1610aeacef773549bc7d9bd1",
+      "independent_zip_readback": false
+    },
+    "evidence_source": "successful job log JSON and artifact metadata; ZIP not re-extracted",
+    "status": "PASS_ORDERED_STATIC_AUDIT",
+    "semantic_status": "PARTIAL",
+    "blobs": {
+      "runtime": "794c35890febf980e4d86402a72bb58d83139110",
+      "exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+      "msderun": "c5c130af8992bc7558a7863a546f5d4fa3bd965b"
+    },
+    "first_unclosed": 6,
+    "actual_receiver_confirmed": false,
+    "methodlink_base_confirmed": false,
+    "descriptor_stream_producer_confirmed": false,
+    "new_confirmed_dsx_calls": 0,
+    "dsx_pending": 23,
+    "equivalence_certified": false,
+    "steps": [
+      {
+        "order": 1,
+        "target": "6600C165",
+        "status": "PASS_STATIC_CACHE_CONTRACT"
+      },
+      {
+        "order": 2,
+        "target": "6605BD62",
+        "status": "PASS_STATIC_CACHE_PUBLICATION"
+      },
+      {
+        "order": 3,
+        "target": "6606E499",
+        "status": "PASS_STATIC_FACTORY_JOIN"
+      },
+      {
+        "order": 4,
+        "target": "6606E525",
+        "status": "PASS_STATIC_ACCESSOR_RUNTIME_UNPROVEN"
+      },
+      {
+        "order": 5,
+        "target": "660CACDD",
+        "status": "PARTIAL_CONDITIONAL_IDISPATCH"
+      },
+      {
+        "order": 6,
+        "target": "MethodLinks +6F8/+6FC",
+        "status": "PARTIAL_STATIC_TABLES"
+      },
+      {
+        "order": 7,
+        "target": "IStream",
+        "status": "PARTIAL_STATIC_FORMAT_LINK"
+      },
+      {
+        "order": 8,
+        "target": "23 DSX",
+        "status": "PARTIAL_SCHEMA_AND_CANDIDATES"
+      }
+    ],
+    "cache_get_cfg": [
+      19,
+      20
+    ],
+    "cache_find_cfg": [
+      23,
+      25
+    ],
+    "cache_put_cfg": [
+      62,
+      67
+    ],
+    "factory_post_join_instructions": 60,
+    "context_ebc_candidates": 2,
+    "context_ebc_candidate_sites": [
+      "6606E525",
+      "6606E55D"
+    ],
+    "methodlink_candidate_counts": {
+      "000006F8": 1,
+      "000006FC": 2
+    },
+    "methodlink_literal_refs": {
+      "0040EAB0": [],
+      "0040F1A8": [
+        "0040EE44"
+      ],
+      "0040F1AC": [],
+      "0040F878": [
+        "0040F1A8"
+      ],
+      "0040F885": [
+        "0040F1AC"
+      ]
+    },
+    "stream_checks": 35,
+    "pending_recordsets": 11,
+    "pending_command_only": 12,
+    "pending_descriptor_raw_refs": 22,
+    "sql_schema_matched": 17,
+    "accessor_cfg": [
+      26,
+      27
+    ],
+    "raw_rel32_accessor_references": [
+      "6604B0C1"
+    ],
+    "dsx_reciprocal_pairs_verified": 11,
+    "context_ebc_candidate_detail": [
+      {
+        "va": "6606E525",
+        "bytes": "8981bc0e0000",
+        "instruction": "mov dword ptr [ecx + 0xebc], eax",
+        "access": [
+          {
+            "read": false,
+            "write": true
+          }
+        ]
+      },
+      {
+        "va": "6606E55D",
+        "bytes": "8b80bc0e0000",
+        "instruction": "mov eax, dword ptr [eax + 0xebc]",
+        "access": [
+          {
+            "read": true,
+            "write": false
+          }
+        ]
+      }
+    ],
+    "following_factory_window": [
+      {
+        "va": "6606E544",
+        "bytes": "55",
+        "instruction": "push ebp"
+      },
+      {
+        "va": "6606E545",
+        "bytes": "8bec",
+        "instruction": "mov ebp, esp"
+      },
+      {
+        "va": "6606E547",
+        "bytes": "51",
+        "instruction": "push ecx"
+      },
+      {
+        "va": "6606E548",
+        "bytes": "8d45fc",
+        "instruction": "lea eax, [ebp - 4]"
+      },
+      {
+        "va": "6606E54B",
+        "bytes": "b970e41066",
+        "instruction": "mov ecx, 0x6610e470"
+      },
+      {
+        "va": "6606E550",
+        "bytes": "50",
+        "instruction": "push eax"
+      },
+      {
+        "va": "6606E551",
+        "bytes": "e83173f9ff",
+        "instruction": "call 0x66005887"
+      },
+      {
+        "va": "6606E556",
+        "bytes": "85c0",
+        "instruction": "test eax, eax"
+      },
+      {
+        "va": "6606E558",
+        "bytes": "741e",
+        "instruction": "je 0x6606e578"
+      },
+      {
+        "va": "6606E55A",
+        "bytes": "8b45fc",
+        "instruction": "mov eax, dword ptr [ebp - 4]"
+      },
+      {
+        "va": "6606E55D",
+        "bytes": "8b80bc0e0000",
+        "instruction": "mov eax, dword ptr [eax + 0xebc]"
+      },
+      {
+        "va": "6606E563",
+        "bytes": "8b4d08",
+        "instruction": "mov ecx, dword ptr [ebp + 8]"
+      },
+      {
+        "va": "6606E566",
+        "bytes": "85c0",
+        "instruction": "test eax, eax"
+      },
+      {
+        "va": "6606E568",
+        "bytes": "8901",
+        "instruction": "mov dword ptr [ecx], eax"
+      },
+      {
+        "va": "6606E56A",
+        "bytes": "7410",
+        "instruction": "je 0x6606e57c"
+      },
+      {
+        "va": "6606E56C",
+        "bytes": "8b08",
+        "instruction": "mov ecx, dword ptr [eax]"
+      },
+      {
+        "va": "6606E56E",
+        "bytes": "50",
+        "instruction": "push eax"
+      },
+      {
+        "va": "6606E56F",
+        "bytes": "ff5104",
+        "instruction": "call dword ptr [ecx + 4]"
+      },
+      {
+        "va": "6606E572",
+        "bytes": "33c0",
+        "instruction": "xor eax, eax"
+      },
+      {
+        "va": "6606E574",
+        "bytes": "c9",
+        "instruction": "leave "
+      },
+      {
+        "va": "6606E575",
+        "bytes": "c20400",
+        "instruction": "ret 4"
+      },
+      {
+        "va": "6606E578",
+        "bytes": "33c0",
+        "instruction": "xor eax, eax"
+      },
+      {
+        "va": "6606E57A",
+        "bytes": "ebe7",
+        "instruction": "jmp 0x6606e563"
+      },
+      {
+        "va": "6606E57C",
+        "bytes": "6a01",
+        "instruction": "push 1"
+      },
+      {
+        "va": "6606E57E",
+        "bytes": "58",
+        "instruction": "pop eax"
+      },
+      {
+        "va": "6606E57F",
+        "bytes": "ebf3",
+        "instruction": "jmp 0x6606e574"
+      },
+      {
+        "va": "6606E581",
+        "bytes": "55",
+        "instruction": "push ebp"
+      },
+      {
+        "va": "6606E582",
+        "bytes": "8bec",
+        "instruction": "mov ebp, esp"
+      },
+      {
+        "va": "6606E584",
+        "bytes": "51",
+        "instruction": "push ecx"
+      },
+      {
+        "va": "6606E585",
+        "bytes": "8d45fc",
+        "instruction": "lea eax, [ebp - 4]"
+      },
+      {
+        "va": "6606E588",
+        "bytes": "b970e41066",
+        "instruction": "mov ecx, 0x6610e470"
+      },
+      {
+        "va": "6606E58D",
+        "bytes": "50",
+        "instruction": "push eax"
+      },
+      {
+        "va": "6606E58E",
+        "bytes": "e8f472f9ff",
+        "instruction": "call 0x66005887"
+      }
+    ],
+    "methodlink_confirmed_metadata_cells": {
+      "0040EE44": "ObjectInfo+68h -> 0040F1A8",
+      "0040F1A8": "MethodLink table[0] -> 0040F878",
+      "0040F1AC": "MethodLink table[1] -> 0040F885"
+    },
+    "pending_refs_inside_metadata_address_window": 22,
+    "pending_descriptor_refs_by_command": [
+      {
+        "id": "0000042B",
+        "refs": {
+          "descriptor": [
+            "0040EF18"
+          ],
+          "controlinfo": [
+            "0040F304"
+          ]
+        }
+      },
+      {
+        "id": "0000045A",
+        "refs": {
+          "descriptor": [
+            "0040F0F8"
+          ],
+          "controlinfo": [
+            "0040F6D8"
+          ]
+        }
+      },
+      {
+        "id": "00000478",
+        "refs": {
+          "descriptor": [
+            "0040F0D0"
+          ],
+          "controlinfo": [
+            "0040F684"
+          ]
+        }
+      },
+      {
+        "id": "000004A8",
+        "refs": {
+          "descriptor": [
+            "0040F0A8"
+          ],
+          "controlinfo": [
+            "0040F630"
+          ]
+        }
+      },
+      {
+        "id": "000004C0",
+        "refs": {
+          "descriptor": [
+            "0040F080"
+          ],
+          "controlinfo": [
+            "0040F5DC"
+          ]
+        }
+      },
+      {
+        "id": "000004CA",
+        "refs": {
+          "descriptor": [
+            "0040F058"
+          ],
+          "controlinfo": [
+            "0040F588"
+          ]
+        }
+      },
+      {
+        "id": "000004CD",
+        "refs": {
+          "descriptor": [
+            "0040F030"
+          ],
+          "controlinfo": [
+            "0040F534"
+          ]
+        }
+      },
+      {
+        "id": "000004F7",
+        "refs": {
+          "descriptor": [
+            "0040F008"
+          ],
+          "controlinfo": [
+            "0040F4E0"
+          ]
+        }
+      },
+      {
+        "id": "00000509",
+        "refs": {
+          "descriptor": [
+            "0040EFE0"
+          ],
+          "controlinfo": [
+            "0040F48C"
+          ]
+        }
+      },
+      {
+        "id": "00000528",
+        "refs": {
+          "descriptor": [
+            "0040EFB8"
+          ],
+          "controlinfo": [
+            "0040F438"
+          ]
+        }
+      },
+      {
+        "id": "00000535",
+        "refs": {
+          "descriptor": [
+            "0040EF90"
+          ],
+          "controlinfo": [
+            "0040F3E4"
+          ]
+        }
+      }
+    ]
   }
 }
