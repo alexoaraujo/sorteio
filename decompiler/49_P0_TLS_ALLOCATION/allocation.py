@@ -964,6 +964,43 @@ def main():
     summary["specific_record_review"]=dict(records=record_refs,cache=cache_review,
         index26="6610DCB8",callback14_dispatch_proven=False,actual_receiver_proven=False)
     (out/"specific_record_review.json").write_text(json.dumps(summary["specific_record_review"],indent=2)+"\n")
+    # Objective 6: follow the actual cache getter caller, not another generic
+    # vtable scan. Include the previous cache cold exits, and inspect nearby
+    # records for references to shared bases without asserting computed aliases.
+    direct(0x6605B598,0x6604430A)
+    getter_owners=candidate_hits(0x6605B598,0x6604430A,8192,48)
+    for h in getter_owners:
+        f=extra_cache[int(h["entry"],16)]
+        for va,b in sorted(f["instructions"].items()):
+            if abs(va-0x6605B598)<160:
+                print("specific_getter_owner_"+h["entry"],json.dumps(fmt(va,b),separators=(",",":")))
+    cache_full=own.structural_cfg(rt,0x66008097,[(0x66008091,0x66008109),(0x6601B6BE,0x6601B700)],budget=512)
+    for va,b in sorted(cache_full["instructions"].items()):
+        print("specific_cache_full",json.dumps(fmt(va,b),separators=(",",":")))
+    # Candidate record group of four adjacent 40h windows. Literal references
+    # to neighbors may be useful seeds, not proof of indexing or stride.
+    neighbors=[]
+    for base in range(0x6610DC38,0x6610DD79,0x40):
+        fields=[hx(rd32(rt,base+o)) for o in range(0,0x40,4)]
+        neighbors.append(dict(base=hx(base),dwords=fields,raw_literal_refs=[hx(v) for v in own.raw_refs(rt,base)]))
+    # Enumerate every actual absolute/indexed use of the cache and type table.
+    index_refs=[]
+    for address in (0x6601A2C0,0x6610F080):
+        for operand in own.raw_refs(rt,address):
+            if not is_exec(operand):continue
+            for va in range(operand-8,operand):
+                try:i=next(md.disasm(rt.read_raw(va,15),va,count=1),None)
+                except (ValueError,struct.error):continue
+                if not i or i.disp_size!=4 or va+i.disp_offset!=operand:continue
+                if not any(o.type==X86_OP_MEM and (o.mem.disp&0xffffffff)==address for o in i.operands):continue
+                row=fmt(va,bytes(i.bytes).hex())
+                hits=roots_for_instruction(va,row["bytes"])
+                if hits:index_refs.append(dict(table=hx(address),instruction=row,roots=hits))
+    summary["specific_record_cache_extended"]=dict(cache_cfg=dict(instructions=len(cache_full["instructions"]),
+        edges=len(cache_full["edges"]),stops=[[hx(v),r] for v,r in cache_full["stops"]]),
+        getter_owner_candidates=getter_owners,neighbor_windows=neighbors,indexed_references=index_refs,
+        second_record_selection_proven=False,actual_callback14_dispatch_proven=False)
+    (out/"specific_record_cache_extended.json").write_text(json.dumps(summary["specific_record_cache_extended"],indent=2)+"\n")
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")

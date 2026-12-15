@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-15",
-  "observed_commit": "6e3b25dbabb66e06759f2e59852f4394054141fe",
+  "observed_commit": "50355424c7210f39f6fabab3b8d63182f829167f",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -547,7 +547,7 @@
     "p0_tls_constructor_helper_cfg_instructions": 7,
     "p0_tls_constructor_helper_cfg_edges": 7,
     "p0_tls_constructor_helper_cfg_stops": 0,
-    "p0_tls_allocation_run": 49635525103,
+    "p0_tls_allocation_run": 49635877733,
     "p0_tls_payload_alloc_bytes": 3780,
     "p0_tls_object_alloc_bytes": 260,
     "p0_tls_payload_header_bytes": 4,
@@ -686,8 +686,15 @@
     "p0_tls_locale_helper_cfg_instructions": 39,
     "p0_tls_locale_helper_cfg_stops": 0,
     "p0_tls_locale_caller_root": "66003A8C",
-    "p0_tls_locale_caller_cfg_stops": 20,
-    "p0_tls_locale_dynamic_table_producers": 2
+    "p0_tls_locale_caller_cfg_stops": 0,
+    "p0_tls_locale_dynamic_table_producers": 2,
+    "p0_tls_locale_caller_cfg_instructions": 304,
+    "p0_tls_locale_caller_cfg_edges": 351,
+    "p0_tls_locale_ascii_mapping_bytes": 128,
+    "p0_tls_locale_mapping_live_values_proven": false,
+    "p0_tls_specific_record_factory_cfg_instructions": 27,
+    "p0_tls_specific_record_factory_cfg_stops": 0,
+    "p0_tls_specific_record_cache_cfg_stops": 3
   },
   "milestones": [
     {
