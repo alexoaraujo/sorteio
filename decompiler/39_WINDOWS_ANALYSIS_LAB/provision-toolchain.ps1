@@ -69,34 +69,41 @@ Copy-Item -LiteralPath $proc64 -Destination (Join-Path $OutDir 'tools\sysinterna
 $manifest.tools.process_monitor = @{ product='Microsoft Sysinternals Process Monitor'; version=(Get-Item $proc64).VersionInfo.FileVersion; signer=$procSigner; sha256=(Get-FileHash $proc64 -Algorithm SHA256).Hash.ToLowerInvariant(); executable='tools/sysinternals/Procmon64.exe' }
 
 if (-not $SkipSqlServer) {
-  $serviceName = 'MSSQL$SORTEIOAUDIT'
-  $service = Get-Service -Name $serviceName -ErrorAction SilentlyContinue
-  if (-not $service) {
-    $sqlSetup = Join-Path $env:RUNNER_TEMP 'SQLServer2017-SSEI-Expr.exe'
-    $sqlUrl = 'https://download.microsoft.com/download/6c9ea8c2-2512-4368-a9a3-3c6901a6e78c/SQLServer2017-SSEI-Expr.exe'
-    Invoke-WebRequest -Uri $sqlUrl -OutFile $sqlSetup
-    $sqlSigner = Assert-MicrosoftSignature -Path $sqlSetup -Label 'SQL Server 2017 Express setup'
-    $args = '/QS /IACCEPTSQLSERVERLICENSETERMS /ACTION=INSTALL /FEATURES=SQL /INSTANCENAME=SORTEIOAUDIT /ADDCURRENTUSERASSQLADMIN=TRUE /TCPENABLED=0 /NPENABLED=1'
-    $sqlProc = Start-Process -FilePath $sqlSetup -ArgumentList $args -Wait -PassThru -NoNewWindow
-    if ($sqlProc.ExitCode -notin @(0,3010)) { throw "SQL Server 2017 Express setup failed with exit code $($sqlProc.ExitCode)." }
-    $manifest.tools.sql_server = @{ edition='Express'; version='2017'; installer='SQLServer2017-SSEI-Expr.exe'; signer=$sqlSigner; instance='SORTEIOAUDIT'; installer_exit_code=$sqlProc.ExitCode; source='Microsoft Download Center'; compatibility_note='Use only as a side-by-side migration/inspection engine; direct supported upgrade from SQL Server 2008 R2 requires SP3.' }
+  $localDbMsi = Join-Path $env:RUNNER_TEMP 'SqlLocalDB.msi'
+  $localDbExe = Get-ChildItem 'C:\Program Files\Microsoft SQL Server' -Filter 'SqlLocalDB.exe' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+  if (-not $localDbExe) {
+    $localDbUrl = 'https://download.microsoft.com/download/E/F/2/EF23C21D-7860-4F05-88CE-39AA114B014B/SqlLocalDB.msi'
+    Invoke-WebRequest -Uri $localDbUrl -OutFile $localDbMsi
+    $localDbSigner = Assert-MicrosoftSignature -Path $localDbMsi -Label 'SQL Server 2017 Express LocalDB'
+    $quotedMsi = '"' + $localDbMsi + '"'
+    $msiProc = Start-Process -FilePath 'msiexec.exe' -ArgumentList "/i $quotedMsi /qn /norestart" -Wait -PassThru -NoNewWindow
+    if ($msiProc.ExitCode -notin @(0,3010)) { throw "SQL Server 2017 Express LocalDB MSI failed with exit code $($msiProc.ExitCode)." }
+    $localDbExe = Get-ChildItem 'C:\Program Files\Microsoft SQL Server' -Filter 'SqlLocalDB.exe' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $localDbExe) { throw 'SqlLocalDB.exe not found after MSI installation.' }
   } else {
-    $manifest.tools.sql_server = @{ edition='Express'; version='existing'; instance='SORTEIOAUDIT'; already_installed=$true }
+    $localDbSigner = 'already-installed'
   }
-  $deadline = (Get-Date).AddMinutes(5)
-  do {
-    $service = Get-Service -Name $serviceName -ErrorAction SilentlyContinue
-    if ($service -and $service.Status -eq 'Running') { break }
-    Start-Sleep -Seconds 5
-  } while ((Get-Date) -lt $deadline)
-  if (-not $service -or $service.Status -ne 'Running') { throw 'SQL Server SORTEIOAUDIT service did not reach Running state.' }
-  $conn = New-Object System.Data.SqlClient.SqlConnection('Server=localhost\SORTEIOAUDIT;Integrated Security=True;TrustServerCertificate=True;Connection Timeout=10')
+  $localDbInstance = 'SORTEIOAUDIT'
+  $instances = @(& $localDbExe.FullName info 2>$null)
+  if ($LASTEXITCODE -ne 0) { throw 'SqlLocalDB info failed.' }
+  if ($instances -notcontains $localDbInstance) {
+    & $localDbExe.FullName create $localDbInstance
+    if ($LASTEXITCODE -ne 0) { throw 'Could not create the disposable SORTEIOAUDIT LocalDB instance.' }
+  }
+  & $localDbExe.FullName start $localDbInstance
+  if ($LASTEXITCODE -ne 0) { throw 'Could not start the disposable SORTEIOAUDIT LocalDB instance.' }
+  $info = (& $localDbExe.FullName info $localDbInstance) -join [Environment]::NewLine
+  $pipe = [regex]::Match($info,'(?im)Instance pipe name:\s*(np:\\\\\.\\pipe\\[^\r\n]+)').Groups[1].Value.Trim()
+  if ($pipe -notmatch '^np:\\\\\.\\pipe\\LOCALDB#[^\\]+\\tsql\\query$') { throw 'SORTEIOAUDIT LocalDB named pipe was not confirmed.' }
+  $conn = New-Object System.Data.SqlClient.SqlConnection("Data Source=$pipe;Initial Catalog=master;Integrated Security=True;Connect Timeout=10;TrustServerCertificate=True")
   try {
     $conn.Open()
     $cmd = $conn.CreateCommand()
     $cmd.CommandText = "SELECT CONVERT(nvarchar(128),SERVERPROPERTY('ProductVersion')) AS product_version, CONVERT(nvarchar(128),SERVERPROPERTY('Edition')) AS edition, @@SERVERNAME AS server_name"
     $reader = $cmd.ExecuteReader()
-    if ($reader.Read()) { $manifest.tools.sql_server.runtime = @{ product_version=$reader['product_version']; edition=$reader['edition']; server_name=$reader['server_name'] } }
+    if ($reader.Read()) {
+      $manifest.tools.sql_server = @{ edition='Express LocalDB'; version='2017'; instance=$localDbInstance; named_pipe=$pipe; product_version=$reader['product_version']; engine_edition=$reader['edition']; server_name=$reader['server_name']; installer_signer=$localDbSigner; source='Microsoft SQL Server 2017 Express LocalDB' }
+    }
     $reader.Close()
   } finally { $conn.Dispose() }
 }
