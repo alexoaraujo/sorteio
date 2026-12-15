@@ -46,7 +46,9 @@ def main():
         "wrapper_b": (0x66072CD6, [(0x66072CD6,0x66072DC0)]),
         "helper_a": (0x660724AD, [(0x660724AD,0x66072513)]),
         "helper_b": (0x660723CA, [(0x660723CA,0x660724AD)]),
-        "getter_existing": (0x660034EB, [(0x660034EB,0x6600352C)]),
+        "getter_existing": (0x660034EB, [(0x660034EB,0x6600352C),(0x6601EB7A,0x6601EBB0)]),
+        "cleanup_a": (0x6600EDD0, [(0x6600EDD0,0x6600EE63)]),
+        "cleanup_b": (0x6600EE63, [(0x6600EE63,0x6600EF63)]),
         "reader": (0x66005887, [(0x66005887,0x660058C0)]),
         "setter": (0x66003810, [(0x66003810,0x6600384E)]),
     }
@@ -87,6 +89,18 @@ def main():
                    raw_rel32_candidates=refs,local_field_accesses={n:[x for x in f["instructions"] if x["fields"]] for n,f in flows.items()},
                    actual_com_receiver_proven=False,actual_context_alias_proven=False,
                    methodlinks_base_proven=False,descriptor_stream_producer_proven=False,dsx_pending=23)
+    # Classify raw rel32 opcodes and immediate successor instructions. No caller
+    # boundary / alias proof is inferred from a candidate or a suffix decode.
+    reader_candidates = []
+    for site_hex in refs["66005887"]:
+        site = int(site_hex,16)
+        raw = rt.read_raw(site,5)
+        require(raw[0] in (0xe8,0xe9), "raw candidate opcode")
+        tail = [fmt(i.address,bytes(i.bytes).hex()) for i in md.disasm(rt.read_raw(site+5,20),site+5)]
+        reader_candidates.append(dict(site=site_hex,opcode="CALL" if raw[0]==0xe8 else "JMP",
+                                      suffix=tail[:4],boundary_proven=False))
+    summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
+    (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
     for n,v in (("summary",summary),("flows",flows),("windows",windows)):
         (out/(n+".json")).write_text(json.dumps(v,indent=2)+"\n")
     print(json.dumps(summary,separators=(",",":")))
