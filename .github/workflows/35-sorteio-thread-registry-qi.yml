@@ -22,6 +22,7 @@ jobs:
       - run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
       - run: python decompiler/37_P0_THREAD_REGISTRY_QI/thread_registry_qi.py --out "$RUNNER_TEMP/thread-registry-qi"
       - run: python decompiler/37_P0_THREAD_REGISTRY_QI/msderun_qi.py --out "$RUNNER_TEMP/thread-registry-qi/msderun"
+      - run: python decompiler/37_P0_THREAD_REGISTRY_QI/class_registry.py --out "$RUNNER_TEMP/thread-registry-qi/class-registry"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: recovery-sorteio-thread-registry-qi

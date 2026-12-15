@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "observed_commit": "63358b47abfcc8f379c7cf1dd00cbd78ad21ae2b",
-  "pipeline": "PASS",
+  "pipeline": "PASS_PRIOR_PENDING_CLASS_REGISTRY",
   "semantic_status": "PARTIAL",
   "ordered_objectives": {
     "1": "STATIC_PROOF",
@@ -318,5 +318,26 @@
     "dsx_pending": 23,
     "new_confirmed_dsx_calls": 0,
     "equivalence_certified": false
+  },
+  "class_registry_ci": "PENDING",
+  "class_registry": {
+    "external_records": 12,
+    "initial_de_records": [
+      "004131A0",
+      "004132D0"
+    ],
+    "normalized_records": [
+      "004131D8",
+      "00413308"
+    ],
+    "template": "6610E410",
+    "tag": 32,
+    "metadata_guid_field": "84h",
+    "initial_alias_zero": true,
+    "alias_at_factory_proven": false,
+    "runtime_server_identity_proven": false,
+    "cache": "context+4E4h",
+    "cache_key": "metadata pointer",
+    "cache_value": "pair+4"
   }
 }
