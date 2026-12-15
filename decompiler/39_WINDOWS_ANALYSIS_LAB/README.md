@@ -14,7 +14,7 @@ A bancada instala e valida:
 | P0 | Unicorn Engine | Binding Python x86/x64; smoke test x86 |
 | P0 | angr | Instalação Python isolada; carregamento estático dos três binários principais |
 | P0 | Process Monitor | Sysinternals oficial; assinatura Authenticode validada |
-| P0 | SQL Server | SQL Server 2017 Express LocalDB em instância privada de usuário SORTEIOAUDIT |
+| P0 | SQL Server | SQL Server Express LocalDB em instância privada de usuário SORTEIOAUDIT; versão efetiva registrada no manifesto |
 | P0 | dbBingo MDF/LDF ou BAK | Script de restauração em cópia de trabalho e exportação do catálogo; requer os arquivos-fonte |
 | P1 | API Monitor | Instalação manual do fornecedor; não se baixa executável de terceiro automaticamente |
 | P1 | Visual Basic 6 SP6 | Requer mídia/licença original do IDE. A atualização cumulativa KB2708437 é separada do IDE |
@@ -23,10 +23,10 @@ A bancada instala e valida:
 
 1. A instalação não executa Sorteio.exe, MSVBVM60.DLL nem MSDERUN.DLL.
 2. Os binários originais são carregados apenas para análise estática.
-3. O workflow tem contents: read, checkout sem persistência de credenciais e publica somente relatórios/ferramentas.
+3. O workflow tem contents: read, checkout sem persistência de credenciais e publica somente relatórios JSON de validação com retenção de um dia.
 4. A opção manual run_original vem desativada. Se ativada, executa a observação x86 existente e captura um PML com Process Monitor. O workflow aplica bloqueio de saída aos executáveis copiados e ao Python observador.
-5. Esse bloqueio por processo não equivale a uma rede virtual fisicamente isolada. Para análise interativa de amostras desconhecidas, use uma VM Hyper-V/VMware/Azure dedicada, snapshot descartável, sem pastas/clipboard compartilhados e com NIC desconectada durante a execução.
-6. A instalação SQL é LocalDB (SQL Server 2017 Express), executada em modo usuário e acessível por named pipe local; não abre listener TCP nem aceita conexões remotas. Não há acesso a Neon nem a bancos de produção.
+5. Esse bloqueio por processo não equivale a uma rede virtual fisicamente isolada. Para análise interativa de amostras desconhecidas, a futura VM AWS dedicada deve passar por revisão de isolamento, sem compartilhamento de pastas/clipboard ou acesso a produção. Não confundir bloqueio de saída por processo com sandbox de rede; a execução interativa permanece bloqueada nesta etapa.
+6. A instalação SQL é LocalDB (Express), executada em modo usuário e acessível por named pipe local; não abre listener TCP nem aceita conexões remotas. Não há acesso a Neon nem a bancos de produção.
 
 ## Como executar
 
@@ -50,7 +50,15 @@ Os uploads binários anteriores da conversa expiraram e não estão no repositó
 
 ## VM persistente / desktop remoto
 
-O GitHub Actions não oferece uma sessão RDP persistente para este projeto. Não encontrei uma integração de provedor de VM autorizada/conectada nesta conversa. A bancada temporária já pode ser executada pelo GitHub. Para criar uma VM permanente com RDP e depuração GUI, é necessário escolher o provedor (Azure, AWS ou Hyper-V local) e fornecer a autorização/subscription correspondente. Não abra RDP para a Internet; restrinja a origem a um IP administrativo e mantenha egress bloqueado durante a análise.
+O GitHub Actions não oferece sessão RDP persistente. AWS é o único provedor de infraestrutura escolhido, região us-east-2, conforme [PR #47 do PEOS](https://github.com/alexoaraujo/peos-knowledge-hub/pull/47). CLOUD_ONLY / FREE_ONLY / PLAN_ONLY: nenhum recurso AWS criado, nenhuma conta autenticada, nenhum uso local exigido. A VM futura depende da comprovação de franquias e autorização explícita. RDP somente via bastion privado SSM; nunca pela Internet. Não conceder identidade AWS de implantação ao runner que analisa os binários.
+
+## Checkpoint cloud — 2026-12-15
+
+- Run [49552858600](https://github.com/alexoaraujo/sorteio/actions/runs/49552858600), commit 3ac370297fffdf27425ebe71e1a1ff766c9caeee, job 152571499929: PASS.
+- x32dbg, WinDbg, Procmon, LocalDB: provisionados; angr: 3 originais carregados estaticamente com hashes Git conferidos; Unicorn: EAX=42.
+- Artifact 16885452979, 1777 bytes, digest SHA-256 publicado pelo GitHub 87ce2366be79b0f5ee7526284a4950d635f1c14866f8604a5f2385b91f611f27. ZIP não reextraído nesta revisão.
+- Job runtime-observation: SKIPPED. Sem execução original, sem recuperação de novo receptor COM, sem certificação de equivalência funcional.
+- [PEOS Toolkit cloud preflight](https://github.com/alexoaraujo/peos-knowledge-hub/actions/runs/49552693689): PASS sem credenciais; autenticação AWS e VM ainda bloqueadas.
 
 ## Referências oficiais
 
