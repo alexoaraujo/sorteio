@@ -1,0 +1,9 @@
+command,dispid,stored_procedure,dsx_non_return_parameters,dsx_non_return_count,dsx_total_parameter_records,catalog_parameters,catalog_parameter_count,signature_status,notes
+sp_NovaRodada,000003F3,dbo.sp_NovaRodada,"Dt_IniRodada:135;Dt_IniSorteio:135",2,3,"@Cd_Rodada:int;@Dt_IniSorteio:datetime",2,MISMATCH_NAME_AND_TYPE,"Same arity; first DSX argument Dt_IniRodada is type_raw 135, catalog first argument @Cd_Rodada is int; second argument aligns."
+sp_BolaSorteada,000003F9,dbo.sp_BolaSorteada,"Id_Rodada:3;@BolaSorteada:17;Cancelar:3",3,4,"@Id_Rodada:int;@BolaSorteada:tinyint;@Cancelar:int",3,MATCH,"Names and SQL/ADO types align after removing the SQL @ prefix; type_raw 17 is unsigned tinyint."
+sp_IniciarVenda,00000458,dbo.sp_IniciaVenda,"",0,0,"",0,MATCH_NO_PARAMETERS,"No DSX arguments and no catalog parameters."
+sp_ProvaveisCartelas_OLD,000004F7,dbo.sp_Provaveis,"StatusRodada:17;Cd_Jogador:3",2,3,"@StatusRodada:tinyint;@Cd_Jogador:int",2,MATCH,"Names and SQL/ADO types align after removing the SQL @ prefix."
+sp_VenderCartelasPreVenda,00000510,dbo.sp_CompraCartelas,"Cd_Jogador:3;Qt:3",2,3,"@Cd_Jogador:int;@Qt:int",2,MATCH,"Names and SQL/ADO types align after removing the SQL @ prefix."
+sp_Chat,00000560,dbo.sp_Chat,"Cd_Sala:3",1,2,"@Cd_Sala:int",1,MATCH,"Names and SQL/ADO types align after removing the SQL @ prefix."
+sp_AtuInfoRodada_Config,0000057A,dbo.sp_AtuInfoRodada_Config,"Dt:135(direction_raw=3)",1,2,"@Dt:smalldatetime OUTPUT;@ID_Programacao:int OUTPUT;@Cd_RodadaProgramacao:int OUTPUT",3,MISMATCH_MISSING_2_OUTPUTS,"DSX contains only Dt; catalog declares three OUTPUT parameters, so two outputs are absent from the serialized DSX parameter table."
+sp_AtuConfigRodadaEmVenda,00000581,dbo.sp_AtuConfigRodadaEmVenda,"",0,1,"",0,MATCH_NO_INPUT_PARAMETERS,"DSX contains RETURN_VALUE only; catalog has no declared input/output parameters."

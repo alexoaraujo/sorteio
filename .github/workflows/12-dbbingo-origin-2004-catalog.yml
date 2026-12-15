@@ -1,0 +1,52 @@
+name: dbBingo Origem 2004 catalog audit
+on:
+  push:
+    branches: [audit/dbbingo-origem-2004-20261215]
+    paths:
+      - ".github/workflows/12-dbbingo-origin-2004-catalog.yml"
+      - "decompiler/11_SQL/DBBINGO_ORIGEM_2004_*"
+      - "decompiler/11_SQL/EXPORTAR_MODULOS_DBBINGO_ORIGEM_2004_SQLSERVER2008R2.sql"
+      - "decompiler/21_RECOVERY_CONTROL/roadmap.json"
+      - "decompiler/21_RECOVERY_CONTROL/marco05_checkpoint.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15.3"
+      - name: Validate normalized evidence and non-promotion gates
+        run: |
+          python - <<'PY'
+          import csv, json, pathlib
+          root = pathlib.Path("decompiler/11_SQL")
+          s = json.loads((root / "DBBINGO_ORIGEM_2004_CATALOGO_SUMMARY_20261215.json").read_text(encoding="utf-8"))
+          assert s["source_identity"]["database_name"] == "dbBingo_Origem_2004"
+          assert s["counts"]["manifest_objects"] == 229
+          assert s["counts"]["parameter_rows"] == 126
+          assert s["counts"]["triggers"] == 31
+          assert s["counts"]["dependencies"] == 199
+          assert s["counts"]["cross_database_dependencies"] == 22
+          assert s["payload_integrity"]["payload_chunks"] == 253
+          assert s["payload_integrity"]["sha1_valid_chunks"] == 146
+          assert s["payload_integrity"]["truncated_or_unverifiable_chunks"] == 107
+          assert s["payload_integrity"]["sql_module_bodies_fully_reconstructed"] == 0
+          assert s["dsx_sp_crosswalk"]["targets_found_in_manifest"] == 8
+          assert s["dsx_sp_crosswalk"]["signatures_match"] == 6
+          assert s["dsx_sp_crosswalk"]["signatures_mismatch"] == 2
+          assert s["continuity"]["dsx_pending"] == 23
+          assert s["continuity"]["new_confirmed_dsx_calls"] == 0
+          def rows(n):
+              with (root / n).open(encoding="utf-8", newline="") as f: return list(csv.DictReader(f))
+          assert len(rows("DBBINGO_ORIGEM_2004_PARAMETERS_20261215.csv")) == 126
+          assert len(rows("DBBINGO_ORIGEM_2004_TRIGGERS_20261215.csv")) == 31
+          assert len(rows("DBBINGO_ORIGEM_2004_DEPENDENCIAS_EXTRABANCO_20261215.csv")) == 22
+          assert len(rows("DBBINGO_ORIGEM_2004_MODULOS_REEXPORT_PENDENTES_20261215.csv")) == 86
+          assert len(rows("DBBINGO_ORIGEM_2004_DSX_SP_CROSSWALK_20261215.csv")) == 8
+          print("PASS: catalog evidence validated; truncation retained; no DSX semantic promotion.")
+          PY
