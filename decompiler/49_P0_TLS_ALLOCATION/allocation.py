@@ -1075,6 +1075,51 @@ def main():
         cold_getter_fragments=fragments,second_record_selection_proven=False,actual_callback14_dispatch_proven=False,
         scope="rooted static instructions and local slices; not live record identity")
     (out/"specific_record_activation_probe.json").write_text(json.dumps(summary["specific_record_activation_probe"],indent=2)+"\n")
+    # Prove the generic construction callback by a must-reaching-definition
+    # analysis, rather than inferring its base from a +14 displacement.
+    f=own.structural_cfg(rt,0x6605A11F,[(0x6605A11F,0x6605A425)],budget=2048)
+    require(not f["stops"] and not f["budget_exhausted"],"activation CFG complete")
+    for va,b in [(0x6605A15B,"8b4518"),(0x6605A166,"8b10"),(0x6605A16B,"8955f4"),
+                 (0x6605A307,"8b7518"),(0x6605A30A,"8d4510"),(0x6605A30D,"50"),
+                 (0x6605A30E,"53"),(0x6605A30F,"56"),(0x6605A310,"ff5214")]:
+        require(f["instructions"].get(va)==b,"activation byte lock "+hx(va))
+    # Lattice of possible reaching definitions (unknown, defining VA).
+    # Treat calls as clobbering volatile registers; include partial aliases.
+    from collections import deque
+    succ=defaultdict(list)
+    for a,b in f["edges"]:succ[a].append(b)
+    def reaching_defs(register,aliases):
+        states={f["entry"]:{None}}
+        todo=deque([f["entry"]])
+        while todo:
+            va=todo.popleft()
+            i=next(md.disasm(bytes.fromhex(f["instructions"][va]),va))
+            writes={i.reg_name(r) for r in i.regs_access()[1]}
+            out={va} if writes&aliases else states[va]
+            if i.group(cs.CS_GRP_CALL):out={None}
+            for dest in succ[va]:
+                if dest not in f["instructions"]:continue
+                merged=states.get(dest,set())|out
+                if merged!=states.get(dest,set()):
+                    states[dest]=merged
+                    todo.append(dest)
+        return states
+    eax_defs=reaching_defs("eax",{"eax","ax","ah","al"})
+    edx_defs=reaching_defs("edx",{"edx","dx","dh","dl"})
+    require(eax_defs[0x6605A166]=={0x6605A15B},"metadata base must reach")
+    require(edx_defs[0x6605A310]=={0x6605A166},"record pointer must reach callback")
+    require(rd32(rt,0x6610DCB8+0x14)==rd32(rt,0x6610DCF8+0x14)==0x66085131,"conditional target")
+    summary["generic_factory_dispatch_proof"]=dict(call="6605A310",function="6605A11F",
+        metadata_arg="physical arg5 [EBP+18h]",record_load="6605A166",
+        record_expression="DWORD[DWORD[EBP+18h]]",
+        target_expression="DWORD[DWORD[DWORD[EBP+18h]]+14h]",
+        eax_must_def=hx(next(iter(eax_defs[0x6605A166]))),
+        edx_must_def=hx(next(iter(edx_defs[0x6605A310]))),
+        pushed_arguments=["metadata pointer","object/context EBX","out &arg3"],
+        conditional_static_targets=[dict(record=hx(v),target=hx(rd32(rt,v+0x14))) for v in (0x6610DCB8,0x6610DCF8,0x6610E3D0,0x6610E410,0x6610F600)],
+        generic_dispatch_proven=True,particular_record_at_call_proven=False,
+        second_record_selection_proven=False,actual_com_receiver_proven=False)
+    (out/"generic_factory_dispatch_proof.json").write_text(json.dumps(summary["generic_factory_dispatch_proof"],indent=2)+"\n")
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
