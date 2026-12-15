@@ -1,0 +1,35 @@
+{
+  "base": "d251a5adc5130589291928474721d51682c3f842",
+  "work_date": "2026-12-15",
+  "workflow42": {
+    "run": 49569502465,
+    "status": "success"
+  },
+  "work": {
+    "python": "3.12.16",
+    "setup": "PASS",
+    "check": "PASS_CODEX_CLOUD_STATIC",
+    "original_execution": false,
+    "aws_api_calls": 0,
+    "codex_publication": "UNVERIFIED"
+  },
+  "revision11": {
+    "ci_commit": "6a88b883eda2c73e4d419f4fa1d1371ac43b76bf",
+    "job": 152031802321,
+    "zip_independently_verified": false,
+    "blob": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+    "method": "AlteraConfig.exe: pefile.get_data(entry_va - ImageBase, end_va - entry_va) compared to each callback SHA-256 in MARCO05_REV11_NAMESPACE_UNWIND.json. Capstone 5.0.9 x86-32 linear decode, byte coverage, instruction count and final RET checked.",
+    "callbacks_verified": 11,
+    "bytes": 742,
+    "instructions": 259
+  },
+  "state": "PARTIAL",
+  "open_steps": [
+    2,
+    4,
+    10,
+    11
+  ],
+  "dsx_pending": 23,
+  "semantic_promotion": false
+}
