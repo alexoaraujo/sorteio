@@ -75,7 +75,7 @@ def main():
     verify(checks,"embedded stream version",version==0x00020001,f"{version:08X}")
     verify(checks,"embedded stream declared payload size",payload==0x3BD8,f"{payload:08X}")
     dsx=rows(root/"decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_DSX_EMBEDDED_RUNTIME_MAP.csv")
-    first=next(x for x in dsx if x.get("command_name","").casefold()=="conbingo"); first_va=num(first["pe_va"])
+    first=next(x for x in dsx if x["name"].casefold()=="conbingo"); first_va=num(first["pe_va"])
     verify(checks,"first embedded DSX command follows stream header",first_va==0x004284AB and first_va-header_va==0x1C,
            {"first_command":f"{first_va:08X}","header":f"{header_va:08X}"})
     load_type=next(x for x in funcs if x["member"]=="Load"); init_type=next(x for x in funcs if x["member"]=="Init")
