@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 # Update only after reviewing triggers, permissions, checkout and all steps.
-WORKFLOW_SHA256 = "68f44c54d7e548e813755ab3cb4ac9e3f9765d7e14322aaa7da8168467f97e3c"
+WORKFLOW_SHA256 = "97f9bbcc9c696adf4a4cfb9622b115285f52d21412b112ffe86c54318fe1a187"
 
 EXPECTED = {
     "mode": ["AWS_ONLY", "CLOUD_ONLY", "FREE_ONLY", "PLAN_ONLY"],
