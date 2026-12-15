@@ -574,7 +574,7 @@ def main():
     direct(0x6601F8AD,0x6605B909)
     direct(0x6601F89B,0x66008A7E)
     hot=0x66008D98
-    cold_ranges=[(0x6601F800,0x6601F8C0)]
+    cold_ranges=[(0x6601F800,0x6601FA20)]
     hot_seeds=[v for v in union if hot-0x800<=v<=hot]
     hot_owners=[]
     for entry in hot_seeds:
@@ -593,7 +593,8 @@ def main():
     for name,entry,limit in [("alternative",0x6605B909,0x6605B922),
             ("metadata_source",0x660C6334,0x660C6734),
             ("association_target",0x66008A7E,0x66008D00)]:
-        f=own.structural_cfg(rt,entry,[(entry,limit)],budget=2048)
+        ranges=assoc["ranges"]["association"] if name=="association_target" else [(entry,limit)]
+        f=own.structural_cfg(rt,entry,ranges,budget=2048)
         indirect=[]
         for v,b in sorted(f["instructions"].items()):
             i=next(md.disasm(bytes.fromhex(b),v))
@@ -608,6 +609,29 @@ def main():
         owners=hot_owners,helpers=selector_extended,callback14_dispatch_proven=False,
         function_owner_runtime_proven=False)
     (out/"selector_owner_extended.json").write_text(json.dumps(summary["selector_owner_extended"],indent=2)+"\n")
+    # The alternative selector supplies a third literal record. Compare cells
+    # rather than guessing its type from proximity or treating code pointers as calls.
+    alt_record=[]
+    for base in (0x6610E3D0,0x6610E410,0x6610F600):
+        fields=[dict(offset=o,value=hx(rd32(rt,base+o)),points_to_code=is_exec(rd32(rt,base+o)))
+                for o in range(0,0x40,4)]
+        alt_record.append(dict(base=hx(base),fields=fields,
+            raw_base_refs=[hx(v) for v in own.raw_refs(rt,base)]))
+    direct(0x6605B91A,0x6600811E)
+    require(rd32(rt,0x6605B912)==0x6610F600,"alternate literal")
+    # Inspect the use of the second physical argument of the common builder.
+    # Record stack-frame reads and possible indirect calls, not alias assertions.
+    arg_reads=[]
+    for va,b in sorted(builder["instructions"].items()):
+        i=next(md.disasm(bytes.fromhex(b),va))
+        if any(o.type==X86_OP_MEM and i.reg_name(o.mem.base)=="ebp" and o.mem.disp==0xc for o in i.operands):
+            arg_reads.append(fmt(va,b))
+            print("record_arg_read",json.dumps(fmt(va,b),separators=(",",":")))
+    summary["record_comparison_extended"]=dict(records=alt_record,
+        hot_owner_incoming=raw_rel32(rt,["66008D68"]),builder_arg2_stack_reads=arg_reads,
+        scope="literal and stack operand observations only",
+        callback14_dispatch_proven=False)
+    (out/"record_comparison_extended.json").write_text(json.dumps(summary["record_comparison_extended"],indent=2)+"\n")
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
