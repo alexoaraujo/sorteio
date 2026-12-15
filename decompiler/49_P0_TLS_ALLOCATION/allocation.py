@@ -494,12 +494,14 @@ def main():
                         print("record_root_"+hit["root"],json.dumps(fmt(v,b),separators=(",",":")))
         record_xrefs.append(dict(literal=hx(literal),operand_site=hx(operand_site),decodes=decoded))
     callbacks={}
-    for name,entry,limit in [("callback10",0x6604A455,0x6604A900),
+    for name,entry,limit in [("callback10",0x6604A455,0x6604AA00),
                               ("callback18",0x6604A334,0x6604A348),
                               ("callback18_target",0x6604A348,0x6604A455),
                               ("selector",0x6605B922,0x6605B952),
                               ("metadata_builder",0x6600811E,0x6600899A)]:
-        f=own.structural_cfg(rt,entry,[(entry,limit)],budget=2048)
+        ranges=[(entry,limit)]
+        if name=="metadata_builder": ranges.append((0x6601C675,0x6601C720))
+        f=own.structural_cfg(rt,entry,ranges,budget=4096)
         listing=[fmt(v,b) for v,b in sorted(f["instructions"].items())]
         callbacks[name]=dict(entry=hx(entry),instructions=len(listing),edges=len(f["edges"]),
             stops=[[hx(v),r] for v,r in f["stops"]],calls=f["calls"],
@@ -535,7 +537,7 @@ def main():
             for va,b in sorted(f["instructions"].items()):
                 if abs(va-site)<=80:
                     print("record_selector_owner_"+h["entry"],json.dumps(fmt(va,b),separators=(",",":")))
-    builder=own.structural_cfg(rt,0x6600811E,[(0x6600811E,0x6600899A)],budget=3000)
+    builder=own.structural_cfg(rt,0x6600811E,[(0x6600811E,0x6600899A),(0x6601C675,0x6601C720)],budget=4096)
     field_candidates=[]
     for va,b in sorted(builder["instructions"].items()):
         i=next(md.disasm(bytes.fromhex(b),va))
@@ -545,6 +547,26 @@ def main():
         field_candidates=field_candidates,scope="displacement only, not proven record alias",
         callback14_dispatch_proven=False)
     (out/"record_builder.json").write_text(json.dumps(summary["record_builder_review"],indent=2)+"\n")
+    direct(0x6601F88E,0x6605B922)
+    # Backward branch targets are candidate fragment roots, not function owners.
+    selector_fragments=[]
+    site=0x6601F88E
+    end=bisect_right(branch_seeds,site)
+    for entry in reversed(branch_seeds[max(0,end-64):end]):
+        if entry==site or site-entry>512: continue
+        f=own.structural_cfg(rt,entry,[(entry,entry+1024)],budget=512)
+        if any(c["va"]==site and c["target"]==0x6605B922 for c in f["calls"]):
+            selector_fragments.append(dict(entry=hx(entry),instructions=len(f["instructions"]),
+                edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+                incoming_branch_sites=[hx(v) for v in sorted(branch_targets[entry])]))
+            for va,b in sorted(f["instructions"].items()):
+                if abs(va-site)<=64:
+                    print("selector_fragment_"+hx(entry),json.dumps(fmt(va,b),separators=(",",":")))
+    summary["selector_fragment_review"]=dict(site=hx(site),hits=selector_fragments,
+        function_owner_proven=False)
+    # Map cold exits back to main function, independently of field aliases.
+    summary["builder_cold_edges"]=[[hx(a),hx(b)] for a,b in builder["edges"]
+        if a>=0x6601C675 and a<0x6601C720 or b>=0x6601C675 and b<0x6601C720]
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
