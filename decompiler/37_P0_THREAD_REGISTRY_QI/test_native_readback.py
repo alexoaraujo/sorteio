@@ -17,6 +17,14 @@ class NativeReadbackTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify(*items)
 
+    def test_allow_objective7_partial_without_advancing_8(self):
+        items = copy.deepcopy(load_inputs())
+        items[2]["ordered_objectives"]["7"] = "PARTIAL_STATIC_FACTORY_BINDING_RUNTIME_SERVER_UNPROVEN"
+        self.assertEqual(verify(*items)["first_unclosed"], 6)
+        items[2]["ordered_objectives"]["8"] = "PARTIAL"
+        with self.assertRaises(ValueError):
+            verify(*items)
+
     def test_reject_wrong_slot(self):
         items = copy.deepcopy(load_inputs())
         items[0]["native"]["aggregated"]["interfaces"]["IPersistStorage"]["slot_rvas"][6] = "00000000"

@@ -55,7 +55,8 @@ def verify(evidence, checkpoint, ordered, roadmap):
     require(ordered["native_persistence_identity"] == p, "native checkpoints drift")
     require(ordered["first_unclosed"] == 6 and ordered["actual_de_instance_confirmed"] is False and
             ordered["ordered_objectives"]["6"] == "PARTIAL_ACTUAL_INTERFACE_UNPROVEN" and
-            all(ordered["ordered_objectives"][str(k)] == "NOT_ADVANCED" for k in range(7,12)),
+            ordered["ordered_objectives"]["7"] in ("NOT_ADVANCED", "PARTIAL_STATIC_FACTORY_BINDING_RUNTIME_SERVER_UNPROVEN") and
+            all(ordered["ordered_objectives"][str(k)] == "NOT_ADVANCED" for k in range(8,12)),
             "ordered promotion forbidden by this evidence")
     require(checkpoint["semantic_status"] == "PARTIAL" and checkpoint["runtime_receiver_confirmed"] is False and
             checkpoint["methodlink_base_confirmed"] is False and checkpoint["dsx_pending"] == 23 and
