@@ -91,7 +91,21 @@ def main():
     anchor(rt,0x6606E525,"8981bc0e0000")
     consumers=mem_operand_candidates(rt,0xEBC)
     require(any(c["va"]=="6606E525" for c in consumers),"positive control EBC")
-    stage(4,"6606E525","PARTIAL_CONSUMER_CANDIDATES",{"context_field":"EBC","candidate_count":len(consumers),"candidates":consumers,"scope":"possible instruction starts with disp32 EBC; no interprocedural ownership proof","actual_consumer_confirmed":False})
+    md=cs.Cs(cs.CS_ARCH_X86,cs.CS_MODE_32);md.detail=True
+    candidate_detail=[]
+    for c in consumers:
+        a=int(c["va"],16)
+        i=next(md.disasm(bytes.fromhex(c["bytes"]),a))
+        accesses=[]
+        for o in i.operands:
+            if o.type==X86_OP_MEM and o.mem.disp==0xEBC:
+                accesses.append({"read":bool(o.access&cs.CS_AC_READ),"write":bool(o.access&cs.CS_AC_WRITE)})
+        candidate_detail.append({**c,"access":accesses})
+    # Decode the bounded bytes immediately after the previously verified factory range.
+    # This is a local listing, not a proven function entry or reachable execution.
+    following=[{"va":hx(i.address),"bytes":bytes(i.bytes).hex(),"instruction":i.mnemonic+" "+i.op_str}
+               for i in md.disasm(rt.read_raw(0x6606E544,0x50),0x6606E544)]
+    stage(4,"6606E525","PARTIAL_CONSUMER_CANDIDATES",{"context_field":"EBC","candidate_count":len(consumers),"candidates":candidate_detail,"following_factory_window":following,"scope":"possible instruction starts with disp32 EBC; no interprocedural ownership proof","actual_consumer_confirmed":False})
     # 5. Conditional IDispatch QI; independent original class proof.
     run_script("decompiler/37_P0_THREAD_REGISTRY_QI/msderun_qi.py","--out",out/"qi")
     anchor(rt,0x660CACD1,QI["runtime_anchors"]["external_qi"]["bytes"])
@@ -103,7 +117,10 @@ def main():
     ml=readj(out/"methodlinks.json")
     extra={hx(v):raw_refs(exe,v) for v in (0x40EAB0,0x40F1A8,0x40F1AC,0x40F878,0x40F885)}
     slot_candidates={hx(v):mem_operand_candidates(exe,v) for v in (0x6F8,0x6FC)}
-    stage(6,"MethodLinks +6F8/+6FC","PARTIAL_STATIC_TABLES",{"pointers":ml["pointers"],"objects":ml["objects"],"raw_pointer_operand_locations":extra,"slot_candidates":slot_candidates,"env_default_iid_calls":ml["raw_calls_with_env_default_iid"],"actual_env_base_confirmed":False})
+    require(rd32(exe,0x40EDDC+0x68)==0x40F1A8,"env ObjectInfo methodlink pointer")
+    require(rd32(exe,0x40F1A8)==0x40F878 and rd32(exe,0x40F1AC)==0x40F885,"env table cells")
+    metadata_cells={"0040EE44":"ObjectInfo+68h -> 0040F1A8","0040F1A8":"MethodLink table[0] -> 0040F878","0040F1AC":"MethodLink table[1] -> 0040F885"}
+    stage(6,"MethodLinks +6F8/+6FC","PARTIAL_STATIC_TABLES",{"pointers":ml["pointers"],"objects":ml["objects"],"raw_pointer_operand_locations":extra,"confirmed_metadata_cells":metadata_cells,"slot_candidates":slot_candidates,"env_default_iid_calls":ml["raw_calls_with_env_default_iid"],"actual_env_base_confirmed":False})
     # 7. Revalidate static stream format; exact descriptor references distinct from runtime producer.
     run_script("decompiler/16_AUTOMACAO/validate_msderun_load_init.py","--root",ROOT,"--out",out/"stream.json")
     stream=readj(out/"stream.json")
@@ -118,7 +135,10 @@ def main():
     per=[]
     for r in pending:
         refs={k:raw_refs(exe,int(r[k],16)) for k in ("descriptor","controlinfo") if r[k]}
-        per.append({"id":r["id"],"command":r["command"],"recordset_id":r["recordset_id"],"priority":r["priority"],"raw_pointer_operand_locations":refs,"status":"PENDING_RECEIVER_PROOF"})
+        metadata_xrefs={}
+        for k,sites in refs.items():
+            metadata_xrefs[k]=[va for va in sites if 0x40EDDC<=int(va,16)<0x40F878]
+        per.append({"id":r["id"],"command":r["command"],"recordset_id":r["recordset_id"],"priority":r["priority"],"raw_pointer_operand_locations":refs,"locations_inside_metadata_address_window":metadata_xrefs,"status":"PENDING_RECEIVER_PROOF"})
     stage(8,"23 DSX","PARTIAL_SCHEMA_AND_CANDIDATES",{"commands":per,"sql_schema_matched":schema["sql_schema_matched"],"stored_procedure_commands":schema["pending_stored_procedure_commands"],"new_confirmed":0,"pending":23})
     require([x["order"] for x in steps]==list(range(1,9)),"ordered audit")
     report={"status":"PASS_ORDERED_STATIC_AUDIT","semantic_status":"PARTIAL","blobs":{"runtime":blob(rt),"exe":blob(exe),"msderun":blob(de)},"steps":steps,"first_unclosed":6,"actual_receiver_confirmed":False,"methodlink_base_confirmed":False,"descriptor_stream_producer_confirmed":False,"new_confirmed_dsx_calls":0,"dsx_pending":23,"equivalence_certified":False}
@@ -127,5 +147,10 @@ def main():
     summary={k:v for k,v in report.items() if k!="steps"}
     summary["steps"]=[{"order":s["order"],"target":s["target"],"status":s["status"]} for s in steps]
     summary.update({"cache_get_cfg":[cache_get["instructions"],cache_get["edges"]],"cache_find_cfg":[find["instructions"],find["edges"]],"cache_put_cfg":[put["instructions"],put["edges"]],"factory_post_join_instructions":len(post),"context_ebc_candidates":len(consumers),"context_ebc_candidate_sites":[c["va"] for c in consumers],"methodlink_candidate_counts":{k:len(v) for k,v in slot_candidates.items()},"methodlink_literal_refs":extra,"stream_checks":len(stream["checks"]),"pending_recordsets":sum(r["recordset_id"]!="FFFFFFFF" for r in pending),"pending_command_only":sum(r["recordset_id"]=="FFFFFFFF" for r in pending),"pending_descriptor_raw_refs":sum(len(v) for r in per for v in r["raw_pointer_operand_locations"].values()),"sql_schema_matched":schema["sql_schema_matched"]})
+    summary["context_ebc_candidate_detail"]=candidate_detail
+    summary["following_factory_window"]=following
+    summary["methodlink_confirmed_metadata_cells"]=metadata_cells
+    summary["pending_refs_inside_metadata_address_window"]=sum(len(v) for r in per for v in r["locations_inside_metadata_address_window"].values())
+    summary["pending_descriptor_refs_by_command"]=[{"id":r["id"],"refs":r["raw_pointer_operand_locations"]} for r in per if r["raw_pointer_operand_locations"]]
     writej(out/"summary.json",summary);print(json.dumps(summary,indent=2))
 if __name__=="__main__":main()
