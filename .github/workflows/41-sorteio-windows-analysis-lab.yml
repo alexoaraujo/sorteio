@@ -70,7 +70,10 @@ jobs:
         if: always()
         with:
           name: sorteio-windows-analysis-toolchain
-          path: ${{ runner.temp }}/sorteio-lab/
+          path: |
+            ${{ runner.temp }}/sorteio-lab/provision_manifest.json
+            ${{ runner.temp }}/sorteio-lab/toolchain-smoke.json
+          retention-days: 1
           if-no-files-found: warn
   runtime-observation:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_original == true }}

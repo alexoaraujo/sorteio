@@ -2,7 +2,8 @@
 """Toolchain smoke tests and read-only PE loading; never executes Sorteio binaries."""
 import argparse, hashlib, json, pathlib, sys
 import angr, pefile, unicorn
-from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_X86_REG_EAX
+from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
+from unicorn.x86_const import UC_X86_REG_EAX
 
 def main():
     ap = argparse.ArgumentParser()
