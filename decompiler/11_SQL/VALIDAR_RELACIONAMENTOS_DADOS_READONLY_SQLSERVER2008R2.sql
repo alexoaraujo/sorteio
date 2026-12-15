@@ -77,8 +77,7 @@ FROM dbo.BolasRodada;
 
 /* 2. Candidato composto para bolas; não presumir unicidade. */
 SELECT
-    COUNT_BIG(*) AS total_rows,
-    COUNT(*) AS duplicate_groups,
+    COUNT_BIG(*) AS duplicate_groups,
     ISNULL(SUM(Cnt - 1),0) AS duplicate_excess
 FROM
 (
