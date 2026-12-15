@@ -56,6 +56,6 @@ Próxima fronteira: ramo frio 6601E684; callee 6600377F; consumidores da alocaç
 
 ## Execução paralela por arquivo — 15/12/2026
 
-13 frentes (6 P0, 7 P1); 5 lotes A–E (3/9/28/80/22 rotinas, 142 no total). A: frmFundo/frmImgBola; B: frmDtIniSorteio/frmSelecConfig. Preparação estática independente do Marco 05; dependências locais e ambiente VB6 licenciado são gates de compilação e testes. Marcos 09 e 10 elevados a P0. 23 DSX e objetivos originais 6/7 permanecem abertos; 0/1470 avaliações executadas e zero rotinas certificadas. Workflow51: PENDING_READBACK. Nenhuma fonte histórica substituída.
+13 frentes (6 P0, 7 P1); 5 lotes A–E (3/9/28/80/22 rotinas, 142 no total). A: frmFundo/frmImgBola; B: frmDtIniSorteio/frmSelecConfig. Preparação estática independente do Marco 05; dependências locais e ambiente VB6 licenciado são gates de compilação e testes. Marcos 09 e 10 elevados a P0. 23 DSX e objetivos originais 6/7 permanecem abertos; 0/1470 avaliações executadas e zero rotinas certificadas. Workflow51: PASS_STATIC_PLAN — 49675790435, 5/5 jobs; 142/142 routine assignments, 0 certified. Logs and artifact metadata verified; ZIP contents not independently extracted. Nenhuma fonte histórica substituída.
 
 [Plano](../42_PARALLEL_MILESTONES/PLANO_EXECUCAO_PARALELA.md) · [Fila e gates](../42_PARALLEL_MILESTONES/execution_plan_v1.json).
