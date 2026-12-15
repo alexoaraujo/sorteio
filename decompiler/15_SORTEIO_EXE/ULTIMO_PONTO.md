@@ -774,8 +774,11 @@ Workflow50 revision5 PASS 49657332104 / job 152946201337 / artifact 16934257898:
 
 ## P0 — revisão 6: origens normalizadas e retorno IStream
 
-15/12/2026 — 12 byte locks, 3 windows, 12 raw records, 2 distinct normalized DE pointer origins. 660C6334 preserves original pointers in out+00/+24/+04/+08 and heap copy in out+30; out+28=copy+D0h. Tail 12Ch/25Ch matches relative position for the two DE records, consumer unproven. IStream CopyTo 6607A0DF/6608AD60 copies temporary back to external stream; not resource-to-loader evidence. DSX 11/34 corroborated statically, 23 pending, zero new. Original objectives 6/7 OPEN. CI v6 PENDING_READBACK.
+15/12/2026 — 12 byte locks, 3 windows, 12 raw records, 2 distinct normalized DE pointer origins. 660C6334 preserves original pointers in out+00/+24/+04/+08 and heap copy in out+30; out+28=copy+D0h. Tail 12Ch/25Ch matches relative position for the two DE records, consumer unproven. IStream CopyTo 6607A0DF/6608AD60 copies temporary back to external stream; not resource-to-loader evidence. DSX 11/34 corroborated statically, 23 pending, zero new. Original objectives 6/7 OPEN. CI v6 PASS.
 
 Mandatory: P0 v6: trace normalized original-vs-copy pointer origins into 66008A7E/6606DA5B, resolve context and alias at 6605B60F and exact descriptor argument at 6605A11F/6605A310, resource 004283EC to original MSDERUN loader, MethodLinks +6F8/+6FC; 23 DSX pending. Original objectives 6/7 OPEN.
 
 [Relatório](../47_P0_DESCRIPTOR_CALLBACK/REVISAO_06.md), [evidências](../47_P0_DESCRIPTOR_CALLBACK/evidence_v6.json), [validador](../47_P0_DESCRIPTOR_CALLBACK/validate_v6.py).
+
+
+Workflow50 revision6 PASS 49662716881 / job 152965408062 / artifact 16938195004 (1316 bytes): v2–v6 validators passed; v6 12 locks, 3 windows, 12 raw records, 2 normalized origins, 2 copyback sites, zero new DSX. Logs and artifact metadata verified; ZIP not independently extracted. Objectives 6/7 OPEN; 23 DSX pending. [CI readback](../47_P0_DESCRIPTOR_CALLBACK/ci_readback_v6.json).
