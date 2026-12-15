@@ -1,0 +1,49 @@
+# P0 — proveniência obrigatória 0040D8FC / callback +14h
+
+Base analisada: 6f1de6166558d813a173a4df6fe8de579a16b157.
+Originais lidos por GitHub, em base64: MSVBVM60.DLL blob 794c35890febf980e4d86402a72bb58d83139110; Sorteio.exe blob 5019e05de395fb5f3878bb2cc6ec959b7fc03f49. Mapeamento PE32 das seções, busca bruta de operandos e desmontagem i386 Intel por objdump dos recortes. Nenhum executável original executado. Não é certificação dinâmica ou novo CI.
+
+## Prova local de encaminhamento
+
+| VA | Bytes | Contrato |
+|---|---|---|
+| 6605A428 | 8d4518 | endereço da célula arg5 |
+| 6605A432 | e852110000 | 6605B589 recebe arg1, arg5 e &arg5 |
+| 6605A437 | 85c0 | resultado do helper |
+| 6605A439 | 7520 | somente zero segue ao encaminhamento |
+| 6605A456 | e8c4fcffff | 6605A11F; nove argumentos empilhados de +28h a +8h |
+| 6605A45C | c22400 | RET 24h |
+| 6605A129 | 8b5d10 | EBX = arg3 original |
+| 6605A15B | 8b4518 | EAX = arg5 efetivo |
+| 6605A15E | 83651000 | zera célula arg3, reutilizada como saída local |
+| 6605A166 | 8b10 | EDX = [arg5] |
+| 6605A168 | 8b4358 | EAX = [arg3 original+58h] |
+| 6605A16B | 8955f4 | guarda EDX em local -0Ch |
+| 6605A17B | 8b8be8000000 | tabela local [arg3 original+E8h] |
+| 6605A184 | 8d7c8110 | registro de 36 bytes, base+10h |
+| 6605A1B6 | 0f844b010000 | saída local nula -> 6605A307 |
+| 6605A307 | 8b7518 | ESI = arg5 efetivo |
+| 6605A30A | 8d4510 | &célula de saída |
+| 6605A30D | 505356 | push &out, EBX, ESI |
+| 6605A310 | ff5214 | chamada indireta [EDX+14h] |
+| 6605A313 | 85c0 | testa resultado |
+| 6605A315 | 7d0f | não negativo -> 6605A326 |
+| 6605A31A | e8fe73ffff | helper 6605171D no ramo negativo |
+| 6605A323 | c22400 | RET 24h |
+
+No caminho local de 6605A15B a 6605A307 pelo ramo de saída nula, EDX mantém [arg5 efetivo]; o primeiro argumento empilhado por último é a mesma instância arg5. O ramo alternativo de saída não nula chama slot +3Ch em 6605A1D9, não o callback +14h. 6605B589 pode substituir arg5 via ponteiro de saída; não equiparar entrada e saída. 6605A310 é uma instrução interna, não entrada de função. Não atribuir IID, nome de método ou ownership global por deslocamento.
+
+## Proveniência global ainda aberta
+
+35_P0_STARTUP_STORAGE/README.md já ancora o startup: header 0040CEAC -> tabela 0040D8AC, dez registros de 50h -> índice 1 = 0040D8FC, tipo 6, CLSID 3D5C6BF2-69A3-11D0-B393-00A0C9055D8E, +48h aponta 004283EC. Os bytes desse registro foram relidos no original. A análise de formato do stream não equivale à prova de que o objeto arg5 efetivo deriva desse descritor.
+
+Varredura bruta E8/E9 rel32 em seções executáveis originais (candidatos, não CFG validado):
+- 6605A425: 66032935, 6605A483, 6605AEB8, 66067598.
+- 6605A11F: 6605A456, 6605AC87.
+- 6605A310: nenhum candidato rel32 (o acesso é interno e indireto).
+
+A busca bruta de DWORD 0040D8FC nas seções mapeadas de Sorteio.exe não encontrou ocorrência literal; isso não exclui endereços calculados, indiretos ou relocados. Não extrapolar ausência de referência literal para ausência de uso.
+
+Próxima fronteira obrigatória: validar os limites das instruções e CFG dos chamadores acima, recuperar produtores de arg3 e arg5 antes/depois de 6605B589, unir ao registro concreto 0040D8FC via descritor+20h/child+74h e provar a identidade do receptor e o destino do slot +14h. Depois provar o vínculo do recurso +48h ao produtor IStream e à instância MSDERUN. Sem essa cadeia, nenhuma promoção dos objetivos 6/7.
+
+Estado conservador: objetivo6 OPEN, objetivo7 OPEN (prova local não basta), Marco05 PARTIAL, DSX 11/34 históricos; 0/23 novos certificados, 23 pendentes. Não altera contratos VB6, MethodLinks, equivalência funcional nem contagens históricas.
