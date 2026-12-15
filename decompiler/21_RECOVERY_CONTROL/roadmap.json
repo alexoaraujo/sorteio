@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-15",
-  "observed_commit": "c0bbca314083b6a1fbfdb7c7f677368a4f05cb5d",
+  "observed_commit": "6e3b25dbabb66e06759f2e59852f4394054141fe",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -547,7 +547,7 @@
     "p0_tls_constructor_helper_cfg_instructions": 7,
     "p0_tls_constructor_helper_cfg_edges": 7,
     "p0_tls_constructor_helper_cfg_stops": 0,
-    "p0_tls_allocation_run": 49634281271,
+    "p0_tls_allocation_run": 49635525103,
     "p0_tls_payload_alloc_bytes": 3780,
     "p0_tls_object_alloc_bytes": 260,
     "p0_tls_payload_header_bytes": 4,
@@ -682,7 +682,12 @@
       "66063D9D",
       "6600490E"
     ],
-    "p0_tls_hash_runtime_choice_proven": false
+    "p0_tls_hash_runtime_choice_proven": false,
+    "p0_tls_locale_helper_cfg_instructions": 39,
+    "p0_tls_locale_helper_cfg_stops": 0,
+    "p0_tls_locale_caller_root": "66003A8C",
+    "p0_tls_locale_caller_cfg_stops": 20,
+    "p0_tls_locale_dynamic_table_producers": 2
   },
   "milestones": [
     {

@@ -893,6 +893,77 @@ def main():
         installer_caller_candidates=caller_candidates,tables=table_review,
         actual_callback14_dispatch_proven=False)
     (out/"locale_table_review.json").write_text(json.dumps(summary["locale_table_review"],indent=2)+"\n")
+    # Ordered 1-5, explicit static contracts and a reproducible mapping.
+    require(locale["instructions"].get(0x66063D39)=="8881b4081166","lead-byte store")
+    require(locale["instructions"].get(0x66063D6F)=="888419b0061166","normalization store")
+    require(locale["instructions"].get(0x66063D7F)=="ff05b8081166","table row counter")
+    require(import_at(rt,0x66001210)==("kernel32.dll","LCMapStringA"),"mapping API")
+    fullcaller=own.structural_cfg(rt,0x66003A8C,[(0x66003A8C,0x66004000),(0x6601CB17,0x6601CC80)],budget=2048)
+    require(any(c["va"]==0x66003D32 and c["target"]==0x66004838 for c in fullcaller["calls"]),"rooted installer call")
+    for va,b in sorted(fullcaller["instructions"].items()):
+        if va>=0x6601CB17 or abs(va-0x66003D32)<80:
+            print("locale_fullcaller",json.dumps(fmt(va,b),separators=(",",":")))
+    # Map only the actually addressed bytes, keeping preceding storage distinct
+    # from the nonnegative character table. No execution of the original PE.
+    ascii_table=rt.read_raw(0x66019738,128)
+    require(all(ascii_table[x]==x+32 for x in range(65,91)),"ASCII uppercase fold")
+    require(all(ascii_table[x]==x for x in range(97,123)),"ASCII lowercase identity")
+    def hash_ascii(data):
+        h=0
+        for x in data:
+            if not 0<x<128:raise ValueError("ASCII-only model")
+            h=((h<<2)|(h>>30))&0xffffffff
+            h=(h+ascii_table[x])&0xffffffff
+        return h
+    require(hash_ascii(b"ABC")==hash_ascii(b"abc"),"synthetic casefold")
+    require(hash_ascii(b"")==0,"synthetic empty")
+    summary["locale_ordered_contracts"]=dict(caller_cfg=dict(entry="66003A8C",
+        instructions=len(fullcaller["instructions"]),edges=len(fullcaller["edges"]),
+        stops=[[hx(v),r] for v,r in fullcaller["stops"]],budget_exhausted=fullcaller["budget_exhausted"]),
+        lead_byte_table=dict(base="661108B4",store="66063D39",counter="661108B8"),
+        normalization_rows=dict(base="661106B0",store="66063D6F",row_size=256,
+            file_bytes_zero=rt.read_raw(0x661106B0,512)==bytes(512),live_values_proven=False),
+        ascii_mapping=dict(base="66019738",length=128,hex=ascii_table.hex(),
+            uppercase_fold=True,lowercase_identity=True,synthetic_abc_hash=hash_ascii(b"ABC"),
+            negative_index_scope="observed adjacent bytes only, not certified character table",
+            synthetic_model_not_native_equivalence=True))
+    # Ordered 6: audit record references and existing cache path. Distinguish
+    # the pointer cells from a proven runtime instance and don't count raw refs.
+    record_refs=[]
+    for record in (0x6610DCB8,0x6610DCF8):
+        require(rd32(rt,record+0x14)==0x66085131,"factory pointer")
+        require(rd32(rt,record+0x10)==0x6608526D,"dispatcher pointer")
+        for address in (record,record+0x10,record+0x14):
+            raw_refs=own.raw_refs(rt,address)
+            rooted=[]
+            for operand in raw_refs:
+                if not is_exec(operand):continue
+                for va in range(operand-8,operand):
+                    try:i=next(md.disasm(rt.read_raw(va,15),va,count=1),None)
+                    except (ValueError,struct.error):continue
+                    if not i:continue
+                    if not ((i.imm_size==4 and va+i.imm_offset==operand) or
+                            (i.disp_size==4 and va+i.disp_offset==operand)):continue
+                    if not any((o.type==X86_OP_MEM and (o.mem.disp&0xffffffff)==address) or
+                               (o.type==X86_OP_IMM and (o.imm&0xffffffff)==address) for o in i.operands):continue
+                    row=fmt(va,bytes(i.bytes).hex())
+                    hits=roots_for_instruction(va,row["bytes"])
+                    if hits:rooted.append(dict(instruction=row,roots=hits))
+            record_refs.append(dict(record=hx(record),field=hx(address),raw_refs=[hx(v) for v in raw_refs],rooted_refs=rooted))
+    cache_specs=[("cache",0x66008097,0x66008109),("wrapper",0x66008109,0x6600811E),
+                 ("cache_getter",0x6604430A,0x66044389),("record_factory",0x66085131,0x6608517D)]
+    cache_review={}
+    for name,entry,limit in cache_specs:
+        f=own.structural_cfg(rt,entry,[(entry,limit)],budget=1024)
+        cache_review[name]=dict(entry=hx(entry),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            calls=f["calls"],incoming=raw_rel32(rt,[hx(entry)]),slot14_slices=slices(f))
+        for va,b in sorted(f["instructions"].items()):
+            print("specific_record_"+name,json.dumps(fmt(va,b),separators=(",",":")))
+    require(rd32(rt,0x6601A358)==0x6610DCB8,"indexed record")
+    summary["specific_record_review"]=dict(records=record_refs,cache=cache_review,
+        index26="6610DCB8",callback14_dispatch_proven=False,actual_receiver_proven=False)
+    (out/"specific_record_review.json").write_text(json.dumps(summary["specific_record_review"],indent=2)+"\n")
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
