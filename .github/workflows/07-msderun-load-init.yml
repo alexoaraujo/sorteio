@@ -68,6 +68,6 @@ jobs:
         if: always()
         with:
           name: msderun-hidden-load-init-focused
-          path: "\${{ runner.temp }}/msderun/"
+          path: "${{ runner.temp }}/msderun/"
           if-no-files-found: warn
           retention-days: 90
