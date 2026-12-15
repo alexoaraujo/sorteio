@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Mandatory P0: tail DWORD consumer, actual normalized record insertion and heap context at 6605B60F/6605A310, IStream resource transport to MSDERUN. Original objectives6/7 OPEN; 23 DSX pending. Authorized test environment required for actual instance observation.",
+  "next": "P0 v6: trace normalized original-vs-copy pointer origins into 66008A7E/6606DA5B, resolve context and alias at 6605B60F and exact descriptor argument at 6605A11F/6605A310, resource 004283EC to original MSDERUN loader, MethodLinks +6F8/+6FC; 23 DSX pending. Original objectives 6/7 OPEN.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -1659,5 +1659,29 @@
       "descriptor_stream_producer_confirmed": false,
       "new_confirmed_dsx_calls": 0
     }
+  },
+  "descriptor_callback_v6": {
+    "source_commit": "f40b76cfb4da5b518c538308c5abd7815392584e",
+    "evidence_commit": "c51a7b13a773fe90bc172e6d9c3869f0818af7a8",
+    "status": "PASS_STATIC_NORMALIZER_ORIGINS_AND_COPYBACK",
+    "evidence": "decompiler/47_P0_DESCRIPTOR_CALLBACK/evidence_v6.json",
+    "locks": 12,
+    "windows": 3,
+    "raw_records": 12,
+    "normalized_origins": 2,
+    "copyback_sites": [
+      "6607A0DF",
+      "6608AD60"
+    ],
+    "tail_consumer_confirmed": false,
+    "actual_descriptor_receiver_proven": false,
+    "actual_callback_target_proven": false,
+    "descriptor_stream_producer_confirmed": false,
+    "methodlink_base_confirmed": false,
+    "original_objective6_closed": false,
+    "original_objective7_closed": false,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0,
+    "ci": "PENDING_READBACK"
   }
 }
