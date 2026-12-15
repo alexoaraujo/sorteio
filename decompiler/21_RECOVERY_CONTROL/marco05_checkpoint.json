@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Trace actual initializer/writer of TLS index at 6610E474 and thread-context ownership; resolve external receiver, MethodLinks, IStream, 23 DSX. Static proof only.",
+  "next": "Trace TLS set-value producer and thread context +2C, confirm effective COM ownership and receiver. MethodLinks, IStream and 23 DSX remain open.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -847,6 +847,19 @@
       "edges": 20,
       "stops": []
     },
+    "runtime_confirmed": false
+  },
+  "tls_allocator_static_review": {
+    "run": 49593242378,
+    "job": 152716153785,
+    "artifact": 16905841829,
+    "status": "PASS_CONDITIONAL_STATIC_CHAIN",
+    "selector": "6610E470",
+    "index_field": "6610E474",
+    "caller": "6600313E",
+    "allocator": "660034BE",
+    "writer": "660034CA",
+    "reader": "66005887",
     "runtime_confirmed": false
   }
 }
