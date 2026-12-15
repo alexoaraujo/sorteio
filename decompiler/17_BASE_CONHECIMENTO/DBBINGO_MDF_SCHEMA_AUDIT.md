@@ -39,7 +39,7 @@ A comparação com a branch main do projeto dbbingo encontrou correspondência e
 
 - Marco 01: dbBingo.mdf passa a integrar o inventário de fontes, com hash e versão identificados.
 - Marco 03: o catálogo original confirma a estrutura do banco Neon; a base de conhecimento ganha fingerprint verificável.
-- Marco 05: foi preparado o subset de 9 tabelas/109 colunas relevantes ao DSX. O workflow confronta 18 comandos SQL pendentes com o schema e classifica 5 chamadas a stored procedures cujos corpos não estão neste MDF.
+- Marco 05: foi preparado o subset de 9 tabelas/109 colunas relevantes ao DSX. O workflow confronta 17 comandos SQL pendentes com o schema e classifica 5 chamadas a stored procedures cujos corpos não estão neste MDF.
 - Os 23 comandos DSX continuam pendentes até que seus callsites/receptores runtime sejam demonstrados. Schema match não prova execução COM.
 - MethodLinks +6F8/+6FC, produtor IStream 0040D8FC e receptor externo permanecem sem confirmação final.
 

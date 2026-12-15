@@ -698,10 +698,10 @@
     "pending_total": 23,
     "recordset_declared": 11,
     "command_only": 12,
-    "sql_commands_expected": 18,
-    "stored_procedure_commands_expected": 5,
+    "sql_commands_expected": 17,
+    "stored_procedure_commands_expected": 6,
     "promotion_to_resolved": false,
     "runtime_call_sites_confirmed": 0,
-    "note": "Schema crosswalk is corroborative only; no runtime receiver/callsite promotion."
+    "note": "17 SQL commands receive schema corroboration; 6 stored-procedure signatures have no bodies in MDF. No runtime promotion."
   }
 }

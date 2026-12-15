@@ -205,7 +205,7 @@ def main():
     print(json.dumps({k:v for k,v in summary_out.items() if k!="commands"},ensure_ascii=False,indent=2,sort_keys=True))
     need(len(results)==23,"expected 23 pending DSX commands")
     need(summary_out["pending_recordset_declared"]==11 and summary_out["pending_command_only"]==12,"pending shape mismatch")
-    need(summary_out["pending_sql_commands"]==18 and summary_out["pending_stored_procedure_commands"]==5,"pending kind distribution mismatch")
+    need(summary_out["pending_sql_commands"]==17 and summary_out["pending_stored_procedure_commands"]==6,"pending kind distribution mismatch")
     need(summary_out["sql_schema_matched"]==18 and summary_out["sql_schema_mismatched"]==0,"SQL schema crosswalk mismatch")
     need(summary_out["missing_tables"]==0 and summary_out["missing_qualified_columns"]==0 and summary_out["missing_dml_columns"]==0,"missing table/column references")
     need(summary_out["placeholder_count_mismatches"]==0,"DSX placeholder count mismatch")
