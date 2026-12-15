@@ -808,7 +808,7 @@
     "historical_blob": "871bfbd9c36dacbc42ec9287d8b7f786934d35f9",
     "revised_path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/REVISAO_DE_METHODLINKS_INIT_REV2.md",
     "revised_blob": "0c6eee249952f4b3d95ff7b126b361559184f9ee",
-    "status": "RESTORED_PINNED_BLOB_CI_PENDING"
+    "status": "PASS_RESTORED_CUSTODY"
   },
   "msderun_payload_prologue": {
     "status": "STATIC_PROLOGUE_OBSERVED_CI_PENDING",
@@ -845,12 +845,17 @@
     "artifact_id": 16841054219,
     "size": 33996552,
     "published_sha256": "5b12732b6f8b277844de582a1e98f72b973da33a4bfa763b823abe84aa441af6",
-    "independent_zip_readback": false,
+    "independent_zip_readback": true,
     "calls": 124538,
     "vtable_candidates": 19656,
     "historical_overlaps": 505,
     "phase_checkpoints": 42,
     "new_confirmed_receivers": 0,
-    "new_confirmed_dsx_calls": 0
+    "new_confirmed_dsx_calls": 0,
+    "zip_crc_pass": true,
+    "sqlite_integrity": "ok",
+    "historical_evidence_files": 413,
+    "confirmed_receiver_rows": 0,
+    "graph_job": 152257923719
   }
 }

@@ -399,7 +399,9 @@
     "com_global_custody_revalidation_artifact": 16841054219,
     "msderun_payload_prologue_status": "STATIC_PROLOGUE_OBSERVED_CI_PENDING",
     "msderun_payload_declared_bytes": 15320,
-    "msderun_payload_inventory_entries": 35
+    "msderun_payload_inventory_entries": 35,
+    "com_global_latest_artifact_independent_readback": true,
+    "com_global_latest_artifact_sha256": "5b12732b6f8b277844de582a1e98f72b973da33a4bfa763b823abe84aa441af6"
   },
   "milestones": [
     {
@@ -428,7 +430,7 @@
       "priority": "P0",
       "name": "COM",
       "state": "PASS",
-      "evidence": "49337713853 / 151824014096 / artifact 16781533201: global graph PASS, 124538 indexed calls; 0 new confirmed receivers, receiver def-use remains partial; last run 49456254666 global job rejected historical evidence drift; baseline artifact independently hash-verified, pinned historical MethodLinks document restored, revised copy preserved separately; revalidation pending.; restored historical document custody confirmed PASS 49461054634 / artifact 16841054219, 124538 calls, 19656 slot candidates, 505 historical overlaps, 0 new proven receivers."
+      "evidence": "49337713853 / 151824014096 / artifact 16781533201: global graph PASS, 124538 indexed calls; 0 new confirmed receivers, receiver def-use remains partial; last run 49456254666 global job rejected historical evidence drift; baseline artifact independently hash-verified, pinned historical MethodLinks document restored, revised copy preserved separately; revalidation pending.; restored historical document custody confirmed PASS 49461054634 / artifact 16841054219, 124538 calls, 19656 slot candidates, 505 historical overlaps, 0 new proven receivers.; artifact 16841054219 independently rehashed and CRC verified; SQLite integrity_check ok, evidence_files=413, receiver_confirmed rows=0."
     },
     {
       "id": "05",
