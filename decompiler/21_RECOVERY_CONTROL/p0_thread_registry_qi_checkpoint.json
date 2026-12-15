@@ -430,5 +430,50 @@
     "actual_de_instance_confirmed": false,
     "first_unclosed": 6
   },
-  "windows_x86_lab_revision2": "PENDING"
+  "windows_x86_lab_revision2": {
+    "validated_commit": "dd585af44a79bf9922b14ef7270c5769ea76970b",
+    "run": 49429604795,
+    "job": 152150995156,
+    "artifact": {
+      "id": 16827863480,
+      "size": 1588,
+      "published_sha256": "309e57e3c302b6cd6659ec2f0b5d39eff25d4918b1fa5b64f1b42ccd9a761af3",
+      "independent_zip_readback": false
+    },
+    "pipeline": "PASS",
+    "direct_probe": "PASS",
+    "trace": {
+      "status": "PARTIAL",
+      "events": 21,
+      "descriptor_type6_hits": 1,
+      "descriptor_clsid": "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E",
+      "host_selector_tag": 10,
+      "request_guid": "00000000-0000-0000-0000-000000000000",
+      "internal_publication": "66069002",
+      "receiver_vtable": "6601ACF0",
+      "delegated_qi_site": "6604DF52",
+      "delegated_qi_target": "6604DF57",
+      "delegated_vtable": "6601AB70",
+      "observed_host": "02C34F5C",
+      "observed_receiver": "02C34FD4",
+      "observed_returned_vtable": "02C321A8",
+      "host_receiver_delta": 120,
+      "slots": [
+        "6604F3AE",
+        "66009D91",
+        "6600CAC1",
+        "660653E8",
+        "66065499",
+        "660657F7",
+        "66066E6F"
+      ],
+      "external_factory_hits": 0,
+      "msderun_load_observed": false,
+      "timeout": true,
+      "visible_error_title": "OCORREU UM ERRO INESPERADO!!!"
+    },
+    "actual_de_instance_confirmed": false,
+    "first_unclosed": 6
+  },
+  "windows_x86_lab_revision3": "PENDING"
 }

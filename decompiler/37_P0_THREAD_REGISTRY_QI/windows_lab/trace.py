@@ -42,7 +42,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument("--lab",type=pathlib.Path,required=True);ap.add_argument("--out",type=pathlib.Path,required=True);ap.add_argument("--seconds",type=int,default=45);a=ap.parse_args()
     z={"status":"PARTIAL","scope":"isolated_sorteio_process","actual_sorteio_instance_confirmed":False,"modules":[],"events":[],"matched_chain":None}
     save(a.out,z);p=None;key_created=False;breaks={};stepping={};loaded={};last={};pending={};regpath=r"Software\Classes\CLSID\{"+str(CLSID).upper()+r"}\InprocServer32"
-    specs={0x6e3d1:("alias",bytes.fromhex("8b4804")),0x68fd5:("publish",bytes.fromhex("8908")),0xcacdd:("qi_before",bytes.fromhex("ff10")),0xcacdf:("qi_after",bytes.fromhex("8bf8")),0x68f10:("host_selector",bytes.fromhex("80783720")),0x68f65:("factory_call",bytes.fromhex("e852540000")),0x69002:("internal_publication",bytes.fromhex("8901")),0x4df52:("delegate_qi",bytes.fromhex("ff5208")),0x6e054:("descriptor_type6",bytes.fromhex("8b4b10")),0x09a9f:("internal_vtable_install",bytes.fromhex("c74678f0ac0166"))}
+    specs={0x6e3d1:("alias",bytes.fromhex("8b4804")),0x68fd5:("publish",bytes.fromhex("8908")),0xcacdd:("qi_before",bytes.fromhex("ff10")),0xcacdf:("qi_after",bytes.fromhex("8bf8")),0x68f10:("host_selector",bytes.fromhex("80783720")),0x68f65:("factory_call",bytes.fromhex("e852540000")),0x69002:("internal_publication",bytes.fromhex("8901")),0x4df52:("delegate_qi",bytes.fromhex("ff5208")),0x6e054:("descriptor_type6",bytes.fromhex("8b4b10")),0x09a9f:("internal_vtable_install",bytes.fromhex("c74678f0ac0166")),0x6e065:("descriptor_lookup_result",bytes.fromhex("8b4d28")),0x6e088:("descriptor_associate",bytes.fromhex("e8f1a9f9ff")),0x6e08d:("descriptor_associate_result",bytes.fromhex("e96cffffff"))}
     try:
         check_lab(a.lab)
         # Do not overwrite an existing COM registration. Only a disposable runner's HKCU is touched.
@@ -94,6 +94,13 @@ def main():
                             try:
                                 if label=="descriptor_type6":
                                     row.update(descriptor_clsid=guidat(proc,ctx[45]+0x30))
+                                elif label=="descriptor_lookup_result":
+                                    row.update(record=h(eax),entry=h(esi),nonnull=bool(eax),descriptor_clsid=guidat(proc,ctx[45]+0x30))
+                                    if eax:row.update(alias=h(u32(proc,eax+4)),record_clsid=guidat(proc,eax+0x84),tag=read(proc,u32(proc,eax)+0x37,1)[0])
+                                elif label=="descriptor_associate":
+                                    row.update(entry=h(esi),record=h(u32(proc,esi+0x74)))
+                                elif label=="descriptor_associate_result":
+                                    row.update(entry=h(esi),result=h(eax),record=h(u32(proc,esi+0x74)))
                                 elif label=="host_selector":
                                     rec=u32(proc,esi+0x74);tag=read(proc,eax+0x37,1)[0];req=ctx[41]
                                     row.update(tag=tag,record=h(rec),request_guid=guidat(proc,u32(proc,req+8)),request_flags=h(u32(proc,req+0x28)))
@@ -163,7 +170,22 @@ def main():
                 if pid.value==p.pid and U.IsWindowVisible(hwnd):
                     title=C.create_unicode_buffer(512);cls=C.create_unicode_buffer(128)
                     U.GetWindowTextW(hwnd,title,len(title));U.GetClassNameW(hwnd,cls,len(cls))
-                    windows.append({"title":title.value,"class":cls.value})
+                    item={"title":title.value,"class":cls.value}
+                    if "ERRO INESPERADO" in title.value.upper():
+                        children=[]
+                        U.EnumChildWindows.argtypes=[P,cbtype,P];U.EnumChildWindows.restype=B
+                        U.SendMessageTimeoutW.argtypes=[P,D,D,P,D,D,C.POINTER(D)];U.SendMessageTimeoutW.restype=D
+                        @cbtype
+                        def child(ch,_):
+                            if len(children)>=80:return 0
+                            text=C.create_unicode_buffer(1024);kind=C.create_unicode_buffer(128);result=D()
+                            U.GetClassNameW(ch,kind,len(kind))
+                            if kind.value not in ("Edit","ThunderRT6TextBox"):
+                                U.SendMessageTimeoutW(ch,0x000D,len(text),C.cast(text,P),2,150,C.byref(result))
+                            children.append({"class":kind.value,"text":text.value})
+                            return 1
+                        U.EnumChildWindows(hwnd,child,None);item["children"]=children
+                    windows.append(item)
                 return 1
             U.EnumWindows(capture,None);z["visible_windows"]=windows
     except Exception as e:z["error"]=repr(e)
