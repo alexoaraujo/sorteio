@@ -397,10 +397,38 @@
     "actual_server_identity_proven": false
   },
   "windows_x86_lab": {
-    "pipeline": "PENDING",
-    "scope": "disposable runner; no database credentials",
-    "direct_probe": "PENDING",
-    "actual_instance_trace": "PENDING",
+    "validated_commit": "c07a6f18d98411281f66dd4178d6a25bde64354d",
+    "run": 49429249161,
+    "job": 152149755012,
+    "artifact": {
+      "id": 16827693332,
+      "size": 1027,
+      "published_sha256": "cdf1a46d4d456e8cb11234a1244206075aac56d879d80d77cc6cbf255b33b7e5",
+      "independent_zip_readback": false
+    },
+    "pipeline": "PASS",
+    "direct_probe": "PASS",
+    "direct_probe_interfaces": {
+      "IUnknown": "57212998",
+      "IDispatch": "57212740",
+      "IPersistStreamInit": "572126A0",
+      "_HDataEnvironment": "80004002"
+    },
+    "trace": {
+      "status": "PARTIAL",
+      "timed_out": true,
+      "original_exe_loaded": true,
+      "original_runtime_loaded": true,
+      "msderun_load_observed": false,
+      "alias_hits": 0,
+      "qi_hits": 1,
+      "receiver_vtable": "6601ACF0",
+      "returned_dynamic_vtable": "02BA21A8",
+      "iid": "00020400-0000-0000-C000-000000000046",
+      "hresult": "00000000"
+    },
+    "actual_de_instance_confirmed": false,
     "first_unclosed": 6
-  }
+  },
+  "windows_x86_lab_revision2": "PENDING"
 }

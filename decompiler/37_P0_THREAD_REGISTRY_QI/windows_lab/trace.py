@@ -42,7 +42,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument("--lab",type=pathlib.Path,required=True);ap.add_argument("--out",type=pathlib.Path,required=True);ap.add_argument("--seconds",type=int,default=45);a=ap.parse_args()
     z={"status":"PARTIAL","scope":"isolated_sorteio_process","actual_sorteio_instance_confirmed":False,"modules":[],"events":[],"matched_chain":None}
     save(a.out,z);p=None;key_created=False;breaks={};stepping={};loaded={};last={};pending={};regpath=r"Software\Classes\CLSID\{"+str(CLSID).upper()+r"}\InprocServer32"
-    specs={0x6e3d1:("alias",bytes.fromhex("8b4804")),0x68fd5:("publish",bytes.fromhex("8908")),0xcacdd:("qi_before",bytes.fromhex("ff10")),0xcacdf:("qi_after",bytes.fromhex("8bf8"))}
+    specs={0x6e3d1:("alias",bytes.fromhex("8b4804")),0x68fd5:("publish",bytes.fromhex("8908")),0xcacdd:("qi_before",bytes.fromhex("ff10")),0xcacdf:("qi_after",bytes.fromhex("8bf8")),0x68f10:("host_selector",bytes.fromhex("80783720")),0x68f65:("factory_call",bytes.fromhex("e852540000")),0x69002:("internal_publication",bytes.fromhex("8901")),0x4df52:("delegate_qi",bytes.fromhex("ff5208")),0x6e054:("descriptor_type6",bytes.fromhex("8b4b10")),0x09a9f:("internal_vtable_install",bytes.fromhex("c74678f0ac0166"))}
     try:
         check_lab(a.lab)
         # Do not overwrite an existing COM registration. Only a disposable runner's HKCU is touched.
@@ -92,7 +92,21 @@ def main():
                             eax,esi,edi=ctx[44],ctx[40],ctx[39]
                             row={"kind":label,"tid":tid,"site":h(addr),"index":len(z["events"])}
                             try:
-                                if label=="alias":
+                                if label=="descriptor_type6":
+                                    row.update(descriptor_clsid=guidat(proc,ctx[45]+0x30))
+                                elif label=="host_selector":
+                                    rec=u32(proc,esi+0x74);tag=read(proc,eax+0x37,1)[0];req=ctx[41]
+                                    row.update(tag=tag,record=h(rec),request_guid=guidat(proc,u32(proc,req+8)),request_flags=h(u32(proc,req+0x28)))
+                                    if tag==32:row.update(record_clsid=guidat(proc,rec+0x84),alias=h(u32(proc,rec+4)))
+                                elif label=="factory_call":
+                                    row.update(host=h(esi),request_guid=guidat(proc,u32(proc,ctx[41]+8)))
+                                elif label=="internal_publication":
+                                    row.update(object=h(eax),vtable=h(u32(proc,eax)),request_guid=guidat(proc,u32(proc,ctx[41]+8)))
+                                elif label=="internal_vtable_install":
+                                    row.update(host=h(esi),object=h(esi+0x78))
+                                elif label=="delegate_qi":
+                                    row.update(owner_interface=h(eax),vtable=h(ctx[42]),target=h(u32(proc,ctx[42]+8)),iid=guidat(proc,ctx[43]))
+                                elif label=="alias":
                                     rec=eax;alias=u32(proc,rec+4);tag=read(proc,u32(proc,rec)+0x37,1)[0]
                                     row.update(record=h(rec),alias=h(alias),tag=tag,record_clsid=guidat(proc,rec+0x84),selected_clsid=guidat(proc,(alias or rec)+0x84))
                                     last[tid]={"alias":row}
@@ -105,6 +119,8 @@ def main():
                                 elif label=="qi_after":
                                     obj=u32(proc,esi+0x10);vt=u32(proc,obj) if obj else 0
                                     row.update(hresult=h(eax),association=h(esi),out=h(obj),vtable=h(vt))
+                                    if vt and eax==0:
+                                        row["vtable_slots"]=[h(u32(proc,vt+4*i)) for i in range(7)]
                                     chain=last.get(tid,{});pre=pending.get(tid,{})
                                     al=chain.get("alias",{});pub=chain.get("publish",{});de=loaded.get("msderun.dll")
                                     if (al.get("tag")==32 and al.get("selected_clsid")==str(CLSID).upper() and
@@ -131,6 +147,25 @@ def main():
             finally:must(cont(pid,tid,status),"ContinueDebugEvent")
             if done:break
         z["timed_out"]=time.monotonic()>=deadline
+        # Inspect only the disposable lab process windows, no interaction or dismissal.
+        if p.poll() is None:
+            U=C.WinDLL("user32")
+            cbtype=C.WINFUNCTYPE(B,P,P)
+            U.EnumWindows.argtypes=[cbtype,P];U.EnumWindows.restype=B
+            U.GetWindowThreadProcessId.argtypes=[P,C.POINTER(D)];U.GetWindowThreadProcessId.restype=D
+            U.GetWindowTextW.argtypes=[P,W.LPWSTR,C.c_int];U.GetWindowTextW.restype=C.c_int
+            U.GetClassNameW.argtypes=[P,W.LPWSTR,C.c_int];U.GetClassNameW.restype=C.c_int
+            U.IsWindowVisible.argtypes=[P];U.IsWindowVisible.restype=B
+            windows=[]
+            @cbtype
+            def capture(hwnd,_):
+                pid=D();U.GetWindowThreadProcessId(hwnd,C.byref(pid))
+                if pid.value==p.pid and U.IsWindowVisible(hwnd):
+                    title=C.create_unicode_buffer(512);cls=C.create_unicode_buffer(128)
+                    U.GetWindowTextW(hwnd,title,len(title));U.GetClassNameW(hwnd,cls,len(cls))
+                    windows.append({"title":title.value,"class":cls.value})
+                return 1
+            U.EnumWindows(capture,None);z["visible_windows"]=windows
     except Exception as e:z["error"]=repr(e)
     finally:
         if p is not None and p.poll() is None:
