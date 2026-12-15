@@ -1,0 +1,553 @@
+{
+  "validated_commit": "db253835c6e7e55c2a77b155f356fa00e5baa957",
+  "run": 49591049852,
+  "job": 152708252232,
+  "artifact": {
+    "id": 16904688518,
+    "size": 6865,
+    "published_sha256": "c52aad1b69b4f498193f2f9eeda8d6edf2aab5ead9ee1994c91b85d5180ff4bc",
+    "independent_zip_readback": false
+  },
+  "status": "PASS_READINESS_AUDIT",
+  "caller": {
+    "site": "6604B0C1",
+    "opcode": "e8",
+    "bytes": "e87e340200",
+    "target": "6606E544",
+    "from_site": [
+      {
+        "va": "6604B0C1",
+        "bytes": "e87e340200",
+        "instruction": "call 0x6606e544"
+      },
+      {
+        "va": "6604B0C6",
+        "bytes": "8bcb",
+        "instruction": "mov ecx, ebx"
+      },
+      {
+        "va": "6604B0C8",
+        "bytes": "e8b4340200",
+        "instruction": "call 0x6606e581"
+      },
+      {
+        "va": "6604B0CD",
+        "bytes": "833f00",
+        "instruction": "cmp dword ptr [edi], 0"
+      },
+      {
+        "va": "6604B0D0",
+        "bytes": "7406",
+        "instruction": "je 0x6604b0d8"
+      },
+      {
+        "va": "6604B0D2",
+        "bytes": "33c0",
+        "instruction": "xor eax, eax"
+      },
+      {
+        "va": "6604B0D4",
+        "bytes": "5f",
+        "instruction": "pop edi"
+      },
+      {
+        "va": "6604B0D5",
+        "bytes": "5e",
+        "instruction": "pop esi"
+      },
+      {
+        "va": "6604B0D6",
+        "bytes": "5b",
+        "instruction": "pop ebx"
+      },
+      {
+        "va": "6604B0D7",
+        "bytes": "c3",
+        "instruction": "ret "
+      },
+      {
+        "va": "6604B0D8",
+        "bytes": "8bce",
+        "instruction": "mov ecx, esi"
+      },
+      {
+        "va": "6604B0DA",
+        "bytes": "e86c9effff",
+        "instruction": "call 0x66044f4b"
+      },
+      {
+        "va": "6604B0DF",
+        "bytes": "ebf3",
+        "instruction": "jmp 0x6604b0d4"
+      },
+      {
+        "va": "6604B0E1",
+        "bytes": "55",
+        "instruction": "push ebp"
+      },
+      {
+        "va": "6604B0E2",
+        "bytes": "8bec",
+        "instruction": "mov ebp, esp"
+      },
+      {
+        "va": "6604B0E4",
+        "bytes": "51",
+        "instruction": "push ecx"
+      },
+      {
+        "va": "6604B0E5",
+        "bytes": "56",
+        "instruction": "push esi"
+      },
+      {
+        "va": "6604B0E6",
+        "bytes": "8d45fc",
+        "instruction": "lea eax, [ebp - 4]"
+      },
+      {
+        "va": "6604B0E9",
+        "bytes": "57",
+        "instruction": "push edi"
+      },
+      {
+        "va": "6604B0EA",
+        "bytes": "50",
+        "instruction": "push eax"
+      },
+      {
+        "va": "6604B0EB",
+        "bytes": "8bf1",
+        "instruction": "mov esi, ecx"
+      },
+      {
+        "va": "6604B0ED",
+        "bytes": "68f0900266",
+        "instruction": "push 0x660290f0"
+      },
+      {
+        "va": "6604B0F2",
+        "bytes": "e8d2afffff",
+        "instruction": "call 0x660460c9"
+      },
+      {
+        "va": "6604B0F7",
+        "bytes": "8bf8",
+        "instruction": "mov edi, eax"
+      },
+      {
+        "va": "6604B0F9",
+        "bytes": "85ff",
+        "instruction": "test edi, edi"
+      },
+      {
+        "va": "6604B0FB",
+        "bytes": "7c27",
+        "instruction": "jl 0x6604b124"
+      },
+      {
+        "va": "6604B0FD",
+        "bytes": "8b45fc",
+        "instruction": "mov eax, dword ptr [ebp - 4]"
+      }
+    ],
+    "context_helper_candidate": "66005887",
+    "selector": "6610E470",
+    "helper_prefix": [
+      {
+        "va": "66005887",
+        "bytes": "8b4104",
+        "instruction": "mov eax, dword ptr [ecx + 4]"
+      },
+      {
+        "va": "6600588A",
+        "bytes": "83f8ff",
+        "instruction": "cmp eax, -1"
+      },
+      {
+        "va": "6600588D",
+        "bytes": "741a",
+        "instruction": "je 0x660058a9"
+      },
+      {
+        "va": "6600588F",
+        "bytes": "50",
+        "instruction": "push eax"
+      },
+      {
+        "va": "66005890",
+        "bytes": "ff15b8100066",
+        "instruction": "call dword ptr [0x660010b8]"
+      },
+      {
+        "va": "66005896",
+        "bytes": "85c0",
+        "instruction": "test eax, eax"
+      },
+      {
+        "va": "66005898",
+        "bytes": "7413",
+        "instruction": "je 0x660058ad"
+      },
+      {
+        "va": "6600589A",
+        "bytes": "8b4c2404",
+        "instruction": "mov ecx, dword ptr [esp + 4]"
+      },
+      {
+        "va": "6600589E",
+        "bytes": "8b402c",
+        "instruction": "mov eax, dword ptr [eax + 0x2c]"
+      },
+      {
+        "va": "660058A1",
+        "bytes": "6a01",
+        "instruction": "push 1"
+      },
+      {
+        "va": "660058A3",
+        "bytes": "8901",
+        "instruction": "mov dword ptr [ecx], eax"
+      },
+      {
+        "va": "660058A5",
+        "bytes": "58",
+        "instruction": "pop eax"
+      },
+      {
+        "va": "660058A6",
+        "bytes": "c20400",
+        "instruction": "ret 4"
+      },
+      {
+        "va": "660058A9",
+        "bytes": "33c0",
+        "instruction": "xor eax, eax"
+      },
+      {
+        "va": "660058AB",
+        "bytes": "ebe9",
+        "instruction": "jmp 0x66005896"
+      },
+      {
+        "va": "660058AD",
+        "bytes": "8b442404",
+        "instruction": "mov eax, dword ptr [esp + 4]"
+      },
+      {
+        "va": "660058B1",
+        "bytes": "832000",
+        "instruction": "and dword ptr [eax], 0"
+      },
+      {
+        "va": "660058B4",
+        "bytes": "33c0",
+        "instruction": "xor eax, eax"
+      },
+      {
+        "va": "660058B6",
+        "bytes": "ebee",
+        "instruction": "jmp 0x660058a6"
+      },
+      {
+        "va": "660058B8",
+        "bytes": "53",
+        "instruction": "push ebx"
+      },
+      {
+        "va": "660058B9",
+        "bytes": "56",
+        "instruction": "push esi"
+      },
+      {
+        "va": "660058BA",
+        "bytes": "57",
+        "instruction": "push edi"
+      },
+      {
+        "va": "660058BB",
+        "bytes": "e8a0ffffff",
+        "instruction": "call 0x66005860"
+      },
+      {
+        "va": "660058C0",
+        "bytes": "8b5c2410",
+        "instruction": "mov ebx, dword ptr [esp + 0x10]"
+      },
+      {
+        "va": "660058C4",
+        "bytes": "3b5804",
+        "instruction": "cmp ebx, dword ptr [eax + 4]"
+      },
+      {
+        "va": "660058C7",
+        "bytes": "0f843a680100",
+        "instruction": "je 0x6601c107"
+      },
+      {
+        "va": "660058CD",
+        "bytes": "33ff",
+        "instruction": "xor edi, edi"
+      },
+      {
+        "va": "660058CF",
+        "bytes": "3bdf",
+        "instruction": "cmp ebx, edi"
+      },
+      {
+        "va": "660058D1",
+        "bytes": "7429",
+        "instruction": "je 0x660058fc"
+      },
+      {
+        "va": "660058D3",
+        "bytes": "be00040000",
+        "instruction": "mov esi, 0x400"
+      },
+      {
+        "va": "660058D8",
+        "bytes": "56",
+        "instruction": "push esi"
+      },
+      {
+        "va": "660058D9",
+        "bytes": "57",
+        "instruction": "push edi"
+      },
+      {
+        "va": "660058DA",
+        "bytes": "ff35c8e61066",
+        "instruction": "push dword ptr [0x6610e6c8]"
+      },
+      {
+        "va": "660058E0",
+        "bytes": "ff15d0100066",
+        "instruction": "call dword ptr [0x660010d0]"
+      }
+    ],
+    "selector_raw": "0000000000000000000000000000000000000000000000000000000000000000",
+    "runtime_confirmed": false,
+    "helper_cfg": {
+      "instructions": 19,
+      "edges": 20,
+      "stops": []
+    },
+    "helper_iat": [
+      "kernel32.dll",
+      "TlsGetValue"
+    ]
+  },
+  "projects": [
+    {
+      "path": "decompiler/02_CODIGO_RECUPERADO/Project.vbp",
+      "counts": {
+        "module": 8,
+        "class": 0,
+        "form": 9,
+        "designer": 1,
+        "usercontrol": 0
+      },
+      "missing_sources": [],
+      "references": [
+        {
+          "path": "Sorteio/STDOLE2.TLB",
+          "present": false
+        },
+        {
+          "path": "Sorteio/MSDERUN.DLL",
+          "present": false
+        }
+      ],
+      "ocx_registration_unverified": [
+        "tidate6.ocx",
+        "titime6.ocx",
+        "tinumb6.ocx",
+        "ssa3d30.ocx",
+        "ctrlPainel.ocx",
+        "ssdw3bo.ocx",
+        "todg6.ocx",
+        "ctrlCartela15.ocx"
+      ]
+    },
+    {
+      "path": "decompiler/vb decompiler/Project.vbp",
+      "counts": {
+        "module": 8,
+        "class": 0,
+        "form": 9,
+        "designer": 1,
+        "usercontrol": 0
+      },
+      "missing_sources": [],
+      "references": [
+        {
+          "path": "Sorteio/STDOLE2.TLB",
+          "present": false
+        },
+        {
+          "path": "Sorteio/MSDERUN.DLL",
+          "present": false
+        }
+      ],
+      "ocx_registration_unverified": [
+        "tidate6.ocx",
+        "titime6.ocx",
+        "tinumb6.ocx",
+        "ssa3d30.ocx",
+        "ctrlPainel.ocx",
+        "ssdw3bo.ocx",
+        "todg6.ocx",
+        "ctrlCartela15.ocx"
+      ]
+    },
+    {
+      "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/SorteioEquivalencia.vbp",
+      "counts": {
+        "module": 62,
+        "class": 8,
+        "form": 0,
+        "designer": 0,
+        "usercontrol": 0
+      },
+      "missing_sources": [],
+      "references": [],
+      "ocx_registration_unverified": []
+    }
+  ],
+  "cloud_projects": [
+    {
+      "path": "decompiler/02_CODIGO_RECUPERADO/Project.cloud.vbp",
+      "counts": {
+        "module": 8,
+        "class": 0,
+        "form": 9,
+        "designer": 1,
+        "usercontrol": 0
+      },
+      "missing_sources": [],
+      "references": [
+        {
+          "path": "decompiler/sorteio_original/STDOLE2.TLB",
+          "present": true
+        },
+        {
+          "path": "decompiler/sorteio_original/MSDERUN.DLL",
+          "present": true
+        }
+      ],
+      "ocx_registration_unverified": [
+        "tidate6.ocx",
+        "titime6.ocx",
+        "tinumb6.ocx",
+        "ssa3d30.ocx",
+        "ctrlPainel.ocx",
+        "ssdw3bo.ocx",
+        "todg6.ocx",
+        "ctrlCartela15.ocx"
+      ]
+    },
+    {
+      "path": "decompiler/vb decompiler/Project.cloud.vbp",
+      "counts": {
+        "module": 8,
+        "class": 0,
+        "form": 9,
+        "designer": 1,
+        "usercontrol": 0
+      },
+      "missing_sources": [],
+      "references": [
+        {
+          "path": "decompiler/sorteio_original/STDOLE2.TLB",
+          "present": true
+        },
+        {
+          "path": "decompiler/sorteio_original/MSDERUN.DLL",
+          "present": true
+        }
+      ],
+      "ocx_registration_unverified": [
+        "tidate6.ocx",
+        "titime6.ocx",
+        "tinumb6.ocx",
+        "ssa3d30.ocx",
+        "ctrlPainel.ocx",
+        "ssdw3bo.ocx",
+        "todg6.ocx",
+        "ctrlCartela15.ocx"
+      ]
+    }
+  ],
+  "test_manifest": {
+    "suites": 31,
+    "assertion_sites": 1416,
+    "expected_evaluations": 1470,
+    "suite_assertion_sum": 1416,
+    "suite_expected_sum": 1470,
+    "compiled": false,
+    "executed": false,
+    "certified": 0
+  },
+  "test_hashes_matched": 28,
+  "test_hashes_total": 28,
+  "test_hash_mismatches": [],
+  "forms": 9,
+  "frx_refs": 184,
+  "frx_issues": 0,
+  "mirror_matches": 2,
+  "mirror_total": 18,
+  "dsx_pending": 23,
+  "sql_live_restore": false,
+  "vb6_compiled": false,
+  "vb6_executed": false,
+  "milestones": [
+    {
+      "id": "01",
+      "state": "PASS"
+    },
+    {
+      "id": "02",
+      "state": "PASS"
+    },
+    {
+      "id": "03",
+      "state": "PASS"
+    },
+    {
+      "id": "04",
+      "state": "PASS"
+    },
+    {
+      "id": "05",
+      "state": "PARTIAL"
+    },
+    {
+      "id": "06",
+      "state": "BLOCKED"
+    },
+    {
+      "id": "07",
+      "state": "PARTIAL"
+    },
+    {
+      "id": "08",
+      "state": "PARTIAL"
+    },
+    {
+      "id": "09",
+      "state": "PARTIAL"
+    },
+    {
+      "id": "10",
+      "state": "BLOCKED"
+    },
+    {
+      "id": "11",
+      "state": "PARTIAL"
+    },
+    {
+      "id": "12",
+      "state": "PARTIAL"
+    }
+  ]
+}

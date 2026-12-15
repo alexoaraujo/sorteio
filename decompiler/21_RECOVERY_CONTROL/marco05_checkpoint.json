@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Recover caller provenance at raw rel32 candidate 6604B0C1 -> 6606E544, resolve runtime context selector 6610E470/66005887 and actual association+10h IDispatch identity. MethodLinks and stream runtime binding unproven; 23 DSX pending. No semantic promotion.",
+  "next": "Trace actual initializer/writer of TLS index at 6610E474 and thread-context ownership; resolve external receiver, MethodLinks, IStream, 23 DSX. Static proof only.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -833,5 +833,20 @@
         }
       }
     ]
+  },
+  "context_lookup_readiness": {
+    "status": "PASS_STATIC_CONTEXT_HELPER",
+    "run": 49591049852,
+    "caller": "6604B0C1",
+    "callee": "6606E544",
+    "helper": "66005887",
+    "iat": "kernel32.dll!TlsGetValue",
+    "selector": "6610E470",
+    "cfg": {
+      "instructions": 19,
+      "edges": 20,
+      "stops": []
+    },
+    "runtime_confirmed": false
   }
 }
