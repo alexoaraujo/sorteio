@@ -68,7 +68,7 @@ def main():
     verify(checks,"hidden Load stack cleanup",ms.read(0x57204EE5,3)==bytes.fromhex("c20800"),ms.read(0x57204EE5,3).hex())
     descriptor=0x0040D8FC; resource=exe.dword(descriptor+0x48)
     verify(checks,"descriptor resource pointer",resource==0x004283EC,f"{resource:08X}")
-    clsid=str(uuid.UUID(bytes_le=exe.read(descriptor+0x24,16))).upper()
+    clsid=str(uuid.UUID(bytes_le=exe.read(descriptor+0x04,16))).upper()
     verify(checks,"descriptor DataEnvironment CLSID",clsid=="3D5C6BF2-69A3-11D0-B393-00A0C9055D8E",clsid)
     header_va=resource+0xA3; magic,version,payload=struct.unpack("<III",exe.read(header_va,12))
     verify(checks,"embedded stream magic",magic==0x27083417,f"{magic:08X}")
