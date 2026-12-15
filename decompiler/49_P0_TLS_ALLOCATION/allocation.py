@@ -665,13 +665,35 @@ def main():
     # of indirect calls. A double dereference is not automatically metadata.
     from capstone.x86_const import X86_OP_REG
     direct(0x66008B0B,0x66008B38)
-    producer=own.structural_cfg(rt,0x66008B38,[(0x66008B38,0x66008C0A)],budget=1024)
+    producer=own.structural_cfg(rt,0x66008B38,[(0x66008B38,0x66008C0A),(0x6601DA1E,0x6601DA90)],budget=1024)
     for va,b in sorted(producer["instructions"].items()):
         print("record_producer",json.dumps(fmt(va,b),separators=(",",":")))
     summary["record_producer_review"]=dict(entry="66008B38",instructions=len(producer["instructions"]),
         edges=len(producer["edges"]),stops=[[hx(v),r] for v,r in producer["stops"]],
         calls=producer["calls"],returns=[hx(v) for v in producer["returns"]],
         incoming=raw_rel32(rt,["66008B38"]),budget_exhausted=producer["budget_exhausted"])
+    direct(0x66008B55,0x66008BF0)
+    direct(0x66008BD9,0x66008D09)
+    direct(0x6607B4FC,0x66008B38)
+    helpers={}
+    for name,entry,ranges in [
+        ("hash_selector",0x66008BF0,[(0x66008BF0,0x66008C0A)]),
+        ("metadata_compare",0x66008D09,[(0x66008D09,0x66008D68)]),
+        ("method_lookup",0x66008C0A,[(0x66008C0A,0x66008D09)])]:
+        f=own.structural_cfg(rt,entry,ranges,budget=1024)
+        helpers[name]=dict(entry=hx(entry),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            calls=f["calls"],returns=[hx(v) for v in f["returns"]])
+        for va,b in sorted(f["instructions"].items()):
+            print("record_helper_"+name,json.dumps(fmt(va,b),separators=(",",":")))
+    incoming=candidate_hits(0x6607B4FC,0x66008B38,8192,48)
+    for h in incoming:
+        f=extra_cache[int(h["entry"],16)]
+        for va,b in sorted(f["instructions"].items()):
+            if abs(va-0x6607B4FC)<160:
+                print("record_producer_caller_"+h["entry"],json.dumps(fmt(va,b),separators=(",",":")))
+    summary["record_producer_helpers"]=dict(helpers=helpers,caller_candidates=incoming,
+        callback14_dispatch_proven=False)
     # Reuse the conservative local state interpreter, but limit the scan to
     # exact rooted CFG instruction paths, never linear decoding of data.
     sys.path.insert(0,str(ROOT/"decompiler/26_DEF_USE"))
