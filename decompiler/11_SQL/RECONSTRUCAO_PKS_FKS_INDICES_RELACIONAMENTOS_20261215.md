@@ -121,3 +121,28 @@ A reconstrução fiel de PK/FK/UNIQUE/índices exige um destes artefatos da mesm
 Relatórios anteriores descrevem um MDF `dbBingo.mdf` de 8 MiB, versão SQL Server 2016, sem o LDF correspondente acessível naquela rodada. O arquivo `dbBingo.sql` atual não substitui esse catálogo. Não anexar, reparar ou reconstruir log nos originais. O script complementar `INSPECIONAR_CATALOGO_SQLSERVER_READONLY.sql` foi preparado para executar somente SELECTs em uma cópia consultável.
 
 **Status:** relações de JOIN do cliente recuperadas; constraints e índices do SQL Server original não comprovados; `BolasRodada` e `TransFinan` permanecem HOLD. Nenhuma PK/FK/UNIQUE/índice foi criada no Neon e nenhum arquivo original foi alterado.
+
+## 7. Addendum após recepção do catálogo e análise do Gerencial — 2026-12-15
+
+O gate anterior de obtenção do catálogo foi concluído: os relatórios `catalago_dbBingo_AUDIT.rpt` e `CHECKDB_dbBingo_AUDIT.rpt` foram recebidos. O catálogo SQL Server 2008 R2 SP3 contém 177 tabelas e 1.279 colunas, mas não registra PK, FK, UNIQUE ou índices convencionais. O relatório de reconciliação com Neon confirmou os mesmos 177 nomes de tabelas e a mesma assinatura de 1.279 colunas.
+
+A análise complementar do código VB6 descompilado `Gerencial/Gerencial.bas` no repositório `alexoaraujo/loto`, branch `loto`, blob `f99358d5a888170a9496b21c73d8aff05ab415a6`, localizou joins explícitos:
+- `GanhadoresRodada.ID_Rodada = Rodadas.ID_Rodada`;
+- `Jogador.Cd_Jogador = GanhadoresRodada.Cd_Jogador`;
+- `TransFinan.Cd_Jogador = Jogador.Cd_Jogador`;
+- `TransFinan.Cd_Pagador = CadConta.Cd_Conta`;
+- `TransFinan.Cd_Franquia = CadFranquia.Cd_Franquia`;
+- `TransFinan.Cd_UsuLiberacao = Usuarios.Cd_Usuario`.
+
+O código de bolas usa `BolasRodada.ID_Rodada` como filtro e `BolaNum` como ordenação; não foi tratado como FK formal nem como chave composta.
+
+**Novo estado:** relações de aplicação comprovadas por SQL recuperado; constraints formais ainda ausentes no catálogo; unicidade e órfãos pendentes de profiling dos dados. O script `VALIDAR_RELACIONAMENTOS_DADOS_READONLY_SQLSERVER2008R2.sql` foi publicado para executar somente SELECTs na cópia `dbBingo_AUDIT`.
+
+Relatórios:
+- [Reconciliação SQL Server × Neon](RECONCILIACAO_CATALOGO_SQLSERVER_NEON_DBBINGO_20261215.md)
+- [Matriz de relacionamentos lógicos e referências do código](MATRIZ_RELACIONAMENTOS_LOGICOS_GERENCIAL_SORTEIO_20261215.md)
+
+Script:
+- [Profiling READ-ONLY de candidatos a chaves e relacionamentos](VALIDAR_RELACIONAMENTOS_DADOS_READONLY_SQLSERVER2008R2.sql)
+
+Nenhuma chave ou índice foi criada no Neon.
