@@ -58,3 +58,18 @@ Nenhuma PK, FK, UNIQUE ou índice foi criado ou inferido no Neon. O Neon permane
 ## 6. Próximo gate
 
 Obter o catálogo por consultas `SELECT` às views `sys.*` do SQL Server 2008 R2 na cópia anexada. Só depois produzir DDL PostgreSQL 18 para as constraints e índices que o catálogo original comprovar.
+
+## 7. Reenvio das cópias de trabalho — confirmação byte a byte
+
+Em 2026-12-14, foram recebidos novamente os arquivos com nomes destinados à pasta de trabalho:
+
+| Cópia recebida | Tamanho exato | SHA-256 | Comparação |
+|---|---:|---|---|
+| `dbBingo_AUDIT.mdf` | 5.505.024 bytes | `cb528e299e715b4993a6c038c6b9dc891fb68c342b362541ae54b7d433717b65` | Idêntico byte a byte ao MDF recebido anteriormente |
+| `dbBingo_AUDIT.ldf` | 2.424.832 bytes | `16bda68709687aa4b80c7078d1b21a082f15a708e8b12f5f4414b958671f723f` | Idêntico byte a byte ao LDF recebido anteriormente |
+
+A comparação dos SHA-256 e dos tamanhos confirma que os dois uploads com sufixo `_AUDIT` são cópias byte a byte dos arquivos previamente analisados. Os cabeçalhos também preservam o mesmo identificador binário de 16 bytes e os file IDs 1 (MDF) e 2 (LDF).
+
+**Limite desta confirmação:** a identidade binária das cópias foi verificada nesta sessão; isso não demonstra que o SQL Server já as anexou nem que o banco passou pelo recovery ou pelo `DBCC CHECKDB`. A extração do catálogo nativo continua pendente.
+
+Próxima ação operacional: colocar estas cópias em `C:\\SORTEIO_AUDIT\\WORK\\`, confirmar os hashes no Windows, anexar como `dbBingo_AUDIT` na mesma instância SQL Server 2008 R2 e executar `DBCC CHECKDB`. Só após resultado sem erros, executar o script de extração `sys.*`.
