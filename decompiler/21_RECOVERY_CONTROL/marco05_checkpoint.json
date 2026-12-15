@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-14",
-  "commit": "1477000ec0e978b279c5db0772d7595d07c44417",
+  "as_of": "2026-12-15",
+  "commit": "4989f7b24c38ccbf860514e1c7e6d857f2593ad3",
   "run": 49339150803,
   "job": 151829211600,
   "artifact": {
@@ -31,6 +31,10 @@
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
   "next": [
+    "Re-export the 85 SQL module bodies and one pending RULE using sqlcmd -y 0 -w 65535; validate every chunk length and SHA-1.",
+    "Resolve sp_NovaRodada signature drift: DSX Dt_IniRodada/type_raw 135 versus catalog @Cd_Rodada/int.",
+    "Resolve sp_AtuInfoRodada_Config: catalog has two OUTPUT parameters absent from the serialized DSX parameter table.",
+    "Reconcile the 22 cross-database dependencies against dbBingo and dbVideoBingo; retain this source separately from dbBingo_AUDIT.",
     "Track actual stores of vtable 6602AE88 and other candidate vtables; prove arg2 def-use at 6606D4F3",
     "Trace consumer of 6610DCB8/6610DCF8 +14h and registration path",
     "Resolve descriptor 0040D8FC via computed offsets and Load/Init/ownership",
@@ -279,5 +283,133 @@
     "actual_sorteio_instance_confirmed": false,
     "first_unclosed": 6,
     "dsx_pending": 23
+  },
+  "dbbingo_origin_2004_catalog_audit": {
+    "as_of": "2026-12-15",
+    "source_identity": {
+      "server_name": "DESKTOP-C84FVAL",
+      "database_name": "dbBingo_Origem_2004",
+      "database_id": 8,
+      "collation": "SQL_Latin1_General_CP1_CI_AI",
+      "database_status": "ONLINE",
+      "sql_server": "Microsoft SQL Server 2008 R2 SP3",
+      "sql_server_version": "10.50.6220.0 (X64)"
+    },
+    "source_files": {
+      "PARAMETERS.csv": {
+        "sha256": "a658eb51d3eb656d2de86bca497c031e1b0c2b303317e746b3055bb9192fdb02",
+        "rows": 126,
+        "extraction_date": "2026-12-15 01:28:12.993",
+        "format": "fixed-width sqlcmd table"
+      },
+      "PAYLOAD.csv": {
+        "sha256": "2571784791370906ff17ce277a409323c087f215a4f90102e3cbfa24ba0560fc",
+        "rows": 253,
+        "extraction_date": "2026-12-15 01:28:38.973",
+        "format": "pipe-delimited sqlcmd Base64"
+      },
+      "TRIGGERS.csv": {
+        "sha256": "0e729f44e6ae0e3affad99ee6f1b3fd08ba65beb4e63cd2166e854e22a0fb04d",
+        "rows": 31,
+        "extraction_date": "2026-12-15 01:29:22.867",
+        "format": "fixed-width sqlcmd table"
+      },
+      "DEPENDENCIES.csv": {
+        "sha256": "d6d3f815ad9c9ee7b05330c621577c6fc5b7437cfb3a32184e18b215b0052c6e",
+        "rows": 199,
+        "extraction_date": "2026-12-15 01:27:34.287",
+        "format": "fixed-width sqlcmd table"
+      },
+      "MANIFEST.csv": {
+        "sha256": "63f63138465e4c12e8b38756d4b142500b59324a31de24cf950ea4920ee9b60e",
+        "rows": 229,
+        "extraction_date": "2026-12-15 01:28:55.570",
+        "format": "fixed-width sqlcmd table"
+      }
+    },
+    "counts": {
+      "manifest_objects": 229,
+      "object_types": {
+        "DEFAULT_CONSTRAINT": 142,
+        "SQL_STORED_PROCEDURE": 41,
+        "SQL_TRIGGER": 31,
+        "VIEW": 8,
+        "SQL_SCALAR_FUNCTION": 3,
+        "SQL_INLINE_TABLE_VALUED_FUNCTION": 2,
+        "RULE": 2
+      },
+      "parameter_rows": 126,
+      "parameterized_objects": 42,
+      "parameterized_stored_procedures": 37,
+      "parameterized_scalar_functions": 3,
+      "parameterized_inline_table_functions": 2,
+      "stored_procedures_without_parameters": 4,
+      "stored_procedures_without_parameters_names": [
+        "sp_AtuConfigRodadaEmVenda",
+        "sp_CompraMeta",
+        "sp_InfoRodada",
+        "sp_IniciaVenda"
+      ],
+      "triggers": 31,
+      "triggers_disabled": 0,
+      "dependencies": 199,
+      "distinct_dependencies": 195,
+      "same_database_dependencies": 177,
+      "cross_database_dependencies": 22,
+      "cross_database_targets": {
+        "dbBingo": 8,
+        "dbVideoBingo": 14
+      }
+    },
+    "payload_integrity": {
+      "encoding": "Base64 of UTF-16LE chunks",
+      "manifest_objects": 229,
+      "payload_ids": 229,
+      "payload_chunks": 253,
+      "manifest_expected_chunks": 253,
+      "sha1_valid_chunks": 146,
+      "truncated_or_unverifiable_chunks": 107,
+      "observed_max_line_length": 256,
+      "fully_reconstructed_definitions": 143,
+      "partial_definitions": 86,
+      "fully_reconstructed_types": {
+        "DEFAULT_CONSTRAINT": 142,
+        "RULE": 1
+      },
+      "partial_types": {
+        "SQL_STORED_PROCEDURE": 41,
+        "SQL_TRIGGER": 31,
+        "VIEW": 8,
+        "SQL_SCALAR_FUNCTION": 3,
+        "SQL_INLINE_TABLE_VALUED_FUNCTION": 2,
+        "RULE": 1
+      },
+      "sql_module_bodies_fully_reconstructed": 0,
+      "sql_module_bodies_partial": 85,
+      "interpretation": "Base64 cells are visibly capped at 256 output characters, consistent with sqlcmd -y 256. The 143 complete definitions are 142 DEFAULT constraints and one RULE; all 85 SQL module bodies remain incomplete. Re-export is required before any procedure/trigger/view/function body can be considered recovered."
+    },
+    "dsx_sp_crosswalk": {
+      "targets_checked": 8,
+      "targets_found_in_manifest": 8,
+      "signatures_match": 6,
+      "signatures_mismatch": 2,
+      "mismatch_targets": [
+        "dbo.sp_NovaRodada",
+        "dbo.sp_AtuInfoRodada_Config"
+      ],
+      "semantic_resolution_promoted": false
+    },
+    "continuity": {
+      "dsx_commands_total": 34,
+      "dsx_pending": 23,
+      "new_confirmed_dsx_calls": 0,
+      "new_confirmed_com_receivers": 0,
+      "methodlinks_base_confirmed": false,
+      "equivalence_certified": false
+    },
+    "provenance": {
+      "separate_snapshot_from_dbbingo_audit": true,
+      "reason": "This export identifies database dbBingo_Origem_2004 (DBID 8); the existing repository audit describes dbBingo_AUDIT. They are retained as distinct source identities until provenance/schema reconciliation."
+    }
   }
 }
