@@ -1,0 +1,140 @@
+{
+  "validated_commit": "89a416085c0f3d2bd8e71e8e75fde6773f4b336c",
+  "run": 49625327829,
+  "job": 152831416454,
+  "conclusion": "success",
+  "baseline": {
+    "commit": "6f0ce763e6bb5e262810179ea97729c87166cc92",
+    "files": 787,
+    "unique_blobs": 742,
+    "bytes": 15337545,
+    "all_git_hashes_verified": true,
+    "linked_sources": 18,
+    "missing_source_paths": [],
+    "reference_paths": [
+      {
+        "path": "..\\..\\Sorteio\\STDOLE2.TLB",
+        "exists": false
+      },
+      {
+        "path": "..\\..\\Sorteio\\MSDERUN.DLL",
+        "exists": false
+      }
+    ],
+    "active_procedures": 142,
+    "active_source_lines": 31244,
+    "active_unknown_vtable_lines": 1165,
+    "active_unknown_event_names": 37,
+    "active_option_explicit": 0,
+    "main_declarations": 0,
+    "active_resource_refs": 110,
+    "active_invalid_resource_refs": 0,
+    "catalog_rows": 142,
+    "catalog_unique_va": 142,
+    "catalog_name_matches": 142,
+    "catalog_unmatched_va": [],
+    "mirrors": {
+      "02_CODIGO_RECUPERADO": {
+        "canonical": 63,
+        "mirror": 63,
+        "same": 63,
+        "missing": [],
+        "different": [],
+        "extra": []
+      },
+      "15_SORTEIO_EXE": {
+        "canonical": 664,
+        "mirror": 656,
+        "same": 654,
+        "missing": [
+          "02_CODIGO/DATAENVIRONMENT/REVISAO_DE_METHODLINKS_INIT_REV2.md",
+          "03_CONTRATOS/DE_EMBEDDED_RESOURCE_STREAM_HEADER.csv",
+          "03_CONTRATOS/DE_MSDERUN_HIDDEN_VTABLE.csv",
+          "03_CONTRATOS/DE_MSDERUN_IPERSISTSTORAGE_VTABLE.csv",
+          "03_CONTRATOS/DE_MSDERUN_LOAD_STREAM_CALLS.csv",
+          "03_CONTRATOS/DE_MSDERUN_PERSISTSTREAMINIT_VTABLE.csv",
+          "03_CONTRATOS/REVISAO_DE_MSDERUN_RESOURCE_STREAM_LOAD.md",
+          "03_CONTRATOS/REVISAO_MSDERUN_PAYLOAD_PROLOGUE.md"
+        ],
+        "different": [
+          "02_CODIGO/DATAENVIRONMENT/REVISAO_DE_MSDERUN_TYPELIB_LOAD_INIT.md",
+          "04_FERRAMENTAS/desmontar_pe.py"
+        ],
+        "extra": []
+      }
+    },
+    "issues_by_kind": {
+      "empty": 2,
+      "procedure_block_review": 3,
+      "csv_variable_width": 1
+    },
+    "history_files": 32,
+    "compiled": false,
+    "executed": false,
+    "semantic_equivalence": false
+  },
+  "current": {
+    "commit": "HEAD",
+    "files": 795,
+    "unique_blobs": 751,
+    "bytes": 15357225,
+    "all_git_hashes_verified": true,
+    "linked_sources": 18,
+    "missing_source_paths": [],
+    "reference_paths": [
+      {
+        "path": "..\\sorteio_original\\STDOLE2.TLB",
+        "exists": true
+      },
+      {
+        "path": "..\\sorteio_original\\MSDERUN.DLL",
+        "exists": true
+      }
+    ],
+    "active_procedures": 142,
+    "active_source_lines": 31244,
+    "active_unknown_vtable_lines": 1165,
+    "active_unknown_event_names": 37,
+    "active_option_explicit": 0,
+    "main_declarations": 0,
+    "active_resource_refs": 110,
+    "active_invalid_resource_refs": 0,
+    "catalog_rows": 142,
+    "catalog_unique_va": 142,
+    "catalog_name_matches": 142,
+    "catalog_unmatched_va": [],
+    "mirrors": {
+      "02_CODIGO_RECUPERADO": {
+        "canonical": 63,
+        "mirror": 63,
+        "same": 63,
+        "missing": [],
+        "different": [],
+        "extra": []
+      },
+      "15_SORTEIO_EXE": {
+        "canonical": 664,
+        "mirror": 664,
+        "same": 664,
+        "missing": [],
+        "different": [],
+        "extra": []
+      }
+    },
+    "issues_by_kind": {
+      "empty": 2,
+      "procedure_block_review": 3,
+      "csv_variable_width": 1
+    },
+    "history_files": 32,
+    "compiled": false,
+    "executed": false,
+    "semantic_equivalence": false
+  },
+  "artifact": {
+    "id": 16920061891,
+    "size": 141163,
+    "digest": "sha256:a07bd2ce6d9d078eed0c638db90bb7a6738d44729203d069b78f027831abe718"
+  },
+  "independent_zip_readback": false
+}

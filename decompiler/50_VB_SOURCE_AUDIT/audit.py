@@ -133,5 +133,20 @@ def main():
     old={r["path"]:r["git_blob"] for r in before["inventory"] if "/HISTORICO/" in r["path"]}
     new={r["path"]:r["git_blob"] for r in after["inventory"] if "/HISTORICO/" in r["path"]}
     assert old==new and len(old)==32
+    for issue in after["issues"]: print("ISSUE",json.dumps(issue,separators=(",",":")))
+    for source in after["sources"]:
+        if source["path"].count("/")==2: print("ACTIVE_SOURCE",json.dumps(source,separators=(",",":")))
+    com=ROOT/"decompiler/02_CODIGO_RECUPERADO/COM/INVENTARIO_BINARIOS.csv"
+    with com.open(encoding="utf-8",newline="") as f:
+        reader=csv.DictReader(f,delimiter=";",strict=True); rows=list(reader)
+        assert len(reader.fieldnames)==13 and len(rows)==31
+    original=ROOT/"decompiler/sorteio_original"
+    originals={p.name.casefold():p for p in original.iterdir() if p.is_file()}
+    for row in rows:
+        assert None not in row and None not in row.values()
+        p=originals[row["arquivo"].casefold()]
+        assert p.stat().st_size==int(row["bytes"])
+        assert git("rev-parse","HEAD:"+p.relative_to(ROOT).as_posix()).decode().strip()==row["git_blob_sha"]
+    print("COM_INVENTORY_OK",len(rows))
     print("VB_STATIC_AUDIT_PASS")
 if __name__=="__main__": main()

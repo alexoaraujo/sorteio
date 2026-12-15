@@ -8,12 +8,12 @@ MSVCRT.DLL;DLL;278581;PE32 x86;6.00.9782.0;6.00.9782.0;Microsoft Corporation;C R
 OLEAUT32.DLL;DLL;598288;PE32 x86;2.40.4275;2.40.4275;Microsoft Corporation;OLE Automation;—;—;—;runtime COM/Automation;32fea239ac0fdd4cad7d8b8f344da42b77fecfad
 OLEPRO32.DLL;DLL;164112;PE32 x86;5.0.4275;2.40;Microsoft Corporation;OLE Property support;—;—;—;runtime COM/Property;f68336a938ae2c61356709e6258687225d1eee7e
 SASMTP.dll;DLL;188416;PE32 x86;1, 0, 1, 0;1, 0, 1, 0;SoftArtisans, Inc.;SA-SMTPMail;SASMTPLib;{258FA12C-45E4-11D3-9678-0090273F1EE9};1.0;sem referencia VBP ou uso confirmado no codigo;72e3e37c9abdc2ac8f8779d95d3750c023e432c5
-SSLstBar.ocx;OCX;258840;PE32 x86;1.02.0005;1.0.0000;Sheridan Software Systems, Inc.;ActiveListBar Control;Listbar;{15138B51-7EB6-11D0-9BB7-0000C0F04C96};1.0;nao referenciado no VBP/forms; referencia textual a SSPng2.dll;17a87040401751aa2a246cb85dc262cbceba2806
+SSLstBar.ocx;OCX;258840;PE32 x86;1.02.0005;1.0.0000;Sheridan Software Systems, Inc.;ActiveListBar Control;Listbar;{15138B51-7EB6-11D0-9BB7-0000C0F04C96};1.0;"nao referenciado no VBP/forms; referencia textual a SSPng2.dll";17a87040401751aa2a246cb85dc262cbceba2806
 SSPng2.dll;DLL;66480;PE32 x86;1, 0, 1, 1;1, 0, 1, 1;Infragistics, Inc.;PNG support (SSPng);—;—;—;dependencia textual de SSLstBar;f2f1b56c21a17a5ceef8666c886aa5da3d3b962a
 STDOLE2.TLB;TLB;17920;MSFT TypeLib Win32;—;2.0;Microsoft;Standard OLE Types;stdole;{00020430-0000-0000-C000-000000000046};2.0;Reference em Project.vbp;337294a9cb34b5ed3e217e594943b6bb3997b70e
 VB6STKIT.DLL;DLL;101888;PE32 x86;6.00.8450;6.00.8450;Microsoft Corporation;Visual Basic Setup Toolkit;—;—;—;runtime/instalador;fd87588e3a0a48fc139bf6ff705b4c5bd1dc3a8c
 ctrlCartela15.ocx;OCX;77824;PE32 x86;1.01;1.01;Meta;Controle de cartela;Cartela15;{F58E820D-BB1C-40E4-8223-6BC5DDE1E398};5.0;Object VBP e frmSorteioRandomico.Bilhete;fd9527b41b5db3dc44b74282bba3bd766b101dfe
-ctrlPainel.ocx;OCX;61440;PE32 x86;1.00;1.00;Meta;Painel de bolas;Painel;{7B417555-4E53-480C-80E6-392698EC5235};2.0;Object VBP e frmSorteioRandomico.Painel;c4171d9e50eb3aa2a246cb85dc262cbceba2806
+ctrlPainel.ocx;OCX;61440;PE32 x86;1.00;1.00;Meta;Painel de bolas;Painel;{7B417555-4E53-480C-80E6-392698EC5235};2.0;Object VBP e frmSorteioRandomico.Painel;c4171d9e50eb3aa4cfe016d1a478ea44be3b24a4
 gtdate32.ocx;OCX;183264;PE32 x86;1.00.524;1.00.000;GreenTree Technologies, Inc.;GreenTree DataMask trial;nao identificado;—;—;sem referencia VBP/forms;05c3be8d8a4a77579758917250b6922303b8c0b9
 mfc42.dll;DLL;995383;PE32 x86;6.00.8665.0;6.0.400;Microsoft Corporation;MFC Shared Library;—;—;—;runtime para controles MFC;9fbaf864ffe57c06f4cf1a0ac648852098f7a40f
 scrrun.dll;DLL;147512;PE32 x86;5.6.0.6626;5.6.0.6626;Microsoft Corporation;Microsoft Script Runtime;Scripting;{420B2830-E718-11CF-893D-00A0C9054228};1.0;sem referencia direta confirmada;c7819ae01314bd33e1dea9cde11dc0ac451aca04
