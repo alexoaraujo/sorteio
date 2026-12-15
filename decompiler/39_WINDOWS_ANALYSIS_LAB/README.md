@@ -14,7 +14,7 @@ A bancada instala e valida:
 | P0 | Unicorn Engine | Binding Python x86/x64; smoke test x86 |
 | P0 | angr | Instalação Python isolada; carregamento estático dos três binários principais |
 | P0 | Process Monitor | Sysinternals oficial; assinatura Authenticode validada |
-| P0 | SQL Server | SQL Server 2017 Express em instância local SORTEIOAUDIT |
+| P0 | SQL Server | SQL Server 2017 Express LocalDB em instância privada de usuário SORTEIOAUDIT |
 | P0 | dbBingo MDF/LDF ou BAK | Script de restauração em cópia de trabalho e exportação do catálogo; requer os arquivos-fonte |
 | P1 | API Monitor | Instalação manual do fornecedor; não se baixa executável de terceiro automaticamente |
 | P1 | Visual Basic 6 SP6 | Requer mídia/licença original do IDE. A atualização cumulativa KB2708437 é separada do IDE |
@@ -26,7 +26,7 @@ A bancada instala e valida:
 3. O workflow tem contents: read, checkout sem persistência de credenciais e publica somente relatórios/ferramentas.
 4. A opção manual run_original vem desativada. Se ativada, executa a observação x86 existente e captura um PML com Process Monitor. O workflow aplica bloqueio de saída aos executáveis copiados e ao Python observador.
 5. Esse bloqueio por processo não equivale a uma rede virtual fisicamente isolada. Para análise interativa de amostras desconhecidas, use uma VM Hyper-V/VMware/Azure dedicada, snapshot descartável, sem pastas/clipboard compartilhados e com NIC desconectada durante a execução.
-6. A instalação SQL é local, Express, autenticação Windows, Named Pipes habilitado e TCP desabilitado. Não há acesso a Neon nem a bancos de produção.
+6. A instalação SQL é LocalDB (SQL Server 2017 Express), executada em modo usuário e acessível por named pipe local; não abre listener TCP nem aceita conexões remotas. Não há acesso a Neon nem a bancos de produção.
 
 ## Como executar
 
