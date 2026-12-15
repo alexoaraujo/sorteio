@@ -433,6 +433,43 @@ def main():
         sites_with_candidate_fragment=sum(bool(r["cold_fragment_candidates"]) for r in remaining),
         fragment_roots_examined=len(fragment_cache),function_owner_proven=False,
         scope="raw branch destination only; does not increase function-root coverage")
+    # Confirm the callback cells and preserve the distinction between a
+    # proposed 0x40-byte record layout and a proved dispatch.
+    direct(0x6604A313,0x6604A263)
+    direct(0x6604A26E,0x66044389)
+    direct(0x6604A2C0,0x6604A218)
+    allocator=own.structural_cfg(rt,0x6604A2DC,[(0x6604A2DC,0x6604A334)],budget=256)
+    require(any(c["va"]==0x6604A313 and c["target"]==0x6604A263 for c in allocator["calls"]),"allocator edge")
+    require(not allocator["stops"] and not allocator["budget_exhausted"],"allocator closure")
+    require(rt.read_raw(0x6604A2F1,5)==bytes.fromhex("68a0010000"),"allocation size")
+    require(rt.read_raw(0x6604A32E,2)==bytes.fromhex("8901"),"out publication")
+    records=[]
+    clsid="3d5c6bf2-69a3-11d0-b393-00a0c9055d8e"
+    for cell in (0x6610E3E4,0x6610E424):
+        require(rd32(rt,cell)==0x6604A2DC,"callback cell "+hx(cell))
+        base=cell-0x14
+        fields=[]
+        for address in range(base,base+0x40,4):
+            value=rd32(rt,address)
+            fields.append(dict(offset=address-base,va=hx(address),value=hx(value),
+                points_to_code=is_exec(value),literal_references=[hx(v) for v in own.raw_refs(rt,address)]))
+        guid_at_base=str(uuid.UUID(bytes_le=rt.read_raw(base,16)))
+        records.append(dict(callback_cell=hx(cell),candidate_base=hx(base),
+            candidate_guid=guid_at_base,equals_de_clsid=(guid_at_base==clsid),fields=fields,
+            layout_proven=False))
+    helper_review={}
+    for name,entry,limit in [("base_helper",0x66044389,0x66044789),
+                              ("derived_helper",0x6604A218,0x6604A263)]:
+        f=own.structural_cfg(rt,entry,[(entry,limit)],budget=1024)
+        helper_review[name]=dict(entry=hx(entry),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            calls=f["calls"],budget_exhausted=f["budget_exhausted"])
+        for va,b in sorted(f["instructions"].items()):
+            print("owner_"+name,json.dumps(fmt(va,b),separators=(",",":")))
+    summary["owner_callback_review"]=dict(allocator_cfg=dict(instructions=len(allocator["instructions"]),
+        edges=len(allocator["edges"]),stops=allocator["stops"]),record_candidates=records,
+        helpers=helper_review,actual_dispatch_proven=False)
+    (out/"callback_records.json").write_text(json.dumps(records,indent=2)+"\n")
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
     for n,v in (("summary",summary),("flows",flows),("windows",windows)):

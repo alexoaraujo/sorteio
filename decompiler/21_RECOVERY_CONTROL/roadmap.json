@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-15",
-  "observed_commit": "62545d867ffbc5d208573790c79c8d676fe2c582",
+  "observed_commit": "1f54f286eaf4514480ee030a3146fcedfe1bbcb3",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -547,7 +547,7 @@
     "p0_tls_constructor_helper_cfg_instructions": 7,
     "p0_tls_constructor_helper_cfg_edges": 7,
     "p0_tls_constructor_helper_cfg_stops": 0,
-    "p0_tls_allocation_run": 49618010851,
+    "p0_tls_allocation_run": 49618298902,
     "p0_tls_payload_alloc_bytes": 3780,
     "p0_tls_object_alloc_bytes": 260,
     "p0_tls_payload_header_bytes": 4,
@@ -598,7 +598,15 @@
     "p0_tls_owner_constructor_candidate": "6604A263",
     "p0_tls_owner_table_pointer_run_cells": 86,
     "p0_tls_descriptor_allocator_cfg_instructions": 141,
-    "p0_tls_descriptor_allocator_cfg_stops": 0
+    "p0_tls_descriptor_allocator_cfg_stops": 0,
+    "p0_tls_owner_constructor_cfg_instructions": 20,
+    "p0_tls_owner_constructor_cfg_stops": 0,
+    "p0_tls_owner_installed_table_count": 10,
+    "p0_tls_owner_allocator_candidate": "6604A2DC",
+    "p0_tls_owner_allocator_bytes": 416,
+    "p0_tls_owner_allocator_cfg_instructions": 34,
+    "p0_tls_reader_residual_fragment_hits": 22,
+    "p0_tls_reader_residual_no_fragment": 5
   },
   "milestones": [
     {
