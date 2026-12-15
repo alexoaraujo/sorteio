@@ -59,3 +59,7 @@ Próxima fronteira: ramo frio 6601E684; callee 6600377F; consumidores da alocaç
 13 frentes (6 P0, 7 P1); 5 lotes A–E (3/9/28/80/22 rotinas, 142 no total). A: frmFundo/frmImgBola; B: frmDtIniSorteio/frmSelecConfig. Preparação estática independente do Marco 05; dependências locais e ambiente VB6 licenciado são gates de compilação e testes. Marcos 09 e 10 elevados a P0. 23 DSX e objetivos originais 6/7 permanecem abertos; 0/1470 avaliações executadas e zero rotinas certificadas. Workflow51: PASS_STATIC_PLAN — 49675790435, 5/5 jobs; 142/142 routine assignments, 0 certified. Logs and artifact metadata verified; ZIP contents not independently extracted. Nenhuma fonte histórica substituída.
 
 [Plano](../42_PARALLEL_MILESTONES/PLANO_EXECUCAO_PARALELA.md) · [Fila e gates](../42_PARALLEL_MILESTONES/execution_plan_v1.json).
+
+## Compilador alternativo — twinBASIC x86
+
+Workflow52 publicado em 12cdcfc26431a2977f1730bec66be0c6e9b69502; PENDING_READBACK. Projeto isolado: três funções parciais do Lote A, 12 verificações novas, não pertencentes às 1470 avaliações VB6. Compilação e execução exigem evidência de PE x86 e marcas de teste, não apenas exit code. Sem alteração de fontes históricas, autorização, banco ou produção. Marco06/10 BLOCKED para equivalência original; objetivos 6/7 e 23 DSX permanecem abertos. Plano: decompiler/42_PARALLEL_MILESTONES/twinbasic/README.md.
