@@ -1,0 +1,406 @@
+{
+  "validated_commit": "89a416085c0f3d2bd8e71e8e75fde6773f4b336c",
+  "run": 49625327829,
+  "job": 152831416454,
+  "conclusion": "success",
+  "baseline": {
+    "commit": "6f0ce763e6bb5e262810179ea97729c87166cc92",
+    "files": 787,
+    "unique_blobs": 742,
+    "bytes": 15337545,
+    "all_git_hashes_verified": true,
+    "linked_sources": 18,
+    "missing_source_paths": [],
+    "reference_paths": [
+      {
+        "path": "..\\..\\Sorteio\\STDOLE2.TLB",
+        "exists": false
+      },
+      {
+        "path": "..\\..\\Sorteio\\MSDERUN.DLL",
+        "exists": false
+      }
+    ],
+    "active_procedures": 142,
+    "active_source_lines": 31244,
+    "active_unknown_vtable_lines": 1165,
+    "active_unknown_event_names": 37,
+    "active_option_explicit": 0,
+    "main_declarations": 0,
+    "active_resource_refs": 110,
+    "active_invalid_resource_refs": 0,
+    "catalog_rows": 142,
+    "catalog_unique_va": 142,
+    "catalog_name_matches": 142,
+    "catalog_unmatched_va": [],
+    "mirrors": {
+      "02_CODIGO_RECUPERADO": {
+        "canonical": 63,
+        "mirror": 63,
+        "same": 63,
+        "missing": [],
+        "different": [],
+        "extra": []
+      },
+      "15_SORTEIO_EXE": {
+        "canonical": 664,
+        "mirror": 656,
+        "same": 654,
+        "missing": [
+          "02_CODIGO/DATAENVIRONMENT/REVISAO_DE_METHODLINKS_INIT_REV2.md",
+          "03_CONTRATOS/DE_EMBEDDED_RESOURCE_STREAM_HEADER.csv",
+          "03_CONTRATOS/DE_MSDERUN_HIDDEN_VTABLE.csv",
+          "03_CONTRATOS/DE_MSDERUN_IPERSISTSTORAGE_VTABLE.csv",
+          "03_CONTRATOS/DE_MSDERUN_LOAD_STREAM_CALLS.csv",
+          "03_CONTRATOS/DE_MSDERUN_PERSISTSTREAMINIT_VTABLE.csv",
+          "03_CONTRATOS/REVISAO_DE_MSDERUN_RESOURCE_STREAM_LOAD.md",
+          "03_CONTRATOS/REVISAO_MSDERUN_PAYLOAD_PROLOGUE.md"
+        ],
+        "different": [
+          "02_CODIGO/DATAENVIRONMENT/REVISAO_DE_MSDERUN_TYPELIB_LOAD_INIT.md",
+          "04_FERRAMENTAS/desmontar_pe.py"
+        ],
+        "extra": []
+      }
+    },
+    "issues_by_kind": {
+      "empty": 2,
+      "procedure_block_review": 3,
+      "csv_variable_width": 1
+    },
+    "history_files": 32,
+    "compiled": false,
+    "executed": false,
+    "semantic_equivalence": false
+  },
+  "current": {
+    "commit": "HEAD",
+    "files": 795,
+    "unique_blobs": 751,
+    "bytes": 15357225,
+    "all_git_hashes_verified": true,
+    "linked_sources": 18,
+    "missing_source_paths": [],
+    "reference_paths": [
+      {
+        "path": "..\\sorteio_original\\STDOLE2.TLB",
+        "exists": true
+      },
+      {
+        "path": "..\\sorteio_original\\MSDERUN.DLL",
+        "exists": true
+      }
+    ],
+    "active_procedures": 142,
+    "active_source_lines": 31244,
+    "active_unknown_vtable_lines": 1165,
+    "active_unknown_event_names": 37,
+    "active_option_explicit": 0,
+    "main_declarations": 0,
+    "active_resource_refs": 110,
+    "active_invalid_resource_refs": 0,
+    "catalog_rows": 142,
+    "catalog_unique_va": 142,
+    "catalog_name_matches": 142,
+    "catalog_unmatched_va": [],
+    "mirrors": {
+      "02_CODIGO_RECUPERADO": {
+        "canonical": 63,
+        "mirror": 63,
+        "same": 63,
+        "missing": [],
+        "different": [],
+        "extra": []
+      },
+      "15_SORTEIO_EXE": {
+        "canonical": 664,
+        "mirror": 664,
+        "same": 664,
+        "missing": [],
+        "different": [],
+        "extra": []
+      }
+    },
+    "issues_by_kind": {
+      "empty": 2,
+      "procedure_block_review": 3,
+      "csv_variable_width": 1
+    },
+    "history_files": 32,
+    "compiled": false,
+    "executed": false,
+    "semantic_equivalence": false
+  },
+  "artifact": {
+    "id": 16920061891,
+    "size": 141163,
+    "digest": "sha256:a07bd2ce6d9d078eed0c638db90bb7a6738d44729203d069b78f027831abe718"
+  },
+  "independent_zip_readback": false,
+  "revision2": {
+    "validated_commit": "7a50c7fc25f991bf562ff3aa39f218780add2184",
+    "run": 49625545708,
+    "job": 152832198484,
+    "conclusion": "success",
+    "current": {
+      "commit": "HEAD",
+      "files": 795,
+      "unique_blobs": 751,
+      "bytes": 15357228,
+      "all_git_hashes_verified": true,
+      "linked_sources": 18,
+      "missing_source_paths": [],
+      "reference_paths": [
+        {
+          "path": "..\\sorteio_original\\STDOLE2.TLB",
+          "exists": true
+        },
+        {
+          "path": "..\\sorteio_original\\MSDERUN.DLL",
+          "exists": true
+        }
+      ],
+      "active_procedures": 142,
+      "active_source_lines": 31244,
+      "active_unknown_vtable_lines": 1165,
+      "active_unknown_event_names": 37,
+      "active_option_explicit": 0,
+      "main_declarations": 0,
+      "active_resource_refs": 110,
+      "active_invalid_resource_refs": 0,
+      "catalog_rows": 142,
+      "catalog_unique_va": 142,
+      "catalog_name_matches": 142,
+      "catalog_unmatched_va": [],
+      "mirrors": {
+        "02_CODIGO_RECUPERADO": {
+          "canonical": 63,
+          "mirror": 63,
+          "same": 63,
+          "missing": [],
+          "different": [],
+          "extra": []
+        },
+        "15_SORTEIO_EXE": {
+          "canonical": 664,
+          "mirror": 664,
+          "same": 664,
+          "missing": [],
+          "different": [],
+          "extra": []
+        }
+      },
+      "issues_by_kind": {
+        "empty": 2,
+        "procedure_block_review": 3
+      },
+      "history_files": 32,
+      "compiled": false,
+      "executed": false,
+      "semantic_equivalence": false
+    },
+    "sources": [
+      {
+        "path": "decompiler/vb decompiler/Rotinas.bas",
+        "lines": 3512,
+        "procedures": 18,
+        "unknown_vtable_lines": 252,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/RotinasSQL.bas",
+        "lines": 4104,
+        "procedures": 3,
+        "unknown_vtable_lines": 0,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/basCONST.bas",
+        "lines": 193,
+        "procedures": 1,
+        "unknown_vtable_lines": 18,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/basRotinasBingo.bas",
+        "lines": 527,
+        "procedures": 4,
+        "unknown_vtable_lines": 2,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/basSORTEIO.bas",
+        "lines": 135,
+        "procedures": 1,
+        "unknown_vtable_lines": 11,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/basSenhaMes.bas",
+        "lines": 1617,
+        "procedures": 7,
+        "unknown_vtable_lines": 65,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/envJogoBingo.dsr",
+        "lines": 863,
+        "procedures": 2,
+        "unknown_vtable_lines": 0,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/frmConfigGeralRodada.frm",
+        "lines": 1855,
+        "procedures": 12,
+        "unknown_vtable_lines": 62,
+        "unknown_event_names": 9,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/frmDtIniSorteio.frm",
+        "lines": 305,
+        "procedures": 4,
+        "unknown_vtable_lines": 2,
+        "unknown_event_names": 2,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/frmFundo.frm",
+        "lines": 55,
+        "procedures": 1,
+        "unknown_vtable_lines": 0,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/frmImgBola.frm",
+        "lines": 902,
+        "procedures": 2,
+        "unknown_vtable_lines": 0,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/frmProgramacao.frm",
+        "lines": 3722,
+        "procedures": 19,
+        "unknown_vtable_lines": 205,
+        "unknown_event_names": 14,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/frmSelecConfig.frm",
+        "lines": 527,
+        "procedures": 5,
+        "unknown_vtable_lines": 15,
+        "unknown_event_names": 2,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/frmSenhaMes.frm",
+        "lines": 202,
+        "procedures": 3,
+        "unknown_vtable_lines": 0,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/frmSorteioRandomico.frm",
+        "lines": 11665,
+        "procedures": 49,
+        "unknown_vtable_lines": 470,
+        "unknown_event_names": 10,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/frmVBGuard.frm",
+        "lines": 307,
+        "procedures": 7,
+        "unknown_vtable_lines": 0,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/modVBGuard.bas",
+        "lines": 226,
+        "procedures": 3,
+        "unknown_vtable_lines": 1,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      },
+      {
+        "path": "decompiler/vb decompiler/qryBINGO.bas",
+        "lines": 527,
+        "procedures": 1,
+        "unknown_vtable_lines": 62,
+        "unknown_event_names": 0,
+        "option_explicit": false,
+        "main_declarations": 0
+      }
+    ],
+    "issues": [
+      {
+        "path": "decompiler/vb decompiler/HISTORICO/2026-12-14_BASE/Rotinas.bas",
+        "kind": "empty"
+      },
+      {
+        "path": "decompiler/vb decompiler/HISTORICO/2026-12-14_BASE/frmVBGuard.frm",
+        "kind": "procedure_block_review"
+      },
+      {
+        "path": "decompiler/vb decompiler/REFERENCIAS/02_CODIGO_RECUPERADO/basCONST.bas",
+        "kind": "empty"
+      },
+      {
+        "path": "decompiler/vb decompiler/REFERENCIAS/02_CODIGO_RECUPERADO/frmVBGuard.frm",
+        "kind": "procedure_block_review"
+      },
+      {
+        "path": "decompiler/vb decompiler/frmVBGuard.frm",
+        "kind": "procedure_block_review"
+      }
+    ],
+    "com_rows_verified": 31,
+    "artifact": {
+      "id": 16919144872,
+      "size": 141077,
+      "digest": "sha256:ccdc9c2c22751aa3cf012fa0cba6d72103955f8d310e9484ecee0a327de36515"
+    },
+    "independent_zip_readback": false
+  },
+  "confirmed_source_defect": {
+    "name": "frmVBGuard.frm",
+    "active_declaration_line": 257,
+    "active_terminator_line": 265,
+    "expected_terminator": "End Property",
+    "actual_terminator": "End Sub",
+    "reference_declaration_line": 1087,
+    "reference_terminator_line": 1151,
+    "classification": "mismatched declaration/terminator in three versions; signature/body not certified; preserve exports"
+  }
+}
