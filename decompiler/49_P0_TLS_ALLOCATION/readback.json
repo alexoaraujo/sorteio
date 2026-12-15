@@ -3660,5 +3660,952 @@
     },
     "independent_zip_readback": false,
     "scope": "job logs and artifact metadata"
+  },
+  "revision7": {
+    "validated_commit": "62545d867ffbc5d208573790c79c8d676fe2c582",
+    "run": 49618010851,
+    "job": 152805214188,
+    "conclusion": "success",
+    "summary": {
+      "status": "PASS_BOUNDED_TLS_ALLOCATION_AUDIT",
+      "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+      "flows": {
+        "initializer": {
+          "instructions": 32,
+          "edges": 33,
+          "stops": [],
+          "returns": [
+            "6600380D"
+          ],
+          "budget_exhausted": false
+        },
+        "startup": {
+          "instructions": 90,
+          "edges": 98,
+          "stops": [],
+          "returns": [
+            "660036ED"
+          ],
+          "budget_exhausted": false
+        },
+        "wrapper_a": {
+          "instructions": 70,
+          "edges": 78,
+          "stops": [],
+          "returns": [
+            "66072A38"
+          ],
+          "budget_exhausted": false
+        },
+        "wrapper_b": {
+          "instructions": 75,
+          "edges": 79,
+          "stops": [],
+          "returns": [
+            "66072D1E"
+          ],
+          "budget_exhausted": false
+        },
+        "helper_a": {
+          "instructions": 32,
+          "edges": 33,
+          "stops": [],
+          "returns": [
+            "6607250C"
+          ],
+          "budget_exhausted": false
+        },
+        "helper_b": {
+          "instructions": 90,
+          "edges": 98,
+          "stops": [],
+          "returns": [
+            "6607242A"
+          ],
+          "budget_exhausted": false
+        },
+        "getter_existing": {
+          "instructions": 30,
+          "edges": 31,
+          "stops": [],
+          "returns": [
+            "6600352B"
+          ],
+          "budget_exhausted": false
+        },
+        "cleanup_a": {
+          "instructions": 87,
+          "edges": 98,
+          "stops": [],
+          "returns": [
+            "6600EE60"
+          ],
+          "budget_exhausted": false
+        },
+        "cleanup_b": {
+          "instructions": 78,
+          "edges": 86,
+          "stops": [],
+          "returns": [
+            "6600EED0"
+          ],
+          "budget_exhausted": false
+        },
+        "factory": {
+          "instructions": 142,
+          "edges": 154,
+          "stops": [],
+          "returns": [
+            "6606E44F"
+          ],
+          "budget_exhausted": false
+        },
+        "accessor": {
+          "instructions": 26,
+          "edges": 27,
+          "stops": [],
+          "returns": [
+            "6606E575"
+          ],
+          "budget_exhausted": false
+        },
+        "accessor_followup": {
+          "instructions": 20,
+          "edges": 21,
+          "stops": [],
+          "returns": [
+            "6606E5AF"
+          ],
+          "budget_exhausted": false
+        },
+        "accessor_fallback": {
+          "instructions": 175,
+          "edges": 195,
+          "stops": [],
+          "returns": [
+            "660450C4"
+          ],
+          "budget_exhausted": false
+        },
+        "reader": {
+          "instructions": 19,
+          "edges": 20,
+          "stops": [],
+          "returns": [
+            "660058A6"
+          ],
+          "budget_exhausted": false
+        },
+        "setter": {
+          "instructions": 23,
+          "edges": 22,
+          "stops": [],
+          "returns": [
+            "6600384B"
+          ],
+          "budget_exhausted": false
+        }
+      },
+      "raw_rel32_candidates": {
+        "66003810": [
+          "660036BE",
+          "66072A50",
+          "66072D5D"
+        ],
+        "66005887": [
+          "660035FF",
+          "6600586D",
+          "660061CA",
+          "66006748",
+          "66007855",
+          "660078E8",
+          "66009C32",
+          "66009DC8",
+          "66009FE3",
+          "6600A56F",
+          "6600A605",
+          "6600A755",
+          "6600A802",
+          "6600AE28",
+          "6600AE75",
+          "6600B321",
+          "6600B3C3",
+          "6600B489",
+          "6600C172",
+          "6600C241",
+          "6600C790",
+          "6600CB45",
+          "6600D277",
+          "6600D434",
+          "6600D679",
+          "6600DA0E",
+          "6600DB73",
+          "6600DBB4",
+          "6600DBDD",
+          "6600DC0A",
+          "6600DC33",
+          "6600DCB1",
+          "6600DDE9",
+          "6600DE38",
+          "6600DF2E",
+          "6600DF5C",
+          "6600E2F2",
+          "6600E801",
+          "6600EC6F",
+          "6601B747",
+          "6601B7AA",
+          "6601DFA6",
+          "6601E068",
+          "6601E0B0",
+          "6601E147",
+          "6601E19A",
+          "6601E409",
+          "6601E4D7",
+          "6601F80D",
+          "66020055",
+          "66030CBE",
+          "66030D3D",
+          "66030F5C",
+          "6603118A",
+          "66031255",
+          "660317E1",
+          "66031956",
+          "66031C0E",
+          "660336AD",
+          "66033770",
+          "66033C3D",
+          "660488DE",
+          "6604A553",
+          "6604A642",
+          "6604A7BE",
+          "6604D446",
+          "6604D48B",
+          "6604D68D",
+          "6604D80F",
+          "6604E4A8",
+          "6604E708",
+          "6604FF19",
+          "66052029",
+          "66052201",
+          "6605230E",
+          "6605391C",
+          "66053983",
+          "6605B12F",
+          "6605BD71",
+          "6605C7EC",
+          "6605CA7D",
+          "6605CBF6",
+          "6605CCCC",
+          "6605F66C",
+          "6605F867",
+          "66060B3F",
+          "66060CCC",
+          "660611D7",
+          "66061D25",
+          "66061E2E",
+          "66062201",
+          "660625E0",
+          "660626A8",
+          "6606298E",
+          "660629F9",
+          "66062B12",
+          "66062B67",
+          "66062FC1",
+          "660632FE",
+          "6606335F",
+          "660633F5",
+          "660636BE",
+          "66063968",
+          "66063A56",
+          "6606728B",
+          "66067D89",
+          "66067E3F",
+          "6606816B",
+          "66069073",
+          "6606C306",
+          "6606C34E",
+          "6606C3D9",
+          "6606C53A",
+          "6606C606",
+          "6606E392",
+          "6606E517",
+          "6606E551",
+          "6606E58E",
+          "6606EDAC",
+          "6606F226",
+          "6606F4B9",
+          "6606F6A9",
+          "6606F7A8",
+          "6606F838",
+          "6606F8FB",
+          "6606F9EE",
+          "6606FBB9",
+          "6606FCB3",
+          "66070E4E",
+          "66074A0E",
+          "66074A8C",
+          "66074F2F",
+          "66079715",
+          "6607FA12",
+          "66080EF5",
+          "660820AB",
+          "66089FD0",
+          "6608A0C2",
+          "66093CBB",
+          "66094017",
+          "66094426",
+          "660972CE",
+          "66097964",
+          "66097E66",
+          "66097EC2",
+          "66098061",
+          "66098FE9",
+          "6609B024",
+          "6609E02E",
+          "6609E127",
+          "6609E780",
+          "6609F6CF",
+          "660A05DD",
+          "660A6C05",
+          "660AA22E",
+          "660AF45D",
+          "660B6268",
+          "660B6BBF",
+          "660B742C",
+          "660B751C",
+          "660B7543",
+          "660B75F3",
+          "660B7980",
+          "660B8221",
+          "660B8E46",
+          "660B8F6F",
+          "660B92D3",
+          "660B943E",
+          "660B9B98",
+          "660BA325",
+          "660BBE95",
+          "660BC145",
+          "660BC442",
+          "660BC4E2",
+          "660BCCA9",
+          "660BD343",
+          "660BDE90",
+          "660BE31F",
+          "660BE351",
+          "660BE412",
+          "660BFA87",
+          "660BFD39",
+          "660BFDA6",
+          "660BFDD8",
+          "660BFE1B",
+          "660BFE6E",
+          "660C0D0F",
+          "660C0DBD",
+          "660C0E08",
+          "660C0E80",
+          "660C0F67",
+          "660C0F87",
+          "660C0FD6",
+          "660C1110",
+          "660C12D7",
+          "660C1A9D",
+          "660C2514",
+          "660C261D",
+          "660C29F2",
+          "660C2F6F",
+          "660C3553",
+          "660C3AE4",
+          "660C3C63",
+          "660C3E1D",
+          "660C4063",
+          "660C874B"
+        ],
+        "660037A6": [
+          "660036AB"
+        ],
+        "660729C0": [
+          "66093AB4"
+        ],
+        "66072CD6": [
+          "66072E1C"
+        ],
+        "660724AD": [
+          "66072A42"
+        ],
+        "660723CA": [
+          "66072D28"
+        ],
+        "660034EB": [
+          "660034DA",
+          "6600A9FA",
+          "6600C36A",
+          "6600EF15",
+          "660729A9",
+          "660729CD",
+          "66072A1D",
+          "66072C0E"
+        ]
+      },
+      "local_field_accesses": {
+        "initializer": [
+          {
+            "va": "660037AA",
+            "bytes": "c7463001000000",
+            "instruction": "mov dword ptr [esi + 0x30], 1",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "esi",
+                "index": null,
+                "displacement": 48,
+                "access": 2
+              }
+            ]
+          },
+          {
+            "va": "660037FA",
+            "bytes": "89462c",
+            "instruction": "mov dword ptr [esi + 0x2c], eax",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "esi",
+                "index": null,
+                "displacement": 44,
+                "access": 2
+              }
+            ]
+          }
+        ],
+        "startup": [],
+        "wrapper_a": [],
+        "wrapper_b": [],
+        "helper_a": [
+          {
+            "va": "660724B1",
+            "bytes": "c7463003000000",
+            "instruction": "mov dword ptr [esi + 0x30], 3",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "esi",
+                "index": null,
+                "displacement": 48,
+                "access": 2
+              }
+            ]
+          },
+          {
+            "va": "660724F9",
+            "bytes": "89462c",
+            "instruction": "mov dword ptr [esi + 0x2c], eax",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "esi",
+                "index": null,
+                "displacement": 44,
+                "access": 2
+              }
+            ]
+          }
+        ],
+        "helper_b": [
+          {
+            "va": "66072488",
+            "bytes": "89462c",
+            "instruction": "mov dword ptr [esi + 0x2c], eax",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "esi",
+                "index": null,
+                "displacement": 44,
+                "access": 2
+              }
+            ]
+          },
+          {
+            "va": "6607249C",
+            "bytes": "c7463002000000",
+            "instruction": "mov dword ptr [esi + 0x30], 2",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "esi",
+                "index": null,
+                "displacement": 48,
+                "access": 2
+              }
+            ]
+          }
+        ],
+        "getter_existing": [],
+        "cleanup_a": [
+          {
+            "va": "6600EE18",
+            "bytes": "837f3002",
+            "instruction": "cmp dword ptr [edi + 0x30], 2",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "edi",
+                "index": null,
+                "displacement": 48,
+                "access": 1
+              }
+            ]
+          },
+          {
+            "va": "6601EB9F",
+            "bytes": "837f3001",
+            "instruction": "cmp dword ptr [edi + 0x30], 1",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "edi",
+                "index": null,
+                "displacement": 48,
+                "access": 1
+              }
+            ]
+          }
+        ],
+        "cleanup_b": [
+          {
+            "va": "6600EE72",
+            "bytes": "8b4630",
+            "instruction": "mov eax, dword ptr [esi + 0x30]",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 1,
+                "base": "esi",
+                "index": null,
+                "displacement": 48,
+                "access": 1
+              }
+            ]
+          },
+          {
+            "va": "6600EEAD",
+            "bytes": "8b462c",
+            "instruction": "mov eax, dword ptr [esi + 0x2c]",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 1,
+                "base": "esi",
+                "index": null,
+                "displacement": 44,
+                "access": 1
+              }
+            ]
+          },
+          {
+            "va": "6600EEC1",
+            "bytes": "895e2c",
+            "instruction": "mov dword ptr [esi + 0x2c], ebx",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "esi",
+                "index": null,
+                "displacement": 44,
+                "access": 2
+              }
+            ]
+          },
+          {
+            "va": "6600EEC8",
+            "bytes": "895e30",
+            "instruction": "mov dword ptr [esi + 0x30], ebx",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "esi",
+                "index": null,
+                "displacement": 48,
+                "access": 2
+              }
+            ]
+          }
+        ],
+        "factory": [
+          {
+            "va": "6606E525",
+            "bytes": "8981bc0e0000",
+            "instruction": "mov dword ptr [ecx + 0xebc], eax",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 0,
+                "base": "ecx",
+                "index": null,
+                "displacement": 3772,
+                "access": 2
+              }
+            ]
+          }
+        ],
+        "accessor": [
+          {
+            "va": "6606E55D",
+            "bytes": "8b80bc0e0000",
+            "instruction": "mov eax, dword ptr [eax + 0xebc]",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 1,
+                "base": "eax",
+                "index": null,
+                "displacement": 3772,
+                "access": 1
+              }
+            ]
+          }
+        ],
+        "accessor_followup": [],
+        "accessor_fallback": [
+          {
+            "va": "66044F7F",
+            "bytes": "8b4630",
+            "instruction": "mov eax, dword ptr [esi + 0x30]",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 1,
+                "base": "esi",
+                "index": null,
+                "displacement": 48,
+                "access": 1
+              }
+            ]
+          }
+        ],
+        "reader": [
+          {
+            "va": "6600589E",
+            "bytes": "8b402c",
+            "instruction": "mov eax, dword ptr [eax + 0x2c]",
+            "imported_call": null,
+            "fields": [
+              {
+                "operand": 1,
+                "base": "eax",
+                "index": null,
+                "displacement": 44,
+                "access": 1
+              }
+            ]
+          }
+        ],
+        "setter": []
+      },
+      "actual_com_receiver_proven": false,
+      "actual_context_alias_proven": false,
+      "methodlinks_base_proven": false,
+      "descriptor_stream_producer_proven": false,
+      "dsx_pending": 23,
+      "reader_root_review": {
+        "raw_sites": 206,
+        "reached_from_reviewed_roots": 3,
+        "reached_from_candidate_roots": 147,
+        "no_root_hit": 59,
+        "candidate_root_count": 547,
+        "owner_identity_proven": false,
+        "scope": "bounded direct CFG from reviewed or raw rel32/prologue candidate roots"
+      },
+      "ebc_bridge": {
+        "factory_writer": "6606E525",
+        "accessor_reader": "6606E55D",
+        "accessor_reader_call": "6606E551",
+        "accessor_incoming_call": "6604B0C1",
+        "payload_bytes": 3776,
+        "field_end": 3776,
+        "field_fits_payload": true,
+        "actual_context_alias_proven": false,
+        "actual_receiver_proven": false
+      },
+      "accessor_owner_candidates": {
+        "seeds": 5,
+        "hits": [
+          {
+            "entry": "6604B0AA",
+            "origins": [
+              "aligned_pointer_cell"
+            ],
+            "instructions": 23,
+            "edges": 23,
+            "stops": [],
+            "budget_exhausted": false
+          }
+        ],
+        "actual_owner_proven": false
+      },
+      "factory_and_followup_raw_refs": {
+        "6606E3BC": [
+          "66068F65"
+        ],
+        "6606E544": [
+          "6604B0C1"
+        ],
+        "6606E581": [
+          "6604B0C8",
+          "6606E3C6"
+        ],
+        "66044F4B": [
+          "6604B0DA"
+        ]
+      },
+      "factory_guid_cells": {
+        "660307C0": "b196b28f-bab4-101a-b69c-00aa00341d07",
+        "6601A0F0": "00000000-0000-0000-c000-000000000046"
+      },
+      "accessor_owner_pointer_cells": [
+        {
+          "cell": "660288FC",
+          "neighbors": [
+            {
+              "va": "660288EC",
+              "value": "66045AB7"
+            },
+            {
+              "va": "660288F0",
+              "value": "660471A1"
+            },
+            {
+              "va": "660288F4",
+              "value": "6604B165"
+            },
+            {
+              "va": "660288F8",
+              "value": "6604B12A"
+            },
+            {
+              "va": "660288FC",
+              "value": "6604B0AA"
+            },
+            {
+              "va": "66028900",
+              "value": "6604B197"
+            },
+            {
+              "va": "66028904",
+              "value": "6604B29D"
+            },
+            {
+              "va": "66028908",
+              "value": "6604B241"
+            },
+            {
+              "va": "6602890C",
+              "value": "6604B210"
+            }
+          ]
+        }
+      ],
+      "expanded_reader_roots": {
+        "previously_unreached": 59,
+        "new_candidate_hits": 32,
+        "remaining_no_hit": 27,
+        "additional_roots_examined": 373,
+        "actual_owner_proven": false
+      },
+      "factory_caller_review": {
+        "site": "66068F65",
+        "target": "6606E3BC",
+        "owner_candidates": [
+          {
+            "entry": "66068EFE",
+            "incoming_raw_calls": 1,
+            "aligned_pointer_cells": [],
+            "instructions": 101,
+            "edges": 107,
+            "stops": [],
+            "budget_exhausted": false
+          }
+        ],
+        "actual_owner_proven": false
+      },
+      "association_revalidation": {
+        "cfg": {
+          "host_creation": {
+            "entry": "66068EFE",
+            "instructions": 101,
+            "edges": 107,
+            "stops": [],
+            "budget_exhausted": false
+          },
+          "nonnull_allocator": {
+            "entry": "660099B4",
+            "instructions": 141,
+            "edges": 162,
+            "stops": [],
+            "budget_exhausted": false
+          },
+          "type20_constructor": {
+            "entry": "6604DE99",
+            "instructions": 13,
+            "edges": 12,
+            "stops": [],
+            "budget_exhausted": false
+          },
+          "type20_init": {
+            "entry": "6604F2D3",
+            "instructions": 19,
+            "edges": 19,
+            "stops": [],
+            "budget_exhausted": false
+          }
+        },
+        "host_caller": "66068E7B",
+        "descriptor_call": "66068F27",
+        "type20_constructor": "6604DE99",
+        "type20_main_table": "66028A80",
+        "type20_secondary_table": "660289D0",
+        "conditional_static_path": true,
+        "actual_receiver_proven": false
+      },
+      "owner_table_review": {
+        "anchor": "660288FC",
+        "target": "6604B0AA",
+        "pointer_run_start": "66028858",
+        "pointer_run_end": "660289AC",
+        "pointer_cells": 86,
+        "direct_store_candidates": [
+          {
+            "site": "6604A290",
+            "imm_site": "6604A293",
+            "kind": "direct_memory_store",
+            "instruction": "mov dword ptr [esi + 0x14], 0x66028858",
+            "bytes": "c7461458880266",
+            "base_reg": "esi",
+            "displacement": 20,
+            "candidate_roots": [
+              {
+                "root": "6604A263",
+                "instructions": 20,
+                "stops": [],
+                "incoming_raw_calls": 1,
+                "aligned_pointer_cells": []
+              }
+            ],
+            "base_candidate": "66028858",
+            "slot_for_anchor": 164
+          },
+          {
+            "site": "6604A289",
+            "imm_site": "6604A28C",
+            "kind": "direct_memory_store",
+            "instruction": "mov dword ptr [esi + 0x10], 0x66028870",
+            "bytes": "c7461070880266",
+            "base_reg": "esi",
+            "displacement": 16,
+            "candidate_roots": [
+              {
+                "root": "6604A263",
+                "instructions": 20,
+                "stops": [],
+                "incoming_raw_calls": 1,
+                "aligned_pointer_cells": []
+              }
+            ],
+            "base_candidate": "66028870",
+            "slot_for_anchor": 140
+          },
+          {
+            "site": "6604A282",
+            "imm_site": "6604A285",
+            "kind": "direct_memory_store",
+            "instruction": "mov dword ptr [esi + 0xc], 0x66028880",
+            "bytes": "c7460c80880266",
+            "base_reg": "esi",
+            "displacement": 12,
+            "candidate_roots": [
+              {
+                "root": "6604A263",
+                "instructions": 20,
+                "stops": [],
+                "incoming_raw_calls": 1,
+                "aligned_pointer_cells": []
+              }
+            ],
+            "base_candidate": "66028880",
+            "slot_for_anchor": 124
+          },
+          {
+            "site": "6604A27B",
+            "imm_site": "6604A27E",
+            "kind": "direct_memory_store",
+            "instruction": "mov dword ptr [esi + 4], 0x66028890",
+            "bytes": "c7460490880266",
+            "base_reg": "esi",
+            "displacement": 4,
+            "candidate_roots": [
+              {
+                "root": "6604A263",
+                "instructions": 20,
+                "stops": [],
+                "incoming_raw_calls": 1,
+                "aligned_pointer_cells": []
+              }
+            ],
+            "base_candidate": "66028890",
+            "slot_for_anchor": 108
+          },
+          {
+            "site": "6604A275",
+            "imm_site": "6604A277",
+            "kind": "direct_memory_store",
+            "instruction": "mov dword ptr [esi], 0x660288a0",
+            "bytes": "c706a0880266",
+            "base_reg": "esi",
+            "displacement": 0,
+            "candidate_roots": [
+              {
+                "root": "6604A263",
+                "instructions": 20,
+                "stops": [],
+                "incoming_raw_calls": 1,
+                "aligned_pointer_cells": []
+              }
+            ],
+            "base_candidate": "660288A0",
+            "slot_for_anchor": 92
+          }
+        ],
+        "register_load_candidates": [],
+        "installed_base_runtime_proven": false
+      },
+      "third_reader_review": {
+        "previously_unreached": 27,
+        "new_candidate_hits": 0,
+        "remaining_no_hit": 27,
+        "total_reached": 179,
+        "actual_owner_proven": false
+      },
+      "reader_candidate_opcodes": {
+        "CALL": 206,
+        "JMP": 0
+      }
+    },
+    "artifact": {
+      "id": 16918290252,
+      "size": 41025,
+      "digest": "sha256:bf27a3d925521637bd7d4ea6a97b3b311fe6bc158304b296bfd27897307c1c11"
+    },
+    "independent_zip_readback": false,
+    "scope": "job logs and artifact metadata"
   }
 }

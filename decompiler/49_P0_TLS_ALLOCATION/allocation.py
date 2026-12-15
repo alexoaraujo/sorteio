@@ -361,6 +361,78 @@ def main():
     summary["third_reader_review"]=dict(previously_unreached=len(last),new_candidate_hits=third,
         remaining_no_hit=len(last)-third,total_reached=len(reader_candidates)-len(last)+third,
         actual_owner_proven=False)
+    # Pin the observed installers and inspect the full rooted constructor.
+    stores=[(0x6604A275,"c706a0880266"),(0x6604A27B,"c7460490880266"),
+        (0x6604A282,"c7460c80880266"),(0x6604A289,"c7461070880266"),
+        (0x6604A290,"c7461458880266")]
+    ctor=own.structural_cfg(rt,0x6604A263,[(0x6604A263,0x6604A330)],budget=256)
+    for site,expected in stores:
+        require(ctor["instructions"].get(site)==expected,"rooted installer "+hx(site))
+    require(0x660288A0+0x5C==anchor,"slot arithmetic")
+    constructor_refs=raw_rel32(rt,["6604A263"])
+    constructor_owners=[]
+    for ss in constructor_refs["6604A263"]:
+        site=int(ss,16)
+        hit=candidate_hits(site,0x6604A263,8192,48)
+        descriptor_hit=[]
+        for name in ("host_creation","nonnull_allocator","type20_constructor","type20_init"):
+            ranges=assoc["ranges"][name]
+            f=own.structural_cfg(rt,ranges[0][0],ranges,budget=2048)
+            if any(c["va"]==site and c["target"]==0x6604A263 for c in f["calls"]):
+                descriptor_hit.append(name)
+                for v,b in sorted(f["instructions"].items()):
+                    if abs(v-site)<100:
+                        print("descriptor_ctor_caller_"+name,json.dumps(fmt(v,b),separators=(",",":")))
+        for h in hit:
+            f=extra_cache[int(h["entry"],16)]
+            for v,b in sorted(f["instructions"].items()):
+                if abs(v-site)<100:
+                    print("ctor_owner_"+h["entry"],json.dumps(fmt(v,b),separators=(",",":")))
+        constructor_owners.append(dict(site=ss,root_candidates=hit,association_cfg_hits=descriptor_hit))
+    summary["owner_constructor_review"]=dict(entry="6604A263",instructions=len(ctor["instructions"]),
+        edges=len(ctor["edges"]),stops=[[hx(v),r] for v,r in ctor["stops"]],
+        budget_exhausted=ctor["budget_exhausted"],calls=ctor["calls"],incoming=constructor_owners,
+        main_table="660288A0",slot_candidate=0x5c,
+        runtime_instance_proven=False)
+    for v,b in sorted(ctor["instructions"].items()):
+        print("owner_constructor",json.dumps(fmt(v,b),separators=(",",":")))
+    # Candidate cold fragments: seed only destinations of raw direct branches
+    # or conventional prologues. A hit is weaker than a function-root hit.
+    branch_targets=defaultdict(set)
+    for base,raw in executable:
+        for j in range(len(raw)-5):
+            op=raw[j]
+            if op==0xe9:
+                dest=(base+j+5+struct.unpack_from("<i",raw,j+1)[0])&0xffffffff
+            elif op==0x0f and 0x80<=raw[j+1]<=0x8f:
+                dest=(base+j+6+struct.unpack_from("<i",raw,j+2)[0])&0xffffffff
+            elif op==0xeb or 0x70<=op<=0x7f:
+                dest=base+j+2+struct.unpack_from("<b",raw,j+1)[0]
+            else:
+                continue
+            if base<=dest<base+len(raw):
+                branch_targets[dest].add(base+j)
+    branch_seeds=sorted(branch_targets)
+    remaining=[r for r in last if not r["third_root_observations"]]
+    fragment_cache={}
+    for row in remaining:
+        site=int(row["site"],16)
+        end=bisect_right(branch_seeds,site)
+        hits=[]
+        for entry in reversed(branch_seeds[max(0,end-40):end]):
+            if entry==site or site-entry>512: continue
+            if entry not in fragment_cache:
+                fragment_cache[entry]=own.structural_cfg(rt,entry,[(entry,entry+1024)],budget=512)
+            f=fragment_cache[entry]
+            if any(c["va"]==site and c["target"]==0x66005887 for c in f["calls"]):
+                hits.append(dict(entry=hx(entry),incoming_raw_branch_count=len(branch_targets[entry]),
+                    instructions=len(f["instructions"]),stops=len(f["stops"]),
+                    budget_exhausted=f["budget_exhausted"]))
+        row["cold_fragment_candidates"]=hits
+    summary["reader_fragment_review"]=dict(sites=len(remaining),
+        sites_with_candidate_fragment=sum(bool(r["cold_fragment_candidates"]) for r in remaining),
+        fragment_roots_examined=len(fragment_cache),function_owner_proven=False,
+        scope="raw branch destination only; does not increase function-root coverage")
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
     for n,v in (("summary",summary),("flows",flows),("windows",windows)):
