@@ -85,7 +85,7 @@ def main():
             for target,raw in db.execute("SELECT target,data FROM batch_checkpoints"):
                 require(json.loads(raw)["source_sha256"]==images[target].sha,"original identity")
             for path,h in db.execute("SELECT path,sha256 FROM evidence_files"):
-                if not path.endswith("/ULTIMO_PONTO.md"): require(sha(ROOT/path)==h,"historical evidence changed")
+                if not path.endswith("/ULTIMO_PONTO.md"): require(sha(ROOT/path)==h,f"historical evidence changed: {path}")
             db.executescript("""
             CREATE TABLE com_global_calls(artifact_id INTEGER, member TEXT, row_number INTEGER,
                 binary_sha256 TEXT, rva INTEGER, kind TEXT, slot INTEGER, status TEXT, data TEXT NOT NULL,

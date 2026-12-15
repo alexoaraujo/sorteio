@@ -736,25 +736,39 @@
   "objective9_static_status": "PASS_STATIC_FORMAT_LINK",
   "objective9_runtime_status": "PENDING",
   "msderun_resource_stream_validation": {
-    "status": "PASS_PREVIOUS_VALIDATOR_AND_GHIDRA",
-    "run": 49451609428,
-    "job": 152226177845,
-    "artifact_id": 16838342012,
-    "size": 6635,
-    "published_sha256": "fac3a6ce3714f8dbbfbe18764f9be46c317aa93c348b18d77a1b41b2a5ac322f",
-    "independent_zip_readback": false,
-    "previous_checks": 29,
-    "previous_interface_attribution_superseded": true,
+    "status": "PASS_CORRECTED_INTERFACE_AND_GHIDRA",
+    "run": 49456281299,
+    "job": 152241992817,
+    "artifact_id": 16839779956,
+    "size": 6694,
+    "published_sha256": "20bf8e0dae7477980398344e2064c1c67506c8d35fea4976782cf7ff838c5207",
+    "independent_zip_readback": true,
+    "checks": 30,
+    "checks_passed": 30,
+    "decompiled": [
+      {
+        "va": "57204EA7",
+        "body_bytes": 65
+      },
+      {
+        "va": "57204F62",
+        "body_bytes": 8
+      },
+      {
+        "va": "57204C4C",
+        "body_bytes": 592
+      }
+    ],
     "runtime_callsite_confirmed": false
   },
   "methodlinks_scope": {
     "status": "PASS_POINTERS_AND_NEGATIVE_SCOPE",
-    "run": 49451609503,
-    "job": 152226178245,
-    "artifact_id": 16837509855,
+    "run": 49456281315,
+    "job": 152241992563,
+    "artifact_id": 16838559785,
     "size": 730,
-    "published_sha256": "7608d530494a645f5848dec5a7284b401d4fe3b5b0091c97a867a34bf3e9f383",
-    "independent_zip_readback": false,
+    "published_sha256": "4c86107f66ad0e86526a42fbb533e1cd4dece667266f310d0dfa5cf48e5cfbbf",
+    "independent_zip_readback": true,
     "pointers": 122,
     "objects": 10,
     "candidate_base": "0040EAB0",
@@ -781,7 +795,19 @@
     "save": "57204F62",
     "hidden_native_vtable_confirmed": false,
     "abi_discrepancy_status": "RESOLVED_WRONG_INTERFACE_ATTRIBUTION",
-    "corrected_validator_ci": "PENDING",
+    "corrected_validator_ci": "PASS",
     "runtime_callsite_confirmed": false
+  },
+  "com_global_custody_repair": {
+    "failed_run": 49456254666,
+    "failed_job": 152241904244,
+    "baseline_artifact": 16774104126,
+    "baseline_zip_sha256": "b8c6b8a4b4ea71fce14f01d6a8392d6c5394a3ccea262047eb037b81e5c4f330",
+    "historical_path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/REVISAO_DE_METHODLINKS_INIT.md",
+    "expected_sha256": "e4f2a4aa551fe3b1d04d8a7935f24d0e86abc8e602b91fa76939f02387c74a4b",
+    "historical_blob": "871bfbd9c36dacbc42ec9287d8b7f786934d35f9",
+    "revised_path": "decompiler/15_SORTEIO_EXE/02_CODIGO/DATAENVIRONMENT/REVISAO_DE_METHODLINKS_INIT_REV2.md",
+    "revised_blob": "0c6eee249952f4b3d95ff7b126b361559184f9ee",
+    "status": "RESTORED_PINNED_BLOB_CI_PENDING"
   }
 }

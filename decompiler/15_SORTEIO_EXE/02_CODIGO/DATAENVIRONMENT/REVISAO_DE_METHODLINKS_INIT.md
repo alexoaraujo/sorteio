@@ -18,7 +18,3 @@ Cada descritor ControlInfo tem backref ao registro e owner ObjectInfo 0040EDDC; 
 
 ## Complemento ADO original
 Os oito sites Item/Value antes correlacionados via IDL foram confirmados na TypeLib original; ver [REVISAO_ADO25_EXPANDIDA.md](REVISAO_ADO25_EXPANDIDA.md) e DE_INIT_COM_CALLS.csv atualizado.
-
-
-## Retomada — auditoria MethodLinks e persistência
-Workflow 49451349599 / job 152225343709: etapa estática PASS_STATIC_RESOURCE_STREAM_FORMAT, artefato 16838047305 (1889 bytes, SHA-256 publicado 366bd2c93738d409de69ccc4664702b59e41b348816abdd90e117aecd94590f6; ZIP não rehashado). Ghidra não iniciou por diretório de projeto ausente; corrigido mkdir, nova execução pendente. MSVBVM60 run 49441848909: exit 124 no limite 620s; não promover recuperação semântica. MethodLinks: ObjectInfo 0040EDDC+68 aponta 0040F1A8; os dois thunks 0040F878/0040F885 saltam para 0047ACD0/0047B890. Base aritmética candidata 0040EAB0, zero referências DWORD literais. Busca FF /2 com disp32 +6F8/+6FC retorna três candidatos em 0048D845 (+6FC, IID literal 0041CBC0), 004D9256 (+6F8, IID literal 00422BAC), 004D930C (+6FC, IID literal 00422BAC). Nenhum usa o IID default de envJogoBingo (00428401); isso não exclui chamadas por registrador nem QI delegado. Auditoria automatizada preparada, CI pendente; não promove base nem receptor. Objetivo6 permanece parcial; 23 DSX pendentes. Nenhuma alteração de autorização, banco ou binário original.
