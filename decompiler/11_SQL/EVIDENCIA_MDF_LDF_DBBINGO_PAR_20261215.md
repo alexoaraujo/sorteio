@@ -73,3 +73,29 @@ A comparação dos SHA-256 e dos tamanhos confirma que os dois uploads com sufix
 **Limite desta confirmação:** a identidade binária das cópias foi verificada nesta sessão; isso não demonstra que o SQL Server já as anexou nem que o banco passou pelo recovery ou pelo `DBCC CHECKDB`. A extração do catálogo nativo continua pendente.
 
 Próxima ação operacional: colocar estas cópias em `C:\\SORTEIO_AUDIT\\WORK\\`, confirmar os hashes no Windows, anexar como `dbBingo_AUDIT` na mesma instância SQL Server 2008 R2 e executar `DBCC CHECKDB`. Só após resultado sem erros, executar o script de extração `sys.*`.
+
+## 8. Catálogo nativo e reconciliação Neon — 2026-12-15
+
+Foram recebidos e analisados `CHECKDB_dbBingo_AUDIT.rpt` e `catalago_dbBingo_AUDIT.rpt`.
+
+O catálogo SQL Server 2008 R2 SP3 reportou 177 tabelas e 1.279 colunas, sem PK, FK, UNIQUE, índices convencionais, CHECK, DEFAULT, triggers ou módulos. As 177 entradas da consulta de índices são heaps (`index_id=0`).
+
+A comparação read-only com Neon PostgreSQL 18.7 confirmou:
+- exatamente os mesmos 177 nomes de tabelas no schema `dbo`;
+- exatamente 1.279 colunas;
+- assinatura canônica de colunas/tipos/nulabilidade idêntica: `ccdddc2dd0b975bc302b8b76c25e7aa8`;
+- 527 NOT NULL no Neon, iguais às 527 colunas NOT NULL do SQL Server;
+- 261 CHECKs no Neon, exatamente 132 faixas 0–255 para `tinyint` e 129 faixas de `money`;
+- zero PK, FK, UNIQUE, índices, identity ou sequences no Neon.
+
+Nenhuma alteração foi executada no Neon. Não foi criada chave artificial.
+
+**DBCC:** o arquivo recebido contém apenas “Comando(s) concluído(s) com êxito.”, sem totais de erros. Foi preparado um script para repetir CHECKDB sem `NO_INFOMSGS` e registrar o resumo.
+
+**Ressalva de proveniência:** o catálogo registra as 177 tabelas criadas/modificadas entre 22:00:00.257 e 22:00:01.490 de 2026-12-14; o database create_date é 23:45:27.843 do mesmo dia. Isso é uma indicação de criação/recriação em lote e precisa ser reconciliado com a proveniência histórica do MDF, sem descartar a declaração do usuário sobre a origem dos arquivos.
+
+Relatório completo: [RECONCILIACAO_CATALOGO_SQLSERVER_NEON_DBBINGO_20261215.md](RECONCILIACAO_CATALOGO_SQLSERVER_NEON_DBBINGO_20261215.md).
+
+Scripts:
+- [VALIDAR_NEON_CATALOGO_DBBINGO_READONLY_20261215.sql](VALIDAR_NEON_CATALOGO_DBBINGO_READONLY_20261215.sql)
+- [CHECKDB_DBBINGO_AUDIT_COM_RESUMO_SQLSERVER2008R2.sql](CHECKDB_DBBINGO_AUDIT_COM_RESUMO_SQLSERVER2008R2.sql)
