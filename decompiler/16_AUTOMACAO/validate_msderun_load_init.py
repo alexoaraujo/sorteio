@@ -48,7 +48,7 @@ def main():
     verify(checks,"object +4C IPersistStorage",layout_map.get(0x4C)==storage_va,layout_map)
     iid=str(uuid.UUID(bytes_le=ms.read(0x57213060,16))).upper()
     verify(checks,"IPersistStorage IID",iid=="0000010A-0000-0000-C000-000000000046",iid)
-    verify(checks,"QI compares IID and selects +4C",ms.read(0x57204B63,26)==bytes.fromhex("390d60302157751b6a10bf603021575933dbf3a6750d8bca83c24c"),"57204B63")
+    verify(checks,"QI compares IID and selects +4C",ms.read(0x57204B63,27)==bytes.fromhex("390d60302157751b6a10bf603021575933dbf3a6750d8bca83c24c"),"57204B63")
     verify(checks,"constructor installs IPersistStorage",ms.read(0x57204517,7)==bytes.fromhex("c7464c78262157"),"57204517")
     tlb=json.loads((root/"decompiler/15_SORTEIO_EXE/03_CONTRATOS/MSDERUN_TYPELIB_ORIGINAL.json").read_text(encoding="utf-8"))
     h=next(x for x in tlb["types"] if x["name"]=="_HDataEnvironment")
