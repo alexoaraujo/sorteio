@@ -842,7 +842,10 @@
     "artifact_id": 16841873644,
     "size": 7067,
     "published_sha256": "d99ba5f2f6be91523027a10d27c3817931e6ae9225782340f764734cc4b4e846",
-    "independent_zip_readback": false
+    "independent_zip_readback": true,
+    "crc_pass": true,
+    "checks": 35,
+    "checks_passed": 35
   },
   "com_global_custody_revalidation": {
     "status": "PASS_RESTORED_CUSTODY",
@@ -865,16 +868,50 @@
     "graph_job": 152257923719
   },
   "native_persistence_identity": {
-    "status": "CI_PENDING",
-    "scope": "independent native class; direct factory, no application or database",
-    "interfaces": [
-      "IDispatch",
-      "IPersistStreamInit",
-      "IPersistStorage"
-    ],
-    "cross_qi_nonaggregated": 9,
-    "storage_slots_expected": 10,
+    "status": "PASS_NATIVE_QI_TOPOLOGY",
+    "validated_commit": "d00567e3c549dd6f581323b9bf40d5293c610167",
+    "run": 49465174424,
+    "job": 152271727144,
+    "artifact": {
+      "id": 16845125368,
+      "size": 768,
+      "sha256": "71bca58de284981c42ab734a052a9d39df6edf4be83a03159681da2663f0a70d",
+      "independent_zip_readback": true,
+      "crc_pass": true
+    },
+    "source_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+    "scope": "independent direct factory; no application execution or database",
+    "factory_hresult": "00000000",
+    "create_nonaggregated": "00000000",
+    "create_aggregated": "00000000",
+    "inner_vtable_rva": "00012998",
+    "interfaces": {
+      "IDispatch": {
+        "vtable": "57212740",
+        "delta_from_inner": "30h"
+      },
+      "IPersistStreamInit": {
+        "vtable": "572126A0",
+        "delta_from_inner": "3Ch"
+      },
+      "IPersistStorage": {
+        "vtable": "57212678",
+        "delta_from_inner": "40h"
+      }
+    },
+    "controlling_unknown_checks_passed": 6,
+    "storage_slots_per_mode": 10,
+    "storage_slot_checks_passed": 20,
+    "cross_qi_passed": 9,
+    "hidden_iid_hresult_both_modes": "80004002",
+    "outer_calls": {
+      "qi": 3,
+      "addref": 3,
+      "release": 6
+    },
+    "outer_final_reference_count": 1,
     "actual_sorteio_instance_confirmed": false,
-    "first_unclosed": 6
+    "first_unclosed": 6,
+    "dsx_pending": 23
   }
 }
