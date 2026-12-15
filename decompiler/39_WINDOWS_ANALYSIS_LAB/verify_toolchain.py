@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Toolchain smoke tests and read-only PE loading; never executes Sorteio binaries."""
-import argparse, json, pathlib, sys
+import argparse, hashlib, json, pathlib, sys
 import angr, pefile, unicorn
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_X86_REG_EAX
 
@@ -15,6 +15,11 @@ def main():
         repo / "decompiler/sorteio_original/MSVBVM60.DLL",
         repo / "decompiler/sorteio_original/MSDERUN.DLL",
     ]
+    expected_blobs = {
+        "Sorteio.exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+        "MSVBVM60.DLL": "794c35890febf980e4d86402a72bb58d83139110",
+        "MSDERUN.DLL": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+    }
     report = {"status": "PASS", "execution_scope": "static loading only; original executables are not run",
               "python": sys.version, "angr": getattr(angr, "__version__", "unknown"),
               "unicorn": getattr(unicorn, "__version__", "unknown"), "pefile": getattr(pefile, "__version__", "unknown"),
@@ -27,7 +32,7 @@ def main():
         project = angr.Project(str(path), auto_load_libs=False)
         obj = project.loader.main_object
         report["binaries"].append({
-            "name": path.name, "machine": f"0x{machine:04x}", "entry": f"0x{obj.entry:x}",
+            "name": path.name, "git_blob_sha1": blob_hash, "machine": f"0x{machine:04x}", "entry": f"0x{obj.entry:x}",
             "image_base": f"0x{obj.mapped_base:x}", "sections": len(list(obj.sections)),
             "imports": len(list(obj.imports))
         })
