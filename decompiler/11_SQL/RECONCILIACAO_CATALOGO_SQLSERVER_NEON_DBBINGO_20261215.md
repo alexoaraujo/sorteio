@@ -189,3 +189,17 @@ Essas datas são metadados efetivamente observados no banco anexado. São compat
 - A análise do Neon ocorreu em transação READ ONLY.
 - Nenhuma alteração foi feita nos arquivos MDF/LDF originais.
 - Nenhuma alteração foi feita no Neon PostgreSQL 18.
+
+## 9. Evidência complementar de relações lógicas no Gerencial
+
+O código VB6 descompilado em `alexoaraujo/loto`, branch `loto`, arquivo `Gerencial/Gerencial.bas` (blob SHA `f99358d5a888170a9496b21c73d8aff05ab415a6`) apresenta joins explícitos para:
+- `Rodadas.ID_Rodada = GanhadoresRodada.ID_Rodada` (linhas 4591–4593);
+- `GanhadoresRodada.Cd_Jogador = Jogador.Cd_Jogador` (linhas 4591–4593);
+- `TransFinan.Cd_Jogador = Jogador.Cd_Jogador` (linhas 24427 e 70212);
+- `TransFinan.Cd_Pagador = CadConta.Cd_Conta` (linha 24442);
+- `TransFinan.Cd_Franquia = CadFranquia.Cd_Franquia` (linha 26762);
+- `TransFinan.Cd_UsuLiberacao = Usuarios.Cd_Usuario` (linha 31976).
+
+A consulta de `BolasRodada` filtra por `ID_Rodada`, `Fl_Cancelada = 0` e ordena por `BolaNum` (linhas 57138–57141), sem um JOIN direto para `Rodadas` nesse trecho.
+
+Esses são vínculos lógicos usados pelo código, não constraints históricas. O catálogo SQL Server continua sem PK/FK/índices formais. A unicidade e a integridade dos dados ainda precisam ser verificadas com o script de profiling READ-ONLY. Ver [MATRIZ_RELACIONAMENTOS_LOGICOS_GERENCIAL_SORTEIO_20261215.md](MATRIZ_RELACIONAMENTOS_LOGICOS_GERENCIAL_SORTEIO_20261215.md).
