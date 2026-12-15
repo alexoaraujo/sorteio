@@ -43,7 +43,7 @@ def main():
     uc = Uc(UC_ARCH_X86, UC_MODE_32)
     base = 0x100000
     uc.mem_map(base, 0x1000)
-    uc.mem_write(base, b"\xB8\x2A\x00\x00\x00\xC3")
+    uc.mem_write(base, b"\xB8\x2A\x00\x00\x00\x90")
     uc.emu_start(base, base + 6)
     eax = uc.reg_read(UC_X86_REG_EAX)
     if eax != 42:
