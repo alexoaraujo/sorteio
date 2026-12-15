@@ -1,0 +1,99 @@
+name: 52 - twinBASIC x86 isolated Lote A
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/42_PARALLEL_MILESTONES/twinbasic/**'
+      - '.github/workflows/52-sorteio-twinbasic-lote-a.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Prepare isolated source and provenance
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP 'tb-evidence'
+          New-Item -ItemType Directory -Path $out | Out-Null
+          python decompiler/42_PARALLEL_MILESTONES/twinbasic/prepare_probe.py "$env:RUNNER_TEMP/lote-a-probe" | Tee-Object "$out/source.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Probe source preparation failed' }
+          "TB_EVIDENCE=$out" >> $env:GITHUB_ENV
+      - name: Download official twinBASIC release and pinned documented harness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $headers = @{'User-Agent'='Sorteio-compatibility-lab'; 'Accept'='application/vnd.github+json'}
+          $releases = Invoke-RestMethod -Headers $headers -Uri 'https://api.github.com/repos/twinbasic/twinbasic/releases?per_page=10'
+          $selected = $null
+          foreach ($release in $releases) {
+            if ($release.draft) { continue }
+            $asset = $release.assets | Where-Object { $_.name -match '^twinBASIC_IDE_.*\.zip$' } | Select-Object -First 1
+            if ($asset) { $selected = $release; break }
+          }
+          if (!$selected -or !$asset) { throw 'Official compiler ZIP not found' }
+          $zip = Join-Path $env:RUNNER_TEMP $asset.name
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip
+          $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($asset.digest -and $asset.digest -ne "sha256:$sha") { throw 'Release asset digest mismatch' }
+          $install = Join-Path $env:RUNNER_TEMP ([IO.Path]::GetFileNameWithoutExtension($asset.name))
+          Expand-Archive -Path $zip -DestinationPath $install
+          $ide = Get-ChildItem $install -Recurse -File -Filter twinBASIC.exe | Select-Object -First 1
+          if (!$ide) { throw 'Official IDE executable missing' }
+          $harness = Join-Path $env:RUNNER_TEMP 'tb-docs'
+          $revision = '0c98fbfd6514222a537dc6d6b7ae07a5225ec4b8'
+          git init $harness
+          git -C $harness remote add origin https://github.com/twinbasic/documentation.git
+          git -C $harness fetch --depth=1 origin $revision
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned harness fetch failed' }
+          git -C $harness checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned harness checkout failed' }
+          if ((git -C $harness rev-parse HEAD) -ne $revision) { throw 'Harness pin mismatch' }
+          @{release=$selected.tag_name; asset=$asset.name; url=$asset.browser_download_url; sha256=$sha; ide_sha256=(Get-FileHash $ide.FullName -Algorithm SHA256).Hash; harness_commit=$revision} | ConvertTo-Json | Set-Content "$env:TB_EVIDENCE/toolchain.json"
+          "TB_IDE=$($ide.FullName)" >> $env:GITHUB_ENV
+          "TB_HARNESS=$harness" >> $env:GITHUB_ENV
+      - name: Bootstrap documented compiler harness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Push-Location $env:TB_HARNESS
+          try {
+            node scripts/tbbroker.mjs install 2>&1 | Tee-Object "$env:TB_EVIDENCE/broker.log"
+            if ($LASTEXITCODE -ne 0) { throw 'Harness bootstrap failed' }
+          } finally { Pop-Location }
+      - name: Compile x86 and run isolated adapter checks
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Push-Location $env:TB_HARNESS
+          try {
+            node scripts/tbrun.mjs "$env:RUNNER_TEMP/lote-a-probe" --ide "$env:TB_IDE" --arch win32 --compile-timeout 90 --build-timeout 90 --timeout 45 --exe --json 2> "$env:TB_EVIDENCE/probe.stderr.log" | Set-Content "$env:TB_EVIDENCE/probe.json" -Encoding utf8
+            if ($LASTEXITCODE -ne 0) { throw 'Compilation or execution failed' }
+            $r = Get-Content "$env:TB_EVIDENCE/probe.json" -Raw | ConvertFrom-Json
+            $expected = @('00485D00.array','00485D00.bounds','00485D00.type','00485D00.value','00489A70.array','00489A70.bounds','00489A70.type','00489A70.value','00489790.case3','00489790.case4','00489790.case5','00489790.default') | ForEach-Object { "PASS|$_" }
+            if ($r.arch -ne 'win32' -or $r.returned -ne $true -or !$r.exeRun -or $r.exeRun.exitCode -ne 0 -or $r.exeRun.timedOut -or $r.exeRun.fault -or $r.exeRun.dialogs.Count -ne 0) { throw 'Runtime gate failed' }
+            foreach ($lines in @(@{values=$r.lines},@{values=$r.exeRun.lines})) {
+              $actual = @($lines.values | Where-Object { $_ -like 'PASS|*' })
+              if ($actual.Count -ne 12 -or (Compare-Object $expected $actual) -or $lines.values -notcontains 'LOTE_A_12_PASS' -or @($lines.values | Where-Object { $_ -like 'FAIL|*' }).Count) { throw 'Missing, duplicate or failed check' }
+            }
+            $exe = $r.exeRun.file
+            if (!(Test-Path $exe -PathType Leaf)) { throw 'Built EXE missing' }
+            $b = [IO.File]::ReadAllBytes($exe)
+            $pe = [BitConverter]::ToInt32($b,60)
+            if ([BitConverter]::ToUInt16($b,0) -ne 0x5A4D -or [BitConverter]::ToUInt32($b,$pe) -ne 0x4550 -or [BitConverter]::ToUInt16($b,$pe+4) -ne 0x14C) { throw 'Not PE x86' }
+            @{status='PASS_TWINBASIC_ADAPTERS'; checks=12; compiler='twinBASIC'; arch='x86'; exe_sha256=(Get-FileHash $exe -Algorithm SHA256).Hash; certified_files=0; original_vb6_evaluations=0; dsx_pending=23} | ConvertTo-Json | Tee-Object "$env:TB_EVIDENCE/result.json"
+          } finally { Pop-Location }
+      - name: Publish bounded diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: twinbasic-lote-a-evidence
+          path: ${{ runner.temp }}/tb-evidence
+          if-no-files-found: warn
