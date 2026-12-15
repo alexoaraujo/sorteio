@@ -40,7 +40,13 @@ def main():
                          ("6606E410", "6606FF18"), ("6606E46C", "6606FF18")):
         edge(rt, int(site, 16), int(target, 16))
     exact(rt, 0x66068F10, "807837207437", "tag-20h caller gate")
-    exact(rt, 0x66068F4D, "8b4328c1e01ec1f81f84c07422", "request bit-1 caller gate")
+    exact(rt, 0x66068F4D, "8b4328c1e01ec1f81f84c07422", "request bit-1 outer argument selector")
+    exact(rt, 0x66068F5A, "8b430c8d4dfc518b4e7c50", "bit-set argument and join")
+    exact(rt, 0x66068F7C, "33c0ebdd", "bit-clear zero and jump to join 66068F5D")
+    exact(rt, 0x6606E3D1, "8b480485c9747a51", "cache key alias branch")
+    exact(rt, 0x6606E452, "50eb84", "cache key original record")
+    edge(rt, 0x6606E3D9, 0x6600C165)
+    exact(rt, 0x6606E3F7, "85c00f859a000000", "cache hit skips class-object acquisition")
     exact(rt, 0x6606E3EE, "81c2840000008955f8", "factory CLSID field +84h")
     exact(rt, 0x6606E455, "81c184000000894df8", "factory CLSID fallback field +84h")
 
@@ -83,13 +89,13 @@ def main():
         "scope": "original-byte static proof; no COM activation or application execution",
         "source_blobs": {"sorteio_exe": blob(exe), "msvbvm60": blob(rt), "msderun": blob(de)},
         "caller": {"entry": "66068EFE", "factory_call": "66068F65", "target": "6606E3BC",
-                   "condition": "record tag 20h and request bit 1 set"},
+                   "condition": "record tag 20h; both request bit-1 paths structurally converge at 66068F65; bit set supplies [EBX+0Ch], bit clear supplies zero"},
         "factory": "6606E3BC",
         "factory_cfg": {"instructions": len(cfg["instructions"]), "edges": len(cfg["edges"]),
                         "stops": cfg["stops"], "budget_exhausted": cfg["budget_exhausted"]},
         "cocreate": {"wrapper": "6606FF18", "iat": "6600195C", "api": "ole32!CoGetClassObject",
                      "clsctx": "1 (CLSCTX_INPROC_SERVER)", "requested_iid": "IClassFactory",
-                     "clsid_source": "selected record +84h"},
+                     "clsid_source": "metadata via [ESI+18h]+74h; nonnull alias +84h else metadata +84h; actual value at use unproven"},
         "clsid": "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E",
         "msderun_static_class_entry": {"descriptor": "572150C0", "guid": "57212540",
                                        "creation_callback": "57204458", "factory_vtable": "57212AB8",
@@ -98,7 +104,7 @@ def main():
         "factory_modes": {"standard": "IClassFactory::CreateInstance (+0Ch)",
                           "licensed": "QI IClassFactory2 then CreateInstanceLic (+1Ch)",
                           "selector": "metadata +94h"},
-        "lock_server": "LockServer(TRUE) via slot +10h",
+        "lock_server": "LockServer(TRUE) via slot +10h on a conditional cache-miss path; cache hit skips this site",
         "published_object_field": "context +0EBCh",
         "registered_server_identity_confirmed": False,
         "runtime_factory_call_observed": False,

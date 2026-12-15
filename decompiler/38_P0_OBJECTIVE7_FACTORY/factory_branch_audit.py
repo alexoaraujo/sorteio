@@ -66,6 +66,11 @@ def main():
     edge(img,0x66068F65,0x6606E3BC)
     # Both branch entry windows are decoded; report observed structural paths, not value feasibility.
     arms=branch(img,0x66068F4D,0x66068FB0,0x66068F58,0x66068F7C,0x6606E3BC)
+    require(all(any(c["site"]=="66068F65" for c in arm["structural_factory_calls"]) for arm in arms),
+            "both bit-1 branches must reach the same factory call structurally")
+    exact(img,0x66068F5A,"8b430c8d4dfc518b4e7c50","bit-set argument")
+    exact(img,0x66068F7C,"33c0ebdd","bit-clear zero and join")
+    exact(img,0x6606E3F7,"85c00f859a000000","cache-hit bypass")
     factory=own.structural_cfg(img,0x6606E3BC,[(0x6606E3BC,0x6606E544)],budget=16000)
     require(not factory["stops"] and not factory["budget_exhausted"],"factory CFG closure")
     md=cs.Cs(cs.CS_ARCH_X86,cs.CS_MODE_32);md.detail=True

@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Keep objective 6 as first unclosed: prove actual Sorteio instance and effective registered COM server; objective 7 static factory binding passed CI but runtime activation remains unproven; do not advance objective 8. DSX 23 pending.",
+  "next": "Objective 6 remains first unclosed: prove actual original application receiver and registered COM server. Objective 7 branch audit proves both bit paths reach factory structurally, cache hit bypasses activation; no runtime proof. Objective 8 held, 23 DSX pending.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -331,5 +331,71 @@
     "first_unclosed": 6,
     "objective8_held": true,
     "unit_tests_passed": 5
+  },
+  "factory_branch_audit": {
+    "status": "PASS_BOUNDED_BRANCH_AUDIT",
+    "validated_commit": "4dc0724f8d8ee02ba04749d2a592e38b7e758197",
+    "run": 49580824581,
+    "job": 152671415849,
+    "artifact": {
+      "id": 16899219322,
+      "size": 3247,
+      "published_sha256": "a0a9e70ffd67fc5c73bb287d967c8bb01cb0a607b524cb101edd1f289ddd17c9",
+      "independent_zip_readback": false
+    },
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "caller_condition_correction": "Both bit-1 paths reach 66068F65; set passes [EBX+0Ch], clear passes zero; structural, not dynamic proof",
+    "branch_arms": [
+      {
+        "branch": "taken",
+        "entry": "66068F7C",
+        "structural_factory_calls": [
+          {
+            "site": "66068F65",
+            "target": "6606E3BC"
+          }
+        ],
+        "visited": 17,
+        "edges": 16,
+        "exits": [
+          [
+            "66068F1A",
+            "outside_window"
+          ],
+          [
+            "66068F46",
+            "outside_window"
+          ]
+        ]
+      },
+      {
+        "branch": "fallthrough",
+        "entry": "66068F5A",
+        "structural_factory_calls": [
+          {
+            "site": "66068F65",
+            "target": "6606E3BC"
+          }
+        ],
+        "visited": 16,
+        "edges": 15,
+        "exits": [
+          [
+            "66068F1A",
+            "outside_window"
+          ],
+          [
+            "66068F46",
+            "outside_window"
+          ]
+        ]
+      }
+    ],
+    "cache_key": "6606E3D1 [EAX+4] if nonzero, else EAX; 6606E3D9 calls 6600C165",
+    "clsid_selection": "6606E3E4 -> [ESI+18h]+74h metadata; [metadata+4]+84h if nonzero, else metadata+84h",
+    "cache_hit": "6606E3F9 -> 6606E499 skips CoGetClassObject and the LockServer site",
+    "runtime_confirmed": false,
+    "first_unclosed": 6,
+    "dsx_pending": 23
   }
 }

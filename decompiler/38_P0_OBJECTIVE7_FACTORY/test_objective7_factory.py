@@ -18,6 +18,10 @@ class Objective7FactoryTests(unittest.TestCase):
         self.assertFalse(self.e["runtime_factory_call_observed"])
         self.assertFalse(self.e["actual_sorteio_instance_confirmed"])
         self.assertTrue(self.e["objective6_remains_open"])
+    def test_caller_bit_selects_argument_not_call(self):
+        self.assertIn("both request bit-1 paths", self.e["caller"]["condition"])
+        self.assertIn("[EBX+0Ch]", self.e["caller"]["condition"])
+        self.assertIn("cache hit skips", self.e["lock_server"])
     def test_cfg_closed(self):
         self.assertFalse(self.e["factory_cfg"]["stops"])
         self.assertFalse(self.e["factory_cfg"]["budget_exhausted"])

@@ -10,7 +10,7 @@
     "entry": "66068EFE",
     "factory_call": "66068F65",
     "target": "6606E3BC",
-    "condition": "record tag 20h and request bit 1 set"
+    "condition": "record tag 20h; both request bit-1 paths structurally converge at 66068F65; bit set supplies [EBX+0Ch], bit clear supplies zero"
   },
   "factory": "6606E3BC",
   "factory_cfg": {
@@ -25,7 +25,7 @@
     "api": "ole32!CoGetClassObject",
     "clsctx": "1 (CLSCTX_INPROC_SERVER)",
     "requested_iid": "IClassFactory",
-    "clsid_source": "selected record +84h"
+    "clsid_source": "metadata via [ESI+18h]+74h; nonnull alias +84h else metadata +84h; actual value at use unproven"
   },
   "clsid": "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E",
   "msderun_static_class_entry": {
@@ -42,7 +42,7 @@
     "licensed": "QI IClassFactory2 then CreateInstanceLic (+1Ch)",
     "selector": "metadata +94h"
   },
-  "lock_server": "LockServer(TRUE) via slot +10h",
+  "lock_server": "LockServer(TRUE) via slot +10h on a conditional cache-miss path; cache hit skips this site",
   "published_object_field": "context +0EBCh",
   "registered_server_identity_confirmed": false,
   "runtime_factory_call_observed": false,
