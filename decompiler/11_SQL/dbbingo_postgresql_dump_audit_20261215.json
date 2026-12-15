@@ -1,0 +1,57 @@
+{
+  "source_file": "dbBingo_SQLDATABASE.sql",
+  "source_sha256": "2e79adfc07740eafec2e3149e0329580d0b37800ae71dbf539e348f3e61f28e3",
+  "source_bytes": 113243,
+  "source_lines": 3532,
+  "format": "PostgreSQL pg_dump plain SQL",
+  "server_version": "PostgreSQL 18.6",
+  "dump_started_at": "2026-12-15 02:45:27",
+  "schema": "dbo",
+  "scope": "schema_only_no_user_rows",
+  "counts": {
+    "tables": 177,
+    "columns": 1279,
+    "not_null_columns": 527,
+    "nullable_columns": 752,
+    "check_constraints": 261,
+    "primary_keys": 0,
+    "foreign_keys": 0,
+    "unique_constraints": 0,
+    "indexes": 0,
+    "views": 0,
+    "functions": 0,
+    "procedures": 0,
+    "triggers": 0,
+    "sequences": 0,
+    "insert_statements": 0,
+    "copy_data_blocks": 0
+  },
+  "representative_type_counts": {
+    "integer": 385,
+    "smallint": 216,
+    "numeric(19,4)": 129,
+    "timestamp without time zone": 113,
+    "character varying(50)": 93,
+    "character(4)": 51,
+    "character varying(15)": 41,
+    "double precision": 15,
+    "bigint": 12,
+    "text": 22,
+    "bytea": 1
+  },
+  "reconciliation": {
+    "matches_existing_mdf_metadata_totals": true,
+    "mdf_tables": 177,
+    "mdf_columns": 1279,
+    "mdf_not_null": 527,
+    "mdf_nullable": 752,
+    "postgresql_checks_are_type_emulation": true,
+    "original_sql_server_procedure_bodies_supplied": false
+  },
+  "caveats": [
+    "PostgreSQL 18.6 export, not an original SQL Server 2008 R2 DDL export.",
+    "The 261 CHECK constraints must not be interpreted as original SQL Server business rules without provenance.",
+    "No PK/FK/UNIQUE/index definitions are present; do not infer relationships from column names.",
+    "No Stored Procedures, functions, views, triggers or user row data are present."
+  ]
+}

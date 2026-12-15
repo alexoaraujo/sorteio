@@ -416,7 +416,13 @@
     "p0_native_log_readback_status": "PASS_NATIVE_LOG_READBACK_ONLY",
     "p0_native_log_readback_run": 49465174424,
     "p0_native_log_readback_validation_run": 49472627714,
-    "p0_native_log_readback_tests_passed": 5
+    "p0_native_log_readback_tests_passed": 5,
+    "dbbingo_postgresql_dump_sha256": "2e79adfc07740eafec2e3149e0329580d0b37800ae71dbf539e348f3e61f28e3",
+    "dbbingo_postgresql_dump_tables": 177,
+    "dbbingo_postgresql_dump_columns": 1279,
+    "dbbingo_postgresql_dump_check_constraints": 261,
+    "dbbingo_postgresql_dump_routines": 0,
+    "dbbingo_postgresql_dump_data_rows": 0
   },
   "milestones": [
     {
@@ -480,7 +486,7 @@
       "priority": "P1",
       "name": "SQL",
       "state": "PARTIAL",
-      "evidence": "Contratos cliente; corpos servidor dependem de fonte histórica"
+      "evidence": "Contratos cliente; corpos servidor dependem de fonte histórica; uploaded PostgreSQL 18.6 dump SHA-256 2e79adfc07740eafec2e3149e0329580d0b37800ae71dbf539e348f3e61f28e3: schema-only 177 tables/1279 columns/527 NOT NULL/752 nullable/261 type-emulation CHECK; no routines, views, triggers, indexes, PK/FK or data rows; state remains PARTIAL."
     },
     {
       "id": "10",
