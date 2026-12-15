@@ -470,6 +470,54 @@ def main():
         edges=len(allocator["edges"]),stops=allocator["stops"]),record_candidates=records,
         helpers=helper_review,actual_dispatch_proven=False)
     (out/"callback_records.json").write_text(json.dumps(records,indent=2)+"\n")
+    # Decode exact references to candidate record bases and their +38 cells,
+    # retaining roots and operand positions; do not equate raw bytes with xrefs.
+    record_xrefs=[]
+    for literal,operand_site in [(0x6610E410,0x6605B93D),(0x6610E3D0,0x6605B94C),
+                                  (0x6610E408,0x66002D2E),(0x6610E448,0x66002D39)]:
+        require(rd32(rt,operand_site)==literal,"record raw ref "+hx(operand_site))
+        decoded=[]
+        for start in range(operand_site-10,operand_site):
+            i=next(md.disasm(rt.read_raw(start,15),start,count=1),None)
+            if i is None: continue
+            imm=i.imm_size==4 and i.address+i.imm_offset==operand_site
+            disp=i.disp_size==4 and i.address+i.disp_offset==operand_site
+            if not (imm or disp): continue
+            row=fmt(start,bytes(i.bytes).hex())
+            row["operand_kind"]="immediate" if imm else "displacement"
+            row["roots"]=roots_for_instruction(start,row["bytes"])
+            decoded.append(row)
+            for hit in row["roots"]:
+                f=extra_cache[int(hit["root"],16)]
+                for v,b in sorted(f["instructions"].items()):
+                    if abs(v-start)<=90:
+                        print("record_root_"+hit["root"],json.dumps(fmt(v,b),separators=(",",":")))
+        record_xrefs.append(dict(literal=hx(literal),operand_site=hx(operand_site),decodes=decoded))
+    callbacks={}
+    for name,entry,limit in [("callback10",0x6604A455,0x6604A855),
+                              ("callback18",0x6604A334,0x6604A455)]:
+        f=own.structural_cfg(rt,entry,[(entry,limit)],budget=2048)
+        listing=[fmt(v,b) for v,b in sorted(f["instructions"].items())]
+        callbacks[name]=dict(entry=hx(entry),instructions=len(listing),edges=len(f["edges"]),
+            stops=[[hx(v),r] for v,r in f["stops"]],calls=f["calls"],
+            returns=[hx(v) for v in f["returns"]],budget_exhausted=f["budget_exhausted"])
+        for row in listing:
+            print(name,json.dumps(row,separators=(",",":")))
+    # Check the known indexed type table as an independent source of record
+    # addresses. A matching cell is static evidence, not the invocation.
+    table_candidates=[]
+    for record in (0x6610E3D0,0x6610E410,0x6610DCB8,0x6610DCF8):
+        cells=[]
+        for index in range(0x2b):
+            va=0x6601A2C0+index*4
+            if rd32(rt,va)==record:
+                cells.append(dict(index=index,cell=hx(va)))
+        table_candidates.append(dict(record=hx(record),indexed_cells=cells,
+             raw_refs=[hx(v) for v in own.raw_refs(rt,record)]))
+    summary["record_consumer_review"]=dict(xrefs=record_xrefs,callbacks=callbacks,
+        indexed_table=table_candidates,actual_dispatch_proven=False)
+    (out/"record_consumers.json").write_text(json.dumps(summary["record_consumer_review"],indent=2)+"\n")
+    summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
     for n,v in (("summary",summary),("flows",flows),("windows",windows)):
