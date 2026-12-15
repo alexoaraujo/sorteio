@@ -47,8 +47,10 @@ def main():
         "helper_a": (0x660724AD, [(0x660724AD,0x66072513)]),
         "helper_b": (0x660723CA, [(0x660723CA,0x660724AD)]),
         "getter_existing": (0x660034EB, [(0x660034EB,0x6600352C),(0x6601EB7A,0x6601EBB0)]),
-        "cleanup_a": (0x6600EDD0, [(0x6600EDD0,0x6600EE63)]),
-        "cleanup_b": (0x6600EE63, [(0x6600EE63,0x6600EF63)]),
+        "cleanup_a": (0x6600EDD0, [(0x6600EDD0,0x6600EE63),(0x6601EB83,0x6601EC30)]),
+        "cleanup_b": (0x6600EE63, [(0x6600EE63,0x6600EF63),(0x6601E68B,0x6601E790)]),
+        "factory": (0x6606E3BC, [(0x6606E3BC,0x6606E544)]),
+        "accessor": (0x6606E544, [(0x6606E544,0x6606E581)]),
         "reader": (0x66005887, [(0x66005887,0x660058C0)]),
         "setter": (0x66003810, [(0x66003810,0x6600384E)]),
     }
@@ -64,7 +66,7 @@ def main():
                     pass
         fields = [{"operand":j,"base":i.reg_name(o.mem.base),"index":i.reg_name(o.mem.index),
                    "displacement":o.mem.disp,"access":o.access}
-                  for j,o in enumerate(i.operands) if o.type == X86_OP_MEM and o.mem.disp in (0x2c,0x30)]
+                  for j,o in enumerate(i.operands) if o.type == X86_OP_MEM and o.mem.disp in (0x2c,0x30,0xebc)]
         return dict(va=hx(va),bytes=raw,instruction=i.mnemonic+" "+i.op_str,imported_call=imp,fields=fields)
     flows = {}
     for name,(entry,ranges) in specs.items():
@@ -80,7 +82,9 @@ def main():
     windows = {}
     for name,start,end in [("reader_suffix",0x66005887,0x660058B0),
                            ("incoming_a",0x66093AB4,0x66093AE4),
-                           ("incoming_b",0x66072E1C,0x66072E4C)]:
+                           ("incoming_b",0x66072E1C,0x66072E4C),
+                           ("accessor_caller_suffix",0x6604B0C1,0x6604B105),
+                           ("startup_reader_suffix",0x660035FF,0x66003634)]:
         windows[name] = [fmt(i.address,bytes(i.bytes).hex()) for i in md.disasm(rt.read_raw(start,end-start),start)]
     targets = ["660037A6","66003810","660729C0","66072CD6","66005887","660724AD","660723CA","660034EB"]
     refs = raw_rel32(rt,targets)
@@ -99,6 +103,67 @@ def main():
         tail = [fmt(i.address,bytes(i.bytes).hex()) for i in md.disasm(rt.read_raw(site+5,20),site+5)]
         reader_candidates.append(dict(site=site_hex,opcode="CALL" if raw[0]==0xe8 else "JMP",
                                       suffix=tail[:4],boundary_proven=False))
+    # Independent code-root candidates: exact rel32 targets in executable
+    # sections whose first bytes are a conventional EBP frame prologue.
+    # Neither raw source encodings nor prologues certify function ownership.
+    from bisect import bisect_right
+    from collections import defaultdict
+    roots = defaultdict(list)
+    pe = struct.unpack_from("<I", rt.data, 60)[0]
+    sec = pe + 24 + struct.unpack_from("<H", rt.data, pe+20)[0]
+    executable = []
+    for idx in range(struct.unpack_from("<H",rt.data,pe+6)[0]):
+        off = sec+40*idx
+        rva,n,raw_off = struct.unpack_from("<III",rt.data,off+12)
+        flags = struct.unpack_from("<I",rt.data,off+36)[0]
+        if flags & 0x20000000:
+            executable.append((rt.base+rva,rt.data[raw_off:raw_off+n]))
+    for base,raw in executable:
+        pos=0
+        while (j:=raw.find(b"\xe8",pos)) >= 0:
+            pos=j+1
+            if j+5>len(raw): continue
+            target=(base+j+5+struct.unpack_from("<i",raw,j+1)[0]) & 0xffffffff
+            if base<=target<=base+len(raw)-3 and raw[target-base:target-base+3]==b"\x55\x8b\xec":
+                roots[target].append(base+j)
+    sorted_roots=sorted(roots)
+    cached={}
+    proven_roots={name:int(spec[0]) for name,spec in specs.items()}
+    root_reports=[]
+    for row in reader_candidates:
+        site=int(row["site"],16)
+        hits=[]
+        for name,f in flows.items():
+            if any(c["va"]==site and c["target"]==0x66005887 for c in f["calls"]):
+                hits.append(dict(root=hx(proven_roots[name]),kind="existing_review_root",name=name))
+        end=bisect_right(sorted_roots,site)
+        for entry in reversed(sorted_roots[max(0,end-6):end]):
+            if site-entry>4096: continue
+            if entry not in cached:
+                f=own.structural_cfg(rt,entry,[(entry,entry+4096)],budget=1500)
+                cached[entry]=f
+            f=cached[entry]
+            if any(c["va"]==site and c["target"]==0x66005887 for c in f["calls"]):
+                hits.append(dict(root=hx(entry),kind="raw_rel32_target_ebp_prologue_candidate",
+                                 incoming_raw_refs=len(roots[entry]),stops=len(f["stops"]),
+                                 budget_exhausted=f["budget_exhausted"]))
+        row["rooted_observations"]=hits
+        row["structural_candidate_reached"]=bool(hits)
+        row["boundary_proven"]=any(h["kind"]=="existing_review_root" for h in hits)
+    summary["reader_root_review"] = dict(raw_sites=len(reader_candidates),
+        reached_from_reviewed_roots=sum(x["boundary_proven"] for x in reader_candidates),
+        reached_from_candidate_roots=sum(x["structural_candidate_reached"] for x in reader_candidates),
+        no_root_hit=sum(not x["structural_candidate_reached"] for x in reader_candidates),
+        candidate_root_count=len(cached),owner_identity_proven=False,
+        scope="bounded direct CFG from reviewed or raw rel32/prologue candidate roots")
+    direct(0x6606E551,0x66005887)
+    direct(0x6604B0C1,0x6606E544)
+    require(rt.read_raw(0x6606E525,6)==bytes.fromhex("8981bc0e0000"),"factory EBC write")
+    require(rt.read_raw(0x6606E55D,6)==bytes.fromhex("8b80bc0e0000"),"accessor EBC read")
+    summary["ebc_bridge"] = dict(factory_writer="6606E525",accessor_reader="6606E55D",
+        accessor_reader_call="6606E551",accessor_incoming_call="6604B0C1",
+        payload_bytes=0xEC0,field_end=0xEBC+4,field_fits_payload=True,
+        actual_context_alias_proven=False,actual_receiver_proven=False)
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
     for n,v in (("summary",summary),("flows",flows),("windows",windows)):
