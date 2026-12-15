@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scope: [tls, contracts]
+        scope: [tls, contracts, tls_context, reconcile]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
