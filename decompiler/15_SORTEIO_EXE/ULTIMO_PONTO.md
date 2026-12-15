@@ -640,3 +640,7 @@ A primeira execução do crosswalk leu os 23 IDs pendentes diretamente de DSX_CA
 
 ## Readback CI crosswalk MDF × DSX — PASS_SCHEMA_ONLY
 Workflow 49441556070 concluído PASS; job schema-crosswalk; artefato 16833189487, 1.680 bytes, SHA-256 2588fd73dbfeaff02489c298e0a6c9e1da92236560785368e69d49fe3e8c06a2. CSVs originais reconciliados: 23 IDs pendentes = 11 com Recordset + 12 command-only; distribuição correta = 17 SQL + 6 stored procedures. Os 17 SQL foram confrontados com o schema original do MDF (9 tabelas/109 colunas): 17/17 compatíveis; 0 tabelas ausentes, 0 colunas qualificadas/DML ausentes e 0 divergências de placeholders. O MDF contém 0 corpos de stored procedures; as 6 chamadas mantêm apenas assinatura DSX. A prova é estrutural: 0 novas chamadas DSX confirmadas, 0 receptores runtime confirmados e 23 pendentes permanecem sem promoção. Próxima fronteira: rastrear callsites/receptores e recuperar corpos SQL fora do MDF.
+
+
+## MSVBVM60 — revisão de orçamento 3
+A execução 49441018140 preservou a custódia histórica (PASS), mas a etapa Ghidra terminou com exit 124 exatamente no limite externo de 260s, antes de salvar o projeto; shards foram corretamente ignorados. Revisão 3 amplia a análise por arquivo para 600s e timeout externo para 620s, mantendo 16 shards/120s. Não há promoção sem projeto persistido e readback dos artefatos.

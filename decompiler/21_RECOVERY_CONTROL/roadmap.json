@@ -351,9 +351,9 @@
     "dbbingo_mdf_nonheap_indexes": 0,
     "dbbingo_mdf_log_file_referenced_not_supplied": true,
     "dsx_schema_crosswalk_status": "PASS_SCHEMA_ONLY",
-    "msvbvm60_analysis_timeout_seconds": 240,
-    "msvbvm60_analysis_timeout_previous_seconds": 120,
-    "msvbvm60_recovery_revision": "bounded_analysis_budget_rev2_pending",
+    "msvbvm60_analysis_timeout_seconds": 600,
+    "msvbvm60_analysis_timeout_previous_seconds": 240,
+    "msvbvm60_recovery_revision": "bounded_analysis_budget_rev3_pending",
     "dsx_schema_crosswalk_sql_commands_expected": 17,
     "dsx_schema_crosswalk_stored_procedures_expected": 6,
     "dsx_schema_crosswalk_run": 49441556070,
@@ -378,7 +378,7 @@
       "priority": "P0",
       "name": "Desmontagem",
       "state": "PASS",
-      "evidence": "49331508314 / 151811866672 / artifact 16781225928: new batch custody 42/42 PASS, 14/14 components, 16/16 jobs; MSVBVM60 semantic analysis partial (timeout). Separate historical audit 49347972834 / artifact 16788798948: 49 archives verified, 41/42 historical checkpoints; not merged.; residual MSVBVM60 Ghidra project-analysis budget increased from 120s to 240s (outer timeout 260s), retaining 16 bounded shards; readback pending."
+      "evidence": "49331508314 / 151811866672 / artifact 16781225928: new batch custody 42/42 PASS, 14/14 components, 16/16 jobs; MSVBVM60 semantic analysis partial (timeout). Separate historical audit 49347972834 / artifact 16788798948: 49 archives verified, 41/42 historical checkpoints; not merged.; residual MSVBVM60 Ghidra project-analysis budget increased from 120s to 240s (outer timeout 260s), retaining 16 bounded shards; readback pending.; revision 2 (120s/240s) still timed out at outer 260s before Ghidra project save; revision 3 raises per-file analysis to 600s and outer timeout to 620s; readback pending."
     },
     {
       "id": "03",

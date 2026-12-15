@@ -7,3 +7,7 @@ Custódia: lista fixa de 41 IDs, tamanho e SHA-256, verificação ZIP/CRC/manife
 
 ## Revisão de orçamento Ghidra — rev2
 A próxima execução eleva somente o orçamento de autoanálise do projeto MSVBVM60 de 120s para 240s, com timeout externo de 260s e job de 20 minutos. Mantém os 16 shards atuais e o orçamento por shard de 120s para limitar consumo. O resultado só será promovido após readback do artefato; timeout/budget-exhausted permanece parcial.
+
+
+## MSVBVM60 — revisão de orçamento 3
+A execução 49441018140 preservou a custódia histórica (PASS), mas a etapa Ghidra terminou com exit 124 exatamente no limite externo de 260s, antes de salvar o projeto; shards foram corretamente ignorados. Revisão 3 amplia a análise por arquivo para 600s e timeout externo para 620s, mantendo 16 shards/120s. Não há promoção sem projeto persistido e readback dos artefatos.
