@@ -1001,6 +1001,33 @@ def main():
         getter_owner_candidates=getter_owners,neighbor_windows=neighbors,indexed_references=index_refs,
         second_record_selection_proven=False,actual_callback14_dispatch_proven=False)
     (out/"specific_record_cache_extended.json").write_text(json.dumps(summary["specific_record_cache_extended"],indent=2)+"\n")
+    # Final targeted receiver pass: full rooted cache, caller seeds and
+    # references into the two 64-byte windows, including interior addresses.
+    rooted_cache=own.structural_cfg(rt,0x66008035,[(0x66008035,0x66008109),(0x6601B6B7,0x6601B700)],budget=512)
+    require(rooted_cache["instructions"].get(0x66008097)=="8b04bdc0a20166","indexed record load")
+    require(rooted_cache["instructions"].get(0x660080DD)=="8934bd80f01066","cache publication")
+    for va,b in sorted(rooted_cache["instructions"].items()):
+        print("rooted_record_cache",json.dumps(fmt(va,b),separators=(",",":")))
+    getter_caller_review=[]
+    for ss in raw_rel32(rt,["6605B589"])["6605B589"]:
+        site=int(ss,16)
+        hits=candidate_hits(site,0x6605B589,8192,48)
+        getter_caller_review.append(dict(site=ss,roots=hits))
+        for hit in hits:
+            f=extra_cache[int(hit["entry"],16)]
+            for va,b in sorted(f["instructions"].items()):
+                if abs(va-site)<=64:
+                    print("getter_caller_"+hit["entry"],json.dumps(fmt(va,b),separators=(",",":")))
+    interior=[]
+    for base in (0x6610DCB8,0x6610DCF8):
+        for field in range(base,base+0x40):
+            rr=own.raw_refs(rt,field)
+            if rr:interior.append(dict(record=hx(base),offset=field-base,refs=[hx(x) for x in rr]))
+    summary["specific_record_final_probe"]=dict(rooted_cache=dict(entry="66008035",instructions=len(rooted_cache["instructions"]),
+        edges=len(rooted_cache["edges"]),stops=[[hx(v),r] for v,r in rooted_cache["stops"]],incoming=raw_rel32(rt,["66008035"])),
+        getter_caller_review=getter_caller_review,interior_literal_refs=interior,
+        scope="literal byte references and bounded root candidates; computed references not excluded",
+        second_record_selection_proven=False,actual_callback14_dispatch_proven=False)
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
