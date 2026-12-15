@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Trace ECX/ESI selector and stack argument provenance at 660036BE, 66072A50, 66072D5D; distinguish global TLS indices 6610C050/6610EE7C/6610F974 and register EAX path. Resolve writer to TLS value+2C and actual COM receiver; MethodLinks, IStream and 23 DSX remain open.",
+  "next": "Trace upstream reaching definitions of ESI/EBX/EDI at 660036BE, 66072A50, 66072D5D; identify writer to TLS value+2C from established selector chain, not unrelated global indices. Actual COM identity, MethodLinks, IStream and 23 DSX remain unresolved.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -1182,6 +1182,214 @@
     ],
     "context_plus_2c_writer_confirmed": false,
     "actual_receiver_confirmed": false,
+    "dsx_pending": 23
+  },
+  "tls_caller_index_contracts": {
+    "run": 49603686041,
+    "job": 152753615221,
+    "artifact": 16910832330,
+    "status": "PASS_TLS_CALLER_AND_INDEX_CONTRACTS",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "callers": [
+      {
+        "site": "660036BE",
+        "selector_local": "ESI",
+        "value_local": "EBX",
+        "listing": [
+          {
+            "va": "660036BB",
+            "bytes": "53",
+            "instruction": "push ebx"
+          },
+          {
+            "va": "660036BC",
+            "bytes": "8bce",
+            "instruction": "mov ecx, esi"
+          },
+          {
+            "va": "660036BE",
+            "bytes": "e84d010000",
+            "instruction": "call 0x66003810"
+          }
+        ],
+        "upstream_identity_proven": false
+      },
+      {
+        "site": "66072A50",
+        "selector_local": "EBX",
+        "value_local": "ESI",
+        "listing": [
+          {
+            "va": "66072A4D",
+            "bytes": "56",
+            "instruction": "push esi"
+          },
+          {
+            "va": "66072A4E",
+            "bytes": "8bcb",
+            "instruction": "mov ecx, ebx"
+          },
+          {
+            "va": "66072A50",
+            "bytes": "e8bb0df9ff",
+            "instruction": "call 0x66003810"
+          }
+        ],
+        "upstream_identity_proven": false
+      },
+      {
+        "site": "66072D5D",
+        "selector_local": "ESI",
+        "value_local": "EDI",
+        "listing": [
+          {
+            "va": "66072D58",
+            "bytes": "57",
+            "instruction": "push edi"
+          },
+          {
+            "va": "66072D59",
+            "bytes": "8bce",
+            "instruction": "mov ecx, esi"
+          },
+          {
+            "va": "66072D5B",
+            "bytes": "8bd8",
+            "instruction": "mov ebx, eax"
+          },
+          {
+            "va": "66072D5D",
+            "bytes": "e8ae0af9ff",
+            "instruction": "call 0x66003810"
+          }
+        ],
+        "upstream_identity_proven": false
+      }
+    ],
+    "global_allocations": [
+      {
+        "allocator_call": "66001DEC",
+        "writer": "66001DF5",
+        "cell": "6610C050",
+        "value": "TlsAlloc return EAX",
+        "listing": [
+          {
+            "va": "66001DEC",
+            "bytes": "ff159c110066",
+            "instruction": "call dword ptr [0x6600119c]"
+          },
+          {
+            "va": "66001DF2",
+            "bytes": "83f8ff",
+            "instruction": "cmp eax, -1"
+          },
+          {
+            "va": "66001DF5",
+            "bytes": "a350c01066",
+            "instruction": "mov dword ptr [0x6610c050], eax"
+          }
+        ],
+        "actual_index_proven": false
+      },
+      {
+        "allocator_call": "660062DB",
+        "writer": "660062E4",
+        "cell": "6610EE7C",
+        "value": "TlsAlloc return EAX",
+        "listing": [
+          {
+            "va": "660062DB",
+            "bytes": "ff159c110066",
+            "instruction": "call dword ptr [0x6600119c]"
+          },
+          {
+            "va": "660062E1",
+            "bytes": "83f8ff",
+            "instruction": "cmp eax, -1"
+          },
+          {
+            "va": "660062E4",
+            "bytes": "a37cee1066",
+            "instruction": "mov dword ptr [0x6610ee7c], eax"
+          }
+        ],
+        "actual_index_proven": false
+      },
+      {
+        "allocator_call": "660CEB35",
+        "writer": "660CEB3E",
+        "cell": "6610F974",
+        "value": "TlsAlloc return EAX",
+        "listing": [
+          {
+            "va": "660CEB35",
+            "bytes": "ff159c110066",
+            "instruction": "call dword ptr [0x6600119c]"
+          },
+          {
+            "va": "660CEB3B",
+            "bytes": "83f8ff",
+            "instruction": "cmp eax, -1"
+          },
+          {
+            "va": "660CEB3E",
+            "bytes": "a374f91066",
+            "instruction": "mov dword ptr [0x6610f974], eax"
+          }
+        ],
+        "actual_index_proven": false
+      }
+    ],
+    "global_resets": [
+      {
+        "cell": "6610C050",
+        "site": "6600F3D5",
+        "reset_value": "FFFFFFFF",
+        "listing": [
+          {
+            "va": "6600F3D5",
+            "bytes": "c70550c01066ffffffff",
+            "instruction": "mov dword ptr [0x6610c050], 0xffffffff"
+          }
+        ]
+      },
+      {
+        "cell": "6610EE7C",
+        "site": "6600E104",
+        "reset_value": "FFFFFFFF",
+        "listing": [
+          {
+            "va": "6600E104",
+            "bytes": "830d7cee1066ff",
+            "instruction": "or dword ptr [0x6610ee7c], 0xffffffff"
+          }
+        ]
+      },
+      {
+        "cell": "6610F974",
+        "site": "660CEDD8",
+        "reset_value": "FFFFFFFF",
+        "listing": [
+          {
+            "va": "660CEDD8",
+            "bytes": "830d74f91066ff",
+            "instruction": "or dword ptr [0x6610f974], 0xffffffff"
+          }
+        ]
+      }
+    ],
+    "selector_allocation": {
+      "site": "660034C1",
+      "store": "660034CA",
+      "field": "this+4"
+    },
+    "context_reader": {
+      "site": "6600589E",
+      "field": "TLS value+2C"
+    },
+    "selector_identity_proven": false,
+    "context_writer_proven": false,
+    "actual_com_receiver_proven": false,
     "dsx_pending": 23
   }
 }
