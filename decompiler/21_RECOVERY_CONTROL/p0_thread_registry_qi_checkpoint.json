@@ -915,7 +915,7 @@
     "dsx_pending": 23
   },
   "native_log_readback": {
-    "status": "LOG_READBACK_CONFIRMED_CI_PENDING",
+    "status": "PASS_NATIVE_LOG_READBACK_ONLY",
     "review_base": "4989f7b24c38ccbf860514e1c7e6d857f2593ad3",
     "run": 49465174424,
     "job": 152271727144,
@@ -925,6 +925,10 @@
     "scope": "native class only; actual application instance not proven",
     "first_unclosed": 6,
     "dsx_pending": 23,
-    "validator": "decompiler/37_P0_THREAD_REGISTRY_QI/validate_native_readback.py"
+    "validator": "decompiler/37_P0_THREAD_REGISTRY_QI/validate_native_readback.py",
+    "validation_run": 49472627714,
+    "validation_job": 152296508378,
+    "validated_commit": "dd8512a36243b4541fa37e22d451155e7b6f72a0",
+    "tests_passed": 5
   }
 }
