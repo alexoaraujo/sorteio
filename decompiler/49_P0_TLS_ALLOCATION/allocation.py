@@ -661,6 +661,82 @@ def main():
         metadata_store="66008239",metadata_return="66008833",
         actual_callback14_dispatch_proven=False,actual_receiver_proven=False)
     (out/"record_downstream_review.json").write_text(json.dumps(summary["record_downstream_review"],indent=2)+"\n")
+    # Recover the association producer, and a bounded local symbolic slice
+    # of indirect calls. A double dereference is not automatically metadata.
+    from capstone.x86_const import X86_OP_REG
+    direct(0x66008B0B,0x66008B38)
+    producer=own.structural_cfg(rt,0x66008B38,[(0x66008B38,0x66008C0A)],budget=1024)
+    for va,b in sorted(producer["instructions"].items()):
+        print("record_producer",json.dumps(fmt(va,b),separators=(",",":")))
+    summary["record_producer_review"]=dict(entry="66008B38",instructions=len(producer["instructions"]),
+        edges=len(producer["edges"]),stops=[[hx(v),r] for v,r in producer["stops"]],
+        calls=producer["calls"],returns=[hx(v) for v in producer["returns"]],
+        incoming=raw_rel32(rt,["66008B38"]),budget_exhausted=producer["budget_exhausted"])
+    # Reuse the conservative local state interpreter, but limit the scan to
+    # exact rooted CFG instruction paths, never linear decoding of data.
+    sys.path.insert(0,str(ROOT/"decompiler/26_DEF_USE"))
+    from def_use import State
+    def slices(f):
+        pred=defaultdict(list)
+        for a,b in f["edges"]: pred[b].append(a)
+        candidates=[]
+        for va,b in sorted(f["instructions"].items()):
+            ins=next(md.disasm(bytes.fromhex(b),va))
+            if not ins.group(cs.CS_GRP_CALL) or not ins.operands or ins.operands[0].type==X86_OP_IMM: continue
+            chain=[va]
+            while len(chain)<32 and len(pred[chain[-1]])==1:
+                p=pred[chain[-1]][0]
+                if p not in f["instructions"] or p in chain: break
+                chain.append(p)
+            st=State()
+            event=None
+            for a in reversed(chain):
+                i=next(md.disasm(bytes.fromhex(f["instructions"][a]),a))
+                event=st.step(i)
+            if not event or event[0]!="call":continue
+            target=event[1]["target"]["expression"]
+            if "+0x14" not in target and not(ins.operands[0].type==X86_OP_MEM and ins.operands[0].mem.disp==0x14):continue
+            candidates.append(dict(site=hx(va),expression=target,definitions=event[1]["target"]["definitions"],
+                chain=[hx(x) for x in reversed(chain)],instruction=ins.mnemonic+" "+ins.op_str,
+                actual_record_alias_proven=False))
+        return candidates
+    # Find raw CALL [reg+14h] / JMP candidates by decoding exact FF /2,/4
+    # encodings with mod=01 or 10. Verify paths from candidate roots.
+    raw_slot14=[]
+    for base,raw in executable:
+        start=0
+        while (j:=raw.find(b"\xff",start))>=0:
+            start=j+1
+            if j+2>=len(raw): continue
+            modrm=raw[j+1]
+            if (modrm>>3)&7!=2 or (modrm>>6) not in (1,2): continue
+            i=next(md.disasm(raw[j:j+15],base+j,count=1),None)
+            if i and i.group(cs.CS_GRP_CALL) and i.operands and i.operands[0].type==X86_OP_MEM and i.operands[0].mem.disp==0x14:
+                raw_slot14.append((i.address,bytes(i.bytes).hex()))
+    # Bound work using at most 12 nearest candidate roots for each site.
+    slot_hits=[]
+    for site,raw in raw_slot14:
+        end=bisect_right(union,site)
+        hits=[]
+        for entry in reversed(union[max(0,end-12):end]):
+            if site-entry>2048 or entry==site: continue
+            if entry not in extra_cache:
+                extra_cache[entry]=own.structural_cfg(rt,entry,[(entry,entry+4096)],budget=1500)
+            f=extra_cache[entry]
+            if f["instructions"].get(site)!=raw: continue
+            for row in slices(f):
+                if row["site"]==hx(site):
+                    hits.append(dict(root=hx(entry),**row))
+            if hits:break
+        if hits:slot_hits.append(hits[0])
+    # Structural and expression-level candidates only. Don't select a
+    # factory without proving the particular metadata record at the call.
+    summary["record_slot14_scan"]=dict(raw_call_candidates=len(raw_slot14),
+        rooted_candidate_hits=len(slot_hits),double_load_expression_candidates=sum(x["expression"].count("load32(")>=2 for x in slot_hits),
+        actual_callback14_dispatch_proven=False)
+    (out/"record_slot14_candidates.json").write_text(json.dumps(slot_hits,indent=2)+"\n")
+    for row in slot_hits:
+        if row["expression"].count("load32(")>=2: print("slot14_candidate",json.dumps(row,separators=(",",":")))
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
