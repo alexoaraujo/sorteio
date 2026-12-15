@@ -1,0 +1,208 @@
+{
+  "validated_commit": "a2b03a1f8f8d041374b30f8a3ae2c1b940133557",
+  "run": 49605376366,
+  "jobs": [
+    {
+      "id": 152759717300,
+      "name": "audit (visual_design)",
+      "conclusion": "success"
+    },
+    {
+      "id": 152759717977,
+      "name": "audit (provenance)",
+      "conclusion": "success"
+    }
+  ],
+  "independent_zip_readback": false,
+  "evidence_scope": "CI job log JSON and GitHub artifact metadata",
+  "visual": {
+    "status": "PASS_NINE_FORM_DESIGN_HIERARCHY",
+    "forms": [
+      {
+        "form": "frmConfigGeralRodada",
+        "named_original_controls": 36,
+        "designer_instances": 36,
+        "unique_designer_names": 36,
+        "array_names": 0,
+        "indexed_instances": 0,
+        "nested_instances": 35,
+        "property_assignments": 341,
+        "designer_only_names": []
+      },
+      {
+        "form": "frmDtIniSorteio",
+        "named_original_controls": 5,
+        "designer_instances": 5,
+        "unique_designer_names": 5,
+        "array_names": 0,
+        "indexed_instances": 0,
+        "nested_instances": 4,
+        "property_assignments": 42,
+        "designer_only_names": []
+      },
+      {
+        "form": "frmFundo",
+        "named_original_controls": 2,
+        "designer_instances": 2,
+        "unique_designer_names": 2,
+        "array_names": 0,
+        "indexed_instances": 0,
+        "nested_instances": 0,
+        "property_assignments": 28,
+        "designer_only_names": []
+      },
+      {
+        "form": "frmImgBola",
+        "named_original_controls": 1,
+        "designer_instances": 90,
+        "unique_designer_names": 1,
+        "array_names": 1,
+        "indexed_instances": 90,
+        "nested_instances": 0,
+        "property_assignments": 641,
+        "designer_only_names": []
+      },
+      {
+        "form": "frmProgramacao",
+        "named_original_controls": 42,
+        "designer_instances": 44,
+        "unique_designer_names": 44,
+        "array_names": 0,
+        "indexed_instances": 0,
+        "nested_instances": 43,
+        "property_assignments": 330,
+        "designer_only_names": [
+          "line1",
+          "line2"
+        ]
+      },
+      {
+        "form": "frmSelecConfig",
+        "named_original_controls": 5,
+        "designer_instances": 5,
+        "unique_designer_names": 5,
+        "array_names": 0,
+        "indexed_instances": 0,
+        "nested_instances": 4,
+        "property_assignments": 54,
+        "designer_only_names": []
+      },
+      {
+        "form": "frmSenhaMes",
+        "named_original_controls": 2,
+        "designer_instances": 2,
+        "unique_designer_names": 2,
+        "array_names": 0,
+        "indexed_instances": 0,
+        "nested_instances": 0,
+        "property_assignments": 26,
+        "designer_only_names": []
+      },
+      {
+        "form": "frmSorteioRandomico",
+        "named_original_controls": 68,
+        "designer_instances": 71,
+        "unique_designer_names": 68,
+        "array_names": 1,
+        "indexed_instances": 4,
+        "nested_instances": 70,
+        "property_assignments": 756,
+        "designer_only_names": []
+      },
+      {
+        "form": "frmVBGuard",
+        "named_original_controls": 9,
+        "designer_instances": 11,
+        "unique_designer_names": 9,
+        "array_names": 1,
+        "indexed_instances": 3,
+        "nested_instances": 2,
+        "property_assignments": 101,
+        "designer_only_names": []
+      }
+    ],
+    "catalog_named_controls": 170,
+    "designer_instances": 266,
+    "array_names": 3,
+    "indexed_instances": 97,
+    "nested_instances": 158,
+    "property_assignments": 2319,
+    "designer_type_count": 18,
+    "designer_types": {
+      "Cartela15.ctrlCartela15": 1,
+      "Painel.ctrlPainel": 1,
+      "SSDataWidgets_B_OLEDB.SSOleDBCombo": 5,
+      "TDBDate6Ctl.TDBDate": 6,
+      "TDBNumber6Ctl.TDBNumber": 15,
+      "TDBTime6Ctl.TDBTime": 6,
+      "Threed.SSCheck": 2,
+      "Threed.SSCommand": 20,
+      "Threed.SSPanel": 31,
+      "TrueOleDBGrid60.TDBGrid": 2,
+      "VB.CommandButton": 6,
+      "VB.Frame": 2,
+      "VB.Image": 92,
+      "VB.Label": 64,
+      "VB.Line": 2,
+      "VB.PictureBox": 3,
+      "VB.TextBox": 4,
+      "VB.Timer": 4
+    },
+    "descriptor_prefix_groups": 20,
+    "ambiguous_descriptor_prefix_groups": 0,
+    "scope": "recovered FRM declarations cross-joined by original ControlInfo name; property values not verified against native serialized resources",
+    "visual_equivalence": false
+  },
+  "tls": {
+    "status": "PASS_TLS_UPSTREAM_LOCAL_PROVENANCE",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "startup": {
+      "selector_literal": "6610E470",
+      "selector_call": "660035D3",
+      "wrapper": "66003634",
+      "constructor_call": "66003690",
+      "constructor": "660036F0",
+      "value_register": "EBX",
+      "setter_call": "660036BE",
+      "scope": "bounded success path, preserved registers assumed across intervening calls"
+    },
+    "other_wrappers": [
+      {
+        "wrapper": "660729C0",
+        "incoming_call": "66093AB4",
+        "selector_register": "EBX",
+        "constructor_call": "66072A01",
+        "value_register": "ESI",
+        "setter_call": "66072A50"
+      },
+      {
+        "wrapper": "66072CD6",
+        "incoming_call": "66072E1C",
+        "selector_register": "ESI",
+        "constructor_call": "66072D0A",
+        "value_register": "EDI",
+        "setter_call": "66072D5D"
+      }
+    ],
+    "shared_constructor": "660036F0",
+    "bounded_windows": 5,
+    "local_2c_write_candidates": [],
+    "actual_context_writer_proven": false,
+    "actual_com_receiver_proven": false,
+    "dsx_pending": 23
+  },
+  "artifacts": [
+    {
+      "id": 16910539361,
+      "name": "sorteio-provenance-provenance",
+      "size": 3619,
+      "published_digest": "sha256:c07677ef22c44516d904e0c2559b71259ea61c4086b28441233bccaa63eb8036"
+    },
+    {
+      "id": 16910023029,
+      "name": "sorteio-provenance-visual_design",
+      "size": 18168,
+      "published_digest": "sha256:0b45f1ecac6fa0e9737f04e3e4b39fa3cc15e562af295c1872742ce4ec0f4561"
+    }
+  ]
+}

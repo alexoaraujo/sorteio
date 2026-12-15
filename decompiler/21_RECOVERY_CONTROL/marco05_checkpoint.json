@@ -30,7 +30,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "Trace upstream reaching definitions of ESI/EBX/EDI at 660036BE, 66072A50, 66072D5D; identify writer to TLS value+2C from established selector chain, not unrelated global indices. Actual COM identity, MethodLinks, IStream and 23 DSX remain unresolved.",
+  "next": "Inspect shared constructor 660036F0 full reachable CFG, return-object identity and callees; trace conditional startup initialization at 660036AB and wrapper callers 66093AB4/66072E1C. Locate writer of TLS value+2C with receiver alias proof. Actual COM identity, MethodLinks, IStream and 23 DSX remain unresolved.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -1389,6 +1389,47 @@
     },
     "selector_identity_proven": false,
     "context_writer_proven": false,
+    "actual_com_receiver_proven": false,
+    "dsx_pending": 23
+  },
+  "tls_upstream_local_provenance": {
+    "run": 49605376366,
+    "job": 152759717977,
+    "artifact": 16910539361,
+    "status": "PASS_TLS_UPSTREAM_LOCAL_PROVENANCE",
+    "source_blob": "794c35890febf980e4d86402a72bb58d83139110",
+    "startup": {
+      "selector_literal": "6610E470",
+      "selector_call": "660035D3",
+      "wrapper": "66003634",
+      "constructor_call": "66003690",
+      "constructor": "660036F0",
+      "value_register": "EBX",
+      "setter_call": "660036BE",
+      "scope": "bounded success path, preserved registers assumed across intervening calls"
+    },
+    "other_wrappers": [
+      {
+        "wrapper": "660729C0",
+        "incoming_call": "66093AB4",
+        "selector_register": "EBX",
+        "constructor_call": "66072A01",
+        "value_register": "ESI",
+        "setter_call": "66072A50"
+      },
+      {
+        "wrapper": "66072CD6",
+        "incoming_call": "66072E1C",
+        "selector_register": "ESI",
+        "constructor_call": "66072D0A",
+        "value_register": "EDI",
+        "setter_call": "66072D5D"
+      }
+    ],
+    "shared_constructor": "660036F0",
+    "bounded_windows": 5,
+    "local_2c_write_candidates": [],
+    "actual_context_writer_proven": false,
     "actual_com_receiver_proven": false,
     "dsx_pending": 23
   }
