@@ -1,0 +1,29 @@
+name: Sorteio milestones 05-12 cloud readiness
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/41_MILESTONE_READINESS/**'
+      - '.github/workflows/44-sorteio-milestone-readiness.yml'
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - run: python decompiler/41_MILESTONE_READINESS/audit.py --out "$RUNNER_TEMP/milestone-readiness"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-milestone-readiness
+          path: ${{ runner.temp }}/milestone-readiness/
+          retention-days: 7
+          if-no-files-found: error
