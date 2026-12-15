@@ -2,7 +2,7 @@ param(
   [string]$MdfPath,
   [string]$LdfPath,
   [string]$BackupPath,
-  [string]$Instance = 'localhost\SORTEIOAUDIT',
+  [string]$Instance = '(localdb)\SORTEIOAUDIT',
   [string]$OutDir = (Join-Path $PSScriptRoot 'dbBingo-catalog')
 )
 $ErrorActionPreference = 'Stop'
@@ -16,11 +16,19 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $work = Join-Path $OutDir 'WORK'
 if (Test-Path $work) { throw "WORK already exists; preserve it and choose a fresh OutDir: $work" }
 New-Item -ItemType Directory -Path $work | Out-Null
-$serviceSid = 'NT SERVICE\MSSQL$SORTEIOAUDIT'
-& icacls.exe $work /grant "$($serviceSid):(OI)(CI)F" /T | Out-Null
-if ($LASTEXITCODE -ne 0) { throw 'Could not grant the SQL Server service access to the disposable WORK folder.' }
 function SqlLiteral([string]$s) { return "N'" + $s.Replace("'","''") + "'" }
-$conn = New-Object System.Data.SqlClient.SqlConnection("Server=$Instance;Integrated Security=True;TrustServerCertificate=True;Connection Timeout=15")
+$localDbExe = Get-ChildItem 'C:\Program Files\Microsoft SQL Server' -Filter 'SqlLocalDB.exe' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $localDbExe) { throw 'SQL Server 2017 Express LocalDB is not installed.' }
+$instanceName = 'SORTEIOAUDIT'
+$instances = @(& $localDbExe.FullName info 2>$null)
+if ($LASTEXITCODE -ne 0) { throw 'SqlLocalDB info failed.' }
+if ($instances -notcontains $instanceName) {
+  & $localDbExe.FullName create $instanceName
+  if ($LASTEXITCODE -ne 0) { throw 'Could not create SORTEIOAUDIT LocalDB instance.' }
+}
+& $localDbExe.FullName start $instanceName
+if ($LASTEXITCODE -ne 0) { throw 'Could not start SORTEIOAUDIT LocalDB instance.' }
+$conn = New-Object System.Data.SqlClient.SqlConnection("Data Source=$Instance;Integrated Security=True;TrustServerCertificate=True;Connection Timeout=15")
 function Invoke-Query([string]$Sql,[switch]$NonQuery) {
   $cmd = $conn.CreateCommand()
   $cmd.CommandTimeout = 0
