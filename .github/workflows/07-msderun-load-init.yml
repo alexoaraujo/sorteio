@@ -50,6 +50,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/msderun-project"
           timeout --signal=TERM --kill-after=10s 600s "$GHIDRA_HEADLESS" \
             "$RUNNER_TEMP/msderun-project" MSDERUN \
             -import decompiler/sorteio_original/MSDERUN.DLL \

@@ -1,0 +1,26 @@
+name: Sorteio MethodLinks scope audit
+on:
+  push:
+    branches: [decompiler]
+    paths:
+      - ".github/workflows/37-sorteio-methodlinks-scope.yml"
+      - "decompiler/16_AUTOMACAO/methodlinks_scope.py"
+      - "decompiler/16_AUTOMACAO/validate_msderun_load_init.py"
+      - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/FORM_METHODLINKS_V4.csv"
+      - "decompiler/sorteio_original/Sorteio.exe"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Validate raw pointers and candidate calls
+        run: python decompiler/16_AUTOMACAO/methodlinks_scope.py --out "$RUNNER_TEMP/methodlinks.json"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: methodlinks-scope
+          path: ${{ runner.temp }}/methodlinks.json
+          if-no-files-found: error

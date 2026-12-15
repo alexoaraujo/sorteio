@@ -732,5 +732,27 @@
     "abi_discrepancy": true
   },
   "objective9_static_status": "PASS_STATIC_FORMAT_LINK",
-  "objective9_runtime_status": "PENDING"
+  "objective9_runtime_status": "PENDING",
+  "msderun_resource_stream_validation": {
+    "status": "STATIC_STEP_PASS_GHIDRA_FAILED",
+    "run": 49451349599,
+    "job": 152225343709,
+    "artifact_id": 16838047305,
+    "published_sha256": "366bd2c93738d409de69ccc4664702b59e41b348816abdd90e117aecd94590f6",
+    "independent_zip_readback": false,
+    "ghidra_error": "project directory not found",
+    "runtime_callsite_confirmed": false
+  },
+  "methodlinks_scope": {
+    "status": "RAW_SCAN_CI_PENDING",
+    "candidate_base": "0040EAB0",
+    "literal_base_references": 0,
+    "raw_disp32_calls": [
+      "0048D845",
+      "004D9256",
+      "004D930C"
+    ],
+    "env_default_iid_calls": 0,
+    "actual_base_confirmed": false
+  }
 }
