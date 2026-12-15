@@ -51,6 +51,8 @@ def main():
         "cleanup_b": (0x6600EE63, [(0x6600EE63,0x6600EF63),(0x6601E68B,0x6601E790)]),
         "factory": (0x6606E3BC, [(0x6606E3BC,0x6606E544)]),
         "accessor": (0x6606E544, [(0x6606E544,0x6606E581)]),
+        "accessor_followup": (0x6606E581, [(0x6606E581,0x6606E681)]),
+        "accessor_fallback": (0x66044F4B, [(0x66044F4B,0x6604504B)]),
         "reader": (0x66005887, [(0x66005887,0x660058C0)]),
         "setter": (0x66003810, [(0x66003810,0x6600384E)]),
     }
@@ -164,6 +166,42 @@ def main():
         accessor_reader_call="6606E551",accessor_incoming_call="6604B0C1",
         payload_bytes=0xEC0,field_end=0xEBC+4,field_fits_payload=True,
         actual_context_alias_proven=False,actual_receiver_proven=False)
+    # Targeted owner search, including frame-less functions: raw call target
+    # and aligned pointer-cell candidates within 512 bytes of the accessor caller.
+    target_site=0x6604B0C1
+    owner_seeds=defaultdict(set)
+    for base,raw in executable:
+        pos=0
+        while (j:=raw.find(b"\xe8",pos)) >= 0:
+            pos=j+1
+            if j+5>len(raw): continue
+            dest=(base+j+5+struct.unpack_from("<i",raw,j+1)[0]) & 0xffffffff
+            if target_site-512<=dest<=target_site:
+                owner_seeds[dest].add("raw_call_target")
+    for rva,n,off in rt.raw_sections:
+        raw=rt.data[off:off+n]
+        for j in range((-rva)%4,len(raw)-3,4):
+            dest=struct.unpack_from("<I",raw,j)[0]
+            if target_site-512<=dest<=target_site:
+                owner_seeds[dest].add("aligned_pointer_cell")
+    owner_hits=[]
+    for entry,origins in sorted(owner_seeds.items()):
+        f=own.structural_cfg(rt,entry,[(entry,entry+2048)],budget=1024)
+        if not any(c["va"]==target_site and c["target"]==0x6606E544 for c in f["calls"]): continue
+        listing=[fmt(v,b) for v,b in sorted(f["instructions"].items())]
+        owner_hits.append(dict(entry=hx(entry),origins=sorted(origins),instructions=len(listing),
+                               edges=len(f["edges"]),stops=[[hx(x),y] for x,y in f["stops"]],
+                               budget_exhausted=f["budget_exhausted"],listing=listing))
+    summary["accessor_owner_candidates"] = dict(seeds=len(owner_seeds),
+        hits=[{k:v for k,v in h.items() if k!="listing"} for h in owner_hits],
+        actual_owner_proven=False)
+    (out/"accessor_owner_candidates.json").write_text(json.dumps(owner_hits,indent=2)+"\n")
+    for h in owner_hits:
+        for row in h["listing"]:
+            print("owner_candidate_"+h["entry"],json.dumps(row,separators=(",",":")))
+    summary["factory_and_followup_raw_refs"] = raw_rel32(rt,["6606E3BC","6606E544","6606E581","66044F4B"])
+    import uuid
+    summary["factory_guid_cells"] = {hx(va):str(uuid.UUID(bytes_le=rt.read_raw(va,16))) for va in (0x660307C0,0x6601A0F0)}
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
     for n,v in (("summary",summary),("flows",flows),("windows",windows)):
