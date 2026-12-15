@@ -1682,6 +1682,35 @@
     "original_objective7_closed": false,
     "dsx_pending": 23,
     "new_confirmed_dsx_calls": 0,
-    "ci": "PENDING_READBACK"
+    "ci": {
+      "validated_commit": "b89aad4453e71a2b2c078821054c52625003a2c4",
+      "run": 49662716881,
+      "job": 152965408062,
+      "conclusion": "success",
+      "artifact": {
+        "id": 16938195004,
+        "size": 1316,
+        "published_digest": "sha256:6c60a3626fc6a13bd0d9202940cddf6368dfef60cf482bd3411197ad4c725290",
+        "independent_zip_readback": false
+      },
+      "scope": "CI log JSON and artifact metadata verified; ZIP not independently retrieved",
+      "v6": {
+        "status": "PASS_STATIC_NORMALIZER_ORIGINS_AND_COPYBACK",
+        "locks": 12,
+        "windows": 3,
+        "raw_records": 12,
+        "normalized_origins": 2,
+        "copyback_sites": 2,
+        "dsx_pending": 23,
+        "new_confirmed_dsx_calls": 0
+      },
+      "actual_descriptor_receiver_proven": false,
+      "actual_callback_target_proven": false,
+      "descriptor_stream_producer_confirmed": false,
+      "methodlink_base_confirmed": false,
+      "original_objective6_closed": false,
+      "original_objective7_closed": false,
+      "new_confirmed_dsx_calls": 0
+    }
   }
 }
