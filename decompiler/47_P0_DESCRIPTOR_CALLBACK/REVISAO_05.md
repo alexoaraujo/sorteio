@@ -24,3 +24,6 @@ Cinco chamadas não provam cobertura dos indiretos. Não identificar qualquer um
 
 ## 8. Gate MSDERUN
 Vínculo estático de formato preservado; não houve prova de origem do stream na instância original. O histórico Windows isolado documentou falha de inicialização ADO e o teste com fixture local parou antes da avaliação de autorização; execução original completa requer ambiente de teste devidamente autorizado. Não contornar essa fronteira. Objetivos 6/7 originais OPEN, 23 DSX pendentes. Próximo: consumidor do DWORD final; rastrear identidade de cada registro normalizado na lista e contexto de 6605B60F; ligar o stream de recurso ao loader sem alterar mecanismos de autorização. Não promover equivalência nem alterar VB6.
+
+## Readback CI
+Workflow50 revision5 PASS 49657332104 / job 152946201337 / artifact 16934257898: v2/v3/v4/v5 validators passed; v5 19 locks, 18 edges, 12 raw records, first match 004131A0, five attach sites. Logs and artifact metadata verified, ZIP not independently extracted; 23 DSX pending and original objectives6/7 remain OPEN.

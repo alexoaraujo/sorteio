@@ -1633,6 +1633,31 @@
     "actual_descriptor_receiver_proven": false,
     "actual_callback_target_proven": false,
     "descriptor_stream_producer_confirmed": false,
-    "dsx_pending": 23
+    "dsx_pending": 23,
+    "ci": {
+      "validated_commit": "0f5289954355749df3f5ccc7e3bb1de8a897a6f5",
+      "run": 49657332104,
+      "job": 152946201337,
+      "conclusion": "success",
+      "artifact": {
+        "id": 16934257898,
+        "size": 1050,
+        "published_digest": "sha256:50e065f31dea377153d21b38a0e19f14f21379da11d4bbbd1666c656206f8d2b"
+      },
+      "scope": "CI job log and artifact metadata; ZIP not independently retrieved",
+      "v5": {
+        "status": "PASS_STATIC_RAW_FIRST_MATCH_AND_STREAM_ATTACH",
+        "locks": 19,
+        "edges": 18,
+        "raw_records": 12,
+        "raw_first_match": "004131A0",
+        "stream_attach_sites": 5,
+        "dsx_pending": 23
+      },
+      "actual_descriptor_receiver_proven": false,
+      "actual_callback_target_proven": false,
+      "descriptor_stream_producer_confirmed": false,
+      "new_confirmed_dsx_calls": 0
+    }
   }
 }

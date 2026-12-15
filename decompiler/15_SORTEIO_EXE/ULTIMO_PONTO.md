@@ -769,3 +769,5 @@ Workflow50 revision4 PASS 49656318436 / job 152942555266 / artifact 16934990733:
 P0 rev5: raw selector 660C647E first DE match 004131A0 with original header/CLSID; runtime collection dedup pointer equality (hit increments count per pair, miss appends), five stream attach call sites classified. Tail consumer and actual heap identity/callback/stream still open; 23 DSX pending. CI pending.
 
 Mandatory P0: tail DWORD consumer, actual normalized record insertion and heap context at 6605B60F/6605A310, IStream resource transport to MSDERUN. Original objectives6/7 OPEN; 23 DSX pending. Authorized test environment required for actual instance observation.
+
+Workflow50 revision5 PASS 49657332104 / job 152946201337 / artifact 16934257898: v2/v3/v4/v5 validators passed; v5 19 locks, 18 edges, 12 raw records, first match 004131A0, five attach sites. Logs and artifact metadata verified, ZIP not independently extracted; 23 DSX pending and original objectives6/7 remain OPEN.
