@@ -11,7 +11,7 @@
     "check": "PASS_CODEX_CLOUD_STATIC",
     "original_execution": false,
     "aws_api_calls": 0,
-    "codex_publication": "UNVERIFIED"
+    "codex_publication": "Published"
   },
   "revision11": {
     "ci_commit": "6a88b883eda2c73e4d419f4fa1d1371ac43b76bf",
@@ -31,5 +31,14 @@
     11
   ],
   "dsx_pending": 23,
-  "semantic_promotion": false
+  "semantic_promotion": false,
+  "codex": {
+    "name": "Sorteio-Decompiler-AWS",
+    "privacy": "Only me",
+    "python": "3.12.14",
+    "status": "PASS_CODEX_CLOUD_STATIC",
+    "checkout": "git switch --detach FETCH_HEAD (refs/heads/decompiler)",
+    "aws_auth": "PENDING",
+    "aws_console_http": 403
+  }
 }
