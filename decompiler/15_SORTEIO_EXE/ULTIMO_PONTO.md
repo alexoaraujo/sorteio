@@ -782,3 +782,9 @@ Mandatory: P0 v6: trace normalized original-vs-copy pointer origins into 66008A7
 
 
 Workflow50 revision6 PASS 49662716881 / job 152965408062 / artifact 16938195004 (1316 bytes): v2–v6 validators passed; v6 12 locks, 3 windows, 12 raw records, 2 normalized origins, 2 copyback sites, zero new DSX. Logs and artifact metadata verified; ZIP not independently extracted. Objectives 6/7 OPEN; 23 DSX pending. [CI readback](../47_P0_DESCRIPTOR_CALLBACK/ci_readback_v6.json).
+
+## Execução paralela por arquivo — 15/12/2026
+
+13 frentes (6 P0, 7 P1); 5 lotes A–E (3/9/28/80/22 rotinas, 142 no total). A: frmFundo/frmImgBola; B: frmDtIniSorteio/frmSelecConfig. Preparação estática independente do Marco 05; dependências locais e ambiente VB6 licenciado são gates de compilação e testes. Marcos 09 e 10 elevados a P0. 23 DSX e objetivos originais 6/7 permanecem abertos; 0/1470 avaliações executadas e zero rotinas certificadas. Workflow51: PENDING_READBACK. Nenhuma fonte histórica substituída.
+
+[Plano](../42_PARALLEL_MILESTONES/PLANO_EXECUCAO_PARALELA.md) · [Fila e gates](../42_PARALLEL_MILESTONES/execution_plan_v1.json).
