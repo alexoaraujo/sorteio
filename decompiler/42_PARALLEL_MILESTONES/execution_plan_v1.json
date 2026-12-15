@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "as_of": "2026-12-15",
+  "baseline_commit": "78187be7b40f5cbad46efacf8ce5d3efe37a2203",
+  "policy": {
+    "parallel": true,
+    "global_dependency_on_marco05": false,
+    "only_evidence_promotes": true,
+    "preserve_historical_exports": true,
+    "production_access": false,
+    "authorization_unchanged": true,
+    "scope": "isolated licensed VB6 and synthetic non-production fixtures; no changes to authorization or operational results"
+  },
+  "baseline": {
+    "routines": 142,
+    "source_refs": 132,
+    "code_partial_or_adapter": 113,
+    "certified": 0,
+    "dsx_total": 34,
+    "dsx_pending": 23,
+    "original_objectives_6_7": "OPEN",
+    "evaluations_planned": 1470,
+    "evaluations_executed": 0
+  },
+  "gates": [
+    "G1 trace: original VA, evidence, and candidate source",
+    "G2 translation: complete body including error/cleanup and dependencies, no pseudocode",
+    "G3 integration: licensed x86 VB6 build and correct form/event binding",
+    "G4 verification: original-vs-reconstructed differential tests, normal/error cases and observable effects",
+    "G5 certification: full scoped routine set, FRM/FRX if applicable, evidence and hashes reviewed; no unresolved mandatory contracts"
+  ],
+  "lanes": [
+    {
+      "id": "P0-VB6",
+      "priority": "P0",
+      "milestones": [
+        "06"
+      ],
+      "state": "BLOCKED",
+      "depends": [],
+      "deliverable": "Authorized isolated licensed x86 VB6 compiler/IDE, pinned references and OCX registration; compile smoke test",
+      "gate": "Compiler and license evidence; no credential or license redistribution"
+    },
+    {
+      "id": "P0-VBP",
+      "priority": "P0",
+      "milestones": [
+        "06",
+        "07",
+        "11"
+      ],
+      "state": "READY_STATIC",
+      "depends": [],
+      "deliverable": "Single working VBP manifest; reconcile 18 historical pairs, 16 divergent; compile after P0-VB6",
+      "gate": "No missing paths, no duplicate names, compile log and artifact hash"
+    },
+    {
+      "id": "P0-TEST",
+      "priority": "P0",
+      "milestones": [
+        "10"
+      ],
+      "state": "BLOCKED_RUNTIME",
+      "depends": [
+        "P0-VB6",
+        "P0-VBP"
+      ],
+      "deliverable": "Run existing 31 suites / 1470 planned evaluations in controlled batches",
+      "gate": "Per-case observed PASS/FAIL/SKIP, actual execution and hashes; not just static preflight"
+    },
+    {
+      "id": "P0-DSX",
+      "priority": "P0",
+      "milestones": [
+        "05"
+      ],
+      "state": "IN_PROGRESS",
+      "depends": [],
+      "deliverable": "Resolve 23 pending DSX (11 with recordset, 12 without) with command-to-call evidence",
+      "gate": "Unique site, arguments, receiver and behavioral evidence; do not infer calls from SQL alone"
+    },
+    {
+      "id": "P0-COM",
+      "priority": "P0",
+      "milestones": [
+        "04",
+        "05"
+      ],
+      "state": "IN_PROGRESS",
+      "depends": [],
+      "deliverable": "Continue mandatory revision 6 descriptor/receptor/callback/IStream/MethodLinks chain",
+      "gate": "Original objectives 6 and 7 only close on actual proven chain"
+    },
+    {
+      "id": "P0-SQL",
+      "priority": "P0",
+      "milestones": [
+        "09"
+      ],
+      "state": "READY_STATIC",
+      "depends": [],
+      "deliverable": "Restore schema to isolated SQL-compatible lab; synthetic fixtures; missing procedures separate",
+      "gate": "Restore log, schema diff, contracts and missing objects; no live database access"
+    },
+    {
+      "id": "P1-FORMS",
+      "priority": "P1",
+      "milestones": [
+        "07",
+        "08"
+      ],
+      "state": "READY_STATIC",
+      "depends": [],
+      "deliverable": "Start with frmFundo/frmImgBola, then frmDtIniSorteio/frmSelecConfig; no global wait for DSX",
+      "gate": "G1–G5 per form; local dependency blockers recorded independently"
+    },
+    {
+      "id": "P1-BAS",
+      "priority": "P1",
+      "milestones": [
+        "07"
+      ],
+      "state": "READY_STATIC",
+      "depends": [],
+      "deliverable": "Consolidate BAS modules by logical owner; separate contracts/adapters from full implementations",
+      "gate": "G1–G5 per module; preserve original authorization"
+    },
+    {
+      "id": "P1-PROGRAM",
+      "priority": "P1",
+      "milestones": [
+        "07",
+        "08",
+        "09"
+      ],
+      "state": "READY_STATIC",
+      "depends": [],
+      "deliverable": "frmProgramacao (19 routines), staged by local dependencies",
+      "gate": "G1–G5; SQL lab for database-dependent cases"
+    },
+    {
+      "id": "P1-CORE",
+      "priority": "P1",
+      "milestones": [
+        "07",
+        "08",
+        "10"
+      ],
+      "state": "READY_STATIC",
+      "depends": [],
+      "deliverable": "frmSorteioRandomico (49 routines), recover evidence-backed UI and state contracts",
+      "gate": "G1–G5 with isolated fixtures; no modification of production operation or draw outcomes"
+    },
+    {
+      "id": "P1-VISUAL",
+      "priority": "P1",
+      "milestones": [
+        "08"
+      ],
+      "state": "READY_STATIC",
+      "depends": [],
+      "deliverable": "Validate all 9 FRM, FRX resources, indices, properties and event binding",
+      "gate": "184 resource intervals and original metadata, dynamic visual comparison after VB6"
+    },
+    {
+      "id": "P1-DIFF",
+      "priority": "P1",
+      "milestones": [
+        "10"
+      ],
+      "state": "READY_STATIC",
+      "depends": [],
+      "deliverable": "Map differential cases to VA and file; execute in isolated lab after runtime gate",
+      "gate": "Independent expected/observed values, error paths, no pass on skipped tests"
+    },
+    {
+      "id": "P1-SYNC",
+      "priority": "P1",
+      "milestones": [
+        "11",
+        "12"
+      ],
+      "state": "READY_STATIC",
+      "depends": [],
+      "deliverable": "Canonical manifest, evidence links, per-file status; preserve variants",
+      "gate": "Hashes and CI readback; no overwrite of historical exports"
+    }
+  ],
+  "waves": [
+    {
+      "id": "A",
+      "files": [
+        "frmFundo.frm",
+        "frmImgBola.frm"
+      ],
+      "routines": 3,
+      "blockers": "global registration/alias, error handler and actual form behavior; VB6 runtime needed for certification"
+    },
+    {
+      "id": "B",
+      "files": [
+        "frmDtIniSorteio.frm",
+        "frmSelecConfig.frm"
+      ],
+      "routines": 9,
+      "blockers": "COM control setters/events, SQL grid and actual alias; isolate scalar tests first"
+    },
+    {
+      "id": "C",
+      "files": [
+        "basCONST.bas",
+        "basRotinasBingo.bas",
+        "Rotinas.bas",
+        "RotinasSQL.bas",
+        "basSORTEIO.bas",
+        "qryBINGO.bas"
+      ],
+      "routines": 28,
+      "blockers": "constants have no routine denominator; ADO/SQL and startup dependencies"
+    },
+    {
+      "id": "D",
+      "files": [
+        "frmConfigGeralRodada.frm",
+        "frmProgramacao.frm",
+        "frmSorteioRandomico.frm"
+      ],
+      "routines": 80,
+      "blockers": "form state, SQL and COM contracts; no unsupported operational change"
+    },
+    {
+      "id": "E",
+      "files": [
+        "envJogoBingo.dsr",
+        "modVBGuard.bas",
+        "frmVBGuard.frm",
+        "basSenhaMes.bas",
+        "frmSenhaMes.frm"
+      ],
+      "routines": 22,
+      "blockers": "external interfaces and original authorization; preserve behavior, no bypass"
+    }
+  ],
+  "logical_owner_overrides": {
+    "DATAENVIRONMENT": "envJogoBingo.dsr",
+    "ROTINAS_SQL": "RotinasSQL.bas",
+    "PROGRAMACAO": "frmProgramacao.frm",
+    "ADO": "qryBINGO.bas",
+    "INICIALIZACAO": "basSORTEIO.bas",
+    "ROTINAS": "Rotinas.bas",
+    "SORTEIO": "frmSorteioRandomico.frm"
+  }
+}
