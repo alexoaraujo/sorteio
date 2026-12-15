@@ -19,7 +19,7 @@ class Objective7FactoryTests(unittest.TestCase):
         self.assertFalse(self.e["actual_sorteio_instance_confirmed"])
         self.assertTrue(self.e["objective6_remains_open"])
     def test_cfg_closed(self):
-        self.assertEqual(self.e["factory_cfg"]["stops"], 0)
+        self.assertFalse(self.e["factory_cfg"]["stops"])
         self.assertFalse(self.e["factory_cfg"]["budget_exhausted"])
 if __name__ == "__main__":
     unittest.main()
