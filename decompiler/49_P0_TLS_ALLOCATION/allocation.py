@@ -678,8 +678,8 @@ def main():
     helpers={}
     for name,entry,ranges in [
         ("hash_selector",0x66008BF0,[(0x66008BF0,0x66008C0A)]),
-        ("metadata_compare",0x66008D09,[(0x66008D09,0x66008D68)]),
-        ("method_lookup",0x66008C0A,[(0x66008C0A,0x66008D09)])]:
+        ("metadata_compare",0x66008D09,[(0x66008D09,0x66008D68),(0x6601E610,0x6601E660)]),
+        ("method_lookup",0x66008C0A,[(0x66008C0A,0x66008D09),(0x6601C1B0,0x6601C1E0)])]:
         f=own.structural_cfg(rt,entry,ranges,budget=1024)
         helpers[name]=dict(entry=hx(entry),instructions=len(f["instructions"]),
             edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
@@ -759,6 +759,78 @@ def main():
     (out/"record_slot14_candidates.json").write_text(json.dumps(slot_hits,indent=2)+"\n")
     for row in slot_hits:
         if row["expression"].count("load32(")>=2: print("slot14_candidate",json.dumps(row,separators=(",",":")))
+    # Resolve literal references to the hash callback global. Static PE data
+    # is not assumed to be the live value. Distinguish exact operand matches
+    # and candidate rooted stores from raw byte hits.
+    globals_review=[]
+    for cell in (0x6610EC38,0x6610E738):
+        try: initial=hx(rd32(rt,cell))
+        except (ValueError,struct.error): initial=None
+        refs_review=[]
+        for operand in own.raw_refs(rt,cell):
+            if not is_exec(operand): continue
+            for va in range(operand-8,operand):
+                try: i=next(md.disasm(rt.read_raw(va,15),va,count=1),None)
+                except (ValueError,struct.error): continue
+                if not i: continue
+                if not ((i.disp_size==4 and va+i.disp_offset==operand) or
+                        (i.imm_size==4 and va+i.imm_offset==operand)): continue
+                row=fmt(va,bytes(i.bytes).hex())
+                row["absolute_memory_operands"]=[dict(index=k,access=o.access,size=o.size)
+                    for k,o in enumerate(i.operands) if o.type==X86_OP_MEM and
+                    not o.mem.base and not o.mem.index and (o.mem.disp&0xffffffff)==cell]
+                if not row["absolute_memory_operands"] and not any(o.type==X86_OP_IMM and (o.imm&0xffffffff)==cell for o in i.operands):continue
+                row["roots"]=roots_for_instruction(va,row["bytes"])
+                refs_review.append(row)
+        globals_review.append(dict(cell=hx(cell),initial_raw_value=initial,
+            exact_operand_candidates=refs_review,live_value_proven=False))
+    summary["record_hash_global_review"]=globals_review
+    # Include register-indirect CALLs in a focused scan: raw memory loads at
+    # displacement +14 followed within 48 bytes by FF /2 mod=11. Verify
+    # actual instruction boundaries and a unique-predecessor expression.
+    raw_loads=[]
+    reg_sites=set()
+    for base,raw in executable:
+        start=0
+        while (j:=raw.find(b"\x8b",start))>=0:
+            start=j+1
+            if j+2>=len(raw) or raw[j+1]>>6 not in (1,2):continue
+            i=next(md.disasm(raw[j:j+15],base+j,count=1),None)
+            if not i or len(i.operands)!=2 or i.operands[0].type!=X86_OP_REG or i.operands[1].type!=X86_OP_MEM or i.operands[1].mem.disp!=0x14:continue
+            raw_loads.append(i.address)
+            for k in range(j+i.size,min(j+48,len(raw)-1)):
+                if raw[k]==0xff and (raw[k+1]&0xf8)==0xd0:
+                    reg_sites.add(base+k)
+    reg_hits=[]
+    for site in sorted(reg_sites):
+        end=bisect_right(union,site)
+        for entry in reversed(union[max(0,end-12):end]):
+            if site-entry>2048 or entry==site:continue
+            if entry not in extra_cache:
+                extra_cache[entry]=own.structural_cfg(rt,entry,[(entry,entry+4096)],budget=1500)
+            f=extra_cache[entry]
+            if site not in f["instructions"]:continue
+            ins=next(md.disasm(bytes.fromhex(f["instructions"][site]),site))
+            if not ins.group(cs.CS_GRP_CALL) or ins.operands[0].type!=X86_OP_REG:continue
+            hits=[r for r in slices(f) if r["site"]==hx(site) and "+0x14" in r["expression"]]
+            if hits:
+                reg_hits.append(dict(root=hx(entry),**hits[0]))
+                break
+    summary["record_slot14_register_scan"]=dict(raw_load_candidates=len(raw_loads),
+        nearby_raw_register_calls=len(reg_sites),rooted_expression_hits=len(reg_hits),
+        actual_callback14_dispatch_proven=False,
+        scope="MOV reg,[base+14] within 48 raw bytes of CALL reg; bounded predecessor slice")
+    (out/"record_slot14_register_candidates.json").write_text(json.dumps(reg_hits,indent=2)+"\n")
+    for row in reg_hits:print("slot14_register_candidate",json.dumps(row,separators=(",",":")))
+    # Lock argument provenance in the known association path. The pointer
+    # from metadata+24 is a key argument, not the metadata pointer itself.
+    association_flow=own.structural_cfg(rt,0x66008A7E,assoc["ranges"]["association"],budget=256)
+    for va,expected in [(0x66008ABD,"6a01"),(0x66008AC0,"57"),(0x66008AC2,"ff7724"),
+                        (0x66008AC5,"ff7624"),(0x66008AC8,"e82c000000")]:
+        require(association_flow["instructions"].get(va)==expected,"association argument "+hx(va))
+    summary["association_key_review"]=dict(site="66008AC8",key_argument="DWORD[metadata+24h]",
+        context_argument="DWORD[this+24h]",associated_value_argument="metadata pointer",
+        mode_argument=1,conditional_path=True,actual_callback14_dispatch_proven=False)
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")
