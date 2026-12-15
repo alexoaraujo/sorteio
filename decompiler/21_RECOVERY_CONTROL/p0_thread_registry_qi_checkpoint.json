@@ -620,5 +620,56 @@
     },
     "first_unclosed": 6
   },
-  "windows_x86_lab_revision7": "PENDING"
+  "windows_x86_lab_revision7": {
+    "validated_commit": "d6eb740679a785121a81b2c7056cdacd787f1a19",
+    "run": 49432628680,
+    "job": 152161377559,
+    "artifact": {
+      "id": 16829567533,
+      "size": 3474,
+      "published_sha256": "2d85d47c9cedf96acbcbf30b878e52f48393c62e66e6b1c79d0b539d6b5cb53c",
+      "independent_zip_readback": false
+    },
+    "pipeline": "PASS",
+    "direct_probe": "PASS",
+    "aggregation_probe": {
+      "status": "PASS_AGGREGATION",
+      "registered_factory": "CoGetClassObject",
+      "original_blob_matches": true,
+      "create_hresult": "00000000",
+      "inner_vtable": "57212998",
+      "dispatch_vtable": "57212740",
+      "dispatch_controlling_unknown_matches": true,
+      "persist_vtable": "572126A0",
+      "persist_controlling_unknown_matches": true,
+      "hidden_iid_hresult": "80004002",
+      "outer_calls": {
+        "addref": 2,
+        "qi": 2,
+        "release": 4
+      },
+      "outer_final_reference_count": 1,
+      "scope": "independent registered aggregate, not actual Sorteio receiver"
+    },
+    "baseline": {
+      "events": 13,
+      "connection_open": "80004005"
+    },
+    "fixture": {
+      "events": 16,
+      "connection_open": "00000000",
+      "server_date_site_reached": true,
+      "tabcod_schema_only": true,
+      "tabcod_rows": 0,
+      "recordset_open_site": "00489EE4",
+      "source_vartype": 8,
+      "source_characters": 45,
+      "expected_tab_query": true,
+      "recordset_open_hresult": "00000000",
+      "stop_site": "00489EEA",
+      "stopped_before_authorization_evaluation": true,
+      "actual_de_instance_confirmed": false
+    },
+    "first_unclosed": 6
+  }
 }
