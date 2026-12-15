@@ -831,6 +831,27 @@ def main():
     summary["association_key_review"]=dict(site="66008AC8",key_argument="DWORD[metadata+24h]",
         context_argument="DWORD[this+24h]",associated_value_argument="metadata pointer",
         mode_argument=1,conditional_path=True,actual_callback14_dispatch_proven=False)
+    # Recover both installed hash implementations and the installer.
+    # No inference of live selection from zero-initialized file data.
+    hash_specs=[
+        ("installer",0x66004838,[(0x66004838,0x6600490E),(0x6601DB5D,0x6601DC20)]),
+        ("hash_a",0x66063D9D,[(0x66063D9D,0x66063E80)]),
+        ("hash_b",0x6600490E,[(0x6600490E,0x66004A00)])]
+    hash_impl={}
+    for name,entry,ranges in hash_specs:
+        f=own.structural_cfg(rt,entry,ranges,budget=1024)
+        hash_impl[name]=dict(entry=hx(entry),instructions=len(f["instructions"]),
+            edges=len(f["edges"]),stops=[[hx(v),r] for v,r in f["stops"]],
+            calls=f["calls"],returns=[hx(v) for v in f["returns"]],budget_exhausted=f["budget_exhausted"],
+            incoming=raw_rel32(rt,[hx(entry)]))
+        for v,b in sorted(f["instructions"].items()):
+            print("hash_impl_"+name,json.dumps(fmt(v,b),separators=(",",":")))
+        if name=="installer":
+            require(f["instructions"].get(0x6600487B)=="c70538ec10669d3d0666","hash installer A")
+            require(f["instructions"].get(0x66004887)=="c70538ec10660e490066","hash installer B")
+    summary["hash_implementation_review"]=dict(routines=hash_impl,
+        cell="6610EC38",static_targets=["66063D9D","6600490E"],
+        runtime_choice_proven=False,callback14_dispatch_proven=False)
     summary["unreached_reader_sites"]=[r["site"] for r in remaining if not r["cold_fragment_candidates"]]
     summary["reader_candidate_opcodes"] = {op:sum(x["opcode"]==op for x in reader_candidates) for op in ("CALL","JMP")}
     (out/"reader_candidates.json").write_text(json.dumps(reader_candidates,indent=2)+"\n")

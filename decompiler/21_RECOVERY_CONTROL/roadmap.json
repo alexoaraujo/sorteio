@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-15",
-  "observed_commit": "d4de840c0819393728c76202b0009569e5fb7cad",
+  "observed_commit": "6d7889fca1e5b795ec0cacbdd98d81e915d7f29e",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -547,7 +547,7 @@
     "p0_tls_constructor_helper_cfg_instructions": 7,
     "p0_tls_constructor_helper_cfg_edges": 7,
     "p0_tls_constructor_helper_cfg_stops": 0,
-    "p0_tls_allocation_run": 49630011265,
+    "p0_tls_allocation_run": 49634030222,
     "p0_tls_payload_alloc_bytes": 3780,
     "p0_tls_object_alloc_bytes": 260,
     "p0_tls_payload_header_bytes": 4,
@@ -662,10 +662,16 @@
     "p0_tls_slot14_double_load_candidates": 222,
     "p0_tls_record_producer_cfg_edges": 88,
     "p0_tls_record_hash_cfg_instructions": 9,
-    "p0_tls_record_compare_cfg_stops": 1,
-    "p0_tls_record_method_lookup_cfg_stops": 1,
+    "p0_tls_record_compare_cfg_stops": 0,
+    "p0_tls_record_method_lookup_cfg_stops": 0,
     "p0_tls_record_producer_caller_candidate": "6607B370",
-    "p0_tls_record_producer_caller_cfg_instructions": 162
+    "p0_tls_record_producer_caller_cfg_instructions": 162,
+    "p0_tls_record_compare_cfg_instructions": 17,
+    "p0_tls_record_method_lookup_cfg_instructions": 34,
+    "p0_tls_hash_callback_installers": 2,
+    "p0_tls_slot14_reg_raw_loads": 1133,
+    "p0_tls_slot14_reg_near_calls": 53,
+    "p0_tls_slot14_reg_expression_hits": 0
   },
   "milestones": [
     {
