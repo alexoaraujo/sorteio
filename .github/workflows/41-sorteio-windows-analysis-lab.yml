@@ -12,6 +12,9 @@ on:
     paths:
       - 'decompiler/39_WINDOWS_ANALYSIS_LAB/**'
       - '.github/workflows/41-sorteio-windows-analysis-lab.yml'
+concurrency:
+  group: sorteio-windows-analysis-lab-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
