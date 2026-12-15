@@ -1,0 +1,2 @@
+descriptor_va,descriptor_index,clsid,resource_pointer_field,resource_va,stream_header_va,header_offset,magic,version,declared_payload_size,first_dsx_command_va,first_dsx_command_offset,header_to_command_delta,evidence
+0040D8FC,1,3D5C6BF2-69A3-11D0-B393-00A0C9055D8E,0040D944,004283EC,0042848F,00A3,27083417,00020001,00003BD8,004284AB,00BF,001C,original Sorteio.exe descriptor pointer plus byte-exact stream header; first command conBingo

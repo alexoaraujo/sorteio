@@ -714,5 +714,23 @@
     "runtime_receivers_confirmed": 0,
     "semantic_status": "PARTIAL",
     "promotion_to_resolved": false
-  }
+  },
+  "msderun_resource_stream": {
+    "status": "PASS_STATIC_FORMAT_LINK",
+    "hidden_vtable": "57212678",
+    "hidden_load": "57204EA7",
+    "hidden_init": "57204F62",
+    "persiststreaminit_vtable": "572126A0",
+    "persiststreaminit_load": "57204C4C",
+    "resource_descriptor": "0040D8FC",
+    "resource_pointer": "0040D944->004283EC",
+    "stream_header": "0042848F",
+    "magic": "27083417",
+    "version": "00020001",
+    "payload_size": "00003BD8",
+    "runtime_callsite_confirmed": false,
+    "abi_discrepancy": true
+  },
+  "objective9_static_status": "PASS_STATIC_FORMAT_LINK",
+  "objective9_runtime_status": "PENDING"
 }

@@ -1,0 +1,73 @@
+name: MSDERUN hidden Load and persistence stream analysis
+on:
+  push:
+    branches: [decompiler]
+    paths:
+      - ".github/workflows/07-msderun-load-init.yml"
+      - "decompiler/sorteio_original/MSDERUN.DLL"
+      - "decompiler/sorteio_original/Sorteio.exe"
+      - "decompiler/16_AUTOMACAO/MSDERUNLoadInit.java"
+      - "decompiler/16_AUTOMACAO/validate_msderun_load_init.py"
+      - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_MSDERUN_HIDDEN_VTABLE.csv"
+      - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_MSDERUN_PERSISTSTREAMINIT_VTABLE.csv"
+      - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_EMBEDDED_RESOURCE_STREAM_HEADER.csv"
+      - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_MSDERUN_LOAD_STREAM_CALLS.csv"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-load-init:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Download and verify Ghidra 12.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip \
+            -o "$RUNNER_TEMP/ghidra.zip"
+          echo "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67  $RUNNER_TEMP/ghidra.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/ghidra"
+          unzip -q "$RUNNER_TEMP/ghidra.zip" -d "$RUNNER_TEMP/ghidra"
+          headless="$(find "$RUNNER_TEMP/ghidra" -path "*/support/analyzeHeadless" -type f | head -1)"
+          test -n "$headless"
+          echo "GHIDRA_HEADLESS=$headless" >> "$GITHUB_ENV"
+      - name: Validate original PE vtables and embedded stream header
+        run: |
+          mkdir -p "$RUNNER_TEMP/msderun"
+          sha256sum decompiler/sorteio_original/MSDERUN.DLL decompiler/sorteio_original/Sorteio.exe > "$RUNNER_TEMP/msderun/source.sha256"
+          python decompiler/16_AUTOMACAO/validate_msderun_load_init.py \
+            --root . --out "$RUNNER_TEMP/msderun/static.json"
+      - name: Decompile exact MSDERUN methods
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 600s "$GHIDRA_HEADLESS" \
+            "$RUNNER_TEMP/msderun-project" MSDERUN \
+            -import decompiler/sorteio_original/MSDERUN.DLL \
+            -scriptPath decompiler/16_AUTOMACAO \
+            -analysisTimeoutPerFile 480 -max-cpu 2 \
+            -postScript MSDERUNLoadInit.java "$RUNNER_TEMP/msderun" \
+            -deleteProject
+      - name: Validate focused decompilation output
+        run: |
+          test -s "$RUNNER_TEMP/msderun/functions.tsv"
+          test -s "$RUNNER_TEMP/msderun/instructions.tsv"
+          test -s "$RUNNER_TEMP/msderun/pseudocode/57204EA7.c"
+          test -s "$RUNNER_TEMP/msderun/pseudocode/57204C4C.c"
+          grep -q "required_targets_decompiled" "$RUNNER_TEMP/msderun/complete.txt"
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: msderun-hidden-load-init-focused
+          path: "\${{ runner.temp }}/msderun/"
+          if-no-files-found: warn
+          retention-days: 90
