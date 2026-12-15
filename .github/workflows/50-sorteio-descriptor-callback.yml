@@ -26,6 +26,7 @@ jobs:
           python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v2.py | tee "$RUNNER_TEMP/descriptor-callback/v2.json"
           python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v3.py | tee "$RUNNER_TEMP/descriptor-callback/v3.json"
           python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v4.py | tee "$RUNNER_TEMP/descriptor-callback/v4.json"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v5.py | tee "$RUNNER_TEMP/descriptor-callback/v5.json"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: sorteio-descriptor-callback
