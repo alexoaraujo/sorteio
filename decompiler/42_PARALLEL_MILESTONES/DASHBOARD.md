@@ -97,3 +97,12 @@ Workflow57 49686487685 / job 153048993307 / artifact 16948256299 PASS_STATIC_VBP
 Seven VAs selected: 004A11E0, 004AA570, 004AAF50, 004AB930, 004A3EE0, 004A3230, 004A9530; 56 checks planned (8 per case), existing mock classes, no SQL execution or provider activation. A+B+C1+C2: 27 distinct VAs represented, 112 experimental checks planned, zero executed. Workflow55 supports C2, native local isolated authorized environment still required. Workflow56 revision c8d569814b8baedcac8c475906a8bd29cbaee525 run 49686952351 pending final readback. C2 covers 7 of remaining 20 C VAs, leaving 13 outside these native probes and basCONST declarations pending. No changes to original 1470-check harness, no new DSX or certifications. VBP consolidated static link coverage remains 132/142.
 
 C2 readback: PASS_WINDOWS_ABC_C2_PREFLIGHT, run 49686952351, job 153050614073, artifact 16949485878. Four lots staged, 112 checks planned, 0 executed. Logs and artifact metadata verified; ZIP not independently extracted. Native VB6 remains unverified; no functional certification or DSX promotion.
+
+
+## Lote C3 — inventário residual e revisão de contratos
+
+Releitura do Workflow56 run 49686952351: job 153050614073 PASS, artifact 16949485878 (327 bytes; SHA-256 sha256:291d86373e39a887f3d5ba1674a67b58232dafcda7782452f492a614963c1608). Logs confirmam parse PowerShell e preparação/hash dos bundles A, B, C1 e C2 em Windows; 112 verificações planejadas, zero executadas. Não houve compilação VB6. ZIP não foi extraído independentemente.
+
+Auditoria do inventário lógico de Lote C: 28/28 endereços. C1 representa 8 VAs e C2 representa 7; os 13 restantes foram inventariados em `vb6_native/lote_c3/manifest.json` (2 rotinas basRotinasBingo, 7 ADO adicionais, Main e CRIPTO). C3 está em `INVENTORIED_REQUIRES_CONTRACT_REVIEW`, com zero testes planejados até revisar os corpos e contratos. Atenção: ADO C3 inclui consultas/Recordsets e copybacks; não simular sem antes documentar parâmetros, ownership, Null/EOF, direção ByRef e erros. CRIPTO não terá chave adivinhada nem bypass.
+
+Total atual A+B+C1+C2: 27 VAs representados e 112 verificações planejadas, zero executadas. VBP consolidado mantém 132/142 vínculos estáticos, sem compilação. VB6.EXE/instalação SP6 não verificados; Workflow55 depende de runner self-hosted dedicado `sorteio-vb6-lab`, ainda não comprovado disponível. Arquivos certificados 0/18; avaliações originais 0/1470; Marco05 mantém 23 DSX pendentes e objetivos 6/7 abertos. Nenhuma promoção de evidência funcional.
