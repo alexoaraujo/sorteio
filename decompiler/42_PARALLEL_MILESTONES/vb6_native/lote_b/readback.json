@@ -1,0 +1,26 @@
+{
+  "status": "PASS_LOTE_B_PREPARATION",
+  "run": 49681678221,
+  "job": 153032358706,
+  "validated_commit": "eda485a72b011c822725558abac4fdc7721f65bb",
+  "initial_invalid_yaml_run": 49681632070,
+  "artifacts": [
+    {
+      "id": 16946681399,
+      "name": "native-vb6-preparation",
+      "digest": "sha256:989efb0e93a39f284de700e3cf1f6920b0fe7a4ca16da8250154bcb2b2921dfc"
+    },
+    {
+      "id": 16946566536,
+      "name": "native-vb6-lote-b-preparation",
+      "digest": "sha256:fa37075573a567765ec5887c3eca040a211ccbb84002b45b99ba30b8ae3eccd2"
+    }
+  ],
+  "helpers": 11,
+  "routines_represented": 9,
+  "checks_planned": 20,
+  "checks_executed": 0,
+  "certified_files": 0,
+  "original_vb6_evaluations": 0,
+  "scope": "job logs and artifact metadata verified; ZIP not independently extracted"
+}
