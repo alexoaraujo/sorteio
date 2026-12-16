@@ -1,0 +1,58 @@
+name: 56 - Windows native lab preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/42_PARALLEL_MILESTONES/vb6_native/**'
+      - '.github/workflows/55-sorteio-vb6-native-lab.yml'
+      - '.github/workflows/56-sorteio-native-windows-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Parse native runner with Windows PowerShell; do not execute compiler
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $script = Resolve-Path 'decompiler/42_PARALLEL_MILESTONES/vb6_native/run_native.ps1'
+          $tokens = $null
+          $errors = $null
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile($script.Path,[ref]$tokens,[ref]$errors)
+          if ($errors.Count) { throw ($errors | Out-String) }
+          $names = @($ast.ParamBlock.Parameters | ForEach-Object { $_.Name.VariablePath.UserPath })
+          if (($names -join ',') -ne 'VB6Exe,EvidenceDir,Lote') { throw 'Native runner parameter mismatch' }
+          Write-Output 'PASS_WINDOWS_POWERSHELL_PARSE'
+      - name: Prepare both native source bundles on Windows
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP 'native-windows-preflight'
+          New-Item -ItemType Directory -Path $root | Out-Null
+          python decompiler/42_PARALLEL_MILESTONES/vb6_native/prepare_native.py "$root/A"
+          if ($LASTEXITCODE -ne 0) { throw 'A preparation failed' }
+          python decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_b/prepare_lote_b.py "$root/B"
+          if ($LASTEXITCODE -ne 0) { throw 'B preparation failed' }
+          foreach ($lote in @('A','B')) {
+            $dir = Join-Path $root $lote
+            $j = Get-Content (Join-Path $dir 'preparation.json') -Raw | ConvertFrom-Json
+            $count = if ($lote -eq 'A') { 12 } else { 20 }
+            if ($j.status -ne 'PREPARED_NOT_COMPILED' -or $j.checks_planned -ne $count -or $j.certified_files -ne 0 -or $j.original_vb6_evaluations -ne 0) { throw 'Preparation metadata mismatch' }
+            foreach ($prop in $j.files.PSObject.Properties) {
+              $hash = (Get-FileHash (Join-Path $dir $prop.Name) -Algorithm SHA256).Hash.ToLowerInvariant()
+              if ($hash -cne $prop.Value) { throw 'Prepared file hash mismatch' }
+            }
+            Write-Output "PASS_WINDOWS_PREPARATION lote=$lote planned=$count executed=0"
+          }
+          @{status='PASS_WINDOWS_PREFLIGHT'; powershell=$PSVersionTable.PSVersion.ToString(); lots=2; checks_planned=32; checks_executed=0; certified_files=0; original_vb6_evaluations=0; compiler_installed_verified=$false} | ConvertTo-Json | Set-Content -Encoding utf8 "$root/result.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-windows-preflight
+          path: ${{ runner.temp }}/native-windows-preflight/result.json
+          if-no-files-found: error
