@@ -526,7 +526,11 @@
     "visual_native_jump_anchors": 104,
     "visual_manifest_target_matches": 104,
     "visual_manifest_object_matches": 104,
-    "visual_event_name_candidates": 50
+    "visual_event_name_candidates": 50,
+    "consolidated_vbp_modules": 69,
+    "consolidated_vbp_classes": 8,
+    "consolidated_vbp_routine_refs": 132,
+    "consolidated_vbp_run": 49686487685
   },
   "milestones": [
     {
@@ -577,7 +581,7 @@
       "priority": "P1",
       "name": "Tradução",
       "state": "PARTIAL",
-      "evidence": "113 candidatos/adaptadores históricos; sem promoção; 49591049852: Equivalence VBP 62 modules/8 classes, source paths present; no compilation or translation promotion.; workflow45 49593242378 PASS: 142 mapped routines; 132 existing source references, 114 mapped into equivalence VBP; 10 no existing source reference; no semantic promotion.; workflow45 49600507735: 10 routine entries without source references remain traced without translation; no semantic promotion."
+      "evidence": "113 candidatos/adaptadores históricos; sem promoção; 49591049852: Equivalence VBP 62 modules/8 classes, source paths present; no compilation or translation promotion.; workflow45 49593242378 PASS: 142 mapped routines; 132 existing source references, 114 mapped into equivalence VBP; 10 no existing source reference; no semantic promotion.; workflow45 49600507735: 10 routine entries without source references remain traced without translation; no semantic promotion.; workflow57 49686487685 PASS_STATIC_VBP_LINK_CONSOLIDATION: separate candidate 69 BAS/8 CLS, 132 mapped source refs, no lexical public procedure collision, not compiled."
     },
     {
       "id": "08",
@@ -1037,6 +1041,22 @@
         "certified_files": 0,
         "original_vb6_evaluations": 0
       }
+    },
+    "vbp_consolidation": {
+      "status": "PASS_STATIC_VBP_LINK_CONSOLIDATION",
+      "path": "decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/SorteioEquivalencia.consolidado.vbp",
+      "readback": "decompiler/42_PARALLEL_MILESTONES/vbp_consolidation/readback.json",
+      "run": 49686487685,
+      "job": 153048993307,
+      "artifact": 16948256299,
+      "baseline_modules": 62,
+      "expanded_modules": 69,
+      "classes": 8,
+      "baseline_routine_refs": 114,
+      "expanded_routine_refs": 132,
+      "missing_source_refs": 10,
+      "compiled": false,
+      "certified_files": 0
     }
   }
 }
