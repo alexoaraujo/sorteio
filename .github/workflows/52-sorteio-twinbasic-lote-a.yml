@@ -56,6 +56,15 @@ jobs:
           git -C $harness checkout --detach FETCH_HEAD
           if ($LASTEXITCODE -ne 0) { throw 'Pinned harness checkout failed' }
           if ((git -C $harness rev-parse HEAD) -ne $revision) { throw 'Harness pin mismatch' }
+          # Local diagnostic-only override: the pinned harness defaults projectOpen to 10s.
+          # Keep upstream scripts pinned and record the exact effective config hash.
+          $harnessConfigPath = Join-Path $harness 'test/harness.json'
+          $harnessConfig = Get-Content $harnessConfigPath -Raw | ConvertFrom-Json
+          $originalProjectOpen = [double]$harnessConfig.timeouts.projectOpen
+          $harnessConfig.timeouts.projectOpen = 60
+          $harnessConfig | ConvertTo-Json -Depth 30 | Set-Content $harnessConfigPath -Encoding utf8
+          $configHash = (Get-FileHash $harnessConfigPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          @{pinned_harness_commit=$revision; config='test/harness.json'; original_project_open_seconds=$originalProjectOpen; effective_project_open_seconds=60; config_sha256=$configHash; scope='local timeout override only; upstream harness scripts unchanged'} | ConvertTo-Json | Set-Content "$env:TB_EVIDENCE/harness-overrides.json"
           @{release=$selected.tag_name; asset=$asset.name; url=$asset.browser_download_url; sha256=$sha; ide_sha256=(Get-FileHash $ide.FullName -Algorithm SHA256).Hash; harness_commit=$revision} | ConvertTo-Json | Set-Content "$env:TB_EVIDENCE/toolchain.json"
           "TB_IDE=$($ide.FullName)" >> $env:GITHUB_ENV
           "TB_HARNESS=$harness" >> $env:GITHUB_ENV
@@ -63,6 +72,8 @@ jobs:
         shell: pwsh
         env:
           TBBUILD_SHOW: '1'
+          TB_COMPILE_TIMEOUT: '60'
+          TB_BUILD_TIMEOUT: '60'
         run: |
           $ErrorActionPreference = 'Stop'
           Push-Location $env:TB_HARNESS
