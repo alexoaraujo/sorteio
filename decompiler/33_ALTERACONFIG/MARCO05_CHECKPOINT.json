@@ -194,7 +194,11 @@
   },
   "revision11": {
     "state": "PARTIAL",
-    "ci": "PENDING",
+    "ci": "PASS",
+    "run_id": 49395767234,
+    "artifact_id": 16809773386,
+    "github_digest": "sha256:cd111ea4404b0c306c732c59b381d56c5bec8396d0eeeabb1e6a34c519aef620",
+    "work_readback": "MARCO05_WORK_STATIC.json",
     "evidence": "MARCO05_REV11_NAMESPACE_UNWIND.json",
     "registry_application_sites": 20,
     "shared_namespace_default": "LOTO",
