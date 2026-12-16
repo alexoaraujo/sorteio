@@ -33,6 +33,31 @@ jobs:
               assert (p/name).is_file()
           print('PASS_NATIVE_PREPARATION: 3 helpers, 12 planned, zero executed')
           PY
+      - name: Prepare Lote B and verify staged files only
+        run: |
+          python3 decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_b/prepare_lote_b.py "$RUNNER_TEMP/native-lote-b"
+          python3 - "$RUNNER_TEMP/native-lote-b" <<'PY'
+          import hashlib, json, pathlib, re, sys
+          p = pathlib.Path(sys.argv[1])
+          j = json.loads((p/'preparation.json').read_text())
+          assert j['checks_planned'] == 20 and j['checks_executed'] == j['certified_files'] == 0
+          assert j['helper_functions_and_subs'] == 11 and j['original_routines_represented'] == 9
+          for n,h in j['files'].items():
+              assert hashlib.sha256((p/n).read_bytes()).hexdigest() == h
+          for n in re.findall(r'^Module=.*; (.+)
+        with:
+          name: native-vb6-preparation
+          path: ${{ runner.temp }}/native-probe
+          if-no-files-found: error
+,(p/'LoteBProbe.vbp').read_text(encoding='cp1252'),re.M):
+              assert (p/n).is_file()
+          print('PASS_LOTE_B_PREPARATION: 11 helpers, 20 planned, zero executed')
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-vb6-lote-b-preparation
+          path: ${{ runner.temp }}/native-lote-b
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: native-vb6-preparation
