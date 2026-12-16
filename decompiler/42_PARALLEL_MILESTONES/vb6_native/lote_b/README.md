@@ -1,0 +1,3 @@
+# Lote B — preparação VB6 isolada
+Dois módulos existentes copiados integralmente (apenas codificação/CRLF), 11 helpers relativos a nove rotinas originais, 20 verificações planejadas. Fixtures sintéticas e data fixa; sem consulta ao banco, controles, COM, relógio real ou aplicação original. Os testes verificam somente contratos parciais, não fechamento de formulários, getters, alias, cursores reais ou autorização.
+Execute prepare_lote_b.py em um diretório novo; o VBP gerado requer instalação autorizada do VB6. Não contabilizar os testes como parte dos 1470 originais. Nenhuma certificação de arquivo.
