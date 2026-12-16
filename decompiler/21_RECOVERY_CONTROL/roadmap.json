@@ -1109,7 +1109,7 @@
       "certified_files": 0
     },
     "lote_c3": {
-      "status": "INVENTORIED_REQUIRES_CONTRACT_REVIEW",
+      "status": "SOURCE_REVIEWED_CONTRACT_GAPS_RECORDED",
       "path": "decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c3",
       "original_routines_total": 28,
       "c1_routines_represented": 8,
@@ -1119,7 +1119,7 @@
       "checks_executed": 0,
       "certified_files": 0,
       "original_vb6_evaluations": 0,
-      "scope": "remaining query/recordset binders, copybacks, startup Main and legacy transform; no semantics or tests asserted before body/contract review",
+      "scope": "13 remaining routines source-reviewed; contract gaps documented; tests not yet specified or executed",
       "readback": {
         "status": "PASS_WINDOWS_ABC_C2_PREFLIGHT",
         "run": 49690285362,
@@ -1141,7 +1141,7 @@
         "status": "SOURCE_REVIEWED_CONTRACT_GAPS_RECORDED",
         "manifest": "decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c3/manifest.json",
         "source_files_reviewed": 6,
-        "reviewed_commit": "8b8e9991de98a6aaa0e8d61da7017c9e2d05bf79",
+        "reviewed_commit": "4a7cc2cb904795f649d00b511e24d3286f5714c0",
         "checks_planned": 0,
         "checks_executed": 0,
         "compiled": false,
@@ -1157,7 +1157,8 @@
           "004AE070 contains only ASCII hex stage, not complete CRIPTO",
           "004A5D70: sp_EfetivaCompraCartelas uses four input parameters and cached execution; native Variant return/error handler absent; creation/reuse flag Variant subtypes differ (Boolean vs Integer) and require native call-site corroboration."
         ]
-      }
+      },
+      "compiled": false
     }
   }
 }
