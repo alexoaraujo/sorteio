@@ -919,9 +919,10 @@
         "executed": false,
         "supported_lots": [
           "A",
-          "B"
+          "B",
+          "C"
         ],
-        "checks_planned": 32,
+        "checks_planned": 56,
         "local_execution_preferred": true,
         "repository_public": true
       },
@@ -977,6 +978,18 @@
         "compiler_installed_verified": false,
         "certified_files": 0,
         "original_vb6_evaluations": 0
+      },
+      "lote_c": {
+        "status": "PREPARATION_CI_PENDING",
+        "manifest": "decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c/manifest.json",
+        "inventory_routines": 28,
+        "selected_helpers": 8,
+        "routines_represented": 8,
+        "checks_planned": 24,
+        "checks_executed": 0,
+        "run": 49683860502,
+        "workflow_commit": "250154c77f4e8b6ab2e248a6dfe0fac0f6489e21",
+        "certified_files": 0
       }
     }
   }
