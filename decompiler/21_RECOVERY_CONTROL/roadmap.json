@@ -1092,6 +1092,19 @@
       "missing_source_refs": 10,
       "compiled": false,
       "certified_files": 0
+    },
+    "lote_c3": {
+      "status": "INVENTORIED_REQUIRES_CONTRACT_REVIEW",
+      "path": "decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c3",
+      "original_routines_total": 28,
+      "c1_routines_represented": 8,
+      "c2_routines_represented": 7,
+      "remaining_routines_inventoried": 13,
+      "checks_planned": 0,
+      "checks_executed": 0,
+      "certified_files": 0,
+      "original_vb6_evaluations": 0,
+      "scope": "remaining query/recordset binders, copybacks, startup Main and legacy transform; no semantics or tests asserted before body/contract review"
     }
   }
 }
