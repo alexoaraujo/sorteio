@@ -1,0 +1,68 @@
+{
+  "status": "PLANNED",
+  "scope": "synthetic ADO command metadata, cache and injected failure only; no SQL execution or original program",
+  "cases": [
+    {
+      "va": "004A11E0",
+      "name": "sp_NovaRodada",
+      "source": "basBindersComandoRecuperados.bas"
+    },
+    {
+      "va": "004AA570",
+      "name": "sp_InterrompeRodada",
+      "source": "basBindersComandoRecuperados.bas"
+    },
+    {
+      "va": "004AAF50",
+      "name": "sp_RestartaVendaRodada",
+      "source": "basBindersComandoRecuperados.bas"
+    },
+    {
+      "va": "004AB930",
+      "name": "sp_AtuTempoRodada",
+      "source": "basBindersComandoRecuperados.bas"
+    },
+    {
+      "va": "004A3EE0",
+      "name": "sp_FinalizaRodada",
+      "source": "basFinalizaRodadaRecuperado.bas"
+    },
+    {
+      "va": "004A3230",
+      "name": "sp_AtualizaSituacaoProgramacao",
+      "source": "basBindersAuxiliaresRecuperados.bas"
+    },
+    {
+      "va": "004A9530",
+      "name": "sp_AtuStatusRodada",
+      "source": "basBindersAuxiliaresRecuperados.bas"
+    }
+  ],
+  "checks_per_case": [
+    "metadata",
+    "initial-params",
+    "creation",
+    "identity",
+    "reuse-params",
+    "reuse-order",
+    "reuse-count",
+    "error-no-retry"
+  ],
+  "checks_planned": 56,
+  "classes": [
+    "clsAdoFabricaMock.cls",
+    "clsAdoComandoMock.cls",
+    "clsAdoParametrosMock.cls",
+    "clsAdoParametroMock.cls",
+    "clsAdoRecordsetMock.cls",
+    "clsAdoFieldsMock.cls",
+    "clsAdoFieldMock.cls"
+  ],
+  "modules": [
+    "basBindersComandoRecuperados.bas",
+    "basFinalizaRodadaRecuperado.bas",
+    "basBindersAuxiliaresRecuperados.bas"
+  ],
+  "original_vb6_evaluations": 0,
+  "certified_files": 0
+}
