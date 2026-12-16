@@ -85,3 +85,5 @@ Unified run_native.ps1 now supports A/B, strict ordered markers, PE32 checks, UT
 ## Native C1 extension
 
 Lote C: 28 VAs reconciled by logical owner; eight isolated scalar/string helpers selected from five BAS source files, 24 planned checks, no SQL execution, COM, authorization or original application. A+B+C1 = 20 VAs represented, 56 planned checks, zero executed. Workflow55 accepts A/B/C; Workflow56 revision 250154c77f4e8b6ab2e248a6dfe0fac0f6489e21 run 49683860502 pending readback. Main VBP not consolidated; VB6 installation not verified, 0/1470 original evaluations and 0 certified files. Marco05 unchanged, 23 DSX pending, objectives 6/7 OPEN. Lote C residual 20 VAs plus basCONST declarations.
+
+Workflow56 A/B/C1 readback: PASS_WINDOWS_ABC_PREFLIGHT, run 49683860502, job 153039997531, artifact 16946948077. 28 C VAs reconciled, 8 selected, 24 C checks planned; total 56 planned, 0 executed. Logs and artifact metadata checked, ZIP not independently extracted. Native compiler installation remains unverified; no main VBP consolidation or certification.
