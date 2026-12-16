@@ -1,6 +1,6 @@
 {
-  "status": "INVENTORIED_REQUIRES_CONTRACT_REVIEW",
-  "scope": "Remaining 13 logical Lote C routines not represented in C1/C2 probes. Inventory only; no tests or behavior inferred. No production SQL, COM activation, original application, cryptographic secrets or authorization bypass.",
+  "status": "SOURCE_REVIEWED_CONTRACT_GAPS_RECORDED",
+  "scope": "13 remaining routines source-reviewed; gaps documented; no executable test contracts or tests claimed pending caller/native evidence",
   "original_routines_total": 28,
   "c1_represented": 8,
   "c2_represented": 7,
@@ -220,6 +220,7 @@
     "checks_executed": 0,
     "compiled": false,
     "certified_files": 0,
-    "original_vb6_evaluations": 0
+    "original_vb6_evaluations": 0,
+    "reviewed_source_files_count": 6
   }
 }
