@@ -24,3 +24,7 @@ O executor aceita `-Lote A` (12 verificações) e `-Lote B` (20 verificações),
 .\run_native.ps1 -VB6Exe $env:SORTEIO_VB6_EXE -EvidenceDir 'C:\Lab\native-A-01' -Lote A
 .\run_native.ps1 -VB6Exe $env:SORTEIO_VB6_EXE -EvidenceDir 'C:\Lab\native-B-01' -Lote B
 ```
+
+## Extensão C1
+
+`run_native.ps1 -Lote C` prepara e, somente com compilador autorizado, executa 24 verificações de oito helpers selecionados. A/B/C totalizam 56 verificações experimentais planejadas e 20 VAs representadas; não integram as 1470 originais. Lote C total 28 VAs reconciliadas, 20 fora deste recorte e basCONST sem denominador. Consulte [manifesto](lote_c/manifest.json). Workflow55 aceita A/B/C, preferindo execução local isolada. Workflow56 estendido para preparação dos três lotes. Nenhum VBP principal consolidado neste recorte.
