@@ -1,0 +1,23 @@
+{
+  "status": "PASS_WINDOWS_ABC_C2_PREFLIGHT",
+  "run": 49686952351,
+  "job": 153050614073,
+  "validated_commit": "c8d569814b8baedcac8c475906a8bd29cbaee525",
+  "artifacts": [
+    {
+      "id": 16949485878,
+      "name": "native-windows-preflight",
+      "size": 327,
+      "digest": "sha256:291d86373e39a887f3d5ba1674a67b58232dafcda7782452f492a614963c1608"
+    }
+  ],
+  "scope": "Windows PowerShell syntax, source staging, manifest and hashes; logs and artifact metadata verified, ZIP not independently extracted",
+  "c2_routines": 7,
+  "c2_planned": 56,
+  "total_routines_represented": 27,
+  "total_checks_planned": 112,
+  "checks_executed": 0,
+  "original_vb6_evaluations": 0,
+  "certified_files": 0,
+  "compiled": false
+}
