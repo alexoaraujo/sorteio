@@ -875,9 +875,20 @@
           "conclusion": "WebView2 131.0.2903.86 is installed; IDE process absent at post-failure capture. Root cause of IDE launch/debug-port failure remains unknown."
         },
         "bootstrap_fix": {
-          "commit": "ff5cc5f106dbe0a4bf0b4428eb7cf6e05131e4ca",
-          "status": "REDUNDANT_OVERRIDE_REMOVED",
-          "correction": "Pinned tbbroker.mjs already passes TB_BROKER=off to tbbuild internally; workflow-level override had no expected effect and was removed in 3f576e22966cff8bcdf136b0abec2c16db91913c"
+          "status": "CORRECTED_DIAGNOSIS",
+          "note": "tbbroker.mjs itself passes TB_BROKER=off to tbbuild; external workflow override was redundant and removed",
+          "removal_commit": "3f576e22966cff8bcdf136b0abec2c16db91913c"
+        },
+        "retry": {
+          "run": 49698575760,
+          "job": 153089919097,
+          "artifact": 16953053464,
+          "artifact_sha256": "e01432673e758bd8ec4847fa36ad833096e6151ac69c7aeb5dd076d763e7179d",
+          "conclusion": "failure",
+          "bootstrap": "the IDE never exposed a debug port",
+          "compile_step": "skipped",
+          "checks_executed": 0,
+          "evidence": "full job log and ZIP independently inspected; same WebView2 131.0.2903.86 installed; no IDE process at post-failure capture"
         }
       },
       "checks_executed": 0,
@@ -889,6 +900,16 @@
         "stage": "Bootstrap documented compiler harness",
         "compile_step": "NOT_REACHED",
         "note": "Run includes a redundant environment override; no diagnostic credit is assigned to it."
+      },
+      "next_diagnostic": {
+        "commit": "6dba53243b0c6f1e49afe75e5326b14e2c92324c",
+        "run": 49698918132,
+        "status": "IN_PROGRESS",
+        "changes": [
+          "TBBUILD_SHOW=1 to bypass private-desktop launcher for diagnostic retry",
+          "capture Win32 process command lines and recent Application Error/Windows Error Reporting/SideBySide/.NET Runtime events"
+        ],
+        "compile_step": "NOT_YET_OBSERVED"
       }
     },
     "native_compiler": {
