@@ -1141,7 +1141,7 @@
         "status": "SOURCE_REVIEWED_CONTRACT_GAPS_RECORDED",
         "manifest": "decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c3/manifest.json",
         "source_files_reviewed": 6,
-        "reviewed_commit": "10525057303c1cf5a64452b6369aee24f87334be",
+        "reviewed_commit": "8b8e9991de98a6aaa0e8d61da7017c9e2d05bf79",
         "checks_planned": 0,
         "checks_executed": 0,
         "compiled": false,
@@ -1154,7 +1154,8 @@
           "004A25E0 returns Clone(-1); ownership/lifetime open",
           "004A7BA0 writes Date before reading status; Null status maps to -1",
           "004ACC40 is synthetic state loader, not full Main",
-          "004AE070 contains only ASCII hex stage, not complete CRIPTO"
+          "004AE070 contains only ASCII hex stage, not complete CRIPTO",
+          "004A5D70: sp_EfetivaCompraCartelas uses four input parameters and cached execution; native Variant return/error handler absent; creation/reuse flag Variant subtypes differ (Boolean vs Integer) and require native call-site corroboration."
         ]
       }
     }
