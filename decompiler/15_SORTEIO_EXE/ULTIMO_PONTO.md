@@ -810,3 +810,7 @@ Readback final: Workflow54 PASS ISO9660_READ_ONLY_CHECK (49681287553/15303098671
 ## Native A/B Windows preflight
 
 Unified run_native.ps1 now supports A/B, strict ordered markers, PE32 checks, UTF-8 runner env and non-reserved argument variable. Workflow55 supports both independently but remains unexecuted; public repo/default main, prefer isolated local VM rather than persistent self-hosted runner. Workflow56 PASS 49682336427 / job 153034672985 / artifact 16946652224: PowerShell parse and A/B source preparation on Windows, 32 planned, 0 executed. Logs and artifact metadata checked; ZIP not independently extracted. VB6 not installed/verified; no original evaluations or certifications, Marco06/10 still blocked; 23 DSX pending and original objectives6/7 OPEN.
+
+## Native C1 extension
+
+Lote C: 28 VAs reconciled by logical owner; eight isolated scalar/string helpers selected from five BAS source files, 24 planned checks, no SQL execution, COM, authorization or original application. A+B+C1 = 20 VAs represented, 56 planned checks, zero executed. Workflow55 accepts A/B/C; Workflow56 revision 250154c77f4e8b6ab2e248a6dfe0fac0f6489e21 run 49683860502 pending readback. Main VBP not consolidated; VB6 installation not verified, 0/1470 original evaluations and 0 certified files. Marco05 unchanged, 23 DSX pending, objectives 6/7 OPEN. Lote C residual 20 VAs plus basCONST declarations.
