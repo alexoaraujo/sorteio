@@ -876,6 +876,18 @@
         "checks_executed": 0,
         "certified_files": 0,
         "original_vb6_evaluations": 0
+      },
+      "media": {
+        "edition": "Visual Basic 6.0 Professional ENU October 1998",
+        "candidate_filename": "VBP600ENU1.iso",
+        "source": "user-supplied Internet Archive link",
+        "workflow": ".github/workflows/54-sorteio-vb6-media-preflight.yml",
+        "workflow_commit": "e49c933c3475512f4db664a66226db91db2fa2e4",
+        "status": "PENDING_READBACK",
+        "official_hash_verified": false,
+        "license_verified": false,
+        "installer_executed": false,
+        "compiler_installed": false
       }
     }
   }
