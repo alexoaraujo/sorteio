@@ -29,7 +29,7 @@ jobs:
           $names = @($ast.ParamBlock.Parameters | ForEach-Object { $_.Name.VariablePath.UserPath })
           if (($names -join ',') -ne 'VB6Exe,EvidenceDir,Lote') { throw 'Native runner parameter mismatch' }
           Write-Output 'PASS_WINDOWS_POWERSHELL_PARSE'
-      - name: Prepare all three native source bundles on Windows
+      - name: Prepare all four native source bundles on Windows
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
@@ -41,10 +41,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'B preparation failed' }
           python decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c/prepare_lote_c.py "$root/C"
           if ($LASTEXITCODE -ne 0) { throw 'C preparation failed' }
-          foreach ($lote in @('A','B','C')) {
+          python decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c2/prepare_lote_c2.py "$root/C2"
+          if ($LASTEXITCODE -ne 0) { throw 'C2 preparation failed' }
+          foreach ($lote in @('A','B','C','C2')) {
             $dir = Join-Path $root $lote
             $j = Get-Content (Join-Path $dir 'preparation.json') -Raw | ConvertFrom-Json
-            $count = switch ($lote) { 'A' {12} 'B' {20} 'C' {24} }
+            $count = switch ($lote) { 'A' {12} 'B' {20} 'C' {24} 'C2' {56} }
             if ($j.status -ne 'PREPARED_NOT_COMPILED' -or $j.checks_planned -ne $count -or $j.certified_files -ne 0 -or $j.original_vb6_evaluations -ne 0) { throw 'Preparation metadata mismatch' }
             foreach ($prop in $j.files.PSObject.Properties) {
               $hash = (Get-FileHash (Join-Path $dir $prop.Name) -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -52,7 +54,7 @@ jobs:
             }
             Write-Output "PASS_WINDOWS_PREPARATION lote=$lote planned=$count executed=0"
           }
-          @{status='PASS_WINDOWS_PREFLIGHT'; powershell=$PSVersionTable.PSVersion.ToString(); lots=3; checks_planned=56; checks_executed=0; certified_files=0; original_vb6_evaluations=0; compiler_installed_verified=$false} | ConvertTo-Json | Set-Content -Encoding utf8 "$root/result.json"
+          @{status='PASS_WINDOWS_PREFLIGHT'; powershell=$PSVersionTable.PSVersion.ToString(); lots=4; checks_planned=112; checks_executed=0; certified_files=0; original_vb6_evaluations=0; compiler_installed_verified=$false} | ConvertTo-Json | Set-Content -Encoding utf8 "$root/result.json"
       - uses: actions/upload-artifact@v7
         with:
           name: native-windows-preflight
