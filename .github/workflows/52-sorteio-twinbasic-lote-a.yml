@@ -26,7 +26,7 @@ jobs:
           python decompiler/42_PARALLEL_MILESTONES/twinbasic/prepare_probe.py "$env:RUNNER_TEMP/lote-a-probe" | Tee-Object "$out/source.json"
           if ($LASTEXITCODE -ne 0) { throw 'Probe source preparation failed' }
           "TB_EVIDENCE=$out" >> $env:GITHUB_ENV
-      - name: Download official twinBASIC release and pinned documented harness
+      - name: Download official twinBASIC beta-x-1061 A/B release and pinned documented harness
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -34,11 +34,11 @@ jobs:
           $releases = Invoke-RestMethod -Headers $headers -Uri 'https://api.github.com/repos/twinbasic/twinbasic/releases?per_page=10'
           $selected = $null
           foreach ($release in $releases) {
-            if ($release.draft) { continue }
+            if ($release.draft -or $release.tag_name -ne 'beta-x-1061') { continue }
             $asset = $release.assets | Where-Object { $_.name -match '^twinBASIC_IDE_.*\.zip$' } | Select-Object -First 1
             if ($asset) { $selected = $release; break }
           }
-          if (!$selected -or !$asset) { throw 'Official compiler ZIP not found' }
+          if (!$selected -or !$asset) { throw 'Pinned A/B compiler release beta-x-1061 not found' }
           $zip = Join-Path $env:RUNNER_TEMP $asset.name
           Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip
           $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
