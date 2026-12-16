@@ -1,0 +1,118 @@
+{
+  "status": "INVENTORIED_REQUIRES_CONTRACT_REVIEW",
+  "scope": "Remaining 13 logical Lote C routines not represented in C1/C2 probes. Inventory only; no tests or behavior inferred. No production SQL, COM activation, original application, cryptographic secrets or authorization bypass.",
+  "original_routines_total": 28,
+  "c1_represented": 8,
+  "c2_represented": 7,
+  "remaining": 13,
+  "checks_planned": 0,
+  "checks_executed": 0,
+  "certified_files": 0,
+  "original_vb6_evaluations": 0,
+  "cases": [
+    {
+      "va": "00485DD0",
+      "owner": "basRotinasBingo.bas",
+      "name": "Proc_5_0_485DD0",
+      "source": "02_CODIGO/ROTINAS/basRotinasBingoRecuperado.bas",
+      "status": "parcial",
+      "next": "recover contract and side effects"
+    },
+    {
+      "va": "00487650",
+      "owner": "basRotinasBingo.bas",
+      "name": "Proc_5_3_487650",
+      "source": "02_CODIGO/ROTINAS/basRotinasBingoRecuperado.bas",
+      "status": "parcial",
+      "next": "recover contract and side effects"
+    },
+    {
+      "va": "0049EF10",
+      "owner": "ADO",
+      "name": "sp_SORTEIO",
+      "source": "02_CODIGO/ADO/basAdoCopybacksRecuperados.bas",
+      "status": "parcial",
+      "next": "review parameter/copyback contract"
+    },
+    {
+      "va": "004A1DE0",
+      "owner": "ADO",
+      "name": "Dt_Servidor",
+      "source": "02_CODIGO/ADO/basBindersConsultaRecuperados.bas",
+      "status": "adaptador_caminho_normal",
+      "next": "review recordset shape and null/error behavior"
+    },
+    {
+      "va": "004A25E0",
+      "owner": "ADO",
+      "name": "rsPausa",
+      "source": "02_CODIGO/ADO/basBindersConsultaRecuperados.bas",
+      "status": "adaptador_caminho_normal",
+      "next": "review recordset shape and null/error behavior"
+    },
+    {
+      "va": "004A4860",
+      "owner": "ADO",
+      "name": "sp_AtuInfoRodada_Config",
+      "source": "02_CODIGO/ADO/basAdoCopybacksRecuperados.bas",
+      "status": "parcial",
+      "next": "review parameter/copyback contract"
+    },
+    {
+      "va": "004A5D70",
+      "owner": "ADO",
+      "name": "sp_CompraCartelas",
+      "source": "02_CODIGO/ADO/basBindersAuxiliaresRecuperados.bas",
+      "status": "parcial",
+      "next": "review parameters and side effects"
+    },
+    {
+      "va": "004A7190",
+      "owner": "ADO",
+      "name": "rsAcompProgramacao",
+      "source": "02_CODIGO/ADO/basBindersConsultaRecuperados.bas",
+      "status": "adaptador_caminho_normal",
+      "next": "review recordset shape and null/error behavior"
+    },
+    {
+      "va": "004A7BA0",
+      "owner": "ADO",
+      "name": "VerStatusRodada",
+      "source": "02_CODIGO/ADO/basBindersConsultaRecuperados.bas",
+      "status": "adaptador_caminho_normal",
+      "next": "review scalar return and error behavior"
+    },
+    {
+      "va": "004A8C20",
+      "owner": "ADO",
+      "name": "rsQtJogadorRodada",
+      "source": "02_CODIGO/ADO/basBindersConsultaRecuperados.bas",
+      "status": "adaptador_caminho_normal",
+      "next": "review recordset shape and null/error behavior"
+    },
+    {
+      "va": "004AC310",
+      "owner": "ADO",
+      "name": "rsInfoRodadaAtual",
+      "source": "02_CODIGO/ADO/basBindersConsultaRecuperados.bas",
+      "status": "adaptador_caminho_normal",
+      "next": "review recordset shape and null/error behavior"
+    },
+    {
+      "va": "004ACC40",
+      "owner": "INICIALIZACAO",
+      "name": "Main",
+      "source": "02_CODIGO/INICIALIZACAO/basInicializacaoRecuperada.bas",
+      "status": "parcial",
+      "next": "review startup order and global state without launching original app"
+    },
+    {
+      "va": "004AE070",
+      "owner": "ROTINAS",
+      "name": "CRIPTO",
+      "source": "02_CODIGO/ROTINAS/basHexLegadoRecuperado.bas",
+      "status": "parcial",
+      "next": "document exact reversible transform; no secret/key guessing"
+    }
+  ]
+}
