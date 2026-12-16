@@ -1,0 +1,58 @@
+{
+  "scope": "C1 isolated formatting and description helpers; no SQL execution, COM, original application, cryptography or authorization",
+  "original_routines_total": 28,
+  "selected": [
+    {
+      "va": "00486EA0",
+      "owner": "basRotinasBingo.bas",
+      "source": "ROTINAS/basRotinasBingoRecuperado.bas",
+      "name": "DescJogadaRecuperada"
+    },
+    {
+      "va": "004872C0",
+      "owner": "basRotinasBingo.bas",
+      "source": "ROTINAS/basRotinasBingoRecuperado.bas",
+      "name": "DescTipoRodadaRecuperada"
+    },
+    {
+      "va": "004ADD10",
+      "owner": "Rotinas.bas",
+      "source": "ROTINAS/basRotinasFormatacaoRecuperada.bas",
+      "name": "StrZeroRecuperado"
+    },
+    {
+      "va": "004AF690",
+      "owner": "Rotinas.bas",
+      "source": "ROTINAS/basRotinasFormatacaoRecuperada.bas",
+      "name": "PadZeroRecuperado"
+    },
+    {
+      "va": "004AE990",
+      "owner": "Rotinas.bas",
+      "source": "ROTINAS/basFSQLRecuperado.bas",
+      "name": "FSQLRecuperado"
+    },
+    {
+      "va": "00481A90",
+      "owner": "RotinasSQL.bas",
+      "source": "ROTINAS_SQL/basConfiguracaoVersaoRecuperado.bas",
+      "name": "ClassificarTagSQL"
+    },
+    {
+      "va": "00483880",
+      "owner": "RotinasSQL.bas",
+      "source": "ROTINAS_SQL/basConfiguracaoVersaoRecuperado.bas",
+      "name": "TextoVersao"
+    },
+    {
+      "va": "004833F0",
+      "owner": "RotinasSQL.bas",
+      "source": "ROTINAS_SQL/basFormataDataRecuperada.bas",
+      "name": "FormataDataRecuperada"
+    }
+  ],
+  "checks_planned": 24,
+  "checks_executed": 0,
+  "certified_files": 0,
+  "original_vb6_evaluations": 0
+}
