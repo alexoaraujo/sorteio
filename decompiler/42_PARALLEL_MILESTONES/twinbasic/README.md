@@ -15,3 +15,8 @@ As duas tentativas com `TBBUILD_SHOW=1` avançaram além da falha anterior de po
 
 ## Rerun 49700365349 — 2026-12-16
 Os runs 49700365349, incluindo o rerun solicitado, repetiram o mesmo bloqueio após 60 segundos: o IDE não abriu o projeto temporário e o serviço permaneceu em `{%GeneralStatusUnavailable}`. Como WebView2 está instalado e o CDP já é alcançável em tentativas anteriores, o risco agora é de inicialização intermitente do IDE/estado residual do runner, não ausência de runtime. O workflow foi corrigido para ampliar os limites de projeto/compile/build para 90 segundos e executar até duas tentativas do bootstrap, encerrando processos twinBASIC/WebView2 remanescentes antes da retry. Os scripts e o commit upstream fixado não são modificados.
+
+
+## A/B de isolamento de versão — próxima tentativa
+A execução 49700365349 confirmou 60/60 leituras CDP bem-sucedidas, mas `tB Services` permaneceu `{%GeneralStatusUnavailable}`, sem projeto, arquivos ou compilação. WebView2 131.0.2903.86 foi encontrado instalado; a coleta posterior não encontrou processo twinBASIC nem eventos filtrados de Application Error/WER/SideBySide/.NET Runtime. O override local de `projectOpen=60s` foi aplicado e seu SHA-256 registrado (`fd0b33ca41b7fb9c529fc8610c8c52b4f72196f4305ffffe1415d083bcbf79d1`), sem alterar o resultado.
+Próxima experiência: manter runner, harness, projeto e timeouts iguais e trocar somente o IDE de beta-x-1062 para beta-x-1061. Trata-se de A/B de versão, não de correção presumida. Se 1061 também falhar com o mesmo estado, a hipótese de regressão específica da 1062 perde força; se funcionar, será evidência comparativa, ainda sem certificação de compatibilidade.
