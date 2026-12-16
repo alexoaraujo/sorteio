@@ -835,9 +835,29 @@
       "workflow": ".github/workflows/52-sorteio-twinbasic-lote-a.yml",
       "source_commit": "12cdcfc26431a2977f1730bec66be0c6e9b69502",
       "harness_commit": "0c98fbfd6514222a537dc6d6b7ae07a5225ec4b8",
-      "status": "PENDING_READBACK",
+      "status": "FAILED_BOOTSTRAP",
       "certified_files": 0,
-      "original_vb6_evaluations": 0
+      "original_vb6_evaluations": 0,
+      "readback": {
+        "run": 49677090914,
+        "job": 153016247754,
+        "artifact": 16944106856,
+        "conclusion": "failure",
+        "release": "BETA 1062",
+        "error": "the IDE never exposed a debug port",
+        "checks_executed": 0
+      }
+    },
+    "native_compiler": {
+      "status": "PREPARATION_CI_PENDING",
+      "workflow": ".github/workflows/53-sorteio-native-preflight.yml",
+      "run": 49680318166,
+      "source_commit": "0363c5041de7c2dae8f2aef8cfbb693a9bfb840b",
+      "scope": "three isolated helper functions; 12 planned smoke checks",
+      "install_verified": false,
+      "entitlement_verified": false,
+      "original_vb6_evaluations": 0,
+      "certified_files": 0
     }
   }
 }
