@@ -68,6 +68,45 @@ jobs:
             node scripts/tbbroker.mjs install 2>&1 | Tee-Object "$env:TB_EVIDENCE/broker.log"
             if ($LASTEXITCODE -ne 0) { throw 'Harness bootstrap failed' }
           } finally { Pop-Location }
+      - name: Capture WebView2 and IDE startup diagnostics
+        if: always()
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $roots = @(
+            (Join-Path $env:ProgramFiles 'Microsoft\EdgeWebView\Application'),
+            (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\EdgeWebView\Application')
+          ) | Where-Object { $_ -and (Test-Path $_) }
+          $runtimes = foreach ($root in $roots) {
+            Get-ChildItem $root -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+              $exe = Join-Path $_.FullName 'msedgewebview2.exe'
+              if (Test-Path $exe) {
+                [pscustomobject]@{ version=$_.Name; executable=$exe; fileVersion=(Get-Item $exe).VersionInfo.FileVersion }
+              }
+            }
+          }
+          $uninstall = @(
+            'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+            'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          )
+          $apps = foreach ($key in $uninstall) {
+            Get-ItemProperty $key -ErrorAction SilentlyContinue |
+              Where-Object { $_.DisplayName -match 'WebView2|Edge' } |
+              Select-Object DisplayName,DisplayVersion,InstallLocation
+          }
+          $ideProcesses = Get-Process twinBASIC -ErrorAction SilentlyContinue |
+            Select-Object Id,ProcessName,StartTime,Path
+          [pscustomobject]@{
+            os=[System.Environment]::OSVersion.VersionString
+            programFiles=$env:ProgramFiles
+            programFilesX86=${env:ProgramFiles(x86)}
+            webView2Runtimes=@($runtimes)
+            relatedInstalledApps=@($apps)
+            ideProcesses=@($ideProcesses)
+            idePath=$env:TB_IDE
+            ideExists=[bool]($env:TB_IDE -and (Test-Path $env:TB_IDE))
+          } | ConvertTo-Json -Depth 5 | Set-Content "$env:TB_EVIDENCE/webview2-diagnostics.json"
       - name: Compile x86 and run isolated adapter checks
         shell: pwsh
         run: |
