@@ -15,9 +15,9 @@ $project = Join-Path $dir 'project'
 $prep = if ($Lote -eq 'A') { 'prepare_native.py' } else { 'lote_b/prepare_lote_b.py' }
 python (Join-Path $PSScriptRoot $prep) $project
 if ($LASTEXITCODE -ne 0) { throw 'Preparation failed' }
-function Run-Bounded($File, $Args, $Work, $Seconds) {
+function Run-Bounded($File, $ArgumentText, $Work, $Seconds) {
     $params = @{FilePath=$File; WorkingDirectory=$Work; PassThru=$true}
-    if ($Args) { $params.ArgumentList=$Args }
+    if ($ArgumentText) { $params.ArgumentList=$ArgumentText }
     $p = Start-Process @params
     if (!$p.WaitForExit($Seconds * 1000)) { $p.Kill(); throw "Process timed out: $File" }
     $p.Refresh()
