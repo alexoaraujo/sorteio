@@ -19,7 +19,7 @@ jobs:
         shell: powershell
         run: |
           "SORTEIO_NATIVE_EVIDENCE=$env:RUNNER_TEMP\sorteio-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-      - name: Execute independent native Lote A, B and C smoke checks
+      - name: Execute independent native Lote A, B, C and C2 smoke checks
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
@@ -27,12 +27,12 @@ jobs:
           if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw 'Python required on lab runner' }
           New-Item -ItemType Directory -Path $env:SORTEIO_NATIVE_EVIDENCE | Out-Null
           $failed = @()
-          foreach ($lote in @('A','B','C')) {
+          foreach ($lote in @('A','B','C','C2')) {
             $dir = Join-Path $env:SORTEIO_NATIVE_EVIDENCE $lote
             try {
               & decompiler/42_PARALLEL_MILESTONES/vb6_native/run_native.ps1 -VB6Exe $env:SORTEIO_VB6_EXE -EvidenceDir $dir -Lote $lote
               $r = Get-Content (Join-Path $dir 'result.json') -Raw | ConvertFrom-Json
-              $count = switch ($lote) { 'A' {12} 'B' {20} 'C' {24} }
+              $count = switch ($lote) { 'A' {12} 'B' {20} 'C' {24} 'C2' {56} }
               if ($r.status -ne 'PASS_NATIVE_VB6_ADAPTERS' -or $r.lote -ne $lote -or $r.checks -ne $count -or $r.certified_files -ne 0 -or $r.original_vb6_evaluations -ne 0) { throw 'Unexpected native probe result' }
             } catch {
               Write-Warning "Lote $lote did not pass: $($_.Exception.Message)"
@@ -55,4 +55,7 @@ jobs:
             ${{ env.SORTEIO_NATIVE_EVIDENCE }}/C/result.json
             ${{ env.SORTEIO_NATIVE_EVIDENCE }}/C/checks.txt
             ${{ env.SORTEIO_NATIVE_EVIDENCE }}/C/project/preparation.json
+            ${{ env.SORTEIO_NATIVE_EVIDENCE }}/C2/result.json
+            ${{ env.SORTEIO_NATIVE_EVIDENCE }}/C2/checks.txt
+            ${{ env.SORTEIO_NATIVE_EVIDENCE }}/C2/project/preparation.json
           if-no-files-found: warn
