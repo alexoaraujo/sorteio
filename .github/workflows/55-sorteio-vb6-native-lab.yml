@@ -1,0 +1,38 @@
+name: 55 - Native VB6 isolated lab smoke checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sorteio-vb6-native-isolated-lab
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/decompiler'
+    runs-on: [self-hosted, Windows, sorteio-vb6-lab]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check authorized compiler configuration and execute Lote A
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:SORTEIO_VB6_EXE) { throw 'Set SORTEIO_VB6_EXE on the dedicated lab runner to an existing authorized VB6.EXE installation' }
+          if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw 'Python required on lab runner' }
+          $dir = Join-Path $env:RUNNER_TEMP ('sorteio-native-' + $env:GITHUB_RUN_ID + '-' + $env:GITHUB_RUN_ATTEMPT)
+          "SORTEIO_NATIVE_EVIDENCE=$dir" >> $env:GITHUB_ENV
+          & decompiler/42_PARALLEL_MILESTONES/vb6_native/run_native.ps1 -VB6Exe $env:SORTEIO_VB6_EXE -EvidenceDir $dir
+          $r = Get-Content (Join-Path $dir 'result.json') -Raw | ConvertFrom-Json
+          if ($r.status -ne 'PASS_NATIVE_VB6_ADAPTERS' -or $r.checks -ne 12 -or $r.certified_files -ne 0 -or $r.original_vb6_evaluations -ne 0) { throw 'Unexpected native probe result' }
+      - name: Publish minimal observed evidence, not compiler or credentials
+        if: always() && env.SORTEIO_NATIVE_EVIDENCE != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-vb6-observed-checks
+          path: |
+            ${{ env.SORTEIO_NATIVE_EVIDENCE }}/result.json
+            ${{ env.SORTEIO_NATIVE_EVIDENCE }}/checks.txt
+            ${{ env.SORTEIO_NATIVE_EVIDENCE }}/project/preparation.json
+          if-no-files-found: warn
