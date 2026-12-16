@@ -824,3 +824,5 @@ Workflow57 49686487685 / job 153048993307 / artifact 16948256299 PASS_STATIC_VBP
 ## Lote C2 — mock-only ADO binder probes
 
 Seven VAs selected: 004A11E0, 004AA570, 004AAF50, 004AB930, 004A3EE0, 004A3230, 004A9530; 56 checks planned (8 per case), existing mock classes, no SQL execution or provider activation. A+B+C1+C2: 27 distinct VAs represented, 112 experimental checks planned, zero executed. Workflow55 supports C2, native local isolated authorized environment still required. Workflow56 revision c8d569814b8baedcac8c475906a8bd29cbaee525 run 49686952351 pending final readback. C2 covers 7 of remaining 20 C VAs, leaving 13 outside these native probes and basCONST declarations pending. No changes to original 1470-check harness, no new DSX or certifications. VBP consolidated static link coverage remains 132/142.
+
+C2 readback: PASS_WINDOWS_ABC_C2_PREFLIGHT, run 49686952351, job 153050614073, artifact 16949485878. Four lots staged, 112 checks planned, 0 executed. Logs and artifact metadata verified; ZIP not independently extracted. Native VB6 remains unverified; no functional certification or DSX promotion.
