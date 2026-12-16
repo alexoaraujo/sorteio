@@ -61,8 +61,6 @@ jobs:
           "TB_HARNESS=$harness" >> $env:GITHUB_ENV
       - name: Bootstrap documented compiler harness
         shell: pwsh
-        env:
-          TB_BROKER: 'off'
         run: |
           $ErrorActionPreference = 'Stop'
           Push-Location $env:TB_HARNESS
