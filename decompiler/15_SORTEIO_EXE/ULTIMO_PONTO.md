@@ -792,3 +792,7 @@ Workflow50 revision6 PASS 49662716881 / job 152965408062 / artifact 16938195004 
 ## Compilador alternativo — twinBASIC x86
 
 Workflow52 publicado em 12cdcfc26431a2977f1730bec66be0c6e9b69502; PENDING_READBACK. Projeto isolado: três funções parciais do Lote A, 12 verificações novas, não pertencentes às 1470 avaliações VB6. Compilação e execução exigem evidência de PE x86 e marcas de teste, não apenas exit code. Sem alteração de fontes históricas, autorização, banco ou produção. Marco06/10 BLOCKED para equivalência original; objetivos 6/7 e 23 DSX permanecem abertos. Plano: decompiler/42_PARALLEL_MILESTONES/twinbasic/README.md.
+
+## VB6 native continuation
+
+Workflow52 49677090914 FAILED_BOOTSTRAP: BETA1062 downloaded, IDE debug port unavailable; compilation skipped; 0 checks. Artifact 16944106856 metadata/log reviewed. Native isolated VB6 project and local runner added under decompiler/42_PARALLEL_MILESTONES/vb6_native; Workflow53 49680318166 static preparation pending readback. Native installation and entitlement not verified; no product identifiers stored. Marco06/10 remain BLOCKED for original equivalence, 0/1470 evaluations and 0 certified files; Marco05 unchanged (23 DSX, objectives 6/7 OPEN).
