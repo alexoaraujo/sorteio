@@ -839,7 +839,7 @@
       "workflow": ".github/workflows/52-sorteio-twinbasic-lote-a.yml",
       "source_commit": "12cdcfc26431a2977f1730bec66be0c6e9b69502",
       "harness_commit": "0c98fbfd6514222a537dc6d6b7ae07a5225ec4b8",
-      "status": "RETRY_BOOTSTRAP_WITH_TB_BROKER_OFF",
+      "status": "BOOTSTRAP_FAILURE_CAUSE_UNRESOLVED",
       "certified_files": 0,
       "original_vb6_evaluations": 0,
       "readback": {
@@ -872,12 +872,12 @@
           "runtime_version": "131.0.2903.86",
           "ide_executable_exists": true,
           "ide_process_observed": false,
-          "conclusion": "WebView2 absence is not supported by evidence; IDE process was not active at collection"
+          "conclusion": "WebView2 131.0.2903.86 is installed; IDE process absent at post-failure capture. Root cause of IDE launch/debug-port failure remains unknown."
         },
         "bootstrap_fix": {
           "commit": "ff5cc5f106dbe0a4bf0b4428eb7cf6e05131e4ca",
-          "rationale": "Pinned official tb-ide.mjs documents TB_BROKER=off for the one IDE launch that builds the broker, avoiding broker self-dependency",
-          "status": "APPLIED_NOT_YET_VALIDATED"
+          "status": "REDUNDANT_OVERRIDE_REMOVED",
+          "correction": "Pinned tbbroker.mjs already passes TB_BROKER=off to tbbuild internally; workflow-level override had no expected effect and was removed in 3f576e22966cff8bcdf136b0abec2c16db91913c"
         }
       },
       "checks_executed": 0,
@@ -887,7 +887,8 @@
         "status": "IN_PROGRESS",
         "job": 153089919097,
         "stage": "Bootstrap documented compiler harness",
-        "compile_step": "NOT_REACHED"
+        "compile_step": "NOT_REACHED",
+        "note": "Run includes a redundant environment override; no diagnostic credit is assigned to it."
       }
     },
     "native_compiler": {
