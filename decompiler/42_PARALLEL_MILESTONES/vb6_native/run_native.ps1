@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$VB6Exe,
     [Parameter(Mandatory=$true)][string]$EvidenceDir,
-    [ValidateSet("A","B","C")][string]$Lote = "A"
+    [ValidateSet("A","B","C","C2")][string]$Lote = "A"
 )
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'Requires a locally installed licensed Windows VB6 compiler' }
@@ -12,7 +12,7 @@ if ($version.FileMajorPart -ne 6) { throw 'Expected VB6 major version 6' }
 if (Test-Path -LiteralPath $EvidenceDir) { throw 'Choose a new evidence directory' }
 $dir = (New-Item -ItemType Directory -Path $EvidenceDir).FullName
 $project = Join-Path $dir 'project'
-$prep = switch ($Lote) { 'A' { 'prepare_native.py' } 'B' { 'lote_b/prepare_lote_b.py' } 'C' { 'lote_c/prepare_lote_c.py' } }
+$prep = switch ($Lote) { 'A' { 'prepare_native.py' } 'B' { 'lote_b/prepare_lote_b.py' } 'C' { 'lote_c/prepare_lote_c.py' } 'C2' { 'lote_c2/prepare_lote_c2.py' } }
 python (Join-Path $PSScriptRoot $prep) $project
 if ($LASTEXITCODE -ne 0) { throw 'Preparation failed' }
 function Run-Bounded($File, $ArgumentText, $Work, $Seconds) {
@@ -43,8 +43,12 @@ $expected = if ($Lote -eq 'A') {
     @('00485D00.array','00485D00.bounds','00485D00.type','00485D00.value','00489A70.array','00489A70.bounds','00489A70.type','00489A70.value','00489790.case3','00489790.case4','00489790.case5','00489790.default') | ForEach-Object { "PASS|$_" }
 } elseif ($Lote -eq 'B') {
     1..20 | ForEach-Object { 'PASS|B{0:D2}' -f $_ }
-} else {
+} elseif ($Lote -eq 'C') {
     1..24 | ForEach-Object { 'PASS|C{0:D2}' -f $_ }
+} else {
+    $prepData = Get-Content (Join-Path $project 'preparation.json') -Raw | ConvertFrom-Json
+    if ($prepData.expected_markers.Count -ne 56) { throw 'C2 marker manifest mismatch' }
+    $prepData.expected_markers
 }
 $actual = @(Get-Content -LiteralPath $output)
 $marker = 'LOTE_{0}_{1}_PASS' -f $Lote,$expected.Count
