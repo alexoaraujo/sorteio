@@ -888,6 +888,25 @@
         "license_verified": false,
         "installer_executed": false,
         "compiler_installed": false
+      },
+      "lab": {
+        "workflow": ".github/workflows/55-sorteio-vb6-native-lab.yml",
+        "commit": "8321e6f3d5049e92272057d29c4f512d87d70de2",
+        "status": "WAITING_AUTHORIZED_SELF_HOSTED_RUNNER",
+        "label": "sorteio-vb6-lab",
+        "manual_dispatch_only": true,
+        "install_verified": false,
+        "executed": false
+      },
+      "lote_b": {
+        "status": "PREPARATION_CI_PENDING",
+        "path": "decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_b",
+        "workflow_commit": "eda485a72b011c822725558abac4fdc7721f65bb",
+        "helpers": 11,
+        "routines_represented": 9,
+        "checks_planned": 20,
+        "checks_executed": 0,
+        "certified_files": 0
       }
     }
   }
