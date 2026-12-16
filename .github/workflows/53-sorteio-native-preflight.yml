@@ -44,12 +44,7 @@ jobs:
           assert j['helper_functions_and_subs'] == 11 and j['original_routines_represented'] == 9
           for n,h in j['files'].items():
               assert hashlib.sha256((p/n).read_bytes()).hexdigest() == h
-          for n in re.findall(r'^Module=.*; (.+)
-        with:
-          name: native-vb6-preparation
-          path: ${{ runner.temp }}/native-probe
-          if-no-files-found: error
-,(p/'LoteBProbe.vbp').read_text(encoding='cp1252'),re.M):
+          for n in re.findall(r'^Module=.*; (.+)$',(p/'LoteBProbe.vbp').read_text(encoding='cp1252'),re.M):
               assert (p/n).is_file()
           print('PASS_LOTE_B_PREPARATION: 11 helpers, 20 planned, zero executed')
           PY
