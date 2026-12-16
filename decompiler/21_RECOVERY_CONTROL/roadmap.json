@@ -1020,30 +1020,30 @@
         }
       },
       "windows_preflight_latest": {
-        "status": "PASS_WINDOWS_ABC_PREFLIGHT",
-        "run": 49683860502,
-        "job": 153039997531,
-        "validated_commit": "250154c77f4e8b6ab2e248a6dfe0fac0f6489e21",
+        "status": "PASS_WINDOWS_ABC_C2_PREFLIGHT",
+        "run": 49686952351,
+        "job": 153050614073,
+        "validated_commit": "c8d569814b8baedcac8c475906a8bd29cbaee525",
         "artifacts": [
           {
-            "id": 16946948077,
+            "id": 16949485878,
             "name": "native-windows-preflight",
-            "size": 326,
-            "digest": "sha256:7acffc71488694fe89cc22ebb6322a79b3d5151b00e62e372793c75ae75910e3"
+            "size": 327,
+            "digest": "sha256:291d86373e39a887f3d5ba1674a67b58232dafcda7782452f492a614963c1608"
           }
         ],
-        "scope": "Windows preparation, PowerShell syntax and hash checks only; job logs and artifact metadata verified, ZIP not independently extracted",
-        "c_inventory": 28,
-        "c_selected": 8,
-        "c_checks_planned": 24,
-        "total_checks_planned": 56,
-        "total_routines_represented": 20,
+        "scope": "Windows PowerShell syntax, source staging, manifest and hashes; logs and artifact metadata verified, ZIP not independently extracted",
+        "c2_routines": 7,
+        "c2_planned": 56,
+        "total_routines_represented": 27,
+        "total_checks_planned": 112,
         "checks_executed": 0,
+        "original_vb6_evaluations": 0,
         "certified_files": 0,
-        "original_vb6_evaluations": 0
+        "compiled": false
       },
       "lote_c2": {
-        "status": "PREPARATION_CI_PENDING",
+        "status": "PASS_WINDOWS_ABC_C2_PREFLIGHT",
         "path": "decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c2",
         "workflow_commit": "c8d569814b8baedcac8c475906a8bd29cbaee525",
         "run": 49686952351,
@@ -1051,7 +1051,30 @@
         "checks_planned": 56,
         "checks_executed": 0,
         "certified_files": 0,
-        "scope": "mock-only ADO command binders"
+        "scope": "mock-only ADO command binders",
+        "readback": {
+          "status": "PASS_WINDOWS_ABC_C2_PREFLIGHT",
+          "run": 49686952351,
+          "job": 153050614073,
+          "validated_commit": "c8d569814b8baedcac8c475906a8bd29cbaee525",
+          "artifacts": [
+            {
+              "id": 16949485878,
+              "name": "native-windows-preflight",
+              "size": 327,
+              "digest": "sha256:291d86373e39a887f3d5ba1674a67b58232dafcda7782452f492a614963c1608"
+            }
+          ],
+          "scope": "Windows PowerShell syntax, source staging, manifest and hashes; logs and artifact metadata verified, ZIP not independently extracted",
+          "c2_routines": 7,
+          "c2_planned": 56,
+          "total_routines_represented": 27,
+          "total_checks_planned": 112,
+          "checks_executed": 0,
+          "original_vb6_evaluations": 0,
+          "certified_files": 0,
+          "compiled": false
+        }
       }
     },
     "vbp_consolidation": {
