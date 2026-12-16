@@ -1,0 +1,10 @@
+Type=Exe
+Module=LoteCProbe; LoteCProbe.bas
+Module=LoteCHelpers; LoteCHelpers.bas
+Startup="Sub Main"
+Name="SorteioLoteCProbe"
+ExeName32="SorteioLoteCProbe.exe"
+MajorVer=1
+MinorVer=0
+RevisionVer=0
+CompilationType=0
