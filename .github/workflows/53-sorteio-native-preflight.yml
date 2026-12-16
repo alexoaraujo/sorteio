@@ -1,0 +1,40 @@
+name: 53 - Native VB6 probe preparation
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/42_PARALLEL_MILESTONES/vb6_native/**'
+      - '.github/workflows/53-sorteio-native-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Prepare and audit native source bundle only
+        run: |
+          python3 decompiler/42_PARALLEL_MILESTONES/vb6_native/prepare_native.py "$RUNNER_TEMP/native-probe"
+          python3 - "$RUNNER_TEMP/native-probe" <<'PY'
+          import hashlib, json, pathlib, re, sys
+          p = pathlib.Path(sys.argv[1])
+          j = json.loads((p/'preparation.json').read_text())
+          assert j['status'] == 'PREPARED_NOT_COMPILED'
+          assert j['checks_planned'] == 12 and j['certified_files'] == j['original_vb6_evaluations'] == 0
+          for n, h in j['files'].items():
+              b = (p/n).read_bytes()
+              assert hashlib.sha256(b).hexdigest() == h
+              assert b'\r\n' in b
+          source = (p/'VisualAdapters.bas').read_text(encoding='cp1252')
+          assert re.findall(r'^Public Function (\w+)',source,re.M) == j['functions']
+          vbp = (p/'LoteAProbe.vbp').read_text(encoding='cp1252')
+          for name in re.findall(r'^Module=.*; (.+)$',vbp,re.M):
+              assert (p/name).is_file()
+          print('PASS_NATIVE_PREPARATION: 3 helpers, 12 planned, zero executed')
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-vb6-preparation
+          path: ${{ runner.temp }}/native-probe
+          if-no-files-found: error
