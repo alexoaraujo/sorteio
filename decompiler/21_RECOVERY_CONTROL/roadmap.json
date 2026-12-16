@@ -916,7 +916,14 @@
         "label": "sorteio-vb6-lab",
         "manual_dispatch_only": true,
         "install_verified": false,
-        "executed": false
+        "executed": false,
+        "supported_lots": [
+          "A",
+          "B"
+        ],
+        "checks_planned": 32,
+        "local_execution_preferred": true,
+        "repository_public": true
       },
       "lote_b": {
         "status": "PASS_LOTE_B_PREPARATION",
@@ -953,6 +960,23 @@
           "original_vb6_evaluations": 0,
           "scope": "job logs and artifact metadata verified; ZIP not independently extracted"
         }
+      },
+      "windows_preflight": {
+        "status": "PASS_WINDOWS_PREFLIGHT",
+        "run": 49682336427,
+        "job": 153034672985,
+        "validated_commit": "45a47bfa2591f83fa2a0cea874c2f31e02f9f9dd",
+        "artifact": {
+          "id": 16946652224,
+          "size": 325,
+          "digest": "sha256:fbad11211fda0f53ee4ebad33e3a69e611575341e83d8d44d86f6a0e12c20b62"
+        },
+        "scope": "Windows PowerShell parse and A/B source staging; logs and artifact metadata checked; ZIP not independently extracted",
+        "checks_planned": 32,
+        "checks_executed": 0,
+        "compiler_installed_verified": false,
+        "certified_files": 0,
+        "original_vb6_evaluations": 0
       }
     }
   }
