@@ -1,0 +1,119 @@
+{
+  "run": 49686487685,
+  "job": 153048993307,
+  "commit": "5d71061892bb5a8c4aad2e08e076aaab8606d0c2",
+  "artifact": {
+    "id": 16948256299,
+    "size": 1391,
+    "digest": "sha256:c10223e07e386b0fce3ad7608042044f4d36eb81adfb817ad74a625a5ac20230"
+  },
+  "custody": "job log and artifact metadata verified; ZIP not independently extracted",
+  "status": "PASS_STATIC_VBP_LINK_CONSOLIDATION",
+  "original_sha256": "5513fa6e4bc0ad18627396fb5464f44ec547a8307256278f5872f320592cf947",
+  "candidate_sha256": "146335690625ffbd12c94d7906b91392c23054436c3aead21d2dae6ab52ccb6e",
+  "baseline_modules": 62,
+  "expanded_modules": 69,
+  "classes": 8,
+  "original_routines_mapped": 142,
+  "source_refs_existing": 132,
+  "baseline_routine_refs_linked": 114,
+  "candidate_routine_refs_linked": 132,
+  "routines_without_source_ref": [
+    "00489B40",
+    "0048D1E0",
+    "0048D730",
+    "0048DDD0",
+    "0048F4B0",
+    "0048F850",
+    "0048FEA0",
+    "00490700",
+    "004902C0",
+    "00490AB0"
+  ],
+  "additions": [
+    {
+      "file": "02_CODIGO/ADO/basBindersComandoRecuperados.bas",
+      "sha256": "e5fb27ede6b50f800c7a177c3e1712f28ea7cb404784fa4f05adeb9b54bca36e",
+      "vas": [
+        "004A11E0",
+        "004AA570",
+        "004AAF50",
+        "004AB930"
+      ]
+    },
+    {
+      "file": "02_CODIGO/ADO/basFinalizaRodadaRecuperado.bas",
+      "sha256": "0e6faa1ab6983da6c84c4fcf47d685450d77c183301247d1496b72ae2da507dd",
+      "vas": [
+        "004A3EE0"
+      ]
+    },
+    {
+      "file": "02_CODIGO/INICIALIZACAO/basInicializacaoRecuperada.bas",
+      "sha256": "a37a10d5b3c417705292f14c61c4ec4cdc4efea13ff9fad62f73b1d73c3e0468",
+      "vas": [
+        "004ACC40"
+      ]
+    },
+    {
+      "file": "02_CODIGO/PROGRAMACAO/basFluxoProgramacaoRecuperado.bas",
+      "sha256": "84581a894afba9cd042e4767f2ec0b09e8af67612ee7141ab90862775a822a39",
+      "vas": [
+        "00494DD0",
+        "004975C0",
+        "0049A3F0",
+        "004913F0"
+      ]
+    },
+    {
+      "file": "02_CODIGO/ROTINAS/basRotinasFormatacaoRecuperada.bas",
+      "sha256": "3e0ce7dfd5a0bf6a18b98d868d4fb9ce4ccda44689b7c9b908212c5b50c2b14f",
+      "vas": [
+        "004ADD10",
+        "004AF690"
+      ]
+    },
+    {
+      "file": "02_CODIGO/SORTEIO/basAgendaEstadoRecuperado.bas",
+      "sha256": "39c89a681ed1844be6742e24aa9618f4f5665ae648ef447342cb603e9a94f5a1",
+      "vas": [
+        "004B6F90",
+        "004CFD50",
+        "004D5EC0",
+        "004D6DA0"
+      ]
+    },
+    {
+      "file": "02_CODIGO/SORTEIO/basSequenciaSorteioRecuperada.bas",
+      "sha256": "f73ff57223c0af9a9603c95e2a24e1be8faf0f7a41767945653700742386e84a",
+      "vas": [
+        "004BC830",
+        "004D0750"
+      ]
+    }
+  ],
+  "historical_projects": [
+    {
+      "path": "vb decompiler/Project.cloud.vbp",
+      "sha256": "a6f5c0a25b8d5d6cf761478b6967828ea29b1f8163f47221a3d52dc3c6008bc4",
+      "source_entries": 18,
+      "references_exist": 2,
+      "ocx_declarations": 8,
+      "classification": "historical pseudo-source project, not build certified"
+    },
+    {
+      "path": "02_CODIGO_RECUPERADO/Project.cloud.vbp",
+      "sha256": "a6f5c0a25b8d5d6cf761478b6967828ea29b1f8163f47221a3d52dc3c6008bc4",
+      "source_entries": 18,
+      "references_exist": 2,
+      "ocx_declarations": 8,
+      "classification": "historical pseudo-source project, not build certified"
+    }
+  ],
+  "public_procedure_collisions": {},
+  "new_public_procedure_collisions": {},
+  "original_vb6_evaluations": 0,
+  "certified_files": 0,
+  "compiled": false,
+  "scope": "source links and conservative lexical scan only; no compilation, event binding, COM/ADO or semantic certification"
+}
