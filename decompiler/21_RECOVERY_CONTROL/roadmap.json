@@ -924,9 +924,10 @@
         "supported_lots": [
           "A",
           "B",
-          "C"
+          "C",
+          "C2"
         ],
-        "checks_planned": 56,
+        "checks_planned": 112,
         "local_execution_preferred": true,
         "repository_public": true
       },
@@ -1040,6 +1041,17 @@
         "checks_executed": 0,
         "certified_files": 0,
         "original_vb6_evaluations": 0
+      },
+      "lote_c2": {
+        "status": "PREPARATION_CI_PENDING",
+        "path": "decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c2",
+        "workflow_commit": "c8d569814b8baedcac8c475906a8bd29cbaee525",
+        "run": 49686952351,
+        "routines_represented": 7,
+        "checks_planned": 56,
+        "checks_executed": 0,
+        "certified_files": 0,
+        "scope": "mock-only ADO command binders"
       }
     },
     "vbp_consolidation": {
