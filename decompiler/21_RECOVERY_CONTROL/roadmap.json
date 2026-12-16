@@ -839,7 +839,7 @@
       "workflow": ".github/workflows/52-sorteio-twinbasic-lote-a.yml",
       "source_commit": "12cdcfc26431a2977f1730bec66be0c6e9b69502",
       "harness_commit": "0c98fbfd6514222a537dc6d6b7ae07a5225ec4b8",
-      "status": "BOOTSTRAP_FAILURE_CAUSE_UNRESOLVED",
+      "status": "BOOTSTRAP_PROJECT_OPEN_TIMEOUT_UNDER_INVESTIGATION",
       "certified_files": 0,
       "original_vb6_evaluations": 0,
       "readback": {
@@ -902,14 +902,43 @@
         "note": "Run includes a redundant environment override; no diagnostic credit is assigned to it."
       },
       "next_diagnostic": {
-        "commit": "6dba53243b0c6f1e49afe75e5326b14e2c92324c",
-        "run": 49698918132,
-        "status": "IN_PROGRESS",
-        "changes": [
-          "TBBUILD_SHOW=1 to bypass private-desktop launcher for diagnostic retry",
-          "capture Win32 process command lines and recent Application Error/Windows Error Reporting/SideBySide/.NET Runtime events"
+        "strategy": "Increase only the documented harness project-open timeout locally from 10s to 60s; set compile/build limits to 60s; do not modify upstream harness scripts; record effective config hash and run evidence.",
+        "compile_step": "NOT_YET_REACHED"
+      },
+      "latest_diagnostic": {
+        "runs": [
+          49698918132,
+          49698964446
         ],
-        "compile_step": "NOT_YET_OBSERVED"
+        "jobs": [
+          153091086539,
+          153091247071
+        ],
+        "artifacts": [
+          {
+            "id": 16954355935,
+            "sha256": "3b3b171b1fff0cbf45a282c45f2545ae8e63f36ca52bdd81a28cc1fe1ba4b965"
+          },
+          {
+            "id": 16955010156,
+            "sha256": "aab53c0f7a6d35e286e8b0fc7950ad4310a700aa2d0876f6e4bcd3c3024fded6"
+          }
+        ],
+        "conclusion": "failure",
+        "stage": "tbbroker bootstrap via documented tbbuild",
+        "devtools": "CDP responsive: 10 successful samples, 0 read failures",
+        "project_open": "not reported open within pinned harness timeout projectOpen=10s",
+        "ide_service": "{%GeneralStatusUnavailable}; no project reported and no files listed",
+        "compile": "none observed; compile step skipped",
+        "webview2": {
+          "installed": true,
+          "version": "131.0.2903.86"
+        },
+        "post_failure_processes": 0,
+        "matching_application_events": 0,
+        "checks_executed": 0,
+        "cause": "not established; startup delay versus IDE/project service failure remains unresolved",
+        "next": "local-only harness config override projectOpen=60s and TB_COMPILE_TIMEOUT/TB_BUILD_TIMEOUT=60s; record config hash"
       }
     },
     "native_compiler": {
