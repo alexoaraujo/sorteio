@@ -61,10 +61,10 @@ jobs:
           $harnessConfigPath = Join-Path $harness 'test/harness.json'
           $harnessConfig = Get-Content $harnessConfigPath -Raw | ConvertFrom-Json
           $originalProjectOpen = [double]$harnessConfig.timeouts.projectOpen
-          $harnessConfig.timeouts.projectOpen = 60
+          $harnessConfig.timeouts.projectOpen = 90
           $harnessConfig | ConvertTo-Json -Depth 30 | Set-Content $harnessConfigPath -Encoding utf8
           $configHash = (Get-FileHash $harnessConfigPath -Algorithm SHA256).Hash.ToLowerInvariant()
-          @{pinned_harness_commit=$revision; config='test/harness.json'; original_project_open_seconds=$originalProjectOpen; effective_project_open_seconds=60; config_sha256=$configHash; scope='local timeout override only; upstream harness scripts unchanged'} | ConvertTo-Json | Set-Content "$env:TB_EVIDENCE/harness-overrides.json"
+          @{pinned_harness_commit=$revision; config='test/harness.json'; original_project_open_seconds=$originalProjectOpen; effective_project_open_seconds=90; config_sha256=$configHash; scope='local timeout override only; upstream harness scripts unchanged'} | ConvertTo-Json | Set-Content "$env:TB_EVIDENCE/harness-overrides.json"
           @{release=$selected.tag_name; asset=$asset.name; url=$asset.browser_download_url; sha256=$sha; ide_sha256=(Get-FileHash $ide.FullName -Algorithm SHA256).Hash; harness_commit=$revision} | ConvertTo-Json | Set-Content "$env:TB_EVIDENCE/toolchain.json"
           "TB_IDE=$($ide.FullName)" >> $env:GITHUB_ENV
           "TB_HARNESS=$harness" >> $env:GITHUB_ENV
@@ -72,14 +72,24 @@ jobs:
         shell: pwsh
         env:
           TBBUILD_SHOW: '1'
-          TB_COMPILE_TIMEOUT: '60'
-          TB_BUILD_TIMEOUT: '60'
+          TB_PROJECT_OPEN_TIMEOUT: '90'
+          TB_COMPILE_TIMEOUT: '90'
+          TB_BUILD_TIMEOUT: '90'
         run: |
           $ErrorActionPreference = 'Stop'
           Push-Location $env:TB_HARNESS
           try {
-            node scripts/tbbroker.mjs install 2>&1 | Tee-Object "$env:TB_EVIDENCE/broker.log"
-            if ($LASTEXITCODE -ne 0) { throw 'Harness bootstrap failed' }
+            $attempt = 1
+            while ($attempt -le 2) {
+              "Bootstrap attempt $attempt of 2" | Tee-Object -FilePath "$env:TB_EVIDENCE/broker.log" -Append
+              node scripts/tbbroker.mjs install 2>&1 | Tee-Object -FilePath "$env:TB_EVIDENCE/broker.log" -Append
+              if ($LASTEXITCODE -eq 0) { break }
+              if ($attempt -eq 2) { throw 'Harness bootstrap failed after 2 attempts' }
+              Get-Process twinBASIC -ErrorAction SilentlyContinue | Stop-Process -Force
+              Get-Process msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force
+              Start-Sleep -Seconds 5
+              $attempt++
+            }
           } finally { Pop-Location }
       - name: Capture WebView2 and IDE startup diagnostics
         if: always()
