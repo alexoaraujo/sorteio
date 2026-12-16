@@ -839,7 +839,7 @@
       "workflow": ".github/workflows/52-sorteio-twinbasic-lote-a.yml",
       "source_commit": "12cdcfc26431a2977f1730bec66be0c6e9b69502",
       "harness_commit": "0c98fbfd6514222a537dc6d6b7ae07a5225ec4b8",
-      "status": "BOOTSTRAP_PROJECT_OPEN_TIMEOUT_UNDER_INVESTIGATION",
+      "status": "VERSION_AB_TEST_1061_PENDING",
       "certified_files": 0,
       "original_vb6_evaluations": 0,
       "readback": {
@@ -902,8 +902,9 @@
         "note": "Run includes a redundant environment override; no diagnostic credit is assigned to it."
       },
       "next_diagnostic": {
-        "strategy": "Increase only the documented harness project-open timeout locally from 10s to 60s; set compile/build limits to 60s; do not modify upstream harness scripts; record effective config hash and run evidence.",
-        "compile_step": "NOT_YET_REACHED"
+        "strategy": "Controlled A/B: keep runner, harness commit, probe source, and timeouts constant; pin IDE beta-x-1061 instead of beta-x-1062.",
+        "only_variable": "IDE release version",
+        "checks_executed": 0
       },
       "latest_diagnostic": {
         "runs": [
@@ -929,16 +930,19 @@
         "devtools": "CDP responsive: 10 successful samples, 0 read failures",
         "project_open": "not reported open within pinned harness timeout projectOpen=10s",
         "ide_service": "{%GeneralStatusUnavailable}; no project reported and no files listed",
-        "compile": "none observed; compile step skipped",
-        "webview2": {
-          "installed": true,
-          "version": "131.0.2903.86"
-        },
+        "compile": "none",
+        "webview2": "131.0.2903.86 present; no matching process or application events in post-failure snapshot",
         "post_failure_processes": 0,
         "matching_application_events": 0,
         "checks_executed": 0,
         "cause": "not established; startup delay versus IDE/project service failure remains unresolved",
-        "next": "local-only harness config override projectOpen=60s and TB_COMPILE_TIMEOUT/TB_BUILD_TIMEOUT=60s; record config hash"
+        "next": "local-only harness config override projectOpen=60s and TB_COMPILE_TIMEOUT/TB_BUILD_TIMEOUT=60s; record config hash",
+        "run": 49700365349,
+        "job": 153120212896,
+        "artifact": 16957188968,
+        "artifact_sha256": "79ebe81adc9109c0aff9c255d60cf2c80a6bba6df611b534a9751ed348efcb7f",
+        "project_open_timeout_seconds": 60,
+        "project_open_result": "still unavailable; 60 successful CDP reads; no project/files/compile"
       }
     },
     "native_compiler": {
