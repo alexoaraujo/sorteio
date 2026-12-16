@@ -1104,7 +1104,24 @@
       "checks_executed": 0,
       "certified_files": 0,
       "original_vb6_evaluations": 0,
-      "scope": "remaining query/recordset binders, copybacks, startup Main and legacy transform; no semantics or tests asserted before body/contract review"
+      "scope": "remaining query/recordset binders, copybacks, startup Main and legacy transform; no semantics or tests asserted before body/contract review",
+      "readback": {
+        "status": "PASS_WINDOWS_ABC_C2_PREFLIGHT",
+        "run": 49690285362,
+        "job": 153061945956,
+        "artifact": {
+          "id": 16950790805,
+          "name": "native-windows-preflight",
+          "size": 326,
+          "digest": "sha256:db1993d92e10bade0b5f53234a54967da1531c2e44ffad3aba01ae7db252f5c6"
+        },
+        "checks_planned": 112,
+        "checks_executed": 0,
+        "compiled": false,
+        "certified_files": 0,
+        "original_vb6_evaluations": 0,
+        "scope": "workflow56 validated A/B/C1/C2 preparation and hashes only; C3 inventory is not part of native preflight; artifact metadata and logs verified, ZIP not independently extracted"
+      }
     }
   }
 }
