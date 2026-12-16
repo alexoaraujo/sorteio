@@ -839,7 +839,7 @@
       "workflow": ".github/workflows/52-sorteio-twinbasic-lote-a.yml",
       "source_commit": "12cdcfc26431a2977f1730bec66be0c6e9b69502",
       "harness_commit": "0c98fbfd6514222a537dc6d6b7ae07a5225ec4b8",
-      "status": "FAILED_IDE_DEBUG_PORT",
+      "status": "RETRY_BOOTSTRAP_WITH_TB_BROKER_OFF",
       "certified_files": 0,
       "original_vb6_evaluations": 0,
       "readback": {
@@ -863,9 +863,32 @@
             "twinBASIC compiler defect"
           ],
           "next": "capture WebView2 runtime installation and IDE startup diagnostics before retry"
+        },
+        "webview2_diagnostics": {
+          "run": 49696205609,
+          "artifact": 16951868633,
+          "artifact_sha256": "930f1b11c850adaad0709680711e59b34566ba39bc9c5e1f30e5be9240f94b2d",
+          "runtime_installed": true,
+          "runtime_version": "131.0.2903.86",
+          "ide_executable_exists": true,
+          "ide_process_observed": false,
+          "conclusion": "WebView2 absence is not supported by evidence; IDE process was not active at collection"
+        },
+        "bootstrap_fix": {
+          "commit": "ff5cc5f106dbe0a4bf0b4428eb7cf6e05131e4ca",
+          "rationale": "Pinned official tb-ide.mjs documents TB_BROKER=off for the one IDE launch that builds the broker, avoiding broker self-dependency",
+          "status": "APPLIED_NOT_YET_VALIDATED"
         }
       },
-      "checks_executed": 0
+      "checks_executed": 0,
+      "retry": {
+        "run": 49698575760,
+        "commit": "ff5cc5f106dbe0a4bf0b4428eb7cf6e05131e4ca",
+        "status": "IN_PROGRESS",
+        "job": 153089919097,
+        "stage": "Bootstrap documented compiler harness",
+        "compile_step": "NOT_REACHED"
+      }
     },
     "native_compiler": {
       "status": "PASS_NATIVE_PREPARATION",
