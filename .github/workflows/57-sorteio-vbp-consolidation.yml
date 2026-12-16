@@ -1,0 +1,24 @@
+name: 57 - VBP source-link consolidation
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/42_PARALLEL_MILESTONES/vbp_consolidation/**'
+      - 'decompiler/15_SORTEIO_EXE/06_EQUIVALENCIA/SorteioEquivalencia*.vbp'
+      - '.github/workflows/57-sorteio-vbp-consolidation.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Audit expanded VBP source links and public procedure names
+        run: python3 decompiler/42_PARALLEL_MILESTONES/vbp_consolidation/audit_vbp.py "$RUNNER_TEMP/vbp-audit"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: vbp-consolidation-audit
+          path: ${{ runner.temp }}/vbp-audit/result.json
+          if-no-files-found: warn
