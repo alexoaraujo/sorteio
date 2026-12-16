@@ -1,0 +1,11 @@
+Type=Exe
+Module=basDtIniRecuperado; basDtIniRecuperado.bas
+Module=basSelecConfigRecuperado; basSelecConfigRecuperado.bas
+Module=LoteBProbe; LoteBProbe.bas
+Startup="Sub Main"
+Name="SorteioLoteBProbe"
+ExeName32="SorteioLoteBProbe.exe"
+MajorVer=1
+MinorVer=0
+RevisionVer=0
+CompilationType=0
