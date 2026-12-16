@@ -849,7 +849,7 @@
       }
     },
     "native_compiler": {
-      "status": "PREPARATION_CI_PENDING",
+      "status": "PASS_NATIVE_PREPARATION",
       "workflow": ".github/workflows/53-sorteio-native-preflight.yml",
       "run": 49680318166,
       "source_commit": "0363c5041de7c2dae8f2aef8cfbb693a9bfb840b",
@@ -857,7 +857,26 @@
       "install_verified": false,
       "entitlement_verified": false,
       "original_vb6_evaluations": 0,
-      "certified_files": 0
+      "certified_files": 0,
+      "readback": {
+        "status": "PASS_NATIVE_PREPARATION",
+        "run": 49680318166,
+        "job": 153027550755,
+        "artifacts": [
+          {
+            "id": 16945043972,
+            "name": "native-vb6-preparation",
+            "digest": "sha256:19fb74f5192d1cf45c4f9e9ba0f8fe168fae6d92c037604aeea7b6564c52621e",
+            "size": 1967
+          }
+        ],
+        "scope": "CI log and artifact metadata checked; no native compile or execution; ZIP not independently extracted",
+        "helpers": 3,
+        "checks_planned": 12,
+        "checks_executed": 0,
+        "certified_files": 0,
+        "original_vb6_evaluations": 0
+      }
     }
   }
 }
