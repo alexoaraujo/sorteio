@@ -209,6 +209,11 @@
         "va": "004AE070",
         "observed": "Only ASCII hex encoding stage is present.",
         "missing": "Complete transform, inverse, key material and native side effects; no guessing."
+      },
+      {
+        "va": "004A5D70",
+        "observed": "EfetivaCompraCartelasMock creates a cached adCmdStoredProc for sp_EfetivaCompraCartelas with four input parameters (Cd_Jogador, Qt, Fl_VendaAntecipada, Fl_ProcessandoPreReserva), executes with options -1 and releases the returned Recordset.",
+        "missing": "The native Variant return and native error handler are explicitly absent. On cache creation, the two flag arguments are Boolean Variants; on reuse, IIf(CInt(-1/0)) supplies Integer Variants. The mock's CreateParameter type is adInteger (3), so this VT_BOOL/VT_I2 distinction and native parameter metadata still need original-call-site corroboration. No real stored procedure execution."
       }
     ],
     "checks_planned": 0,
