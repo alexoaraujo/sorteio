@@ -1121,6 +1121,26 @@
         "certified_files": 0,
         "original_vb6_evaluations": 0,
         "scope": "workflow56 validated A/B/C1/C2 preparation and hashes only; C3 inventory is not part of native preflight; artifact metadata and logs verified, ZIP not independently extracted"
+      },
+      "source_review": {
+        "status": "SOURCE_REVIEWED_CONTRACT_GAPS_RECORDED",
+        "manifest": "decompiler/42_PARALLEL_MILESTONES/vb6_native/lote_c3/manifest.json",
+        "source_files_reviewed": 6,
+        "reviewed_commit": "10525057303c1cf5a64452b6369aee24f87334be",
+        "checks_planned": 0,
+        "checks_executed": 0,
+        "compiled": false,
+        "certified_files": 0,
+        "findings": [
+          "00485DD0 only emptiness flags; registry and credential fallback not recovered",
+          "00487650 EOF path leaves outputs untouched; Null/error behavior open",
+          "0049EF10 and 004A4860 sequential ByRef conversions; partial writes possible on later conversion error",
+          "004A1DE0 lacks EOF/Null guards in adapter",
+          "004A25E0 returns Clone(-1); ownership/lifetime open",
+          "004A7BA0 writes Date before reading status; Null status maps to -1",
+          "004ACC40 is synthetic state loader, not full Main",
+          "004AE070 contains only ASCII hex stage, not complete CRIPTO"
+        ]
       }
     }
   }
