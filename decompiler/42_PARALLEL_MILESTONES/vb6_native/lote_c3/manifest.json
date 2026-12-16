@@ -114,5 +114,107 @@
       "status": "parcial",
       "next": "document exact reversible transform; no secret/key guessing"
     }
-  ]
+  ],
+  "review": {
+    "status": "SOURCE_REVIEWED_CONTRACT_GAPS_RECORDED",
+    "reviewed_source_files": {
+      "copybacks": {
+        "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basAdoCopybacksRecuperados.bas",
+        "blob": "8ccc94d66790167b6d15e1baba3f700233c2b16f",
+        "finding": "Two sequential copyback adapters and error re-raise; no command execution. Conversion errors can occur after earlier ByRef outputs have been assigned."
+      },
+      "query_binders": {
+        "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basBindersConsultaRecuperados.bas",
+        "blob": "26028f7b64556ff152ef97e466c259733fa0a831",
+        "finding": "Six VA allowlist; cached query/requery; rsPausa returns Clone(-1); VerStatusRodada writes Date before scalar status and maps Null status to -1."
+      },
+      "auxiliary_binders": {
+        "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basBindersAuxiliaresRecuperados.bas",
+        "blob": "d7a4a21b30d89b0ffbe42d667625e5452917b545",
+        "finding": "Mock-only. sp_CompraCartelas explicitly lacks native error handler and Variant return; command text is sp_EfetivaCompraCartelas."
+      },
+      "startup": {
+        "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/INICIALIZACAO/basInicializacaoRecuperada.bas",
+        "blob": "70aa98c540cdf64c3b11f7c111b93057e90ddcf8",
+        "finding": "Synthetic Recordset only; DataGlobal assigned before EOF/RecordCount/Find; does not reproduce End or native error handler."
+      },
+      "hex": {
+        "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS/basHexLegadoRecuperado.bas",
+        "blob": "c106fb4db50b770b63ecab63cb0bcc5b260ffe48",
+        "finding": "Only ASCII hexadecimal encoding stage; explicitly not complete CRIPTO."
+      },
+      "bingo": {
+        "path": "decompiler/15_SORTEIO_EXE/02_CODIGO/ROTINAS/basRotinasBingoRecuperado.bas",
+        "blob": "54af65560d93fd1bf6c3a1571a8c440e1ca4e577",
+        "finding": "IniVarConexao helper returns five emptiness flags, not registry/credential side effects. RodadaEmPausaRecorte checks EOF then reads UsuPausa and Dt_Pausa."
+      }
+    },
+    "contract_findings": [
+      {
+        "va": "00485DD0",
+        "observed": "BingoPlanoConexao returns five emptiness flags for application, user, server, database and connection string.",
+        "missing": "Registry/credential fallback and connection-string composition."
+      },
+      {
+        "va": "00487650",
+        "observed": "False on EOF without changing outputs; otherwise converts UsuPausa then Dt_Pausa.",
+        "missing": "Native error handler and Null/conversion failure behavior."
+      },
+      {
+        "va": "0049EF10",
+        "observed": "Four output conversions in order: Integer, Integer, String, Boolean.",
+        "missing": "Full metadata cross-check and caller behavior on conversion failure."
+      },
+      {
+        "va": "004A4860",
+        "observed": "Three input/output conversions in order Date, Long, Integer.",
+        "missing": "Full caller copyback and partial-write behavior on conversion error."
+      },
+      {
+        "va": "004A1DE0",
+        "observed": "Reads Dt_Atual and converts to Date.",
+        "missing": "EOF, Null, missing-field and COM error behavior."
+      },
+      {
+        "va": "004A25E0",
+        "observed": "Cached query; ID_Rodada parameter; Clone(-1) returned.",
+        "missing": "Clone ownership/lifetime, Nulls and cursor/error behavior."
+      },
+      {
+        "va": "004A7190",
+        "observed": "Returns cached Recordset reference.",
+        "missing": "Result fields, EOF/BOF and ownership."
+      },
+      {
+        "va": "004A7BA0",
+        "observed": "Writes Dt before reading StatusRodada; Null status maps to -1, otherwise CLng.",
+        "missing": "Null date and caller error behavior."
+      },
+      {
+        "va": "004A8C20",
+        "observed": "Returns cached Recordset reference.",
+        "missing": "Result fields, EOF/BOF and ownership."
+      },
+      {
+        "va": "004AC310",
+        "observed": "Returns cached Recordset reference.",
+        "missing": "Result fields, EOF/BOF and ownership."
+      },
+      {
+        "va": "004ACC40",
+        "observed": "Synthetic state loader assigns DataGlobal before checks and sets franchise code after selection.",
+        "missing": "Full startup order, handler, End behavior, global effects and authorization gates."
+      },
+      {
+        "va": "004AE070",
+        "observed": "Only ASCII hex encoding stage is present.",
+        "missing": "Complete transform, inverse, key material and native side effects; no guessing."
+      }
+    ],
+    "checks_planned": 0,
+    "checks_executed": 0,
+    "compiled": false,
+    "certified_files": 0,
+    "original_vb6_evaluations": 0
+  }
 }
