@@ -61,6 +61,8 @@ jobs:
           "TB_HARNESS=$harness" >> $env:GITHUB_ENV
       - name: Bootstrap documented compiler harness
         shell: pwsh
+        env:
+          TBBUILD_SHOW: '1'
         run: |
           $ErrorActionPreference = 'Stop'
           Push-Location $env:TB_HARNESS
@@ -97,6 +99,15 @@ jobs:
           }
           $ideProcesses = Get-Process twinBASIC -ErrorAction SilentlyContinue |
             Select-Object Id,ProcessName,StartTime,Path
+          $since = (Get-Date).AddMinutes(-8)
+          $processSnapshot = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match 'twinBASIC|msedgewebview2' } |
+            Select-Object ProcessId,ParentProcessId,Name,ExecutablePath,CommandLine
+          $events = Get-WinEvent -FilterHashtable @{LogName='Application'; StartTime=$since} -ErrorAction SilentlyContinue |
+            Where-Object { $_.ProviderName -match 'Application Error|Windows Error Reporting|SideBySide|.NET Runtime' -or $_.Message -match 'twinBASIC|msedgewebview2|WebView2' } |
+            Select-Object -First 25 TimeCreated,ProviderName,Id,LevelDisplayName,Message
+          [pscustomobject]@{ processes=@($processSnapshot); applicationEvents=@($events) } |
+            ConvertTo-Json -Depth 6 | Set-Content "$env:TB_EVIDENCE/windows-startup-diagnostics.json"
           [pscustomobject]@{
             os=[System.Environment]::OSVersion.VersionString
             programFiles=$env:ProgramFiles
