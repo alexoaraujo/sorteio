@@ -1,0 +1,16 @@
+Type=Exe
+Module=VisualAdapters; VisualAdapters.bas
+Module=LoteAProbe; LoteAProbe.bas
+Startup="Sub Main"
+Name="SorteioLoteAProbe"
+ExeName32="SorteioLoteAProbe.exe"
+Command32=""
+MajorVer=1
+MinorVer=0
+RevisionVer=0
+AutoIncrementVer=0
+CompilationType=0
+OptimizationType=0
+BoundsCheck=0
+OverflowCheck=0
+FloatingPointCheck=0
