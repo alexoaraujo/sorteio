@@ -5,3 +5,7 @@ From this directory on Windows, use PowerShell:
 .\run_native.ps1 -VB6Exe 'C:\Program Files (x86)\Microsoft Visual Studio\VB98\VB6.EXE' -EvidenceDir 'C:\Lab\sorteio-native-check-01'
 ```
 Requires Python and a new evidence directory. The native project contains only three existing partial helpers and twelve independent smoke checks; it does not implement or run the complete original forms, invoke COM/SQL, or alter authorization. A PASS demonstrates only compiler and helper execution; not one of the 1470 original evaluations and not certification. The preparation CI is platform independent and does not execute VB6. Before sharing evidence, review compiler logs and remove any personal paths or other private information.
+
+## Mídia candidata VB6 Professional ENU
+
+VBP600ENU1.iso (outubro de 1998), indicada pelo usuário; página do catálogo conferida, autenticidade e licença não verificadas. Workflow54 e49c933c3475512f4db664a66226db91db2fa2e4: download temporário, SHA-256, cabeçalho ISO9660, diretório raiz e presença de SETUP.EXE; somente metadados publicados, sem executar instalador ou armazenar IDs. PENDING_READBACK. Instalar somente em VM isolada com licença autorizada e mídia de procedência verificada; depois executar vb6_native/run_native.ps1. Marco06/10 bloqueados para equivalência; 0/1470 avaliações, 0 certificados, Marco05 23 DSX e objetivos 6/7 abertos.
