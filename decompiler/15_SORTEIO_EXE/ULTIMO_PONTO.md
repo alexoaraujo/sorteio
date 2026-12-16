@@ -796,3 +796,7 @@ Workflow52 publicado em 12cdcfc26431a2977f1730bec66be0c6e9b69502; PENDING_READBA
 ## VB6 native continuation
 
 Workflow52 49677090914 FAILED_BOOTSTRAP: BETA1062 downloaded, IDE debug port unavailable; compilation skipped; 0 checks. Artifact 16944106856 metadata/log reviewed. Native isolated VB6 project and local runner added under decompiler/42_PARALLEL_MILESTONES/vb6_native; Workflow53 49680318166 PASS_NATIVE_PREPARATION; 3 helpers/12 planned/0 executed. Logs and artifact metadata checked, ZIP not independently extracted. Native installation and entitlement not verified; no product identifiers stored. Marco06/10 remain BLOCKED for original equivalence, 0/1470 evaluations and 0 certified files; Marco05 unchanged (23 DSX, objectives 6/7 OPEN).
+
+## Mídia candidata VB6 Professional ENU
+
+VBP600ENU1.iso (outubro de 1998), indicada pelo usuário; página do catálogo conferida, autenticidade e licença não verificadas. Workflow54 e49c933c3475512f4db664a66226db91db2fa2e4: download temporário, SHA-256, cabeçalho ISO9660, diretório raiz e presença de SETUP.EXE; somente metadados publicados, sem executar instalador ou armazenar IDs. PENDING_READBACK. Instalar somente em VM isolada com licença autorizada e mídia de procedência verificada; depois executar vb6_native/run_native.ps1. Marco06/10 bloqueados para equivalência; 0/1470 avaliações, 0 certificados, Marco05 23 DSX e objetivos 6/7 abertos.
