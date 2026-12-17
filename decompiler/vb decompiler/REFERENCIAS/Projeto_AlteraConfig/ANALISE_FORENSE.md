@@ -485,3 +485,64 @@ O Marco 06 está formalmente `BLOCKED`: a preparação estática do projeto de l
 - **Resolvido nesta reconciliação:** destino de `+0x704` em ambos os formulários; destino de `+0x6F8` e `+0x6FC` em `frmVBGuard`; seis call-sites virtuais de `CRIPTO` em `frmConfigura`; fluxo de ofuscação e reversão de `User`/`Password`.
 - **Ainda parcial:** proprietário dos call-sites de `SetProgrammerData`/`ErrDetails`; semântica exata de `__vbaFileOpen`; associação integral dos métodos de `frmVBGuard`; mapeamento completo dos controles.
 - **Não certificado:** fonte VB6 original integral, compilação funcional, execução do original, conexão real, SQL executado ou equivalência semântica.
+
+
+## Adendo — ABI do runtime, Append e produtor do mapa de configuração (2026-12-17)
+
+### Classificação definitiva da abertura de Erros.txt
+
+A classificação pendente foi resolvida cruzando o call-site do AlteraConfig com o artefato de desassemblagem do runtime VB6 correspondente.
+
+**Proveniência do runtime:**
+- DLL: `Sorteio/MSVBVM60.DLL`;
+- SHA-256 de origem: `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`, igual ao runtime pinado na evidência de vtables;
+- exportação `__vbaFileOpen`: ordinal 235, RVA `0x000D388A`, VA `0x660D388A`;
+- artefato de desassemblagem: Actions artifact 16752856066, SHA-256 do ZIP `20b4e31829e102b8034219799e8adfb708fb1a37f0cc228cb7c5ae26b636eab2`;
+- contrato de exports: Actions artifact 16753225635, SHA-256 do ZIP `53a6c10861e50ed39794080e5dea5c5630a3455cecd1f2c3ecd657fea89cb4b9`.
+
+No call-site `0x0040CFD8`, a ordem dos argumentos empilhados é:
+1. `8`;
+2. `-1`;
+3. número de arquivo convertido para inteiro;
+4. BSTR do caminho montado com `\\Erros.txt`.
+
+A função do runtime lê esses parâmetros como modo em `[EBP+8]`, comprimento em `[EBP+0Ch]`, número de arquivo em `[EBP+10h]` e caminho em `[EBP+14h]`; valida o número de arquivo no intervalo 1–512 e aceita `-1` como sentinela para o comprimento. O epílogo usa `RET 10h`, coerente com os quatro argumentos de pilha.
+
+O modo `8` corresponde a **Append** na enumeração de modos do comando Open do VB6. A rotina, portanto, abre `Erros.txt` para acrescentar conteúdo, não para sobrescrever o arquivo. O corpo prossegue com chamadas `__vbaPrintFile` e fecha o número de arquivo por `__vbaFileClose` em `0x0040D199`. A classificação anterior como pendente de Append/Output fica superada.
+
+### Proprietário dos call-sites SetProgrammerData e ErrDetails
+
+Os call-sites antes sem proprietário nominal foram encontrados em `modVBGuard.bas`:
+- `0x0040BE33`, dentro de `Proc_1_0_40B5D0`, chama `frmVBGuard.SetProgrammerData` pelo slot `+0x6F8`;
+- `0x0040BEE9`, dentro da mesma rotina, chama a propriedade `frmVBGuard.ErrDetails` pelo slot `+0x6FC`.
+
+Assim, a rotina geral de tratamento/relato de erro do módulo prepara e envia dados ao formulário VBGuard por esses dois membros. A ligação de classe, método e proprietário do call-site está resolvida estaticamente. Os efeitos completos de cada propriedade e a semântica dos dados enviados ainda exigem rastrear os consumidores no formulário.
+
+### Resolução do slot +0x710 de frmConfigura e produtor do mapa
+
+O corpo do slot `+0x710` de `frmConfigura` é o procedimento recuperado como `Proc_0_6_40B130` (VA `0x0040B130`). O nome é um rótulo de recuperação por endereço, não um nome original de fonte certificado.
+
+O procedimento constrói um array Variant de 20 posições, organizado em dez pares de descritor/nome e referência a campo do objeto, e publica o resultado na variável global `0x0040E038` por `__vbaVarMove` em `0x0040B58E`. O mapeamento recuperado é:
+
+| Chave do descritor | Campo do objeto | Tipo Variant observado |
+|---|---:|---|
+| `Nm_Server` | `+0x34` | `VT_BYREF | VT_BSTR` |
+| `Nm_Database` | `+0x38` | `VT_BYREF | VT_BSTR` |
+| `User` | `+0x3C` | `VT_BYREF | VT_BSTR` |
+| `Password` | `+0x40` | `VT_BYREF | VT_BSTR` |
+| `StrConexao` | `+0x44` | `VT_BYREF | VT_BSTR` |
+| `AbreDialogoImpressao` | `+0x48` | `VT_BYREF | VT_BSTR` |
+| `ImprimeNotaAbaixoColorida` | `+0x4C` | `VT_BYREF | VT_BSTR` |
+| `PathFotos` | `+0x50` | `VT_BYREF | VT_BSTR` |
+| `LayOutPlano` | `+0x54` | `VT_BYREF | VT_BSTR` |
+| `Cd_Cliente` | `+0x58` | `VT_BYREF | VT_I2` |
+
+Os descritores são evidência direta de que os campos de configuração se estendem além dos cinco campos de conexão inicialmente identificados. Eles também fornecem associação explícita entre os offsets `+0x48` a `+0x58` e nomes de configuração; não são offsets de controles visuais.
+
+O relatório do Marco 05 revisão 9/11 registra zero consumidores globais confirmados para `0x0040E038` na varredura linear realizada. Portanto, a produção e publicação do mapa estão confirmadas, mas seu consumidor (ou consumidores indiretos) e seu efeito em runtime ainda não estão demonstrados. Não presumir que o mapa seja a implementação completa de persistência.
+
+### Estado atualizado das pendências desta sequência
+
+- **Resolvido:** Append de `Erros.txt`; proprietário dos calls `0x0040BE33` e `0x0040BEE9`; todos os sete destinos de slots customizados dos dois formulários; corpo produtor do slot `frmConfigura +0x710`; dez associações chave/campo do mapa global.
+- **Ainda parcial:** consumidores do global `0x0040E038`; semântica completa de `SetProgrammerData` e `ErrDetails`; associação dos campos a todos os controles visuais; caminhos de uso dos parâmetros adicionais `AbreDialogoImpressao`, `ImprimeNotaAbaixoColorida`, `PathFotos` e `LayOutPlano`.
+- **Não certificado:** reconstrução integral do fonte VB6, compilação funcional e equivalência semântica.
