@@ -311,3 +311,15 @@ Commit do relatório: `cc75f3fb556950456b6a9d45e22bed3acd5cc954`.
 2. Desmontar o helper `0x660D8F9A` sem confundir cleanup local com Release do global.
 3. Correlacionar o bloco `Data Source` com os contratos ADO 2.5.
 4. Continuar a busca pelo cleanup de `0x004DC0A8` no encerramento do projeto.
+
+
+### REV25 — complemento: API de ativação COM identificada
+
+Readback adicional do ramo efetivo de `0x660E3763`:
+- Para descriptor com bit 0 zero e metadados +0x0C não nulos, o fluxo alcança `0x660E3A5F`.
+- A chamada indireta em `0x660E3A6F` é identificada como `CoGetClassObject`.
+- Argumentos reconstruídos: CLSID pointer = descriptor+4; `dwClsContext=5`; `pServerInfo=NULL`; `riid=IID_IClassFactory` (`00000001-0000-0000-C000-000000000046`); ponteiro de saída local.
+- O código verifica o HRESULT antes de prosseguir. Isso confirma solicitação da class factory, não sucesso de ativação nem criação final da instância.
+- Relatório REV25 atualizado no commit `e9ec1653d1aedcd1dd6f7ce84bad581cea0dde11`.
+
+Próximo foco: decodificar as chamadas seguintes da class factory, identificar CreateInstance/QI/Release e fechar o helper `0x660D8F9A`, sem atribuir ownership global antes de provar o caminho.
