@@ -636,11 +636,11 @@ O helper `0x6600B161` executa esta sequência observável:
 
 `0x6600B17C` verifica o argumento, consulta o estado global `[0x6610ED28]`, e, no caminho principal, dereferencia o campo `+0x10` do objeto passado. Se esse campo não for nulo, usa o DWORD em `subobject+0x0C` e compara o valor em `descriptor+8` com o DWORD em `subobject_descriptor+8`. O helper devolve o ponteiro selecionado ou segue para ramos de erro/limpeza. Portanto, `0x6600B161` é uma ponte para um provedor/contexto global e não deve ser descrito simplesmente como “lookup de tabela” sem essa camada.
 
-### 19.2 Formato do registro de 0x14 bytes
+### 19.2 Padrão de indexação e deslocamentos consultados
 
 `0x660D6415` obtém um índice WORD em `object+2`, calcula `index*5` e usa escala 4, resultando em stride efetivo de `0x14` bytes. O DWORD retornado está em `table + index*0x14 + 0x1C`.
 
-Os acessores vizinhos confirmam que o mesmo registro possui campos adicionais:
+Os acessores vizinhos confirmam que o runtime consulta outros deslocamentos com a mesma expressão de indexação; isso não basta para concluir que sejam campos do mesmo registro lógico:
 
 | Rotina | Cálculo de endereço | Campo lido | Evidência |
 |---|---|---:|---|
