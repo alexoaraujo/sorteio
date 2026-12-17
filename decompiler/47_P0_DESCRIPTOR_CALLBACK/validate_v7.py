@@ -212,9 +212,11 @@ def main():
     ap.add_argument("--out", type=pathlib.Path, required=True)
     args = ap.parse_args()
     out = args.out.resolve()
-    if out.exists() or out.is_relative_to(ROOT):
-        raise SystemExit("output must be a fresh directory outside repository")
-    out.mkdir(parents=True)
+    if out.is_relative_to(ROOT):
+        raise SystemExit("output must be outside repository")
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit("output directory must be empty")
+    out.mkdir(parents=True, exist_ok=True)
 
     rt = PEImage(ROOT / "decompiler/sorteio_original/MSVBVM60.DLL")
     exe = PEImage(ROOT / "decompiler/sorteio_original/Sorteio.exe")
