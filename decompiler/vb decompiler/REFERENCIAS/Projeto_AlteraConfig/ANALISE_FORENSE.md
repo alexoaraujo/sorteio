@@ -60,9 +60,11 @@ As seções `EMail` também são gravadas via `rtcSaveSetting` e usam a mesma va
 
 ## Leitura e valores padrão
 
-A rotina auxiliar iniciada em `0x00408BA0` (listada como `Proc_0_5_408BA0`) contém chamadas `rtcGetSetting` para `Nm_Server`, `Nm_Database`, `User` e `Password`, na seção `Conexao`. Antes das leituras, a listagem inicializa valores padrão para servidor, banco e usuário. O conteúdo de senha presente na listagem foi deliberadamente omitido deste relatório por segurança.
+A rotina `Proc_0_5_408BA0`, iniciada em `0x00408BA0` (linhas 2734–4396 da listagem), contém chamadas `rtcGetSetting` para as cinco chaves `Nm_Server`, `Nm_Database`, `User`, `Password` e `StrConexao`, todas na seção `Conexao`. O nome da aplicação passado a `GetSetting` é selecionado entre `LOTO` e `LOTOMANIA` a partir do estado do formulário.
 
-Isso confirma leitura do Registro pelo runtime VB6. Não foi encontrada, nos trechos analisados, chamada a API de leitura/gravação de arquivo INI nem prova de que o aplicativo abra `META.INI` no sistema de arquivos.
+Os argumentos-padrão observáveis incluem um endereço IPv4 para `Nm_Server`, `dbBINGO` para `Nm_Database`, `sa` para `User` e um literal de senha que foi omitido deste relatório. A string padrão de `StrConexao` usa o driver ODBC `SQL SERVER` e marcadores como `[Nm_Server]`, `[User]` e `[Password]`; o fluxo também trata `[Nm_Database]`. Não se reproduz a string integral para evitar expor conteúdo de autenticação embutido no binário.
+
+Após a leitura, o procedimento testa os marcadores na string de conexão e substitui os valores correspondentes pelos dados carregados nos campos do formulário. Isso mostra que `StrConexao` não é apenas uma chave armazenada: ela funciona como modelo de conexão editável/complementável. As chamadas `rtcGetSetting` confirmam leitura do Registro pelo runtime VB6. Não foi encontrada, nesses trechos, chamada a API de leitura/gravação de arquivo INI nem prova de que o aplicativo abra `META.INI` no sistema de arquivos.
 
 ## Fluxo de confirmação
 
@@ -79,7 +81,9 @@ A ordem e o comportamento de erro precisam ser validados por reconstrução do C
 
 ## Função CRIPTO
 
-A função pública `CRIPTO(s, xave)` começa em `0x0040A5B0`. A listagem demonstra processamento caractere a caractere, operações sobre valores ANSI e XOR, além de lógica de comprimento/argumentos opcionais. A rotina usa a constante textual `CCLSW` no fluxo de inicialização. Ainda não foi certificada uma tradução VB6 equivalente; não substituir por algoritmo presumido.
+A função pública `CRIPTO(s, xave)` começa em `0x0040A5B0` (linhas 2372–2732). A listagem permite recuperar o núcleo do algoritmo: percorre a string de entrada caractere a caractere; converte o caractere de entrada e o caractere correspondente da chave para valores ANSI; aplica XOR entre esses dois valores; converte o resultado novamente em caractere ANSI e o concatena à saída. O índice da chave começa em 1, avança a cada caractere e retorna a 1 quando alcança o comprimento da chave.
+
+Quando `xave` é omitida, o runtime VB6 copia a chave padrão literal `CCLSW` para o argumento opcional. Portanto, o algoritmo é um XOR repetido por chave, com semântica dependente da conversão ANSI/code page do ambiente VB6. Isso é ofuscação reversível, não criptografia moderna adequada para proteger credenciais. A equivalência byte a byte ainda deve ser testada com entradas ASCII, acentos e bytes acima de `0x7F`, porque a conversão ANSI pode variar conforme a página de código.
 
 ## Limitações e próximos passos
 
@@ -94,3 +98,40 @@ A função pública `CRIPTO(s, xave)` começa em `0x0040A5B0`. A listagem demons
 ## Conclusão
 
 A persistência principal de conexão está comprovadamente no Registro em `HKCU\Software\VB and VBA Program Settings\AlteraConfig\Conexao`. O literal `META.INI` também é usado como nome de aplicação em chamadas `SaveSetting`, gerando outra árvore sob `HKCU\Software\VB and VBA Program Settings\META.INI`. Existe também um arquivo físico `meta.ini` no diretório do projeto, com seção `[Conexao]` e chaves `Nm_Server`, `Nm_Database`, `User`, `Password` e `StrConexao`. Entretanto, a rotina de configuração examinada persiste essas mesmas chaves via `rtcSaveSetting`; ainda não foi provado que esse arquivo físico seja aberto ou consumido pelo executável. O código-fonte VB6 original e a recompilação equivalente permanecem pendentes.
+
+
+## Adendo da revisão — reconstrução comportamental (2026-12-17)
+
+### `Proc_0_5_408BA0` — leitura e montagem de conexão
+
+- Entrada da rotina: VA `0x00408BA0`; listagem entre as linhas 2734 e 4396.
+- Define o `AppName` como `LOTO` ou `LOTOMANIA` por uma expressão condicional baseada no estado/opção do formulário.
+- Executa `GetSetting(AppName, "Conexao", ...)` para `Nm_Server`, `Nm_Database`, `User`, `Password` e `StrConexao`.
+- Os defaults observáveis para servidor, banco e usuário incluem, respectivamente, um literal IPv4, `dbBINGO` e `sa`. O default de senha foi omitido.
+- A string de conexão padrão usa o driver ODBC SQL Server e os marcadores `[Nm_Server]`, `[Nm_Database]`, `[User]` e `[Password]`. O fluxo verifica a presença dos marcadores e recompõe a string por trechos anterior/marcador/posterior, substituindo os campos correspondentes.
+- A rotina trabalha com a conexão armazenada em `StrConexao` se ela existir; o fallback é um modelo padrão. Não há evidência aqui de acesso ao arquivo físico `meta.ini`.
+
+### `CRIPTO` — pseudocódigo recuperado
+
+```text
+CRIPTO(texto, chave opcional = "CCLSW"):
+    saida = ""
+    indiceChave = 1
+    para indiceTexto de 1 até Len(texto):
+        a = Asc(Mid$(texto, indiceTexto, 1))
+        b = Asc(Mid$(chave, indiceChave, 1))
+        saida = saida & Chr$(a XOR b)
+        indiceChave = indiceChave + 1
+        se indiceChave > Len(chave):
+            indiceChave = 1
+    retornar saida
+```
+
+O pseudocódigo descreve a lógica observada, mas as funções VB6 de conversão ANSI (`rtcAnsiValueBstr` e `rtcVarBstrFromAnsi`) precisam ser reproduzidas com a mesma code page para garantir identidade de bytes. A função não deve ser usada como proteção criptográfica de senhas.
+
+### Evidências e limites desta etapa
+
+- `Proc_0_5_408BA0`: VAs `0x00408BA0`–`0x0040A5A5`; chaves e `GetSetting` visíveis nas linhas 2842–3048.
+- `CRIPTO`: VA `0x0040A5B0`; loop XOR visível nas linhas 2407–2542; default opcional `CCLSW` nas linhas 2407–2418.
+- `cmdOk_Click`: VA `0x004071F0`; o mapeamento de persistência permanece sustentado pelas chamadas `rtcSaveSetting` analisadas anteriormente.
+- Estes resultados são reconstrução comportamental a partir de assembly/listagem, não recuperação do texto-fonte original nem prova de compilação equivalente.
