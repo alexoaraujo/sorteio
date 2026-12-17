@@ -706,3 +706,13 @@ A rotina `RotinasSQL.Proc_3_2_483880` contém em `0x00483948` uma chamada `GetSe
 2. Decodificar os argumentos/flags dos call-sites de `Proc_14_15_4AE070` em `IniVarConexao`; classificar cada chamada como XOR simples, hex-decode + XOR ou XOR + hex-encode.
 3. Resolver a expressão do argumento Section em `GetSetting("META.INI", ..., "Cliente", ...)` e procurar consumidores dos demais metadados.
 4. Comparar `basSenhaMes.Proc_8_1_48D1E0`, `Rotinas.Proc_14_15_4AE070` e `frmConfigura.CRIPTO` com teste controlado de code page/bytes, sem credenciais reais.
+
+
+### ABI observada das duas rotinas CRIPTO no Sorteio
+
+A inspeção estática dos bytes do mesmo PE `Sorteio.exe` (blob `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`) acrescenta limites de ABI:
+- `basSenhaMes.Proc_8_1_48D1E0` termina com `ret 8` em `0x0048D720`, limpando 8 bytes de argumentos na pilha.
+- `Rotinas.Proc_14_15_4AE070` termina com `ret 1Ch` em `0x004AE97F`, limpando 28 bytes (sete palavras de 32 bits) na pilha.
+- A segunda rotina lê `arg_1C` e `arg_20` como condições que governam as etapas hexadecimais. Como a listagem de alto nível resume várias chamadas como expressões com poucos argumentos, não é seguro deduzir os flags apenas pelo texto `Proc_004AE070(...)`. É necessário reconstruir o layout completo dos sete argumentos e a convenção de chamada em cada site.
+
+Isso refina a comparação anterior: `Proc_8_1_48D1E0` é um XOR simples com duas palavras de argumento; `Proc_14_15_4AE070` é uma rotina com contrato de sete argumentos e modos adicionais. Os modos efetivos usados na inicialização de conexão continuam pendentes até a análise de pilha/call-site.
