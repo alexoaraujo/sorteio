@@ -40,7 +40,10 @@
     "Sorteio reads META.INI/Cliente at 0x00483948",
     "Sorteio has CRIPTO implementation in basSenhaMes and a second call path in Rotinas",
     "AlteraConfig namespace selector rtcImmediateIf ordinal 681 chooses LOTO/LOTOMANIA",
-    "Sorteio assigns LOTO to global 0x004DC0C4 only when it is empty"
+    "Sorteio assigns LOTO to global 0x004DC0C4 only when it is empty",
+    "Sorteio listing has only explicit LOTO fallback assignment to global 0x004DC0C4; LOTOMANIA propagation not demonstrated",
+    "Sorteio has basSenhaMes.Proc_8_1_48D1E0 and Rotinas.Proc_14_15_4AE070 XOR routines; the latter supports conditional hex input/output conversion",
+    "Sorteio reads META.INI/Cliente at 0x00483948; Section argument unresolved"
   ],
   "not_verified": [
     "runtime registry values in a real installation",
@@ -48,7 +51,10 @@
     "live SQL connection or SQL writes",
     "semantic equivalence",
     "consumer of AlteraConfig global map 0x0040E038",
-    "byte-for-byte equivalence of CRIPTO across ANSI code pages"
+    "byte-for-byte equivalence of CRIPTO across ANSI code pages",
+    "LOTOMANIA propagation into the inspected Sorteio.exe",
+    "flags at each call-site of Proc_14_15_4AE070",
+    "Section argument and full metadata consumer mapping for META.INI"
   ],
   "review11": {
     "ci_run_ids": [
@@ -68,6 +74,7 @@
   },
   "updated_documents": [
     "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/ANALISE_FORENSE.md",
+    "decompiler/33_ALTERACONFIG/CONTINUIDADE_2026-12-17.md",
     "decompiler/33_ALTERACONFIG/CONTINUIDADE_2026-12-17.md"
   ]
 }
