@@ -1,0 +1,104 @@
+# REV27 — desmontagem do caminho IClassFactory2 e argumentos de CreateInstanceLic
+
+Data: 2026-12-17  
+Escopo: leitura estática do PE original `decompiler/sorteio_original/MSVBVM60.DLL`; nenhum binário foi executado, nenhum COM foi ativado e nenhuma conexão SQL foi tentada.
+
+## Proveniência e método
+
+- Arquivo: `decompiler/sorteio_original/MSVBVM60.DLL`
+- Git blob: `794c35890febf980e4d86402a72bb58d83139110`
+- Tamanho decodificado: 1.386.496 bytes.
+- ImageBase: `0x66000000`.
+- Seções PE mapeadas pelo cabeçalho; conversão RVA/raw conferida antes de ler os bytes.
+- As instruções abaixo foram extraídas dos bytes do próprio blob, não de uma execução.
+
+## 1. Ramo de ativação e QueryInterface
+
+No dispatcher `0x660E3763`, o caminho do descriptor ADO `0x00419654` alcança o ramo em `0x660E3A5F`.
+
+A sequência observada é:
+
+1. `CoGetClassObject` em IAT `0x6600195C`, com CLSID pointer em `[EBX+4]`, `dwClsContext=5`, `pServerInfo=NULL`, IID `IID_IClassFactory` (`00000001-0000-0000-C000-000000000046`) e endereço local de saída.
+2. O HRESULT retornado é salvo em `[EBP-4]` e comparado com zero; o ramo de erro retorna ao caminho de falha.
+3. O ponteiro da factory é usado para `QueryInterface`, com IID em `0x660307C0`, resolvido como `IID_IClassFactory2` (`B196B28F-BAB4-101A-B69C-00AA00341D07`).
+4. O HRESULT de QI também é guardado e verificado.
+5. O ponteiro da factory original recebe chamada no slot `+8` (IUnknown::Release) após o QI.
+
+Isso confirma o Release da referência original da factory nesse caminho linear após QI. Os ramos de falha e o balanceamento de referências da interface IClassFactory2 ainda exigem rastreamento integral.
+
+## 2. Chamada CreateInstanceLic e estado dos argumentos
+
+Depois de obter a interface IClassFactory2, o código chama o slot `+0x1C`, compatível com `IClassFactory2::CreateInstanceLic`.
+
+Trecho de bytes em torno da chamada, VA aproximada `0x660E3AB0`:
+
+```asm
+push esi
+push [ebp-0Ch]
+push [ebx+08h]
+push edi
+push edi
+push eax
+call [ecx+1Ch]
+```
+
+Fatos diretos:
+
+- `EDI` é zerado no prólogo do dispatcher (`xor edi,edi`), portanto os dois argumentos alimentados por `EDI` são NULL.
+- `EBX` é usado no mesmo ramo para obter o CLSID por `[EBX+4]`; a estrutura é coerente com o descriptor passado ao dispatcher.
+- O campo `[EBX+8]` corresponde, no descriptor conhecido `0x00419654`, ao ponteiro para o IID `_Connection` em `0x00418EB4`.
+- O campo `[EBX+0C]` aponta para o bloco de metadados `0x00418E94`. O código lê o primeiro DWORD desse bloco, soma quatro ao ponteiro, desloca o comprimento à direita uma posição, chama OLEAUT32 IAT `0x66001A08` (ordinal 4) e grava o resultado em `[EBP-0Ch]`.
+- No bloco conhecido em `0x00418E94`, o primeiro DWORD é zero e o DWORD seguinte é `0x16`; a sequência, portanto, não deve ser descrita simplificadamente como uma extração comprovada da chave de licença.
+
+### Anomalia que permanece aberta
+
+A sequência de pushes, interpretada pela assinatura documentada de `CreateInstanceLic(pUnkOuter,pUnkReserved,bstrKey,riid,ppvObj)`, aparenta colocar:
+
+- `pUnkOuter = NULL`
+- `pUnkReserved = NULL`
+- `bstrKey = [EBX+8]`
+- `riid = [EBP-0Ch]`
+- `ppvObj = ESI`
+
+Mas o descriptor conhecido coloca em `[EBX+8]` um ponteiro para IID `_Connection`, enquanto `[EBP-0Ch]` recebe o retorno de uma chamada OLEAUT32 ordinal 4 baseada no bloco de metadados. Essa correspondência não permite, por si só, afirmar que o argumento BSTR seja uma chave de licença válida nem que o IID final esteja corretamente formado. É necessário confirmar a convenção efetiva do stub VB6, a identidade exata do alvo IAT ordinal 4 e os valores dos registradores/estrutura no início do dispatcher antes de rotular semanticamente os cinco argumentos.
+
+**Não foi extraída nem publicada nenhuma chave de licença.** Não há conclusão de que a ativação licenciada tenha sucesso.
+
+## 3. HRESULT e Release
+
+- O HRESULT de `CoGetClassObject` é testado.
+- O HRESULT de `QueryInterface(IClassFactory2)` é testado.
+- Após QI, a factory original é liberada pelo slot `+8`.
+- O HRESULT de `CreateInstanceLic` é armazenado em `[EBP-4]` e testado antes do caminho subsequente.
+- A interface IClassFactory2 é liberada em uma chamada posterior ao slot `+8` no caminho linear examinado.
+- Ainda não estão fechados todos os ramos de falha, nem o destino/ownership do objeto retornado por `ESI`.
+
+## 4. Helper `0x660D8F9A)
+
+A leitura do início de `0x660D8F9A` mostra manipulação de estruturas locais, validações de campos, chamadas auxiliares e limpeza de temporários. Não é seguro classificá-lo como o destrutor do objeto global ADO. O helper recebe parâmetros de `__vbaNew2` e participa do retorno do dispatcher; a propriedade do objeto final e o cleanup global `0x004DC0A8` continuam separados e não demonstrados.
+
+## 5. Estado atualizado
+
+| Questão | Estado |
+|---|---|
+| CLSID ADO Connection no descriptor | Confirmado em REV23/REV25 |
+| CoGetClassObject com IID_IClassFactory | Confirmado |
+| QI para IID_IClassFactory2 | Confirmado |
+| Chamada ao slot CreateInstanceLic | Confirmado |
+| EDI = NULL nos dois argumentos correspondentes | Confirmado pelo prólogo |
+| Factory original Release após QI | Confirmado no caminho linear |
+| HRESULTs CoGetClassObject/QI/CreateInstanceLic | Testes observados |
+| Semântica de bstrKey e riid final | **Pendente — anomalia de ordem/campos** |
+| Release em todos os caminhos de erro | Pendente |
+| Ownership do objeto retornado / global 0x004DC0A8 | Pendente |
+| Equivalência com DataEnvironment conBingo | Pendente |
+
+## Próximas ações P0
+
+1. Decodificar integralmente a tabela de imports OLEAUT32 e confirmar o nome do ordinal 4 para esta versão exata da DLL.
+2. Reconstruir o prólogo completo do dispatcher e provar a origem de EBX, ESI e dos locais antes da chamada licenciada.
+3. Mapear todos os destinos dos branches de HRESULT e os Releases em cada saída.
+4. Seguir o objeto escrito no endereço apontado por ESI até o chamador `__vbaNew2` e o global `0x004DC0A8`.
+5. Só então comparar a instância do Main com `envJogoBingo.Connections(0)`.
+
+Nenhum valor de credencial ou chave foi recuperado. Nenhuma execução de produção, ativação COM, alteração de Registro ou operação SQL foi realizada.
