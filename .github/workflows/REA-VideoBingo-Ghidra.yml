@@ -135,6 +135,25 @@ jobs:
           printf '%s\\n' "$status" > "${RUNNER_TEMP}/rea-videobingo-ghidra/decompile-all.exit-code.txt"
           if [ "$status" -ne 0 ]; then exit "$status"; fi
 
+      - name: Capture dossiers for database and business-critical routines
+        shell: bash
+        run: |
+          set +e
+          target="${RUNNER_TEMP}/rea-videobingo-ghidra/VideoBingo.dll"
+          out="${RUNNER_TEMP}/rea-videobingo-ghidra/function-dossiers"
+          mkdir -p "$out"
+          failures=0
+          for address in 0x11016cd0 0x1101e9e0 0x1102a380 0x110348f0 0x1103f9c0 0x1102f610; do
+            rea function "$target" "$address" --provider ghidra --detail summary --evidence_output "$out/dossier-${address}.json" --json > "$out/summary-${address}.json" 2> "$out/dossier-${address}.stderr"
+            status=$?
+            printf '%s\\n' "$status" > "$out/dossier-${address}.exit-code.txt"
+            if [ "$status" -ne 0 ]; then failures=$((failures + 1)); fi
+          done
+          if [ "$failures" -gt 0 ]; then
+            printf 'failed_dossiers=%s\\n' "$failures" > "$out/dossier-failures.txt"
+            exit 1
+          fi
+
       - name: Record provider and analysis limitations
         if: always()
         shell: bash
