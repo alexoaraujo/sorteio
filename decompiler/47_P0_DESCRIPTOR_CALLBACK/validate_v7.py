@@ -244,27 +244,27 @@ def executable_sections(img):
             result.append((name, rva, raw_size, raw_ptr))
     return result
 
-def scan_disp_refs(img, disps, limit=500):
+def scan_disp_refs(img, disps):
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
     md.detail = True
-    out = []
+    counts = collections.Counter()
+    samples = collections.defaultdict(list)
     for name, rva, raw_size, raw_ptr in executable_sections(img):
         data = img.data[raw_ptr:raw_ptr+raw_size]
         for ins in md.disasm(data, img.base+rva):
             for idx, op in enumerate(ins.operands):
                 if op.type != X86_OP_MEM or op.mem.disp not in disps:
                     continue
-                access = op.access
-                out.append({
-                    "section": name, "va": hx(ins.address),
-                    "instruction": ins.mnemonic + (" " + ins.op_str if ins.op_str else ""),
-                    "disp": hex(op.mem.disp & 0xFFFFFFFF),
-                    "access": ("R" if access & cs.CS_AC_READ else "") + ("W" if access & cs.CS_AC_WRITE else ""),
-                    "operand": idx,
-                })
-                if len(out) >= limit:
-                    return out
-    return out
+                disp = hex(op.mem.disp & 0xFFFFFFFF)
+                counts[disp] += 1
+                if len(samples[disp]) < 80:
+                    samples[disp].append({
+                        "section": name, "va": hx(ins.address),
+                        "instruction": ins.mnemonic + (" " + ins.op_str if ins.op_str else ""),
+                        "access": ("R" if op.access & cs.CS_AC_READ else "") + ("W" if op.access & cs.CS_AC_WRITE else ""),
+                        "operand": idx,
+                    })
+    return {"counts": dict(counts), "samples": dict(samples)}
 
 def guid_occurrences(img, guid_bytes, label):
     forms = [
@@ -394,10 +394,10 @@ def main():
 
     important_listings = {}
     for name, f in flows.items():
-        if name in IMPORTANT:
-            important_listings[name] = listing(rt, f, IMPORTANT[name])
-        elif name in {"alternate_direct_caller_6605AA98", "slot30_child_caller_6606484B", "slot30_child_selector_660A5D65"}:
+        if name in {"alternate_direct_caller_6605AA98", "slot30_child_caller_6606484B", "slot30_child_selector_660A5D65", "descriptor_factory_dispatch_6606DF91", "guid_type_lookup_6606DA5B"}:
             important_listings[name] = listing(rt, f)
+        elif name in IMPORTANT:
+            important_listings[name] = listing(rt, f, IMPORTANT[name])
 
     field_offsets = {-0x14, -0x10, -0x0C, -0x08, -0x04, 0x0C, 0x14, 0x18, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x74, 0x84, 0xC4, 0xDC}
     fields = {name: field_accesses(f, field_offsets) for name, f in flows.items()}
@@ -409,7 +409,7 @@ def main():
     }
     if msderun is not None:
         guid_scan["MSDERUN.DLL"] = {"CLSID": guid_occurrences(msderun, bytes.fromhex(descriptor["clsid30"]), clsid_text), "IID": guid_occurrences(msderun, bytes.fromhex(descriptor["guid04"]), iid_text)}
-    field_scan = scan_disp_refs(rt, {0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x74, 0xC4, 0xDC}, limit=700)
+    field_scan = scan_disp_refs(rt, {0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x74, 0xC4, 0xDC})
 
     summary = {
         "status": "PASS_BOUNDED_DESCRIPTOR_PROVENANCE_AUDIT",
@@ -445,7 +445,7 @@ def main():
         },
         "raw_call_xrefs": xrefs, "upstream_chain_xrefs": chain_xrefs,
         "callsite_count": len(callsites),
-        "field_scan_counts": {d: sum(1 for x in field_scan if x["disp"] == d) for d in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x74","0xc4","0xdc"]},
+        "field_scan_counts": field_scan["counts"],
         "guid_occurrences": guid_scan,
         "callsite_slices": [
             {"site": x["site"], "target": x["target"], "owner": x.get("owner_candidates", [])[:2],
