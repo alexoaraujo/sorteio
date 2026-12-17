@@ -619,3 +619,63 @@ Os únicos pontos de entrada do EXE já enumerados continuam sendo os seis thunk
 | Conexão/cookie dos eventos dos controles | **Pendente** |
 
 `modPersistencia.bas` permanece preservado e sem alterações.
+## 19. REV32-AJ — schema dos registros indexados usados na resolução do contexto
+
+Base: leitura local do `capstone.asm` extraído do artefato `recovery-MSVBVM60-DLL-disassembly.zip`; bytes/instruções dos endereços abaixo foram conferidos diretamente no dump, sem inferir nomes semânticos para os campos.
+
+### 19.1 Resolução do provedor/tabela por `0x6600B161`
+
+`0x660D6415` não consulta uma tabela global diretamente. Ele lê `object+4`, depois o descritor em `+0x14`, carrega o ponteiro em `descriptor+8` e chama `0x6600B161`.
+
+O helper `0x6600B161` executa esta sequência observável:
+
+1. carrega o objeto global `[0x6610EE7C]` e chama o slot IAT `[0x660010B8]` (AddRef no runtime já identificado);
+2. carrega o ponteiro de método em `provider+0x18`;
+3. passa esse ponteiro e o argumento recebido para `0x6600B17C`;
+4. retorna o valor produzido por esse helper (`ret 4`).
+
+`0x6600B17C` verifica o argumento, consulta o estado global `[0x6610ED28]`, e, no caminho principal, dereferencia o campo `+0x10` do objeto passado. Se esse campo não for nulo, usa o DWORD em `subobject+0x0C` e compara o valor em `descriptor+8` com o DWORD em `subobject_descriptor+8`. O helper devolve o ponteiro selecionado ou segue para ramos de erro/limpeza. Portanto, `0x6600B161` é uma ponte para um provedor/contexto global e não deve ser descrito simplesmente como “lookup de tabela” sem essa camada.
+
+### 19.2 Formato do registro de 0x14 bytes
+
+`0x660D6415` obtém um índice WORD em `object+2`, calcula `index*5` e usa escala 4, resultando em stride efetivo de `0x14` bytes. O DWORD retornado está em `table + index*0x14 + 0x1C`.
+
+Os acessores vizinhos confirmam que o mesmo registro possui campos adicionais:
+
+| Rotina | Cálculo de endereço | Campo lido | Evidência |
+|---|---|---:|---|
+| `0x660D6415` | `table + index*0x14 + 0x1C` | `+0x1C` | `0x660D6426..0x660D6432` |
+| `0x660D6433` | `table + index*0x14 + 0x0C` | `+0x0C` | `0x660D6433..0x660D6441` |
+| `0x660D6442` | `table + index*0x14 + 0x24` | `+0x24` | `0x660D6442..0x660D6458` |
+| `0x660D645B` | `table + index*0x14 + 0x28` | `+0x28` | `0x660D645B..0x660D6471` |
+
+Os quatro acessores usam a mesma origem `descriptor+8 → 0x6600B161` e o mesmo índice/stride de 20 bytes. Os campos `+0x24` e `+0x28` ficam fora dos 20 bytes se o stride for interpretado como tamanho total do registro; por isso, a conclusão segura é que a indexação avança em blocos de `0x14`, enquanto os offsets lidos são relativos à base do bloco/estrutura retornada. Não renomear esses campos nem assumir que todos pertencem a uma struct compacta de 20 bytes sem reconstruir o layout da tabela/provedor.
+
+### 19.3 Xrefs que demonstram uso compartilhado
+
+O dump contém chamadas a esses acessores fora da rotina de recuperação de contexto, incluindo:
+
+- `0x6602028B` e `0x660202B4` chamam `0x660D6433`;
+- `0x6602051E` chama `0x660D6433`, e `0x6602052A` chama `0x660D6415`;
+- `0x66021339` e `0x66021345` chamam `0x660D6433`;
+- `0x660213A7` até `0x660213D7` contêm múltiplas chamadas a `0x660D6415`;
+- `0x6602141E` chama `0x660D6442`; `0x660214A0`, `0x660214AC` chamam `0x660D645B`/`0x660D6442`;
+- `0x660C9543`, `0x660C9FCC`, `0x660CB374`, `0x660CB380`, `0x660CB4C7`, `0x660CB4D3`, `0x660CB800`, `0x660CBB6F`, `0x660CBC79`, `0x660CBC90`, `0x660CC85C`, `0x660CCB25`, `0x660CCC3D`, `0x660CE474`, `0x660CE59B`, `0x660CE5A4` e `0x660CE69C` também usam os acessores.
+
+Isso prova reutilização do mesmo conjunto de helpers por diversas rotinas do runtime, mas não identifica por si só qual desses consumidores constrói os descritores de eventos dos formulários.
+
+### 19.4 Conclusão e pendências
+
+| Questão | Estado |
+|---|---|
+| `0x660D6415` resolve valor via `descriptor+8` e provedor global | **Confirmado** |
+| `0x6600B161` consulta objeto global e método em `provider+0x18` | **Confirmado** |
+| Índice WORD em `object+2` e escala de 0x14 | **Confirmado** |
+| Acessores para offsets `+0x0C`, `+0x1C`, `+0x24`, `+0x28` | **Confirmado** |
+| Layout total e semântica de cada campo | **Pendente** |
+| Produtor dos descritores usados pelos controles AlteraConfig | **Pendente** |
+| Relação desses registros com `aux+0x18` e os seis callbacks | **Pendente** |
+
+Correção de rigor: o relatório anterior dizia que `0x660D6415` “retorna DWORD da tabela em `table + index*0x14 + 0x1C`”. Essa descrição do cálculo permanece correta, mas o caminho completo passa pelo provedor global e pelos helpers `0x6600B161/0x6600B17C`; não é uma leitura direta de uma tabela autônoma.
+
+`modPersistencia.bas` permanece preservado e sem alterações.
