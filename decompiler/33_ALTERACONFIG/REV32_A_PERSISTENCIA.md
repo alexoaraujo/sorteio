@@ -29,7 +29,7 @@ O código substitui marcadores na string `StrConexao` (`[Nm_Server]`, `[Nm_Datab
 
 | Chave | Origem | VA aproximada de SaveSetting |
 |---|---|---:|
-| `FromName` | getter `+0x320` (Text) | bloco anterior a `00407ECC` |
+| `FromName` | getter `+0x320` (Text) | `00407E30` |
 | `FromAddress` | getter `+0x31C` (Text) | `00407EDB` |
 | `RemoteHost` | getter `+0x324` (Text) | `00407F86` |
 | `HTM` | getter `+0x308` (Text) | `00408031` |
