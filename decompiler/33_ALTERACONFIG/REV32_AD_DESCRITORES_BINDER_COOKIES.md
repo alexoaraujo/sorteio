@@ -351,3 +351,79 @@ Se os três testes passam, encaminha os nove argumentos de Invoke para `0x660C98
 - associação individual dos 35 controles e caminhos de Unadvise.
 
 O avanço fecha a semântica IDispatch da tabela, mas **não fecha o binder nem os cookies**. Nenhum cookie de `IPropertyNotifySink` ou do caminho `0x660C410F` foi reclassificado como cookie dos controles AlteraConfig. `modPersistencia.bas` permanece sem alterações.
+
+
+## 15. REV32-AF — dispatcher Invoke e preparação dos argumentos (readback do disassembly)
+
+A recuperação do artefato `recovery-MSVBVM60-DLL-disassembly.zip` foi repetida e as rotinas foram lidas sequencialmente. O SHA-256 do binário analisado permanece `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`.
+
+### 15.1 `0x660D64B3`: executor genérico de IDispatch::Invoke
+
+A rotina reserva um frame local extenso (`0x928` bytes), valida flags e descritores de parâmetros e prepara os argumentos antes de executar o método. Entre as operações diretamente visíveis:
+
+- valida bit de estado/atributos no descritor de chamada (`[esi]`), inclusive recusando casos sem o bit `0x01` com `E_NOTIMPL` (`0x80004001`);
+- consulta metadados de método e valida quantidade, parâmetros obrigatórios/opcionais e argumentos nomeados;
+- prepara estruturas temporárias para argumentos e resultados, usando helpers de conversão e cópia de `VARIANT`;
+- converte tipos/argumentos e trata erros Automation, incluindo `DISP_E_BADPARAMCOUNT` (`0x8002000E`), `DISP_E_TYPEMISMATCH` (`0x80020005`), `DISP_E_PARAMNOTFOUND` (`0x80020004`) e `DISP_E_MEMBERNOTFOUND` (`0x80020003`), em ramos distintos;
+- encaminha a chamada pelo contrato de `IDispatch::Invoke` do objeto/interface selecionado, com chamada indireta ao slot `+0x18` da vtable (offset de Invoke em IDispatch), após preparar os parâmetros COM.
+
+A rotina também usa `0x660D7B78` para normalizar/coagir parâmetros e `0x660D6BD9` para construir/normalizar estruturas temporárias de argumentos. O dispatcher não interpreta `entry+4` como endereço de código diretamente; ele consome a chave interna no contexto de resolução de membro e monta uma chamada Automation.
+
+### 15.2 `0x660D7E8F`: preparação e validação da lista de argumentos
+
+A rotina é chamada tanto pelo caminho de `EVENT_SINK_Invoke` (`0x660C98FE`, call em `0x660C988A`) quanto por outro wrapper interno (`0x660CA012`). A assinatura efetiva, inferida da ordem de pushes dos chamadores, recebe:
+
+- objeto/contexto de interface;
+- argumentos de entrada e sua contagem;
+- flags de invocação;
+- área de saída/argumentos convertidos.
+
+O corpo:
+- zera/prepara a área de saída;
+- recupera metadados associados ao objeto e valida contagens/ponteiros;
+- aloca espaço temporário para descritores e cópias dos argumentos;
+- percorre argumentos e metadados de parâmetros, compara tipos VARTYPE e flags, e chama rotinas de conversão/cópia;
+- trata parâmetros opcionais, nomeados e valores ausentes, com retorno de HRESULT/erros Automation quando a combinação não é válida.
+
+Portanto `0x660D7E8F` é um helper de preparação/validação de argumentos e não o binder dos callbacks. O uso no caminho `GetIDsOfNames`/`Invoke` confirma que a tabela do descritor é consumida por um mecanismo IDispatch completo, com marshaling de parâmetros.
+
+### 15.3 `0x660D7B78`: normalização/coerção de um parâmetro
+
+A rotina começa em `0x660D7B78` (o byte anterior em `0x660D7B77` faz parte de uma sequência de dados/decodificação linear; não tratar `0x660D7B77` como entrypoint). Ela inspeciona metadados do parâmetro, flags e tipo, localiza a estrutura correspondente no descritor e produz/ajusta uma representação temporária. Há caminhos para cópia de tipos escalares, pares de DWORD, strings/objetos e estruturas compostas; valida compatibilidade e sinaliza conversões ou falhas.
+
+É chamada em `0x660D65D9`, `0x660D66A3` e `0x660D6B5A` pelo dispatcher. O fato de o dispatcher chamar esse helper antes da chamada IDispatch confirma que a chave interna leva a metadados de método/argumentos; não demonstra que ela seja um ponteiro para o thunk estático.
+
+### 15.4 Contrato de chamada reconstituído
+
+O fluxo agora demonstrável é:
+
+1. `EVENT_SINK_Invoke` (`0x660C9AFC`) aplica o gate global e encaminha a chamada para `0x660C98FE`.
+2. `0x660C98FE` encontra o registro da tabela pelo DISPID público (`entry+0`) e recupera a chave interna (`entry+4`).
+3. A chave/contexto alimenta a preparação de argumentos em `0x660D7E8F` e a normalização de parâmetros em `0x660D7B78`.
+4. `0x660D64B3` valida os parâmetros, converte os VARIANTs e monta a chamada Automation.
+5. O objeto/interface de destino é invocado pelo slot `IDispatch::Invoke` (`vtable+0x18`), com os argumentos COM preparados.
+
+**Limite da prova:** isso fecha o lado consumidor do dispatch (como a chamada é validada e invocada), mas não o lado produtor (quem cria o descritor, preenche `entry+4`, associa o destino ao callback e conecta o sink ao publisher). Não se deve renomear `entry+4` como endereço de callback nem atribuir os valores de `aux+0x18` a ele sem xref/dado de construção.
+
+### 15.5 Próximas referências a rastrear
+
+- Chamadores de `0x660C98FE` e construtores dos descritores cujo `+0x14` contém a tabela de DISPID/chave interna.
+- Campos consumidos por `0x660D7E8F` e `0x660D64B3` que apontam para objeto/interface de destino; descobrir onde são inicializados.
+- Caminho de montagem do objeto `IDispatch` cujo slot `+0x18` é chamado; verificar se a interface é o próprio sink de evento, um dispatcher intermediário VB ou um proxy do controle.
+- Xrefs do valor `entry+4` e de cada thunk `00403C38`, `00403C6C`, `00403C79`, `00402D3E`, `00402D24`, `00402D65` no produtor do descritor.
+- Separadamente, rastrear a chamada específica `FindConnectionPoint`/`Advise` e os locais de armazenamento/recuperação de cookies para cada controle.
+
+### 15.6 Estado REV32-AF
+
+| Entrega | Estado |
+|---|---|
+| `0x660D64B3` — executor Automation | **Analisado; preparação/validação e Invoke confirmados** |
+| `0x660D7E8F` — preparação de argumentos | **Analisado; uso por Invoke e outro wrapper confirmado** |
+| `0x660D7B78` — coerção de parâmetros | **Analisado parcialmente; helper chamado pelo dispatcher** |
+| `entry+4` — semântica | **Chave interna de dispatch, não ponteiro de callback provado** |
+| Objeto/interface alvo do Invoke | **Pendente identificar produtor e identidade** |
+| Produtor da tabela `descriptor+0x14` | **Pendente** |
+| Ponte para os seis thunks do AlteraConfig | **Pendente** |
+| Binder/Advise/cookies/Unadvise dos 35 controles | **Pendente** |
+
+`modPersistencia.bas` permanece preservado e não foi alterado.
