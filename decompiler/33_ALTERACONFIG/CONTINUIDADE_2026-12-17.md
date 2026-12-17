@@ -260,3 +260,18 @@ Commit do relatório: `cdbfe857d1b9eeee7a67a64fc617d9458f745fff`.
 - O DataEnvironment `envJogoBingo` inicializa `Connections(0)`, configura Data Source, Initial Catalog, User ID e Password e chama Open; não há prova de que essa instância seja o global do Main.
 - Próximo P0: decodificar bytes/estrutura de `0x00419654`, mapear RVA/offset PE, identificar o mecanismo de criação e rastrear alias/ownership do global `0x004DC0A8`.
 - Análise somente estática; sem execução, COM ou SQL.
+
+
+## REV23 — CLSID ligado estruturalmente ao descritor (2026-12-17)
+
+Relatório: `decompiler/33_ALTERACONFIG/REV23_RECONSTRUCAO_DESCRITOR_COM_CLSID.md`  
+Commit inicial: `61141ec4e5f1a6d2be9b29fd0782327fd446f8d4`; correção do relatório: `0d57d50dc86392a663a94554276c3781f90517f8`.
+
+- Leitura dos bytes do PE original `Sorteio.exe` (blob `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`), sem execução.
+- Mapeamento PE corrigido: ImageBase `0x00400000`; .text RVA/raw `0x1000`; conversão `raw = PointerToRawData + (RVA - Section.VirtualAddress)`.
+- VA `0x00419644` contém CLSID little-endian `00000514-0000-0010-8000-00AA006D2EA4` (ADO coclasse Connection).
+- Descritor passado ao `__vbaNew2` começa em `0x00419654`; DWORD em +4 aponta para `0x00419644`.
+- Main: `push 0x004DC0A8`, `push 0x00419654`, chamada IAT `0x0040129C` em VA `0x004ACCBE`. Isso liga o descritor com CLSID e o global que recebe a instância.
+- IID `0x00418F44` = `00000515-0000-0010-8000-00AA006D2EA4` (Connection15), confirmando interface e coclasse como identidades distintas e coerentes.
+- Campos adicionais do descritor e lifetime/Release ainda pendentes. Compatibilidade de Provider/ConnectionString e conexão SQL real não testadas.
+- Corrigida e revogada a leitura intermediária errada de offset raw que confundiu o descritor com dados de string.
