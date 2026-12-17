@@ -102,6 +102,28 @@ jobs:
           git rev-parse HEAD > "${RUNNER_TEMP}/rea-videobingo-ghidra/source-commit.txt"
           stat --printf='size_bytes=%s\\n' "$target" > "${RUNNER_TEMP}/rea-videobingo-ghidra/source-size.txt"
 
+          python - <<'PY'
+          import pefile, pathlib
+          p = pathlib.Path("${RUNNER_TEMP}/rea-videobingo-ghidra/VideoBingo.dll")
+          pe = pefile.PE(str(p), fast_load=False)
+          found = []
+          def walk(entries):
+              for e in entries:
+                  if hasattr(e, "directory") and e.directory:
+                      walk(e.directory.entries)
+                  elif hasattr(e, "data") and e.data:
+                      d = e.data.struct
+                      payload = pe.get_data(d.OffsetToData, d.Size)
+                      if payload[:4] == b"MSFT":
+                          found.append(payload)
+          if hasattr(pe, "DIRECTORY_ENTRY_RESOURCE"):
+              walk(pe.DIRECTORY_ENTRY_RESOURCE.entries)
+          if len(found) != 1:
+              raise SystemExit(f"Expected exactly one MSFT typelib resource, found {len(found)}")
+          pathlib.Path("${RUNNER_TEMP}/rea-videobingo-ghidra/VideoBingo.tlb").write_bytes(found[0])
+          print(f"Extracted MSFT typelib: {len(found[0])} bytes")
+          PY
+
       - name: Ghidra native overview
         shell: bash
         run: |
@@ -154,6 +176,60 @@ jobs:
             printf 'failed_dossiers=%s\\n' "$failures" > "$out/dossier-failures.txt"
             exit 1
           fi
+
+
+      - name: Extract complete COM TypeLib contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/tlb-dump/src"
+          cat > "${RUNNER_TEMP}/tlb-dump/Cargo.toml" <<'EOF'
+          [package]
+          name = "tlb-dump"
+          version = "0.1.0"
+          edition = "2021"
+          [dependencies]
+          msft-typelib = "0.2"
+          EOF
+          cat > "${RUNNER_TEMP}/tlb-dump/src/main.rs" <<'EOF'
+          use msft_typelib::TypeLib;
+          use std::{env, fs};
+          fn main() -> Result<(), Box<dyn std::error::Error>> {
+              let b = fs::read(env::args().nth(1).expect("tlb path"))?;
+              let l = TypeLib::parse(&b)?;
+              println!("# Type library: {}\nGUID: {:?}\nVersion: {}.{}\nLCID: {}\nTypeInfo count: {}\n",
+                  l.lib_name().unwrap_or("?"), l.lib_guid(), l.version_major(), l.version_minor(), l.lcid(), l.typeinfo_count());
+              for (i, ti) in l.typeinfos().enumerate() {
+                  let ti = ti?;
+                  let name = l.name(ti.name_offset()).unwrap_or("?");
+                  let guid = l.guid(ti.guid_offset());
+                  println!("## TypeInfo {i}: {name}\n- kind: {:?}\n- GUID: {:?}\n- flags: 0x{:08x}\n- functions: {}\n- variables: {}\n- vtable_bytes: {}",
+                      ti.typekind(), guid, ti.flags(), ti.func_count(), ti.var_count(), ti.cb_size_vft());
+                  for (n, f) in l.funcs(&ti).enumerate() {
+                      let fname = l.func_name(&ti, n).unwrap_or("?");
+                      let memid = l.func_memid(&ti, n).unwrap_or(i32::MIN);
+                      let ret = l.type_description(f.datatype());
+                      println!("### {n}. {fname} (MEMID/DISPID {memid})\n- return: {:?}\n- kind: {} invoke: {} callconv: {} vtable_offset: {} flags: 0x{:08x}\n- args: {} optional: {}",
+                          ret, f.func_kind(), f.invoke_kind(), f.callconv(), f.vtable_offset(), f.flags(), f.nrargs(), f.nroargs());
+                      for (pidx, p) in l.params(&f).enumerate() {
+                          let pname = l.name(p.name_offset()).unwrap_or("?");
+                          println!("  - param {}: {} type={:?} flags=0x{:08x} in={} out={} optional={} retval={}",
+                              pidx, pname, l.type_description(p.datatype()), p.flags(), p.is_in(), p.is_out(), p.is_optional(), p.is_retval());
+                      }
+                  }
+                  for (n, v) in l.vars(&ti).enumerate() {
+                      println!("- variable {n}: {} memid={} type={:?} flags=0x{:08x}",
+                          l.var_name(&ti,n).unwrap_or("?"), l.var_memid(&ti,n).unwrap_or(i32::MIN),
+                          l.type_description(v.datatype()), v.flags());
+                  }
+                  println!();
+              }
+              Ok(())
+          }
+          EOF
+          rustup toolchain install stable --profile minimal
+          cd "${RUNNER_TEMP}/tlb-dump"
+          cargo run --release -- "${RUNNER_TEMP}/rea-videobingo-ghidra/VideoBingo.tlb" > "${RUNNER_TEMP}/rea-videobingo-ghidra/typelib-contracts.md"
 
       - name: Record provider and analysis limitations
         if: always()
