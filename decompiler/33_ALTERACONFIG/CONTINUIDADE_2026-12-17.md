@@ -81,3 +81,8 @@ No PE original `Sorteio.exe`, o epílogo de `basSenhaMes.Proc_8_1_48D1E0` conté
 ### Flags de CRIPTO resolvidos nos call-sites de conexão
 
 Nos oito call-sites de `Rotinas.Proc_14_15_4AE070` dentro de `IniVarConexao` (`0x004861C5`, `0x0048622A`, `0x00486643`, `0x004866B7`, `0x00486863`, `0x00486A5D`, `0x00486B85`, `0x00486BEC`), a pilha mostra dois DWORD zero imediatamente antes da reserva/preenchimento do bloco de quatro DWORDs Variant. Como o callee testa `arg_1C` e `arg_20` e termina com `ret 1Ch` (sete DWORDs), esses dois zeros são os dois últimos argumentos efetivos: `arg_1C=0` e `arg_20=0` em todos os oito sites. Logo, a rotina não ativa conversão hexadecimal de entrada nem de saída nesses call-sites; usa o núcleo XOR sem etapas hex. Ainda falta a prova byte a byte/code page contra `frmConfigura.CRIPTO` (`Asc`/`Chr` versus conversões ANSI explícitas).
+
+
+### META.INI/Cliente — divergência de seção comprovada
+
+O chamador em `0x004AD874` invoca `RotinasSQL.Proc_3_2_483880` com `("BINGO", "BINGO", "SORTEIO")`. Dentro da rotina, o primeiro argumento é dereferenciado e usado como Section de `GetSetting("META.INI", Section, "Cliente", ...)` em `0x00483934–0x00483948`. A leitura é, portanto, `META.INI\\BINGO\\Cliente`. O AlteraConfig, por outro lado, grava `Cd_Cliente`, `Cliente`, `CopyRight` e `Sistema` com AppName `META.INI` e Section literal `LOTO` (`0x00407C7B–0x00407CF6`, `0x00407D1C–0x00407D97`). Existe divergência literal: `META.INI\\LOTO\\Cliente` não é a chave lida pelo Sorteio (`META.INI\\BINGO\\Cliente`). A integração dos metadados não está comprovada; procurar outro produtor de Section `BINGO` ou identificar diferença de produto/versão.
