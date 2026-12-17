@@ -439,7 +439,7 @@ def main():
         0x6605A425: 9, 0x6605A11F: 9, 0x6605B589: 3,
         0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2, 0x66050C2A: 1, 0x6606484B: 2, 0x660714A4: 3, 0x660714F7: 2,
     }
-    for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D):
+    for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7):
         for site_text in xrefs.get(hx(target), []):
             site = int(site_text, 16)
             explicit = None
@@ -454,7 +454,7 @@ def main():
                 explicit, explicit_root = flows["slot30_child_caller_6606484B"], 0x6606484B
             elif site == 0x6606DF98:
                 explicit, explicit_root = flows["descriptor_factory_dispatch_6606DF91"], 0x6606DF91
-            callsites.append(rep = callsite_report(rt, site, target, nargs_by_target[target], explicit, explicit_root)
+            rep = callsite_report(rt, site, target, nargs_by_target[target], explicit, explicit_root)
             if not rep.get("instruction_boundary_owner") and target in (0x6606484B, 0x660714A4, 0x660714F7):
                 rep["linear_window_candidate"] = nearby_linear_window(rt, site)
             callsites.append(rep)
