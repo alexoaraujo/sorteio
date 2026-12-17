@@ -141,3 +141,35 @@ A entrada de resolução de API em `0x6600195C` aponta para o nome `CoGetClassOb
 Após a chamada, o código testa o HRESULT antes de continuar. Isso confirma a tentativa de obter a class factory; não prova sucesso em runtime nem que a instância final tenha sido criada. Os passos subsequentes e o helper de retorno ainda precisam de análise para fechar CreateInstance/QI/Release e ownership.
 
 Essa evidência refina a conclusão da seção 4: para o descriptor ADO efetivo, o ramo bit-0-zero chega a `CoGetClassObject`; não é apenas um ramo alternativo ainda sem API identificada.
+
+
+## 11. Achado REV26 — QI para IClassFactory2 e método de ativação licenciado
+
+A continuação após `CoGetClassObject` em `0x660E3A6F` foi desmontada estaticamente.
+
+1. O código recebe o ponteiro de saída da class factory e chama o primeiro slot da vtable com:
+   - IID em `0x660307C0`;
+   - endereço local de saída.
+   A chamada usa a forma COM de `IUnknown::QueryInterface` (slot 0).
+2. O GUID em `0x660307C0` foi decodificado como:
+   `B196B28F-BAB4-101A-B69C-00AA00341D07`, IID `IClassFactory2`.
+3. O GUID em `0x660307D0`, usado em `CoGetClassObject`, é:
+   `00000001-0000-0000-C000-000000000046`, IID `IClassFactory`.
+4. Após o QueryInterface, o código chama o slot `+0x1C` da interface retornada. Na vtable de `IClassFactory2`, esse offset é o método `CreateInstanceLic` (após IUnknown, IClassFactory e os métodos GetLicInfo/RequestLicKey).
+5. O código fornece argumentos nulos em dois dos parâmetros de contexto/outer e passa outros argumentos locais/derivados da estrutura; o objeto final é recebido em um endereço de saída local. A correspondência de slot e IID estabelece o uso de `IClassFactory2::CreateInstanceLic`.
+
+### Consequência técnica
+
+O runtime VB6 não está apenas solicitando `IClassFactory` e chamando o `CreateInstance` convencional. Para este caminho de descriptor, consulta `IClassFactory2` e utiliza `CreateInstanceLic`. Portanto, a ativação é pelo caminho de factory licenciada de COM.
+
+Ainda é necessário fechar a origem e a natureza exata do argumento `bstrKey`, o IID do objeto final e o caminho de liberação da factory/interface. Não inferir que o valor passado como chave é um segredo recuperável, nem expor conteúdo potencialmente sensível. A análise registra apenas a estrutura da chamada.
+
+### Sequência de chamadas comprovada até aqui
+
+```
+CoGetClassObject(CLSID, CLSCTX=5, NULL, IID_IClassFactory, &factory)
+factory->QueryInterface(IID_IClassFactory2, &factory2)
+factory2->CreateInstanceLic(..., &createdObject)
+```
+
+O HRESULT é verificado antes de avançar em pontos relevantes. A criação bem-sucedida em runtime não foi testada e não deve ser presumida.
