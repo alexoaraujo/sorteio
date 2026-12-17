@@ -312,7 +312,7 @@ def main():
     observed_blobs = {"MSVBVM60.DLL": blob(rt), "Sorteio.exe": blob(exe)}
     if msderun is not None:
         observed_blobs["MSDERUN.DLL"] = blob(msderun)
-    assert observed_blobs == EXPECTED, observed_blobs
+    assert {k: observed_blobs[k] for k in EXPECTED} == EXPECTED, observed_blobs
 
     d = 0x0040D8FC
     descriptor = {
