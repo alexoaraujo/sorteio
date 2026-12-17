@@ -262,3 +262,27 @@ Nenhuma das rotinas `0x660C9A43`, `0x660C957F`, `0x660C95C8`, `0x660C98FE` ou `0
 O único cookie já provado no runtime continua sendo o caminho separado de `IPropertyNotifySink` em `0x6605373D`/`0x66053B59`, armazenado em `[esi+0x7C]`. Ele não é reutilizado como cookie dos 35 controles.
 
 **Próxima busca obrigatória:** localizar no runtime os produtores do descritor usado por `EVENT_SINK_Invoke`, os chamadores que fornecem os 35 ponteiros auxiliares e o mecanismo de conexão específico do IID privado `DF0B3D60-548F-101B-8E65-082B2BD11904`. Só depois disso correlacionar cookies retornados e respectivas desconexões.
+
+
+## 13. Auditoria de outro caminho Advise: classificar sem confundir com os 35 controles
+
+O disassembly revelou um caminho adicional em `0x660C410F`, distinto do caminho `IPropertyNotifySink` de `0x6605373D`:
+
+1. Aloca um objeto de 12 bytes e inicializa a vtable `0x6602E690` por `0x660C4AE1`.
+2. Obtém uma referência IUnknown para esse objeto.
+3. Consulta `IID_IConnectionPointContainer` (`0x66030780`) no objeto de origem.
+4. Executa `FindConnectionPoint` (slot `+0x10`) usando o IID em `0x66029180`.
+5. Executa `Advise` (slot `+0x14`) e guarda o cookie em campos do objeto gerenciado, em caminhos que usam offsets `+0x8C` ou `+0x94`; os ponteiros de connection point correspondentes são mantidos em campos adjacentes.
+6. O caminho de limpeza libera as interfaces e usa os campos armazenados para desconexão.
+
+Identificadores relevantes:
+- `0x66030780` = `IID_IConnectionPointContainer`, bytes compatíveis com `B196B284-BAB4-101A-B69C-00AA00341D07`.
+- `0x66030770` = `IID_IConnectionPoint`, constante usada em outros caminhos.
+- `0x66030760` = `IID_IPropertyNotifySink`, bytes `9BFBBC02-EFF1-101A-84ED-00AA00341D07`.
+- `0x66029180` = GUID `000000B0-0000-0010-8000-00AA006D2EA4`; permanece sem nome semântico comprovado.
+
+O objeto auxiliar de vtable `0x6602E690` tem QI em `0x660C382A`, que aceita `IID_IUnknown` e `IID_IPropertyNotifySink`. Como o FindConnectionPoint usa `0x66029180`, não se deve rotular esse caminho como o mesmo EVENT_SINK privado nem como a conexão dos controles AlteraConfig sem demonstrar a equivalência do sink e do publisher.
+
+Os chamadores identificados de `0x660C410F` incluem `0x660C3DDD` e `0x660C3FA7`; a cadeia superior passa por `0x660C3FCD` e `0x660B71BC`. Isso aponta para um objeto gerenciado específico do runtime, mas ainda não foi correlacionado com os endereços dos 35 controles no executável.
+
+**Resultado:** existe mais de um caminho Advise/Unadvise no runtime. Os cookies em `+0x8C/+0x94` pertencem ao objeto gerenciado desse caminho, não podem ser atribuídos aos 35 controles. O caminho `IPropertyNotifySink` com `[esi+0x7C]` continua sendo outra estrutura. Essa separação evita a falsa conclusão de que já foi encontrada a tabela de cookies de AlteraConfig.
