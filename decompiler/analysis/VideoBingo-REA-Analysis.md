@@ -11,7 +11,9 @@
 - Tamanho: 430.080 bytes
 - Ferramentas: REA CLI 7.1.0; Ghidra 12.2; JDK 25
 - Execução de pseudocódigo integral: [GitHub Actions #50148637984](https://github.com/alexoaraujo/sorteio/actions/runs/50148637984)
-- Execução dos dossiers focados: [GitHub Actions #50149779931](https://github.com/alexoaraujo/sorteio/actions/runs/50149779931)
+- Execução dos dossiers focados (primeira coleta): [GitHub Actions #50149779931](https://github.com/alexoaraujo/sorteio/actions/runs/50149779931)
+- Execução dos dossiers ampliados, sem truncamento de value-flow: [GitHub Actions #50156872365](https://github.com/alexoaraujo/sorteio/actions/runs/50156872365)
+- Artefato da coleta ampliada: `rea-videobingo-ghidra-50156872365-1` (ID `17163349830`; retenção até 2027-01-16)
 
 A análise foi feita sobre cópias temporárias. O arquivo original no repositório não foi executado nem modificado.
 
@@ -71,6 +73,21 @@ As rotinas analisadas consultam a classe `ConfSite.clsConfSite` e percorrem camp
 
 As consultas com `?` são observadas como comandos parametrizados no pseudocódigo. A rotina `0x1102f610` constrói a instrução de atualização da validação por concatenação de strings e do identificador de sessão; isso merece revisão específica do fluxo de dados, mas não é, isoladamente, prova de vulnerabilidade.
 
+## Dossiers ampliados — execução #50156872365
+
+O workflow elevou `REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS` e `REA_GHIDRA_VALUE_FLOW_MAX_EDGES` para 60.000. A execução terminou com sucesso e os seis resumos registram `value_flow.truncated = false`.
+
+| Endereço | Blocos básicos | Operações value-flow | Relações def-use | Chamadas não resolvidas |
+|---|---:|---:|---:|---:|
+| `0x11016cd0` — login/jogador | 83 | 10.675 | 12.124 | 27 |
+| `0x1101e9e0` — premiação/saque | 182 | 20.685 | 24.441 | 60 |
+| `0x1102a380` — sessão | 212 | 23.349 | 27.780 | 70 |
+| `0x1102f610` — validação | 14 | 747 | 689 | 3 |
+| `0x110348f0` — transação financeira | 137 | 17.183 | 19.945 | 45 |
+| `0x1103f9c0` — máquina | 50 | 6.332 | 7.009 | 16 |
+
+A ausência de truncamento significa apenas que o value-flow exportado para essas seis funções coube nos limites efetivos desta execução. Não prova completude semântica nem resolve as chamadas indiretas. Os dossiers ainda registram chamadas não resolvidas; a cobertura def-use é intrafuncional e pode não representar aliases de memória, efeitos colaterais de chamadas ou fluxos indiretos. A coleta também preserva limites/omissões e ressalvas de cobertura do provider, que devem ser considerados em qualquer conclusão.
+
 ## Limitações e próximos pontos da auditoria
 
 1. Recuperar assinaturas completas e ordinais do runtime VB6/COM, incluindo a semântica de `Ordinal_101`–`Ordinal_105`.
@@ -80,7 +97,7 @@ As consultas com `?` são observadas como comandos parametrizados no pseudocódi
 5. Analisar os fluxos de validação de sessão e os valores concatenados no `UPDATE`.
 6. Correlacionar os contratos encontrados com o schema SQL Server legado, sem executar alterações no banco.
 
-O inventário de funções Ghidra é completo dentro do inventário de funções definido pelo provider; isso não prova que todos os blocos de código tenham sido reconhecidos como funções. Os dossiers focados atingiram o limite de 3.000 operações de value-flow em cinco rotinas; essa parte da análise permanece truncada e deve ser ampliada antes de conclusões sobre dependências de dados.
+O inventário de funções Ghidra é completo dentro do inventário de funções definido pelo provider; isso não prova que todos os blocos de código tenham sido reconhecidos como funções. A execução #50156872365 removeu o truncamento reportado no value-flow dos seis dossiers focados, mas não elimina as limitações de análise estática, chamadas não resolvidas, efeitos indiretos nem incertezas de cobertura.
 
 ## Evidências integrais
 
