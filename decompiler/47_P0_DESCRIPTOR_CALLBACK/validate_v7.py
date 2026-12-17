@@ -439,6 +439,26 @@ def pointer_table_windows(img, address, radius=8):
         rows.append({"reference":hx(site),"window":vals})
     return rows
 
+def writer_site_review(img, executable, site, max_distance=4096, max_roots=12):
+    candidates = []
+    for base, raw in executable:
+        lo = max(0, site - base - max_distance)
+        hi = min(len(raw), site - base + 1)
+        if hi <= lo:
+            continue
+        pos = raw.find(b"\\x55\\x8b\\xec", lo, hi)
+        while pos >= 0:
+            entry = base + pos
+            try:
+                cfg = own.structural_cfg(img, entry, [(entry, entry + 4096)], budget=1200)
+                if site in cfg["instructions"]:
+                    candidates.append({"root":hx(entry),"distance":site-entry,"instructions":len(cfg["instructions"]),"edges":len(cfg["edges"]),"stops":len(cfg["stops"]),"budget_exhausted":cfg.get("budget_exhausted",False)})
+            except Exception:
+                pass
+            pos = raw.find(b"\\x55\\x8b\\xec", pos + 1, hi)
+    candidates.sort(key=lambda x:(x["distance"],-x["instructions"]))
+    return {"site":hx(site),"linear_window":nearby_linear_window(img,site),"reaching_roots":candidates[:max_roots]}
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=pathlib.Path, required=True)
@@ -636,6 +656,7 @@ def main():
         "vtable_analysis": vtables, "factory_entry_pointer_tables": factory_entry_pointer_tables, "msderun_iat_call_xrefs": msderun_iat_xrefs, "msderun_iat_callsite_argument_slices": msderun_iat_callsites, "upstream_chain_xrefs": chain_xrefs,
         "callsite_count": len(callsites),
         "field_scan_counts": field_scan["counts"],
+        "field_writer_reviews": field_writer_reviews,
         "guid_occurrences": guid_scan,
         "callsite_slices": [
             {"site": x["site"], "target": x["target"], "owner": x.get("owner_candidates", [])[:2],
@@ -651,6 +672,7 @@ def main():
     print("P0_DESCRIPTOR_PROVENANCE_V7 " + json.dumps(compact, sort_keys=True))
     print("P0_FIELD_SCAN_V7 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x50","0x70","0x74","0xc4","0xdc"]}, sort_keys=True))
     print("P0_FIELD_SCAN_HIGH_V7 " + json.dumps({k: field_scan["high_samples"].get(k, []) for k in ["0x24","0x28","0x30","0x50","0x70","0x74"]}, sort_keys=True))
+    print("P0_FIELD_WRITERS_V7 " + json.dumps(field_writer_reviews, sort_keys=True))
     print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
     print("P0_IMPORT_WINDOW_V7 " + json.dumps(import_window_rows, sort_keys=True))
     print("P0_IAT_CALLS_V7 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
