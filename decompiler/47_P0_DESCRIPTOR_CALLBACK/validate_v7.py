@@ -544,7 +544,7 @@ def main():
     }
     if msderun is not None:
         guid_scan["MSDERUN.DLL"] = {"CLSID": guid_occurrences(msderun, bytes.fromhex(descriptor["clsid30"]), clsid_text), "IID": guid_occurrences(msderun, bytes.fromhex(descriptor["guid04"]), iid_text)}
-    field_scan = scan_disp_refs(rt, {0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x50, 0x74, 0xC4, 0xDC})
+    field_scan = scan_disp_refs(rt, {0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x50, 0x70, 0x74, 0xC4, 0xDC})
 
     summary = {
         "status": "PASS_BOUNDED_DESCRIPTOR_PROVENANCE_AUDIT",
@@ -600,7 +600,7 @@ def main():
         "context_alias_proven": False, "dsx_pending": 23,
     }
     print("P0_DESCRIPTOR_PROVENANCE_V7 " + json.dumps(compact, sort_keys=True))
-    print("P0_FIELD_SCAN_V7 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x50","0x74","0xc4","0xdc"]}, sort_keys=True))
+    print("P0_FIELD_SCAN_V7 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x50","0x70","0x74","0xc4","0xdc"]}, sort_keys=True))
     print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
     print("P0_IMPORT_WINDOW_V7 " + json.dumps(import_window_rows, sort_keys=True))
     print("P0_IAT_CALLS_V7 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
