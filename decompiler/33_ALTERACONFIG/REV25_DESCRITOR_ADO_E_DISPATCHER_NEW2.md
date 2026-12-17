@@ -124,3 +124,20 @@ Mantêm-se as conclusões REV24:
 ## 9. Segurança e limites
 
 Nenhum executável foi executado; nenhum objeto COM foi ativado; nenhuma conexão SQL foi tentada; nenhum Registro do Windows foi alterado. Nenhuma credencial foi exibida ou extraída.
+
+
+## 10. Complemento — chamada CoGetClassObject no ramo efetivo (readback adicional)
+
+O ramo selecionado para o descriptor (`+0x00 = 0`, `+0x0C != 0)) alcança `0x660E3A5F`. A sequência de argumentos antes da chamada indireta em `0x660E3A6F` é:
+
+- `push [descriptor+4]`: ponteiro para o CLSID ADO Connection;
+- `push 5`: `dwClsContext = 5`;
+- `push NULL`: `pServerInfo = NULL`;
+- `push 0x660307D0`: GUID em memória `00000001-0000-0000-C000-000000000046` (`IID_IClassFactory`);
+- `push &local_out`: endereço para receber a interface.
+
+A entrada de resolução de API em `0x6600195C` aponta para o nome `CoGetClassObject` no conjunto de nomes dinâmicos do runtime. Portanto, a chamada indireta é identificada como `CoGetClassObject`, e a assinatura/ordem dos argumentos corresponde à solicitação de `IClassFactory` para o CLSID do descriptor, com contexto 5 e servidor local nulo.
+
+Após a chamada, o código testa o HRESULT antes de continuar. Isso confirma a tentativa de obter a class factory; não prova sucesso em runtime nem que a instância final tenha sido criada. Os passos subsequentes e o helper de retorno ainda precisam de análise para fechar CreateInstance/QI/Release e ownership.
+
+Essa evidência refina a conclusão da seção 4: para o descriptor ADO efetivo, o ramo bit-0-zero chega a `CoGetClassObject`; não é apenas um ramo alternativo ainda sem API identificada.
