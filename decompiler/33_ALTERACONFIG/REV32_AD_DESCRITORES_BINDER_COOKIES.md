@@ -214,3 +214,51 @@ A indexação usa stride `0x28` (40 bytes). Na primeira tabela, compara o IID co
 | Cookies individuais e Unadvise dos 35 controles | **Pendente** |
 
 O achado novo fecha a fábrica do wrapper de interface para o IID privado, mas não confunde essa fábrica com o registro de conexão dos eventos. O próximo passo é rastrear o chamador que fornece a interface auxiliar de cada controle ao runtime e localizar a rotina de conexão do IID privado de evento; somente essa cadeia pode ligar cada callback ao cookie retornado.
+
+
+## 10. Despacho IDispatch: tabela de nomes e destinos
+
+O mesmo artefato de disassembly permite avançar do QueryInterface para o caminho de despacho:
+
+- export `EVENT_SINK_GetIDsOfNames` em `0x660C9ADE` encaminha para `0x660C9716`;
+- export `EVENT_SINK_Invoke` em `0x660C9AFC` encaminha para `0x660C98FE`;
+- `0x660C98FE` recupera o descritor pelo helper `0x660C96CB), obtém o descritor de interface e lê:
+  - WORD em `descriptor+0x10`, usado como limite/contagem;
+  - ponteiro em `descriptor+0x14`, usado como base de uma tabela;
+  - registros dessa tabela com stride de `0x08`;
+- o loop percorre os registros, compara o primeiro DWORD com a chave recebida pelo caminho Invoke e, em correspondência, obtém o segundo DWORD como endereço de destino;
+- o destino é encaminhado ao dispatcher genérico `0x660D64B3`.
+
+O caminho GetIDsOfNames também consulta o descritor e o campo em `descriptor+0x20`, que participa da resolução do nome do membro. Isso demonstra que o descritor de EVENT_SINK contém metadados para resolução de nome e despacho de membro, além dos flags e IIDs já identificados.
+
+**Layout mínimo da tabela de despacho (confirmado por acesso):**
+
+| Campo | Tipo | Uso observado |
+|---|---|---|
+| `descriptor+0x10` | WORD | contagem/limite de entradas |
+| `descriptor+0x14` | DWORD | ponteiro para a tabela |
+| `entry+0x00` | DWORD | chave comparada durante Invoke |
+| `entry+0x04` | DWORD | destino encaminhado ao dispatcher |
+| stride | `0x08` | avanço entre entradas |
+| `descriptor+0x20` | DWORD/pointer | metadado consultado por GetIDsOfNames |
+
+A chave do primeiro DWORD é tratada como chave de despacho pelo código; não fixo o rótulo semântico DISPID até fechar a convenção completa de argumentos do export interno. O segundo DWORD é um destino de despacho, mas a prova de que cada valor é idêntico ao thunk estático de `aux+0x18` ainda depende de rastrear a construção/preenchimento do descritor.
+
+## 11. Estado revisado da cadeia de callback
+
+A cadeia agora tem quatro camadas separadas:
+
+1. **Executável:** seis campos `aux+0x18` não nulos apontam para seis thunks de callback identificados em REV32-AA/AB.
+2. **Interface EVENT_SINK:** os exports QI/AddRef/Release e o IID privado de wrapper estão identificados.
+3. **Wrapper/runtime:** `0x660C9A43` localiza/cria o wrapper, e o ciclo AddRef/Release do wrapper foi recuperado.
+4. **Despacho:** `GetIDsOfNames` e `Invoke` consultam descritor e tabela de 8 bytes para resolver e encaminhar o membro.
+
+**Lacuna remanescente:** não foi encontrado ainda o ponto de construção/preenchimento da tabela `descriptor+0x14` a partir do campo `aux+0x18` de cada controle. Sem essa ponte, não se deve declarar concluída a associação individual dos seis callbacks, muito menos dos 35 controles. A tabela de despacho é por descritor e pode não ter uma entrada para cada controle cujo campo `aux+0x18` seja nulo.
+
+## 12. Gate de cookies
+
+Nenhuma das rotinas `0x660C9A43`, `0x660C957F`, `0x660C95C8`, `0x660C98FE` ou `0x660D64B3` analisadas até aqui fornece um cookie de `IConnectionPoint::Advise` para os eventos de controle. A lista encadeada do wrapper usa os elos `+0x04/+0x08`; o wrapper usa `+0x0C` para estado/contagem e `+0x10/+0x14` para interface/contexto. Nenhum desses campos foi identificado como cookie.
+
+O único cookie já provado no runtime continua sendo o caminho separado de `IPropertyNotifySink` em `0x6605373D`/`0x66053B59`, armazenado em `[esi+0x7C]`. Ele não é reutilizado como cookie dos 35 controles.
+
+**Próxima busca obrigatória:** localizar no runtime os produtores do descritor usado por `EVENT_SINK_Invoke`, os chamadores que fornecem os 35 ponteiros auxiliares e o mecanismo de conexão específico do IID privado `DF0B3D60-548F-101B-8E65-082B2BD11904`. Só depois disso correlacionar cookies retornados e respectivas desconexões.
