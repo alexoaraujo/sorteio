@@ -649,7 +649,7 @@ Os acessores vizinhos confirmam que o mesmo registro possui campos adicionais:
 | `0x660D6442` | `table + index*0x14 + 0x24` | `+0x24` | `0x660D6442..0x660D6458` |
 | `0x660D645B` | `table + index*0x14 + 0x28` | `+0x28` | `0x660D645B..0x660D6471` |
 
-Os quatro acessores usam a mesma origem `descriptor+8 → 0x6600B161` e o mesmo índice/stride de 20 bytes. Os campos `+0x24` e `+0x28` ficam fora dos 20 bytes se o stride for interpretado como tamanho total do registro; por isso, a conclusão segura é que a indexação avança em blocos de `0x14`, enquanto os offsets lidos são relativos à base do bloco/estrutura retornada. Não renomear esses campos nem assumir que todos pertencem a uma struct compacta de 20 bytes sem reconstruir o layout da tabela/provedor.
+Os quatro acessores usam a mesma origem `descriptor+8 → 0x6600B161` e o mesmo cálculo de índice `index*0x14`, mas leem deslocamentos distintos a partir do ponteiro retornado. Como `+0x24` e `+0x28` excedem o stride `0x14`, **não está demonstrado que sejam campos de um único registro compacto de 20 bytes**. O que está provado é apenas o padrão de endereçamento `returned_pointer + index*0x14 + constant_offset`. Pode tratar-se de uma estrutura maior, de janelas/arrays paralelos ou de base ajustada; é necessário reconstruir o objeto retornado pelo provedor antes de chamar esses valores de campos de um mesmo registro.
 
 ### 19.3 Xrefs que demonstram uso compartilhado
 
