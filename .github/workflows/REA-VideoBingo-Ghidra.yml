@@ -21,6 +21,7 @@ jobs:
       GHIDRA_RELEASE_SHA256: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
       REA_GHIDRA_STARTUP_TIMEOUT_MS: 1800000
       GHIDRA_HEADLESS_MAXMEM: 4G
+      REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: 120
     steps:
       - name: Checkout decompiler branch
         uses: actions/checkout@v4
@@ -122,6 +123,17 @@ jobs:
             printf '%s\n' "$status" > "$out/decompile-${symbol}.exit-code.txt"
           done
           exit 0
+
+      - name: Export all Ghidra function pseudocode
+        shell: bash
+        run: |
+          set +e
+          target="${RUNNER_TEMP}/rea-videobingo-ghidra/VideoBingo.dll"
+          out="${RUNNER_TEMP}/rea-videobingo-ghidra/decompiled-all"
+          rea decompile-all "$target" --output "$out" --provider ghidra --json > "${RUNNER_TEMP}/rea-videobingo-ghidra/decompile-all-manifest.json" 2> "${RUNNER_TEMP}/rea-videobingo-ghidra/decompile-all.stderr"
+          status=$?
+          printf '%s\\n' "$status" > "${RUNNER_TEMP}/rea-videobingo-ghidra/decompile-all.exit-code.txt"
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
 
       - name: Record provider and analysis limitations
         if: always()
