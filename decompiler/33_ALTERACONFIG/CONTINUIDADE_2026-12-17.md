@@ -124,3 +124,11 @@ Os dois binários candidatos foram lidos como bytes via Git blob/base64 e submet
 **Conclusão REV13:** `SETUP1.EXE` e `ST6UNST.EXE` não apresentam evidência textual de serem o produtor específico de `META.INI/BINGO/Cliente`. O `SETUP1.EXE` não pode ser descartado como hospedeiro de ação customizada sem o `SETUP.LST` e o `SETUP1.FRM` usados na distribuição. A hipótese instalador perde força, mas permanece aberta por ausência desses arquivos. O produtor continua **não localizado**.
 
 Foi adicionado `decompiler/16_AUTOMACAO/scan_installer_strings.py`, scanner reprodutível, somente leitura, que calcula SHA-256 e extrai strings ASCII/UTF-16LE. O workflow `01-inventory.yml` foi atualizado para incluir `installer_strings.json` no artifact `recovery-inventory`. A validação de CI desta alteração deve ser conferida separadamente; a inspeção manual acima é a evidência já obtida.
+
+
+### REV13 — readback da CI e artefato
+
+- Workflow `Sorteio recovery inventory`, run `50001464505`, conclusão `success`, HEAD `35c952c9b30df9332445d172534ddf4ad4f828d1`.
+- Artifact `recovery-inventory` ID `17091077637`, ZIP SHA-256 `b830e9897d2b250e64af63383c063d90fd919b6ea759c46c03e6b9f416150edb`.
+- `installer_strings.json` SHA-256 `18776cd02338114a9d1e3fe73e63dbc2eb526d5fe551e11bb9ea6b6326f8dc28`; scanner contou 1.549 sequências em `SETUP1.EXE` e 786 em `ST6UNST.EXE`. Confirmou `contains_meta_ini=false`, `contains_bingo=false` e `contains_cliente=false` nos dois executáveis.
+- O scanner foi executado no runner Linux, sem execução dos binários VB6. A CI comprova reprodutibilidade do scanner e inclusão do JSON no artifact; não comprova comportamento do instalador em Windows.
