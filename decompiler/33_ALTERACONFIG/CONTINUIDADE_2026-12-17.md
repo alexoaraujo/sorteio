@@ -232,3 +232,17 @@ Novas correlações:
 - Os adaptadores bas*Recuperado.bas são reconstruções offline/mockáveis, não código de produção certificado.
 
 Marco 05 permanece PARTIAL e Marco 06 BLOCKED. Prioridade imediata: recuperar corpos T-SQL de backups/scripts/instância autorizada, correlacionar parâmetros ADO ao catálogo real, rastrear a conexão Main/ADO e fechar os slots +7C0/+3AC.
+
+
+## REV21 — conexão e identidade ADO (2026-12-17)
+
+Relatório: `decompiler/33_ALTERACONFIG/REV21_IDENTIFICACAO_CLSID_IID_E_OPEN.md`  
+Commit do relatório: `67823a4effc56fcf4d447e807dfb25da92a84f2a`.
+
+- Main: slots ADO confirmados por TypeLib; Provider +84, ConnectionString +24, Open +50, State +88.
+- Open: ordem física confirma ConnectionString/UserID/Password como Variant Missing e Options = -1.
+- IniVarConexao: caminho de StrConexao vazia constrói e persiste a string; caminho com string existente procura os valores atuais de User e Password e os substitui por CRIPTO em memória. Corrige-se a descrição anterior: não há busca por literais UID=/PWD=; procura os valores das credenciais dentro da string.
+- AlteraConfig grava Nm_Server, Nm_Database, User, Password e StrConexao na seção Conexao sob AppName selecionado LOTO/LOTOMANIA.
+- Coc lasse ainda não identificada: 0x00419654 é argumento descritor de __vbaNew2, não CLSID demonstrado. 0x00418F44 permanece ponteiro de IID/contrato não decodificado.
+- Pendente: obter bytes originais do PE nas estruturas de dados, identificar o descritor VB6 e correlacionar o IID efetivo; testar Provider/ConnectionString somente em harness isolado, sem SQL de produção.
+- Nenhuma execução de binário, ativação COM, alteração de Registro ou conexão SQL nesta revisão.
