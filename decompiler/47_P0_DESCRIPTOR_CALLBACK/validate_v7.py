@@ -284,6 +284,7 @@ def scan_disp_refs(img, disps):
     md.skipdata = True
     counts = collections.Counter()
     samples = collections.defaultdict(list)
+    high_samples = collections.defaultdict(list)
     for name, rva, raw_size, raw_ptr in executable_sections(img):
         data = img.data[raw_ptr:raw_ptr+raw_size]
         for ins in md.disasm(data, img.base+rva):
@@ -301,7 +302,9 @@ def scan_disp_refs(img, disps):
                         "access": ("R" if op.access & cs.CS_AC_READ else "") + ("W" if op.access & cs.CS_AC_WRITE else ""),
                         "operand": idx,
                     })
-    return {"counts": dict(counts), "samples": dict(samples)}
+                if ins.address >= 0x66050000 and len(high_samples[disp]) < 120:
+                    high_samples[disp].append({"section":name,"va":hx(ins.address),"instruction":ins.mnemonic + (" " + ins.op_str if ins.op_str else ""),"access":("R" if op.access & cs.CS_AC_READ else "") + ("W" if op.access & cs.CS_AC_WRITE else ""),"operand":idx})
+    return {"counts": dict(counts), "samples": dict(samples), "high_samples": dict(high_samples)}
 
 def guid_occurrences(img, guid_bytes, label):
     forms = [
@@ -534,7 +537,7 @@ def main():
         elif name in IMPORTANT:
             important_listings[name] = listing(rt, f, IMPORTANT[name])
 
-    field_offsets = {-0x14, -0x10, -0x0C, -0x08, -0x04, 0x0C, 0x14, 0x18, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x74, 0x84, 0xC4, 0xDC}
+    field_offsets = {-0x14, -0x10, -0x0C, -0x08, -0x04, 0x0C, 0x14, 0x18, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x50, 0x70, 0x74, 0x84, 0xC4, 0xDC}
     fields = {name: field_accesses(f, field_offsets) for name, f in flows.items()}
     clsid_text = "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E"
     iid_text = "EE42864D-B17A-4963-A5C4-2B75BD3A2894"
@@ -605,6 +608,7 @@ def main():
     }
     print("P0_DESCRIPTOR_PROVENANCE_V7 " + json.dumps(compact, sort_keys=True))
     print("P0_FIELD_SCAN_V7 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x50","0x70","0x74","0xc4","0xdc"]}, sort_keys=True))
+    print("P0_FIELD_SCAN_HIGH_V7 " + json.dumps({k: field_scan["high_samples"].get(k, []) for k in ["0x24","0x28","0x30","0x50","0x70","0x74"]}, sort_keys=True))
     print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
     print("P0_IMPORT_WINDOW_V7 " + json.dumps(import_window_rows, sort_keys=True))
     print("P0_IAT_CALLS_V7 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
