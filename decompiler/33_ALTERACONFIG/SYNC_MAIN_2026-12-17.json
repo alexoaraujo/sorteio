@@ -204,10 +204,11 @@
     "tests_passed": true,
     "ci": {
       "workflow": "Sorteio recovery inventory",
-      "run_id": 50001786191,
+      "run_id": 50001802338,
       "conclusion": "success",
-      "head_sha": "cabcef6006a73ecd11395265e216ba2672788192",
-      "artifact_id": 17091074335
+      "head_sha": "0ff5e3e0e2dde71d29751962aa43805be41d1433",
+      "artifact_id": 17091074335,
+      "note": "This run includes the final module and the CP1252 undefined-slot tests."
     },
     "runtime_vb6_equivalence": "NOT_CERTIFIED",
     "limitations": [
