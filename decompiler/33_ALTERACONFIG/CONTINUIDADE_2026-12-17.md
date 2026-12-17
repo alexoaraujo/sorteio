@@ -354,3 +354,11 @@ Commit do relatório: `49c6dda91ea2348ebe393bb3e1cfafb46fe4c2f1`.
 - Helper 0x660D8F9A contém manipulação de temporários/estruturas; ainda não é comprovado como destrutor do objeto global. Cleanup/ownership de 0x004DC0A8 continua pendente.
 
 **Próximo P0:** confirmar o nome do ordinal 4 na OLEAUT32 correspondente; reconstruir prólogo e origem de EBX/ESI; mapear todos os ramos HRESULT/Release; seguir o ponteiro de saída até o global 0x004DC0A8; só depois correlacionar com DataEnvironment conBingo. Nenhuma execução COM/SQL ou alteração de Registro.
+
+
+### REV27.1 — ordinal OLEAUT32 confirmado
+
+- Leitura estática de `decompiler/sorteio_original/OLEAUT32.DLL`, blob `32fea239ac0fdd4cad7d8b8f344da42b77fecfad`, tabela de exports confirmou ordinal 4 = `SysAllocStringLen`.
+- No ramo do dispatcher, a origem é `[EBX+0C]+4` e o comprimento é `DWORD([EBX+0C])/2`. Para o bloco estático `0x00418E94`, o DWORD inicial é zero; o BSTR resultante é vazio.
+- Esse BSTR é armazenado em `[EBP-0Ch]` e participa da chamada `CreateInstanceLic`. Pela assinatura padrão, os campos aparentam não compor uma combinação plausível de bstrKey/riid: `[EBX+8]` aponta ao IID `_Connection`, e o outro argumento é BSTR vazio. Tratar como anomalia não resolvida, sem inferir sucesso/falha da ativação.
+- Relatório REV27 atualizado no commit `12e64155148fd9049972498c45212254872593fa`. Próximo passo permanece reconstruir EBX/ESI, todos os ramos HRESULT/Release e destino de saída antes de tirar conclusão sobre ativação licenciada.
