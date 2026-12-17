@@ -220,10 +220,26 @@ Foi feita busca textual por `0040A5B0` e `CRIPTO` em toda a listagem `frmConfigu
 
 Os itens 6–9 correspondem a chamadas com `AppName` literal `META.INI`; a árvore resultante é Registro VB6, não o arquivo físico `meta.ini`.
 
+### `Form_Load` — inicialização visual
+
+O evento começa em `0x00408430` (linhas 485–980). A sequência observável:
+
+- instala tratamento de erro VB6;
+- obtém três componentes numéricos de versão por propriedades de objetos COM;
+- monta o título no padrão `Altera Configurações (componente1.componente2.componente3)` e o atribui à propriedade `Caption` do formulário;
+- ao final, faz uma chamada de método do formulário pela tabela virtual (slot `+0x704`), antes de encerrar o evento.
+
+A listagem também mostra que `Form_Load` não chama diretamente `GetSetting` nem abre um arquivo INI no trecho de inicialização visual. A leitura das configurações é feita pela rotina separada `Proc_0_5_408BA0`; o vínculo de chamada entre o slot virtual e essa rotina deve ser fechado pela tabela de métodos/metadata do formulário, e não inferido apenas pelo deslocamento do slot.
+
+### Inventário de controles que podem ser restaurados no formulário
+
+Além dos campos de conexão e e-mail já listados, o cabeçalho declara `cmdOk` como botão padrão (`Default=True`) e `Frame1`, `Frame2` e `Frame3` como grupos visuais de conexão, e-mail e modelos de e-mail. A seleção inicial é `optLoto` (`Value=255`), portanto Loto é a opção marcada no desenho do formulário. Isso é consistente com o ramo padrão `LOTO`, sem excluir que o estado seja alterado antes da confirmação.
+
 ### Evidências e limites desta etapa
 
 - `Proc_0_5_408BA0`: VAs `0x00408BA0`–`0x0040A5A5`; chaves e `GetSetting` visíveis nas linhas 2842–3048.
 - `CRIPTO`: VA `0x0040A5B0`; loop XOR visível nas linhas 2407–2542; default opcional `CCLSW` nas linhas 2407–2418.
+- `Form_Load`: VA `0x00408430`; montagem do título com três componentes numéricos em `0x00408787`–`0x00408854`; chamada final de método do formulário no slot `+0x704` em `0x004088E9`–`0x004088F8`.
 - `cmdOk_Click`: VA `0x004071F0`; confirmação em `0x004073C0`–`0x00407449`; substituições em `0x00407742`–`0x004078F5`; persistência da conexão em `0x00407A1E`–`0x00407B53`; gravações condicionais META.INI em `0x00407BDA`–`0x00407D97`; configurações de e-mail em `0x00407E1E`–`0x004080DC`; mensagem de sucesso em `0x00408124`–`0x00408197`.
 - Busca por `CRIPTO` em `frmConfigura.frm`: nenhuma chamada no corpo de `cmdOk_Click`; apenas definição da função em `0x0040A5B0` e metadados internos.
 - Estes resultados são reconstrução comportamental a partir de assembly/listagem, não recuperação do texto-fonte original nem prova de compilação equivalente.
