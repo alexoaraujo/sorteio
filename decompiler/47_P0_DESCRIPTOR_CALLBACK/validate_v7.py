@@ -144,7 +144,7 @@ def owner_candidates(img, site, budget=7000):
     for root in prologues_before(img, site):
         flow = own.structural_cfg(img, root, [(root, site+5)], budget=budget)
         raw = flow["instructions"].get(site)
-        if raw and raw.startswith("e8"):
+        if raw and (raw.startswith("e8") or raw.startswith("ff15")):
             out.append({
                 "root": hx(root), "distance": site-root,
                 "instructions": len(flow["instructions"]), "edges": len(flow["edges"]),
@@ -192,7 +192,7 @@ def callsite_report(img, site, target, nargs, explicit_flow=None, explicit_root=
         root = int(candidates[0]["root"], 16)
         flow = own.structural_cfg(img, root, [(root, root+0x1800)], budget=12000)
     raw = flow["instructions"].get(site)
-    if raw is None or not raw.startswith("e8"):
+    if raw is None or not (raw.startswith("e8") or raw.startswith("ff15")):
         return {"site": hx(site), "target": hx(target), "instruction_boundary_owner": False, "owner_candidates": candidates}
     window = predecessor_window(img, flow, site)
     pushes = [x for x in window if x.get("mnemonic") == "push"]
@@ -319,6 +319,33 @@ def interesting_imports(path):
                 if name in wanted:
                     result.append({"dll": dll, "name": name, "iat_rva": hex(imp.address-pe.OPTIONAL_HEADER.ImageBase)})
     return result
+
+def iat_call_xrefs(img, iats):
+    out = {}
+    for name, iat in iats.items():
+        pattern = b"\xff\x15" + struct.pack("<I", iat)
+        hits = []
+        for rva, n, off in img.raw_sections:
+            data = img.data[off:off+n]
+            p = 0
+            while True:
+                j = data.find(pattern, p)
+                if j < 0:
+                    break
+                hits.append(img.base+rva+j)
+                p = j+1
+        out[name] = [hx(x) for x in sorted(set(hits))]
+    return out
+
+def vtable_read(img, address, count=64):
+    values = [rd32(img, address+4*i) for i in range(count)]
+    return {
+        "address": hx(address),
+        "entries": [{"slot": i, "offset": hex(i*4), "target": hx(v)} for i, v in enumerate(values)],
+        "matches_6606484B": [i for i, v in enumerate(values) if v == 0x6606484B],
+        "matches_6605AE3D": [i for i, v in enumerate(values) if v == 0x6605AE3D],
+        "matches_6605A425": [i for i, v in enumerate(values) if v == 0x6605A425],
+    }
 
 def main():
     ap = argparse.ArgumentParser()
