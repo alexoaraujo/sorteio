@@ -24,7 +24,7 @@ EXPECTED = {
 TARGETS = [
     0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B,
     0x66008A7E, 0x6605A45F, 0x6605AE3D, 0x660328DC,
-    0x6606752A, 0x66062D15, 0x6606D4F3, 0x660A5B6A, 0x660A5CD0, 0x660A5D65, 0x66050C2A,
+    0x6606752A, 0x66062D15, 0x6606D4F3, 0x660A5B6A, 0x660A5CD0, 0x660A5D65, 0x66050C2A, 0x6606484B,
 ]
 KNOWN_SITES = {
     0x6605A425: [0x66032935, 0x6605A483, 0x6605AEB8, 0x66067598],
@@ -347,6 +347,24 @@ def vtable_read(img, address, count=64):
         "matches_6605A425": [i for i, v in enumerate(values) if v == 0x6605A425],
     }
 
+def nearby_linear_window(img, site, before=0x90, after=0x20):
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
+    raw = img.read_raw(site-before, before+after)
+    candidates = []
+    for offset in range(16):
+        start = site-before+offset
+        decoded = list(md.disasm(raw[offset:], start))
+        if any(ins.address == site for ins in decoded):
+            idx = next(i for i, ins in enumerate(decoded) if ins.address == site)
+            if decoded[idx].mnemonic == "call":
+                rows = [decode_one(md, ins.address, ins.bytes.hex()) for ins in decoded[max(0,idx-24):idx+1]]
+                candidates.append((len(rows), rows))
+    if not candidates:
+        return []
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    return candidates[0][1]
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=pathlib.Path, required=True)
@@ -415,7 +433,7 @@ def main():
     callsites = []
     nargs_by_target = {
         0x6605A425: 9, 0x6605A11F: 9, 0x6605B589: 3,
-        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2, 0x66050C2A: 1,
+        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2, 0x66050C2A: 1, 0x6606484B: 2,
     }
     for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D):
         for site_text in xrefs.get(hx(target), []):
@@ -438,7 +456,10 @@ def main():
     iat_nargs = {"StringFromGUID2":3, "StringFromCLSID":2, "IIDFromString":2, "CLSIDFromString":2}
     for name, sites in iat_xrefs.items():
         for site_text in sites:
-            iat_callsites.append({"api":name, **callsite_report(rt, int(site_text,16), iat_targets[name], iat_nargs[name])})
+            rep = callsite_report(rt, int(site_text,16), iat_targets[name], iat_nargs[name])
+            if not rep.get("instruction_boundary_owner"):
+                rep["linear_window_candidate"] = nearby_linear_window(rt, int(site_text,16))
+            iat_callsites.append({"api":name, **rep})
     iat_callsites.sort(key=lambda x: (x["api"], x["site"]))
     vtables = {"child_object_66028AE4": vtable_read(rt, 0x66028AE4, 96)}
 
@@ -535,6 +556,7 @@ def main():
     print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
     print("P0_IAT_CALLS_V7 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
     print("P0_VTABLE_V7 " + json.dumps(vtables, sort_keys=True))
+    print("P0_IAT_WINDOWS_V7 " + json.dumps([{ "api":x["api"],"site":x["site"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in iat_callsites], sort_keys=True))
     for name, rows in important_listings.items():
         for row in rows:
             print("P0_DISASM_V7 " + name + " " + json.dumps(row, sort_keys=True))
