@@ -125,3 +125,92 @@ Não é válido atribuir cookies sequenciais, deduzir valores por ordem da tabel
 | Unadvise dos mesmos sinks | **Pendente** |
 
 **Conclusão:** a nova DLL amplia o conjunto de consumidores VB6 disponíveis para comparação, mas não fecha o binder nem os cookies do AlteraConfig. O próximo ganho técnico depende da recuperação de `0x660C9A43` e do bloco-base do QueryInterface, seguida das referências de chamada dos thunks no runtime. `modPersistencia.bas` não foi alterado.
+
+
+## 8. Readback aprofundado do disassembly preservado do runtime
+
+Foi recuperado o artefato histórico `recovery-MSVBVM60.DLL-disassembly` (artifact ID `16752856066`), cuja manifestação declara:
+- commit de origem `557c9aba00052bf332f10e4eacdc6183f14859e1`;
+- SHA-256 do binário `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`;
+- alvo `Sorteio/MSVBVM60.DLL`;
+- estado de disassembly `complete`.
+
+O SHA-256 coincide com o runtime descrito em REV32-AC. O disassembly foi lido diretamente do artefato; não foi executado o binário.
+
+### 8.1 Contrato direto de EVENT_SINK_QueryInterface
+
+No export `0x660C99A5`, as instruções confirmam:
+
+1. `[ebp+8]` = interface `this`; `[ebp+0x0C]` = IID solicitado; `[ebp+0x10]` = endereço de saída.
+2. Zera o endereço de saída.
+3. Compara 16 bytes do IID com o GUID em `0x66030930`.
+4. Se igual, chama `0x660C9A43` para localizar/criar o wrapper, grava o retorno em `*ppv`, chama o slot `+4` da vtable do wrapper (AddRef) e retorna S_OK; se não houver wrapper, retorna `E_NOINTERFACE`.
+5. Caso não seja o IID privado, recupera o descritor por `0x660C96CB` e lê o ponteiro do descritor em `[descritor+4]`.
+6. O byte de flags do descritor controla dois caminhos:
+   - bit `0x10`: permite ajustar a interface por `0x660C9A78` e delegar QueryInterface à interface subjacente;
+   - bit `0x08`: habilita a comparação com o IID `IID_IDispatch` em `0x66030710`.
+7. Também compara o IID com `0x6601A0F0` e com o GUID apontado por `[descritor+8]`. Em correspondência, devolve a interface corrente com AddRef; sem correspondência, retorna `E_NOINTERFACE`.
+
+**Identidades de GUID:**
+- `0x66030710` = `IID_IDispatch`, bytes `00 04 02 00 00 00 00 00 C0 00 00 00 00 00 00 46`, confirmado.
+- `0x66030930` = GUID privado `DF0B3D60-548F-101B-8E65-082B2BD11904`, calculado dos 16 bytes observados. O runtime o usa no ramo especial que produz o wrapper EVENT_SINK; não foi localizado um nome público para esse IID.
+- `0x6601A0F0` é o IID-base comparado pelo método. Sua identificação como `IID_IUnknown` é compatível com o contrato COM obrigatório, mas fica classificada como inferência até leitura dos 16 bytes da constante.
+
+### 8.2 Estrutura e ciclo do wrapper criado por 0x660C9A43
+
+A rotina `0x660C9A43` não é apenas uma busca: ela procura o wrapper pelo ponteiro de interface original e cria um se não existir.
+
+Sequência observada:
+- `0x660C96D1` obtém o contexto/descritor do runtime a partir do ponteiro de interface;
+- `0x660C96B3` recupera a cabeça da lista associada;
+- a lista é percorrida comparando `[nó+0x10]` com o ponteiro de interface original;
+- em ausência de correspondência, aloca `0x18` bytes e chama `0x660C957F`;
+- o construtor grava a vtable `0x6602E920`, guarda o ponteiro de interface original em `+0x10`, guarda contexto/descritor em `+0x14`, zera `+0x0C`, faz AddRef na interface original e insere o wrapper na lista;
+- `0x660C96BD` completa a ligação do nó na lista.
+
+Layout mínimo comprovado do wrapper de 0x18 bytes:
+
+| Offset | Conteúdo | Estado |
+|---:|---|---|
+| `+0x00` | vtable `0x6602E920` | confirmado |
+| `+0x04` | elo da lista | confirmado pelo algoritmo de inserção/remoção |
+| `+0x08` | elo inverso/próximo da lista | confirmado pelo algoritmo de inserção/remoção |
+| `+0x0C` | contador/estado inicializado em zero | papel exato do DWORD não promovido |
+| `+0x10` | interface original, chave de busca | confirmado |
+| `+0x14` | contexto/descritor associado | confirmado como ponteiro retornado por `0x660C96D1`; sem nome semântico |
+
+O caminho de limpeza `0x660C95C8` remove o wrapper da lista e chama Release na interface original. O método `0x660C965D` decrementa o contador em `+0x0C`; quando chega a zero, chama a limpeza e libera o wrapper.
+
+**Conclusão precisa:** `0x660C9A43` é a fábrica/lookup do adaptador de interface usado pelo ramo especial de `EVENT_SINK_QueryInterface`. Ela associa o wrapper à interface original por identidade de ponteiro. Não é o binder de callback do executável nem um registro de cookies de connection point: o wrapper de 24 bytes não contém campo de cookie identificado.
+
+### 8.3 Descritor direto e tabela genérica de interfaces
+
+No caminho direto de `EVENT_SINK_QueryInterface`, o descritor apontado por `[vtable_descriptor+4]` tem, no mínimo:
+- byte `+0x00`: flags; bits `0x10` e `0x08` têm os usos condicionais descritos acima;
+- DWORD `+0x04`: valor de ajuste usado por `0x660C9A78`;
+- DWORD `+0x08`: ponteiro para IID adicional comparado pelo QueryInterface.
+
+Foi também recuperado o caminho genérico de QueryInterface em `0x660C9B55`. Ele consulta metadados obtidos por `0x660C96CB` e percorre duas tabelas:
+- contador WORD em `metadata+0x48`, ponteiro da tabela em `metadata+0x54`;
+- contador WORD em `metadata+0x58`, ponteiro da tabela em `metadata+0x5C`.
+
+A indexação usa stride `0x28` (40 bytes). Na primeira tabela, compara o IID com o ponteiro no início do registro e, em correspondência, devolve `interface_base + DWORD[registro+4]`. Na segunda, só considera registros cujo byte de flags em `registro+0` tem bit `0x10`; compara o IID apontado por `registro+8` e devolve igualmente `interface_base + DWORD[registro+4]`.
+
+**Limite:** `0x660C9B55` é um caminho genérico de QueryInterface do runtime. Não há ainda xref que prove que essas duas tabelas são as tabelas específicas consultadas pelo ramo direto de `EVENT_SINK_QueryInterface`; mantê-las como família de descritores correlata, não como a mesma estrutura sem prova.
+
+## 9. Revisão do estado após o readback
+
+| Questão | Estado atualizado |
+|---|---|
+| IID privado do ramo especial EVENT_SINK | **Bytes e GUID recuperados** |
+| IID_IDispatch em `0x66030710` | **Confirmado pelos bytes** |
+| IID em `0x6601A0F0` | **Provável IUnknown; pendente leitura dos bytes** |
+| Descritor direto `+0/+4/+8` | **Layout mínimo confirmado** |
+| Factory/lookup `0x660C9A43` | **Confirmada para wrapper por identidade de ponteiro** |
+| Construtor `0x660C957F` / limpeza `0x660C95C8` | **Confirmados** |
+| Duas tabelas genéricas de interface em `0x660C9B55` | **Stride, contadores, ponteiros e offsets confirmados; vínculo específico pendente** |
+| Binder dos seis callbacks estáticos | **Ainda não fechado** |
+| FindConnectionPoint/Advise para os EVENT_SINK de controle | **Ainda não fechado** |
+| Cookies individuais e Unadvise dos 35 controles | **Pendente** |
+
+O achado novo fecha a fábrica do wrapper de interface para o IID privado, mas não confunde essa fábrica com o registro de conexão dos eventos. O próximo passo é rastrear o chamador que fornece a interface auxiliar de cada controle ao runtime e localizar a rotina de conexão do IID privado de evento; somente essa cadeia pode ligar cada callback ao cookie retornado.
