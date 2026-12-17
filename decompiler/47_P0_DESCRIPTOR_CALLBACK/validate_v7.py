@@ -144,6 +144,7 @@ def predecessor_window(img, flow, site, max_ins=28):
     for src, dst in flow["edges"]:
         preds[dst].add(src)
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
     reverse = []
     cur = site
     for _ in range(max_ins):
@@ -191,6 +192,7 @@ def callsite_report(img, site, target, nargs):
 
 def field_accesses(flow, allowed):
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
     out = []
     for va, raw in sorted(flow["instructions"].items()):
         ins = next(md.disasm(bytes.fromhex(raw), va, 1), None)
