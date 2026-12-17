@@ -24,7 +24,7 @@ EXPECTED = {
 TARGETS = [
     0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B,
     0x66008A7E, 0x6605A45F, 0x6605AE3D, 0x660328DC,
-    0x6606752A, 0x66062D15, 0x6606D4F3, 0x660A5B6A, 0x660A5CD0, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7, 0x6605C433, 0x6606A2F4, 0x6606484B, 0x6605C3AC, 0x6607009A, 0x6605AA98, 0x66075F59, 0x6605BE9A, 0x6605BED3, 0x66052D43, 0x6605C218, 0x6607689E, 0x66076953, 0x66076B14, 0x66076D47, 0x66077490, 0x6607769B, 0x66077964, 0x66078270,
+    0x6606752A, 0x66062D15, 0x6606D4F3, 0x660A5B6A, 0x660A5CD0, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7, 0x6605C433, 0x6606A2F4, 0x6606484B, 0x6605C3AC, 0x6607009A, 0x6605AA98, 0x66075F59, 0x6605BE9A, 0x6605BED3, 0x66052D43, 0x6605C218, 0x66007E51, 0x6607689E, 0x66076953, 0x66076B14, 0x66076D47, 0x66077490, 0x6607769B, 0x66077964, 0x66078270,
 ]
 KNOWN_SITES = {
     0x6605A425: [0x66032935, 0x6605A483, 0x6605AEB8, 0x66067598],
@@ -70,6 +70,7 @@ FUNCTION_RANGES = {
     "guid_string_to_record_6605BED3": (0x6605BED3, [(0x6605BED3, 0x6605BEEE)]),
     "node_guid_string_writer_66052D43": (0x66052D43, [(0x66052D43, 0x66052E80)]),
     "node_guid_string_consumer_6605C218": (0x6605C218, [(0x6605C218, 0x6605C2E0)]),
+    "factory_child_base_init_66007E51": (0x66007E51, [(0x66007E51, 0x66007F80)]),
     "node_guid_string_writer_caller_66048E12": (0x66048E12, [(0x66048E12, 0x66048E54)]),
     "direct_activation_caller_6606796A": (0x6606796A, [(0x6606796A, 0x66067B83)]),
     "collection_helper_6606484B": (0x6606484B, [(0x6606484B, 0x660648C0)]),
@@ -103,6 +104,7 @@ IMPORTANT = {
     "guid_string_to_record_6605BED3": {0x6605BED3,0x6605BEE9},
     "node_guid_string_writer_66052D43": {0x66052D43,0x66052E21,0x66052E2D},
     "node_guid_string_consumer_6605C218": {0x6605C218},
+    "factory_child_base_init_66007E51": {0x66007E51},
     "node_guid_string_writer_caller_66048E12": {0x66048E12,0x66048E4F},
     "direct_activation_caller_6606796A": {0x6606796A,0x66067B75,0x66067B79,0x66067B7A,0x66067B7B,0x66067B7E},
     "clsid_string_caller_6606A2F4": {0x6606A2F4,0x6606A349},
@@ -480,9 +482,9 @@ def main():
     callsites = []
     nargs_by_target = {
         0x6605A425: 9, 0x6605A11F: 9, 0x6605B589: 3,
-        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2, 0x66050C2A: 1, 0x6606484B: 2, 0x660714A4: 3, 0x660714F7: 2, 0x6605C433: 7, 0x6606A2F4: 4, 0x6606484B: 2, 0x6605C3AC: 3, 0x6607009A: 2, 0x6605AA98: 4, 0x66075F59: 3, 0x6605BE9A: 2, 0x6605BED3: 2, 0x66052D43: 3, 0x6605C218: 1,
+        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2, 0x66050C2A: 1, 0x6606484B: 2, 0x660714A4: 3, 0x660714F7: 2, 0x6605C433: 7, 0x6606A2F4: 4, 0x6606484B: 2, 0x6605C3AC: 3, 0x6607009A: 2, 0x6605AA98: 4, 0x66075F59: 3, 0x6605BE9A: 2, 0x6605BED3: 2, 0x66052D43: 3, 0x6605C218: 1, 0x66007E51: 0,
     }
-    for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7, 0x6605C433, 0x6606A2F4, 0x6606484B, 0x6605C3AC, 0x6607009A, 0x6605AA98, 0x66075F59, 0x6605BE9A, 0x6605BED3, 0x66052D43, 0x6605C218):
+    for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7, 0x6605C433, 0x6606A2F4, 0x6606484B, 0x6605C3AC, 0x6607009A, 0x6605AA98, 0x66075F59, 0x6605BE9A, 0x6605BED3, 0x66052D43, 0x6605C218, 0x66007E51):
         for site_text in xrefs.get(hx(target), []):
             site = int(site_text, 16)
             explicit = None
@@ -532,7 +534,7 @@ def main():
 
     important_listings = {}
     for name, f in flows.items():
-        if name in {"alternate_direct_caller_6605AA98", "slot30_child_caller_6606484B", "slot30_child_selector_660A5D65", "descriptor_factory_dispatch_6606DF91", "guid_type_lookup_6606DA5B", "factory_child_ctor_66050C2A", "string_from_guid2_helper_660714A4", "string_from_clsid_helper_660714F7", "guid_to_string_wrapper_6605C433", "clsid_string_caller_6606A2F4", "collection_helper_6606484B", "callsite_owner_fragment_66066307", "guid_to_string_caller_6605C3AC", "clsid_string_caller_66069E66", "guid_string_parser_6607009A", "direct_activation_caller_6606796A", "guid_string_formatter_66075F59", "guid_string_to_record_6605BE9A", "guid_string_to_record_6605BED3", "node_guid_string_writer_66052D43", "node_guid_string_consumer_6605C218", "node_guid_string_writer_caller_66048E12"}:
+        if name in {"alternate_direct_caller_6605AA98", "slot30_child_caller_6606484B", "slot30_child_selector_660A5D65", "descriptor_factory_dispatch_6606DF91", "guid_type_lookup_6606DA5B", "factory_child_ctor_66050C2A", "string_from_guid2_helper_660714A4", "string_from_clsid_helper_660714F7", "guid_to_string_wrapper_6605C433", "clsid_string_caller_6606A2F4", "collection_helper_6606484B", "callsite_owner_fragment_66066307", "guid_to_string_caller_6605C3AC", "clsid_string_caller_66069E66", "guid_string_parser_6607009A", "direct_activation_caller_6606796A", "guid_string_formatter_66075F59", "guid_string_to_record_6605BE9A", "guid_string_to_record_6605BED3", "node_guid_string_writer_66052D43", "node_guid_string_consumer_6605C218", "node_guid_string_writer_caller_66048E12", "factory_child_base_init_66007E51"}:
             important_listings[name] = listing(rt, f)
         elif name in IMPORTANT:
             important_listings[name] = listing(rt, f, IMPORTANT[name])
