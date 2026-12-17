@@ -102,3 +102,22 @@ A leitura do início de `0x660D8F9A` mostra manipulação de estruturas locais, 
 5. Só então comparar a instância do Main com `envJogoBingo.Connections(0)`.
 
 Nenhum valor de credencial ou chave foi recuperado. Nenhuma execução de produção, ativação COM, alteração de Registro ou operação SQL foi realizada.
+
+
+## Aditivo REV27.1 — ordinal OLEAUT32 resolvido por export table
+
+A dependência foi confirmada contra o próprio binário versionado:
+
+- `decompiler/sorteio_original/OLEAUT32.DLL`
+- blob `32fea239ac0fdd4cad7d8b8f344da42b77fecfad`
+- PE ImageBase `0x65340000`
+- tabela de exports: ordinal base 1; nome associado ao ordinal 4 = `SysAllocStringLen`.
+
+Consequência para a sequência em `0x660E3A9A–0x660E3AB5`:
+
+- O código chama efetivamente `SysAllocStringLen`, passando como origem o endereço `[EBX+0C]+4` e comprimento calculado como `DWORD([EBX+0C]) / 2`.
+- No bloco estático `0x00418E94`, o DWORD inicial é zero; portanto, para esse descriptor, o comprimento fornecido é zero e a rotina produz um BSTR vazio (assumindo o comportamento documentado da API).
+- O resultado é armazenado em `[EBP-0Ch]` e depois participa da chamada `CreateInstanceLic`.
+- A anomalia fica mais precisa: no layout e nos valores estáticos conhecidos, `[EBX+8]` aponta ao IID `_Connection`, enquanto o outro argumento é um BSTR vazio. Pela ordem de parâmetros da assinatura padrão de `CreateInstanceLic`, isso não fornece uma identificação plausível de chave BSTR e IID de saída. Não corrigir a interpretação por suposição: a origem real de EBX/estrutura em runtime e a convenção do stub precisam ser reconstruídas integralmente.
+
+O resultado reforça que não se pode afirmar que a chave de licença foi recuperada nem que o objeto ADO foi criado com sucesso. Nenhum segredo foi extraído.
