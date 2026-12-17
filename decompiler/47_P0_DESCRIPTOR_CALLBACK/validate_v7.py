@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""Bounded static provenance audit for descriptor 0040D8FC -> child metadata -> callback +14h.
+No PE/COM execution; raw references are candidates until reached from a CFG root.
+"""
+import argparse
+import collections
+import json
+import pathlib
+import struct
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "decompiler/35_P0_STARTUP_STORAGE"))
+from startup_storage import PEImage, blob, own, hx, rd32
+
+import capstone as cs
+from capstone.x86_const import X86_OP_MEM
+
+EXPECTED = {
+    "MSVBVM60.DLL": "794c35890febf980e4d86402a72bb58d83139110",
+    "Sorteio.exe": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+}
+TARGETS = [
+    0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B,
+    0x66008A7E, 0x6605A45F, 0x6605AE3D, 0x660328DC,
+    0x6606752A, 0x66062D15, 0x6606D4F3,
+]
+KNOWN_SITES = {
+    0x6605A425: [0x66032935, 0x6605A483, 0x6605AEB8, 0x66067598],
+    0x6605A11F: [0x6605A456, 0x6605AC87],
+    0x6605B589: [0x6605A432],
+    0x6606DA5B: [0x6605B60F, 0x6605B620, 0x6606E060],
+    0x66008A7E: [0x6606E088],
+}
+FUNCTION_RANGES = {
+    "child_collection_getter_6606752A": (0x6606752A, [(0x6606752A, 0x660675B0)]),
+    "serialized_reader_660327D8": (0x660327D8, [(0x660327D8, 0x66032853)]),
+    "record_wrapper_660328DC": (0x660328DC, [(0x660328DC, 0x6603295D)]),
+    "activation_6605A11F": (0x6605A11F, [(0x6605A11F, 0x6605A425)]),
+    "wrapper_6605A425": (0x6605A425, [(0x6605A425, 0x6605A45D)]),
+    "wrapper_forwarder_6605A45F": (0x6605A45F, [(0x6605A45F, 0x6605A4CA)]),
+    "existing_child_wrapper_6605AE3D": (0x6605AE3D, [(0x6605AE3D, 0x6605AEE6)]),
+    "normalizer_6605B589": (0x6605B589, [(0x6605B589, 0x6605B648)]),
+    "lookup_66062D15": (0x66062D15, [(0x66062D15, 0x66062D69)]),
+    "classifier_6604430A": (0x6604430A, [(0x6604430A, 0x66044321)]),
+    "record_adapter_66062EBB": (0x66062EBB, [(0x66062EBB, 0x66062EFB)]),
+    "record_helper_66008AF9": (0x66008AF9, [(0x66008AF9, 0x66008B39)]),
+    "guid_type_lookup_6606DA5B": (0x6606DA5B, [(0x6606DA5B, 0x6606DAF0)]),
+    "association_66008A7E": (0x66008A7E, [(0x66008A7E, 0x66008AF9), (0x6601DE80, 0x6601DE93)]),
+    "type6_handler_6606E054": (0x6606E054, [(0x6606E054, 0x6606E092), (0x6606DFFE, 0x6606E045)]),
+}
+IMPORTANT = {
+    "activation_6605A11F": {
+        0x6605A129, 0x6605A15B, 0x6605A166, 0x6605A168, 0x6605A16B,
+        0x6605A184, 0x6605A1B6, 0x6605A307, 0x6605A30A, 0x6605A30D,
+        0x6605A30E, 0x6605A30F, 0x6605A310, 0x6605A323, 0x6605A3E8,
+        0x6605A3F9, 0x6605A403,
+    },
+    "normalizer_6605B589": {
+        0x6605B589, 0x6605B598, 0x6605B59D, 0x6605B5A5, 0x6605B5AE,
+        0x6605B5B5, 0x6605B5BA, 0x6605B5C8, 0x6605B5D0, 0x6605B5E7,
+        0x6605B5F0, 0x6605B5F8, 0x6605B5FD, 0x6605B605, 0x6605B60F,
+        0x6605B620, 0x6605B627, 0x6605B62F, 0x6605B631, 0x6605B638,
+        0x6605B644, 0x6605B646,
+    },
+    "type6_handler_6606E054": {
+        0x6606E054, 0x6606E060, 0x6606E071, 0x6606E088,
+    },
+    "guid_type_lookup_6606DA5B": {
+        0x6606DA5B, 0x6606DA76, 0x6606DAB6, 0x6606DABC, 0x6606DAE7,
+    },
+}
+
+def decode_one(md, va, raw):
+    ins = next(md.disasm(bytes.fromhex(raw), va, 1), None)
+    if ins is None:
+        return {"va": hx(va), "bytes": raw, "decode": "FAILED"}
+    return {"va": hx(va), "bytes": raw, "mnemonic": ins.mnemonic, "op_str": ins.op_str, "size": ins.size}
+
+def listing(img, flow, important=None):
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    out = []
+    for va, raw in sorted(flow["instructions"].items()):
+        if important is not None and va not in important:
+            continue
+        out.append(decode_one(md, va, raw))
+    return out
+
+def raw_call_xrefs(img, targets):
+    wanted = set(targets)
+    out = collections.defaultdict(list)
+    for rva, n, off in img.raw_sections:
+        data = img.data[off:off+n]
+        for i in range(max(0, n-4)):
+            if data[i] != 0xE8:
+                continue
+            site = img.base + rva + i
+            target = (site + 5 + struct.unpack_from("<i", data, i+1)[0]) & 0xFFFFFFFF
+            if target in wanted:
+                out[target].append(site)
+    return {hx(k): [hx(x) for x in sorted(set(v))] for k, v in out.items()}
+
+def raw_refs(img, value):
+    return [hx(x) for x in own.raw_refs(img, value)]
+
+def prologues_before(img, site, max_back=0x800):
+    found = set()
+    needle = b"\x55\x8b\xec"
+    for rva, n, off in img.raw_sections:
+        section_va = img.base + rva
+        lo = max(0, site - max_back - section_va)
+        hi = min(n, site - section_va)
+        if hi <= lo:
+            continue
+        data = img.data[off+lo:off+hi]
+        p = 0
+        while True:
+            j = data.find(needle, p)
+            if j < 0:
+                break
+            found.add(section_va + lo + j)
+            p = j + 1
+    return sorted(found, reverse=True)
+
+def owner_candidates(img, site, budget=7000):
+    out = []
+    for root in prologues_before(img, site):
+        flow = own.structural_cfg(img, root, [(root, site+5)], budget=budget)
+        raw = flow["instructions"].get(site)
+        if raw and raw.startswith("e8"):
+            out.append({
+                "root": hx(root), "distance": site-root,
+                "instructions": len(flow["instructions"]), "edges": len(flow["edges"]),
+                "stops": [[hx(a), why] for a, why in flow["stops"][:12]],
+                "budget_exhausted": flow["budget_exhausted"],
+            })
+            if len(out) >= 8:
+                break
+    return out
+
+def predecessor_window(img, flow, site, max_ins=28):
+    preds = collections.defaultdict(set)
+    for src, dst in flow["edges"]:
+        preds[dst].add(src)
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    reverse = []
+    cur = site
+    for _ in range(max_ins):
+        ps = preds.get(cur, set())
+        if len(ps) != 1:
+            break
+        prev = next(iter(ps))
+        raw = flow["instructions"].get(prev)
+        if raw is None:
+            break
+        ins = next(md.disasm(bytes.fromhex(raw), prev, 1), None)
+        if ins is None:
+            break
+        reverse.append(decode_one(md, prev, raw))
+        cur = prev
+        if ins.group(cs.CS_GRP_CALL) or ins.group(cs.CS_GRP_JUMP) or ins.group(cs.CS_GRP_RET):
+            break
+    return list(reversed(reverse))
+
+def callsite_report(img, site, target, nargs):
+    candidates = owner_candidates(img, site)
+    if not candidates:
+        return {"site": hx(site), "target": hx(target), "instruction_boundary_owner": False, "owner_candidates": []}
+    root = int(candidates[0]["root"], 16)
+    flow = own.structural_cfg(img, root, [(root, root+0x1800)], budget=12000)
+    raw = flow["instructions"].get(site)
+    if raw is None or not raw.startswith("e8"):
+        return {"site": hx(site), "target": hx(target), "instruction_boundary_owner": False, "owner_candidates": candidates}
+    window = predecessor_window(img, flow, site)
+    pushes = [x for x in window if x.get("mnemonic") == "push"]
+    logical = list(reversed(pushes[-nargs:])) if len(pushes) >= nargs else []
+    return {
+        "site": hx(site), "target": hx(target), "instruction_boundary_owner": True,
+        "owner_candidates": candidates,
+        "owner_cfg": {
+            "entry": hx(root), "instructions": len(flow["instructions"]), "edges": len(flow["edges"]),
+            "stops": [[hx(a), why] for a, why in flow["stops"][:20]],
+            "budget_exhausted": flow["budget_exhausted"],
+        },
+        "predecessor_window": window,
+        "pushes_execution_order": pushes[-nargs:],
+        "logical_arguments": [{"arg": i+1, **x} for i, x in enumerate(logical)],
+        "arg5_source": logical[4] if len(logical) == nargs and nargs >= 5 else None,
+    }
+
+def field_accesses(flow, allowed):
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    out = []
+    for va, raw in sorted(flow["instructions"].items()):
+        ins = next(md.disasm(bytes.fromhex(raw), va, 1), None)
+        if ins is None:
+            continue
+        for index, op in enumerate(ins.operands):
+            if op.type != X86_OP_MEM or op.mem.disp not in allowed:
+                continue
+            out.append({
+                "va": hx(va), "instruction": ins.mnemonic + (" " + ins.op_str if ins.op_str else ""),
+                "operand": index, "base": ins.reg_name(op.mem.base) if op.mem.base else None,
+                "index_reg": ins.reg_name(op.mem.index) if op.mem.index else None,
+                "disp": hex(op.mem.disp & 0xFFFFFFFF), "size": op.size,
+            })
+    return out
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=pathlib.Path, required=True)
+    args = ap.parse_args()
+    out = args.out.resolve()
+    if out.exists() or out.is_relative_to(ROOT):
+        raise SystemExit("output must be a fresh directory outside repository")
+    out.mkdir(parents=True)
+
+    rt = PEImage(ROOT / "decompiler/sorteio_original/MSVBVM60.DLL")
+    exe = PEImage(ROOT / "decompiler/sorteio_original/Sorteio.exe")
+    observed_blobs = {"MSVBVM60.DLL": blob(rt), "Sorteio.exe": blob(exe)}
+    assert observed_blobs == EXPECTED, observed_blobs
+
+    d = 0x0040D8FC
+    descriptor = {
+        "va": hx(d), "size": rd32(exe, d), "guid04": exe.read_raw(d+4, 16).hex(),
+        "field24": rd32(exe, d+0x24), "field28": rd32(exe, d+0x28),
+        "field2c": rd32(exe, d+0x2c), "clsid30": exe.read_raw(d+0x30, 16).hex(),
+        "payload48": hx(rd32(exe, d+0x48)), "field4c": rd32(exe, d+0x4c),
+    }
+    assert descriptor["size"] == 0x50 and descriptor["field28"] == 6
+    assert descriptor["field2c"] == 0 and descriptor["payload48"] == "004283EC"
+
+    anchors = {
+        0x6605A432: bytes.fromhex("e852110000"),
+        0x6605A456: bytes.fromhex("e8c4fcffff"),
+        0x6605A166: bytes.fromhex("8b10"),
+        0x6605A310: bytes.fromhex("ff5214"),
+        0x6605B60F: bytes.fromhex("e8"),
+        0x6605B620: bytes.fromhex("e8"),
+        0x6606E060: bytes.fromhex("e8"),
+        0x6606E088: bytes.fromhex("e8"),
+    }
+    for site, expected in anchors.items():
+        assert rt.read_raw(site, len(expected)) == expected, hx(site)
+
+    flows = {}
+    cfg_summaries = {}
+    for name, (entry, ranges) in FUNCTION_RANGES.items():
+        f = own.structural_cfg(rt, entry, ranges, budget=16000)
+        flows[name] = f
+        cfg_summaries[name] = {
+            "entry": hx(entry), "instructions": len(f["instructions"]),
+            "edges": len(f["edges"]), "stops": [[hx(a), why] for a, why in f["stops"]],
+            "returns": [hx(x) for x in f["returns"]],
+            "budget_exhausted": f["budget_exhausted"],
+        }
+
+    xrefs = raw_call_xrefs(rt, TARGETS)
+    for target, sites in KNOWN_SITES.items():
+        found = set(xrefs.get(hx(target), []))
+        assert set(map(hx, sites)).issubset(found), (hx(target), sites, sorted(found))
+
+    callsites = []
+    nargs_by_target = {
+        0x6605A425: 9, 0x6605A11F: 9, 0x6605B589: 3,
+        0x6606DA5B: 2, 0x66008A7E: 1,
+    }
+    for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E):
+        for site_text in xrefs.get(hx(target), []):
+            site = int(site_text, 16)
+            callsites.append(callsite_report(rt, site, target, nargs_by_target[target]))
+    callsites.sort(key=lambda x: (x["target"], x["site"]))
+
+    chain_targets = [0x6605A45F, 0x6605AE3D, 0x660328DC, 0x6606752A, 0x6605AC87]
+    chain_xrefs = raw_call_xrefs(rt, chain_targets)
+    pointer_xrefs = {
+        "runtime": {
+            hx(v): raw_refs(rt, v) for v in
+            [0x6605A425, 0x6605A11F, 0x6605B589, 0x6605B60F, 0x6606DA5B,
+             0x66008A7E, 0x6606E054, 0x6606D4F3]
+        },
+        "exe": {
+            hx(v): raw_refs(exe, v) for v in
+            [0x0040D8FC, 0x0040D92C, 0x0040D944, 0x004283EC, 0x0042848F]
+        },
+    }
+
+    important_listings = {}
+    for name, f in flows.items():
+        if name in IMPORTANT:
+            important_listings[name] = listing(rt, f, IMPORTANT[name])
+
+    field_offsets = {0x0C, 0x14, 0x18, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x74, 0x84, 0xC4, 0xDC}
+    fields = {name: field_accesses(f, field_offsets) for name, f in flows.items()}
+
+    summary = {
+        "status": "PASS_BOUNDED_DESCRIPTOR_PROVENANCE_AUDIT",
+        "source_blobs": observed_blobs,
+        "descriptor": descriptor,
+        "cfg": cfg_summaries,
+        "raw_call_xrefs": xrefs,
+        "upstream_chain_xrefs": chain_xrefs,
+        "callsite_argument_slices": callsites,
+        "important_instructions": important_listings,
+        "field_accesses": fields,
+        "raw_pointer_xrefs": pointer_xrefs,
+        "descriptor_arg5_proven": False,
+        "actual_callback_target_proven": False,
+        "context_alias_proven": False,
+        "actual_com_receiver_proven": False,
+        "descriptor_stream_producer_proven": False,
+        "methodlinks_base_proven": False,
+        "dsx_pending": 23,
+        "new_confirmed_dsx_calls": 0,
+        "scope": "original PE byte identity plus bounded intraprocedural CFG and predecessor slices; no runtime observation, no interprocedural alias proof",
+    }
+    (out / "report_v7.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    compact = {
+        "status": summary["status"], "cfg": {
+            k: {x: v[x] for x in ("instructions", "edges", "stops", "budget_exhausted")}
+            for k, v in cfg_summaries.items()
+        },
+        "raw_call_xrefs": xrefs, "upstream_chain_xrefs": chain_xrefs,
+        "callsite_count": len(callsites),
+        "callsite_slices": [
+            {"site": x["site"], "target": x["target"], "owner": x.get("owner_candidates", [])[:2],
+             "logical_arguments": x.get("logical_arguments", []), "arg5_source": x.get("arg5_source")}
+            for x in callsites
+        ],
+        "descriptor": descriptor, "raw_pointer_xrefs": pointer_xrefs,
+        "descriptor_arg5_proven": False, "actual_callback_target_proven": False,
+        "context_alias_proven": False, "dsx_pending": 23,
+    }
+    print("P0_DESCRIPTOR_PROVENANCE_V7 " + json.dumps(compact, sort_keys=True))
+    for name, rows in important_listings.items():
+        for row in rows:
+            print("P0_DISASM_V7 " + name + " " + json.dumps(row, sort_keys=True))
+    print("P0_REPORT_PATH " + str(out / "report_v7.json"))
+
+if __name__ == "__main__":
+    main()
