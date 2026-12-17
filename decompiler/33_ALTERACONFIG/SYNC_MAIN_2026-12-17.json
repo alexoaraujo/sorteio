@@ -46,7 +46,10 @@
     "Sorteio reads META.INI/Cliente at 0x00483948; Section argument unresolved",
     "basSenhaMes.Proc_8_1_48D1E0 ends with ret 8 at 0x0048D720 (two stack arguments)",
     "Rotinas.Proc_14_15_4AE070 ends with ret 0x1C at 0x004AE97F (seven stack arguments)",
-    "All eight IniVarConexao call-sites to Proc_14_15_4AE070 pass arg_1C=0 and arg_20=0; hexadecimal pre/post conversion is disabled"
+    "All eight IniVarConexao call-sites to Proc_14_15_4AE070 pass arg_1C=0 and arg_20=0; hexadecimal pre/post conversion is disabled",
+    "Sorteio GetSetting META.INI/Cliente uses Section BINGO, supplied by caller 0x004AD874",
+    "AlteraConfig writes META.INI metadata keys Cd_Cliente, Cliente, CopyRight, Sistema under Section LOTO",
+    "META.INI/LOTO/Cliente and META.INI/BINGO/Cliente are distinct registry locations; metadata integration mismatch identified"
   ],
   "not_verified": [
     "runtime registry values in a real installation",
@@ -58,7 +61,8 @@
     "LOTOMANIA propagation into the inspected Sorteio.exe",
     "Section argument and full metadata consumer mapping for META.INI",
     "complete seven-argument layouts and effective arg_1C/arg_20 flags at each IniVarConexao call-site",
-    "byte-for-byte CRIPTO equivalence across ANSI code pages, especially accented and >0x7F bytes"
+    "byte-for-byte CRIPTO equivalence across ANSI code pages, especially accented and >0x7F bytes",
+    "producer or purpose of META.INI/BINGO/Cliente in the inspected installation"
   ],
   "review11": {
     "ci_run_ids": [
@@ -85,13 +89,14 @@
     "Sorteio CRIPTO bodies: basSenhaMes.Proc_8_1_48D1E0 and Rotinas.Proc_14_15_4AE070",
     "META.INI Cliente read found; Section argument unresolved",
     "call-site stack reconstruction remains required for the seven-argument CRIPTO routine",
-    "all eight connection call-sites use XOR-only mode; no hex conversion flags"
+    "all eight connection call-sites use XOR-only mode; no hex conversion flags",
+    "META.INI metadata consumer mismatch: AlteraConfig section LOTO vs Sorteio section BINGO"
   ],
   "document_commits": {
     "ANALISE_FORENSE.md": "b07c36e53184b9129c0e0ee74a8b56f419598c85",
     "CONTINUIDADE_2026-12-17.md": "4123d69ccbf9e97146b3f3b1a53d5c31da53fa7e",
     "SYNC_MAIN_2026-12-17.json_prior": "d830228cbebf580f44063fa0c1f081d578221881",
-    "ANALISE_FORENSE.md_latest": "ee817881401e040de6e7dfb55b6db4270b2cb848",
-    "CONTINUIDADE_2026-12-17.md_latest": "fdc84f08bd9a2f6cbdea13b7cfddfb4fb9beeec7"
+    "ANALISE_FORENSE.md_latest": "92c275066b81e43367fe5a0d5715d02a7fea7665",
+    "CONTINUIDADE_2026-12-17.md_latest": "325a5586432fd1f27160e4a34366fcca190176b1"
   }
 }
