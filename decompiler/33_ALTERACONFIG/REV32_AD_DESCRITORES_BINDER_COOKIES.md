@@ -754,3 +754,76 @@ Próxima busca REV32-AL: localizar todos os produtores de escrita em `tls_contex
 Correção de rigor: qualquer trecho anterior deste relatório que descreva `[0x6610EE7C]` como “objeto global/provedor” deve ser lido com esta correção: é o índice TLS; o objeto de contexto é o valor retornado por `TlsGetValue` para a thread corrente.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
+
+## 21. REV32-AL — produtor de TLS+0x18 localizado e estrutura de despacho mínima
+
+Base: readback direto de `capstone.asm` do artefato `recovery-MSVBVM60-DLL-disassembly.zip`. Esta seção fecha o produtor estático do membro TLS+0x18, antes pendente em REV32-AK.
+
+### 21.1 Único setter encontrado
+
+A busca por referências cruzadas de `0x66006714` encontrou um único chamador no disassembly:
+
+- chamada em `0x66005CD1`, dentro de `0x66005C2F`;
+- o chamador imediato de `0x66005C2F` é `0x6600386D`, no caminho `0x660038DC`;
+- `0x66006714` executa `TlsGetValue([0x6610EE7C])`; se houver bloco TLS para a thread, grava o argumento recebido em `[tls_block+0x18]` (`0x66006724..0x66006728`).
+
+Portanto, o produtor conhecido do valor consumido por `0x6600B161` é a rotina `0x66006714`, chamada durante a inicialização executada por `0x66005C2F`. Não há, no disassembly analisado, outro callsite direto desse setter.
+
+### 21.2 Origem do objeto armazenado em TLS+0x18
+
+Em `0x66005C2F`, o código faz `lea ebx,[esi+0x4C]`, passa esse endereço a `0x660066D3` e, após o retorno, passa `[ebx]` a `0x66006714`.
+
+A rotina `0x660066D3`:
+1. solicita um bloco de `0x1C` bytes por `0x6600544A`;
+2. zera sete DWORDs (bloco de 28 bytes);
+3. chama `0x66006702`, que zera explicitamente os campos em `+0`, `+8` e o WORD em `+0x0C`;
+4. grava o ponteiro do bloco no endereço recebido do chamador.
+
+A sequência comprova que o valor instalado em TLS+0x18 é o ponteiro para esse registro de 0x1C bytes. A semântica nominal do registro ainda não está estabelecida; por isso, ele é denominado aqui **registro TLS de despacho**, apenas como rótulo operacional.
+
+### 21.3 Layout mínimo observado do registro de 0x1C bytes
+
+| Offset | Largura | Evidência / uso observado | Estado |
+|---:|---:|---|---|
+| `+0x00` | DWORD | zerado por `0x66006702` | confirmado; sem semântica |
+| `+0x04` | DWORD | zerado pela inicialização dos sete DWORDs | confirmado; sem semântica |
+| `+0x08` | DWORD | zerado na inicialização; lido por `0x6600B240` como ponteiro/base em um caminho | uso parcial confirmado |
+| `+0x0C` | WORD (ao menos) | zerado na inicialização; lido como limite/contagem em `0x6600B240` | uso parcial confirmado |
+| `+0x10` | DWORD | lido por `0x6600B17C` como ponteiro para estrutura aninhada | uso confirmado; produtor pendente |
+| `+0x14` | DWORD | parte do bloco zerado | sem uso identificado |
+| `+0x18` | DWORD | parte do bloco zerado | sem uso identificado |
+
+O caminho `0x6600B1E1` também recupera TLS+0x18, valida um índice WORD entre 0 e `0x200` e encaminha a consulta para `0x6600B240`. Esse helper lê o DWORD em registro+8 e o WORD em registro+0x0C. Isso reforça que o registro contém estado de despacho indexado, mas não autoriza nomear o campo +8 como uma tabela específica sem recuperar todos os produtores.
+
+### 21.4 Ligação exata com os descritores consultados por EVENT_SINK
+
+O encadeamento agora está provado no nível dos acessos:
+
+1. `0x660D6415` lê o descritor associado ao objeto e passa `[descriptor+8]` para `0x6600B161`.
+2. `0x6600B161` obtém o bloco TLS corrente e passa `[tls_block+0x18]` para `0x6600B17C`.
+3. `0x6600B17C` segue `[registro_TLS+0x10]`; se não for nulo, lê `[estrutura_aninhada+0x0C]` e compara o argumento recebido com `[ponteiro_lido+8]`.
+4. Assim, o ponteiro em TLS+0x18 seleciona um registro por thread cuja estrutura aninhada participa de uma validação de identidade contra o campo descriptor+8 usado pelos acessores EVENT_SINK.
+
+Isso fecha a origem do registro TLS e a participação dele na validação do descritor. **Não** fecha ainda o produtor do campo `registro_TLS+0x10`, o produtor de `estrutura_aninhada+0x0C), nem a correspondência de uma instância desse registro com cada um dos seis controles/callbacks do AlteraConfig.
+
+### 21.5 Matriz de estado atualizada
+
+| Questão | Estado |
+|---|---|
+| Setter de TLS+0x18 | **Localizado: `0x66006714`** |
+| Callsite direto do setter | **Único encontrado: `0x66005CD1`** |
+| Rotina que prepara o registro | **Localizada: `0x660066D3`** |
+| Tamanho do registro armazenado | **Confirmado: `0x1C` bytes** |
+| Cadeia de chamada até a inicialização | **Confirmada: `0x6600386D → 0x66005C2F → 0x660066D3/0x66006714`** |
+| Uso de registro+8 e registro+0x0C | **Parcialmente confirmado por `0x6600B240`** |
+| Uso de registro+0x10 na validação do descritor | **Confirmado em `0x6600B17C`** |
+| Produtor de registro+0x10 | **Pendente** |
+| Produtor da estrutura aninhada e do campo +0x0C nela | **Pendente** |
+| Identidade com o wrapper EVENT_SINK de 24 bytes | **Não demonstrada** |
+| Associação individual aos seis callbacks e cookies | **Pendente** |
+
+### 21.6 Próximo passo
+
+REV32-AM deve seguir os produtores e consumidores de `registro_TLS+0x10` e os acessos ao objeto aninhado em `0x6600B17C`. Em paralelo, recuperar o conteúdo completo de `0x6600B240` para fechar o uso de registro+8/+0x0C. Só depois procurar a ponte entre o registro TLS, o descritor de despacho (`descriptor+0x14`) e o campo executável `aux+0x18`. Não atribuir o registro TLS ao wrapper de 24 bytes nem aos cookies sem prova adicional.
+
+`modPersistencia.bas` permanece preservado e sem alterações.
