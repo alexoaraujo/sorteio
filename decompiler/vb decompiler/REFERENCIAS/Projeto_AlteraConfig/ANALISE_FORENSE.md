@@ -243,3 +243,48 @@ Além dos campos de conexão e e-mail já listados, o cabeçalho declara `cmdOk`
 - `cmdOk_Click`: VA `0x004071F0`; confirmação em `0x004073C0`–`0x00407449`; substituições em `0x00407742`–`0x004078F5`; persistência da conexão em `0x00407A1E`–`0x00407B53`; gravações condicionais META.INI em `0x00407BDA`–`0x00407D97`; configurações de e-mail em `0x00407E1E`–`0x004080DC`; mensagem de sucesso em `0x00408124`–`0x00408197`.
 - Busca por `CRIPTO` em `frmConfigura.frm`: nenhuma chamada no corpo de `cmdOk_Click`; apenas definição da função em `0x0040A5B0` e metadados internos.
 - Estes resultados são reconstrução comportamental a partir de assembly/listagem, não recuperação do texto-fonte original nem prova de compilação equivalente.
+
+
+## Adendo da revisão técnica — offsets de campos e leituras complementares (2026-12-17)
+
+### Campos internos usados por `Proc_0_5_408BA0`
+
+A leitura direta do código entre `0x00408D75` e `0x004090B9` confirmou os seguintes deslocamentos em relação ao objeto recebido em `arg_8`:
+
+| Deslocamento | Chave lida em `Conexao` | Evidência |
+|---:|---|---|
+| `+0x34` | `Nm_Server` | chamada `rtcGetSetting` em `0x00408D83`; cópia em `0x00408D99` |
+| `+0x38` | `Nm_Database` | chamada em `0x00408E03`; cópia em `0x00408E19` |
+| `+0x3C` | `User` | chamada em `0x00408EF6`; cópia em `0x00408F0C` |
+| `+0x40` | `Password` | chamada em `0x00409006`; cópia em `0x0040901C` |
+| `+0x44` | `StrConexao` | chamada em `0x004090A3`; cópia em `0x004090B9` |
+
+Esses valores são deslocamentos de campos do objeto VB6 passado como `arg_8`, não offsets de arquivo nem posições de controles no formulário. Eles fecham a estrutura usada pela rotina de recuperação, mas não bastam, isoladamente, para associar cada deslocamento a um nome de controle visual.
+
+### Leitura de e-mail e metadado do cliente
+
+A mesma rotina também recupera cinco configurações da seção `EMail` e as atribui a propriedades `Text` de objetos obtidos por chamadas virtuais do formulário:
+
+- `FromName` (`0x00409E49`), atribuição por propriedade `Text` em `0x00409E78`;
+- `FromAddress` (`0x00409F3B`), atribuição em `0x00409F6A`;
+- `RemoteHost` (`0x0040A02D`), atribuição em `0x0040A05C`;
+- `HTM` (`0x0040A11F`), atribuição em `0x0040A14E`;
+- `TXT` (`0x0040A211`), atribuição em `0x0040A240`.
+
+O nome de aplicação usado para essas leituras é o mesmo valor de produto selecionado para a conexão (`LOTO` ou `LOTOMANIA`), conforme preparação do argumento de `GetSetting` no início da rotina. A associação entre cada getter virtual e o nome exato do controle é consistente com os controles declarados no formulário, mas os índices de vtable ainda precisam ser correlacionados com a metadata completa para certificar cada vínculo individual.
+
+Também existe uma leitura separada de `Cd_Cliente`, na seção `LOTO`, com `AppName` literal `META.INI`, em `0x0040A2E3`–`0x0040A2F2`. A rotina nomeia sua própria operação de tratamento de erro como `RecuperaRegistro` em `0x0040A326`; isso é evidência adicional de que `Proc_0_5_408BA0` recupera dados de configuração/registro, não prova de que o arquivo físico `meta.ini` seja aberto.
+
+### Slot virtual chamado por `Form_Load`
+
+O trecho `0x004088E9`–`0x004088F8` foi confirmado: o evento carrega o ponteiro do objeto recebido em `arg_8`, obtém sua tabela virtual e chama o método no deslocamento `+0x704`, passando o próprio objeto. O destino efetivo depende do conteúdo da vtable da classe em runtime. A listagem disponível não contém, nesse ponto, uma resolução simbólica do slot para `Proc_0_5_408BA0`; portanto, o vínculo entre `Form_Load` e essa rotina permanece **não provado**. Não se deve renomear o slot nem afirmar que ele chama a recuperação do Registro até recuperar a tabela de métodos ou a metadata de classe correspondente.
+
+### Busca de referências à função `CRIPTO`
+
+A revisão integral por texto dos três artefatos disponíveis encontrou a definição de `CRIPTO` em `frmConfigura.frm` e nenhum identificador/call-site textual correspondente em `modVBGuard.bas` ou `frmVBGuard.frm`. Isso fortalece a conclusão limitada de que não há chamador recuperável nessas duas listagens. Não substitui análise de referências cruzadas no código de máquina: chamadas indiretas, nomes removidos ou outros módulos podem não aparecer como texto. O chamador de `CRIPTO` continua pendente.
+
+### Resultado e pendências objetivas
+
+- **Confirmado nesta revisão:** cinco offsets de campos de conexão; cinco chaves de e-mail lidas; leitura adicional de `META.INI/LOTO/Cd_Cliente`; chamada virtual `+0x704` no fim de `Form_Load`.
+- **Ainda não confirmado:** destino da chamada virtual `+0x704`; correspondência exata de cada getter virtual com o nome do controle; chamadores reais de `CRIPTO`.
+- **Limite de proveniência:** os offsets acima foram extraídos da listagem x86 do formulário. Não são prova de recuperação do fonte VB6 original e não permitem declarar o projeto recompilável.
