@@ -70,11 +70,11 @@ GUIDs confirmados pelos bytes no PE:
 
 | Endereço | IID |
 |---|---|
-| `0x66030760` | `IID_IPropertyNotifySink` — `9BF BBC02-EFF1-101A-84ED-00AA00341D07` |
+| `0x66030760` | `IID_IPropertyNotifySink` — `9BFBBC02-EFF1-101A-84ED-00AA00341D07` |
 | `0x66030770` | `IID_IConnectionPoint` — `B196B286-BAB4-101A-B69C-00AA00341D07` |
 | `0x66030780` | `IID_IConnectionPointContainer` — `B196B284-BAB4-101A-B69C-00AA00341D07` |
 
-O dump bruto do IID é `02 BC FB 9B F1 EF 1A 10 84 ED 00 AA 00 34 1D 07`, que corresponde ao GUID canônico `9BF BBC02-EFF1-101A-84ED-00AA00341D07` (Data1 `0x9BF BBC02`, little-endian no arquivo).
+O dump bruto do IID é `02 BC FB 9B F1 EF 1A 10 84 ED 00 AA 00 34 1D 07`, que corresponde ao GUID canônico `9BFBBC02-EFF1-101A-84ED-00AA00341D07` (Data1 `0x9BFBBC02`, little-endian no arquivo).
 
 ### 4.1 Conexão — `0x6605373D`
 
