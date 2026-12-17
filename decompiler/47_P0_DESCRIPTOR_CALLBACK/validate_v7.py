@@ -422,6 +422,21 @@ def import_window(path, low_rva, high_rva):
                 rows.append({"dll":dll,"name":imp.name.decode("ascii","replace"),"iat_rva":hex(rva),"va":hex(imp.address)})
     return rows
 
+def pointer_table_windows(img, address, radius=8):
+    rows = []
+    for site in own.raw_refs(img, address):
+        base = site - (site % 4)
+        start = base - radius*4
+        vals = []
+        for i in range(radius*2+1):
+            va = start + i*4
+            try:
+                vals.append({"va":hx(va),"value":hx(rd32(img,va))})
+            except Exception:
+                pass
+        rows.append({"reference":hx(site),"window":vals})
+    return rows
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=pathlib.Path, required=True)
@@ -490,7 +505,7 @@ def main():
     callsites = []
     nargs_by_target = {
         0x6605A425: 9, 0x6605A11F: 9, 0x6605B589: 3,
-        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2, 0x66050C2A: 1, 0x6606484B: 2, 0x660714A4: 3, 0x660714F7: 2, 0x6605C433: 7, 0x6606A2F4: 4, 0x6606484B: 2, 0x6605C3AC: 3, 0x6607009A: 2, 0x6605AA98: 4, 0x66075F59: 3, 0x6605BE9A: 2, 0x6605BED3: 2, 0x66052D43: 3, 0x6605C218: 1, 0x66007E51: 0, 0x6606DF91: 1, 0x6607CA7D: 0, 0x6607CBDE: 0, 0x660C2960: 1,
+        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2, 0x66050C2A: 1, 0x6606484B: 2, 0x660714A4: 3, 0x660714F7: 2, 0x6605C433: 7, 0x6606A2F4: 4, 0x6606484B: 2, 0x6605C3AC: 3, 0x6607009A: 2, 0x6605AA98: 4, 0x66075F59: 3, 0x6605BE9A: 2, 0x6605BED3: 2, 0x66052D43: 3, 0x6605C218: 1, 0x66007E51: 0, 0x6606DF91: 1, 0x6607CA7D: 0, 0x6607CBDE: 3, 0x660C2960: 1,
     }
     for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7, 0x6605C433, 0x6606A2F4, 0x6606484B, 0x6605C3AC, 0x6607009A, 0x6605AA98, 0x66075F59, 0x6605BE9A, 0x6605BED3, 0x66052D43, 0x6605C218, 0x66007E51, 0x6606DF91, 0x6607CA7D, 0x6607CBDE, 0x660C2960):
         for site_text in xrefs.get(hx(target), []):
@@ -535,6 +550,7 @@ def main():
                     rep["linear_window_candidate"] = nearby_linear_window(msderun, int(site_text,16))
                 msderun_iat_callsites.append({"api":name, **rep})
     vtables = {"child_object_66028AE4": vtable_read(rt, 0x66028AE4, 96)}
+    factory_entry_pointer_tables = pointer_table_windows(rt, 0x6606DF91, 8)
 
     chain_targets = [0x6605A45F, 0x6605AE3D, 0x660328DC, 0x6606752A, 0x6605AC87]
     chain_xrefs = raw_call_xrefs(rt, chain_targets)
@@ -585,6 +601,7 @@ def main():
         "msderun_iat_call_xrefs": msderun_iat_xrefs,
         "msderun_iat_callsite_argument_slices": msderun_iat_callsites,
         "vtable_analysis": vtables,
+        "factory_entry_pointer_tables": factory_entry_pointer_tables,
         "upstream_chain_xrefs": chain_xrefs,
         "callsite_argument_slices": callsites,
         "important_instructions": important_listings,
@@ -614,7 +631,7 @@ def main():
             for k, v in cfg_summaries.items()
         },
         "raw_call_xrefs": xrefs, "iat_call_xrefs": iat_xrefs, "iat_callsite_argument_slices": iat_callsites,
-        "vtable_analysis": vtables, "msderun_iat_call_xrefs": msderun_iat_xrefs, "msderun_iat_callsite_argument_slices": msderun_iat_callsites, "upstream_chain_xrefs": chain_xrefs,
+        "vtable_analysis": vtables, "factory_entry_pointer_tables": factory_entry_pointer_tables, "msderun_iat_call_xrefs": msderun_iat_xrefs, "msderun_iat_callsite_argument_slices": msderun_iat_callsites, "upstream_chain_xrefs": chain_xrefs,
         "callsite_count": len(callsites),
         "field_scan_counts": field_scan["counts"],
         "guid_occurrences": guid_scan,
@@ -637,6 +654,7 @@ def main():
     print("P0_IAT_CALLS_V7 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
     print("P0_MSDERUN_IAT_CALLS_V7 " + json.dumps({"xrefs":msderun_iat_xrefs,"slices":msderun_iat_callsites}, sort_keys=True))
     print("P0_VTABLE_V7 " + json.dumps(vtables, sort_keys=True))
+    print("P0_FACTORY_TABLES_V7 " + json.dumps(factory_entry_pointer_tables, sort_keys=True))
     print("P0_CALLSITE_WINDOWS_V7 " + json.dumps([{ "site":x["site"],"target":x["target"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in callsites if x["target"] in ["6606484B","660714A4","660714F7"]], sort_keys=True))
     print("P0_IAT_WINDOWS_V7 " + json.dumps([{ "api":x["api"],"site":x["site"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in iat_callsites], sort_keys=True))
     for name, rows in important_listings.items():
