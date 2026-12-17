@@ -250,7 +250,7 @@ Commit do relatório: `67823a4effc56fcf4d447e807dfb25da92a84f2a`.
 
 ## REV22 — IID ADO e hipótese de coclasse (2026-12-17)
 
-Relatório: `decompiler/33_ALTERACONFIG/REV22_IID_ADO_CONNECTION_COC classe.md`  
+Relatório: `decompiler/33_ALTERACONFIG/REV22_IID_ADO_CONNECTION_COCLASSE.md`  
 Commit do relatório: `407a71f8677c9804c5b6c4d319ac6f2c27954391`.
 
 - `DE_INIT_IIDS.csv` resolve `0x00418F44` como IID `00000515-0000-0010-8000-00AA006D2EA4`, interface `Connection15`, TypeInfo 62.
