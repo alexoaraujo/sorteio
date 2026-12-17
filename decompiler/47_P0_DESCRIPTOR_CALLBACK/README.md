@@ -47,3 +47,12 @@ A busca bruta de DWORD 0040D8FC nas seções mapeadas de Sorteio.exe não encont
 Próxima fronteira obrigatória: validar os limites das instruções e CFG dos chamadores acima, recuperar produtores de arg3 e arg5 antes/depois de 6605B589, unir ao registro concreto 0040D8FC via descritor+20h/child+74h e provar a identidade do receptor e o destino do slot +14h. Depois provar o vínculo do recurso +48h ao produtor IStream e à instância MSDERUN. Sem essa cadeia, nenhuma promoção dos objetivos 6/7.
 
 Estado conservador: objetivo6 OPEN, objetivo7 OPEN (prova local não basta), Marco05 PARTIAL, DSX 11/34 históricos; 0/23 novos certificados, 23 pendentes. Não altera contratos VB6, MethodLinks, equivalência funcional nem contagens históricas.
+
+
+## Revisão 07 — GUID, callback e IStream
+
+A revisão 07 ampliou a proveniência do descritor `0040D8FC`: `6606E054` consulta `6606DA5B` pelo CLSID, recebe um nó com GUID em `+84h`, publica-o em `child+74h` e o encaminha a `66008A7E`. Também recuperou o cache textual GUID (`66052D43`), o caminho alternativo por BSTR (`6606796A -> 6605AA98 -> 6605C3AC`) e o adaptador HGLOBAL→IStream (`6607CD99 -> 6607CBDE -> 6607CA7D`).
+
+Esses resultados não provam que a instância do nó é o argumento 5 de `6605A425`, nem resolvem o alvo concreto de `record+14h` em `6605A310`. O HGLOBAL/IStream também não foi ligado ao recurso `004283EC`. Objetivos 6/7/8/10 permanecem parciais; MethodLinks, 23 DSX e integração VB Decompiler permanecem abertos.
+
+Relatório completo: [`REVISAO_07.md`](REVISAO_07.md). Evidência estruturada: [`evidence_v7.json`](evidence_v7.json). Readback independente: [`ci_readback_v7.json`](ci_readback_v7.json).
