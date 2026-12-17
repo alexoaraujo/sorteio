@@ -508,16 +508,18 @@ A consulta QI em 0x660C4152..0x660C4160 ocorre sobre a interface base+4, não so
 
 Correção da seção 16.2: 0x6610E6C8 é o handle de heap; 0x6602E700 é a vtable efetivamente gravada na interface do sink criado por 0x660C410F; 0x6602E690 identifica helper distinto, associado ao QI de IPropertyNotifySink.
 
-### 17.3 Ciclo Advise/Unadvise — offsets individualizados
+### 17.3 Ciclo Advise/Unadvise — offsets e limite do mapeamento
 
-0x660C43B1..0x660C43BA chama FindConnectionPoint (slot +0x10) com IID 0x66029180. 0x660C43F3..0x660C4403 chama Advise (slot +0x14). O endereço de saída do cookie e o endereço usado para o estado do connection point variam por modo:
+0x660C43B1..0x660C43BA chama FindConnectionPoint (slot +0x10) com IID 0x66029180. 0x660C43F3..0x660C4403 chama Advise (slot +0x14). A trilha de argumentos e os stores após o retorno permitem afirmar:
 
-| Modo ([ebp+0x0C]) | Advise recebe endereço de cookie | Connection point guardado em | Cookie guardado em |
-|---|---:|---:|---:|
-| 2 | obj+0x84 | obj+0x80 | obj+0x88 |
-| diferente de 2 | obj+0x9C | obj+0x98 | obj+0x90 |
+- modo 2 ([ebp+0x0C] == 2): Advise recebe como endereço de saída do cookie obj+0x84; após sucesso, o ponteiro de interface de origem em [ebp-4] é armazenado em obj+0x8C quando [ebp+0x14] != 0, ou em obj+0x88 quando [ebp+0x14] == 0;
+- modo diferente de 2: Advise recebe como endereço de saída do cookie obj+0x9C; o ponteiro de interface de origem é armazenado em obj+0x94 quando [ebp+0x14] != 0, ou em obj+0x90 quando [ebp+0x14] == 0.
 
-Há ainda campos alternativos obj+0x8C e obj+0x94, escritos no caminho em que [ebp+0x14] é não nulo (0x660C4465 e 0x660C4472). A limpeza 0x660C4494 percorre os pares (+0x80,+0x88), (+0x84,+0x8C), (+0x90,+0x98) e (+0x94,+0x9C), usando o primeiro elemento como interface/estado do ponto e o segundo como valor passado a Unadvise (slot +0x18). A sequência de limpeza faz QI para IConnectionPointContainer, FindConnectionPoint com o mesmo IID e Unadvise(cookie).
+A rotina de limpeza 0x660C4494 percorre quatro pares de campos: (+0x80,+0x88), (+0x84,+0x8C), (+0x98,+0x90) e (+0x9C,+0x94). Em cada par, carrega o segundo campo como interface de origem, faz QI para IConnectionPointContainer, executa FindConnectionPoint com 0x66029180 e passa o primeiro campo como argumento de Unadvise (slot +0x18).
+
+**Limite importante:** os caminhos [ebp+0x14] != 0 alinham diretamente o endereço de saída do cookie com os pares (+0x84,+0x8C) e (+0x9C,+0x94). Nos caminhos [ebp+0x14] == 0, a interface de origem vai para +0x88 ou +0x90, enquanto a limpeza usa +0x80 ou +0x98 como campo adjacente de cookie; não afirmo que os endereços de saída +0x84/+0x9C sejam aliases desses campos. A origem/preenchimento dos pares usados nesses ramos exige seguir o estado anterior do objeto e os outros caminhos de inicialização.
+
+A sequência de limpeza faz QI para IConnectionPointContainer, FindConnectionPoint com o mesmo IID e Unadvise(cookie).
 
 Limite mantido: esta análise fecha o layout do objeto e dos campos deste subsistema específico. Ela não demonstra que qualquer desses objetos/offsets seja usado pelos 35 controles do AlteraConfig ou pelos seis thunks estáticos. O binder EVENT_SINK de formulário continua pendente.
 
