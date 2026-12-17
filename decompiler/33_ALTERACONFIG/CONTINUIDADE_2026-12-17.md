@@ -71,3 +71,8 @@ Sorteio contém `GetSetting("META.INI", ..., "Cliente", ...)` em `0x00483948). O
 ### Próxima ação técnica
 
 Priorizar desmontagem dos argumentos nos call-sites de `Proc_14_15_4AE070` dentro de `IniVarConexao`, em seguida resolver o Section de `GetSetting("META.INI", ..., "Cliente", ...)` e buscar o consumidor de `Cd_Cliente`/demais metadados. Manter `0x0040E038` sem consumidor confirmado e Marco 05 como PARTIAL.
+
+
+### ABI das rotinas CRIPTO — nova evidência estática
+
+No PE original `Sorteio.exe`, o epílogo de `basSenhaMes.Proc_8_1_48D1E0` contém `ret 8` em `0x0048D720` (dois argumentos de pilha). Já `Rotinas.Proc_14_15_4AE070` contém `ret 1Ch` em `0x004AE97F` (sete argumentos de pilha). A segunda rotina testa `arg_1C` e `arg_20` para habilitar etapas hexadecimais. A listagem simplificada não exibe todos os argumentos; não inferir os flags efetivos nas chamadas de `IniVarConexao` sem reconstruir os sete argumentos e a convenção de chamada. A revisão seguinte deve começar pela pilha dos call-sites em `0x004861C5`, `0x0048622A`, `0x00486643`, `0x004866B7`, `0x00486863`, `0x00486A5D`, `0x00486B85` e `0x00486BEC`.
