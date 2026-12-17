@@ -85,3 +85,57 @@ A atualização não resolve a contradição REV28/REV28.1:
 ## 7. Segurança e limites
 
 Somente leitura estática de evidências já publicadas. Nenhum binário foi executado, nenhuma ativação COM foi feita, nenhuma credencial foi recuperada ou exibida, nenhuma alteração do Registro foi realizada e nenhuma conexão SQL foi tentada.
+
+
+## 8. REV29-B.1 — reaching definition do receptor Main e cleanup da referência local
+
+A inspeção do artefato estático de `Sorteio.exe` (artifact 16797358864; `historical_objdump/procedures/004ACC40.asm`, `imports.csv`) fechou a origem imediata do receptor usado nos quatro calls da seção 2.
+
+### Construção da referência local
+
+No procedimento `004ACC40`:
+
+```asm
+004ACCAB  cmp  dword ptr [0x4dc0a8], 0
+004ACCB2  jne  004ACCD0
+004ACCB4  push 0x4dc0a8
+004ACCB9  push 0x419654
+004ACCBE  call dword ptr [0x40129c]  ; __vbaNew2
+004ACCC4  mov  [ebp-0xf4], 0x4dc0a8
+004ACCD0  mov  [ebp-0xf4], 0x4dc0a8
+004ACCDA  mov  eax, [ebp-0xf4]
+004ACCE0  mov  ecx, [eax]
+004ACCE2  push ecx                   ; objeto apontado pelo global
+004ACCE3  lea  edx, [ebp-0xd4]
+004ACCE9  push edx                   ; destino: local D4
+004ACCEA  call dword ptr [0x401108]  ; __vbaObjSetAddref
+```
+
+A IAT foi resolvida pelo `imports.csv` do mesmo PE:
+- `0x00401108` → `MSVBVM60.DLL!__vbaObjSetAddref`;
+- `0x0040129C` → `MSVBVM60.DLL!__vbaNew2`;
+- `0x004010A8` → `MSVBVM60.DLL!__vbaHresultCheckObj`.
+
+Logo, o local `[EBP-0xD4]` recebe uma referência com AddRef ao objeto atualmente guardado em `0x004DC0A8`. Os quatro calls de Provider, ConnectionString, Open e State usam exatamente esse local como receptor. A ligação do receptor desses quatro calls ao global está, portanto, confirmada para este procedimento, não apenas inferida por proximidade.
+
+### Liberação do alias local
+
+No caminho normal, depois do último uso do local D4, o código executa:
+
+```asm
+004ACF4F  push 0
+004ACF51  lea  eax, [ebp-0xd4]
+004ACF57  push eax
+004ACF58  call dword ptr [0x401108]  ; __vbaObjSetAddref
+```
+
+Isso zera/substitui a referência local usando o helper de atribuição de objeto, permitindo a liberação da referência local anterior. No handler excepcional, o bloco em `0x004ADCD2` prepara os endereços locais `[EBP-0xD8]` e `[EBP-0xD4]`, passa contagem 2 e chama `0x00401058`, cuja IAT resolve para `__vbaFreeObjList`. Assim, há evidência de limpeza do alias local nos caminhos normal e excepcional examinados.
+
+### O que isso NÃO prova
+
+- O helper de limpeza opera sobre o local `[EBP-0xD4]`, não sobre o endereço global `0x004DC0A8`.
+- O `__vbaNew2` recebe o endereço do global como destino; isso não demonstra quando ou por quem a referência global é liberada no encerramento do projeto.
+- A limpeza do alias local não pode ser promovida a prova de Release/zeragem do global.
+- A investigação do encerramento do projeto e do ownership interno do dispatcher permanece aberta.
+
+Estado atualizado: **reaching definition do receptor Main em `004ACC40` confirmada; limpeza do alias local confirmada nos caminhos observados; cleanup do global `0x004DC0A8` ainda não demonstrado.**
