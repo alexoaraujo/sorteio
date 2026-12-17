@@ -90,6 +90,9 @@ jobs:
             console.log("Ghidra provider 12.2 and JDK readiness: PASS");
           ' "${RUNNER_TEMP}/rea-ghidra-doctor.json"
 
+      - name: Set up Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+
       - name: Preserve target identity
         shell: bash
         run: |
@@ -102,6 +105,7 @@ jobs:
           git rev-parse HEAD > "${RUNNER_TEMP}/rea-videobingo-ghidra/source-commit.txt"
           stat --printf='size_bytes=%s\\n' "$target" > "${RUNNER_TEMP}/rea-videobingo-ghidra/source-size.txt"
 
+          python -m pip install --disable-pip-version-check pefile
           python - <<'PY'
           import pefile, pathlib
           p = pathlib.Path("${RUNNER_TEMP}/rea-videobingo-ghidra/VideoBingo.dll")
