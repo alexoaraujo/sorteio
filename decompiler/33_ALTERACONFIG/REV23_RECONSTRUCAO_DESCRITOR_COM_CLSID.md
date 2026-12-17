@@ -8,7 +8,7 @@ Método: leitura dos bytes PE em base64 via GitHub, sem execução do executáve
 
 ## 1. Resultado executivo
 
-**A coclasse do objeto de conexão criado no Main foi identificada estruturalmente como ADO Connection.**
+**A coclasse do objeto criado no Main foi identificada estruturalmente como ADO Connection.** O descritor aponta para a interface `_Connection`; o código também usa o contrato de chamadas `Connection15`, cujos slots relevantes coincidem com o prefixo de `_Connection`.
 
 - CLSID em VA `0x00419644`: `00000514-0000-0010-8000-00AA006D2EA4`.
 - Descritor passado ao `__vbaNew2`: VA `0x00419654`.
@@ -60,8 +60,8 @@ GUID normalizado:
 O descritor começa em `0x00419654`:
 - `+0x00`: DWORD zero;
 - `+0x04`: DWORD `0x00419644`, ponteiro para o GUID/CLSID;
-- `+0x08`: DWORD `0x00418EB4`;
-- `+0x0C`: DWORD `0x00418E94`;
+- `+0x08`: DWORD `0x00418EB4`, ponteiro para o IID `_Connection`;
+- `+0x0C`: DWORD `0x00418E94`, ponteiro para metadados cujo layout integral ainda não foi identificado;
 - campos posteriores contêm bytes associados aos metadados/nomes do objeto; sua semântica completa ainda não foi estabelecida.
 
 O ponteiro em `+4` é o vínculo estrutural que faltava entre o argumento passado ao helper VB6 e o CLSID.
@@ -91,7 +91,7 @@ A seguir, o Main copia a referência global para variável local, chama `IniVarC
 | CLSID | `0x00419644` | `00000514-0000-0010-8000-00AA006D2EA4` | Coclasse ADO `Connection` |
 | IID | `0x00418F44` | `00000515-0000-0010-8000-00AA006D2EA4` | Interface `Connection15` |
 
-A TypeLib ADO 2.5 confirma os mesmos identificadores e os membros de Connection15 usados no Main. A coclasse deixa de ser apenas candidata: o CLSID está presente na estrutura apontada pelo descritor efetivamente passado ao helper de criação.
+A TypeLib ADO 2.5 confirma o CLSID da coclasse `Connection`, o IID `_Connection` apontado pelo descritor e o IID `Connection15` associado aos metadados das chamadas. Os contratos `_Connection` e `Connection15` compartilham o prefixo de slots usado no Main (`ConnectionString`, `Open`, `Provider`, `State`). A coclasse deixa de ser apenas candidata: o CLSID está presente na estrutura apontada pelo descritor efetivamente passado ao helper de criação.
 
 ## 6. Rastreamento do objeto global
 
@@ -132,3 +132,8 @@ A interpretação anterior de que `0x00419654` seria apenas um endereço de stri
 ## 10. Limites
 
 Análise somente estática do PE e dos artefatos TypeLib. Nenhum executável foi iniciado; nenhum COM foi ativado; nenhuma configuração do Registro foi alterada; nenhuma conexão SQL foi tentada. Não foram extraídas nem publicadas credenciais.
+
+
+## Adendo REV24 — refinamento do IID no descritor
+
+A leitura do DWORD em `0x00419654 + 8` confirma o ponteiro `0x00418EB4`, cujo GUID é `00000550-0000-0010-8000-00AA006D2EA4` (`_Connection`). O IID `00000515-0000-0010-8000-00AA006D2EA4` (`Connection15`) está em `0x00418F44` e aparece na correlação dos calls/checks HRESULT, mas não é o IID apontado pelo campo +8 do descritor. A TypeLib ADO 2.5 mostra que `_Connection` e `Connection15` compartilham os slots usados pelo Main até `State`; `_Connection` ainda expõe `Cancel` no slot +0x90. Assim, não se deve rotular o campo +8 como Connection15.
