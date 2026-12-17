@@ -607,12 +607,12 @@ def main():
 
     important_listings = {}
     for name, f in flows.items():
-        if name in {"alternate_direct_caller_6605AA98", "slot30_child_caller_6606484B", "slot30_child_selector_660A5D65", "descriptor_factory_dispatch_6606DF91", "guid_type_lookup_6606DA5B", "factory_child_ctor_66050C2A", "string_from_guid2_helper_660714A4", "string_from_clsid_helper_660714F7", "guid_to_string_wrapper_6605C433", "clsid_string_caller_6606A2F4", "collection_helper_6606484B", "callsite_owner_fragment_66066307", "guid_to_string_caller_6605C3AC", "clsid_string_caller_66069E66", "guid_string_parser_6607009A", "direct_activation_caller_6606796A", "guid_string_formatter_66075F59", "guid_string_to_record_6605BE9A", "guid_string_to_record_6605BED3", "node_guid_string_writer_66052D43", "metadata_token_writer_6605BADB", "metadata_token_lookup_66062D15", "metadata_token_lookup_core_66062D25", "metadata_node_token_writer_660510F8", "metadata_node_token_writer_6605A065", "thread_context_slot_helper_6600352C", "node_guid_string_consumer_6605C218", "node_guid_string_writer_caller_66048E12", "factory_child_base_init_66007E51", "descriptor_factory_entry_6606DF91", "hglobal_stream_wrapper_6607CA7D", "hglobal_stream_helper_660C2960", "hglobal_stream_owner_6607CBDE", "hglobal_stream_caller_6607CD99"}:
+        if name in {"alternate_direct_caller_6605AA98", "slot30_child_caller_6606484B", "slot30_child_selector_660A5D65", "descriptor_factory_dispatch_6606DF91", "guid_type_lookup_6606DA5B", "factory_child_ctor_66050C2A", "string_from_guid2_helper_660714A4", "string_from_clsid_helper_660714F7", "guid_to_string_wrapper_6605C433", "clsid_string_caller_6606A2F4", "collection_helper_6606484B", "callsite_owner_fragment_66066307", "guid_to_string_caller_6605C3AC", "clsid_string_caller_66069E66", "guid_string_parser_6607009A", "direct_activation_caller_6606796A", "guid_string_formatter_66075F59", "guid_string_to_record_6605BE9A", "guid_string_to_record_6605BED3", "node_guid_string_writer_66052D43", "metadata_token_writer_6605BADB", "metadata_token_lookup_66062D15", "metadata_token_lookup_core_66062D25", "metadata_node_token_writer_660510F8", "metadata_node_token_writer_6605A065", "thread_context_slot_helper_6600352C", "node_guid_string_consumer_6605C218", "normalizer_6605B589", "wrapper_6605A425", "existing_child_wrapper_6605AE3D", "node_guid_string_writer_caller_66048E12", "factory_child_base_init_66007E51", "descriptor_factory_entry_6606DF91", "hglobal_stream_wrapper_6607CA7D", "hglobal_stream_helper_660C2960", "hglobal_stream_owner_6607CBDE", "hglobal_stream_caller_6607CD99"}:
             important_listings[name] = listing(rt, f)
         elif name in IMPORTANT:
             important_listings[name] = listing(rt, f, IMPORTANT[name])
 
-    field_offsets = {-0x14, -0x10, -0x0C, -0x08, -0x04, 0x0C, 0x14, 0x18, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x50, 0x70, 0x74, 0x84, 0xC4, 0xDC}
+    field_offsets = {-0x14, -0x10, -0x0C, -0x08, -0x04, 0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x40, 0x50, 0x70, 0x74, 0x84, 0xC4, 0xDC, 0x404}
     fields = {name: field_accesses(f, field_offsets) for name, f in flows.items()}
     clsid_text = "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E"
     iid_text = "EE42864D-B17A-4963-A5C4-2B75BD3A2894"
@@ -626,7 +626,7 @@ def main():
     }
     if msderun is not None:
         guid_scan["MSDERUN.DLL"] = {"CLSID": guid_occurrences(msderun, bytes.fromhex(descriptor["clsid30"]), clsid_text), "IID": guid_occurrences(msderun, bytes.fromhex(descriptor["guid04"]), iid_text)}
-    field_scan = scan_disp_refs(rt, {0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x50, 0x70, 0x74, 0xC4, 0xDC})
+    field_scan = scan_disp_refs(rt, {0x00, 0x04, 0x08, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x50, 0x70, 0x74, 0x84, 0xC4, 0xDC, 0x404})
     field_writer_sites = [0x66051140, 0x660571F5, 0x6605A079, 0x6605A2A6, 0x6605BBA6]
     field_writer_reviews = [writer_site_review(rt, site) for site in field_writer_sites]
 
@@ -691,7 +691,7 @@ def main():
     }
     print("P0_DESCRIPTOR_PROVENANCE_V7 " + json.dumps(compact, sort_keys=True))
     print("P0_FIELD_SCAN_V7 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x50","0x70","0x74","0xc4","0xdc"]}, sort_keys=True))
-    print("P0_FIELD_SCAN_HIGH_V7 " + json.dumps({k: field_scan["high_samples"].get(k, []) for k in ["0x24","0x28","0x30","0x50","0x70","0x74"]}, sort_keys=True))
+    print("P0_FIELD_SCAN_HIGH_V7 " + json.dumps({k: field_scan["high_samples"].get(k, []) for k in ["0x00","0x04","0x08","0x24","0x28","0x30","0x50","0x70","0x74","0x84","0x404"]}, sort_keys=True))
     print("P0_FIELD_WRITERS_V7 " + json.dumps(field_writer_reviews, sort_keys=True))
     print("P0_SOURCE_COPY_CALLSITE_V7 " + json.dumps(nearby_linear_window(rt, 0x6601C6A8), sort_keys=True))
     print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
