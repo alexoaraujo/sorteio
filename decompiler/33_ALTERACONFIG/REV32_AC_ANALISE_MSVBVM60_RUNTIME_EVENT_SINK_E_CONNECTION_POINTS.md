@@ -74,7 +74,7 @@ GUIDs confirmados pelos bytes no PE:
 | `0x66030770` | `IID_IConnectionPoint` — `B196B286-BAB4-101A-B69C-00AA00341D07` |
 | `0x66030780` | `IID_IConnectionPointContainer` — `B196B284-BAB4-101A-B69C-00AA00341D07` |
 
-> Nota: a forma canônica do primeiro GUID é `9BF BBC02` sem espaço interno: `9BF BBC02` deve ser lido como `9BF BBC02`? O valor binário é `9BF BBC02`? O dump bruto é `02 BC FB 9B F1 EF 1A 10 84 ED 00 AA 00 34 1D 07`, isto é, GUID `9BF BBC02-EFF1-101A-84ED-00AA00341D07`; a grafia canônica sem separação interna é `9BF BBC02` removendo o espaço tipográfico: `9BF BBC02`.
+O dump bruto do IID é `02 BC FB 9B F1 EF 1A 10 84 ED 00 AA 00 34 1D 07`, que corresponde ao GUID canônico `9BF BBC02-EFF1-101A-84ED-00AA00341D07` (Data1 `0x9BF BBC02`, little-endian no arquivo).
 
 ### 4.1 Conexão — `0x6605373D`
 
