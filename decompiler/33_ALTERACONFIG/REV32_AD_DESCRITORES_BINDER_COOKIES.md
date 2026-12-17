@@ -427,3 +427,51 @@ O fluxo agora demonstrável é:
 | Binder/Advise/cookies/Unadvise dos 35 controles | **Pendente** |
 
 `modPersistencia.bas` permanece preservado e não foi alterado.
+
+
+## 16. REV32-AG — auditoria do caminho de conexão em 0x660C410F
+
+A leitura sequencial de `0x660C410F`, dos chamadores e da rotina de limpeza permite refinar a classificação do caminho Advise já citado na seção 13. Esta seção mantém a separação entre esse subsistema e o binder dos EVENT_SINK do AlteraConfig.
+
+### 16.1 Chamadores efetivamente identificados
+
+Há dois chamadores diretos no disassembly:
+
+- `0x660C3DDD`, chamado no fluxo de inicialização/atualização do objeto gerenciado em `0x660C3FCD`;
+- `0x660C3FA7`, no mesmo conjunto de rotinas de gerenciamento.
+
+Os argumentos empilhados nesses pontos incluem o objeto gerenciado, um WORD de modo (um caminho usa valor 2; o outro valor 1 em trechos correlatos) e um parâmetro de controle. Não há xref desses chamadores para os seis thunks do AlteraConfig nem para os 35 cabeçalhos auxiliares no material atualmente analisado.
+
+### 16.2 Construção do sink e aquisição do connection point
+
+Em `0x660C410F`:
+
+1. Reserva um objeto auxiliar de 0x0C bytes; grava a vtable `0x6610E6C8` e inicializa a interface por `0x660C4AE1`.
+2. Consulta a interface criada com o IID em `0x6601A0F0`; a saída é mantida em uma variável local.
+3. Em um dos caminhos, consulta uma interface de origem por um slot de vtable e constrói parâmetros Automation temporários. Em outro, obtém diretamente a interface de origem a partir dos campos `+0x50` ou `+0x54` do objeto gerenciado.
+4. Consulta `IID_IConnectionPointContainer` (`0x66030780`) na interface de origem.
+5. Chama `FindConnectionPoint` pelo slot `+0x10`, usando o GUID em `0x66029180`.
+6. Quando encontra o connection point, chama `Advise` pelo slot `+0x14`, fornecendo o sink auxiliar e um endereço de saída localizado no objeto gerenciado.
+
+A identidade de `0x66029180` permanece sem nome semântico confirmado. A rotina não usa o IID privado EVENT_SINK `DF0B3D60-548F-101B-8E65-082B2BD11904` no argumento visível de FindConnectionPoint.
+
+### 16.3 Campos tocados e limpeza
+
+A rotina de conexão acessa os campos do objeto gerenciado nas regiões `+0x50/+0x54`, `+0x80..+0x9C`. A limpeza em `0x660C4494` percorre slots nessas mesmas regiões, recupera interfaces, consulta novamente `IConnectionPointContainer`, localiza o connection point com `0x66029180` e chama o slot `+0x18` (Unadvise), passando o valor recuperado do campo adjacente usado como cookie.
+
+**Limite de interpretação:** o fluxo confirma que esse subsistema guarda estado suficiente para repetir FindConnectionPoint/Unadvise e que há valores de cookie retornados/recuperados em campos do objeto. A distribuição exata entre os quatro pares de slots varia conforme os caminhos e ainda requer uma tabela campo-a-campo com a trilha completa de cada ramo; por isso, não atribuo aqui um único offset universal de cookie. Os offsets deste objeto também não devem ser transferidos para os cabeçalhos `aux` dos 35 controles.
+
+### 16.4 Resultado REV32-AG
+
+| Questão | Estado |
+|---|---|
+| Chamadores diretos de `0x660C410F` | **Identificados: `0x660C3DDD` e `0x660C3FA7`** |
+| IID passado a FindConnectionPoint | **Constante `0x66029180`, GUID recuperado; nome semântico pendente** |
+| Sequência QI(container) → FindConnectionPoint → Advise | **Confirmada neste subsistema** |
+| Caminho de limpeza com Unadvise | **Confirmado em `0x660C4494`, slot `+0x18`** |
+| Campos de estado/cookie | **Regiões `+0x80..+0x9C` observadas; mapeamento fino por ramo pendente** |
+| Relação com IID privado EVENT_SINK | **Não demonstrada; GUIDs distintos** |
+| Relação com os 35 controles / seis thunks | **Não demonstrada** |
+| Binder produtor de `descriptor+0x14` e `descriptor+0x20` | **Pendente** |
+
+**Conclusão:** REV32-AG fecha mais um ciclo COM de conexão/desconexão no runtime, mas ele permanece classificado como caminho separado. O próximo avanço deve seguir os produtores dos metadados EVENT_SINK e a inicialização do contexto retornado por `0x660C96D1`, em vez de promover os campos deste subsistema a cookies do AlteraConfig. `modPersistencia.bas` permanece preservado.
