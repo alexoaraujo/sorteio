@@ -319,3 +319,74 @@ O binário original permanece identificado pelo blob Git `4d85f6841e39be69c224c3
 
 - **Confirmado:** leitura de configuração MAPI em `WIN.INI` por `frmVBGuard.Form_Load`; existência de fluxo de geração de `Erros.txt`; responsabilidades gerais dos três procedimentos de `modVBGuard.bas`; presença de dados de conexão sensíveis no `meta.ini` versionado.
 - **Não confirmado:** que `frmVBGuard` leia ou grave o `meta.ini`; que VBGuard chame `CRIPTO`; que o slot `+0x704` de `frmConfigura` aponte para `Proc_0_5_408BA0`; modo exato de abertura de `Erros.txt`; xrefs do executável original.
+
+
+## Adendo — inspeção estática independente do executável original (2026-12-17)
+
+### Identidade e proveniência do binário
+
+O arquivo `AlteraConfig.exe` foi disponibilizado para análise local. O SHA-1 Git calculado sobre os 65.536 bytes é `4d85f6841e39be69c224c310b01ce9cf9d3063e3`, idêntico ao blob registrado no repositório para esse executável. A inspeção, portanto, foi feita sobre o mesmo objeto binário versionado, e não sobre uma cópia apenas semelhante.
+
+| Propriedade | Valor observado |
+|---|---|
+| Tamanho | 65.536 bytes (64 KiB) |
+| SHA-1 Git blob | `4d85f6841e39be69c224c310b01ce9cf9d3063e3` |
+| SHA-256 | `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1` |
+| Formato | PE32 |
+| Máquina | Intel 386 / x86 (32 bits) |
+| Subsistema | Windows GUI |
+| ImageBase | `0x00400000` |
+| Entry point RVA | `0x1D68` (VA `0x00401D68`) |
+| Timestamp PE | 2004-06-02 18:32:49 UTC |
+| Major/Minor Image Version | 1.4 |
+| Seções | `.text`, `.data`, `.rsrc` |
+| Runtime importado | `MSVBVM60.DLL` |
+| Diretório CLR | ausente |
+| Diretório de relocação | ausente; cabeçalho indica relocations stripped |
+| Diretório de debug | ausente |
+| Diretório de certificado | ausente |
+
+A tabela de recursos contém `VS_VERSION_INFO`. Os metadados de versão identificam ProductName como `Configura`, InternalName como `AlteraConfig`, OriginalFilename como `AlteraConfig.exe`, FileVersion e ProductVersion como `1.04`, e CompanyName como `META SISTEMAS & ASSESSORIA`. A informação de timestamp do cabeçalho PE é metadado do linker e, isoladamente, não prova a data de distribuição ou compilação efetiva.
+
+O binário tem apenas três seções e seu fim bruto coincide com o fim do arquivo; não foi observado overlay após as seções. O executável não contém tabela de símbolos nem diretório de depuração. Essas características limitam a recuperação de nomes e metadados de compilação.
+
+### Confirmação direta dos offsets de conexão
+
+A desassemblagem independente com `objdump` confirmou o corpo em `0x00408BA0`. Em particular:
+
+- `0x00408D99`: soma `0x34` ao ponteiro do objeto antes de armazenar o resultado de `GetSetting`;
+- `0x00408E19`: soma `0x38`;
+- os blocos seguintes seguem o mesmo padrão para `+0x3C`, `+0x40` e `+0x44`.
+
+Isso confirma no executável os offsets de objeto já extraídos da listagem. Eles continuam sendo deslocamentos de campos da instância VB6, não offsets de arquivo nem índices de controles.
+
+### Confirmação da função CRIPTO e limite das referências cruzadas
+
+O corpo de `CRIPTO` começa efetivamente em `0x0040A5B0`. A desassemblagem mostra o laço de caracteres, a conversão para valores numéricos e a instrução XOR de 16 bits em `0x0040A772` (`xor si, ax`), consistente com a descrição funcional anterior.
+
+Foi localizado um salto de despacho em `0x00403C67` que transfere controle para `0x0040A5B0`. Esse trecho integra a área de stubs/thunks de despacho do executável; não deve ser rotulado automaticamente como chamador funcional de negócio. Uma busca por instruções diretas de chamada/salto para o endereço da função não identificou outro call-site inequívoco. Chamadas indiretas ou resolução por metadata/vtable continuam possíveis e não estão descartadas. Assim, a pergunta sobre quem efetivamente invoca `CRIPTO` permanece em aberto.
+
+### Confirmação do caminho WIN.INI/MAPI
+
+A inspeção do trecho `frmVBGuard.Form_Load` em `0x0040D5C0) confirmou a preparação dos parâmetros e a chamada ao wrapper `0x00404E38`. A área de dados adjacente contém o nome de API `GetPrivateProfileIntA` e o nome de arquivo `WIN.INI`; a rotina passa também pelos descritores de seção/chave já identificados na listagem. Isso reforça a conclusão de que a inicialização consulta a configuração legada MAPI no WIN.INI, não o arquivo físico `meta.ini`.
+
+O executável contém ainda nomes de funções MAPI como `MAPILogon`, `MAPILogoff`, `MAPISendMail`, `MAPIReadMail` e outras funções `MAPI32.DLL`. Os stubs adjacentes mostram resolução dinâmica pelo mecanismo `DllFunctionCall`, em vez de uma tabela convencional de imports diretos de `MAPI32.DLL`. A presença dos nomes demonstra integração MAPI prevista no binário; não prova que todas essas funções sejam executadas em toda inicialização.
+
+### Estado do log Erros.txt — parâmetro ainda não classificado
+
+Na rotina de log, a desassemblagem confirma:
+- montagem do caminho com o sufixo UTF-16 `\\Erros.txt` em `0x00405464);
+- chamada a `__vbaFileOpen` em `0x0040CFD8), após empilhar os argumentos observáveis, incluindo as constantes `-1` e `8);
+- chamadas a `__vbaPrintFile` em `0x0040D025), `0x0040D031) e `0x0040D058).
+
+A inspeção do binário confirma o fluxo de abertura e escrita. Entretanto, a interpretação semântica da constante `8` depende da assinatura exata de `__vbaFileOpen` e da ordem completa dos argumentos na convenção interna do runtime VB6. Até essa assinatura ser validada, não classificar o comportamento como Append ou Output; o modo de abertura permanece pendente.
+
+### Correção de limitação registrada no adendo anterior
+
+O trecho anterior que dizia não haver cópia local do executável descrevia o estado da análise antes do recebimento do arquivo. Ele está superado por esta revisão: o binário foi agora analisado estaticamente, sem execução. Isso não resolve automaticamente as pendências de xrefs indiretas, vtables e metadata de classe.
+
+### Resultado desta etapa
+
+- **Confirmado de forma independente:** identidade exata do executável por Git blob SHA-1; arquitetura/formato PE32; runtime VB6; versão 1.04; offsets `+0x34) e `+0x38) no código de máquina; XOR em `CRIPTO`; consulta WIN.INI/MAPI; presença de wrappers MAPI dinâmicos; caminho e operações de escrita de `Erros.txt`.
+- **Permanece pendente:** call-sites funcionais de `CRIPTO`; resolução do slot virtual `+0x704` de cada formulário; classificação definitiva do modo de abertura de `Erros.txt`; associação individual de getters virtuais aos controles; recuperação do fonte VB6 original.
+- **Limite:** esta análise é estática e não executou o binário, não autenticou em banco, não acessou rede e não validou a compatibilidade de recompilação.
