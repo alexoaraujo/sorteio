@@ -186,6 +186,26 @@ MsgBox "Configurações alteradas com sucesso !!!", vbInformation
 
 **Cautela:** a sequência acima é uma abstração legível do fluxo. A listagem confirma os argumentos e a ordem dos `SaveSetting`, mas alguns controles ainda não foram associados de forma inequívoca aos nomes de campo; por isso, os identificadores `texto_controle_*` e `campo_adicional` são rótulos funcionais provisórios. Também não foi determinado se a variável comparada com `200.173.122.18` representa servidor, licença ou outro identificador; só a comparação e os efeitos condicionais de persistência estão comprovados.
 
+### Identificação dos controles visuais (metadados do formulário)
+
+A seção declarativa inicial de `frmConfigura.frm` preserva os nomes reais dos controles, permitindo ancorar parte dos campos sem inferi-los somente pelos deslocamentos do assembly:
+
+| Controle VB6 | Função visível |
+|---|---|
+| `optLoto` | seleção do produto Loto (marcado como padrão no formulário) |
+| `optLotoMania` | seleção do produto LotoMania |
+| `txtNm_Server` | nome do servidor |
+| `txtNm_Database` | nome do banco de dados |
+| `txtUsuario` | usuário da conexão |
+| `txtSenha` | senha da conexão (com `PasswordChar="*"`) |
+| `txtEMailFromName` | nome da conta de e-mail |
+| `txtEMailFromAddress` | endereço de e-mail |
+| `txtEMailRemoteHost` | servidor remoto de e-mail |
+| `txtHTM` | modelo/valor HTML |
+| `txt` | modelo/valor TXT; o nome do controle está efetivamente sem sufixo |
+
+O formulário visual não declara uma caixa de texto chamada `StrConexao`. Essa string é mantida/processada pelo código como valor interno de configuração. Os nomes acima são confirmados pelo cabeçalho do `.frm`; a associação exata de cada deslocamento interno da instância aos controles ainda deve ser fechada com análise do `Form_Load` e da tabela de membros do formulário.
+
 ### Relação entre `CRIPTO` e o evento de gravação
 
 Foi feita busca textual por `0040A5B0` e `CRIPTO` em toda a listagem `frmConfigura.frm`. O nome aparece na declaração da função e na inicialização/registro de metadados da própria rotina, mas não há chamada direta a `CRIPTO` dentro de `cmdOk_Click`. Portanto, não há base para afirmar que o evento cifra a senha antes de `SaveSetting`. A função pode ser utilizada por outro módulo ou fluxo; seus chamadores ainda precisam ser rastreados em `modVBGuard.bas`, `frmVBGuard.frm` e demais listagens.
