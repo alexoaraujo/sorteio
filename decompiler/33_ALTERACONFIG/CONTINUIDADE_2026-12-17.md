@@ -275,3 +275,18 @@ Commit inicial: `61141ec4e5f1a6d2be9b29fd0782327fd446f8d4`; correção do relat�
 - IID `0x00418F44` = `00000515-0000-0010-8000-00AA006D2EA4` (Connection15), confirmando interface e coclasse como identidades distintas e coerentes.
 - Campos adicionais do descritor e lifetime/Release ainda pendentes. Compatibilidade de Provider/ConnectionString e conexão SQL real não testadas.
 - Corrigida e revogada a leitura intermediária errada de offset raw que confundiu o descritor com dados de string.
+
+
+## REV24 — rastreamento do global ADO e ciclo de vida (2026-12-17)
+
+Relatório: `decompiler/33_ALTERACONFIG/REV24_RASTREAMENTO_GLOBAL_ADO_LIFETIME.md`  
+Commit do relatório: `1dc359e362075bdaa222a13a070b2d9f33003e5b`.  
+REV23 refinada quanto ao IID do descritor: `01992573ed964c40fe12f89a4ecfd9a7cde88b6b`.
+
+- Rastreados os mapas `PE_MAP_A_1..A_4` e `PE_MAP_B_1..B_6`: 60 blocos CMP/PUSH/MOV/MOV de criação condicional para o global `0x004DC0A8` (240 linhas de instrução correspondentes).
+- No export `qryBINGO.bas`, 17 procedimentos contêm referências ao global, totalizando 120 linhas de instrução.
+- Padrão: criação lazy por `__vbaNew2` com descriptor `0x00419654`, seguida de cópia da referência global para variáveis locais e reutilização.
+- Correção importante: descriptor +8 aponta a `0x00418EB4`, IID `_Connection` (`00000550-...`), não a `Connection15`. O IID `Connection15` (`00000515-...`) aparece nos metadados dos checks/calls. Os dois contratos compartilham os slots usados pelo Main até `State`.
+- O CLSID em `0x00419644` continua confirmado como coclasse ADO `Connection`.
+- Os frees encontrados para variáveis locais (`__vbaFreeObj` / `__vbaFreeObjList`) não provam liberação do global. Não foi identificado nos mapas A/B um free explícito passando `0x004DC0A8` ou store explícito de zero nesse global.
+- Ownership interno do `__vbaNew2` para este descriptor e cleanup do global no encerramento permanecem pendentes. Não transferir a análise do descriptor `0x0040EDDC`/global `0x004DC064` para este objeto.
