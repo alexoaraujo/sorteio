@@ -111,3 +111,16 @@ Escopo adicional desta revisão:
 ### REV12 — limites da equivalência CRIPTO
 
 A evidência estática fecha os argumentos hexadecimais dos oito call-sites de `IniVarConexao`: todos usam XOR sem pré-decodificação/pós-codificação hexadecimal. Isso ainda **não** certifica equivalência byte a byte entre VB6 e Python. O teste de referência deve comparar as três rotinas em ambiente Windows com `MSVBVM60.DLL` e code page controlada, cobrindo ASCII, caracteres acentuados representáveis na ACP, caracteres não representáveis, bytes acima de `0x7F` e chaves de comprimentos distintos. Até executar esse teste no runtime, a implementação Python é uma reprodução algorítmica provável, não equivalência certificada.
+
+
+### REV13 — inspeção estática dos instaladores VB6
+
+Os dois binários candidatos foram lidos como bytes via Git blob/base64 e submetidos a extração estática de sequências ASCII e UTF-16LE. Nenhum binário foi executado.
+
+- `SETUP1.EXE`: SHA-1 Git blob `832edb9c8ed1b68d4e3c73fa32280e7a877d67ff`, 249.856 bytes. Strings identificam `Visual Basic 6.0 Setup Toolkit`, classes `frmSetup1`/`basSetup1` e a instrução de customização pelo `SETUP.LST` e `SETUP1.FRM`. Também contém APIs genéricas de perfil/registro e registro de componentes. Não foram encontradas strings `META.INI`, `BINGO`, `Cliente`, `LOTO` ou `LOTOMANIA` no binário.
+- `ST6UNST.EXE`: SHA-1 Git blob `e146f38e3f5b637cbada0a9a46dcedc5c4d4d990`, 73.216 bytes. Strings correspondem ao `Visual Basic Setup Toolkit Uninstaller` e à remoção de entradas/componentes de instalação. Não foram encontradas as strings-alvo `META.INI`, `BINGO`, `Cliente`, `LOTO` ou `LOTOMANIA`.
+- A árvore `main` não contém `SETUP.LST` nem `SETUP1.FRM` externo. O `SETUP1.EXE` é o toolkit genérico; a lógica personalizada descrita pelas próprias strings depende dos arquivos externos de instalação/formulário, que não estão presentes no inventário.
+
+**Conclusão REV13:** `SETUP1.EXE` e `ST6UNST.EXE` não apresentam evidência textual de serem o produtor específico de `META.INI/BINGO/Cliente`. O `SETUP1.EXE` não pode ser descartado como hospedeiro de ação customizada sem o `SETUP.LST` e o `SETUP1.FRM` usados na distribuição. A hipótese instalador perde força, mas permanece aberta por ausência desses arquivos. O produtor continua **não localizado**.
+
+Foi adicionado `decompiler/16_AUTOMACAO/scan_installer_strings.py`, scanner reprodutível, somente leitura, que calcula SHA-256 e extrai strings ASCII/UTF-16LE. O workflow `01-inventory.yml` foi atualizado para incluir `installer_strings.json` no artifact `recovery-inventory`. A validação de CI desta alteração deve ser conferida separadamente; a inspeção manual acima é a evidência já obtida.
