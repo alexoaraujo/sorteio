@@ -64,7 +64,9 @@
     "complete seven-argument layouts and effective arg_1C/arg_20 flags at each IniVarConexao call-site",
     "byte-for-byte CRIPTO equivalence across ANSI code pages, especially accented and >0x7F bytes",
     "producer or purpose of META.INI/BINGO/Cliente in the inspected installation",
-    "whether another unrecovered module or installer writes META.INI/BINGO/Cliente"
+    "whether another unrecovered module or installer writes META.INI/BINGO/Cliente",
+    "static contents of SETUP1.EXE and ST6UNST.EXE as potential registry producers",
+    "runtime byte-for-byte equivalence of all CRIPTO implementations under controlled Windows ANSI code pages"
   ],
   "review11": {
     "ci_run_ids": [
@@ -93,7 +95,10 @@
     "call-site stack reconstruction remains required for the seven-argument CRIPTO routine",
     "all eight connection call-sites use XOR-only mode; no hex conversion flags",
     "META.INI metadata consumer mismatch: AlteraConfig section LOTO vs Sorteio section BINGO",
-    "selected recovered-module sweep found the BINGO read but no corresponding BINGO SaveSetting in examined files"
+    "selected recovered-module sweep found the BINGO read but no corresponding BINGO SaveSetting in examined files",
+    "REV12: full main tree inventory and full Sorteio.bas sweep found no producer for META.INI/BINGO/Cliente in examined material",
+    "SETUP1.EXE and ST6UNST.EXE retained as uninspected installer candidates",
+    "CRIPTO runtime equivalence remains uncertified; only XOR-only call-site flags are statically established"
   ],
   "document_commits": {
     "ANALISE_FORENSE.md": "b07c36e53184b9129c0e0ee74a8b56f419598c85",
@@ -101,5 +106,30 @@
     "SYNC_MAIN_2026-12-17.json_prior": "d830228cbebf580f44063fa0c1f081d578221881",
     "ANALISE_FORENSE.md_latest": "4da74d371628bfb8710b7988a51460e72cec784a",
     "CONTINUIDADE_2026-12-17.md_latest": "8f0c4a58e4e721a218b3845dfc9fbb10cf60cc0c"
+  },
+  "review12": {
+    "scope_main_tree_commit": "6d71e2628338a35b9429853f365157162c76d6c9",
+    "main_tree_blob_count": 39,
+    "full_sorteio_listing_lines": 24574,
+    "meta_ini_consumer_va": "0x00483948",
+    "section_argument": "BINGO",
+    "caller_va": "0x004AD874",
+    "consumer_comparison": "META_SISTEMAS",
+    "producer_found": false,
+    "installer_candidates": [
+      "Sorteio/SETUP1.EXE",
+      "Sorteio/ST6UNST.EXE"
+    ],
+    "static_execution_performed": false,
+    "source_sweep_result": "No corresponding META.INI/BINGO/Cliente SaveSetting found in examined recovered modules or main decompilation listing.",
+    "hypotheses": [
+      "installer action",
+      "other unversioned executable",
+      "manual/administrative registry provisioning",
+      "different product/version",
+      "legacy read-only value"
+    ],
+    "crypto_runtime_equivalence": "NOT_CERTIFIED",
+    "certification": "PARTIAL"
   }
 }
