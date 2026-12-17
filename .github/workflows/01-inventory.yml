@@ -29,6 +29,8 @@ jobs:
           node-version: '26.15.0'
       - name: Unit tests
         run: python -m unittest discover -s decompiler/16_AUTOMACAO -p 'test_recovery_engine.py' -v
+      - name: CRIPTO compatibility tests (emulation only)
+        run: python -m unittest discover -s decompiler/33_ALTERACONFIG -p 'test_cripto_compat.py' -v
       - name: Existing structural validation
         run: python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
       - name: Build read-only index
