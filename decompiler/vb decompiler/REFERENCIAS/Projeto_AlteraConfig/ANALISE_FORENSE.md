@@ -739,3 +739,10 @@ A referência de seção do Sorteio foi resolvida pela cadeia de dados:
 Já o `cmdOk_Click` do AlteraConfig chama `rtcSaveSetting` quatro vezes com AppName `META.INI` e seção literal `LOTO` para as chaves `Cd_Cliente`, `Cliente`, `CopyRight` e `Sistema` (call-sites `0x00407C7B–0x00407CF6` e `0x00407D1C–0x00407D97`). Portanto, a chave `Cliente` gravada pelo AlteraConfig em `META.INI\LOTO` não corresponde à chave lida pelo Sorteio em `META.INI\BINGO`. A integração desses metadados entre os dois binários **não está comprovada e, para esse par de seção/chave, há incompatibilidade literal de seção**.
 
 Não inferir que os metadados `Cd_Cliente`, `CopyRight` ou `Sistema` são consumidos pelo Sorteio: a listagem independente só confirma a leitura de `Cliente` na seção `BINGO`. Investigar se há outro produtor de `META.INI\BINGO`, outro caminho de configuração, ou se a divergência representa versões/produtos diferentes.
+
+
+### Varredura de fontes recuperados após identificar META.INI/BINGO
+
+A listagem `decompiler/02_CODIGO_RECUPERADO/RotinasSQL.bas` confirma o fluxo: `arg_8` é dereferenciado em `0x00483934–0x00483937` e passado como Section à chamada `rtcGetSetting` em `0x0048393D`. O caller `0x004AD874` fornece `"BINGO"` como primeiro argumento. A rotina compara o resultado com `META_SISTEMAS` em `0x0048394F–0x00483954`.
+
+A varredura cruzada de fontes selecionados (`Rotinas.bas`, `RotinasSQL.bas`, `basRotinasBingo.bas`, `basSORTEIO.bas`, `basSenhaMes.bas`, `frmFundo.frm`, `frmSelecConfig.frm`, inicialização e módulos de metadados/configuração recuperados) encontrou a leitura META.INI/Cliente em `RotinasSQL.bas`, mas não encontrou um `SaveSetting` correspondente em Section `BINGO`. Isso não prova ausência em todo o executável ou em fontes não recuperados; delimita a busca aos módulos efetivamente examinados.
