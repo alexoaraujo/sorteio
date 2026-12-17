@@ -48,7 +48,7 @@ Não foi encontrada chamada direta no código de aplicação para `EVENT_SINK_Qu
 O `Project.vbp` declara:
 - startup `frmConfigura`;
 - `frmConfigura.frm` e `frmVBGuard.frm`;
-- módulo `modVBGuard.bas);
+- módulo `modVBGuard.bas`;
 - referência OLE Automation `stdole2.tlb`;
 - sem referência declarada a uma typelib privada que permita nomear uma coclasse de sink.
 
