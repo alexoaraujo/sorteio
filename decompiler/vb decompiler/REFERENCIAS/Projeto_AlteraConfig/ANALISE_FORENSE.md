@@ -727,3 +727,15 @@ A reconstrução da pilha nos oito call-sites de `Proc_14_15_4AE070` fecha os do
 - Resultado: nos oito call-sites de `IniVarConexao`, `arg_1C=0` e `arg_20=0`; as etapas hexadecimais são ignoradas. Esses usos executam o modo XOR sem pré-decodificação nem pós-codificação hexadecimal.
 
 Isso fecha o modo de transformação empregado na inicialização de conexão. Ainda não certifica equivalência byte a byte com `frmConfigura.CRIPTO`: a rotina de AlteraConfig usa conversões ANSI explícitas, enquanto Sorteio usa `Asc`/`Chr`; falta reproduzir o mesmo runtime/code page e validar entradas com acentos e bytes acima de `0x7F`.
+
+
+### Proveniência da seção META.INI/Cliente — incompatibilidade encontrada
+
+A referência de seção do Sorteio foi resolvida pela cadeia de dados:
+- `RotinasSQL.Proc_3_2_483880` recebe três argumentos; o chamador em `0x004AD874` invoca a rotina com `("BINGO", "BINGO", "SORTEIO")`.
+- Dentro da rotina, em `0x00483934–0x00483948`, o primeiro argumento é dereferenciado e passado como segundo parâmetro de `GetSetting`. O primeiro parâmetro é o AppName literal `META.INI`; a chave é `Cliente`.
+- Assim, a leitura observada é `GetSetting("META.INI", "BINGO", "Cliente", ...)`, isto é, seção `BINGO`, não seção `LOTO`.
+
+Já o `cmdOk_Click` do AlteraConfig chama `rtcSaveSetting` quatro vezes com AppName `META.INI` e seção literal `LOTO` para as chaves `Cd_Cliente`, `Cliente`, `CopyRight` e `Sistema` (call-sites `0x00407C7B–0x00407CF6` e `0x00407D1C–0x00407D97`). Portanto, a chave `Cliente` gravada pelo AlteraConfig em `META.INI\LOTO` não corresponde à chave lida pelo Sorteio em `META.INI\BINGO`. A integração desses metadados entre os dois binários **não está comprovada e, para esse par de seção/chave, há incompatibilidade literal de seção**.
+
+Não inferir que os metadados `Cd_Cliente`, `CopyRight` ou `Sistema` são consumidos pelo Sorteio: a listagem independente só confirma a leitura de `Cliente` na seção `BINGO`. Investigar se há outro produtor de `META.INI\BINGO`, outro caminho de configuração, ou se a divergência representa versões/produtos diferentes.
