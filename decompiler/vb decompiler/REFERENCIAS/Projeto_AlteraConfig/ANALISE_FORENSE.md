@@ -288,3 +288,34 @@ A revisão integral por texto dos três artefatos disponíveis encontrou a defin
 - **Confirmado nesta revisão:** cinco offsets de campos de conexão; cinco chaves de e-mail lidas; leitura adicional de `META.INI/LOTO/Cd_Cliente`; chamada virtual `+0x704` no fim de `Form_Load`.
 - **Ainda não confirmado:** destino da chamada virtual `+0x704`; correspondência exata de cada getter virtual com o nome do controle; chamadores reais de `CRIPTO`.
 - **Limite de proveniência:** os offsets acima foram extraídos da listagem x86 do formulário. Não são prova de recuperação do fonte VB6 original e não permitem declarar o projeto recompilável.
+
+
+## Adendo — auditoria dos módulos VBGuard e exposição de configuração (2026-12-17)
+
+### `frmVBGuard.frm`: inicialização MAPI e log de erros
+
+A rotina `frmVBGuard.Form_Load` (`0x0040D5C0`) converte os parâmetros para ANSI e chama `GetPrivateProfileInt` em `0x0040D644`, consultando o arquivo `WIN.INI`, seção `MAIL`, chave `MAPI`, com valor padrão textual `-1`. Portanto, esse trecho consulta a configuração legada de MAPI no WIN.INI; não consulta o `meta.ini` do diretório do projeto nem a seção de conexão SQL.
+
+A rotina de tratamento de erro `Proc_2_6_40CE80` concatena o sufixo `\\Erros.txt` ao caminho-base obtido de um objeto do formulário (`0x0040CF9C`–`0x0040CFB0`), abre o arquivo para escrita por `__vbaFileOpen` (`0x0040CFD8`) e emite conteúdo por `__vbaPrintFile` (`0x0040D025`, `0x0040D031`, `0x0040D050`–`0x0040D058`). O fluxo evidencia geração de log textual de erros. A semântica exata do modo/parâmetros do `Open` deve ser lida em conjunto com a pilha completa de argumentos antes de classificar o comportamento como append ou overwrite.
+
+### `modVBGuard.bas`: rotinas recuperadas
+
+O módulo contém três procedimentos:
+- `Proc_1_0_40B5D0`: rotina extensa de tratamento/relato de erro, acessando objeto de erro VB e montando dados de diagnóstico;
+- `Proc_1_1_40C150`: consulta o nome do computador via `GetComputerName` e manipula o resultado como string;
+- `Proc_1_2_40C2C0`: rotina auxiliar adicional, cuja finalidade ainda requer análise integral.
+
+A varredura dos três procedimentos não encontrou chamadas explícitas a `CRIPTO`, `rtcGetSetting` ou `rtcSaveSetting`. Assim, não há evidência textual de que o módulo VBGuard seja responsável pela criptografia/ofuscação da senha de conexão. Isso não elimina a necessidade de xrefs no binário.
+
+### `meta.ini`: classificação de segurança
+
+O arquivo físico `meta.ini` versionado neste diretório contém valores preenchidos para servidor, banco, usuário, senha e string de conexão. **Não reproduzir esses valores em relatórios, logs, exemplos ou respostas.** O arquivo deve ser tratado como material sensível: avaliar a substituição por um modelo sem credenciais e a rotação da credencial exposta, sem presumir que apagar o texto em um commit futuro o remove do histórico Git. A presente análise não altera o arquivo nem tenta autenticar no banco.
+
+### Limitação da análise do executável
+
+O binário original permanece identificado pelo blob Git `4d85f6841e39be69c224c310b01ce9cf9d3063e3` e tamanho de 65.536 bytes. A interface de leitura disponível nesta etapa forneceu apenas uma representação Base64 do blob, sem um caminho de arquivo executável no ambiente de análise. Por isso, não foi possível executar uma análise PE/x86 local nem produzir xrefs independentes do desassemblado. Nenhum código foi executado. A resolução do slot virtual `+0x704` e dos chamadores de `CRIPTO` permanece aberta até que o binário possa ser analisado por ferramenta estática apropriada ou que sejam fornecidas listagens com xrefs/tabelas de classe.
+
+### Estado atualizado das conclusões
+
+- **Confirmado:** leitura de configuração MAPI em `WIN.INI` por `frmVBGuard.Form_Load`; existência de fluxo de geração de `Erros.txt`; responsabilidades gerais dos três procedimentos de `modVBGuard.bas`; presença de dados de conexão sensíveis no `meta.ini` versionado.
+- **Não confirmado:** que `frmVBGuard` leia ou grave o `meta.ini`; que VBGuard chame `CRIPTO`; que o slot `+0x704` de `frmConfigura` aponte para `Proc_0_5_408BA0`; modo exato de abertura de `Erros.txt`; xrefs do executável original.
