@@ -66,7 +66,9 @@
     "producer or purpose of META.INI/BINGO/Cliente in the inspected installation",
     "whether another unrecovered module or installer writes META.INI/BINGO/Cliente",
     "static contents of SETUP1.EXE and ST6UNST.EXE as potential registry producers",
-    "runtime byte-for-byte equivalence of all CRIPTO implementations under controlled Windows ANSI code pages"
+    "runtime byte-for-byte equivalence of all CRIPTO implementations under controlled Windows ANSI code pages",
+    "custom setup actions from the distribution-specific SETUP.LST and SETUP1.FRM",
+    "absence of dynamically assembled or resource-encoded installer registry writes"
   ],
   "review11": {
     "ci_run_ids": [
@@ -98,7 +100,11 @@
     "selected recovered-module sweep found the BINGO read but no corresponding BINGO SaveSetting in examined files",
     "REV12: full main tree inventory and full Sorteio.bas sweep found no producer for META.INI/BINGO/Cliente in examined material",
     "SETUP1.EXE and ST6UNST.EXE retained as uninspected installer candidates",
-    "CRIPTO runtime equivalence remains uncertified; only XOR-only call-site flags are statically established"
+    "CRIPTO runtime equivalence remains uncertified; only XOR-only call-site flags are statically established",
+    "REV13: SETUP1.EXE identified as generic VB6 Setup Toolkit; target literals absent",
+    "REV13: ST6UNST.EXE identified as generic VB6 uninstaller; target literals absent",
+    "SETUP.LST and customized SETUP1.FRM not present in main tree; installer producer hypothesis weakened but not eliminated",
+    "added read-only installer string scanner and CI artifact output"
   ],
   "document_commits": {
     "ANALISE_FORENSE.md": "b07c36e53184b9129c0e0ee74a8b56f419598c85",
@@ -130,6 +136,33 @@
       "legacy read-only value"
     ],
     "crypto_runtime_equivalence": "NOT_CERTIFIED",
+    "certification": "PARTIAL"
+  },
+  "review13": {
+    "installer_scan": "STATIC_STRINGS_ONLY",
+    "executed": false,
+    "setup1": {
+      "git_blob_sha1": "832edb9c8ed1b68d4e3c73fa32280e7a877d67ff",
+      "size_bytes": 249856,
+      "identified_as": "Visual Basic 6.0 Setup Toolkit",
+      "customization_inputs": [
+        "SETUP.LST",
+        "SETUP1.FRM"
+      ],
+      "target_strings_found": []
+    },
+    "st6unst": {
+      "git_blob_sha1": "e146f38e3f5b637cbada0a9a46dcedc5c4d4d990",
+      "size_bytes": 73216,
+      "identified_as": "Visual Basic Setup Toolkit Uninstaller",
+      "target_strings_found": []
+    },
+    "external_setup_lst_present_in_main_tree": false,
+    "producer_found": false,
+    "limitations": [
+      "SETUP.LST and custom SETUP1.FRM not present in examined main tree",
+      "dynamic/compressed/resource strings not ruled out"
+    ],
     "certification": "PARTIAL"
   }
 }
