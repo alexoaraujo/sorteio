@@ -49,3 +49,25 @@ Readback `MARCO05_REV11_READBACK.md` registra CI 30 PASS nos runs 49391678673, 4
 ## Estado de certificação
 
 **Marco 05 permanece PARTIAL.** Não há comprovação de equivalência semântica integral, execução original, conexão SQL real, escrita em banco, nem consumidor do mapa global. As listagens descompiladas são evidência técnica, não fonte VB6 recompilável.
+
+
+## Continuação da análise estática após a sincronização
+
+### Namespace do Sorteio — conclusão mais restrita
+
+A busca integral na listagem VB Decompiler 8.3.538 encontrou 17 referências a `0x004DC0C4`, concentradas em `IniVarConexao`. A única atribuição explícita visível é o fallback `LOTO` quando o valor está vazio (`0x00485E8D`/`0x00485EBF`). Não foi encontrado literal `LOTOMANIA` nem outra atribuição explícita a esse global na listagem. A propagação de `LOTOMANIA` ao Sorteio permanece não demonstrada; não assumir que o binário principal seleciona esse AppName. Escritas indiretas, inicialização externa ou outra variante não foram excluídas.
+
+### CRIPTO — dois corpos no Sorteio
+
+- `basSenhaMes.Proc_8_1_48D1E0`: XOR de caracteres com chave opcional `CCLSW`, usando `Asc`/`Chr`; sem etapa hexadecimal explícita.
+- `Rotinas.Proc_14_15_4AE070`: núcleo XOR com chave opcional `CCLSW`, com conversão hexadecimal de entrada controlada por `arg_1C` e conversão hexadecimal de saída controlada por `arg_20`.
+- `IniVarConexao` chama a segunda rotina em vários pontos. Os flags efetivos por call-site ainda não foram recuperados.
+- AlteraConfig usa `rtcAnsiValueBstr`/`rtcVarBstrFromAnsi`; equivalência do núcleo XOR é provável, mas bytes idênticos/code page ainda não foram certificados.
+
+### META.INI — consumo incompleto
+
+Sorteio contém `GetSetting("META.INI", ..., "Cliente", ...)` em `0x00483948). O AppName literal está confirmado; o argumento Section não está resolvido. Não há leitura literal confirmada de `CopyRight` ou chave `Sistema`. Não considerar provado que Sorteio consuma todos os metadados gravados por AlteraConfig.
+
+### Próxima ação técnica
+
+Priorizar desmontagem dos argumentos nos call-sites de `Proc_14_15_4AE070` dentro de `IniVarConexao`, em seguida resolver o Section de `GetSetting("META.INI", ..., "Cliente", ...)` e buscar o consumidor de `Cd_Cliente`/demais metadados. Manter `0x0040E038` sem consumidor confirmado e Marco 05 como PARTIAL.
