@@ -577,3 +577,33 @@ Evidências diretas: frmVBGuard.frm em 0x0040D330–0x0040D45E e 0x0040D470–0x
 ### Correlação adicional dos controles de detalhe
 
 A associação do accessor +0x314 com TxtErro ganhou evidência cruzada: em frmVBGuard.cmdEmail_Click, VA 0x0040C8F0, o formulário chama o accessor +0x314 e lê a propriedade pelo slot +0xA0; logo em seguida chama outro accessor, +0x30C, e também lê +0xA0. Em Proc_2_6_40CE80, VA 0x0040CFE4, o formulário volta a obter o objeto por +0x314 e lê seu texto antes de gravá-lo em Erros.txt. Por fim, ErrDetails usa o mesmo accessor +0x314 e grava a propriedade pelo slot +0xA4. O conjunto é consistente com getter/setter de Text do mesmo controle. Como o formulário declara TxtErro como a caixa de texto de detalhes, multilinha e bloqueada, a associação +0x314 → TxtErro passa a ser de alta confiança. O segundo accessor +0x30C é candidato a TxtCondErro, mas ainda não foi fechado por uma segunda cadeia independente de gravação/leitura.
+
+
+## Revisão complementar — mapa global e quatro parâmetros adicionais (2026-12-17)
+
+### Quatro pares adicionais do mapa
+
+A releitura integral de frmConfigura.frm confirma que Proc_0_6_40B130 (0x0040B130) publica os quatro pares abaixo no Variant array global 0x0040E038. Os offsets são relativos à instância recebida em arg_8 e os valores são armazenados como referências BYREF a BSTR (Variant type 0x4008):
+
+| Nome publicado | Campo da instância | Tipo do Variant |
+|---|---:|---|
+| AbreDialogoImpressao | +0x48 | VT_BYREF\|VT_BSTR |
+| ImprimeNotaAbaixoColorida | +0x4C | VT_BYREF\|VT_BSTR |
+| PathFotos | +0x50 | VT_BYREF\|VT_BSTR |
+| LayOutPlano | +0x54 | VT_BYREF\|VT_BSTR |
+
+Os quatro endereços são materializados em 0x0040B3C8, 0x0040B422, 0x0040B482 e 0x0040B4DF, respectivamente. A rotina também publica Cd_Cliente em +0x58 como VT_BYREF|VT_I2. O array é finalizado por rtcArray e movido para 0x0040E038 em 0x0040B589–0x0040B58E.
+
+### Ausência de leitura/gravação local dos quatro campos
+
+Na listagem integral de frmConfigura.frm, os deslocamentos +0x48, +0x4C, +0x50 e +0x54 aparecem como campos da instância somente no produtor Proc_0_6_40B130. Não aparecem como leituras/gravações de campos nos procedimentos cmdOk_Click ou RecuperaRegistro. O Form_Load e os eventos de seleção chamam RecuperaRegistro, mas a rotina recupera os cinco campos de conexão e os campos EMail; não recupera os quatro parâmetros extras. cmdOk_Click persiste os dados de conexão, EMail e metadados META.INI; não persiste esses quatro parâmetros.
+
+Conclusão delimitada: esses quatro valores são publicados como parte de uma interface/mapa de configuração, mas não há evidência no código local de que AlteraConfig os inicialize, leia, grave ou use para controlar suas próprias telas. Seus consumidores provavelmente estão fora deste módulo/binário ou em caminho ainda não recuperado; não nomear um consumidor sem evidência adicional. Os nomes sugerem finalidades, mas não provam tipos booleanos, caminhos efetivos ou semântica de impressão.
+
+### Rastreamento indireto de 0x0040E038 — resultado adicional
+
+O artefato de conhecimento estático 16800562688 foi baixado e sua integridade SQLite confirmada. O resumo associado registra 2.380 arestas lineares, 1.038 fluxos Ghidra e 17 focos; o grafo indireto derivado considera 297 arestas candidatas (192 chamadas indiretas), das quais 198 arestas têm proprietário e concordância com objdump, mas nenhum receptor foi confirmado. Em Proc_0_6_40B130, as chamadas indiretas em 0x0040B20E, 0x0040B268, 0x0040B2B3, 0x0040B30D, 0x0040B366, 0x0040B3C3, 0x0040B420, 0x0040B47D, 0x0040B4DA e 0x0040B537 são os callbacks de cópia/zero de elementos Variant durante a construção do array; não são consumidores do global publicado.
+
+A busca de operando absoluto permanece com uma única referência a 0x0040E038, em 0x0040B589, que é a publicação por __vbaVarMove. A revisão indireta não revelou, até aqui, receptor demonstrado. Isso aumenta a confiança de que o consumidor não está no fluxo linear recuperado de AlteraConfig, mas não exclui consumo por outro módulo/executável, callbacks não resolvidos, acesso calculado ou código não incluído no conjunto analisado. Status: consumidor de 0x0040E038 NÃO LOCALIZADO; não classificar como inexistente.
+
+Evidências: frmConfigura.frm em 0x0040B130–0x0040B58E (construção/publicação do array), 0x004071F0–0x0040819A (cmdOk_Click), 0x00408430–0x00408BA0 (Form_Load) e 0x00408BA0–0x0040A57C (RecuperaRegistro); artefato de análise indireta 16800562688 e grafo derivado por alteraconfig_graph.py. O artefato tem source SHA-256 1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1. Equivalência semântica continua não certificada.
