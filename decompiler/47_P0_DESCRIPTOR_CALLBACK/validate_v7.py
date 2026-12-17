@@ -439,14 +439,17 @@ def pointer_table_windows(img, address, radius=8):
         rows.append({"reference":hx(site),"window":vals})
     return rows
 
-def writer_site_review(img, executable, site, max_distance=4096, max_roots=12):
+def writer_site_review(img, site, max_distance=4096, max_roots=12):
     candidates = []
-    for base, raw in executable:
+    prologue = bytes.fromhex("558bec")
+    for name, rva, raw_size, raw_ptr in executable_sections(img):
+        base = img.base + rva
+        raw = img.data[raw_ptr:raw_ptr+raw_size]
         lo = max(0, site - base - max_distance)
         hi = min(len(raw), site - base + 1)
         if hi <= lo:
             continue
-        pos = raw.find(b"\\x55\\x8b\\xec", lo, hi)
+        pos = raw.find(prologue, lo, hi)
         while pos >= 0:
             entry = base + pos
             try:
@@ -455,7 +458,7 @@ def writer_site_review(img, executable, site, max_distance=4096, max_roots=12):
                     candidates.append({"root":hx(entry),"distance":site-entry,"instructions":len(cfg["instructions"]),"edges":len(cfg["edges"]),"stops":len(cfg["stops"]),"budget_exhausted":cfg.get("budget_exhausted",False)})
             except Exception:
                 pass
-            pos = raw.find(b"\\x55\\x8b\\xec", pos + 1, hi)
+            pos = raw.find(prologue, pos + 1, hi)
     candidates.sort(key=lambda x:(x["distance"],-x["instructions"]))
     return {"site":hx(site),"linear_window":nearby_linear_window(img,site),"reaching_roots":candidates[:max_roots]}
 
@@ -611,6 +614,8 @@ def main():
     if msderun is not None:
         guid_scan["MSDERUN.DLL"] = {"CLSID": guid_occurrences(msderun, bytes.fromhex(descriptor["clsid30"]), clsid_text), "IID": guid_occurrences(msderun, bytes.fromhex(descriptor["guid04"]), iid_text)}
     field_scan = scan_disp_refs(rt, {0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x50, 0x70, 0x74, 0xC4, 0xDC})
+    field_writer_sites = [0x66051140, 0x660571F5, 0x6605A079, 0x6605A2A6, 0x6605BBA6]
+    field_writer_reviews = [writer_site_review(rt, site) for site in field_writer_sites]
 
     summary = {
         "status": "PASS_BOUNDED_DESCRIPTOR_PROVENANCE_AUDIT",
@@ -629,6 +634,7 @@ def main():
         "important_instructions": important_listings,
         "field_accesses": fields,
         "field_scan_linear_candidates": field_scan,
+        "field_writer_reviews": field_writer_reviews,
         "guid_occurrences": guid_scan,
         "interesting_imports": imports,
         "import_window_1800_1A50": import_window_rows,
