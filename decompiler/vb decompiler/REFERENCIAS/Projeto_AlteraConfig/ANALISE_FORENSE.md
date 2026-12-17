@@ -77,7 +77,18 @@ Em `cmdOk_Click`:
 6. grava configurações adicionais de cliente/sistema e e-mail;
 7. exibe mensagem de sucesso.
 
-A ordem e o comportamento de erro precisam ser validados por reconstrução do CFG completo; a lista acima é um resumo do fluxo identificado, não uma implementação substituta.
+A sequência foi refinada pela inspeção do bloco completo de `0x004071F0` até `0x00408424` (linhas 1193–2370):
+
+1. Inicializa `var_24` com `LOTOMANIA` quando a condição booleana do controle de seleção é verdadeira; caso contrário, usa `LOTO`.
+2. Mostra uma caixa de confirmação com botões Sim/Não e pergunta “Atualiza configurações do [produto] ?”. O fluxo de gravação só prossegue quando o retorno é `vbYes` (`6`); qualquer outra resposta salta para a saída sem executar as gravações seguintes.
+3. Lê os textos dos controles de configuração. Para os valores que compõem a conexão, usa `Replace` para substituir os marcadores `[Nm_Server]`, `[Nm_Database]`, `[User]` e `[Password]` no modelo mantido no campo/string de conexão.
+4. Antes de persistir, verifica o último caractere da string de conexão; se não for `;`, acrescenta esse delimitador.
+5. Chama `rtcSaveSetting` em sequência para `Nm_Server`, `Nm_Database`, `User`, `Password` e `StrConexao`, sempre na seção `Conexao` e com `var_24` como `AppName`.
+6. Em seguida, lê um campo adicional, converte-o para maiúsculas e compara com o literal de endereço IPv4 embutido `200.173.122.18`. Se coincidir, grava `Cd_Cliente=1`, `Cliente=LotoGames`, `CopyRight=2000-2004` e `Sistema=Loto Virtual` sob `META.INI`; se não coincidir, grava `Cd_Cliente=0`, `Cliente=Meta Sistemas` e os mesmos valores de copyright/sistema.
+7. Persiste as propriedades `FromName`, `FromAddress`, `RemoteHost`, `HTM` e `TXT` na seção `EMail`, sob o `AppName` do produto (`LOTO` ou `LOTOMANIA`).
+8. Emite um beep e apresenta “Configurações alteradas com sucesso !!!”.
+
+O procedimento instala tratamento de erro VB6 (`__vbaOnError`) e encaminha a exceção para o manipulador identificado por `0040B5D0`, com identificação de rotina `frmConfigura.cmdOk_Click`. A listagem demonstra o mecanismo de tratamento, mas não autoriza inferir que a gravação seja transacional: falhas posteriores podem ocorrer depois de gravações anteriores já realizadas. O resumo abaixo é reconstrução comportamental, não código-fonte original.
 
 ## Função CRIPTO
 
@@ -128,9 +139,71 @@ CRIPTO(texto, chave opcional = "CCLSW"):
 
 O pseudocódigo descreve a lógica observada, mas as funções VB6 de conversão ANSI (`rtcAnsiValueBstr` e `rtcVarBstrFromAnsi`) precisam ser reproduzidas com a mesma code page para garantir identidade de bytes. A função não deve ser usada como proteção criptográfica de senhas.
 
+### `cmdOk_Click` — pseudocódigo comportamental detalhado
+
+O pseudocódigo abaixo usa nomes descritivos para os controles; eles não devem ser confundidos com nomes originais de componentes VB6, ainda não recuperados integralmente:
+
+```text
+produto = IIf(opcaoLotomaniaSelecionada, "LOTOMANIA", "LOTO")
+
+se MsgBox("Atualiza configurações do " & produto & " ?", vbYesNo + vbQuestion) <> vbYes:
+    sair_sem_gravar
+
+servidor = texto_controle_servidor
+banco = texto_controle_banco
+usuario = texto_controle_usuario
+senha = texto_controle_senha
+conexao = texto_controle_strconexao
+
+conexao = Replace(conexao, "[Nm_Server]", servidor)
+conexao = Replace(conexao, "[Nm_Database]", banco)
+conexao = Replace(conexao, "[User]", usuario)
+conexao = Replace(conexao, "[Password]", senha)
+se Right$(conexao, 1) <> ";": conexao = conexao & ";"
+
+SaveSetting produto, "Conexao", "Nm_Server", servidor
+SaveSetting produto, "Conexao", "Nm_Database", banco
+SaveSetting produto, "Conexao", "User", usuario
+SaveSetting produto, "Conexao", "Password", senha
+SaveSetting produto, "Conexao", "StrConexao", conexao
+
+se UCase$(campo_adicional) = "200.173.122.18":
+    SaveSetting "META.INI", "LOTO", "Cd_Cliente", "1"
+    SaveSetting "META.INI", "Cliente", "LOTO", "LotoGames"
+senão:
+    SaveSetting "META.INI", "LOTO", "Cd_Cliente", "0"
+    SaveSetting "META.INI", "Cliente", "LOTO", "Meta Sistemas"
+' ambos os ramos também gravam CopyRight e Sistema
+
+SaveSetting produto, "EMail", "FromName", valor_controle
+SaveSetting produto, "EMail", "FromAddress", valor_controle
+SaveSetting produto, "EMail", "RemoteHost", valor_controle
+SaveSetting produto, "EMail", "HTM", valor_controle
+SaveSetting produto, "EMail", "TXT", valor_controle
+Beep
+MsgBox "Configurações alteradas com sucesso !!!", vbInformation
+```
+
+**Cautela:** a sequência acima é uma abstração legível do fluxo. A listagem confirma os argumentos e a ordem dos `SaveSetting`, mas alguns controles ainda não foram associados de forma inequívoca aos nomes de campo; por isso, os identificadores `texto_controle_*` e `campo_adicional` são rótulos funcionais provisórios. Também não foi determinado se a variável comparada com `200.173.122.18` representa servidor, licença ou outro identificador; só a comparação e os efeitos condicionais de persistência estão comprovados.
+
+### Relação entre `CRIPTO` e o evento de gravação
+
+Foi feita busca textual por `0040A5B0` e `CRIPTO` em toda a listagem `frmConfigura.frm`. O nome aparece na declaração da função e na inicialização/registro de metadados da própria rotina, mas não há chamada direta a `CRIPTO` dentro de `cmdOk_Click`. Portanto, não há base para afirmar que o evento cifra a senha antes de `SaveSetting`. A função pode ser utilizada por outro módulo ou fluxo; seus chamadores ainda precisam ser rastreados em `modVBGuard.bas`, `frmVBGuard.frm` e demais listagens.
+
+### Mapa objetivo de persistência executado por `cmdOk_Click`
+
+| Ordem | AppName | Seção | Chave(s) |
+|---:|---|---|---|
+| 1–5 | `LOTO` ou `LOTOMANIA` | `Conexao` | `Nm_Server`, `Nm_Database`, `User`, `Password`, `StrConexao` |
+| 6–9 | `META.INI` | `LOTO`, `Cliente`, `CopyRight`, `Sistema` | `Cd_Cliente`, `Cliente`, `CopyRight`, `Sistema` conforme ramo |
+| 10–14 | `LOTO` ou `LOTOMANIA` | `EMail` | `FromName`, `FromAddress`, `RemoteHost`, `HTM`, `TXT` |
+
+Os itens 6–9 correspondem a chamadas com `AppName` literal `META.INI`; a árvore resultante é Registro VB6, não o arquivo físico `meta.ini`.
+
 ### Evidências e limites desta etapa
 
 - `Proc_0_5_408BA0`: VAs `0x00408BA0`–`0x0040A5A5`; chaves e `GetSetting` visíveis nas linhas 2842–3048.
 - `CRIPTO`: VA `0x0040A5B0`; loop XOR visível nas linhas 2407–2542; default opcional `CCLSW` nas linhas 2407–2418.
-- `cmdOk_Click`: VA `0x004071F0`; o mapeamento de persistência permanece sustentado pelas chamadas `rtcSaveSetting` analisadas anteriormente.
+- `cmdOk_Click`: VA `0x004071F0`; confirmação em `0x004073C0`–`0x00407449`; substituições em `0x00407742`–`0x004078F5`; persistência da conexão em `0x00407A1E`–`0x00407B53`; gravações condicionais META.INI em `0x00407BDA`–`0x00407D97`; configurações de e-mail em `0x00407E1E`–`0x004080DC`; mensagem de sucesso em `0x00408124`–`0x00408197`.
+- Busca por `CRIPTO` em `frmConfigura.frm`: nenhuma chamada no corpo de `cmdOk_Click`; apenas definição da função em `0x0040A5B0` e metadados internos.
 - Estes resultados são reconstrução comportamental a partir de assembly/listagem, não recuperação do texto-fonte original nem prova de compilação equivalente.
