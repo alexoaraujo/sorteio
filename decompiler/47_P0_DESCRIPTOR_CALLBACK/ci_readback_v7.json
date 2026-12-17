@@ -1,0 +1,22 @@
+{
+  "schema": "sorteio.descriptor-callback-ci-readback.v7",
+  "status": "PASS_INDEPENDENT_ARTIFACT_READBACK",
+  "validated_commit": "905971da8824ef696541469a26bb305a69aeaa38",
+  "workflow_run": 49946069180,
+  "job": 153945519508,
+  "conclusion": "success",
+  "artifact": {
+    "id": 17067880277,
+    "name": "sorteio-descriptor-provenance-v7",
+    "size_bytes": 79989,
+    "github_digest": "sha256:8eef452bceaf231969c4223cbe9f1a86cbf1e7a8d79cc9931d05750148e7250a",
+    "independently_downloaded": true,
+    "independently_rehashed": true,
+    "independently_rehashed_sha256": "8eef452bceaf231969c4223cbe9f1a86cbf1e7a8d79cc9931d05750148e7250a",
+    "zip_opened": true,
+    "report_file": "report_v7.json",
+    "report_sha256": "ad8f2d29597c7cc87eeea954cb0de6cbf3dae02f88058001541585620237036d",
+    "report_parsed": true
+  },
+  "scope": "job logs plus independently downloaded, rehashed and parsed ZIP; static analysis only; no original executable execution"
+}
