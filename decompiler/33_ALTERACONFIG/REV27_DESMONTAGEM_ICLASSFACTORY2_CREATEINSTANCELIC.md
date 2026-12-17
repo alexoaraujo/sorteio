@@ -191,3 +191,13 @@ A seção PE que contém `0x00418E94` é `.text`, com características `0x600000
 2. Identificar por que o bloco de metadados em `0x00418E94` é usado como base do receptor indireto e se há outra interpretação do descriptor.
 3. Desmontar os destinos exatos dos branches de HRESULT e do ramo de BSTR NULL, respeitando boundaries de instrução e eventuais blocos sobrepostos.
 4. Só então afirmar se o slot +0x1C corresponde a uma chamada real a `CreateInstanceLic` neste caso concreto.
+
+
+### REV28.1 — varredura de referências estáticas no PE do Sorteio.exe
+
+Foi feita varredura byte a byte no blob original `Sorteio.exe` (`5019e05de395fb5f3878bb2cc6ec959b7fc03f49`, 909.312 bytes), procurando os DWORDs em little-endian:
+
+- `0x00418E94`: uma única ocorrência, em `0x00419660`, exatamente no campo descriptor `0x00419654 + 0x0C`.
+- `0x00419654`: 60 ocorrências no PE, consistentes com os 60 call-sites lazy observados nos mapas REV24.
+
+A varredura confirma que o ponteiro literal para o bloco de metadados não aparece como referência absoluta adicional no executável. Isso não exclui referências calculadas, cópias em runtime ou escritas indiretas, mas não há evidência estática de outro site que inicialize diretamente o DWORD inicial de `0x00418E94`. A contradição do receptor em ECX permanece aberta.
