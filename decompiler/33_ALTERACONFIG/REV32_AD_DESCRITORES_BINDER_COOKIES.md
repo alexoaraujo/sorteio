@@ -898,3 +898,72 @@ A afirmação anterior de que `0x6600B240` “usa registro+8 e registro+0x0C” 
 Localizar o produtor/gestor da tabela stride `0x0C` consumida em `0x66020851..0x66020896`, resolver o contrato de `0x6600A0F3` e `0x660CDDB3`, e em paralelo rastrear stores para o campo `record+0x10` do registro TLS de 0x1C bytes. Manter separadas as duas cadeias: lookup indexado (`0x6600B240`) e validação de identidade (`0x6600B17C`).
 
 `modPersistencia.bas` permanece preservado e sem alterações.
+
+
+## 23. REV32-AN — contrato do lookup TLS, rotina de erro e produtor de record+0x10
+
+### 23.1 Correção do enquadramento da tabela stride 0x0C
+
+O ramo de `0x6600B240` selecionado por argumento `flag != 0` percorre entradas de 12 bytes em `0x66020851..0x66020896`. A leitura do fluxo confirma que, antes do loop, `0x6600B240` chama `0x6600A0F3`; se o indicador for verdadeiro, chama `0x660CDDB3` e continua com `ECX` como base e `EAX` como limite/quantidade retornada pelo estado TLS. Cada entrada é lida como:
+- `entry+0`: WORD de seleção/estado; zero faz a entrada ser ignorada;
+- `entry+4`: DWORD comparado com a chave recebida;
+- `entry+8`: DWORD retornado quando há correspondência.
+
+Quando `flag != 0`, a rotina zera o WORD em `entry+0` após obter o resultado, caracterizando consumo/invalidação da entrada. Não foi localizado nesta etapa um alocador de vetor independente nem um produtor que grave os três campos como uma tabela convencional. Portanto, “tabela” permanece uma descrição do padrão de iteração, não uma conclusão sobre uma alocação dinâmica separada.
+
+### 23.2 Contrato observado de `0x6600A0F3`
+
+A rotina:
+1. chama `TlsGetValue([0x6610EE7C])`;
+2. testa `[tls+0x24]`; se diferente de zero, segue o ramo alternativo de estado de erro;
+3. caso contrário, chama `0x6600A11F` com o bloco TLS;
+4. lê o byte retornado em `+0x28`, desloca dois bits à direita e mascara com 1.
+
+O resultado normal é, assim, um indicador booleano derivado do bit 2 de `byte[estado_auxiliar+0x28]`, condicionado a `TLS+0x24 == 0`. Não é uma rotina de alocação ou preenchimento da tabela.
+
+### 23.3 Contrato observado de `0x660CDDB3`
+
+No caminho investigado, o chamador fornece o código `5`. A rotina usa o bloco TLS corrente e:
+- prepara/normaliza as áreas TLS `+0x50` e `+0x60` por `0x660FEA4C`;
+- seleciona a área `TLS+0x78`;
+- chama `0x6600E194` e copia oito DWORDs de um registro-fonte para `TLS+0x78`, limpando a origem quando ela não coincide com o destino;
+- processa os campos `+0x18` e `+0x1C` desse registro e chama `0x660D092E`;
+- disponibiliza ao chamador o endereço `TLS+0x78` e o valor corrente de `TLS+0x10`.
+
+Isso caracteriza uma operação de preparação/transferência de estado de erro por thread, não um construtor comprovado de array genérico. O loop stride `0x0C` consome a região obtida nesse contexto TLS; a semântica exata de cada entrada e a origem anterior dos valores ainda precisam de confirmação.
+
+### 23.4 Origem do objeto instalado em `TLS+0x18` e campo `record+0x10`
+
+A cadeia fechada nesta etapa é:
+- `0x66005C2F` chama `0x660066D3`, passando como destino `[object+0x4C]`;
+- `0x660066D3` aloca `0x1C` bytes, zera os sete DWORDs e chama `0x66006702`, que também inicializa os campos iniciais;
+- `0x66005C2F` passa o ponteiro produzido a `0x66006714`;
+- `0x66006714` grava esse ponteiro em `TLS+0x18`, quando há bloco TLS.
+
+Logo, o objeto consultado por `0x6600B161`/`0x6600B17C` é criado no caminho de inicialização de `0x66005C2F`, tem tamanho `0x1C` e começa zerado. Em particular, `record+0x10` é zero na criação. `0x6600B17C` depois lê esse campo como ponteiro para uma estrutura aninhada e, quando não nulo, compara o argumento com o DWORD em `[nested+0x0C+8]`. O escritor posterior de `record+0x10` e o produtor da estrutura aninhada continuam não identificados.
+
+### 23.5 Relação com EVENT_SINK e callbacks
+
+Não há evidência suficiente para associar:
+- a região TLS usada pelo lookup stride `0x0C`;
+- o objeto de `0x1C` bytes instalado em `TLS+0x18`;
+- o wrapper EVENT_SINK de `0x18` bytes criado por `0x660C957F`;
+- os seis thunks de callbacks do AlteraConfig.
+
+Os tamanhos, offsets e a presença de estado TLS não demonstram identidade entre essas estruturas. A associação fica **pendente**, sem atribuição especulativa a cookies ou descritores.
+
+### 23.6 Estado e próximo passo — REV32-AO
+
+| Item | Estado |
+|---|---|
+| `0x6600A0F3`: consulta booleana de estado TLS | **Contrato parcial confirmado** |
+| `0x660CDDB3`: transferência/preparação de estado TLS de erro | **Contrato parcial confirmado** |
+| Percurso de 12 bytes e consumo por zeragem de `entry+0` | **Confirmado** |
+| Produtor anterior dos campos da região consumida | **Pendente** |
+| Construtor do objeto TLS+0x18 (1C bytes) | **Confirmado** |
+| Escritor posterior de `record+0x10` e produtor do objeto aninhado | **Pendente** |
+| Associação a EVENT_SINK/seis callbacks/cookies | **Não demonstrada** |
+
+Próxima etapa: rastrear os escritores do objeto TLS+0x18 após sua instalação, especialmente stores indiretos para `+0x10), e os produtores da origem copiada por `0x660CDDB3`; em paralelo, verificar o ciclo de vida do estado TLS `+0x78) sem presumir que seja um vetor alocado separadamente.
+
+`modPersistencia.bas` permanece preservado e sem alterações.
