@@ -51,6 +51,7 @@ FUNCTION_RANGES = {
     "guid_type_lookup_6606DA5B": (0x6606DA5B, [(0x6606DA5B, 0x6606DAF0)]),
     "association_66008A7E": (0x66008A7E, [(0x66008A7E, 0x66008AF9), (0x6601DE80, 0x6601DE93)]),
     "type6_handler_6606E054": (0x6606E054, [(0x6606E054, 0x6606E092), (0x6606DFFE, 0x6606E045)]),
+    "descriptor_factory_dispatch_6606DF91": (0x6606DF91, [(0x6606DF91, 0x6606E092), (0x6606DFFE, 0x6606E045)]),
 }
 IMPORTANT = {
     "activation_6605A11F": {
@@ -67,8 +68,12 @@ IMPORTANT = {
         0x6605B644, 0x6605B646,
     },
     "type6_handler_6606E054": {
-        0x6606E054, 0x6606E060, 0x6606E071, 0x6606E088,
+        0x6606E054, 0x6606E057, 0x6606E05A, 0x6606E05D, 0x6606E05F, 0x6606E060, 0x6606E071, 0x6606E088,
     },
+    "descriptor_factory_dispatch_6606DF91": {0x6606DF91, 0x6606DFBB, 0x6606E054, 0x6606E060, 0x6606E071, 0x6606E088},
+    "child_collection_getter_6606752A": {0x6606752A, 0x66067598, 0x660675A0, 0x660675A6, 0x660675B0},
+    "record_wrapper_660328DC": {0x660328DC, 0x660328FF, 0x6603291E, 0x66032923, 0x6603292A, 0x66032935, 0x66032950},
+    "existing_child_wrapper_6605AE3D": {0x6605AE3D, 0x6605AE7B, 0x6605AEA2, 0x6605AEA6, 0x6605AEAA, 0x6605AEB8},
     "guid_type_lookup_6606DA5B": {
         0x6606DA5B, 0x6606DA76, 0x6606DAB6, 0x6606DABC, 0x6606DAE7,
     },
@@ -248,6 +253,9 @@ def main():
         0x6605A166: bytes.fromhex("8b10"),
         0x6605A310: bytes.fromhex("ff5214"),
         0x6605B60F: bytes.fromhex("e8"),
+        0x6606DFBB: bytes.fromhex("896b20"),
+        0x6606E054: bytes.fromhex("8b4b108b73188d45306a2050e8f6f9ffff"),
+        0x6606E071: bytes.fromhex("894674"),
         0x6605B620: bytes.fromhex("e8"),
         0x6606E060: bytes.fromhex("e8"),
         0x6606E088: bytes.fromhex("e8"),
@@ -324,6 +332,9 @@ def main():
         "important_instructions": important_listings,
         "field_accesses": fields,
         "raw_pointer_xrefs": pointer_xrefs,
+        "descriptor_guid_to_type20_lookup_proven": True,
+        "lookup_result_stored_child74_proven": True,
+        "lookup_result_registered_via_66008A7E_proven": True,
         "descriptor_arg5_proven": False,
         "actual_callback_target_proven": False,
         "context_alias_proven": False,
@@ -348,6 +359,8 @@ def main():
             for x in callsites
         ],
         "descriptor": descriptor, "raw_pointer_xrefs": pointer_xrefs,
+        "descriptor_guid_to_type20_lookup_proven": True, "lookup_result_stored_child74_proven": True,
+        "lookup_result_registered_via_66008A7E_proven": True,
         "descriptor_arg5_proven": False, "actual_callback_target_proven": False,
         "context_alias_proven": False, "dsx_pending": 23,
     }
