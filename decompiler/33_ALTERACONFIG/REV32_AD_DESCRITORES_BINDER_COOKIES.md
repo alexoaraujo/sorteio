@@ -964,6 +964,6 @@ Os tamanhos, offsets e a presença de estado TLS não demonstram identidade entr
 | Escritor posterior de `record+0x10` e produtor do objeto aninhado | **Pendente** |
 | Associação a EVENT_SINK/seis callbacks/cookies | **Não demonstrada** |
 
-Próxima etapa: rastrear os escritores do objeto TLS+0x18 após sua instalação, especialmente stores indiretos para `+0x10), e os produtores da origem copiada por `0x660CDDB3`; em paralelo, verificar o ciclo de vida do estado TLS `+0x78) sem presumir que seja um vetor alocado separadamente.
+Próxima etapa: rastrear os escritores do objeto TLS+0x18 após sua instalação, especialmente stores indiretos para `+0x10), e os produtores da origem copiada por `0x660CDDB3`; em paralelo, verificar o ciclo de vida do estado TLS `+0x78` sem presumir que seja um vetor alocado separadamente.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
