@@ -546,3 +546,29 @@ O relatório do Marco 05 revisão 9/11 registra zero consumidores globais confir
 - **Resolvido:** Append de `Erros.txt`; proprietário dos calls `0x0040BE33` e `0x0040BEE9`; todos os sete destinos de slots customizados dos dois formulários; corpo produtor do slot `frmConfigura +0x710`; dez associações chave/campo do mapa global.
 - **Ainda parcial:** consumidores do global `0x0040E038`; semântica completa de `SetProgrammerData` e `ErrDetails`; associação dos campos a todos os controles visuais; caminhos de uso dos parâmetros adicionais `AbreDialogoImpressao`, `ImprimeNotaAbaixoColorida`, `PathFotos` e `LayOutPlano`.
 - **Não certificado:** reconstrução integral do fonte VB6, compilação funcional e equivalência semântica.
+
+
+## Revisão complementar — interfaces do frmVBGuard (2026-12-17)
+
+### SetProgrammerData — contrato efetivamente observado
+
+A implementação em frmVBGuard.frm, VA 0x0040D330, não lê o global 0x0040E038. O chamador é modVBGuard.Proc_1_0_40B5D0, em 0x0040BE33, por chamada virtual ao slot +0x6F8 da instância de frmVBGuard.
+
+O chamador constrói localmente um Variant array (var_A4) a partir de seis entradas e o passa ao método. O corpo de SetProgrammerData usa __vbaVarIndexLoad duas vezes sobre o Variant recebido, converte os dois resultados para BSTR e os copia para os campos internos do objeto nos deslocamentos +0x34 e +0x38. Portanto, a operação é uma transferência de dois valores textuais de um array local para o objeto; não é a leitura do mapa global de configuração de frmConfigura.
+
+No array construído pelo chamador, os elementos iniciais usam o mesmo endereço de literal/sentinela (0x004046B8); outras posições contêm metadados textuais e valores numéricos. A leitura do formulário em Form_Load compara o campo [instância+0x38] com essa mesma sentinela e, quando coincide, desabilita o envio de e-mail e apresenta “Não existe endereço de e-mail para envio!”. Isso sustenta que +0x38 participa do estado usado para decidir se há endereço de e-mail disponível. Não atribuo nome definitivo ao campo +0x34, nem afirmo que a sentinela seja string vazia sem decodificar o literal no PE.
+
+### ErrDetails — destino e conteúdo
+
+O segundo método é Public Property Let ErrDetails(s), VA 0x0040D470, chamado em 0x0040BEE9 pelo mesmo procedimento de tratamento de erro, através do slot +0x6FC.
+
+O setter obtém um objeto filho por uma chamada virtual no slot +0x314 da instância e grava o BSTR recebido por uma chamada virtual no slot +0xA4 desse objeto. O chamador prepara a string com campos de diagnóstico, incluindo número do erro, descrição, controle interno e aplicação/rotina. O formulário declara TxtErro como caixa multilinha bloqueada, em “Detalhes do Erro”; essa associação é compatível com o propósito e com o conteúdo, mas a identidade exata do objeto retornado pelo accessor +0x314 ainda requer resolução independente da tabela de membros/controles.
+
+### Delimitação dos globais e do progresso
+
+- 0x0040E054 é a referência global do objeto usado pelo tratador para chamar SetProgrammerData, ErrDetails e outros membros de frmVBGuard.
+- 0x0040E038 continua sendo outro global: o produtor Proc_0_6_40B130 publica nele o array de dez pares nome/referência da configuração. A sequência acima não constitui consumidor desse mapa.
+- A contagem anterior de zero consumidores de 0x0040E038 permanece limitada à varredura linear de operandos absolutos e à faixa de código documentada. Referências indiretas, endereços calculados e consumo por enumeradores genéricos continuam sem exclusão.
+- A identidade exata dos membros +0x34, +0x38, do accessor +0x314 e da propriedade +0xA4 ainda não está fechada. Não promover a etapa de consumidores de 0x0040E038 a concluída.
+
+Evidências diretas: frmVBGuard.frm em 0x0040D330–0x0040D45E e 0x0040D470–0x0040D51E; modVBGuard.bas em 0x0040BC68–0x0040BE39 (array local e chamada de SetProgrammerData), 0x0040BEBC–0x0040BF39 (chamada de ErrDetails) e frmVBGuard.Form_Load em 0x0040D5C0–0x0040D748 (configuração MAPI e verificação da sentinela do campo +0x38).
