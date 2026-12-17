@@ -33,6 +33,8 @@ jobs:
         run: python decompiler/15_SORTEIO_EXE/04_FERRAMENTAS/progresso_reconstrucao.py
       - name: Build read-only index
         run: python decompiler/16_AUTOMACAO/recovery_engine.py --out "$RUNNER_TEMP/recovery"
+      - name: Static installer string triage (no execution)
+        run: python decompiler/16_AUTOMACAO/scan_installer_strings.py --out "$RUNNER_TEMP/recovery/installer_strings.json"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: recovery-inventory
