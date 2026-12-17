@@ -607,3 +607,39 @@ O artefato de conhecimento estático 16800562688 foi baixado e sua integridade S
 A busca de operando absoluto permanece com uma única referência a 0x0040E038, em 0x0040B589, que é a publicação por __vbaVarMove. A revisão indireta não revelou, até aqui, receptor demonstrado. Isso aumenta a confiança de que o consumidor não está no fluxo linear recuperado de AlteraConfig, mas não exclui consumo por outro módulo/executável, callbacks não resolvidos, acesso calculado ou código não incluído no conjunto analisado. Status: consumidor de 0x0040E038 NÃO LOCALIZADO; não classificar como inexistente.
 
 Evidências: frmConfigura.frm em 0x0040B130–0x0040B58E (construção/publicação do array), 0x004071F0–0x0040819A (cmdOk_Click), 0x00408430–0x00408BA0 (Form_Load) e 0x00408BA0–0x0040A57C (RecuperaRegistro); artefato de análise indireta 16800562688 e grafo derivado por alteraconfig_graph.py. O artefato tem source SHA-256 1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1. Equivalência semântica continua não certificada.
+
+
+## Revisão cruzada — consumidor no Sorteio.exe (2026-12-17)
+
+### Identidade e proveniência do segundo executável
+
+O executável principal está versionado em `decompiler/sorteio_original/Sorteio.exe`, 909.312 bytes, blob Git `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`; o inventário SHA-256 registra `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`. ImageBase `0x00400000`. A listagem analisada é `decompiler/02_CODIGO_RECUPERADO/basRotinasBingo.bas` (blob `5ac2c72553da4c0ed3111c2d7a8dc7252e4cfb1d`).
+
+### Consumidor comprovado: IniVarConexao
+
+A rotina `basRotinasBingo.Proc_5_0_485DD0` é identificada pelo próprio handler no endereço `0x00486C0A` como `IniVarConexao`. Ela:
+- mantém o AppName em `[0x004DC0C4]`; se o valor aparado estiver vazio, atribui `LOTO` (`0x00485E68–0x00485EBF`). Caso contrário, conserva o AppName recebido; o fluxo é compatível com seleção externa de `LOTOMANIA`, mas a origem desse valor deve ser rastreada separadamente;
+- lê `FromName`, `FromAddress` e `RemoteHost` da seção `EMail` e os regrava via `rtcGetSetting`/`rtcSaveSetting` (`0x00485F20–0x00486075`);
+- lê `User` e `Password` da seção `Conexao` (`0x004860D6`, `0x00486143`);
+- se `User` estiver vazio, aplica fallback ao par User/Password e persiste ambos (`0x00486164–0x0048627F`); não é um teste isolado de senha vazia;
+- lê `Nm_Server`, `Nm_Database` e `StrConexao` da mesma seção (`0x004862DF`, `0x004863A0`, `0x00486461`); se vazios, usa defaults e persiste os valores;
+- quando `StrConexao` está vazia, constrói uma string ODBC SQL Server a partir dos campos, salva a string e segue com substituições/transformações; também há chamadas à rotina `CRIPTO` do Sorteio em `0x00486B85` e `0x00486BEC`.
+
+Assim, está comprovado o contrato funcional compartilhado: o AlteraConfig persiste as cinco chaves `Nm_Server`, `Nm_Database`, `User`, `Password`, `StrConexao` na seção `Conexao`, e o Sorteio as lê da mesma seção por meio do runtime VB6. A integração comprovada é via Registro Windows sob o AppName do produto, não por leitura do array global do AlteraConfig.
+
+### Limite do mapa Variant publicado por AlteraConfig
+
+O consumidor `IniVarConexao` foi localizado por análise do Sorteio.exe, mas não há evidência de que ele leia `0x0040E038`, nem de que consuma os parâmetros adicionais `AbreDialogoImpressao`, `ImprimeNotaAbaixoColorida`, `PathFotos` ou `LayOutPlano`. A hipótese de que o array seja uma interface externa permanece aberta, sem receptor demonstrado. A integração de conexão não depende dessa hipótese, pois o Registro já fornece um canal observado nos dois binários.
+
+### Refinamento frmVBGuard
+
+A declaração do formulário identifica explicitamente o controle `TxtCondErro` (Frame2). As chamadas ao accessor de instância `+0x30C` em `0x0040D05F` e `0x0040D0E7` obtêm seu objeto e leem sua propriedade Text; portanto, a associação `frmVBGuard +0x30C → TxtCondErro` está confirmada. O accessor `+0x314` corresponde a `TxtErro`, coerente com a declaração do formulário e com o setter `ErrDetails`.
+
+O literal apontado por `0x004046B8` foi decodificado diretamente no PE como o BSTR UTF-16 `CRIPTO` (comprimento de 12 bytes). Ele é comparado ao campo de instância `+0x38` em `Form_Load` e ao texto aparado de `TxtCondErro` no fluxo de gravação de `Erros.txt`. Logo, não deve ser descrito como string vazia; `CRIPTO` é o marcador literal observado, enquanto a razão semântica para reutilizá-lo nesses dois contextos ainda não está fechada.
+
+### Próximas pendências
+
+1. Rastrear quem inicializa `[0x004DC0C4]` no Sorteio para fechar a escolha `LOTO`/`LOTOMANIA`.
+2. Comparar as transformações CRIPTO do Sorteio e AlteraConfig em nível de bytes/code page, sem expor valores padrão de credenciais.
+3. Continuar a busca de consumidores do mapa `0x0040E038` e dos quatro parâmetros extras; não inferir que o array é o mecanismo de integração da conexão.
+4. Resolver a semântica do marcador `CRIPTO` em `frmVBGuard` e o campo `+0x34` com rastreamento do chamador `SetProgrammerData`.
