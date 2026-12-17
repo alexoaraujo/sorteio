@@ -336,3 +336,21 @@ Próximo foco: decodificar as chamadas seguintes da class factory, identificar C
 - Nenhum COM foi ativado; nenhuma licença/chave foi extraída ou exibida; nenhum executável foi rodado.
 
 Próxima prioridade: rastrear o buffer de argumentos de `CreateInstanceLic`, mapear o IID final e as chamadas Release nos caminhos de sucesso/erro; depois identificar cleanup global `0x004DC0A8`.
+
+
+
+## REV27 — desmontagem de IClassFactory2/CreateInstanceLic (2026-12-17)
+
+Relatório: `decompiler/33_ALTERACONFIG/REV27_DESMONTAGEM_ICLASSFACTORY2_CREATEINSTANCELIC.md`  
+Commit do relatório: `49c6dda91ea2348ebe393bb3e1cfafb46fe4c2f1`.
+
+- A DLL original `decompiler/sorteio_original/MSVBVM60.DLL` foi relida como blob Git `794c35890febf980e4d86402a72bb58d83139110`, 1.386.496 bytes, ImageBase `0x66000000`; nenhuma execução.
+- No ramo efetivo do dispatcher, `CoGetClassObject` usa CLSID pointer `[EBX+4]`, CLSCTX=5, pServerInfo=NULL e IID_IClassFactory. O HRESULT é testado.
+- O ponteiro da factory recebe QueryInterface com IID_IClassFactory2 (`B196B28F-BAB4-101A-B69C-00AA00341D07`); HRESULT testado. A factory original recebe Release pelo slot +8 após QI no caminho linear.
+- A interface IClassFactory2 recebe chamada pelo slot +0x1C (CreateInstanceLic). EDI foi zerado no prólogo; os dois argumentos passados por EDI são NULL.
+- A sequência de argumentos contém `[EBX+8]`, `[EBP-0Ch]` e ESI. O descriptor conhecido coloca em +8 o ponteiro para IID _Connection; +0C aponta para bloco de metadados. O código chama OLEAUT32 ordinal 4 com dados desse bloco e guarda o resultado em [EBP-0Ch].
+- Há uma anomalia de correspondência entre os campos do descriptor e a assinatura de CreateInstanceLic; a semântica exata de bstrKey/riid não foi fechada. Não declarar que a chave de licença foi recuperada ou que a ativação funciona.
+- O HRESULT de CreateInstanceLic é testado; há Release da IClassFactory2 no caminho linear examinado. Todos os caminhos de erro e ownership do objeto retornado permanecem pendentes.
+- Helper 0x660D8F9A contém manipulação de temporários/estruturas; ainda não é comprovado como destrutor do objeto global. Cleanup/ownership de 0x004DC0A8 continua pendente.
+
+**Próximo P0:** confirmar o nome do ordinal 4 na OLEAUT32 correspondente; reconstruir prólogo e origem de EBX/ESI; mapear todos os ramos HRESULT/Release; seguir o ponteiro de saída até o global 0x004DC0A8; só depois correlacionar com DataEnvironment conBingo. Nenhuma execução COM/SQL ou alteração de Registro.
