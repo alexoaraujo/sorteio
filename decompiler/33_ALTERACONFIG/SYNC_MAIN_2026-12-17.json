@@ -45,7 +45,8 @@
     "Sorteio has basSenhaMes.Proc_8_1_48D1E0 and Rotinas.Proc_14_15_4AE070 XOR routines; the latter supports conditional hex input/output conversion",
     "Sorteio reads META.INI/Cliente at 0x00483948; Section argument unresolved",
     "basSenhaMes.Proc_8_1_48D1E0 ends with ret 8 at 0x0048D720 (two stack arguments)",
-    "Rotinas.Proc_14_15_4AE070 ends with ret 0x1C at 0x004AE97F (seven stack arguments)"
+    "Rotinas.Proc_14_15_4AE070 ends with ret 0x1C at 0x004AE97F (seven stack arguments)",
+    "All eight IniVarConexao call-sites to Proc_14_15_4AE070 pass arg_1C=0 and arg_20=0; hexadecimal pre/post conversion is disabled"
   ],
   "not_verified": [
     "runtime registry values in a real installation",
@@ -55,9 +56,9 @@
     "consumer of AlteraConfig global map 0x0040E038",
     "byte-for-byte equivalence of CRIPTO across ANSI code pages",
     "LOTOMANIA propagation into the inspected Sorteio.exe",
-    "flags at each call-site of Proc_14_15_4AE070",
     "Section argument and full metadata consumer mapping for META.INI",
-    "complete seven-argument layouts and effective arg_1C/arg_20 flags at each IniVarConexao call-site"
+    "complete seven-argument layouts and effective arg_1C/arg_20 flags at each IniVarConexao call-site",
+    "byte-for-byte CRIPTO equivalence across ANSI code pages, especially accented and >0x7F bytes"
   ],
   "review11": {
     "ci_run_ids": [
@@ -83,13 +84,14 @@
     "Sorteio main listing: explicit LOTO fallback only; LOTOMANIA not found in this PE listing",
     "Sorteio CRIPTO bodies: basSenhaMes.Proc_8_1_48D1E0 and Rotinas.Proc_14_15_4AE070",
     "META.INI Cliente read found; Section argument unresolved",
-    "call-site stack reconstruction remains required for the seven-argument CRIPTO routine"
+    "call-site stack reconstruction remains required for the seven-argument CRIPTO routine",
+    "all eight connection call-sites use XOR-only mode; no hex conversion flags"
   ],
   "document_commits": {
     "ANALISE_FORENSE.md": "b07c36e53184b9129c0e0ee74a8b56f419598c85",
     "CONTINUIDADE_2026-12-17.md": "4123d69ccbf9e97146b3f3b1a53d5c31da53fa7e",
     "SYNC_MAIN_2026-12-17.json_prior": "d830228cbebf580f44063fa0c1f081d578221881",
-    "ANALISE_FORENSE.md_latest": "8689f8c4ca376e39c6d8a39ac1ac45555998a8b0",
-    "CONTINUIDADE_2026-12-17.md_latest": "93e7100dbf3274738183d4abe58284b3b14c9721"
+    "ANALISE_FORENSE.md_latest": "ee817881401e040de6e7dfb55b6db4270b2cb848",
+    "CONTINUIDADE_2026-12-17.md_latest": "fdc84f08bd9a2f6cbdea13b7cfddfb4fb9beeec7"
   }
 }
