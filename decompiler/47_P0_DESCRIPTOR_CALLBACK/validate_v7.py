@@ -688,3 +688,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# v7 continuation: field +24 writer-site ownership scan for descriptor-token provenance.
