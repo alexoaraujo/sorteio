@@ -473,7 +473,7 @@ def main():
         }
 
     xrefs = raw_call_xrefs(rt, TARGETS)
-    iat_targets = {"StringFromGUID2":0x66001950, "StringFromCLSID":0x6600194C, "IIDFromString":0x660019A0, "CLSIDFromString":0x660018F0}
+    iat_targets = {"StringFromGUID2":0x66001950, "StringFromCLSID":0x6600194C, "IIDFromString":0x660019A0, "CLSIDFromString":0x660018F0, "CreateStreamOnHGlobal":0x66001948, "ReadClassStg":0x66001900, "WriteClassStg":0x660019C0, "StgOpenStorage":0x660019C8, "StgCreateDocfile":0x660019BC, "CoCreateInstance":0x66001960, "CoGetClassObject":0x6600195C}
     iat_xrefs = iat_call_xrefs(rt, iat_targets)
     for target, sites in KNOWN_SITES.items():
         found = set(xrefs.get(hx(target), []))
@@ -507,7 +507,7 @@ def main():
             callsites.append(rep)
     callsites.sort(key=lambda x: (x["target"], x["site"]))
     iat_callsites = []
-    iat_nargs = {"StringFromGUID2":3, "StringFromCLSID":2, "IIDFromString":2, "CLSIDFromString":2}
+    iat_nargs = {"StringFromGUID2":3, "StringFromCLSID":2, "IIDFromString":2, "CLSIDFromString":2, "CreateStreamOnHGlobal":3, "ReadClassStg":2, "WriteClassStg":2, "StgOpenStorage":5, "StgCreateDocfile":4, "CoCreateInstance":5, "CoGetClassObject":5}
     for name, sites in iat_xrefs.items():
         for site_text in sites:
             rep = callsite_report(rt, int(site_text,16), iat_targets[name], iat_nargs[name])
@@ -515,6 +515,17 @@ def main():
                 rep["linear_window_candidate"] = nearby_linear_window(rt, int(site_text,16))
             iat_callsites.append({"api":name, **rep})
     iat_callsites.sort(key=lambda x: (x["api"], x["site"]))
+    msderun_iat_targets = {"CoCreateInstance":msderun.base+0x121CC, "CreateStreamOnHGlobal":msderun.base+0x121D4, "LoadTypeLib":msderun.base+0x12160, "LoadTypeLibEx":msderun.base+0x12198} if msderun is not None else {}
+    msderun_iat_xrefs = iat_call_xrefs(msderun, msderun_iat_targets) if msderun is not None else {}
+    msderun_iat_nargs = {"CoCreateInstance":5,"CreateStreamOnHGlobal":3,"LoadTypeLib":2,"LoadTypeLibEx":3}
+    msderun_iat_callsites = []
+    if msderun is not None:
+        for name, sites in msderun_iat_xrefs.items():
+            for site_text in sites:
+                rep = callsite_report(msderun, int(site_text,16), msderun_iat_targets[name], msderun_iat_nargs[name])
+                if not rep.get("instruction_boundary_owner"):
+                    rep["linear_window_candidate"] = nearby_linear_window(msderun, int(site_text,16))
+                msderun_iat_callsites.append({"api":name, **rep})
     vtables = {"child_object_66028AE4": vtable_read(rt, 0x66028AE4, 96)}
 
     chain_targets = [0x6605A45F, 0x6605AE3D, 0x660328DC, 0x6606752A, 0x6605AC87]
@@ -563,6 +574,8 @@ def main():
         "raw_call_xrefs": xrefs,
         "iat_call_xrefs": iat_xrefs,
         "iat_callsite_argument_slices": iat_callsites,
+        "msderun_iat_call_xrefs": msderun_iat_xrefs,
+        "msderun_iat_callsite_argument_slices": msderun_iat_callsites,
         "vtable_analysis": vtables,
         "upstream_chain_xrefs": chain_xrefs,
         "callsite_argument_slices": callsites,
@@ -593,7 +606,7 @@ def main():
             for k, v in cfg_summaries.items()
         },
         "raw_call_xrefs": xrefs, "iat_call_xrefs": iat_xrefs, "iat_callsite_argument_slices": iat_callsites,
-        "vtable_analysis": vtables, "upstream_chain_xrefs": chain_xrefs,
+        "vtable_analysis": vtables, "msderun_iat_call_xrefs": msderun_iat_xrefs, "msderun_iat_callsite_argument_slices": msderun_iat_callsites, "upstream_chain_xrefs": chain_xrefs,
         "callsite_count": len(callsites),
         "field_scan_counts": field_scan["counts"],
         "guid_occurrences": guid_scan,
@@ -614,6 +627,7 @@ def main():
     print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
     print("P0_IMPORT_WINDOW_V7 " + json.dumps(import_window_rows, sort_keys=True))
     print("P0_IAT_CALLS_V7 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
+    print("P0_MSDERUN_IAT_CALLS_V7 " + json.dumps({"xrefs":msderun_iat_xrefs,"slices":msderun_iat_callsites}, sort_keys=True))
     print("P0_VTABLE_V7 " + json.dumps(vtables, sort_keys=True))
     print("P0_CALLSITE_WINDOWS_V7 " + json.dumps([{ "site":x["site"],"target":x["target"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in callsites if x["target"] in ["6606484B","660714A4","660714F7"]], sort_keys=True))
     print("P0_IAT_WINDOWS_V7 " + json.dumps([{ "api":x["api"],"site":x["site"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in iat_callsites], sort_keys=True))
