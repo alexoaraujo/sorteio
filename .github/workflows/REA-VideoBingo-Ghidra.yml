@@ -1,4 +1,5 @@
 name: REA VideoBingo Ghidra decompilation
+# Native-analysis lane: isolated Ghidra + REA; source DLL remains untouched.
 
 on:
   workflow_dispatch:
