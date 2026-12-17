@@ -149,13 +149,15 @@
         "SETUP.LST",
         "SETUP1.FRM"
       ],
-      "target_strings_found": []
+      "target_strings_found": [],
+      "target_literals_found": []
     },
     "st6unst": {
       "git_blob_sha1": "e146f38e3f5b637cbada0a9a46dcedc5c4d4d990",
       "size_bytes": 73216,
       "identified_as": "Visual Basic Setup Toolkit Uninstaller",
-      "target_strings_found": []
+      "target_strings_found": [],
+      "target_literals_found": []
     },
     "external_setup_lst_present_in_main_tree": false,
     "producer_found": false,
@@ -163,6 +165,17 @@
       "SETUP.LST and custom SETUP1.FRM not present in examined main tree",
       "dynamic/compressed/resource strings not ruled out"
     ],
-    "certification": "PARTIAL"
+    "certification": "PARTIAL",
+    "ci": {
+      "workflow": "Sorteio recovery inventory",
+      "run_id": 50001464505,
+      "conclusion": "success",
+      "head_sha": "35c952c9b30df9332445d172534ddf4ad4f828d1",
+      "artifact_id": 17091077637,
+      "artifact_zip_sha256": "b830e9897d2b250e64af63383c063d90fd919b6ea759c46c03e6b9f416150edb",
+      "installer_strings_json_sha256": "18776cd02338114a9d1e3fe73e63dbc2eb526d5fe551e11bb9ea6b6326f8dc28",
+      "setup1_strings_scanned": 1549,
+      "st6unst_strings_scanned": 786
+    }
   }
 }
