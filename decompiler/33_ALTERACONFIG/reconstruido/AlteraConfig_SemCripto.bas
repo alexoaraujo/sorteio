@@ -71,6 +71,10 @@ Private Sub TestarSQLServer(ByVal Servidor As String, ByVal Banco As String, _
     Exit Sub
 
 Falha:
+    Dim NumeroErro As Long
+    Dim DescricaoErro As String
+    NumeroErro = Err.Number
+    DescricaoErro = Err.Description
     On Error Resume Next
     If Not cn Is Nothing Then
         If cn.State <> 0 Then cn.Close
@@ -78,7 +82,7 @@ Falha:
     Set cn = Nothing
     Err.Raise vbObjectError + 5104, "AlteraConfig_SemCripto.TestarSQLServer", _
               "Falha ao testar SQL Server. Verifique servidor, driver, " & _
-              "banco, usuario, senha e permissao. Detalhe: " & Err.Description
+              "banco, usuario, senha e permissao. Detalhe: " & DescricaoErro
 End Sub
 
 ' ClientesSemCriptoAtualizados deve ser True somente depois que Sorteio
