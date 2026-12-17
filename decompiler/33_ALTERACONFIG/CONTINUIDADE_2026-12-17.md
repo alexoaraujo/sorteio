@@ -362,3 +362,14 @@ Commit do relatório: `49c6dda91ea2348ebe393bb3e1cfafb46fe4c2f1`.
 - No ramo do dispatcher, a origem é `[EBX+0C]+4` e o comprimento é `DWORD([EBX+0C])/2`. Para o bloco estático `0x00418E94`, o DWORD inicial é zero; o BSTR resultante é vazio.
 - Esse BSTR é armazenado em `[EBP-0Ch]` e participa da chamada `CreateInstanceLic`. Pela assinatura padrão, os campos aparentam não compor uma combinação plausível de bstrKey/riid: `[EBX+8]` aponta ao IID `_Connection`, e o outro argumento é BSTR vazio. Tratar como anomalia não resolvida, sem inferir sucesso/falha da ativação.
 - Relatório REV27 atualizado no commit `12e64155148fd9049972498c45212254872593fa`. Próximo passo permanece reconstruir EBX/ESI, todos os ramos HRESULT/Release e destino de saída antes de tirar conclusão sobre ativação licenciada.
+
+
+### REV28 — correção do ramo BSTR e qualificação do slot +0x1C
+
+- Releitura byte a byte de `0x660E3AA0–0x660E3AD3` corrigiu a interpretação do `JZ`: ele usa as flags do `CMP EAX, EDI` após `SysAllocStringLen`, com EDI zerado. Portanto, testa retorno NULL da alocação BSTR; não testa diretamente o DWORD inicial do bloco de metadados.
+- A OLEAUT32 versionada confirma ordinal 4 = `SysAllocStringLen`. Sua implementação em `0x65341449` calcula tamanho mínimo e tenta alocar mesmo com cch=0; o retorno depende da alocação/helper, logo comprimento zero não prova BSTR NULL.
+- Se o BSTR não for NULL, o fluxo prepara argumentos e executa `call [ecx+0x1C]` em `0x660E3AD1`. O slot é compatível com `IClassFactory2::CreateInstanceLic` apenas se ECX for a vtable esperada.
+- Contradição: imediatamente antes, ECX é carregado de `[EBX+0x0C]`; com EBX apontando ao descriptor original, esse campo leva ao bloco `0x00418E94`, cujo DWORD inicial é zero. A região é seção `.text` (características `0x60000020`, sem bit de escrita). Assim, não se pode declarar chamada COM válida ou ativação licenciada efetiva sem provar o receptor e a origem dos registradores.
+- Estado revisado: CoGetClassObject/IID_IClassFactory e QI/IID_IClassFactory2 confirmados; instrução indireta no slot +0x1C confirmada; identificação como CreateInstanceLic é compatível, mas execução com ECX válido não demonstrada. BSTR vazio não é comprovado como chave válida.
+- Relatório REV27/REV28 atualizado no commit `4b970aadfc5abc46501745f00014e8436c7aef30`.
+- Próximo P0: rastrear EBX/ECX/EAX desde o prólogo do dispatcher, analisar todos os branches/HRESULTs e validar boundaries do ramo alternativo; depois seguir a saída até `0x004DC0A8` e comparar com `conBingo`.
