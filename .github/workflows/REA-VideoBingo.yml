@@ -1,0 +1,107 @@
+name: REA VideoBingo native audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/utilitários/VideoBingo.dll'
+      - '.github/workflows/REA-VideoBingo.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  rea-intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout decompiler branch
+        uses: actions/checkout@v4
+        with:
+          ref: decompiler
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Install pinned REA CLI
+        run: |
+          npm install --prefix "${RUNNER_TEMP}/rea-tool" --no-audit --no-fund --ignore-scripts --save-exact rea-agents@7.1.0
+          echo "${RUNNER_TEMP}/rea-tool/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Verify target and preserve source identity
+        id: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          target='decompiler/utilitários/VideoBingo.dll'
+          test -f "$target"
+          mkdir -p "${RUNNER_TEMP}/rea-videobingo"
+          cp -- "$target" "${RUNNER_TEMP}/rea-videobingo/VideoBingo.dll"
+          sha256sum "$target" | tee "${RUNNER_TEMP}/rea-videobingo/source-sha256.txt"
+          git rev-parse HEAD > "${RUNNER_TEMP}/rea-videobingo/source-commit.txt"
+          stat --printf='size_bytes=%s\n' "$target" > "${RUNNER_TEMP}/rea-videobingo/source-size.txt"
+          rea --version | tee "${RUNNER_TEMP}/rea-videobingo/rea-version.txt"
+
+      - name: REA artifact inspection
+        id: inspect
+        shell: bash
+        run: |
+          set +e
+          rea inspect-artifact "${RUNNER_TEMP}/rea-videobingo/VideoBingo.dll" --detail complete --json > "${RUNNER_TEMP}/rea-videobingo/inspect-artifact.json" 2> "${RUNNER_TEMP}/rea-videobingo/inspect-artifact.stderr"
+          status=$?
+          printf '%s\n' "$status" > "${RUNNER_TEMP}/rea-videobingo/inspect-artifact.exit-code.txt"
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+
+      - name: REA PE load configuration inspection
+        shell: bash
+        run: |
+          set +e
+          rea inspect-pe-load-config "${RUNNER_TEMP}/rea-videobingo/VideoBingo.dll" --json > "${RUNNER_TEMP}/rea-videobingo/pe-load-config.json" 2> "${RUNNER_TEMP}/rea-videobingo/pe-load-config.stderr"
+          status=$?
+          printf '%s\n' "$status" > "${RUNNER_TEMP}/rea-videobingo/pe-load-config.exit-code.txt"
+          # This optional PE view may be unsupported for a particular input.
+          exit 0
+
+      - name: REA binary hardening inspection
+        shell: bash
+        run: |
+          set +e
+          rea inspect-binary-hardening "${RUNNER_TEMP}/rea-videobingo/VideoBingo.dll" --json > "${RUNNER_TEMP}/rea-videobingo/binary-hardening.json" 2> "${RUNNER_TEMP}/rea-videobingo/binary-hardening.stderr"
+          status=$?
+          printf '%s\n' "$status" > "${RUNNER_TEMP}/rea-videobingo/binary-hardening.exit-code.txt"
+          exit 0
+
+      - name: Record native decompilation boundary
+        if: always()
+        shell: bash
+        run: |
+          cat > "${RUNNER_TEMP}/rea-videobingo/DECOMPILATION-STATUS.md" <<'EOF'
+          # VideoBingo.dll — REA audit boundary
+
+          This workflow runs REA's documented offline artifact and PE inspection commands.
+          It does not claim native function decompilation or recovered VB6 source.
+
+          Native function analysis requires a configured REA native-analysis provider
+          (for example Ghidra, Hopper or IDA) and an agent/provider session capable of
+          invoking REA's native analysis tools. A GitHub Actions runner does not inherit
+          a user's local REA provider configuration. Until that provider is explicitly
+          provisioned and verified, function pseudocode and call-graph recovery remain
+          pending.
+
+          The checked-out DLL is copied to the runner's temporary directory. The
+          repository source file is never modified by this workflow.
+          EOF
+
+      - name: Upload REA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rea-videobingo-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rea-videobingo/
+          if-no-files-found: warn
+          retention-days: 30
