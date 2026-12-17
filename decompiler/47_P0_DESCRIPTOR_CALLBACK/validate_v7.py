@@ -24,7 +24,7 @@ EXPECTED = {
 TARGETS = [
     0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B,
     0x66008A7E, 0x6605A45F, 0x6605AE3D, 0x660328DC,
-    0x6606752A, 0x66062D15, 0x6606D4F3, 0x660A5B6A, 0x660A5CD0, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7, 0x6605C433, 0x6606A2F4, 0x6606484B,
+    0x6606752A, 0x66062D15, 0x6606D4F3, 0x660A5B6A, 0x660A5CD0, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7, 0x6605C433, 0x6606A2F4, 0x6606484B, 0x6605C3AC, 0x6607009A,
 ]
 KNOWN_SITES = {
     0x6605A425: [0x66032935, 0x6605A483, 0x6605AEB8, 0x66067598],
@@ -64,6 +64,7 @@ FUNCTION_RANGES = {
     "guid_to_string_caller_6605C3AC": (0x6605C3AC, [(0x6605C3AC, 0x6605C433)]),
     "clsid_string_caller_66069E66": (0x66069E66, [(0x66069E66, 0x6606A16C)]),
     "clsid_string_caller_6606A2F4": (0x6606A2F4, [(0x6606A2F4, 0x6606A370)]),
+    "guid_string_parser_6607009A": (0x6607009A, [(0x6607009A, 0x66070140)]),
     "collection_helper_6606484B": (0x6606484B, [(0x6606484B, 0x660648C0)]),
     "callsite_owner_fragment_66066307": (0x66066307, [(0x66066307, 0x660664D0)]),
 }
@@ -89,6 +90,7 @@ IMPORTANT = {
     "guid_to_string_wrapper_6605C433": {0x6605C433,0x6605C4F7,0x6605C4F9,0x6605C500,0x6605C501},
     "guid_to_string_caller_6605C3AC": {0x6605C3AC,0x6605C40B,0x6605C411,0x6605C416,0x6605C41B,0x6605C420,0x6605C425},
     "clsid_string_caller_66069E66": {0x66069E66,0x6606A159,0x6606A162,0x6606A165,0x6606A167},
+    "guid_string_parser_6607009A": {0x6607009A},
     "clsid_string_caller_6606A2F4": {0x6606A2F4,0x6606A349},
     "collection_helper_6606484B": {0x6606484B,0x66064860,0x66064875,0x66064883,0x66064895},
     "callsite_owner_fragment_66066307": {0x66066307,0x660664C5},
@@ -381,6 +383,18 @@ def nearby_linear_window(img, site, before=0x90, after=0x20):
     candidates.sort(key=lambda x: x[0], reverse=True)
     return candidates[0][1]
 
+def import_window(path, low_rva, high_rva):
+    import pefile
+    pe = pefile.PE(str(path), fast_load=False)
+    rows = []
+    for desc in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
+        dll = desc.dll.decode("ascii", "replace")
+        for imp in desc.imports:
+            rva = imp.address - pe.OPTIONAL_HEADER.ImageBase
+            if low_rva <= rva <= high_rva and imp.name:
+                rows.append({"dll":dll,"name":imp.name.decode("ascii","replace"),"iat_rva":hex(rva),"va":hex(imp.address)})
+    return rows
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=pathlib.Path, required=True)
@@ -449,9 +463,9 @@ def main():
     callsites = []
     nargs_by_target = {
         0x6605A425: 9, 0x6605A11F: 9, 0x6605B589: 3,
-        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2, 0x66050C2A: 1, 0x6606484B: 2, 0x660714A4: 3, 0x660714F7: 2, 0x6605C433: 7, 0x6606A2F4: 4, 0x6606484B: 2,
+        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2, 0x66050C2A: 1, 0x6606484B: 2, 0x660714A4: 3, 0x660714F7: 2, 0x6605C433: 7, 0x6606A2F4: 4, 0x6606484B: 2, 0x6605C3AC: 3, 0x6607009A: 2,
     }
-    for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7, 0x6605C433, 0x6606A2F4, 0x6606484B):
+    for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D, 0x660A5D65, 0x66050C2A, 0x6606484B, 0x660714A4, 0x660714F7, 0x6605C433, 0x6606A2F4, 0x6606484B, 0x6605C3AC, 0x6607009A):
         for site_text in xrefs.get(hx(target), []):
             site = int(site_text, 16)
             explicit = None
@@ -500,7 +514,7 @@ def main():
 
     important_listings = {}
     for name, f in flows.items():
-        if name in {"alternate_direct_caller_6605AA98", "slot30_child_caller_6606484B", "slot30_child_selector_660A5D65", "descriptor_factory_dispatch_6606DF91", "guid_type_lookup_6606DA5B", "factory_child_ctor_66050C2A", "string_from_guid2_helper_660714A4", "string_from_clsid_helper_660714F7", "guid_to_string_wrapper_6605C433", "clsid_string_caller_6606A2F4", "collection_helper_6606484B", "callsite_owner_fragment_66066307", "guid_to_string_caller_6605C3AC", "clsid_string_caller_66069E66"}:
+        if name in {"alternate_direct_caller_6605AA98", "slot30_child_caller_6606484B", "slot30_child_selector_660A5D65", "descriptor_factory_dispatch_6606DF91", "guid_type_lookup_6606DA5B", "factory_child_ctor_66050C2A", "string_from_guid2_helper_660714A4", "string_from_clsid_helper_660714F7", "guid_to_string_wrapper_6605C433", "clsid_string_caller_6606A2F4", "collection_helper_6606484B", "callsite_owner_fragment_66066307", "guid_to_string_caller_6605C3AC", "clsid_string_caller_66069E66", "guid_string_parser_6607009A"}:
             important_listings[name] = listing(rt, f)
         elif name in IMPORTANT:
             important_listings[name] = listing(rt, f, IMPORTANT[name])
@@ -510,6 +524,7 @@ def main():
     clsid_text = "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E"
     iid_text = "EE42864D-B17A-4963-A5C4-2B75BD3A2894"
     imports = {"MSVBVM60.DLL": interesting_imports(ROOT / "decompiler/sorteio_original/MSVBVM60.DLL"), "Sorteio.exe": interesting_imports(ROOT / "decompiler/sorteio_original/Sorteio.exe")}
+    import_window_rows = import_window(ROOT / "decompiler/sorteio_original/MSVBVM60.DLL", 0x1800, 0x1A50)
     if msderun is not None:
         imports["MSDERUN.DLL"] = interesting_imports(msderun_path)
     guid_scan = {
@@ -536,6 +551,7 @@ def main():
         "field_scan_linear_candidates": field_scan,
         "guid_occurrences": guid_scan,
         "interesting_imports": imports,
+        "import_window_1800_1A50": import_window_rows,
         "raw_pointer_xrefs": pointer_xrefs,
         "descriptor_guid_to_type20_lookup_proven": True,
         "lookup_result_stored_child74_proven": True,
@@ -575,6 +591,7 @@ def main():
     print("P0_DESCRIPTOR_PROVENANCE_V7 " + json.dumps(compact, sort_keys=True))
     print("P0_FIELD_SCAN_V7 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x74","0xc4","0xdc"]}, sort_keys=True))
     print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
+    print("P0_IMPORT_WINDOW_V7 " + json.dumps(import_window_rows, sort_keys=True))
     print("P0_IAT_CALLS_V7 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
     print("P0_VTABLE_V7 " + json.dumps(vtables, sort_keys=True))
     print("P0_CALLSITE_WINDOWS_V7 " + json.dumps([{ "site":x["site"],"target":x["target"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in callsites if x["target"] in ["6606484B","660714A4","660714F7"]], sort_keys=True))
