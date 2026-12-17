@@ -121,3 +121,73 @@ Consequência para a sequência em `0x660E3A9A–0x660E3AB5`:
 - A anomalia fica mais precisa: no layout e nos valores estáticos conhecidos, `[EBX+8]` aponta ao IID `_Connection`, enquanto o outro argumento é um BSTR vazio. Pela ordem de parâmetros da assinatura padrão de `CreateInstanceLic`, isso não fornece uma identificação plausível de chave BSTR e IID de saída. Não corrigir a interpretação por suposição: a origem real de EBX/estrutura em runtime e a convenção do stub precisam ser reconstruídas integralmente.
 
 O resultado reforça que não se pode afirmar que a chave de licença foi recuperada nem que o objeto ADO foi criado com sucesso. Nenhum segredo foi extraído.
+
+
+## Correção REV28 — condição do ramo e receptor da chamada indireta
+
+A leitura byte a byte do trecho `0x660E3AA0–0x660E3AD3` exige qualificar a conclusão anterior sobre a execução de `CreateInstanceLic`.
+
+### 1. O JZ testa o retorno da alocação BSTR
+
+Sequência efetiva:
+
+```asm
+mov eax, [ebx+0Ch]
+mov ecx, [eax]
+add eax, 4
+shr ecx, 1
+push ecx
+push eax
+call [SysAllocStringLen]
+mov [ebp-0Ch], eax
+cmp eax, edi
+mov eax, [ebx+0Ch]
+mov ecx, [eax]
+jz  <ramo de saída>
+```
+
+O `JZ` usa as flags do `CMP EAX, EDI`, com `EDI=0` no prólogo. Portanto, ele desvia quando o retorno de `SysAllocStringLen` é NULL. Não testa diretamente o primeiro DWORD do bloco de metadados.
+
+### 2. Implementação de SysAllocStringLen examinada
+
+A export table da OLEAUT32 do repositório identifica ordinal 4 como `SysAllocStringLen`. A entrada estática em `0x65341449` calcula o tamanho de alocação a partir de `2*cch + 0x15`, alinha o tamanho e tenta alocar memória. Para `cch=0`, o caminho ainda calcula um tamanho mínimo e tenta alocação; não há teste inicial que retorne NULL simplesmente porque o comprimento é zero. O resultado depende da alocação e do helper interno subsequente.
+
+Assim, o DWORD zero do bloco produz comprimento solicitado zero, mas não autoriza concluir que o retorno BSTR seja necessariamente NULL.
+
+### 3. Contradição no receptor da chamada seguinte
+
+Se a alocação BSTR retornar não NULL, o fluxo prossegue e executa:
+
+```asm
+mov eax, [ebx+0Ch]
+mov ecx, [eax]
+...
+push esi
+push [ebp-0Ch]
+push [ebx+08h]
+push edi
+push edi
+push eax
+call [ecx+1Ch]
+```
+
+A instrução de chamada indireta começa em `0x660E3AD1`. O slot `+0x1C` é compatível com `IClassFactory2::CreateInstanceLic` **somente se ECX contiver o ponteiro de vtable esperado**. Porém, no conteúdo estático conhecido, `[EBX+0Ch]` aponta para `0x00418E94`, cujo primeiro DWORD é zero. Se EBX continuar apontando ao descriptor original e esse bloco não for alterado, ECX seria zero e a chamada não seria uma chamada COM válida.
+
+A seção PE que contém `0x00418E94` é `.text`, com características `0x60000020` (código, leitura e execução; sem bit de escrita). Isso torna ainda menos aceitável presumir uma atualização in-place do primeiro DWORD. Ainda assim, não se conclui que a instrução seja executada: é necessário provar a identidade de EBX no ponto, a origem efetiva do receptor e os estados dos caminhos anteriores.
+
+### 4. Revisão do nível de certeza
+
+- Confirmado: `CoGetClassObject` solicita `IID_IClassFactory`.
+- Confirmado: o código consulta `IID_IClassFactory2` por QueryInterface.
+- Confirmado: há uma instrução `call [ecx+1Ch]` após a preparação dos argumentos.
+- Compatível, mas não comprovado como chamada COM efetiva: interpretar esse slot como `IClassFactory2::CreateInstanceLic`.
+- Não comprovado: que a chamada indireta seja alcançada com ECX válido, que a ativação licenciada ocorra, ou que o objeto final seja produzido.
+- O `JZ` anterior testa falha de alocação BSTR, não o DWORD de metadados.
+- Não se afirma que BSTR vazio seja uma chave de licença válida.
+
+### 5. Próxima investigação obrigatória
+
+1. Reconstruir a cadeia de valores de EBX/ECX/EAX desde o prólogo de `0x660E3763`, incluindo todas as instruções que possam alterar EBX e os efeitos dos stubs chamados.
+2. Identificar por que o bloco de metadados em `0x00418E94` é usado como base do receptor indireto e se há outra interpretação do descriptor.
+3. Desmontar os destinos exatos dos branches de HRESULT e do ramo de BSTR NULL, respeitando boundaries de instrução e eventuais blocos sobrepostos.
+4. Só então afirmar se o slot +0x1C corresponde a uma chamada real a `CreateInstanceLic` neste caso concreto.
