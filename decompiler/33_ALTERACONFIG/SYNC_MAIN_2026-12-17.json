@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-17",
+  "working_branch": "decompiler",
+  "reference_branch": "main",
+  "reference_commit": "6d71e2628338a35b9429853f365157162c76d6c9",
+  "same_binary": {
+    "main_path": "Sorteio/Sorteio.exe",
+    "decompiler_path": "decompiler/sorteio_original/Sorteio.exe",
+    "size_bytes": 909312,
+    "git_blob_sha1": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "identity": "same Git blob; no new executable version"
+  },
+  "new_reference_artifacts": [
+    {
+      "path": "Sorteio/decompile/Sorteio.bas",
+      "size_bytes": 976972,
+      "lines": 24574,
+      "git_blob_sha1": "633dd994a7db6d281533b3d517be53262a5ba8e3",
+      "description": "VB Decompiler 8.3.538 listing; not original VB6 source"
+    },
+    {
+      "path": "Sorteio/decompile/Sorteio.txt",
+      "size_bytes": 7429,
+      "lines": 182,
+      "git_blob_sha1": "eeb2d5dda63c9fad5c6292e595de07ac8e269f5c",
+      "description": "object and procedure inventory"
+    },
+    {
+      "path": "Sorteio/ctrlPainel.txt",
+      "size_bytes": 549,
+      "lines": 13,
+      "git_blob_sha1": "7a83ccce81a73e6901e48a7b883d39309d19c095",
+      "description": "OCX procedure inventory"
+    }
+  ],
+  "corroborated_findings": [
+    "basRotinasBingo.Proc_5_0_485DD0 is labeled IniVarConexao at 0x00486C12",
+    "Connection registry keys User, Password, Nm_Server, Nm_Database, StrConexao are read/written in section Conexao",
+    "Sorteio reads META.INI/Cliente at 0x00483948",
+    "Sorteio has CRIPTO implementation in basSenhaMes and a second call path in Rotinas",
+    "AlteraConfig namespace selector rtcImmediateIf ordinal 681 chooses LOTO/LOTOMANIA",
+    "Sorteio assigns LOTO to global 0x004DC0C4 only when it is empty"
+  ],
+  "not_verified": [
+    "runtime registry values in a real installation",
+    "all startup paths and product namespace propagation",
+    "live SQL connection or SQL writes",
+    "semantic equivalence",
+    "consumer of AlteraConfig global map 0x0040E038",
+    "byte-for-byte equivalence of CRIPTO across ANSI code pages"
+  ],
+  "review11": {
+    "ci_run_ids": [
+      49391678673,
+      49391678352,
+      49391678554
+    ],
+    "artifact_id": 16808548871,
+    "callbacks": 11,
+    "callback_instructions": 259,
+    "callback_bytes": 742,
+    "normal_return_stack_delta_zero": true,
+    "local_original_bytes_verified": false,
+    "live_sql_verified": false,
+    "semantic_equivalence": false,
+    "certification": "PARTIAL"
+  },
+  "updated_documents": [
+    "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/ANALISE_FORENSE.md",
+    "decompiler/33_ALTERACONFIG/CONTINUIDADE_2026-12-17.md"
+  ]
+}
