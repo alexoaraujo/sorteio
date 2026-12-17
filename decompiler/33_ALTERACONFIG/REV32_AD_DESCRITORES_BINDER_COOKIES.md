@@ -475,3 +475,61 @@ A rotina de conexão acessa os campos do objeto gerenciado nas regiões `+0x50/+
 | Binder produtor de `descriptor+0x14` e `descriptor+0x20` | **Pendente** |
 
 **Conclusão:** REV32-AG fecha mais um ciclo COM de conexão/desconexão no runtime, mas ele permanece classificado como caminho separado. O próximo avanço deve seguir os produtores dos metadados EVENT_SINK e a inicialização do contexto retornado por `0x660C96D1`, em vez de promover os campos deste subsistema a cookies do AlteraConfig. `modPersistencia.bas` permanece preservado.
+
+## 17. REV32-AH — correção da identidade do objeto auxiliar de 0x660C410F
+
+Esta seção corrige a atribuição incorreta da seção 16.2. O operando 0x6610E6C8 não é uma vtable: é um global carregado e passado a HeapAlloc como handle de heap.
+
+### 17.1 Prova da alocação e layout
+
+No início de 0x660C410F:
+- 0x660C4118 carrega EDI = [0x6610E6C8].
+- 0x660C411E..0x660C4134 empilha tamanho 0x0C, flags 8 e o handle carregado.
+- 0x660C4134 chama o IAT [0x660010D0], identificado em imports.csv como KERNEL32!HeapAlloc.
+- O ponteiro retornado recebe o handle do heap em [base+0]; em seguida, base+4 é passado como this a 0x660C4AE1.
+- 0x660C4AE1 zera o DWORD em [interface+4] e grava a vtable 0x6602E700 em [interface+0].
+
+Layout confirmado do objeto de 12 bytes:
+
+| Offset relativo à base | Conteúdo | Evidência |
+|---|---|---|
+| +0x00 | Handle do heap usado na alocação | 0x660C4118, 0x660C4134 |
+| +0x04 | Interface COM; primeiro DWORD é a vtable 0x6602E700 | 0x660C4143, 0x660C4AE1 |
+| +0x08 | Contador inicializado em zero | 0x660C4AE1 |
+
+A consulta QI em 0x660C4152..0x660C4160 ocorre sobre a interface base+4, não sobre a base de alocação. O QI é implementado por 0x660C4AF5 e aceita 0x6601A0F0 (IUnknown, pela comparação/ABI) e 0x66029190; os demais IIDs retornam E_NOINTERFACE.
+
+### 17.2 Distinção do helper com vtable 0x6602E690
+
+0x6602E690 pertence a outro helper:
+- 0x660C3819 inicializa o objeto escrevendo a vtable 0x6602E690 e zerando o campo +4.
+- 0x660C382A implementa QI para 0x6601A0F0 e 0x66030760 (IID_IPropertyNotifySink).
+- Esse helper não é o objeto de interface criado em 0x660C410F, cujo construtor é 0x660C4AE1 e cuja vtable é 0x6602E700.
+
+Correção da seção 16.2: 0x6610E6C8 é o handle de heap; 0x6602E700 é a vtable efetivamente gravada na interface do sink criado por 0x660C410F; 0x6602E690 identifica helper distinto, associado ao QI de IPropertyNotifySink.
+
+### 17.3 Ciclo Advise/Unadvise — offsets individualizados
+
+0x660C43B1..0x660C43BA chama FindConnectionPoint (slot +0x10) com IID 0x66029180. 0x660C43F3..0x660C4403 chama Advise (slot +0x14). O endereço de saída do cookie e o endereço usado para o estado do connection point variam por modo:
+
+| Modo ([ebp+0x0C]) | Advise recebe endereço de cookie | Connection point guardado em | Cookie guardado em |
+|---|---:|---:|---:|
+| 2 | obj+0x84 | obj+0x80 | obj+0x88 |
+| diferente de 2 | obj+0x9C | obj+0x98 | obj+0x90 |
+
+Há ainda campos alternativos obj+0x8C e obj+0x94, escritos no caminho em que [ebp+0x14] é não nulo (0x660C4465 e 0x660C4472). A limpeza 0x660C4494 percorre os pares (+0x80,+0x88), (+0x84,+0x8C), (+0x90,+0x98) e (+0x94,+0x9C), usando o primeiro elemento como interface/estado do ponto e o segundo como valor passado a Unadvise (slot +0x18). A sequência de limpeza faz QI para IConnectionPointContainer, FindConnectionPoint com o mesmo IID e Unadvise(cookie).
+
+Limite mantido: esta análise fecha o layout do objeto e dos campos deste subsistema específico. Ela não demonstra que qualquer desses objetos/offsets seja usado pelos 35 controles do AlteraConfig ou pelos seis thunks estáticos. O binder EVENT_SINK de formulário continua pendente.
+
+### 17.4 Estado REV32-AH
+
+| Entrega | Estado |
+|---|---|
+| Handle de heap em 0x6610E6C8 | **Confirmado; não é vtable** |
+| Vtable do sink criado por 0x660C410F | **0x6602E700, gravada por 0x660C4AE1** |
+| Vtable 0x6602E690 | **Helper distinto; QI inclui IID_IPropertyNotifySink** |
+| Layout 12 bytes do sink | **Confirmado** |
+| Pares de estado/cookie do subsistema 0x660C410F | **Mapeados por modo e ramo** |
+| Associação desse caminho aos 35 controles AlteraConfig | **Não demonstrada** |
+
+modPersistencia.bas permanece preservado e sem alterações.
