@@ -90,3 +90,67 @@ Public Sub SalvarMetadadosLoto(ByVal Cd_Cliente As String, _
     SaveSetting SEC_META, SEC_META_LOTO, "CopyRight", CopyRight
     SaveSetting SEC_META, SEC_META_LOTO, "Sistema", Sistema
 End Sub
+
+
+' Leitura dos campos de conexao. Os defaults sao parametros para evitar
+' embutir aqui valores de ambiente/credenciais do executavel original.
+' DefaultsUsuarioCriptografado e DefaultsSenhaCriptografada devem ser
+' fornecidos ja no formato retornado por CRIPTO(default, chave ausente).
+Public Sub CarregarConexao(ByVal Perfil As String, _
+                           ByVal DefaultServidor As String, _
+                           ByVal DefaultBanco As String, _
+                           ByVal DefaultUsuarioCriptografado As String, _
+                           ByVal DefaultSenhaCriptografada As String, _
+                           ByVal DefaultTemplate As String, _
+                           ByRef Nm_Server As String, _
+                           ByRef Nm_Database As String, _
+                           ByRef Usuario As String, _
+                           ByRef Senha As String, _
+                           ByRef StrConexao As String)
+    ExigirPerfil Perfil
+
+    Nm_Server = GetSetting(UCase$(Trim$(Perfil)), SEC_CONEXAO, _
+                           "Nm_Server", DefaultServidor)
+    Nm_Database = GetSetting(UCase$(Trim$(Perfil)), SEC_CONEXAO, _
+                             "Nm_Database", DefaultBanco)
+    Usuario = GetSetting(UCase$(Trim$(Perfil)), SEC_CONEXAO, _
+                         "User", DefaultUsuarioCriptografado)
+    Senha = GetSetting(UCase$(Trim$(Perfil)), SEC_CONEXAO, _
+                       "Password", DefaultSenhaCriptografada)
+    StrConexao = GetSetting(UCase$(Trim$(Perfil)), SEC_CONEXAO, _
+                            "StrConexao", DefaultTemplate)
+
+    ' CRIPTO e XOR simetrico: a mesma rotina desfaz a transformacao
+    ' aplicada antes do SaveSetting no executavel original.
+    Usuario = CRIPTO(Usuario)
+    Senha = CRIPTO(Senha)
+
+    ' Esta expansao cobre os quatro marcadores documentados no template.
+    ' A equivalencia integral com a rotina de varredura original ainda
+    ' depende de teste VB6 x86, especialmente para UID=/PWD= customizados.
+    StrConexao = Replace(StrConexao, "[Nm_Server]", Nm_Server)
+    StrConexao = Replace(StrConexao, "[Nm_Database]", Nm_Database)
+    StrConexao = Replace(StrConexao, "[User]", Usuario)
+    StrConexao = Replace(StrConexao, "[Password]", Senha)
+End Sub
+
+Public Sub CarregarEmail(ByVal Perfil As String, _
+                         ByVal DefaultEmail As String, _
+                         ByRef FromName As String, _
+                         ByRef FromAddress As String, _
+                         ByRef RemoteHost As String, _
+                         ByRef HTM As String, _
+                         ByRef TXT As String)
+    ExigirPerfil Perfil
+
+    FromName = GetSetting(UCase$(Trim$(Perfil)), SEC_EMAIL, _
+                          "FromName", DefaultEmail)
+    FromAddress = GetSetting(UCase$(Trim$(Perfil)), SEC_EMAIL, _
+                             "FromAddress", DefaultEmail)
+    RemoteHost = GetSetting(UCase$(Trim$(Perfil)), SEC_EMAIL, _
+                            "RemoteHost", DefaultEmail)
+    HTM = GetSetting(UCase$(Trim$(Perfil)), SEC_EMAIL, _
+                     "HTM", DefaultEmail)
+    TXT = GetSetting(UCase$(Trim$(Perfil)), SEC_EMAIL, _
+                     "TXT", DefaultEmail)
+End Sub
