@@ -165,10 +165,10 @@ jobs:
 
           The target is analyzed from a temporary copy. The repository DLL is not modified.
           Ghidra 12.2 is admitted by current REA releases and requires JDK 25.
-          Value-flow operation budget is raised to 12,000 for the focused dossiers.
-          Review each dossier's limits_reached and omitted counts; a larger budget does
-          not by itself establish complete data-flow coverage. Static decompilation is
-          not original VB6 source recovery.
+          Focused dossier budgets: 60,000 value-flow operations and 60,000 edges.
+          Inspect each dossier's truncation state, unresolved calls, and coverage limits;
+          an untruncated export does not establish complete semantic data-flow coverage.
+          Static decompilation is not original VB6 source recovery.
           EOF
 
       - name: Upload Ghidra evidence
