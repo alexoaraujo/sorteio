@@ -24,7 +24,7 @@ EXPECTED = {
 TARGETS = [
     0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B,
     0x66008A7E, 0x6605A45F, 0x6605AE3D, 0x660328DC,
-    0x6606752A, 0x66062D15, 0x6606D4F3, 0x660A5B6A, 0x660A5CD0,
+    0x6606752A, 0x66062D15, 0x6606D4F3, 0x660A5B6A, 0x660A5CD0, 0x660A5D65,
 ]
 KNOWN_SITES = {
     0x6605A425: [0x66032935, 0x6605A483, 0x6605AEB8, 0x66067598],
@@ -34,6 +34,7 @@ KNOWN_SITES = {
     0x66008A7E: [0x6606E088],
     0x660A5B6A: [0x6605A403],
     0x660A5CD0: [0x6605A3E8],
+    0x660A5D65: [0x66064883],
 }
 FUNCTION_RANGES = {
     "child_collection_getter_6606752A": (0x6606752A, [(0x6606752A, 0x660675B8)]),
@@ -52,6 +53,9 @@ FUNCTION_RANGES = {
     "association_66008A7E": (0x66008A7E, [(0x66008A7E, 0x66008AF9), (0x6601DE80, 0x6601DE93)]),
     "type6_handler_6606E054": (0x6606E054, [(0x6606E054, 0x6606E092), (0x6606DFFE, 0x6606E045)]),
     "descriptor_factory_dispatch_6606DF91": (0x6606DF91, [(0x6606DF91, 0x6606E092), (0x6606DFFE, 0x6606E045)]),
+    "alternate_direct_caller_6605AA98": (0x6605AA98, [(0x6605AA98, 0x6605AC90), (0x6605AD00, 0x6605AE3D)]),
+    "slot30_child_caller_6606484B": (0x6606484B, [(0x6606484B, 0x660648A8)]),
+    "slot30_child_selector_660A5D65": (0x660A5D65, [(0x660A5D65, 0x660A5DC0)]),
 }
 IMPORTANT = {
     "activation_6605A11F": {
@@ -71,6 +75,9 @@ IMPORTANT = {
         0x6606E054, 0x6606E057, 0x6606E05A, 0x6606E05D, 0x6606E05F, 0x6606E060, 0x6606E071, 0x6606E088,
     },
     "descriptor_factory_dispatch_6606DF91": {0x6606DF91, 0x6606DFBB, 0x6606E054, 0x6606E060, 0x6606E071, 0x6606E088},
+    "alternate_direct_caller_6605AA98": {0x6605AA98, 0x6605AC15, 0x6605AC70, 0x6605AC7B, 0x6605AC84, 0x6605AC87},
+    "slot30_child_caller_6606484B": {0x6606484B, 0x66064883, 0x6606488F, 0x66064895},
+    "slot30_child_selector_660A5D65": {0x660A5D65},
     "child_collection_getter_6606752A": {0x6606752A, 0x66067598, 0x660675A0, 0x660675A6, 0x660675B0},
     "record_wrapper_660328DC": {0x660328DC, 0x660328FF, 0x6603291E, 0x66032923, 0x6603292A, 0x66032935, 0x66032950},
     "existing_child_wrapper_6605AE3D": {0x6605AE3D, 0x6605AE7B, 0x6605AEA2, 0x6605AEA6, 0x6605AEAA, 0x6605AEB8},
@@ -221,6 +228,72 @@ def field_accesses(flow, allowed):
             })
     return out
 
+
+def executable_sections(img):
+    pe = struct.unpack_from("<I", img.data, 0x3C)[0]
+    nsec = struct.unpack_from("<H", img.data, pe+6)[0]
+    opt_size = struct.unpack_from("<H", img.data, pe+20)[0]
+    start = pe + 24 + opt_size
+    result = []
+    for i in range(nsec):
+        off = start + i*40
+        name = img.data[off:off+8].split(b"\0",1)[0].decode("ascii","replace")
+        vsize, rva, raw_size, raw_ptr = struct.unpack_from("<IIII", img.data, off+8)
+        flags = struct.unpack_from("<I", img.data, off+36)[0]
+        if flags & 0x20000000 and raw_size:
+            result.append((name, rva, raw_size, raw_ptr))
+    return result
+
+def scan_disp_refs(img, disps, limit=500):
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
+    out = []
+    for name, rva, raw_size, raw_ptr in executable_sections(img):
+        data = img.data[raw_ptr:raw_ptr+raw_size]
+        for ins in md.disasm(data, img.base+rva):
+            for idx, op in enumerate(ins.operands):
+                if op.type != X86_OP_MEM or op.mem.disp not in disps:
+                    continue
+                access = op.access
+                out.append({
+                    "section": name, "va": hx(ins.address),
+                    "instruction": ins.mnemonic + (" " + ins.op_str if ins.op_str else ""),
+                    "disp": hex(op.mem.disp & 0xFFFFFFFF),
+                    "access": ("R" if access & cs.CS_AC_READ else "") + ("W" if access & cs.CS_AC_WRITE else ""),
+                    "operand": idx,
+                })
+                if len(out) >= limit:
+                    return out
+    return out
+
+def guid_occurrences(img, guid_bytes, label):
+    forms = [
+        guid_bytes,
+        label.encode("ascii"),
+        label.lower().encode("ascii"),
+        ("{" + label + "}").encode("ascii"),
+        ("{" + label.lower() + "}").encode("ascii"),
+        label.encode("utf-16le"),
+        label.lower().encode("utf-16le"),
+        ("{" + label + "}").encode("utf-16le"),
+        ("{" + label.lower() + "}").encode("utf-16le"),
+    ]
+    hits = []
+    for form in forms:
+        start = 0
+        while True:
+            pos = img.data.find(form, start)
+            if pos < 0:
+                break
+            va = None
+            for rva, n, off in img.raw_sections:
+                if off <= pos < off+n:
+                    va = hx(img.base+rva+(pos-off))
+                    break
+            hits.append({"encoding": "binary" if form == guid_bytes else "text", "file_offset": hex(pos), "va": va, "length": len(form)})
+            start = pos+1
+    return hits
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=pathlib.Path, required=True)
@@ -234,7 +307,11 @@ def main():
 
     rt = PEImage(ROOT / "decompiler/sorteio_original/MSVBVM60.DLL")
     exe = PEImage(ROOT / "decompiler/sorteio_original/Sorteio.exe")
+    msderun_path = ROOT / "decompiler/sorteio_original/MSDERUN.DLL"
+    msderun = PEImage(msderun_path) if msderun_path.exists() else None
     observed_blobs = {"MSVBVM60.DLL": blob(rt), "Sorteio.exe": blob(exe)}
+    if msderun is not None:
+        observed_blobs["MSDERUN.DLL"] = blob(msderun)
     assert observed_blobs == EXPECTED, observed_blobs
 
     d = 0x0040D8FC
@@ -283,7 +360,7 @@ def main():
     callsites = []
     nargs_by_target = {
         0x6605A425: 9, 0x6605A11F: 9, 0x6605B589: 3,
-        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3,
+        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3, 0x660A5D65: 2,
     }
     for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D):
         for site_text in xrefs.get(hx(target), []):
@@ -296,6 +373,8 @@ def main():
                 explicit, explicit_root = flows["type6_handler_6606E054"], 0x6606E054
             elif site in (0x6605A3E8, 0x6605A403):
                 explicit, explicit_root = flows["activation_6605A11F"], 0x6605A11F
+            elif site == 0x66064883:
+                explicit, explicit_root = flows["slot30_child_caller_6606484B"], 0x6606484B
             callsites.append(callsite_report(rt, site, target, nargs_by_target[target], explicit, explicit_root))
     callsites.sort(key=lambda x: (x["target"], x["site"]))
 
@@ -317,9 +396,20 @@ def main():
     for name, f in flows.items():
         if name in IMPORTANT:
             important_listings[name] = listing(rt, f, IMPORTANT[name])
+        elif name in {"alternate_direct_caller_6605AA98", "slot30_child_caller_6606484B", "slot30_child_selector_660A5D65"}:
+            important_listings[name] = listing(rt, f)
 
-    field_offsets = {0x0C, 0x14, 0x18, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x74, 0x84, 0xC4, 0xDC}
+    field_offsets = {-0x14, -0x10, -0x0C, -0x08, -0x04, 0x0C, 0x14, 0x18, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x74, 0x84, 0xC4, 0xDC}
     fields = {name: field_accesses(f, field_offsets) for name, f in flows.items()}
+    clsid_text = "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E"
+    iid_text = "EE42864D-B17A-4963-A5C4-2B75BD3A2894"
+    guid_scan = {
+        "Sorteio.exe": {"CLSID": guid_occurrences(exe, bytes.fromhex(descriptor["clsid30"]), clsid_text), "IID": guid_occurrences(exe, bytes.fromhex(descriptor["guid04"]), iid_text)},
+        "MSVBVM60.DLL": {"CLSID": guid_occurrences(rt, bytes.fromhex(descriptor["clsid30"]), clsid_text), "IID": guid_occurrences(rt, bytes.fromhex(descriptor["guid04"]), iid_text)},
+    }
+    if msderun is not None:
+        guid_scan["MSDERUN.DLL"] = {"CLSID": guid_occurrences(msderun, bytes.fromhex(descriptor["clsid30"]), clsid_text), "IID": guid_occurrences(msderun, bytes.fromhex(descriptor["guid04"]), iid_text)}
+    field_scan = scan_disp_refs(rt, {0x20, 0x24, 0x28, 0x2C, 0x30, 0x38, 0x74, 0xC4, 0xDC}, limit=700)
 
     summary = {
         "status": "PASS_BOUNDED_DESCRIPTOR_PROVENANCE_AUDIT",
@@ -331,6 +421,8 @@ def main():
         "callsite_argument_slices": callsites,
         "important_instructions": important_listings,
         "field_accesses": fields,
+        "field_scan_linear_candidates": field_scan,
+        "guid_occurrences": guid_scan,
         "raw_pointer_xrefs": pointer_xrefs,
         "descriptor_guid_to_type20_lookup_proven": True,
         "lookup_result_stored_child74_proven": True,
@@ -353,6 +445,8 @@ def main():
         },
         "raw_call_xrefs": xrefs, "upstream_chain_xrefs": chain_xrefs,
         "callsite_count": len(callsites),
+        "field_scan_counts": {d: sum(1 for x in field_scan if x["disp"] == d) for d in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x74","0xc4","0xdc"]},
+        "guid_occurrences": guid_scan,
         "callsite_slices": [
             {"site": x["site"], "target": x["target"], "owner": x.get("owner_candidates", [])[:2],
              "logical_arguments": x.get("logical_arguments", []), "arg5_source": x.get("arg5_source"), "predecessor_window": x.get("predecessor_window", [])}
