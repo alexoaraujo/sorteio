@@ -716,3 +716,14 @@ A inspeção estática dos bytes do mesmo PE `Sorteio.exe` (blob `5019e05de395fb
 - A segunda rotina lê `arg_1C` e `arg_20` como condições que governam as etapas hexadecimais. Como a listagem de alto nível resume várias chamadas como expressões com poucos argumentos, não é seguro deduzir os flags apenas pelo texto `Proc_004AE070(...)`. É necessário reconstruir o layout completo dos sete argumentos e a convenção de chamada em cada site.
 
 Isso refina a comparação anterior: `Proc_8_1_48D1E0` é um XOR simples com duas palavras de argumento; `Proc_14_15_4AE070` é uma rotina com contrato de sete argumentos e modos adicionais. Os modos efetivos usados na inicialização de conexão continuam pendentes até a análise de pilha/call-site.
+
+
+### Resolução dos flags de CRIPTO nos oito call-sites de IniVarConexao
+
+A reconstrução da pilha nos oito call-sites de `Proc_14_15_4AE070` fecha os dois flags que estavam pendentes:
+- Sites: `0x004861C5`, `0x0048622A`, `0x00486643`, `0x004866B7`, `0x00486863`, `0x00486A5D`, `0x00486B85`, `0x00486BEC`.
+- Em cada site, a sequência prepara dois argumentos DWORD zero (`push 0`, `push 0)), reserva 16 bytes para quatro DWORDs de argumentos Variant, preenche esse bloco e empilha o último argumento antes da chamada.
+- O callee testa `arg_1C` em `0x004AE0E3–0x004AE0E9` para a etapa de decodificação hexadecimal e `arg_20` em `0x004AE4E7` para a etapa de codificação hexadecimal. O epílogo `ret 1Ch` em `0x004AE97F` confirma a limpeza de sete DWORDs; os dois zeros ocupam as posições finais desses sete argumentos. Nos sites que também deixam um DWORD anterior na pilha, esse DWORD está além dos sete argumentos limpos pelo callee.
+- Resultado: nos oito call-sites de `IniVarConexao`, `arg_1C=0` e `arg_20=0`; as etapas hexadecimais são ignoradas. Esses usos executam o modo XOR sem pré-decodificação nem pós-codificação hexadecimal.
+
+Isso fecha o modo de transformação empregado na inicialização de conexão. Ainda não certifica equivalência byte a byte com `frmConfigura.CRIPTO`: a rotina de AlteraConfig usa conversões ANSI explícitas, enquanto Sorteio usa `Asc`/`Chr`; falta reproduzir o mesmo runtime/code page e validar entradas com acentos e bytes acima de `0x7F`.
