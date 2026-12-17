@@ -323,3 +323,16 @@ Readback adicional do ramo efetivo de `0x660E3763`:
 - Relatório REV25 atualizado no commit `e9ec1653d1aedcd1dd6f7ce84bad581cea0dde11`.
 
 Próximo foco: decodificar as chamadas seguintes da class factory, identificar CreateInstance/QI/Release e fechar o helper `0x660D8F9A`, sem atribuir ownership global antes de provar o caminho.
+
+
+### REV26 — ativação COM licenciada via IClassFactory2
+
+- Complemento incorporado ao relatório REV25, commit `483020e9c8d3a590db89dedf405369d18fe01270`.
+- GUID `0x660307D0` = `00000001-0000-0000-C000-000000000046` (`IID_IClassFactory`), usado em `CoGetClassObject`.
+- GUID `0x660307C0` = `B196B28F-BAB4-101A-B69C-00AA00341D07` (`IID_IClassFactory2`), passado ao primeiro slot da factory via QueryInterface.
+- Após QI, o código chama vtable offset `+0x1C`, que no contrato `IClassFactory2` corresponde a `CreateInstanceLic`.
+- Sequência agora comprovada estaticamente: `CoGetClassObject -> QueryInterface(IClassFactory2) -> CreateInstanceLic`.
+- Permanecem pendentes a identificação precisa dos argumentos/chave de licença e IID de saída, os HRESULTs completos e os Releases de cada interface.
+- Nenhum COM foi ativado; nenhuma licença/chave foi extraída ou exibida; nenhum executável foi rodado.
+
+Próxima prioridade: rastrear o buffer de argumentos de `CreateInstanceLic`, mapear o IID final e as chamadas Release nos caminhos de sucesso/erro; depois identificar cleanup global `0x004DC0A8`.
