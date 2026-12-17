@@ -76,6 +76,51 @@ jobs:
           printf '%s\n' "$status" > "${RUNNER_TEMP}/rea-videobingo/binary-hardening.exit-code.txt"
           exit 0
 
+      - name: REA PE import table inspection
+        shell: bash
+        run: |
+          set +e
+          rea inspect-pe-imports "${RUNNER_TEMP}/rea-videobingo/VideoBingo.dll" --json > "${RUNNER_TEMP}/rea-videobingo/pe-imports.json" 2> "${RUNNER_TEMP}/rea-videobingo/pe-imports.stderr"
+          status=$?
+          printf '%s\\n' "$status" > "${RUNNER_TEMP}/rea-videobingo/pe-imports.exit-code.txt"
+          exit 0
+
+      - name: REA PE resource inventory
+        shell: bash
+        run: |
+          set +e
+          rea inspect-pe-resources "${RUNNER_TEMP}/rea-videobingo/VideoBingo.dll" --json > "${RUNNER_TEMP}/rea-videobingo/pe-resources.json" 2> "${RUNNER_TEMP}/rea-videobingo/pe-resources.stderr"
+          status=$?
+          printf '%s\\n' "$status" > "${RUNNER_TEMP}/rea-videobingo/pe-resources.exit-code.txt"
+          exit 0
+
+      - name: REA native export table inspection
+        shell: bash
+        run: |
+          set +e
+          rea inspect-native-exports "${RUNNER_TEMP}/rea-videobingo/VideoBingo.dll" --json > "${RUNNER_TEMP}/rea-videobingo/native-exports.json" 2> "${RUNNER_TEMP}/rea-videobingo/native-exports.stderr"
+          status=$?
+          printf '%s\\n' "$status" > "${RUNNER_TEMP}/rea-videobingo/native-exports.exit-code.txt"
+          exit 0
+
+      - name: REA PE certificate table inspection
+        shell: bash
+        run: |
+          set +e
+          rea inspect-pe-certificates "${RUNNER_TEMP}/rea-videobingo/VideoBingo.dll" --json > "${RUNNER_TEMP}/rea-videobingo/pe-certificates.json" 2> "${RUNNER_TEMP}/rea-videobingo/pe-certificates.stderr"
+          status=$?
+          printf '%s\\n' "$status" > "${RUNNER_TEMP}/rea-videobingo/pe-certificates.exit-code.txt"
+          exit 0
+
+      - name: REA PE overlay inspection
+        shell: bash
+        run: |
+          set +e
+          rea inspect-pe-overlay "${RUNNER_TEMP}/rea-videobingo/VideoBingo.dll" --json > "${RUNNER_TEMP}/rea-videobingo/pe-overlay.json" 2> "${RUNNER_TEMP}/rea-videobingo/pe-overlay.stderr"
+          status=$?
+          printf '%s\\n' "$status" > "${RUNNER_TEMP}/rea-videobingo/pe-overlay.exit-code.txt"
+          exit 0
+
       - name: Record native decompilation boundary
         if: always()
         shell: bash
