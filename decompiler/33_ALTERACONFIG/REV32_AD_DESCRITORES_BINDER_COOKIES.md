@@ -286,3 +286,68 @@ O objeto auxiliar de vtable `0x6602E690` tem QI em `0x660C382A`, que aceita `IID
 Os chamadores identificados de `0x660C410F` incluem `0x660C3DDD` e `0x660C3FA7`; a cadeia superior passa por `0x660C3FCD` e `0x660B71BC`. Isso aponta para um objeto gerenciado específico do runtime, mas ainda não foi correlacionado com os endereços dos 35 controles no executável.
 
 **Resultado:** existe mais de um caminho Advise/Unadvise no runtime. Os cookies em `+0x8C/+0x94` pertencem ao objeto gerenciado desse caminho, não podem ser atribuídos aos 35 controles. O caminho `IPropertyNotifySink` com `[esi+0x7C]` continua sendo outra estrutura. Essa separação evita a falsa conclusão de que já foi encontrada a tabela de cookies de AlteraConfig.
+
+
+## 14. REV32-AE — fechamento semântico parcial da tabela GetIDsOfNames/Invoke
+
+A releitura sequencial de `0x660C9716`, `0x660C98FE`, do wrapper exportado `0x660C9ADE`/`0x660C9AFC` e do dispatcher `0x660D64B3` permite refinar a interpretação da tabela em `descriptor+0x14`. Esta seção corrige a terminologia provisória da seção 10: o segundo DWORD da entrada **não deve ser chamado de endereço de callback/destino direto**.
+
+### 14.1 GetIDsOfNames: nome → chave interna → DISPID público
+
+O export `EVENT_SINK_GetIDsOfNames` (`0x660C9ADE`) encaminha os seis argumentos COM para `0x660C9716`. A rotina:
+
+1. valida o IID de entrada contra a constante em `0x6601AB38`; se diferente, retorna `0x80020001` (caminho de interface desconhecida);
+2. recupera o descritor da interface por `0x660C96CB` e acessa o descritor em `[base+4]`;
+3. consulta o metadado de nome em `descriptor+0x20`, monta a forma qualificada do nome e chama `0x660D7E8F` usando também o contexto em `[base+8]`;
+4. percorre a tabela apontada por `descriptor+0x14`, limitada pelo WORD em `descriptor+0x10`, com stride de 8 bytes;
+5. compara o DWORD da entrada em `entry+4` com a chave interna retornada pela resolução de nome; quando encontra, escreve o DWORD em `entry+0` no vetor `rgDispId`.
+
+Isso fecha a semântica do DWORD `entry+0`: é o DISPID público que o sink expõe por IDispatch. O DWORD `entry+4` é a chave/identificador interno que faz a ponte com a resolução de nome e com o dispatcher; não é demonstrado como ponteiro de função.
+
+### 14.2 Invoke: DISPID público → chave interna → dispatcher
+
+A rotina `0x660C98FE`, chamada pelo wrapper exportado `EVENT_SINK_Invoke` em `0x660C9AFC`, valida o REFIID de Invoke contra a constante em `0x6601AB38` e percorre a mesma tabela:
+
+- compara `entry+0` com o argumento `DISPID` de IDispatch::Invoke;
+- em correspondência, carrega `entry+4`;
+- encaminha esse valor, junto com o objeto/sink e os argumentos de Invoke, para `0x660D64B3`.
+
+O cruzamento das duas rotinas confirma o contrato da entrada:
+
+| Offset | Tipo | Semântica revisada |
+|---:|---|---|
+| `entry+0x00` | DWORD | DISPID público retornado por GetIDsOfNames e recebido por Invoke |
+| `entry+0x04` | DWORD | chave interna de membro/dispatch, produzida pela resolução de nome e consumida por `0x660D64B3` |
+| stride | 8 bytes | tamanho da entrada |
+| `descriptor+0x10` | WORD | quantidade/limite de entradas |
+| `descriptor+0x14` | DWORD | ponteiro para a tabela |
+| `descriptor+0x20` | DWORD/pointer | metadado de nome consultado por GetIDsOfNames |
+
+**Correção importante:** a seção 10 usou “destino encaminhado” para `entry+4`. O rótulo correto, mais conservador e agora sustentado pelos dois sentidos do contrato IDispatch, é **chave interna de dispatch**. O valor é passado ao dispatcher genérico; ainda não foi provado que seja endereço de código, thunk estático, índice de callback ou o mesmo valor armazenado em `aux+0x18`.
+
+### 14.3 Gate de execução do export Invoke
+
+O wrapper exportado `0x660C9AFC` não chama sempre `0x660C98FE`. Antes, consulta o estado global obtido por `[0x660010B8]` e retorna zero sem despachar se ocorrer qualquer condição:
+
+- DWORD em `state+0x34` diferente de zero;
+- WORD em `state+0x38` diferente de zero;
+- bit `0x02` ativo no byte `state+0xA0`.
+
+Se os três testes passam, encaminha os nove argumentos de Invoke para `0x660C98FE`. Portanto, um rastreamento dinâmico que observe ausência de chamada ao handler pode estar diante desse gate de estado, e não necessariamente de uma falha de conexão/cookie.
+
+### 14.4 O que este avanço fecha — e o que não fecha
+
+**Confirmado agora:**
+- a tabela `descriptor+0x14` é usada como mapa entre DISPID público e chave interna de dispatch;
+- GetIDsOfNames resolve nomes usando metadado em `descriptor+0x20` e contexto `[base+8]`;
+- Invoke procura o DISPID e passa a chave interna ao dispatcher `0x660D64B3`;
+- o export Invoke possui gate global de estado anterior ao dispatcher.
+
+**Ainda pendente:**
+- corpo e estrutura de dados consultados por `0x660D7E8F` e `0x660D64B3` para transformar a chave interna em chamada VB6;
+- produtor que preenche `descriptor+0x14`, `descriptor+0x20` e a chave `entry+4`;
+- ponte de dados entre os seis `aux+0x18` do AlteraConfig e as chaves internas da tabela;
+- rotina que conecta o sink ao publisher, IID usado no FindConnectionPoint/Advise e cookies correspondentes;
+- associação individual dos 35 controles e caminhos de Unadvise.
+
+O avanço fecha a semântica IDispatch da tabela, mas **não fecha o binder nem os cookies**. Nenhum cookie de `IPropertyNotifySink` ou do caminho `0x660C410F` foi reclassificado como cookie dos controles AlteraConfig. `modPersistencia.bas` permanece sem alterações.
