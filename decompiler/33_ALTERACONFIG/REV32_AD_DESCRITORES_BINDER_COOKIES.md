@@ -535,3 +535,87 @@ Limite mantido: esta análise fecha o layout do objeto e dos campos deste subsis
 | Associação desse caminho aos 35 controles AlteraConfig | **Não demonstrada** |
 
 modPersistencia.bas permanece preservado e sem alterações.
+## 18. REV32-AI — fábrica/registro de wrappers EVENT_SINK e origem do contexto
+
+Fonte: readback sequencial de `capstone.asm` do artefato `recovery-MSVBVM60-DLL-disassembly.zip`, com foco em `0x660C957F`, `0x660C96B3`, `0x660C96BD`, `0x660C96CB`, `0x660C96D1`, `0x660C9A43` e no chamador `0x660C9B55`.
+
+### 18.1 Caminho de entrada: QI para o IID privado
+
+`0x660C9B55` implementa a rotina genérica de QueryInterface do objeto de interface. Depois de testar os IIDs-base, ela compara o IID solicitado com `0x66030930`. Quando coincide, o fluxo chega a `0x660C9C61`, calcula o bloco-base (`interface-0x1C`) e chama `0x660C9A43`; o resultado é escrito em `*ppv`.
+
+Isso confirma o papel de `0x660C9A43`: fábrica/lookup do wrapper EVENT_SINK para o bloco-base/interface de origem. A criação do wrapper não é feita pelo código do aplicativo diretamente nesse caminho; ela ocorre dentro do QI do runtime para o IID privado.
+
+### 18.2 Lookup e unicidade por interface de origem
+
+`0x660C9A43` executa:
+
+1. recebe o bloco-base/interface de origem em `ESI`;
+2. chama `0x660C96D1` para recuperar o contexto associado;
+3. chama `0x660C96B3`, que lê o ponteiro de lista em `context+4`;
+4. percorre a lista encadeada, comparando `node+0x10` com a identidade da interface de origem (`ESI`);
+5. se encontrar correspondência, retorna o wrapper existente;
+6. se não encontrar, aloca `0x18` bytes via `0x6600544A` e chama `0x660C957F` para inicializar/inserir o novo wrapper.
+
+Portanto, o cache é indexado pela identidade do ponteiro de interface original (`node+0x10`) dentro da lista do contexto. A rotina evita criar outro wrapper para a mesma interface de origem já registrada naquela lista.
+
+### 18.3 Inicialização e layout do nó
+
+`0x660C957F` recebe o nó recém-alocado em `ECX` e a interface de origem como argumento. A sequência:
+
+- grava vtable `0x6602E920` em `node+0x00`;
+- grava a interface de origem em `node+0x10` e executa AddRef nela;
+- zera `node+0x0C` e `node+0x08`;
+- chama `0x660C96D1` sobre a interface de origem e grava o contexto retornado em `node+0x14`;
+- obtém a cabeça da lista via `0x660C96B3`, grava o antigo primeiro nó em `node+0x04` e ajusta o link inverso `old_head+0x08 = node` quando aplicável;
+- grava o novo nó como cabeça da lista por `0x660C96BD` (`[context+4] = node`).
+
+Layout reconstituído:
+
+| Offset | Campo | Estado da evidência |
+|---:|---|---|
+| `+0x00` | vtable `0x6602E920` | gravada diretamente pelo inicializador |
+| `+0x04` | link para o nó anterior/seguinte da lista (head predecessor) | stores e encadeamento observados |
+| `+0x08` | link inverso; zerado no novo head e atualizado no head antigo | stores observados |
+| `+0x0C` | contador/estado usado por `0x660C965D` | decremento e destruição no zero confirmados; significado além disso não nomeado |
+| `+0x10` | interface original (chave de lookup) | AddRef e comparação em `0x660C9A43` confirmados |
+| `+0x14` | contexto retornado por `0x660C96D1` | gravação direta confirmada |
+
+`0x660C965D` decrementa `node+0x0C`; quando chega a zero, chama `0x660C95C8` e libera o bloco por `0x6600CEB5`. O destrutor restaura a vtable, faz Release da interface original e remove o nó da lista. O wrapper mantém, assim, ciclo de vida separado do cookie de qualquer connection point.
+
+### 18.4 O que `0x660C96D1` realmente recupera
+
+`0x660C96D1` chama `0x660C96CB`, que subtrai `0x0C` do ponteiro de interface para recuperar o bloco-base. Em seguida lê `base+8` e:
+
+- se o global `0x6610EE80` for zero, lê `*( *(base+8) + 0x1C )` e retorna o DWORD apontado;
+- se o global for diferente de zero, chama `0x660D6415` com o objeto/contexto e retorna o valor produzido por esse helper.
+
+`0x660D6415` lê `object+4`, depois `+0x14`, obtém o campo `+8` desse descritor e chama `0x6600B161`; usa o WORD em `object+2` como índice, transforma-o em `index*5` e retorna DWORD da tabela em `table + index*0x14 + 0x1C`.
+
+Conclusão delimitada: o contexto do wrapper é resolvido por um caminho dependente do estado global `0x6610EE80`. No modo normal, o runtime segue um ponteiro em `base+8` até o DWORD em `+0x1C`; no modo alternativo, resolve um elemento indexado de uma tabela de registros de 0x14 bytes. A semântica de alto nível desses dois contextos e o nome da tabela ainda não foram provados.
+
+### 18.5 Limite para o binder dos controles
+
+Este marco fecha uma peça importante do lado de infraestrutura do EVENT_SINK: o QI para o IID privado conduz a uma fábrica que cria ou reutiliza um wrapper por identidade de interface, guarda o contexto e mantém uma lista com AddRef/Release e remoção do nó.
+
+Ele **não** prova ainda:
+- qual rotina do runtime cria o objeto de origem/interface que chega a `0x660C9A43` para cada controle;
+- onde o callback de `aux+0x18` é incorporado ao descritor/contexto;
+- como o runtime liga esse wrapper a uma fonte de eventos ou qual IID de eventos é usado;
+- se há `FindConnectionPoint/Advise` para cada evento Click ou se o VB6 usa outro mecanismo interno;
+- o cookie e a desconexão correspondentes para os 35 controles.
+
+Os únicos pontos de entrada do EXE já enumerados continuam sendo os seis thunks estáticos de REV32-AA. Nenhum valor de `aux+0x18` foi igualado a `entry+4`, a um ponteiro de método no descritor ou a um cookie.
+
+### 18.6 Estado REV32-AI
+
+| Entrega | Estado |
+|---|---|
+| QI do IID privado `0x66030930` → fábrica `0x660C9A43` | **Confirmado em `0x660C9B55`** |
+| Lookup/cache por interface original `node+0x10` | **Confirmado** |
+| Criação e inserção de nó de 0x18 bytes | **Confirmado em `0x660C957F`** |
+| Contexto guardado em `node+0x14` | **Confirmado; origem interna mapeada parcialmente** |
+| AddRef/Release e remoção do wrapper | **Confirmado em `0x660C957F`, `0x660C965D`, `0x660C95C8`** |
+| Associação de `aux+0x18` aos metadados do sink | **Pendente** |
+| Conexão/cookie dos eventos dos controles | **Pendente** |
+
+`modPersistencia.bas` permanece preservado e sem alterações.
