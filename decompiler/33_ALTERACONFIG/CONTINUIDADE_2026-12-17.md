@@ -373,3 +373,10 @@ Commit do relatório: `49c6dda91ea2348ebe393bb3e1cfafb46fe4c2f1`.
 - Estado revisado: CoGetClassObject/IID_IClassFactory e QI/IID_IClassFactory2 confirmados; instrução indireta no slot +0x1C confirmada; identificação como CreateInstanceLic é compatível, mas execução com ECX válido não demonstrada. BSTR vazio não é comprovado como chave válida.
 - Relatório REV27/REV28 atualizado no commit `4b970aadfc5abc46501745f00014e8436c7aef30`.
 - Próximo P0: rastrear EBX/ECX/EAX desde o prólogo do dispatcher, analisar todos os branches/HRESULTs e validar boundaries do ramo alternativo; depois seguir a saída até `0x004DC0A8` e comparar com `conBingo`.
+
+
+#### REV28.1 — xrefs do descriptor
+
+- Varredura byte a byte no PE original `Sorteio.exe`: DWORD `0x00418E94` aparece uma vez, em `0x00419660` (campo +0x0C do descriptor); DWORD `0x00419654` aparece 60 vezes, em linha com os 60 call-sites lazy catalogados na REV24.
+- Não há referência absoluta adicional ao bloco de metadados no executável. Isso não exclui referências indiretas ou cópias em runtime; não foi encontrada evidência estática de inicialização direta do DWORD zero do bloco.
+- Relatório complementado no commit `f68ef3a3bf2fdbd21319432f321156f29031b139`. A inconsistência de ECX/receptor continua sem resolução.
