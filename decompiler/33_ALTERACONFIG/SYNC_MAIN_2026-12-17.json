@@ -49,7 +49,8 @@
     "All eight IniVarConexao call-sites to Proc_14_15_4AE070 pass arg_1C=0 and arg_20=0; hexadecimal pre/post conversion is disabled",
     "Sorteio GetSetting META.INI/Cliente uses Section BINGO, supplied by caller 0x004AD874",
     "AlteraConfig writes META.INI metadata keys Cd_Cliente, Cliente, CopyRight, Sistema under Section LOTO",
-    "META.INI/LOTO/Cliente and META.INI/BINGO/Cliente are distinct registry locations; metadata integration mismatch identified"
+    "META.INI/LOTO/Cliente and META.INI/BINGO/Cliente are distinct registry locations; metadata integration mismatch identified",
+    "RotinasSQL.bas confirms arg_8 is passed as Section to rtcGetSetting; caller supplies BINGO and returned Cliente is compared to META_SISTEMAS"
   ],
   "not_verified": [
     "runtime registry values in a real installation",
@@ -62,7 +63,8 @@
     "Section argument and full metadata consumer mapping for META.INI",
     "complete seven-argument layouts and effective arg_1C/arg_20 flags at each IniVarConexao call-site",
     "byte-for-byte CRIPTO equivalence across ANSI code pages, especially accented and >0x7F bytes",
-    "producer or purpose of META.INI/BINGO/Cliente in the inspected installation"
+    "producer or purpose of META.INI/BINGO/Cliente in the inspected installation",
+    "whether another unrecovered module or installer writes META.INI/BINGO/Cliente"
   ],
   "review11": {
     "ci_run_ids": [
@@ -90,13 +92,14 @@
     "META.INI Cliente read found; Section argument unresolved",
     "call-site stack reconstruction remains required for the seven-argument CRIPTO routine",
     "all eight connection call-sites use XOR-only mode; no hex conversion flags",
-    "META.INI metadata consumer mismatch: AlteraConfig section LOTO vs Sorteio section BINGO"
+    "META.INI metadata consumer mismatch: AlteraConfig section LOTO vs Sorteio section BINGO",
+    "selected recovered-module sweep found the BINGO read but no corresponding BINGO SaveSetting in examined files"
   ],
   "document_commits": {
     "ANALISE_FORENSE.md": "b07c36e53184b9129c0e0ee74a8b56f419598c85",
     "CONTINUIDADE_2026-12-17.md": "4123d69ccbf9e97146b3f3b1a53d5c31da53fa7e",
     "SYNC_MAIN_2026-12-17.json_prior": "d830228cbebf580f44063fa0c1f081d578221881",
-    "ANALISE_FORENSE.md_latest": "92c275066b81e43367fe5a0d5715d02a7fea7665",
-    "CONTINUIDADE_2026-12-17.md_latest": "325a5586432fd1f27160e4a34366fcca190176b1"
+    "ANALISE_FORENSE.md_latest": "4da74d371628bfb8710b7988a51460e72cec784a",
+    "CONTINUIDADE_2026-12-17.md_latest": "8f0c4a58e4e721a218b3845dfc9fbb10cf60cc0c"
   }
 }
