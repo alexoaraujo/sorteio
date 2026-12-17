@@ -155,3 +155,6 @@ python decompiler/33_ALTERACONFIG/cripto_compat.py "414243" --input-format hex -
 **Validação:** workflow `Sorteio recovery inventory` run `50001786191` terminou `success` no commit `cabcef6006a73ecd11395265e216ba2672788192`. O step `CRIPTO compatibility tests (emulation only)` e os demais steps do job passaram. A CI valida a implementação Python e seus vetores, não a equivalência com o executável/runtime VB6.
 
 **Limite de certificação:** equivalência byte a byte com `MSVBVM60.DLL` ainda **não certificada**. Não há teste de execução VB6 no Windows alvo; DBCS/multibyte foi deliberadamente rejeitado e o ACP real do sistema de destino não foi observado. O módulo é uma implementação operacional do XOR ANSI single-byte, com code page explícita, não uma declaração de identidade binária em todas as configurações.
+
+
+**Correção do identificador de CI da REV14:** o run que contém simultaneamente a versão atualizada do módulo e os testes de slots CP1252 é `50001802338` (HEAD `0ff5e3e0e2dde71d29751962aa43805be41d1433`), conclusão `success`. O run `50001786191` validou a versão anterior do módulo antes da inclusão do último teste; considerar `50001802338` como validação final da REV14.
