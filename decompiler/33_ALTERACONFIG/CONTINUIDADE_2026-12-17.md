@@ -86,3 +86,8 @@ Nos oito call-sites de `Rotinas.Proc_14_15_4AE070` dentro de `IniVarConexao` (`0
 ### META.INI/Cliente — divergência de seção comprovada
 
 O chamador em `0x004AD874` invoca `RotinasSQL.Proc_3_2_483880` com `("BINGO", "BINGO", "SORTEIO")`. Dentro da rotina, o primeiro argumento é dereferenciado e usado como Section de `GetSetting("META.INI", Section, "Cliente", ...)` em `0x00483934–0x00483948`. A leitura é, portanto, `META.INI\\BINGO\\Cliente`. O AlteraConfig, por outro lado, grava `Cd_Cliente`, `Cliente`, `CopyRight` e `Sistema` com AppName `META.INI` e Section literal `LOTO` (`0x00407C7B–0x00407CF6`, `0x00407D1C–0x00407D97`). Existe divergência literal: `META.INI\\LOTO\\Cliente` não é a chave lida pelo Sorteio (`META.INI\\BINGO\\Cliente`). A integração dos metadados não está comprovada; procurar outro produtor de Section `BINGO` ou identificar diferença de produto/versão.
+
+
+### Confirmação do fluxo META.INI em RotinasSQL
+
+A listagem `decompiler/02_CODIGO_RECUPERADO/RotinasSQL.bas` mostra `arg_8` dereferenciado e enviado como Section a `rtcGetSetting` em `0x0048393D`; o caller `0x004AD874` passa `BINGO` como primeiro argumento. O valor retornado é comparado a `META_SISTEMAS`. Uma varredura de fontes recuperados selecionados (Rotinas, RotinasSQL, basRotinasBingo, basSORTEIO, basSenhaMes, frmFundo, frmSelecConfig, inicialização e módulos de metadados/configuração) encontrou essa leitura, mas nenhum `SaveSetting` correspondente para Section `BINGO`. Escopo limitado aos módulos examinados; não declarar ausência global.
