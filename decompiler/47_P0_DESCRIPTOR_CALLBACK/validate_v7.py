@@ -24,7 +24,7 @@ EXPECTED = {
 TARGETS = [
     0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B,
     0x66008A7E, 0x6605A45F, 0x6605AE3D, 0x660328DC,
-    0x6606752A, 0x66062D15, 0x6606D4F3,
+    0x6606752A, 0x66062D15, 0x6606D4F3, 0x660A5B6A, 0x660A5CD0,
 ]
 KNOWN_SITES = {
     0x6605A425: [0x66032935, 0x6605A483, 0x6605AEB8, 0x66067598],
@@ -32,9 +32,11 @@ KNOWN_SITES = {
     0x6605B589: [0x6605A432],
     0x6606DA5B: [0x6605B60F, 0x6605B620, 0x6606E060],
     0x66008A7E: [0x6606E088],
+    0x660A5B6A: [0x6605A403],
+    0x660A5CD0: [0x6605A3E8],
 }
 FUNCTION_RANGES = {
-    "child_collection_getter_6606752A": (0x6606752A, [(0x6606752A, 0x660675B0)]),
+    "child_collection_getter_6606752A": (0x6606752A, [(0x6606752A, 0x660675B8)]),
     "serialized_reader_660327D8": (0x660327D8, [(0x660327D8, 0x66032853)]),
     "record_wrapper_660328DC": (0x660328DC, [(0x660328DC, 0x6603295D)]),
     "activation_6605A11F": (0x6605A11F, [(0x6605A11F, 0x6605A425)]),
@@ -164,12 +166,17 @@ def predecessor_window(img, flow, site, max_ins=28):
             break
     return list(reversed(reverse))
 
-def callsite_report(img, site, target, nargs):
+def callsite_report(img, site, target, nargs, explicit_flow=None, explicit_root=None):
     candidates = owner_candidates(img, site)
-    if not candidates:
-        return {"site": hx(site), "target": hx(target), "instruction_boundary_owner": False, "owner_candidates": []}
-    root = int(candidates[0]["root"], 16)
-    flow = own.structural_cfg(img, root, [(root, root+0x1800)], budget=12000)
+    if explicit_flow is not None:
+        flow = explicit_flow
+        root = explicit_root
+        candidates = [{"root": hx(root), "distance": site-root, "instructions": len(flow["instructions"]), "edges": len(flow["edges"]), "stops": [[hx(a), why] for a, why in flow["stops"][:12]], "budget_exhausted": flow["budget_exhausted"]}]
+    else:
+        if not candidates:
+            return {"site": hx(site), "target": hx(target), "instruction_boundary_owner": False, "owner_candidates": []}
+        root = int(candidates[0]["root"], 16)
+        flow = own.structural_cfg(img, root, [(root, root+0x1800)], budget=12000)
     raw = flow["instructions"].get(site)
     if raw is None or not raw.startswith("e8"):
         return {"site": hx(site), "target": hx(target), "instruction_boundary_owner": False, "owner_candidates": candidates}
@@ -268,12 +275,20 @@ def main():
     callsites = []
     nargs_by_target = {
         0x6605A425: 9, 0x6605A11F: 9, 0x6605B589: 3,
-        0x6606DA5B: 2, 0x66008A7E: 1,
+        0x6606DA5B: 2, 0x66008A7E: 1, 0x660A5B6A: 3, 0x660A5CD0: 2, 0x6605A45F: 9, 0x6605AE3D: 3,
     }
-    for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E):
+    for target in (0x6605A425, 0x6605A11F, 0x6605B589, 0x6606DA5B, 0x66008A7E, 0x660A5B6A, 0x660A5CD0, 0x6605A45F, 0x6605AE3D):
         for site_text in xrefs.get(hx(target), []):
             site = int(site_text, 16)
-            callsites.append(callsite_report(rt, site, target, nargs_by_target[target]))
+            explicit = None
+            explicit_root = None
+            if site == 0x66067598:
+                explicit, explicit_root = flows["child_collection_getter_6606752A"], 0x6606752A
+            elif site in (0x6606E060, 0x6606E088):
+                explicit, explicit_root = flows["type6_handler_6606E054"], 0x6606E054
+            elif site in (0x6605A3E8, 0x6605A403):
+                explicit, explicit_root = flows["activation_6605A11F"], 0x6605A11F
+            callsites.append(callsite_report(rt, site, target, nargs_by_target[target], explicit, explicit_root))
     callsites.sort(key=lambda x: (x["target"], x["site"]))
 
     chain_targets = [0x6605A45F, 0x6605AE3D, 0x660328DC, 0x6606752A, 0x6605AC87]
@@ -329,7 +344,7 @@ def main():
         "callsite_count": len(callsites),
         "callsite_slices": [
             {"site": x["site"], "target": x["target"], "owner": x.get("owner_candidates", [])[:2],
-             "logical_arguments": x.get("logical_arguments", []), "arg5_source": x.get("arg5_source")}
+             "logical_arguments": x.get("logical_arguments", []), "arg5_source": x.get("arg5_source"), "predecessor_window": x.get("predecessor_window", [])}
             for x in callsites
         ],
         "descriptor": descriptor, "raw_pointer_xrefs": pointer_xrefs,
