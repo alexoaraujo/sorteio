@@ -679,3 +679,30 @@ O readback registrado reporta CI 30 PASS (runs `49391678673`, `49391678352`, `49
 - Segunda listagem descompilada: disponível e coerente; não é fonte VB6 original.
 - Array global `0x0040E038`: consumidor não confirmado.
 - SQL ao vivo e equivalência semântica: não verificados.
+
+
+## Revisão adicional do namespace e CRIPTO no Sorteio.bas (VB Decompiler 8.3.538)
+
+### Limite mais preciso de `0x004DC0C4`
+
+A varredura integral da listagem independente `Sorteio/decompile/Sorteio.bas` encontrou 17 referências textuais ao global `0x004DC0C4`, todas concentradas em `Proc_5_0_485DD0`. A única atribuição explícita identificada é o fallback `"LOTO"` em `0x00485EBF), condicionado ao resultado vazio de `Trim` em `0x00485E8D`. A listagem não contém literal `LOTOMANIA` nem outra atribuição explícita a esse global. Portanto, a conclusão anterior deve ser estreitada: a rotina tem fallback para LOTO; a propagação de LOTOMANIA para esse binário não foi demonstrada. Escritas indiretas/externas ou outro executável/variante não estão excluídos. A compatibilidade AlteraConfig↔Sorteio está demonstrada para o AppName efetivamente compartilhado, mas não se deve declarar que este Sorteio seleciona LOTOMANIA sem evidência adicional.
+
+### Duas rotinas XOR no Sorteio
+
+A nova listagem identifica dois corpos distintos com nome de erro `CRIPTO`:
+- `basSenhaMes.Proc_8_1_48D1E0`: argumento de chave opcional; quando omitido, define `CCLSW`; percorre a string, obtém o caractere de entrada com `Asc(Mid$...)`, aplica XOR com o caractere cíclico da chave e produz o caractere via `Chr`. Não há etapa hex explícita nesse corpo.
+- `Rotinas.Proc_14_15_4AE070`: contém o mesmo núcleo XOR com chave opcional `CCLSW`, mas também tem etapas condicionais de conversão hexadecimal: `arg_1C` controla a conversão de pares hex de entrada para caracteres antes do XOR; `arg_20` controla a conversão da saída para representação hexadecimal depois do XOR. As condições e os loops são observáveis no fluxo `0x004AE0E9–0x004AE2A5`, `0x004AE35A–0x004AE4DA` e `0x004AE4E7–0x004AE6A7`.
+- `IniVarConexao` chama `Proc_14_15_4AE070` em vários pontos para transformar valores usados na composição da conexão. Isso não autoriza assumir que cada chamada está no modo simples: os valores efetivos dos argumentos/flags precisam ser reconstruídos nos call-sites.
+
+A função `frmConfigura.CRIPTO` do AlteraConfig também é XOR repetido por chave ANSI `CCLSW`, mas usa conversões explícitas `rtcAnsiValueBstr`/`rtcVarBstrFromAnsi`. A rotina de `basSenhaMes` usa `Asc`/`Chr`; a de `Rotinas` acrescenta conversão hexadecimal opcional. Há equivalência algorítmica provável no núcleo XOR, não equivalência byte a byte certificada. Ainda faltam os valores concretos dos flags em cada call-site, a semântica da code page do runtime distribuído e testes de bytes acima de `0x7F`.
+
+### Leitura de metadado META.INI no Sorteio
+
+A rotina `RotinasSQL.Proc_3_2_483880` contém em `0x00483948` uma chamada `GetSetting("META.INI", ..., "Cliente", ...)`. O primeiro argumento literal confirma `META.INI` como AppName de Registro também no Sorteio; a expressão descompilada para o argumento de seção não está resolvida com confiança e permanece pendente. A listagem não contém chave literal `CopyRight` nem uma leitura confirmada da chave `Sistema`; as ocorrências de “Sistema” são mensagens/strings gerais. Logo, ainda não há prova de que o Sorteio consuma todos os metadados `Cd_Cliente`, `Cliente`, `CopyRight`, `Sistema` gravados pelo AlteraConfig.
+
+### Ajuste das pendências
+
+1. Determinar se e como o AppName do Sorteio pode ser inicializado com algo diferente de `LOTO`; rastrear chamadas indiretas e verificar variantes de executável.
+2. Decodificar os argumentos/flags dos call-sites de `Proc_14_15_4AE070` em `IniVarConexao`; classificar cada chamada como XOR simples, hex-decode + XOR ou XOR + hex-encode.
+3. Resolver a expressão do argumento Section em `GetSetting("META.INI", ..., "Cliente", ...)` e procurar consumidores dos demais metadados.
+4. Comparar `basSenhaMes.Proc_8_1_48D1E0`, `Rotinas.Proc_14_15_4AE070` e `frmConfigura.CRIPTO` com teste controlado de code page/bytes, sem credenciais reais.
