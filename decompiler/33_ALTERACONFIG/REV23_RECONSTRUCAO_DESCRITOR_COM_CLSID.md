@@ -34,7 +34,7 @@ Como `.text` tem RVA inicial e offset raw iguais, para os endereços analisados:
 | `0x00419644` | `0x19644` | .text | `0x19644` |
 | `0x00419654` | `0x19654` | .text | `0x19654` |
 | `0x00418F44` | `0x18F44` | .text | `0x18F44` |
-| `0x004ACCBE` | `0xAC CBE` | .text | `0xAC CBE` |
+| `0x004ACCBE` | `0xACCBE` | .text | `0xACCBE` |
 
 Os espaços na notação hexadecimal da última linha são apenas separadores visuais: o valor correto é `0xACCBE`.
 
@@ -88,7 +88,7 @@ A seguir, o Main copia a referência global para variável local, chama `IniVarC
 
 | Tipo | VA | GUID | Identidade |
 |---|---|---|---|
-| CLSID | `0x00419644` | `00000514-0000-0010-8000-00AA006D2EA4` | Coc lasse ADO `Connection` |
+| CLSID | `0x00419644` | `00000514-0000-0010-8000-00AA006D2EA4` | Coclasse ADO `Connection` |
 | IID | `0x00418F44` | `00000515-0000-0010-8000-00AA006D2EA4` | Interface `Connection15` |
 
 A TypeLib ADO 2.5 confirma os mesmos identificadores e os membros de Connection15 usados no Main. A coclasse deixa de ser apenas candidata: o CLSID está presente na estrutura apontada pelo descritor efetivamente passado ao helper de criação.
