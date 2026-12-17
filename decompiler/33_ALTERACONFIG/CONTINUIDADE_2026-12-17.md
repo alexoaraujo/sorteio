@@ -246,3 +246,17 @@ Commit do relatório: `67823a4effc56fcf4d447e807dfb25da92a84f2a`.
 - Coclasse ainda não identificada: 0x00419654 é argumento descritor de __vbaNew2, não CLSID demonstrado. 0x00418F44 permanece ponteiro de IID/contrato não decodificado.
 - Pendente: obter bytes originais do PE nas estruturas de dados, identificar o descritor VB6 e correlacionar o IID efetivo; testar Provider/ConnectionString somente em harness isolado, sem SQL de produção.
 - Nenhuma execução de binário, ativação COM, alteração de Registro ou conexão SQL nesta revisão.
+
+
+## REV22 — IID ADO e hipótese de coclasse (2026-12-17)
+
+Relatório: `decompiler/33_ALTERACONFIG/REV22_IID_ADO_CONNECTION_COC classe.md`  
+Commit do relatório: `407a71f8677c9804c5b6c4d319ac6f2c27954391`.
+
+- `DE_INIT_IIDS.csv` resolve `0x00418F44` como IID `00000515-0000-0010-8000-00AA006D2EA4`, interface `Connection15`, TypeInfo 62.
+- Quatro calls do Main estão correlacionadas com Connection15: Provider +84, ConnectionString +24, Open +50, State +88.
+- `ADO_25_ORIGINAL.json` declara a coclasse `Connection`, CLSID `00000514-0000-0010-8000-00AA006D2EA4`. É candidato fortemente compatível, mas ainda não foi ligado estruturalmente ao descritor `0x00419654`.
+- Não confundir a criação do Main (`0x004DC0A8 / 0x00419654`) com a análise anterior de `__vbaNew2` para DataEnvironment (`0x004DC064 / 0x0040EDDC`).
+- O DataEnvironment `envJogoBingo` inicializa `Connections(0)`, configura Data Source, Initial Catalog, User ID e Password e chama Open; não há prova de que essa instância seja o global do Main.
+- Próximo P0: decodificar bytes/estrutura de `0x00419654`, mapear RVA/offset PE, identificar o mecanismo de criação e rastrear alias/ownership do global `0x004DC0A8`.
+- Análise somente estática; sem execução, COM ou SQL.
