@@ -43,7 +43,9 @@
     "Sorteio assigns LOTO to global 0x004DC0C4 only when it is empty",
     "Sorteio listing has only explicit LOTO fallback assignment to global 0x004DC0C4; LOTOMANIA propagation not demonstrated",
     "Sorteio has basSenhaMes.Proc_8_1_48D1E0 and Rotinas.Proc_14_15_4AE070 XOR routines; the latter supports conditional hex input/output conversion",
-    "Sorteio reads META.INI/Cliente at 0x00483948; Section argument unresolved"
+    "Sorteio reads META.INI/Cliente at 0x00483948; Section argument unresolved",
+    "basSenhaMes.Proc_8_1_48D1E0 ends with ret 8 at 0x0048D720 (two stack arguments)",
+    "Rotinas.Proc_14_15_4AE070 ends with ret 0x1C at 0x004AE97F (seven stack arguments)"
   ],
   "not_verified": [
     "runtime registry values in a real installation",
@@ -54,7 +56,8 @@
     "byte-for-byte equivalence of CRIPTO across ANSI code pages",
     "LOTOMANIA propagation into the inspected Sorteio.exe",
     "flags at each call-site of Proc_14_15_4AE070",
-    "Section argument and full metadata consumer mapping for META.INI"
+    "Section argument and full metadata consumer mapping for META.INI",
+    "complete seven-argument layouts and effective arg_1C/arg_20 flags at each IniVarConexao call-site"
   ],
   "review11": {
     "ci_run_ids": [
@@ -79,11 +82,14 @@
   "analysis_addenda": [
     "Sorteio main listing: explicit LOTO fallback only; LOTOMANIA not found in this PE listing",
     "Sorteio CRIPTO bodies: basSenhaMes.Proc_8_1_48D1E0 and Rotinas.Proc_14_15_4AE070",
-    "META.INI Cliente read found; Section argument unresolved"
+    "META.INI Cliente read found; Section argument unresolved",
+    "call-site stack reconstruction remains required for the seven-argument CRIPTO routine"
   ],
   "document_commits": {
     "ANALISE_FORENSE.md": "b07c36e53184b9129c0e0ee74a8b56f419598c85",
     "CONTINUIDADE_2026-12-17.md": "4123d69ccbf9e97146b3f3b1a53d5c31da53fa7e",
-    "SYNC_MAIN_2026-12-17.json_prior": "d830228cbebf580f44063fa0c1f081d578221881"
+    "SYNC_MAIN_2026-12-17.json_prior": "d830228cbebf580f44063fa0c1f081d578221881",
+    "ANALISE_FORENSE.md_latest": "8689f8c4ca376e39c6d8a39ac1ac45555998a8b0",
+    "CONTINUIDADE_2026-12-17.md_latest": "93e7100dbf3274738183d4abe58284b3b14c9721"
   }
 }
