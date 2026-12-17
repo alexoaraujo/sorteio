@@ -572,3 +572,8 @@ O setter obtém um objeto filho por uma chamada virtual no slot +0x314 da instâ
 - A identidade exata dos membros +0x34, +0x38, do accessor +0x314 e da propriedade +0xA4 ainda não está fechada. Não promover a etapa de consumidores de 0x0040E038 a concluída.
 
 Evidências diretas: frmVBGuard.frm em 0x0040D330–0x0040D45E e 0x0040D470–0x0040D51E; modVBGuard.bas em 0x0040BC68–0x0040BE39 (array local e chamada de SetProgrammerData), 0x0040BEBC–0x0040BF39 (chamada de ErrDetails) e frmVBGuard.Form_Load em 0x0040D5C0–0x0040D748 (configuração MAPI e verificação da sentinela do campo +0x38).
+
+
+### Correlação adicional dos controles de detalhe
+
+A associação do accessor +0x314 com TxtErro ganhou evidência cruzada: em frmVBGuard.cmdEmail_Click, VA 0x0040C8F0, o formulário chama o accessor +0x314 e lê a propriedade pelo slot +0xA0; logo em seguida chama outro accessor, +0x30C, e também lê +0xA0. Em Proc_2_6_40CE80, VA 0x0040CFE4, o formulário volta a obter o objeto por +0x314 e lê seu texto antes de gravá-lo em Erros.txt. Por fim, ErrDetails usa o mesmo accessor +0x314 e grava a propriedade pelo slot +0xA4. O conjunto é consistente com getter/setter de Text do mesmo controle. Como o formulário declara TxtErro como a caixa de texto de detalhes, multilinha e bloqueada, a associação +0x314 → TxtErro passa a ser de alta confiança. O segundo accessor +0x30C é candidato a TxtCondErro, mas ainda não foi fechado por uma segunda cadeia independente de gravação/leitura.
