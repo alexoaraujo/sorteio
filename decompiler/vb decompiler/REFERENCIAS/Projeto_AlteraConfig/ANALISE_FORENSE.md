@@ -390,3 +390,98 @@ O trecho anterior que dizia não haver cópia local do executável descrevia o e
 - **Confirmado de forma independente:** identidade exata do executável por Git blob SHA-1; arquitetura/formato PE32; runtime VB6; versão 1.04; offsets `+0x34) e `+0x38) no código de máquina; XOR em `CRIPTO`; consulta WIN.INI/MAPI; presença de wrappers MAPI dinâmicos; caminho e operações de escrita de `Erros.txt`.
 - **Permanece pendente:** call-sites funcionais de `CRIPTO`; resolução do slot virtual `+0x704` de cada formulário; classificação definitiva do modo de abertura de `Erros.txt`; associação individual de getters virtuais aos controles; recuperação do fonte VB6 original.
 - **Limite:** esta análise é estática e não executou o binário, não autenticou em banco, não acessou rede e não validou a compatibilidade de recompilação.
+
+
+## Adendo — reconciliação com decompiler/33_ALTERACONFIG e resolução de vtables (2026-12-17)
+
+### Proveniência das evidências pré-existentes
+
+A pasta `decompiler/33_ALTERACONFIG` já continha uma cadeia de revisões mais avançada (Marcos 01–06) que não estava incorporada integralmente neste relatório. Os artefatos centrais foram lidos e reconciliados:
+
+- `MARCO05_REV8_VTABLES.json` — SHA-256 de origem `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`, igual ao SHA-256 do executável analisado; registra descritores, tabelas, stubs e chamadas virtuais.
+- `VB6_METADATA.json` — descritores VB6 extraídos do blob original `4d85f6841e39be69c224c310b01ce9cf9d3063e3`.
+- `MARCO05_REV10_RESUME_SQL.json` — limites e descritores das rotinas, tabelas Resume e evidência da fronteira ADO no executável Sorteio.
+- `MARCO05_REV11_NAMESPACE_UNWIND.json` e `MARCO05_REV11_READBACK.md` — revisão de namespace, contratos ADO e callbacks de unwind.
+- `MARCO06_CHECKPOINT.json` e `MARCO06_LAB/README.md` — estado e limites do laboratório de compilação.
+
+Os dados de vtable são aplicáveis ao binário atual porque o SHA-256 de origem declarado no JSON de revisão 8 coincide com o arquivo analisado nesta revisão. A CI 30 do Marco 05 foi registrada como PASS com readback independente; isso valida os artefatos estáticos cobertos pelo workflow, não execução nem equivalência semântica.
+
+### Resolução dos slots de frmConfigura
+
+A tabela de métodos e os corpos apontados resolvem os slots customizados relevantes (VA = ImageBase + RVA):
+
+| Slot | Método/corpo resolvido | VA do corpo |
+|---:|---|---:|
+| `+0x6F8` | `CRIPTO` | `0x0040A5B0` |
+| `+0x6FC` | `cmdOk_Click` | `0x004071F0` |
+| `+0x700` | `Form_Load` | `0x00408430` |
+| `+0x704` | `RecuperaRegistro` | `0x00408BA0` |
+| `+0x708` | `optLoto_Click` | `0x0040AB30` |
+| `+0x70C` | `optLotoMania_Click` | `0x0040AE30` |
+| `+0x710` | corpo `0x0040B130`, nome não resolvido | `0x0040B130` |
+
+Chamadas observadas ao slot `+0x704`:
+- `0x004088F2`, dentro de `Form_Load`;
+- `0x0040ABAB`, dentro de `optLoto_Click`;
+- `0x0040AEAB`, dentro de `optLotoMania_Click`.
+
+Portanto, o slot `+0x704` de `frmConfigura` chama estaticamente o corpo `RecuperaRegistro` nos três pontos registrados. Isso resolve a pendência anterior para esse formulário; não se deve confundir o mesmo deslocamento com o destino de outra classe.
+
+### Resolução dos slots de frmVBGuard
+
+A tabela de `frmVBGuard`, cruzada com os nomes dos procedimentos e metadados, resolve:
+
+| Slot | Método/corpo resolvido | VA do corpo |
+|---:|---|---:|
+| `+0x6F8` | `SetProgrammerData` | `0x0040D330` |
+| `+0x6FC` | propriedade `ErrDetails` | `0x0040D470` |
+| `+0x700` | `cmdEmail_Click` | `0x0040C730` |
+| `+0x704` | `Proc_2_6_40CE80` | `0x0040CE80` |
+| `+0x708` | `cmdAcao_Click` | `0x0040D200` |
+| `+0x70C` | `cmdImprimir_Click` | `0x0040D530` |
+| `+0x710` | `Form_Load` | `0x0040D5C0` |
+
+O evento `cmdAcao_Click` chama `+0x704` em `0x0040D299`, confirmando a ligação com `Proc_2_6_40CE80`. A tabela também registra chamadas a `+0x6F8` e `+0x6FC` em `0x0040BE33` e `0x0040BEE9`, respectivamente; os destinos são resolvidos como `SetProgrammerData` e `ErrDetails`, mas o proprietário nominal dos dois call-sites não foi identificado na listagem recuperada. O slot `+0x6F8` de `frmVBGuard` não é `CRIPTO`: slots iguais em classes distintas têm destinos diferentes.
+
+### Correção da conclusão anterior sobre referências a CRIPTO
+
+A conclusão anterior de que não havia call-sites funcionais identificados para `CRIPTO` estava incompleta porque considerava chamadas diretas e não havia resolvido a chamada virtual `[vtable+0x6F8]`. O cruzamento da tabela de `frmConfigura` com os limites de procedimentos do Marco 10 confirma seis chamadas virtuais para o corpo `0x0040A5B0`:
+
+| Call-site | Procedimento proprietário | Evidência de fluxo |
+|---:|---|---|
+| `0x00407512` | `cmdOk_Click` | resultado atribuído ao campo `+0x3C` |
+| `0x0040764B` | `cmdOk_Click` | resultado atribuído ao campo `+0x40` |
+| `0x00408E63` | `RecuperaRegistro` | prepara valor padrão de `User` para `GetSetting` |
+| `0x00408F73` | `RecuperaRegistro` | prepara valor padrão de `Password` para `GetSetting` |
+| `0x00409C24` | `RecuperaRegistro` | transforma o campo `+0x3C` antes de atribuí-lo à propriedade de texto do controle |
+| `0x00409D28` | `RecuperaRegistro` | transforma o campo `+0x40` antes de atribuí-lo à propriedade de texto do controle |
+
+O fluxo confirma o seguinte contrato funcional:
+
+1. Em `cmdOk_Click`, os dois valores de entrada correspondentes a `User` e `Password` passam por `CRIPTO`; os resultados são colocados nos campos `+0x3C` e `+0x40`, que são os campos lidos/gravad​os como `User` e `Password` na rotina de recuperação/persistência.
+2. Em `RecuperaRegistro`, a rotina calcula defaults de `User` e `Password` com `CRIPTO` antes das chamadas `GetSetting`. O corpo de `CRIPTO` verifica se o segundo argumento opcional foi omitido e, nesse caso, usa a chave padrão `CCLSW`.
+3. Após carregar os valores persistidos, `RecuperaRegistro` aplica novamente `CRIPTO` aos campos `+0x3C` e `+0x40` e atribui os resultados às propriedades de texto dos controles.
+
+Isso confirma que o utilitário aplica uma transformação XOR reversível aos valores de usuário e senha antes de persistir e reverte a transformação ao preencher os controles. Trata-se de **ofuscação**, não de criptografia moderna. A chave padrão e o algoritmo já estão descritos acima; nenhum valor de senha, default sensível ou credencial foi reproduzido neste adendo.
+
+### Reavaliação do Marco 05 e do Marco 06
+
+O Marco 05 revisão 11 acrescenta evidência de 20 chamadas de configuração com seleção condicional do namespace `LOTO`/`LOTOMANIA` por `rtcImmediateIf` ordinal 681. A conclusão registrada é namespace comum condicional, não prova de identidade em todos os caminhos de inicialização ou do conteúdo efetivo do Registro.
+
+A mesma revisão documenta a fronteira ADO no executável `Sorteio.exe`: contrato `ConnectionString` no slot +24, `Open` no +50 e consulta de `State` no +88, corroborados pela tabela ADO 2.5. Isso é evidência de integração ADO no executável Sorteio, **não prova de conexão real do AlteraConfig nem de execução SQL pelo AlteraConfig**. O default `dbBINGO` de `Nm_Database` continua confirmado na rotina `RecuperaRegistro`.
+
+O Marco 06 está formalmente `BLOCKED`: a preparação estática do projeto de laboratório foi implementada e a CI estática passou, mas `windows_vm_verified`, `licensed_compiler_verified`, `runtime_verified`, `smoke_compile_executed` e `semantic_equivalence` permanecem falsos. `AlteraConfigLab.vbp` é apenas um scaffold de compilação: formulários vazios, módulo com `Sub Main` vazio, sem controles nem lógica recuperada. Não é reconstrução funcional do produto.
+
+### Próxima sequência técnica revisada
+
+1. Resolver a semântica e a ABI de `__vbaFileOpen` usando o runtime VB6 correspondente, para classificar o modo de abertura de `Erros.txt` sem inferir Append/Output apenas da constante empilhada.
+2. Identificar o proprietário dos call-sites `0x0040BE33` e `0x0040BEE9` e fechar os métodos de `frmVBGuard` que os invocam.
+3. Completar o rastreamento dos 7 slots de `frmVBGuard`, incluindo os corpos ainda sem nome e os eventos associados.
+4. Fechar o mapeamento dos getters/setters de controles em `frmConfigura`, preservando a distinção entre offsets de campos e índices de controles.
+5. Só então atualizar o checkpoint consolidado e avançar o Marco 06 quando houver VM Windows isolada e compilador VB6 licenciado efetivamente verificados.
+
+### Estado após a reconciliação
+
+- **Resolvido nesta reconciliação:** destino de `+0x704` em ambos os formulários; destino de `+0x6F8` e `+0x6FC` em `frmVBGuard`; seis call-sites virtuais de `CRIPTO` em `frmConfigura`; fluxo de ofuscação e reversão de `User`/`Password`.
+- **Ainda parcial:** proprietário dos call-sites de `SetProgrammerData`/`ErrDetails`; semântica exata de `__vbaFileOpen`; associação integral dos métodos de `frmVBGuard`; mapeamento completo dos controles.
+- **Não certificado:** fonte VB6 original integral, compilação funcional, execução do original, conexão real, SQL executado ou equivalência semântica.
