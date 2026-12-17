@@ -827,3 +827,74 @@ Isso fecha a origem do registro TLS e a participação dele na validação do de
 REV32-AM deve seguir os produtores e consumidores de `registro_TLS+0x10` e os acessos ao objeto aninhado em `0x6600B17C`. Em paralelo, recuperar o conteúdo completo de `0x6600B240` para fechar o uso de registro+8/+0x0C. Só depois procurar a ponte entre o registro TLS, o descritor de despacho (`descriptor+0x14`) e o campo executável `aux+0x18`. Não atribuir o registro TLS ao wrapper de 24 bytes nem aos cookies sem prova adicional.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
+
+
+## 22. REV32-AM — correção do caminho de lookup e isolamento do validador TLS
+
+Base: reanálise do fluxo de argumentos e dos blocos de destino em `capstone.asm`. Esta seção corrige a interpretação do helper `0x6600B240` no caminho chamado por `0x6600B1E1`.
+
+### 22.1 Argumentos reais de `0x6600B240`
+
+Em `0x6600B1E1`, depois de validar o índice WORD entre 0 e `0x200`, o código prepara os argumentos:
+
+```asm
+6600B222  push 1
+6600B224  push dword ptr [ebp-8] ; índice normalizado
+6600B227  push dword ptr [ebp+8] ; argumento do chamador
+6600B22A  call 0x6600B240
+```
+
+Na convenção x86 observada, `0x6600B240` recebe:
+- `[ebp+8]`: argumento/chave encaminhada pelo chamador;
+- `[ebp+0x0C]`: índice WORD normalizado;
+- `[ebp+0x10]`: flag fixa **1**.
+
+Logo, o helper entra obrigatoriamente no ramo `edi != 0`, em `0x66020831`. A leitura de `[tls_block+0x18]`, `[registro+8]` e `[registro+0x0C]` em `0x6600B240` pertence ao ramo alternativo `edi == 0`, iniciado em `0x6600B257`; **não é executada nessa chamada de `0x6600B1E1`**.
+
+### 22.2 Ramo efetivamente usado: lookup em tabela de 12 bytes
+
+Com flag 1, `0x66020831`:
+1. compara o índice com `0x100`;
+2. chama `0x6600A0F3` para obter/validar o estado auxiliar;
+3. se o resultado for não nulo, chama `0x660CDDB3` com argumento 5;
+4. percorre registros com stride `0x0C`: WORD em `entry+0`, DWORD em `entry+4` e DWORD de resultado em `entry+8`;
+5. compara a chave/índice com os campos do registro e devolve o DWORD em `entry+8`; um caminho opcional limpa o WORD em `entry+0`.
+
+O conteúdo completo e o produtor dessa tabela ainda precisam ser resolvidos. Não se deve descrever o ramo como leitura da tabela em TLS+0x18.
+
+### 22.3 Papel separado de `0x6600B17C`
+
+O validador `0x6600B17C` é chamado diretamente pelo acessor em `0x660D63A4`, com:
+- `[ebx+0x18]` como ponteiro de registro passado ao helper;
+- `[descriptor+8]` como chave/identidade encaminhada ao validador.
+
+Dentro de `0x6600B17C`, o helper segue `[record+0x10]`; se não nulo, segue `[nested+0x0C]` e compara o argumento com `[pointer+8]`. Essa validação continua demonstrada. Porém, o retorno de `0x6600B17C` é o próprio ponteiro `nested` (ou nulo), não o resultado do lookup de `0x6600B240`.
+
+### 22.4 Correção explícita da seção REV32-AL
+
+A afirmação anterior de que `0x6600B240` “usa registro+8 e registro+0x0C” como parte do caminho acionado por `0x6600B1E1` estava incompleta e induzia a erro. O acesso existe no ramo `edi==0`, mas o chamador `0x6600B1E1` passa flag 1. Portanto:
+- o ramo TLS-base/count é **código existente, mas não executado nesse callsite**;
+- o ramo executado faz lookup em tabela de registros de 12 bytes;
+- a relação entre essa tabela e o registro TLS de 0x1C bytes não foi provada;
+- o validador `0x6600B17C` permanece uma cadeia distinta e diretamente ligada ao descritor pelo acessor `0x660D63A4`.
+
+### 22.5 Matriz de evidência corrigida
+
+| Questão | Estado |
+|---|---|
+| Produtor de TLS+0x18 (`0x66006714`) | **Confirmado** |
+| Objeto instalado tem 0x1C bytes (`0x660066D3`) | **Confirmado** |
+| Campo record+0x10 é seguido pelo validador `0x6600B17C` | **Confirmado** |
+| Validador compara argumento com ponteiro em nested+0x0C+8 | **Confirmado** |
+| `0x6600B1E1` chama `0x6600B240` com flag 1 | **Confirmado** |
+| Ramo executado de `0x6600B240` percorre tabela stride 0x0C | **Confirmado** |
+| Ramo TLS-base/count de `0x6600B240` é usado por esse callsite | **Refutado pelo argumento flag=1** |
+| Produtor da tabela stride 0x0C | **Pendente** |
+| Produtor de record+0x10 e da estrutura aninhada | **Pendente** |
+| Associação com wrapper EVENT_SINK de 24 bytes e seis callbacks | **Pendente** |
+
+### 22.6 Próxima etapa — REV32-AN
+
+Localizar o produtor/gestor da tabela stride `0x0C` consumida em `0x66020851..0x66020896`, resolver o contrato de `0x6600A0F3` e `0x660CDDB3`, e em paralelo rastrear stores para o campo `record+0x10` do registro TLS de 0x1C bytes. Manter separadas as duas cadeias: lookup indexado (`0x6600B240`) e validação de identidade (`0x6600B17C`).
+
+`modPersistencia.bas` permanece preservado e sem alterações.
