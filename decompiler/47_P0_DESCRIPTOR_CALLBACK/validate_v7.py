@@ -406,6 +406,8 @@ def main():
         }
 
     xrefs = raw_call_xrefs(rt, TARGETS)
+    iat_targets = {"StringFromGUID2":0x66001950, "StringFromCLSID":0x6600194C, "IIDFromString":0x660019A0, "CLSIDFromString":0x660018F0}
+    iat_xrefs = iat_call_xrefs(rt, iat_targets)
     for target, sites in KNOWN_SITES.items():
         found = set(xrefs.get(hx(target), []))
         assert set(map(hx, sites)).issubset(found), (hx(target), sites, sorted(found))
@@ -432,6 +434,13 @@ def main():
                 explicit, explicit_root = flows["descriptor_factory_dispatch_6606DF91"], 0x6606DF91
             callsites.append(callsite_report(rt, site, target, nargs_by_target[target], explicit, explicit_root))
     callsites.sort(key=lambda x: (x["target"], x["site"]))
+    iat_callsites = []
+    iat_nargs = {"StringFromGUID2":3, "StringFromCLSID":2, "IIDFromString":2, "CLSIDFromString":2}
+    for name, sites in iat_xrefs.items():
+        for site_text in sites:
+            iat_callsites.append({"api":name, **callsite_report(rt, int(site_text,16), iat_targets[name], iat_nargs[name])})
+    iat_callsites.sort(key=lambda x: (x["api"], x["site"]))
+    vtables = {"child_object_66028AE4": vtable_read(rt, 0x66028AE4, 96)}
 
     chain_targets = [0x6605A45F, 0x6605AE3D, 0x660328DC, 0x6606752A, 0x6605AC87]
     chain_xrefs = raw_call_xrefs(rt, chain_targets)
@@ -439,7 +448,7 @@ def main():
         "runtime": {
             hx(v): raw_refs(rt, v) for v in
             [0x6605A425, 0x6605A11F, 0x6605B589, 0x6605B60F, 0x6606DA5B,
-             0x66008A7E, 0x6606E054, 0x6606D4F3]
+             0x66008A7E, 0x6606E054, 0x6606D4F3, 0x66001950, 0x6600194C, 0x660019A0, 0x660018F0]
         },
         "exe": {
             hx(v): raw_refs(exe, v) for v in
@@ -475,6 +484,9 @@ def main():
         "descriptor": descriptor,
         "cfg": cfg_summaries,
         "raw_call_xrefs": xrefs,
+        "iat_call_xrefs": iat_xrefs,
+        "iat_callsite_argument_slices": iat_callsites,
+        "vtable_analysis": vtables,
         "upstream_chain_xrefs": chain_xrefs,
         "callsite_argument_slices": callsites,
         "important_instructions": important_listings,
@@ -502,7 +514,8 @@ def main():
             k: {x: v[x] for x in ("instructions", "edges", "stops", "budget_exhausted")}
             for k, v in cfg_summaries.items()
         },
-        "raw_call_xrefs": xrefs, "upstream_chain_xrefs": chain_xrefs,
+        "raw_call_xrefs": xrefs, "iat_call_xrefs": iat_xrefs, "iat_callsite_argument_slices": iat_callsites,
+        "vtable_analysis": vtables, "upstream_chain_xrefs": chain_xrefs,
         "callsite_count": len(callsites),
         "field_scan_counts": field_scan["counts"],
         "guid_occurrences": guid_scan,
@@ -520,6 +533,8 @@ def main():
     print("P0_DESCRIPTOR_PROVENANCE_V7 " + json.dumps(compact, sort_keys=True))
     print("P0_FIELD_SCAN_V7 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x74","0xc4","0xdc"]}, sort_keys=True))
     print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
+    print("P0_IAT_CALLS_V7 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
+    print("P0_VTABLE_V7 " + json.dumps(vtables, sort_keys=True))
     for name, rows in important_listings.items():
         for row in rows:
             print("P0_DISASM_V7 " + name + " " + json.dumps(row, sort_keys=True))
