@@ -253,6 +253,8 @@ def scan_disp_refs(img, disps):
     for name, rva, raw_size, raw_ptr in executable_sections(img):
         data = img.data[raw_ptr:raw_ptr+raw_size]
         for ins in md.disasm(data, img.base+rva):
+            if ins.id == 0:
+                continue
             for idx, op in enumerate(ins.operands):
                 if op.type != X86_OP_MEM or op.mem.disp not in disps:
                     continue
