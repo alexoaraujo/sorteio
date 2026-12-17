@@ -643,3 +643,39 @@ O literal apontado por `0x004046B8` foi decodificado diretamente no PE como o BS
 2. Comparar as transformações CRIPTO do Sorteio e AlteraConfig em nível de bytes/code page, sem expor valores padrão de credenciais.
 3. Continuar a busca de consumidores do mapa `0x0040E038` e dos quatro parâmetros extras; não inferir que o array é o mecanismo de integração da conexão.
 4. Resolver a semântica do marcador `CRIPTO` em `frmVBGuard` e o campo `+0x34` com rastreamento do chamador `SetProgrammerData`.
+
+
+## Sincronização cruzada com a publicação `main` e revisão 11 (2026-12-17)
+
+### Proveniência da publicação principal
+
+A branch `main` aponta para `6d71e2628338a35b9429853f365157162c76d6c9`, uma publicação inicial sem pais que acrescentou o diretório `Sorteio/` com o pacote de instalação e a listagem VB Decompiler 8.3.538. O executável `Sorteio/Sorteio.exe` tem 909.312 bytes e blob Git `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`, idêntico ao executável já analisado em `decompiler/sorteio_original/Sorteio.exe`. Portanto, a nova publicação fornece uma segunda proveniência do mesmo binário, não uma nova versão do executável. A branch de trabalho `decompiler` permanece separada e não foi substituída por `main`.
+
+A listagem independente `Sorteio/decompile/Sorteio.bas` (blob Git `633dd994a7db6d281533b3d517be53262a5ba8e3`, 24.574 linhas; cabeçalho identifica VB Decompiler 8.3.538) contém a rotina `basRotinasBingo.Proc_5_0_485DD0`, com handler `IniVarConexao` em `0x00486C12`, e reproduz as leituras/gravações das cinco chaves de conexão. Também confirma `GetSetting("META.INI", ..., "Cliente", ...)` em `0x00483948` e o uso de `CRIPTO` em `basSenhaMes` e `Rotinas`. Essa listagem é uma segunda representação descompilada do mesmo PE; não é fonte VB6 original.
+
+### Namespace comum LOTO/LOTOMANIA — revisão 11
+
+O readback da revisão 11 (`decompiler/33_ALTERACONFIG/MARCO05_REV11_READBACK.md`) refina o namespace da aplicação:
+- No AlteraConfig, o seletor `rtcImmediateIf` (ordinal 681) escolhe entre `LOTO` e `LOTOMANIA`. Os endereços de seleção/armazenamento são `0x0040734D`/`0x00407362` no fluxo de gravação e `0x00408CE9`/`0x00408CFE` no fluxo de leitura.
+- A revisão identificou 20 chamadas `Conexao`/`EMail` com carregamento explícito do AppName por locais; portanto, não se deve generalizar um único namespace constante para todos os fluxos.
+- No Sorteio, `[0x004DC0C4]` é testado em `0x00485E8D`; quando vazio, o ramo atribui `LOTO` em `0x00485EBF`. O valor pode ter sido fornecido por outro caminho antes da rotina. O resultado é um namespace comum condicional, não prova do conteúdo real do Registro nem de todos os caminhos de inicialização.
+- A revisão 11 também confirmou o default `dbBINGO` para `Nm_Database` em `0x00408E03`.
+
+A conclusão segura é: AlteraConfig e Sorteio implementam persistência compatível na seção `Conexao`, com AppName de produto selecionado/propagado. O namespace efetivamente usado em uma execução específica depende do estado de seleção e do fluxo de inicialização.
+
+### Limites ADO e execução
+
+A revisão 11 identificou `ConnectionString` no slot +24, `Open` no slot +50 com três BSTRs vazios e `Options=-1`, e leitura de `State` no slot +88 com teste de zero. Esses contratos são compatíveis com ADO 2.5. Isso demonstra a preparação/abertura condicional de objeto de conexão no fluxo analisado, mas não demonstra conexão real a servidor, execução de SQL, gravação em banco ou equivalência funcional. `live_sql_verified=false` e `semantic_equivalence=false` permanecem.
+
+### Integridade da revisão 11
+
+O readback registrado reporta CI 30 PASS (runs `49391678673`, `49391678352`, `49391678554`), artefato `16808548871` validado por SHA-256/CRC/conteúdo, e quatro ZIPs de origem com manifestos verificados localmente. A revisão 11 registra `local_original_bytes_verified=false`; logo, não atribuir à validação local a montagem/verificação integral dos bytes originais do PE. Os callbacks de unwind tiveram 259 instruções/742 bytes examinados e delta normal de pilha zero dentro das premissas documentadas; isso não prova todos os caminhos excepcionais/interprocedurais.
+
+### Estado após sincronização
+
+- Consumidor de conexão via Registro: comprovado.
+- Namespace compartilhado: comprovado como condicional, seleção de cada execução ainda dependente do fluxo.
+- Segunda proveniência do Sorteio.exe: confirmada pelo blob idêntico.
+- Segunda listagem descompilada: disponível e coerente; não é fonte VB6 original.
+- Array global `0x0040E038`: consumidor não confirmado.
+- SQL ao vivo e equivalência semântica: não verificados.
