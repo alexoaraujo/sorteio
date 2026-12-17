@@ -24,6 +24,12 @@ class CriptoCompatibilityTests(unittest.TestCase):
         self.assertEqual(cripto_alteraconfig(encrypted, encoding="cp1252"), sample)
         self.assertEqual(cripto_bassenhames(sample), encrypted)
 
+    def test_cp1252_undefined_slots_round_trip(self):
+        for sample in ("Â", "Î", "Ì", "Ó", "Þ"):
+            with self.subTest(sample=sample):
+                encrypted = cripto_alteraconfig(sample, encoding="cp1252")
+                self.assertEqual(cripto_alteraconfig(encrypted, encoding="cp1252"), sample)
+
     def test_hex_input_and_output(self):
         plain_hex = "414243"
         encrypted_hex = cripto_rotinas(
