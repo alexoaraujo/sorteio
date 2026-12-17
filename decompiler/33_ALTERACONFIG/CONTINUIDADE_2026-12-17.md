@@ -132,3 +132,26 @@ Foi adicionado `decompiler/16_AUTOMACAO/scan_installer_strings.py`, scanner repr
 - Artifact `recovery-inventory` ID `17091077637`, ZIP SHA-256 `b830e9897d2b250e64af63383c063d90fd919b6ea759c46c03e6b9f416150edb`.
 - `installer_strings.json` SHA-256 `18776cd02338114a9d1e3fe73e63dbc2eb526d5fe551e11bb9ea6b6326f8dc28`; scanner contou 1.549 sequências em `SETUP1.EXE` e 786 em `ST6UNST.EXE`. Confirmou `contains_meta_ini=false`, `contains_bingo=false` e `contains_cliente=false` nos dois executáveis.
 - O scanner foi executado no runner Linux, sem execução dos binários VB6. A CI comprova reprodutibilidade do scanner e inclusão do JSON no artifact; não comprova comportamento do instalador em Windows.
+
+
+### REV14 — implementação Python do núcleo CRIPTO e testes
+
+Foram adicionados:
+
+- `decompiler/33_ALTERACONFIG/cripto_compat.py`: implementa as três interfaces recuperadas (`frmConfigura.CRIPTO`, `basSenhaMes.Proc_8_1_48D1E0` e `Rotinas.Proc_14_15_4AE070`) sobre o mesmo núcleo XOR ANSI de chave cíclica, default `CCLSW`. A interface `Rotinas` também aceita flags independentes para entrada hexadecimal e saída hexadecimal.
+- `decompiler/33_ALTERACONFIG/test_cripto_compat.py`: cobre equivalência entre wrappers, round-trip ASCII, acentos CP1252, os cinco slots CP1252 sem mapeamento gráfico, entrada/saída hexadecimal, flags hex desligadas e rejeição de code page multibyte/hex inválido.
+
+A rotina agora preserva os bytes indefinidos de Windows-1252 como controles C1 para manter o mapeamento reversível em todo o intervalo de 256 bytes. O codec CP1252 é uma hipótese de ACP apropriada para instalação brasileira, não uma medição do computador-alvo.
+
+**Exemplos de uso:**
+
+```bash
+python decompiler/33_ALTERACONFIG/cripto_compat.py "SORTEIO-123"
+python decompiler/33_ALTERACONFIG/cripto_compat.py "SORTEIO-123" --output-format hex
+python decompiler/33_ALTERACONFIG/cripto_compat.py "100C1E07120A0C61626570" --input-format hex --output-format text
+python decompiler/33_ALTERACONFIG/cripto_compat.py "414243" --input-format hex --output-format hex
+```
+
+**Validação:** workflow `Sorteio recovery inventory` run `50001786191` terminou `success` no commit `cabcef6006a73ecd11395265e216ba2672788192`. O step `CRIPTO compatibility tests (emulation only)` e os demais steps do job passaram. A CI valida a implementação Python e seus vetores, não a equivalência com o executável/runtime VB6.
+
+**Limite de certificação:** equivalência byte a byte com `MSVBVM60.DLL` ainda **não certificada**. Não há teste de execução VB6 no Windows alvo; DBCS/multibyte foi deliberadamente rejeitado e o ACP real do sistema de destino não foi observado. O módulo é uma implementação operacional do XOR ANSI single-byte, com code page explícita, não uma declaração de identidade binária em todas as configurações.
