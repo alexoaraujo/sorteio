@@ -247,6 +247,7 @@ def executable_sections(img):
 def scan_disp_refs(img, disps):
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
     md.detail = True
+    md.skipdata = True
     counts = collections.Counter()
     samples = collections.defaultdict(list)
     for name, rva, raw_size, raw_ptr in executable_sections(img):
@@ -293,6 +294,27 @@ def guid_occurrences(img, guid_bytes, label):
             hits.append({"encoding": "binary" if form == guid_bytes else "text", "file_offset": hex(pos), "va": va, "length": len(form)})
             start = pos+1
     return hits
+
+
+def interesting_imports(path):
+    import pefile
+    pe = pefile.PE(str(path), fast_load=False)
+    wanted = {
+        "IIDFromString", "StringFromGUID2", "StringFromCLSID", "StringFromIID",
+        "CLSIDFromString", "CoCreateInstance", "CoGetClassObject", "CoCreateInstanceEx",
+        "LoadTypeLib", "LoadTypeLibEx", "CreateStreamOnHGlobal", "OleLoadFromStream",
+        "StgOpenStorage", "StgCreateDocfile", "ReadClassStg", "WriteClassStg",
+        "CoRegisterClassObject", "GetUserDefaultLCID", "GetUserDefaultUILanguage",
+    }
+    result = []
+    for desc in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
+        dll = desc.dll.decode("ascii", "replace")
+        for imp in desc.imports:
+            if imp.name:
+                name = imp.name.decode("ascii", "replace")
+                if name in wanted:
+                    result.append({"dll": dll, "name": name, "iat_rva": hex(imp.address-pe.OPTIONAL_HEADER.ImageBase)})
+    return result
 
 def main():
     ap = argparse.ArgumentParser()
@@ -403,6 +425,9 @@ def main():
     fields = {name: field_accesses(f, field_offsets) for name, f in flows.items()}
     clsid_text = "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E"
     iid_text = "EE42864D-B17A-4963-A5C4-2B75BD3A2894"
+    imports = {"MSVBVM60.DLL": interesting_imports(ROOT / "decompiler/sorteio_original/MSVBVM60.DLL"), "Sorteio.exe": interesting_imports(ROOT / "decompiler/sorteio_original/Sorteio.exe")}
+    if msderun is not None:
+        imports["MSDERUN.DLL"] = interesting_imports(msderun_path)
     guid_scan = {
         "Sorteio.exe": {"CLSID": guid_occurrences(exe, bytes.fromhex(descriptor["clsid30"]), clsid_text), "IID": guid_occurrences(exe, bytes.fromhex(descriptor["guid04"]), iid_text)},
         "MSVBVM60.DLL": {"CLSID": guid_occurrences(rt, bytes.fromhex(descriptor["clsid30"]), clsid_text), "IID": guid_occurrences(rt, bytes.fromhex(descriptor["guid04"]), iid_text)},
@@ -423,6 +448,7 @@ def main():
         "field_accesses": fields,
         "field_scan_linear_candidates": field_scan,
         "guid_occurrences": guid_scan,
+        "interesting_imports": imports,
         "raw_pointer_xrefs": pointer_xrefs,
         "descriptor_guid_to_type20_lookup_proven": True,
         "lookup_result_stored_child74_proven": True,
@@ -459,6 +485,8 @@ def main():
         "context_alias_proven": False, "dsx_pending": 23,
     }
     print("P0_DESCRIPTOR_PROVENANCE_V7 " + json.dumps(compact, sort_keys=True))
+    print("P0_FIELD_SCAN_V7 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x74","0xc4","0xdc"]}, sort_keys=True))
+    print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
     for name, rows in important_listings.items():
         for row in rows:
             print("P0_DISASM_V7 " + name + " " + json.dumps(row, sort_keys=True))
