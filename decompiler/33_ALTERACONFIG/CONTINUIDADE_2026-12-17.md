@@ -217,3 +217,18 @@ O arquivo decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/meta.ini foi
 | Conexão SQL em runtime | Não verificada | Não há execução real do binário ou conexão ao banco nesta revisão. |
 
 Próximos passos P0: (a) rastrear todos os escritores do global 0x004DC0C4 e a ordem de inicialização/callers de IniVarConexao; (b) ampliar a busca de SaveSetting para o universo completo de módulos e binários disponíveis, procurando especificamente AppName=META.INI, Section=BINGO, Key=Cliente; (c) identificar a origem do ConfSite.clsConfSite no projeto web separado antes de atribuir a ele a string de conexão ASP; (d) testar CRIPTO em Windows/ACP compatível, sem credenciais reais. Marco 05 permanece PARTIAL e Marco 06 BLOCKED.
+
+
+### REV16 — análise de 15_SORTEIO_EXE/02_CODIGO (2026-12-17)
+
+Foi analisado o conjunto principal de fontes ADO, inicialização, SQL e ciclo do Sorteio. O relatório detalhado está em decompiler/33_ALTERACONFIG/REV16_ANALISE_15_SORTEIO_EXE_02_CODIGO.md.
+
+Novas correlações:
+- Main (004ACC40) chama IniVarConexao (00485DD0), prepara o provider SQLOLEDB, trata falha de conexão e chama Dt_Servidor (004A1DE0); este executa o texto Select getDate() as Dt_Atual.
+- basQryBingoContratos.bas consolida contratos ADO de procedures e consultas por VA. sp_SORTEIO tem sete parâmetros, quatro Output com copybacks; sp_AtuInfoRodada_Config tem três InputOutput.
+- Foram catalogadas consultas textuais para data do servidor, pausa, programação, status da rodada, contagem de jogadores e rodada atual.
+- O fluxo de finalização combina sp_FinalizaRodada, atualização cliente de Jogador.Premios e inserção em Rodada_EmailGanhador, mas a semântica do gate de email permanece pendente.
+- Os corpos T-SQL de sp_SORTEIO, sp_NovaRodada, sp_FinalizaRodada e sp_Creditos continuam não recuperados. Nenhuma conexão ou execução SQL real foi feita.
+- Os adaptadores bas*Recuperado.bas são reconstruções offline/mockáveis, não código de produção certificado.
+
+Marco 05 permanece PARTIAL e Marco 06 BLOCKED. Prioridade imediata: recuperar corpos T-SQL de backups/scripts/instância autorizada, correlacionar parâmetros ADO ao catálogo real, rastrear a conexão Main/ADO e fechar os slots +7C0/+3AC.
