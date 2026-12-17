@@ -68,7 +68,8 @@
     "static contents of SETUP1.EXE and ST6UNST.EXE as potential registry producers",
     "runtime byte-for-byte equivalence of all CRIPTO implementations under controlled Windows ANSI code pages",
     "custom setup actions from the distribution-specific SETUP.LST and SETUP1.FRM",
-    "absence of dynamically assembled or resource-encoded installer registry writes"
+    "absence of dynamically assembled or resource-encoded installer registry writes",
+    "byte-for-byte equivalence of Python CRIPTO implementation against all three original VB6 routines under the target MSVBVM60 runtime and actual ACP"
   ],
   "review11": {
     "ci_run_ids": [
@@ -104,7 +105,10 @@
     "REV13: SETUP1.EXE identified as generic VB6 Setup Toolkit; target literals absent",
     "REV13: ST6UNST.EXE identified as generic VB6 uninstaller; target literals absent",
     "SETUP.LST and customized SETUP1.FRM not present in main tree; installer producer hypothesis weakened but not eliminated",
-    "added read-only installer string scanner and CI artifact output"
+    "added read-only installer string scanner and CI artifact output",
+    "REV14: added Python CRIPTO module for text/hex input and output, repeating-key XOR CCLSW",
+    "REV14: unit tests pass in CI for ASCII, CP1252 accents/control slots, hex modes and multibyte rejection",
+    "REV14: original VB6 runtime equivalence remains uncertified"
   ],
   "document_commits": {
     "ANALISE_FORENSE.md": "b07c36e53184b9129c0e0ee74a8b56f419598c85",
@@ -177,5 +181,39 @@
       "setup1_strings_scanned": 1549,
       "st6unst_strings_scanned": 786
     }
+  },
+  "review14": {
+    "python_module": "decompiler/33_ALTERACONFIG/cripto_compat.py",
+    "tests": "decompiler/33_ALTERACONFIG/test_cripto_compat.py",
+    "wrappers": [
+      "frmConfigura.CRIPTO",
+      "basSenhaMes.Proc_8_1_48D1E0",
+      "Rotinas.Proc_14_15_4AE070"
+    ],
+    "xor_key_default": "CCLSW",
+    "input_formats": [
+      "text",
+      "hex"
+    ],
+    "output_formats": [
+      "text",
+      "hex"
+    ],
+    "codepage_default": "cp1252",
+    "supported_semantics": "single-byte ANSI XOR; Rotinas optional hex pre/post conversion",
+    "tests_passed": true,
+    "ci": {
+      "workflow": "Sorteio recovery inventory",
+      "run_id": 50001786191,
+      "conclusion": "success",
+      "head_sha": "cabcef6006a73ecd11395265e216ba2672788192",
+      "artifact_id": 17091074335
+    },
+    "runtime_vb6_equivalence": "NOT_CERTIFIED",
+    "limitations": [
+      "actual target ACP not measured",
+      "DBCS/multibyte behavior rejected pending MSVBVM60 validation",
+      "CI validates Python emulation only, not original VB6 runtime"
+    ]
   }
 }
