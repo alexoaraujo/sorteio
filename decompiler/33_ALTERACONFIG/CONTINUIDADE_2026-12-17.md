@@ -290,3 +290,24 @@ REV23 refinada quanto ao IID do descritor: `01992573ed964c40fe12f89a4ecfd9a7cde8
 - O CLSID em `0x00419644` continua confirmado como coclasse ADO `Connection`.
 - Os frees encontrados para variáveis locais (`__vbaFreeObj` / `__vbaFreeObjList`) não provam liberação do global. Não foi identificado nos mapas A/B um free explícito passando `0x004DC0A8` ou store explícito de zero nesse global.
 - Ownership interno do `__vbaNew2` para este descriptor e cleanup do global no encerramento permanecem pendentes. Não transferir a análise do descriptor `0x0040EDDC`/global `0x004DC064` para este objeto.
+
+
+## REV25 — descritor ADO e dispatcher __vbaNew2 (2026-12-17)
+
+Relatório: `decompiler/33_ALTERACONFIG/REV25_DESCRITOR_ADO_E_DISPATCHER_NEW2.md`  
+Commit do relatório: `cc75f3fb556950456b6a9d45e22bed3acd5cc954`.
+
+- Readback dos bytes do PE original confirmou descriptor `0x00419654` em raw offset `0x19654`, com DWORD inicial zero, ponteiro CLSID em +4, IID `_Connection` em +8 e ponteiro para bloco de metadados em +0x0C.
+- Em +0x10 há texto ASCII `lblAviso`; +0x18 é zero; +0x1C contém DWORD `0x32`. O significado formal desse DWORD permanece pendente.
+- O bloco `0x00418E94` começa com comprimento `0x16` e texto UTF-16LE `Data Source`, seguido por GUIDs de interfaces ADO.
+- Entrada ordinal 340 de `MSVBVM60.DLL` em `0x660D9CAF` foi lida diretamente: zera 0x20 bytes locais, chama dispatcher `0x660E3763`, chama helper `0x660D8F9A` e retorna com `ret 8`.
+- O dispatcher zera o destino global e testa o bit 0 do primeiro byte do descriptor. Para `0x00419654`, o bit está zero, então o fluxo desvia do ramo bit-0-set que lê +0x1C. API COM exata, HRESULTs e ownership seguem pendentes.
+- O descriptor ADO não deve herdar o layout/ownership do descriptor DataEnvironment `0x0040EDDC`.
+- Nenhuma execução, ativação COM, conexão SQL ou alteração do Registro foi realizada.
+
+### Próxima prioridade após REV25
+
+1. Resolver as chamadas indiretas do ramo bit-0-zero em `0x660E3763` e a tabela de ponteiros usada.
+2. Desmontar o helper `0x660D8F9A` sem confundir cleanup local com Release do global.
+3. Correlacionar o bloco `Data Source` com os contratos ADO 2.5.
+4. Continuar a busca pelo cleanup de `0x004DC0A8` no encerramento do projeto.
