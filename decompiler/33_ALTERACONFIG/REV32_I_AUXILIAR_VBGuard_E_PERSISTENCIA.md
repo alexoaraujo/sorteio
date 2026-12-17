@@ -30,7 +30,7 @@ O arquivo `Project.vbp` inclui explicitamente `modVBGuard.bas` e `frmVBGuard.frm
    - nome do procedimento;
    - número da linha via `rtcGetErl`;
    - data e hora.
-5. Os dois parâmetros recebidos são concatenados separadamente na mensagem: `arg_8` é usado como identificação do formulário/aplicação e `arg_C` como nome do procedimento.
+5. Os dois parâmetros recebidos são concatenados separadamente na mensagem: `arg_8` é usado como identificação do formulário/aplicação e `arg_C` como nome do procedimento. O helper preenche `SetProgrammerData` pelo slot `+0x6F8` e `ErrDetails` pelo slot `+0x6FC`.
 6. O fluxo prepara dados para `frmVBGuard`, invoca membros COM do formulário e obtém o resultado de decisão armazenado no global `0040E024`; no epílogo, o valor é devolvido em EAX.
 
 ### Classificação
@@ -38,7 +38,9 @@ O arquivo `Project.vbp` inclui explicitamente `modVBGuard.bas` e `frmVBGuard.frm
 - **Confirmado:** `0040B5D0` é um auxiliar de apresentação/encaminhamento de erro com contexto de formulário e procedimento.
 - **Confirmado:** a rotina constrói diagnóstico com `Err.Number`, `Err.Description`, `Erl` e timestamp.
 - **Confirmado:** o resultado da interação é propagado ao chamador.
-- **Não confirmado:** nomes semânticos dos membros COM chamados em `frmVBGuard` nos offsets `+0x6F8`, `+0x6FC` e `+0x2B0`. O listing permite provar as chamadas e seus argumentos, mas não fornece a declaração de interface/tipo que nomeia esses membros.
+- **Confirmado:** o membro em `+0x6F8` corresponde a `frmVBGuard.SetProgrammerData(data)` (VA `0040D330`): o helper passa o array estruturado de dados do erro.
+- **Confirmado:** o membro em `+0x6FC` corresponde a `frmVBGuard.Property Let ErrDetails(s)` (VA `0040D470`): o helper passa a string de diagnóstico.
+- **Pendente:** nome formal do membro em `+0x2B0` e a semântica completa da sequência de exibição/modalidade.
 
 ## 2. Significado de 3, 4 e 5
 
