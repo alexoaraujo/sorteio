@@ -243,6 +243,6 @@ Commit do relatório: `67823a4effc56fcf4d447e807dfb25da92a84f2a`.
 - Open: ordem física confirma ConnectionString/UserID/Password como Variant Missing e Options = -1.
 - IniVarConexao: caminho de StrConexao vazia constrói e persiste a string; caminho com string existente procura os valores atuais de User e Password e os substitui por CRIPTO em memória. Corrige-se a descrição anterior: não há busca por literais UID=/PWD=; procura os valores das credenciais dentro da string.
 - AlteraConfig grava Nm_Server, Nm_Database, User, Password e StrConexao na seção Conexao sob AppName selecionado LOTO/LOTOMANIA.
-- Coc lasse ainda não identificada: 0x00419654 é argumento descritor de __vbaNew2, não CLSID demonstrado. 0x00418F44 permanece ponteiro de IID/contrato não decodificado.
+- Coclasse ainda não identificada: 0x00419654 é argumento descritor de __vbaNew2, não CLSID demonstrado. 0x00418F44 permanece ponteiro de IID/contrato não decodificado.
 - Pendente: obter bytes originais do PE nas estruturas de dados, identificar o descritor VB6 e correlacionar o IID efetivo; testar Provider/ConnectionString somente em harness isolado, sem SQL de produção.
 - Nenhuma execução de binário, ativação COM, alteração de Registro ou conexão SQL nesta revisão.
