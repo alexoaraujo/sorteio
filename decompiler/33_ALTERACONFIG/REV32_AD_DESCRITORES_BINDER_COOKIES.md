@@ -222,7 +222,7 @@ O mesmo artefato de disassembly permite avançar do QueryInterface para o caminh
 
 - export `EVENT_SINK_GetIDsOfNames` em `0x660C9ADE` encaminha para `0x660C9716`;
 - export `EVENT_SINK_Invoke` em `0x660C9AFC` encaminha para `0x660C98FE`;
-- `0x660C98FE` recupera o descritor pelo helper `0x660C96CB), obtém o descritor de interface e lê:
+- `0x660C98FE` recupera o descritor pelo helper `0x660C96CB`, obtém o descritor de interface e lê:
   - WORD em `descriptor+0x10`, usado como limite/contagem;
   - ponteiro em `descriptor+0x14`, usado como base de uma tabela;
   - registros dessa tabela com stride de `0x08`;
