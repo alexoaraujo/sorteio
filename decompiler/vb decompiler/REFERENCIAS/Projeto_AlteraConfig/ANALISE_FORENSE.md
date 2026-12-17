@@ -746,3 +746,16 @@ Não inferir que os metadados `Cd_Cliente`, `CopyRight` ou `Sistema` são consum
 A listagem `decompiler/02_CODIGO_RECUPERADO/RotinasSQL.bas` confirma o fluxo: `arg_8` é dereferenciado em `0x00483934–0x00483937` e passado como Section à chamada `rtcGetSetting` em `0x0048393D`. O caller `0x004AD874` fornece `"BINGO"` como primeiro argumento. A rotina compara o resultado com `META_SISTEMAS` em `0x0048394F–0x00483954`.
 
 A varredura cruzada de fontes selecionados (`Rotinas.bas`, `RotinasSQL.bas`, `basRotinasBingo.bas`, `basSORTEIO.bas`, `basSenhaMes.bas`, `frmFundo.frm`, `frmSelecConfig.frm`, inicialização e módulos de metadados/configuração recuperados) encontrou a leitura META.INI/Cliente em `RotinasSQL.bas`, mas não encontrou um `SaveSetting` correspondente em Section `BINGO`. Isso não prova ausência em todo o executável ou em fontes não recuperados; delimita a busca aos módulos efetivamente examinados.
+
+
+## Correção de proveniência e semântica do Registro — REV15 (2026-12-17)
+
+Correção obrigatória: decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/meta.ini é um arquivo auxiliar criado artificialmente durante a reconstrução. Não é o INI original do produto e não constitui evidência de configuração em runtime. Não utilizar qualquer conteúdo desse arquivo para inferir servidor, banco, usuário, senha ou StrConexao. As chamadas rtcGetSetting/rtcSaveSetting observadas correspondem ao Registro do Windows; não foi demonstrado acesso ao arquivo físico.
+
+A ordem VB6 é SaveSetting(AppName, Section, Key, Setting). Os call-sites 0x00407C7B–0x00407CF6 e 0x00407D1C–0x00407D97 gravam AppName=META.INI, Section=LOTO, e as chaves Cd_Cliente, Cliente, CopyRight, Sistema. Portanto, o ramo correto é HKCU\\Software\\VB and VBA Program Settings\\META.INI\\LOTO, e não quatro seções independentes.
+
+O Sorteio, em RotinasSQL.Proc_3_2_483880, executa GetSetting("META.INI", arg_8, "Cliente", ...); o caller 0x004AD874 fornece BINGO como arg_8. A leitura é AppName=META.INI, Section=BINGO, Key=Cliente. Há divergência literal entre a gravação observada no AlteraConfig (META.INI/LOTO/Cliente) e a leitura observada no Sorteio (META.INI/BINGO/Cliente). O produtor de META.INI/BINGO/Cliente não foi localizado no escopo examinado.
+
+A leitura ampliada de basRotinasBingo.Proc_5_0_485DD0 (IniVarConexao) confirma que o global 0x004DC0C4 é aparado e recebe LOTO se vazio; o valor é usado como AppName para GetSetting/SaveSetting. A rotina lê Conexao/User, Password, Nm_Server, Nm_Database, StrConexao; preenche e persiste defaults quando vazios (Nm_Server=sqlBINGO, Nm_Database=dbBINGO), monta uma string ODBC SQL Server com server, UID, PWD, database e persiste StrConexao. Os valores sensíveis e a string completa foram omitidos. O uso de CRIPTO em UID/PWD é evidência de transformação reversível, não de segurança criptográfica moderna. A rotina não prova conexão SQL bem-sucedida.
+
+Consulte decompiler/33_ALTERACONFIG/REV15_REGISTRO_INIVARCONEXAO.md e CONTINUIDADE_2026-12-17.md para o readback detalhado, escopo e pendências. Este adendo prevalece sobre descrições anteriores deste arquivo que tratem o meta.ini auxiliar como arquivo do produto ou que interpretem Cliente, CopyRight e Sistema como seções em vez de chaves.
