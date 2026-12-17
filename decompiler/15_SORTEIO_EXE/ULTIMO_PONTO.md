@@ -838,3 +838,12 @@ Total atual A+B+C1+C2: 27 VAs representados e 112 verificações planejadas, zer
 
 
 C3 inventory follow-up readback: Workflow56 run 49690285362 / job 153061945956 PASS; artifact 16950790805 (326 bytes; SHA-256 sha256:db1993d92e10bade0b5f53234a54967da1531c2e44ffad3aba01ae7db252f5c6). Windows logs reconfirmed preparation/hash of A/B/C1/C2 only. C3 is an inventory/review backlog and is not compiled or included in that run. 112 planned, 0 executed; VB6 compile false; certification 0. ZIP not independently extracted.
+
+
+## Ponto de continuidade — 2026-12-16 — revisão 07 do descritor/callback/IStream
+
+A revisão estática confirmou `0040D8FC` (tipo 6, CLSID `3D5C6BF2-69A3-11D0-B393-00A0C9055D8E`) → `6606E054` → lookup `6606DA5B` por GUID em `node+84h`/tipo 20 → publicação em `child+74h` → `66008A7E`. O caminho genérico de callback permanece `6605A425 → 6605B589 → 6605A11F → 6605A310`, com chamada indireta por `record+14h`; o alvo real e o alias do nó ao argumento 5 não foram provados.
+
+Também foi recuperado o cache textual GUID (`66052D43`, `node+84h` → string em `node+50h`, cache `node+70h`) e um adaptador HGLOBAL→IStream (`6607CD99 → 6607CBDE → 6607CA7D`). Nenhuma evidência liga ainda o HGLOBAL ao recurso `004283EC`; o vínculo de `IPersistStreamInit::Load` em `57204C4C` permanece apenas estático. O inicializador `66007E51` configura slots TLS em `child+24h`; não usar esse campo como prova de alias do registry.
+
+Workflow 52 run `49946069180` PASS; artefato `17067880277`, 79.989 bytes, SHA-256 `8eef452bceaf231969c4223cbe9f1a86cbf1e7a8d79cc9931d05750148e7250a`, baixado, re-hasheado e aberto independentemente. Objetivos 6/7/8/10 permanecem PARTIAL; MethodLinks +6F8/+6FC OPEN; 23 DSX pendentes; integração semântica VB Decompiler não concluída. Próximo passo: provar alias do nó/contexto e valor de `record+14h`, depois ligar o produtor HGLOBAL ao descritor.
