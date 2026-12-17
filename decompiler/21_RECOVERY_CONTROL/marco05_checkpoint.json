@@ -1,13 +1,14 @@
 {
-  "as_of": "2026-12-14",
-  "commit": "1477000ec0e978b279c5db0772d7595d07c44417",
-  "run": 49339150803,
-  "job": 151829211600,
+  "as_of": "2026-12-16",
+  "commit": "905971da8824ef696541469a26bb305a69aeaa38",
+  "run": 49946069180,
+  "job": 153945519508,
   "artifact": {
-    "id": 16781279958,
-    "name": "recovery-dsx-focused",
-    "size": 34008143,
-    "sha256": "0be3d14d602c2e8f078d5391942ed0c8764cb099796edd3e43815b3546951723"
+    "id": 17067880277,
+    "name": "sorteio-descriptor-provenance-v7",
+    "size": 79989,
+    "sha256": "8eef452bceaf231969c4223cbe9f1a86cbf1e7a8d79cc9931d05750148e7250a",
+    "independent_zip_readback": true
   },
   "pipeline": "PASS",
   "semantic_status": "PARTIAL",
@@ -30,7 +31,7 @@
   "dsx_literal_candidates": 0,
   "new_confirmed_dsx_calls": 0,
   "equivalence_certified": false,
-  "next": "P0 v6: trace normalized original-vs-copy pointer origins into 66008A7E/6606DA5B, resolve context and alias at 6605B60F and exact descriptor argument at 6605A11F/6605A310, resource 004283EC to original MSDERUN loader, MethodLinks +6F8/+6FC; 23 DSX pending. Original objectives 6/7 OPEN.",
+  "next": "P0 v7: provar alias da instância de nó retornada por 6606DA5B/child+74h até arg5 de 6605A425 ou arg3 de 6605AA98; resolver contexto efetivo e valor de record+14h chamado em 6605A310; ligar o HGLOBAL de 6607CBDE ao recurso 004283EC/57204C4C; depois MethodLinks +6F8/+6FC, 23 DSX e integração VB6. Objetivos 6/7 permanecem abertos.",
   "dbbingo_mdf_schema_audit": {
     "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af",
     "source_size_bytes": 2359296,
@@ -1712,5 +1713,81 @@
       "original_objective7_closed": false,
       "new_confirmed_dsx_calls": 0
     }
+  },
+  "descriptor_callback_v7": {
+    "source_commit": "905971da8824ef696541469a26bb305a69aeaa38",
+    "status": "PASS_STATIC_PROVENANCE_EXPANSION_PARTIAL",
+    "evidence": "decompiler/47_P0_DESCRIPTOR_CALLBACK/evidence_v7.json",
+    "report": "decompiler/47_P0_DESCRIPTOR_CALLBACK/REVISAO_07.md",
+    "descriptor_guid_to_type20_lookup_proven": true,
+    "lookup_result_stored_child74_proven": true,
+    "lookup_result_registered_via_66008A7E_proven": true,
+    "descriptor_arg5_proven": false,
+    "context_alias_proven": false,
+    "actual_callback_target_proven": false,
+    "guid_string_cache_writer": "66052D43",
+    "guid_string_cache_fields": [
+      "node+84h",
+      "node+50h",
+      "node+70h"
+    ],
+    "alternate_activation_path": "6606796A -> 6605AA98 -> 6605C3AC -> 6605A11F",
+    "hglobal_stream_path": "6607CD99 -> 6607CBDE -> 6607CA7D",
+    "descriptor_payload_istream_confirmed": false,
+    "cfg": {
+      "activation": {
+        "instructions": 254,
+        "edges": 286,
+        "stops": 0
+      },
+      "normalizer": {
+        "instructions": 79,
+        "edges": 85,
+        "stops": 0
+      },
+      "guid_lookup": {
+        "instructions": 55,
+        "edges": 62,
+        "stops": 0
+      },
+      "type6_handler": {
+        "instructions": 47,
+        "edges": 47,
+        "stops": 1
+      },
+      "factory_dispatch": {
+        "instructions": 36,
+        "edges": 37,
+        "stops": 1
+      }
+    },
+    "ci": {
+      "validated_commit": "905971da8824ef696541469a26bb305a69aeaa38",
+      "run": 49946069180,
+      "job": 153945519508,
+      "conclusion": "success",
+      "artifact": {
+        "id": 17067880277,
+        "size": 79989,
+        "sha256": "8eef452bceaf231969c4223cbe9f1a86cbf1e7a8d79cc9931d05750148e7250a",
+        "independent_zip_readback": true
+      }
+    },
+    "objectives6_7_closed": false,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0
+  },
+  "istream_hglobal_v7": {
+    "status": "PASS_STATIC_ADAPTER_DESCRIPTOR_LINK_OPEN",
+    "runtime_wrapper": "6607CA7D",
+    "caller": "6607CD99",
+    "hglobal_owner": "6607CBDE",
+    "msderun_create_stream_sites": [
+      "5720518D",
+      "572052DD",
+      "57205643"
+    ],
+    "descriptor_payload_link_confirmed": false,
+    "runtime_msderun_callsite_confirmed": false
   }
 }

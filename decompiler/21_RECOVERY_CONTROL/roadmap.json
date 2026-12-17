@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-15",
-  "observed_commit": "12cdcfc26431a2977f1730bec66be0c6e9b69502",
+  "as_of": "2026-12-16",
+  "observed_commit": "85d22a71655f7b09febdd69e60d0cba561410f4c",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -530,7 +530,30 @@
     "consolidated_vbp_modules": 69,
     "consolidated_vbp_classes": 8,
     "consolidated_vbp_routine_refs": 132,
-    "consolidated_vbp_run": 49686487685
+    "consolidated_vbp_run": 49686487685,
+    "p0_descriptor_callback_v7_status": "PASS_STATIC_PROVENANCE_EXPANSION_PARTIAL",
+    "p0_descriptor_v7_run": 49946069180,
+    "p0_descriptor_v7_artifact": 17067880277,
+    "p0_descriptor_type6_handler": "6606E054",
+    "p0_descriptor_type20_lookup": "6606DA5B",
+    "p0_descriptor_guid_node_field": "84h",
+    "p0_descriptor_node_stored_child_field": "74h",
+    "p0_descriptor_node_registered_via": "66008A7E",
+    "p0_descriptor_arg5_alias_proven": false,
+    "p0_descriptor_context_alias_proven": false,
+    "p0_callback_plus14_actual_target_proven": false,
+    "p0_guid_string_cache_writer": "66052D43",
+    "p0_guid_string_cache_pointer_field": "70h",
+    "p0_guid_string_source_field": "84h",
+    "p0_hglobal_istream_caller": "6607CD99",
+    "p0_hglobal_istream_owner": "6607CBDE",
+    "p0_hglobal_istream_wrapper": "6607CA7D",
+    "p0_descriptor_payload_istream_link_confirmed": false,
+    "p0_msderun_create_stream_call_count": 3,
+    "p0_factory_dispatch_common_table_refs": 7,
+    "p0_new_confirmed_dsx_calls": 0,
+    "p0_dsx_pending": 23,
+    "p0_methodlink_base_confirmed": false
   },
   "milestones": [
     {
