@@ -97,9 +97,7 @@ Quando `xave` é omitida, o runtime VB6 copia a chave padrão literal `CCLSW` pa
 
 ## Conclusão
 
-A persistência principal de conexão está comprovadamente no Registro em `HKCU\Software\VB and VBA Program Settings\AlteraConfig\Conexao`. O literal `META.INI` também é usado como nome de aplicação em chamadas `SaveSetting`, gerando outra árvore sob `HKCU\Software\VB and VBA Program Settings\META.INI`. Existe também um arquivo físico `meta.ini` no diretório do projeto, com seção `[Conexao]` e chaves `Nm_Server`, `Nm_Database`, `User`, `Password` e `StrConexao`. Entretanto, a rotina de configuração examinada persiste essas mesmas chaves via `rtcSaveSetting`; ainda não foi provado que esse arquivo físico seja aberto ou consumido pelo executável. O código-fonte VB6 original e a recompilação equivalente permanecem pendentes.
-
-
+A persistência principal da conexão está comprovadamente no Registro em `HKCU\\Software\\VB and VBA Program Settings\\LOTO\\Conexao` ou `HKCU\\Software\\VB and VBA Program Settings\\LOTOMANIA\\Conexao`, conforme o produto selecionado. O literal `META.INI` também é usado como nome de aplicação em chamadas `SaveSetting`, gerando árvores distintas sob `HKCU\\Software\\VB and VBA Program Settings\\META.INI`. Existe ainda um arquivo físico `meta.ini` no diretório do projeto, com seção `[Conexao]` e chaves `Nm_Server`, `Nm_Database`, `User`, `Password` e `StrConexao`; porém, não foi provado que o executável abra ou consuma esse arquivo. A rotina `Proc_0_5_408BA0` lê as cinco chaves da conexão no Registro, aplica defaults quando necessário e completa os marcadores do modelo `StrConexao`. A função `CRIPTO` foi reconstruída como XOR repetido por chave ANSI, com chave opcional padrão `CCLSW`; a identidade exata depende da code page. O código-fonte VB6 original e a recompilação equivalente permanecem pendentes.
 ## Adendo da revisão — reconstrução comportamental (2026-12-17)
 
 ### `Proc_0_5_408BA0` — leitura e montagem de conexão
