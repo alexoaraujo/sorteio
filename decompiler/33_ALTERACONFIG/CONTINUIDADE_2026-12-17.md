@@ -91,3 +91,23 @@ O chamador em `0x004AD874` invoca `RotinasSQL.Proc_3_2_483880` com `("BINGO", "B
 ### Confirmação do fluxo META.INI em RotinasSQL
 
 A listagem `decompiler/02_CODIGO_RECUPERADO/RotinasSQL.bas` mostra `arg_8` dereferenciado e enviado como Section a `rtcGetSetting` em `0x0048393D`; o caller `0x004AD874` passa `BINGO` como primeiro argumento. O valor retornado é comparado a `META_SISTEMAS`. Uma varredura de fontes recuperados selecionados (Rotinas, RotinasSQL, basRotinasBingo, basSORTEIO, basSenhaMes, frmFundo, frmSelecConfig, inicialização e módulos de metadados/configuração) encontrou essa leitura, mas nenhum `SaveSetting` correspondente para Section `BINGO`. Escopo limitado aos módulos examinados; não declarar ausência global.
+
+
+### REV12 — varredura ampliada do produtor de META.INI/BINGO/Cliente
+
+**Resultado:** produtor ainda não localizado no conteúdo versionado examinado. A conclusão permanece limitada ao inventário recuperável, não equivale a provar inexistência no ambiente instalado.
+
+Escopo adicional desta revisão:
+
+- Inventário recursivo da árvore `main` em `6d71e2628338a35b9429853f365157162c76d6c9`: 39 blobs, incluindo `Sorteio.exe`, dependências VB6/OCX/DLL, `SETUP1.EXE`, `ST6UNST.EXE`, `decompile/Sorteio.bas`, `decompile/Sorteio.txt` e `decompile/Sorteio.vdd`. Não há fonte VB6 original, instalador MSI/INF/INI separado ou outro executável de aplicação listado nessa árvore. `SETUP1.EXE` permanece candidato não inspecionado para extração de scripts/ações de instalação.
+- Leitura integral da listagem `Sorteio/decompile/Sorteio.bas` (24.574 linhas): a única leitura `META.INI` relevante é a função em `0x00483948`; não há `SaveSetting`/`GetSetting` adicional com `META.INI` que identifique um produtor local. As demais persistências observadas no executável concentram-se em `Conexao`, `EMail` e `ProgDiaria`.
+- Releitura da rotina recuperada `RotinasSQL.bas`: `arg_8` é dereferenciado e passado como Section a `rtcGetSetting`; o chamador `0x004AD874` passa `BINGO` como primeiro argumento. O valor `Cliente` é comparado com `META_SISTEMAS`.
+- Releitura dos módulos recuperados de inicialização, metadados e configuração não revelou `SaveSetting` correspondente para `META.INI/BINGO/Cliente`. O resultado é negativo apenas para esses arquivos e a listagem do executável examinados.
+
+**Hipóteses ainda abertas:** (1) gravação por `SETUP1.EXE`/ação de instalação; (2) gravação por outro executável não versionado; (3) chave criada manualmente por instalador/administrador; (4) artefato de outra versão/produto; (5) dado legado que o Sorteio apenas consulta. Não há evidência suficiente para escolher entre elas.
+
+**Próximo passo P0:** extrair e analisar estaticamente `SETUP1.EXE` e `ST6UNST.EXE` sem executar; procurar scripts, tabelas de instalação e strings de `META.INI`, `BINGO`, `Cliente`, `SaveSetting` e APIs de perfil/registro. Em paralelo, obter inventário de outros executáveis da distribuição original. Não criar valor de Registro nem simular produtor sem evidência.
+
+### REV12 — limites da equivalência CRIPTO
+
+A evidência estática fecha os argumentos hexadecimais dos oito call-sites de `IniVarConexao`: todos usam XOR sem pré-decodificação/pós-codificação hexadecimal. Isso ainda **não** certifica equivalência byte a byte entre VB6 e Python. O teste de referência deve comparar as três rotinas em ambiente Windows com `MSVBVM60.DLL` e code page controlada, cobrindo ASCII, caracteres acentuados representáveis na ACP, caracteres não representáveis, bytes acima de `0x7F` e chaves de comprimentos distintos. Até executar esse teste no runtime, a implementação Python é uma reprodução algorítmica provável, não equivalência certificada.
