@@ -679,3 +679,78 @@ Isso prova reutilização do mesmo conjunto de helpers por diversas rotinas do r
 Correção de rigor: o relatório anterior dizia que `0x660D6415` “retorna DWORD da tabela em `table + index*0x14 + 0x1C`”. Essa descrição do cálculo permanece correta, mas o caminho completo passa pelo provedor global e pelos helpers `0x6600B161/0x6600B17C`; não é uma leitura direta de uma tabela autônoma.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
+## 20. REV32-AK — origem TLS do contexto consultado pelo EVENT_SINK
+
+Base: `capstone.asm`, imports PE e referências cruzadas locais do `recovery-MSVBVM60-DLL-disassembly.zip`. Esta seção corrige expressamente a descrição anterior de `0x6610EE7C` como ponteiro de provedor global.
+
+### 20.1 Correção de identidade: `0x6610EE7C` é índice TLS
+
+A tabela de importações resolve os slots:
+
+| IAT | Import |
+|---|---|
+| `0x6600119C` | `KERNEL32!TlsAlloc` |
+| `0x660010B8` | `KERNEL32!TlsGetValue` |
+| `0x66001194` | `KERNEL32!TlsSetValue` |
+| `0x66001198` | `KERNEL32!TlsFree` |
+
+Em `0x660062B8`, o runtime compara `[0x6610EE7C]` com `-1`; se ainda não houver índice, chama `TlsAlloc` e grava o retorno no global. Portanto, `0x6610EE7C` é o índice TLS compartilhado do runtime, não o endereço de um objeto/provedor.
+
+### 20.2 Criação e instalação do estado por thread
+
+`0x660062B8` é o caminho de obtenção/garantia do contexto corrente:
+
+1. Garante que o índice TLS esteja alocado (`TlsAlloc`, `0x6600119C`).
+2. Chama `TlsGetValue(index)`.
+3. Se não existir valor para a thread corrente, aloca `0xA8` bytes por `0x6600653D`.
+4. Executa `TlsSetValue(index, esi)` em `0x6600633C..0x66006349`, instalando o bloco recém-alocado para a thread.
+5. Chama `0x66006581` para registrar o bloco numa lista auxiliar: o nó alocado tem 0x0C bytes, guarda o bloco em `+0`, o thread ID em `+4` e o elo anterior em `+8`; o head é mantido em `[0x6610EFAC]`.
+6. Inicializa recursos lazy do bloco: `+0x1C` via `0x660065DD` e `+0x20` via `0x66006614`; atualiza também `+0x70` e flags em `+0x30`.
+
+Se `TlsGetValue` já retorna um bloco, o caminho reutiliza esse bloco em vez de alocar outro. `0x66006289` é um wrapper que chama `0x660062B8` com flag 1.
+
+### 20.3 Consumidor exato pelo helper `0x6600B161`
+
+A sequência de `0x6600B161` é agora semanticamente determinada pela IAT:
+
+```asm
+6600B161  push dword ptr [0x6610EE7C] ; índice TLS
+6600B167  call dword ptr [0x660010B8] ; TlsGetValue(index)
+6600B16D  push dword ptr [esp+4]      ; argumento do chamador
+6600B171  push dword ptr [eax+0x18]   ; membro +0x18 do bloco TLS da thread
+6600B174  call 0x6600B17C
+6600B179  ret 4
+```
+
+Logo, `0x6600B161` não busca um provedor global: obtém o bloco TLS da thread atual e encaminha o ponteiro armazenado em `thread_context+0x18` para `0x6600B17C`. O helper `0x6600B17C` opera sobre esse ponteiro e sobre o argumento (comparação com `subobject_descriptor+8` no caminho principal).
+
+### 20.4 Objeto auxiliar de 0x18C e limite da associação
+
+Outra trilha relevante aparece em `0x660EA7A0`/`0x660EA815`: depois de garantir o contexto via `0x660062B8`, o código consulta o mesmo TLS e pode alocar um objeto de `0x18C` bytes. `0x660EA815` inicializa esse objeto com vtable `0x66030100`, grava o bloco TLS em `object+0x40` e grava o objeto em `tls_context+0x24`. O código também usa `tls_context+0x28` como estado/contador nessa sequência.
+
+Isso demonstra uma associação de objeto auxiliar ao bloco TLS em `+0x24`; **não** demonstra que esse objeto seja o ponteiro lido em `tls_context+0x18` por `0x6600B161`. Os offsets `+0x18` e `+0x24` devem permanecer distintos até que um produtor direto do primeiro seja localizado.
+
+### 20.5 Liberação do índice TLS e limpeza
+
+`0x6600E0F8` executa `TlsFree([0x6610EE7C])`, grava `-1` no global e chama rotinas de limpeza `0x6600E129`, `0x6600E147` e `0x6600E155`; também zera `[0x6610EE80]` e `[0x6610EE84]`. O caminho `0x6600DF99` limpa recursos do contexto de uma thread: libera membros `+0x20` e `+0x1C`, atualiza a lista/estado e libera o bloco por `0x6600CEB5`.
+
+A leitura estática confirma o ciclo de alocação do índice TLS, criação/instalação de valor por thread e liberação do índice no caminho global de encerramento. A ordem de execução em todos os cenários de encerramento ainda depende de validação dinâmica.
+
+### 20.6 Matriz de evidência e próxima busca
+
+| Questão | Estado |
+|---|---|
+| `[0x6610EE7C]` é índice TLS | **Confirmado pela IAT e TlsAlloc** |
+| `0x6600B161` obtém o valor TLS da thread atual | **Confirmado por TlsGetValue** |
+| `0x660062B8` cria e instala bloco TLS de 0xA8 quando ausente | **Confirmado por HeapAlloc/TlsSetValue** |
+| Lista auxiliar por thread em `[0x6610EFAC]` | **Confirmado em `0x66006581`** |
+| `tls_context+0x24` recebe objeto auxiliar de 0x18C | **Confirmado em `0x660EA815`** |
+| Produtor de `tls_context+0x18` consumido por `0x6600B161` | **Pendente** |
+| Identidade do objeto em `tls_context+0x18` com wrapper EVENT_SINK | **Pendente** |
+| Ligação do contexto TLS aos seis callbacks de AlteraConfig | **Pendente** |
+
+Próxima busca REV32-AL: localizar todos os produtores de escrita em `tls_context+0x18`, reconstruir o layout do bloco TLS de 0xA8 bytes e acompanhar o ponteiro até os acessores `0x660D6415/6433/6442/645B`. Em paralelo, verificar se `0x660EA815` ou seus consumidores compartilham o descritor de eventos, sem equiparar os membros `+0x18` e `+0x24`.
+
+Correção de rigor: qualquer trecho anterior deste relatório que descreva `[0x6610EE7C]` como “objeto global/provedor” deve ser lido com esta correção: é o índice TLS; o objeto de contexto é o valor retornado por `TlsGetValue` para a thread corrente.
+
+`modPersistencia.bas` permanece preservado e sem alterações.
