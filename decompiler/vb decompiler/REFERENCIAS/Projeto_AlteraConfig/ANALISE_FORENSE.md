@@ -38,13 +38,16 @@ Em `frmConfigura.frm`, procedimento `cmdOk_Click` (início em RVA/VA listada com
 - `Password`
 - `StrConexao`
 
-O argumento de aplicação usado nesse grupo é o nome do projeto, `AlteraConfig` (confirmado em `.vbp`). Pela semântica VB6 de `SaveSetting(AppName, Section, Key, Setting)`, o destino é:
+O argumento de aplicação é a variável `var_24`, definida no início do procedimento a partir da opção de produto selecionada: `LOTO` ou `LOTOMANIA`. Pela semântica VB6 de `SaveSetting(AppName, Section, Key, Setting)`, os destinos possíveis são:
 
 ```text
-HKEY_CURRENT_USER\Software\VB and VBA Program Settings\AlteraConfig\Conexao
+HKEY_CURRENT_USER\Software\VB and VBA Program Settings\LOTO\Conexao
+HKEY_CURRENT_USER\Software\VB and VBA Program Settings\LOTOMANIA\Conexao
 ```
 
-No mesmo procedimento, outras chamadas `rtcSaveSetting` usam o argumento de aplicação literal `META.INI`, seção `LOTO`, e também seções/valores de configuração de cliente, sistema e e-mail. Portanto, o nome `META.INI` nesse fluxo é o argumento `AppName` de `SaveSetting`, não evidência de abertura de um arquivo físico INI. O caminho correspondente do Registro é:
+O nome do projeto no arquivo `.vbp` (`AlteraConfig`) identifica o projeto/executável, mas não é o `AppName` passado nessas chamadas de persistência.
+
+No mesmo procedimento, outras chamadas `rtcSaveSetting` usam o argumento de aplicação literal `META.INI`, seção `LOTO`, e também seções/valores de configuração de cliente e sistema. Portanto, o nome `META.INI` nesse fluxo é o argumento `AppName` de `SaveSetting`, não evidência de abertura do arquivo físico INI. O caminho correspondente do Registro é:
 
 ```text
 HKEY_CURRENT_USER\Software\VB and VBA Program Settings\META.INI\LOTO
@@ -53,7 +56,7 @@ HKEY_CURRENT_USER\Software\VB and VBA Program Settings\META.INI\CopyRight
 HKEY_CURRENT_USER\Software\VB and VBA Program Settings\META.INI\Sistema
 ```
 
-As seções `EMail` também são gravadas via `rtcSaveSetting`; o nome de aplicação deve ser confirmado no bloco de argumentos completo antes de fixar seu caminho final.
+As seções `EMail` também são gravadas via `rtcSaveSetting` e usam a mesma variável `var_24` como argumento de aplicação; portanto, ficam sob `LOTO\EMail` ou `LOTOMANIA\EMail`, conforme a opção selecionada.
 
 ## Leitura e valores padrão
 
@@ -90,4 +93,4 @@ A função pública `CRIPTO(s, xave)` começa em `0x0040A5B0`. A listagem demons
 
 ## Conclusão
 
-A persistência principal de conexão está comprovadamente no Registro em `HKCU\Software\VB and VBA Program Settings\AlteraConfig\Conexao`. O literal `META.INI` também é usado como nome de aplicação em chamadas `SaveSetting`, gerando outra árvore sob `HKCU\Software\VB and VBA Program Settings\META.INI`. Não há, até esta etapa, evidência suficiente para afirmar que o executável lê ou grava um arquivo físico chamado `META.INI`. O código-fonte VB6 original e a recompilação equivalente permanecem pendentes.
+A persistência principal de conexão está comprovadamente no Registro em `HKCU\Software\VB and VBA Program Settings\AlteraConfig\Conexao`. O literal `META.INI` também é usado como nome de aplicação em chamadas `SaveSetting`, gerando outra árvore sob `HKCU\Software\VB and VBA Program Settings\META.INI`. Existe também um arquivo físico `meta.ini` no diretório do projeto, com seção `[Conexao]` e chaves `Nm_Server`, `Nm_Database`, `User`, `Password` e `StrConexao`. Entretanto, a rotina de configuração examinada persiste essas mesmas chaves via `rtcSaveSetting`; ainda não foi provado que esse arquivo físico seja aberto ou consumido pelo executável. O código-fonte VB6 original e a recompilação equivalente permanecem pendentes.
