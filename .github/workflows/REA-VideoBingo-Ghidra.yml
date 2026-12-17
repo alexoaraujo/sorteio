@@ -22,6 +22,7 @@ jobs:
       REA_GHIDRA_STARTUP_TIMEOUT_MS: 1800000
       GHIDRA_HEADLESS_MAXMEM: 4G
       REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: 120
+      REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS: 12000
     steps:
       - name: Checkout decompiler branch
         uses: actions/checkout@v4
@@ -98,17 +99,16 @@ jobs:
           cp -- "$target" "${RUNNER_TEMP}/rea-videobingo-ghidra/VideoBingo.dll"
           sha256sum "$target" | tee "${RUNNER_TEMP}/rea-videobingo-ghidra/source-sha256.txt"
           git rev-parse HEAD > "${RUNNER_TEMP}/rea-videobingo-ghidra/source-commit.txt"
-          stat --printf='size_bytes=%s\n' "$target" > "${RUNNER_TEMP}/rea-videobingo-ghidra/source-size.txt"
+          stat --printf='size_bytes=%s\\n' "$target" > "${RUNNER_TEMP}/rea-videobingo-ghidra/source-size.txt"
 
       - name: Ghidra native overview
-        id: overview
         shell: bash
         run: |
           set +e
           target="${RUNNER_TEMP}/rea-videobingo-ghidra/VideoBingo.dll"
           rea analyze "$target" --provider ghidra --json > "${RUNNER_TEMP}/rea-videobingo-ghidra/native-overview.json" 2> "${RUNNER_TEMP}/rea-videobingo-ghidra/native-overview.stderr"
           status=$?
-          printf '%s\n' "$status" > "${RUNNER_TEMP}/rea-videobingo-ghidra/native-overview.exit-code.txt"
+          printf '%s\\n' "$status" > "${RUNNER_TEMP}/rea-videobingo-ghidra/native-overview.exit-code.txt"
           if [ "$status" -ne 0 ]; then exit "$status"; fi
 
       - name: Decompile COM entry points
@@ -120,7 +120,7 @@ jobs:
           for symbol in DllGetClassObject DllCanUnloadNow DllRegisterServer DllUnregisterServer; do
             rea decompile "$target" "$symbol" --provider ghidra --json > "$out/decompile-${symbol}.json" 2> "$out/decompile-${symbol}.stderr"
             status=$?
-            printf '%s\n' "$status" > "$out/decompile-${symbol}.exit-code.txt"
+            printf '%s\\n' "$status" > "$out/decompile-${symbol}.exit-code.txt"
           done
           exit 0
 
@@ -135,7 +135,7 @@ jobs:
           printf '%s\\n' "$status" > "${RUNNER_TEMP}/rea-videobingo-ghidra/decompile-all.exit-code.txt"
           if [ "$status" -ne 0 ]; then exit "$status"; fi
 
-      - name: Capture dossiers for database and business-critical routines
+      - name: Capture expanded dossiers for database and business-critical routines
         shell: bash
         run: |
           set +e
@@ -164,9 +164,10 @@ jobs:
 
           The target is analyzed from a temporary copy. The repository DLL is not modified.
           Ghidra 12.2 is admitted by current REA releases and requires JDK 25.
-          The Ghidra 12.2.0 release has documented decompiler limitations; review the
-          provider diagnostics and function-level evidence before treating pseudocode as
-          authoritative. Static decompilation is not original VB6 source recovery.
+          Value-flow operation budget is raised to 12,000 for the focused dossiers.
+          Review each dossier's limits_reached and omitted counts; a larger budget does
+          not by itself establish complete data-flow coverage. Static decompilation is
+          not original VB6 source recovery.
           EOF
 
       - name: Upload Ghidra evidence
