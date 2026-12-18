@@ -1014,7 +1014,7 @@ A coincidência do offset `+0x10` não estabelece identidade estrutural. O nó d
 
 ### 24.5 Relação com EVENT_SINK e os seis callbacks
 
-O caminho `0x660092AB` usa metadados e descritores de interface e prepara entradas de stride `0x14), mas não foi encontrada uma ligação direta entre esse nó e:
+O caminho `0x660092AB` usa metadados e descritores de interface e prepara entradas de stride `0x14`, mas não foi encontrada uma ligação direta entre esse nó e:
 - a tabela de descritores lida por `EVENT_SINK_Invoke` (`0x660C98FE`);
 - os cookies de `IConnectionPoint::Advise`;
 - os seis thunks de callback do AlteraConfig.
@@ -1033,7 +1033,7 @@ Assim, o produtor de `record+0x10` está **confirmado**, mas a associação com 
 | Produtor da região de stride `0x0C` | **Pendente** |
 | Ligação com EVENT_SINK/cookies/seis callbacks | **Não demonstrada** |
 
-Próximo passo: fechar a rotina de alocação/liberação `0x6600653D` e o destrutor `0x6600D011), reconstruir a proveniência das entradas de stride `0x14) copiadas por `0x660092AB), e rastrear separadamente o buffer stride `0x0C) consumido por `0x6600B240`.
+Próximo passo: fechar a rotina de alocação/liberação `0x6600653D` e o destrutor `0x6600D011), reconstruir a proveniência das entradas de stride `0x14) copiadas por `0x660092AB), e rastrear separadamente o buffer stride `0x0C` consumido por `0x6600B240`.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
 
@@ -1067,11 +1067,11 @@ O ciclo de vida da lista TLS está agora sustentado por:
 - busca/remoção por chave em `0x6600CFB0) e `0x660D6337);
 - liberação em `0x6600D011) e retorno ao alocador em `0x6600CEB5).
 
-Isto fecha o ciclo de vida dos nós da lista, mas **não** fecha a origem da região stride `0x0C) percorrida por `0x6600B240). Também não prova que os nós sejam wrappers EVENT_SINK nem que representem os seis callbacks do AlteraConfig.
+Isto fecha o ciclo de vida dos nós da lista, mas **não** fecha a origem da região stride `0x0C` percorrida por `0x6600B240`. Também não prova que os nós sejam wrappers EVENT_SINK nem que representem os seis callbacks do AlteraConfig.
 
 ### 25.4 Próximo passo — REV32-AQ
 
-Rastrear quem inicializa e preenche a região stride `0x0C) antes do lookup em `0x6600B240), identificando os escritores dos campos `+0), `+4) e `+8), além do responsável por zerar/liberar o buffer. Em paralelo, seguir a proveniência dos dados que `0x660092AB` copia para suas entradas de stride `0x14), sem misturar as duas estruturas.
+Rastrear quem inicializa e preenche a região stride `0x0C` antes do lookup em `0x6600B240`, identificando os escritores dos campos `+0`, `+4` e `+8`, além do responsável por zerar/liberar o buffer. Em paralelo, seguir a proveniência dos dados que `0x660092AB` copia para suas entradas de stride `0x14`, sem misturar as duas estruturas.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
 
@@ -1081,7 +1081,7 @@ Rastrear quem inicializa e preenche a região stride `0x0C) antes do lookup em `
 ### 26.1 Correção da interpretação do argumento `flag`
 
 A releitura integral do fluxo `0x6600B240` e do bloco `0x66020831..0x66020896` exige corrigir a conclusão simplificada de REV32-AM. `flag=1` **não** força sempre o caminho especial:
-- se `index < 0x100`, o fluxo salta diretamente para `0x6600B257), o mesmo caminho-base usado quando `flag=0);
+- se `index < 0x100`, o fluxo salta diretamente para `0x6600B257`, o mesmo caminho-base usado quando `flag=0`;
 - se `index >= 0x100), consulta `0x6600A0F3`;
 - se o indicador retornado for zero, também volta ao caminho-base;
 - somente se `index >= 0x100` e o indicador for diferente de zero chama `0x6600CDDB3` com código 5 e segue o caminho especial.
@@ -1115,5 +1115,56 @@ Quando a condição especial se confirma, `0x660CDDB3` (código 5) prepara o est
 | Associação a EVENT_SINK/seis callbacks | **Não demonstrada** |
 
 Próxima etapa: localizar stores para `context+8` e para o WORD `context+0x0C`, identificar quem aloca/preenche/libera o array de 12 bytes e mapear os callsites que constroem o contexto TLS. A investigação do caminho especial deve permanecer separada até resolver o contrato de retorno de `0x6600CDDB3`.
+
+`modPersistencia.bas` permanece preservado e sem alterações.
+
+
+## 27. REV32-AR — produtor confirmado do array TLS de stride 0x0C
+
+### 27.1 Produtor e callsite
+
+O produtor do array-base foi localizado em `0x660D3F63`, chamado diretamente por `0x660D3B7C`. A rotina:
+1. obtém o contexto corrente em `[TLS+0x18]);
+2. lê a capacidade WORD em `context+0x0C) e o ponteiro do array em `context+8);
+3. percorre os slots com stride `0x0C), procurando o primeiro cujo WORD em `entry+0) seja zero;
+4. se não houver slot livre, solicita um novo bloco para `(capacidade+8)*0x0C) bytes via `0x660D13E9), atualiza `context+8) e aumenta a capacidade em oito slots;
+5. grava a nova entrada no slot selecionado.
+
+Isto fecha o produtor do array normal. O valor de `context+0x0C) é **capacidade alocada em slots**, não necessariamente o número de entradas ativas: o produtor procura slots vazios dentro da capacidade e só aumenta a capacidade quando todos estão ocupados.
+
+### 27.2 Layout confirmado de cada entrada
+
+O bloco final de escrita em `0x660D3FF1..0x660D4001) confirma:
+- `entry+0): WORD identificador/índice recebido no segundo argumento;
+- `entry+4): DWORD do primeiro argumento;
+- `entry+8): DWORD do terceiro argumento.
+
+O WORD zero em `entry+0) é o marcador de slot livre. O lookup em `0x66020851..0x66020896) lê os mesmos campos e usa `entry+8) como resultado. Quando chamado com modo de consumo, zera o WORD inicial, devolvendo o slot ao conjunto de livres.
+
+### 27.3 Crescimento do array
+
+`0x660D13E9` encaminha a realocação ao método do alocador privado em `[0x6610E688]), slot vtable `+0x10). A chamada recebe o ponteiro antigo e o novo tamanho; o produtor instala o ponteiro retornado em `context+8). O crescimento é em blocos de oito entradas, cada uma com 12 bytes.
+
+### 27.4 Ciclo de vida ainda pendente
+
+Está confirmado:
+- alocação inicial do contexto de 0x1C bytes em `0x660066D3);
+- instalação do contexto em `TLS+0x18);
+- alocação/realocação do array por `0x660D3F63) e `0x660D13E9);
+- liberação lógica de slots pelo zero em `entry+0).
+
+Ainda falta identificar o ponto de teardown que libera o array apontado por `context+8) e o próprio contexto de 0x1C bytes. A limpeza geral do bloco TLS em `0x6600DF99) e `0x6600E17C) não basta, isoladamente, para provar que libera esse array específico.
+
+### 27.5 Relação com a lista `record+0x10) e EVENT_SINK
+
+O array stride `0x0C) e a lista encadeada em `record+0x10) são estruturas diferentes:
+- array: slots fixos de 12 bytes, capacidade em `context+0x0C), ponteiro em `context+8);
+- lista: nós variáveis alocados com `0x18 + 20*n), link no DWORD inicial e head em `record+0x10).
+
+Nenhum dos dois foi associado diretamente ao wrapper EVENT_SINK de 24 bytes, aos cookies Advise ou aos seis callbacks do AlteraConfig.
+
+### 27.6 Próximo passo — REV32-AS
+
+Rastrear o teardown do contexto TLS: localizar quem zera/libera `context+8), quem libera o objeto de 0x1C bytes instalado em `TLS+0x18), e se há um caminho de cleanup parcial ao substituir o array. Em paralelo, mapear os três argumentos de `0x660D3F63) nos callsites e confirmar a semântica de cada chave/valor a partir dos produtores.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
