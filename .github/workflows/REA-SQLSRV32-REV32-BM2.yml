@@ -1,0 +1,44 @@
+name: SQLSRV32 REV32-BM2 connection keyword table
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - '.github/workflows/REA-SQLSRV32-REV32-BM2.yml'
+      - 'decompiler/33_ALTERACONFIG/sqlsrv32_keyword_table.py'
+      - 'decompiler/MDAC_TYP_extraido/internos/externo/mdacone/SQLSRV32.DLL'
+
+permissions:
+  contents: read
+
+jobs:
+  decode-keyword-table:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Decode exact connection keyword table
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/sqlsrv32-keywords"
+          mkdir -p "$out"
+          python decompiler/33_ALTERACONFIG/sqlsrv32_keyword_table.py \
+            decompiler/MDAC_TYP_extraido/internos/externo/mdacone/SQLSRV32.DLL "$out"
+          sha256sum decompiler/MDAC_TYP_extraido/internos/externo/mdacone/SQLSRV32.DLL > "$out/source-sha256.txt"
+          git rev-parse HEAD > "$out/source-commit.txt"
+      - name: Upload keyword table evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlsrv32-rev32-bm2-keywords-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sqlsrv32-keywords/
+          if-no-files-found: warn
+          retention-days: 30
