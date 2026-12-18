@@ -71,20 +71,27 @@ Os dois call sites pertencem a blocos executáveis com prólogos e epílogos pr�
 - `DAT_753d5510`: slot de importação de `MSVCRT.wcscpy`. Isso identifica a chamada indireta após a atualização de `this+8` como cópia de string Unicode, não como método COM.
 - `DAT_753d5518`: slot de importação de `MSVCRT.wcslen`. Isso identifica o cálculo do comprimento da string nos dois blocos.
 - `DAT_753d5430`: slot de importação de `OLEAUT32.dll` pelo ordinal 201, identificado como `SetErrorInfo` nas tabelas de exports consultadas. Nos blocos examinados, o código passa dois argumentos zero (`SetErrorInfo(0, NULL)`), compatível com a limpeza da informação de erro da thread.
-- `DAT_753e24b8`: ponteiro para um objeto alocador interno da própria DLL, não identificado como `IMalloc`. Seu construtor em `FUN_7537eafb` instala a vtable `0x753d87e0` e inicializa o contador; a entrada `+0x0C` é usada como alocação e `+0x14` como liberação nos call sites observados.
-- `DAT_753e2494`: ponteiro separado obtido por chamada a `CoGetMalloc(1, &DAT_753e2494)`; não deve ser confundido com `DAT_753e24b8`.
+- `DAT_753e24b8`: instância de uma implementação interna de `IMalloc`. A vtable em `0x753d87e0` implementa os slots padrão de `IUnknown` e `IMalloc`; o método `QueryInterface` compara explicitamente os IIDs de `IUnknown` e `IMalloc`, incluindo o GUID `00000002-0000-0000-C000-000000000046`. O construtor `FUN_7537eafb` instala essa vtable e inicializa a referência em 1.
+- `DAT_753e2494`: ponteiro separado obtido por chamada a `CoGetMalloc(1, &DAT_753e2494)`, isto é, o alocador COM do contexto de memória 1. Não deve ser confundido com a instância de implementação própria em `DAT_753e24b8`.
 
-### 5.1 Evidência estrutural do alocador interno
+### 5.1 Evidência estrutural da implementação IMalloc
 
 - `FUN_7537eae7` atribui a `DAT_753e24b8` o objeto criado por `FUN_7537eafb`.
-- `FUN_7537eafb` chama `FUN_7537eb19`, instala a vtable `0x753d87e0` e inicializa o campo de referência em `+0x04` com 1.
-- A entrada de vtable em `+0x0C` aponta para `FUN_753714e1`, que encaminha a alocação para `FUN_753713bf`.
-- A entrada em `+0x14` aponta para `FUN_75371c8f`, que encaminha a liberação para `FUN_75371ca1`.
-- A rotina de inicialização separada chama `CoGetMalloc` com contexto 1 e grava o resultado em `DAT_753e2494`. Esse ponteiro é liberado no fluxo de encerramento, separado do objeto `DAT_753e24b8`.
+- `FUN_7537eafb` chama `FUN_7537eb19(8)`, instala a vtable `0x753d87e0` e inicializa o contador de referência em `+0x04` com 1.
+- O método em `0x753b4dad` é `QueryInterface`: compara o IID recebido com `DAT_753da318` e `DAT_753da398`. Os bytes das constantes são, respectivamente, IID_IUnknown `00000000-0000-0000-C000-000000000046` e IID_IMalloc `00000002-0000-0000-C000-000000000046`.
+- O slot `+0x04` aponta para `0x7537f267`, que incrementa o contador em `this+4` por `FUN_753716da` (AddRef).
+- O slot `+0x08` aponta para `FUN_75389c63`, que decrementa o contador por `FUN_75371c59` e, ao atingir zero, chama o destrutor pelo slot `+0x24` (Release).
+- O slot `+0x0C` aponta para o thunk `0x753714e1`, que chama `FUN_753713bf(DAT_753e2af8, 0, tamanho)` (Alloc).
+- O slot `+0x10` aponta para `0x75381260`, thunk para `FUN_75381276`, que usa `HeapReAlloc` no heap associado ao bloco (Realloc).
+- O slot `+0x14` aponta para o thunk `0x75371c8f`, que chama `FUN_75371ca1(DAT_753e2af8, ponteiro)` (Free).
+- O slot `+0x18` aponta para `0x753b4d8e`, que retorna `0xFFFFFFFF` (GetSize não disponível para os blocos consultados).
+- O slot `+0x1C` aponta para `0x753b4d94`, que retorna 0 para ponteiro nulo e `0xFFFFFFFF` para não nulo (DidAlloc, sem classificação positiva individual).
+- O slot `+0x20` aponta para `0x753b4d9f`, que encaminha para `FUN_753b4eb5` (HeapMinimize).
+- A rotina de inicialização separada chama `CoGetMalloc(1, &DAT_753e2494)`; esse é o alocador COM obtido do sistema, separado da implementação própria `DAT_753e24b8`.
 
-Essa evidência sustenta a classificação de `DAT_753e24b8` como alocador interno com interface baseada em vtable. Não prova compatibilidade binária com `IMalloc` nem identidade COM; a semelhança dos slots é insuficiente para essa conclusão.
+A combinação do IID_IMalloc literal no QueryInterface com os slots padrão e a semântica dos métodos comprova que `DAT_753e24b8` implementa a interface COM `IMalloc`; não é apenas uma vtable parecida.
 
-A identificação dos slots `DAT_753d5510` e `DAT_753d5518` foi cruzada com a tabela de importação PE: ambos pertencem a `MSVCRT.dll`, respectivamente `wcscpy` e `wcslen`. O slot `DAT_753d5430` pertence a `OLEAUT32.dll` e importa ordinal 201, identificado como `SetErrorInfo`. A função é chamada com `(0, NULL)` nos blocos examinados. O objeto `DAT_753e24b8` é uma estrutura alocadora interna com vtable em `0x753d87e0`; sua identidade pública não foi estabelecida. A presença de outras chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo.
+A identificação dos slots `DAT_753d5510` e `DAT_753d5518` foi cruzada com a tabela de importação PE: ambos pertencem a `MSVCRT.dll`, respectivamente `wcscpy` e `wcslen`. O slot `DAT_753d5430` pertence a `OLEAUT32.dll` e importa ordinal 201, identificado como `SetErrorInfo`. A função é chamada com `(0, NULL)` nos blocos examinados. A vtable de `DAT_753e24b8` e seu QueryInterface confirmam a implementação de `IMalloc`. A presença de outras chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo.
 
 ## 6. Consequência para a auditoria
 
@@ -114,8 +121,9 @@ Não se afirma que os dois blocos sejam métodos públicos de uma interface espe
 | Bloco contenedor em `0x753b646d` | Limite inferido por prólogo/epílogo |
 | Caminho de importação INI | Confirmado estaticamente |
 | Caminho de exportação INI | Confirmado estaticamente |
-| Vtable do alocador interno em 0x753d87e0 | Identificada estruturalmente; métodos +0x0C/+0x14 usados para alocar/liberar |
-| Contrato público do alocador interno | Não resolvido |
+| Implementação IMalloc em 0x753e24b8 | Confirmada por IID_IMalloc, QueryInterface e slots da vtable |
+| Vtable IMalloc em 0x753d87e0 | Slots 0x00–0x20 mapeados; extensões internas a partir de 0x24 |
+| DAT_753e2494 | IMalloc do sistema obtido por CoGetMalloc(1) |
 | Nome público dos dois blocos | Não resolvido |
 | Uso direto por Sorteio/Gerencial | Não demonstrado |
 
