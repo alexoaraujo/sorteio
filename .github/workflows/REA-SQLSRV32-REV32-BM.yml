@@ -62,7 +62,11 @@ jobs:
           out="${RUNNER_TEMP}/rea-sqlsrv32"
           mkdir -p "$out"
           rea --version | tee "$out/rea-version.txt"
+          set +e
           rea doctor --json > "$out/rea-doctor.json"
+          doctor_status=$?
+          set -e
+          printf '%s\\n' "$doctor_status" > "$out/rea-doctor.exit-code.txt"
           rea providers --json > "$out/rea-providers.json"
           node -e '
             const fs=require("node:fs");
