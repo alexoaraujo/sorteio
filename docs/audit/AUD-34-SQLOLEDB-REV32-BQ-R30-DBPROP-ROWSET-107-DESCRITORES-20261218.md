@@ -109,4 +109,8 @@ As fontes públicas são usadas para nomear IDs padronizados; a presença dos va
 2. Mapear os flags inferiores 0x01/0x02/0x04/0x08/0x10/0x20 para os estados dos registros 0x28.
 3. Relacionar os 22 IDs rowset aos descritores intermediários e aos callbacks/produtores que preenchem os campos de estado.
 4. Continuar a busca do leitor final de +0x28, sem usar o leitor do layout alternativo +0x18 como substituto.
-\n\n## 8. Errata de contagem\n\nA leitura completa do bloco de cabeçalhos e o fluxo de controle de FUN_7537697a demonstram sete perfis. Além dos cinco primeiros (subtotal 107), existem os perfis 5 e 6, nas listas 0x753d93a8 e 0x753d9350, com 22 descritores cada. A contagem integral é 151. O título e as referências ao subtotal devem ser lidos à luz desta errata.\n
+
+
+## 8. Errata de contagem
+
+A leitura completa do bloco de cabeçalhos e o fluxo de controle de FUN_7537697a demonstram sete perfis. Além dos cinco primeiros (subtotal 107), existem os perfis 5 e 6, nas listas 0x753d93a8 e 0x753d9350, com 22 descritores cada. A contagem integral é 151. O título e as referências ao subtotal devem ser lidos à luz desta errata.
