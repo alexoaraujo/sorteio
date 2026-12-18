@@ -84,7 +84,7 @@ def main():
     with (out / "odbc-api-pointer-table.tsv").open("w") as f:
         f.write("group\tindex\tpair_va\tfunction_pointer_slot_va\texport_name_va\texport_name\tinitial_slot_value\n")
         for r in rows:
-            f.write("\t".join(r[k] for k in ["group","index","pair_va","function_pointer_slot_va","export_name_va","export_name","initial_slot_value"]) + "\n")
+            f.write("\t".join(str(r[k]) for k in ["group","index","pair_va","function_pointer_slot_va","export_name_va","export_name","initial_slot_value"]) + "\n")
     print(json.dumps({"sha256":digest,"table_a_entries":sum(x["group"]=="table_a" for x in rows),
                       "table_b_entries":sum(x["group"]=="table_b" for x in rows),
                       "total_entries":len(rows),"names":[x["export_name"] for x in rows]},indent=2))
