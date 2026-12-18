@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-18",
-  "observed_commit": "d2faa035a787c745033eefe9603347b05b09c51c",
+  "observed_commit": "17790289bd6ad4a88d2647150d5360c08a3140dc",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -1256,7 +1256,9 @@
       "value_flow_truncated": 0,
       "unresolved_calls_in_dossiers": 73,
       "report": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
-      "compile_smoke": "BLOCKED_MISSING_VERIFIED_LICENSED_VB6_COMPILER_AND_ISOLATED_WINDOWS_VM"
+      "compile_smoke": "BLOCKED_MISSING_VERIFIED_LICENSED_VB6_COMPILER_AND_ISOLATED_WINDOWS_VM",
+      "cripto_callsite_status": "NOT_FOUND_IN_24_PSEUDOCODE_EXPORTS",
+      "connection_runtime_test": "NOT_EXECUTED"
     },
     "VideoBingo.dll": {
       "state": "PARTIAL",
@@ -1273,7 +1275,15 @@
       "focused_dossiers": 6,
       "value_flow_truncated": 0,
       "unresolved_calls_in_dossiers": 221,
-      "report": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md"
+      "report": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
+      "server_schema": {
+        "source": "decompiler/17_BASE_CONHECIMENTO/DBBINGO_MDF_SCHEMA_AUDIT.md",
+        "status": "METADATA_ONLY_NO_PROCEDURE_BODIES",
+        "tables": 177,
+        "columns": 1279,
+        "sqlserver": "2008 R2",
+        "source_sha256": "4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af"
+      }
     },
     "MSVBVM60.DLL": {
       "state": "IN_PROGRESS",
@@ -1288,7 +1298,8 @@
         "0x660ecb25",
         "0x660ecda0",
         "0x660ece92"
-      ]
+      ],
+      "analysis_status": "GHIDRA_RUNTIME_OVERVIEW_IN_PROGRESS"
     }
   },
   "latest_checkpoints": {
