@@ -10,27 +10,27 @@
 
 ## 1. Resultado desta rodada
 
-A rodada R23 confirmou a estrutura de campos dos 107 descritores e ampliou a separação entre referências reais aos bitmaps e referências incidentais ao mesmo deslocamento em outras classes.
+A rodada R23 confirmou a estrutura de campos dos 151 descritores (o subtotal histórico de 107 cobre apenas os cinco primeiros perfis) e ampliou a separação entre referências reais aos bitmaps e referências incidentais ao mesmo deslocamento em outras classes.
 
 O formato estrutural sustentado para cada descritor DWORD é:
 
 | Bits | Extração | Uso comprovado |
 |---|---|---|
 | 31..20 | `descriptor >> 20` | índice do registro, multiplicado por stride `0x28` |
-| 19..8 | `(descriptor >> 8) & 0xFFF` | campo intermediário encaminhado/armazenado no descritor; sem nome semântico comprovado |
+| 19..8 | `(descriptor >> 8) & 0xFFF` | campo intermediário encaminhado/armazenado no descritor; ID de propriedade OLE DB; os 22 valores são nomeados em AUD-34 como DBPROP_* de DBPROPSET_ROWSET |
 | 7..0 | `descriptor & 0xFF` | opções/flags; bits `0x01`, `0x02`, `0x04`, `0x08` dirigem ramos e `0x30` é encaminhado como parâmetro de opções a `FUN_75387424` |
 
 Os valores intermediários distintos observados nas listas já recuperadas incluem:
 
 `0x06c, 0x02a, 0x07f, 0x082, 0x085, 0x086, 0x00e, 0x012, 0x015, 0x013, 0x043, 0x057, 0x058, 0x059, 0x05a, 0x063, 0x066, 0x084, 0x0bc, 0x0ef, 0x0ee, 0x02f`.
 
-A extração separa inequivocamente os três campos numéricos, mas **não autoriza atribuir nomes como propriedade, tipo, ordinal ou atributo ao campo intermediário**. Isso depende da correlação com os consumidores de `FUN_75387424` e com os metadados associados.
+A extração separa inequivocamente os três campos numéricos, mas **o campo intermediário é agora identificado como dwPropertyID OLE DB; ver AUD-34**. Isso depende da correlação com os consumidores de `FUN_75387424` e com os metadados associados.
 
 ## 2. Contrato de processamento dos descritores
 
 Em `FUN_75376ae9(this, group)`:
 
-1. `group * 0x0c` seleciona um dos cinco registros de grupo.
+1. `group * 0x0c` seleciona um dos sete registros de grupo.
 2. O ponteiro e a quantidade são lidos separadamente; a quantidade é o DWORD em +4, não o DWORD de flags em +8.
 3. A rotina reinicializa flags e estado dos 36 registros de stride `0x28`.
 4. O índice do registro vem dos 12 bits superiores.
@@ -38,7 +38,7 @@ Em `FUN_75376ae9(this, group)`:
 6. O campo intermediário não recebe interpretação semântica definitiva nesta rodada.
 7. A rotina atualiza flags em `record+0x04`, estado em `record+0x0c` e quatro contadores de 16 bits por grupo em `this + group*0x0c + 0x38..0x3e`.
 
-Os grupos continuam totalizando 107 entradas: 21, 21, 21, 22 e 22.
+Os sete perfis totalizam 151 posições: 21, 21, 21, 22, 22, 22 e 22. Os cinco primeiros perfis formam o subtotal de 107 documentado anteriormente.
 
 ## 3. Os 12 tokens e os nomes das propriedades
 
@@ -73,7 +73,7 @@ Para o objeto de bitmap/reconciliação, a evidência direta permanece:
 |---|---|---|---|
 | +0x24 | `0x753734e2` | inicialização observada com 16 bytes `0xFF` | não prova inicialização integral do tamanho alocado |
 | +0x24 | `FUN_753cbde5` | limpa bit individual | escritor negativo identificado |
-| +0x24 | `0x75371f2e` | consulta bit | leitor identificado |
+| +0x24 | `FUN_75371f2e` | candidato a consulta de bit | não confirmado: pseudocódigo correspondente ausente no artefato exportado; não contar como leitor comprovado |
 | +0x28 | `FUN_7537178d` | alocação | tamanho calculado por linhas × DWORDs |
 | +0x28 | `FUN_75371a97` | zera bloco inteiro | reset identificado |
 | +0x28 | `FUN_753b6fd9` | liga bit por OR | escritor positivo direto |
@@ -115,3 +115,4 @@ A próxima passagem deve rastrear xrefs de `DAT_753d8408`, construtores/registra
 ## 8. Integridade e limites
 
 O SHA-256 do binário analisado permanece `138d8a2c7b43474013d405866eacb61f536eae196379189750bcae3d9e7239ec`. O artefato foi lido como evidência estática; o pseudocódigo é saída do Ghidra 12.2, não código-fonte original. Nenhum binário, checkpoint ou configuração original foi modificado.
+\n\n## 9. Errata de cobertura e nomes REV32-BQ-R30\n\nA tabela de cabeçalhos possui sete perfis estáticos. Os perfis 5 e 6 apontam para 0x753d93a8 e 0x753d9350, ambos com 22 descritores; portanto, a cobertura completa é 151, e 107 é apenas o subtotal dos cinco primeiros. Os campos intermediários foram nomeados como 22 IDs DBPROP_ROWSET em AUD-34; os 12 tokens foram associados a DBPROPSET_DBINIT em AUD-33. A referência a FUN_75371f2e como leitor de +0x24 permanece não confirmada até obter corpo de pseudocódigo/instruções.\n
