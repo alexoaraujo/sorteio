@@ -1,0 +1,141 @@
+// @category Sorteio
+import ghidra.app.script.GhidraScript;
+import ghidra.app.decompiler.*;
+import ghidra.app.cmd.disassemble.DisassembleCommand;
+import ghidra.app.cmd.function.CreateFunctionCmd;
+import ghidra.program.model.listing.*;
+import ghidra.program.model.address.*;
+import ghidra.program.model.symbol.*;
+import ghidra.program.model.mem.*;
+import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.io.*;
+
+public class REV32AUReadback extends GhidraScript {
+    private static final String[] TARGETS = {
+        "660d3b7c", "660d3f63", "660d4b5c",
+        "660ecb25", "660ecda0", "660ece92"
+    };
+    private static final Set<String> ENTRY_TARGETS = new HashSet<>(Arrays.asList(
+        "660d3f63", "660d4b5c", "660ecb25", "660ecda0", "660ece92"
+    ));
+    private String clean(String s) {
+        if (s == null) return "";
+        return s.replace('\t',' ').replace('\n',' ').replace('\r',' ');
+    }
+    private String key(Address a) {
+        return Long.toHexString(a.subtract(currentProgram.getImageBase()));
+    }
+    private void writeWindow(Path out, String label, Address center, long radius) throws Exception {
+        Address lo = center.subtract(radius);
+        Address hi = center.add(radius);
+        Listing listing = currentProgram.getListing();
+        try (BufferedWriter w = Files.newBufferedWriter(out.resolve(label + ".asm"), StandardCharsets.UTF_8)) {
+            InstructionIterator it = listing.getInstructions(new AddressSet(lo, hi), true);
+            while (it.hasNext()) {
+                Instruction ins = it.next();
+                w.write(key(ins.getAddress()) + "\t" + ins.getAddress() + "\t" +
+                    clean(ins.toString()) + "\t" + Arrays.toString(ins.getBytes()));
+                Address[] flows = ins.getFlows();
+                if (flows.length > 0) {
+                    w.write("\tflows=");
+                    for (int i=0;i<flows.length;i++) {
+                        if (i>0) w.write(",");
+                        w.write(flows[i].toString());
+                    }
+                }
+                w.newLine();
+            }
+        }
+    }
+    private String rawBytes(Address at, int before, int after) {
+        StringBuilder b = new StringBuilder();
+        Address start = at.subtract(before);
+        for (int i=0;i<before+after;i++) {
+            if (i>0) b.append(' ');
+            try { b.append(String.format("%02X", currentProgram.getMemory().getByte(start.add(i)) & 0xff)); }
+            catch (Exception e) { b.append("??"); }
+        }
+        return b.toString();
+    }
+    public void run() throws Exception {
+        String[] args = getScriptArgs();
+        if (args.length != 1) throw new IllegalArgumentException("output directory required");
+        Path out = Paths.get(args[0]);
+        Files.createDirectories(out);
+        DecompInterface dec = new DecompInterface();
+        if (!dec.openProgram(currentProgram)) throw new IOException("decompiler open failed");
+        Set<String> done = new HashSet<>();
+        try (BufferedWriter summary = Files.newBufferedWriter(out.resolve("summary.tsv"), StandardCharsets.UTF_8);
+             BufferedWriter refs = Files.newBufferedWriter(out.resolve("references.tsv"), StandardCharsets.UTF_8);
+             BufferedWriter mem = Files.newBufferedWriter(out.resolve("memory-map.txt"), StandardCharsets.UTF_8)) {
+            summary.write("target_rva\tfunction_entry_rva\tfunction_name\tinstruction_at_target\tdecompile_status\terror\n");
+            refs.write("target_rva\tref_source_rva\tref_type\tcontaining_function_rva\tcontaining_function_name\n");
+            mem.write("program=" + currentProgram.getName() + "\nimage_base=" + currentProgram.getImageBase() + "\n");
+            MemoryBlock[] blocks = currentProgram.getMemory().getBlocks();
+            for (MemoryBlock block : blocks)
+                mem.write(block.getName()+"\t"+block.getStart()+"\t"+block.getEnd()+"\t"+block.getSize()+"\t"+block.isInitialized()+"\n");
+            for (String raw : TARGETS) {
+                monitor.checkCancelled();
+                Address target = currentProgram.getImageBase().add(Long.parseUnsignedLong(raw,16));
+                if (ENTRY_TARGETS.contains(raw)) {
+                    DisassembleCommand dis = new DisassembleCommand(target, null, false);
+                    dis.applyTo(currentProgram, monitor);
+                    if (currentProgram.getFunctionManager().getFunctionAt(target) == null) {
+                        CreateFunctionCmd create = new CreateFunctionCmd(target);
+                        create.applyTo(currentProgram, monitor);
+                    }
+                } else {
+                    DisassembleCommand dis = new DisassembleCommand(target, null, false);
+                    dis.applyTo(currentProgram, monitor);
+                }
+                Instruction at = currentProgram.getListing().getInstructionAt(target);
+                Function fn = currentProgram.getFunctionManager().getFunctionContaining(target);
+                if (fn == null) fn = currentProgram.getFunctionManager().getFunctionAt(target);
+                String entry = fn == null ? "" : key(fn.getEntryPoint());
+                String name = fn == null ? "" : fn.getName();
+                String status = "no-function";
+                String error = "";
+                if (fn != null) {
+                    if (done.add(entry)) {
+                        DecompileResults result = dec.decompileFunction(fn, 60, monitor);
+                        if (result.decompileCompleted() && result.getDecompiledFunction() != null) {
+                            Files.writeString(out.resolve("function-" + entry + ".c"),
+                                result.getDecompiledFunction().getC(), StandardCharsets.UTF_8);
+                            status = "decompiled";
+                        } else {
+                            status = "unavailable";
+                            error = clean(result.getErrorMessage());
+                        }
+                    } else {
+                        status = Files.exists(out.resolve("function-" + entry + ".c")) ? "shared-decompilation" : "shared-unavailable";
+                    }
+                } else if (at != null) {
+                    status = "instruction-only";
+                } else {
+                    status = "unmapped";
+                }
+                summary.write(raw + "\t" + entry + "\t" + clean(name) + "\t" +
+                    (at == null ? "" : clean(at.toString())) + "\t" + status + "\t" + error + "\n");
+                writeWindow(out, "window-" + raw, target, 0x100);
+                try (BufferedWriter bytes = Files.newBufferedWriter(out.resolve("bytes-" + raw + ".txt"), StandardCharsets.UTF_8)) {
+                    bytes.write("target="+target+"\nbytes[-0x40,+0x80)="+rawBytes(target,0x40,0x80)+"\n");
+                }
+                ReferenceIterator incoming = currentProgram.getReferenceManager().getReferencesTo(target);
+                while (incoming.hasNext()) {
+                    Reference ref = incoming.next();
+                    Address src = ref.getFromAddress();
+                    Function caller = currentProgram.getFunctionManager().getFunctionContaining(src);
+                    refs.write(raw + "\t" + key(src) + "\t" + ref.getReferenceType() + "\t" +
+                        (caller == null ? "" : key(caller.getEntryPoint())) + "\t" +
+                        (caller == null ? "" : clean(caller.getName())) + "\n");
+                    writeWindow(out, "callsite-" + raw + "-" + key(src), src, 0x20);
+                }
+            }
+        } finally {
+            dec.dispose();
+        }
+        Files.writeString(out.resolve("readback-complete.txt"), "REV32-AU\n", StandardCharsets.UTF_8);
+    }
+}
