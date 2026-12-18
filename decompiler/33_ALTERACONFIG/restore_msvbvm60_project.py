@@ -44,11 +44,12 @@ def main():
         require(z.testzip() is None, "project ZIP CRC failure")
         names = [n for n in z.namelist() if not n.endswith("/")]
         require(len(names) == len(set(names)), "duplicate ZIP members")
-        require(set(names) == {"manifest.json", "project.tar.gz", "functions.tsv", "analysis-status.txt"},
-                f"unexpected project archive members: {names}")
+        require("manifest.json" in names and "project.tar.gz" in names and "functions.tsv" in names and "analysis-status.txt" in names,
+                f"required project archive member missing: {names}")
         manifest = json.loads(z.read("manifest.json"))
         require(manifest["commit"] == PIN["commit"], "project source commit mismatch")
         require(manifest["source_sha256"] == EXPECTED_SOURCE, "project source hash mismatch")
+        require(set(names) == set(manifest["files"]) | {"manifest.json"}, "project ZIP member set mismatch")
         for name, meta in manifest["files"].items():
             data = z.read(name)
             require(len(data) == meta["size"] and sha(data) == meta["sha256"],
