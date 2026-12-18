@@ -96,7 +96,7 @@ O array TLS de stride `0x0C` e a tabela global de handles de stride `0x24` são 
 
 O artefato contém:
 - `summary.tsv`: 15/15 endereços e status de descompilação;
-- `references.tsv`: 47 referências cruzadas observadas nos 15 alvos;
+- `references.tsv`: 74 referências cruzadas observadas nos 15 alvos;
 - `function-*.c`: 15 pseudocódigos;
 - `window-*.asm`: janelas de disassembly;
 - `callsite-*.asm`: janelas dos callsites diretos;
