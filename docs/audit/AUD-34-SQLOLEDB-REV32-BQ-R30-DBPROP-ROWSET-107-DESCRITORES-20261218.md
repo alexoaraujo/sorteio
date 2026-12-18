@@ -66,11 +66,13 @@ A tabela DAT_753d9400 possui sete cabeçalhos de stride 0x0C, com ponteiro, coun
 | 2 | 0x753d91f0 | 21 | 0x011 |
 | 3 | 0x753d92f8 | 22 | 0x081 |
 | 4 | 0x753d92a0 | 22 | 0x043 |
-| **Total** | | **107** | |
+| 5 | 0x753d93a8 | 22 | 0x080 |
+| 6 | 0x753d9350 | 22 | 0x042 |
+| **Total** | | **151** | |
 
 Os sete perfis usam o mesmo conjunto de IDs rowset, com diferenças de presença e de flags locais:
 - Perfis 0, 1 e 2 têm 21 descritores e não incluem DBPROP_IMMOBILEROWS (0x2F).
-- Perfis 3 e 4 têm 22 descritores e incluem DBPROP_IMMOBILEROWS.
+- Perfis 3, 4, 5 e 6 têm 22 descritores e incluem DBPROP_IMMOBILEROWS.
 - Os demais IDs são compartilhados; as flags inferiores variam conforme o perfil.
 
 O nome funcional de cada perfil (por classe concreta, versão ou modo de operação) ainda não está atribuído. A evidência permite chamá-los de perfis estáticos 0..4, sem inventar nomes de classe.
@@ -105,7 +107,7 @@ As fontes públicas são usadas para nomear IDs padronizados; a presença dos va
 
 ## 7. Próximas trilhas paralelas
 
-1. Nomear e separar os cinco perfis estáticos usando os callsites de FUN_75376ae9 e a origem dos parâmetros.
+1. Nomear e separar os sete perfis estáticos usando os callsites de FUN_75376ae9 e a origem dos parâmetros.
 2. Mapear os flags inferiores 0x01/0x02/0x04/0x08/0x10/0x20 para os estados dos registros 0x28.
 3. Relacionar os 22 IDs rowset aos descritores intermediários e aos callbacks/produtores que preenchem os campos de estado.
 4. Continuar a busca do leitor final de +0x28, sem usar o leitor do layout alternativo +0x18 como substituto.
