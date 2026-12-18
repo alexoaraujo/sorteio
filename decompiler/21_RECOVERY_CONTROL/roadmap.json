@@ -1299,7 +1299,7 @@
         "0x660ecda0",
         "0x660ece92"
       ],
-      "analysis_status": "REV32_BH_DAO_DATABASE_AND_CONNECTION_POINT_SINK_PARTIAL",
+      "analysis_status": "REV32_BH_DAO_DATABASE_SINK_AND_UNADVISE_PARTIAL",
       "prior_project_restored": true,
       "prior_project_sha256": "0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab",
       "artifact_id": 17239785365,
@@ -1325,11 +1325,10 @@
       "report": "decompiler/33_ALTERACONFIG/REV32_BH_READBACK_2026-12-18.md",
       "next_targets": [
         "0x660C4B63",
-        "GetConnectionInterface on connection point",
-        "IID_B0_vs_B2",
+        "IID_B0_vs_B2_GetConnectionInterface",
         "DAO_vtable_slots_0x84_0x3C_0x30_0x78_0x58",
         "DAO_OpenDatabase_to_ODBC_SQLServer_path",
-        "Unadvise_and_Release_cleanup"
+        "error_paths_after_Advise"
       ],
       "iid_static": "FCFB3D23-A0FA-1068-A738-08002B3371B5",
       "connection_point_iid": "000000B0-0000-0010-8000-00AA006D2EA4",
@@ -1476,6 +1475,25 @@
           "+0x90",
           "+0x94"
         ]
+      },
+      "cleanup_path": {
+        "unadvise_function": "0x660C4494",
+        "shutdown_caller": "0x6600AE08",
+        "connection_point_iid": "0x66029180",
+        "unadvise_vtable_offset": "0x18",
+        "cookie_offsets": [
+          "+0x80",
+          "+0x84",
+          "+0x98",
+          "+0x9C"
+        ],
+        "database_offsets": [
+          "+0x88",
+          "+0x8C",
+          "+0x90",
+          "+0x94"
+        ],
+        "status": "STATICALLY_CONFIRMED"
       }
     }
   },
