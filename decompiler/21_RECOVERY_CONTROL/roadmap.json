@@ -1324,13 +1324,13 @@
       },
       "report": "decompiler/33_ALTERACONFIG/REV32_BF_READBACK_2026-12-18.md",
       "next_targets": [
-        "0x660D4",
-        "0x6602E240",
         "0x66029120",
         "0x6602E6A8",
         "0x66029130",
         "writers_of_object+0xD4_bit19",
-        "writers_of_object+0xDC"
+        "writers_of_object+0xDC",
+        "callers_of_0x660C3FCD",
+        "cleanup_of_context+0x88..+0x94"
       ],
       "iid_static": "FCFB3D23-A0FA-1068-A738-08002B3371B5",
       "connection_point_iid": "000000B0-0000-0010-8000-00AA006D2EA4",
