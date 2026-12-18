@@ -1165,6 +1165,6 @@ Nenhum dos dois foi associado diretamente ao wrapper EVENT_SINK de 24 bytes, aos
 
 ### 27.6 Próximo passo — REV32-AS
 
-Rastrear o teardown do contexto TLS: localizar quem zera/libera `context+8), quem libera o objeto de 0x1C bytes instalado em `TLS+0x18), e se há um caminho de cleanup parcial ao substituir o array. Em paralelo, mapear os três argumentos de `0x660D3F63) nos callsites e confirmar a semântica de cada chave/valor a partir dos produtores.
+Rastrear o teardown do contexto TLS: localizar quem zera/libera `context+8), quem libera o objeto de 0x1C bytes instalado em `TLS+0x18), e se há um caminho de cleanup parcial ao substituir o array. Em paralelo, mapear os três argumentos de `0x660D3F63` nos callsites e confirmar a semântica de cada chave/valor a partir dos produtores.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
