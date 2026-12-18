@@ -9,7 +9,7 @@ Commit-base auditado: `b28b3433c25c94fffea736aa7d25db0f26793ee6`
 | Elemento | Valor observado | Interpretação |
 |---|---|---|
 | HEAD | `b28b3433c25c94fffea736aa7d25db0f26793ee6` | Fotografia da branch |
-| Roadmap observed_commit | `17790289bd6ad4a88e1d8193085b9f0201ec2c35` | Valor gravado no roadmap; não coincide com HEAD |
+| Roadmap observed_commit | `17790289bd6ad4a88d2647150d5360c08a3140dc` | Valor gravado no roadmap; não coincide com HEAD |
 | Commit de análise REV32-BQ | `0fb62b8133eee2a84e1d8193085b9f0201ec2c35` | Base do workflow/artefato BQ |
 | Distância BQ → HEAD | 13 commits à frente, 0 atrás | Existem alterações posteriores a reconciliar |
 
