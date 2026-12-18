@@ -1,4 +1,4 @@
-# AUD-26 — SQLOLEDB: reconstrução dos cinco grupos de descritores e tabela de tokens
+# AUD-26 — SQLOLEDB: reconstrução dos sete perfis de descritores e tabela de tokens
 
 **Data:** 2026-12-18  
 **Marco:** REV32-BQ-R22  
@@ -11,13 +11,13 @@
 
 A primeira leitura de `DAT_753d9400` confundiu o segundo DWORD (quantidade) com o terceiro DWORD (flags). A contagem correta não é 269 entradas.
 
-A estrutura tem cinco registros de 12 bytes, cada um no formato:
+A tabela de cabeçalhos contém sete registros de 12 bytes, cada um no formato:
 
 - DWORD +0x00: ponteiro para a lista de descritores;
 - DWORD +0x04: quantidade de descritores;
 - DWORD +0x08: flags do grupo.
 
-A leitura dos cinco registros resulta em:
+A leitura dos sete registros resulta em:
 
 | Grupo | Lista | Quantidade | Flags |
 |---|---:|---:|---:|
@@ -25,9 +25,9 @@ A leitura dos cinco registros resulta em:
 | 1 | `0x753d9248` | 21 (`0x15`) | `0x23` |
 | 2 | `0x753d91f0` | 21 (`0x15`) | `0x11` |
 | 3 | `0x753d92f8` | 22 (`0x16`) | `0x81` |
-| 4 | `0x753d92a0` | 22 (`0x16`) | `0x43` |
+| 4 | `0x753d92a0` | 22 (`0x16`) | `0x43` |\n| 5 | `0x753d93a8` | 22 (`0x16`) | `0x80` |\n| 6 | `0x753d9350` | 22 (`0x16`) | `0x42` |
 
-**Total correto: 107 entradas de descritores em cinco grupos.** A contagem de 269 apresentada durante a exploração foi um erro de interpretação e fica formalmente substituída por esta matriz.
+**Total completo: 151 posições de descritores em sete perfis.** O subtotal dos cinco primeiros perfis é 107; as duas listas adicionais (22 + 22) elevam a cobertura integral para 151. A contagem de 269 apresentada durante a exploração foi um erro de interpretação e fica formalmente substituída por esta matriz.
 
 ## 2. Como FUN_75376ae9 seleciona os grupos
 
@@ -50,7 +50,7 @@ A rotina atualiza flags em `record+0x04`, o estado em `record+0x0c` e contadores
 A tabela `DAT_753d9108` continua contendo 36 índices de bits. Ela é consumida por `FUN_75376bef`, que percorre os 36 registros de stride `0x28`. Quando `record+0x04 & 0x04` é verdadeiro, liga na linha zero do bloco `this+0x28` o bit correspondente ao índice da tabela e valida `record+0x0c == 7`.
 
 Portanto, as duas dimensões ficam separadas:
-- cinco grupos / 107 descritores de entrada: dirigem a atualização dos 36 registros por `FUN_75376ae9`;
+- sete perfis / 151 descritores de entrada (107 nas cinco primeiras listas): dirigem a atualização dos 36 registros por `FUN_75376ae9`;
 - 36 índices: mapeiam os registros selecionados para bits da máscara de reconciliação `+0x28`.
 
 A lista de 36 índices não é a lista de descritores de entrada e não deve ser somada às 107 entradas.
@@ -88,8 +88,8 @@ A conclusão é que `DAT_753d7660` é uma tabela de 12 regras de filtro associad
 
 ## 6. Pendências
 
-1. Resolver o significado semântico dos DWORDs intermediários dos descritores de grupo e o significado individual dos flags dos cinco grupos.
-2. Associar os tokens `0x75cd`, `0x75cf`, `0x75d1`, `0x75d2`, `0x7617`, `0x75d4`, `0x75d5`, `0x75dc`, `0x75d9`, `0x75dd`, `0x75db` e `0x75d3` a nomes de propriedades/IDs, se houver metadados recuperáveis.
+1. Resolver o significado individual dos flags dos sete perfis; os campos intermediários já foram identificados como IDs DBPROP_ROWSET em AUD-34.
+2. Associação nominal dos 12 tokens resolvida em AUD-33: os DWORD0 são IDs DBPROPSET_DBINIT e os DWORD1 são tokens internos correspondentes a DBPROP_AUTH_* e DBPROP_INIT_*.
 3. Identificar leitores finais da máscara `+0x28) após a sincronização.
 4. Confirmar inicialização da região de `+0x24` além dos primeiros 16 bytes.
 5. Completar a matriz de wrappers e GUIDs que chamam `FUN_75371ab0`.
@@ -97,3 +97,4 @@ A conclusão é que `DAT_753d7660` é uma tabela de 12 regras de filtro associad
 ## 7. Integridade e limites
 
 SHA-256 do binário: `138d8a2c7b43474013d405866eacb61f536eae196379189750bcae3d9e7239ec`. O pseudocódigo é saída do Ghidra 12.2, não fonte original. Análise estática somente; binário, checkpoints e configurações originais permanecem intocados.
+\n\n## 8. Errata de cobertura REV32-BQ-R30\n\nA leitura integral dos cabeçalhos e o controle de fluxo de FUN_7537697a demonstram sete perfis estáticos, não cinco. Os dois perfis adicionais são 5 (lista 0x753d93a8, 22 descritores, flags 0x80) e 6 (lista 0x753d9350, 22 descritores, flags 0x42). O subtotal histórico de 107 cobre apenas os perfis 0..4; a cobertura total é 151. A associação nominal dos 12 tokens foi resolvida em AUD-33 e os 22 IDs intermediários em AUD-34.\n
