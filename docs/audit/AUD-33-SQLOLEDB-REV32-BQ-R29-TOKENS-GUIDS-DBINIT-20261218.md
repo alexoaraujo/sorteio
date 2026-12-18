@@ -18,8 +18,8 @@ A conversão dos GUIDs armazenados no segmento `.rdata` (ordem little-endian dos
 | `DAT_753d8428` | `C8B522BA-5CF3-11CE-ADE5-00AA0044773D` | `DBPROPSET_DATASOURCE` |
 | `DAT_753d8438` | `C8B522B9-5CF3-11CE-ADE5-00AA0044773D` | `DBPROPSET_COLUMN` |
 | `DAT_753d8398` | `C8B522C6-5CF3-11CE-ADE5-00AA0044773D` | `DBPROPSET_SESSION` |
-| `DAT_753d8008` | `5CF4CA11-EF21-11D0-97E7-00C04FC2AD98` | GUID OLE DB adicional; nome simbólico não atribuído neste relatório |
-| `DAT_753d7ff8` | `5CF4CA10-EF21-11D0-97E7-00C04FC2AD98` | GUID OLE DB adicional; nome simbólico não atribuído neste relatório |
+| `DAT_753d8008` | `5CF4CA11-EF21-11D0-97E7-00C04FC2AD98` | `DBPROPSET_SQLSERVERROWSET` |
+| `DAT_753d7ff8` | `5CF4CA10-EF21-11D0-97E7-00C04FC2AD98` | `DBPROPSET_SQLSERVERDBINIT` |
 | `DAT_753d8028` | `C836E6DE-0A7C-11D1-97EF-00C04FC2AD98` | GUID OLE DB adicional; nome simbólico não atribuído neste relatório |
 
 A identificação de `DBPROPSET_DBINIT` é especialmente importante: a tabela `DAT_753d7660` é referenciada como seu conjunto de 12 propriedades na lista iniciada em `DAT_753d7b90`.
@@ -84,11 +84,12 @@ Outros callsites, especialmente o que usa `DAT_753d7b90`, incluem DBINIT e alcan
 - O método virtual de inicialização associado à subestrutura de R28 preenche o buffer com `0xFF`; os GUIDs específicos desse callsite não fazem o filtro DBINIT atuar.
 - O leitor final semântico do bitmap principal `+0x28` continua não demonstrado.
 - O layout alternativo `this+0x18` de `FUN_753cd5cc` permanece distinto, sem conversão direta provada para `+0x28`.
-- Os nomes dos GUIDs adicionais `5CF4CA10/11` e `C836E6DE` ficam em aberto até correlação específica com os headers/contratos correspondentes.
+- Os GUIDs `5CF4CA10` e `5CF4CA11` foram identificados como `DBPROPSET_SQLSERVERDBINIT` e `DBPROPSET_SQLSERVERROWSET`, respectivamente, pela tabela pública de GUIDs OLE DB do Ghidra. O GUID `C836E6DE-0A7C-11D1-97EF-00C04FC2AD98` permanece sem nome simbólico confirmado.
 
 ## 6. Fontes públicas usadas apenas para nomear constantes OLE DB
 
 - Definições de GUIDs e `DBPROPENUM` em `oledb.h`: https://chromium.googlesource.com/chromium/deps/perl/+/6f3e5028eb65d0b4c5fdd792106ac4c84eee1eb3/c/i686-w64-mingw32/include/oledb.h
+- Nomes públicos dos GUIDs SQL Server OLE DB: https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Features/Base/data/typeinfo/win32/msvcrt/guids.txt
 - Enumeração de IDs em `.NET System.Data.OleDb`: https://source.dot.net/System.Data.OleDb/OleDb_Util.cs.html
 - Documentação Microsoft do conjunto de inicialização: https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ms723127(v=vs.85)
 
