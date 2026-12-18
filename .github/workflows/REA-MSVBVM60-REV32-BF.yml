@@ -1,0 +1,85 @@
+name: REA MSVBVM60 REV32-BF provider dispatch readback
+# Restore the pinned Ghidra project; analyze only provider/dispatcher paths.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - '.github/workflows/REA-MSVBVM60-REV32-BF.yml'
+      - 'decompiler/33_ALTERACONFIG/REV32BFReadback.java'
+      - 'decompiler/33_ALTERACONFIG/restore_msvbvm60_project.py'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  focused-readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SCRIPTS: decompiler/33_ALTERACONFIG
+    steps:
+      - name: Checkout decompiler branch
+        uses: actions/checkout@v4
+        with:
+          ref: decompiler
+          persist-credentials: false
+
+      - name: Set up Python and JDK 25
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Restore and verify pinned historical Ghidra project
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python decompiler/33_ALTERACONFIG/restore_msvbvm60_project.py "$RUNNER_TEMP/project"
+          test -f "$RUNNER_TEMP/project/recovery.gpr"
+          test -d "$RUNNER_TEMP/project/recovery.rep"
+          echo "Pinned historical project restored; source hash verified by restore script."
+
+      - name: Install verified Ghidra 12.2
+        run: bash decompiler/18_MSVBVM60_RECOVERY/install-ghidra.sh
+
+      - name: Run bounded REV32-BF provider and dispatcher readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/rev32-bf"
+          mkdir -p "$out"
+          cp -a "$RUNNER_TEMP/project" "$RUNNER_TEMP/project-work"
+          echo "$GITHUB_SHA" > "$out/analysis-commit.txt"
+          echo "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e" > "$out/source-sha256.txt"
+          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 300s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project-work" recovery -process MSVBVM60.DLL -noanalysis -max-cpu 2 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript REV32BFReadback.java "$out" > "$out/ghidra.log" 2>&1
+          test -s "$out/readback-complete.txt"
+          test -s "$out/summary.tsv"
+          test -s "$out/references.tsv"
+          test -s "$out/callers.tsv"
+          test -s "$out/data-readback.tsv"
+          python - <<'PY'
+          import csv, pathlib, os
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"rev32-bf"
+          rows=list(csv.DictReader((p/"summary.tsv").open(),delimiter=chr(9)))
+          data=list(csv.DictReader((p/"data-readback.tsv").open(),delimiter=chr(9)))
+          assert len(rows)==10, rows
+          assert len(data)==6, data
+          assert sum(x["status"]=="decompiled" for x in rows)>=5, rows
+          print("BF targets:",len(rows),"decompiled:",sum(x["status"]=="decompiled" for x in rows),"data constants:",len(data))
+          PY
+
+      - name: Upload REV32-BF evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: msvbvm60-rev32-bf-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rev32-bf/
+          if-no-files-found: warn
+          retention-days: 30
