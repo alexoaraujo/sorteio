@@ -1818,13 +1818,58 @@
         "trace_driver_selection_SQLSRV32_vs_ODBCJT32",
         "resolve_AlteraConfig_StrConexao"
       ]
+    },
+    "ODBC32.DLL": {
+      "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/ODBC32.DLL",
+      "size_bytes": 217360,
+      "git_blob": "f6b9d0bdfd9d68716d9a8533b8d3b6fc1bcf7281",
+      "status": "STATIC_REA_GHIDRA_COMPLETE",
+      "sha256": "3c84f3ec4f2810b8b2745702ba3440975bc84a7ff52698d7dd9b4f7d140845e2",
+      "version": "3.520.4403.2",
+      "workflow": ".github/workflows/REA-ODBC32-REV32-BO.yml",
+      "run_id": 50331558268,
+      "job_id": 155260263100,
+      "artifact_id": 17242670687,
+      "artifact_sha256": "775bb454db4997bdeaf1a1ad9e57d17d73281eefcb48c938cca94094311e8335",
+      "function_count": 828,
+      "pseudocode_written": 655,
+      "external_functions": 173,
+      "decompile_failures": 0,
+      "string_count": 705,
+      "exports": 181,
+      "report": "decompiler/17_BASE_CONHECIMENTO/ODBC32_REA_READBACK_2026-12-18.md",
+      "driver_resolution": {
+        "dsn_lookup": "ODBC.INI [ODBC Data Sources]",
+        "driver_path": "ODBCINST.INI [driver] Driver",
+        "resolver_function": "0x1F7D3DDA",
+        "load_and_cache": "0x1F7D3BA9",
+        "api_resolver": "0x1F7D3EC4",
+        "connection_string_builder": "0x1F7D3890",
+        "driver_connect_entry": "0x1F7D30B4",
+        "api_count": 78
+      },
+      "trace": {
+        "config_file": "ODBC.INI",
+        "section": "ODBC",
+        "key": "TraceFile",
+        "resource_dll": "odbcint.dll",
+        "jet_trace_file": "odbcapi.txt",
+        "jet_trace_config_is_distinct": true
+      },
+      "next_milestone": "REV32-BP",
+      "next_targets": [
+        "resolve_MSVBVM60_ordinals_689_690",
+        "confirm_AlteraConfig_persistence_API",
+        "recover_actual_StrConexao_and_application_name",
+        "document_final_SQLServer_connection_template"
+      ]
     }
   },
   "latest_checkpoints": {
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-BO_ODBC32_DRIVER_MANAGER",
+    "next_runtime": "REV32-BP_MSVBVM60_PERSISTENCE_ORDINALS",
     "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
     "msvbvm60_rev32_av": "decompiler/33_ALTERACONFIG/REV32_AV_READBACK_2026-12-18.md",
     "msvbvm60_rev32_aw": "decompiler/33_ALTERACONFIG/REV32_AW_READBACK_2026-12-18.md",
@@ -1848,7 +1893,8 @@
     "sqlsrv32_rev32_bm": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md",
     "sqlsrv32_keyword_table": "decompiler/33_ALTERACONFIG/sqlsrv32_keyword_table.py",
     "strconexao_template_status": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md#13-estado-da-string-concreta-do-aplicativo",
-    "odbcjt32_rev32_bn": "decompiler/17_BASE_CONHECIMENTO/ODBCJT32_REA_READBACK_2026-12-18.md"
+    "odbcjt32_rev32_bn": "decompiler/17_BASE_CONHECIMENTO/ODBCJT32_REA_READBACK_2026-12-18.md",
+    "odbc32_rev32_bo": "decompiler/17_BASE_CONHECIMENTO/ODBC32_REA_READBACK_2026-12-18.md"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
