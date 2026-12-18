@@ -79,7 +79,7 @@ Valores:
 - CopyRight;
 - Sistema.
 
-**Conclusão:** nos callsites examinados, `META.INI` é o nome do aplicativo/projeto usado pela API VB6 de Registro. Não é um caminho de arquivo. Não há evidência nesses callsites de que AlteraConfig abra ou grave um arquivo físico chamado META.INI. A busca da branch decompiler também não encontrou um `meta.ini` versionado.
+**Conclusão:** nos callsites examinados, `META.INI` é o nome do aplicativo/projeto usado pela API VB6 de Registro. Não é um caminho de arquivo. Não há evidência nesses callsites de que AlteraConfig abra ou grave um arquivo físico chamado META.INI. A branch atual contém um arquivo físico de referência em `decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/meta.ini`, com a seção `[Conexao]` e as chaves `Nm_Server`, `Nm_Database`, `User`, `Password` e `StrConexao`. Sua presença no repositório não demonstra que o executável o leia. Nos callsites examinados, a persistência de AlteraConfig continua sendo Registro VB6; não foi localizado vínculo estático entre esse arquivo de referência e `GetSetting/SaveSetting`. Os valores foram omitidos por conterem dados de conexão sensíveis. Se corresponderem a um ambiente real, devem ser substituídos por placeholders e as credenciais rotacionadas.
 
 Um arquivo externo com esse nome ainda poderia ser usado por outro módulo, mas não é o mecanismo destas chamadas.
 
