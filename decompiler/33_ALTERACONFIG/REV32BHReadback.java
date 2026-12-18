@@ -96,7 +96,7 @@ public class REV32BHReadback extends GhidraScript {
                     try { disassemble(fa); createFunction(fa,"REV32_BH_SINK_"+Long.toHexString(ptr)); vf=currentProgram.getFunctionManager().getFunctionAt(fa); }
                     catch(Exception ignored) {}
                 }
-                vtable.write(table+"\\t"+storage+"\\t"+i+"\\t"+fa+"\\t"+(vf==null?"":clean(vf.getName()))+"\\n");
+                vtable.write(table+"\t"+storage+"\t"+i+"\t"+fa+"\t"+(vf==null?"":clean(vf.getName()))+"\n");
                 if(vf!=null&&done.add("vtable:"+rva(fa)))decompile(dec,vf,out);
             }
             for(String raw:new String[]{"660c410f","660c3fcd","660c3c49","660c3e03"}){
