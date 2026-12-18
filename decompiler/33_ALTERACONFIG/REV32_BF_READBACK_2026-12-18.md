@@ -63,7 +63,7 @@ Fluxo observado:
 7. Em sucesso, chama FUN_660B9E62, que grava o objeto em DAT_661109A4, e limpa o bit 0x40 de +0xD4. Em falha, zera object+0xEC.
 8. A rotina FUN_660B71F7 libera o BSTR temporário quando o caminho o alocou.
 
-Limite importante: +0xDC é observado como condição do filtro, mas seu contrato de alto nível ainda não está provado. Não o renomear como “tipo de provider” sem rastrear todos os escritores.
+Correção obtida no REV32-BG: +0xDC não é um modo/flag. FUN_660B6DA4 obtém esse campo por um getter COM em vtable +0x28, libera o valor BSTR anterior com SysFreeString e armazena o novo BSTR. FUN_660B702C testa se esse BSTR está nulo para decidir se aplica o filtro Access/ODBC. O nome semântico da propriedade retornada pelo getter ainda não foi identificado.
 
 ## 4. Classificação e escolha do dispatcher — 0x660BA943
 
@@ -87,12 +87,15 @@ FUN_660C3FCD:
 - seleciona a interface de serviço persistida em context+0x88, +0x8C, +0x90 ou +0x94;
 - invoca o método de vtable +0x58, passando flags, valores derivados do objeto, a connection string normalizada e o endereço de saída.
 
-Os dois helpers usam FUN_6606FF18, que chama CoGetClassObject e traduz HRESULTs de ativação para erros VB6. Em particular:
-- FUN_660C3C49 solicita a classe apontada pelo GUID em 0x6602E6A8;
-- FUN_660C3E03 tenta primeiro a classe apontada por 0x66029120 e, em um ramo permitido, tenta 0x6602E6A8 como alternativa;
-- os objetos obtidos são consultados por interfaces adicionais, incluindo o IID em 0x66029130, e são publicados no contexto.
+Os dois helpers usam FUN_6606FF18, que chama CoGetClassObject e traduz HRESULTs de ativação para erros VB6. A decodificação dos GUIDs do REV32-BG e a conferência externa identificam:
+- 0x66029120 = CLSID DAO.DBEngine.35, GUID {00000010-0000-0010-8000-00AA006D2EA4};
+- 0x6602E6A8 = CLSID DAO.DBEngine.36, GUID {00000100-0000-0010-8000-00AA006D2EA4};
+- 0x66029130 = IID _DBEngine, GUID {00000021-0000-0010-8000-00AA006D2EA4};
+- 0x660307D0 = IID_IClassFactory; 0x660307C0 = IID_IClassFactory2.
 
-O readback confirma que existem dois caminhos de aquisição COM distintos dentro do dispatcher. Ainda não identifica nominalmente as classes por CLSID nem prova que correspondam diretamente a drivers Jet/ODBC específicos. O GUID em 0x6602E6A8, o GUID em 0x66029120 e o contrato do método +0x58 precisam de decodificação e callers adicionais.
+O código obtém IClassFactory, consulta IClassFactory2 e chama CreateInstanceLic (vtable +0x1C), fornecendo um BSTR de licença embutido. O token é o mesmo associado em documentação de exemplo à criação licenciada de DAO DBEngine 3.5. FUN_660C3E03 tenta DAO.DBEngine.35 e pode recorrer a DAO.DBEngine.36; FUN_660C3C49 usa DAO.DBEngine.36. O objeto criado é consultado pela interface _DBEngine e publicado no contexto.
+
+Portanto, a bifurcação não é apenas uma abstração COM genérica: ela seleciona explicitamente versões DAO 3.5/3.6. Isso prova a dependência do DAO/Jet nessa camada. Ainda não prova que todas as operações ODBC/SQL Server do produto passam por esse caminho, nem identifica nominalmente o contrato do método de vtable +0x58.
 
 ## 6. Caminhos auxiliares de erro e cleanup
 
@@ -112,9 +115,10 @@ O readback confirma que existem dois caminhos de aquisição COM distintos dentr
 | Filtro condicionado por object+0xDC | Confirmado estaticamente; semântica do campo pendente |
 | Seletor do dispatcher | Confirmado — bit 19 de object+0xD4 |
 | Dois caminhos COM | Confirmado — 0x660C3E03 e 0x660C3C49 usam solicitações CoGetClassObject distintas |
-| CLSIDs nominais | Pendente |
+| CLSIDs DAO 3.5/3.6 e IID _DBEngine | Confirmado por GUIDs, chamadas CoGetClassObject e referência cruzada pública |
 | Contrato do método de vtable +0x58 | Pendente |
-| Relação com SQL/ADO e conexão dbBINGO | Não demonstrada neste marco |
+| Dependência DAO/Jet | Confirmada — DAO.DBEngine.35/36 com IClassFactory2::CreateInstanceLic |
+| Operações ODBC/SQL Server/dbBINGO pelo mesmo caminho | Ainda não demonstradas |
 
 ## 8. Testes, limites e estado
 
@@ -138,10 +142,10 @@ Estado REV32-BF: PARCIAL; lista de providers legada, regras de prefixo e bifurca
 
 ## 9. Próximo marco — REV32-BG
 
-1. localizar todos os escritores/leitores de object+0xD4, especialmente bit 19, e fechar a origem do seletor;
-2. extrair e decodificar os GUIDs em 0x66029120, 0x6602E6A8, 0x66029130 e os descritores de interface relacionados;
-3. recuperar os callers e o contrato do método de vtable +0x58;
-4. rastrear os escritores de object+0xDC e provar o significado do filtro que libera ou rejeita prefixos;
+1. localizar os escritores/leitores de object+0xD4, especialmente bit 19, e fechar a origem do seletor;
+2. seguir o BSTR de object+0xDC desde o getter vtable +0x28 até os consumidores e identificar o nome da propriedade DAO;
+3. recuperar os callers e o contrato do método de vtable +0x58 na interface _DBEngine/objetos DAO;
+4. seguir a criação DAO 3.5/3.6 até OpenDatabase/Workspace e verificar se o prefixo ODBC conduz a uma conexão ODBC real;
 5. seguir o ciclo de vida dos ponteiros context+0x88..+0x94 até Unadvise/Release, distinguindo a interface de serviço do IConnectionPoint temporário;
 6. confrontar os GUIDs e os campos do contexto com o fluxo EVENT_SINK já documentado, sem inferir equivalência por nome ou proximidade de endereço.
 
