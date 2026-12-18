@@ -1532,21 +1532,67 @@
       "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MSJET40.DLL",
       "size_bytes": 1495312,
       "git_blob": "43976737b27549dca0d35da6936628c863859814",
-      "status": "IN_PROGRESS_STATIC_REA_GHIDRA",
-      "next_milestone": "REV32-BL",
-      "sha256": "PENDING_WORKFLOW_ARTIFACT",
+      "status": "STATIC_REA_GHIDRA_INVENTORY_COMPLETE",
+      "next_milestone": "REV32-BL2",
+      "sha256": "35b753fc7fd07db2337dc2e2f4e8e2e29d647e1d172a533358b2395aff580d07",
       "next_targets": [
-        "Jet_exports_and_imports",
-        "Jet_ODBC_functions",
-        "SQLSRV32.DLL_comparison",
-        "ODBCJT32.DLL_comparison",
-        "DAO_OpenDatabase_OpenConnection"
+        "ODBC_pointer_table_0x1B072B80_0x1B072C20",
+        "SQLDriverConnectW_callers",
+        "SQLExecDirectW_SQLPrepareW_SQLExecute_callers",
+        "SQLSRV32_DLL_analysis",
+        "ODBCJT32_DLL_analysis"
       ],
       "workflow": ".github/workflows/REA-MSJET40-REV32-BL.yml",
       "run_id": 50327141885,
       "job_id": 155244950624,
       "mdac_version": "2.50.4403.12",
-      "mdac_manifest": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MDACONE.INF"
+      "mdac_manifest": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MDACONE.INF",
+      "artifact_id": 17240663431,
+      "artifact_sha256": "9b2d9d406140c6d87424690b86c56369feb3f941075b14681ca2253e29fab712",
+      "analysis_status": "REA_GHIDRA_COMPLETE_3828_PROCEDURES_3677_PSEUDOCODE",
+      "function_count": 3828,
+      "pseudocode_written": 3677,
+      "external_functions": 151,
+      "decompile_failures": 0,
+      "string_count": 1304,
+      "exports": 155,
+      "import_dlls": [
+        "mswstr10.dll",
+        "ADVAPI32.dll",
+        "KERNEL32.dll",
+        "ole32.dll",
+        "OLEAUT32.dll",
+        "USER32.dll"
+      ],
+      "odbc": {
+        "dynamic_loader": "0x1B0DC0CD",
+        "odbc_dll": "ODBC32.DLL",
+        "api_names": [
+          "SQLAllocConnect",
+          "SQLDisconnect",
+          "SQLDriverConnectW",
+          "SQLExecDirectW",
+          "SQLExecute",
+          "SQLFreeConnect",
+          "SQLPrepareW",
+          "SQLSetConnectOption",
+          "SQLSetConnectAttrW"
+        ],
+        "sqlserver_detection": "0x1B0E8DCA",
+        "jet_driver_branch": "0x1B0DB133",
+        "connection_string_parser": "0x1B0E370C",
+        "fields": [
+          "DSN",
+          "DRIVER",
+          "SERVER",
+          "DATABASE",
+          "UID",
+          "PWD"
+        ],
+        "odbc_prefix": "ODBC;",
+        "driver_manager_static_import": false
+      },
+      "report": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REA_READBACK_2026-12-18.md"
     },
     "SQLSRV32.DLL": {
       "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/SQLSRV32.DLL",
@@ -1569,7 +1615,7 @@
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-BL_MSJET40",
+    "next_runtime": "REV32-BL2_ODBC_API_TABLE",
     "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
     "msvbvm60_rev32_av": "decompiler/33_ALTERACONFIG/REV32_AV_READBACK_2026-12-18.md",
     "msvbvm60_rev32_aw": "decompiler/33_ALTERACONFIG/REV32_AW_READBACK_2026-12-18.md",
@@ -1587,7 +1633,8 @@
     "msvbvm60_rev32_bi": "decompiler/33_ALTERACONFIG/REV32_BI_READBACK_2026-12-18.md",
     "msvbvm60_rev32_bj": "decompiler/33_ALTERACONFIG/REV32_BJ_READBACK_2026-12-18.md",
     "msvbvm60_rev32_bk": "decompiler/33_ALTERACONFIG/REV32_BK_READBACK_2026-12-18.md",
-    "mdac_odbc_jet_inventory": "decompiler/17_BASE_CONHECIMENTO/MDAC_TYP_2.50_ODBC_JET_INVENTORY_2026-12-18.md"
+    "mdac_odbc_jet_inventory": "decompiler/17_BASE_CONHECIMENTO/MDAC_TYP_2.50_ODBC_JET_INVENTORY_2026-12-18.md",
+    "msjet40_rev32_bl": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REA_READBACK_2026-12-18.md"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
