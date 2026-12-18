@@ -87,7 +87,7 @@ Isto estabelece uma relação direta entre:
 - comparador/sentinela do AUD-13;
 - rotina de desmontagem do AUD-14.
 
-A lista ligada é um subobjeto do descritor do registro, não deve ser confundida com a tabela externa de grupos stride `0x0C).
+A lista ligada é um subobjeto do descritor do registro, não deve ser confundida com a tabela externa de grupos stride `0x0C`.
 
 ## 4. Construção e cópia do objeto de grupos: FUN_7537178d
 
@@ -98,7 +98,7 @@ A função `FUN_7537178d(this, source)` confirma o layout de um objeto de config
 - `this+0x0C`: vetor de descritores de grupo, stride `0x0C`;
 - `this+0x20`: largura/quantidade de posições por grupo usada no cálculo do bitmap;
 - `this+0x24` e `this+0x28`: duas áreas de bitmap/alocação com tamanho `this+0x20 * group_count * 4`;
-- cada descritor de grupo contém vetor de IDs e vetor de registros stride `0x28).
+- cada descritor de grupo contém vetor de IDs e vetor de registros stride `0x28`.
 
 A função usa o alocador privado `DAT_753e24b8` para reservar essas áreas e chama `FUN_75371a97` para inicialização. No caminho de construção inicial, percorre os itens da origem e materializa registros quando flags do descritor incluem a máscara `0x08000400`. No caminho de cópia, duplica os IDs e chama `FUN_753768c6` para copiar os descritores e suas listas tipadas.
 
