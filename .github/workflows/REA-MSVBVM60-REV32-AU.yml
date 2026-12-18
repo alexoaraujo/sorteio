@@ -59,6 +59,9 @@ jobs:
           cp -- "decompiler/utilitários/MSVBVM60.DLL" "$out/MSVBVM60.DLL"
           python -m pip install --disable-pip-version-check pefile
           python decompiler/33_ALTERACONFIG/extract_msvbvm60_string_resources.py "$out/MSVBVM60.DLL" "$out"
+          cp -- "decompiler/utilitários/AlteraConfig.exe" "$out/AlteraConfig.exe"
+          cp -- "decompiler/sorteio_original/Sorteio.exe" "$out/Sorteio.exe"
+          python decompiler/33_ALTERACONFIG/extract_pe_string_resources.py "$out" "$out/MSVBVM60.DLL" "$out/AlteraConfig.exe" "$out/Sorteio.exe"
 
       - name: Run bounded REV32-BG runtime string table and provider selection analysis
         shell: bash
@@ -77,6 +80,7 @@ jobs:
           test -s "$out/data-references.tsv"
           test -s "$out/resource-strings.tsv"
           test -s "$out/resource-string-0x10d.txt"
+          test -s "$out/provider-resource-target.json"
           python - <<'PY'
           import csv, pathlib, os
           p=pathlib.Path(os.environ["RUNNER_TEMP"])/"rev32-au"
