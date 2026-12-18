@@ -69,6 +69,8 @@ jobs:
           assert len(d)==14, d
           assert len(v)==4, v
           assert any(x["target_rva"]=="6601a0f0" for x in d)
+          assert (p/"function-c4b47.c").is_file()
+          assert (p/"function-c4b86.c").is_file()
           print("functions:",len(s),"interface/data constants:",len(d),"sink vtable slots:",len(v))
           PY
       - name: Upload REV32-BH evidence
