@@ -1,0 +1,180 @@
+name: REA SQLSRV32 REV32-BM SQL Server ODBC driver
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - '.github/workflows/REA-SQLSRV32-REV32-BM.yml'
+      - 'decompiler/MDAC_TYP_extraido/internos/externo/mdacone/SQLSRV32.DLL'
+
+permissions:
+  contents: read
+
+jobs:
+  ghidra-analysis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TARGET: decompiler/MDAC_TYP_extraido/internos/externo/mdacone/SQLSRV32.DLL
+      GHIDRA_RELEASE_URL: https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
+      GHIDRA_RELEASE_SHA256: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
+      GHIDRA_HEADLESS_MAXMEM: 6G
+      REA_GHIDRA_STARTUP_TIMEOUT_MS: 1800000
+      REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: 120
+      REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS: 60000
+      REA_GHIDRA_VALUE_FLOW_MAX_EDGES: 60000
+    steps:
+      - name: Checkout decompiler branch
+        uses: actions/checkout@v4
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - name: Set up Node.js and JDK 25
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: ''
+      - name: Install and verify official Ghidra 12.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/ghidra"
+          curl --fail --location --retry 3 "${GHIDRA_RELEASE_URL}" -o "${RUNNER_TEMP}/ghidra/ghidra.zip"
+          echo "${GHIDRA_RELEASE_SHA256}  ${RUNNER_TEMP}/ghidra/ghidra.zip" | sha256sum --check -
+          unzip -q "${RUNNER_TEMP}/ghidra/ghidra.zip" -d "${RUNNER_TEMP}/ghidra"
+          ghidra_dir="${RUNNER_TEMP}/ghidra/ghidra_12.2_PUBLIC"
+          test -x "${ghidra_dir}/support/analyzeHeadless"
+          echo "GHIDRA_INSTALL_DIR=${ghidra_dir}" >> "$GITHUB_ENV"
+      - name: Install pinned REA CLI
+        run: |
+          npm install --prefix "${RUNNER_TEMP}/rea-tool" --no-audit --no-fund --ignore-scripts --save-exact rea-agents@7.1.0
+          echo "${RUNNER_TEMP}/rea-tool/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Verify REA and Ghidra provider
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-sqlsrv32"
+          mkdir -p "$out"
+          rea --version | tee "$out/rea-version.txt"
+          rea doctor --json > "$out/rea-doctor.json"
+          rea providers --json > "$out/rea-providers.json"
+          node -e '
+            const fs=require("node:fs");
+            const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));
+            const p=d.providerInspections?.find(x=>x.id==="ghidra");
+            if(!p?.configured||!p?.available||p.providerVersion!=="12.2"){
+              console.error("Ghidra provider not ready:",JSON.stringify(p));process.exit(1);
+            }
+            const failed=(p.checks||[]).filter(x=>!x.ok);
+            if(failed.length){console.error(JSON.stringify(failed));process.exit(1);}
+            console.log("REA 7.1.0 + Ghidra 12.2: PASS");
+          ' "$out/rea-doctor.json"
+      - name: Preserve original identity and inspect PE metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$TARGET"
+          out="${RUNNER_TEMP}/rea-sqlsrv32"
+          cp -- "$TARGET" "$out/SQLSRV32.DLL"
+          sha256sum "$TARGET" | tee "$out/source-sha256.txt"
+          sha256sum "$out/SQLSRV32.DLL" | tee "$out/copy-sha256.txt"
+          cmp -- "$TARGET" "$out/SQLSRV32.DLL"
+          git rev-parse HEAD > "$out/source-commit.txt"
+          git hash-object "$TARGET" > "$out/git-blob-sha1.txt"
+          stat --printf='size_bytes=%s\n' "$TARGET" > "$out/source-size.txt"
+          python -m pip install --disable-pip-version-check pefile
+          python - <<'PY'
+          import json,os,pathlib,pefile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"rea-sqlsrv32"
+          pe=pefile.PE(str(root/"SQLSRV32.DLL"),fast_load=False)
+          info={
+            "machine":hex(pe.FILE_HEADER.Machine),
+            "timestamp":pe.FILE_HEADER.TimeDateStamp,
+            "image_base":hex(pe.OPTIONAL_HEADER.ImageBase),
+            "entry_point_rva":hex(pe.OPTIONAL_HEADER.AddressOfEntryPoint),
+            "subsystem":pe.OPTIONAL_HEADER.Subsystem,
+            "sections":[{"name":s.Name.rstrip(b"\0").decode("ascii","replace"),
+                         "virtual_address":hex(s.VirtualAddress),
+                         "virtual_size":s.Misc_VirtualSize,
+                         "raw_size":s.SizeOfRawData} for s in pe.sections],
+            "imports":[{"dll":e.dll.decode("ascii","replace"),
+                        "symbols":[x.name.decode("ascii","replace") if x.name else f"ordinal_{x.ordinal}" for x in e.imports]}
+                       for e in getattr(pe,"DIRECTORY_ENTRY_IMPORT",[])],
+            "exports":[{"name":e.name.decode("ascii","replace") if e.name else None,
+                        "ordinal":e.ordinal,"rva":hex(e.address)}
+                       for e in getattr(getattr(pe,"DIRECTORY_ENTRY_EXPORT",None),"symbols",[])],
+            "version_info":[str(x) for x in getattr(pe,"FileInfo",[])]
+          }
+          (root/"pe-metadata.json").write_text(json.dumps(info,indent=2))
+          print(json.dumps({"machine":info["machine"],"image_base":info["image_base"],
+                            "sections":len(info["sections"]),"import_dlls":len(info["imports"]),
+                            "exports":len(info["exports"])}))
+          PY
+          strings -a -t x -n 5 "$out/SQLSRV32.DLL" > "$out/strings-ascii-offsets.txt"
+          strings -el -t x -n 5 "$out/SQLSRV32.DLL" > "$out/strings-utf16le-offsets.txt"
+      - name: REA PE inspection
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-sqlsrv32"
+          target="$out/SQLSRV32.DLL"
+          rea inspect-artifact "$target" --detail complete --json > "$out/inspect-artifact.json" 2> "$out/inspect-artifact.stderr"
+          rea inspect-pe-imports "$target" --json > "$out/pe-imports.json" 2> "$out/pe-imports.stderr"
+          rea inspect-native-exports "$target" --json > "$out/native-exports.json" 2> "$out/native-exports.stderr"
+          rea inspect-pe-resources "$target" --json > "$out/pe-resources.json" 2> "$out/pe-resources.stderr"
+      - name: REA Ghidra native overview
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-sqlsrv32"
+          rea analyze "$out/SQLSRV32.DLL" --provider ghidra --json > "$out/native-overview.json" 2> "$out/native-overview.stderr"
+      - name: Export all function pseudocode
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-sqlsrv32"
+          rea decompile-all "$out/SQLSRV32.DLL" --output "$out/decompiled-all" --provider ghidra --json > "$out/decompile-all-manifest.json" 2> "$out/decompile-all.stderr"
+      - name: Build SQL Server driver string index
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-sqlsrv32"
+          python - <<'PY'
+          import pathlib,re,json,os
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"rea-sqlsrv32"
+          patterns=re.compile(r"SERVER|DATABASE|UID|PWD|DRIVER|DSN|Trusted_Connection|Integrated Security|Network Library|Port|Address|AnsiNPW|Language|QuotedId|AutoTranslate|Packet Size|Encrypt|Failover|ConnectTimeout|Login Timeout|SQLDriverConnect|SQLConnect|SQLGetInfo|SQLSetConnectAttr|SQLExecDirect|SQLSTATE|SQL Server",re.I)
+          hits=[]
+          for name in ("strings-ascii-offsets.txt","strings-utf16le-offsets.txt"):
+              for line_no,line in enumerate((root/name).read_text(errors="replace").splitlines(),1):
+                  if patterns.search(line): hits.append({"source":name,"line":line_no,"text":line[:1000]})
+          (root/"sqlsrv32-connection-string-index.json").write_text(json.dumps(hits,indent=2))
+          print("matching strings:",len(hits))
+          PY
+      - name: Record analysis boundary
+        if: always()
+        shell: bash
+        run: |
+          out="${RUNNER_TEMP}/rea-sqlsrv32"
+          mkdir -p "$out"
+          cat > "$out/ANALYSIS-STATUS.md" <<'EOF'
+          # SQLSRV32.DLL — REA/Ghidra static analysis boundary
+
+          The original DLL is copied to runner temporary storage and remains unchanged.
+          REA 7.1.0 and Ghidra 12.2 perform offline PE inspection and native pseudocode recovery.
+          Pseudocode is reconstructed output, not original source code.
+          No DLL loading, COM activation, registry modification, database connection or SQL execution is performed.
+          EOF
+      - name: Upload REA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rea-sqlsrv32-rev32-bm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rea-sqlsrv32/
+          if-no-files-found: warn
+          retention-days: 30
