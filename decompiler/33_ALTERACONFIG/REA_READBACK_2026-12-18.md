@@ -98,7 +98,7 @@ O pseudocódigo de `0x00408BA0` confirma leitura de valores da seção `Conexao`
 
 ### 5.3 `CRIPTO`
 
-A função `0x0040A5B0` confirma o default `CCLSW`, o processamento caractere a caractere e operações de conversão/XOR no corpo nativo. A forma de alto nível já reconstruída em `cripto_compat.py` é compatível com o algoritmo XOR ANSI documentado. O pseudocódigo Ghidra, isoladamente, não certifica equivalência byte a byte em todas as code pages Windows.
+A função `0x0040A5B0` confirma o default `CCLSW`, o processamento caractere a caractere e operações de conversão/XOR no corpo nativo. A forma de alto nível já reconstruída em `cripto_compat.py` é compatível com o algoritmo XOR ANSI documentado. **Não foi localizado caller direto para `0x0040A5B0` nos 24 pseudocódigos exportados**; portanto, a ligação dessa rotina ao campo `Password` ou à connection string ainda não está provada. O pseudocódigo Ghidra, isoladamente, não certifica equivalência byte a byte em todas as code pages Windows.
 
 ### 5.4 Eventos dos controles
 
