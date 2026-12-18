@@ -75,6 +75,7 @@ jobs:
           test -s "$out/references.tsv"
           test -s "$out/data-constants.tsv"
           test -s "$out/data-references.tsv"
+          test -s "$out/resource-strings.tsv"
           test -s "$out/resource-string-0x10d.txt"
           python - <<'PY'
           import csv, pathlib, os

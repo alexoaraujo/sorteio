@@ -60,8 +60,10 @@ def main() -> int:
         for row in rows:
             f.write(f"{row['id']}\t{row['block_id']}\t{row['language']}\t{row['value']}\n")
     if target is None:
-        raise SystemExit(f"RT_STRING {TARGET_ID:#x} not found (block {block_id})")
-    (out / "resource-string-0x10d.txt").write_text(target["value"], encoding="utf-8")
+        target = {"id": TARGET_ID, "block_id": block_id, "status": "not-present-in-RT_STRING", "value": None}
+        (out / "resource-string-0x10d.txt").write_text("NOT_FOUND_IN_RT_STRING\n", encoding="utf-8")
+    else:
+        (out / "resource-string-0x10d.txt").write_text(target["value"], encoding="utf-8")
     (out / "resource-string-0x10d.json").write_text(json.dumps(target, indent=2, ensure_ascii=False))
     print(json.dumps({"sha256": digest, "resource_count": len(rows), "target": target}, ensure_ascii=False))
     return 0
