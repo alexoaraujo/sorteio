@@ -29,7 +29,9 @@ public class REV32AUReadback extends GhidraScript {
         "6600986f", "660098b8", "6600904f", "660090c5",
         "66009581", "660053ec", "6600b1cd",
         "6600959e", "66009777", "660097b2", "6600ab41",
-        "660095b2", "66009914", "6600abf1", "6600ac67"
+        "660095b2", "66009914", "6600abf1", "6600ac67",
+        "6600993d", "6600948b", "6600ae08", "6600b27f",
+        "6600ac19", "6600ace9", "6600b156", "660d62e5", "6600a07d"
     };
     private static final String[] DATA_TARGETS = { "6601ab28", "6601ab38" };
     private static final Set<String> ENTRY_TARGETS = new HashSet<>(Arrays.asList(
@@ -46,7 +48,9 @@ public class REV32AUReadback extends GhidraScript {
         "6600986f", "660098b8", "6600904f", "660090c5",
         "66009581", "660053ec", "6600b1cd",
         "6600959e", "66009777", "660097b2", "6600ab41",
-        "660095b2", "66009914", "6600abf1", "6600ac67"
+        "660095b2", "66009914", "6600abf1", "6600ac67",
+        "6600993d", "6600948b", "6600ae08", "6600b27f",
+        "6600ac19", "6600ace9", "6600b156", "660d62e5", "6600a07d"
     ));
     private String clean(String s) {
         if (s == null) return "";
