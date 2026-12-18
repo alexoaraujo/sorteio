@@ -21,7 +21,7 @@ SHA-256: `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`
 | `0x6601AB28` | `23 3D FB FC FA A0 68 10 A7 38 08 00 2B 33 71 B5` | `FCFB3D23-A0FA-1068-A738-08002B3371B5` |
 | `0x6601AB38` | 16 bytes zero | GUID_NULL |
 
-O identificador não foi associado a um nome simbólico conhecido sem confirmação externa. O wrapper `0x66009777` usa o GUID não nulo em `0x6601AB28` como IID estático. O segundo argumento `0x6601AB38` é GUID_NULL e não foi usado no corpo descompilado de `0x660097DB`.
+O identificador não foi associado a um nome simbólico conhecido sem confirmação externa. O wrapper `0x66009777` usa o GUID não nulo em `0x6601AB28` como IID estático. O segundo argumento `0x6601AB38` é GUID_NULL e não foi usado no corpo descompilado de `0x660097DB`. Comparação direta com REV32-AC: esse IID **não** é o IID privado EVENT_SINK `DF0B3D60-548F-101B-8E65-082B2BD11904` em `0x66030930`; portanto, o caminho estático de `0x66009777` não é o sink de evento mapeado em REV32-AC. O IID dinâmico lido por `0x660097B2` continua sem identificação e ainda exige comparação por bytes.
 
 ## 3. Escopo de interface e cleanup
 
