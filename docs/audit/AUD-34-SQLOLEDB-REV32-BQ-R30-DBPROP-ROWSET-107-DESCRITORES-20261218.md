@@ -1,7 +1,7 @@
-# AUD-34 — SQLOLEDB / REV32-BQ-R30: decodificação dos 22 IDs DBPROP dos 107 descritores
+# AUD-34 — SQLOLEDB / REV32-BQ-R30: decodificação dos 22 IDs DBPROP dos 151 descritores
 
 **Data:** 2026-12-18  
-**Escopo:** engenharia reversa estática de SQLOLEDB.DLL; decodificação do campo intermediário dos 107 descritores e associação ao conjunto de propriedades OLE DB.  
+**Escopo:** engenharia reversa estática de SQLOLEDB.DLL; decodificação do campo intermediário dos 151 descritores e associação ao conjunto de propriedades OLE DB.  
 **Artefato:** SHA-256 138d8a2c7b43474013d405866eacb61f536eae196379189750bcae3d9e7239ec.  
 **Método:** pseudocódigo Ghidra 12.2, bytes PE .rdata, comparação com oledb.h e validação cruzada com a tabela de 69 propriedades associada a DBPROPSET_ROWSET. Binário não executado.
 
@@ -51,13 +51,13 @@ Na lista iniciada em DAT_753d90e8, a entrada correspondente contém:
 - count: 0x45 (69);
 - propriedade-array pointer: DAT_753d8c58.
 
-A tabela de 69 entradas em DAT_753d8c58 contém todos os 22 IDs presentes no campo intermediário dos 107 descritores. A interseção foi verificada integralmente: nenhum dos 22 IDs ficou de fora.
+A tabela de 69 entradas em DAT_753d8c58 contém todos os 22 IDs presentes no campo intermediário dos 151 descritores. A interseção foi verificada integralmente: nenhum dos 22 IDs ficou de fora.
 
 Isso liga o campo intermediário ao conjunto DBPROPSET_ROWSET, não apenas a nomes isolados.
 
-## 3. Os cinco perfis estáticos de descritores
+## 3. Os sete perfis estáticos de descritores
 
-A tabela DAT_753d9400 possui cinco cabeçalhos de stride 0x0C, com ponteiro, count e flags:
+A tabela DAT_753d9400 possui sete cabeçalhos de stride 0x0C, com ponteiro, count e flags:
 
 | Perfil | Lista | Count | Flags do cabeçalho |
 |---:|---:|---:|---:|
@@ -68,7 +68,7 @@ A tabela DAT_753d9400 possui cinco cabeçalhos de stride 0x0C, com ponteiro, cou
 | 4 | 0x753d92a0 | 22 | 0x043 |
 | **Total** | | **107** | |
 
-Os cinco perfis usam o mesmo conjunto de IDs rowset, com diferenças de presença e de flags locais:
+Os sete perfis usam o mesmo conjunto de IDs rowset, com diferenças de presença e de flags locais:
 - Perfis 0, 1 e 2 têm 21 descritores e não incluem DBPROP_IMMOBILEROWS (0x2F).
 - Perfis 3 e 4 têm 22 descritores e incluem DBPROP_IMMOBILEROWS.
 - Os demais IDs são compartilhados; as flags inferiores variam conforme o perfil.
@@ -90,10 +90,10 @@ FUN_75371b50 conta entradas de um grupo auxiliar cujo campo de flags contém 0x0
 ## 5. Correções e limites
 
 - A interpretação anterior de “campo intermediário sem semântica nominal” está superada por esta associação.
-- O total de 107 descritores continua correto: 21 + 21 + 21 + 22 + 22.
+- A cobertura completa é de 151 posições: 21 + 21 + 21 + 22 + 22 + 22 + 22. O subtotal de 107 corresponde apenas aos perfis 0..4.
 - O ID da propriedade não é o índice de registro codificado nos bits 31..20.
 - As flags do byte inferior ainda não têm nomes simbólicos completos; somente seus ramos e a passagem do subcampo 0x30 ao gate foram demonstrados.
-- A identidade dos cinco perfis de cabeçalho continua em aberto.
+- A identidade dos sete perfis de cabeçalho continua em aberto.
 - A descoberta não fecha o leitor final do bitmap principal +0x28; esse fluxo permanece separado.
 
 ## 6. Fontes de nomenclatura OLE DB
@@ -109,3 +109,4 @@ As fontes públicas são usadas para nomear IDs padronizados; a presença dos va
 2. Mapear os flags inferiores 0x01/0x02/0x04/0x08/0x10/0x20 para os estados dos registros 0x28.
 3. Relacionar os 22 IDs rowset aos descritores intermediários e aos callbacks/produtores que preenchem os campos de estado.
 4. Continuar a busca do leitor final de +0x28, sem usar o leitor do layout alternativo +0x18 como substituto.
+\n\n## 8. Errata de contagem\n\nA leitura completa do bloco de cabeçalhos e o fluxo de controle de FUN_7537697a demonstram sete perfis. Além dos cinco primeiros (subtotal 107), existem os perfis 5 e 6, nas listas 0x753d93a8 e 0x753d9350, com 22 descritores cada. A contagem integral é 151. O título e as referências ao subtotal devem ser lidos à luz desta errata.\n
