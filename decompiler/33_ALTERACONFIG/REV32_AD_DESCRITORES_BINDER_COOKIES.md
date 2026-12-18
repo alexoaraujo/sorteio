@@ -992,11 +992,11 @@ Portanto, `record+0x10` é a cabeça de uma **lista encadeada por thread** de n�
 - `node+0x16`: WORD de contagem;
 - `node+0x18) em diante: registros derivados da tabela de descritores, com stride `0x14`.
 
-Isto explica a forma da validação em `0x6600B17C`: ela segue `record+0x10), lê `node+0x0C) e compara a chave recebida com o DWORD em `[node+0x0C+8]`. A comparação verifica a identidade/chave do nó na lista; não é uma comparação com o wrapper EVENT_SINK de 24 bytes.
+Isto explica a forma da validação em `0x6600B17C`: ela segue `record+0x10`, lê `node+0x0C` e compara a chave recebida com o DWORD em `[node+0x0C+8]`. A comparação verifica a identidade/chave do nó na lista; não é uma comparação com o wrapper EVENT_SINK de 24 bytes.
 
 ### 24.3 Remoção e liberação
 
-`0x6600CFB0` percorre o head em `record+0x10), compara a chave com os metadados do nó e, em caso de correspondência:
+`0x6600CFB0` percorre o head em `record+0x10`, compara a chave com os metadados do nó e, em caso de correspondência:
 - lê o link seguinte em `[node]`;
 - substitui `record+0x10` pelo link seguinte (`0x6600CFFE..0x6600D000`);
 - chama `0x6600D011` para liberar os recursos do nó e sua referência de interface.
