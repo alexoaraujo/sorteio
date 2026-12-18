@@ -68,11 +68,12 @@ Os dois call sites pertencem a blocos executáveis com prólogos e epílogos pr�
 ## 5. Referências globais ainda não resolvidas
 
 - `DAT_753e24b8`: objeto/interface usado para alocar buffer por chamada indireta no slot `+0x0C`.
-- `DAT_753d5510`: ponteiro de função/interface chamado com dois argumentos após a atualização do campo `this+8`.
-- `DAT_753d5430`: chamada indireta de preparação/estado, ainda sem contrato nomeado.
-- `DAT_753d5518`: chamada indireta usada para obter um comprimento/medida relacionado ao argumento; ainda sem contrato nomeado.
+- `DAT_753d5510`: slot de importação de `MSVCRT.wcscpy`. Isso identifica a chamada indireta após a atualização de `this+8` como cópia de string Unicode, não como método COM.
+- `DAT_753d5518`: slot de importação de `MSVCRT.wcslen`. Isso identifica o cálculo do comprimento da string nos dois blocos.
+- `DAT_753d5430`: slot de importação por ordinal 201 de `OLEAUT32.dll`. O nome do ordinal não foi resolvido; o código o chama com dois argumentos zero nos caminhos examinados.
+- `DAT_753e24b8`: objeto/interface global usado para alocar buffer por chamada indireta no slot `+0x0C`; a origem e o tipo do objeto continuam pendentes.
 
-A presença de chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo de chamadas. As interfaces e slots só devem receber nomes após recuperar o objeto apontado, sua vtable e a origem dos valores globais.
+A identificação dos slots `DAT_753d5510` e `DAT_753d5518` foi cruzada com a tabela de importação PE: ambos pertencem a `MSVCRT.dll`, respectivamente `wcscpy` e `wcslen`. O slot `DAT_753d5430` pertence a `OLEAUT32.dll` e importa ordinal 201. A presença de outras chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo. O ordinal 201 e o objeto global `DAT_753e24b8` continuam sem contrato nomeado.
 
 ## 6. Consequência para a auditoria
 
