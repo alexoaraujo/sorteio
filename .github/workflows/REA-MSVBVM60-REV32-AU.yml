@@ -9,6 +9,7 @@ on:
       - '.github/workflows/REA-MSVBVM60-REV32-AU.yml'
       - 'decompiler/33_ALTERACONFIG/REV32AUReadback.java'
       - 'decompiler/33_ALTERACONFIG/restore_msvbvm60_project.py'
+      - 'decompiler/33_ALTERACONFIG/extract_msvbvm60_string_resources.py'
 
 permissions:
   contents: read
@@ -49,6 +50,16 @@ jobs:
       - name: Install verified Ghidra 12.2
         run: bash decompiler/18_MSVBVM60_RECOVERY/install-ghidra.sh
 
+      - name: Extract verified PE string resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/rev32-au"
+          mkdir -p "$out"
+          cp -- "decompiler/utilitários/MSVBVM60.DLL" "$out/MSVBVM60.DLL"
+          python -m pip install --disable-pip-version-check pefile
+          python decompiler/33_ALTERACONFIG/extract_msvbvm60_string_resources.py "$out/MSVBVM60.DLL" "$out"
+
       - name: Run bounded REV32-BF provider strings and cleanup analysis
         shell: bash
         run: |
@@ -64,6 +75,7 @@ jobs:
           test -s "$out/references.tsv"
           test -s "$out/data-constants.tsv"
           test -s "$out/data-references.tsv"
+          test -s "$out/resource-string-0x10d.txt"
           python - <<'PY'
           import csv, pathlib, os
           p=pathlib.Path(os.environ["RUNNER_TEMP"])/"rev32-au"
