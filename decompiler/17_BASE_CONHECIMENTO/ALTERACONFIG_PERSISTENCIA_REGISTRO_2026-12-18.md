@@ -127,3 +127,26 @@ Isso é uma forma tecnicamente suportada pela cadeia Jet/ODBC/SQL Server, mas n�
 - confirmar se o valor salvo é a string ODBC completa ou template após as substituições para cada campo.
 
 Nenhuma chave do Registro foi criada, alterada ou lida no Windows durante esta auditoria. A identificação foi feita por análise estática do executável e do runtime.
+
+
+## 9. CRIPTO no ciclo de User/Password
+
+Os checkpoints REV31-D/REV31-E confirmam o ciclo completo:
+- `cmdOk_Click` aplica CRIPTO aos textos de `txtUsuario` e `txtSenha` antes de salvar `User` e `Password`;
+- a chave opcional é omitida nos callsites, então a chave padrão `CCLSW` é usada;
+- `RecuperaRegistro` aplica CRIPTO aos defaults usados em GetSetting;
+- após GetSetting, aplica CRIPTO novamente aos valores recuperados antes de atribuí-los aos controles Text.
+
+Call-sites:
+- gravação: User `00407512`, Password `0040764B`;
+- defaults: User `00408E63`, Password `00408F73`;
+- apresentação após leitura: User `00409C24`, Password `00409D28`;
+- SaveSetting: User `00407B0F`, Password `00407B31`.
+
+A rotina CRIPTO é XOR simétrica com a chave padrão CCLSW. A auditoria confirma a transformação antes de persistir e após recuperar, sem concluir que o conteúdo de StrConexao em todas as instalações seja texto puro ou cifrado: o fluxo do Sorteio também normaliza UID/PWD por sua rotina 0x004AE070 antes de montar a string final.
+
+## 10. Perfil de Registro e nome de aplicação
+
+A seleção de AppName para Conexao/EMail é entre `LOTO` e `LOTOMANIA`, conforme os controles de perfil. O default identificado nos checkpoints é `LOTO`. A função ordinal 681 (`rtcImmediateIf`) participa dessa seleção.
+
+A seção de metadados usa separadamente o AppName literal `META.INI`, seção `LOTO`. No consumidor Sorteio, o checkpoint REV15 identificou leitura de `META.INI`/seção `BINGO`; a divergência LOTO vs BINGO permanece como questão de produtor/consumidor, não como prova de arquivo INI físico.
