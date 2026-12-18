@@ -1036,3 +1036,41 @@ Assim, o produtor de `record+0x10) está **confirmado**, mas a associação com 
 Próximo passo: fechar a rotina de alocação/liberação `0x6600653D` e o destrutor `0x6600D011), reconstruir a proveniência das entradas de stride `0x14) copiadas por `0x660092AB), e rastrear separadamente o buffer stride `0x0C) consumido por `0x6600B240`.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
+
+
+## 25. REV32-AP — allocator e destrutor dos nós da lista TLS
+
+### 25.1 Alocador `0x6600653D`
+
+A rotina `0x6600653D` é um wrapper do alocador privado apontado por `[0x6610E688]):
+- `0x6600544A` encaminha o tamanho para o método de alocação no vtable do objeto global (slot `+0x0C`);
+- `0x6600656F` consulta o tamanho/área utilizável pelo método do mesmo objeto (slot `+0x18`);
+- `0x6600653D` zera a área retornada e devolve o ponteiro.
+
+Assim, o nó alocado por `0x660092AB` não é obtido por um `HeapAlloc` direto neste callsite; passa pelo alocador privado. O tamanho solicitado é `0x18 + 20*n`, seguido da inicialização a zero da área reportada pelo alocador.
+
+### 25.2 Destrutor `0x6600D011`
+
+O destrutor recebe o nó:
+1. testa o bit 0 de `node+0x14`;
+2. se ativo e `node+8) não nulo, decrementa o contador em `[node+8]+0x248) via `KERNEL32!InterlockedDecrement`;
+3. chama `IUnknown::Release` no objeto armazenado em `node+8) (slot vtable `+8`);
+4. chama `0x6600CEB5`, que devolve o bloco ao alocador privado pelo slot `+0x14).
+
+A rotina de remoção `0x660D6337` também percorre a lista por `node[0]), compara a chave em `[node+0x0C+8]), religa o predecessor ao sucessor e chama `0x6600D011` para destruir o nó removido. Seu callsite observado em `0x660CE5D5` percorre uma lista de contextos associados a objetos auxiliares.
+
+### 25.3 Limites da conclusão
+
+O ciclo de vida da lista TLS está agora sustentado por:
+- criação/preenchimento em `0x660092AB);
+- inserção no head `record+0x10) em `0x660204AB..0x660204B1);
+- busca/remoção por chave em `0x6600CFB0) e `0x660D6337);
+- liberação em `0x6600D011) e retorno ao alocador em `0x6600CEB5).
+
+Isto fecha o ciclo de vida dos nós da lista, mas **não** fecha a origem da região stride `0x0C) percorrida por `0x6600B240). Também não prova que os nós sejam wrappers EVENT_SINK nem que representem os seis callbacks do AlteraConfig.
+
+### 25.4 Próximo passo — REV32-AQ
+
+Rastrear quem inicializa e preenche a região stride `0x0C) antes do lookup em `0x6600B240), identificando os escritores dos campos `+0), `+4) e `+8), além do responsável por zerar/liberar o buffer. Em paralelo, seguir a proveniência dos dados que `0x660092AB` copia para suas entradas de stride `0x14), sem misturar as duas estruturas.
+
+`modPersistencia.bas` permanece preservado e sem alterações.
