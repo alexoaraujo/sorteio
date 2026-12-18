@@ -24,7 +24,7 @@ Os valores intermediários distintos observados nas listas já recuperadas inclu
 
 `0x06c, 0x02a, 0x07f, 0x082, 0x085, 0x086, 0x00e, 0x012, 0x015, 0x013, 0x043, 0x057, 0x058, 0x059, 0x05a, 0x063, 0x066, 0x084, 0x0bc, 0x0ef, 0x0ee, 0x02f`.
 
-A extração separa inequivocamente os três campos numéricos, mas **o campo intermediário é agora identificado como dwPropertyID OLE DB; ver AUD-34**. Isso depende da correlação com os consumidores de `FUN_75387424` e com os metadados associados.
+A extração separa inequivocamente os três campos numéricos. **O campo intermediário é o dwPropertyID OLE DB**, com os 22 nomes rowset documentados em AUD-34.
 
 ## 2. Contrato de processamento dos descritores
 
@@ -48,9 +48,7 @@ A inspeção do conjunto de pseudocódigo confirmou o contrato de `FUN_75371ab0`
 
 O DWORD 0 é usado como chave/ID pela lógica de filtro; o DWORD 2 varia; o DWORD 3 é `0x610`. A rotina usa ainda o byte em +0x0d para testar o bit `0x04`.
 
-**Resultado negativo importante:** a exportação de pseudocódigo não estabelece uma tabela textual que associe esses 12 valores a nomes legíveis de propriedades. Não foi encontrada evidência suficiente nesta rodada para converter os tokens em nomes OLE DB. Permanecem tokens numéricos opacos; não serão inventados nomes.
-
-Próximo método de resolução: rastrear os consumidores dos tokens em chamadas de criação/consulta de propriedades, identificar estruturas de metadados passadas aos wrappers e correlacionar os 16 bytes de `DAT_753d8408` com os GUIDs de interface/property set presentes no PE. Até essa correlação, tanto os nomes como a identidade semântica do GUID ficam pendentes.
+**Resultado atualizado em AUD-33:** os 12 tokens foram associados nominalmente aos IDs de propriedade do conjunto DBPROPSET_DBINIT. O GUID DAT_753d8408 é DBPROPSET_DBINIT. Os tokens internos correspondem a DBPROP_AUTH_INTEGRATED, DBPROP_AUTH_PASSWORD, DBPROP_AUTH_PERSIST_SENSITIVE_AUTHINFO, DBPROP_AUTH_USERID, DBPROP_INIT_CATALOG, DBPROP_INIT_DATASOURCE, DBPROP_INIT_HWND, DBPROP_INIT_LCID, DBPROP_INIT_PROMPT, DBPROP_INIT_PROVIDERSTRING, DBPROP_INIT_TIMEOUT e DBPROP_INIT_GENERALTIMEOUT. A associação detalhada token↔Property ID está em AUD-33.
 
 ## 4. Leitores finais de +0x28: separação por objeto-base
 
