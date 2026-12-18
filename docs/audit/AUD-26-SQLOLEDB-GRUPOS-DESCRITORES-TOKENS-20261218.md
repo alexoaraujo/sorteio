@@ -25,7 +25,9 @@ A leitura dos sete registros resulta em:
 | 1 | `0x753d9248` | 21 (`0x15`) | `0x23` |
 | 2 | `0x753d91f0` | 21 (`0x15`) | `0x11` |
 | 3 | `0x753d92f8` | 22 (`0x16`) | `0x81` |
-| 4 | `0x753d92a0` | 22 (`0x16`) | `0x43` |\n| 5 | `0x753d93a8` | 22 (`0x16`) | `0x80` |\n| 6 | `0x753d9350` | 22 (`0x16`) | `0x42` |
+| 4 | `0x753d92a0` | 22 (`0x16`) | `0x43` |
+| 5 | `0x753d93a8` | 22 (`0x16`) | `0x80` |
+| 6 | `0x753d9350` | 22 (`0x16`) | `0x42` |
 
 **Total completo: 151 posições de descritores em sete perfis.** O subtotal dos cinco primeiros perfis é 107; as duas listas adicionais (22 + 22) elevam a cobertura integral para 151. A contagem de 269 apresentada durante a exploração foi um erro de interpretação e fica formalmente substituída por esta matriz.
 
@@ -97,4 +99,8 @@ A conclusão é que `DAT_753d7660` é uma tabela de 12 regras de filtro associad
 ## 7. Integridade e limites
 
 SHA-256 do binário: `138d8a2c7b43474013d405866eacb61f536eae196379189750bcae3d9e7239ec`. O pseudocódigo é saída do Ghidra 12.2, não fonte original. Análise estática somente; binário, checkpoints e configurações originais permanecem intocados.
-\n\n## 8. Errata de cobertura REV32-BQ-R30\n\nA leitura integral dos cabeçalhos e o controle de fluxo de FUN_7537697a demonstram sete perfis estáticos, não cinco. Os dois perfis adicionais são 5 (lista 0x753d93a8, 22 descritores, flags 0x80) e 6 (lista 0x753d9350, 22 descritores, flags 0x42). O subtotal histórico de 107 cobre apenas os perfis 0..4; a cobertura total é 151. A associação nominal dos 12 tokens foi resolvida em AUD-33 e os 22 IDs intermediários em AUD-34.\n
+
+
+## 8. Errata de cobertura REV32-BQ-R30
+
+A leitura integral dos cabeçalhos e o controle de fluxo de FUN_7537697a demonstram sete perfis estáticos, não cinco. Os dois perfis adicionais são 5 (lista 0x753d93a8, 22 descritores, flags 0x80) e 6 (lista 0x753d9350, 22 descritores, flags 0x42). O subtotal histórico de 107 cobre apenas os perfis 0..4; a cobertura total é 151. A associação nominal dos 12 tokens foi resolvida em AUD-33 e os 22 IDs intermediários em AUD-34.
