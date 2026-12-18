@@ -38,7 +38,7 @@ Em cmdOk_Click (função 0x004071F0), as chamadas rtcSaveSetting (ordinal 690) g
 - seção: `Conexao`;
 - chaves: `Nm_Server`, `Nm_Database`, `User`, `Password`, `StrConexao`.
 
-O primeiro argumento AppName é o valor mantido no registrador EBX (`unaff_EBX` no pseudocódigo). Em RecuperaRegistro (0x00408BA0), rtcGetSetting (ordinal 689) lê os mesmos campos usando o valor mantido em EDI (`unaff_EDI`).
+O primeiro argumento AppName é calculado pela seleção de perfil LOTO/LOTOMANIA. O caminho de cmdOk_Click usa rtcImmediateIf (ordinal 681) para escolher o AppName conforme o perfil marcado; RecuperaRegistro usa o mesmo AppName selecionado, que aparece como registrador preservado EBX/EDI no pseudocódigo. O default de inicialização identificado nos checkpoints anteriores é LOTO.
 
 A aplicação efetiva, portanto, fica no caminho:
 
@@ -51,7 +51,7 @@ Valores:
 - `Password`
 - `StrConexao`
 
-O nome concreto de AppName em EBX/EDI ainda não foi recuperado de forma conclusiva. Não o substituir por LOTOMANIA ou SORTEIO sem evidência do valor em tempo de execução ou do fluxo de chamada.
+O domínio de valores do AppName está limitado aos perfis LOTO e LOTOMANIA conforme o estado dos controles; o perfil default é LOTO. A escolha efetiva depende do perfil selecionado no AlteraConfig. Não usar SORTEIO como AppName sem evidência.
 
 ## 4. Chaves de e-mail
 
