@@ -68,3 +68,16 @@ Para configurar LOTOMANIA, trocar o primeiro argumento para `LOTOMANIA`.
 ## Estado de validacao
 
 Codigo VB6 escrito com base no contrato estatico recuperado. Ainda requer compilacao no VB6 x86, teste em Windows com servidor SQL de laboratorio, e comparacao de round-trip com os dois EXEs. Nao declarar equivalencia runtime ate esses testes.
+
+
+## Distinção importante: teste ODBC x caminho principal ADO
+
+As funções `TestarSQLServer` dos dois módulos usam `Provider=MSDASQL;Driver={SQL SERVER};...`. Isso testa a rota OLE DB para ODBC (MSDASQL → ODBC32 → SQLSRV32).
+
+O Main do `Sorteio.exe`, conforme REV17–REV25, configura separadamente `Provider=SQLOLEDB` no objeto `ADODB.Connection` e passa o global `StrConexao` à propriedade `ConnectionString`. A string legada começa por `driver={SQL SERVER};server=...`. A compatibilidade desse atributo extra `driver` com SQLOLEDB ainda está sendo auditada.
+
+Portanto:
+- sucesso em `TestarSQLServer` comprova somente a rota ODBC/MSDASQL;
+- não comprova que a chamada Main com SQLOLEDB funcione;
+- não alterar o Provider efetivo dos EXEs para MSDASQL sem decisão explícita e validação separada;
+- o teste espelhando exatamente `Provider=SQLOLEDB` será adicionado após fechar a análise estática de SQLOLEDB/MSADO15.
