@@ -15,10 +15,15 @@ import java.io.*;
 public class REV32AUReadback extends GhidraScript {
     private static final String[] TARGETS = {
         "660d3b7c", "660d3f63", "660d4b5c",
-        "660ecb25", "660ecda0", "660ece92"
+        "660ecb25", "660ecda0", "660ece92",
+        "660ecb97", "660ece12", "660ecefa",
+        "660f1c2c", "660f1c91",
+        "660d6227", "660d623e", "660d6268", "660ecf8a"
     };
     private static final Set<String> ENTRY_TARGETS = new HashSet<>(Arrays.asList(
-        "660d3f63", "660d4b5c", "660ecb25", "660ecda0", "660ece92"
+        "660d3f63", "660d4b5c", "660ecb25", "660ecda0", "660ece92",
+        "660ecb97", "660ece12", "660ecefa", "660f1c2c", "660f1c91",
+        "660d6227", "660d623e", "660d6268", "660ecf8a"
     ));
     private String clean(String s) {
         if (s == null) return "";
