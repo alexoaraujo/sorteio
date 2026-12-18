@@ -1532,15 +1532,14 @@
       "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MSJET40.DLL",
       "size_bytes": 1495312,
       "git_blob": "43976737b27549dca0d35da6936628c863859814",
-      "status": "STATIC_REA_GHIDRA_INVENTORY_COMPLETE",
-      "next_milestone": "REV32-BL2",
+      "status": "ODBC_DYNAMIC_API_TABLE_MAPPED",
+      "next_milestone": "REV32-BM",
       "sha256": "35b753fc7fd07db2337dc2e2f4e8e2e29d647e1d172a533358b2395aff580d07",
       "next_targets": [
-        "ODBC_pointer_table_0x1B072B80_0x1B072C20",
-        "SQLDriverConnectW_callers",
-        "SQLExecDirectW_SQLPrepareW_SQLExecute_callers",
-        "SQLSRV32_DLL_analysis",
-        "ODBCJT32_DLL_analysis"
+        "SQLSRV32_DLL_static_REA",
+        "ODBCJT32_DLL_static_REA",
+        "AlteraConfig_StrConexao_value_flow",
+        "dbBINGO_SERVER_DATABASE_UID_PWD_binding"
       ],
       "workflow": ".github/workflows/REA-MSJET40-REV32-BL.yml",
       "run_id": 50327141885,
@@ -1590,9 +1589,77 @@
           "PWD"
         ],
         "odbc_prefix": "ODBC;",
-        "driver_manager_static_import": false
+        "driver_manager_static_import": false,
+        "api_pointer_tables": {
+          "table_a": {
+            "start": "0x1B072B80",
+            "end": "0x1B072C20",
+            "entries": 20
+          },
+          "table_b": {
+            "start": "0x1B072C20",
+            "end_sentinel": "0x1B072CA8",
+            "sentinel": "odbcapi.txt",
+            "entries": 17
+          },
+          "total_entries": 37,
+          "all_initial_slots_null": true
+        },
+        "key_slots": {
+          "SQLAllocConnect": "0x1B162F0C",
+          "SQLDriverConnectW": "0x1B162F1C",
+          "SQLExecDirectW": "0x1B162EBC",
+          "SQLExecute": "0x1B162EFC",
+          "SQLPrepareW": "0x1B162F38",
+          "SQLFetch": "0x1B162F2C",
+          "SQLGetData": "0x1B162F14",
+          "SQLDisconnect": "0x1B162EF8",
+          "SQLSetConnectOption": "0x1B162F44",
+          "SQLSetConnectAttrW": "0x1B162EE0"
+        },
+        "callsites": {
+          "SQLDriverConnectW": [
+            "0x1B0DAFCA",
+            "0x1B0DB133"
+          ],
+          "SQLExecDirectW": [
+            "0x1B0DDE21"
+          ],
+          "SQLPrepareW": [
+            "0x1B0DDF8D"
+          ],
+          "SQLExecute": [
+            "0x1B0DE074"
+          ],
+          "SQLFetch": [
+            "0x1B0DE2E4",
+            "0x1B0DE3CE"
+          ],
+          "SQLGetData": [
+            "0x1B0DE4F7"
+          ],
+          "SQLBindParameter": [
+            "0x1B0DE49D"
+          ],
+          "SQLDisconnect": [
+            "0x1B0DAD3B"
+          ]
+        },
+        "connection_options": {
+          "SQL_ACCESS_MODE": 101,
+          "SQL_LOGIN_TIMEOUT": 103,
+          "SQL_OPT_TRACE": 104,
+          "SQL_OPT_TRACEFILE": 105,
+          "trace_file": "odbcapi.txt"
+        }
       },
-      "report": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REA_READBACK_2026-12-18.md"
+      "report": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REA_READBACK_2026-12-18.md",
+      "bl2_workflow": ".github/workflows/REA-MSJET40-REV32-BL2.yml",
+      "bl2_run_id": 50328812598,
+      "bl2_job_id": 155250732023,
+      "bl2_artifact_id": 17240498070,
+      "bl2_artifact_sha256": "c1608a2a58d4c488175b851e3f430930a3bb6683a8ad2dba636bea1b0caf0d8b",
+      "bl2_report": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REV32_BL2_ODBC_API_MAP_2026-12-18.md"
     },
     "SQLSRV32.DLL": {
       "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/SQLSRV32.DLL",
@@ -1615,7 +1682,7 @@
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-BL2_ODBC_API_TABLE",
+    "next_runtime": "REV32-BM_SQLSRV32",
     "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
     "msvbvm60_rev32_av": "decompiler/33_ALTERACONFIG/REV32_AV_READBACK_2026-12-18.md",
     "msvbvm60_rev32_aw": "decompiler/33_ALTERACONFIG/REV32_AW_READBACK_2026-12-18.md",
@@ -1634,7 +1701,8 @@
     "msvbvm60_rev32_bj": "decompiler/33_ALTERACONFIG/REV32_BJ_READBACK_2026-12-18.md",
     "msvbvm60_rev32_bk": "decompiler/33_ALTERACONFIG/REV32_BK_READBACK_2026-12-18.md",
     "mdac_odbc_jet_inventory": "decompiler/17_BASE_CONHECIMENTO/MDAC_TYP_2.50_ODBC_JET_INVENTORY_2026-12-18.md",
-    "msjet40_rev32_bl": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REA_READBACK_2026-12-18.md"
+    "msjet40_rev32_bl": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REA_READBACK_2026-12-18.md",
+    "msjet40_rev32_bl2": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REV32_BL2_ODBC_API_MAP_2026-12-18.md"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
