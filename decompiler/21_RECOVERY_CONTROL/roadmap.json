@@ -1288,9 +1288,9 @@
     "MSVBVM60.DLL": {
       "state": "PARTIAL",
       "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
-      "next_milestone": "REV32-BK",
-      "workflow": ".github/workflows/REA-MSVBVM60-REV32-BJ.yml",
-      "run_id": 50326128606,
+      "next_milestone": "REV32-BL",
+      "workflow": ".github/workflows/REA-MSVBVM60-REV32-BK.yml",
+      "run_id": 50326680584,
       "focus": [
         "0x660d3b7c",
         "0x660d3f63",
@@ -1299,15 +1299,15 @@
         "0x660ecda0",
         "0x660ece92"
       ],
-      "analysis_status": "REV32_BJ_DAO_RECORDSET_FIELD_VB5DB_BRIDGE_PARTIAL",
+      "analysis_status": "REV32_BK_VB5DB_ORDINAL1_DNANEWCRRECORDSET_CORROBORATED",
       "prior_project_restored": true,
       "prior_project_sha256": "0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab",
-      "artifact_id": 17237869869,
-      "artifact_sha256": "535f5f3559d8ac7d2694b13d26caec5b81a110dbd3ebcdf5900467a8fca36687",
-      "focused_targets": 14,
-      "pseudocode_exported": 54,
+      "artifact_id": 17239803562,
+      "artifact_sha256": "36d475334397d11227e77e3a20d92c9f93438d3756274091e2568066018a5f3b",
+      "focused_targets": 15,
+      "pseudocode_exported": 173,
       "focused_target_coverage": "93/94",
-      "cross_references": 217,
+      "cross_references": 272,
       "findings": {
         "caller": "0x660D3B7C inside __vbaFileOpen",
         "producer": "0x660D3F63",
@@ -1322,14 +1322,13 @@
         "global_file_handle_stride": "0x24",
         "event_sink_relation": "NOT_THE_SAME_SUBSYSTEM"
       },
-      "report": "decompiler/33_ALTERACONFIG/REV32_BJ_READBACK_2026-12-18.md",
+      "report": "decompiler/33_ALTERACONFIG/REV32_BK_READBACK_2026-12-18.md",
       "next_targets": [
-        "VB5DB_DAT_661109A0_export_contract",
-        "Workspace_vtable_0x30_interface_type",
-        "FUN_660C3FCD_vtable_0x58_method",
-        "object_D8_DC_connection_string_provenance",
-        "CreateWorkspace_type_3_semantics",
-        "dbBINGO_SQLServer_connection_chain"
+        "MSJET40.DLL_static_REA",
+        "VB5DB_ordinal1_exact_binary_version",
+        "DAO_workspace_connection_method_contract",
+        "DnaNewCRCRecordset_return_interface",
+        "ODBC_SQLServer_dbBINGO_connection_flow"
       ],
       "iid_static": "FCFB3D23-A0FA-1068-A738-08002B3371B5",
       "connection_point_iid": "000000B0-0000-0010-8000-00AA006D2EA4",
@@ -1343,7 +1342,7 @@
       ],
       "sink_iid": "000000B2-0000-0010-8000-00AA006D2EA4",
       "outgoing_connection_iid": "000000B0-0000-0010-8000-00AA006D2EA4",
-      "job_id": 155241380730,
+      "job_id": 155243321903,
       "unmapped_targets": [
         "0x660C4B86",
         "0x660C4B47"
@@ -1514,14 +1513,43 @@
         "dispatcher_method_candidate": "+0x58",
         "workspace_setter_candidate": "+0x78",
         "semantic_status": "SIGNATURE_AND_CALLER_EVIDENCE_ONLY"
+      },
+      "calls_exported": 199,
+      "vb5db_loader": {
+        "dll": "VB5DB.DLL",
+        "loadlibrary": "LoadLibraryA",
+        "getprocaddress": "GetProcAddress",
+        "ordinal": 1,
+        "error_code": 523,
+        "output_pointer": "0x661109A0",
+        "module_handle_cache": "0x6610F5A4",
+        "external_symbol_candidate": "DnaNewCRCRecordset",
+        "version_catalog": "6.00.8169 x86",
+        "exact_installed_version_verified": false
       }
+    },
+    "MSJET40.DLL": {
+      "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MSJET40.DLL",
+      "size_bytes": 1495312,
+      "git_blob": "43976737b27549dca0d35da6936628c863859814",
+      "status": "PENDING_STATIC_REA",
+      "next_milestone": "REV32-BL",
+      "sha256": "PENDING_LOCAL_HASH",
+      "next_targets": [
+        "PE_headers_and_exports",
+        "imports_and_dependencies",
+        "COM_classes_and_type_libraries",
+        "Jet_ODBC_connection_path",
+        "DAO_DBEngine_compatibility",
+        "SQLServer_connection_parameters"
+      ]
     }
   },
   "latest_checkpoints": {
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-BK",
+    "next_runtime": "REV32-BL_MSJET40",
     "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
     "msvbvm60_rev32_av": "decompiler/33_ALTERACONFIG/REV32_AV_READBACK_2026-12-18.md",
     "msvbvm60_rev32_aw": "decompiler/33_ALTERACONFIG/REV32_AW_READBACK_2026-12-18.md",
@@ -1537,6 +1565,7 @@
     "msvbvm60_rev32_bg": "decompiler/33_ALTERACONFIG/REV32_BG_READBACK_2026-12-18.md",
     "msvbvm60_rev32_bh": "decompiler/33_ALTERACONFIG/REV32_BH_READBACK_2026-12-18.md",
     "msvbvm60_rev32_bi": "decompiler/33_ALTERACONFIG/REV32_BI_READBACK_2026-12-18.md",
-    "msvbvm60_rev32_bj": "decompiler/33_ALTERACONFIG/REV32_BJ_READBACK_2026-12-18.md"
+    "msvbvm60_rev32_bj": "decompiler/33_ALTERACONFIG/REV32_BJ_READBACK_2026-12-18.md",
+    "msvbvm60_rev32_bk": "decompiler/33_ALTERACONFIG/REV32_BK_READBACK_2026-12-18.md"
   }
 }
