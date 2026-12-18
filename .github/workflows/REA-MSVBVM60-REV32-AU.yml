@@ -47,7 +47,7 @@ jobs:
           echo "Restored prior project SHA: 0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab"
 
       - name: Install verified Ghidra 12.2
-        run: bash "$SCRIPTS/install-ghidra.sh"
+        run: bash decompiler/18_MSVBVM60_RECOVERY/install-ghidra.sh
 
       - name: Run bounded analysis on six REV32-AU addresses
         shell: bash
