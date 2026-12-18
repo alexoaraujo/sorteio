@@ -1943,13 +1943,38 @@
         "unknown keyword handling",
         "ADO to SQLOLEDB dispatch"
       ]
+    },
+    "Gerencial.bas": {
+      "source_repository": "alexoaraujo/gerencial",
+      "source_branch": "main",
+      "source_commit": "74e9f1f24ccdbc442fcfee000f6ee5834f8041cb",
+      "source_path": "Gerencial/Gerencial.bas",
+      "git_blob": "f99358d5a888170a9496b21c73d8aff05ab415a6",
+      "size_bytes": 4689630,
+      "status": "STATIC_TEXT_READBACK_COMPLETE_PARTIAL",
+      "connection_initializer": "basRotinasBingo.Proc_78_0_79E850 / IniVarConexao",
+      "crypto_function": "basRotinasBingo.Proc_32_3_66D240",
+      "crypto_key_default": "CCLSW",
+      "appname_global": "0x007EC0A0",
+      "appname_default": "LOTO",
+      "default_server": "sqlBINGO",
+      "default_database": "dbBINGO",
+      "connection_template": "driver={SQL SERVER};server=<Nm_Server>;UID=<User-processado>;PWD=<Password-processado>;database=<Nm_Database>",
+      "persistence_api": "VB6 GetSetting/SaveSetting under HKCU\\Software\\VB and VBA Program Settings",
+      "provider_status": "UNRESOLVED; no SQLOLEDB/MSDASQL/ADODB/ODBC/DBEngine literal in decompiled text",
+      "report": "decompiler/17_BASE_CONHECIMENTO/GERENCIAL_CONNECTION_READBACK_2026-12-18.md",
+      "next_targets": [
+        "identify_Gerencial_COM_class_descriptor_0x004920F8",
+        "trace_StrConexao_consumer",
+        "compare_Gerencial_provider_with_Sorteio_SQLOLEDB"
+      ]
     }
   },
   "latest_checkpoints": {
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-BP_APPNAME_AND_STRCONEXAO",
+    "next_runtime": "REV32-BQ_SQLOLEDB_PROVIDER_ANALYSIS",
     "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
     "msvbvm60_rev32_av": "decompiler/33_ALTERACONFIG/REV32_AV_READBACK_2026-12-18.md",
     "msvbvm60_rev32_aw": "decompiler/33_ALTERACONFIG/REV32_AW_READBACK_2026-12-18.md",
@@ -1980,7 +2005,8 @@
     "provider_mismatch": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
     "actual_connection_string": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
     "credential_crypto_cycle": "decompiler/33_ALTERACONFIG/REV31_E_CICLO_COMPLETO_USER_PASSWORD.md",
-    "provider_ado_analysis": "REV32-BQ_SQLOLEDB_AND_REV32-BR_MSADO15_IN_PROGRESS"
+    "provider_ado_analysis": "REV32-BQ_SQLOLEDB_AND_REV32-BR_MSADO15_IN_PROGRESS",
+    "gerencial_connection": "decompiler/17_BASE_CONHECIMENTO/GERENCIAL_CONNECTION_READBACK_2026-12-18.md"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
