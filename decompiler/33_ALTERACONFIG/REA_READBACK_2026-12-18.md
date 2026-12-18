@@ -135,3 +135,22 @@ O próximo marco já indicado pelo checkpoint `REV32-AT` é `REV32-AU`, agora co
 2. rastrear a origem dos argumentos no caller `0x660D3B7C`;
 3. comparar esses wrappers com o caminho EVENT_SINK privado, sem associar estruturas apenas por offset;
 4. preservar como pendente a cadeia callback → binder → Advise/cookie → Unadvise até existir evidência do mesmo objeto ao longo do ciclo.
+
+
+## Atualização REV32-BP — semântica de persistência (18/12/2026)
+
+A leitura dos exports de MSVBVM60.DLL identificou os ordinais usados pelo binário:
+- 689 = `rtcGetSetting`;
+- 690 = `rtcSaveSetting`;
+- 681 = `rtcImmediateIf`.
+
+Logo, os callsites antes descritos como leitura/gravação de `META.INI` são chamadas VB6 de Registro, não operações de arquivo:
+- seção `Conexao`: `Nm_Server`, `Nm_Database`, `User`, `Password`, `StrConexao`;
+- seção `EMail`: `FromName`, `FromAddress`, `RemoteHost` e demais parâmetros;
+- AppName literal `META.INI`, seção `LOTO`: `Cd_Cliente`, `Cliente`, `CopyRight`, `Sistema`.
+
+A raiz VB6 documentada para GetSetting/SaveSetting é `HKEY_CURRENT_USER\\Software\\VB and VBA Program Settings`. <Cite refs={["turn416863search1","turn416863search6"]}/>
+
+O AppName da seção Conexao/EMail chega pelos registradores EBX/EDI (`unaff_EBX`/`unaff_EDI`) e ainda não foi identificado conclusivamente. Portanto, não atribuir a seção a `LOTOMANIA` sem evidência. O caminho comprovado é `HKCU\\Software\\VB and VBA Program Settings\\<AppName-EBX/EDI>\\Conexao`.
+
+**Correção de interpretação:** `META.INI` é o AppName usado na API VB6 para a seção LOTO. Esses callsites não demonstram a existência de um arquivo físico META.INI. A análise de persistência completa está em `decompiler/17_BASE_CONHECIMENTO/ALTERACONFIG_PERSISTENCIA_REGISTRO_2026-12-18.md`.
