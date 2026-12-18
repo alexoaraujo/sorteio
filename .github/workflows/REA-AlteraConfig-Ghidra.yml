@@ -106,8 +106,9 @@ jobs:
           stat --printf='size_bytes=%s\\n' "$target" > "$out/source-size.txt"
           python -m pip install --disable-pip-version-check pefile
           python - <<'PY'
-          import json, pathlib, pefile
-          p = pathlib.Path("${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe")
+          import json, os, pathlib, pefile
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "rea-alteraconfig"
+          p = root / "AlteraConfig.exe"
           pe = pefile.PE(str(p), fast_load=False)
           info = {
               "machine": hex(pe.FILE_HEADER.Machine),
@@ -128,7 +129,7 @@ jobs:
                   for entry in getattr(pe, "DIRECTORY_ENTRY_IMPORT", [])
               ]
           }
-          pathlib.Path("${RUNNER_TEMP}/rea-alteraconfig/pe-metadata.json").write_text(json.dumps(info, indent=2))
+          (root / "pe-metadata.json").write_text(json.dumps(info, indent=2))
           print(json.dumps({"machine": info["machine"], "image_base": info["image_base"], "sections": len(info["sections"]), "import_dlls": len(info["imports"])}))
           PY
 
