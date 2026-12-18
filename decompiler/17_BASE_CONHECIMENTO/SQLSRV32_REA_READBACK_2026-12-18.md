@@ -121,6 +121,51 @@ O parser:
 - limita a cópia do valor a aproximadamente 0x208 caracteres;
 - sinaliza erro quando encontra atributo não aceito pela máscara fornecida ou sintaxe inválida.
 
+### Tabela estática exata — 36 entradas
+
+A tabela foi lida diretamente do arquivo original, VA 0x4128E740, com 36 registros de 0x2C bytes. Os IDs abaixo são os gravados no campo final de cada registro.
+
+| Índice | Chave | ID | Observação |
+|---:|---|---:|---|
+| 0 | SaveFile | 0 | |
+| 1 | FileDSN | 1 | |
+| 2 | DSN | 2 | |
+| 3 | Description | 3 | |
+| 4 | DRIVER | 4 | |
+| 5 | SERVER | 5 | |
+| 6 | UID | 6 | usuário/login |
+| 7 | PWD | 7 | senha |
+| 8 | APP | 8 | |
+| 9 | WSID | 9 | |
+| 10 | DATABASE | 10 | |
+| 11 | LANGUAGE | 11 | |
+| 12 | Network | 12 | |
+| 13 | Address | 13 | |
+| 14 | AutoTranslate | 14 | |
+| 15 | QueryLog_On | 15 | |
+| 16 | QueryLogFile | 16 | |
+| 17 | QueryLogTime | 17 | |
+| 18 | StatsLog_On | 18 | |
+| 19 | StatsLogFile | 19 | |
+| 20 | Trusted_Connection | 20 | autenticação integrada |
+| 21 | Regional | 21 | |
+| 22 | UseProcForPrepare | 22 | |
+| 23 | Fallback | 23 | |
+| 24 | QuotedId | 24 | |
+| 25 | AnsiNPW | 25 | |
+| 26 | AttachDBFileName | 26 | |
+| 27 | DESC | 3 | alias de Description |
+| 28 | Net | 12 | alias de Network |
+| 29 | Addr | 13 | alias de Address |
+| 30 | OemToAnsi | -2 | atributo especial |
+| 31 | TranslationName | -2 | atributo especial |
+| 32 | TranslationOption | -2 | atributo especial |
+| 33 | TranslationDLL | -2 | atributo especial |
+| 34 | FastConnectOption | -2 | atributo especial |
+| 35 | (vazio) | 0 | sentinela |
+
+O arquivo de readback reproduzível está em `decompiler/33_ALTERACONFIG/sqlsrv32_keyword_table.py`; artefato do workflow REV32-BM2: 17242042949, SHA-256 `968e1c6587e214b5f2b625aef35d7f8ef732f5dd232ca871e0d2669f2ac324e4`.
+
 SQLDriverConnectW chama o parser com máscara 0x07FFFFF7. SQLBrowseConnectW usa máscaras diferentes conforme o estado da conexão. ConfigDSNW usa a mesma rotina com uma máscara restrita.
 
 ## 7. Atributos de conexão identificados
@@ -161,7 +206,7 @@ A tela de configuração também mostra:
 - configuração da biblioteca de rede;
 - log de estatísticas do driver.
 
-O nome literal UID/PWD não apareceu na tabela de strings do parser do driver. Isso não significa ausência de suporte a credenciais: SQLConnectW recebe login e senha separadamente, e a tela do driver documenta autenticação SQL Server por login/senha. O ODBC Driver Manager pode converter UID/PWD da string em argumentos separados antes de chamar SQLConnectW.
+UID e PWD aparecem explicitamente na tabela estática do parser, com IDs 6 e 7. Além disso, SQLConnectW recebe login e senha separadamente. Assim, os dois caminhos de autenticação estão cobertos: atributos UID/PWD em SQLDriverConnectW e parâmetros separados em SQLConnectW.
 
 ## 8. Defaults, DSN e Registro
 
