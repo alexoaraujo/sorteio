@@ -1286,11 +1286,11 @@
       }
     },
     "MSVBVM60.DLL": {
-      "state": "IN_PROGRESS",
+      "state": "PARTIAL",
       "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
-      "next_milestone": "REV32-AU",
+      "next_milestone": "REV32-AV",
       "workflow": ".github/workflows/REA-MSVBVM60-REV32-AU.yml",
-      "run_id": 50218372310,
+      "run_id": 50224579208,
       "focus": [
         "0x660d3b7c",
         "0x660d3f63",
@@ -1299,13 +1299,47 @@
         "0x660ecda0",
         "0x660ece92"
       ],
-      "analysis_status": "GHIDRA_RUNTIME_OVERVIEW_IN_PROGRESS"
+      "analysis_status": "REV32_AU_WRAPPER_CONTRACTS_RESOLVED",
+      "prior_project_restored": true,
+      "prior_project_sha256": "0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab",
+      "artifact_id": 17195310657,
+      "artifact_sha256": "d42145b376dad8055416790f77a4bfe53f6e13ecbcad832b4d68c650da636c31",
+      "focused_targets": 15,
+      "pseudocode_exported": 15,
+      "focused_target_coverage": "15/15",
+      "cross_references": 74,
+      "findings": {
+        "caller": "0x660D3B7C inside __vbaFileOpen",
+        "producer": "0x660D3F63",
+        "cleanup": "0x660D4B5C",
+        "wrappers": {
+          "0x660ECB25": "WriteFile via 0x660ECB97",
+          "0x660ECDA0": "SetFilePointer via 0x660ECE12",
+          "0x660ECE92": "CloseHandle via 0x660ECEFA",
+          "0x660ECF8A": "LockFile/UnlockFile"
+        },
+        "tls_array_stride": "0x0C",
+        "global_file_handle_stride": "0x24",
+        "event_sink_relation": "NOT_THE_SAME_SUBSYSTEM"
+      },
+      "report": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
+      "next_targets": [
+        "0x660DD2EB",
+        "0x6600B240",
+        "0x660D61F5",
+        "0x660F1BE3",
+        "0x660F1B50",
+        "0x660D13E9",
+        "0x660D400B",
+        "0x6600A0F3"
+      ]
     }
   },
   "latest_checkpoints": {
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-AU"
+    "next_runtime": "REV32-AV",
+    "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md"
   }
 }
