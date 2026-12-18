@@ -12,7 +12,7 @@ Reconstrução estática do formato de listas de propriedades utilizado por `FUN
 ## 1. Produtor identificado: FUN_753ccc86
 
 A rotina aloca blocos com tamanho `count * 0x34` e zera o bloco inteiro com `memset`. O avanço entre registros é `0x34` bytes (13 DWORDs). Para cada registro, o código:
-- inicializa metadados associados a `record+0x1c` por `Ordinal_8`;
+- inicializa metadados associados a `record+0x24` por `Ordinal_8`;
 - escreve o identificador da propriedade em `record+0x00`;
 - inicializa `record+0x08` (DWORD de estado) com zero;
 - copia seis DWORDs de metadados constantes a partir de `DAT_753d8770` para `record+0x0c..+0x20`;
