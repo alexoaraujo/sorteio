@@ -35,7 +35,7 @@ public class REV32AUReadback extends GhidraScript {
         "660099b4", "6600950d", "6600953e", "6600af13", "6600ad61",
         "660093ab", "6600aea7", "6600aec6", "6600a900", "660c9b4", "660c4494"
     };
-    private static final String[] DATA_TARGETS = { "6601ab28", "6601ab38", "66028e20", "660290f0" };
+    private static final String[] DATA_TARGETS = { "6601ab28", "6601ab38", "66028e20", "660290f0", "66029180" };
     private static final Set<String> ENTRY_TARGETS = new HashSet<>(Arrays.asList(
         "660d3f63", "660d4b5c", "660ecb25", "660ecda0", "660ece92",
         "660ecb97", "660ece12", "660ecefa", "660f1c2c", "660f1c91",
@@ -103,11 +103,20 @@ public class REV32AUReadback extends GhidraScript {
         DecompInterface dec = new DecompInterface();
         if (!dec.openProgram(currentProgram)) throw new IOException("decompiler open failed");
         Set<String> done = new HashSet<>();
-        try (BufferedWriter data = Files.newBufferedWriter(out.resolve("data-constants.tsv"), StandardCharsets.UTF_8)) {
+        try (BufferedWriter data = Files.newBufferedWriter(out.resolve("data-constants.tsv"), StandardCharsets.UTF_8);
+             BufferedWriter dataRefs = Files.newBufferedWriter(out.resolve("data-references.tsv"), StandardCharsets.UTF_8)) {
             data.write("address\tbytes16\n");
+            dataRefs.write("target\tref_source\tref_type\tfunction_entry\tfunction_name\n");
             for (String raw : DATA_TARGETS) {
                 Address at = toAddr(Long.parseUnsignedLong(raw,16));
                 data.write(at + "\t" + rawBytes(at,0,16) + "\n");
+                ReferenceIterator ri = currentProgram.getReferenceManager().getReferencesTo(at);
+                while (ri.hasNext()) {
+                    Reference ref = ri.next();
+                    Function owner = currentProgram.getFunctionManager().getFunctionContaining(ref.getFromAddress());
+                    dataRefs.write(raw + "\t" + key(ref.getFromAddress()) + "\t" + ref.getReferenceType() + "\t" +
+                        (owner == null ? "" : key(owner.getEntryPoint())) + "\t" + (owner == null ? "" : clean(owner.getName())) + "\n");
+                }
             }
         }
         try (BufferedWriter summary = Files.newBufferedWriter(out.resolve("summary.tsv"), StandardCharsets.UTF_8);

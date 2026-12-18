@@ -62,6 +62,8 @@ jobs:
           test -s "$out/readback-complete.txt"
           test -s "$out/summary.tsv"
           test -s "$out/references.tsv"
+          test -s "$out/data-constants.tsv"
+          test -s "$out/data-references.tsv"
           python - <<'PY'
           import csv, pathlib, os
           p=pathlib.Path(os.environ["RUNNER_TEMP"])/"rev32-au"
