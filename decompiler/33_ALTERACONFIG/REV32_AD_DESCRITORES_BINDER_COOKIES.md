@@ -964,6 +964,75 @@ Os tamanhos, offsets e a presença de estado TLS não demonstram identidade entr
 | Escritor posterior de `record+0x10` e produtor do objeto aninhado | **Pendente** |
 | Associação a EVENT_SINK/seis callbacks/cookies | **Não demonstrada** |
 
-Próxima etapa: rastrear os escritores do objeto TLS+0x18 após sua instalação, especialmente stores indiretos para `+0x10), e os produtores da origem copiada por `0x660CDDB3`; em paralelo, verificar o ciclo de vida do estado TLS `+0x78` sem presumir que seja um vetor alocado separadamente.
+Próxima etapa: rastrear os escritores do objeto TLS+0x18 após sua instalação, especialmente stores indiretos para `+0x10`, e os produtores da origem copiada por `0x660CDDB3`; em paralelo, verificar o ciclo de vida do estado TLS `+0x78` sem presumir que seja um vetor alocado separadamente.
+
+`modPersistencia.bas` permanece preservado e sem alterações.
+
+
+## 24. REV32-AO — produtor e ciclo de vida de `record+0x10`
+
+### 24.1 Produtor identificado
+
+O escritor inicial de `record+0x10` foi localizado no bloco `0x66020473..0x660204B1`, dentro do fluxo de registro/instalação de um contexto associado a uma interface:
+
+1. `0x6600986F` localiza um registro auxiliar pelo identificador recebido.
+2. O chamador obtém o bloco TLS e lê `esi = [tls+0x18]`.
+3. `0x660092AB` constrói um nó associado ao objeto de origem. Calcula o tamanho como `0x18 + 20*n`, aloca pela rotina `0x6600653D`, guarda a interface/origem em `node+8` e prepara metadados e entradas adicionais de stride `0x14`.
+4. Se a alocação foi bem-sucedida, o chamador lê o head antigo em `[record+0x10]`, grava o novo nó em `[record+0x10]` e encadeia o head anterior em `[new_node]` (`0x660204AB..0x660204B1`).
+
+Portanto, `record+0x10` é a cabeça de uma **lista encadeada por thread** de nós de contexto; o primeiro DWORD de cada nó é o link para o nó anterior. O valor não é um ponteiro isolado para um único objeto imutável.
+
+### 24.2 Contrato do nó e confirmação pelo validador
+
+`0x660092AB` preenche, entre outros, os campos:
+- `node+0x08`: objeto/interface de origem, com AddRef;
+- `node+0x0C`: ponteiro de metadados derivado da origem;
+- `node+0x10`: valor de contexto obtido do objeto associado;
+- `node+0x14`: estado/flag inicial;
+- `node+0x16`: WORD de contagem;
+- `node+0x18) em diante: registros derivados da tabela de descritores, com stride `0x14`.
+
+Isto explica a forma da validação em `0x6600B17C`: ela segue `record+0x10), lê `node+0x0C) e compara a chave recebida com o DWORD em `[node+0x0C+8]`. A comparação verifica a identidade/chave do nó na lista; não é uma comparação com o wrapper EVENT_SINK de 24 bytes.
+
+### 24.3 Remoção e liberação
+
+`0x6600CFB0` percorre o head em `record+0x10), compara a chave com os metadados do nó e, em caso de correspondência:
+- lê o link seguinte em `[node]`;
+- substitui `record+0x10` pelo link seguinte (`0x6600CFFE..0x6600D000`);
+- chama `0x6600D011` para liberar os recursos do nó e sua referência de interface.
+
+Há dois callsites diretos confirmados para `0x6600CFB0`: `0x6600CD25` e `0x6602043F`. O primeiro ocorre no fluxo de encerramento/limpeza de um contexto; o segundo ocorre no fluxo de substituição/remoção associado à operação de registro. Em ambos, o argumento é a chave usada para localizar o nó.
+
+### 24.4 Distinção das estruturas
+
+A investigação separa agora três padrões que não devem ser fundidos:
+- lista TLS `record+0x10`: nós alocados com cabeçalho de 0x18 bytes e entradas derivadas com stride `0x14`;
+- wrapper EVENT_SINK: objeto de 0x18 bytes criado por `0x660C957F`, com identidade de interface em `+0x10);
+- região percorrida por `0x6600B240`: entradas de stride `0x0C`, cujo produtor/ciclo de vida independente ainda não está demonstrado.
+
+A coincidência do offset `+0x10` não estabelece identidade estrutural. O nó da lista TLS contém uma interface/origem em `+0x08), metadados em `+0x0C) e dados próprios em `+0x10); o wrapper EVENT_SINK usa `+0x10) para guardar a interface original.
+
+### 24.5 Relação com EVENT_SINK e os seis callbacks
+
+O caminho `0x660092AB` usa metadados e descritores de interface e prepara entradas de stride `0x14), mas não foi encontrada uma ligação direta entre esse nó e:
+- a tabela de descritores lida por `EVENT_SINK_Invoke` (`0x660C98FE`);
+- os cookies de `IConnectionPoint::Advise`;
+- os seis thunks de callback do AlteraConfig.
+
+Assim, o produtor de `record+0x10) está **confirmado**, mas a associação com os seis callbacks permanece **não demonstrada**.
+
+### 24.6 Estado e próximo passo — REV32-AP
+
+| Item | Estado |
+|---|---|
+| Produtor inicial de `record+0x10` | **Confirmado em 0x660204AB..0x660204B1** |
+| Estrutura de nó e link anterior em `node[0]` | **Confirmado** |
+| Validação de chave em `0x6600B17C` | **Compatível com metadados do nó** |
+| Remoção do nó e atualização do head em `0x6600CFB0` | **Confirmado** |
+| Liberação de recursos em `0x6600D011` | **Call confirmado; detalhes internos parciais** |
+| Produtor da região de stride `0x0C` | **Pendente** |
+| Ligação com EVENT_SINK/cookies/seis callbacks | **Não demonstrada** |
+
+Próximo passo: fechar a rotina de alocação/liberação `0x6600653D` e o destrutor `0x6600D011), reconstruir a proveniência das entradas de stride `0x14) copiadas por `0x660092AB), e rastrear separadamente o buffer stride `0x0C) consumido por `0x6600B240`.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
