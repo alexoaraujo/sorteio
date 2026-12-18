@@ -53,8 +53,9 @@ def main():
         ident=struct.unpack_from("<i",raw,NAME_BYTES)[0]
         rows.append({"index":i,"table_va":hex(TABLE_VA+i*ENTRY_SIZE),
                      "file_offset":hex(off),"keyword":name,"keyword_id":ident})
-    if [r["keyword_id"] for r in rows[:30]]!=list(range(30)):
-        raise SystemExit("unexpected keyword IDs 0..29")
+    expected_ids=list(range(27))+[3,12,13]
+    if [r["keyword_id"] for r in rows[:30]]!=expected_ids:
+        raise SystemExit("unexpected primary/alias keyword IDs")
     if any(r["keyword_id"]!=-2 for r in rows[30:35]):
         raise SystemExit("unexpected special keyword IDs")
     if rows[35]["keyword"]!="":
