@@ -323,3 +323,10 @@ Estado REV32-BM: CONCLUÍDO para a identidade/contrato estático do driver SQL S
 3. mapear os drivers instalados e as strings que cada um aceita;
 4. retornar ao fluxo AlteraConfig → StrConexao → Jet → SQLDriverConnectW;
 5. documentar qual caminho é efetivamente escolhido para dbBINGO.
+
+
+## 13. Estado da string concreta do aplicativo
+
+A busca recursiva na branch decompiler não encontrou arquivo `meta.ini` nem outro `.ini` versionado. A busca textual também não encontrou um literal `DRIVER=SQL Server`, `StrConexao` ou `[Nm_Server]` em arquivos de texto do repositório. Os nomes de campos e marcadores foram recuperados da lógica de AlteraConfig, mas o valor real de StrConexao não está preservado como arquivo nesta branch.
+
+Consequência: a forma `ODBC;DRIVER=SQL Server;SERVER=...;DATABASE=...;UID=...;PWD=...` é compatível com todos os contratos recuperados, mas permanece uma reconstrução candidata até que a meta.ini original ou o valor armazenado de StrConexao seja disponibilizado/recuperado. Não fixar esse modelo como configuração efetiva da instalação.
