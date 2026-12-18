@@ -28,8 +28,10 @@ public class REV32AUReadback extends GhidraScript {
         "660d6415", "660d6442", "660d645b", "660097db", "6600b0fc",
         "6600986f", "660098b8", "6600904f", "660090c5",
         "66009581", "660053ec", "6600b1cd",
-        "6600959e", "66009777", "660097b2", "6600ab41"
+        "6600959e", "66009777", "660097b2", "6600ab41",
+        "660095b2", "66009914", "6600abf1", "6600ac67"
     };
+    private static final String[] DATA_TARGETS = { "6601ab28", "6601ab38" };
     private static final Set<String> ENTRY_TARGETS = new HashSet<>(Arrays.asList(
         "660d3f63", "660d4b5c", "660ecb25", "660ecda0", "660ece92",
         "660ecb97", "660ece12", "660ecefa", "660f1c2c", "660f1c91",
@@ -43,7 +45,8 @@ public class REV32AUReadback extends GhidraScript {
         "660d6415", "660d6442", "660d645b", "660097db", "6600b0fc",
         "6600986f", "660098b8", "6600904f", "660090c5",
         "66009581", "660053ec", "6600b1cd",
-        "6600959e", "66009777", "660097b2", "6600ab41"
+        "6600959e", "66009777", "660097b2", "6600ab41",
+        "660095b2", "66009914", "6600abf1", "6600ac67"
     ));
     private String clean(String s) {
         if (s == null) return "";
@@ -92,6 +95,13 @@ public class REV32AUReadback extends GhidraScript {
         DecompInterface dec = new DecompInterface();
         if (!dec.openProgram(currentProgram)) throw new IOException("decompiler open failed");
         Set<String> done = new HashSet<>();
+        try (BufferedWriter data = Files.newBufferedWriter(out.resolve("data-constants.tsv"), StandardCharsets.UTF_8)) {
+            data.write("address\tbytes16\n");
+            for (String raw : DATA_TARGETS) {
+                Address at = toAddr(Long.parseUnsignedLong(raw,16));
+                data.write(at + "\t" + rawBytes(at,0,16) + "\n");
+            }
+        }
         try (BufferedWriter summary = Files.newBufferedWriter(out.resolve("summary.tsv"), StandardCharsets.UTF_8);
              BufferedWriter refs = Files.newBufferedWriter(out.resolve("references.tsv"), StandardCharsets.UTF_8);
              BufferedWriter mem = Files.newBufferedWriter(out.resolve("memory-map.txt"), StandardCharsets.UTF_8)) {
