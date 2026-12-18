@@ -1258,7 +1258,40 @@
       "report": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
       "compile_smoke": "BLOCKED_MISSING_VERIFIED_LICENSED_VB6_COMPILER_AND_ISOLATED_WINDOWS_VM",
       "cripto_callsite_status": "NOT_FOUND_IN_24_PSEUDOCODE_EXPORTS",
-      "connection_runtime_test": "NOT_EXECUTED"
+      "connection_runtime_test": "NOT_EXECUTED",
+      "persistence_api": {
+        "ordinal_689": "rtcGetSetting",
+        "ordinal_690": "rtcSaveSetting",
+        "ordinal_681": "rtcImmediateIf",
+        "registry_root": "HKCU\\Software\\VB and VBA Program Settings",
+        "connection_section": "Conexao",
+        "connection_keys": [
+          "Nm_Server",
+          "Nm_Database",
+          "User",
+          "Password",
+          "StrConexao"
+        ],
+        "email_section": "EMail",
+        "metadata_appname": "META.INI",
+        "metadata_section": "LOTO",
+        "metadata_keys": [
+          "Cd_Cliente",
+          "Cliente",
+          "CopyRight",
+          "Sistema"
+        ],
+        "appname_register_for_connection": "EBX/EDI hidden register; unresolved"
+      },
+      "meta_ini_is_file_in_these_callsites": false,
+      "meta_ini_registry_appname": true,
+      "persistence_report": "decompiler/17_BASE_CONHECIMENTO/ALTERACONFIG_PERSISTENCIA_REGISTRO_2026-12-18.md",
+      "next_milestone": "REV32-BP",
+      "next_targets": [
+        "resolve_AppName_EBX_EDI",
+        "recover_actual_StrConexao_from_user_registry_export",
+        "verify_placeholder_replacement_order"
+      ]
     },
     "VideoBingo.dll": {
       "state": "PARTIAL",
@@ -1869,7 +1902,7 @@
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-BP_MSVBVM60_PERSISTENCE_ORDINALS",
+    "next_runtime": "REV32-BP_APPNAME_AND_STRCONEXAO",
     "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
     "msvbvm60_rev32_av": "decompiler/33_ALTERACONFIG/REV32_AV_READBACK_2026-12-18.md",
     "msvbvm60_rev32_aw": "decompiler/33_ALTERACONFIG/REV32_AW_READBACK_2026-12-18.md",
@@ -1894,7 +1927,8 @@
     "sqlsrv32_keyword_table": "decompiler/33_ALTERACONFIG/sqlsrv32_keyword_table.py",
     "strconexao_template_status": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md#13-estado-da-string-concreta-do-aplicativo",
     "odbcjt32_rev32_bn": "decompiler/17_BASE_CONHECIMENTO/ODBCJT32_REA_READBACK_2026-12-18.md",
-    "odbc32_rev32_bo": "decompiler/17_BASE_CONHECIMENTO/ODBC32_REA_READBACK_2026-12-18.md"
+    "odbc32_rev32_bo": "decompiler/17_BASE_CONHECIMENTO/ODBC32_REA_READBACK_2026-12-18.md",
+    "alteraconfig_registry": "decompiler/17_BASE_CONHECIMENTO/ALTERACONFIG_PERSISTENCIA_REGISTRO_2026-12-18.md"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
