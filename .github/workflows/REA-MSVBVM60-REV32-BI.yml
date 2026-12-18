@@ -65,11 +65,12 @@ jobs:
           s=list(csv.DictReader((p/"summary.tsv").open(),delimiter=chr(9)))
           d=list(csv.DictReader((p/"iid-data.tsv").open(),delimiter=chr(9)))
           c=list(csv.DictReader((p/"connectionpoint-calls.tsv").open(),delimiter=chr(9)))
-          assert len(s)==12, s
+          assert len(s)==13, s
           assert len(d)==9, d
           assert any(x["target_rva"]=="66029190" for x in d)
           assert (p/"function-c4b63.c").is_file()
           assert (p/"function-c4494.c").is_file()
+          assert (p/"function-c4aee.c").is_file()
           print("targets:",len(s),"IID blocks:",len(d),"connection-point sites:",len(c))
           PY
       - name: Upload REV32-BI evidence
