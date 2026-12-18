@@ -1,9 +1,12 @@
 // @category Sorteio
 import ghidra.app.script.GhidraScript;
 import ghidra.app.decompiler.*;
+import ghidra.app.cmd.disassemble.DisassembleCommand;
+import ghidra.app.cmd.function.CreateFunctionCmd;
 import ghidra.program.model.listing.*;
 import ghidra.program.model.address.*;
 import ghidra.program.model.symbol.*;
+import ghidra.program.model.mem.*;
 import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -14,6 +17,9 @@ public class REV32AUReadback extends GhidraScript {
         "660d3b7c", "660d3f63", "660d4b5c",
         "660ecb25", "660ecda0", "660ece92"
     };
+    private static final Set<String> ENTRY_TARGETS = new HashSet<>(Arrays.asList(
+        "660d3f63", "660d4b5c", "660ecb25", "660ecda0", "660ece92"
+    ));
     private String clean(String s) {
         if (s == null) return "";
         return s.replace('\t',' ').replace('\n',' ').replace('\r',' ');
@@ -43,6 +49,16 @@ public class REV32AUReadback extends GhidraScript {
             }
         }
     }
+    private String rawBytes(Address at, int before, int after) {
+        StringBuilder b = new StringBuilder();
+        Address start = at.subtract(before);
+        for (int i=0;i<before+after;i++) {
+            if (i>0) b.append(' ');
+            try { b.append(String.format("%02X", currentProgram.getMemory().getByte(start.add(i)) & 0xff)); }
+            catch (Exception e) { b.append("??"); }
+        }
+        return b.toString();
+    }
     public void run() throws Exception {
         String[] args = getScriptArgs();
         if (args.length != 1) throw new IllegalArgumentException("output directory required");
@@ -52,12 +68,23 @@ public class REV32AUReadback extends GhidraScript {
         if (!dec.openProgram(currentProgram)) throw new IOException("decompiler open failed");
         Set<String> done = new HashSet<>();
         try (BufferedWriter summary = Files.newBufferedWriter(out.resolve("summary.tsv"), StandardCharsets.UTF_8);
-             BufferedWriter refs = Files.newBufferedWriter(out.resolve("references.tsv"), StandardCharsets.UTF_8)) {
-            summary.write("target_rva\tfunction_entry_rva\tfunction_name\tdecompile_status\terror\n");
+             BufferedWriter refs = Files.newBufferedWriter(out.resolve("references.tsv"), StandardCharsets.UTF_8);
+             BufferedWriter mem = Files.newBufferedWriter(out.resolve("memory-map.txt"), StandardCharsets.UTF_8)) {
+            summary.write("target_rva\tfunction_entry_rva\tfunction_name\tinstruction_at_target\tdecompile_status\terror\n");
             refs.write("target_rva\tref_source_rva\tref_type\tcontaining_function_rva\tcontaining_function_name\n");
+            mem.write("program=" + currentProgram.getName() + "\nimage_base=" + currentProgram.getImageBase() + "\n");
+            for (MemoryBlock block : currentProgram.getMemory().getBlocks())
+                mem.write(block.getName()+"\t"+block.getStart()+"\t"+block.getEnd()+"\t"+block.getSize()+"\t"+block.isInitialized()+"\n");
             for (String raw : TARGETS) {
                 monitor.checkCancelled();
                 Address target = currentProgram.getImageBase().add(Long.parseUnsignedLong(raw,16));
+                DisassembleCommand dis = new DisassembleCommand(target, null, false);
+                dis.applyTo(currentProgram, monitor);
+                if (ENTRY_TARGETS.contains(raw) && currentProgram.getFunctionManager().getFunctionAt(target) == null) {
+                    CreateFunctionCmd create = new CreateFunctionCmd(target);
+                    create.applyTo(currentProgram, monitor);
+                }
+                Instruction at = currentProgram.getListing().getInstructionAt(target);
                 Function fn = currentProgram.getFunctionManager().getFunctionContaining(target);
                 if (fn == null) fn = currentProgram.getFunctionManager().getFunctionAt(target);
                 String entry = fn == null ? "" : key(fn.getEntryPoint());
@@ -65,8 +92,7 @@ public class REV32AUReadback extends GhidraScript {
                 String status = "no-function";
                 String error = "";
                 if (fn != null) {
-                    String dedupe = entry;
-                    if (done.add(dedupe)) {
+                    if (done.add(entry)) {
                         DecompileResults result = dec.decompileFunction(fn, 60, monitor);
                         if (result.decompileCompleted() && result.getDecompiledFunction() != null) {
                             Files.writeString(out.resolve("function-" + entry + ".c"),
@@ -79,9 +105,16 @@ public class REV32AUReadback extends GhidraScript {
                     } else {
                         status = Files.exists(out.resolve("function-" + entry + ".c")) ? "shared-decompilation" : "shared-unavailable";
                     }
-                    writeWindow(out, "window-" + raw, target, 0x100);
+                } else if (at != null) {
+                    status = "instruction-only";
+                } else {
+                    status = "unmapped";
                 }
-                summary.write(raw + "\t" + entry + "\t" + clean(name) + "\t" + status + "\t" + error + "\n");
+                summary.write(raw + "\t" + entry + "\t" + clean(name) + "\t" +
+                    (at == null ? "" : clean(at.toString())) + "\t" + status + "\t" + error + "\n");
+                writeWindow(out, "window-" + raw, target, 0x100);
+                Files.writeString(out.resolve("bytes-" + raw + ".txt"),
+                    "target="+target+"\nbytes[-0x40,+0x80)="+rawBytes(target,0x40,0x80)+"\n", StandardCharsets.UTF_8);
                 ReferenceIterator incoming = currentProgram.getReferenceManager().getReferencesTo(target);
                 while (incoming.hasNext()) {
                     Reference ref = incoming.next();
