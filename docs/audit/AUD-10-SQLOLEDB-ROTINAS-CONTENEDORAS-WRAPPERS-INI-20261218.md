@@ -70,10 +70,11 @@ Os dois call sites pertencem a blocos executáveis com prólogos e epílogos pr�
 - `DAT_753e24b8`: objeto/interface usado para alocar buffer por chamada indireta no slot `+0x0C`.
 - `DAT_753d5510`: slot de importação de `MSVCRT.wcscpy`. Isso identifica a chamada indireta após a atualização de `this+8` como cópia de string Unicode, não como método COM.
 - `DAT_753d5518`: slot de importação de `MSVCRT.wcslen`. Isso identifica o cálculo do comprimento da string nos dois blocos.
-- `DAT_753d5430`: slot de importação por ordinal 201 de `OLEAUT32.dll`. O nome do ordinal não foi resolvido; o código o chama com dois argumentos zero nos caminhos examinados.
-- `DAT_753e24b8`: objeto/interface global usado para alocar buffer por chamada indireta no slot `+0x0C`; a origem e o tipo do objeto continuam pendentes.
+- `DAT_753d5430`: slot de importação de `OLEAUT32.dll` pelo ordinal 201, identificado como `SetErrorInfo` nas tabelas de exports consultadas. Nos blocos examinados, o código passa dois argumentos zero (`SetErrorInfo(0, NULL)`), compatível com a limpeza da informação de erro da thread.
+- `DAT_753e24b8`: ponteiro para um objeto alocador interno da própria DLL, não identificado como `IMalloc`. Seu construtor em `FUN_7537eafb` instala a vtable `0x753d87e0` e inicializa o contador; a entrada `+0x0C` é usada como alocação e `+0x14` como liberação nos call sites observados.
+- `DAT_753e2494`: ponteiro separado obtido por chamada a `CoGetMalloc(1, &DAT_753e2494)`; não deve ser confundido com `DAT_753e24b8`.
 
-A identificação dos slots `DAT_753d5510` e `DAT_753d5518` foi cruzada com a tabela de importação PE: ambos pertencem a `MSVCRT.dll`, respectivamente `wcscpy` e `wcslen`. O slot `DAT_753d5430` pertence a `OLEAUT32.dll` e importa ordinal 201. A presença de outras chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo. O ordinal 201 e o objeto global `DAT_753e24b8` continuam sem contrato nomeado.
+A identificação dos slots `DAT_753d5510` e `DAT_753d5518` foi cruzada com a tabela de importação PE: ambos pertencem a `MSVCRT.dll`, respectivamente `wcscpy` e `wcslen`. O slot `DAT_753d5430` pertence a `OLEAUT32.dll` e importa ordinal 201, identificado como `SetErrorInfo`. A função é chamada com `(0, NULL)` nos blocos examinados. O objeto `DAT_753e24b8` é uma estrutura alocadora interna com vtable em `0x753d87e0`; sua identidade pública não foi estabelecida. A presença de outras chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo.
 
 ## 6. Consequência para a auditoria
 
@@ -103,8 +104,9 @@ Não se afirma que os dois blocos sejam métodos públicos de uma interface espe
 | Bloco contenedor em `0x753b646d` | Limite inferido por prólogo/epílogo |
 | Caminho de importação INI | Confirmado estaticamente |
 | Caminho de exportação INI | Confirmado estaticamente |
-| Vtables/contratos indiretos | Pendentes |
-| Nomes públicos dos dois blocos | Não resolvidos |
+| Vtable do alocador interno em 0x753d87e0 | Identificada estruturalmente; métodos +0x0C/+0x14 usados para alocar/liberar |
+| Contrato público do alocador interno | Não resolvido |
+| Nome público dos dois blocos | Não resolvido |
 | Uso direto por Sorteio/Gerencial | Não demonstrado |
 
 Análise estática apenas. A desassemblagem é derivada dos bytes da DLL; o pseudocódigo Ghidra continua sendo saída reconstruída, não fonte original. Nenhuma DLL foi executada/carregada, nenhum objeto COM foi ativado, e nenhum arquivo, Registro ou banco de dados foi alterado. Binários originais e checkpoints permanecem intocados.
