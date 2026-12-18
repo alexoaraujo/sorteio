@@ -55,7 +55,7 @@ Assim, o contrato interno comprovado é um wrapper de gravação/exportação de
 
 A análise estática recuperada não contém evidência suficiente para nomear a interface COM, o IID, a classe coclass ou a posição dos wrappers em uma vtable. Os wrappers são funções nativas identificadas por endereço; não devem ser apresentados como métodos públicos com nomes presumidos.
 
-A pesquisa textual por referências diretas no conjunto de 1.501 pseudocódigos escritos não localizou outros chamadores explícitos de `FUN_753b6698` ou `FUN_753b670a`. Chamadas indiretas por vtable, ponteiros de função ou referências não representadas como chamadas diretas permanecem fora dessa conclusão.
+A pesquisa textual por referências diretas no conjunto de 1.501 pseudocódigos escritos não localizou chamadores nomeados para `FUN_753b6698` ou `FUN_753b670a`. Uma varredura independente das instruções `CALL rel32` na seção `.text` encontrou referências diretas em `0x753b6423` para `FUN_753b6698` e em `0x753b64f8` para `FUN_753b670a`. Esses dois endereços não pertencem a nenhum intervalo de função presente no manifesto de pseudocódigos recuperado; portanto, a função chamadora e o papel desses call sites permanecem não identificados. Chamadas indiretas por vtable, ponteiros de função ou referências não representadas como `CALL rel32` também permanecem fora dessa conclusão.
 
 ## 4. Relação com os resultados anteriores
 
