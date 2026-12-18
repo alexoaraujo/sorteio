@@ -1288,9 +1288,9 @@
     "MSVBVM60.DLL": {
       "state": "PARTIAL",
       "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
-      "next_milestone": "REV32-AZ",
+      "next_milestone": "REV32-BA",
       "workflow": ".github/workflows/REA-MSVBVM60-REV32-AU.yml",
-      "run_id": 50225529011,
+      "run_id": 50225950508,
       "focus": [
         "0x660d3b7c",
         "0x660d3f63",
@@ -1299,15 +1299,15 @@
         "0x660ecda0",
         "0x660ece92"
       ],
-      "analysis_status": "REV32_AY_TLS_SEH_AND_GENERIC_COM_REGISTRY_FOUND",
+      "analysis_status": "REV32_AZ_IID_INTERFACE_RETENTION_LIST_CONFIRMED",
       "prior_project_restored": true,
       "prior_project_sha256": "0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab",
-      "artifact_id": 17194429327,
-      "artifact_sha256": "566c2c3d1bbbf5150af70a3a46bcedc718a83b7b0afe8be70a35a4e70aaadd04",
-      "focused_targets": 44,
-      "pseudocode_exported": 44,
-      "focused_target_coverage": "44/44",
-      "cross_references": 348,
+      "artifact_id": 17196090111,
+      "artifact_sha256": "01049eda063a2b795a061ed0f0bb42101aef9a9f0e444930b38f1e957c5ddde0",
+      "focused_targets": 55,
+      "pseudocode_exported": 55,
+      "focused_target_coverage": "55/55",
+      "cross_references": 478,
       "findings": {
         "caller": "0x660D3B7C inside __vbaFileOpen",
         "producer": "0x660D3F63",
@@ -1322,15 +1322,12 @@
         "global_file_handle_stride": "0x24",
         "event_sink_relation": "NOT_THE_SAME_SUBSYSTEM"
       },
-      "report": "decompiler/33_ALTERACONFIG/REV32_AY_READBACK_2026-12-18.md",
+      "report": "decompiler/33_ALTERACONFIG/REV32_AZ_READBACK_2026-12-18.md",
       "next_targets": [
-        "0x6600986F",
-        "0x660098B8",
-        "0x6600904F",
-        "0x660090C5",
-        "0x66009581",
-        "0x660053EC",
-        "0x6600B1CD"
+        "0x660095B2",
+        "0x66009914",
+        "0x6600ABF1",
+        "0x6600AC67"
       ]
     }
   },
@@ -1338,11 +1335,12 @@
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-AZ",
+    "next_runtime": "REV32-BA",
     "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
     "msvbvm60_rev32_av": "decompiler/33_ALTERACONFIG/REV32_AV_READBACK_2026-12-18.md",
     "msvbvm60_rev32_aw": "decompiler/33_ALTERACONFIG/REV32_AW_READBACK_2026-12-18.md",
     "msvbvm60_rev32_ax": "decompiler/33_ALTERACONFIG/REV32_AX_READBACK_2026-12-18.md",
-    "msvbvm60_rev32_ay": "decompiler/33_ALTERACONFIG/REV32_AY_READBACK_2026-12-18.md"
+    "msvbvm60_rev32_ay": "decompiler/33_ALTERACONFIG/REV32_AY_READBACK_2026-12-18.md",
+    "msvbvm60_rev32_az": "decompiler/33_ALTERACONFIG/REV32_AZ_READBACK_2026-12-18.md"
   }
 }
