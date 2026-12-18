@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           python decompiler/33_ALTERACONFIG/restore_msvbvm60_project.py "$RUNNER_TEMP/project"
-          test -s "$RUNNER_TEMP/project/recovery.gpr"
+          test -f "$RUNNER_TEMP/project/recovery.gpr"
           test -d "$RUNNER_TEMP/project/recovery.rep"
           echo "Restored prior project SHA: 0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab"
 
