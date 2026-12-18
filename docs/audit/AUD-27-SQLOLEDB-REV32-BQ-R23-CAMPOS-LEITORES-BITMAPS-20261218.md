@@ -108,7 +108,7 @@ A próxima passagem deve rastrear xrefs de `DAT_753d8408`, construtores/registra
 | GUID/callbacks | contrato parcial; identidade nominal pendente |
 | Reconstrução consolidada | ainda não pronta para declarar fechamento |
 
-**Próxima etapa técnica:** aprofundar `FUN_75387424` e todos os seus chamadores para resolver o campo intermediário; rastrear os xrefs de `DAT_753d8408` e os wrappers de callback; em paralelo, percorrer os usos do ponteiro +0x28 após `FUN_753a7031`. Só então emitir a documentação consolidada final, preservando as pendências explicitamente.
+**Próxima etapa técnica (atualizada em R33):** rastrear leitores indiretos do buffer +0x28 após `FUN_753a7031`; resolver os GUIDs/callbacks ainda sem nome; mapear os bits inferiores dos sete perfis e suas consequências sobre os estados dos registros 0x28. O campo intermediário e os 12 tokens já foram resolvidos em AUD-34 e AUD-33, respectivamente.
 
 ## 8. Integridade e limites
 
