@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-15",
-  "observed_commit": "12cdcfc26431a2977f1730bec66be0c6e9b69502",
+  "as_of": "2026-12-18",
+  "observed_commit": "d2faa035a787c745033eefe9603347b05b09c51c",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -1238,5 +1238,63 @@
       },
       "compiled": false
     }
+  },
+  "component_updates": {
+    "AlteraConfig.exe": {
+      "state": "PARTIAL",
+      "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+      "rea": "7.1.0",
+      "ghidra": "12.2",
+      "run_id": 50217701090,
+      "artifact_id": 17191414752,
+      "artifact_sha256": "33b4dd1fff3d2b63521013e2424d15f8445f91bde221201f53cacfc97b46a062",
+      "functions_inventory": 113,
+      "pseudocode_written": 24,
+      "external_thunks": 89,
+      "failed": 0,
+      "focused_dossiers": 9,
+      "value_flow_truncated": 0,
+      "unresolved_calls_in_dossiers": 73,
+      "report": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
+      "compile_smoke": "BLOCKED_MISSING_VERIFIED_LICENSED_VB6_COMPILER_AND_ISOLATED_WINDOWS_VM"
+    },
+    "VideoBingo.dll": {
+      "state": "PARTIAL",
+      "source_sha256": "741ff9d6247b87ced999b6730138b294e3585c69029d1c113ac00c4e619f2afd",
+      "rea": "7.1.0",
+      "ghidra": "12.2",
+      "run_id": 50156872365,
+      "artifact_id": 17163349830,
+      "artifact_sha256": "3ba6c5b3cc46bf478d583168e16b7a9858bfa25b95c97df9ba91e6a36e5b1973",
+      "functions_inventory": 328,
+      "pseudocode_written": 215,
+      "external_thunks": 113,
+      "failed": 0,
+      "focused_dossiers": 6,
+      "value_flow_truncated": 0,
+      "unresolved_calls_in_dossiers": 221,
+      "report": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md"
+    },
+    "MSVBVM60.DLL": {
+      "state": "IN_PROGRESS",
+      "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+      "next_milestone": "REV32-AU",
+      "workflow": ".github/workflows/REA-MSVBVM60-REV32-AU.yml",
+      "run_id": 50218372310,
+      "focus": [
+        "0x660d3b7c",
+        "0x660d3f63",
+        "0x660d4b5c",
+        "0x660ecb25",
+        "0x660ecda0",
+        "0x660ece92"
+      ]
+    }
+  },
+  "latest_checkpoints": {
+    "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
+    "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
+    "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
+    "next_runtime": "REV32-AU"
   }
 }
