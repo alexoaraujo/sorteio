@@ -28,7 +28,7 @@ O trecho relevante mostra:
 4. Quando `FUN_753cfc68` retorna valor positivo, chama `FUN_753b0106(this + 0x74, local_2b28)`.
 5. O resultado segue para o caminho comum que chama `FUN_75381f5f`; se a sequência posterior tem sucesso, prossegue para `FUN_753820c7`, `FUN_7538211b` e atualizações de flags/estado do objeto.
 
-Se o diálogo retorna zero, o fluxo produz `0x80040e4e). Se retorna valor negativo, registra erro `0x9ccd` e retorna `0x80004005`. Se a aplicação das propriedades falha, o HRESULT negativo segue para a limpeza e o tratamento de erro do chamador.
+Se o diálogo retorna zero, o fluxo produz `0x80040e4e`. Se retorna valor negativo, registra erro `0x9ccd` e retorna `0x80004005`. Se a aplicação das propriedades falha, o HRESULT negativo segue para a limpeza e o tratamento de erro do chamador.
 
 **Conclusão:** `FUN_753b0106` não é apenas um conversor isolado: no caminho recuperado, é executado após a interação de configuração e antes da continuação da inicialização/conexão. Isso liga os dez registros e o caso especial `SSPI` ao fluxo de configuração do objeto OLE DB.
 
