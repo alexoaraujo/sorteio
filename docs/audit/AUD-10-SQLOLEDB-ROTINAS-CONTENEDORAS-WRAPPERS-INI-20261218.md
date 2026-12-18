@@ -91,7 +91,7 @@ Os dois call sites pertencem a blocos executáveis com prólogos e epílogos pr�
 
 A combinação do IID_IMalloc literal no QueryInterface com os slots padrão e a semântica dos métodos comprova que `DAT_753e24b8` implementa a interface COM `IMalloc`; não é apenas uma vtable parecida.
 
-A identificação dos slots `DAT_753d5510` e `DAT_753d5518` foi cruzada com a tabela de importação PE: ambos pertencem a `MSVCRT.dll`, respectivamente `wcscpy` e `wcslen`. O slot `DAT_753d5430` pertence a `OLEAUT32.dll` e importa ordinal 201, identificado como `SetErrorInfo`. A função é chamada com `(0, NULL)` nos blocos examinados. A vtable de `DAT_753e24b8` e seu QueryInterface confirmam a implementação de `IMalloc`. A presença de outras chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo.
+A identificação dos slots `DAT_753d5510` e `DAT_753d5518` foi cruzada com a tabela de importação PE: ambos pertencem a `MSVCRT.dll`, respectivamente `wcscpy` e `wcslen`. O slot `DAT_753d5430` pertence a `OLEAUT32.dll` e importa ordinal 201, identificado como `SetErrorInfo`. A função é chamada com `(0, NULL)` nos blocos examinados. A vtable de `DAT_753e24b8` e seu QueryInterface confirmam a implementação de `IMalloc`. A implementação `IMalloc` é um objeto COM interno da DLL. Ela é distinta do alocador COM obtido do sistema em `DAT_753e2494`. A presença de outras chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo.
 
 ## 6. Consequência para a auditoria
 
@@ -105,8 +105,8 @@ Não se afirma que os dois blocos sejam métodos públicos de uma interface espe
 
 ## 7. Próximas verificações
 
-1. Recuperar xrefs de dados para `DAT_753d5510`, `DAT_753d5430`, `DAT_753d5518` e `DAT_753e24b8`.
-2. Identificar a origem dos ponteiros globais e o layout dos objetos/vtables.
+1. Mapear a implementação interna `IMalloc` e o heap particionado por TLS, agora documentados no AUD-11.
+2. Identificar os métodos adicionais da vtable após o contrato padrão `IMalloc`.
 3. Verificar os metadados de recursos e strings que possam ligar os dois blocos a nomes de propriedades, sem inferência por proximidade.
 4. Recuperar no Ghidra os limites formais dessas rotinas e comparar com os limites estruturais inferidos pela desassemblagem.
 5. Manter separados os estudos da DLL e dos executáveis consumidores até haver evidência de ligação.
