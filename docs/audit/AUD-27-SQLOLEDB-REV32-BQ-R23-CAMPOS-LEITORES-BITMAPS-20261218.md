@@ -115,4 +115,8 @@ A próxima passagem deve rastrear xrefs de `DAT_753d8408`, construtores/registra
 ## 8. Integridade e limites
 
 O SHA-256 do binário analisado permanece `138d8a2c7b43474013d405866eacb61f536eae196379189750bcae3d9e7239ec`. O artefato foi lido como evidência estática; o pseudocódigo é saída do Ghidra 12.2, não código-fonte original. Nenhum binário, checkpoint ou configuração original foi modificado.
-\n\n## 9. Errata de cobertura e nomes REV32-BQ-R30\n\nA tabela de cabeçalhos possui sete perfis estáticos. Os perfis 5 e 6 apontam para 0x753d93a8 e 0x753d9350, ambos com 22 descritores; portanto, a cobertura completa é 151, e 107 é apenas o subtotal dos cinco primeiros. Os campos intermediários foram nomeados como 22 IDs DBPROP_ROWSET em AUD-34; os 12 tokens foram associados a DBPROPSET_DBINIT em AUD-33. A referência a FUN_75371f2e como leitor de +0x24 permanece não confirmada até obter corpo de pseudocódigo/instruções.\n
+
+
+## 9. Errata de cobertura e nomes REV32-BQ-R30
+
+A tabela de cabeçalhos possui sete perfis estáticos. Os perfis 5 e 6 apontam para 0x753d93a8 e 0x753d9350, ambos com 22 descritores; portanto, a cobertura completa é 151, e 107 é apenas o subtotal dos cinco primeiros. Os campos intermediários foram nomeados como 22 IDs DBPROP_ROWSET em AUD-34; os 12 tokens foram associados a DBPROPSET_DBINIT em AUD-33. A referência a FUN_75371f2e como leitor de +0x24 permanece não confirmada até obter corpo de pseudocódigo/instruções.
