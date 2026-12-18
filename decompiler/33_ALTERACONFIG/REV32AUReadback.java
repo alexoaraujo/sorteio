@@ -34,9 +34,9 @@ public class REV32AUReadback extends GhidraScript {
         "6600ac19", "6600ace9", "6600b156", "660d62e5", "6600a07d",
         "660099b4", "6600950d", "6600953e", "6600af13", "6600ad61",
         "660093ab", "6600aea7", "6600aec6", "6600a900", "660c9b4", "660c4494",
-        "660c410f", "660c4168", "660c4ae1", "660c3c49", "660c3e03"
+        "660c410f", "660c4168", "660c4ae1", "660c3c49", "660c3e03", "660c4af5"
     };
-    private static final String[] DATA_TARGETS = { "6601ab28", "6601ab38", "66028e20", "660290f0", "66029180", "6601a0f0", "66028d64" };
+    private static final String[] DATA_TARGETS = { "6601ab28", "6601ab38", "66028e20", "660290f0", "66029180", "6601a0f0", "66028d64", "6602e700", "66029130", "6602e6a8", "660307c0" };
     private static final Set<String> ENTRY_TARGETS = new HashSet<>(Arrays.asList(
         "660d3f63", "660d4b5c", "660ecb25", "660ecda0", "660ece92",
         "660ecb97", "660ece12", "660ecefa", "660f1c2c", "660f1c91",
@@ -56,7 +56,7 @@ public class REV32AUReadback extends GhidraScript {
         "6600ac19", "6600ace9", "6600b156", "660d62e5", "6600a07d",
         "660099b4", "6600950d", "6600953e", "6600af13", "6600ad61",
         "660093ab", "6600aea7", "6600aec6", "6600a900", "660c9b4", "660c4494",
-        "660c410f", "660c4168", "660c4ae1", "660c3c49", "660c3e03"
+        "660c410f", "660c4168", "660c4ae1", "660c3c49", "660c3e03", "660c4af5"
     ));
     private String clean(String s) {
         if (s == null) return "";
@@ -111,7 +111,7 @@ public class REV32AUReadback extends GhidraScript {
             dataRefs.write("target\tref_source\tref_type\tfunction_entry\tfunction_name\n");
             for (String raw : DATA_TARGETS) {
                 Address at = toAddr(Long.parseUnsignedLong(raw,16));
-                data.write(at + "\t" + rawBytes(at,0,16) + "\n");
+                data.write(at + "\t" + rawBytes(at,0,raw.equals("6602e700") ? 64 : 16) + "\n");
                 ReferenceIterator ri = currentProgram.getReferenceManager().getReferencesTo(at);
                 while (ri.hasNext()) {
                     Reference ref = ri.next();

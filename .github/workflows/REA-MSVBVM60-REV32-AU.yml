@@ -49,7 +49,7 @@ jobs:
       - name: Install verified Ghidra 12.2
         run: bash decompiler/18_MSVBVM60_RECOVERY/install-ghidra.sh
 
-      - name: Run bounded REV32-BD sink constructor, setup callers and IID identity analysis
+      - name: Run bounded REV32-BE sink vtable and connection point identity analysis
         shell: bash
         run: |
           set -euo pipefail
@@ -68,7 +68,7 @@ jobs:
           import csv, pathlib, os
           p=pathlib.Path(os.environ["RUNNER_TEMP"])/"rev32-au"
           rows=list(csv.DictReader((p/"summary.tsv").open(),delimiter=chr(9)))
-          assert len(rows)==84, rows
+          assert len(rows)==85, rows
           assert any(x["decompile_status"] in {"decompiled","shared-decompilation","instruction-only"} for x in rows), rows
           print("targets:",len(rows),"decompiled:",sum(x["decompile_status"] in {"decompiled","shared-decompilation"} for x in rows),"instruction-only:",sum(x["decompile_status"]=="instruction-only" for x in rows))
           PY
