@@ -11,7 +11,7 @@ import java.io.*;
 
 public class REV32BIReadback extends GhidraScript {
     private static final String[] TARGETS = {
-        "660c4b63","660c4494","6600ae08","660c99a5",
+        "660c4b63","660c4aee","660c4494","6600ae08","660c99a5",
         "660c4af5","660c4b47","660c4b86","66006e10",
         "660c410f","660c3fcd","660c3c49","660c3e03"
     };
@@ -20,7 +20,7 @@ public class REV32BIReadback extends GhidraScript {
         "66030780","6601a0f0","660307c0","660307d0"
     };
     private String clean(String s){return s==null?"":s.replace('\t',' ').replace('\n',' ').replace('\r',' ');}
-    private String rva(Address a){return Long.toHexString(a.subtract(currentProgram.getImageBase()));}
+    private String rva(Address a){if(a.getAddressSpace().equals(currentProgram.getImageBase().getAddressSpace()))return Long.toHexString(a.subtract(currentProgram.getImageBase()));return a.getAddressSpace().getName()+"_"+Long.toHexString(a.getOffset());}
     private String bytes(Address a,int n){
         StringBuilder b=new StringBuilder();
         for(int i=0;i<n;i++){if(i>0)b.append(' ');try{b.append(String.format("%02X",currentProgram.getMemory().getByte(a.add(i))&255));}catch(Exception e){b.append("??");}}
