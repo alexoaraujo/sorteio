@@ -147,21 +147,17 @@ A seleção do driver é baseada no nome registrado, não no nome do arquivo esc
 
 ## 12. Cadeia completa recuperada
 
-A cadeia estática compatível com a configuração de AlteraConfig é:
+A cadeia ODBC do MDAC é comprovada estaticamente, mas é uma rota disponível, não a rota confirmada do Main do Sorteio. A cadeia ODBC é:
 
-1. AlteraConfig armazena Nm_Server, Nm_Database, User, Password e StrConexao.
-2. MSJET40.DLL reconhece ODBC;, DRIVER=, SERVER=, DATABASE=, UID= e PWD=.
-3. MSJET40.DLL carrega ODBC32.DLL e resolve SQLDriverConnectW.
-4. ODBC32.DLL interpreta DSN/DRIVER, UID/PWD e demais atributos.
-5. ODBC32.DLL lê ODBC.INI/ODBCINST.INI e resolve a DLL do driver.
-6. Para o driver registrado como "SQL Server", carrega SQLSRV32.DLL.
-7. ODBC32.DLL resolve SQLDriverConnectW no driver e encaminha a conexão.
-8. SQLSRV32.DLL interpreta SERVER, DATABASE, UID, PWD e demais atributos do SQL Server.
+1. Um consumidor que entregue uma string ODBC ao Driver Manager chama ODBC32.DLL.
+2. ODBC32.DLL interpreta DSN/DRIVER, UID/PWD e demais atributos.
+3. ODBC32.DLL lê ODBC.INI/ODBCINST.INI e resolve a DLL do driver.
+4. Para o driver registrado como "SQL Server", carrega SQLSRV32.DLL.
+5. ODBC32.DLL resolve SQLDriverConnectW no driver e encaminha a conexão.
 
-A estrutura candidata permanece:
-`ODBC;DRIVER=SQL Server;SERVER=<Nm_Server>;DATABASE=<Nm_Database>;UID=<User>;PWD=<Password>`
+A cadeia do Main é distinta e já está documentada em REV17–REV25: Main configura Provider=`SQLOLEDB`, atribui o global StrConexao a ConnectionString e chama ADO Connection.Open. O literal de StrConexao montado em IniVarConexao começa por `driver={SQL SERVER};server=...`, sem prefixo `ODBC;`. A combinação ADO/SQL Server continua pendente de análise do provider SQLOLEDB.
 
-A estrutura é consistente com todos os parsers e registros recuperados. O valor concreto de StrConexao não está versionado nesta branch e não foi recuperado de uma meta.ini.
+Assim, não afirmar que o Main carrega ODBC32.DLL ou SQLSRV32.DLL apenas porque o pacote MDAC contém essa rota.
 
 ## 13. Testes e limites
 
