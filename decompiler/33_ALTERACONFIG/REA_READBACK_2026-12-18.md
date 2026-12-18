@@ -10,7 +10,7 @@ Alvo: `decompiler/utilitários/AlteraConfig.exe`
 |---|---|
 | Tamanho | 65.536 bytes |
 | SHA-256 | `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1` |
-| Blob Git | `4d85f6841e39be69c224c310b01ce9cf9d3063e3` |
+| Blob Git | `4d85f6841e39be69c224c310b01ce9cf9d3063e3` (idêntico no commit da análise e no HEAD atual) |
 | Formato | PE32 / Intel i386 / GUI |
 | ImageBase | `0x00400000` |
 | Entry point RVA | `0x00001D68` |
