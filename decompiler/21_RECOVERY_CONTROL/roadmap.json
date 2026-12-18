@@ -1288,9 +1288,9 @@
     "MSVBVM60.DLL": {
       "state": "PARTIAL",
       "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
-      "next_milestone": "REV32-BH",
-      "workflow": ".github/workflows/REA-MSVBVM60-REV32-BG.yml",
-      "run_id": 50323014022,
+      "next_milestone": "REV32-BI",
+      "workflow": ".github/workflows/REA-MSVBVM60-REV32-BH.yml",
+      "run_id": 50324517271,
       "focus": [
         "0x660d3b7c",
         "0x660d3f63",
@@ -1299,15 +1299,15 @@
         "0x660ecda0",
         "0x660ece92"
       ],
-      "analysis_status": "REV32_BG_DAO35_DAO36_IDENTIFIED_FIELD_PROVENANCE_PARTIAL",
+      "analysis_status": "REV32_BH_DAO_DATABASE_AND_CONNECTION_POINT_SINK_PARTIAL",
       "prior_project_restored": true,
       "prior_project_sha256": "0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab",
-      "artifact_id": 17237149727,
-      "artifact_sha256": "2e4581f13357029b87cd444eff5b81fb1122b8bf3459e2c9e58a4114ca596762",
-      "focused_targets": 19,
+      "artifact_id": 17239785365,
+      "artifact_sha256": "dc7d1c0f292b74e9c1bf23db0085d5ef1be0c3dc7f09a3136875eda5c7b85e03",
+      "focused_targets": 29,
       "pseudocode_exported": 19,
       "focused_target_coverage": "93/94",
-      "cross_references": 59,
+      "cross_references": 304,
       "findings": {
         "caller": "0x660D3B7C inside __vbaFileOpen",
         "producer": "0x660D3F63",
@@ -1322,15 +1322,14 @@
         "global_file_handle_stride": "0x24",
         "event_sink_relation": "NOT_THE_SAME_SUBSYSTEM"
       },
-      "report": "decompiler/33_ALTERACONFIG/REV32_BG_READBACK_2026-12-18.md",
+      "report": "decompiler/33_ALTERACONFIG/REV32_BH_READBACK_2026-12-18.md",
       "next_targets": [
-        "IID_at_0x6601A0F0",
-        "getter_vtable_0x28",
-        "dispatcher_vtable_0x58",
-        "writers_of_bit19",
-        "DAO_OpenDatabase_call_chain",
-        "ODBC_SQLServer_dbBINGO_path",
-        "DAO_ConnectionPoint_Advise"
+        "0x660C4B63",
+        "GetConnectionInterface on connection point",
+        "IID_B0_vs_B2",
+        "DAO_vtable_slots_0x84_0x3C_0x30_0x78_0x58",
+        "DAO_OpenDatabase_to_ODBC_SQLServer_path",
+        "Unadvise_and_Release_cleanup"
       ],
       "iid_static": "FCFB3D23-A0FA-1068-A738-08002B3371B5",
       "connection_point_iid": "000000B0-0000-0010-8000-00AA006D2EA4",
@@ -1344,7 +1343,7 @@
       ],
       "sink_iid": "000000B2-0000-0010-8000-00AA006D2EA4",
       "outgoing_connection_iid": "000000B0-0000-0010-8000-00AA006D2EA4",
-      "job_id": 155230520541,
+      "job_id": 155235765173,
       "unmapped_targets": [
         "0x660C4B86",
         "0x660C4B47"
@@ -1438,6 +1437,45 @@
       "object_fields": {
         "+0xD4": "state flags; bit19 selects DAO 3.6 path when set, DAO 3.5 path when clear; null +0xD8 branch sets bits17+19",
         "+0xDC": "BSTR returned by COM getter vtable+0x28; non-null bypasses Access/ODBC prefix filter; semantic property name pending"
+      },
+      "summary_function_targets": 27,
+      "vtable_recovered_functions": [
+        "0x660C4B47",
+        "0x660C4B86"
+      ],
+      "decompiled_functions_total": 44,
+      "interface_data_regions": 14,
+      "sink_vtable_slots": 4,
+      "com_callsites": 305,
+      "sink_interface": {
+        "vtable": "0x6602E700",
+        "query_interface": "0x660C4AF5",
+        "add_ref": "0x66006E10",
+        "release": "0x660C4B47",
+        "callback": "0x660C4B86",
+        "callback_semantics": "GetAsyncKeyState(VK_CANCEL=3) low bit copied to output",
+        "accepted_iids": [
+          "IID_IUnknown",
+          "{000000B2-0000-0010-8000-00AA006D2EA4}"
+        ]
+      },
+      "connection_point": {
+        "container_iid": "{B196B284-BAB4-101A-B69C-00AA00341D07}",
+        "find_connection_point_iid": "{000000B0-0000-0010-8000-00AA006D2EA4}",
+        "sink_qi_iid": "{000000B2-0000-0010-8000-00AA006D2EA4}",
+        "mismatch_status": "UNRESOLVED",
+        "advise_cookie_offsets": [
+          "+0x80",
+          "+0x84",
+          "+0x98",
+          "+0x9C"
+        ],
+        "database_pointer_offsets": [
+          "+0x88",
+          "+0x8C",
+          "+0x90",
+          "+0x94"
+        ]
       }
     }
   },
@@ -1445,7 +1483,7 @@
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-BH",
+    "next_runtime": "REV32-BI",
     "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
     "msvbvm60_rev32_av": "decompiler/33_ALTERACONFIG/REV32_AV_READBACK_2026-12-18.md",
     "msvbvm60_rev32_aw": "decompiler/33_ALTERACONFIG/REV32_AW_READBACK_2026-12-18.md",
@@ -1458,6 +1496,7 @@
     "msvbvm60_rev32_bd": "decompiler/33_ALTERACONFIG/REV32_BD_READBACK_2026-12-18.md",
     "msvbvm60_rev32_be": "decompiler/33_ALTERACONFIG/REV32_BE_READBACK_2026-12-18.md",
     "msvbvm60_rev32_bf": "decompiler/33_ALTERACONFIG/REV32_BF_READBACK_2026-12-18.md",
-    "msvbvm60_rev32_bg": "decompiler/33_ALTERACONFIG/REV32_BG_READBACK_2026-12-18.md"
+    "msvbvm60_rev32_bg": "decompiler/33_ALTERACONFIG/REV32_BG_READBACK_2026-12-18.md",
+    "msvbvm60_rev32_bh": "decompiler/33_ALTERACONFIG/REV32_BH_READBACK_2026-12-18.md"
   }
 }
