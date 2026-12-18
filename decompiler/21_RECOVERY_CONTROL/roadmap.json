@@ -1281,16 +1281,24 @@
           "CopyRight",
           "Sistema"
         ],
-        "appname_register_for_connection": "EBX/EDI hidden register; unresolved"
+        "appname_register_for_connection": "conditional LOTO or LOTOMANIA selected by controls; default LOTO",
+        "appname_selection_ordinal": "681=rtcImmediateIf",
+        "appname_values": [
+          "LOTO",
+          "LOTOMANIA"
+        ],
+        "appname_unresolved": false,
+        "meta_ini_appname": "META.INI (separate metadata branch)",
+        "meta_ini_section": "LOTO"
       },
       "meta_ini_is_file_in_these_callsites": false,
       "meta_ini_registry_appname": true,
       "persistence_report": "decompiler/17_BASE_CONHECIMENTO/ALTERACONFIG_PERSISTENCIA_REGISTRO_2026-12-18.md",
       "next_milestone": "REV32-BP",
       "next_targets": [
-        "resolve_AppName_EBX_EDI",
-        "recover_actual_StrConexao_from_user_registry_export",
-        "verify_placeholder_replacement_order"
+        "reconcile_META.INI_LOTO_vs_BINGO_producer_consumer",
+        "recover_actual_StrConexao_from_registry_export",
+        "resolve_SQLOLEDB_vs_ODBC_style_connection_string"
       ]
     },
     "VideoBingo.dll": {
@@ -1821,7 +1829,8 @@
       "bm2_artifact_sha256": "968e1c6587e214b5f2b625aef35d7f8ef732f5dd232ca871e0d2669f2ac324e4",
       "strconexao_status": "CANDIDATE_TEMPLATE_ONLY",
       "meta_ini_in_repository": false,
-      "search_result_ini_files": 0
+      "search_result_ini_files": 0,
+      "actual_main_path_status": "ODBC driver available; not proven loaded by Main due Provider=SQLOLEDB"
     },
     "ODBCJT32.DLL": {
       "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/ODBCJT32.DLL",
@@ -1895,7 +1904,9 @@
         "confirm_AlteraConfig_persistence_API",
         "recover_actual_StrConexao_and_application_name",
         "document_final_SQLServer_connection_template"
-      ]
+      ],
+      "actual_main_path_status": "NOT_PROVEN; Main uses ADO Connection15 Provider=SQLOLEDB",
+      "role": "available MDAC ODBC Driver Manager path; not established as Sorteio Main path"
     }
   },
   "latest_checkpoints": {
@@ -1928,7 +1939,9 @@
     "strconexao_template_status": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md#13-estado-da-string-concreta-do-aplicativo",
     "odbcjt32_rev32_bn": "decompiler/17_BASE_CONHECIMENTO/ODBCJT32_REA_READBACK_2026-12-18.md",
     "odbc32_rev32_bo": "decompiler/17_BASE_CONHECIMENTO/ODBC32_REA_READBACK_2026-12-18.md",
-    "alteraconfig_registry": "decompiler/17_BASE_CONHECIMENTO/ALTERACONFIG_PERSISTENCIA_REGISTRO_2026-12-18.md"
+    "alteraconfig_registry": "decompiler/17_BASE_CONHECIMENTO/ALTERACONFIG_PERSISTENCIA_REGISTRO_2026-12-18.md",
+    "actual_main_connection": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
+    "provider_mismatch": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
