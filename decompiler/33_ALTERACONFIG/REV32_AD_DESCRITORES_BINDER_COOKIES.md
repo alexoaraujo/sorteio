@@ -1019,7 +1019,7 @@ O caminho `0x660092AB` usa metadados e descritores de interface e prepara entrad
 - os cookies de `IConnectionPoint::Advise`;
 - os seis thunks de callback do AlteraConfig.
 
-Assim, o produtor de `record+0x10) está **confirmado**, mas a associação com os seis callbacks permanece **não demonstrada**.
+Assim, o produtor de `record+0x10` está **confirmado**, mas a associação com os seis callbacks permanece **não demonstrada**.
 
 ### 24.6 Estado e próximo passo — REV32-AP
 
@@ -1063,7 +1063,7 @@ A rotina de remoção `0x660D6337` também percorre a lista por `node[0]), compa
 
 O ciclo de vida da lista TLS está agora sustentado por:
 - criação/preenchimento em `0x660092AB);
-- inserção no head `record+0x10) em `0x660204AB..0x660204B1);
+- inserção no head `record+0x10` em `0x660204AB..0x660204B1);
 - busca/remoção por chave em `0x6600CFB0) e `0x660D6337);
 - liberação em `0x6600D011) e retorno ao alocador em `0x6600CEB5).
 
@@ -1096,24 +1096,24 @@ No caminho-base (`0x6600B257)):
 - carrega a base do buffer em `[context+8]);
 - lê a contagem como WORD assinado em `[context+0x0C]).
 
-O loop em `0x66020851..0x66020896` percorre essa base com stride `0x0C). Logo, o buffer normal não é a lista encadeada `record+0x10) documentada em REV32-AO; é um array referenciado por `context+8), com contagem em `context+0x0C). O objeto de contexto é o registro de 0x1C bytes alocado por `0x660066D3) e instalado em `TLS+0x18) por `0x66006714).
+O loop em `0x66020851..0x66020896` percorre essa base com stride `0x0C`.  Logo, o buffer normal não é a lista encadeada `record+0x10` documentada em REV32-AO; é um array referenciado por `context+8`,  com contagem em `context+0x0C). O objeto de contexto é o registro de 0x1C bytes alocado por `0x660066D3` e instalado em `TLS+0x18` por `0x66006714`.
 
 ### 26.3 Caminho especial e limite atual
 
-Quando a condição especial se confirma, `0x660CDDB3(5)` prepara o estado auxiliar TLS utilizado por esse ramo; o loop conserva o mesmo formato de entrada de 12 bytes. Ainda é necessário fechar com precisão a proveniência dos valores de ECX/EAX no ramo especial e o papel exato da região TLS auxiliar, sem presumir que ela seja o produtor do array-base.
+Quando a condição especial se confirma, `0x660CDDB3` (código 5) prepara o estado auxiliar TLS utilizado por esse ramo; o loop conserva o mesmo formato de entrada de 12 bytes. Ainda é necessário fechar com precisão a proveniência dos valores de ECX/EAX no ramo especial e o papel exato da região TLS auxiliar, sem presumir que ela seja o produtor do array-base.
 
 ### 26.4 Estado e próximo passo — REV32-AR
 
 | Item | Estado |
 |---|---|
-| Buffer-base: ponteiro em `context+8) | **Consumidor confirmado; produtor pendente** |
-| Contagem: WORD assinado em `context+0x0C) | **Consumidor confirmado; escritor pendente** |
-| Stride `0x0C) do array-base | **Confirmado** |
+| Buffer-base: ponteiro em `context+8` | **Consumidor confirmado; produtor pendente** |
+| Contagem: WORD assinado em `context+0x0C` | **Consumidor confirmado; escritor pendente** |
+| Stride `0x0C` do array-base | **Confirmado** |
 | Regra de seleção: índice < 0x100 | **Lookup-base** |
-| Regra de seleção: índice >= 0x100 e `A0F3 != 0) | **Caminho especial via `CDDB3(5)`** |
-| Relação com lista `record+0x10) | **Estruturas distintas** |
+| Regra de seleção: índice >= 0x100 e `A0F3 != 0` | **Caminho especial via `CDDB3(5)`** |
+| Relação com lista `record+0x10` | **Estruturas distintas** |
 | Associação a EVENT_SINK/seis callbacks | **Não demonstrada** |
 
-Próxima etapa: localizar stores para `context+8) e para o WORD `context+0x0C), identificar quem aloca/preenche/libera o array de 12 bytes e mapear os callsites que constroem o contexto TLS. A investigação do caminho especial deve permanecer separada até resolver o contrato de retorno de `0x6600CDDB3).
+Próxima etapa: localizar stores para `context+8` e para o WORD `context+0x0C`,  identificar quem aloca/preenche/libera o array de 12 bytes e mapear os callsites que constroem o contexto TLS. A investigação do caminho especial deve permanecer separada até resolver o contrato de retorno de `0x6600CDDB3).
 
 `modPersistencia.bas` permanece preservado e sem alterações.
