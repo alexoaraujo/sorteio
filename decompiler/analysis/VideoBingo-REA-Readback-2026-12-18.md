@@ -12,6 +12,7 @@ Componente: `decompiler/utilitários/VideoBingo.dll`
 | Formato | PE32 / x86 |
 | SHA-256 do alvo | `741ff9d6247b87ced999b6730138b294e3585c69029d1c113ac00c4e619f2afd` |
 | Commit de origem da execução REA | `9e08dfb3ff0442d90adfab074fd6f55740c477c7` |
+| Git blob do DLL no commit da execução e no HEAD atual | `1cdecfe87518871bc9b6af3a2e69cbb0fd637fff` (idêntico) |
 | REA | 7.1.0 |
 | Ghidra | 12.2 |
 | Execução | [GitHub Actions #50156872365](https://github.com/alexoaraujo/sorteio/actions/runs/50156872365) |
