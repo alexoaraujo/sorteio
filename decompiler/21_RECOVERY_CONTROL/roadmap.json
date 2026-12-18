@@ -1281,15 +1281,30 @@
           "CopyRight",
           "Sistema"
         ],
-        "appname_register_for_connection": "conditional LOTO or LOTOMANIA selected by controls; default LOTO",
+        "appname_register_for_connection": "LOTO or LOTOMANIA selected by controls; default LOTO",
         "appname_selection_ordinal": "681=rtcImmediateIf",
         "appname_values": [
           "LOTO",
           "LOTOMANIA"
         ],
         "appname_unresolved": false,
-        "meta_ini_appname": "META.INI (separate metadata branch)",
-        "meta_ini_section": "LOTO"
+        "meta_ini_appname": "META.INI",
+        "meta_ini_section": "LOTO",
+        "credential_crypto": {
+          "algorithm": "symmetric XOR",
+          "default_key": "CCLSW",
+          "save_user": "0x00407512",
+          "save_password": "0x0040764B",
+          "read_default_user": "0x00408E63",
+          "read_default_password": "0x00408F73",
+          "display_user": "0x00409C24",
+          "display_password": "0x00409D28",
+          "save_setting_user": "0x00407B0F",
+          "save_setting_password": "0x00407B31"
+        },
+        "meta_ini_section_alteraconfig": "LOTO",
+        "meta_ini_section_sorteio_consumer": "BINGO",
+        "meta_ini_section_mismatch": "LOTO_vs_BINGO_pending"
       },
       "meta_ini_is_file_in_these_callsites": false,
       "meta_ini_registry_appname": true,
@@ -1907,6 +1922,13 @@
       ],
       "actual_main_path_status": "NOT_PROVEN; Main uses ADO Connection15 Provider=SQLOLEDB",
       "role": "available MDAC ODBC Driver Manager path; not established as Sorteio Main path"
+    },
+    "SQLOLEDB.DLL": {
+      "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdactwo/SQLOLEDB.DLL",
+      "status": "IN_PROGRESS",
+      "workflow": ".github/workflows/REA-SQLOLEDB-REV32-BQ.yml",
+      "run_id": 50333321646,
+      "next_milestone": "REV32-BQ"
     }
   },
   "latest_checkpoints": {
@@ -1941,7 +1963,9 @@
     "odbc32_rev32_bo": "decompiler/17_BASE_CONHECIMENTO/ODBC32_REA_READBACK_2026-12-18.md",
     "alteraconfig_registry": "decompiler/17_BASE_CONHECIMENTO/ALTERACONFIG_PERSISTENCIA_REGISTRO_2026-12-18.md",
     "actual_main_connection": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
-    "provider_mismatch": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md"
+    "provider_mismatch": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
+    "actual_connection_string": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
+    "credential_crypto_cycle": "decompiler/33_ALTERACONFIG/REV31_E_CICLO_COMPLETO_USER_PASSWORD.md"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
