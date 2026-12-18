@@ -1727,7 +1727,8 @@
         "ODBCJT32_DLL_static_REA",
         "AlteraConfig_StrConexao_value_flow",
         "confirm_SQLDriverConnectW_input_string",
-        "dbBINGO_SERVER_DATABASE_USER_PASSWORD_mapping"
+        "dbBINGO_SERVER_DATABASE_USER_PASSWORD_mapping",
+        "recover_external_meta_ini_or_original_StrConexao"
       ],
       "keyword_table": {
         "va": "0x4128E740",
@@ -1784,7 +1785,10 @@
       "bm2_run_id": 50330809047,
       "bm2_job_id": 155257643091,
       "bm2_artifact_id": 17242042949,
-      "bm2_artifact_sha256": "968e1c6587e214b5f2b625aef35d7f8ef732f5dd232ca871e0d2669f2ac324e4"
+      "bm2_artifact_sha256": "968e1c6587e214b5f2b625aef35d7f8ef732f5dd232ca871e0d2669f2ac324e4",
+      "strconexao_status": "CANDIDATE_TEMPLATE_ONLY",
+      "meta_ini_in_repository": false,
+      "search_result_ini_files": 0
     },
     "ODBCJT32.DLL": {
       "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/ODBCJT32.DLL",
@@ -1821,7 +1825,8 @@
     "msjet40_rev32_bl": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REA_READBACK_2026-12-18.md",
     "msjet40_rev32_bl2": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REV32_BL2_ODBC_API_MAP_2026-12-18.md",
     "sqlsrv32_rev32_bm": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md",
-    "sqlsrv32_keyword_table": "decompiler/33_ALTERACONFIG/sqlsrv32_keyword_table.py"
+    "sqlsrv32_keyword_table": "decompiler/33_ALTERACONFIG/sqlsrv32_keyword_table.py",
+    "strconexao_template_status": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md#13-estado-da-string-concreta-do-aplicativo"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
