@@ -2,7 +2,7 @@
 import hashlib,json,pathlib,sys
 import pefile
 EXPECTED="3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e"
-TARGETS={689,690}
+TARGETS={681,689,690}
 p=pathlib.Path(sys.argv[1]);out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 raw=p.read_bytes();digest=hashlib.sha256(raw).hexdigest()
 if digest!=EXPECTED: raise SystemExit(f"SHA-256 mismatch: {digest}")
