@@ -1,0 +1,109 @@
+# AUD-10 — SQLOLEDB: ROTINAS CONTENEDORAS DOS WRAPPERS INI
+
+Data: 18/12/2026  
+Branch: `decompiler`  
+Base técnica: artefato REV32-BQ, run `50333321646`  
+DLL: SHA-256 `138d8a2c7b43474013d405866eacb61f536eae196379189750bcae3d9e7239ec`  
+HEAD de referência: `95f3f6fd2b77fd60d5fbb2c25edee089c536cb77`
+
+## 1. Objetivo e método
+
+A etapa REV32-BQ-R5 voltou aos bytes PE da seção `.text` para recuperar o contexto dos dois `CALL rel32` identificados no AUD-09:
+
+- `0x753b6423 -> 0x753b6698`;
+- `0x753b64f8 -> 0x753b670a`.
+
+Foi usada desassemblagem x86 do arquivo original, com VMA conforme a tabela de seções PE. A imagem é PE32 x86, `.text` em VA `0x75371000`, tamanho `0x6359A`, arquivo offset `0x2000`. A conversão VA/RVA foi conferida com o cabeçalho da seção. Não houve execução ou carregamento da DLL.
+
+## 2. Primeira rotina contenedora — início em 0x753b636c
+
+O bloco de instruções iniciado em `0x753b636c` contém o call site `0x753b6423`. O início é sustentado pelo padrão de prólogo EH/stack-cookie e pelo fluxo de saída que converge para o retorno em `0x753b63c9`.
+
+### 2.1 Fluxo observado
+
+1. Obtém o objeto interno em `this+4` e incrementa a referência do objeto em `internal+8`.
+2. Chama `FUN_753b6685`; essa rotina retorna o bit `0x10) do campo `internal+0x68` quando o estado em `internal+4` é 1.
+3. Se o bit consultado está ativo, retorna `0x80040e52`.
+4. Se o argumento de saída é nulo, retorna `0x800300fc`.
+5. Calcula o tamanho de uma string recebida e aloca um buffer Unicode por uma chamada indireta na interface global `DAT_753e24b8`, slot `+0x0C`.
+6. Chama `FUN_753b6698(this, argumento)`, que, conforme AUD-07/AUD-09, importa as propriedades da seção `SQLOLEDB` do arquivo INI.
+7. Em caso de sucesso, chama `FUN_753b6657`, atualiza o ponteiro interno em `this+8` e chama a função indireta armazenada em `DAT_753d5510`, passando o ponteiro e o argumento recebido.
+8. Em caso de falha, libera a referência e propaga o HRESULT.
+
+### 2.2 Interpretação segura
+
+O caminho combina uma verificação de estado/flag, preparação de buffer Unicode, importação de propriedades INI e atualização de um valor associado ao objeto. A chamada indireta em `DAT_753d5510` não foi resolvida para uma interface/método nomeado; portanto, não atribuímos à rotina um nome público nem a classificamos como método COM específico.
+
+## 3. Segunda rotina contenedora — início em 0x753b646d
+
+O bloco iniciado em `0x753b646d` contém o call site `0x753b64f8`. Seu fluxo termina no retorno `0x753b655b`; o padrão de prólogo EH/stack-cookie indica início de rotina nesse endereço.
+
+### 3.1 Fluxo observado
+
+1. Obtém o objeto interno por `this+4` e incrementa a referência do objeto em `internal+8`.
+2. Inicializa o estado de erro e prepara o contexto de alocação.
+3. Se o argumento de string é nulo, seleciona o ponteiro armazenado em `this+8`.
+4. Chama `FUN_753b670a(this, string)), wrapper que chama `FUN_753b033f` quando o estado interno é 1.
+5. `FUN_753b033f` exporta as propriedades para a seção `SQLOLEDB` em arquivo INI, usando arquivo temporário e substituição conforme AUD-07.
+6. Após sucesso, se os argumentos de controle correspondentes estão presentes, chama `FUN_753b6657`, atualiza `this+8` e chama a mesma função indireta `DAT_753d5510`.
+7. Em falha, libera os recursos e propaga o HRESULT; o caminho sem string de entrada usa o valor previamente armazenado em `this+8`.
+
+### 3.2 Interpretação segura
+
+O segundo bloco é o caminho complementar ao primeiro: encaminha uma string ao wrapper de exportação INI e, sob condições adicionais, atualiza o valor armazenado no objeto. A semântica exata dos parâmetros de controle e do callback indireto continua pendente.
+
+## 4. Relação entre os dois blocos
+
+| Evidência | Bloco 0x753b636c | Bloco 0x753b646d |
+|---|---|---|
+| Wrapper chamado | `FUN_753b6698` | `FUN_753b670a` |
+| Operação do wrapper | Leitura/importação INI | Escrita/exportação INI |
+| Estado interno | Consultado via `FUN_753b6685` | Referência mantida; guarda no wrapper |
+| Campo `this+8` | Atualizado após sucesso | Usado como fallback e atualizado após sucesso |
+| Função indireta comum | `DAT_753d5510` | `DAT_753d5510` |
+| Nome público da rotina | Não resolvido | Não resolvido |
+
+Os dois call sites pertencem a blocos executáveis com prólogos e epílogos próprios, não a uma única função de alto nível já nomeada no manifesto de pseudocódigos. Por isso, os endereços de início são registrados como limites estruturais inferidos da desassemblagem, e não como nomes oficiais do Ghidra.
+
+## 5. Referências globais ainda não resolvidas
+
+- `DAT_753e24b8`: objeto/interface usado para alocar buffer por chamada indireta no slot `+0x0C`.
+- `DAT_753d5510`: ponteiro de função/interface chamado com dois argumentos após a atualização do campo `this+8`.
+- `DAT_753d5430`: chamada indireta de preparação/estado, ainda sem contrato nomeado.
+- `DAT_753d5518`: chamada indireta usada para obter um comprimento/medida relacionado ao argumento; ainda sem contrato nomeado.
+
+A presença de chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo de chamadas. As interfaces e slots só devem receber nomes após recuperar o objeto apontado, sua vtable e a origem dos valores globais.
+
+## 6. Consequência para a auditoria
+
+O AUD-09 registrou corretamente os dois endereços de chamada, mas deixou os chamadores sem identificação. Este documento acrescenta os blocos contenedores e seus fluxos, preservando a distinção entre:
+- endereços de início inferidos por prólogo/epílogo;
+- destinos diretos confirmados por `CALL rel32`;
+- funções com pseudocódigo formal no manifesto;
+- chamadas indiretas ainda sem resolução.
+
+Não se afirma que os dois blocos sejam métodos públicos de uma interface específica, nem que Sorteio.exe ou Gerencial.exe os invoquem.
+
+## 7. Próximas verificações
+
+1. Recuperar xrefs de dados para `DAT_753d5510`, `DAT_753d5430`, `DAT_753d5518` e `DAT_753e24b8`.
+2. Identificar a origem dos ponteiros globais e o layout dos objetos/vtables.
+3. Verificar os metadados de recursos e strings que possam ligar os dois blocos a nomes de propriedades, sem inferência por proximidade.
+4. Recuperar no Ghidra os limites formais dessas rotinas e comparar com os limites estruturais inferidos pela desassemblagem.
+5. Manter separados os estudos da DLL e dos executáveis consumidores até haver evidência de ligação.
+
+## 8. Estado e preservação
+
+| Item | Estado |
+|---|---|
+| Call site `0x753b6423` | Confirmado; destino `FUN_753b6698` |
+| Bloco contenedor em `0x753b636c` | Limite inferido por prólogo/epílogo |
+| Call site `0x753b64f8` | Confirmado; destino `FUN_753b670a` |
+| Bloco contenedor em `0x753b646d` | Limite inferido por prólogo/epílogo |
+| Caminho de importação INI | Confirmado estaticamente |
+| Caminho de exportação INI | Confirmado estaticamente |
+| Vtables/contratos indiretos | Pendentes |
+| Nomes públicos dos dois blocos | Não resolvidos |
+| Uso direto por Sorteio/Gerencial | Não demonstrado |
+
+Análise estática apenas. A desassemblagem é derivada dos bytes da DLL; o pseudocódigo Ghidra continua sendo saída reconstruída, não fonte original. Nenhuma DLL foi executada/carregada, nenhum objeto COM foi ativado, e nenhum arquivo, Registro ou banco de dados foi alterado. Binários originais e checkpoints permanecem intocados.
