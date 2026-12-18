@@ -98,10 +98,10 @@ A próxima passagem deve rastrear xrefs de `DAT_753d8408`, construtores/registra
 
 | Frente | Estado R23 |
 |---|---|
-| Contagem e divisão dos 107 descritores | confirmado |
+| Contagem e divisão dos sete perfis / 151 posições | confirmada; subtotal 107 nos perfis 0..4 |
 | Partição dos campos de 32 bits | confirmada estruturalmente |
-| Semântica do campo intermediário | pendente |
-| Nomes dos 12 tokens | pendente; sem associação inventada |
+| Semântica do campo intermediário | resolvida: 22 IDs DBPROP_ROWSET em AUD-34 |
+| Nomes dos 12 tokens | resolvidos: IDs DBPROPSET_DBINIT em AUD-33 |
 | Leitores finais do +0x28 | transferência confirmada; consumidor final pendente |
 | Escritores/operações +0x24 | parciais; extensão da inicialização pendente |
 | Escritores/operações +0x28 | matriz direta consolidada |
