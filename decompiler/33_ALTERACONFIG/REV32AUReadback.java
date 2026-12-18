@@ -77,7 +77,7 @@ public class REV32AUReadback extends GhidraScript {
                 mem.write(block.getName()+"\t"+block.getStart()+"\t"+block.getEnd()+"\t"+block.getSize()+"\t"+block.isInitialized()+"\n");
             for (String raw : TARGETS) {
                 monitor.checkCancelled();
-                Address target = currentProgram.getImageBase().add(Long.parseUnsignedLong(raw,16));
+                Address target = toAddr(Long.parseUnsignedLong(raw,16));
                 DisassembleCommand dis = new DisassembleCommand(target, null, false);
                 dis.applyTo(currentProgram, monitor);
                 if (ENTRY_TARGETS.contains(raw) && currentProgram.getFunctionManager().getFunctionAt(target) == null) {
