@@ -1929,6 +1929,20 @@
       "workflow": ".github/workflows/REA-SQLOLEDB-REV32-BQ.yml",
       "run_id": 50333321646,
       "next_milestone": "REV32-BQ"
+    },
+    "MSADO15.DLL": {
+      "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdactwo/MSADO15.DLL",
+      "status": "IN_PROGRESS",
+      "git_blob": "6f84ce2b686cb7c6a475a0ac7308f9faa4a8c5cb",
+      "workflow": ".github/workflows/REA-MSADO15-REV32-BR.yml",
+      "run_id": 50333963067,
+      "next_milestone": "REV32-BR",
+      "focus": [
+        "ADODB.Connection ConnectionString setter",
+        "Provider property setter",
+        "unknown keyword handling",
+        "ADO to SQLOLEDB dispatch"
+      ]
     }
   },
   "latest_checkpoints": {
@@ -1965,7 +1979,8 @@
     "actual_main_connection": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
     "provider_mismatch": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
     "actual_connection_string": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
-    "credential_crypto_cycle": "decompiler/33_ALTERACONFIG/REV31_E_CICLO_COMPLETO_USER_PASSWORD.md"
+    "credential_crypto_cycle": "decompiler/33_ALTERACONFIG/REV31_E_CICLO_COMPLETO_USER_PASSWORD.md",
+    "provider_ado_analysis": "REV32-BQ_SQLOLEDB_AND_REV32-BR_MSADO15_IN_PROGRESS"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
