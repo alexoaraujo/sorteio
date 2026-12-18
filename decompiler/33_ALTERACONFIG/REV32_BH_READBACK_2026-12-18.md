@@ -109,7 +109,20 @@ Isso confirma que o runtime mantém até quatro associações de Database/event 
 - O nome do método +0x58 ainda não está provado; não o rotular como OpenRecordset, Execute ou outro método DAO sem confrontar a interface exata.
 - A camada DAO, o Database e o sink estão agora ligados por referências diretas e pelos offsets de contexto; a conexão específica a dbBINGO/SQL Server ainda precisa ser seguida até a chamada de abertura e seus argumentos.
 
-## 7. Divergência B0/B2 — pendência explícita
+## 7. Unadvise e encerramento do DAO — FUN_660C4494 / FUN_6600AE08
+
+O readback histórico recuperado em REV32-AU já contém FUN_660C4494, chamado duas vezes por FUN_6600AE08 no encerramento do runtime. O fluxo de Unadvise fica assim confirmado:
+
+1. FUN_660C4494 percorre os quatro slots Database em context+0x88, +0x8C, +0x90 e +0x94, selecionando o cookie correspondente em +0x80, +0x84, +0x98 ou +0x9C.
+2. Zera o slot do Database antes de liberar a associação.
+3. Consulta o Database para IID_IConnectionPointContainer (0x66030780) e libera a referência Database mantida no contexto.
+4. Chama FindConnectionPoint com o mesmo IID B0 em 0x66029180.
+5. Chama o slot vtable +0x18 da IConnectionPoint, correspondente a Unadvise, passando o cookie.
+6. Libera o IConnectionPoint e o IConnectionPointContainer.
+
+FUN_6600AE08, no encerramento do contexto, chama FUN_660C4494 antes de liberar o DAO.DBEngine mantido em context+0x50 e context+0x54 e zerar esses campos. Assim, o ciclo Database → FindConnectionPoint → Advise → cookie → Unadvise → Release do Database/DAO DBEngine está documentado estaticamente. O destrutor do objeto sink, FUN_660C4B63, ainda precisa ser recuperado.
+
+## 8. Divergência B0/B2 — pendência explícita
 
 O readback confirma:
 - FindConnectionPoint recebe IID B0 em 0x66029180.
@@ -118,7 +131,7 @@ O readback confirma:
 
 Pelo contrato COM convencional, o sink precisa implementar a interface de saída solicitada pelo connection point. A diferença B0/B2 pode indicar uma particularidade do provider/typelib, um segundo nível de interface ou uma associação que ainda não foi interpretada. Não é correto declarar que a assinatura do evento está totalmente fechada até recuperar GetConnectionInterface do ponto de conexão e verificar o IID esperado pelo Advise. Nenhuma ativação COM foi feita para testar essa relação.
 
-## 8. Testes e limites
+## 9. Testes e limites
 
 **PASS**
 - restauração do projeto Ghidra pinado;
@@ -138,12 +151,12 @@ Pelo contrato COM convencional, o sink precisa implementar a interface de saída
 
 Estado REV32-BH: PARCIAL, com a cadeia de criação de Database e tentativa de assinatura do sink confirmadas estaticamente; identidade B0/B2 e destrutor do sink pendentes.
 
-## 9. Próximo marco — REV32-BI
+## 10. Próximo marco — REV32-BI
 
 1. decompilar FUN_660C4B63 e fechar a destruição do sink/refcount;
-2. localizar todos os usos de IID B0 e B2 e recuperar o GetConnectionInterface da connection point;
+2. localizar todos os usos de IID B0 e B2 e recuperar o GetConnectionInterface da connection point para explicar a diferença entre o IID de FindConnectionPoint e o IID aceito pelo sink;
 3. identificar a typelib/contrato dos slots DAO DBEngine +0x84/+0x3C, Workspace +0x30/+0x78 e Database +0x58;
 4. rastrear o método +0x58 e os argumentos até a operação que consome a connection string;
 5. provar se o prefixo ODBC leva a ODBCDirect/SQL Server ou a outro caminho DAO/Jet;
-6. seguir Unadvise e Release dos quatro cookies/Database pointers nos caminhos de erro e fechamento.
+6. validar todos os caminhos de erro e fechamento contra o Unadvise já recuperado em FUN_660C4494.
 
