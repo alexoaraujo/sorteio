@@ -96,7 +96,7 @@ Instruções:
 
 Comportamento lógico: retorna `0` quando o argumento é zero e `0xffffffff` (signed `-1`) quando o argumento é diferente de zero.
 
-Interpretação: o método converte teste de ponteiro nulo/não nulo em resultado booleano COM `0`/`-1`. Não há evidência de inspeção do cabeçalho de alocação ou de validação de pertencimento ao heap; portanto, não concluir que ele identifica a procedência real de qualquer ponteiro arbitrário.
+Interpretação: o método retorna `0` para ponteiro nulo e `-1` (sentinela de resultado desconhecido na convenção de `IMalloc::DidAlloc`) para qualquer ponteiro não nulo. Não retorna `1` para confirmar alocação. Não há evidência de inspeção do cabeçalho ou de validação de pertencimento ao heap; portanto, não concluir que ele identifica a procedência real de qualquer ponteiro arbitrário.
 
 ### Slot +0x20 — `0x753b4d9f` (HeapMinimize)
 
@@ -116,7 +116,7 @@ O wrapper encaminha para a rotina `FUN_753b4eb5`, já caracterizada no AUD-11 co
 | A estrutura contém grupos stride 0x0C e elementos stride 0x28 | Alta | Laços e incrementos no pseudocódigo |
 | A função é reutilizada por múltiplas classes/estruturas | Alta | Chamadas diretas em sete rotinas |
 | GetSize retorna -1 | Alta | Bytes x86 diretos |
-| DidAlloc retorna 0 para nulo e -1 para não nulo | Alta | Bytes x86 e avaliação das flags |
+| DidAlloc retorna 0 para nulo e -1 (desconhecido) para não nulo | Alta | Bytes x86 e avaliação das flags |
 | DidAlloc verifica a origem real do ponteiro | Não demonstrado | Não há leitura de cabeçalho/heap no corpo |
 | HeapMinimize encaminha para FUN_753b4eb5 | Alta | Bytes x86 diretos |
 | Os grupos representam as 19 propriedades de conexão | Não demonstrado | Strides e campos ainda não correlacionados |
