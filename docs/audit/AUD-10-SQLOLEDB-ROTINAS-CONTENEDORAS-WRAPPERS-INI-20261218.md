@@ -22,7 +22,7 @@ O bloco de instruções iniciado em `0x753b636c` contém o call site `0x753b6423
 ### 2.1 Fluxo observado
 
 1. Obtém o objeto interno em `this+4` e incrementa a referência do objeto em `internal+8`.
-2. Chama `FUN_753b6685`; essa rotina retorna o bit `0x10) do campo `internal+0x68` quando o estado em `internal+4` é 1.
+2. Chama `FUN_753b6685`; essa rotina retorna o bit `0x10` do campo `internal+0x68` quando o estado em `internal+4` é 1.
 3. Se o bit consultado está ativo, retorna `0x80040e52`.
 4. Se o argumento de saída é nulo, retorna `0x800300fc`.
 5. Calcula o tamanho de uma string recebida e aloca um buffer Unicode por uma chamada indireta na interface global `DAT_753e24b8`, slot `+0x0C`.
