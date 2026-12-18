@@ -1168,3 +1168,51 @@ Nenhum dos dois foi associado diretamente ao wrapper EVENT_SINK de 24 bytes, aos
 Rastrear o teardown do contexto TLS: localizar quem zera/libera `context+8), quem libera o objeto de 0x1C bytes instalado em `TLS+0x18), e se há um caminho de cleanup parcial ao substituir o array. Em paralelo, mapear os três argumentos de `0x660D3F63` nos callsites e confirmar a semântica de cada chave/valor a partir dos produtores.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
+
+
+## 28. REV32-AS — teardown do array TLS e do contexto de 0x1C bytes
+
+### 28.1 Destrutor do array: `0x6600E1D4`
+
+A rotina `0x6600E1D4` recebe o contexto de 0x1C bytes. Lê a capacidade WORD em `context+0x0C) e o ponteiro do array em `context+8). Há dois casos:
+- capacidade <= 0: libera diretamente o ponteiro do array por `0x6600CEB5), zera `context+8) e zera a capacidade;
+- capacidade > 0: percorre exatamente a quantidade de slots indicada pela capacidade, com stride `0x0C). Para cada slot cujo WORD `entry+0) seja diferente de zero, usa `entry+8) para obter o objeto/descritor associado, chama `0x660D4B5C` para desfazer o recurso vinculado e chama `0x660D6268` com `entry+4` para fechar/liberar o identificador. Se o objeto vinculado for o head de uma lista de recursos, limpa o head correspondente. Depois libera cada objeto de entrada e, ao terminar o loop, libera o próprio array por `0x6600CEB5), zera `context+8) e `context+0x0C).
+
+A rotina `0x6600E1BF` chama `0x6600E1D4` e em seguida libera o bloco de contexto por `0x6600CEB5`. Portanto, array e contexto têm destruição explícita e ordenada: primeiro os recursos/slots e o array, depois o contexto de 0x1C bytes.
+
+### 28.2 Callsite de teardown do contexto
+
+O callsite direto identificado é `0x6600DE84`, dentro de `0x6600DE54`:
+- lê o ponteiro em `parent+0x4C);
+- se não nulo, chama `0x6600E1BF`;
+- zera `parent+0x4C).
+
+A instalação TLS é feita em `0x66005CD1`, imediatamente após a criação do contexto por `0x660066D3). Assim, o mesmo contexto armazenado no campo do objeto-pai e publicado em `TLS+0x18` é destruído pelo fluxo de limpeza do objeto-pai. A liberação do índice TLS/bloco de thread é coordenada pelo fluxo de limpeza mais amplo, mas não é necessário inferir que `TlsFree` destrua o array: a liberação específica está no destrutor `0x6600E1D4).
+
+### 28.3 Semântica de `0x660D4B5C`
+
+A rotina `0x660D4B5C` usa os campos do registro associado (`+4), `+0x0C), `+0x1C)) para remover/desfazer o recurso registrado por `0x660D623E`/`0x660D6227). Quando a remoção não retorna o estado esperado, consulta `0x660D400B) e marca `entry+0x1C = 1) como condição de erro/cleanup incompleto. Não é apenas um free de memória; faz a desassociação do recurso antes da liberação do slot.
+
+### 28.4 Estado TLS auxiliar `+0x78)
+
+A rotina `0x6600E17C` chama `0x6600E194` para os oito DWORDs em `TLS+0x78). `0x6600E194` libera referências nos DWORDs `+4), `+8) e `+0x0C) e zera os oito DWORDs do bloco. Se o primeiro DWORD do bloco não é zero, `0x6600E17C` chama `0x660D8D63`, que é um wrapper de `IUnknown::Release` para o objeto apontado, e zera o primeiro DWORD. Portanto, o estado de erro TLS preparado por `0x6600CDDB3` também tem cleanup explícito; ele não deve ser confundido com o array-base em `context+8).
+
+### 28.5 Estado consolidado
+
+| Item | Estado |
+|---|---|
+| Alocação/realocação do array stride `0x0C` | **Confirmada** |
+| Crescimento em oito slots | **Confirmado** |
+| Cleanup por slot e desassociação de recurso | **Confirmado em `0x6600E1D4`** |
+| Liberação física do array | **Confirmada por `0x6600CEB5`** |
+| Zerar ponteiro/capacidade do contexto | **Confirmado** |
+| Liberação do contexto de 0x1C bytes | **Confirmada em `0x6600E1BF`** |
+| Callsite de teardown do campo parent+0x4C | **Confirmado em `0x6600DE84`** |
+| Cleanup de TLS+0x78 | **Confirmado em `0x6600E17C`/`0x6600E194`** |
+| Associação com EVENT_SINK/seis callbacks | **Não demonstrada** |
+
+### 28.6 Próximo passo — REV32-AT
+
+Mapear os callsites de `0x660D3F63` e os argumentos que alimentam os três campos do slot; reconstruir quem cria o objeto associado em `entry+8), como o identificador `entry+4) é obtido e qual API/objeto é desfeito por `0x660D4B5C`. Depois comparar esses produtores com o registro de descritores EVENT_SINK e com os seis callbacks do AlteraConfig. A comparação deve usar chaves, interfaces e fluxos de criação concretos, não apenas offsets coincidentes.
+
+`modPersistencia.bas` permanece preservado e sem alterações.
