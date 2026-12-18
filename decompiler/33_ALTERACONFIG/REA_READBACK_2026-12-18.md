@@ -46,7 +46,7 @@ O ZIP foi baixado e seu SHA-256 recalculado; o valor coincide com o digest publi
 | Dossiers com value-flow truncado | 0 |
 | Chamadas não resolvidas nos dossiers | 73 |
 
-Cobertura bruta do pseudocódigo: **24/113 = 21,24%** do inventário. Excluindo as 89 funções externas/thunks, foram exportadas **24/24 = 100%** das funções internas reconhecidas pelo Ghidra. Isso não significa 100% de recuperação do fonte VB6: o inventário não prova que todos os blocos executáveis foram reconhecidos como funções e os pseudocódigos não são fonte original.
+Cobertura bruta do pseudocódigo: **24/113 = 21,24%** do inventário. Excluindo as 89 entradas classificadas como externas, foram exportados pseudocódigos para **24/24 = 100%** das entradas não externas reconhecidas. Esse conjunto de 24 inclui o entrypoint e três stubs/thunks associados ao runtime VB6; portanto, há 20 corpos de aplicação/handlers além desses quatro. Isso não significa 100% de recuperação do fonte VB6: o inventário não prova que todos os blocos executáveis foram reconhecidos como funções e os pseudocódigos não são fonte original.
 
 ### Dossiers focados
 
