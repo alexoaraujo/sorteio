@@ -39,7 +39,7 @@ Foi adicionado `.github/workflows/REA-AlteraConfig-Ghidra.yml`, com permissões 
 
 - Execução inicial: [#50217574796](https://github.com/alexoaraujo/sorteio/actions/runs/50217574796). Ghidra e REA ficaram saudáveis; o passo de metadados falhou por caminho literal em heredoc Python. O artefato preflight preservou o binário e o hash.
 - Correção do caminho: commit `fe363dd9495fc734a2ff24d40cb7eea66b0f859b`, usando `RUNNER_TEMP` pelo ambiente Python.
-- Execução corrigida: [#50217701090](https://github.com/alexoaraujo/sorteio/actions/runs/50217701090). O readback inicial confirmou sucesso em Ghidra overview, import inspection e exportação de pseudocódigo integral; a coleta dos dossiers focados estava em andamento no momento deste checkpoint.
+- Execução corrigida: [#50217701090](https://github.com/alexoaraujo/sorteio/actions/runs/50217701090), concluída com sucesso. O inventário contém 113 funções, 24 pseudocódigos internos, 89 externas/thunks e nove dossiers sem truncamento. O relatório completo está em [REA_READBACK_2026-12-18.md](REA_READBACK_2026-12-18.md).
 
 ## Checkpoints anteriores preservados
 
@@ -50,5 +50,5 @@ Foi adicionado `.github/workflows/REA-AlteraConfig-Ghidra.yml`, com permissões 
 ## Estado
 
 **Preflight de identidade e formato: PASS.**  
-**REA/Ghidra full static analysis: em andamento na execução #50217701090.**  
+**REA/Ghidra full static analysis: PASS na execução #50217701090.**  
 **Execução original, compilação VB6, ativação COM e teste SQL: não realizados.**
