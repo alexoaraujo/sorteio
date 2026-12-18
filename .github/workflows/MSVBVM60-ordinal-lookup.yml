@@ -1,0 +1,39 @@
+name: MSVBVM60 ordinal lookup for AlteraConfig persistence
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - '.github/workflows/MSVBVM60-ordinal-lookup.yml'
+      - 'decompiler/33_ALTERACONFIG/msvbvm60_ordinal_lookup.py'
+      - 'decompiler/utilitários/MSVBVM60.DLL'
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve VB runtime exports 689 and 690
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/runtime-ordinals"
+          mkdir -p "$out"
+          python -m pip install --disable-pip-version-check pefile
+          python decompiler/33_ALTERACONFIG/msvbvm60_ordinal_lookup.py decompiler/utilitários/MSVBVM60.DLL "$out"
+          sha256sum decompiler/utilitários/MSVBVM60.DLL > "$out/source-sha256.txt"
+      - name: Upload ordinal evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: msvbvm60-ordinal-lookup-${{ github.run_id }}
+          path: ${{ runner.temp }}/runtime-ordinals/
+          retention-days: 30
