@@ -1,0 +1,45 @@
+name: MSJET40 REV32-BL2 ODBC API pointer table
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - '.github/workflows/REA-MSJET40-REV32-BL2.yml'
+      - 'decompiler/33_ALTERACONFIG/msjet40_odbc_api_table.py'
+      - 'decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MSJET40.DLL'
+
+permissions:
+  contents: read
+
+jobs:
+  decode-static-tables:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Decode ODBC GetProcAddress tables without loading the DLL
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/msjet40-odbc-table"
+          mkdir -p "$out"
+          python -m pip install --disable-pip-version-check pefile
+          python decompiler/33_ALTERACONFIG/msjet40_odbc_api_table.py \
+            decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MSJET40.DLL "$out"
+          sha256sum decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MSJET40.DLL > "$out/source-sha256.txt"
+          git rev-parse HEAD > "$out/source-commit.txt"
+      - name: Upload ODBC pointer table evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: msjet40-rev32-bl2-odbc-table-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/msjet40-odbc-table/
+          if-no-files-found: warn
+          retention-days: 30
