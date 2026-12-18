@@ -66,7 +66,7 @@ jobs:
           import csv, pathlib, os
           p=pathlib.Path(os.environ["RUNNER_TEMP"])/"rev32-au"
           rows=list(csv.DictReader((p/"summary.tsv").open(),delimiter=chr(9)))
-          assert len(rows)==23, rows
+          assert len(rows)==29, rows
           assert any(x["decompile_status"] in {"decompiled","shared-decompilation","instruction-only"} for x in rows), rows
           print("targets:",len(rows),"decompiled:",sum(x["decompile_status"] in {"decompiled","shared-decompilation"} for x in rows),"instruction-only:",sum(x["decompile_status"]=="instruction-only" for x in rows))
           PY
