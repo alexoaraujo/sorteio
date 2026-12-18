@@ -1074,3 +1074,46 @@ Isto fecha o ciclo de vida dos nós da lista, mas **não** fecha a origem da reg
 Rastrear quem inicializa e preenche a região stride `0x0C) antes do lookup em `0x6600B240), identificando os escritores dos campos `+0), `+4) e `+8), além do responsável por zerar/liberar o buffer. Em paralelo, seguir a proveniência dos dados que `0x660092AB` copia para suas entradas de stride `0x14), sem misturar as duas estruturas.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
+
+
+## 26. REV32-AQ — revisão do dispatch do lookup stride 0x0C
+
+### 26.1 Correção da interpretação do argumento `flag`
+
+A releitura integral do fluxo `0x6600B240` e do bloco `0x66020831..0x66020896` exige corrigir a conclusão simplificada de REV32-AM. `flag=1` **não** força sempre o caminho especial:
+- se `index < 0x100`, o fluxo salta diretamente para `0x6600B257), o mesmo caminho-base usado quando `flag=0);
+- se `index >= 0x100), consulta `0x6600A0F3`;
+- se o indicador retornado for zero, também volta ao caminho-base;
+- somente se `index >= 0x100` e o indicador for diferente de zero chama `0x6600CDDB3` com código 5 e segue o caminho especial.
+
+Como `0x6600B1E1` passa `flag=1` e normaliza o índice para o intervalo 0..0x200, esse callsite usa o lookup-base para índices abaixo de 0x100; a rota especial só é possível para índices a partir de 0x100 e quando a condição TLS se confirma.
+
+### 26.2 Origem-base do buffer stride 0x0C
+
+No caminho-base (`0x6600B257)):
+- obtém o bloco TLS por `TlsGetValue([0x6610EE7C]));
+- carrega o objeto de contexto em `[tls+0x18]);
+- carrega a base do buffer em `[context+8]);
+- lê a contagem como WORD assinado em `[context+0x0C]).
+
+O loop em `0x66020851..0x66020896` percorre essa base com stride `0x0C). Logo, o buffer normal não é a lista encadeada `record+0x10) documentada em REV32-AO; é um array referenciado por `context+8), com contagem em `context+0x0C). O objeto de contexto é o registro de 0x1C bytes alocado por `0x660066D3) e instalado em `TLS+0x18) por `0x66006714).
+
+### 26.3 Caminho especial e limite atual
+
+Quando a condição especial se confirma, `0x660CDDB3(5)` prepara o estado auxiliar TLS utilizado por esse ramo; o loop conserva o mesmo formato de entrada de 12 bytes. Ainda é necessário fechar com precisão a proveniência dos valores de ECX/EAX no ramo especial e o papel exato da região TLS auxiliar, sem presumir que ela seja o produtor do array-base.
+
+### 26.4 Estado e próximo passo — REV32-AR
+
+| Item | Estado |
+|---|---|
+| Buffer-base: ponteiro em `context+8) | **Consumidor confirmado; produtor pendente** |
+| Contagem: WORD assinado em `context+0x0C) | **Consumidor confirmado; escritor pendente** |
+| Stride `0x0C) do array-base | **Confirmado** |
+| Regra de seleção: índice < 0x100 | **Lookup-base** |
+| Regra de seleção: índice >= 0x100 e `A0F3 != 0) | **Caminho especial via `CDDB3(5)`** |
+| Relação com lista `record+0x10) | **Estruturas distintas** |
+| Associação a EVENT_SINK/seis callbacks | **Não demonstrada** |
+
+Próxima etapa: localizar stores para `context+8) e para o WORD `context+0x0C), identificar quem aloca/preenche/libera o array de 12 bytes e mapear os callsites que constroem o contexto TLS. A investigação do caminho especial deve permanecer separada até resolver o contrato de retorno de `0x6600CDDB3).
+
+`modPersistencia.bas` permanece preservado e sem alterações.
