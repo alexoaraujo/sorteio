@@ -55,7 +55,7 @@ Portanto, as duas dimensões ficam separadas:
 - sete perfis / 151 descritores de entrada (107 nas cinco primeiras listas): dirigem a atualização dos 36 registros por `FUN_75376ae9`;
 - 36 índices: mapeiam os registros selecionados para bits da máscara de reconciliação `+0x28`.
 
-A lista de 36 índices não é a lista de descritores de entrada e não deve ser somada às 107 entradas.
+A lista de 36 índices não é a lista de descritores de entrada e não deve ser somada às 151 posições dos sete perfis.
 
 ## 4. Reconstrução da tabela DAT_753d7660
 
@@ -86,7 +86,7 @@ A função primeiro compara o GUID recebido com `DAT_753d8408`, usando `memcmp(.
 
 Para cada entrada, verifica o bit `0x04` do byte no deslocamento `entry+0x0d`. Quando habilitado, usa o DWORD 0 como chave e limpa, no bitmap recebido em `param_2`, o bit de posição do índice corrente da tabela. A lógica preserva exceções explícitas, incluindo os valores `7`, `9`, `0x0b`-`0x0c`, `0x3b`, `0x3c`, `0x3e`, `0x40`, `0x42`, `0xa0`, `0xba` e `0xe9`, conforme os ramos da função.
 
-A conclusão é que `DAT_753d7660` é uma tabela de 12 regras de filtro associadas a tokens de propriedade; não é a tabela dos 36 índices do bloco `+0x28), nem os cinco grupos de descritores.
+A conclusão é que `DAT_753d7660` é uma tabela de 12 regras de filtro associadas a tokens de propriedade; não é a tabela dos 36 índices do bloco `+0x28), nem os sete perfis de descritores.
 
 ## 6. Pendências
 
