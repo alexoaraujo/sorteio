@@ -1720,7 +1720,7 @@
           "UseProcForPrepare",
           "Fallback"
         ],
-        "credential_handling": "SQLConnectW takes login and password separately; UID/PWD literal key not found in parser string table"
+        "credential_handling": "UID and PWD are explicit parser entries IDs 6 and 7; SQLConnectW also accepts login/password separately"
       },
       "report": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md",
       "next_targets": [
@@ -1728,7 +1728,63 @@
         "AlteraConfig_StrConexao_value_flow",
         "confirm_SQLDriverConnectW_input_string",
         "dbBINGO_SERVER_DATABASE_USER_PASSWORD_mapping"
-      ]
+      ],
+      "keyword_table": {
+        "va": "0x4128E740",
+        "entry_size": "0x2C",
+        "entries": 36,
+        "nonempty": 35,
+        "primary_keys": [
+          "SaveFile",
+          "FileDSN",
+          "DSN",
+          "Description",
+          "DRIVER",
+          "SERVER",
+          "UID",
+          "PWD",
+          "APP",
+          "WSID",
+          "DATABASE",
+          "LANGUAGE",
+          "Network",
+          "Address",
+          "AutoTranslate",
+          "QueryLog_On",
+          "QueryLogFile",
+          "QueryLogTime",
+          "StatsLog_On",
+          "StatsLogFile",
+          "Trusted_Connection",
+          "Regional",
+          "UseProcForPrepare",
+          "Fallback",
+          "QuotedId",
+          "AnsiNPW",
+          "AttachDBFileName"
+        ],
+        "aliases": {
+          "DESC": "Description",
+          "Net": "Network",
+          "Addr": "Address"
+        },
+        "special": [
+          "OemToAnsi",
+          "TranslationName",
+          "TranslationOption",
+          "TranslationDLL",
+          "FastConnectOption"
+        ],
+        "credential_ids": {
+          "UID": 6,
+          "PWD": 7
+        }
+      },
+      "bm2_workflow": ".github/workflows/REA-SQLSRV32-REV32-BM2.yml",
+      "bm2_run_id": 50330809047,
+      "bm2_job_id": 155257643091,
+      "bm2_artifact_id": 17242042949,
+      "bm2_artifact_sha256": "968e1c6587e214b5f2b625aef35d7f8ef732f5dd232ca871e0d2669f2ac324e4"
     },
     "ODBCJT32.DLL": {
       "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/ODBCJT32.DLL",
@@ -1764,7 +1820,8 @@
     "mdac_odbc_jet_inventory": "decompiler/17_BASE_CONHECIMENTO/MDAC_TYP_2.50_ODBC_JET_INVENTORY_2026-12-18.md",
     "msjet40_rev32_bl": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REA_READBACK_2026-12-18.md",
     "msjet40_rev32_bl2": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REV32_BL2_ODBC_API_MAP_2026-12-18.md",
-    "sqlsrv32_rev32_bm": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md"
+    "sqlsrv32_rev32_bm": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md",
+    "sqlsrv32_keyword_table": "decompiler/33_ALTERACONFIG/sqlsrv32_keyword_table.py"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
