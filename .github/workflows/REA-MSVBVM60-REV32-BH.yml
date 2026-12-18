@@ -65,9 +65,9 @@ jobs:
           s=list(csv.DictReader((p/"summary.tsv").open(),delimiter=chr(9)))
           d=list(csv.DictReader((p/"interface-data.tsv").open(),delimiter=chr(9)))
           v=list(csv.DictReader((p/"sink-vtable.tsv").open(),delimiter=chr(9)))
-          assert len(s)==25, s
+          assert len(s)==29, s
           assert len(d)==14, d
-          assert len(v)==32, v
+          assert len(v)==4, v
           assert any(x["target_rva"]=="6601a0f0" for x in d)
           print("functions:",len(s),"interface/data constants:",len(d),"sink vtable slots:",len(v))
           PY
