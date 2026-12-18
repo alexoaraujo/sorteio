@@ -22,12 +22,12 @@ Leitura de `.rdata` em `0x753d6090`:
 | Slot | Alvo | Evidência/uso |
 |---|---|---|
 | `+0x00` | `0x753738ea` | Entrada de destruição/controle. |
-| `+0x04` | `0x75371c48` | Encaminha operação ao subobjeto em `*(this+4)+0x24`. |
+| `+0x04` | `0x75371c48` | Encaminha operação ao auxiliar localizado em `this+0x28`, por `FUN_753716da`. |
 | `+0x08` | `FUN_75371d61` | Consulta `FUN_75371c59(this+0x28)`; em condição específica encaminha chamada ao slot `+0x0c`. |
 | `+0x0c` | `FUN_7537d673` | Finalização por `FUN_7537d68f`, com liberação condicional. |
 | `+0x10` | `FUN_7538720c` | Encaminha a `FUN_75374dd1` com GUID `DAT_753da078` e dados internos. |
 | `+0x14` | nulo | Sem alvo nesta posição. |
-| `+0x18` | `FUN_75371d34` | Wrapper que encaminha argumentos à interface em `*(this+4)+0x24`, usando o slot zero da vtable interna. |
+| `+0x18` | `FUN_75371d34` | Wrapper que encaminha os argumentos à interface em `*(this+4)+0x24`, usando o slot zero da vtable interna. |
 | `+0x1c` | `FUN_75371c35` | Wrapper que encaminha chamada ao slot `+0x04` da interface interna. |
 | `+0x20` | `FUN_75371d4e` | Wrapper que encaminha chamada ao slot `+0x08` da mesma interface. |
 
