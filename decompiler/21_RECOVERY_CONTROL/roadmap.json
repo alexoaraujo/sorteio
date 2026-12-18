@@ -1532,17 +1532,37 @@
       "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MSJET40.DLL",
       "size_bytes": 1495312,
       "git_blob": "43976737b27549dca0d35da6936628c863859814",
-      "status": "PENDING_STATIC_REA",
+      "status": "IN_PROGRESS_STATIC_REA_GHIDRA",
       "next_milestone": "REV32-BL",
-      "sha256": "PENDING_LOCAL_HASH",
+      "sha256": "PENDING_WORKFLOW_ARTIFACT",
       "next_targets": [
-        "PE_headers_and_exports",
-        "imports_and_dependencies",
-        "COM_classes_and_type_libraries",
-        "Jet_ODBC_connection_path",
-        "DAO_DBEngine_compatibility",
-        "SQLServer_connection_parameters"
-      ]
+        "Jet_exports_and_imports",
+        "Jet_ODBC_functions",
+        "SQLSRV32.DLL_comparison",
+        "ODBCJT32.DLL_comparison",
+        "DAO_OpenDatabase_OpenConnection"
+      ],
+      "workflow": ".github/workflows/REA-MSJET40-REV32-BL.yml",
+      "run_id": 50327141885,
+      "job_id": 155244950624,
+      "mdac_version": "2.50.4403.12",
+      "mdac_manifest": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MDACONE.INF"
+    },
+    "SQLSRV32.DLL": {
+      "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/SQLSRV32.DLL",
+      "size_bytes": 520464,
+      "git_blob": "f14354e4939d20d680f1b7972d4e0004b8b17e23",
+      "status": "PENDING_STATIC_REA",
+      "driver_name": "SQL Server",
+      "next_milestone": "REV32-BM"
+    },
+    "ODBCJT32.DLL": {
+      "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/ODBCJT32.DLL",
+      "size_bytes": 270608,
+      "git_blob": "4c74d290f0a722eb16dbdcd533191d091cdeeeba",
+      "status": "PENDING_STATIC_REA",
+      "driver_name": "Microsoft Access Driver (*.mdb)",
+      "next_milestone": "REV32-BN"
     }
   },
   "latest_checkpoints": {
@@ -1566,6 +1586,21 @@
     "msvbvm60_rev32_bh": "decompiler/33_ALTERACONFIG/REV32_BH_READBACK_2026-12-18.md",
     "msvbvm60_rev32_bi": "decompiler/33_ALTERACONFIG/REV32_BI_READBACK_2026-12-18.md",
     "msvbvm60_rev32_bj": "decompiler/33_ALTERACONFIG/REV32_BJ_READBACK_2026-12-18.md",
-    "msvbvm60_rev32_bk": "decompiler/33_ALTERACONFIG/REV32_BK_READBACK_2026-12-18.md"
+    "msvbvm60_rev32_bk": "decompiler/33_ALTERACONFIG/REV32_BK_READBACK_2026-12-18.md",
+    "mdac_odbc_jet_inventory": "decompiler/17_BASE_CONHECIMENTO/MDAC_TYP_2.50_ODBC_JET_INVENTORY_2026-12-18.md"
+  },
+  "mdac_inventory": {
+    "version": "2.50.4403.12",
+    "manifest": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MDACONE.INF",
+    "redist_response": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/REDIST.RSP",
+    "sqlserver_driver": "SQLSRV32.DLL",
+    "jet_driver": "ODBCJT32.DLL",
+    "sample_dsn": {
+      "name": "MQIS",
+      "server": "(Local)",
+      "database": "MQIS",
+      "is_application_config": false
+    },
+    "report": "decompiler/17_BASE_CONHECIMENTO/MDAC_TYP_2.50_ODBC_JET_INVENTORY_2026-12-18.md"
   }
 }
