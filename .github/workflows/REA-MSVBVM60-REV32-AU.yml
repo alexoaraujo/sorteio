@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/REA-MSVBVM60-REV32-AU.yml'
       - 'decompiler/18_MSVBVM60_RECOVERY/REV32AUReadback.java'
+      - 'decompiler/33_ALTERACONFIG/restore_msvbvm60_project.py'
 
 permissions:
   contents: read
@@ -41,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python "$RESUME/resume.py" restore "$RUNNER_TEMP/project"
+          python decompiler/33_ALTERACONFIG/restore_msvbvm60_project.py "$RUNNER_TEMP/project"
           test -s "$RUNNER_TEMP/project/recovery.gpr"
           test -d "$RUNNER_TEMP/project/recovery.rep"
           echo "Restored prior project SHA: 0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab"
