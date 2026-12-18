@@ -1091,9 +1091,9 @@ Como `0x6600B1E1` passa `flag=1` e normaliza o índice para o intervalo 0..0x200
 ### 26.2 Origem-base do buffer stride 0x0C
 
 No caminho-base (`0x6600B257)):
-- obtém o bloco TLS por `TlsGetValue([0x6610EE7C]));
-- carrega o objeto de contexto em `[tls+0x18]);
-- carrega a base do buffer em `[context+8]);
+- obtém o bloco TLS por `TlsGetValue([0x6610EE7C])`
+- carrega o objeto de contexto em `[tls+0x18]`
+- carrega a base do buffer em `[context+8]`
 - lê a contagem como WORD assinado em `[context+0x0C]`.
 
 O loop em `0x66020851..0x66020896` percorre essa base com stride `0x0C`.  Logo, o buffer normal não é a lista encadeada `record+0x10` documentada em REV32-AO; é um array referenciado por `context+8`, com contagem em `context+0x0C`. O objeto de contexto é o registro de 0x1C bytes alocado por `0x660066D3` e instalado em `TLS+0x18` por `0x66006714`.
