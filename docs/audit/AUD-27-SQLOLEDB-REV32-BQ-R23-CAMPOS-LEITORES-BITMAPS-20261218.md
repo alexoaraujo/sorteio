@@ -71,7 +71,7 @@ Para o objeto de bitmap/reconciliação, a evidência direta permanece:
 |---|---|---|---|
 | +0x24 | `0x753734e2` | inicialização observada com 16 bytes `0xFF` | não prova inicialização integral do tamanho alocado |
 | +0x24 | `FUN_753cbde5` | limpa bit individual | escritor negativo identificado |
-| +0x24 | `FUN_75371f2e` | candidato a consulta de bit | não confirmado: pseudocódigo correspondente ausente no artefato exportado; não contar como leitor comprovado |
+| +0x24 | `0x75371f2e` (slot +0x0C de `PTR_FUN_753d9f10`) | leitor final confirmado por desassemblagem: resolve ID da propriedade no grupo e testa o bit; 0=ligado, 1=ausente/desligado |
 | +0x28 | `FUN_7537178d` | alocação | tamanho calculado por linhas × DWORDs |
 | +0x28 | `FUN_75371a97` | zera bloco inteiro | reset identificado |
 | +0x28 | `FUN_753b6fd9` | liga bit por OR | escritor positivo direto |
@@ -117,4 +117,9 @@ O SHA-256 do binário analisado permanece `138d8a2c7b43474013d405866eacb61f536ea
 
 ## 9. Errata de cobertura e nomes REV32-BQ-R30
 
-A tabela de cabeçalhos possui sete perfis estáticos. Os perfis 5 e 6 apontam para 0x753d93a8 e 0x753d9350, ambos com 22 descritores; portanto, a cobertura completa é 151, e 107 é apenas o subtotal dos cinco primeiros. Os campos intermediários foram nomeados como 22 IDs DBPROP_ROWSET em AUD-34; os 12 tokens foram associados a DBPROPSET_DBINIT em AUD-33. A referência a FUN_75371f2e como leitor de +0x24 permanece não confirmada até obter corpo de pseudocódigo/instruções.
+A tabela de cabeçalhos possui sete perfis estáticos. Os perfis 5 e 6 apontam para 0x753d93a8 e 0x753d9350, ambos com 22 descritores; portanto, a cobertura completa é 151, e 107 é apenas o subtotal dos cinco primeiros. Os campos intermediários foram nomeados como 22 IDs DBPROP_ROWSET em AUD-34; os 12 tokens foram associados a DBPROPSET_DBINIT em AUD-33. A referência a 0x75371f2e como leitor final de +0x24 foi confirmada em AUD-40 por slot de vtable e desassemblagem x86. Isso não fecha o leitor de +0x28.
+
+
+## 10. Errata REV32-BQ-R33 — leitor de +0x24 confirmado
+
+A vtable em 0x753d9f10 aponta para 0x75371f2e no slot +0x0C. O corpo em bytes percorre a lista de propriedades do grupo, resolve o índice, calcula `groupIndex * widthDwords + (propertyIndex >> 5)`, lê o buffer em `this+0x24` e testa `1 << (propertyIndex & 31)`. Retorna 0 quando o bit está ligado e 1 quando não está presente/desligado. Ver AUD-40. A pendência do leitor semântico permanece apenas para o buffer +0x28.
