@@ -14,7 +14,7 @@ public class REV32BHReadback extends GhidraScript {
     private static final String[] TARGETS = {
         "660c410f","660c4ae1","660c3fcd","660c3c49","660c3e03",
         "660b77fc","660b78fe","660b79f5","660b6da4","660b702c",
-        "660b645d","660b61ae","660b7205","660c4ab7","660c491b",
+        "660b645d","660b61ae","660b7205","660c4ab7","660c491b","660c4af5","660c4b47","660c4b86","66006e10",
         "660c4671","660c4713","660c46a6","660c49c3","660c49e5",
         "660c4a07","660c4a29","660c4a4b","660c4a6d","660b92e7"
     };
