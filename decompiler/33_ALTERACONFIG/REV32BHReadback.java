@@ -86,12 +86,17 @@ public class REV32BHReadback extends GhidraScript {
                 }
             }
             Address table=toAddr(0x6602e700L);
-            long first=((long)currentProgram.getMemory().getInt(table))&0xffffffffL;
-            Address storage=toAddr(first);
-            for(int i=0;i<32;i++){
+            Address storage=table;
+            for(int i=0;i<4;i++){
                 long ptr=((long)currentProgram.getMemory().getInt(storage.add(i*4L)))&0xffffffffL;
-                Address fa=toAddr(ptr); Function vf=currentProgram.getFunctionManager().getFunctionAt(fa);
-                vtable.write(table+"\t"+storage+"\t"+i+"\t"+fa+"\t"+(vf==null?"":clean(vf.getName()))+"\n");
+                Address fa=toAddr(ptr);
+                Function vf=currentProgram.getFunctionManager().getFunctionContaining(fa);
+                if(vf==null) vf=currentProgram.getFunctionManager().getFunctionAt(fa);
+                if(vf==null){
+                    try { disassemble(fa); createFunction(fa,"REV32_BH_SINK_"+Long.toHexString(ptr)); vf=currentProgram.getFunctionManager().getFunctionAt(fa); }
+                    catch(Exception ignored) {}
+                }
+                vtable.write(table+"\\t"+storage+"\\t"+i+"\\t"+fa+"\\t"+(vf==null?"":clean(vf.getName()))+"\\n");
                 if(vf!=null&&done.add("vtable:"+rva(fa)))decompile(dec,vf,out);
             }
             for(String raw:new String[]{"660c410f","660c3fcd","660c3c49","660c3e03"}){
