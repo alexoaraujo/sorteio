@@ -1094,9 +1094,9 @@ No caminho-base (`0x6600B257)):
 - obtém o bloco TLS por `TlsGetValue([0x6610EE7C]));
 - carrega o objeto de contexto em `[tls+0x18]);
 - carrega a base do buffer em `[context+8]);
-- lê a contagem como WORD assinado em `[context+0x0C]).
+- lê a contagem como WORD assinado em `[context+0x0C]`.
 
-O loop em `0x66020851..0x66020896` percorre essa base com stride `0x0C`.  Logo, o buffer normal não é a lista encadeada `record+0x10` documentada em REV32-AO; é um array referenciado por `context+8`,  com contagem em `context+0x0C). O objeto de contexto é o registro de 0x1C bytes alocado por `0x660066D3` e instalado em `TLS+0x18` por `0x66006714`.
+O loop em `0x66020851..0x66020896` percorre essa base com stride `0x0C`.  Logo, o buffer normal não é a lista encadeada `record+0x10` documentada em REV32-AO; é um array referenciado por `context+8`, com contagem em `context+0x0C`. O objeto de contexto é o registro de 0x1C bytes alocado por `0x660066D3` e instalado em `TLS+0x18` por `0x66006714`.
 
 ### 26.3 Caminho especial e limite atual
 
@@ -1114,6 +1114,6 @@ Quando a condição especial se confirma, `0x660CDDB3` (código 5) prepara o est
 | Relação com lista `record+0x10` | **Estruturas distintas** |
 | Associação a EVENT_SINK/seis callbacks | **Não demonstrada** |
 
-Próxima etapa: localizar stores para `context+8` e para o WORD `context+0x0C`,  identificar quem aloca/preenche/libera o array de 12 bytes e mapear os callsites que constroem o contexto TLS. A investigação do caminho especial deve permanecer separada até resolver o contrato de retorno de `0x6600CDDB3).
+Próxima etapa: localizar stores para `context+8` e para o WORD `context+0x0C`, identificar quem aloca/preenche/libera o array de 12 bytes e mapear os callsites que constroem o contexto TLS. A investigação do caminho especial deve permanecer separada até resolver o contrato de retorno de `0x6600CDDB3`.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
