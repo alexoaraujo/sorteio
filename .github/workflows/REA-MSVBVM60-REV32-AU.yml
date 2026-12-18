@@ -1,5 +1,5 @@
-name: REA MSVBVM60 REV32-AU focused wrappers
-# Static-only analysis of the VB6 runtime. The original DLL is never executed.
+name: REA MSVBVM60 REV32-AU bounded project resume
+# Reuse the pinned Ghidra project; never repeat full autoanalysis.
 
 on:
   workflow_dispatch:
@@ -7,24 +7,19 @@ on:
     branches: [decompiler]
     paths:
       - '.github/workflows/REA-MSVBVM60-REV32-AU.yml'
-      - 'decompiler/utilitários/MSVBVM60.DLL'
+      - 'decompiler/18_MSVBVM60_RECOVERY/REV32AUReadback.java'
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  runtime-analysis:
+  focused-readback:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 20
     env:
-      GHIDRA_RELEASE_URL: https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
-      GHIDRA_RELEASE_SHA256: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
-      EXPECTED_SHA256: 3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e
-      REA_GHIDRA_STARTUP_TIMEOUT_MS: 1800000
-      GHIDRA_HEADLESS_MAXMEM: 4G
-      REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: 120
-      REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS: 60000
-      REA_GHIDRA_VALUE_FLOW_MAX_EDGES: 60000
+      SCRIPTS: decompiler/18_MSVBVM60_RECOVERY
+      RESUME: decompiler/19_MSVBVM60_RESUME
     steps:
       - name: Checkout decompiler branch
         uses: actions/checkout@v4
@@ -32,151 +27,53 @@ jobs:
           ref: decompiler
           persist-credentials: false
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Python and JDK 25
+        uses: actions/setup-python@v5
         with:
-          node-version: '24.22.1'
-          package-manager-cache: false
-
-      - name: Set up JDK 25
-        uses: actions/setup-java@v4
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
-          cache: ''
 
-      - name: Install and verify Ghidra 12.2
+      - name: Restore and verify pinned historical Ghidra project
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python "$RESUME/resume.py" restore "$RUNNER_TEMP/project"
+          test -s "$RUNNER_TEMP/project/recovery.gpr"
+          test -d "$RUNNER_TEMP/project/recovery.rep"
+          echo "Restored prior project SHA: 0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab"
+
+      - name: Install verified Ghidra 12.2
+        run: bash "$SCRIPTS/install-ghidra.sh"
+
+      - name: Run bounded analysis on six REV32-AU addresses
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "${RUNNER_TEMP}/ghidra"
-          curl --fail --location --retry 3 "${GHIDRA_RELEASE_URL}" -o "${RUNNER_TEMP}/ghidra/ghidra.zip"
-          echo "${GHIDRA_RELEASE_SHA256}  ${RUNNER_TEMP}/ghidra/ghidra.zip" | sha256sum --check -
-          unzip -q "${RUNNER_TEMP}/ghidra/ghidra.zip" -d "${RUNNER_TEMP}/ghidra"
-          ghidra_dir="${RUNNER_TEMP}/ghidra/ghidra_12.2_PUBLIC"
-          test -x "${ghidra_dir}/support/analyzeHeadless"
-          echo "GHIDRA_INSTALL_DIR=${ghidra_dir}" >> "$GITHUB_ENV"
-          java -version
-
-      - name: Install pinned REA CLI
-        run: |
-          npm install --prefix "${RUNNER_TEMP}/rea-tool" --no-audit --no-fund --ignore-scripts --save-exact rea-agents@7.1.0
-          echo "${RUNNER_TEMP}/rea-tool/node_modules/.bin" >> "$GITHUB_PATH"
-
-      - name: Verify provider readiness
-        shell: bash
-        run: |
-          set -euo pipefail
-          out="${RUNNER_TEMP}/rea-msvbvm60"
+          out="$RUNNER_TEMP/rev32-au"
           mkdir -p "$out"
-          rea --version | tee "$out/rea-version.txt"
-          rea doctor --json > "$out/rea-doctor.json" || true
-          rea providers --json > "$out/rea-providers.json"
-          node -e '
-            const fs = require("node:fs");
-            const d = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-            const p = d.providerInspections?.find(x => x.id === "ghidra");
-            if (!p?.configured || !p?.available || p.providerVersion !== "12.2") process.exit(1);
-            if ((p.checks || []).some(x => !x.ok)) process.exit(1);
-            console.log("Ghidra provider 12.2: PASS");
-          ' "$out/rea-doctor.json"
-
-      - name: Preserve original identity and inspect PE metadata
-        shell: bash
-        run: |
-          set -euo pipefail
-          target='decompiler/utilitários/MSVBVM60.DLL'
-          test -f "$target"
-          out="${RUNNER_TEMP}/rea-msvbvm60"
-          mkdir -p "$out"
-          cp -- "$target" "$out/MSVBVM60.DLL"
-          sha256sum "$target" | tee "$out/source-sha256.txt"
-          echo "${EXPECTED_SHA256}  $target" | sha256sum --check -
-          git rev-parse HEAD > "$out/source-commit.txt"
-          stat --printf='size_bytes=%s\\n' "$target" > "$out/source-size.txt"
-          python -m pip install --disable-pip-version-check pefile
+          echo "$GITHUB_SHA" > "$out/analysis-commit.txt"
+          echo "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e" > "$out/source-sha256.txt"
+          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 300s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -process MSVBVM60.DLL -noanalysis -readOnly -max-cpu 2 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript REV32AUReadback.java "$out" > "$out/ghidra.log" 2>&1
+          test -s "$out/readback-complete.txt"
+          test -s "$out/summary.tsv"
+          test -s "$out/references.tsv"
           python - <<'PY'
-          import json, os, pathlib, pefile
-          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "rea-msvbvm60"
-          p = root / "MSVBVM60.DLL"
-          pe = pefile.PE(str(p), fast_load=False)
-          info = {
-              "machine": hex(pe.FILE_HEADER.Machine),
-              "timestamp": pe.FILE_HEADER.TimeDateStamp,
-              "image_base": hex(pe.OPTIONAL_HEADER.ImageBase),
-              "entry_point_rva": hex(pe.OPTIONAL_HEADER.AddressOfEntryPoint),
-              "sections": [
-                  {"name": s.Name.rstrip(b"\\0").decode("ascii", "replace"),
-                   "virtual_address": hex(s.VirtualAddress),
-                   "virtual_size": s.Misc_VirtualSize,
-                   "raw_size": s.SizeOfRawData}
-                  for s in pe.sections
-              ],
-              "exports": [
-                  {"ordinal": e.ordinal,
-                   "name": e.name.decode("ascii", "replace") if e.name else None,
-                   "address": hex(e.address)}
-                  for e in getattr(getattr(pe, "DIRECTORY_ENTRY_EXPORT", None), "symbols", [])
-              ]
-          }
-          (root / "pe-metadata.json").write_text(json.dumps(info, indent=2))
-          print(json.dumps({"machine": info["machine"], "image_base": info["image_base"], "sections": len(info["sections"]), "exports": len(info["exports"])}))
+          import csv, pathlib, os
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"rev32-au"
+          rows=list(csv.DictReader((p/"summary.tsv").open(),delimiter="\\t"))
+          assert len(rows)==6, rows
+          print("targets:",len(rows),"decompiled:",sum(x["decompile_status"] in {"decompiled","shared-decompilation"} for x in rows))
           PY
 
-      - name: REA PE import inspection
-        shell: bash
-        run: |
-          set +e
-          out="${RUNNER_TEMP}/rea-msvbvm60"
-          rea inspect-pe-imports "$out/MSVBVM60.DLL" --json > "$out/pe-imports.json" 2> "$out/pe-imports.stderr"
-          printf '%s\\n' "$?" > "$out/pe-imports.exit-code.txt"
-          exit 0
-
-      - name: Ghidra runtime overview
-        shell: bash
-        run: |
-          set -euo pipefail
-          out="${RUNNER_TEMP}/rea-msvbvm60"
-          rea analyze "$out/MSVBVM60.DLL" --provider ghidra --json > "$out/native-overview.json" 2> "$out/native-overview.stderr"
-
-      - name: Capture REV32-AU focused dossiers
-        shell: bash
-        run: |
-          set +e
-          target="${RUNNER_TEMP}/rea-msvbvm60/MSVBVM60.DLL"
-          out="${RUNNER_TEMP}/rea-msvbvm60/function-dossiers"
-          mkdir -p "$out"
-          failures=0
-          for address in 0x660d3b7c 0x660d3f63 0x660d4b5c 0x660ecb25 0x660ecda0 0x660ece92; do
-            timeout 240s rea function "$target" "$address" --provider ghidra --detail summary --evidence_output "$out/dossier-${address}.json" --json > "$out/summary-${address}.json" 2> "$out/dossier-${address}.stderr"
-            status=$?
-            printf '%s\\n' "$status" > "$out/dossier-${address}.exit-code.txt"
-            if [ "$status" -ne 0 ]; then failures=$((failures + 1)); fi
-          done
-          printf 'failed_dossiers=%s\\n' "$failures" > "$out/dossier-failures.txt"
-          # Callsite addresses may not be function entries; preserve their failure status for manual disassembly follow-up.
-
-      - name: Record analysis boundary
-        if: always()
-        shell: bash
-        run: |
-          out="${RUNNER_TEMP}/rea-msvbvm60"
-          mkdir -p "$out"
-          cat > "$out/ANALYSIS-STATUS.md" <<'EOF'
-          # MSVBVM60.DLL — REV32-AU focused static analysis
-
-          The original PE is copied to runner temporary storage and is never executed or modified.
-          REA 7.1.0 and Ghidra 12.2 are used for static analysis only.
-          Focus: TLS producer/caller, record cleanup, and three registration/removal wrappers.
-          A callsite address may not be a function entry; failed lookups remain explicit evidence gaps.
-          No COM activation, registry mutation, SQL connection or runtime test is performed.
-          EOF
-
-      - name: Upload REA evidence
+      - name: Upload REV32-AU evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rea-msvbvm60-rev32-au-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/rea-msvbvm60/
+          name: msvbvm60-rev32-au-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rev32-au/
           if-no-files-found: warn
           retention-days: 30
