@@ -99,6 +99,12 @@ O código define `CommandType=4` (adCmdStoredProc) nos caminhos de stored proced
 
 O relatório anterior menciona `sp_InicializarSessao`. Essa string/call não aparece nos 215 pseudocódigos exportados nesta execução nem nos seis dossiers focados. Não concluir que a rotina inexiste: manter o call-site como pendente e exigir endereço, xref ou evidência independente antes de promovê-lo a contrato confirmado.
 
+## 6. Reconciliação com a cópia dbBingo disponível
+
+O arquivo `dbBingo.mdf` preservado no projeto tem SHA-256 `4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af`, é SQL Server 2008 R2 (versão interna 661) e fornece metadados de 177 tabelas/1.279 colunas. O catálogo recuperado não contém corpos de procedures, views, functions ou triggers; a auditoria também não exportou linhas de usuário. O dump histórico `dbBingo.sql` contém 177 instruções CREATE TABLE e não contém CREATE PROCEDURE identificado. Portanto, os parâmetros listados neste relatório são contratos observados no cliente VideoBingo, não contratos T-SQL verificados no servidor.
+
+Referências existentes: `decompiler/17_BASE_CONHECIMENTO/DBBINGO_MDF_SCHEMA_AUDIT.md` e `decompiler/33_ALTERACONFIG/RELATORIO_CONTRATOS_DBBINGO.md`.
+
 ## Testes, limitações e estado
 
 - **PASS:** identidade do alvo, SHA-256 do DLL, integridade do ZIP, inicialização REA/Ghidra, inventário Ghidra e exportação de pseudocódigo.
