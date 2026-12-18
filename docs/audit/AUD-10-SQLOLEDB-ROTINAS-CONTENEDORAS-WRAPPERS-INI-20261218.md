@@ -74,6 +74,16 @@ Os dois call sites pertencem a blocos executáveis com prólogos e epílogos pr�
 - `DAT_753e24b8`: ponteiro para um objeto alocador interno da própria DLL, não identificado como `IMalloc`. Seu construtor em `FUN_7537eafb` instala a vtable `0x753d87e0` e inicializa o contador; a entrada `+0x0C` é usada como alocação e `+0x14` como liberação nos call sites observados.
 - `DAT_753e2494`: ponteiro separado obtido por chamada a `CoGetMalloc(1, &DAT_753e2494)`; não deve ser confundido com `DAT_753e24b8`.
 
+### 5.1 Evidência estrutural do alocador interno
+
+- `FUN_7537eae7` atribui a `DAT_753e24b8` o objeto criado por `FUN_7537eafb`.
+- `FUN_7537eafb` chama `FUN_7537eb19`, instala a vtable `0x753d87e0` e inicializa o campo de referência em `+0x04` com 1.
+- A entrada de vtable em `+0x0C` aponta para `FUN_753714e1`, que encaminha a alocação para `FUN_753713bf`.
+- A entrada em `+0x14` aponta para `FUN_75371c8f`, que encaminha a liberação para `FUN_75371ca1`.
+- A rotina de inicialização separada chama `CoGetMalloc` com contexto 1 e grava o resultado em `DAT_753e2494`. Esse ponteiro é liberado no fluxo de encerramento, separado do objeto `DAT_753e24b8`.
+
+Essa evidência sustenta a classificação de `DAT_753e24b8` como alocador interno com interface baseada em vtable. Não prova compatibilidade binária com `IMalloc` nem identidade COM; a semelhança dos slots é insuficiente para essa conclusão.
+
 A identificação dos slots `DAT_753d5510` e `DAT_753d5518` foi cruzada com a tabela de importação PE: ambos pertencem a `MSVCRT.dll`, respectivamente `wcscpy` e `wcslen`. O slot `DAT_753d5430` pertence a `OLEAUT32.dll` e importa ordinal 201, identificado como `SetErrorInfo`. A função é chamada com `(0, NULL)` nos blocos examinados. O objeto `DAT_753e24b8` é uma estrutura alocadora interna com vtable em `0x753d87e0`; sua identidade pública não foi estabelecida. A presença de outras chamadas por ponteiro impede concluir que o conjunto de chamadas diretas esgota o grafo.
 
 ## 6. Consequência para a auditoria
