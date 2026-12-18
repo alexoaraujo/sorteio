@@ -1,0 +1,15 @@
+# SHA-256 — artefatos de continuidade 2026-12-18
+# Hashes calculados sobre os ZIPs baixados dos artefatos GitHub Actions nesta sessão.
+33383ca86e860a4576eb2ca088ae38d1a8438efbe292c8e674a8c9b2d5c6d70d  github-actions-artifact-17152480828.zip  (alteraconfig-disassembly; run 50129726218)
+25fcfe1db3780d7607533b96d63381d6b36162606cf3abddc478462d32524a5f  github-actions-artifact-17152410969.zip  (alteraconfig-contracts; run 50129726218)
+5b713a817aff26e71308438f73e9cb00f08bebc4cc29616ed5af826153e6dafd  github-actions-artifact-17151024123.zip  (alteraconfig-decompilation; run 50129726218)
+0edfdc66b88e8fd157f1b9cfd8bcf20753a03fa6e4f49b0e7de188a4ea930a29  github-actions-artifact-17166481078.zip  (REA VideoBingo Ghidra; run 50160459190)
+
+# Identidade SHA-256 dos binários de origem confirmada nos inventários/artefatos:
+1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1  decompiler/utilitários/AlteraConfig.exe (65,536 bytes)
+741ff9d6247b87ced999b6730138b294e3585c69029d1c113ac00c4e619f2afd  decompiler/utilitários/VideoBingo.dll (430,080 bytes)
+73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3  decompiler/sorteio_original/Sorteio.exe (909,312 bytes)
+
+# Gerencial.exe:
+# Git blob SHA-1 0788f394f1786611b15a11214ae0f83f399e5411; 4,120,576 bytes.
+# SHA-256 pendente: o binário não foi materializado nesta etapa.
