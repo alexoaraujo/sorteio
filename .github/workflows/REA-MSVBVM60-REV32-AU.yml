@@ -7,7 +7,7 @@ on:
     branches: [decompiler]
     paths:
       - '.github/workflows/REA-MSVBVM60-REV32-AU.yml'
-      - 'decompiler/18_MSVBVM60_RECOVERY/REV32AUReadback.java'
+      - 'decompiler/33_ALTERACONFIG/REV32AUReadback.java'
       - 'decompiler/33_ALTERACONFIG/restore_msvbvm60_project.py'
 
 permissions:
@@ -19,8 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SCRIPTS: decompiler/18_MSVBVM60_RECOVERY
-      RESUME: decompiler/19_MSVBVM60_RESUME
+      SCRIPTS: decompiler/33_ALTERACONFIG
     steps:
       - name: Checkout decompiler branch
         uses: actions/checkout@v4
