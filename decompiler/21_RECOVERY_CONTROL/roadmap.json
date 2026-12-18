@@ -1794,16 +1794,37 @@
       "path": "decompiler/MDAC_TYP_extraido/internos/externo/mdacone/ODBCJT32.DLL",
       "size_bytes": 270608,
       "git_blob": "4c74d290f0a722eb16dbdcd533191d091cdeeeba",
-      "status": "PENDING_STATIC_REA",
+      "status": "STATIC_REA_GHIDRA_COMPLETE",
       "driver_name": "Microsoft Access Driver (*.mdb)",
-      "next_milestone": "REV32-BN"
+      "next_milestone": "REV32-BO",
+      "sha256": "20a44954150559ef0ed89fd05a148c26d3ff395c3c3e8e84192350f409b04ae8",
+      "version": "4.0.4403.2",
+      "workflow": ".github/workflows/REA-ODBCJT32-REV32-BN.yml",
+      "run_id": 50330524577,
+      "job_id": 155256653606,
+      "artifact_id": 17242586287,
+      "artifact_sha256": "2914ad27c31999579bd6c1ee7b1978fbc64dd0948e5e2fb6198d30f65bbcb6b4",
+      "function_count": 790,
+      "pseudocode_written": 570,
+      "external_functions": 220,
+      "decompile_failures": 0,
+      "string_count": 3715,
+      "exports": 76,
+      "msjet40_ordinal_imports": 42,
+      "driver_role": "Microsoft ODBC Desktop Driver Pack 3.5; Access/Jet, FoxPro, Paradox, dBase, Excel, Text",
+      "report": "decompiler/17_BASE_CONHECIMENTO/ODBCJT32_REA_READBACK_2026-12-18.md",
+      "next_targets": [
+        "ODBC32_DLL_driver_manager_static_REA",
+        "trace_driver_selection_SQLSRV32_vs_ODBCJT32",
+        "resolve_AlteraConfig_StrConexao"
+      ]
     }
   },
   "latest_checkpoints": {
     "alteraconfig_rea": "decompiler/33_ALTERACONFIG/REA_READBACK_2026-12-18.md",
     "alteraconfig_preflight": "decompiler/33_ALTERACONFIG/REA_PREFLIGHT_2026-12-18.md",
     "videobingo_rea": "decompiler/analysis/VideoBingo-REA-Readback-2026-12-18.md",
-    "next_runtime": "REV32-BN_ODBCJT32",
+    "next_runtime": "REV32-BO_ODBC32_DRIVER_MANAGER",
     "msvbvm60_rev32_au": "decompiler/33_ALTERACONFIG/REV32_AU_READBACK_2026-12-18.md",
     "msvbvm60_rev32_av": "decompiler/33_ALTERACONFIG/REV32_AV_READBACK_2026-12-18.md",
     "msvbvm60_rev32_aw": "decompiler/33_ALTERACONFIG/REV32_AW_READBACK_2026-12-18.md",
@@ -1826,7 +1847,8 @@
     "msjet40_rev32_bl2": "decompiler/17_BASE_CONHECIMENTO/MSJET40_REV32_BL2_ODBC_API_MAP_2026-12-18.md",
     "sqlsrv32_rev32_bm": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md",
     "sqlsrv32_keyword_table": "decompiler/33_ALTERACONFIG/sqlsrv32_keyword_table.py",
-    "strconexao_template_status": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md#13-estado-da-string-concreta-do-aplicativo"
+    "strconexao_template_status": "decompiler/17_BASE_CONHECIMENTO/SQLSRV32_REA_READBACK_2026-12-18.md#13-estado-da-string-concreta-do-aplicativo",
+    "odbcjt32_rev32_bn": "decompiler/17_BASE_CONHECIMENTO/ODBCJT32_REA_READBACK_2026-12-18.md"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
