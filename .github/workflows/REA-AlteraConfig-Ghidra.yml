@@ -1,0 +1,199 @@
+name: REA AlteraConfig Ghidra decompilation
+# Static-only native analysis. The original PE is copied to runner temp and never executed.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - '.github/workflows/REA-AlteraConfig-Ghidra.yml'
+      - 'decompiler/utilitários/AlteraConfig.exe'
+
+permissions:
+  contents: read
+
+jobs:
+  ghidra-analysis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GHIDRA_RELEASE_URL: https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
+      GHIDRA_RELEASE_SHA256: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
+      REA_GHIDRA_STARTUP_TIMEOUT_MS: 1800000
+      GHIDRA_HEADLESS_MAXMEM: 4G
+      REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS: 120
+      REA_GHIDRA_VALUE_FLOW_MAX_OPERATIONS: 60000
+      REA_GHIDRA_VALUE_FLOW_MAX_EDGES: 60000
+    steps:
+      - name: Checkout decompiler branch
+        uses: actions/checkout@v4
+        with:
+          ref: decompiler
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: ''
+
+      - name: Install and verify official Ghidra 12.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/ghidra"
+          curl --fail --location --retry 3 "${GHIDRA_RELEASE_URL}" -o "${RUNNER_TEMP}/ghidra/ghidra.zip"
+          echo "${GHIDRA_RELEASE_SHA256}  ${RUNNER_TEMP}/ghidra/ghidra.zip" | sha256sum --check -
+          unzip -q "${RUNNER_TEMP}/ghidra/ghidra.zip" -d "${RUNNER_TEMP}/ghidra"
+          ghidra_dir="${RUNNER_TEMP}/ghidra/ghidra_12.2_PUBLIC"
+          test -x "${ghidra_dir}/support/analyzeHeadless"
+          echo "GHIDRA_INSTALL_DIR=${ghidra_dir}" >> "$GITHUB_ENV"
+          java -version
+          "${ghidra_dir}/support/analyzeHeadless" -version || true
+
+      - name: Install pinned REA CLI
+        run: |
+          npm install --prefix "${RUNNER_TEMP}/rea-tool" --no-audit --no-fund --ignore-scripts --save-exact rea-agents@7.1.0
+          echo "${RUNNER_TEMP}/rea-tool/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Verify provider readiness
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig"
+          mkdir -p "$out"
+          rea --version | tee "$out/rea-version.txt"
+          set +e
+          rea doctor --json > "$out/rea-doctor.json"
+          doctor_status=$?
+          set -e
+          printf '%s\\n' "$doctor_status" > "$out/rea-doctor.exit-code.txt"
+          rea providers --json > "$out/rea-providers.json"
+          node -e '
+            const fs = require("node:fs");
+            const d = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            const p = d.providerInspections?.find(x => x.id === "ghidra");
+            if (!p?.configured || !p?.available || p.providerVersion !== "12.2") {
+              console.error("Ghidra provider is not healthy:", JSON.stringify(p));
+              process.exit(1);
+            }
+            const failed = (p.checks || []).filter(x => !x.ok);
+            if (failed.length) {
+              console.error("Ghidra-specific checks failed:", JSON.stringify(failed));
+              process.exit(1);
+            }
+            console.log("Ghidra provider 12.2 and JDK readiness: PASS");
+          ' "$out/rea-doctor.json"
+
+      - name: Preserve original identity and inspect PE metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          target='decompiler/utilitários/AlteraConfig.exe'
+          test -f "$target"
+          out="${RUNNER_TEMP}/rea-alteraconfig"
+          mkdir -p "$out"
+          cp -- "$target" "$out/AlteraConfig.exe"
+          sha256sum "$target" | tee "$out/source-sha256.txt"
+          git rev-parse HEAD > "$out/source-commit.txt"
+          stat --printf='size_bytes=%s\\n' "$target" > "$out/source-size.txt"
+          python -m pip install --disable-pip-version-check pefile
+          python - <<'PY'
+          import json, pathlib, pefile
+          p = pathlib.Path("${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe")
+          pe = pefile.PE(str(p), fast_load=False)
+          info = {
+              "machine": hex(pe.FILE_HEADER.Machine),
+              "timestamp": pe.FILE_HEADER.TimeDateStamp,
+              "image_base": hex(pe.OPTIONAL_HEADER.ImageBase),
+              "entry_point_rva": hex(pe.OPTIONAL_HEADER.AddressOfEntryPoint),
+              "subsystem": pe.OPTIONAL_HEADER.Subsystem,
+              "sections": [
+                  {"name": s.Name.rstrip(b"\\0").decode("ascii", "replace"),
+                   "virtual_address": hex(s.VirtualAddress),
+                   "virtual_size": s.Misc_VirtualSize,
+                   "raw_size": s.SizeOfRawData}
+                  for s in pe.sections
+              ],
+              "imports": [
+                  {"dll": entry.dll.decode("ascii", "replace"),
+                   "symbols": [x.name.decode("ascii", "replace") if x.name else f"ordinal_{x.ordinal}" for x in entry.imports]}
+                  for entry in getattr(pe, "DIRECTORY_ENTRY_IMPORT", [])
+              ]
+          }
+          pathlib.Path("${RUNNER_TEMP}/rea-alteraconfig/pe-metadata.json").write_text(json.dumps(info, indent=2))
+          print(json.dumps({"machine": info["machine"], "image_base": info["image_base"], "sections": len(info["sections"]), "import_dlls": len(info["imports"])}))
+          PY
+
+      - name: REA PE import inspection
+        shell: bash
+        run: |
+          set +e
+          out="${RUNNER_TEMP}/rea-alteraconfig"
+          rea inspect-pe-imports "$out/AlteraConfig.exe" --json > "$out/pe-imports.json" 2> "$out/pe-imports.stderr"
+          status=$?
+          printf '%s\\n' "$status" > "$out/pe-imports.exit-code.txt"
+          exit 0
+
+      - name: Ghidra native overview
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig"
+          rea analyze "$out/AlteraConfig.exe" --provider ghidra --json > "$out/native-overview.json" 2> "$out/native-overview.stderr"
+
+      - name: Export all Ghidra function pseudocode
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig"
+          rea decompile-all "$out/AlteraConfig.exe" --output "$out/decompiled-all" --provider ghidra --json > "$out/decompile-all-manifest.json" 2> "$out/decompile-all.stderr"
+
+      - name: Capture focused function dossiers
+        shell: bash
+        run: |
+          set +e
+          target="${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe"
+          out="${RUNNER_TEMP}/rea-alteraconfig/function-dossiers"
+          mkdir -p "$out"
+          failures=0
+          for address in 0x004071F0 0x0040AB30 0x0040AE30 0x0040A5B0 0x00408BA0 0x0040B130 0x0040C730 0x0040D200 0x0040D530; do
+            rea function "$target" "$address" --provider ghidra --detail summary --evidence_output "$out/dossier-${address}.json" --json > "$out/summary-${address}.json" 2> "$out/dossier-${address}.stderr"
+            status=$?
+            printf '%s\\n' "$status" > "$out/dossier-${address}.exit-code.txt"
+            if [ "$status" -ne 0 ]; then failures=$((failures + 1)); fi
+          done
+          printf 'failed_dossiers=%s\\n' "$failures" > "$out/dossier-failures.txt"
+          # A missed address is recorded as a coverage gap; it does not invalidate the full inventory.
+
+      - name: Record analysis boundary
+        if: always()
+        shell: bash
+        run: |
+          out="${RUNNER_TEMP}/rea-alteraconfig"
+          mkdir -p "$out"
+          cat > "$out/ANALYSIS-STATUS.md" <<'EOF'
+          # AlteraConfig.exe — REA/Ghidra analysis boundary
+
+          The original PE is copied to runner temporary storage and is never executed or modified.
+          REA 7.1.0 and Ghidra 12.2 provide static native analysis and pseudocode.
+          Pseudocode is not original VB6 source and is not guaranteed to compile.
+          Inspect unresolved calls, omitted edges, value-flow truncation and provider limitations.
+          No COM activation, registry mutation, SQL connection or business procedure is performed.
+          EOF
+
+      - name: Upload REA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rea-alteraconfig-ghidra-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rea-alteraconfig/
+          if-no-files-found: warn
+          retention-days: 30
