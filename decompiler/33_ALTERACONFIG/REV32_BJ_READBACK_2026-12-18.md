@@ -10,7 +10,7 @@ SHA-256: 3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e
 - Workflow: https://github.com/alexoaraujo/sorteio/actions/runs/50326128606
 - Run: 50326128606; job: 155241380730; conclusão: success.
 - Artefato: 17237869869; nome: msvbvm60-rev32-bj-50326128606-1.
-- SHA-256 do ZIP: 7d8a7f0bfa12e7ad14a73f03fbd26a1c8e23ecf6e5f37a9eafdc9a8d5b0c1f0a.
+- SHA-256 do ZIP: 535f5f3559d8ac7d2694b13d26caec5b81a110dbd3ebcdf5900467a8fca36687.
 - Projeto Ghidra histórico restaurado e verificado; leitura estática em cópia de trabalho.
 - 14 alvos dirigidos; 14 pseudocódigos principais exportados.
 - 54 pseudocódigos totais, incluindo callers/helpers.
