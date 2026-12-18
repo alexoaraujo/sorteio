@@ -33,6 +33,18 @@ jobs:
           python -m pip install --disable-pip-version-check pefile
           python decompiler/33_ALTERACONFIG/msjet40_odbc_api_table.py \
             decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MSJET40.DLL "$out"
+          python - <<'PY'
+          import json,pathlib,os
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"msjet40-odbc-table"/"odbc-api-pointer-table.json"
+          d=json.loads(p.read_text())
+          names={x["export_name"] for x in d["entries"]}
+          assert d["entry_count"]==37,d["entry_count"]
+          assert sum(x["group"]=="table_a" for x in d["entries"])==20
+          assert sum(x["group"]=="table_b" for x in d["entries"])==17
+          for n in ["SQLDriverConnectW","SQLExecDirectW","SQLPrepareW","SQLExecute","SQLFetch","SQLGetData","SQLDisconnect"]:
+              assert n in names,n
+          print("ODBC API table verified:",len(names),"exports")
+          PY
           sha256sum decompiler/MDAC_TYP_extraido/internos/externo/mdacone/MSJET40.DLL > "$out/source-sha256.txt"
           git rev-parse HEAD > "$out/source-commit.txt"
       - name: Upload ODBC pointer table evidence
