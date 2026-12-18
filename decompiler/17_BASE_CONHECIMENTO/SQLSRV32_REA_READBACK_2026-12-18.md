@@ -271,11 +271,13 @@ O driver também exporta a família BCP_* para operações de bulk copy.
 
 ## 10. Relação com a configuração do SORTEIO
 
-A cadeia já comprovada:
-1. AlteraConfig manipula Nm_Server, Nm_Database, User, Password e StrConexao.
-2. MSJET40.DLL interpreta ODBC;, DRIVER=, SERVER=, DATABASE=, UID= e PWD= e chama SQLDriverConnectW.
-3. O MDAC 2.50.4403.12 registra o driver "SQL Server" em SQLSRV32.DLL.
-4. SQLSRV32.DLL 3.70.0820 exporta SQLDriverConnectW e SQLConnectW, reconhece SERVER e DATABASE e oferece autenticação SQL Server ou integrada.
+A cadeia de contratos disponível:
+1. AlteraConfig grava Nm_Server, Nm_Database, User, Password e StrConexao no Registro, no AppName selecionado LOTO/LOTOMANIA.
+2. Sorteio.IniVarConexao lê essas chaves e, quando StrConexao está vazia, monta a string `driver={SQL SERVER};server=...;UID=...;PWD=...;database=...`.
+3. Main configura Provider=`SQLOLEDB`, atribui StrConexao a ConnectionString e chama ADO Connection.Open.
+4. Separadamente, o MDAC contém um caminho ODBC: MSJET40 carrega ODBC32; ODBC32 resolve DRIVER/DSN; o driver ODBC SQL Server registrado é SQLSRV32.DLL.
+
+Os itens 1–3 são a cadeia do aplicativo. O item 4 é uma capacidade ODBC do MDAC e não deve ser confundido com o caminho ADO do Main.
 
 Formato candidato compatível com os componentes encontrados:
 `ODBC;DRIVER=SQL Server;SERVER=<Nm_Server>;DATABASE=<Nm_Database>;UID=<User>;PWD=<Password>`
