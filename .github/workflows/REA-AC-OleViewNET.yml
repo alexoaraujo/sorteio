@@ -39,6 +39,7 @@ jobs:
           git -C tool-src checkout $env:TOOL_REF
           git -C tool-src submodule update --init --recursive
           git -C tool-src rev-parse HEAD | Out-File tool-commit.txt
+      - uses: microsoft/setup-msbuild@v2
       - name: Build OleView.NET (no COM activation)
         shell: pwsh
         run: |
