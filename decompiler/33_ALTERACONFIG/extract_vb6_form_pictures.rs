@@ -43,7 +43,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                         name
                     } else { String::new() };
                     let abs=0x61usize + prop.offset;
-                    manifest.push_str(&format!("{}\\t0x{:08X}\\t0\\tFORM\\t{}\\t0x{:X}\\t{}\\t{}\\t{}\\n",
+                    manifest.push_str(&format!("{}\t0x{:08X}\t0\tFORM\t{}\t0x{:X}\t{}\t{}\t{}\n",
                         form,va,prop.name,abs,payload.len(),file,decoded));
                     n+=1;
                 }
