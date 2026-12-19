@@ -15,6 +15,7 @@ on:
       - 'decompiler/33_ALTERACONFIG/ACReadback54.java'
       - 'decompiler/33_ALTERACONFIG/ACReadback55.java'
       - 'decompiler/33_ALTERACONFIG/ACReadback56.java'
+      - 'decompiler/33_ALTERACONFIG/ACReadback58.java'
 
 permissions:
   contents: read
@@ -315,6 +316,29 @@ jobs:
           test -s "$out/error-report-data.tsv"
           test -s "$out/error-report-xrefs.tsv"
           test -s "$out/AC-R56-readback-complete.txt"
+
+      - name: Focused AC-R58 action-state and dynamic DLL xref readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig/ac-r58"
+          mkdir -p "$out" "${RUNNER_TEMP}/ac-r58-project"
+          expected='1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1'
+          actual="$(sha256sum "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" | cut -d' ' -f1)"
+          test "$actual" = "$expected"
+          ghidra_cmd=(
+            "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless"
+            "${RUNNER_TEMP}/ac-r58-project" AC_R58
+            -import "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe"
+            -scriptPath "$GITHUB_WORKSPACE/decompiler/33_ALTERACONFIG"
+            -postScript ACReadback58.java "$out"
+            -deleteProject
+          )
+          "${ghidra_cmd[@]}"
+          test -s "$out/action-dll-xrefs.tsv"
+          test -s "$out/action-dll-context.tsv"
+          test -s "$out/action-dll-data.tsv"
+          test -s "$out/AC-R58-readback-complete.txt"
 
       - name: Capture focused function dossiers
         shell: bash
