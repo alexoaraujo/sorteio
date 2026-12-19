@@ -32,9 +32,13 @@ jobs:
           echo "PE_SHA256_BEFORE=$(sha256sum "$PE" | cut -d' ' -f1)" | tee pe-integrity.txt
           echo "PE_SIZE=$(stat -c%s "$PE")" | tee -a pe-integrity.txt
           test "$(sha256sum "$PE" | cut -d' ' -f1)" = "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
-      - uses: mlugg/setup-zig@v2
+      - uses: actions/setup-python@v7
         with:
-          version: 0.13.0
+          python-version: '3.12'
+      - name: Install pinned Zig without a Node-based action
+        run: |
+          python -m pip install --disable-pip-version-check --no-cache-dir ziglang==0.13.0
+          python -m ziglang version
       - name: Check upstream availability and fetch source
         id: source
         env:
@@ -72,7 +76,7 @@ jobs:
         if: steps.source.outputs.available == 'true'
         run: |
           set -o pipefail
-          (cd tool-src/core && zig build -Doptimize=ReleaseSafe) 2>&1 | tee build.log
+          (cd tool-src/core && python -m ziglang build -Doptimize=ReleaseSafe) 2>&1 | tee build.log
           cmake -S tool-src -B tool-src/build -DBUILD_GUI=OFF -DBUILD_CLI=ON -DBUILD_TESTS=ON
           cmake --build tool-src/build --config Release --parallel 2 2>&1 | tee -a build.log
       - name: Attempt read-only PE analysis
