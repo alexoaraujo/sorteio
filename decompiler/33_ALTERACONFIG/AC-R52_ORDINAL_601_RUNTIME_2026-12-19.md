@@ -500,3 +500,27 @@ O corpo é contíguo, `0040D530–0040D5B6`, 135 bytes. A rotina executa uma cha
 O dossiê confirma as escritas condicionais 3/5/4 a partir do índice 0/1/2 e a chamada de slot `+0x704` do controle, seguida de obtenção/associação de objeto `DAT_0040E3CC` e chamada do slot `+0x10`, com checagem de HRESULT. Isso não dá semântica de negócio aos códigos nem confirma operação externa.
 
 **AC-R63 parcial: CMD_EMAIL_DYNAMIC_WRAPPER_CALL_CONFIRMED; CMD_PRINT_SLOT_02B8_CONFIRMED; CMDACAO_SLOT_0704_AND_OBJECT_SLOT_0010_CONFIRMED; METHOD_NAMES_AND_RUNTIME_EFFECTS_UNRESOLVED.**
+
+
+
+## AC-R64 — mapeamento de consumidores dos descritores e callsites do resolvedor
+
+Foi criado `ACReadback64.java` no commit `89cd16d23cec6969ca9610ad93448151c33bf68c` e integrado ao workflow `REA-AlteraConfig-Ghidra.yml` no commit `96cb0ee3a3192f9817b446b3bd9e202fb4480907`.
+
+### Escopo da coleta
+
+O script exporta três tabelas para análise estática:
+
+- `descriptor-dword-consumers.tsv`: percorre DWORDs little-endian em toda a janela `00404E20/0x180` e `00405070/0x220`, registra os bytes imprimíveis e qualquer referência Ghidra que aponte exatamente para o início de cada DWORD.
+- `resolver-entry-xrefs.tsv`: consulta referências exatas para as raízes dos descritores `00404E20` e `00405070`, o thunk de `DllFunctionCall` `00401B40`, sua IAT `004010D8` e os caches `0040E438` e `0040E3D8`.
+- `resolver-callers.tsv`: consulta callsites que referenciem as entradas dos wrappers `FUN_00404E38` e `FUN_00405088`, com função proprietária e instrução quando disponíveis.
+
+O workflow valida novamente o SHA-256 de referência do PE antes da execução do script e exige os quatro arquivos de saída. O passo foi inserido após AC-R61 e antes da captura dos dossiês.
+
+### Limites de interpretação
+
+O relatório de xrefs cobre referências reconhecidas pelo Ghidra para os endereços consultados; não é análise de fluxo de dados completa nem prova de ausência de uso quando não houver xref. Os DWORDs são exibidos como bytes e valores brutos, sem classificá-los como ponteiros, comprimentos, flags ou campos de uma estrutura C. O script não executa o PE, não resolve APIs em runtime, não ativa COM e não demonstra sucesso de operação MAPI.
+
+### Estado AC-R64
+
+**SOURCE_COMMITTED; WORKFLOW_INTEGRATED; CI_RESULT_PENDING.** A validação só será considerada concluída após inspeção do job, artefato e hash do PE no novo run.
