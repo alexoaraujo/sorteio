@@ -1,6 +1,6 @@
 //! Extract embedded Picture properties from VB6 formdata, without running the PE.
 use std::{env, fs, error::Error};
-use visualbasic::{VbProject, vb::{formdata::{FormDataParser, GuiTableIter}, property::PropertyValue}};
+use visualbasic::{VbProject, vb::{formdata::FormDataParser, guitable::GuiTableIter, property::PropertyValue}};
 
 fn safe(s: &str) -> String {
     s.chars().map(|c| if c.is_ascii_alphanumeric() || c=='-' || c=='_' {c} else {'_'}).collect()
