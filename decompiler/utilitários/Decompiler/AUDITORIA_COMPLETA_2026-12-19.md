@@ -19,10 +19,10 @@
 | `API.txt` | 3.100 | `1cf2b37dd23d484673b58e64ebf2dc09b33b5f6f` | 13 declarações MAPI e duas Win32; duplicadas em `frmConfigura.frm`; sem definições dos UDTs MAPI. |
 | `AlteraConfig_procedure_list.txt` | 981 | `29472c3bf33309100d83a18710f34dca27193014` | Índice de 17 procedimentos em três objetos; endereços compatíveis com o inventário já analisado. |
 | `Project.vbp` | 923 | `43921ebed25cbd681cfaa23edd3234e83a9cbc17` | Projeto EXE, duas Forms, módulo `modVBGuard`, startup `frmConfigura`, referência OLE Automation. Metadados de build do VB Decompiler. |
-| `frmConfigura.frm` | 27.147 | `bb42605d189b0542341f0d1d22d85b6fb95ba51d` | Form designer + 15 declarações API + pseudocódigo de sete procedimentos. Campos de conexão, e-mail e opções. |
-| `frmVBGuard.frm` | 7.495 | `deb13bc7b0bd1a508fe5ba2829bff48efcb4b687` | Form de erro, controles, três UDTs internos sem nome semântico e sete procedimentos/pseudocódigos. Referencia três recursos FRX. |
+| `frmConfigura.frm` | 27.134 | `bb42605d189b0542341f0d1d22d85b6fb95ba51d` | Form designer + 15 declarações API + pseudocódigo de sete procedimentos. Campos de conexão, e-mail e opções. |
+| `frmVBGuard.frm` | 7.486 | `deb13bc7b0bd1a508fe5ba2829bff48efcb4b687` | Form de erro, controles, três UDTs internos sem nome semântico e sete procedimentos/pseudocódigos. Referencia três recursos FRX. |
 | `frmVBGuard.frx` | 5.327 | `b5b9a45f31f86ac6a9b80b0f0b50ee1e8e1ea6ab` | Binário de recursos; cabeçalhos de tamanho confirmam 1.086 bytes no ícone, 1.086 bytes na imagem do botão e 3.143 bytes no GIF. |
-| `modVBGuard.bas` | 3.632 | `2b15f9a88757f1be406b5095fcce244d89567faa` | Três rotinas de diagnóstico/auxílio em pseudocódigo. Não é fonte VB6 pronta para compilar. |
+| `modVBGuard.bas` | 3.622 | `2b15f9a88757f1be406b5095fcce244d89567faa` | Três rotinas de diagnóstico/auxílio em pseudocódigo. Não é fonte VB6 pronta para compilar. |
 | `procedures_Proc_0_5_408BA0` | 136 | `185d02b762c0a599f711ef029a70d3dc038060ee` | Lista três referências/callers; não contém corpo do procedimento apesar do nome do arquivo. |
 | `procedures_frmConfigura_Proc_0_6_40B130.txt` | 11.932 | `9fe2ac08f165db221987b23a43e9098f8e9eb788` | Pseudocódigo e desmontagem de 0x40B130. Mostra vetor Variant com 20 posições (índices 0–19), dez pares chave/valor, e posterior movimento de `Array("Cd_Cliente")` para `0040E038`. |
 | `procedures_frmVBGuard_ Proc_2_6_40CE80` | 43 | `1c3fbc891cd4ed48582d47261850359947c730e5` | Conteúdo aponta para `cmdAcao_Click` em `0040D200`, não para `Proc_2_6_40CE80` em `0040CE80`. |
