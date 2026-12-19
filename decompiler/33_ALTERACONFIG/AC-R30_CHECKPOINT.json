@@ -14,11 +14,11 @@
   },
   "confirmed": [
     "Proc_0_6_40B130 constrói array Variant com 20 posições, índices 0..19",
-    "índice 10 aponta para +0x48 e nomeia AbreDialogoImpressao",
-    "índice 12 aponta para +0x4C e nomeia ImprimeNotaAbaixoColorida",
-    "índice 14 aponta para +0x50 e nomeia PathFotos",
-    "índice 16 aponta para +0x54 e nomeia LayOutPlano",
-    "índice 18 aponta para +0x58 e nomeia Cd_Cliente",
+    "par 10/11: nome AbreDialogoImpressao no índice 10 e endereço do campo +0x48 no índice 11",
+    "par 12/13: nome ImprimeNotaAbaixoColorida no índice 12 e endereço do campo +0x4C no índice 13",
+    "par 14/15: nome PathFotos no índice 14 e endereço do campo +0x50 no índice 15",
+    "par 16/17: nome LayOutPlano no índice 16 e endereço do campo +0x54 no índice 17",
+    "par 18/19: nome Cd_Cliente no índice 18 e endereço do campo +0x58 no índice 19",
     "Cd_Cliente é lido via rtcGetSetting e gravado via rtcSaveSetting",
     "GetSetting/SaveSetting são persistência do Registro VB6 conforme REV32-BP",
     "vtable +0x54 em 0040885E não deve ser confundido com campo EBX+0x54"
@@ -36,7 +36,7 @@
     "executable_run": false,
     "vb6_compilation_performed": false
   },
-  "next": "AC-R31: rastrear interpretador/consumidor do Variant 0040E038 e acessos indiretos aos quatro campos sem repetir a construção dos descritores",
+  "next": "AC-R32: após AC-R31, executar varredura binária de referências aos campos +0x48..+0x54 e identificar consumidor de 0040E038",
   "report": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
   "supersedes": [],
   "property_array_elements": 20,
@@ -103,5 +103,6 @@
       "field_offset": "0x58"
     }
   ],
-  "array_bounds_correction": "__vbaRedim receives upper bound 0x13; element 19 is initialized, therefore 20 elements (0..19), arranged as ten alternating name/address pairs."
+  "array_bounds_correction": "__vbaRedim receives upper bound 0x13; element 19 is initialized, therefore 20 elements (0..19), arranged as ten alternating name/address pairs.",
+  "audit_correction": "AC-R30.1: todos os pares são nome_index/endereço_index; a posição par contém o nome e a posição ímpar contém o endereço do campo."
 }
