@@ -1,0 +1,39 @@
+{
+  "milestone": "AC-R35",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "binary": {
+    "path": "decompiler/utilitários/AlteraConfig.exe",
+    "blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+    "bytes": 65536,
+    "image_base": "0x00400000"
+  },
+  "field": {
+    "property": "PathFotos",
+    "object_offset": "0x50",
+    "base": "arg_8 copied to EBX at 0x0040B210",
+    "builder_va": "0x0040B482",
+    "name_va": "0x0040B45A",
+    "array_name_index": 14,
+    "array_byref_index": 15,
+    "descriptor": "0x4008"
+  },
+  "checks": {
+    "name_occurrences_in_disassembly": 1,
+    "occurrence_is_builder_entry": true,
+    "independent_reader": "PENDING",
+    "independent_writer": "PENDING",
+    "global_variant_consumer": "PENDING",
+    "procedure_invoker": "PENDING"
+  },
+  "next": "AC-R36: LayOutPlano +0x54; distinguish object field from COM vtable slot",
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "registry_accessed": false
+  }
+}
