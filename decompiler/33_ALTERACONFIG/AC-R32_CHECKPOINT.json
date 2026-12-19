@@ -1,0 +1,50 @@
+{
+  "milestone": "AC-R32",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "binary": {
+    "path": "decompiler/utilitários/AlteraConfig.exe",
+    "blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+    "sha256_from_marco01": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+    "bytes": 65536,
+    "pe32": true,
+    "image_base": "0x00400000"
+  },
+  "method": {
+    "kind": "full raw-byte scan for little-endian absolute DWORD 0x0040E038",
+    "pattern": "38 E0 40 00",
+    "whole_image_scanned": true
+  },
+  "direct_literal_references": [
+    {
+      "file_offset": "0xB58A",
+      "section": ".text",
+      "va": "0x0040B58A",
+      "instruction": "mov ecx, 0040E038h",
+      "following_call": "call [00401018h] ; __vbaVarMove",
+      "classification": "producer/publication of Variant"
+    }
+  ],
+  "findings": {
+    "direct_absolute_reference_count": 1,
+    "direct_consumer_found": false,
+    "producer_found": true,
+    "indirect_runtime_consumer": "PENDING",
+    "field_xrefs_0x48_to_0x54": "NOT_COMPLETED_BY_LITERAL_SCAN",
+    "vtable_0x54_distinct_from_object_field_0x54": true
+  },
+  "limits": [
+    "literal DWORD scan is not semantic disassembly/xref",
+    "indirect pointer, runtime registration, callback, or structure-based access may not contain the absolute global address",
+    "relative field offsets require register-base provenance and def-use"
+  ],
+  "next": "AC-R33: resolve indirect Variant consumer and def-use for object fields +0x48..+0x54",
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false
+  }
+}
