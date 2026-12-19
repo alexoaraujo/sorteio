@@ -1,7 +1,7 @@
 {
   "checkpoint": "AC-R48",
   "date": "2026-12-19",
-  "status": "IMPLEMENTED_EXECUTION_PENDING",
+  "status": "IMPLEMENTED_RETRY_TRIGGERED_EXECUTION_PENDING",
   "branch": "decompiler",
   "evidence": {
     "read_files": [
@@ -22,10 +22,11 @@
     "variant_consumer": "unresolved"
   },
   "next": [
-    "Execute REA-AlteraConfig-Ghidra workflow with workflow_dispatch",
-    "Inspect focused readback artifact and Ghidra logs",
-    "Validate xref classification and indirect/computed reference limitations",
-    "Only then update producer/consumer conclusions"
+    "Inspect the corrected push-triggered workflow run and its focused artifact",
+    "Validate Java script execution and direct xref outputs",
+    "Review pseudocode for 0040B130, thunk callers and global references",
+    "Keep indirect/computed-reference limitations explicit",
+    "Update global consumer conclusion only if actual read evidence is recovered"
   ],
   "report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_GHIDRA_WORKFLOW_E_REQUISITOS_2026-12-19.md",
   "implementation": {
@@ -51,5 +52,18 @@
     "source_sha256_guard": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "workflow_dispatched": false,
     "readback_artifact_available": false
+  },
+  "execution": {
+    "first_run_id": 50456577286,
+    "first_run_url": "https://github.com/alexoaraujo/sorteio/actions/runs/50456577286",
+    "first_run_conclusion": "failure",
+    "failed_step": "Focused AC-R48 global and thunk reference readback",
+    "observed_error": "HeadlessAnalyzer: Directory not found for project directory /home/runner/work/_temp/ac-r48-project",
+    "diagnosis": "The isolated Ghidra project directory was not created before analyzeHeadless was invoked.",
+    "correction_commit": "ea6c7afbe72fb04fc5abcc53c27135ac73208301",
+    "correction": "Create ${RUNNER_TEMP}/ac-r48-project before invoking analyzeHeadless; the workflow push trigger should launch a corrected run.",
+    "corrected_run_observed": false,
+    "artifact_from_failed_run": "rea-alteraconfig-ghidra-50456577286-1",
+    "artifact_id": 17296633590
   }
 }
