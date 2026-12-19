@@ -1,0 +1,74 @@
+{
+  "milestone": "AC-R31",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "prerequisite": "AC-R30 corrected: 20 array elements, indices 0..19, ten name/address pairs",
+  "scope": {
+    "source_files": [
+      {
+        "path": "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/frmConfigura.frm",
+        "blob_sha": "e65476180c7f320999b7c5a81c7363555dad4e5c"
+      },
+      {
+        "path": "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/frmVBGuard.frm",
+        "blob_sha": "956c78b07974fe5f0e9faf6148a45c2225641834"
+      },
+      {
+        "path": "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/modVBGuard.bas",
+        "blob_sha": "862d056714fb7763a702cd33d4c6be1be7e79b4a"
+      },
+      {
+        "path": "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/Project.vbp",
+        "blob_sha": "1edd3935a3a442cb3a3f575dd63c378fe303012c"
+      }
+    ],
+    "reconstruction_files": [
+      {
+        "path": "decompiler/33_ALTERACONFIG/reconstruido/AlteraConfig_ComCripto.bas",
+        "blob_sha": "c2ff4fe159f1acf64be894fbf6f300f55feed4d8"
+      },
+      {
+        "path": "decompiler/33_ALTERACONFIG/reconstruido/AlteraConfig_SemCripto.bas",
+        "blob_sha": "51e84bb3dd5fdefa46cdca70450ccb2d415d413f"
+      },
+      {
+        "path": "decompiler/33_ALTERACONFIG/reconstruido/modPersistencia.bas",
+        "blob_sha": "717a8fc31d516a1c0c6c4211429faf1485afc80c"
+      },
+      {
+        "path": "decompiler/33_ALTERACONFIG/reconstruido/modCRIPTO.bas",
+        "blob_sha": "7bb209a8d9d1ab00f2e96c834bb50a9e2954dda3"
+      }
+    ]
+  },
+  "fields": {
+    "0x48": "AbreDialogoImpressao",
+    "0x4C": "ImprimeNotaAbaixoColorida",
+    "0x50": "PathFotos",
+    "0x54": "LayOutPlano"
+  },
+  "findings": [
+    "frmConfigura contém cada nome uma vez, somente na construção dos descritores",
+    "frmVBGuard e modVBGuard não contêm os quatro nomes",
+    "reconstruções examinadas não contêm os quatro nomes",
+    "Project.vbp lista somente frmConfigura, frmVBGuard e modVBGuard",
+    "0040E038 aparece uma vez na fonte, como destino da publicação do Variant em 0040B589",
+    "vtable slot +0x54 em 0040885E tem base COM diferente do campo EBX+0x54"
+  ],
+  "pending": [
+    "consumidor do Variant global 0040E038",
+    "xref completo no PE para campos +0x48..+0x54",
+    "uso possível por runtime ou componente externo"
+  ],
+  "preservation": {
+    "binary_modified": false,
+    "reconstructed_sources_modified": false,
+    "registry_accessed": false,
+    "executable_run": false,
+    "vb6_compiled": false
+  },
+  "next": "AC-R32: varredura binária de referências e resolução do consumidor do Variant 0040E038",
+  "report": "decompiler/33_ALTERACONFIG/AC-R31_CONSUMIDORES_PROPRIEDADES_READBACK_2026-12-19.md"
+}
