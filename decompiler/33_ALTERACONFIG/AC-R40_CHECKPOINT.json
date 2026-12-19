@@ -1,0 +1,168 @@
+{
+  "milestone": "AC-R40",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "artifacts": {
+    "source_index": {
+      "id": 16800562688,
+      "sha256": "1f7586b434fb06099adb48d95bf7296a228792b376036ec8ed877ca0f48d862a"
+    },
+    "disassembly": {
+      "id": 16797424078,
+      "sha256": "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b"
+    },
+    "decompilation": {
+      "id": 16796404688,
+      "sha256": "b5e028e61b748ca454b4f379e291bc78490a00abcce279d573bdcbafd8b87316"
+    },
+    "contracts": {
+      "id": 16799040482,
+      "sha256": "ff98470da0dbece88c9f25a0c2d32055fdf01ffa54bc79b6f6d44d13c45113c2"
+    },
+    "custody": {
+      "id": 16797354357,
+      "sha256": "97f4ce6aa878c4446c6f485694cf1c947e7e7af6c5059f990c26df0a7e972ffc"
+    },
+    "runtime": {
+      "id": 16798509711,
+      "sha256": "cbaf28fc76cc2102eb725d0cc113bb1e38ebca1d9900ba3ed6390ea63df65c54"
+    }
+  },
+  "index": {
+    "record_total": 3588,
+    "sqlite_integrity": "ok"
+  },
+  "graph": {
+    "indirect_memory_call_candidates": 110,
+    "vtable_pointer_loads_confirmed": 110,
+    "unique_owner_and_objdump_agreement": true,
+    "confirmed_receivers_in_baseline_graph": 0,
+    "semantic_equivalence": false,
+    "slot_counts": {
+      "0x004": 11,
+      "0x008": 1,
+      "0x010": 1,
+      "0x014": 8,
+      "0x01C": 1,
+      "0x02C": 1,
+      "0x050": 1,
+      "0x054": 1,
+      "0x058": 2,
+      "0x08C": 2,
+      "0x0A0": 17,
+      "0x0A4": 10,
+      "0x0B8": 1,
+      "0x0C0": 1,
+      "0x0C8": 1,
+      "0x0E0": 2,
+      "0x0E8": 2,
+      "0x174": 1,
+      "0x2B0": 1,
+      "0x2B8": 1,
+      "0x300": 2,
+      "0x304": 3,
+      "0x308": 2,
+      "0x30C": 5,
+      "0x314": 3,
+      "0x31C": 2,
+      "0x320": 2,
+      "0x324": 2,
+      "0x33C": 2,
+      "0x340": 2,
+      "0x344": 4,
+      "0x348": 3,
+      "0x6F8": 7,
+      "0x6FC": 1,
+      "0x704": 4
+    },
+    "owner_counts": {
+      "0x004071F0": 29,
+      "0x00408BA0": 24,
+      "0x00408430": 9,
+      "0x0040CE80": 8,
+      "0x0040B5D0": 7,
+      "0x0040C730": 7,
+      "0x0040D5C0": 7,
+      "0x0040C2C0": 4,
+      "0x0040D200": 3,
+      "0x0040D470": 3,
+      "0x0040D530": 3,
+      "0x0040AB30": 2,
+      "0x0040AE30": 2,
+      "0x0040A5B0": 1,
+      "0x0040D330": 1
+    }
+  },
+  "class_scoped_resolution": {
+    "frmConfigura": {
+      "slot_0x300": {
+        "callsites": [
+          "0x0040726B",
+          "0x00408C04"
+        ],
+        "target": "control accessor; exact OptionButton unresolved"
+      },
+      "slot_0x6F8": {
+        "method": "CRIPTO",
+        "callsites": [
+          "0x00407512",
+          "0x0040764B",
+          "0x00408E63",
+          "0x00408F73",
+          "0x00409C24",
+          "0x00409D28"
+        ]
+      },
+      "slot_0x704": {
+        "method": "Proc_0_5_408BA0/RecuperaRegistro",
+        "callsites": [
+          "0x004088F2",
+          "0x0040ABAB",
+          "0x0040AEAB"
+        ]
+      },
+      "slot_0x710": {
+        "body": "0x0040B130",
+        "callsite_in_110_candidates": false
+      }
+    },
+    "frmVBGuard": {
+      "slot_0x304": {
+        "method": "cmdEmail accessor",
+        "callsites": [
+          "0x0040D66B",
+          "0x0040D6CD",
+          "0x0040D713"
+        ]
+      },
+      "slot_0x6F8": {
+        "method": "SetProgrammerData",
+        "callsite": "0x0040BE33"
+      },
+      "slot_0x6FC": {
+        "method": "ErrDetails",
+        "callsite": "0x0040BEE9"
+      },
+      "slot_0x704": {
+        "callsite": "0x0040D299",
+        "target": "PENDING"
+      }
+    }
+  },
+  "variant_global": {
+    "address": "0x0040E038",
+    "producer": "0x0040B130",
+    "consumer": "PENDING"
+  },
+  "next": "AC-R41 resolve frmConfigura+0x300 and frmVBGuard+0x704, then continue frmConfigura+0x710 and Variant global consumer",
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "registry_accessed": false
+  }
+}
