@@ -87,3 +87,5 @@ public class ACReadback49 extends GhidraScript {
       "Completed static pointer-value scan and direct xref/disassembly export. Pointer hits are candidates; validate ownership and runtime registration before assigning event-source identity. No PE execution.\n",StandardCharsets.UTF_8);
   }
 }
+
+// Trigger focused AC-R49 readback after workflow registration.
