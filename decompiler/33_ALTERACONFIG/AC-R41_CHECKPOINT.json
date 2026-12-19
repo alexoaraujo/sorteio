@@ -62,7 +62,7 @@
     "compiled": false,
     "registry_accessed": false
   },
-  "next": "AC-R42 read frmVBGuard+0x704 method cell; trace frmConfigura+0x710 via dispatcher and identify Variant global consumer",
+  "next": "AC-R43: reconstruct frmConfigura event/method descriptor and MSVBVM60 project-global access path; AC-R42 rejected SetProgrammerData as the 0x0040E038 consumer.",
   "evidence": {
     "vtable_table_blob": "120746ef4ca366516a8710ae873927d043bffc7c",
     "rev32_q_blob": "e677252b3dba775bd6b2a7eb75869cd6dad7f7d1"
