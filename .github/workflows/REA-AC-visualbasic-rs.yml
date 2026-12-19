@@ -50,6 +50,14 @@ jobs:
           else
             echo '{"conclusion":"PARSER_OUTPUT_MISSING"}' > event-comparison.json
           fi
+      - name: Extract form and control inventory
+        if: always()
+        run: |
+          if [ -s parser-output.txt ]; then
+            python3 decompiler/33_ALTERACONFIG/extract_vb6_form_inventory.py --input parser-output.txt --output form-controls.tsv --summary form-controls.json
+          else
+            echo '{"total_formdata_controls":0,"status":"PARSER_OUTPUT_MISSING"}' > form-controls.json
+          fi
       - name: Verify original PE unchanged
         if: always()
         run: |
@@ -67,5 +75,7 @@ jobs:
             parser-output.txt
             event-comparison.tsv
             event-comparison.json
+            form-controls.tsv
+            form-controls.json
           if-no-files-found: warn
           retention-days: 30
