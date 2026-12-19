@@ -387,3 +387,37 @@ A única leitura direta exportada para `DAT_0040E024` está em `0040C060`, dentr
 | Semântica funcional dos valores 3/5/4 | **Pendente** |
 
 Próxima etapa recomendada: AC-R61 deve corrigir o alvo auxiliar de xref para `0040C060` e fazer uma leitura focada, byte a byte, dos registros dos dois descritores, delimitando os campos por offsets e xrefs sem presumir estrutura externa. Em paralelo, pode rastrear a variável local `[EBP-0x28]` até seu uso efetivo no restante de `FUN_0040B5D0`, sem atribuir semântica antes de identificar todos os consumidores.
+
+
+## AC-R61 — corpo integral de FUN_0040B5D0, xrefs de descritores e dossiês
+
+O workflow [50484253447](https://github.com/alexoaraujo/sorteio/actions/runs/50484253447) concluiu com sucesso. Artefato ID `17308745972`, digest SHA-256 publicado e verificado: `bb9ba109af90277332361a0cd47c2d970d9e42e0301d0ae29faca4386f617ed2`. O ZIP contém o dump integral de instruções de `FUN_0040B5D0`, os xrefs de `DAT_0040E024`, os xrefs dos nomes dos descritores e nove dossiês de função; `dossier-failures.txt` registra zero falhas. `source-sha256.txt` confirma novamente o SHA-256 de referência do PE original: `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`.
+
+### Strings e endereços
+
+A leitura bruta AC-R60 permite corrigir o último endereço de string do segundo descritor: `MAPIResolveName` começa em **004051C8**, e não em `004051D0` (este último cai oito bytes dentro da string). Os inícios observados dos nomes MAPI são:
+
+| Descritor | Endereço | String |
+|---|---:|---|
+| `00404E20` | `00404E68` | `MAPILogon` |
+| | `00404EAC` | `MAPILogoff` |
+| | `00404EF0` | `MAPIReadMail` |
+| | `00404F38` | `MAPIGetReadMail` |
+| | `00404F84` | `MAPIFindNext` |
+| `00405070` | `004050A8` | `MAPISaveMail` |
+| | `004050F0` | `MAPIAddress` |
+| | `00405138` | `MAPIGetAddress` |
+| | `00405180` | `MAPIDetails` |
+| | `004051C8` | `MAPIResolveName` |
+
+O export R61 inicial mostrou xrefs para os nove primeiros endereços de nome, mas não para `004051C8`, porque o script apontava incorretamente para `004051D0`. A string e seu início correto são confirmados independentemente pelos bytes e pelo campo de comprimento no dump R60. O script `ACReadback61.java` foi corrigido para usar `004051C8`; uma nova execução de validação foi disparada no run [50484936240](https://github.com/alexoaraujo/sorteio/actions/runs/50484936240) e ainda estava em andamento na atualização deste checkpoint. Portanto, a validação automatizada do xref final permanece pendente até o novo artefato.
+
+### Fluxo de DAT_0040E024 dentro de FUN_0040B5D0
+
+O corpo integral confirma a leitura em `0040C060` e a cópia do valor para `[EBP-0x28]` em `0040C066`. O bloco segue para `0040C130`, executa limpeza local e retorna em `0040C139`. Não há outra leitura de `[EBP-0x28]` no corpo exportado. Assim, a evidência sustenta somente a cópia local antes do epílogo/limpeza; não sustenta dizer que o valor 3/5/4 é consumido por uma decisão de negócio, status MAPI ou código de saída. A semântica continua não atribuída.
+
+### Dossiês e limites
+
+Os nove dossiês solicitados para `004071F0`, `0040AB30`, `0040AE30`, `0040A5B0`, `00408BA0`, `0040B130`, `0040C730`, `0040D200` e `0040D530` foram capturados sem falha. A captura é evidência estática suplementar; não equivale a validação dinâmica nem altera as conclusões sobre COM/MAPI.
+
+**AC-R61 parcial: FULL_FUNCTION_EXPORT_CONFIRMED; NINE_FUNCTION_DOSSIERS_CAPTURED; FINAL_MAPI_STRING_START_CORRECTED_TO_004051C8; AUTOMATED_RECHECK_PENDING.**
