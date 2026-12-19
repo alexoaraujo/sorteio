@@ -115,3 +115,14 @@ Conclusão limitada: o endereço upstream configurado não é acessível publica
 
 - [Run 50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450): Ghidra 12.2 instalado/verificado, provider REA saudável e metadados PE coletados; o workflow avançou para a análise nativa.
 - A etapa AC-R53 está incluída para exportar as duas células Load, xrefs e disassembly de destino. Resultado final ainda depende do artefato desse run.
+
+
+## 10. AC-R53 — primeira tentativa e correção
+
+A primeira execução do readback Ghidra [50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450) completou R48/R49/R50, mas falhou ao compilar ACReadback53.java: a API Listing.getInstructionAfter recebe Address, não Instruction. O erro é do script novo, não do PE nem dos sinks.
+
+Correção aplicada em ACReadback53.java: getInstructionAfter(ins.getAddress()). A nova execução está em andamento:
+- [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447)
+- [50464019549](https://github.com/alexoaraujo/sorteio/actions/runs/50464019549)
+
+O resultado dos dois Load continua pendente até um desses runs concluir e o artefato load-candidates.tsv/load-xrefs.tsv/load-disassembly.tsv ser examinado.
