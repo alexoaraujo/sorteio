@@ -1,0 +1,83 @@
+{
+  "checkpoint": "AC-R50",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "parent": "AC-R49",
+  "status": "COMPLETED_GHIDRA_RAW_READBACK_SEMANTICS_PENDING",
+  "source": {
+    "executable": "decompiler/utilitários/AlteraConfig.exe",
+    "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
+  },
+  "execution": {
+    "run_id": 50461314221,
+    "run_url": "https://github.com/alexoaraujo/sorteio/actions/runs/50461314221",
+    "job_id": 155701322230,
+    "conclusion": "success",
+    "artifact_id": 17299530312,
+    "artifact_name": "rea-alteraconfig-ghidra-50461314221-1.zip",
+    "artifact_size_bytes": 973581,
+    "artifact_sha256": "ba9472c676445d82badad4d22064d8c08057ee54e210973f4505160e77816c3c",
+    "analyzed_commit": "730ec0809986841cedddcb4e4ce093bb225115de"
+  },
+  "readback": {
+    "outputs": [
+      "ac-r50/descriptor-raw.tsv",
+      "ac-r50/descriptor-dwords.tsv",
+      "ac-r50/descriptor-xrefs.tsv",
+      "ac-r50/AC-R50-readback-complete.txt"
+    ],
+    "descriptor_bytes_each": 96,
+    "dword_rows_each": 24,
+    "descriptor_00402d80": {
+      "block": ".text",
+      "cell_xref_count": 27,
+      "observed_values": {
+        "+0x00": "0x00000001",
+        "+0x04": "0x00403C94",
+        "+0x0C": "0x00406F94",
+        "+0x18": "0x00403CE8",
+        "+0x1C": "0x0040E008"
+      }
+    },
+    "descriptor_00402e00": {
+      "block": ".text",
+      "cell_xref_count": 1,
+      "cell_xref_sources": [
+        "00403208"
+      ],
+      "candidate_pointers": [
+        "00403E88",
+        "00403E98",
+        "00403F1C",
+        "00403F2C",
+        "00403204",
+        "00403264"
+      ],
+      "observed_constants": [
+        "0x00120040",
+        "0x001F12B0",
+        "0x001F12C0",
+        "0x00030016",
+        "0x00030008",
+        "0x00030017"
+      ]
+    },
+    "interpretation": "Structured data and DATA xrefs observed; field types, ActiveX identities and registration semantics not established."
+  },
+  "semantics": {
+    "descriptor_layout": "PARTIAL",
+    "registration_root": "UNRESOLVED",
+    "event_sink_binder": "UNRESOLVED",
+    "per_control_advise_cookies": "UNRESOLVED",
+    "ipropertynotifysink": "SEPARATE_AND_UNRESOLVED",
+    "global_variant_0040E038_consumer": "UNRESOLVED",
+    "semantic_equivalence": "NOT_CERTIFIED"
+  },
+  "next": [
+    "Trace registration path from 00403208/0040320C/00403268/0040326C and references to 00402D80.",
+    "Inspect candidate targets 00403C94, 00406F94, 00403CE8, 00403E88, 00403E98, 00403F1C and 00403F2C.",
+    "Continue REV32-AD binder: map six non-null aux+0x18 callbacks to EVENT_SINK descriptors, creation, Advise, cookies and Unadvise.",
+    "Continue independent IPropertyNotifySink and 0040E038 consumer analysis."
+  ],
+  "safety": "Static-only Ghidra analysis; original PE preserved and not executed."
+}
