@@ -395,7 +395,7 @@ O workflow [50484253447](https://github.com/alexoaraujo/sorteio/actions/runs/504
 
 ### Strings e endereços
 
-A leitura bruta AC-R60 permite corrigir o último endereço de string do segundo descritor: `MAPIResolveName` começa em **004051C8**, e não em `004051D0` (este último cai oito bytes dentro da string). Os inícios observados dos nomes MAPI são:
+A leitura bruta AC-R60 permite corrigir o último endereço de string do segundo descritor: `MAPIResolveName` tem seu campo de comprimento em `004051C8` e seus bytes textuais começam em **004051CC**; `004051D0` cai dentro do texto. Os inícios observados dos nomes MAPI são:
 
 | Descritor | Endereço | String |
 |---|---:|---|
@@ -408,9 +408,9 @@ A leitura bruta AC-R60 permite corrigir o último endereço de string do segundo
 | | `004050F0` | `MAPIAddress` |
 | | `00405138` | `MAPIGetAddress` |
 | | `00405180` | `MAPIDetails` |
-| | `004051C8` | `MAPIResolveName` |
+| | `004051CC` | `MAPIResolveName` |
 
-O export R61 inicial mostrou xrefs para os nove primeiros endereços de nome, mas não para `004051C8`, porque o script apontava incorretamente para `004051D0`. A string e seu início correto são confirmados independentemente pelos bytes e pelo campo de comprimento no dump R60. O script `ACReadback61.java` foi corrigido para usar `004051C8`; uma nova execução de validação foi disparada no run [50484936240](https://github.com/alexoaraujo/sorteio/actions/runs/50484936240) e ainda estava em andamento na atualização deste checkpoint. Portanto, a validação automatizada do xref final permanece pendente até o novo artefato.
+O export R61 inicial não consultava o início efetivo da string `MAPIResolveName`. A leitura do dump R60 separa o DWORD de comprimento em `004051C8` dos bytes textuais em `004051CC`. O script `ACReadback61.java` foi ajustado para consultar `004051CC`; a execução anterior em [50484936240](https://github.com/alexoaraujo/sorteio/actions/runs/50484936240) havia sido iniciada com alvo incorreto e não valida o endereço textual. A validação automatizada final permanece pendente até o novo artefato.
 
 ### Fluxo de DAT_0040E024 dentro de FUN_0040B5D0
 
@@ -421,3 +421,10 @@ O corpo integral confirma a leitura em `0040C060` e a cópia do valor para `[EBP
 Os nove dossiês solicitados para `004071F0`, `0040AB30`, `0040AE30`, `0040A5B0`, `00408BA0`, `0040B130`, `0040C730`, `0040D200` e `0040D530` foram capturados sem falha. A captura é evidência estática suplementar; não equivale a validação dinâmica nem altera as conclusões sobre COM/MAPI.
 
 **AC-R61 parcial: FULL_FUNCTION_EXPORT_CONFIRMED; NINE_FUNCTION_DOSSIERS_CAPTURED; FINAL_MAPI_STRING_START_CORRECTED_TO_004051C8; AUTOMATED_RECHECK_PENDING.**
+
+
+### Correção de fronteira do registro MAPIResolveName
+
+A revisão byte a byte do dump R60 mostrou que o DWORD de comprimento `0x11` ocupa `004051C8–004051CB`; o byte inicial do campo textual `BMAPIResolveName` está em `004051CC`. O endereço `004051D0` fica quatro bytes dentro do campo textual. O alvo do script AC-R61 foi corrigido para `004051CC`. O campo textual inclui o prefixo literal `B` no bloco bruto; não se remove nem se interpreta esse prefixo sem evidência adicional sobre o formato do descritor.
+
+**Status da correção:** fonte e gatilho do workflow atualizados; nova execução automatizada pendente.
