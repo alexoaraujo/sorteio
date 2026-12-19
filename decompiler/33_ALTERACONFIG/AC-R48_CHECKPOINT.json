@@ -1,0 +1,31 @@
+{
+  "checkpoint": "AC-R48",
+  "date": "2026-12-19",
+  "status": "OPEN_WORKFLOW_IDENTIFIED_EXECUTION_PENDING",
+  "branch": "decompiler",
+  "evidence": {
+    "read_files": [
+      "decompiler/33_ALTERACONFIG/REV32BHReadback.java",
+      "decompiler/33_ALTERACONFIG/restore_msvbvm60_project.py",
+      ".github/workflows/REA-MSVBVM60-REV32-BH.yml",
+      ".github/workflows/REA-AlteraConfig-Ghidra.yml"
+    ],
+    "target_pe_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+    "existing_workflow": "REA-AlteraConfig-Ghidra.yml",
+    "workflow_has_global_readers_scan": false,
+    "workflow_has_callbacks_00401d50_56_5c": false,
+    "new_binary_readback_performed": false
+  },
+  "conclusions": {
+    "global_base_0040e008": "anchored_by_AC-R46",
+    "variant_0040e038_producer": "0040B130",
+    "variant_consumer": "unresolved"
+  },
+  "next": [
+    "Add focused Ghidra readback for 0040B130, 00403C8E, 00401D50/56/5C",
+    "Enumerate references to 0040E038 and 0040E008",
+    "Export caller functions, callsites, pseudocode and raw logs",
+    "Validate artifact before semantic promotion"
+  ],
+  "report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_GHIDRA_WORKFLOW_E_REQUISITOS_2026-12-19.md"
+}
