@@ -2184,7 +2184,8 @@
     "ac_r34": "decompiler/33_ALTERACONFIG/AC-R34_CHECKPOINT.json",
     "ac_r35": "decompiler/33_ALTERACONFIG/AC-R35_CHECKPOINT.json",
     "ac_r36": "decompiler/33_ALTERACONFIG/AC-R36_CHECKPOINT.json",
-    "ac_r37": "decompiler/33_ALTERACONFIG/AC-R37_CHECKPOINT.json"
+    "ac_r37": "decompiler/33_ALTERACONFIG/AC-R37_CHECKPOINT.json",
+    "ac_r38": "decompiler/33_ALTERACONFIG/AC-R38_CHECKPOINT.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
