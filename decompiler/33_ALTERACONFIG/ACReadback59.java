@@ -65,13 +65,7 @@ public class ACReadback59 extends GhidraScript {
           refs.write(hx(a)+"\t"+hx(from)+"\t"+r.getReferenceType()+"\t"+fn(from)+"\t"+(ins==null?"":clean(ins.toString()))+"\n");
           if(ins!=null) ctx.write(hx(a)+"\t"+hx(from)+"\t"+fn(from)+"\t"+context(ins)+"\n");
         }
-        for(int off=0;off<256;){
-          Address at=a.add(off); Data sd=currentProgram.getListing().getDataAt(at);
-          if(sd!=null && sd.hasStringValue()){
-            strings.write(hx(at)+"\t"+clean(sd.getDefaultValueRepresentation())+"\n");
-            off+=Math.max(1,sd.getLength());
-          } else off++;
-        }
+        // Preserve raw bytes; do not force descriptor/pointer data into string types.
       }
     }
     Files.writeString(out.resolve("AC-R59-readback-complete.txt"),
