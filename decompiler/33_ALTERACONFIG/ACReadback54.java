@@ -22,7 +22,7 @@ public class ACReadback54 extends GhidraScript {
     Function f = currentProgram.getFunctionManager().getFunctionContaining(a);
     return f == null ? "" : hx(f.getEntryPoint()) + ":" + clean(f.getName());
   }
-  private String bytes(Instruction i) {
+  private String bytes(Instruction i) throws Exception {
     if (i == null) return "";
     StringBuilder b = new StringBuilder();
     for (byte v : i.getBytes()) b.append(String.format("%02X", v & 0xff));
