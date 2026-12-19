@@ -630,7 +630,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "AC-R42: verify frmVBGuard+0x704 method cell; trace frmConfigura+0x710 through dispatcher/member metadata and locate indirect reader of Variant global 0x0040E038.",
+    "next": "AC-R42: trace frmConfigura+0x710 through the runtime/dispatcher path and identify the indirect consumer of Variant global 0x0040E038; keep control +0x300 mapping tied to its static data-flow proof.",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -819,9 +819,10 @@
       "report": "decompiler/33_ALTERACONFIG/AC-R41_ACCESSOR_OPTLOTOMANIA_E_SLOT704_VBGUARD_2026-12-19.md",
       "checkpoint": "decompiler/33_ALTERACONFIG/AC-R41_CHECKPOINT.json",
       "frmConfigura_slot_300": "optLotoMania_CONFIRMED_STATIC_TRIANGULATION",
-      "frmVBGuard_slot_704": "Proc_2_6_40CE80_HIGH_CONFIDENCE_PENDING_DIRECT_CELL",
+      "frmVBGuard_slot_704": "Proc_2_6_40CE80_CONFIRMED_STATIC_BY_MARCO05_REV8_VTABLES",
       "frmConfigura_slot_710_direct_call_candidates": 0,
-      "variant_0040E038_consumer": "PENDING"
+      "variant_0040E038_consumer": "PENDING",
+      "vtable_source": "decompiler/33_ALTERACONFIG/MARCO05_REV8_VTABLES.json"
     }
   },
   "parallel_execution": {
