@@ -43,7 +43,8 @@ Escopo: avaliação isolada; não altera o executável original.
 - [x] VBDecompiler atualizado para distinguir rate limit HTTP 403 de upstream 404; clone ainda precisa ser validado.
 - [x] Adicionado ACReadback53.java ao workflow oficial Ghidra para confirmar os dois Load por xrefs e disassembly.
 - [ ] Aguardar a execução AC-R53 e inspecionar os artefatos de Ghidra.
-- [ ] Aguardar a nova tentativa de clone do VBDecompiler e classificar a disponibilidade real do upstream.
+- [x] Nova tentativa VBDecompiler concluída: API REST retornou 404; upstream não acessível publicamente neste momento.
+- [ ] Aguardar a execução AC-R53 e inspecionar os artefatos de Ghidra.
 - [ ] Integrar apenas resultados corroborados à reconstrução AC; nenhuma saída automática altera conclusões de Ghidra.
 
 ## Execuções observadas
@@ -53,7 +54,8 @@ Escopo: avaliação isolada; não altera o executável original.
 | VBDecompiler — tentativa inicial | [50463158738](https://github.com/alexoaraujo/sorteio/actions/runs/50463158738) | falha no setup do job; tentativa seguinte em execução |
 | VBDecompiler — rodada intermediária | [50463256623](https://github.com/alexoaraujo/sorteio/actions/runs/50463256623) | checkout da fonte falhou; substituído por clone raso com branch explícita |
 | VBDecompiler — rodada de clone | [50463379923](https://github.com/alexoaraujo/sorteio/actions/runs/50463379923) | falha no clone antes do build; hash preservado |
-| VBDecompiler — preflight | [50463711356](https://github.com/alexoaraujo/sorteio/actions/runs/50463711356) | job sucesso; HTTP 403 rate limit, build ignorado; workflow corrigido para tentar clone mesmo sob rate limit |
+| VBDecompiler — preflight | [50463711356](https://github.com/alexoaraujo/sorteio/actions/runs/50463711356) | HTTP 403 rate limit; build ignorado |
+| VBDecompiler — tentativa com distinção de status | [50463802128](https://github.com/alexoaraujo/sorteio/actions/runs/50463802128) | HTTP 404 confirmado; upstream indisponível publicamente; hash preservado |
 | visualbasic-rs | [50463162223](https://github.com/alexoaraujo/sorteio/actions/runs/50463162223) | sucesso; build e parser completaram; artefato 17299454052 |
 | OleView.NET — primeira rodada | [50463165970](https://github.com/alexoaraujo/sorteio/actions/runs/50463165970) | build falhou; hash do PE preservado; adicionada preparação explícita do MSBuild |
 | OleView.NET — rodada com MSBuild | [50463264298](https://github.com/alexoaraujo/sorteio/actions/runs/50463264298) | build falhou por ausência do targeting pack .NET 4.6.1 e restore NuGet incompleto |
@@ -61,7 +63,7 @@ Escopo: avaliação isolada; não altera o executável original.
 | Ghidra CLI — primeira rodada | [50463169774](https://github.com/alexoaraujo/sorteio/actions/runs/50463169774) | falha na obtenção/build da fonte; hash do PE preservado |
 | Ghidra CLI — rodada intermediária | [50463260444](https://github.com/alexoaraujo/sorteio/actions/runs/50463260444) | branch `main` incorreta para o upstream; checkout falhou |
 | Ghidra CLI | [50463353209](https://github.com/alexoaraujo/sorteio/actions/runs/50463353209) | build + `--help` sucesso; 3 warnings de dependências não usadas |
-| Ghidra AC-R53 | [50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450) | execução para verificar dois sinks Load; em andamento na atualização |
+| Ghidra AC-R53 | [50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450) | Ghidra 12.2/provider saudáveis; análise nativa em andamento |
 
 As falhas iniciais não são classificadas como incompatibilidade com o PE: ocorreram antes de uma análise válida do executável ou durante a preparação do ambiente.
 
@@ -90,3 +92,11 @@ Execução [50463698722](https://github.com/alexoaraujo/sorteio/actions/runs/504
 - Conclusão: `CLICK_BASELINE_MATCH`.
 
 Script: `compare_vb6_event_sinks.py`. Script Ghidra de confirmação: `ACReadback53.java`.
+
+
+## Checkpoint documental consolidado
+
+- [AC-TOOL-EVAL-03 — Consolidação](AC-TOOL-EVAL-03_CONSOLIDACAO_2026-12-19.md)
+- [Comparador de sinks](compare_vb6_event_sinks.py)
+- [Readback Ghidra AC-R53](ACReadback53.java)
+- Workflow Ghidra inclui o AC-R53 para confirmar os handlers Load.
