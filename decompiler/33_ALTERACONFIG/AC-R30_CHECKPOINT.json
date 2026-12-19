@@ -1,0 +1,42 @@
+{
+  "milestone": "AC-R30",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "source": {
+    "path": "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/frmConfigura.frm",
+    "blob_sha": "e65476180c7f320999b7c5a81c7363555dad4e5c"
+  },
+  "binary": {
+    "path": "decompiler/utilitários/AlteraConfig.exe",
+    "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
+  },
+  "confirmed": [
+    "Proc_0_6_40B130 constrói array Variant com 19 posições, índices 0..18",
+    "índice 10 aponta para +0x48 e nomeia AbreDialogoImpressao",
+    "índice 12 aponta para +0x4C e nomeia ImprimeNotaAbaixoColorida",
+    "índice 14 aponta para +0x50 e nomeia PathFotos",
+    "índice 16 aponta para +0x54 e nomeia LayOutPlano",
+    "índice 18 aponta para +0x58 e nomeia Cd_Cliente",
+    "Cd_Cliente é lido via rtcGetSetting e gravado via rtcSaveSetting",
+    "GetSetting/SaveSetting são persistência do Registro VB6 conforme REV32-BP",
+    "vtable +0x54 em 0040885E não deve ser confundido com campo EBX+0x54"
+  ],
+  "pending": [
+    "consumidores operacionais de +0x48, +0x4C, +0x50 e +0x54",
+    "consumidor indireto do Variant global 0040E038",
+    "associação dos ramos de metadados com os radio buttons",
+    "equivalência funcional e validação runtime VB6"
+  ],
+  "preservation": {
+    "original_binary_modified": false,
+    "reconstructed_sources_modified": false,
+    "windows_registry_accessed": false,
+    "executable_run": false,
+    "vb6_compilation_performed": false
+  },
+  "next": "AC-R31: rastrear interpretador/consumidor do Variant 0040E038 e acessos indiretos aos quatro campos sem repetir a construção dos descritores",
+  "report": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
+  "supersedes": []
+}
