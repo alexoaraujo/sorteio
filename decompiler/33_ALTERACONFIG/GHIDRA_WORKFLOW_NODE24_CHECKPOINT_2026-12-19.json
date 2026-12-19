@@ -1,0 +1,29 @@
+{
+  "checkpoint": "GHIDRA_WORKFLOW_NODE24",
+  "date": "2026-12-19",
+  "repository": "alexoaraujo/sorteio",
+  "branch": "decompiler",
+  "workflow": ".github/workflows/REA-AlteraConfig-Ghidra.yml",
+  "fix_commit": "597d377d7fbcd6ab3d8233ed092a14b1f23279b4",
+  "action_versions": {
+    "actions/checkout": "v7",
+    "actions/setup-node": "v7",
+    "actions/setup-java": "v6",
+    "actions/upload-artifact": "v7"
+  },
+  "input_fixes": {
+    "setup-node.package-manager-cache": "false; supported by setup-node v7",
+    "setup-java.cache": "removed empty-string value"
+  },
+  "validation": {
+    "workflow_file_readback": "PASS",
+    "action_tags_readback": "PASS",
+    "previous_run_id": 50461314221,
+    "previous_run_conclusion": "success",
+    "previous_run_warnings": "confirmed in previous job logs",
+    "new_run": "NOT_FOUND_FOR_FIX_COMMIT",
+    "state": "PENDING_NEW_WORKFLOW_EXECUTION",
+    "note": "The GitHub contents update committed the workflow change, but no workflow run was returned for the fix commit. The previous successful run used the old workflow revision and cannot validate the fix."
+  },
+  "safety": "Only workflow YAML changed; AlteraConfig.exe and runtime binaries were not modified or executed."
+}
