@@ -65,3 +65,36 @@ A busca de referências do artefato R48/R49 para o global `0040E038` mostra uma 
 | Semântica de negócio do array e do global `0040E038` | **Pendente** |
 
 Próximo readback dedicado: xrefs completos e disassembly em torno de `0040B589`, chamadas a `FUN_0040B130` e `FUN_0040B5D0`, além dos metadados do objeto `DAT_0040E054` e do slot `+0x6F8`. Não inferir nome de método COM apenas pelo offset.
+
+
+## AC-R54 — readback dedicado de xrefs e contexto (run 50465186037)
+
+O script `ACReadback54.java` foi corrigido para propagar a exceção de leitura de bytes das instruções e executado no workflow oficial Ghidra 12.2. Run [50465186037](https://github.com/alexoaraujo/sorteio/actions/runs/50465186037), conclusão success; artefato `rea-alteraconfig-ghidra-50465186037-1` (ID `17299949462`), SHA-256 do ZIP `ca699c7a02426a13801a19caf416cb11f55bc2364a238e70f852007d66cb1f8d`.
+
+### Evidência AC-R54
+
+- `variant-raw-data.tsv` registra `0040E038` e `0040E054` em `.data`, ambos com 16 bytes zero no snapshot estático; isto não prova que seus valores sejam sempre nulos em runtime.
+- `004010F0` está em `.text` e os bytes coincidem com a entrada de thunk/import previamente mapeada para ordinal 601. Xrefs de leitura: `0040B575` em `FUN_0040B130` e `0040BE08` em `FUN_0040B5D0`.
+- `0040E038`: uma referência de dados direta, `MOV ECX,0x40E038` em `0040B589`, dentro de `FUN_0040B130`; seguida por chamada ao thunk `00401018` (`__vbaVarMove`) em `0040B58E`. Nenhum outro xref direto a esse global foi exportado neste readback.
+- `0040B5D0` tem seis callsites diretos observados: `004081CA`, `00408928`, `0040A34A`, `0040A8A4`, `0040ABE1`, `0040AEE1`. Isso amplia o grafo de callers, mas não identifica sozinho a finalidade dos parâmetros.
+- Em `FUN_0040B5D0`, o contexto de `0040BE08` mostra chamada ao ordinal 601, seguida por limpeza da estrutura de origem com `__vbaErase`; o Variant local é então passado por chamada indireta `CALL dword ptr [ECX + 0x6F8]` em `0040BE33`. O HRESULT retornado é armazenado e comparado com zero em `0040BE3B–0040BE48`; em caso negativo, o caminho prepara tratamento de erro usando o offset `0x6F8`.
+- O global `0040E054` tem referências de leitura/comparação em `0040BC39`, `0040BE8D`, `0040BF40`, além de referências de endereço nas regiões `0040BC42–0040BC6E`, `0040BE96–0040BEC2` e `0040BF49–0040BF75`. O código inclui três sequências de acesso ao objeto e chamadas pelo slot `+0x6F8`; não se atribui nome à interface, coclass ou método.
+
+### Limites do artefato
+
+O arquivo `variant-context-disassembly.tsv` foi gerado por janelas lineares de instruções antes/depois dos xrefs. Para xrefs que apontam a entradas de função/thunks, a janela pode atravessar limites de bloco e até dados; portanto, linhas fora do bloco de código confirmado não são prova de instruções executáveis. A análise semântica acima usa apenas os contextos alinhados às funções identificadas e os xrefs, não a decodificação linear de dados.
+
+O hash de origem registrado em `source-sha256.txt` continua `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`, idêntico ao SHA-256 de referência. O workflow terminou com sucesso e não reportou modificação do PE.
+
+### Estado após AC-R54
+
+| Questão | Estado |
+|---|---|
+| Compilação e execução do readback AC-R54 | **Concluído** |
+| Xrefs de ordinal 601 em `FUN_0040B130` e `FUN_0040B5D0` | **Confirmados** |
+| Callers diretos de `FUN_0040B5D0` | **6 endereços confirmados** |
+| Referência direta conhecida a `0040E038` | **Uma, em 0040B589** |
+| Objeto global `0040E054` e uso do slot `+0x6F8` | **Xrefs/contexto confirmados; identidade/método pendentes** |
+| Semântica de negócio dos arrays e dos globais | **Pendente** |
+
+Próximo passo: comparar os seis callsites de `FUN_0040B5D0` com os seus contextos de chamador e identificar a origem dos argumentos; em paralelo, mapear os três blocos de acesso a `0040E054` e seus testes de estado. Não inferir nomes COM pelo offset de vtable.
