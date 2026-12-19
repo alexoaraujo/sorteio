@@ -1,7 +1,7 @@
 {
   "checkpoint": "MARCO05-P0-v7",
   "date": "2026-12-19",
-  "status": "PLAN_READY_EXECUTION_PENDING",
+  "status": "PARTIAL_EXISTING_EVIDENCE_CROSSCHECKED_EXECUTION_PENDING",
   "branch": "decompiler",
   "baseline": {
     "evidence": "evidence_v6.json",
@@ -11,25 +11,22 @@
     "dsx_pending": 23,
     "new_confirmed_dsx_calls": 0
   },
-  "targets": {
-    "normalized_metadata": [
-      "004131D8",
-      "00413308"
+  "crosscheck": {
+    "descriptor_xref_rows": 11,
+    "descriptor_xref_status": "metadata_verified_no_execution_site",
+    "slot30_receiver": "6606D4F3 indirect [arg2.vtable+30h], selector 2Dh; vtable_pending",
+    "msderun_loader": {
+      "open_stream": "57204EBF IStorage::OpenStream +10h",
+      "persist_load": "57204ED3 IPersistStreamInit::Load +14h",
+      "read": "57204C63 IStream::Read +0Ch",
+      "cross_image_identity_to_004283EC": false
+    },
+    "methodlinks_candidates": [
+      "0048D845 +6FC",
+      "004D9256 +6F8",
+      "004D930C +6FC"
     ],
-    "consumer_candidates": [
-      "66008A7E",
-      "6606DA5B"
-    ],
-    "context": "6605B60F",
-    "argument_helpers": [
-      "6605A11F",
-      "6605A310"
-    ],
-    "stream_anchor": "004283EC",
-    "methodlinks_offsets": [
-      "+6F8",
-      "+6FC"
-    ]
+    "methodlinks_status": "raw_candidate_not_DE_confirmed"
   },
   "claims": {
     "actual_descriptor_receiver_proven": false,
@@ -40,11 +37,11 @@
     "objective7_closed": false
   },
   "next": [
-    "Trace both normalized origins through def-use and aliases",
-    "Resolve producer and replacement semantics for arg3/arg5",
-    "Correlate 004283EC with original MSDERUN loader and IStream producer",
-    "Test MethodLinks base with writers and consumers",
-    "Keep all 23 DSX entries pending absent individual callsite proof"
+    "Run AC-R48 focused Ghidra workflow and inspect artifact",
+    "Trace normalized metadata origins through actual def-use to 66008A7E/6606DA5B",
+    "Resolve concrete vtable and object identity for +14h/+30h",
+    "Bridge 004283EC to MSDERUN RuntimeSaveStream instance",
+    "Keep 23 DSX entries pending absent individual callsite proof"
   ],
-  "report": "decompiler/47_P0_DESCRIPTOR_CALLBACK/MARCO05_P0_V7_PLANO_RASTREIO_E_LIMITES_2026-12-19.md"
+  "report": "decompiler/47_P0_DESCRIPTOR_CALLBACK/MARCO05_P0_V7_TRIAGEM_CONTRATOS_EXISTENTES_2026-12-19.md"
 }
