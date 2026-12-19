@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-19",
-  "observed_commit": "7b29f7ff5dd6203a671067587d1751282c4a4e74",
+  "observed_commit": "69aa2891df832fa304b748b8c986f814d54437b6",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -1407,6 +1407,27 @@
         ],
         "array_bounds_correction": "__vbaRedim upper bound 0x13 and initialization of element 19 establish 20 elements, not 19",
         "report_correction": "AC-R30.1 corrects the prior element-count error; array contains ten name/address pairs"
+      },
+      "ac_r31": {
+        "state": "PARTIAL",
+        "report": "decompiler/33_ALTERACONFIG/AC-R31_CONSUMIDORES_PROPRIEDADES_READBACK_2026-12-19.md",
+        "checkpoint": "decompiler/33_ALTERACONFIG/AC-R31_CHECKPOINT.json",
+        "scope": "frmConfigura, frmVBGuard, modVBGuard, Project.vbp, and four preserved reconstruction modules",
+        "results": {
+          "four_property_names_in_frmConfigura": "descriptor table only",
+          "matches_in_frmVBGuard": 0,
+          "matches_in_modVBGuard": 0,
+          "matches_in_reconstruction_modules": 0,
+          "references_to_global_0040E038_in_frmConfigura": 1,
+          "global_0040E038_consumer": "NOT_FOUND_IN_AVAILABLE_SOURCES",
+          "whole_pe_xrefs": "PENDING"
+        },
+        "next_milestone": "AC-R32",
+        "next_targets": [
+          "whole-image binary xref scan for object fields +0x48..+0x54",
+          "identify reader/consumer of Variant global 0x0040E038",
+          "do not infer non-use from source-only negative search"
+        ]
       }
     },
     "VideoBingo.dll": {
@@ -2101,7 +2122,9 @@
     "provider_ado_analysis": "REV32-BQ_SQLOLEDB_AND_REV32-BR_MSADO15_IN_PROGRESS",
     "gerencial_connection": "decompiler/17_BASE_CONHECIMENTO/GERENCIAL_CONNECTION_READBACK_2026-12-18.md",
     "ac_r30": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
-    "ac_r30_checkpoint": "decompiler/33_ALTERACONFIG/AC-R30_CHECKPOINT.json"
+    "ac_r30_checkpoint": "decompiler/33_ALTERACONFIG/AC-R30_CHECKPOINT.json",
+    "ac_r31": "decompiler/33_ALTERACONFIG/AC-R31_CONSUMIDORES_PROPRIEDADES_READBACK_2026-12-19.md",
+    "ac_r31_checkpoint": "decompiler/33_ALTERACONFIG/AC-R31_CHECKPOINT.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
