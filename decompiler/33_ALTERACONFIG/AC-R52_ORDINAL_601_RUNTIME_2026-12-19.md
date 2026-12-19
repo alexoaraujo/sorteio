@@ -7,7 +7,7 @@ SHA-256: `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`
 
 ## Resultado do lookup PE
 
-<escape>Ordinal 601 = rtcArray</escape> foi confirmado diretamente na tabela de exports da cópia exata do runtime, não por lista de imports de outro executável.
+**Ordinal 601 = rtcArray** foi confirmado diretamente na tabela de exports da cópia exata do runtime, não por lista de imports de outro executável.
 
 - RVA: `0x00103B44`
 - VA: `0x66103B44`
@@ -40,6 +40,6 @@ A sequência demonstra a construção de um Variant do tipo array e o posterior 
 
 ## Conclusão
 
-<escape>AC-R52: ORDINAL_601_RESOLVED_AS_RTCARRAY; SEMANTIC_DATAFLOW_PARTIAL</escape>
+**AC-R52: ORDINAL_601_RESOLVED_AS_RTCARRAY; SEMANTIC_DATAFLOW_PARTIAL**
 
 O ordinal está fechado com evidência da export table do runtime exato. O consumidor do Variant global `0040E038` e a finalidade do array construído permanecem pendentes. O PE do AlteraConfig e o runtime não foram executados nem modificados.
