@@ -19,7 +19,7 @@ public class ACReadback61 extends GhidraScript {
         BufferedWriter x=Files.newBufferedWriter(out.resolve("action-state-xrefs.tsv"),StandardCharsets.UTF_8);
         BufferedWriter d=Files.newBufferedWriter(out.resolve("descriptor-string-xrefs.tsv"),StandardCharsets.UTF_8)){
       w.write("address\tfunction\tinstruction\n");
-      Function f=currentProgram.getFunctionAt(toAddr(0x0040B5D0L));
+      Function f=currentProgram.getFunctionManager().getFunctionAt(toAddr(0x0040B5D0L));
       if(f==null)throw new IllegalStateException("FUN_0040B5D0 missing");
       InstructionIterator it=currentProgram.getListing().getInstructions(f.getBody(),true);
       while(it.hasNext()){Instruction ins=it.next();String s=clean(ins.toString());
