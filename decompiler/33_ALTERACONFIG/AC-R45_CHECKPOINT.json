@@ -1,0 +1,47 @@
+{
+  "milestone": "AC-R45",
+  "component": "AlterConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "base_checkpoint": "decompiler/33_ALTERACONFIG/AC-R44_CHECKPOINT.json",
+  "workflow_run_id": 50326680584,
+  "workflow_job_id": 155243321903,
+  "artifact_id": 17239803562,
+  "artifact_name": "msvbvm60-rev32-bk-50326680584-1",
+  "artifact_sha256": "36d475334397d11227e77e3a20d92c9f93438d3756274091e2568066018a5f3b",
+  "runtime_source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+  "analysis_commit": "5b23e619f0e41231d4804ab3ef8a5a7a3eccd6c5",
+  "findings": {
+    "artifact_integrity": "VERIFIED_AGAINST_GITHUB_DIGEST",
+    "artifact_scope": "FOCUSED_REV32_BK_VB5DB_FILE_AND_RUNTIME_READBACK",
+    "lifecycle_function": {
+      "file": "function-7a6b.c",
+      "va": "0x66007A6B",
+      "calls": [
+        "EbLoadRunTime",
+        "TipUnloadProject"
+      ],
+      "finding": "PROJECT_RUNTIME_LIFECYCLE_PATH"
+    },
+    "target_addresses_found": {
+      "0x0040E038": false,
+      "0x0040E008": false,
+      "RVA_0x24BC": false
+    },
+    "global_accessor": "NOT_DEMONSTRATED",
+    "relation_runtime_param2_plus_0x30_to_project_info_rva_0x24bc": "NOT_DEMONSTRATED",
+    "variant_consumer": "PENDING",
+    "slot_710_dispatcher": "PENDING"
+  },
+  "preservation": {
+    "binary_modified": false,
+    "executable_run": false,
+    "com_activated": false,
+    "sql_connected": false,
+    "registry_accessed": false
+  },
+  "semantic_equivalence": false,
+  "report": "decompiler/33_ALTERACONFIG/AC-R45_TRIAGEM_ARTEFATO_MSVBVM60_2026-12-19.md",
+  "next": "AC-R46: inspect MSVBVM60 Ghidra project and REV32-AC/AD/AA global/project descriptor references; independently map AlteraConfig RVA 0x24BC to file offset and validate bytes."
+}
