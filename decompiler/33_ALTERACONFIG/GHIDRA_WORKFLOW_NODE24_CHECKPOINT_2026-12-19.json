@@ -21,9 +21,18 @@
     "previous_run_id": 50461314221,
     "previous_run_conclusion": "success",
     "previous_run_warnings": "confirmed in previous job logs",
-    "new_run": "NOT_FOUND_FOR_FIX_COMMIT",
-    "state": "PENDING_NEW_WORKFLOW_EXECUTION",
-    "note": "The GitHub contents update committed the workflow change, but no workflow run was returned for the fix commit. The previous successful run used the old workflow revision and cannot validate the fix."
+    "new_run": "SUCCESS",
+    "state": "COMPLETED_NO_NODE20_OR_INVALID_INPUT_WARNINGS",
+    "note": "The GitHub contents update committed the workflow change, but no workflow run was returned for the fix commit. The previous successful run used the old workflow revision and cannot validate the fix.",
+    "run_id": 50461872203,
+    "run_url": "https://github.com/alexoaraujo/sorteio/actions/runs/50461872203",
+    "job_id": 155703074956,
+    "conclusion": "success",
+    "warnings_found_in_new_job_logs": [],
+    "artifact_id": 17299087842,
+    "artifact_name": "rea-alteraconfig-ghidra-50461872203-1",
+    "artifact_size_bytes": 973582,
+    "artifact_sha256": "d3130ee2ae10750ec94e50360da5664bf83db4b355af8665db66c648f1f0dd6c"
   },
   "safety": "Only workflow YAML changed; AlteraConfig.exe and runtime binaries were not modified or executed."
 }
