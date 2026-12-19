@@ -391,6 +391,7 @@ jobs:
           test -s "$out/AC-R60-readback-complete.txt"
 
 
+      # AC-R61 follow-up: include the exact MAPIResolveName string start (004051C8).
       - name: Focused AC-R61 full function and descriptor name xref readback
         shell: bash
         run: |
