@@ -118,3 +118,12 @@ O extrator foi ampliado para manter o blob Picture original e exportar também o
 O ICO foi validado estruturalmente: cabeçalho `00 00 01 00`, duas entradas; imagem 32×32 com 744 bytes no offset 38 e imagem 16×16 com 296 bytes no offset 782, ambas terminando dentro dos 1078 bytes do arquivo. O GIF inicia com `GIF89a` e preserva os 3135 bytes internos. Os dois arquivos podem agora ser tratados como recursos extraídos, sem depender de renderização de controles ActiveX.
 
 A verificação de integridade do run 8 confirma SHA-256 do PE antes/depois idêntico ao baseline. Os bytes `.bin` completos permanecem incluídos para permitir auditoria/reextração, e os `.ico`/`.gif` são derivados apenas do conteúdo depois do cabeçalho OLE identificado pelo formato.
+
+
+## AC-TOOL-EVAL-07 — propriedade Icon do formulário (run 50466235385)
+
+O extrator foi ampliado para percorrer também as propriedades do próprio designer Form, além das propriedades dos controles. O run [50466235385](https://github.com/alexoaraujo/sorteio/actions/runs/50466235385) terminou com sucesso; artefato ID `17301101291`, SHA-256 ZIP `849617359838bf05fb6ccfabd6010f8c020477a25523a08fa5e3a02b21c372e2`.
+
+A propriedade `frmVBGuard.Icon` foi extraída como blob Picture de 1086 bytes e conteúdo ICO interno de 1078 bytes. SHA-256 do blob OLE completo: `f5d3fb6496a52d19cd34b871973b924db3f5061871b57fb05b9093b927e5e920`; SHA-256 do ICO interno: `752b8d5bc353d45553d6c65216d5e2b4ffa7d195fa21fcba0bdf47a3370319ac`. O ICO da propriedade Icon é distinto do ICO de `cmdEmail` (mesmo tamanho, conteúdo/hash diferente). A propriedade Icon de `frmConfigura` foi reportada como default e não gerou payload.
+
+O run 9 ainda expôs um defeito de formatação TSV apenas na nova linha form-level (delimitadores escapados literalmente); o conteúdo binário e os hashes foram gravados corretamente. O extrator foi corrigido no commit `95bba5f0e6cb3dafb077e1da1e40b54bf9bc1d29`; a validação final do manifesto corrigido está no run 10 em andamento.
