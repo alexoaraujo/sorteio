@@ -471,3 +471,32 @@ A execução base [50484253447](https://github.com/alexoaraujo/sorteio/actions/r
 As tentativas [50485546513](https://github.com/alexoaraujo/sorteio/actions/runs/50485546513) e [50485621936](https://github.com/alexoaraujo/sorteio/actions/runs/50485621936) foram reexecutadas, mas voltaram a encerrar em falha sem lista de etapas nem logs acessíveis pelo conector (HTTP 404 ao buscar os logs). Não há evidência para atribuir a falha ao código do script, ao Ghidra ou à infraestrutura; tampouco há artefato para conferir o xref. O endereço `004051CC` está confirmado pelo dump bruto, e o script no branch aponta para esse endereço, mas a validação automatizada continua **não verificada**.
 
 **CI status:** BASE_R61_SUCCESS; CORRECTED_TARGET_SOURCE_COMMITTED; FOLLOW-UP_RUNS_FAILED_WITHOUT_DIAGNOSTIC_LOGS; NO_CLAIM_OF_AUTOMATED_XREF_VALIDATION.
+
+
+## AC-R63 — dossiês das rotinas de frmVBGuard e chamadas indiretas
+
+Os dossiês de função do artefato R61 foram examinados após o upload.
+
+### `FUN_0040C730` — caminho de cmdEmail
+
+O dossiê Ghidra confirma três intervalos de corpo: `0040C730–0040CBF1`, `0040CD72–0040CD7E` e `0040CDFD–0040CE52` (1.317 bytes de corpo). A rotina:
+
+- obtém referências de objeto através de `DAT_0040E3CC` e usa slots indiretos `+0x14` e `+0x58`;
+- chama `Ordinal_527`, ainda sem identidade/semântica atribuída;
+- lê controles via slots `+0x314` e `+0x30C`, com chamadas subsequentes ao slot `+0xA0`;
+- compõe texto que inclui o literal `SMTP:`;
+- converte estruturas entre Unicode e ANSI por `__vbaRecUniToAnsi` e `__vbaRecAnsiToUni`;
+- chama `FUN_00405088`, o wrapper que passa o descritor `00405070` a `DllFunctionCall`;
+- se o retorno local de `FUN_00405088` for zero, entra em ramo com `Ordinal_595` e Variants preparados com `0x80020004`.
+
+O dossiê também marca sete chamadas indiretas sem destino resolvido pelo ReferenceManager. O fluxo confirma a dependência do wrapper dinâmico, não a resolução bem-sucedida de uma API MAPI nem o envio de mensagem. O literal `SMTP:` e a preparação de dados não são prova de transmissão.
+
+### `FUN_0040D530` — caminho de cmdImprimir
+
+O corpo é contíguo, `0040D530–0040D5B6`, 135 bytes. A rotina executa uma chamada indireta no slot `+0x2B8` do objeto de controle; em seguida, testa o HRESULT e chama `__vbaHresultCheckObj` em caso negativo. O dossiê não identifica o nome do método nem um destino externo resolvido. Portanto, a descrição permanece “chamada indireta de slot +0x2B8”, sem afirmar que imprimiu ou que invocou um subsistema específico.
+
+### `FUN_0040D200` — ação cmdAcao
+
+O dossiê confirma as escritas condicionais 3/5/4 a partir do índice 0/1/2 e a chamada de slot `+0x704` do controle, seguida de obtenção/associação de objeto `DAT_0040E3CC` e chamada do slot `+0x10`, com checagem de HRESULT. Isso não dá semântica de negócio aos códigos nem confirma operação externa.
+
+**AC-R63 parcial: CMD_EMAIL_DYNAMIC_WRAPPER_CALL_CONFIRMED; CMD_PRINT_SLOT_02B8_CONFIRMED; CMDACAO_SLOT_0704_AND_OBJECT_SLOT_0010_CONFIRMED; METHOD_NAMES_AND_RUNTIME_EFFECTS_UNRESOLVED.**
