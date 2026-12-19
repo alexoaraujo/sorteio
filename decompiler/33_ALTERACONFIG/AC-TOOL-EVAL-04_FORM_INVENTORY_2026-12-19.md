@@ -85,4 +85,20 @@ O script trabalha apenas sobre o texto emitido pelo parser; não executa nem mod
 
 ## Revisão de consistência — tamanhos de payload (run 50463927399)
 
-A releitura do artefato bruto `ac-visualbasic-rs-evaluation` (ID `17300092417`) mostrou que a linha de `form-controls.tsv` para `ImgMeta` registra `binary_size=3159`, não 3143 como constava na versão anterior deste relatório. O texto foi corrigido para 3159. `cmdEmail` permanece com 1123 bytes e `lblInfo` com 165 bytes. Esses números são os tamanhos reportados pelo parser no inventário do formdata; ainda não são uma extração/hash independente dos blobs FRX. A validação binária continua pendente.
+A releitura do artefato bruto `ac-visualbasic-rs-evaluation` (ID `17300092417`) distinguiu duas medidas: `form-controls.tsv` registra o tamanho total do fluxo de propriedades (`cmdEmail` 1123 bytes; `ImgMeta` 3159 bytes), enquanto o valor da propriedade `Picture` tem 1086 bytes para `cmdEmail` e 3143 bytes para `ImgMeta`. A menção de 3143 bytes neste relatório refere-se ao payload Picture, não ao fluxo completo de propriedades.
+
+
+## AC-TOOL-EVAL-05 — extração binária de Picture (run 50466000818)
+
+Foi criado `extract_vb6_form_pictures.rs`, usando a API pública do parser `visualbasic-rs` para percorrer os dois `formdata` e cada propriedade decodificada. A extração escreve os bytes retornados por `PictureData::bytes()` (payload após o DWORD de tamanho, incluindo o cabeçalho OLE de 8 bytes), além de um manifesto com VA, controle, índice, propriedade, offset relativo ao formdata e tamanho.
+
+Run [50466000818](https://github.com/alexoaraujo/sorteio/actions/runs/50466000818), workflow success, artefato ID `17300847553`, SHA-256 ZIP `751a161c7bc47fe66eaad28aee5930a88a8682e7aced74ee4eaeeeb78aa99b4d`. A etapa de extração terminou com `embedded_picture_payloads=2`; o hash do PE antes/depois permaneceu `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`.
+
+| Form | Controle | Offset dentro do formdata | Bytes do payload | SHA-256 |
+|---|---|---:|---:|---|
+| frmVBGuard | cmdEmail | 0x60E | 1086 | `bd00d5c13fa5f256216c89e513437f59834eaca08339c63232926657b0b99bb6` |
+| frmVBGuard | ImgMeta | 0xB37 | 3143 | `201ccaf22e2c994f1ac9ab48bfdbc6909670a18d3a9551f65c6e897e60059b2a` |
+
+O fluxo de propriedades do controle é maior que o payload Picture porque contém os demais bytes do registro e os cabeçalhos/terminadores do formato. Assim, `cmdEmail=1123` e `ImgMeta=3159` no inventário não contradizem os payloads Picture de 1086 e 3143 bytes. O payload ImgMeta contém assinatura `GIF89a` a partir do offset +8 do blob Picture, compatível com o cabeçalho OLE descrito pelo parser. O conteúdo cmdEmail ainda precisa de identificação/decodificação de formato própria; não atribuir BMP/ICO sem validar o formato interno.
+
+**Limite:** foram extraídos os bytes da propriedade Picture embutida no formdata, não um arquivo FRX original autêntico. Não foi feita ativação de ActiveX nem renderização em VB6. A próxima etapa é identificar/decodificar o payload cmdEmail e produzir uma reconstrução FRM/FRX candidata, preservando o blob original e comparando offsets/hash.
