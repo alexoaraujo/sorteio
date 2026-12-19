@@ -98,3 +98,41 @@ O hash de origem registrado em `source-sha256.txt` continua `1aaa6693caee852be32
 | Semântica de negócio dos arrays e dos globais | **Pendente** |
 
 Próximo passo: comparar os seis callsites de `FUN_0040B5D0` com os seus contextos de chamador e identificar a origem dos argumentos; em paralelo, mapear os três blocos de acesso a `0040E054` e seus testes de estado. Não inferir nomes COM pelo offset de vtable.
+
+
+## AC-R55 — callers, objeto global e semântica do relatório de erro
+
+O readback [run 50465793913](https://github.com/alexoaraujo/sorteio/actions/runs/50465793913), artefato ID `17300862192` (ZIP SHA-256 `dd4789d992b4da371c190d5c7d3e0aa30a1e435e400208a343d971b85d88b22c`), concluiu com sucesso. Os seis callsites de `FUN_0040B5D0` foram atribuídos a estas funções Ghidra:
+
+| Callsite | Função chamadora | Relação já conhecida |
+|---|---|---|
+| `004081CA` | `FUN_004071F0` | Click de `frmConfigura.cmdOk` |
+| `00408928` | `FUN_00408430` | Load de `frmConfigura` |
+| `0040A34A` | `FUN_00408BA0` | rotina auxiliar chamada no fluxo de Load |
+| `0040A8A4` | `FUN_0040A5B0` | rotina auxiliar do fluxo de configuração |
+| `0040ABE1` | `FUN_0040AB30` | Click de `optLoto` |
+| `0040AEE1` | `FUN_0040AE30` | Click de `optLotoMania` |
+
+### Identificação estática de DAT_0040E054
+
+O pseudocódigo completo de `FUN_0040B5D0` no mesmo artefato mostra a sequência `if (DAT_0040E054 == 0) __vbaNew2(&DAT_004026E0,&DAT_0040E054)`. O inventário `visualbasic-rs` identifica `004026E0` como o endereço `ObjectInfo` de `frmVBGuard`. Esta correspondência fornece forte evidência de que o objeto guardado em `DAT_0040E054` é uma instância/objeto associado à classe/form `frmVBGuard`; a instância não foi ativada em runtime e não se atribui CLSID/IID adicional.
+
+### Semântica de FUN_0040B5D0
+
+O corpo concatena texto de diagnóstico com rótulos legíveis, incluindo `Controle interno`, `Nome do Procedimento`, `Numero da Linha`, `Data e hora` e `Nome do Computador`. Os dois parâmetros da função são desreferenciados como strings e incorporados aos campos `Controle interno` (`*param_1`) e `Nome do Procedimento` (`*param_2`). A rotina também chama helpers de runtime para compor número de linha, data/hora e nome do computador; os ordinais/helpers ainda não foram renomeados sem resolução individual.
+
+Em seguida, constrói um array Variant via `__vbaRedim`/`__vbaVarCopy` e `Ordinal_601` (rtcArray), com valores vazios, dados globais e literais de identificação/contato do produto. Passa o Variant ao objeto `DAT_0040E054` pelo slot `+0x6F8`; verifica HRESULT e libera o Variant. Depois chama os slots `+0x6FC` (argumento string) e `+0x2B0` (quatro argumentos preparados na pilha), com verificações HRESULT. Os nomes desses três métodos continuam desconhecidos.
+
+**Conclusão funcional limitada:** `FUN_0040B5D0` é uma rotina compartilhada de composição e encaminhamento de dados de diagnóstico/erro para um objeto associado a `frmVBGuard`, chamada tanto por handlers de UI quanto por funções auxiliares. Isto é mais específico que a conclusão anterior de “array Variant passado a objeto COM”, mas não fecha o contrato dos métodos nem o comportamento visual/ação do formulário.
+
+### Estado AC-R55
+
+| Questão | Estado |
+|---|---|
+| Seis callers de `FUN_0040B5D0` | **Mapeados** |
+| Associação de `DAT_0040E054` a ObjectInfo `frmVBGuard` (`004026E0`) | **Forte evidência estática; runtime pendente** |
+| Conteúdo geral do relatório de erro | **Confirmado pelo pseudocódigo e strings** |
+| Argumentos de controle interno/procedimento | **Confirmados como strings fornecidas pelos callers** |
+| Slots `+0x6F8`, `+0x6FC`, `+0x2B0` | **Sequência e HRESULTs confirmados; nomes pendentes** |
+
+Próxima etapa: reconciliar os argumentos dos seis callers e mapear os campos do array Variant para os parâmetros efetivos do objeto `frmVBGuard`; depois, analisar os métodos/handlers do próprio formulário sem inferir nomes a partir dos offsets de vtable.
