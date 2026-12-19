@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/REA-AlteraConfig-Ghidra.yml'
       - 'decompiler/utilitários/AlteraConfig.exe'
+      - 'decompiler/33_ALTERACONFIG/ACReadback49.java'
 
 permissions:
   contents: read
@@ -174,6 +175,24 @@ jobs:
           test -s "$out/targets.tsv"
           test -s "$out/references.tsv"
           test -s "$out/AC-R48-readback-complete.txt"
+
+      - name: Focused AC-R49 event-sink record and registration-root scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig/ac-r49"
+          mkdir -p "$out" "${RUNNER_TEMP}/ac-r49-project"
+          expected='1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1'
+          actual="$(sha256sum "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" | cut -d' ' -f1)"
+          test "$actual" = "$expected"
+          "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless" "${RUNNER_TEMP}/ac-r49-project" AC_R49 \\
+            -import "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" \\
+            -scriptPath "$GITHUB_WORKSPACE/decompiler/33_ALTERACONFIG" \\
+            -postScript ACReadback49.java "$out" \\
+            -deleteProject
+          test -s "$out/target-references.tsv"
+          test -s "$out/pointer-hits.tsv"
+          test -s "$out/AC-R49-readback-complete.txt"
 
       - name: Capture focused function dossiers
         shell: bash
