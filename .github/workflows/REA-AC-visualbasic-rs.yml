@@ -42,6 +42,14 @@ jobs:
         continue-on-error: true
         run: |
           (cd tool-src && cargo run --locked --release --example dump -- "$GITHUB_WORKSPACE/decompiler/utilitários/AlteraConfig.exe") 2>&1 | tee parser-output.txt
+      - name: Compare extracted event sinks with AC baseline
+        if: always()
+        run: |
+          if [ -s parser-output.txt ]; then
+            python3 decompiler/33_ALTERACONFIG/compare_vb6_event_sinks.py --input parser-output.txt --output event-comparison.tsv --summary event-comparison.json
+          else
+            echo '{"conclusion":"PARSER_OUTPUT_MISSING"}' > event-comparison.json
+          fi
       - name: Verify original PE unchanged
         if: always()
         run: |
@@ -57,5 +65,7 @@ jobs:
             tool-commit.txt
             build.log
             parser-output.txt
+            event-comparison.tsv
+            event-comparison.json
           if-no-files-found: warn
           retention-days: 30
