@@ -105,3 +105,16 @@ O fluxo de propriedades do controle é maior que o payload Picture porque conté
 
 
 A validação do ICO foi feita sobre os bytes extraídos no run 50466000818: após o cabeçalho OLE de 8 bytes, o diretório ICO informa duas imagens e os limites de ambos os recursos permanecem dentro do payload. Hash do ICO interno (bytes após os 8 bytes OLE): `8cc2a1a89bad2dafbb07ef917886edc564b3e3ac86a3db626783ffa392107583` (1078 bytes). O GIF interno de ImgMeta tem 3135 bytes, começa com `GIF89a` e SHA-256 `bb1df0fa7a793a7c56cf3f2f163c8481e813821e9459bd2dfd82d873ab09f632`. O blob Picture original completo permanece preservado em paralelo com os hashes já listados.
+
+## AC-TOOL-EVAL-06 — exportação dos formatos internos (run 50466141403)
+
+O extrator foi ampliado para manter o blob Picture original e exportar também o conteúdo interno após o cabeçalho OLE de 8 bytes quando a assinatura é reconhecida. Run [50466141403](https://github.com/alexoaraujo/sorteio/actions/runs/50466141403), artifact ID `17301047346`, SHA-256 ZIP `31c0df65a1488d20adffe998470881e0821fe20590fab777eb911892d11d9290`. O artefato contém os dois blobs originais (`.bin`) e os arquivos decodificados `.ico` e `.gif`, além de manifesto e hashes.
+
+| Controle | Formato interno | Tamanho | SHA-256 |
+|---|---|---:|---|
+| cmdEmail | ICO | 1078 | `8cc2a1a89bad2dafbb07ef917886edc564b3e3ac86a3db626783ffa392107583` |
+| ImgMeta | GIF89a | 3135 | `bb1df0fa7a793a7c56cf3f2f163c8481e813821e9459bd2dfd82d873ab09f632` |
+
+O ICO foi validado estruturalmente: cabeçalho `00 00 01 00`, duas entradas; imagem 32×32 com 744 bytes no offset 38 e imagem 16×16 com 296 bytes no offset 782, ambas terminando dentro dos 1078 bytes do arquivo. O GIF inicia com `GIF89a` e preserva os 3135 bytes internos. Os dois arquivos podem agora ser tratados como recursos extraídos, sem depender de renderização de controles ActiveX.
+
+A verificação de integridade do run 8 confirma SHA-256 do PE antes/depois idêntico ao baseline. Os bytes `.bin` completos permanecem incluídos para permitir auditoria/reextração, e os `.ico`/`.gif` são derivados apenas do conteúdo depois do cabeçalho OLE identificado pelo formato.
