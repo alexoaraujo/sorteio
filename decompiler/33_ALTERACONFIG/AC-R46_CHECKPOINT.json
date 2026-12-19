@@ -1,0 +1,76 @@
+{
+  "milestone": "AC-R46",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "base_checkpoint": "decompiler/33_ALTERACONFIG/AC-R45_CHECKPOINT.json",
+  "source_blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+  "findings": {
+    "pe": {
+      "size": 65536,
+      "machine": "0x014C",
+      "image_base": "0x00400000",
+      "sections": [
+        {
+          "name": ".text",
+          "virtual_address": "0x1000",
+          "virtual_size": 53140,
+          "raw_pointer": "0x1000",
+          "raw_size": 53248
+        },
+        {
+          "name": ".data",
+          "virtual_address": "0xE000",
+          "virtual_size": 4824,
+          "raw_pointer": "0xE000",
+          "raw_size": 4096
+        },
+        {
+          "name": ".rsrc",
+          "virtual_address": "0x10000",
+          "virtual_size": 2316,
+          "raw_pointer": "0xF000",
+          "raw_size": 4096
+        }
+      ]
+    },
+    "project_info_field": {
+      "rva": "0x24BC",
+      "file_offset": "0x24BC",
+      "bytes": "08 E0 40 00 B6 1A 40 00 00 E0 40 00",
+      "dword": "0x0040E008",
+      "validated": true
+    },
+    "globals": {
+      "base_va": "0x0040E008",
+      "variant_offset": "0x30",
+      "variant_va": "0x0040E038",
+      "consumer": "PENDING",
+      "full_layout": "PARTIAL"
+    },
+    "runtime": {
+      "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+      "historical_project_run": 49293726999,
+      "historical_project_artifact_id": 16754611361,
+      "historical_project_artifact_sha256": "6d72259e649b3ffd6aaa969d91fdbc7b9f2a8ba1e3265ee2edd55896d18b738c",
+      "function_660C9A43": "NOT_EXTRACTED_IN_AC_R46",
+      "callback_binder": "PENDING"
+    },
+    "slot_710": {
+      "dispatcher": "PENDING",
+      "variant_consumer": "PENDING"
+    }
+  },
+  "preservation": {
+    "binary_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "com_activated": false,
+    "sql_connected": false,
+    "registry_accessed": false
+  },
+  "semantic_equivalence": false,
+  "report": "decompiler/33_ALTERACONFIG/AC-R46_VALIDACAO_PROJECTINFO_E_TRIAGEM_RUNTIME_2026-12-19.md",
+  "next": "AC-R47: extract/verify pinned Ghidra project and perform focused readback for EVENT_SINK wrapper/binder routines and thunk xrefs; expand ProjectInfo fields only through demonstrated consumers."
+}
