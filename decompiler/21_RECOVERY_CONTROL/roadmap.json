@@ -847,7 +847,14 @@
       "frmConfigura_nonnull_control_callbacks": 3,
       "frmConfigura_form_entry_callback": "NULL",
       "frmConfigura_slot_710_method_thunk": "0x00403C86",
-      "rev32_aa_source": "decompiler/33_ALTERACONFIG/REV32_AA_ENUMERACAO_CALLBACKS_EVENT_SINKS.md"
+      "rev32_aa_source": "decompiler/33_ALTERACONFIG/REV32_AA_ENUMERACAO_CALLBACKS_EVENT_SINKS.md",
+      "runtime_disassembly_artifact_id": 16752856066,
+      "runtime_disassembly_artifact_sha256": "20b4e31829e102b8034219799e8adfb708fb1a37f0cc228cb7c5ae26b636eab2",
+      "runtime_contracts_artifact_id": 16753225635,
+      "runtime_contracts_artifact_sha256": "53a6c10861e50ed39794080e5dea5c5630a3455cecd1f2c3ecd657fea89cb4b9",
+      "vbaVarMove_ordinal": 145,
+      "vbaVarMove_va": "0x66106B2E",
+      "vbaVarMove_semantics": "MOVE_OWNERSHIP_SOURCE_TO_DESTINATION"
     }
   },
   "parallel_execution": {
