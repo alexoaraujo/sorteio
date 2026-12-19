@@ -1,0 +1,42 @@
+{
+  "milestone": "AC-R39",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "script": "decompiler/33_ALTERACONFIG/alteraconfig_graph.py",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "graph": {
+    "indirect_edges": 297,
+    "indirect_calls": 192,
+    "indirect_jumps": 105,
+    "owned_agreement_edges": 198,
+    "owned_agreement_calls": 192,
+    "memory_slot_call_candidates": 110,
+    "register_call_candidates": 82,
+    "confirmed_receivers": 0,
+    "receiver_status": "unresolved",
+    "semantic_equivalence": false
+  },
+  "class_slot": {
+    "class": "frmConfigura",
+    "slot": "0x710",
+    "body_va": "0x0040B130",
+    "static_resolution": "CONFIRMED",
+    "runtime_caller": "PENDING"
+  },
+  "variant": {
+    "global": "0x0040E038",
+    "producer": "0x0040B130",
+    "publish": "0x0040B58E",
+    "consumer": "PENDING"
+  },
+  "next": "AC-R40 inspect class metadata/stubs and track base registers for indirect memory candidates",
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "registry_accessed": false
+  }
+}
