@@ -23,43 +23,43 @@
     },
     "callback_routes": [
       {
-        "table_entry": "004035B4",
+        "table_entry": "004035B8",
         "thunk": "00403C6C",
         "target": "0040AB30",
         "source_name": "optLoto_Click"
       },
       {
-        "table_entry": "0040379C",
+        "table_entry": "004037A8",
         "thunk": "00403C79",
         "target": "0040AE30",
         "source_name": "optLotoMania_Click"
       },
       {
-        "table_entry": "004031F8",
+        "table_entry": "00403200",
         "thunk": "00403C8E",
         "target": "0040B130",
         "source_name": "Proc_0_6_40B130"
       },
       {
-        "table_entry": "00403874",
+        "table_entry": "00403884",
         "thunk": "00403C38",
         "target": "004071F0",
         "source_name": "cmdOk_Click"
       },
       {
-        "table_entry": "00402B20",
+        "table_entry": "00402B2C",
         "thunk": "00402D24",
         "target": "0040C730",
         "source_name": "not named in frmConfigura source"
       },
       {
-        "table_entry": "00402954",
+        "table_entry": "00402960",
         "thunk": "00402D3E",
         "target": "0040D200",
         "source_name": "not named in frmConfigura source"
       },
       {
-        "table_entry": "00402CD4",
+        "table_entry": "00402CE0",
         "thunk": "00402D65",
         "target": "0040D530",
         "source_name": "not named in frmConfigura source"
