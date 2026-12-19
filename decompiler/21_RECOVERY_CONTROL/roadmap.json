@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-19",
-  "observed_commit": "02ee73e2d57f86e3851aae879b4ef44c9b3c1b0e",
+  "observed_commit": "7b29f7ff5dd6203a671067587d1751282c4a4e74",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -1320,8 +1320,8 @@
         "report": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
         "checkpoint": "decompiler/33_ALTERACONFIG/AC-R30_CHECKPOINT.json",
         "source_blob": "e65476180c7f320999b7c5a81c7363555dad4e5c",
-        "property_array_entries": 19,
-        "property_array_index_range": "0..18",
+        "property_array_entries": 20,
+        "property_array_index_range": "0..19",
         "confirmed_named_fields": {
           "0x48": "AbreDialogoImpressao",
           "0x4C": "ImprimeNotaAbaixoColorida",
@@ -1342,7 +1342,71 @@
           "trace Variant global 0x0040E038 consumer/interpreter",
           "whole-image indirect access scan for fields +0x48..+0x54",
           "avoid conflating control vtable slot +0x54 at 0x0040885E with object field +0x54"
-        ]
+        ],
+        "property_pairs": [
+          [
+            "Nm_Server",
+            "0x34",
+            0,
+            1
+          ],
+          [
+            "Nm_Database",
+            "0x38",
+            2,
+            3
+          ],
+          [
+            "User",
+            "0x3C",
+            4,
+            5
+          ],
+          [
+            "Password",
+            "0x40",
+            6,
+            7
+          ],
+          [
+            "StrConexao",
+            "0x44",
+            8,
+            9
+          ],
+          [
+            "AbreDialogoImpressao",
+            "0x48",
+            10,
+            11
+          ],
+          [
+            "ImprimeNotaAbaixoColorida",
+            "0x4C",
+            12,
+            13
+          ],
+          [
+            "PathFotos",
+            "0x50",
+            14,
+            15
+          ],
+          [
+            "LayOutPlano",
+            "0x54",
+            16,
+            17
+          ],
+          [
+            "Cd_Cliente",
+            "0x58",
+            18,
+            19
+          ]
+        ],
+        "array_bounds_correction": "__vbaRedim upper bound 0x13 and initialization of element 19 establish 20 elements, not 19",
+        "report_correction": "AC-R30.1 corrects the prior element-count error; array contains ten name/address pairs"
       }
     },
     "VideoBingo.dll": {
