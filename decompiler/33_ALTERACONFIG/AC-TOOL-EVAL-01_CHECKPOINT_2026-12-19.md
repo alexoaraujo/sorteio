@@ -113,3 +113,18 @@ Script: `compare_vb6_event_sinks.py`. Script Ghidra de confirmação: `ACReadbac
 
 - Script `ACReadback53.java` e etapa AC-R53 foram adicionados ao workflow oficial.
 - Run Ghidra [50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450) já passou instalação/verificação Ghidra 12.2, readiness do provider, import PE e análises R48/R49; ainda está processando R50 antes de R53.
+
+
+## Inventário automatizado publicado
+
+- Parser run [50463927399](https://github.com/alexoaraujo/sorteio/actions/runs/50463927399): sucesso.
+- Artefato 17300092417 contém form-controls.tsv/json.
+- 35 linhas formdata, 33 controles distintos; frmConfigura 24 controles, frmVBGuard 9 nomes-base (incluindo cmdAcao como array indexado).
+- Documento: [AC-TOOL-EVAL-04](AC-TOOL-EVAL-04_FORM_INVENTORY_2026-12-19.md).
+
+## Situação AC-R53
+
+- Primeira tentativa [50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450) falhou na compilação do script (assinatura errada de getInstructionAfter); R48/R49/R50 concluíram.
+- Corrigido ACReadback53.java para passar ins.getAddress().
+- Reruns: [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447) e [50464019549](https://github.com/alexoaraujo/sorteio/actions/runs/50464019549), em andamento.
+- Não confirmar os dois Load antes de ler o artefato Ghidra corrigido.
