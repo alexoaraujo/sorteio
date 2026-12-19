@@ -73,6 +73,15 @@ A auditoria REV32-AA enumerou as 25 entradas de controles de frmConfigura e os 2
 
 **Resultado:** `Proc_0_6_40B130` não é callback individual de nenhum dos 25 controles conhecidos, nem callback do registro `Form` nessa tabela. Isso não exclui um evento de formulário registrado por outro descritor/runtime ou um método chamado por outro dispatcher.
 
+
+## 4-B. Semântica do helper runtime `__vbaVarMove`
+
+A DLL runtime usada na revisão foi analisada pelo artefato `recovery-MSVBVM60.DLL-disassembly` (ID 16752856066; SHA-256 `20b4e31829e102b8034219799e8adfb708fb1a37f0cc228cb7c5ae26b636eab2`) e pelo contrato de exports (ID 16753225635; SHA-256 `53a6c10861e50ed39794080e5dea5c5630a3455cecd1f2c3ecd657fea89cb4b9`).
+
+O export `__vbaVarMove` é ordinal 145, RVA `0x106B2E`, VA `0x66106B2E`. Seu corpo coloca ECX em ESI (destino) e EDX em EDI (origem), trata/libera o conteúdo anterior do destino conforme o tipo Variant, copia os campos do Variant de origem para o destino e zera o tipo da origem (`[EDI]=0`) antes de retornar. Portanto, a chamada em `0x0040B58E` é uma **transferência de propriedade/movimentação do Variant local para o global**, não uma rotina que procure ou execute um consumidor.
+
+**Resultado:** o helper runtime confirma a natureza de publicação do valor em `0x0040E038`; não fornece evidência de leitura posterior nem de invocação de `Proc_0_6_40B130`.
+
 ## 5. Conclusões e estado
 
 | Pergunta | Estado AC-R42 |
