@@ -630,7 +630,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "AC-R34: procedure descriptor/dispatcher for Proc_0_6_40B130 and independent readers/writers +0x48/+0x4C; AC-R35 PathFotos +0x50; AC-R36 LayOutPlano +0x54; AC-R37 runtime cross-check; AC-R38 consolidate frmConfigura",
+    "next": "AC-R41: resolve frmConfigura+0x300 and frmVBGuard+0x704; trace frmConfigura+0x710 and indirect consumer of Variant global 0x0040E038.",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -789,6 +789,30 @@
       "procedure_invoker": "PENDING",
       "report": "decompiler/33_ALTERACONFIG/AC-R33_CONSTRUTOR_VARIANT_E_PROVENIENCIA_CAMPOS_2026-12-19.md",
       "checkpoint": "decompiler/33_ALTERACONFIG/AC-R33_CHECKPOINT.json"
+    },
+    "ac_r40": {
+      "state": "PARTIAL",
+      "report": "decompiler/33_ALTERACONFIG/AC-R40_RASTREAMENTO_BASE_VTABLE_E_SLOTS_2026-12-19.md",
+      "checkpoint": "decompiler/33_ALTERACONFIG/AC-R40_CHECKPOINT.json",
+      "script": "decompiler/33_ALTERACONFIG/audit_ac_r40.py",
+      "source_artifact_id": 16800562688,
+      "source_artifact_sha256": "1f7586b434fb06099adb48d95bf7296a228792b376036ec8ed877ca0f48d862a",
+      "disassembly_artifact_id": 16797424078,
+      "disassembly_artifact_sha256": "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b",
+      "indirect_memory_call_candidates": 110,
+      "vtable_base_loads_confirmed": 110,
+      "confirmed_exact_receiver_methods": 14,
+      "confirmed_receivers_in_baseline_graph": 0,
+      "frmConfigura_slot_300": "CONTROL_ACCESSOR_TARGET_UNRESOLVED",
+      "frmConfigura_slot_6F8": "CRIPTO",
+      "frmConfigura_slot_704": "Proc_0_5_408BA0",
+      "frmConfigura_slot_710": "CALLER_PENDING",
+      "frmVBGuard_slot_304": "cmdEmail",
+      "frmVBGuard_slot_6F8": "SetProgrammerData",
+      "frmVBGuard_slot_6FC": "ErrDetails",
+      "frmVBGuard_slot_704": "PENDING",
+      "variant_0040E038_consumer": "PENDING",
+      "semantic_equivalence": false
     }
   },
   "parallel_execution": {
@@ -2186,7 +2210,8 @@
     "ac_r36": "decompiler/33_ALTERACONFIG/AC-R36_CHECKPOINT.json",
     "ac_r37": "decompiler/33_ALTERACONFIG/AC-R37_CHECKPOINT.json",
     "ac_r38": "decompiler/33_ALTERACONFIG/AC-R38_CHECKPOINT.json",
-    "ac_r39": "decompiler/33_ALTERACONFIG/AC-R39_CHECKPOINT.json"
+    "ac_r39": "decompiler/33_ALTERACONFIG/AC-R39_CHECKPOINT.json",
+    "ac_r40": "decompiler/33_ALTERACONFIG/AC-R40_CHECKPOINT.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
