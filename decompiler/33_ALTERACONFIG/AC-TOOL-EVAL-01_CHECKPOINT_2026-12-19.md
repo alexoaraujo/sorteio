@@ -135,3 +135,12 @@ Script: `compare_vb6_event_sinks.py`. Script Ghidra de confirmação: `ACReadbac
 - [AC-R53-PRELIM](AC-R53_PRELIM_LOAD_TARGETS_2026-12-19.md) registra os corpos decompilados de 00408430 e 0040D5C0 no artefato Ghidra anterior.
 - 0040D5C0 contém as referências textuais WIN.INI / MAPI / MAIL e chamadas de métodos COM por vtable; é compatível com rotina de inicialização/configuração, mas não confirma a ligação da célula Load.
 - Os xrefs de 00403C45 e 00402D72 continuam pendentes do AC-R53 corrigido.
+
+
+## AC-R53 readback executado
+
+Run [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447):
+- Ghidra 12.2/provider, PE import, overview, decompile-all e AC-R48/R49/R50 concluídos.
+- AC-R53 concluído com sucesso após correção do iterator.
+- Os três outputs load-candidates.tsv, load-xrefs.tsv e load-disassembly.tsv foram criados e passaram os testes de existência do workflow.
+- O job ainda estava capturando os dossiers finais quando este checkpoint foi atualizado; aguardar artifact para interpretar xrefs e disassembly.
