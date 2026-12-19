@@ -1,0 +1,26 @@
+C:\Users\LAMACCHIA\Desktop\AlterarConfig\AlteraConfig\AlteraConfig.exe
+
+Compiled to Native Code
+
+Object: frmConfigura
+Private Sub optLoto_Click() Address: 40AB30
+Private Sub Form_Load() Address: 408430
+Private Sub optLotoMania_Click() Address: 40AE30
+Private Sub cmdOk_Click() Address: 4071F0
+Public Function CRIPTO(s, xave) Address: 40A5B0
+Private Sub Proc_0_5_408BA0 Address: 408BA0
+Private Sub Proc_0_6_40B130 Address: 40B130
+
+Object: modVBGuard
+Private Sub Proc_1_0_40B5D0(arg_C) Address: 40B5D0
+Private Sub Proc_1_1_40C150 Address: 40C150
+Private Sub Proc_1_2_40C2C0 Address: 40C2C0
+
+Object: frmVBGuard
+Private Sub cmdAcao_Click(Index As Integer) Address: 40D200
+Private Sub cmdEmail_Click() Address: 40C730
+Private Sub Form_Load() Address: 40D5C0
+Private Sub cmdImprimir_Click() Address: 40D530
+Public Sub SetProgrammerData(data) Address: 40D330
+Public Property Let ErrDetails(arg_C) Address: 40D470
+Private Sub Proc_2_6_40CE80(arg_C) Address: 40CE80

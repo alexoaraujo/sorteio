@@ -1,0 +1,112 @@
+## Decompiler
+
+Public Sub SetProgrammerData(data) '40D330
+  loc_0040D394: var_28 = data(data)
+  loc_0040D3B4: global_52 = data(data)
+  loc_0040D3EF: var_28 = data(1)
+  loc_0040D40F: global_56 = data(1)
+  loc_0040D42C: GoTo loc_0040D441
+  loc_0040D440: Exit Sub
+  loc_0040D441: ' Referenced from: 0040D42C
+End Sub
+
+## Disassembler
+
+  loc_0040D330: push ebp
+  loc_0040D331: mov ebp, esp
+  loc_0040D333: sub esp, 0000000Ch
+  loc_0040D336: push 00401AB6h ; __vbaExceptHandler
+  loc_0040D33B: mov eax, fs:[00000000h]
+  loc_0040D341: push eax
+  loc_0040D342: mov fs:[00000000h], esp
+  loc_0040D349: sub esp, 0000003Ch
+  loc_0040D34C: push ebx
+  loc_0040D34D: push esi
+  loc_0040D34E: push edi
+  loc_0040D34F: mov var_C, esp
+  loc_0040D352: mov var_8, 00401A78h
+  loc_0040D359: xor edi, edi
+  loc_0040D35B: mov var_4, edi
+  loc_0040D35E: mov esi, arg_8
+  loc_0040D361: push esi
+  loc_0040D362: mov eax, [esi]
+  loc_0040D364: call [eax+00000004h]
+  loc_0040D367: sub esp, 00000010h
+  loc_0040D36A: mov ecx, 00000002h
+  loc_0040D36F: mov edx, esp
+  loc_0040D371: mov var_18, edi
+  loc_0040D374: mov var_28, edi
+  loc_0040D377: mov edi, var_34
+  loc_0040D37A: mov [edx], ecx
+  loc_0040D37C: mov ebx, var_2C
+  loc_0040D37F: xor eax, eax
+  loc_0040D381: push 00000001h
+  loc_0040D383: mov [edx+00000004h], edi
+  loc_0040D386: lea ecx, var_28
+  loc_0040D389: mov [edx+00000008h], eax
+  loc_0040D38C: mov eax, arg_C
+  loc_0040D38F: push eax
+  loc_0040D390: push ecx
+  loc_0040D391: mov [edx+0000000Ch], ebx
+  loc_0040D394: call [00401090h] ; __vbaVarIndexLoad
+  loc_0040D39A: add esp, 0000001Ch
+  loc_0040D39D: push eax
+  loc_0040D39E: call [00401024h] ; __vbaStrVarMove
+  loc_0040D3A4: mov edx, eax
+  loc_0040D3A6: lea ecx, var_18
+  loc_0040D3A9: call [004011ACh] ; __vbaStrMove
+  loc_0040D3AF: mov edx, eax
+  loc_0040D3B1: lea ecx, [esi+00000034h]
+  loc_0040D3B4: call [00401164h] ; __vbaStrCopy
+  loc_0040D3BA: lea ecx, var_18
+  loc_0040D3BD: call [004011CCh] ; __vbaFreeStr
+  loc_0040D3C3: lea ecx, var_28
+  loc_0040D3C6: call [00401020h] ; __vbaFreeVar
+  loc_0040D3CC: sub esp, 00000010h
+  loc_0040D3CF: mov ecx, 00000002h
+  loc_0040D3D4: mov edx, esp
+  loc_0040D3D6: mov eax, 00000001h
+  loc_0040D3DB: push eax
+  loc_0040D3DC: mov [edx], ecx
+  loc_0040D3DE: lea ecx, var_28
+  loc_0040D3E1: mov [edx+00000004h], edi
+  loc_0040D3E4: mov [edx+00000008h], eax
+  loc_0040D3E7: mov eax, arg_C
+  loc_0040D3EA: push eax
+  loc_0040D3EB: push ecx
+  loc_0040D3EC: mov [edx+0000000Ch], ebx
+  loc_0040D3EF: call [00401090h] ; __vbaVarIndexLoad
+  loc_0040D3F5: add esp, 0000001Ch
+  loc_0040D3F8: push eax
+  loc_0040D3F9: call [00401024h] ; __vbaStrVarMove
+  loc_0040D3FF: mov edx, eax
+  loc_0040D401: lea ecx, var_18
+  loc_0040D404: call [004011ACh] ; __vbaStrMove
+  loc_0040D40A: mov edx, eax
+  loc_0040D40C: lea ecx, [esi+00000038h]
+  loc_0040D40F: call [00401164h] ; __vbaStrCopy
+  loc_0040D415: lea ecx, var_18
+  loc_0040D418: call [004011CCh] ; __vbaFreeStr
+  loc_0040D41E: lea ecx, var_28
+  loc_0040D421: call [00401020h] ; __vbaFreeVar
+  loc_0040D427: push 0040D442h
+  loc_0040D42C: jmp 0040D441h
+  loc_0040D42E: lea ecx, var_18
+  loc_0040D431: call [004011CCh] ; __vbaFreeStr
+  loc_0040D437: lea ecx, var_28
+  loc_0040D43A: call [00401020h] ; __vbaFreeVar
+  loc_0040D440: ret
+  loc_0040D441: ret
+  loc_0040D442: mov eax, arg_8
+  loc_0040D445: push eax
+  loc_0040D446: mov edx, [eax]
+  loc_0040D448: call [edx+00000008h]
+  loc_0040D44B: mov eax, var_4
+  loc_0040D44E: mov ecx, var_14
+  loc_0040D451: pop edi
+  loc_0040D452: pop esi
+  loc_0040D453: mov fs:[00000000h], ecx
+  loc_0040D45A: pop ebx
+  loc_0040D45B: mov esp, ebp
+  loc_0040D45D: pop ebp
+  loc_0040D45E: retn 0008h

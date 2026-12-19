@@ -1,0 +1,22 @@
+## Referencia
+Code -> frmConfigura -> Proc_0_5_408BA0
+0040AB30: frmConfigura.optLoto_Click_40AB30
+00408430: frmConfigura.Form_Load_408430
+0040AE30: frmConfigura.optLotoMania_Click_40AE30
+
+Code -> modVBGuard -> Proc_1_0_40B5D0
+0040AB30: frmConfigura.optLoto_Click_40AB30
+00408430: frmConfigura.Form_Load_408430
+0040AE30: frmConfigura.optLotoMania_Click_40AE30
+004071F0: frmConfigura.cmdOk_Click_4071F0
+0040A5B0: frmConfigura.CRIPTO_40A5B0
+00408BA0: frmConfigura.Proc_0_5_408BA0
+
+Code -> modVBGuard -> Proc_1_1_40C150
+modVBGuard.Proc_1_0_40B5D0
+
+Code -> modVBGuard -> Proc_1_2_40C2C0
+modVBGuard.Proc_1_0_40B5D0
+
+Code -> frmVBGuard -> Proc_2_6_40CE80
+frmVBGuard.cmdAcao_Click_40D200

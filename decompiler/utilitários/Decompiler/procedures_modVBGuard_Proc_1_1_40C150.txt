@@ -1,0 +1,30 @@
+## Decompiler
+
+Private Sub Proc_1_1_40C150
+  loc_0040C1C8: var_18 = String(255, Chr$(0))
+  loc_0040C1F7: var_8010 = GetComputerName(var_18, &HFF)
+  loc_0040C20A: var_8018 = var_20
+  loc_0040C257: var_1C = Left$(var_18, InStr(1, var_18, Chr$(0), 0)(-1))
+  loc_0040C262: GoTo loc_0040C290
+  loc_0040C268: If var_4 Then
+  loc_0040C273: End If
+  loc_0040C28F: Exit Sub
+  loc_0040C290: ' Referenced from: 0040C262
+End Sub
+
+## Disassembler
+
+Private Sub Proc_1_1_40C150
+  loc_0040C1C8: var_18 = String(255, Chr$(0))
+  loc_0040C1F7: var_8010 = GetComputerName(var_18, &HFF)
+  loc_0040C20A: var_8018 = var_20
+  loc_0040C257: var_1C = Left$(var_18, InStr(1, var_18, Chr$(0), 0)(-1))
+  loc_0040C262: GoTo loc_0040C290
+  loc_0040C268: If var_4 Then
+  loc_0040C273: End If
+  loc_0040C28F: Exit Sub
+  loc_0040C290: ' Referenced from: 0040C262
+End Sub
+
+# Referenced
+modVBGuard.Proc_1_0_40B5D0

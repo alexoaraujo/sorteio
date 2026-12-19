@@ -1,0 +1,330 @@
+## Decompiler
+Private Sub Proc_0_6_40B130
+  loc_0040B1DE: ReDim var_24(0 To 19)
+  loc_0040B20E: var_24 = "Nm_Server"
+  loc_0040B220: var_3C = global_52
+  loc_0040B268: var_24 = "Nm_Database"
+  loc_0040B270: var_5C = global_56
+  loc_0040B2B3: var_24 = "User"
+  loc_0040B2C0: var_7C = global_60
+  loc_0040B30D: var_24 = "Password"
+  loc_0040B317: var_9C = global_64
+  loc_0040B366: var_24 = "StrConexao"
+  loc_0040B36E: var_BC = global_68
+  loc_0040B3C3: var_24 = "AbreDialogoImpressao"
+  loc_0040B3D0: var_DC = global_72
+  loc_0040B420: var_24 = "ImprimeNotaAbaixoColorida"
+  loc_0040B42A: var_FC = global_76
+  loc_0040B47D: var_24 = "PathFotos"
+  loc_0040B485: var_11C = global_80
+  loc_0040B4DA: var_24 = "LayOutPlano"
+  loc_0040B4E7: var_13C = global_84
+  loc_0040B53F: var_15C = global_88
+  loc_0040B58E: global_0040E038 = Array("Cd_Cliente")
+  loc_0040B599: GoTo loc_0040B5B1
+  loc_0040B5B0: Exit Sub
+  loc_0040B5B1: ' Referenced from: 0040B599
+End Sub
+
+## Disassembler
+Private Sub Proc_0_6_40B130
+  loc_0040B130: push ebp
+  loc_0040B131: mov ebp, esp
+  loc_0040B133: sub esp, 00000008h
+  loc_0040B136: push 00401AB6h ; __vbaExceptHandler
+  loc_0040B13B: mov eax, fs:[00000000h]
+  loc_0040B141: push eax
+  loc_0040B142: mov fs:[00000000h], esp
+  loc_0040B149: sub esp, 0000015Ch
+  loc_0040B14F: push ebx
+  loc_0040B150: push esi
+  loc_0040B151: push edi
+  loc_0040B152: mov var_8, esp
+  loc_0040B155: mov var_4, 004019B0h
+  loc_0040B15C: xor esi, esi
+  loc_0040B15E: lea eax, var_24
+  loc_0040B161: push esi
+  loc_0040B162: push 00000013h
+  loc_0040B164: push 00000001h
+  loc_0040B166: push esi
+  loc_0040B167: push eax
+  loc_0040B168: push 00000010h
+  loc_0040B16A: push 00000880h
+  loc_0040B16F: mov var_20, esi
+  loc_0040B172: mov var_24, esi
+  loc_0040B175: mov var_34, esi
+  loc_0040B178: mov var_44, esi
+  loc_0040B17B: mov var_54, esi
+  loc_0040B17E: mov var_64, esi
+  loc_0040B181: mov var_74, esi
+  loc_0040B184: mov var_84, esi
+  loc_0040B18A: mov var_94, esi
+  loc_0040B190: mov var_A4, esi
+  loc_0040B196: mov var_B4, esi
+  loc_0040B19C: mov var_C4, esi
+  loc_0040B1A2: mov var_D4, esi
+  loc_0040B1A8: mov var_E4, esi
+  loc_0040B1AE: mov var_F4, esi
+  loc_0040B1B4: mov var_104, esi
+  loc_0040B1BA: mov var_114, esi
+  loc_0040B1C0: mov var_124, esi
+  loc_0040B1C6: mov var_134, esi
+  loc_0040B1CC: mov var_144, esi
+  loc_0040B1D2: mov var_154, esi
+  loc_0040B1D8: mov var_164, esi
+  loc_0040B1DE: call [004010E4h] ; __vbaRedim
+                ReDim var_24(0 To 19)
+  loc_0040B1E4: mov eax, var_24
+  loc_0040B1E7: mov var_2C, 004041DCh ; "Nm_Server"
+  loc_0040B1EE: mov var_34, 00000008h
+  loc_0040B1F5: add esp, 0000001Ch
+  loc_0040B1F8: mov ecx, [eax+00000014h]
+  loc_0040B1FB: lea edx, var_34
+  loc_0040B1FE: shl ecx, 04h
+  loc_0040B201: mov edi, ecx
+  loc_0040B203: mov ecx, [eax+0000000Ch]
+  loc_0040B206: sub ecx, edi
+  loc_0040B208: mov edi, [0040119Ch] ; __vbaVarCopy
+  loc_0040B20E: call edi
+                var_24 = "Nm_Server"
+  loc_0040B210: mov ebx, arg_8
+  loc_0040B213: mov eax, var_24
+  loc_0040B216: mov var_44, 00004008h
+  loc_0040B21D: lea edx, [ebx+00000034h]
+  loc_0040B220: mov var_3C, edx
+                var_3C = global_52
+  loc_0040B223: mov ecx, [eax+00000014h]
+  loc_0040B226: shl ecx, 04h
+  loc_0040B229: mov var_16C, ecx
+  loc_0040B22F: mov ecx, [eax+0000000Ch]
+  loc_0040B232: mov eax, var_16C
+  loc_0040B238: lea edx, var_44
+  loc_0040B23B: sub ecx, eax
+  loc_0040B23D: add ecx, 00000010h
+  loc_0040B240: call [004010ACh] ; __vbaVarZero
+  loc_0040B246: mov eax, var_24
+  loc_0040B249: mov ecx, 00000002h
+  loc_0040B24E: mov var_4C, 004041F4h ; "Nm_Database"
+  loc_0040B255: mov var_54, 00000008h
+  loc_0040B25C: sub ecx, [eax+00000014h]
+  loc_0040B25F: lea edx, var_54
+  loc_0040B262: shl ecx, 04h
+  loc_0040B265: add ecx, [eax+0000000Ch]
+  loc_0040B268: call edi
+                var_24 = "Nm_Database"
+  loc_0040B26A: mov eax, var_24
+  loc_0040B26D: lea ecx, [ebx+00000038h]
+  loc_0040B270: mov var_5C, ecx
+                var_5C = global_56
+  loc_0040B273: mov ecx, 00000003h
+  loc_0040B278: mov var_64, 00004008h
+  loc_0040B27F: sub ecx, [eax+00000014h]
+  loc_0040B282: lea edx, var_64
+  loc_0040B285: shl ecx, 04h
+  loc_0040B288: add ecx, [eax+0000000Ch]
+  loc_0040B28B: call [004010ACh] ; __vbaVarZero
+  loc_0040B291: mov eax, var_24
+  loc_0040B294: mov ecx, 00000004h
+  loc_0040B299: mov var_6C, 00404210h ; "User"
+  loc_0040B2A0: mov var_74, 00000008h
+  loc_0040B2A7: sub ecx, [eax+00000014h]
+  loc_0040B2AA: lea edx, var_74
+  loc_0040B2AD: shl ecx, 04h
+  loc_0040B2B0: add ecx, [eax+0000000Ch]
+  loc_0040B2B3: call edi
+                var_24 = "User"
+  loc_0040B2B5: mov eax, var_24
+  loc_0040B2B8: lea edx, [ebx+0000003Ch]
+  loc_0040B2BB: mov ecx, 00000005h
+  loc_0040B2C0: mov var_7C, edx
+                var_7C = global_60
+  loc_0040B2C3: mov var_84, 00004008h
+  loc_0040B2CD: sub ecx, [eax+00000014h]
+  loc_0040B2D0: lea edx, var_84
+  loc_0040B2D6: shl ecx, 04h
+  loc_0040B2D9: add ecx, [eax+0000000Ch]
+  loc_0040B2DC: call [004010ACh] ; __vbaVarZero
+  loc_0040B2E2: mov eax, var_24
+  loc_0040B2E5: mov ecx, 00000006h
+  loc_0040B2EA: mov var_8C, 00404220h ; "Password"
+  loc_0040B2F4: mov var_94, 00000008h
+  loc_0040B2FE: sub ecx, [eax+00000014h]
+  loc_0040B301: lea edx, var_94
+  loc_0040B307: shl ecx, 04h
+  loc_0040B30A: add ecx, [eax+0000000Ch]
+  loc_0040B30D: call edi
+                var_24 = "Password"
+  loc_0040B30F: lea eax, [ebx+00000040h]
+  loc_0040B312: mov ecx, 00000007h
+  loc_0040B317: mov var_9C, eax
+                var_9C = global_64
+  loc_0040B31D: mov eax, var_24
+  loc_0040B320: mov var_A4, 00004008h
+  loc_0040B32A: lea edx, var_A4
+  loc_0040B330: sub ecx, [eax+00000014h]
+  loc_0040B333: shl ecx, 04h
+  loc_0040B336: add ecx, [eax+0000000Ch]
+  loc_0040B339: call [004010ACh] ; __vbaVarZero
+  loc_0040B33F: mov eax, var_24
+  loc_0040B342: mov ecx, 00000008h
+  loc_0040B347: mov var_AC, 00404238h ; "StrConexao"
+  loc_0040B351: mov var_B4, ecx
+  loc_0040B357: sub ecx, [eax+00000014h]
+  loc_0040B35A: lea edx, var_B4
+  loc_0040B360: shl ecx, 04h
+  loc_0040B363: add ecx, [eax+0000000Ch]
+  loc_0040B366: call edi
+                var_24 = "StrConexao"
+  loc_0040B368: mov eax, var_24
+  loc_0040B36B: lea ecx, [ebx+00000044h]
+  loc_0040B36E: mov var_BC, ecx
+                var_BC = global_68
+  loc_0040B374: mov ecx, 00000009h
+  loc_0040B379: mov var_C4, 00004008h
+  loc_0040B383: sub ecx, [eax+00000014h]
+  loc_0040B386: lea edx, var_C4
+  loc_0040B38C: shl ecx, 04h
+  loc_0040B38F: add ecx, [eax+0000000Ch]
+  loc_0040B392: call [004010ACh] ; __vbaVarZero
+  loc_0040B398: mov eax, var_24
+  loc_0040B39B: mov ecx, 0000000Ah
+  loc_0040B3A0: mov var_CC, 00404730h ; "AbreDialogoImpressao"
+  loc_0040B3AA: mov var_D4, 00000008h
+  loc_0040B3B4: sub ecx, [eax+00000014h]
+  loc_0040B3B7: lea edx, var_D4
+  loc_0040B3BD: shl ecx, 04h
+  loc_0040B3C0: add ecx, [eax+0000000Ch]
+  loc_0040B3C3: call edi
+                var_24 = "AbreDialogoImpressao"
+  loc_0040B3C5: mov eax, var_24
+  loc_0040B3C8: lea edx, [ebx+00000048h]
+  loc_0040B3CB: mov ecx, 0000000Bh
+  loc_0040B3D0: mov var_DC, edx
+                var_DC = global_72
+  loc_0040B3D6: mov var_E4, 00004008h
+  loc_0040B3E0: sub ecx, [eax+00000014h]
+  loc_0040B3E3: lea edx, var_E4
+  loc_0040B3E9: shl ecx, 04h
+  loc_0040B3EC: add ecx, [eax+0000000Ch]
+  loc_0040B3EF: call [004010ACh] ; __vbaVarZero
+  loc_0040B3F5: mov var_EC, 00404760h ; "ImprimeNotaAbaixoColorida"
+  loc_0040B3FF: mov var_F4, 00000008h
+  loc_0040B409: lea edx, var_F4
+  loc_0040B40F: mov ecx, 0000000Ch
+  loc_0040B414: mov eax, var_24
+  loc_0040B417: sub ecx, [eax+00000014h]
+  loc_0040B41A: shl ecx, 04h
+  loc_0040B41D: add ecx, [eax+0000000Ch]
+  loc_0040B420: call edi
+                var_24 = "ImprimeNotaAbaixoColorida"
+  loc_0040B422: lea eax, [ebx+0000004Ch]
+  loc_0040B425: mov ecx, 0000000Dh
+  loc_0040B42A: mov var_FC, eax
+                var_FC = global_76
+  loc_0040B430: mov eax, var_24
+  loc_0040B433: mov var_104, 00004008h
+  loc_0040B43D: lea edx, var_104
+  loc_0040B443: sub ecx, [eax+00000014h]
+  loc_0040B446: shl ecx, 04h
+  loc_0040B449: add ecx, [eax+0000000Ch]
+  loc_0040B44C: call [004010ACh] ; __vbaVarZero
+  loc_0040B452: mov eax, var_24
+  loc_0040B455: mov ecx, 0000000Eh
+  loc_0040B45A: mov var_10C, 00404798h ; "PathFotos"
+  loc_0040B464: mov var_114, 00000008h
+  loc_0040B46E: sub ecx, [eax+00000014h]
+  loc_0040B471: lea edx, var_114
+  loc_0040B477: shl ecx, 04h
+  loc_0040B47A: add ecx, [eax+0000000Ch]
+  loc_0040B47D: call edi
+                var_24 = "PathFotos"
+  loc_0040B47F: mov eax, var_24
+  loc_0040B482: lea ecx, [ebx+00000050h]
+  loc_0040B485: mov var_11C, ecx
+                var_11C = global_80
+  loc_0040B48B: mov ecx, 0000000Fh
+  loc_0040B490: mov var_124, 00004008h
+  loc_0040B49A: sub ecx, [eax+00000014h]
+  loc_0040B49D: lea edx, var_124
+  loc_0040B4A3: shl ecx, 04h
+  loc_0040B4A6: add ecx, [eax+0000000Ch]
+  loc_0040B4A9: call [004010ACh] ; __vbaVarZero
+  loc_0040B4AF: mov eax, var_24
+  loc_0040B4B2: mov ecx, 00000010h
+  loc_0040B4B7: mov var_12C, 004047B4h ; "LayOutPlano"
+  loc_0040B4C1: mov var_134, 00000008h
+  loc_0040B4CB: sub ecx, [eax+00000014h]
+  loc_0040B4CE: lea edx, var_134
+  loc_0040B4D4: shl ecx, 04h
+  loc_0040B4D7: add ecx, [eax+0000000Ch]
+  loc_0040B4DA: call edi
+                var_24 = "LayOutPlano"
+  loc_0040B4DC: mov eax, var_24
+  loc_0040B4DF: lea edx, [ebx+00000054h]
+  loc_0040B4E2: mov ecx, 00000011h
+  loc_0040B4E7: mov var_13C, edx
+                var_13C = global_84
+  loc_0040B4ED: mov var_144, 00004008h
+  loc_0040B4F7: sub ecx, [eax+00000014h]
+  loc_0040B4FA: lea edx, var_144
+  loc_0040B500: shl ecx, 04h
+  loc_0040B503: add ecx, [eax+0000000Ch]
+  loc_0040B506: call [004010ACh] ; __vbaVarZero
+  loc_0040B50C: mov eax, var_24
+  loc_0040B50F: mov ecx, 00000012h
+  loc_0040B514: mov var_14C, 00404294h ; "Cd_Cliente"
+  loc_0040B51E: mov var_154, 00000008h
+  loc_0040B528: sub ecx, [eax+00000014h]
+  loc_0040B52B: lea edx, var_154
+  loc_0040B531: shl ecx, 04h
+  loc_0040B534: add ecx, [eax+0000000Ch]
+  loc_0040B537: call edi
+  loc_0040B539: mov eax, var_24
+  loc_0040B53C: add ebx, 00000058h
+  loc_0040B53F: mov var_15C, ebx
+                var_15C = global_88
+  loc_0040B545: mov var_164, 00004002h
+  loc_0040B54F: mov edi, [eax+00000014h]
+  loc_0040B552: mov ecx, 00000013h
+  loc_0040B557: sub ecx, edi
+  loc_0040B559: mov edi, [eax+0000000Ch]
+  loc_0040B55C: shl ecx, 04h
+  loc_0040B55F: lea edx, var_164
+  loc_0040B565: add ecx, edi
+  loc_0040B567: call [004010ACh] ; __vbaVarZero
+  loc_0040B56D: lea eax, var_24
+  loc_0040B570: lea ecx, var_20
+  loc_0040B573: push eax
+  loc_0040B574: push ecx
+  loc_0040B575: call [004010F0h] ; rtcArray
+  loc_0040B57B: lea edx, var_24
+  loc_0040B57E: push edx
+  loc_0040B57F: push esi
+  loc_0040B580: call [004010A4h] ; __vbaErase
+  loc_0040B586: lea edx, var_20
+  loc_0040B589: mov ecx, 0040E038h
+  loc_0040B58E: call [00401018h] ; __vbaVarMove
+                global_0040E038 = Array("Cd_Cliente")
+  loc_0040B594: push 0040B5B2h
+  loc_0040B599: jmp 0040B5B1h
+                GoTo loc_0040B5B1
+  loc_0040B59B: lea ecx, var_20
+  loc_0040B59E: call [00401020h] ; __vbaFreeVar
+  loc_0040B5A4: lea eax, var_24
+  loc_0040B5A7: push eax
+  loc_0040B5A8: push 00000000h
+  loc_0040B5AA: call [00401068h] ; __vbaAryDestruct
+  loc_0040B5B0: ret
+                Exit Sub
+  loc_0040B5B1: ret
+                ' Referenced from: 0040B599
+  loc_0040B5B2: mov ecx, var_10
+  loc_0040B5B5: pop edi
+  loc_0040B5B6: pop esi
+  loc_0040B5B7: xor eax, eax
+  loc_0040B5B9: mov fs:[00000000h], ecx
+  loc_0040B5C0: pop ebx
+  loc_0040B5C1: mov esp, ebp
+  loc_0040B5C3: pop ebp
+  loc_0040B5C4: retn 0004h
+End Sub

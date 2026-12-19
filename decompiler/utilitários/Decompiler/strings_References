@@ -1,0 +1,179 @@
+004040E4: LOTOMANIA
+004040D4: LOTO
+00404254: 200.173.122.18
+004041DC: Nm_Server
+004041C8: Conexao
+00404590: dbBINGO
+004041F4: Nm_Database
+004045A4: sa
+00404210: User
+004045B0: meta23408651
+00404220: Password
+004045E0: driver={SQL SERVER};server=[Nm_Server];UID=[User];PWD=[Password];database=[Nm_Database];
+00404238: StrConexao
+00404154: [Nm_Server]
+00404170: [Nm_Database]
+00404698: UID=
+00404190: [User]
+004046A8: PWD=
+004041A4: [Password]
+00404370: FromName
+00404360: EMail
+00404388: FromAddress
+004043A4: RemoteHost
+004043C0: HTM
+004043CC: TXT
+00404294: Cd_Cliente
+0040427C: META.INI
+00404568: RecuperaRegistro
+00403E24: frmConfigura
+004041DC: Nm_Server
+004041F4: Nm_Database
+00404210: User
+00404220: Password
+00404238: StrConexao
+00404730: AbreDialogoImpressao
+00404760: ImprimeNotaAbaixoColorida
+00404798: PathFotos
+004047B4: LayOutPlano
+00404294: Cd_Cliente
+004019C0: &
+00404A84: Número do Erro      :
+00404AB8:
+00404AC4: Descrição           :
+00404AF8: Controle interno    :
+00404B2C: Aplicação/Rotina    :
+00404B60: /
+00404B68: Nome do Procedimento:
+00404B9C: Numero da Linha     :
+00404BD0: Data e hora         :
+00404C04: Usuário do sistema  :
+00404C58: Nome do Computador  :
+00404CC0: MODULO
+00404C8C: Código do Módulo    :
+00404CD4: Claudio Nunes
+00404CF4: META SISTEMAS & ASSESSORIA
+00404D30: 622961962119
+00404D50: 2798214
+0040545C: -
+00405464: \Erros.txt
+004046E4: optLoto_Click
+00403E24: frmConfigura
+004044E4: Altera Configurações (
+00404558: .
+004044CC: Form_Load
+00403E24: frmConfigura
+00404704: optLotoMania_Click
+00403E24: frmConfigura
+004040E4: LOTOMANIA
+004040D4: LOTO
+004040FC: Atualiza configurações do
+00404138:  ?
+00404154: [Nm_Server]
+00404170: [Nm_Database]
+00404190: [User]
+004041A4: [Password]
+004041DC: Nm_Server
+004041C8: Conexao
+004041F4: Nm_Database
+00404210: User
+00404220: Password
+00404238: StrConexao
+00404254: 200.173.122.18
+00404294: Cd_Cliente
+0040427C: META.INI
+004042C4: LotoGames
+004042B0: Cliente
+004042F4: 2000-2004
+004042DC: CopyRight
+00404320: Loto Virtual
+0040430C: Sistema
+00404340: Meta Sistemas
+00404370: FromName
+00404360: EMail
+00404388: FromAddress
+004043A4: RemoteHost
+004043C0: HTM
+004043CC: TXT
+0040442C: Configurações
+004043D8: Configurações alteradas com sucesso !!!
+004040A8: cmdOk_Click
+00403E24: frmConfigura
+004046D4: CCLSW
+004046C0: CRIPTO
+00403E24: frmConfigura
+004040E4: LOTOMANIA
+004040D4: LOTO
+00404254: 200.173.122.18
+004041DC: Nm_Server
+004041C8: Conexao
+00404590: dbBINGO
+004041F4: Nm_Database
+004045A4: sa
+00404210: User
+004045B0: meta23408651
+00404220: Password
+004045E0: driver={SQL SERVER};server=[Nm_Server];UID=[User];PWD=[Password];database=[Nm_Database];
+00404238: StrConexao
+00404154: [Nm_Server]
+00404170: [Nm_Database]
+00404698: UID=
+00404190: [User]
+004046A8: PWD=
+004041A4: [Password]
+00404370: FromName
+00404360: EMail
+00404388: FromAddress
+004043A4: RemoteHost
+004043C0: HTM
+004043CC: TXT
+00404294: Cd_Cliente
+0040427C: META.INI
+00404568: RecuperaRegistro
+00403E24: frmConfigura
+004041DC: Nm_Server
+004041F4: Nm_Database
+00404210: User
+00404220: Password
+00404238: StrConexao
+00404730: AbreDialogoImpressao
+00404760: ImprimeNotaAbaixoColorida
+00404798: PathFotos
+004047B4: LayOutPlano
+00404294: Cd_Cliente
+004019C0: &
+00404A84: Número do Erro      :
+00404AB8:
+00404AC4: Descrição           :
+00404AF8: Controle interno    :
+00404B2C: Aplicação/Rotina    :
+00404B60: /
+00404B68: Nome do Procedimento:
+00404B9C: Numero da Linha     :
+00404BD0: Data e hora         :
+00404C04: Usuário do sistema  :
+00404C58: Nome do Computador  :
+00404CC0: MODULO
+00404C8C: Código do Módulo    :
+00404CD4: Claudio Nunes
+00404CF4: META SISTEMAS & ASSESSORIA
+00404D30: 622961962119
+00404D50: 2798214
+004054F0: Foi feita uma nova tentativa
+004054C0: O erro foi ignorado
+00405488: O programa foi terminado
+0040532C:  RELATÓRIO DE ERROS
+00404AB8:
+00405374: Condições onde o erro ocorreu :
+004053B8: SMTP:
+004053C8: Relatório de Erros enviado para
+00405410:  !!!!
+00405420: Error
+00405434: :
+00405530: WIN.INI
+00405368: -1
+00405300: MAPI
+00405358: MAIL
+00405554: Não existe endereço de e-mail para envio!
+0040545C: -
+00405464: \Erros.txt
