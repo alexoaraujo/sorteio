@@ -68,7 +68,7 @@ Os três botões cmdAcao compartilham o mesmo controle array e o mesmo handler C
 
 Script adicionado: extract_vb6_form_inventory.py.
 
-O workflow REA-AC-visualbasic-rs.yml foi ampliado para publicar:
+O workflow REA-AC-visualbasic-rs.yml foi ampliado e validado no run 50463927399 (sucesso; artefato 17300092417). O JSON confirma 35 linhas formdata, 33 controles distintos e as contagens 24/9 por formulário. O workflow publica:
 - form-controls.tsv: um registro por instância encontrada no formdata, incluindo hierarquia, tipo, índice e propriedades textuais.
 - form-controls.json: totais por objeto, linhas de formdata e controles distintos.
 
