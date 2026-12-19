@@ -100,3 +100,16 @@ Script: `compare_vb6_event_sinks.py`. Script Ghidra de confirmação: `ACReadbac
 - [Comparador de sinks](compare_vb6_event_sinks.py)
 - [Readback Ghidra AC-R53](ACReadback53.java)
 - Workflow Ghidra inclui o AC-R53 para confirmar os handlers Load.
+
+
+## Inventário de Forms
+
+- [AC-TOOL-EVAL-04 — Inventário de Forms/controles](AC-TOOL-EVAL-04_FORM_INVENTORY_2026-12-19.md)
+- Extrator: `extract_vb6_form_inventory.py`.
+- O formdata contém 24 registros em frmConfigura e 11 em frmVBGuard; os três cmdAcao(index) são membros de um único controle array, totalizando 33 controles distintos e 35 células incluindo as duas Forms.
+- O workflow visualbasic-rs foi atualizado para publicar TSV/JSON do inventário. Execução atual: [50463927399](https://github.com/alexoaraujo/sorteio/actions/runs/50463927399).
+
+## Readback Ghidra
+
+- Script `ACReadback53.java` e etapa AC-R53 foram adicionados ao workflow oficial.
+- Run Ghidra [50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450) já passou instalação/verificação Ghidra 12.2, readiness do provider, import PE e análises R48/R49; ainda está processando R50 antes de R53.
