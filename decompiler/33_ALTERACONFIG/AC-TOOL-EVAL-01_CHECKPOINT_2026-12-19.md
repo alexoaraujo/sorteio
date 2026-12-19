@@ -38,8 +38,12 @@ Escopo: avaliação isolada; não altera o executável original.
 - [x] Primeira execução de visualbasic-rs concluída com build e parsing bem-sucedidos; ver [AC-TOOL-EVAL-02](AC-TOOL-EVAL-02_VISUALBASIC_RS_2026-12-19.md).
 - [x] SHA-256 do alvo conferido antes/depois em visualbasic-rs, OleView.NET e Ghidra CLI: sem alteração.
 - [x] Corrigidos os workflows de VBDecompiler/Ghidra CLI para buscar fonte com actions/checkout; adicionado setup-msbuild ao OleView.NET.
-- [ ] Aguardar a rodada atual dos workflows corrigidos e capturar artefatos.
-- [ ] Corrigir eventuais falhas de build upstream e classificar os resultados reais.
+- [x] OleView.NET e Ghidra CLI compilaram com sucesso; detalhes em [AC-TOOL-EVAL-03](AC-TOOL-EVAL-03_CONSOLIDACAO_2026-12-19.md).
+- [x] visualbasic-rs reexecutado com comparador: 6/6 Click coincidentes; 2 Load classificados como candidatos pendentes.
+- [x] VBDecompiler atualizado para distinguir rate limit HTTP 403 de upstream 404; clone ainda precisa ser validado.
+- [x] Adicionado ACReadback53.java ao workflow oficial Ghidra para confirmar os dois Load por xrefs e disassembly.
+- [ ] Aguardar a execução AC-R53 e inspecionar os artefatos de Ghidra.
+- [ ] Aguardar a nova tentativa de clone do VBDecompiler e classificar a disponibilidade real do upstream.
 - [ ] Integrar apenas resultados corroborados à reconstrução AC; nenhuma saída automática altera conclusões de Ghidra.
 
 ## Execuções observadas
@@ -48,14 +52,16 @@ Escopo: avaliação isolada; não altera o executável original.
 |---|---:|---|
 | VBDecompiler — tentativa inicial | [50463158738](https://github.com/alexoaraujo/sorteio/actions/runs/50463158738) | falha no setup do job; tentativa seguinte em execução |
 | VBDecompiler — rodada intermediária | [50463256623](https://github.com/alexoaraujo/sorteio/actions/runs/50463256623) | checkout da fonte falhou; substituído por clone raso com branch explícita |
-| VBDecompiler — rodada atual | [50463379923](https://github.com/alexoaraujo/sorteio/actions/runs/50463379923) | configuração Zig em andamento |
+| VBDecompiler — rodada de clone | [50463379923](https://github.com/alexoaraujo/sorteio/actions/runs/50463379923) | falha no clone antes do build; hash preservado |
+| VBDecompiler — preflight | [50463711356](https://github.com/alexoaraujo/sorteio/actions/runs/50463711356) | job sucesso; HTTP 403 rate limit, build ignorado; workflow corrigido para tentar clone mesmo sob rate limit |
 | visualbasic-rs | [50463162223](https://github.com/alexoaraujo/sorteio/actions/runs/50463162223) | sucesso; build e parser completaram; artefato 17299454052 |
 | OleView.NET — primeira rodada | [50463165970](https://github.com/alexoaraujo/sorteio/actions/runs/50463165970) | build falhou; hash do PE preservado; adicionada preparação explícita do MSBuild |
 | OleView.NET — rodada com MSBuild | [50463264298](https://github.com/alexoaraujo/sorteio/actions/runs/50463264298) | build falhou por ausência do targeting pack .NET 4.6.1 e restore NuGet incompleto |
 | OleView.NET — rodada atual | [50463356084](https://github.com/alexoaraujo/sorteio/actions/runs/50463356084) | instalação do targeting pack em andamento |
 | Ghidra CLI — primeira rodada | [50463169774](https://github.com/alexoaraujo/sorteio/actions/runs/50463169774) | falha na obtenção/build da fonte; hash do PE preservado |
 | Ghidra CLI — rodada intermediária | [50463260444](https://github.com/alexoaraujo/sorteio/actions/runs/50463260444) | branch `main` incorreta para o upstream; checkout falhou |
-| Ghidra CLI — rodada atual | [50463353209](https://github.com/alexoaraujo/sorteio/actions/runs/50463353209) | checkout de `master` concluído; build Rust em andamento |
+| Ghidra CLI | [50463353209](https://github.com/alexoaraujo/sorteio/actions/runs/50463353209) | build + `--help` sucesso; 3 warnings de dependências não usadas |
+| Ghidra AC-R53 | [50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450) | execução para verificar dois sinks Load; em andamento na atualização |
 
 As falhas iniciais não são classificadas como incompatibilidade com o PE: ocorreram antes de uma análise válida do executável ou durante a preparação do ambiente.
 
@@ -72,3 +78,15 @@ As falhas iniciais não são classificadas como incompatibilidade com o PE: ocor
 ## Achado parser já consolidado
 
 O relatório [AC-TOOL-EVAL-02](AC-TOOL-EVAL-02_VISUALBASIC_RS_2026-12-19.md) registra o inventário inicial e a coincidência dos seis destinos Click com REV32-AD, além de dois handlers Load candidatos pendentes de confirmação.
+
+
+## Comparação automatizada visualbasic-rs
+
+Execução [50463698722](https://github.com/alexoaraujo/sorteio/actions/runs/50463698722), artefato `17300390287`:
+- 8 sinks extraídos.
+- 6 Click: 6 MATCH, zero divergências.
+- 2 Load: candidatos pendentes de confirmação independente.
+- 0 sinks inesperados.
+- Conclusão: `CLICK_BASELINE_MATCH`.
+
+Script: `compare_vb6_event_sinks.py`. Script Ghidra de confirmação: `ACReadback53.java`.
