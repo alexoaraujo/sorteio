@@ -35,9 +35,26 @@ Escopo: avaliação isolada; não altera o executável original.
 
 - [x] Quatro workflows adicionados à branch `decompiler`.
 - [x] Removido setup de CMake redundante; runner Ubuntu já fornece CMake.
-- [ ] Aguardar/consultar as execuções automáticas disparadas pelos commits.
-- [ ] Inspecionar logs e artefatos; classificar build, reconhecimento PE/VB6, extração de estruturas e limitações.
+- [x] Primeira execução de visualbasic-rs concluída com build e parsing bem-sucedidos; ver [AC-TOOL-EVAL-02](AC-TOOL-EVAL-02_VISUALBASIC_RS_2026-12-19.md).
+- [x] SHA-256 do alvo conferido antes/depois em visualbasic-rs, OleView.NET e Ghidra CLI: sem alteração.
+- [x] Corrigidos os workflows de VBDecompiler/Ghidra CLI para buscar fonte com actions/checkout; adicionado setup-msbuild ao OleView.NET.
+- [ ] Aguardar a segunda rodada dos três workflows corrigidos e capturar artefatos.
+- [ ] Corrigir eventuais falhas de build upstream e classificar os resultados reais.
 - [ ] Integrar apenas resultados corroborados à reconstrução AC; nenhuma saída automática altera conclusões de Ghidra.
+
+## Execuções observadas
+
+| Ferramenta | Run | Resultado observado |
+|---|---:|---|
+| VBDecompiler — tentativa inicial | [50463158738](https://github.com/alexoaraujo/sorteio/actions/runs/50463158738) | falha no setup do job; tentativa seguinte em execução |
+| VBDecompiler — rodada corrigida | [50463256623](https://github.com/alexoaraujo/sorteio/actions/runs/50463256623) | checkout da fonte em andamento |
+| visualbasic-rs | [50463162223](https://github.com/alexoaraujo/sorteio/actions/runs/50463162223) | sucesso; build e parser completaram; artefato 17299454052 |
+| OleView.NET — primeira rodada | [50463165970](https://github.com/alexoaraujo/sorteio/actions/runs/50463165970) | build falhou; hash do PE preservado; adicionada preparação explícita do MSBuild |
+| OleView.NET — rodada corrigida | [50463264298](https://github.com/alexoaraujo/sorteio/actions/runs/50463264298) | build em andamento |
+| Ghidra CLI — primeira rodada | [50463169774](https://github.com/alexoaraujo/sorteio/actions/runs/50463169774) | falha na obtenção/build da fonte; hash do PE preservado |
+| Ghidra CLI — rodada corrigida | [50463260444](https://github.com/alexoaraujo/sorteio/actions/runs/50463260444) | checkout da fonte em andamento |
+
+As falhas iniciais não são classificadas como incompatibilidade com o PE: ocorreram antes de uma análise válida do executável ou durante a preparação do ambiente.
 
 ## Critério de compatibilidade
 
