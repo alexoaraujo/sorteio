@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-18",
-  "observed_commit": "17790289bd6ad4a88d2647150d5360c08a3140dc",
+  "as_of": "2026-12-19",
+  "observed_commit": "02ee73e2d57f86e3851aae879b4ef44c9b3c1b0e",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -1314,7 +1314,36 @@
         "reconcile_META.INI_LOTO_vs_BINGO_producer_consumer",
         "recover_actual_StrConexao_from_registry_export",
         "resolve_SQLOLEDB_vs_ODBC_style_connection_string"
-      ]
+      ],
+      "ac_r30": {
+        "state": "PARTIAL",
+        "report": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
+        "checkpoint": "decompiler/33_ALTERACONFIG/AC-R30_CHECKPOINT.json",
+        "source_blob": "e65476180c7f320999b7c5a81c7363555dad4e5c",
+        "property_array_entries": 19,
+        "property_array_index_range": "0..18",
+        "confirmed_named_fields": {
+          "0x48": "AbreDialogoImpressao",
+          "0x4C": "ImprimeNotaAbaixoColorida",
+          "0x50": "PathFotos",
+          "0x54": "LayOutPlano",
+          "0x58": "Cd_Cliente"
+        },
+        "unresolved_operational_consumers": [
+          "0x48",
+          "0x4C",
+          "0x50",
+          "0x54"
+        ],
+        "cd_cliente_read": "0040A2E3-0040A317",
+        "persistence_semantics": "VB6 GetSetting/SaveSetting under HKCU; META.INI is AppName, not proof of physical INI access",
+        "next_milestone": "AC-R31",
+        "next_targets": [
+          "trace Variant global 0x0040E038 consumer/interpreter",
+          "whole-image indirect access scan for fields +0x48..+0x54",
+          "avoid conflating control vtable slot +0x54 at 0x0040885E with object field +0x54"
+        ]
+      }
     },
     "VideoBingo.dll": {
       "state": "PARTIAL",
@@ -2006,7 +2035,9 @@
     "actual_connection_string": "decompiler/33_ALTERACONFIG/REV19_PROVENIENCIA_GLOBAL_CONNECTIONSTRING.md",
     "credential_crypto_cycle": "decompiler/33_ALTERACONFIG/REV31_E_CICLO_COMPLETO_USER_PASSWORD.md",
     "provider_ado_analysis": "REV32-BQ_SQLOLEDB_AND_REV32-BR_MSADO15_IN_PROGRESS",
-    "gerencial_connection": "decompiler/17_BASE_CONHECIMENTO/GERENCIAL_CONNECTION_READBACK_2026-12-18.md"
+    "gerencial_connection": "decompiler/17_BASE_CONHECIMENTO/GERENCIAL_CONNECTION_READBACK_2026-12-18.md",
+    "ac_r30": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
+    "ac_r30_checkpoint": "decompiler/33_ALTERACONFIG/AC-R30_CHECKPOINT.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
