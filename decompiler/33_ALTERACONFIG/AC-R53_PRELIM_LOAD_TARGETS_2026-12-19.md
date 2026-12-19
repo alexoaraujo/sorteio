@@ -51,3 +51,32 @@ Interpretação: a rotina consulta/configura estado relacionado à seção MAPI/
 ACReadback53.java foi corrigido para usar Listing.getInstructionAfter(ins.getAddress()). Os runs 50463998447 e 50464019549 foram disparados para repetir a pipeline com o readback R53. A decisão final depende de load-candidates.tsv, load-xrefs.tsv e load-disassembly.tsv de um run bem-sucedido.
 
 Nenhuma execução dinâmica foi realizada. O EXE original permaneceu inalterado.
+
+
+## 6. AC-R53 corrigido — associação Form.Load confirmada
+
+Fonte: artefato Ghidra 12.2 do run [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447), artefato ID 17300326461, SHA-256 do ZIP `58fe30dfdea4c5ae754a81ec4925b3c5292f15e7b03c96cd46b518c514e8d952`.
+
+O readback corrigido contém:
+
+| Célula | Valor bruto | Referência Ghidra | Destino | Estado |
+|---|---:|---|---:|---|
+| `00403C45` | `0x04246C81` | `00403C4D: JMP 00408430` | `FUN_00408430` | **Confirmado** |
+| `00402D72` | `0x04246C81` | `00402D7A: JMP 0040D5C0` | `FUN_0040D5C0` | **Confirmado** |
+
+`load-candidates.tsv` registra ambos destinos como executáveis e pertencentes a funções Ghidra. `load-xrefs.tsv` registra os dois saltos incondicionais; `load-disassembly.tsv` contém instruções dos corpos nativos. A sequência célula → thunk → destino está confirmada para os dois handlers Form.Load. O valor bruto da célula é metadado, não deve ser interpretado isoladamente como ponteiro VA.
+
+O run 50463998447 terminou `success`; o run duplicado [50464019549](https://github.com/alexoaraujo/sorteio/actions/runs/50464019549) também terminou `success`. Hash do PE no artefato: `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`, idêntico ao baseline.
+
+### Estado final
+
+| Questão | Estado |
+|---|---|
+| Célula Form.Load de frmConfigura → thunk → 00408430 | **Confirmado por AC-R53** |
+| Célula Form.Load de frmVBGuard → thunk → 0040D5C0 | **Confirmado por AC-R53** |
+| Corpo nativo de 00408430 | **Decompilado; sem nomes COM presumidos** |
+| Corpo nativo de 0040D5C0 | **Decompilado; referências WIN.INI/MAPI/MAIL observadas** |
+| Semântica exata dos métodos de vtable | **Pendente** |
+| Binder runtime, IID/cookies e lifecycle | **Pendente e separado desta confirmação** |
+
+A evidência confirma a ligação dos handlers; não resolve por si só a finalidade funcional completa das rotinas nem o binder COM runtime. Nenhuma execução dinâmica foi realizada.
