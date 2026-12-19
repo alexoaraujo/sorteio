@@ -437,3 +437,28 @@ A validação manual do dump R60 confirma que os dez inícios de texto MAPI (inc
 O código-fonte do script agora consulta `004051CC`. A tentativa de reexecução do workflow [50485546513](https://github.com/alexoaraujo/sorteio/actions/runs/50485546513) foi solicitada, mas a tentativa 2 terminou em falha sem disponibilizar logs de etapas (o endpoint de logs retornou 404). Não atribuo essa falha ao código Java nem declaro o xref validado por CI. A leitura byte a byte do artefato R60 sustenta o endereço textual; a confirmação automatizada permanece pendente de uma execução com logs/artefato acessíveis.
 
 **AC-R61-B: STRING_BOUNDARY_CONFIRMED_FROM_RAW_BYTES; SCRIPT_TARGET_004051CC; CI_RECHECK_UNVERIFIED.**
+
+
+## AC-R62 — normalização dos campos de comprimento e texto dos descritores
+
+A partir dos bytes brutos AC-R60, foi possível separar com segurança o DWORD de comprimento do campo textual. Os comprimentos incluem o byte NUL final. A tabela registra o conteúdo literal observado, inclusive o prefixo `B` presente em nove dos dez nomes; não atribui significado a esse prefixo.
+
+| Bloco | Campo de comprimento (DWORD) | Valor | Início dos bytes textuais | Conteúdo ASCII bruto |
+|---|---:|---:|---:|---|
+| `00404E20` | `00404E54` | `0x0B` | `00404E58` | `MAPI32.DLL` + NUL |
+| | `00404E64` | `0x0A` | `00404E68` | `MAPILogon` + NUL |
+| | `00404EA8` | `0x0B` | `00404EAC` | `MAPILogoff` + NUL |
+| | `00404EEC` | `0x0E` | `00404EF0` | `BMAPIReadMail` + NUL |
+| | `00404F34` | `0x11` | `00404F38` | `BMAPIGetReadMail` + NUL |
+| | `00404F80` | `0x0E` | `00404F84` | `BMAPIFindNext` + NUL |
+| `00405070` | `004050A4` | `0x0E` | `004050A8` | `BMAPISaveMail` + NUL |
+| | `004050EC` | `0x0D` | `004050F0` | `BMAPIAddress` + NUL |
+| | `00405134` | `0x10` | `00405138` | `BMAPIGetAddress` + NUL |
+| | `0040517C` | `0x0D` | `00405180` | `BMAPIDetails` + NUL |
+| | `004051C8` | `0x11` | `004051CC` | `BMAPIResolveName` + NUL |
+
+O endereço de comprimento e o endereço do texto são campos distintos. Em particular, `004051C8` não é um endereço de string: contém o comprimento `0x11`; o texto começa em `004051CC`. A mesma separação foi aplicada às demais entradas. Os bytes mostram que os nomes de API no bloco começam com `B` em nove entradas, enquanto `MAPILogon` e `MAPILogoff` não apresentam esse byte inicial. Isso é apenas uma observação literal, não uma interpretação de convenção de chamada ou tipo de argumento.
+
+**AC-R62 parcial: STRING_LENGTH_FIELDS_AND_TEXT_STARTS_MAPPED; DESCRIPTOR_RECORD_SEMANTICS_UNRESOLVED.**
+
+Permanecem pendentes: delimitação formal de cada registro, identificação dos campos binários por seus consumidores e correlação de cada entrada com o ponteiro de função retornado por `DllFunctionCall`. Não atribuir layout C, protótipo ou execução MAPI a partir da tabela isolada.
