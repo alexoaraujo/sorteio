@@ -36,14 +36,11 @@ jobs:
         with:
           version: 0.13.0
       - name: Fetch VBDecompiler source
-        uses: actions/checkout@v7
-        with:
-          repository: DaCodeChick/VBDecompiler
-          ref: ${{ inputs.tool_ref || 'main' }}
-          path: tool-src
-          persist-credentials: false
-      - name: Record upstream revision
-        run: git -C tool-src rev-parse HEAD > tool-commit.txt
+        env:
+          TOOL_REF: ${{ inputs.tool_ref || 'main' }}
+        run: |
+          git clone --depth 1 --branch "$TOOL_REF" https://github.com/DaCodeChick/VBDecompiler.git tool-src
+          git -C tool-src rev-parse HEAD > tool-commit.txt
       - name: Build CLI core (GUI disabled)
         run: |
           set -o pipefail
