@@ -185,11 +185,15 @@ jobs:
           expected='1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1'
           actual="$(sha256sum "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" | cut -d' ' -f1)"
           test "$actual" = "$expected"
-          "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless" "${RUNNER_TEMP}/ac-r49-project" AC_R49 \\
-            -import "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" \\
-            -scriptPath "$GITHUB_WORKSPACE/decompiler/33_ALTERACONFIG" \\
-            -postScript ACReadback49.java "$out" \\
+          ghidra_cmd=(
+            "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless"
+            "${RUNNER_TEMP}/ac-r49-project" AC_R49
+            -import "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe"
+            -scriptPath "$GITHUB_WORKSPACE/decompiler/33_ALTERACONFIG"
+            -postScript ACReadback49.java "$out"
             -deleteProject
+          )
+          "${ghidra_cmd[@]}"
           test -s "$out/target-references.tsv"
           test -s "$out/pointer-hits.tsv"
           test -s "$out/AC-R49-readback-complete.txt"
