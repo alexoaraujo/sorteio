@@ -1,0 +1,102 @@
+{
+  "milestone": "AC-R37",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "binary": {
+    "path": "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/AlteraConfig.exe",
+    "blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+    "bytes": 65536,
+    "image_base": "0x00400000"
+  },
+  "class_slot": {
+    "class": "frmConfigura",
+    "slot": "0x710",
+    "body_va": "0x0040B130",
+    "recovered_label": "Proc_0_6_40B130",
+    "resolution": "STATIC_SLOT_TABLE",
+    "caller_identity": "PENDING"
+  },
+  "variant": {
+    "global": "0x0040E038",
+    "producer_va": "0x0040B130",
+    "publish_va": "0x0040B58E",
+    "call": "__vbaVarMove",
+    "array_elements": 20,
+    "upper_bound": 19,
+    "consumer": "PENDING"
+  },
+  "entries": [
+    [
+      "Nm_Server",
+      "0x34",
+      "0x4008"
+    ],
+    [
+      "Nm_Database",
+      "0x38",
+      "0x4008"
+    ],
+    [
+      "User",
+      "0x3C",
+      "0x4008"
+    ],
+    [
+      "Password",
+      "0x40",
+      "0x4008"
+    ],
+    [
+      "StrConexao",
+      "0x44",
+      "0x4008"
+    ],
+    [
+      "AbreDialogoImpressao",
+      "0x48",
+      "0x4008"
+    ],
+    [
+      "ImprimeNotaAbaixoColorida",
+      "0x4C",
+      "0x4008"
+    ],
+    [
+      "PathFotos",
+      "0x50",
+      "0x4008"
+    ],
+    [
+      "LayOutPlano",
+      "0x54",
+      "0x4008"
+    ],
+    [
+      "Cd_Cliente",
+      "0x58",
+      "0x4002"
+    ]
+  ],
+  "related_globals": {
+    "frmVBGuard_object": "0x0040E054",
+    "frmConfigura_variant": "0x0040E038",
+    "set_programmer_data_reads_global_variant": false
+  },
+  "checks": {
+    "four_extra_fields_persisted_by_cmdOk_Click": false,
+    "four_extra_fields_read_by_RecuperaRegistro": false,
+    "external_consumer_proven": false,
+    "event_sink_relation": "NOT_DEMONSTRATED",
+    "runtime_equivalence": "NOT_CERTIFIED"
+  },
+  "next": "AC-R38 consolidate frmConfigura evidence; AC-R39 investigate generic dispatch/runtime consumer",
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "registry_accessed": false
+  }
+}
