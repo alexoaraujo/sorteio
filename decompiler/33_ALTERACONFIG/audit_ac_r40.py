@@ -6,7 +6,7 @@ SOURCE_SHA = "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
 INDEX_ZIP_SHA = "1f7586b434fb06099adb48d95bf7296a228792b376036ec8ed877ca0f48d862a"
 DISASM_ZIP_SHA = "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b"
 REG = r"e(?:ax|bx|cx|dx|si|di|bp|sp)"
-MEM = re.compile(r"dword ptr \\[((" + REG + r"))(?: \\+ (0x[0-9a-f]+|\\d+))?\\]")
+MEM = re.compile(r"dword ptr \\[" + "(" + REG + r")(?: \\+ (0x[0-9a-f]+|\\d+))?\\]")
 ADDR = re.compile(r"^\\s*([0-9a-fA-F]+):")
 WRITE = re.compile(r"^(?:mov|lea|pop|xor|and|or|add|sub|imul|xchg)\\s+(e(?:ax|bx|cx|dx|si|di|bp|sp))\\b", re.I)
 LOAD = re.compile(r"^mov\\s+(e(?:ax|bx|cx|dx|si|di|bp|sp)),DWORD PTR \\[(e(?:ax|bx|cx|dx|si|di|bp|sp))\\]$", re.I)
@@ -59,19 +59,20 @@ def main():
         if row["objdump_same_boundary"] != "1":
             continue
         m = MEM.fullmatch(row["operand"])
-        site = int(row["source_rva"], 16)
+        site = int(row["source_rva"])
         owners = by_site[site]
         if not m or len(owners) != 1:
             continue
+        owner = next(iter(owners))
         candidates.append({
             "source_rva": f"{site:08X}",
             "source_va": f"{0x400000 + site:08X}",
-            "owner_rva": f"{next(iter(owners)):08X}",
-            "owner_name": names.get(next(iter(owners)), ""),
+            "owner_rva": f"{owner:08X}",
+            "owner_name": names.get(owner, ""),
             "kind": row["kind"],
             "operand": row["operand"],
             "base_register": m.group(1),
-            "slot_offset": int(m.group(3) or "0", 0),
+            "slot_offset": int(m.group(2) or "0", 0),
             "bytes": row["bytes"]
         })
     need(len(candidates) == 110, f"candidate regression: {len(candidates)}")
