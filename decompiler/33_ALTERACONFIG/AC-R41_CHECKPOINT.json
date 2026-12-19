@@ -30,13 +30,18 @@
       "candidate_target": "Proc_2_6_40CE80",
       "candidate_va": "0x0040CE80",
       "target_behavior": "reads frmVBGuard controls and writes Erros.txt",
-      "status": "HIGH_CONFIDENCE_PENDING_DIRECT_VTABLE_CELL"
+      "status": "CONFIRMED_STATIC",
+      "direct_table_source": "MARCO05_REV8_VTABLES.json",
+      "table_body_rva": 52864,
+      "table_body_va": "0x0040CE80",
+      "same_offset_other_class": "frmConfigura+0x704 -> 0x00408BA0"
     },
     "frmConfigura_slot_710": {
       "body": "0x0040B130",
       "direct_memory_call_candidates_in_full_linear_edge_scan": 0,
       "direct_call_operands_in_objdump_text": 0,
-      "caller": "PENDING_RUNTIME_OR_DISPATCHER_PATH"
+      "caller": "PENDING_RUNTIME_OR_DISPATCHER_PATH",
+      "table_body_va": "0x0040B130"
     },
     "variant_global": {
       "address": "0x0040E038",
@@ -57,5 +62,9 @@
     "compiled": false,
     "registry_accessed": false
   },
-  "next": "AC-R42 read frmVBGuard+0x704 method cell; trace frmConfigura+0x710 via dispatcher and identify Variant global consumer"
+  "next": "AC-R42 read frmVBGuard+0x704 method cell; trace frmConfigura+0x710 via dispatcher and identify Variant global consumer",
+  "evidence": {
+    "vtable_table_blob": "120746ef4ca366516a8710ae873927d043bffc7c",
+    "rev32_q_blob": "e677252b3dba775bd6b2a7eb75869cd6dad7f7d1"
+  }
 }
