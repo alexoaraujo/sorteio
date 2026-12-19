@@ -33,7 +33,7 @@ public class ACReadback61 extends GhidraScript {
       }
       d.write("string_address\ttext\txref_from\towner\tinstruction\n");
       long[] names={0x00404E58L,0x00404E68L,0x00404EACL,0x00404EF0L,0x00404F38L,0x00404F84L,
-        0x004050A8L,0x004050F0L,0x00405138L,0x00405180L,0x004051C8L};
+        0x004050A8L,0x004050F0L,0x00405138L,0x00405180L,0x004051CCL};
       for(long n:names){Address a=toAddr(n);ReferenceIterator refs=currentProgram.getReferenceManager().getReferencesTo(a);
         while(refs.hasNext()){Reference r=refs.next();Instruction ins=currentProgram.getListing().getInstructionAt(r.getFromAddress());
           d.write(hx(a)+"\t"+clean(currentProgram.getListing().getDataAt(a)==null?"":String.valueOf(currentProgram.getListing().getDataAt(a).getValue()))+"\t"+hx(r.getFromAddress())+"\t"+owner(r.getFromAddress())+"\t"+(ins==null?"":clean(ins.toString()))+"\n");
