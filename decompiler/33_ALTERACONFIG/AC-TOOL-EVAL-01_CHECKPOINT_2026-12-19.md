@@ -42,10 +42,10 @@ Escopo: avaliação isolada; não altera o executável original.
 - [x] visualbasic-rs reexecutado com comparador: 6/6 Click coincidentes; 2 Load classificados como candidatos pendentes.
 - [x] VBDecompiler atualizado para distinguir rate limit HTTP 403 de upstream 404; clone ainda precisa ser validado.
 - [x] Adicionado ACReadback53.java ao workflow oficial Ghidra para confirmar os dois Load por xrefs e disassembly.
-- [ ] Aguardar a execução AC-R53 e inspecionar os artefatos de Ghidra.
+- [x] AC-R53 concluído; artefato Ghidra inspecionado e dois handlers Form.Load confirmados.
 - [x] Nova tentativa VBDecompiler concluída: API REST retornou 404; upstream não acessível publicamente neste momento.
-- [ ] Aguardar a execução AC-R53 e inspecionar os artefatos de Ghidra.
-- [ ] Integrar apenas resultados corroborados à reconstrução AC; nenhuma saída automática altera conclusões de Ghidra.
+- [x] Run duplicado AC-R53 também terminou success.
+- [x] Integrados os dois destinos Form.Load corroborados pelo Ghidra; sem inferir semântica COM além dos bytes/xrefs.
 
 ## Execuções observadas
 
@@ -126,8 +126,8 @@ Script: `compare_vb6_event_sinks.py`. Script Ghidra de confirmação: `ACReadbac
 
 - Primeira tentativa [50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450) falhou na compilação do script (assinatura errada de getInstructionAfter); R48/R49/R50 concluíram.
 - Corrigido ACReadback53.java para passar ins.getAddress().
-- Reruns: [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447) e [50464019549](https://github.com/alexoaraujo/sorteio/actions/runs/50464019549), em andamento.
-- Não confirmar os dois Load antes de ler o artefato Ghidra corrigido.
+- Reruns: [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447) e [50464019549](https://github.com/alexoaraujo/sorteio/actions/runs/50464019549), ambos success; artefato do primeiro inspecionado.
+- Confirmados: `00403C45 → 00403C4D JMP 00408430` e `00402D72 → 00402D7A JMP 0040D5C0`.
 
 
 ## Análise preliminar dos destinos Load
