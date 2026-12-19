@@ -13,7 +13,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
   },
   "confirmed": [
-    "Proc_0_6_40B130 constrói array Variant com 19 posições, índices 0..18",
+    "Proc_0_6_40B130 constrói array Variant com 20 posições, índices 0..19",
     "índice 10 aponta para +0x48 e nomeia AbreDialogoImpressao",
     "índice 12 aponta para +0x4C e nomeia ImprimeNotaAbaixoColorida",
     "índice 14 aponta para +0x50 e nomeia PathFotos",
@@ -38,5 +38,70 @@
   },
   "next": "AC-R31: rastrear interpretador/consumidor do Variant 0040E038 e acessos indiretos aos quatro campos sem repetir a construção dos descritores",
   "report": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
-  "supersedes": []
+  "supersedes": [],
+  "property_array_elements": 20,
+  "property_array_index_range": "0..19",
+  "property_pairs": [
+    {
+      "name_index": 0,
+      "field_index": 1,
+      "name": "Nm_Server",
+      "field_offset": "0x34"
+    },
+    {
+      "name_index": 2,
+      "field_index": 3,
+      "name": "Nm_Database",
+      "field_offset": "0x38"
+    },
+    {
+      "name_index": 4,
+      "field_index": 5,
+      "name": "User",
+      "field_offset": "0x3C"
+    },
+    {
+      "name_index": 6,
+      "field_index": 7,
+      "name": "Password",
+      "field_offset": "0x40"
+    },
+    {
+      "name_index": 8,
+      "field_index": 9,
+      "name": "StrConexao",
+      "field_offset": "0x44"
+    },
+    {
+      "name_index": 10,
+      "field_index": 11,
+      "name": "AbreDialogoImpressao",
+      "field_offset": "0x48"
+    },
+    {
+      "name_index": 12,
+      "field_index": 13,
+      "name": "ImprimeNotaAbaixoColorida",
+      "field_offset": "0x4C"
+    },
+    {
+      "name_index": 14,
+      "field_index": 15,
+      "name": "PathFotos",
+      "field_offset": "0x50"
+    },
+    {
+      "name_index": 16,
+      "field_index": 17,
+      "name": "LayOutPlano",
+      "field_offset": "0x54"
+    },
+    {
+      "name_index": 18,
+      "field_index": 19,
+      "name": "Cd_Cliente",
+      "field_offset": "0x58"
+    }
+  ],
+  "array_bounds_correction": "__vbaRedim receives upper bound 0x13; element 19 is initialized, therefore 20 elements (0..19), arranged as ten alternating name/address pairs."
 }
