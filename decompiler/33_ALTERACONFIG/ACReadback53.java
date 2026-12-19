@@ -72,7 +72,7 @@ public class ACReadback53 extends GhidraScript {
             clean(ins.toString())+"\t"+(f==null?"":clean(f.getName()))+"\n");
           count++;
           if (ins.getFlowType().isTerminal()) break;
-          ins = currentProgram.getListing().getInstructionAfter(ins);
+          ins = currentProgram.getListing().getInstructionAfter(ins.getAddress());
           if (ins != null && !ins.getAddress().getAddressSpace().equals(target.getAddressSpace())) break;
         }
       }
