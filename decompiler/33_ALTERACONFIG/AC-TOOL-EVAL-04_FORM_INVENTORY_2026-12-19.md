@@ -81,3 +81,8 @@ O script trabalha apenas sobre o texto emitido pelo parser; não executa nem mod
 3. Reconstituir hierarquia, TabIndex, Bounds, fontes e propriedades em arquivos FRM/FRX candidatos.
 4. Correlacionar txtNm_Server, txtNm_Database, txtUsuario, txtSenha com o fluxo de persistência sem inferir SQL/ODBC antes da prova.
 5. Correlacionar os campos EMAIL com as imports MAPI e funções de envio, sem assumir que txtEMailRemoteHost é SMTP até confirmar o consumidor.
+
+
+## Revisão de consistência — tamanhos de payload (run 50463927399)
+
+A releitura do artefato bruto `ac-visualbasic-rs-evaluation` (ID `17300092417`) mostrou que a linha de `form-controls.tsv` para `ImgMeta` registra `binary_size=3159`, não 3143 como constava na versão anterior deste relatório. O texto foi corrigido para 3159. `cmdEmail` permanece com 1123 bytes e `lblInfo` com 165 bytes. Esses números são os tamanhos reportados pelo parser no inventário do formdata; ainda não são uma extração/hash independente dos blobs FRX. A validação binária continua pendente.
