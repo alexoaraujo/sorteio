@@ -290,3 +290,48 @@ A presença de `MAPI32.DLL`, `MAPILogon` e `MAPILogoff` no descritor associado a
 **AC-R58: ACTION_STATE_CONSUMER_IDENTIFIED; MAPI_DESCRIPTOR_STRINGS_RECOVERED; DYNAMIC_TARGET_RESOLUTION_PENDING.**
 
 Próximo marco recomendado: AC-R59 — analisar o helper de runtime `DllFunctionCall` (call target `00401B40`/rotinas relacionadas), a estrutura dos descritores em `00405070` e `00404E20`, e o caminho de inicialização dos globais `DAT_0040E438`/`DAT_0040E3D8`. Em paralelo, identificar onde o valor local lido de `DAT_0040E024` é incorporado ao relatório e qual método/handler o consome. Não atribuir uma API dinâmica sem evidência de resolução/uso do ponteiro.
+
+
+## AC-R59 — resolução dinâmica e descritores MAPI
+
+Workflow oficial Ghidra 12.2 [run 50469332835](https://github.com/alexoaraujo/sorteio/actions/runs/50469332835): job `ghidra-analysis` concluído com sucesso, incluindo AC-R59, captura dos dossiês e upload. Artefato ID `17302182295`; SHA-256 do ZIP `879b41ef6501a7ea2843506c352f7249eb196aac0197b0b69546ff972552ab40`. O arquivo `source-sha256.txt` confirma o SHA-256 original de `AlteraConfig.exe`: `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`.
+
+### 1. Identificação de `DllFunctionCall`
+
+O parser de imports PE confirma `DllFunctionCall` como import nomeado de `MSVBVM60.DLL`, IAT VA `0x004010D8`. A sequência de thunks em `00401B40` começa com `FF 25 D8 10 40 00`, isto é, `JMP dword ptr [0x004010D8]`. Portanto, `00401B40` não é uma implementação local de resolver: é um thunk de importação para o runtime VB6 `DllFunctionCall`.
+
+Os wrappers `FUN_00405088` e `FUN_00404E38` carregam seus descritores, chamam esse thunk e transferem o controle para o endereço retornado. O ponteiro retornado é armazenado nos globais de cache `DAT_0040E438` e `DAT_0040E3D8`, respectivamente, conforme os caminhos de inicialização/uso identificados no código. Assim, a resolução de função é delegada ao runtime VB6; não há implementação local de `GetProcAddress` demonstrada neste binário.
+
+### 2. Conteúdo dos descritores
+
+A leitura byte a byte e a extração de strings dos blocos identificam:
+
+- Descritor em `00404E20`: contém o nome de módulo `MAPI32.DLL` em `00404E58`, e nomes `MAPILogon` em `00404E68`, `MAPILogoff` em `00404EAC` e `MAPIReadMail` em `00404EF0`.
+- Descritor em `00405070`: contém referências ao mesmo literal de módulo `00404E58` (`MAPI32.DLL`) e nomes `MAPISaveMail` em `004050A8`, `MAPIAddress` em `004050F0`, `MAPIGetAddress` em `00405138`; a sequência continua além dos 256 bytes exportados nessa janela.
+- `FUN_00404E38` passa `00404E20` ao import `DllFunctionCall` e é chamado por `FUN_0040D5C0` em `0040D644`.
+- `FUN_00405088` passa `00405070` ao mesmo import e é chamado por `FUN_0040C730` em `0040CAF4`.
+
+Isso resolve a divergência anterior: **os dois descritores observados apontam para MAPI32.DLL**, inclusive o descritor usado pelo caminho anteriormente descrito de forma imprecisa como kernel32. Não há evidência, nesses descritores, de que `FUN_00404E38` seja uma chamada a API de kernel32. A presença dos nomes no descritor identifica as funções que o runtime recebe para resolução; a execução efetiva de cada uma em cada caminho depende da condição de uso do ponteiro retornado e não deve ser confundida com confirmação de uma sessão MAPI ou envio/recebimento bem-sucedido.
+
+### 3. Estado dos caches e chamadas
+
+- `DAT_0040E438`: lido por `FUN_00405088`; snapshot inicial zero. O wrapper usa o descritor `00405070` quando não há ponteiro em cache.
+- `DAT_0040E3D8`: lido por `FUN_00404E38`; snapshot inicial zero. O wrapper usa o descritor `00404E20` quando não há ponteiro em cache.
+- Os descritores apontam para o literal compartilhado `MAPI32.DLL`; não se atribui uma função MAPI única ao wrapper sem considerar qual entrada do descritor é selecionada pelo runtime.
+- O bloco de nomes exportado pelo R59 em `resolver-descriptor-strings.tsv` ficou apenas com cabeçalho, pois os endereços estão em regiões tipadas como código/dados mistos. Os nomes acima foram confirmados por extração ASCII dos bytes brutos preservados em `resolver-descriptor-data.tsv`, sem forçar tipagem Ghidra.
+
+### Estado após AC-R59
+
+| Questão | Estado |
+|---|---|
+| Identidade de `DllFunctionCall` | **Import de MSVBVM60.DLL, IAT 004010D8, confirmado** |
+| `00401B40` | **Thunk para o import DllFunctionCall, confirmado** |
+| DLL nos descritores 00404E20 e 00405070 | **MAPI32.DLL, confirmado** |
+| Nomes no descritor 00404E20 | **MAPILogon, MAPILogoff, MAPIReadMail** |
+| Nomes no descritor 00405070 | **MAPISaveMail, MAPIAddress, MAPIGetAddress; bloco continua** |
+| Mecanismo de resolução | **Delegado a DllFunctionCall do runtime VB6** |
+| Sucesso de login, leitura, gravação ou envio MAPI em runtime | **Não testado; não inferido** |
+
+**AC-R59: VB6_DLLFUNCTIONCALL_IMPORT_IDENTIFIED; BOTH_DESCRIPTORS_MAPI32_CONFIRMED; DYNAMIC_API_RUNTIME_RESOLUTION_DELEGATED.**
+
+Próximo marco: AC-R60 — percorrer os descritores completos e mapear cada cache/retorno para seus callsites, verificando se a sequência de registros representa uma lista de funções alternativas ou entradas independentes; em paralelo, rastrear o valor de `DAT_0040E024` dentro do relatório e seus efeitos posteriores. A semântica MAPI em runtime permanece fora do escopo estático.
