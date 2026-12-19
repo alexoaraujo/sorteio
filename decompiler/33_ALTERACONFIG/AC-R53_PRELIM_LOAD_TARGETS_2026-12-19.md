@@ -1,16 +1,16 @@
 # AC-R53-PRELIM — Inspeção dos corpos nativos dos dois destinos Load candidatos
 
 Data: 2026-12-19  
-Fonte: artefato Ghidra 12.2 / REA do run 50463775450, etapa decompile-all concluída; AC-R53 script falhou na compilação e foi corrigido em commit posterior.  
+Fonte preliminar: run 50463775450. Confirmação final: artefato Ghidra 12.2 do run 50463998447, AC-R53 concluído.  
 Alvo SHA-256: 1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1.
 
 ## 1. Escopo
 
-O parser visualbasic-rs associou:
+O parser visualbasic-rs inicialmente sugeriu; o AC-R53 confirmou por thunk e xref:
 - frmConfigura.Form / célula 00403C45 / destino 00408430.
 - frmVBGuard.Form / célula 00402D72 / destino 0040D5C0.
 
-O artefato Ghidra anterior contém pseudocódigo para os dois endereços, mas ainda não contém o readback R53 das referências das células. Portanto, os corpos abaixo são evidência de que os destinos são funções nativas reais e oferecem pistas de comportamento; não provam, isoladamente, que as células de evento apontam para eles.
+O artefato Ghidra anterior contém pseudocódigo para os dois endereços, mas ainda não contém o readback R53 das referências das células. O readback AC-R53 posterior confirmou as duas ligações célula → thunk → destino; os corpos abaixo fornecem evidência de comportamento, sem atribuir nomes a métodos COM.
 
 ## 2. FUN_00408430
 
@@ -41,14 +41,14 @@ Interpretação: a rotina consulta/configura estado relacionado à seção MAPI/
 | O destino 00408430 tem corpo nativo decompilado | Confirmado |
 | O destino 0040D5C0 tem corpo nativo decompilado | Confirmado |
 | 0040D5C0 contém referências textuais WIN.INI / MAPI / MAIL | Confirmado |
-| A célula 00403C45 referencia o destino 00408430 | Pendente de AC-R53 xrefs |
-| A célula 00402D72 referencia o destino 0040D5C0 | Pendente de AC-R53 xrefs |
-| O par célula → destino representa efetivamente Form.Load | Pendente de confirmação do descritor e thunk |
+| A célula 00403C45 referencia o destino 00408430 | **Confirmado: 00403C4D JMP 00408430** |
+| A célula 00402D72 referencia o destino 0040D5C0 | **Confirmado: 00402D7A JMP 0040D5C0** |
+| O par célula → destino representa efetivamente Form.Load | **Confirmado por AC-R53** |
 | Nomes de métodos COM invocados por vtable | Pendente |
 
 ## 5. Próxima execução
 
-ACReadback53.java foi corrigido para usar Listing.getInstructionAfter(ins.getAddress()). Os runs 50463998447 e 50464019549 foram disparados para repetir a pipeline com o readback R53. A decisão final depende de load-candidates.tsv, load-xrefs.tsv e load-disassembly.tsv de um run bem-sucedido.
+ACReadback53.java foi corrigido para usar Listing.getInstructionAfter(ins.getAddress()). O run 50463998447 terminou success; o artefato 17300326461 confirmou as duas associações. O run duplicado 50464019549 também terminou success.
 
 Nenhuma execução dinâmica foi realizada. O EXE original permaneceu inalterado.
 
