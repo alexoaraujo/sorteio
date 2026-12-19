@@ -217,3 +217,24 @@ A leitura anterior de AC-R53 ganha contexto adicional: o handler converte os lit
 | `Form_Load` | leitura WIN.INI / MAPI / MAIL e chamadas indiretas | wrapper de API, propriedades e métodos exatos |
 
 **AC-R57: HANDLER_BODIES_PARTIALLY_CLASSIFIED; COM_CONTRACTS_UNRESOLVED.** Próximo readback: rastrear os consumidores de `DAT_0040E024`, os dados globais usados por `FUN_0040C730`, o helper `FUN_00405088`, o wrapper `FUN_00404E38` e as strings/constantes usadas no Load. Não executar o PE, não ativar COM e não inferir nomes de métodos pelos offsets.
+
+
+### AC-R57 — resolução dos dois wrappers de chamada dinâmica
+
+A inspeção dos dossiês de função no mesmo artefato resolveu parcialmente os helpers usados pelos handlers:
+
+- `FUN_00405088` verifica o ponteiro global `DAT_0040E438`. Se nulo, chama `DllFunctionCall(&PTR_s_MAPI32_DLL_00405070)`, executa o endereço de função retornado por chamada indireta e retorna; se não nulo, executa diretamente o ponteiro global. A referência `PTR_s_MAPI32_DLL_00405070` aponta para o módulo `MAPI32.DLL`. O nome da função exportada/dinâmica não foi recuperado, portanto não se afirma qual operação MAPI é chamada.
+- `FUN_00404E38` tem a mesma forma de wrapper, usando `DllFunctionCall(&PTR_s_kernel32_00404E20)` quando `DAT_0040E3D8` é nulo e, depois, executando o ponteiro de função resolvido. A referência identifica o módulo `kernel32`, mas não a API específica.
+- `FUN_00405088` é chamado pelo handler `FUN_0040C730` no fluxo que prepara o registro associado ao texto `SMTP:`; assim, a dependência MAPI32 está confirmada no caminho de `cmdEmail`, mas o efeito final continua sem prova.
+- `FUN_00404E38` é chamado por `FUN_0040D5C0` após conversão dos literais `WIN.INI`, `MAPI` e `MAIL`; a API de kernel32 efetivamente invocada não foi identificada.
+
+O readback não permite converter esses módulos em nomes de APIs por suposição. O nome do DLL é evidência de dependência; o alvo dinâmico ainda precisa ser recuperado a partir dos argumentos/retorno de `DllFunctionCall`, do conteúdo das estruturas `PTR_s_*` e do fluxo de inicialização dos ponteiros globais.
+
+### AC-R57 — complemento de classificação
+
+| Elemento | Evidência confirmada | Limite |
+|---|---|---|
+| `FUN_00405088` | wrapper de resolução dinâmica associado a `MAPI32.DLL` | export/função chamada desconhecida |
+| `FUN_00404E38` | wrapper de resolução dinâmica associado a `kernel32` | API chamada desconhecida |
+| `cmdEmail` | chama wrapper MAPI32 no fluxo de preparação SMTP | envio de e-mail não demonstrado |
+| `Form_Load` de `frmVBGuard` | chama wrapper kernel32 depois de preparar WIN.INI/MAPI/MAIL | leitura efetiva e API específica dependem do alvo dinâmico |
