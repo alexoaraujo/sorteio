@@ -5,7 +5,7 @@ on:
       tool_ref:
         description: ghidra-cli git ref (branch, tag or commit)
         required: false
-        default: main
+        default: master
   push:
     branches: [decompiler]
     paths:
@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: toratako/ghidra-cli
-          ref: ${{ inputs.tool_ref || 'main' }}
+          ref: ${{ inputs.tool_ref || 'master' }}
           path: tool-src
           persist-credentials: false
       - name: Build Ghidra CLI
