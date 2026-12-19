@@ -1,0 +1,38 @@
+{
+  "milestone": "MARCO05-P0-V6-ARTIFACT-AUDIT",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PASS_INTEGRITY_ONLY_PARTIAL_SEMANTICS",
+  "base_run": 49662716881,
+  "job_id": 152965408062,
+  "artifact_id": 16938195004,
+  "artifact_size": 1316,
+  "published_sha256": "6c60a3626fc6a13bd0d9202940cddf6368dfef60cf482bd3411197ad4c725290",
+  "independently_computed_sha256": "6c60a3626fc6a13bd0d9202940cddf6368dfef60cf482bd3411197ad4c725290",
+  "members": [
+    "v2.json",
+    "v3.json",
+    "v4.json",
+    "v5.json",
+    "v6.json"
+  ],
+  "v6": {
+    "status": "PASS_STATIC_NORMALIZER_ORIGINS_AND_COPYBACK",
+    "locks": 12,
+    "windows": 3,
+    "raw_records": 12,
+    "normalized_origins": 2,
+    "copyback_sites": 2,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0
+  },
+  "semantic_gates": {
+    "actual_descriptor_receiver_proven": false,
+    "actual_callback_target_proven": false,
+    "descriptor_stream_producer_confirmed": false,
+    "methodlink_base_confirmed": false,
+    "objective6_closed": false,
+    "objective7_closed": false
+  },
+  "next": "MARCO05-P0-v7: trace normalized origins 004131D8/00413308 to 66008A7E/6606DA5B; resolve context/alias at 6605B60F and descriptor args at 6605A11F/6605A310; correlate 004283EC stream loader and MethodLinks +6F8/+6FC."
+}
