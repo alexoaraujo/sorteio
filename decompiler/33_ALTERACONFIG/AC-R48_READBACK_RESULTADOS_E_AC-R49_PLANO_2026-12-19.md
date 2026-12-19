@@ -78,9 +78,9 @@ A tabela de imports identifica os três stubs como `EVENT_SINK_QueryInterface`, 
 
 Exemplos verificados diretamente no PE:
 
-- `004035AC`: sequência `00401D50, 00401D56, 00401D5C, 00403C6C`; `00403C6C` ajusta o argumento na pilha e salta para `0040AB30` (`optLoto_Click`).
-- `0040379C`: inclui `00401D5C, 00403C79`; `00403C79` ajusta a pilha e salta para `0040AE30` (`optLotoMania_Click`).
-- `004031F8`: inclui `00403C74, 00403C81, 00403C8E`; `00403C8E` ajusta a pilha e salta para `0040B130` (`Proc_0_6_40B130`).
+- `004035AC`: sequência `00401D50, 00401D56, 00401D5C, 00403C6C`; esse registro inclui os três métodos IUnknown e um ponteiro adicional para o início de um thunk relacionado a `0040AB30`. A instrução de salto em `00403C74` encaminha para `0040AB30` (`optLoto_Click`).
+- `0040379C`: inclui `00401D5C, 00403C79`; a instrução de salto em `00403C81` encaminha para `0040AE30` (`optLotoMania_Click`).
+- `004031F8`: inclui os ponteiros `00403C74, 00403C81, 00403C8E`; os saltos nesses endereços encaminham, respectivamente, para `0040AB30`, `0040AE30` e `0040B130`. Em particular, `00403C8E` é o thunk que encaminha para `Proc_0_6_40B130`.
 
 A fonte recuperada `frmConfigura.frm` confirma os nomes dos handlers `optLoto_Click`, `optLotoMania_Click` e `Proc_0_6_40B130`. Assim, `00403C8E` não é apenas um caller comum: é um thunk de callback de event sink que encaminha a `0040B130`. Isso não contradiz a conclusão histórica de que ele não é o callback específico `aux+0x18); são contratos/estruturas diferentes.
 
