@@ -1,0 +1,55 @@
+{
+  "milestone": "AC-R44",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "base_checkpoint": "decompiler/33_ALTERACONFIG/AC-R43_CHECKPOINT.json",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "report": "decompiler/33_ALTERACONFIG/AC-R44_RASTREAMENTO_GLOBALS_RUNTIME_2026-12-19.md",
+  "findings": {
+    "project_globals": {
+      "base_va": "0x0040E008",
+      "variant_offset": "0x30",
+      "variant_va": "0x0040E038",
+      "arithmetic_consistent": true,
+      "project_info_pointer_rva": "0x24BC",
+      "pointer_value": "PENDING",
+      "structure_layout": "PENDING"
+    },
+    "runtime": {
+      "dll": "MSVBVM60.DLL",
+      "state": "PARTIAL",
+      "source_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+      "global_accessor": "NOT_IDENTIFIED",
+      "dispatcher": "NOT_IDENTIFIED"
+    },
+    "slot_710": {
+      "thunk_va": "0x00403C8E",
+      "body_va": "0x0040B130",
+      "dispatcher": "PENDING",
+      "direct_call_search": "NOT_REPEATED"
+    },
+    "variant_global": {
+      "producer": "0x0040B130",
+      "consumer": "PENDING",
+      "literal_readers_previous_count": 0
+    },
+    "set_programmer_data": {
+      "body_va": "0x0040D330",
+      "candidate": "REJECTED",
+      "reason": "reads local two-element array; no provenance from 0x0040E038"
+    }
+  },
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "com_activated": false,
+    "sql_connected": false,
+    "registry_accessed": false
+  },
+  "semantic_equivalence": false,
+  "next": "AC-R45: extract and hash-verify existing MSVBVM60 workflow artifacts; inspect PE RVA 0x24BC and trace indexed global accesses and cleanup paths before attempting dispatcher reconstruction."
+}
