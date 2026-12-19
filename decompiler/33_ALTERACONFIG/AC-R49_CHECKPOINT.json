@@ -2,7 +2,7 @@
   "checkpoint": "AC-R49",
   "date": "2026-12-19",
   "branch": "decompiler",
-  "status": "IN_PROGRESS_GHIDRA_RERUN_AFTER_WORKFLOW_FIX",
+  "status": "COMPLETED_GHIDRA_READBACK_PARTIAL_SEMANTIC",
   "parent": "AC-R48",
   "source": {
     "executable": "decompiler/utilitários/AlteraConfig.exe",
@@ -80,13 +80,13 @@
     "Do not conflate this callback route with the historical aux+0x18 callback question."
   ],
   "next": [
-    "Inspect AC-R49 artifact after workflow completion; validate pointer-cell clusters and direct xrefs.",
-    "Resolve descriptor objects 00402D80 and 00402E00 plus their registration root.",
-    "Trace event-sink registration and dispatch for 0040B130.",
-    "Continue alias/base-global analysis of 0040E038; consumer remains unresolved until read evidence.",
-    "Continue MARCO05-P0-v7 def-use, vtable identity, and stream-identity work; retain all 23 DSX entries pending."
+    "Fix descriptor readback to export raw bytes, DWORD fields, owning memory block, cell xrefs, and value xrefs; do not disassemble data as code.",
+    "Resolve descriptor objects 00402D80 and 00402E00 through their registration root.",
+    "Continue REV32-AD binder analysis: connect the six non-null aux+0x18 callback slots to runtime EVENT_SINK descriptors/tables.",
+    "Keep IPropertyNotifySink separate from Click-event connection points; per-control Advise cookies, Unadvise, and AddRef/Release order remain pending.",
+    "Continue alias/base-global analysis of 0040E038; consumer remains unresolved."
   ],
-  "related_report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_RESULTADOS_E_AC-R49_PLANO_2026-12-19.md",
+  "related_report": "decompiler/33_ALTERACONFIG/AC-R49_READBACK_GHIDRA_CORRIGIDO_2026-12-19.md",
   "related_ac_r48_checkpoint": "decompiler/33_ALTERACONFIG/AC-R48_CHECKPOINT.json",
   "implementation": {
     "script": "decompiler/33_ALTERACONFIG/ACReadback49.java",
@@ -107,34 +107,39 @@
     "caveat": "pointer-cell hits are candidates; validate ownership and registration semantics before assigning event-source identity"
   },
   "execution": {
-    "run_id": 50458606023,
-    "run_url": "https://github.com/alexoaraujo/sorteio/actions/runs/50458606023",
-    "job_id": 155692742596,
-    "status": "IN_PROGRESS",
-    "last_observed_step": "Install and verify official Ghidra 12.2",
-    "result_artifact": null,
-    "previous_attempts": [
-      {
-        "run_id": 50458606023,
-        "conclusion": "failure",
-        "cause": "Ghidra analyzeHeadless received a literal backslash argument because the YAML block used escaped double backslashes for line continuation.",
-        "artifact_id": 17298430117
-      },
-      {
-        "run_id": 50458622598,
-        "conclusion": "failure",
-        "cause": "Same command-line parsing defect; no AC-R49 readback outputs were generated."
-      }
-    ],
-    "correction": {
-      "commit": "5606da89e974b6cc6904a96c8f33dbd5ed73951c",
-      "change": "Replaced fragile multiline backslash continuation with a Bash argument array, preserving each Ghidra argument as a distinct token."
+    "run_id": 50459360655,
+    "run_url": "https://github.com/alexoaraujo/sorteio/actions/runs/50459360655",
+    "job_id": 155695111384,
+    "conclusion": "success",
+    "artifact_id": 17297544979,
+    "artifact_name": "rea-alteraconfig-ghidra-50459360655-1",
+    "artifact_size_bytes": 971803,
+    "artifact_sha256": "28c984b4cb07d5773d59adca90deff6c8f49e48868c312e6c700cebeca88a348",
+    "analyzed_commit": "5606da89e974b6cc6904a96c8f33dbd5ed73951c"
+  },
+  "readback": {
+    "target_references_lines_including_header": 149,
+    "pointer_hits_lines_including_header": 145,
+    "descriptor_disassembly": "HEADER_ONLY; data descriptors were not validly disassembled",
+    "confirmed_reference_counts": {
+      "00401D50": 35,
+      "00401D56": 35,
+      "00401D5C": 35,
+      "00402D80": 26,
+      "0040E008": 2,
+      "0040E038": 1
     },
-    "corrected_run": {
-      "run_id": 50459360655,
-      "status": "QUEUED",
-      "url": "https://github.com/alexoaraujo/sorteio/actions/runs/50459360655",
-      "job_id": 155695111384
-    }
+    "pointer_hit_counts": {
+      "00402D80": 27,
+      "00402E00": 3
+    },
+    "interpretation": "0040B589 loads 0040E038 and 0040B58E calls __vbaVarMove; publication confirmed, consumer unresolved"
+  },
+  "semantics": {
+    "descriptor_layout": "PARTIAL",
+    "global_variant_consumer": "UNRESOLVED",
+    "event_sink_binder": "UNRESOLVED",
+    "per_control_cookies": "UNRESOLVED",
+    "semantic_equivalence": "NOT_CERTIFIED"
   }
 }
