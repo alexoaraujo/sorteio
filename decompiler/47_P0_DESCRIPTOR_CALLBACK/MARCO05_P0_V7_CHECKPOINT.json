@@ -1,0 +1,50 @@
+{
+  "checkpoint": "MARCO05-P0-v7",
+  "date": "2026-12-19",
+  "status": "PLAN_READY_EXECUTION_PENDING",
+  "branch": "decompiler",
+  "baseline": {
+    "evidence": "evidence_v6.json",
+    "raw_records": 12,
+    "normalized_origins": 2,
+    "copyback_sites": 2,
+    "dsx_pending": 23,
+    "new_confirmed_dsx_calls": 0
+  },
+  "targets": {
+    "normalized_metadata": [
+      "004131D8",
+      "00413308"
+    ],
+    "consumer_candidates": [
+      "66008A7E",
+      "6606DA5B"
+    ],
+    "context": "6605B60F",
+    "argument_helpers": [
+      "6605A11F",
+      "6605A310"
+    ],
+    "stream_anchor": "004283EC",
+    "methodlinks_offsets": [
+      "+6F8",
+      "+6FC"
+    ]
+  },
+  "claims": {
+    "actual_descriptor_receiver_proven": false,
+    "actual_callback_target_proven": false,
+    "descriptor_stream_producer_confirmed": false,
+    "methodlink_base_confirmed": false,
+    "objective6_closed": false,
+    "objective7_closed": false
+  },
+  "next": [
+    "Trace both normalized origins through def-use and aliases",
+    "Resolve producer and replacement semantics for arg3/arg5",
+    "Correlate 004283EC with original MSDERUN loader and IStream producer",
+    "Test MethodLinks base with writers and consumers",
+    "Keep all 23 DSX entries pending absent individual callsite proof"
+  ],
+  "report": "decompiler/47_P0_DESCRIPTOR_CALLBACK/MARCO05_P0_V7_PLANO_RASTREIO_E_LIMITES_2026-12-19.md"
+}
