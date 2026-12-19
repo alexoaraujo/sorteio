@@ -9,15 +9,30 @@ Binário de referência: `AlteraConfig.exe`, SHA-256 `1aaa6693caee852be32111c3c3
 
 ## 1. Resultado
 
-A rotina `Proc_0_6_40B130` constrói um array Variant com 19 posições, índices 0 a 18. Os descritores identificados incluem nome de propriedade e endereço do campo interno. O trecho nativo entre `0040B398` e `0040B567` confirma a associação:
+A rotina `Proc_0_6_40B130` constrói um array Variant com 20 posições, índices 0 a 19. Os descritores identificados incluem nome de propriedade e endereço do campo interno. O trecho nativo entre `0040B398` e `0040B567` confirma a associação:
 
 | Índice | Campo do objeto | Nome no descritor | Estado |
 |---:|---:|---|---|
-| 10 | `+0x48` | `AbreDialogoImpressao` | Descritor confirmado; consumidor operacional não localizado |
-| 12 | `+0x4C` | `ImprimeNotaAbaixoColorida` | Descritor confirmado; consumidor operacional não localizado |
-| 14 | `+0x50` | `PathFotos` | Descritor confirmado; consumidor operacional não localizado |
-| 16 | `+0x54` | `LayOutPlano` | Descritor confirmado; consumidor operacional não localizado |
-| 18 | `+0x58` | `Cd_Cliente` | Descritor e uso de leitura confirmados |
+| 0 | — | `Nm_Server` | Descritor confirmado |
+| 1 | `+0x34` | ponteiro de `Nm_Server` | Endereço confirmado |
+| 2 | — | `Nm_Database` | Descritor confirmado |
+| 3 | `+0x38` | ponteiro de `Nm_Database` | Endereço confirmado |
+| 4 | — | `User` | Descritor confirmado |
+| 5 | `+0x3C` | ponteiro de `User` | Endereço confirmado |
+| 6 | — | `Password` | Descritor confirmado |
+| 7 | `+0x40` | ponteiro de `Password` | Endereço confirmado |
+| 8 | — | `StrConexao` | Descritor confirmado |
+| 9 | `+0x44` | ponteiro de `StrConexao` | Endereço confirmado |
+| 10 | — | `AbreDialogoImpressao` | Descritor confirmado; consumidor operacional não localizado |
+| 11 | `+0x48` | ponteiro de `AbreDialogoImpressao` | Endereço confirmado |
+| 12 | — | `ImprimeNotaAbaixoColorida` | Descritor confirmado; consumidor operacional não localizado |
+| 13 | `+0x4C` | ponteiro de `ImprimeNotaAbaixoColorida` | Endereço confirmado |
+| 14 | — | `PathFotos` | Descritor confirmado; consumidor operacional não localizado |
+| 15 | `+0x50` | ponteiro de `PathFotos` | Endereço confirmado |
+| 16 | — | `LayOutPlano` | Descritor confirmado; consumidor operacional não localizado |
+| 17 | `+0x54` | ponteiro de `LayOutPlano` | Endereço confirmado |
+| 18 | — | `Cd_Cliente` | Descritor confirmado |
+| 19 | `+0x58` | ponteiro de `Cd_Cliente` | Endereço confirmado; leitura operacional confirmada |
 
 Os descritores de índices 10, 12, 14 e 16 armazenam ponteiros para os campos do objeto. Isso demonstra que os nomes fazem parte do mapa de propriedades exposto pela rotina, mas não demonstra que os campos sejam lidos, gravados ou consumidos por outro componente no fluxo de configuração examinado.
 
@@ -81,3 +96,8 @@ Para a seção `Conexao` e `EMail`, o AppName é selecionado entre os perfis `LO
 3. Cruzar os descritores com o consumidor de configuração no código Sorteio apenas quando a identidade do objeto/contrato estiver demonstrada.
 4. Manter a distinção entre evidência do AlteraConfig e comportamento de VideoBingo/consumidores externos.
 5. Atualizar o checkpoint somente com referências e hashes verificados; manter MARCO05 PARTIAL e MARCO06 BLOCKED.
+
+
+## Errata AC-R30.1 — limite superior do array
+
+A releitura do prólogo e do epílogo de `Proc_0_6_40B130` corrigiu a contagem inicial: `__vbaRedim` recebe limite superior `0x13` (19), e o corpo inicializa o elemento de índice 19. O array tem, portanto, 20 elementos, índices 0–19, e não 19 elementos. A estrutura é composta por dez pares alternados: índices pares contêm os nomes das propriedades e os índices ímpares contêm os endereços dos campos. A tabela acima foi corrigida para refletir esse layout. Esta errata substitui a contagem anterior, sem alterar os resultados sobre os consumidores ainda não localizados.
