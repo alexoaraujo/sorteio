@@ -1,0 +1,87 @@
+{
+  "checkpoint": "AC-R51",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "parent": "AC-R50",
+  "status": "REGISTRATION_ROOT_PARTIALLY_MAPPED_CONSUMERS_PENDING",
+  "source": {
+    "executable": "decompiler/utilitários/AlteraConfig.exe",
+    "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
+  },
+  "evidence": {
+    "workflow_run_id": 50461314221,
+    "artifact_id": 17299530312,
+    "artifact_sha256": "ba9472c676445d82badad4d22064d8c08057ee54e210973f4505160e77816c3c",
+    "readback_files": [
+      "ac-r50/descriptor-raw.tsv",
+      "ac-r50/descriptor-dwords.tsv",
+      "ac-r50/descriptor-xrefs.tsv"
+    ]
+  },
+  "observed": {
+    "registration_roots": [
+      {
+        "address": "00403200",
+        "values": {
+          "+0x00": "00403C8E",
+          "+0x08": "00402E00",
+          "+0x0C": "00402D80",
+          "+0x10": "00401D50",
+          "+0x14": "00401D56",
+          "+0x18": "00401D5C"
+        },
+        "callback_thunk_target": "0040B130"
+      },
+      {
+        "address": "00403260",
+        "values": {
+          "+0x04": "00402E28",
+          "+0x08": "00402D80",
+          "+0x0C": "00401D50",
+          "+0x10": "00401D56",
+          "+0x14": "00401D5C"
+        }
+      },
+      {
+        "address": "004032B0",
+        "values": {
+          "+0x04": "00402E50",
+          "+0x08": "00402D80",
+          "+0x0C": "00401D50",
+          "+0x10": "00401D56",
+          "+0x14": "00401D5C"
+        }
+      }
+    ],
+    "descriptor_subrecords": [
+      "00402E00",
+      "00402E28",
+      "00402E50"
+    ],
+    "strings": {
+      "00403E98": "Label3",
+      "00403F2C": "Frame2"
+    },
+    "binary_guid_sized_candidates": [
+      "00403E88",
+      "00403F1C"
+    ],
+    "constants": [
+      "0x00120040",
+      "0x001F12B0",
+      "0x001F12C0",
+      "0x00030016",
+      "0x00030008",
+      "0x00030017"
+    ]
+  },
+  "interpretation": "Three registration-root-like records reference descriptor base/interior addresses and shared IUnknown thunks. This is static adjacency only; no runtime consumer or COM identity proven.",
+  "pending": {
+    "descriptor_consumers": "UNRESOLVED",
+    "guid_iid_identity": "UNRESOLVED",
+    "coclass_property_semantics": "UNRESOLVED",
+    "event_sink_advise_cookies": "UNRESOLVED",
+    "global_variant_0040E038_consumer": "UNRESOLVED"
+  },
+  "safety": "Static PE byte inspection only; original executable unchanged and never executed."
+}
