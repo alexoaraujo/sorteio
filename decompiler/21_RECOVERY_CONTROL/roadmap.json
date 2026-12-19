@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-19",
-  "observed_commit": "d69cd3c021c1c20ac7d1a3d29272eb2cd3fa0f3a",
+  "observed_commit": "fefc25fd0abf638dcb5f9f7cd2b89aab0f756306",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -2133,7 +2133,9 @@
     "ac_r30_checkpoint": "decompiler/33_ALTERACONFIG/AC-R30_CHECKPOINT.json",
     "ac_r31": "decompiler/33_ALTERACONFIG/AC-R31_CONSUMIDORES_PROPRIEDADES_READBACK_2026-12-19.md",
     "ac_r31_checkpoint": "decompiler/33_ALTERACONFIG/AC-R31_CHECKPOINT.json",
-    "ac_r30_audit": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md"
+    "ac_r30_audit": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
+    "audit_ac": "decompiler/33_ALTERACONFIG/AUD-AC-01_04_RECONCILIACAO_MARCOS_REVISOES_2026-12-19.md",
+    "audit_ac_checkpoint": "decompiler/33_ALTERACONFIG/AUD-AC_CHECKPOINT_2026-12-19.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
@@ -2150,19 +2152,24 @@
     "report": "decompiler/17_BASE_CONHECIMENTO/MDAC_TYP_2.50_ODBC_JET_INVENTORY_2026-12-18.md"
   },
   "audit_ac_2026_12_19": {
-    "status": "DOCUMENTARY_RECONCILIATION_PARTIAL",
-    "findings": [
-      "AC-R30 report scope, state table, and next-step references reconciled",
-      "AC-R30 checkpoint now distinguishes even name indices from odd field-address indices",
-      "AC-R31 remains PARTIAL because its negative result is source-only",
-      "MARCO05 remains PARTIAL and MARCO06 remains BLOCKED",
-      "No general milestone state promoted"
-    ],
-    "pending": [
-      "reconcile exact evidence artifacts and CI readbacks for MARCO01-MARCO06",
-      "review REV31-E, REV32-BP, REV32-AB, and AC-R30/AC-R31 evidence overlap",
-      "independent hash/readback audit for all relevant milestone artifacts"
-    ],
-    "ac_r32_gate": "HOLD until documentary audit AUD-AC-01..04 is complete"
+    "state": "DOCUMENTARY_AUDIT_COMPLETE_WITH_RESERVATIONS",
+    "report": "decompiler/33_ALTERACONFIG/AUD-AC-01_04_RECONCILIACAO_MARCOS_REVISOES_2026-12-19.md",
+    "checkpoint": "decompiler/33_ALTERACONFIG/AUD-AC_CHECKPOINT_2026-12-19.json",
+    "milestones": {
+      "01": "PASS_SCOPE_ONLY; CI artifact not independently verified; semantic equivalence HOLD",
+      "02": "PASS_STRUCTURAL; semantic recovery partial; 2618 bytes different/missing; 3 focus unresolved",
+      "03": "PASS_INDEXING; 3588 records and SQLite integrity ok; 3 focus unresolved; semantic equivalence false",
+      "04": "PASS_STRUCTURAL; 297 indirect edges; 0 confirmed receivers; 0 event entry mappings",
+      "05": "PARTIAL; revision11 CI pending; original bytes not locally verified; partial steps 2,4,10,11",
+      "06": "BLOCKED; no verified licensed compiler or isolated Windows VM"
+    },
+    "revisions": {
+      "REV31-E": "static User/Password XOR cycle confirmed; runtime ANSI test pending",
+      "REV32-BP": "Registry semantics confirmed; actual StrConexao and META.INI LOTO/BINGO mismatch pending",
+      "REV32-AB": "35 event sink structures and 6 callbacks statically confirmed; runtime connection/lifetime pending"
+    },
+    "ac_r30": "corrected to 20 array elements (0..19), ten alternating name/address pairs; stale state row and next-step references corrected",
+    "ac_r31": "source-only negative search; whole PE xrefs remain pending",
+    "gate": "AC-R32 allowed as static investigation; no milestone promotion; semantic equivalence not certified"
   }
 }
