@@ -335,3 +335,55 @@ Isso resolve a divergência anterior: **os dois descritores observados apontam p
 **AC-R59: VB6_DLLFUNCTIONCALL_IMPORT_IDENTIFIED; BOTH_DESCRIPTORS_MAPI32_CONFIRMED; DYNAMIC_API_RUNTIME_RESOLUTION_DELEGATED.**
 
 Próximo marco: AC-R60 — percorrer os descritores completos e mapear cada cache/retorno para seus callsites, verificando se a sequência de registros representa uma lista de funções alternativas ou entradas independentes; em paralelo, rastrear o valor de `DAT_0040E024` dentro do relatório e seus efeitos posteriores. A semântica MAPI em runtime permanece fora do escopo estático.
+
+
+## AC-R60 — janelas completas dos descritores MAPI e fluxo de estado (run 50476510857)
+
+O workflow [50476510857](https://github.com/alexoaraujo/sorteio/actions/runs/50476510857) terminou com sucesso. O artefato `rea-alteraconfig-ghidra-50476510857-1`, ID `17306020200`, tem 1.014.041 bytes e SHA-256 `06a45168b8376330820db2ccdcb7e9226ac297443179d203c2c5d32b0ef315c6`. O arquivo `source-sha256.txt` confirma que o alvo analisado mantém SHA-256 `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`. O marcador R60 registra análise estática, sem execução, ativação COM ou modificação do PE.
+
+### Conteúdo ampliado dos descritores
+
+O dump integral de `00404E20` (0x180 bytes) e `00405070` (0x220 bytes) permite ler os nomes ASCII completos, além dos já identificados em R59.
+
+| Região | Nomes de função visíveis no bloco |
+|---|---|
+| `00404E20` | `MAPILogon`, `MAPILogoff`, `MAPIReadMail`, `MAPIGetReadMail`, `MAPIFindNext` |
+| `00405070` | `MAPISaveMail`, `MAPIAddress`, `MAPIGetAddress`, `MAPIDetails`, `MAPIResolveName` |
+
+Os registros contêm campos binários e ponteiros entre os nomes; R60 não define formalmente o layout completo nem associa cada campo a uma estrutura C específica. As strings adjacentes `SetProgrammerData` e `ErrDetails` também aparecem no fim da segunda janela, mas não são classificadas como exports MAPI nem como métodos COM sem rastreamento adicional. O módulo literal `MAPI32.DLL` aparece na primeira região e é referenciado pelo segundo bloco conforme já estabelecido em R59.
+
+**Limite:** nomes armazenados em descritores entregues a `DllFunctionCall` identificam APIs solicitadas ao resolvedor dinâmico; não provam que tenham sido resolvidas com sucesso nem que operações de login, leitura, gravação, endereço ou envio tenham ocorrido.
+
+### Fluxo de DAT_0040E024
+
+R60 confirma três escritas em `FUN_0040D200`, associadas aos valores do parâmetro de evento `cmdAcao`:
+
+| Índice do controle | Valor gravado |
+|---:|---:|
+| 0 | 3 |
+| 1 | 5 |
+| 2 | 4 |
+
+A única leitura direta exportada para `DAT_0040E024` está em `0040C060`, dentro de `FUN_0040B5D0`. A instrução seguinte copia o valor para a variável local `[EBP-0x28]`; o fluxo então entra no bloco de limpeza/continuação em `0040C130). O valor faz parte da preparação local da rotina compartilhada de diagnóstico já identificada em R55. Não há evidência suficiente para renomeá-lo como código de saída, resultado de operação, status de MAPI ou enumeração de negócio. Os valores 3, 5 e 4 permanecem códigos observados, sem semântica atribuída.
+
+### Validação e limites do artefato
+
+- Todas as etapas do workflow, incluindo AC-R60, captura dos dossiês e upload, terminaram com sucesso.
+- O hash do ZIP coincide com o digest publicado pelo artefato no GitHub.
+- O hash do PE coincide com o valor de referência.
+- O dump de instruções de `FUN_0040B5D0` está restrito ao corpo da função e à faixa solicitada; a leitura de `DAT_0040E024` está alinhada ao endereço de instrução `0040C060`.
+- Um alvo auxiliar de xref no script foi calculado como `0040B5D0 + 0x490 = 0040BA60`, sem relação demonstrada com o fluxo de estado. Não foi usado para sustentar nenhuma conclusão R60; deve ser substituído pelo endereço da leitura `0040C060` ou removido em uma revisão do script.
+
+### Estado após AC-R60
+
+| Questão | Estado |
+|---|---|
+| Workflow Ghidra e artefato R60 | **Concluídos e verificados** |
+| SHA-256 original do AlteraConfig.exe | **Preservado** |
+| Nomes MAPI nas duas janelas completas | **10 nomes legíveis confirmados** |
+| Layout formal dos descritores e significado de cada campo | **Pendente** |
+| Resolução dinâmica bem-sucedida/execução das APIs MAPI | **Não demonstrada** |
+| Escritas 3/5/4 e leitura em `0040C060` de `DAT_0040E024` | **Confirmadas** |
+| Semântica funcional dos valores 3/5/4 | **Pendente** |
+
+Próxima etapa recomendada: AC-R61 deve corrigir o alvo auxiliar de xref para `0040C060` e fazer uma leitura focada, byte a byte, dos registros dos dois descritores, delimitando os campos por offsets e xrefs sem presumir estrutura externa. Em paralelo, pode rastrear a variável local `[EBP-0x28]` até seu uso efetivo no restante de `FUN_0040B5D0`, sem atribuir semântica antes de identificar todos os consumidores.
