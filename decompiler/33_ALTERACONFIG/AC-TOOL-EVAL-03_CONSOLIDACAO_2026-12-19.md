@@ -28,9 +28,9 @@ Limite: não houve análise do PE por essa CLI, pois a execução completa exige
 
 ### 1.3 VBDecompiler (DaCodeChick)
 
-A execução falhou antes do build: o clone Git terminou com `fatal: could not read Username for 'https://github.com': No such device or address`. O artefato confirma apenas a integridade do PE. A consulta REST anônima do repositório também retornou 404 no ambiente consultado. Isso é classificado como upstream indisponível/inacessível para CI, não como incompatibilidade do parser com o executável.
+A execução falhou antes do build: o clone Git terminou com `fatal: could not read Username for 'https://github.com': No such device or address`. O artefato confirma apenas a integridade do PE. A consulta REST anônima subsequente retornou HTTP 403 por rate limit, não 404. O workflow foi corrigido para distinguir rate limiting de repositório inexistente e tentar o clone mesmo quando a API limita as consultas. Portanto, a disponibilidade do upstream permanece não determinada até a nova tentativa de clone. A falha anterior é de obtenção da fonte, não incompatibilidade do parser com o executável.
 
-O workflow foi ajustado para fazer preflight da API e registrar `UPSTREAM_UNAVAILABLE` sem abortar toda a avaliação. Não afirmar compatibilidade até uma fonte pública acessível e uma análise real.
+O workflow foi ajustado para registrar separadamente HTTP 404, HTTP 403/rate limit e falha de clone. A nova tentativa após esse ajuste ainda está pendente. Não afirmar compatibilidade até uma fonte acessível e uma análise real.
 
 ## 2. Parsing visualbasic-rs — dados do artefato
 
@@ -78,7 +78,7 @@ O script:
 - registra eventos inesperados, ausentes ou divergentes em TSV e JSON;
 - falha se algum dos seis Click divergir ou estiver ausente.
 
-O workflow visualbasic-rs foi atualizado para gerar `event-comparison.tsv` e `event-comparison.json` como artefatos. A validação local do parser sobre o artefato original encontrou exatamente oito sinks (seis Click e dois Load); todos os seis Click coincidem com a baseline.
+O workflow visualbasic-rs foi atualizado e executou em [50463698722](https://github.com/alexoaraujo/sorteio/actions/runs/50463698722), com build, parsing e comparação concluídos. O artefato `17300390287` contém `event-comparison.tsv` e `event-comparison.json`: exatamente oito sinks (seis Click e dois Load), seis Click MATCH, zero divergências, dois Load pendentes e zero sinks inesperados. A saída confirma `CLICK_BASELINE_MATCH`.
 
 ## 5. Próximos passos
 
@@ -91,3 +91,12 @@ O workflow visualbasic-rs foi atualizado para gerar `event-comparison.tsv` e `ev
 ## 6. Integridade
 
 Todos os artefatos baixados e inspecionados registram o SHA-256 original antes/depois. O executável não foi alterado, executado ou substituído. Nenhuma saída experimental foi usada para reescrever o PE ou os artefatos-base de Ghidra.
+
+
+## 7. Execuções adicionais e automação
+
+- Parser + comparador: [run 50463698722](https://github.com/alexoaraujo/sorteio/actions/runs/50463698722), sucesso; artefato `17300390287`.
+- VBDecompiler preflight: [run 50463711356](https://github.com/alexoaraujo/sorteio/actions/runs/50463711356), sucesso operacional, mas a API respondeu 403 por rate limit; build e análise foram corretamente ignorados.
+- Ghidra AC-R53: [run 50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450), em execução no momento deste checkpoint.
+- Novo script de comparação: `compare_vb6_event_sinks.py`.
+- Novo script Ghidra: `ACReadback53.java`, integrado ao workflow oficial para ler as células Load e consultar xrefs/desassemblagem dos destinos em memória executável.
