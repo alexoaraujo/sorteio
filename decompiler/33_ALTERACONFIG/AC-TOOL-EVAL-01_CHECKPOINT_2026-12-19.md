@@ -144,3 +144,16 @@ Run [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/5046399844
 - AC-R53 concluído com sucesso após correção do iterator.
 - Os três outputs load-candidates.tsv, load-xrefs.tsv e load-disassembly.tsv foram criados e passaram os testes de existência do workflow.
 - O job ainda estava capturando os dossiers finais quando este checkpoint foi atualizado; aguardar artifact para interpretar xrefs e disassembly.
+
+
+## AC-R53 — concluído e reconciliado (2026-12-19)
+
+- [x] Run Ghidra [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447) terminou success; job `ghidra-analysis` e etapas AC-R48/R49/R50/R53 concluídos.
+- [x] Artefato ID `17300326461`, SHA-256 ZIP `58fe30dfdea4c5ae754a81ec4925b3c5292f15e7b03c96cd46b518c514e8d952` inspecionado.
+- [x] `00403C45 → 00403C4D (JMP 00408430) → FUN_00408430` confirmado.
+- [x] `00402D72 → 00402D7A (JMP 0040D5C0) → FUN_0040D5C0` confirmado.
+- [x] Run duplicado [50464019549](https://github.com/alexoaraujo/sorteio/actions/runs/50464019549) também terminou success.
+- [x] Hash do PE permaneceu `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`.
+- [x] VBDecompiler [50464075327](https://github.com/alexoaraujo/sorteio/actions/runs/50464075327) terminou success no job de avaliação; preflight retornou HTTP 404 e build/análise foram corretamente skipped. Isso não é incompatibilidade do PE.
+
+**Próximo foco técnico:** rastrear consumidores e produtores de `0040E038`/Variant e fechar a interpretação do array criado por `rtcArray`; em paralelo, avançar a extração de recursos FRX e typelibs/OCX sem registro ou ativação no runner. Binder runtime permanece uma trilha independente.
