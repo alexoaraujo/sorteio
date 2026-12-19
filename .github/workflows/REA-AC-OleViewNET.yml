@@ -1,0 +1,71 @@
+name: REA AC - OleView.NET evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      tool_ref:
+        description: OleView.NET git ref (branch, tag or commit)
+        required: false
+        default: master
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/utilitários/AlteraConfig.exe'
+      - '.github/workflows/REA-AC-OleViewNET.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-and-inspect:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - name: Verify PE and preserve hash
+        shell: pwsh
+        run: |
+          $pe = 'decompiler/utilitários/AlteraConfig.exe'
+          $hash = (Get-FileHash $pe -Algorithm SHA256).Hash.ToLower()
+          "PE_SHA256_BEFORE=$hash" | Out-File pe-integrity.txt
+          if ($hash -ne '1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1') { throw 'Original PE hash mismatch' }
+      - name: Fetch source including submodules
+        shell: pwsh
+        env:
+          TOOL_REF: ${{ inputs.tool_ref || 'master' }}
+        run: |
+          git clone --recurse-submodules https://github.com/tyranid/oleviewdotnet.git tool-src
+          git -C tool-src checkout $env:TOOL_REF
+          git -C tool-src submodule update --init --recursive
+          git -C tool-src rev-parse HEAD | Out-File tool-commit.txt
+      - name: Build OleView.NET (no COM activation)
+        shell: pwsh
+        run: |
+          msbuild tool-src/OleViewDotNet.sln /m /p:Configuration=Release /p:RestorePackages=true 2>&1 | Tee-Object build.log
+      - name: Record safe evaluation boundary
+        shell: pwsh
+        run: |
+          @'
+          Static/build compatibility only. This workflow does not register OCX files,
+          instantiate COM classes, invoke methods, or launch ActiveX controls.
+          Runtime typelib/registry inspection requires a disposable isolated Windows VM.
+          '@ | Out-File evaluation-scope.txt
+      - name: Verify original PE unchanged
+        if: always()
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash 'decompiler/utilitários/AlteraConfig.exe' -Algorithm SHA256).Hash.ToLower()
+          "PE_SHA256_AFTER=$hash" | Add-Content pe-integrity.txt
+          if ($hash -ne '1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1') { throw 'Original PE changed' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ac-oleviewnet-evaluation
+          path: |
+            pe-integrity.txt
+            tool-commit.txt
+            build.log
+            evaluation-scope.txt
+          if-no-files-found: warn
+          retention-days: 30
