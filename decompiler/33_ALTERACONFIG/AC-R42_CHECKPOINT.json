@@ -32,6 +32,14 @@
     "contracts": {
       "id": 16799040482,
       "sha256": "ff98470da0dbece88c9f25a0c2d32055fdf01ffa54bc79b6f6d44d13c45113c2"
+    },
+    "runtime_disassembly": {
+      "id": 16752856066,
+      "sha256": "20b4e31829e102b8034219799e8adfb708fb1a37f0cc228cb7c5ae26b636eab2"
+    },
+    "runtime_contracts": {
+      "id": 16753225635,
+      "sha256": "53a6c10861e50ed39794080e5dea5c5630a3455cecd1f2c3ecd657fea89cb4b9"
     }
   },
   "findings": {
@@ -98,6 +106,22 @@
       "source_array": "local two-element array in modVBGuard.Proc_1_0_40B5D0",
       "reads_global_0040E038": false,
       "status": "NOT_THE_GLOBAL_VARIANT_CONSUMER"
+    },
+    "variant_move_runtime": {
+      "export": "__vbaVarMove",
+      "ordinal": 145,
+      "rva": "0x106B2E",
+      "va": "0x66106B2E",
+      "calling_convention": {
+        "ecx": "destination Variant",
+        "edx": "source Variant"
+      },
+      "behavior": [
+        "dispose prior destination value by type",
+        "copy source Variant fields to destination",
+        "clear source Variant type"
+      ],
+      "interpretation": "ownership transfer/publication, not consumer lookup or dispatch"
     }
   },
   "preservation": {
