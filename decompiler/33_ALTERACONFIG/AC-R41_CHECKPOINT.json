@@ -1,0 +1,61 @@
+{
+  "milestone": "AC-R41",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "base_checkpoint": "decompiler/33_ALTERACONFIG/AC-R40_CHECKPOINT.json",
+  "findings": {
+    "frmConfigura_slot_300": {
+      "callsites": [
+        "0x0040726B",
+        "0x00408C04"
+      ],
+      "getter_slot": "0xE0",
+      "true_branch": "LOTOMANIA",
+      "false_branch": "LOTO",
+      "default_optLoto_value": "255",
+      "default_optLotoMania_value": "false",
+      "target": "optLotoMania",
+      "status": "CONFIRMED_STATIC_TRIANGULATION"
+    },
+    "frmVBGuard_slot_704": {
+      "callsite": "0x0040D299",
+      "caller": "cmdAcao_Click",
+      "passed_arguments": [
+        "frmVBGuard_this",
+        "var_18_action_message"
+      ],
+      "candidate_target": "Proc_2_6_40CE80",
+      "candidate_va": "0x0040CE80",
+      "target_behavior": "reads frmVBGuard controls and writes Erros.txt",
+      "status": "HIGH_CONFIDENCE_PENDING_DIRECT_VTABLE_CELL"
+    },
+    "frmConfigura_slot_710": {
+      "body": "0x0040B130",
+      "direct_memory_call_candidates_in_full_linear_edge_scan": 0,
+      "direct_call_operands_in_objdump_text": 0,
+      "caller": "PENDING_RUNTIME_OR_DISPATCHER_PATH"
+    },
+    "variant_global": {
+      "address": "0x0040E038",
+      "producer": "0x0040B130",
+      "consumer": "PENDING"
+    }
+  },
+  "scan": {
+    "linear_edge_records": 2380,
+    "memory_operands_with_offset_0x710": 0,
+    "objdump_direct_call_operands_with_offset_0x710": 0,
+    "semantic_equivalence": false
+  },
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "registry_accessed": false
+  },
+  "next": "AC-R42 read frmVBGuard+0x704 method cell; trace frmConfigura+0x710 via dispatcher and identify Variant global consumer"
+}
