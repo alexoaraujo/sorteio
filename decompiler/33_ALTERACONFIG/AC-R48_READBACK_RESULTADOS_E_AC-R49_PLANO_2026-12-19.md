@@ -70,3 +70,18 @@ Há múltiplas referências de dados a cada endereço, mas o readback não atrib
 ## Próxima etapa
 
 AC-R49 deve percorrer os 35 conjuntos de referências aos stubs `00401D50/56/5C`, identificar as tabelas e rotinas proprietárias dos endereços de origem, separar referências de ponteiro/vtable de chamadas executáveis e procurar a propagação do Variant por aliases e pela base `0040E008`. Não reclassificar os stubs como callbacks sem prova do contrato de chamada.
+
+
+## Revisão AC-R49 inicial — registros de event sink
+
+A tabela de imports identifica os três stubs como `EVENT_SINK_QueryInterface`, `EVENT_SINK_AddRef` e `EVENT_SINK_Release`. A inspeção dos bytes originais mostra registros de ponteiros que contêm o trio na ordem esperada de IUnknown e, em alguns registros, um ou mais ponteiros adicionais para thunks de evento.
+
+Exemplos verificados diretamente no PE:
+
+- `004035AC`: sequência `00401D50, 00401D56, 00401D5C, 00403C6C`; `00403C6C` ajusta o argumento na pilha e salta para `0040AB30` (`optLoto_Click`).
+- `0040379C`: inclui `00401D5C, 00403C79`; `00403C79` ajusta a pilha e salta para `0040AE30` (`optLotoMania_Click`).
+- `004031F8`: inclui `00403C74, 00403C81, 00403C8E`; `00403C8E` ajusta a pilha e salta para `0040B130` (`Proc_0_6_40B130`).
+
+A fonte recuperada `frmConfigura.frm` confirma os nomes dos handlers `optLoto_Click`, `optLotoMania_Click` e `Proc_0_6_40B130`. Assim, `00403C8E` não é apenas um caller comum: é um thunk de callback de event sink que encaminha a `0040B130`. Isso não contradiz a conclusão histórica de que ele não é o callback específico `aux+0x18); são contratos/estruturas diferentes.
+
+A estrutura completa do registro, a identidade do controle/event source associado ao bloco `004031F8` e a relação temporal entre callback, publicação e qualquer consumidor posterior da global continuam em investigação. A evidência de callback não identifica, por si só, o leitor de `0040E038`.
