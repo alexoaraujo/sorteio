@@ -78,7 +78,7 @@ Para a seção `Conexao` e `EMail`, o AppName é selecionado entre os perfis `LO
 
 | Item | Estado |
 |---|---|
-| Array Variant com 19 posições (0–18) | Confirmado |
+| Array Variant com 20 posições (0–19), dez pares nome/endereço | Confirmado |
 | Descritores dos quatro campos `+0x48` a `+0x54` | Confirmado |
 | Leitor operacional dos quatro campos | Pendente |
 | Escritor operacional dos quatro campos | Pendente |
