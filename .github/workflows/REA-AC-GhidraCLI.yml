@@ -1,0 +1,72 @@
+name: REA AC - Ghidra CLI evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      tool_ref:
+        description: ghidra-cli git ref (branch, tag or commit)
+        required: false
+        default: main
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/utilitários/AlteraConfig.exe'
+      - '.github/workflows/REA-AC-GhidraCLI.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify original PE
+        run: |
+          set -euo pipefail
+          PE='decompiler/utilitários/AlteraConfig.exe'
+          sha256sum "$PE" | tee pe-integrity.txt
+          test "$(sha256sum "$PE" | cut -d' ' -f1)" = "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
+      - name: Fetch and build Ghidra CLI
+        env:
+          TOOL_REF: ${{ inputs.tool_ref || 'main' }}
+        run: |
+          git clone https://github.com/toratako/ghidra-cli.git tool-src
+          git -C tool-src checkout "$TOOL_REF"
+          git -C tool-src rev-parse HEAD | tee tool-commit.txt
+          (cd tool-src && cargo build --locked --release) 2>&1 | tee build.log
+      - name: Check CLI runtime and report Ghidra dependency
+        continue-on-error: true
+        run: |
+          BIN="$(find tool-src/target/release -maxdepth 1 -type f -name 'ghidra-cli' | head -n1)"
+          if [ -n "$BIN" ]; then "$BIN" --help 2>&1 | tee cli-help.txt; else echo "CLI binary not found after build" | tee cli-help.txt; fi
+          cat > evaluation-scope.txt <<'EOF'
+          CLI compilation/help smoke test only. Full project analysis requires a separately
+          installed compatible Ghidra distribution and GHIDRA_INSTALL_DIR. The existing
+          official Ghidra workflow remains the authoritative analysis path.
+          EOF
+      - name: Verify original PE unchanged
+        if: always()
+        run: |
+          AFTER="$(sha256sum 'decompiler/utilitários/AlteraConfig.exe' | cut -d' ' -f1)"
+          echo "PE_SHA256_AFTER=$AFTER" | tee -a pe-integrity.txt
+          test "$AFTER" = "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ac-ghidra-cli-evaluation
+          path: |
+            pe-integrity.txt
+            tool-commit.txt
+            build.log
+            cli-help.txt
+            evaluation-scope.txt
+          if-no-files-found: warn
+          retention-days: 30
