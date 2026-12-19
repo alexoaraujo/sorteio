@@ -136,3 +136,40 @@ Em seguida, constrói um array Variant via `__vbaRedim`/`__vbaVarCopy` e `Ordina
 | Slots `+0x6F8`, `+0x6FC`, `+0x2B0` | **Sequência e HRESULTs confirmados; nomes pendentes** |
 
 Próxima etapa: reconciliar os argumentos dos seis callers e mapear os campos do array Variant para os parâmetros efetivos do objeto `frmVBGuard`; depois, analisar os métodos/handlers do próprio formulário sem inferir nomes a partir dos offsets de vtable.
+
+
+
+## AC-R56 — strings de origem dos seis callers e ObjectInfo (run 50466403195)
+
+O readback focado AC-R56 foi concluído no workflow oficial Ghidra 12.2: [run 50466403195](https://github.com/alexoaraujo/sorteio/actions/runs/50466403195), job success; artefato ID `17301391941`, ZIP SHA-256 `455b617cca0566fdaa7ade1effa693e742d3d84dbc81c53cdd948b29269505e7`. O hash do PE no artefato continua `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`.
+
+### Argumentos recuperados
+
+O dump UTF-16LE confirma que `00403E24` contém a string `frmConfigura`. O endereço é referenciado pelos seis callsites de `FUN_0040B5D0`, enquanto cada chamador fornece um segundo texto de identificação:
+
+| Callsite | Chamador | Texto em endereço referenciado | Papel no relatório |
+|---|---|---|---|
+| `004081CA` | `FUN_004071F0` — Click `cmdOk` | `cmdOk_Click` (`004040A8`) | Nome do procedimento |
+| `00408928` | `FUN_00408430` — `Form_Load` | `Form_Load` (`004044CC`) | Nome do procedimento |
+| `0040A34A` | `FUN_00408BA0` — rotina auxiliar | `RecuperaRegistro` (`00404568`) | Nome do procedimento |
+| `0040A8A4` | `FUN_0040A5B0` — rotina auxiliar | `CRIPTO` (`004046C0`) | Identificador passado pelo chamador |
+| `0040ABE1` | `FUN_0040AB30` — Click `optLoto` | `optLoto_Click` (`004046E4`) | Nome do procedimento |
+| `0040AEE1` | `FUN_0040AE30` — Click `optLotoMania` | `optLotoMania_Click` (`00404704`) | Nome do procedimento |
+
+A relação entre parâmetros e campos segue a ordem de pilha já verificada no corpo de `FUN_0040B5D0`: o primeiro parâmetro lógico (`param_1`) é o texto comum `frmConfigura`, concatenado após o rótulo `Controle interno`; o segundo (`param_2`) é o texto variável de cada chamador, concatenado após `Nome do Procedimento`. Assim, os seis callsites agora têm os dois valores de texto identificados estaticamente. Para o caso `CRIPTO`, preserva-se a literal como identificador observado; não se renomeia a função chamadora nem se presume que seja nome formal de evento.
+
+### Dados auxiliares e limites
+
+- `004046C0` é reconhecido pelo Ghidra como string Unicode `CRIPTO`. A região em torno de `004046B8` contém ainda strings UTF-16LE como `CCLSW`, `optLoto_Click` e `optLotoMania_Click`; o endereço-base `004046B8` foi tipado como indefinido no readback, portanto os DWORDs/bytes adjacentes não devem ser reinterpretados como estrutura sem um parser/consumidor confirmado.
+- `00404D50` contém a string Unicode `2798214` e é referenciada dentro de `FUN_0040B5D0`. Seu significado não foi estabelecido.
+- `004026E0` permanece um bloco de dados de ObjectInfo; o dump bruto e os xrefs mostram referências em `FUN_0040B5D0` e nas estruturas de formulário. A identificação independente do inventário VB6 associa esse ObjectInfo a `frmVBGuard`. Em conjunto com a inicialização de `DAT_0040E054` por `__vbaNew2(&DAT_004026E0,&DAT_0040E054)`, reforça-se a associação estática do objeto global ao formulário de erro, sem provar ativação/instância em runtime.
+- `0040E054` está em `.data`, não executável, e aparece zerado no snapshot do arquivo. Isso descreve apenas o estado inicial gravado no PE; não o estado após inicialização.
+- `error-report-xrefs.tsv` confirma as seis referências a `00403E24` e uma referência específica a cada literal de chamador acima. Também mostra referências adicionais a `004046B8` em outras funções, que permanecem fora da atribuição dos seis argumentos até análise própria.
+
+### Conclusão AC-R56
+
+**AC-R56: CALLER_TEXT_ARGUMENTS_RESOLVED; ERROR_REPORT_ROUTING_STATICALLY_CONFIRMED.**
+
+A parte textual dos parâmetros de `FUN_0040B5D0` está resolvida para os seis chamadores: o contexto/controlador comum é `frmConfigura`, e o segundo campo recebe `cmdOk_Click`, `Form_Load`, `RecuperaRegistro`, `CRIPTO`, `optLoto_Click` ou `optLotoMania_Click`. O fluxo encaminha o relatório ao objeto global associado estaticamente a `frmVBGuard`. Permanecem pendentes os contratos dos slots `+0x6F8`, `+0x6FC` e `+0x2B0`, a semântica dos elementos do array Variant e o significado de `2798214`.
+
+Próximo marco recomendado: AC-R57 — rastrear, em cada caller, os valores efetivamente preparados no array Variant e os argumentos passados aos três slots de vtable; em paralelo, examinar os handlers próprios de `frmVBGuard`. Não inferir nomes de métodos, interfaces ou eventos pelos offsets.
