@@ -11,6 +11,8 @@ on:
     paths:
       - 'decompiler/utilitários/AlteraConfig.exe'
       - '.github/workflows/REA-AC-visualbasic-rs.yml'
+      - 'decompiler/33_ALTERACONFIG/compare_vb6_event_sinks.py'
+      - 'decompiler/33_ALTERACONFIG/extract_vb6_form_inventory.py'
 permissions:
   contents: read
   actions: read
