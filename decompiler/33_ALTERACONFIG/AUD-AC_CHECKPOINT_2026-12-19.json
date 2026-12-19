@@ -1,0 +1,89 @@
+{
+  "audit": "AUD-AC-01..04",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "DOCUMENTARY_AUDIT_COMPLETE_WITH_RESERVATIONS",
+  "report": "decompiler/33_ALTERACONFIG/AUD-AC-01_04_RECONCILIACAO_MARCOS_REVISOES_2026-12-19.md",
+  "milestones": {
+    "01": {
+      "state": "PASS_SCOPE_ONLY",
+      "caveat": "CI artifact_content_independently_verified=false; semantic_equivalence=HOLD"
+    },
+    "02": {
+      "state": "PASS_STRUCTURAL",
+      "caveat": "semantic_recovery=PARTIAL; 2618 bytes different/missing; 3 focus unresolved"
+    },
+    "03": {
+      "state": "PASS_INDEXING",
+      "caveat": "3588 records, SQLite integrity ok; 3 focus unresolved; semantic_equivalence=false"
+    },
+    "04": {
+      "state": "PASS_STRUCTURAL",
+      "caveat": "297 indirect edges; 0 confirmed receivers; 0 event-entry mappings; semantic_equivalence=false"
+    },
+    "05": {
+      "state": "PARTIAL",
+      "caveat": "35 priority calls; 0 event dispatch confirmed; revision11 CI PENDING and local_original_bytes_verified=false; partial steps 2,4,10,11"
+    },
+    "06": {
+      "state": "BLOCKED",
+      "caveat": "isolated Windows VM and licensed VB6 compiler unverified; no compile or original execution"
+    }
+  },
+  "revisions": {
+    "REV31_E": {
+      "state": "STATIC_CONFIRMED",
+      "pending": "runtime test for extended ANSI"
+    },
+    "REV32_BP": {
+      "state": "STATIC_CONFIRMED",
+      "pending": [
+        "actual original registry values",
+        "effective StrConexao",
+        "META.INI LOTO vs BINGO producer/consumer reconciliation"
+      ]
+    },
+    "REV32_AB": {
+      "state": "STATIC_STRUCTURE_CONFIRMED",
+      "pending": [
+        "runtime sink creation/connection",
+        "connection point cookie and Unadvise",
+        "AddRef/Release lifetime sequence"
+      ]
+    }
+  },
+  "ac_r30": {
+    "state": "PARTIAL",
+    "array_elements": 20,
+    "index_range": "0..19",
+    "pair_rule": "even index=name; following odd index=field address",
+    "report_corrected": true,
+    "checkpoint_corrected": true,
+    "next": "AC-R32"
+  },
+  "ac_r31": {
+    "state": "PARTIAL",
+    "scope": "source-only negative search",
+    "whole_pe_xrefs": "PENDING",
+    "next": "AC-R32"
+  },
+  "audit_results": {
+    "AUD-AC-01": "DONE_DOCUMENTARY",
+    "AUD-AC-02": "DONE",
+    "AUD-AC-03": "DONE_WITH_SCOPE_LIMITS",
+    "AUD-AC-04": "CONTENT_AND_BLOB_READBACK_DONE; historical CI ZIP revalidation not included"
+  },
+  "gates": {
+    "AC_R32": "STATIC_INVESTIGATION_ALLOWED",
+    "MARCO05": "PARTIAL",
+    "MARCO06": "BLOCKED",
+    "semantic_equivalence": "NOT_CERTIFIED"
+  },
+  "preservation": {
+    "original_binaries_modified": false,
+    "reconstructed_sources_modified": false,
+    "windows_registry_accessed": false,
+    "executable_run": false,
+    "vb6_compiled": false
+  }
+}
