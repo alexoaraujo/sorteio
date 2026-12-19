@@ -50,6 +50,20 @@
         "connection point cookie and Unadvise",
         "AddRef/Release lifetime sequence"
       ]
+    },
+    "REV32_AC": {
+      "state": "STATIC_RUNTIME_PATHS_CONFIRMED",
+      "pending": [
+        "runtime binary original installation identity",
+        "do not equate IPropertyNotifySink Advise with control event sinks"
+      ]
+    },
+    "REV32_AD": {
+      "state": "STATIC_WRAPPER_AND_DISPATCH_PARTIAL",
+      "pending": [
+        "binder from six aux+0x18 callbacks to runtime descriptor",
+        "individual event connection cookies and Unadvise for 35 controls"
+      ]
     }
   },
   "ac_r30": {
@@ -71,7 +85,8 @@
     "AUD-AC-01": "DONE_DOCUMENTARY",
     "AUD-AC-02": "DONE",
     "AUD-AC-03": "DONE_WITH_SCOPE_LIMITS",
-    "AUD-AC-04": "CONTENT_AND_BLOB_READBACK_DONE; historical CI ZIP revalidation not included"
+    "AUD-AC-04": "CONTENT_AND_BLOB_READBACK_DONE; historical CI ZIP revalidation not included",
+    "REV32-AC/AD": "ADDED_IN_COMPLEMENT; static runtime details do not close AlteraConfig event binder/cookies"
   },
   "gates": {
     "AC_R32": "STATIC_INVESTIGATION_ALLOWED",
@@ -85,5 +100,12 @@
     "windows_registry_accessed": false,
     "executable_run": false,
     "vb6_compiled": false
+  },
+  "ac_r32": {
+    "state": "PARTIAL",
+    "report": "decompiler/33_ALTERACONFIG/AC-R32_XREF_VARIANT_E_CAMPOS_READBACK_2026-12-19.md",
+    "checkpoint": "decompiler/33_ALTERACONFIG/AC-R32_CHECKPOINT.json",
+    "finding": "one direct absolute reference to 0040E038 at producer 0040B589; no direct consumer found by literal scan",
+    "next": "AC-R33"
   }
 }
