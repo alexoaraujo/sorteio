@@ -1,7 +1,7 @@
 {
   "checkpoint": "AC-R48",
   "date": "2026-12-19",
-  "status": "IMPLEMENTED_RETRY_TRIGGERED_EXECUTION_PENDING",
+  "status": "READBACK_PASS_CONSUMER_UNRESOLVED",
   "branch": "decompiler",
   "evidence": {
     "read_files": [
@@ -14,21 +14,57 @@
     "existing_workflow": "REA-AlteraConfig-Ghidra.yml",
     "workflow_has_global_readers_scan": false,
     "workflow_has_callbacks_00401d50_56_5c": false,
-    "new_binary_readback_performed": false
+    "new_binary_readback_performed": true,
+    "script_execution": "PASS",
+    "direct_global_references": {
+      "target": "0040E038",
+      "references": [
+        {
+          "from": "0040B589",
+          "instruction": "MOV ECX, 0x40E038",
+          "next_instruction": "0040B58E CALL [00401018]",
+          "callee": "MSVBVM60.DLL::__vbaVarMove"
+        }
+      ],
+      "direct_reader_found": false,
+      "direct_reference_count": 1,
+      "caveat": "Direct Ghidra references only; indirect/computed/aliased consumers are not excluded."
+    },
+    "producer_entry": {
+      "entry": "0040B130",
+      "incoming_call_from": "00403C8E",
+      "array_slots": 20,
+      "array_indices": "0..19",
+      "local_source_address_instruction": "0040B586 LEA EDX, [EBP-0x20]"
+    },
+    "thunk_targets": {
+      "00401D50": "JMP [004010F8]",
+      "00401D56": "JMP [004010B8]",
+      "00401D5C": "JMP [004010EC]"
+    },
+    "base_global_references": [
+      "004024BC",
+      "00402D9C"
+    ],
+    "dossier_failures": 0,
+    "missing_runtime_library": "MSVBVM60.DLL not found by Ghidra library search; imported runtime bodies unavailable."
   },
   "conclusions": {
     "global_base_0040e008": "anchored_by_AC-R46",
-    "variant_0040e038_producer": "0040B130",
-    "variant_consumer": "unresolved"
+    "variant_0040e038_producer": "0040B130 confirmed",
+    "variant_consumer": "unresolved",
+    "variant_0040e038_publication": "0040B589 MOV ECX,0040E038; 0040B58E __vbaVarMove",
+    "variant_0040e038_direct_consumer": "not found in direct Ghidra references",
+    "variant_0040e038_indirect_or_aliased_consumer": "unresolved",
+    "thunk_00401d50_56_5c": "IAT jump stubs; callback semantics not established"
   },
   "next": [
-    "Inspect the corrected push-triggered workflow run and its focused artifact",
-    "Validate Java script execution and direct xref outputs",
-    "Review pseudocode for 0040B130, thunk callers and global references",
-    "Keep indirect/computed-reference limitations explicit",
-    "Update global consumer conclusion only if actual read evidence is recovered"
+    "AC-R49: trace all reference origins to 00401D50, 00401D56 and 00401D5C; classify data tables versus executable calls",
+    "Search for indirect/aliased reads of the Variant published at 0040E038, including paths rooted at global base 0040E008",
+    "Do not label a consumer or callback without an instruction-level contract",
+    "Keep the AC-R48 direct-reader result scoped to Ghidra-resolved direct references"
   ],
-  "report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_GHIDRA_WORKFLOW_E_REQUISITOS_2026-12-19.md",
+  "report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_RESULTADOS_E_AC-R49_PLANO_2026-12-19.md",
   "implementation": {
     "script": "decompiler/33_ALTERACONFIG/ACReadback48.java",
     "workflow": ".github/workflows/REA-AlteraConfig-Ghidra.yml",
@@ -64,6 +100,17 @@
     "correction": "Create ${RUNNER_TEMP}/ac-r48-project before invoking analyzeHeadless; the workflow push trigger should launch a corrected run.",
     "corrected_run_observed": false,
     "artifact_from_failed_run": "rea-alteraconfig-ghidra-50456577286-1",
-    "artifact_id": 17296633590
+    "artifact_id": 17296914930,
+    "corrected_run_id": 50457492022,
+    "corrected_run_url": "https://github.com/alexoaraujo/sorteio/actions/runs/50457492022",
+    "corrected_job_id": 155689225281,
+    "corrected_run_conclusion": "success",
+    "artifact_name": "rea-alteraconfig-ghidra-50457492022-1",
+    "artifact_size_bytes": 969306,
+    "artifact_sha256": "b13312a964387ebbdb46ac30a9b20d8241cef22ab083ff905d2e9619513dc78f",
+    "artifact_members": 85,
+    "zip_integrity_test": "PASS",
+    "local_artifact_path": "/mnt/data/ac-r48-run-50457492022.zip",
+    "source_pe_sha256_verified": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
   }
 }
