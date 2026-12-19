@@ -1288,3 +1288,15 @@ No executável, `FUN_0040B130` chama ordinal 601 em `0040B575`, passando `[EBP-0
 Isso resolve o nome da chamada ordinal, mas não a finalidade do array, o significado de seus elementos ou a semântica global de `0040E038`. A movimentação final não deve ser rotulada como retorno funcional sem provar a convenção e os callers. O caminho `00403C8E → 0040B130` continua separado dos seis callbacks `aux+0x18`.
 
 Relatório/checkpoint: `AC-R52_ORDINAL_601_RUNTIME_2026-12-19.md` e `AC-R52_CHECKPOINT.json`.
+
+
+## REV32-AD — atualização AC-R53: dois handlers Form.Load
+
+O readback Ghidra corrigido do run [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447), artefato ID `17300326461`, confirma duas cadeias independentes:
+
+- frmConfigura.Form: célula `00403C45`; thunk `00403C4D` com `JMP 00408430`; destino `FUN_00408430`.
+- frmVBGuard.Form: célula `00402D72`; thunk `00402D7A` com `JMP 0040D5C0`; destino `FUN_0040D5C0`.
+
+Os destinos estão em memória executável e associados a funções Ghidra. A confirmação é específica à ligação Form.Load e não altera a classificação de REV32-AD quanto ao binder runtime: identificação dos IIDs de evento, cookies Advise/Unadvise, AddRef/Release e lifecycle continuam pendentes. O caminho `IPropertyNotifySink` permanece distinto até prova de identidade.
+
+O hash do PE no artefato coincide com o baseline; nenhum código foi executado ou modificado.
