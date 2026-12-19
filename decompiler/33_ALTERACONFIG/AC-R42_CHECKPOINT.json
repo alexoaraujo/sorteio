@@ -44,7 +44,17 @@
       "ghidra_flows_targeting_body": 0,
       "linear_edges_direct_targeting_body": 0,
       "direct_call_slot_710_candidates": 0,
-      "invocation": "PENDING_RUNTIME_DISPATCHER_OR_CALLBACK"
+      "invocation": "PENDING_RUNTIME_DISPATCHER_OR_CALLBACK",
+      "control_event_callback_status": "NOT_AUX_PLUS_0x18_CALLBACK",
+      "control_table_entries_reviewed": 25,
+      "nonnull_control_callbacks": 3,
+      "nonnull_callbacks": [
+        "cmdOk->0x004071F0",
+        "optLoto->0x0040AB30",
+        "optLotoMania->0x0040AE30"
+      ],
+      "form_control_entry_callback": "NULL",
+      "method_thunk": "0x00403C86"
     },
     "body_0040B130": {
       "safearray_elements": 20,
@@ -100,5 +110,8 @@
     "registry_accessed": false
   },
   "semantic_equivalence": false,
-  "next": "AC-R43: reconstruct frmConfigura event/method descriptor and MSVBVM60 project-global access path; trace startup callbacks; keep invoker and Variant consumer pending until positive data-flow evidence."
+  "next": "AC-R43: reconstruct frmConfigura event/method descriptor and MSVBVM60 project-global access path; trace startup callbacks. Keep the invoker of frmConfigura+0x710 and consumer of Variant 0x0040E038 pending.",
+  "evidence": {
+    "rev32_aa_blob": "f9c7bd5f0fb283dbc0beed2ad2380ba4f839fc5a"
+  }
 }
