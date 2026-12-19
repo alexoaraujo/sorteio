@@ -1,0 +1,90 @@
+{
+  "checkpoint": "AC-R49",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "status": "IN_PROGRESS_STATIC_EVENT_SINK_MAP",
+  "parent": "AC-R48",
+  "source": {
+    "executable": "decompiler/utilitários/AlteraConfig.exe",
+    "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+    "artifact_id": 17296914930,
+    "artifact_sha256": "b13312a964387ebbdb46ac30a9b20d8241cef22ab083ff905d2e9619513dc78f"
+  },
+  "confirmed": {
+    "imports": {
+      "004010F8": "EVENT_SINK_QueryInterface",
+      "004010B8": "EVENT_SINK_AddRef",
+      "004010EC": "EVENT_SINK_Release"
+    },
+    "thunks": {
+      "00401D50": "JMP [004010F8]",
+      "00401D56": "JMP [004010B8]",
+      "00401D5C": "JMP [004010EC]"
+    },
+    "callback_routes": [
+      {
+        "table_entry": "004035B4",
+        "thunk": "00403C6C",
+        "target": "0040AB30",
+        "source_name": "optLoto_Click"
+      },
+      {
+        "table_entry": "0040379C",
+        "thunk": "00403C79",
+        "target": "0040AE30",
+        "source_name": "optLotoMania_Click"
+      },
+      {
+        "table_entry": "004031F8",
+        "thunk": "00403C8E",
+        "target": "0040B130",
+        "source_name": "Proc_0_6_40B130"
+      },
+      {
+        "table_entry": "00403874",
+        "thunk": "00403C38",
+        "target": "004071F0",
+        "source_name": "cmdOk_Click"
+      },
+      {
+        "table_entry": "00402B20",
+        "thunk": "00402D24",
+        "target": "0040C730",
+        "source_name": "not named in frmConfigura source"
+      },
+      {
+        "table_entry": "00402954",
+        "thunk": "00402D3E",
+        "target": "0040D200",
+        "source_name": "not named in frmConfigura source"
+      },
+      {
+        "table_entry": "00402CD4",
+        "thunk": "00402D65",
+        "target": "0040D530",
+        "source_name": "not named in frmConfigura source"
+      }
+    ],
+    "global_variant": {
+      "address": "0040E038",
+      "sole_direct_reference": "0040B589",
+      "publication_call": "0040B58E __vbaVarMove",
+      "direct_consumer": "not found",
+      "indirect_consumer": "unresolved"
+    }
+  },
+  "constraints": [
+    "The event-sink IUnknown methods are not themselves event callbacks.",
+    "The event-handler thunks and their table entries are distinct from the global Variant consumer question.",
+    "Do not infer the exact control or event-source identity from pointer proximity alone.",
+    "Do not conflate this callback route with the historical aux+0x18 callback question."
+  ],
+  "next": [
+    "Map all records containing EVENT_SINK_QueryInterface/AddRef/Release and classify their extra callback slots",
+    "Resolve the descriptor objects at 00402D80 and 00402E00 and the registration root that references their records",
+    "Trace event-sink registration and dispatch for Proc_0_6_40B130",
+    "Continue searching for indirect or aliased reads of 0040E038 via 0040E008 and local pointer propagation"
+  ],
+  "related_report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_RESULTADOS_E_AC-R49_PLANO_2026-12-19.md",
+  "related_ac_r48_checkpoint": "decompiler/33_ALTERACONFIG/AC-R48_CHECKPOINT.json"
+}
