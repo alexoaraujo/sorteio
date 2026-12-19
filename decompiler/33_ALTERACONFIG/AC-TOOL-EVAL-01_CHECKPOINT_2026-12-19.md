@@ -128,3 +128,10 @@ Script: `compare_vb6_event_sinks.py`. Script Ghidra de confirmação: `ACReadbac
 - Corrigido ACReadback53.java para passar ins.getAddress().
 - Reruns: [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447) e [50464019549](https://github.com/alexoaraujo/sorteio/actions/runs/50464019549), em andamento.
 - Não confirmar os dois Load antes de ler o artefato Ghidra corrigido.
+
+
+## Análise preliminar dos destinos Load
+
+- [AC-R53-PRELIM](AC-R53_PRELIM_LOAD_TARGETS_2026-12-19.md) registra os corpos decompilados de 00408430 e 0040D5C0 no artefato Ghidra anterior.
+- 0040D5C0 contém as referências textuais WIN.INI / MAPI / MAIL e chamadas de métodos COM por vtable; é compatível com rotina de inicialização/configuração, mas não confirma a ligação da célula Load.
+- Os xrefs de 00403C45 e 00402D72 continuam pendentes do AC-R53 corrigido.
