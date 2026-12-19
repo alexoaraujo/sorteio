@@ -1,0 +1,58 @@
+{
+  "milestone": "AC-R43",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "base_checkpoint": "decompiler/33_ALTERACONFIG/AC-R42_CHECKPOINT.json",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "report": "decompiler/33_ALTERACONFIG/AC-R43_DESCRITOR_PROCEDIMENTO_GLOBAL_READBACK_2026-12-19.md",
+  "findings": {
+    "frmConfigura_slot_710": {
+      "thunk_va": "0x00403C8E",
+      "body_va": "0x0040B130",
+      "direct_call_candidates": 0,
+      "aux_plus_0x18_callback": false,
+      "dispatcher": "PENDING"
+    },
+    "variant_global": {
+      "va": "0x0040E038",
+      "producer": "0x0040B130",
+      "publication": "__vbaVarMove",
+      "literal_readers": 0,
+      "consumer": "PENDING"
+    },
+    "set_programmer_data_candidate": {
+      "va": "0x0040D330",
+      "rejected": true,
+      "reason": "consumes local two-element array, not global 0x0040E038"
+    },
+    "project": {
+      "startup": "frmConfigura",
+      "forms": [
+        "frmConfigura.frm",
+        "frmVBGuard.frm"
+      ],
+      "modules": [
+        "modVBGuard.bas"
+      ],
+      "type_library_reference": "stdole2.tlb"
+    },
+    "safearray": {
+      "elements": 20,
+      "bounds": "0..19",
+      "name_reference_pairs": 10
+    }
+  },
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "com_activated": false,
+    "sql_connected": false,
+    "registry_accessed": false
+  },
+  "semantic_equivalence": false,
+  "next": "AC-R44: trace project-global access through MSVBVM60 project-info pointer and indirect global-index/descriptor path; reconstruct slot 0x710 dispatcher only with structural evidence."
+}
