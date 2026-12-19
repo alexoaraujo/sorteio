@@ -17,7 +17,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let entries: Vec<_>=GuiTableIter::new(map,gui_va,count).collect();
     let out=std::path::Path::new(&a[2]);
     fs::create_dir_all(out)?;
-    let mut manifest=String::from("form\tformdata_va\tcontrol_index\tcontrol\tproperty\tproperty_offset_in_formdata\tblob_size\tfile\n");
+    let mut manifest=String::from("form\tformdata_va\tcontrol_index\tcontrol\tproperty\tproperty_offset_in_formdata\tblob_size\tfile\tdecoded_file\n");
     let mut n=0usize;
     for ge in entries {
         let va=ge.form_data_va()?;
@@ -33,9 +33,18 @@ fn main() -> Result<(), Box<dyn Error>> {
                     if let Some(payload)=pic.bytes() {
                         let file=format!("{form}__{}__{}__{:02}.bin",control,safe(prop.name),n);
                         fs::write(out.join(&file),payload)?;
+                        let decoded = if payload.len() > 14 && &payload[8..14] == b"GIF89a" {
+                            let name=file.replace(".bin",".gif");
+                            fs::write(out.join(&name),&payload[8..])?;
+                            name
+                        } else if payload.len() > 14 && payload[8..14] == [0,0,1,0,2,0] {
+                            let name=file.replace(".bin",".ico");
+                            fs::write(out.join(&name),&payload[8..])?;
+                            name
+                        } else { String::new() };
                         let abs=fc.properties_offset_in_blob() as usize + prop.offset;
-                        manifest.push_str(&format!("{}\t0x{:08X}\t{}\t{}\t{}\t0x{:X}\t{}\t{}\n",
-                            form,va,fc.cid(),control,prop.name,abs,payload.len(),file));
+                        manifest.push_str(&format!("{}\t0x{:08X}\t{}\t{}\t{}\t0x{:X}\t{}\t{}\t{}\n",
+                            form,va,fc.cid(),control,prop.name,abs,payload.len(),file,decoded));
                         n+=1;
                     }
                 }
