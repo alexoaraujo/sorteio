@@ -2,7 +2,7 @@
   "checkpoint": "AC-R49",
   "date": "2026-12-19",
   "branch": "decompiler",
-  "status": "IN_PROGRESS_STATIC_EVENT_SINK_MAP",
+  "status": "IN_PROGRESS_GHIDRA_RERUN_AFTER_WORKFLOW_FIX",
   "parent": "AC-R48",
   "source": {
     "executable": "decompiler/utilitários/AlteraConfig.exe",
@@ -112,6 +112,29 @@
     "job_id": 155692742596,
     "status": "IN_PROGRESS",
     "last_observed_step": "Install and verify official Ghidra 12.2",
-    "result_artifact": null
+    "result_artifact": null,
+    "previous_attempts": [
+      {
+        "run_id": 50458606023,
+        "conclusion": "failure",
+        "cause": "Ghidra analyzeHeadless received a literal backslash argument because the YAML block used escaped double backslashes for line continuation.",
+        "artifact_id": 17298430117
+      },
+      {
+        "run_id": 50458622598,
+        "conclusion": "failure",
+        "cause": "Same command-line parsing defect; no AC-R49 readback outputs were generated."
+      }
+    ],
+    "correction": {
+      "commit": "5606da89e974b6cc6904a96c8f33dbd5ed73951c",
+      "change": "Replaced fragile multiline backslash continuation with a Bash argument array, preserving each Ghidra argument as a distinct token."
+    },
+    "corrected_run": {
+      "run_id": 50459360655,
+      "status": "QUEUED",
+      "url": "https://github.com/alexoaraujo/sorteio/actions/runs/50459360655",
+      "job_id": 155695111384
+    }
   }
 }
