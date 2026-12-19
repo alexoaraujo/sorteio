@@ -59,10 +59,14 @@ def main():
         w.writerows(rows)
     by_object={}
     for r in rows:
-        by_object.setdefault(r["object"],{"formdata_va":r["formdata_va"],"formdata_size":r["formdata_size"],"controls_in_formdata":0,"types":{}})
-        by_object[r["object"]]["controls_in_formdata"]+=1
+        by_object.setdefault(r["object"],{"formdata_va":r["formdata_va"],"formdata_size":r["formdata_size"],"formdata_rows":0,"distinct_controls":set(),"types":{}})
+        by_object[r["object"]]["formdata_rows"]+=1
+        base_name=re.sub(r"\\(\\d+\\)$","",r["control_name"])
+        by_object[r["object"]]["distinct_controls"].add(base_name)
         by_object[r["object"]]["types"][r["control_type"]]=by_object[r["object"]]["types"].get(r["control_type"],0)+1
-    summary={"total_formdata_controls":len(rows),"objects":by_object,
+    for v in by_object.values():
+        v["distinct_controls"]=len(v["distinct_controls"])
+    summary={"total_formdata_rows":len(rows),"total_distinct_controls":sum(v["distinct_controls"] for v in by_object.values()),"objects":by_object,
              "object_table_control_counts":{"frmConfigura":25,"frmVBGuard":10},
              "note":"The object control count includes the Form object itself; formdata row count excludes the Form container."}
     Path(args.summary).write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
