@@ -1268,3 +1268,23 @@ Os dados de `00402E00` incluem ponteiros para regiões com sequências de 16 byt
 Os relatórios de readback e checkpoints específicos são `AC-R50_READBACK_DESCRITORES_2026-12-19.md`, `AC-R50_CHECKPOINT.json`, `AC-R51_RAIZ_REGISTRO_DESCRITORES_2026-12-19.md`, `AC-R51_CHECKPOINT.json` e `REV32-AD_BINDER_EVENT_SINK_RECONCILIADO_2026-12-19.md`.
 
 **Conclusão:** o binder estático do lado do executável está mais bem delimitado e os seis callbacks estão reconciliados com as células `aux+0x18`. O binder runtime e os cookies continuam abertos; REV32-AD permanece parcial nesse escopo.
+
+
+## 12. Callback auxiliar 00403C8E → 0040B130: ordinal 601 resolvido
+
+O lookup de exports foi estendido para o ordinal 601 e executado contra a cópia exata de `MSVBVM60.DLL` (SHA-256 `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`).
+
+Resultado direto da export table:
+- ordinal `601` = `rtcArray`;
+- RVA `0x00103B44`;
+- VA `0x66103B44`;
+- 635 exports nomeados na tabela consultada;
+- workflow run `50462253039`, conclusão `success`, artefato ID `17299531144`.
+
+O corpo em `0x66103B44` lê dois argumentos de pilha, usa o primeiro DWORD do segundo argumento por meio do helper `0x66106597`, prepara um bloco VARIANT de 16 bytes com `vt=0x200C` (`VT_ARRAY | VT_VARIANT`) e copia os quatro DWORDs ao destino recebido no primeiro argumento. A função retorna limpando oito bytes de argumentos.
+
+No executável, `FUN_0040B130` chama ordinal 601 em `0040B575`, passando `[EBP-0x20]` como destino e `[EBP-0x24]` como origem/descritor. A rotina havia preparado e preenchido um array por `__vbaRedim` e operações Variant. Depois chama `__vbaErase` sobre a estrutura de origem e `__vbaVarMove` em `0040B58E`, movendo o Variant global `0040E038` para `[EBP-0x20]`.
+
+Isso resolve o nome da chamada ordinal, mas não a finalidade do array, o significado de seus elementos ou a semântica global de `0040E038`. A movimentação final não deve ser rotulada como retorno funcional sem provar a convenção e os callers. O caminho `00403C8E → 0040B130` continua separado dos seis callbacks `aux+0x18`.
+
+Relatório/checkpoint: `AC-R52_ORDINAL_601_RUNTIME_2026-12-19.md` e `AC-R52_CHECKPOINT.json`.
