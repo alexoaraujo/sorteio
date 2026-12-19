@@ -1,0 +1,109 @@
+{
+  "milestone": "AC-R38",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "project": {
+    "vbp": "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/Project.vbp",
+    "name": "AlteraConfig",
+    "version": "1.04.0",
+    "startup": "frmConfigura",
+    "forms": [
+      "frmConfigura",
+      "frmVBGuard"
+    ],
+    "modules": [
+      "modVBGuard.bas"
+    ]
+  },
+  "binary": {
+    "path": "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/AlteraConfig.exe",
+    "blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+    "bytes": 65536,
+    "format": "PE32 x86"
+  },
+  "frmConfigura_slots": [
+    [
+      "0x6F8",
+      "CRIPTO",
+      "0x0040A5B0"
+    ],
+    [
+      "0x6FC",
+      "cmdOk_Click",
+      "0x004071F0"
+    ],
+    [
+      "0x700",
+      "Form_Load",
+      "0x00408430"
+    ],
+    [
+      "0x704",
+      "Proc_0_5_408BA0",
+      "0x00408BA0"
+    ],
+    [
+      "0x708",
+      "optLoto_Click",
+      "0x0040AB30"
+    ],
+    [
+      "0x70C",
+      "optLotoMania_Click",
+      "0x0040AE30"
+    ],
+    [
+      "0x710",
+      "Proc_0_6_40B130",
+      "0x0040B130"
+    ]
+  ],
+  "registry": {
+    "connection_keys": [
+      "Nm_Server",
+      "Nm_Database",
+      "User",
+      "Password",
+      "StrConexao"
+    ],
+    "sections": [
+      "Conexao",
+      "EMail"
+    ],
+    "app_names": [
+      "LOTO",
+      "LOTOMANIA"
+    ],
+    "meta_ini_literal_is_save_setting_appname": true
+  },
+  "variant": {
+    "global": "0x0040E038",
+    "elements": 20,
+    "upper_bound": 19,
+    "producer": "0x0040B130",
+    "publish_call": "__vbaVarMove@0x0040B58E",
+    "consumer": "PENDING",
+    "four_extra_fields_local_persisted": false
+  },
+  "graph": {
+    "indirect_candidate_edges": 297,
+    "indirect_calls": 192,
+    "owner_objdump_concordances": 198,
+    "confirmed_receivers": 0
+  },
+  "separation": {
+    "frmVBGuard_object_global": "0x0040E054",
+    "frmConfigura_variant_global": "0x0040E038",
+    "set_programmer_data_reads_config_global": false
+  },
+  "next": "AC-R39 investigate generic dispatch and external consumer; AC-R40 event binder/runtime",
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "registry_accessed": false
+  }
+}
