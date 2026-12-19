@@ -52,7 +52,7 @@ public class ACReadback48 extends GhidraScript {
                     for (byte v : b) { if (sb.length()>0) sb.append(' '); sb.append(String.format("%02X", v & 255)); }
                     bytes = sb.toString();
                 } catch (Exception ignored) {}
-                targets.write(raw+"\t"+at.subtract(currentProgram.getImageBase()).toString(16)+"\t"+bytes+"\t"+
+                targets.write(raw+"\t"+Long.toHexString(at.subtract(currentProgram.getImageBase()))+"\t"+bytes+"\t"+
                     (containing==null?"":hx(containing.getEntryPoint()))+"\t"+(containing==null?"":clean(containing.getName()))+"\n");
                 if (containing != null && dumped.add(containing.getEntryPoint().toString()))
                     decompile(dec, containing, out);
