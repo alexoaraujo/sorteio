@@ -1,0 +1,159 @@
+{
+  "milestone": "AC-R33",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "binary": {
+    "path": "decompiler/utilitários/AlteraConfig.exe",
+    "blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+    "bytes": 65536,
+    "image_base": "0x00400000"
+  },
+  "routine": {
+    "name": "Proc_0_6_40B130",
+    "va": "0x0040B130",
+    "object_argument": "arg_8",
+    "base_register": "EBX",
+    "array_upper_bound": 19,
+    "array_elements": 20,
+    "publish_va": "0x0040B589",
+    "global_variant": "0x0040E038",
+    "publish_call": "__vbaVarMove"
+  },
+  "entries": [
+    [
+      "Nm_Server",
+      null,
+      0
+    ],
+    [
+      "",
+      "0x34",
+      1
+    ],
+    [
+      "Nm_Database",
+      null,
+      2
+    ],
+    [
+      "",
+      "0x38",
+      3
+    ],
+    [
+      "User",
+      null,
+      4
+    ],
+    [
+      "",
+      "0x3C",
+      5
+    ],
+    [
+      "Password",
+      null,
+      6
+    ],
+    [
+      "",
+      "0x40",
+      7
+    ],
+    [
+      "StrConexao",
+      null,
+      8
+    ],
+    [
+      "",
+      "0x44",
+      9
+    ],
+    [
+      "AbreDialogoImpressao",
+      null,
+      10
+    ],
+    [
+      "",
+      "0x48",
+      11
+    ],
+    [
+      "ImprimeNotaAbaixoColorida",
+      null,
+      12
+    ],
+    [
+      "",
+      "0x4C",
+      13
+    ],
+    [
+      "PathFotos",
+      null,
+      14
+    ],
+    [
+      "",
+      "0x50",
+      15
+    ],
+    [
+      "LayOutPlano",
+      null,
+      16
+    ],
+    [
+      "",
+      "0x54",
+      17
+    ],
+    [
+      "Cd_Cliente",
+      null,
+      18
+    ],
+    [
+      "",
+      "0x58",
+      19
+    ]
+  ],
+  "field_provenance": {
+    "base": "arg_8 copied to EBX at 0x0040B210",
+    "confirmed_offsets": [
+      "0x34",
+      "0x38",
+      "0x3C",
+      "0x40",
+      "0x44",
+      "0x48",
+      "0x4C",
+      "0x50",
+      "0x54",
+      "0x58"
+    ],
+    "last_entry_descriptor": "0x4002",
+    "other_byref_descriptor": "0x4008"
+  },
+  "findings": {
+    "array_shape_confirmed": true,
+    "field_offsets_0x48_to_0x54_confirmed_in_builder": true,
+    "global_consumer": "PENDING",
+    "procedure_invoker": "PENDING",
+    "direct_rel32_call_to_builder_found": false,
+    "event_sink_binding": "NOT_DEMONSTRATED"
+  },
+  "next": "AC-R34: resolve procedure descriptor/dispatcher and independent readers/writers for +0x48/+0x4C; AC-R35 PathFotos; AC-R36 LayOutPlano; AC-R37 runtime cross-check",
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "registry_accessed": false
+  }
+}
