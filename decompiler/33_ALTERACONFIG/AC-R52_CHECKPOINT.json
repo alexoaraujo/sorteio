@@ -3,7 +3,7 @@
   "date": "2026-12-19",
   "branch": "decompiler",
   "parent": "AC-R51",
-  "status": "PENDING_RUNTIME_EXPORT_LOOKUP",
+  "status": "ORDINAL_601_RESOLVED_RTCARRAY_SEMANTIC_DATAFLOW_PARTIAL",
   "runtime": {
     "path": "decompiler/utilitários/MSVBVM60.DLL",
     "sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
@@ -18,7 +18,10 @@
       "pointer to local Variant/array at EBP-0x24",
       "pointer to local Variant at EBP-0x20"
     ],
-    "export_name": "UNRESOLVED"
+    "export_name": "rtcArray",
+    "export_rva": "0x00103B44",
+    "export_va": "0x66103B44",
+    "export_table_entries": 635
   },
   "implementation": {
     "script": "decompiler/33_ALTERACONFIG/msvbvm60_ordinal_lookup.py",
@@ -40,8 +43,21 @@
   "validation": {
     "script_updated": true,
     "workflow_updated": true,
-    "run_for_fix_commit": "NOT_OBSERVED",
-    "export_601": "PENDING"
+    "run_for_fix_commit": "SUCCESS",
+    "export_601": "CONFIRMED_RTCARRAY",
+    "callsite_analysis": "PARTIAL"
   },
-  "safety": "Only analysis script/workflow changed; runtime DLL and AlteraConfig.exe remain unchanged and unexecuted."
+  "safety": "Only analysis script/workflow changed; runtime DLL and AlteraConfig.exe remain unchanged and unexecuted.",
+  "execution": {
+    "run_id": 50462253039,
+    "conclusion": "success",
+    "artifact_id": 17299531144,
+    "artifact_name": "msvbvm60-ordinal-lookup-50462253039",
+    "artifact_sha256": "c897d629d0a0cea3418c79ccabfbb183b4cbd8524541107f486f2b65ae0cf005"
+  },
+  "next": [
+    "Trace the array element sources and the purpose of rtcArray output in FUN_0040B130.",
+    "Track __vbaVarMove at 0040B58E and identify all direct/indirect readers of global Variant 0040E038.",
+    "Keep callback route 00403C8E→0040B130 separate from the six aux+0x18 callbacks."
+  ]
 }
