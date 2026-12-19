@@ -22,10 +22,10 @@ LOAD_CANDIDATES = {
     ("frmConfigura", "Form"): ("0x00403C45", "0x00408430"),
     ("frmVBGuard", "Form"): ("0x00402D72", "0x0040D5C0"),
 }
-OBJECT_RE = re.compile(r"^\\.object\\s+(\\w+)")
-CONTROL_RE = re.compile(r"^\\s*\\.control\\s+([^\\s]+)\\s+As\\s+")
-EVENT_RE = re.compile(r"event\\[\\d+\\]\\s*->\\s*(0x[0-9A-Fa-f]+)")
-SINK_RE = re.compile(r"sink\\[\\d+\\]\\s+(Click|Load)\\s+native\\s+this_adjust=.*?->\\s*(0x[0-9A-Fa-f]+)")
+OBJECT_RE = re.compile(r"^\.object\s+(\w+)")
+CONTROL_RE = re.compile(r"^\s*\.control\s+([^\s]+)\s+As\s+")
+EVENT_RE = re.compile(r"event\[\d+\]\s*->\s*(0x[0-9A-Fa-f]+)")
+SINK_RE = re.compile(r"sink\[\d+\]\s+(Click|Load)\s+native\s+this_adjust=.*?->\s*(0x[0-9A-Fa-f]+)")
 
 def norm(value: str) -> str:
     return value.lower()
@@ -86,7 +86,7 @@ def main():
                          "expected_cell":cell,"expected_target":target,"status":"MISSING"})
     fields = ["object","control","event","event_cell","target","expected_cell","expected_target","status"]
     with Path(args.output).open("w", newline="", encoding="utf-8") as f:
-        w=csv.DictWriter(f, fieldnames=fields, delimiter="\\t")
+        w=csv.DictWriter(f, fieldnames=fields, delimiter="\t")
         w.writeheader()
         w.writerows(rows)
     summary = {
@@ -100,7 +100,7 @@ def main():
         "conclusion": "CLICK_BASELINE_MATCH" if all(any(r["object"]==k[0] and r["control"]==k[1] and r["status"]=="MATCH" for r in rows) for k in EXPECTED_CLICK) else "CLICK_BASELINE_INCOMPLETE",
         "note": "Load candidates are intentionally not promoted to confirmed Ghidra findings by this parser-only comparison."
     }
-    Path(args.summary).write_text(json.dumps(summary, indent=2)+"\\n", encoding="utf-8")
+    Path(args.summary).write_text(json.dumps(summary, indent=2)+"\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     if summary["click_mismatches"]:
         raise SystemExit(2)
