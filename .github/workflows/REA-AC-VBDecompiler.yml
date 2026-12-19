@@ -1,0 +1,76 @@
+name: REA AC - VBDecompiler evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      tool_ref:
+        description: VBDecompiler git ref (branch, tag or commit)
+        required: false
+        default: main
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/utilitários/AlteraConfig.exe'
+      - '.github/workflows/REA-AC-VBDecompiler.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - name: Preserve and verify original PE
+        shell: bash
+        run: |
+          set -euo pipefail
+          PE='decompiler/utilitários/AlteraConfig.exe'
+          test -f "$PE"
+          echo "PE_SHA256_BEFORE=$(sha256sum "$PE" | cut -d' ' -f1)" | tee pe-integrity.txt
+          echo "PE_SIZE=$(stat -c%s "$PE")" | tee -a pe-integrity.txt
+          test "$(sha256sum "$PE" | cut -d' ' -f1)" = "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.13.0
+      - uses: actions/setup-cmake@v1
+      - name: Fetch VBDecompiler source
+        env:
+          TOOL_REF: ${{ inputs.tool_ref || 'main' }}
+        run: |
+          git clone https://github.com/DaCodeChick/VBDecompiler.git tool-src
+          git -C tool-src checkout "$TOOL_REF"
+          git -C tool-src rev-parse HEAD > tool-commit.txt
+      - name: Build CLI core (GUI disabled)
+        run: |
+          set -o pipefail
+          (cd tool-src/core && zig build -Doptimize=ReleaseSafe) 2>&1 | tee build.log
+          cmake -S tool-src -B tool-src/build -DBUILD_GUI=OFF -DBUILD_CLI=ON -DBUILD_TESTS=ON
+          cmake --build tool-src/build --config Release --parallel 2 2>&1 | tee -a build.log
+      - name: Attempt read-only PE analysis
+        continue-on-error: true
+        run: |
+          find tool-src/build -type f -perm -111 -name 'vbdecomp*' -print
+          BIN="$(find tool-src/build -type f -perm -111 -name 'vbdecomp' | head -n1)"
+          if [ -n "$BIN" ]; then "$BIN" analyze 'decompiler/utilitários/AlteraConfig.exe' 2>&1 | tee analysis.log; else echo "CLI executable not found; build output retained." | tee analysis.log; fi
+      - name: Verify PE unchanged and publish report
+        if: always()
+        run: |
+          set +e
+          AFTER="$(sha256sum 'decompiler/utilitários/AlteraConfig.exe' | cut -d' ' -f1)"
+          echo "PE_SHA256_AFTER=$AFTER" >> pe-integrity.txt
+          test "$AFTER" = "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
+          echo "PE_UNCHANGED=$?" >> pe-integrity.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ac-vbdecompiler-evaluation
+          path: |
+            pe-integrity.txt
+            tool-commit.txt
+            build.log
+            analysis.log
+          if-no-files-found: warn
+          retention-days: 30
