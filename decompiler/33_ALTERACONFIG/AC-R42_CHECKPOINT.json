@@ -1,0 +1,104 @@
+{
+  "milestone": "AC-R42",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "source_sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+  "base_checkpoint": "decompiler/33_ALTERACONFIG/AC-R41_CHECKPOINT.json",
+  "artifacts": {
+    "source_index": {
+      "id": 16800562688,
+      "sha256": "1f7586b434fb06099adb48d95bf7296a228792b376036ec8ed877ca0f48d862a",
+      "sqlite_integrity": "ok",
+      "records": 3588,
+      "flow_records": 1038,
+      "linear_edges": 2380
+    },
+    "disassembly": {
+      "id": 16797424078,
+      "sha256": "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b",
+      "instructions": 18779,
+      "edges": 2380
+    },
+    "decompilation": {
+      "id": 16796404688,
+      "sha256": "b5e028e61b748ca454b4f379e291bc78490a00abcce279d573bdcbafd8b87316"
+    },
+    "runtime_checks": {
+      "id": 16798509711,
+      "sha256": "cbaf28fc76cc2102eb725d0cc113bb1e38ebca1d9900ba3ed6390ea63df65c54"
+    },
+    "contracts": {
+      "id": 16799040482,
+      "sha256": "ff98470da0dbece88c9f25a0c2d32055fdf01ffa54bc79b6f6d44d13c45113c2"
+    }
+  },
+  "findings": {
+    "frmConfigura_slot_710": {
+      "slot": "0x710",
+      "thunk_va": "0x00403C8E",
+      "body_va": "0x0040B130",
+      "thunk_absolute_occurrences_in_objdump": 1,
+      "ghidra_flow_records": 1038,
+      "ghidra_flows_targeting_body": 0,
+      "linear_edges_direct_targeting_body": 0,
+      "direct_call_slot_710_candidates": 0,
+      "invocation": "PENDING_RUNTIME_DISPATCHER_OR_CALLBACK"
+    },
+    "body_0040B130": {
+      "safearray_elements": 20,
+      "bounds": "0..19",
+      "name_reference_pairs": 10,
+      "field_offsets": [
+        "0x34",
+        "0x38",
+        "0x3C",
+        "0x40",
+        "0x44",
+        "0x48",
+        "0x4C",
+        "0x50",
+        "0x54",
+        "0x58"
+      ],
+      "array_builder_va": "0x0040B575",
+      "global_destination_va": "0x0040E038",
+      "global_assignment_va": "0x0040B58E",
+      "runtime_helper": "__vbaVarMove"
+    },
+    "project_global": {
+      "base_va": "0x0040E008",
+      "project_info_pointer_rva": "0x24BC",
+      "variant_offset": "0x30",
+      "variant_va": "0x0040E038",
+      "absolute_literal_reader_count": 0,
+      "consumer": "PENDING"
+    },
+    "frmVBGuard_SetProgrammerData": {
+      "body_va": "0x0040D330",
+      "input_array_elements_read": [
+        0,
+        1
+      ],
+      "target_fields": [
+        "frmVBGuard+0x34",
+        "frmVBGuard+0x38"
+      ],
+      "source_array": "local two-element array in modVBGuard.Proc_1_0_40B5D0",
+      "reads_global_0040E038": false,
+      "status": "NOT_THE_GLOBAL_VARIANT_CONSUMER"
+    }
+  },
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "com_activated": false,
+    "sql_connected": false,
+    "registry_accessed": false
+  },
+  "semantic_equivalence": false,
+  "next": "AC-R43: reconstruct frmConfigura event/method descriptor and MSVBVM60 project-global access path; trace startup callbacks; keep invoker and Variant consumer pending until positive data-flow evidence."
+}
