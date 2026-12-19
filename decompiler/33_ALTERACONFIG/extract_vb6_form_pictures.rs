@@ -2,8 +2,8 @@
 use std::{env, fs, error::Error};
 use visualbasic::{VbProject, vb::{formdata::FormDataParser, guitable::GuiTableIter, property::PropertyValue}};
 
-fn safe(s: &str) -> String {
-    s.chars().map(|c| if c.is_ascii_alphanumeric() || c=='-' || c=='_' {c} else {'_'}).collect()
+fn safe(s: impl AsRef<str>) -> String {
+    s.as_ref().chars().map(|c| if c.is_ascii_alphanumeric() || c=='-' || c=='_' {c} else {'_'}).collect()
 }
 fn main() -> Result<(), Box<dyn Error>> {
     let a: Vec<String> = env::args().collect();
