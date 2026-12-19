@@ -43,3 +43,25 @@ A sequência demonstra a construção de um Variant do tipo array e o posterior 
 **AC-R52: ORDINAL_601_RESOLVED_AS_RTCARRAY; SEMANTIC_DATAFLOW_PARTIAL**
 
 O ordinal está fechado com evidência da export table do runtime exato. O consumidor do Variant global `0040E038` e a finalidade do array construído permanecem pendentes. O PE do AlteraConfig e o runtime não foram executados nem modificados.
+
+
+## AC-R53 — segunda utilização independente de rtcArray e limite de 0040E038
+
+A revisão do pseudocódigo Ghidra exportado no artefato do run [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447) encontrou uma segunda chamada a `Ordinal_601`, dentro de `FUN_0040B5D0`, além da chamada já documentada em `FUN_0040B130`.
+
+Em `FUN_0040B5D0`, o fluxo prepara outro descritor Variant local por `__vbaRedim`, grava vários elementos Variant (incluindo strings vazias e literais visíveis no pseudocódigo, além de referência a dado global), chama `Ordinal_601(&local_a8,&local_cc)`, apaga a estrutura temporária com `__vbaErase` e passa o Variant resultante a um objeto global `DAT_0040E054` por uma chamada indireta no slot de vtable `+0x6F8`. O HRESULT é verificado. Isto demonstra que o helper `rtcArray` é usado em pelo menos dois contextos locais distintos; não prova que ambos os arrays tenham a mesma finalidade ou formato lógico.
+
+A busca de referências do artefato R48/R49 para o global `0040E038` mostra uma referência de dados observada em `0040B589`, dentro de `FUN_0040B130`. Não foi encontrada, nesse conjunto de exports, outra referência direta a `0040E038`. O global continua sendo movido para um Variant local no final de `FUN_0040B130`; não se deve confundir esse global com o array temporário construído em `FUN_0040B5D0`.
+
+### Estado atualizado
+
+| Questão | Estado |
+|---|---|
+| Ordinal 601 = `rtcArray` no runtime exato | **Confirmado** |
+| Uso de rtcArray em `FUN_0040B130` | **Confirmado** |
+| Uso independente de rtcArray em `FUN_0040B5D0` | **Confirmado no pseudocódigo exportado** |
+| Uso do resultado de `FUN_0040B5D0` em chamada COM indireta slot `+0x6F8` | **Confirmado; nome do método/interface pendente** |
+| Referência de dados conhecida a `0040E038` em `0040B589` | **Confirmada no readback R48/R49** |
+| Semântica de negócio do array e do global `0040E038` | **Pendente** |
+
+Próximo readback dedicado: xrefs completos e disassembly em torno de `0040B589`, chamadas a `FUN_0040B130` e `FUN_0040B5D0`, além dos metadados do objeto `DAT_0040E054` e do slot `+0x6F8`. Não inferir nome de método COM apenas pelo offset.
