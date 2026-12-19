@@ -35,7 +35,6 @@ jobs:
       - uses: mlugg/setup-zig@v2
         with:
           version: 0.13.0
-      - uses: actions/setup-cmake@v1
       - name: Fetch VBDecompiler source
         env:
           TOOL_REF: ${{ inputs.tool_ref || 'main' }}
