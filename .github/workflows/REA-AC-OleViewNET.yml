@@ -40,10 +40,13 @@ jobs:
           git -C tool-src submodule update --init --recursive
           git -C tool-src rev-parse HEAD | Out-File tool-commit.txt
       - uses: microsoft/setup-msbuild@v2
+      - name: Install .NET Framework 4.6.1 targeting pack
+        shell: pwsh
+        run: choco install netfx-4.6.1-devpack --yes --no-progress
       - name: Build OleView.NET (no COM activation)
         shell: pwsh
         run: |
-          msbuild tool-src/OleViewDotNet.sln /m /p:Configuration=Release /p:RestorePackages=true 2>&1 | Tee-Object build.log
+          msbuild tool-src/OleViewDotNet.sln /m /restore /p:Configuration=Release 2>&1 | Tee-Object build.log
       - name: Record safe evaluation boundary
         shell: pwsh
         run: |
