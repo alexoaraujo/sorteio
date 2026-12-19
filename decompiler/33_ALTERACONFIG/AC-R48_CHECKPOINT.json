@@ -1,7 +1,7 @@
 {
   "checkpoint": "AC-R48",
   "date": "2026-12-19",
-  "status": "OPEN_WORKFLOW_IDENTIFIED_EXECUTION_PENDING",
+  "status": "IMPLEMENTED_EXECUTION_PENDING",
   "branch": "decompiler",
   "evidence": {
     "read_files": [
@@ -22,10 +22,34 @@
     "variant_consumer": "unresolved"
   },
   "next": [
-    "Add focused Ghidra readback for 0040B130, 00403C8E, 00401D50/56/5C",
-    "Enumerate references to 0040E038 and 0040E008",
-    "Export caller functions, callsites, pseudocode and raw logs",
-    "Validate artifact before semantic promotion"
+    "Execute REA-AlteraConfig-Ghidra workflow with workflow_dispatch",
+    "Inspect focused readback artifact and Ghidra logs",
+    "Validate xref classification and indirect/computed reference limitations",
+    "Only then update producer/consumer conclusions"
   ],
-  "report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_GHIDRA_WORKFLOW_E_REQUISITOS_2026-12-19.md"
+  "report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_GHIDRA_WORKFLOW_E_REQUISITOS_2026-12-19.md",
+  "implementation": {
+    "script": "decompiler/33_ALTERACONFIG/ACReadback48.java",
+    "workflow": ".github/workflows/REA-AlteraConfig-Ghidra.yml",
+    "workflow_commit": "2d5c2bb9f4e8ace0efff48ea27822aa50da2ae8c",
+    "script_commit": "812ec84fb0d26d5907bdf34ad2d03ef3b96121f1",
+    "targets": [
+      "0040B130",
+      "00403C8E",
+      "00401D50",
+      "00401D56",
+      "00401D5C",
+      "0040E008",
+      "0040E038"
+    ],
+    "outputs": [
+      "targets.tsv",
+      "references.tsv",
+      "referencing-instructions.tsv",
+      "function-*.c"
+    ],
+    "source_sha256_guard": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
+    "workflow_dispatched": false,
+    "readback_artifact_available": false
+  }
 }
