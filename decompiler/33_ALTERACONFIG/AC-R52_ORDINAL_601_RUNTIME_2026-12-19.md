@@ -557,3 +557,16 @@ A coleta é desassemblado e xrefs reconhecidos pelo Ghidra; não é execução s
 
 **SOURCE_COMMITTED; WORKFLOW_INTEGRATED; CI_RESULT_PENDING.** A validação exige job concluído, quatro saídas não vazias, artefato acessível e conferência do SHA-256 do PE original.
 
+
+
+### Resultado da execução CI AC-R65
+
+A execução [50495573060](https://github.com/alexoaraujo/sorteio/actions/runs/50495573060), disparada pelo commit de integração `e83eee97da9859b4771c52df9be56844ebd65d91`, terminou em `completed / failure`. A consulta de jobs retornou `ghidra-analysis / failure`, sem etapas, logs ou artefatos acessíveis. Não é possível localizar a etapa causadora nem concluir se o script chegou a ser compilado/executado.
+
+**AC-R65 status:** SOURCE_COMMITTED; WORKFLOW_INTEGRATED; RUN_FAILED_WITHOUT_DIAGNOSTIC_LOGS; OUTPUT_NOT_VERIFIED. Não foram inferidos resultados do rastreamento instrucional.
+
+### Consolidação de CI AC-R64/AC-R65
+
+As execuções principais [AC-R64 50494880002](https://github.com/alexoaraujo/sorteio/actions/runs/50494880002) e [AC-R65 50495573060](https://github.com/alexoaraujo/sorteio/actions/runs/50495573060) falharam no estado do job, mas ambas não expõem etapas nem logs pelo conector. A indisponibilidade de logs impede diagnóstico causal. A falha de workflow não deve ser apresentada como erro confirmado dos scripts Java, nem como falha específica do Ghidra.
+
+Antes de qualquer nova rodada de commits/execuções, a recuperação da observabilidade do Actions é dependência: obter logs de job por interface do GitHub ou restaurar acesso a logs/artefatos. Até lá, os marcos R64 e R65 permanecem apenas preparados no repositório, sem dados de saída validados.
