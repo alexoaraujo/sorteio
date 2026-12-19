@@ -42,15 +42,27 @@ jobs:
         run: |
           set +e
           STATUS="$(curl -sS -o upstream-api.json -w '%{http_code}' https://api.github.com/repos/DaCodeChick/VBDecompiler)"
-          if [ "$STATUS" != "200" ]; then
+          if [ "$STATUS" = "404" ]; then
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "UPSTREAM_UNAVAILABLE_HTTP_$STATUS" | tee tool-status.txt
+            echo "UPSTREAM_NOT_FOUND_HTTP_404" | tee tool-status.txt
             exit 0
+          fi
+          if [ "$STATUS" != "200" ] && [ "$STATUS" != "403" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "UPSTREAM_API_HTTP_$STATUS" | tee tool-status.txt
+            exit 0
+          fi
+          if [ "$STATUS" = "403" ]; then
+            echo "API_RATE_LIMITED_TRYING_GIT_CLONE" | tee tool-status.txt
           fi
           git clone --depth 1 --branch "$TOOL_REF" https://github.com/DaCodeChick/VBDecompiler.git tool-src
           if [ "$?" -ne 0 ]; then
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "UPSTREAM_CLONE_FAILED" | tee tool-status.txt
+            if [ "$STATUS" = "403" ]; then
+              echo "CLONE_FAILED_API_RATE_LIMITED" | tee tool-status.txt
+            else
+              echo "UPSTREAM_CLONE_FAILED" | tee tool-status.txt
+            fi
             exit 0
           fi
           echo "available=true" >> "$GITHUB_OUTPUT"
