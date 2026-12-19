@@ -47,7 +47,37 @@
       "00402D9C"
     ],
     "dossier_failures": 0,
-    "missing_runtime_library": "MSVBVM60.DLL not found by Ghidra library search; imported runtime bodies unavailable."
+    "missing_runtime_library": "MSVBVM60.DLL not found by Ghidra library search; imported runtime bodies unavailable.",
+    "event_sink": {
+      "iunknown_imports": {
+        "00401D50": "EVENT_SINK_QueryInterface",
+        "00401D56": "EVENT_SINK_AddRef",
+        "00401D5C": "EVENT_SINK_Release"
+      },
+      "callback_thunks": {
+        "00403C6C": {
+          "target": "0040AB30",
+          "handler": "optLoto_Click",
+          "stack_adjustment": "subtract 0x83 from [esp+4]"
+        },
+        "00403C79": {
+          "target": "0040AE30",
+          "handler": "optLotoMania_Click",
+          "stack_adjustment": "subtract 0x93 from [esp+4]"
+        },
+        "00403C8E": {
+          "target": "0040B130",
+          "handler": "Proc_0_6_40B130",
+          "stack_adjustment": "subtract 0xFFFF from [esp+4]"
+        }
+      },
+      "verified_table_examples": [
+        "004031F8",
+        "004035AC",
+        "0040379C"
+      ],
+      "caveat": "Callback identity confirmed for these thunks; event-source identity, full record layout, and any consumer of global 0040E038 remain unresolved."
+    }
   },
   "conclusions": {
     "global_base_0040e008": "anchored_by_AC-R46",
@@ -56,13 +86,14 @@
     "variant_0040e038_publication": "0040B589 MOV ECX,0040E038; 0040B58E __vbaVarMove",
     "variant_0040e038_direct_consumer": "not found in direct Ghidra references",
     "variant_0040e038_indirect_or_aliased_consumer": "unresolved",
-    "thunk_00401d50_56_5c": "IAT jump stubs; callback semantics not established"
+    "thunk_00401d50_56_5c": "EVENT_SINK IUnknown methods; repeated records are event-sink interface structures, not global Variant readers",
+    "callback_00403c8e": "confirmed event-sink thunk to Proc_0_6_40B130; distinct from historical aux+0x18 callback question"
   },
   "next": [
-    "AC-R49: trace all reference origins to 00401D50, 00401D56 and 00401D5C; classify data tables versus executable calls",
-    "Search for indirect/aliased reads of the Variant published at 0040E038, including paths rooted at global base 0040E008",
-    "Do not label a consumer or callback without an instruction-level contract",
-    "Keep the AC-R48 direct-reader result scoped to Ghidra-resolved direct references"
+    "AC-R49: resolve complete event-sink record layout and the event-source/control owning record 004031F8",
+    "Trace event-sink registration and dispatch paths to establish when Proc_0_6_40B130 executes",
+    "Trace global Variant 0040E038 beyond its publication using aliases/base-global references; do not infer consumer from callback status",
+    "Classify all references to the IUnknown stubs and additional event-handler slots"
   ],
   "report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_RESULTADOS_E_AC-R49_PLANO_2026-12-19.md",
   "implementation": {
