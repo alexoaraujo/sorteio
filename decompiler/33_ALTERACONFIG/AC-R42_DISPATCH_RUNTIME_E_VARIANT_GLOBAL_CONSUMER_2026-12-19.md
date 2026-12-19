@@ -63,6 +63,16 @@ O caminho de `frmVBGuard.SetProgrammerData` não fecha o consumidor do Variant g
 
 **Resultado:** a hipótese de que `SetProgrammerData` seja o consumidor do Variant `0x0040E038` fica **rejeitada para esse caminho específico**. O consumidor geral continua PENDING.
 
+
+## 4-A. Exclusão do callback individual dos controles
+
+A auditoria REV32-AA enumerou as 25 entradas de controles de frmConfigura e os 25 campos auxiliares `aux+0x18`:
+- somente três callbacks não nulos: `cmdOk` → `0x004071F0`, `optLoto` → `0x0040AB30` e `optLotoMania` → `0x0040AE30`;
+- o registro `Form` (índice 13) tem callback nulo;
+- o thunk de método `0x00403C86 → 0x0040B130` consta no inventário de 14 adaptadores da classe, mas não é um dos três callbacks gravados em `aux+0x18`.
+
+**Resultado:** `Proc_0_6_40B130` não é callback individual de nenhum dos 25 controles conhecidos, nem callback do registro `Form` nessa tabela. Isso não exclui um evento de formulário registrado por outro descritor/runtime ou um método chamado por outro dispatcher.
+
 ## 5. Conclusões e estado
 
 | Pergunta | Estado AC-R42 |
