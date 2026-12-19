@@ -2,7 +2,7 @@
 
 Data: 2026-12-19  
 Branch: `decompiler`  
-Escopo: reconciliação estática dos 19 descritores construídos por `Proc_0_6_40B130`, com foco nos campos internos `+0x48` a `+0x58`.  
+Escopo: reconciliação estática dos 20 elementos (dez pares nome/endereço) construídos por `Proc_0_6_40B130`, com foco nos campos internos `+0x48` a `+0x58`.  
 Fonte: `decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/frmConfigura.frm`  
 Blob SHA da fonte consultada: `e65476180c7f320999b7c5a81c7363555dad4e5c`.  
 Binário de referência: `AlteraConfig.exe`, SHA-256 `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`.
@@ -89,15 +89,17 @@ Para a seção `Conexao` e `EMail`, o AppName é selecionado entre os perfis `LO
 
 **Conclusão:** AC-R30 fecha a construção dos descritores e a separação entre offsets de campos internos e offsets de vtable COM. Não fecha o uso operacional dos quatro campos pendentes. O estado geral de AlteraConfig permanece PARCIAL.
 
-## 7. Próxima etapa AC-R31
+## 7. Próxima etapa — AC-R32 (após AC-R31)
 
-1. Examinar consumidores indiretos do Variant global `0040E038` e a rotina que interpreta os descritores, sem repetir a extração da tabela.
+AC-R31 já executou a busca textual nos fontes VB6 e nas reconstruções preservadas. O resultado negativo é limitado a esses arquivos e não substitui análise binária.
+
+1. Examinar consumidores indiretos do Variant global `0040E038` no PE e no runtime, se houver evidência de chamada.
 2. Rastrear os campos `+0x48` a `+0x54` por referências de dados, cópias e acessos indiretos no binário completo.
 3. Cruzar os descritores com o consumidor de configuração no código Sorteio apenas quando a identidade do objeto/contrato estiver demonstrada.
 4. Manter a distinção entre evidência do AlteraConfig e comportamento de VideoBingo/consumidores externos.
-5. Atualizar o checkpoint somente com referências e hashes verificados; manter MARCO05 PARTIAL e MARCO06 BLOCKED.
+5. Atualizar checkpoints somente com referências e hashes verificados; manter MARCO05 PARTIAL e MARCO06 BLOCKED.
 
 
 ## Errata AC-R30.1 — limite superior do array
 
-A releitura do prólogo e do epílogo de `Proc_0_6_40B130` corrigiu a contagem inicial: `__vbaRedim` recebe limite superior `0x13` (19), e o corpo inicializa o elemento de índice 19. O array tem, portanto, 20 elementos, índices 0–19, e não 19 elementos. A estrutura é composta por dez pares alternados: índices pares contêm os nomes das propriedades e os índices ímpares contêm os endereços dos campos. A tabela acima foi corrigida para refletir esse layout. Esta errata substitui a contagem anterior, sem alterar os resultados sobre os consumidores ainda não localizados.
+A releitura do prólogo e do epílogo de `Proc_0_6_40B130` confirmou que `__vbaRedim` recebe limite superior `0x13` (19), e o corpo inicializa o elemento de índice 19. O array tem, portanto, 20 elementos, índices 0–19. O cabeçalho e a tabela acima usam essa contagem corrigida. A estrutura é composta por dez pares alternados: índices pares contêm os nomes das propriedades e os índices ímpares contêm os endereços dos campos. A tabela acima foi corrigida para refletir esse layout. Esta errata substitui a contagem anterior, sem alterar os resultados sobre os consumidores ainda não localizados.
