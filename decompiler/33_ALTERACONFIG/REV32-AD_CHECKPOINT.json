@@ -1,0 +1,102 @@
+{
+  "checkpoint": "REV32-AD",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "parent": "REV32-AB",
+  "status": "STATIC_BINDER_RECONCILED_RUNTIME_LIFECYCLE_PENDING",
+  "source": {
+    "executable": "decompiler/utilitários/AlteraConfig.exe",
+    "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
+  },
+  "evidence": {
+    "workflow_run_id": 50461314221,
+    "workflow_job_id": 155701322230,
+    "artifact_id": 17299530312,
+    "artifact_sha256": "ba9472c676445d82badad4d22064d8c08057ee54e210973f4505160e77816c3c",
+    "files": [
+      "ac-r49/pointer-hits.tsv",
+      "ac-r49/target-references.tsv",
+      "ac-r50/descriptor-dwords.tsv",
+      "ac-r50/descriptor-xrefs.tsv"
+    ]
+  },
+  "confirmed": {
+    "IUnknown_slot_counts": {
+      "00401D50": 35,
+      "00401D56": 35,
+      "00401D5C": 35
+    },
+    "callback_count": 6,
+    "callbacks": [
+      {
+        "form": "frmConfigura",
+        "control": "cmdOk",
+        "aux_base": "00403864",
+        "callback_cell": "0040387C",
+        "thunk": "00403C38",
+        "target": "004071F0"
+      },
+      {
+        "form": "frmConfigura",
+        "control": "optLoto",
+        "aux_base": "004035A0",
+        "callback_cell": "004035B8",
+        "thunk": "00403C6C",
+        "target": "0040AB30"
+      },
+      {
+        "form": "frmConfigura",
+        "control": "optLotoMania",
+        "aux_base": "00403788",
+        "callback_cell": "004037A0",
+        "thunk": "00403C79",
+        "target": "0040AE30"
+      },
+      {
+        "form": "frmVBGuard",
+        "control": "cmdAcao",
+        "aux_base": "00402948",
+        "callback_cell": "00402960",
+        "thunk": "00402D3E",
+        "target": "0040D200"
+      },
+      {
+        "form": "frmVBGuard",
+        "control": "cmdEmail",
+        "aux_base": "00402B14",
+        "callback_cell": "00402B2C",
+        "thunk": "00402D24",
+        "target": "0040C730"
+      },
+      {
+        "form": "frmVBGuard",
+        "control": "cmdImprimir",
+        "aux_base": "00402CC8",
+        "callback_cell": "00402CE0",
+        "thunk": "00402D65",
+        "target": "0040D530"
+      }
+    ],
+    "null_callback_count": "29 as previously documented in REV32-AB; not recounted by nonzero pointer scan"
+  },
+  "reconciliation": {
+    "optLotoMania_previous_checkpoint_table_entry": "004037A8",
+    "observed_aux_plus_0x18_cell": "004037A0",
+    "status": "DISTINGUISH_FIELDS; outer table-entry relationship unresolved"
+  },
+  "pending": {
+    "runtime_sink_creation": "UNRESOLVED",
+    "connection_point_advise": "UNRESOLVED",
+    "per_control_cookies": "UNRESOLVED",
+    "unadvise": "UNRESOLVED",
+    "addref_release_lifecycle": "UNRESOLVED",
+    "msvbvm60_implementation": "NOT_IN_CURRENT_ARTIFACT_SET"
+  },
+  "next": [
+    "Inspect descriptor and registration references around 00403208/0040320C/00403268/0040326C.",
+    "Reconcile outer table-entry 004037A8 with aux+0x18 cell 004037A0.",
+    "Acquire compatible MSVBVM60.DLL or controlled debugger trace before asserting runtime Advise/cookie/Unadvise semantics.",
+    "Continue independent global Variant 0040E038 consumer analysis."
+  ],
+  "safety": "Static-only analysis; original PE unchanged and not executed."
+}
