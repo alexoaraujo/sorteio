@@ -55,20 +55,20 @@
         "00401D5C": "EVENT_SINK_Release"
       },
       "callback_thunks": {
-        "00403C6C": {
+        "00403C74": {
           "target": "0040AB30",
           "handler": "optLoto_Click",
-          "stack_adjustment": "subtract 0x83 from [esp+4]"
+          "kind": "unconditional-jump thunk"
         },
-        "00403C79": {
+        "00403C81": {
           "target": "0040AE30",
           "handler": "optLotoMania_Click",
-          "stack_adjustment": "subtract 0x93 from [esp+4]"
+          "kind": "unconditional-jump thunk"
         },
         "00403C8E": {
           "target": "0040B130",
           "handler": "Proc_0_6_40B130",
-          "stack_adjustment": "subtract 0xFFFF from [esp+4]"
+          "kind": "unconditional-jump thunk"
         }
       },
       "verified_table_examples": [
@@ -76,7 +76,7 @@
         "004035AC",
         "0040379C"
       ],
-      "caveat": "Callback identity confirmed for these thunks; event-source identity, full record layout, and any consumer of global 0040E038 remain unresolved."
+      "caveat": "The adjacent stack-adjust instructions precede the thunk entry addresses stored in the table and are not included in the stored entrypoint. Event-source identity and global Variant consumer remain unresolved."
     }
   },
   "conclusions": {
