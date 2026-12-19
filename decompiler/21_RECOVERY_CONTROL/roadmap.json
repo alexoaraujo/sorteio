@@ -2180,7 +2180,8 @@
     "ac_r32": "decompiler/33_ALTERACONFIG/AC-R32_XREF_VARIANT_E_CAMPOS_READBACK_2026-12-19.md",
     "ac_r32_checkpoint": "decompiler/33_ALTERACONFIG/AC-R32_CHECKPOINT.json",
     "ac_r33": "decompiler/33_ALTERACONFIG/AC-R33_CONSTRUTOR_VARIANT_E_PROVENIENCIA_CAMPOS_2026-12-19.md",
-    "ac_r33_checkpoint": "decompiler/33_ALTERACONFIG/AC-R33_CHECKPOINT.json"
+    "ac_r33_checkpoint": "decompiler/33_ALTERACONFIG/AC-R33_CHECKPOINT.json",
+    "ac_r34": "decompiler/33_ALTERACONFIG/AC-R34_CHECKPOINT.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
@@ -2218,5 +2219,6 @@
     "ac_r30": "corrected to 20 array elements (0..19), ten alternating name/address pairs; stale state row and next-step references corrected",
     "ac_r31": "source-only negative search; whole PE xrefs remain pending",
     "gate": "AC-R33: resolve indirect Variant consumer and def-use for +0x48..+0x54; no semantic promotion"
-  }
+  },
+  "components": {}
 }
