@@ -630,7 +630,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "Verify workflow 31; remaining indirect global consumers and exceptional invariants; live SQL and equivalence blocked on isolated lab",
+    "next": "AC-R34: procedure descriptor/dispatcher for Proc_0_6_40B130 and independent readers/writers +0x48/+0x4C; AC-R35 PathFotos +0x50; AC-R36 LayOutPlano +0x54; AC-R37 runtime cross-check; AC-R38 consolidate frmConfigura",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -767,6 +767,28 @@
       "checkpoint": "decompiler/33_ALTERACONFIG/MARCO06_CHECKPOINT.json",
       "blocker": "No verified licensed VB6 compiler or isolated Windows VM available",
       "static_ci_artifact_id": 16804775978
+    },
+    "ac_r33": {
+      "state": "PARTIAL",
+      "array_elements": 20,
+      "array_bounds": "0..19",
+      "field_offsets_confirmed_in_builder": [
+        "0x34",
+        "0x38",
+        "0x3C",
+        "0x40",
+        "0x44",
+        "0x48",
+        "0x4C",
+        "0x50",
+        "0x54",
+        "0x58"
+      ],
+      "global_variant": "0x0040E038",
+      "global_consumer": "PENDING",
+      "procedure_invoker": "PENDING",
+      "report": "decompiler/33_ALTERACONFIG/AC-R33_CONSTRUTOR_VARIANT_E_PROVENIENCIA_CAMPOS_2026-12-19.md",
+      "checkpoint": "decompiler/33_ALTERACONFIG/AC-R33_CHECKPOINT.json"
     }
   },
   "parallel_execution": {
@@ -2105,6 +2127,10 @@
         "trace_StrConexao_consumer",
         "compare_Gerencial_provider_with_Sorteio_SQLOLEDB"
       ]
+    },
+    "alteraconfig_ac_r33": {
+      "state": "PARTIAL",
+      "note": "Proc_0_6_40B130 constrói SAFEARRAY 20 elementos com pares propriedade/referência; EBX=arg_8 e os offsets +0x48..+0x54 são endereços de campos no objeto. Consumidor do global e invocador por dispatcher ainda pendentes."
     }
   },
   "latest_checkpoints": {
@@ -2152,7 +2178,9 @@
     "audit_ac": "decompiler/33_ALTERACONFIG/AUD-AC-01_04_RECONCILIACAO_MARCOS_REVISOES_2026-12-19.md",
     "audit_ac_checkpoint": "decompiler/33_ALTERACONFIG/AUD-AC_CHECKPOINT_2026-12-19.json",
     "ac_r32": "decompiler/33_ALTERACONFIG/AC-R32_XREF_VARIANT_E_CAMPOS_READBACK_2026-12-19.md",
-    "ac_r32_checkpoint": "decompiler/33_ALTERACONFIG/AC-R32_CHECKPOINT.json"
+    "ac_r32_checkpoint": "decompiler/33_ALTERACONFIG/AC-R32_CHECKPOINT.json",
+    "ac_r33": "decompiler/33_ALTERACONFIG/AC-R33_CONSTRUTOR_VARIANT_E_PROVENIENCIA_CAMPOS_2026-12-19.md",
+    "ac_r33_checkpoint": "decompiler/33_ALTERACONFIG/AC-R33_CHECKPOINT.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
