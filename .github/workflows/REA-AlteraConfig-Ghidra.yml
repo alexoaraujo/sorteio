@@ -13,6 +13,7 @@ on:
       - 'decompiler/33_ALTERACONFIG/ACReadback50.java'
       - 'decompiler/33_ALTERACONFIG/ACReadback53.java'
       - 'decompiler/33_ALTERACONFIG/ACReadback54.java'
+      - 'decompiler/33_ALTERACONFIG/ACReadback55.java'
 
 permissions:
   contents: read
@@ -269,6 +270,28 @@ jobs:
           test -s "$out/variant-context-disassembly.tsv"
           test -s "$out/variant-raw-data.tsv"
           test -s "$out/AC-R54-readback-complete.txt"
+
+      - name: Focused AC-R55 callers and Variant object-state context
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig/ac-r55"
+          mkdir -p "$out" "${RUNNER_TEMP}/ac-r55-project"
+          expected='1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1'
+          actual="$(sha256sum "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" | cut -d' ' -f1)"
+          test "$actual" = "$expected"
+          ghidra_cmd=(
+            "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless"
+            "${RUNNER_TEMP}/ac-r55-project" AC_R55
+            -import "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe"
+            -scriptPath "$GITHUB_WORKSPACE/decompiler/33_ALTERACONFIG"
+            -postScript ACReadback55.java "$out"
+            -deleteProject
+          )
+          "${ghidra_cmd[@]}"
+          test -s "$out/b5d0-object-xrefs.tsv"
+          test -s "$out/b5d0-object-context.tsv"
+          test -s "$out/AC-R55-readback-complete.txt"
 
       - name: Capture focused function dossiers
         shell: bash
