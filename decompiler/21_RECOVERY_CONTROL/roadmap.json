@@ -841,7 +841,13 @@
       "global_variant": "0x0040E038",
       "global_variant_consumer": "PENDING",
       "frmVBGuard_SetProgrammerData": "NOT_THE_GLOBAL_VARIANT_CONSUMER",
-      "semantic_equivalence": false
+      "semantic_equivalence": false,
+      "frmConfigura_slot_710_control_callback": "EXCLUDED_FROM_KNOWN_AUX_0x18_CALLBACKS",
+      "frmConfigura_control_table_entries": 25,
+      "frmConfigura_nonnull_control_callbacks": 3,
+      "frmConfigura_form_entry_callback": "NULL",
+      "frmConfigura_slot_710_method_thunk": "0x00403C86",
+      "rev32_aa_source": "decompiler/33_ALTERACONFIG/REV32_AA_ENUMERACAO_CALLBACKS_EVENT_SINKS.md"
     }
   },
   "parallel_execution": {
