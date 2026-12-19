@@ -162,7 +162,7 @@ jobs:
         run: |
           set -euo pipefail
           out="${RUNNER_TEMP}/rea-alteraconfig/ac-r48"
-          mkdir -p "$out"
+          mkdir -p "$out" "${RUNNER_TEMP}/ac-r48-project"
           expected='1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1'
           actual="$(sha256sum "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" | cut -d' ' -f1)"
           test "$actual" = "$expected"
