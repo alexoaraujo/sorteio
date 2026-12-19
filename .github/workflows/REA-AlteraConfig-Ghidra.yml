@@ -1,5 +1,6 @@
 name: REA AlteraConfig Ghidra decompilation
 # Static-only native analysis. The original PE is copied to runner temp and never executed.
+# AC-R53 iterator compile fix: Listing.getInstructionAfter receives an Address.
 
 on:
   workflow_dispatch:
