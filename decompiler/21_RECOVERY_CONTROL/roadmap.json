@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-19",
-  "observed_commit": "fefc25fd0abf638dcb5f9f7cd2b89aab0f756306",
+  "observed_commit": "deb99b96d223d68c3ff021f7a7a71a0076f3ed04",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -1436,6 +1436,21 @@
           "do not infer non-use from source-only negative search"
         ],
         "audit_status": "source-only negative search; no whole-PE xref claim"
+      },
+      "ac_r32": {
+        "state": "PARTIAL",
+        "report": "decompiler/33_ALTERACONFIG/AC-R32_XREF_VARIANT_E_CAMPOS_READBACK_2026-12-19.md",
+        "checkpoint": "decompiler/33_ALTERACONFIG/AC-R32_CHECKPOINT.json",
+        "binary_blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+        "byte_count": 65536,
+        "direct_absolute_references_to_0040E038": 1,
+        "direct_reference": "0x0040B58A mov ecx, 0x0040E038; following __vbaVarMove at 0x0040B58E",
+        "classification": "producer/publication; not consumer",
+        "unresolved": [
+          "indirect runtime consumer of Variant",
+          "def-use xrefs for fields +0x48..+0x54"
+        ],
+        "next_milestone": "AC-R33"
       }
     },
     "VideoBingo.dll": {
@@ -2135,7 +2150,9 @@
     "ac_r31_checkpoint": "decompiler/33_ALTERACONFIG/AC-R31_CHECKPOINT.json",
     "ac_r30_audit": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
     "audit_ac": "decompiler/33_ALTERACONFIG/AUD-AC-01_04_RECONCILIACAO_MARCOS_REVISOES_2026-12-19.md",
-    "audit_ac_checkpoint": "decompiler/33_ALTERACONFIG/AUD-AC_CHECKPOINT_2026-12-19.json"
+    "audit_ac_checkpoint": "decompiler/33_ALTERACONFIG/AUD-AC_CHECKPOINT_2026-12-19.json",
+    "ac_r32": "decompiler/33_ALTERACONFIG/AC-R32_XREF_VARIANT_E_CAMPOS_READBACK_2026-12-19.md",
+    "ac_r32_checkpoint": "decompiler/33_ALTERACONFIG/AC-R32_CHECKPOINT.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
@@ -2166,10 +2183,12 @@
     "revisions": {
       "REV31-E": "static User/Password XOR cycle confirmed; runtime ANSI test pending",
       "REV32-BP": "Registry semantics confirmed; actual StrConexao and META.INI LOTO/BINGO mismatch pending",
-      "REV32-AB": "35 event sink structures and 6 callbacks statically confirmed; runtime connection/lifetime pending"
+      "REV32-AB": "35 event sink structures and 6 callbacks statically confirmed; runtime connection/lifetime pending",
+      "REV32_AC": "runtime EVENT_SINK exports and IPropertyNotifySink connection path statically analyzed; not proof of AlteraConfig Click event binder",
+      "REV32_AD": "private IID, wrapper, IDispatch name/Invoke dispatch recovered; callback binder and per-control cookies remain unresolved"
     },
     "ac_r30": "corrected to 20 array elements (0..19), ten alternating name/address pairs; stale state row and next-step references corrected",
     "ac_r31": "source-only negative search; whole PE xrefs remain pending",
-    "gate": "AC-R32 allowed as static investigation; no milestone promotion; semantic equivalence not certified"
+    "gate": "AC-R33: resolve indirect Variant consumer and def-use for +0x48..+0x54; no semantic promotion"
   }
 }
