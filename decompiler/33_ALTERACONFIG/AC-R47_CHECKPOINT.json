@@ -1,0 +1,42 @@
+{
+  "milestone": "AC-R47",
+  "component": "AlteraConfig.exe / MSVBVM60.DLL",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "base_checkpoint": "decompiler/33_ALTERACONFIG/AC-R46_CHECKPOINT.json",
+  "project_artifact": {
+    "id": 16754611361,
+    "name": "msvbvm60-project",
+    "size": 6577190,
+    "sha256": "6d72259e649b3ffd6aaa969d91fdbc7b9f2a8ba1e3265ee2edd55896d18b738c",
+    "manifest_commit": "d23aaa6d54d61f6251a31ac4d05388aa43e60f63",
+    "runtime_sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+    "project_tar_sha256": "0cf6c8813d36765cbbdcabb0832686b2a5cedacea769bae3ec4df04a1a461eab",
+    "analysis_status": "timeout"
+  },
+  "indexed_functions": [
+    "0x660C96B3",
+    "0x660C96CB",
+    "0x660C96D1",
+    "0x660C9A43"
+  ],
+  "index_records": 4793,
+  "body_readback": "NOT_PERFORMED",
+  "xref_readback": "NOT_PERFORMED",
+  "reason": "No analyzeHeadless executable available in analysis runtime; project analysis status timeout.",
+  "binder": "PENDING",
+  "cookies": "PENDING",
+  "variant_consumer": "PENDING",
+  "slot_710_dispatcher": "PENDING",
+  "preservation": {
+    "project_copy_modified": false,
+    "binary_executed": false,
+    "binary_modified": false,
+    "com_activated": false,
+    "sql_connected": false,
+    "registry_accessed": false
+  },
+  "report": "decompiler/33_ALTERACONFIG/AC-R47_PROJETO_GHIDRA_PINADO_E_LIMITES_READBACK_2026-12-19.md",
+  "next": "AC-R48 focused Ghidra readback on compatible runner; query four indexed functions and xrefs for thunks 00401D50/56/5C."
+}
