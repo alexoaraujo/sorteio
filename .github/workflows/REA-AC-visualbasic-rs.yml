@@ -13,6 +13,7 @@ on:
       - '.github/workflows/REA-AC-visualbasic-rs.yml'
       - 'decompiler/33_ALTERACONFIG/compare_vb6_event_sinks.py'
       - 'decompiler/33_ALTERACONFIG/extract_vb6_form_inventory.py'
+      - 'decompiler/33_ALTERACONFIG/extract_vb6_form_pictures.rs'
 permissions:
   contents: read
   actions: read
@@ -60,6 +61,14 @@ jobs:
           else
             echo '{"total_formdata_controls":0,"status":"PARSER_OUTPUT_MISSING"}' > form-controls.json
           fi
+      - name: Extract embedded Picture payloads from formdata
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p extracted-pictures
+          cp decompiler/33_ALTERACONFIG/extract_vb6_form_pictures.rs tool-src/examples/extract_vb6_form_pictures.rs
+          (cd tool-src && cargo run --locked --release --example extract_vb6_form_pictures -- "$GITHUB_WORKSPACE/decompiler/utilitários/AlteraConfig.exe" "$GITHUB_WORKSPACE/extracted-pictures") 2>&1 | tee picture-extraction.log
+          (cd extracted-pictures && sha256sum *.bin > picture-payloads.sha256)
       - name: Verify original PE unchanged
         if: always()
         run: |
@@ -79,5 +88,7 @@ jobs:
             event-comparison.json
             form-controls.tsv
             form-controls.json
+            picture-extraction.log
+            extracted-pictures/
           if-no-files-found: warn
           retention-days: 30
