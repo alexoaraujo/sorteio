@@ -17,6 +17,7 @@ on:
       - 'decompiler/33_ALTERACONFIG/ACReadback56.java'
       - 'decompiler/33_ALTERACONFIG/ACReadback58.java'
       - 'decompiler/33_ALTERACONFIG/ACReadback59.java'
+      - 'decompiler/33_ALTERACONFIG/ACReadback60.java'
 
 permissions:
   contents: read
@@ -363,6 +364,29 @@ jobs:
           test -s "$out/resolver-descriptor-context.tsv"
           test -s "$out/resolver-descriptor-data.tsv"
           test -s "$out/AC-R59-readback-complete.txt"
+
+      - name: Focused AC-R60 full MAPI descriptor and action-state flow readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig/ac-r60"
+          mkdir -p "$out" "${RUNNER_TEMP}/ac-r60-project"
+          expected='1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1'
+          actual="$(sha256sum "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" | cut -d' ' -f1)"
+          test "$actual" = "$expected"
+          ghidra_cmd=(
+            "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless"
+            "${RUNNER_TEMP}/ac-r60-project" AC_R60
+            -import "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe"
+            -scriptPath "$GITHUB_WORKSPACE/decompiler/33_ALTERACONFIG"
+            -postScript ACReadback60.java "$out"
+            -deleteProject
+          )
+          "${ghidra_cmd[@]}"
+          test -s "$out/descriptor-full-ranges.tsv"
+          test -s "$out/action-state-flow-xrefs.tsv"
+          test -s "$out/action-state-flow-disassembly.tsv"
+          test -s "$out/AC-R60-readback-complete.txt"
 
       - name: Capture focused function dossiers
         shell: bash
