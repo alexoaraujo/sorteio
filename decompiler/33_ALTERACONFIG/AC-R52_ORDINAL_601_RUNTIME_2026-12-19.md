@@ -462,3 +462,12 @@ O endereço de comprimento e o endereço do texto são campos distintos. Em part
 **AC-R62 parcial: STRING_LENGTH_FIELDS_AND_TEXT_STARTS_MAPPED; DESCRIPTOR_RECORD_SEMANTICS_UNRESOLVED.**
 
 Permanecem pendentes: delimitação formal de cada registro, identificação dos campos binários por seus consumidores e correlação de cada entrada com o ponteiro de função retornado por `DllFunctionCall`. Não atribuir layout C, protótipo ou execução MAPI a partir da tabela isolada.
+
+
+### Estado final da revalidação CI AC-R61-B
+
+A execução base [50484253447](https://github.com/alexoaraujo/sorteio/actions/runs/50484253447) permanece **success** para a exportação integral, nove dossiês e upload. Ela antecede a correção final do endereço textual. A execução posterior [50484936240](https://github.com/alexoaraujo/sorteio/actions/runs/50484936240) também concluiu com sucesso, mas foi disparada quando o script ainda consultava `004051C8` (campo de comprimento), portanto não serve como validação do xref de `004051CC`.
+
+As tentativas [50485546513](https://github.com/alexoaraujo/sorteio/actions/runs/50485546513) e [50485621936](https://github.com/alexoaraujo/sorteio/actions/runs/50485621936) foram reexecutadas, mas voltaram a encerrar em falha sem lista de etapas nem logs acessíveis pelo conector (HTTP 404 ao buscar os logs). Não há evidência para atribuir a falha ao código do script, ao Ghidra ou à infraestrutura; tampouco há artefato para conferir o xref. O endereço `004051CC` está confirmado pelo dump bruto, e o script no branch aponta para esse endereço, mas a validação automatizada continua **não verificada**.
+
+**CI status:** BASE_R61_SUCCESS; CORRECTED_TARGET_SOURCE_COMMITTED; FOLLOW-UP_RUNS_FAILED_WITHOUT_DIAGNOSTIC_LOGS; NO_CLAIM_OF_AUTOMATED_XREF_VALIDATION.
