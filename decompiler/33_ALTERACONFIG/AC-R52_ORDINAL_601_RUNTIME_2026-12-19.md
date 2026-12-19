@@ -532,3 +532,28 @@ O workflow foi disparado pelo commit de integração `96cb0ee3a3192f9817b446b3bd
 
 Por isso, AC-R64 permanece **SOURCE_COMMITTED; WORKFLOW_INTEGRATED; RUN_FAILED_WITHOUT_DIAGNOSTIC_LOGS; OUTPUT_NOT_VERIFIED**. Nenhum resultado de xref/consumidor é declarado. O script e o workflow permanecem no branch para uma execução futura com logs acessíveis. Não foi feita reexecução cega em sequência, para evitar gerar novas tentativas sem diagnóstico.
 
+
+
+## AC-R65 — rastreamento instrucional dos wrappers DllFunctionCall
+
+Foi criado `ACReadback65.java` no commit `a5851de4d3df0fbd1d542abbff69131485893cbf` e integrado ao workflow no commit `e83eee97da9859b4771c52df9be56844ebd65d91`.
+
+### Coleta prevista
+
+O script exporta o desassemblado integral, instrução por instrução, e as referências de saída das rotinas:
+
+- `FUN_00404E38` — wrapper associado ao descritor em `00404E20`;
+- `FUN_00405088` — wrapper associado ao descritor em `00405070`;
+- `FUN_0040D5C0` — caller de Form_Load já identificado;
+- `FUN_0040C730` — caller do caminho cmdEmail já identificado.
+
+Também coleta xrefs exatos para o thunk `00401B40`, IAT `004010D8`, caches `0040E3D8` e `0040E438`, e raízes dos descritores `00404E20` e `00405070`. A exportação mantém o endereço e a instrução original para permitir revisão dos argumentos, condições de cache, indireção e transferência de controle sem atribuir protótipos que não estejam demonstrados.
+
+### Limites
+
+A coleta é desassemblado e xrefs reconhecidos pelo Ghidra; não é execução simbólica nem prova de proveniência completa do ponteiro retornado. A existência de um cache ou de uma chamada indireta não confirma que o runtime resolveu uma API, que a DLL foi carregada ou que uma operação MAPI ocorreu. Nomes de APIs e significado de parâmetros permanecem limitados aos bytes e instruções observados.
+
+### Estado AC-R65
+
+**SOURCE_COMMITTED; WORKFLOW_INTEGRATED; CI_RESULT_PENDING.** A validação exige job concluído, quatro saídas não vazias, artefato acessível e conferência do SHA-256 do PE original.
+
