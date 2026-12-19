@@ -1,0 +1,46 @@
+{
+  "milestone": "AC-R36",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "binary": {
+    "path": "decompiler/utilitários/AlteraConfig.exe",
+    "blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+    "bytes": 65536,
+    "image_base": "0x00400000"
+  },
+  "field": {
+    "property": "LayOutPlano",
+    "object_offset": "0x54",
+    "base": "arg_8 copied to EBX at 0x0040B210",
+    "builder_va": "0x0040B4DF",
+    "name_va": "0x0040B4B7",
+    "array_name_index": 16,
+    "array_byref_index": 17,
+    "descriptor": "0x4008"
+  },
+  "separate_com_call": {
+    "call_va": "0x0040885E",
+    "instruction": "call [eax+0x54]",
+    "eax_source": "[arg_8]",
+    "classification": "vtable slot call; not object field [EBX+0x54]",
+    "receiver_identity": "PENDING"
+  },
+  "checks": {
+    "property_name_occurrences_in_disassembly": 1,
+    "independent_reader": "PENDING",
+    "independent_writer": "PENDING",
+    "object_relation_to_com_receiver": "NOT_DEMONSTRATED",
+    "global_variant_consumer": "PENDING",
+    "procedure_invoker": "PENDING"
+  },
+  "next": "AC-R37: correlate fields +0x48/+0x4C/+0x50/+0x54 with descriptors, dispatchers and runtime",
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "registry_accessed": false
+  }
+}
