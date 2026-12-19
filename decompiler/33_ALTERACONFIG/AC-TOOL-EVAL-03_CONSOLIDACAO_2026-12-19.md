@@ -126,3 +126,19 @@ Correção aplicada em ACReadback53.java: getInstructionAfter(ins.getAddress()).
 - [50464019549](https://github.com/alexoaraujo/sorteio/actions/runs/50464019549)
 
 O resultado dos dois Load continua pendente até um desses runs concluir e o artefato load-candidates.tsv/load-xrefs.tsv/load-disassembly.tsv ser examinado.
+
+
+## Atualização AC-TOOL-EVAL — confirmação independente dos dois Form.Load
+
+O run Ghidra [50463998447](https://github.com/alexoaraujo/sorteio/actions/runs/50463998447) terminou com sucesso e seu artefato (ID `17300326461`) foi inspecionado. O AC-R53 confirma:
+
+| Form | Célula | Thunk | Destino |
+|---|---:|---|---:|
+| frmConfigura.Form | `00403C45` | `00403C4D: JMP 00408430` | `FUN_00408430` |
+| frmVBGuard.Form | `00402D72` | `00402D7A: JMP 0040D5C0` | `FUN_0040D5C0` |
+
+A evidência combina `load-candidates.tsv`, `load-xrefs.tsv` e `load-disassembly.tsv`; os dois destinos estão em blocos executáveis e reconhecidos como funções. Run duplicado [50464019549](https://github.com/alexoaraujo/sorteio/actions/runs/50464019549) também terminou success.
+
+O run [50464075327](https://github.com/alexoaraujo/sorteio/actions/runs/50464075327) do VBDecompiler também terminou success como workflow de avaliação, mas a consulta upstream resultou em HTTP 404; build e análise foram skipped. Não classificar isso como incompatibilidade do PE.
+
+A identidade do PE permaneceu inalterada: `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`. A confirmação dos handlers não fecha os nomes dos métodos COM nem o binder runtime/cookies.
