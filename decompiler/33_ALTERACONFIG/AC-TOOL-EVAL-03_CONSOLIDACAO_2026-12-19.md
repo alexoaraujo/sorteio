@@ -28,9 +28,9 @@ Limite: não houve análise do PE por essa CLI, pois a execução completa exige
 
 ### 1.3 VBDecompiler (DaCodeChick)
 
-A execução falhou antes do build: o clone Git terminou com `fatal: could not read Username for 'https://github.com': No such device or address`. O artefato confirma apenas a integridade do PE. A consulta REST anônima subsequente retornou HTTP 403 por rate limit, não 404. O workflow foi corrigido para distinguir rate limiting de repositório inexistente e tentar o clone mesmo quando a API limita as consultas. Portanto, a disponibilidade do upstream permanece não determinada até a nova tentativa de clone. A falha anterior é de obtenção da fonte, não incompatibilidade do parser com o executável.
+A execução falhou antes do build: o clone Git terminou com `fatal: could not read Username for 'https://github.com': No such device or address`. O artefato confirma apenas a integridade do PE. A consulta REST anônima intermediária retornou HTTP 403 por rate limit. O workflow foi corrigido para tentar o clone sob rate limit e distinguir 403 de 404. A execução seguinte [50463802128](https://github.com/alexoaraujo/sorteio/actions/runs/50463802128) retornou HTTP 404 [0mno endpoint REST do repositório. Isso confirma que o repositório não está publicamente acessível pela API sem autenticação neste momento (pode estar privado, removido ou renomeado); não é uma incompatibilidade de parsing com o PE. A falha anterior é de obtenção da fonte, não incompatibilidade do parser com o executável.
 
-O workflow foi ajustado para registrar separadamente HTTP 404, HTTP 403/rate limit e falha de clone. A nova tentativa após esse ajuste ainda está pendente. Não afirmar compatibilidade até uma fonte acessível e uma análise real.
+O workflow foi ajustado para registrar separadamente HTTP 404, HTTP 403/rate limit e falha de clone. A nova tentativa após esse ajuste concluiu com HTTP 404. A ferramenta fica classificada como indisponível para este pipeline até que seja indicado um URL/ref acessível ou credenciais autorizadas.
 
 ## 2. Parsing visualbasic-rs — dados do artefato
 
@@ -100,3 +100,18 @@ Todos os artefatos baixados e inspecionados registram o SHA-256 original antes/d
 - Ghidra AC-R53: [run 50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450), em execução no momento deste checkpoint.
 - Novo script de comparação: `compare_vb6_event_sinks.py`.
 - Novo script Ghidra: `ACReadback53.java`, integrado ao workflow oficial para ler as células Load e consultar xrefs/desassemblagem dos destinos em memória executável.
+
+
+## 8. Confirmação do upstream VBDecompiler
+
+A execução [50463802128](https://github.com/alexoaraujo/sorteio/actions/runs/50463802128) produziu o artefato `17300111420`, com:
+- `tool-status.txt = UPSTREAM_NOT_FOUND_HTTP_404`;
+- resposta REST `{"message":"Not Found","status":404}`;
+- SHA-256 do PE inalterado antes/depois.
+
+Conclusão limitada: o endereço upstream configurado não é acessível publicamente pela API no ambiente atual. Não se pode distinguir, apenas pelo 404, se o repositório foi removido, renomeado ou tornado privado. O build foi corretamente ignorado.
+
+## 9. Execução de confirmação Ghidra
+
+- [Run 50463775450](https://github.com/alexoaraujo/sorteio/actions/runs/50463775450): Ghidra 12.2 instalado/verificado, provider REA saudável e metadados PE coletados; o workflow avançou para a análise nativa.
+- A etapa AC-R53 está incluída para exportar as duas células Load, xrefs e disassembly de destino. Resultado final ainda depende do artefato desse run.
