@@ -1,0 +1,49 @@
+# AC-TOOL-EVAL-01 — Matriz de avaliação de ferramentas externas
+
+Data: 2026-12-19  
+Branch: `decompiler`  
+Escopo: avaliação isolada; não altera o executável original.
+
+## Integridade do alvo
+
+- Arquivo: `decompiler/utilitários/AlteraConfig.exe`
+- SHA-256 esperado: `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`
+- Tamanho conhecido: 65.536 bytes
+- Tipo: PE32 x86
+- Regra: cada workflow confere o hash antes/depois; qualquer divergência falha a verificação.
+- Nenhuma etapa executa o EXE alvo.
+
+## Workflows criados
+
+| Ferramenta | Workflow | Ambiente | Teste previsto | Limite |
+|---|---|---|---|---|
+| VBDecompiler | [REA-AC-VBDecompiler.yml](../../.github/workflows/REA-AC-VBDecompiler.yml) | Ubuntu 24.04 | build Zig/CMake CLI e tentativa de análise read-only | projeto upstream declara fase Foundation; resultados precisam ser comparados ao Ghidra |
+| visualbasic-rs | [REA-AC-visualbasic-rs.yml](../../.github/workflows/REA-AC-visualbasic-rs.yml) | Ubuntu 24.04 | build Rust e parser/dump VB6 | parser é experimental; não assumir semântica sem validação |
+| OleView.NET | [REA-AC-OleViewNET.yml](../../.github/workflows/REA-AC-OleViewNET.yml) | Windows Server 2022 | build .NET/solution com submódulos | não registra OCX, instancia COM nem executa ActiveX |
+| Ghidra CLI | [REA-AC-GhidraCLI.yml](../../.github/workflows/REA-AC-GhidraCLI.yml) | Ubuntu 24.04 + JDK 21 | build Rust e smoke test da CLI | não substitui workflow oficial Ghidra; análise completa exige distribuição Ghidra compatível |
+
+## Segurança e reprodutibilidade
+
+- Cada execução registra o commit exato da ferramenta upstream no artefato.
+- O ref upstream é selecionável por `workflow_dispatch`; padrão `main` ou `master`, conforme o projeto.
+- O workflow baixa código-fonte de terceiros e o compila. Revisar/licenciar/pinar um commit validado antes de usar em produção.
+- Nenhum OCX é instalado ou registrado. A inspeção de typelib/registro COM e ativação ActiveX fica reservada a VM Windows descartável, snapshot e sem dados reais.
+- Artefatos de avaliação retidos por 30 dias.
+- O PE original é somente entrada de leitura e seu hash deve permanecer idêntico.
+
+## Estado inicial
+
+- [x] Quatro workflows adicionados à branch `decompiler`.
+- [x] Removido setup de CMake redundante; runner Ubuntu já fornece CMake.
+- [ ] Aguardar/consultar as execuções automáticas disparadas pelos commits.
+- [ ] Inspecionar logs e artefatos; classificar build, reconhecimento PE/VB6, extração de estruturas e limitações.
+- [ ] Integrar apenas resultados corroborados à reconstrução AC; nenhuma saída automática altera conclusões de Ghidra.
+
+## Critério de compatibilidade
+
+1. **Build**: ferramenta compila no runner.
+2. **Reconhecimento**: identifica PE32 e estrutura VB6 sem erro fatal.
+3. **Extração**: fornece estruturas/controles/forms/COM ou dump útil, com offsets verificáveis.
+4. **Corroboração**: cada dado novo é comparado com bytes, referências e análise Ghidra.
+5. **Conclusão**: sucesso no build não equivale a sucesso na análise; falha de parsing não invalida evidência já obtida.
+
