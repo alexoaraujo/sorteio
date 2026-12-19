@@ -26,6 +26,29 @@ fn main() -> Result<(), Box<dyn Error>> {
         let raw=map.slice_from_va(va,size)?;
         let fd=FormDataParser::parse(raw)?;
         let form=safe(fd.form_name());
+        // The designer object's own properties (not just child controls)
+        // may also carry an embedded Icon/Picture payload.
+        for prop in fd.form_properties_decoded() {
+            if let PropertyValue::Picture(pic)=&prop.value {
+                if let Some(payload)=pic.bytes() {
+                    let file=format!("{form}__FORM__{}__{:02}.bin",safe(prop.name),n);
+                    fs::write(out.join(&file),payload)?;
+                    let decoded = if payload.len() > 14 && &payload[8..14] == b"GIF89a" {
+                        let name=file.replace(".bin",".gif");
+                        fs::write(out.join(&name),&payload[8..])?;
+                        name
+                    } else if payload.len() > 14 && payload[8..14] == [0,0,1,0,2,0] {
+                        let name=file.replace(".bin",".ico");
+                        fs::write(out.join(&name),&payload[8..])?;
+                        name
+                    } else { String::new() };
+                    let abs=0x61usize + prop.offset;
+                    manifest.push_str(&format!("{}\\t0x{:08X}\\t0\\tFORM\\t{}\\t0x{:X}\\t{}\\t{}\\t{}\\n",
+                        form,va,prop.name,abs,payload.len(),file,decoded));
+                    n+=1;
+                }
+            }
+        }
         for fc in fd.controls() {
             let control=safe(fc.name());
             for prop in fc.properties() {
