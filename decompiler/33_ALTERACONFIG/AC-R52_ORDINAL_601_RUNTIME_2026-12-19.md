@@ -570,3 +570,52 @@ A execução [50495573060](https://github.com/alexoaraujo/sorteio/actions/runs/5
 As execuções principais [AC-R64 50494880002](https://github.com/alexoaraujo/sorteio/actions/runs/50494880002) e [AC-R65 50495573060](https://github.com/alexoaraujo/sorteio/actions/runs/50495573060) falharam no estado do job, mas ambas não expõem etapas nem logs pelo conector. A indisponibilidade de logs impede diagnóstico causal. A falha de workflow não deve ser apresentada como erro confirmado dos scripts Java, nem como falha específica do Ghidra.
 
 Antes de qualquer nova rodada de commits/execuções, a recuperação da observabilidade do Actions é dependência: obter logs de job por interface do GitHub ou restaurar acesso a logs/artefatos. Até lá, os marcos R64 e R65 permanecem apenas preparados no repositório, sem dados de saída validados.
+
+
+## AC-R66 — matriz estática de roteamento MAPI e limites de atribuição
+
+Data: 2026-12-19  
+Escopo: reconciliação documental de evidências já verificadas em AC-R53, AC-R57, AC-R59, AC-R60, AC-R63 e AC-R65. Nenhum novo readback foi considerado concluído neste marco.
+
+### Matriz de caminhos observados
+
+| Origem/handler | Função de destino | Wrapper de resolução | Descritor/cache | Evidência nominal disponível | Limite |
+|---|---|---|---|---|---|
+| `frmVBGuard.Form_Load` | `FUN_0040D5C0` | `FUN_00404E38` | descritor em `00404E20`; cache `DAT_0040E3D8` | strings do bloco incluem `MAPILogon`, `MAPILogoff`, `MAPIReadMail`, `MAPIGetReadMail`, `MAPIFindNext` | não há correlação demonstrada entre cada chamada indireta e um nome específico |
+| `frmVBGuard.cmdEmail_Click` | `FUN_0040C730` | `FUN_00405088` | descritor em `00405070`; cache `DAT_0040E438` | strings do bloco incluem `MAPISaveMail`, `MAPIAddress`, `MAPIGetAddress`, `MAPIDetails`, `MAPIResolveName` | não há correlação demonstrada entre cada chamada indireta e um nome específico |
+| `frmVBGuard.cmdAcao_Click` | `FUN_0040D200` | não atribuído a esses wrappers | não atribuído | grava 3/5/4 em `DAT_0040E024` conforme índice 0/1/2 e acessa slots indiretos | sem prova de relação com os descritores MAPI |
+| `frmVBGuard.cmdImprimir_Click` | `FUN_0040D530` | não atribuído a esses wrappers | não atribuído | chamada indireta pelo slot `+0x2B8` e verificação HRESULT | nome do método e efeito não resolvidos |
+
+### O que está efetivamente confirmado
+
+1. `DllFunctionCall` é importado por nome de `MSVBVM60.DLL`, com IAT em `004010D8`; `00401B40` é um thunk `JMP [004010D8]`.
+2. `FUN_00404E38` e `FUN_00405088` consultam seus caches e, no caminho de cache nulo, passam descritores distintos a `DllFunctionCall`, recebendo um endereço de função e transferindo o controle por `JMP EAX`.
+3. O bloco de descritor iniciado em `00404E20` contém nomes MAPI associados ao grupo de resolução usado por `FUN_00404E38`; o bloco iniciado em `00405070` contém outro grupo de nomes associado a `FUN_00405088`.
+4. `FUN_0040D5C0` chama `FUN_00404E38` com os literais `WIN.INI`, `MAPI` e `MAIL`; o resultado é usado em operações indiretas subsequentes sobre objeto obtido do controle.
+5. `FUN_0040C730` chama `FUN_00405088` no fluxo de preparação de dados de e-mail, incluindo conversões ANSI/Unicode e a literal `SMTP:`.
+6. AC-R63 preserva as instruções e chamadas indiretas dos handlers, mas vários slots/ordinais continuam sem identidade.
+
+### O que NÃO está confirmado
+
+- Qual nome de API corresponde a cada endereço de função retornado por `DllFunctionCall`.
+- Se a resolução dinâmica de qualquer uma dessas APIs teve sucesso em runtime.
+- Se houve login MAPI, leitura de mensagem, gravação, resolução de destinatário, envio ou recebimento efetivo de e-mail.
+- Se os nomes de API em cada descritor são todos usados por esses dois handlers, ou se o descritor serve a outros caminhos.
+- O layout formal dos registros de descritor, os tipos/contratos dos campos e a semântica dos prefixos literais `B` encontrados antes de vários nomes.
+- Os nomes de interfaces, métodos COM e significados de offsets de vtable.
+
+### Estado da observabilidade CI (AC-R64/AC-R65)
+
+- AC-R64: run `50494880002`, job `155805354079`, falha; resposta de jobs sem etapas e sem URL de logs.
+- AC-R65: run `50495573060`, job `155807472656`, falha; resposta de jobs sem etapas e sem URL de logs.
+- Nova tentativa de obter logs de AC-R65 retornou HTTP 404 `BlobNotFound` em 2026-12-19. Isso confirma indisponibilidade do blob de logs consultado, mas não identifica a causa original da falha do job.
+- O workflow `.github/workflows/REA-AlteraConfig-Ghidra.yml` está ativo segundo o endpoint de workflows do GitHub. Estar ativo não prova que os jobs executaram os passos de readback.
+- Os scripts ACReadback64.java e ACReadback65.java e seus passos de workflow permanecem no branch; os outputs específicos desses marcos não foram validados. Não usar R64/R65 como evidência de xrefs ou disassembly.
+
+### Próxima etapa tecnicamente válida
+
+Restabelecer a observabilidade dos jobs (etapas e logs) antes de reexecutar AC-R64/R65. Depois, usar o disassembly e os xrefs por instrução para correlacionar, se possível, os valores de ponteiro retornados pelo resolver com os consumidores reais. Até essa correlação, manter os nomes MAPI apenas como entradas de descritor, sem mapeamento individual por callsite.
+
+**Status AC-R66:** `STATIC_HANDLER_TO_WRAPPER_AND_DESCRIPTOR_GROUPS_RECONCILED; API_NAME_TO_FUNCTION_POINTER_MAPPING_UNRESOLVED; R64_R65_CI_OUTPUTS_UNVERIFIED`.
+
+O PE original permanece sem execução e sem modificação; SHA-256 de referência: `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`.
