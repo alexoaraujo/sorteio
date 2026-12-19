@@ -6,10 +6,10 @@ SOURCE_SHA = "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
 INDEX_ZIP_SHA = "1f7586b434fb06099adb48d95bf7296a228792b376036ec8ed877ca0f48d862a"
 DISASM_ZIP_SHA = "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b"
 REG = r"e(?:ax|bx|cx|dx|si|di|bp|sp)"
-MEM = re.compile(r"dword ptr \\[" + "(" + REG + r")(?: \\+ (0x[0-9a-f]+|\\d+))?\\]")
-ADDR = re.compile(r"^\\s*([0-9a-fA-F]+):")
-WRITE = re.compile(r"^(?:mov|lea|pop|xor|and|or|add|sub|imul|xchg)\\s+(e(?:ax|bx|cx|dx|si|di|bp|sp))\\b", re.I)
-LOAD = re.compile(r"^mov\\s+(e(?:ax|bx|cx|dx|si|di|bp|sp)),DWORD PTR \\[(e(?:ax|bx|cx|dx|si|di|bp|sp))\\]$", re.I)
+MEM = re.compile(r"dword ptr \[(" + REG + r")(?: \+ (0x[0-9a-f]+|\d+))?\]")
+ADDR = re.compile(r"^\s*([0-9a-fA-F]+):")
+WRITE = re.compile(r"^(?:mov|lea|pop|xor|and|or|add|sub|imul|xchg)\s+(e(?:ax|bx|cx|dx|si|di|bp|sp))\b", re.I)
+LOAD = re.compile(r"^mov\s+(e(?:ax|bx|cx|dx|si|di|bp|sp)),DWORD PTR \[(e(?:ax|bx|cx|dx|si|di|bp|sp))\]$", re.I)
 
 def need(ok, message):
     if not ok:
@@ -94,7 +94,7 @@ def main():
         reg = row["base_register"]
         prior_def = None
         for line in reversed(asm[max(0, i - 8):i]):
-            parts = line.split("\\t")
+            parts = line.split("\t")
             if len(parts) < 2:
                 continue
             ins = parts[-1].strip()
@@ -130,7 +130,7 @@ def main():
         "semantic_equivalence": False
     }
     (args.out / "summary.json").write_text(
-        json.dumps(result, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print(json.dumps(result, sort_keys=True))
 
