@@ -524,3 +524,11 @@ O relatório de xrefs cobre referências reconhecidas pelo Ghidra para os endere
 ### Estado AC-R64
 
 **SOURCE_COMMITTED; WORKFLOW_INTEGRATED; CI_RESULT_PENDING.** A validação só será considerada concluída após inspeção do job, artefato e hash do PE no novo run.
+
+
+### Revalidação CI AC-R64 — resultado observado
+
+O workflow foi disparado pelo commit de integração `96cb0ee3a3192f9817b446b3bd9e202fb4480907`, execução [50494880002](https://github.com/alexoaraujo/sorteio/actions/runs/50494880002). O estado retornado pela API foi `completed / failure`. A consulta de jobs retornou somente o job `ghidra-analysis`, também com conclusão `failure`, sem etapas, URL de logs ou artefatos disponíveis. Não há evidência para atribuir a falha ao novo script, à instalação do Ghidra, ao ambiente do runner ou a outro passo.
+
+Por isso, AC-R64 permanece **SOURCE_COMMITTED; WORKFLOW_INTEGRATED; RUN_FAILED_WITHOUT_DIAGNOSTIC_LOGS; OUTPUT_NOT_VERIFIED**. Nenhum resultado de xref/consumidor é declarado. O script e o workflow permanecem no branch para uma execução futura com logs acessíveis. Não foi feita reexecução cega em sequência, para evitar gerar novas tentativas sem diagnóstico.
+
