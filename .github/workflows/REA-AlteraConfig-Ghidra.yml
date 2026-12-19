@@ -157,6 +157,24 @@ jobs:
           out="${RUNNER_TEMP}/rea-alteraconfig"
           rea decompile-all "$out/AlteraConfig.exe" --output "$out/decompiled-all" --provider ghidra --json > "$out/decompile-all-manifest.json" 2> "$out/decompile-all.stderr"
 
+      - name: Focused AC-R48 global and thunk reference readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig/ac-r48"
+          mkdir -p "$out"
+          expected='1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1'
+          actual="$(sha256sum "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" | cut -d' ' -f1)"
+          test "$actual" = "$expected"
+          "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless" "${RUNNER_TEMP}/ac-r48-project" AC_R48 \
+            -import "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" \
+            -scriptPath "$GITHUB_WORKSPACE/decompiler/33_ALTERACONFIG" \
+            -postScript ACReadback48.java "$out" \
+            -deleteProject
+          test -s "$out/targets.tsv"
+          test -s "$out/references.tsv"
+          test -s "$out/AC-R48-readback-complete.txt"
+
       - name: Capture focused function dossiers
         shell: bash
         run: |
