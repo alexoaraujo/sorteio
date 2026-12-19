@@ -34,12 +34,15 @@ jobs:
           PE='decompiler/utilitários/AlteraConfig.exe'
           sha256sum "$PE" | tee pe-integrity.txt
           test "$(sha256sum "$PE" | cut -d' ' -f1)" = "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1"
-      - name: Fetch and build Ghidra CLI
-        env:
-          TOOL_REF: ${{ inputs.tool_ref || 'main' }}
+      - name: Fetch Ghidra CLI source
+        uses: actions/checkout@v7
+        with:
+          repository: toratako/ghidra-cli
+          ref: ${{ inputs.tool_ref || 'main' }}
+          path: tool-src
+          persist-credentials: false
+      - name: Build Ghidra CLI
         run: |
-          git clone https://github.com/toratako/ghidra-cli.git tool-src
-          git -C tool-src checkout "$TOOL_REF"
           git -C tool-src rev-parse HEAD | tee tool-commit.txt
           (cd tool-src && cargo build --locked --release) 2>&1 | tee build.log
       - name: Check CLI runtime and report Ghidra dependency
