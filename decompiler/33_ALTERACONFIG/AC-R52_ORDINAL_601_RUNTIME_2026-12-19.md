@@ -238,3 +238,55 @@ O readback não permite converter esses módulos em nomes de APIs por suposiçã
 | `FUN_00404E38` | wrapper de resolução dinâmica associado a `kernel32` | API chamada desconhecida |
 | `cmdEmail` | chama wrapper MAPI32 no fluxo de preparação SMTP | envio de e-mail não demonstrado |
 | `Form_Load` de `frmVBGuard` | chama wrapper kernel32 depois de preparar WIN.INI/MAPI/MAIL | leitura efetiva e API específica dependem do alvo dinâmico |
+
+
+## AC-R58 — leitura dos estados de ação e descritores MAPI/kernel32
+
+O workflow oficial Ghidra 12.2 [run 50467331644](https://github.com/alexoaraujo/sorteio/actions/runs/50467331644) terminou com sucesso. Job `ghidra-analysis`, incluindo as etapas AC-R48 a AC-R58, captura de dossiês e upload de evidências: todas concluídas. Artefato ID `17302060667`, ZIP SHA-256 `130021f004895799057693c04d92b939163ffd70582eddd7cfcbe327c679ff09`. O `source-sha256.txt` confirma novamente o SHA-256 original do PE: `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`.
+
+### 1. Estado `DAT_0040E024`
+
+O readback de xrefs confirma três escritas em `FUN_0040D200` e uma leitura em `FUN_0040B5D0`. O pseudocódigo de `FUN_0040D200` esclarece o mapeamento sem depender da ordem das linhas TSV:
+
+| Valor recebido em `*param_2` | Valor gravado em `DAT_0040E024` |
+|---:|---:|
+| 0 | 3 |
+| 1 | 5 |
+| 2 | 4 |
+
+A leitura única exportada ocorre em `0040C060`, dentro de `FUN_0040B5D0`: o DWORD global é copiado para uma variável local antes da montagem final do texto de diagnóstico. Isso estabelece que o estado selecionado por `cmdAcao(0..2)` é consumido pelo caminho compartilhado do relatório/erro. Não determina, por si só, a semântica de negócio dos códigos 3, 5 e 4, nem prova que sejam códigos de saída do processo.
+
+### 2. Descritor associado a MAPI32
+
+Os bytes brutos a partir de `00405070` contêm strings ASCII legíveis, incluindo `MAPISaveMail` e `MAPIAddress`. O xref de `FUN_00405088` mostra que o wrapper lê `DAT_0040E438`; se nulo, passa `00405070` a `DllFunctionCall` e executa indiretamente o endereço retornado. O handler `FUN_0040C730` chama esse wrapper em `0040CAF4`, no fluxo que prepara/converte dados com prefixo `SMTP:`.
+
+Os nomes `MAPISaveMail` e `MAPIAddress` são, portanto, identificadores presentes no bloco de descritores associado ao wrapper. O readback não prova qual deles é efetivamente resolvido/executado em cada chamada, nem que o handler conclua envio de mensagem. O nome do módulo `MAPI32.DLL` aparece no bloco separado em `00404E20`, não no texto literal em `00405070`.
+
+### 3. Descritor associado a kernel32 / perfil MAPI
+
+O bloco a partir de `00404E20` contém as strings `MAPI32.DLL`, `MAPILogon` e `MAPILogoff`. O wrapper `FUN_00404E38` lê `DAT_0040E3D8`; se nulo, passa `00404E20` a `DllFunctionCall` e executa o ponteiro retornado. O único caller direto identificado neste readback é `FUN_0040D5C0`, em `0040D644`, após preparar os literais `WIN.INI`, `MAPI` e `MAIL`.
+
+A presença de `MAPI32.DLL`, `MAPILogon` e `MAPILogoff` no descritor associado ao wrapper é evidência mais específica que a classificação anterior como simples dependência de kernel32. Entretanto, não se deve afirmar que `FUN_00404E38` chama uma API de kernel32: a leitura R58 demonstra que o bloco contém o nome do módulo MAPI32 e os nomes de funções MAPI, enquanto a mecânica interna de `DllFunctionCall` e a interpretação completa do descritor ainda precisam ser analisadas. A descrição anterior de `FUN_00404E38` como wrapper de kernel32 fica, portanto, **rebaixada/corrigida**: a associação de módulo/API não está resolvida e o bloco observado aponta para MAPI32.
+
+### 4. Globais e limites de interpretação
+
+- `DAT_0040E438`, `DAT_0040E3D8`, `DAT_0040E3CC` e `DAT_0040E054` aparecem zerados no snapshot inicial do PE, em `.data`; isso não informa o valor depois da inicialização.
+- `004046B8` contém uma região de strings UTF-16LE, incluindo `CRIPTO`, `CCLSW`, `optLoto_Click` e `optLotoMania_Click`. O endereço-base permanece indefinido e é usado por diversas funções; não se declara que a região seja uma estrutura ou enumeração sem recuperar seu formato e todos os consumidores.
+- O script exporta referências de dados e janelas de instruções. Janelas que atravessam limites de função/dados não devem ser tratadas como desassemblagem executável; a conclusão usa os xrefs e pseudocódigos de funções confirmadas.
+
+### Estado após AC-R58
+
+| Questão | Estado |
+|---|---|
+| Workflow AC-R58 e artefato | **Concluídos; job success** |
+| Integridade SHA-256 do PE original | **Confirmada** |
+| Escritas de `DAT_0040E024` | **3 escritas, valores 3/5/4 confirmados** |
+| Consumidor de `DAT_0040E024` | **Uma leitura em FUN_0040B5D0; entra no caminho do relatório** |
+| Strings `MAPISaveMail` e `MAPIAddress` | **Presentes no bloco de descritor 00405070** |
+| Strings `MAPI32.DLL`, `MAPILogon`, `MAPILogoff` | **Presentes no bloco de descritor 00404E20** |
+| API efetivamente resolvida por cada chamada dinâmica | **Pendente; requer leitura de DllFunctionCall e dos descritores** |
+| Semântica de negócio dos códigos 3/5/4 | **Pendente** |
+
+**AC-R58: ACTION_STATE_CONSUMER_IDENTIFIED; MAPI_DESCRIPTOR_STRINGS_RECOVERED; DYNAMIC_TARGET_RESOLUTION_PENDING.**
+
+Próximo marco recomendado: AC-R59 — analisar o helper de runtime `DllFunctionCall` (call target `00401B40`/rotinas relacionadas), a estrutura dos descritores em `00405070` e `00404E20`, e o caminho de inicialização dos globais `DAT_0040E438`/`DAT_0040E3D8`. Em paralelo, identificar onde o valor local lido de `DAT_0040E024` é incorporado ao relatório e qual método/handler o consome. Não atribuir uma API dinâmica sem evidência de resolução/uso do ponteiro.
