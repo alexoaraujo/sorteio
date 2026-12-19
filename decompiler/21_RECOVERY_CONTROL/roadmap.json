@@ -2182,7 +2182,8 @@
     "ac_r33": "decompiler/33_ALTERACONFIG/AC-R33_CONSTRUTOR_VARIANT_E_PROVENIENCIA_CAMPOS_2026-12-19.md",
     "ac_r33_checkpoint": "decompiler/33_ALTERACONFIG/AC-R33_CHECKPOINT.json",
     "ac_r34": "decompiler/33_ALTERACONFIG/AC-R34_CHECKPOINT.json",
-    "ac_r35": "decompiler/33_ALTERACONFIG/AC-R35_CHECKPOINT.json"
+    "ac_r35": "decompiler/33_ALTERACONFIG/AC-R35_CHECKPOINT.json",
+    "ac_r36": "decompiler/33_ALTERACONFIG/AC-R36_CHECKPOINT.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
