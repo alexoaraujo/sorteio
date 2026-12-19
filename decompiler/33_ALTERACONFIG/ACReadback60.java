@@ -47,7 +47,7 @@ public class ACReadback60 extends GhidraScript {
       dumpRange(ranges,0x00405070L,0x220);
       refs.write("target\tfrom\ttype\towner\tinstruction\n");
       dis.write("target\tfrom\towner\tcontext\n");
-      long[] targets={0x0040E024L,0x0040B5D0L,0x0040D200L,0x0040B5D0L+0x490L};
+      long[] targets={0x0040E024L,0x0040B5D0L,0x0040D200L,0x0040C060L};
       for(long t:targets){
         Address a=toAddr(t);ReferenceIterator it=currentProgram.getReferenceManager().getReferencesTo(a);
         while(it.hasNext()){
