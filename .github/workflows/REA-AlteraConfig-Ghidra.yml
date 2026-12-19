@@ -9,6 +9,7 @@ on:
       - '.github/workflows/REA-AlteraConfig-Ghidra.yml'
       - 'decompiler/utilitários/AlteraConfig.exe'
       - 'decompiler/33_ALTERACONFIG/ACReadback49.java'
+      - 'decompiler/33_ALTERACONFIG/ACReadback50.java'
 
 permissions:
   contents: read
@@ -197,6 +198,29 @@ jobs:
           test -s "$out/target-references.tsv"
           test -s "$out/pointer-hits.tsv"
           test -s "$out/AC-R49-readback-complete.txt"
+
+      - name: Focused AC-R50 raw descriptor bytes and field xrefs
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig/ac-r50"
+          mkdir -p "$out" "${RUNNER_TEMP}/ac-r50-project"
+          expected='1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1'
+          actual="$(sha256sum "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" | cut -d' ' -f1)"
+          test "$actual" = "$expected"
+          ghidra_cmd=(
+            "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless"
+            "${RUNNER_TEMP}/ac-r50-project" AC_R50
+            -import "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe"
+            -scriptPath "$GITHUB_WORKSPACE/decompiler/33_ALTERACONFIG"
+            -postScript ACReadback50.java "$out"
+            -deleteProject
+          )
+          "${ghidra_cmd[@]}"
+          test -s "$out/descriptor-raw.tsv"
+          test -s "$out/descriptor-dwords.tsv"
+          test -s "$out/descriptor-xrefs.tsv"
+          test -s "$out/AC-R50-readback-complete.txt"
 
       - name: Capture focused function dossiers
         shell: bash
