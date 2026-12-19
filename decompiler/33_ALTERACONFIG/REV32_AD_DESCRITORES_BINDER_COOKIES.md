@@ -1216,3 +1216,55 @@ A rotina `0x6600E17C` chama `0x6600E194` para os oito DWORDs em `TLS+0x78). `0x6
 Mapear os callsites de `0x660D3F63` e os argumentos que alimentam os três campos do slot; reconstruir quem cria o objeto associado em `entry+8), como o identificador `entry+4) é obtido e qual API/objeto é desfeito por `0x660D4B5C`. Depois comparar esses produtores com o registro de descritores EVENT_SINK e com os seis callbacks do AlteraConfig. A comparação deve usar chaves, interfaces e fluxos de criação concretos, não apenas offsets coincidentes.
 
 `modPersistencia.bas` permanece preservado e sem alterações.
+
+
+## 11. Readback independente AC-R49/AC-R50 — reconciliação dos slots do executável
+
+Em 2026-12-19 foi concluída a execução Ghidra AC-R49/AC-R50 no run `50461314221` (job `155701322230`, conclusão `success`). O artefato `rea-alteraconfig-ghidra-50461314221-1.zip` tem 973.581 bytes e SHA-256 `ba9472c676445d82badad4d22064d8c08057ee54e210973f4505160e77816c3c`. O PE analisado manteve SHA-256 `1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1`; não foi executado nem modificado.
+
+### 11.1 Recontagem dos três slots IUnknown
+
+Os arquivos `ac-r49/pointer-hits.tsv` e `ac-r49/target-references.tsv` registram exatamente 35 células distintas para cada destino:
+- `00401D50`: 35;
+- `00401D56`: 35;
+- `00401D5C`: 35.
+
+A contagem reconcilia com os 35 registros de controle (25 em frmConfigura e 10 em frmVBGuard) documentados em REV32-AB.
+
+### 11.2 Seis células aux+0x18 observadas no PE
+
+O mesmo readback identificou os seis campos não nulos em endereços de célula, separados dos endereços dos thunks e dos destinos finais:
+
+| Controle | Base auxiliar inferida | aux+0x18 (célula) | Valor da célula (thunk) | Destino |
+|---|---:|---:|---:|---:|
+| frmConfigura / cmdOk | `00403864` | `0040387C` | `00403C38` | `004071F0` |
+| frmConfigura / optLoto | `004035A0` | `004035B8` | `00403C6C` | `0040AB30` |
+| frmConfigura / optLotoMania | `00403788` | `004037A0` | `00403C79` | `0040AE30` |
+| frmVBGuard / cmdAcao | `00402948` | `00402960` | `00402D3E` | `0040D200` |
+| frmVBGuard / cmdEmail | `00402B14` | `00402B2C` | `00402D24` | `0040C730` |
+| frmVBGuard / cmdImprimir | `00402CC8` | `00402CE0` | `00402D65` | `0040D530` |
+
+A base auxiliar foi calculada como `célula aux+0x18 - 0x18`; os três slots IUnknown são os endereços base+0x0C, base+0x10 e base+0x14. Os destinos finais foram confirmados pelos saltos incondicionais dos thunks.
+
+**Reconciliação de endereço:** o checkpoint AC-R49 anterior registrou `004037A8` como `table_entry` para optLotoMania. O readback identifica inequivocamente `004037A0` como a célula que contém o thunk `00403C79`. Esses campos não devem ser tratados como sinônimos; a relação com a entrada externa em `004037A8` ainda precisa de rastreamento.
+
+Os 29 campos nulos permanecem respaldados pela enumeração anterior REV32-AB. O scanner AC-R49 procura valores-alvo não nulos e não é, isoladamente, um contador de campos zero.
+
+### 11.3 Raízes e descritores correlatos AC-R50/AC-R51
+
+A exportação bruta de `00402D80` e `00402E00` confirmou 96 bytes por região, com DWORDs e referências de célula/valor. O bloco `00402E00` contém três pontos referenciados: `00402E00`, `00402E28` e `00402E50`. Os bytes ao redor de `00403200`, `00403260` e `004032B0` mostram referências a esses pontos, ao descritor `00402D80` e ao trio `00401D50/56/5C`.
+
+Em `00403200`, o primeiro DWORD é `00403C8E`, cujo thunk salta para `0040B130`; os DWORDs seguintes incluem referências a `00402E00`, `00402D80` e ao trio IUnknown. Esse caminho deve permanecer separado dos seis slots `aux+0x18`: `00403C8E → 0040B130` não é um dos seis callbacks enumerados em REV32-AB.
+
+Os dados de `00402E00` incluem ponteiros para regiões com sequências de 16 bytes compatíveis em tamanho com GUIDs/IIDs e strings ASCII `Label3` e `Frame2`. A identidade das interfaces, coclasses e propriedades não foi atribuída. O layout e o consumidor dos descritores continuam pendentes.
+
+### 11.4 Estado atualizado
+
+- **Confirmado/reconciliado:** 35 trios IUnknown, seis células `aux+0x18`, seis thunks e seis destinos de aplicação.
+- **Parcial:** raiz estática de metadados em `00403200/00403260/004032B0` e descritores em `00402D80/00402E00`.
+- **Pendente:** binder runtime que recebe os descritores e conecta os EVENT_SINK; IID de evento por controle; cookies individuais; Unadvise dos mesmos sinks; sequência AddRef/Release do ciclo de vida.
+- **Não inferir:** que o caminho `IPropertyNotifySink` de REV32-AC seja o binder dos eventos Click; que o wrapper `0x660C9A43` seja o binder; ou que o callback `0040B130` pertença aos seis slots `aux+0x18`.
+
+Os relatórios de readback e checkpoints específicos são `AC-R50_READBACK_DESCRITORES_2026-12-19.md`, `AC-R50_CHECKPOINT.json`, `AC-R51_RAIZ_REGISTRO_DESCRITORES_2026-12-19.md`, `AC-R51_CHECKPOINT.json` e `REV32-AD_BINDER_EVENT_SINK_RECONCILIADO_2026-12-19.md`.
+
+**Conclusão:** o binder estático do lado do executável está mais bem delimitado e os seis callbacks estão reconciliados com as células `aux+0x18`. O binder runtime e os cookies continuam abertos; REV32-AD permanece parcial nesse escopo.
