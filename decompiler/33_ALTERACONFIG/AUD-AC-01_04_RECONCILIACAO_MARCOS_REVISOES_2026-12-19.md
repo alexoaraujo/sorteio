@@ -94,3 +94,30 @@ AC-R32 fica LIBERADO para investigação estática, mas deve começar somente po
 MARCO05 permanece PARTIAL. MARCO06 permanece BLOCKED. Equivalência funcional permanece NÃO CERTIFICADA.
 
 **Preservação:** esta consolidação altera somente documentação e checkpoints. Não altera EXEs/DLLs, fontes reconstruídos, Registro Windows ou configuração de execução.
+
+
+## 7. Complemento de auditoria — REV32-AC/AD
+
+A listagem integral de arquivos de AlteraConfig revelou duas revisões adicionais relevantes que não estavam explicitadas na primeira versão desta consolidação. Foram lidas e incorporadas:
+
+### REV32-AC — runtime EVENT_SINK
+
+O documento analisa MSVBVM60.DLL PE32 x86, SHA-256 3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e. Identifica os exports EVENT_SINK QueryInterface/AddRef/Release/GetIDsOfNames/Invoke e um ciclo FindConnectionPoint/Advise/Unadvise para IID_IPropertyNotifySink.
+
+Limite essencial: esse ciclo de connection point é especificamente IPropertyNotifySink e não prova a conexão dos eventos Click dos controles AlteraConfig. A identidade da cópia de runtime originalmente instalada também não é provada apenas pela compatibilidade PE/imports.
+
+### REV32-AD — descritores, wrapper e dispatch
+
+A revisão amplia a leitura do disassembly do runtime:
+- identifica o IID privado DF0B3D60-548F-101B-8E65-082B2BD11904 no ramo especial EVENT_SINK;
+- recupera wrapper de 0x18 bytes criado/localizado por 0x660C9A43, associado à interface original por identidade de ponteiro;
+- recupera layout mínimo de descritor e tabelas de interface;
+- esclarece GetIDsOfNames/Invoke: entry+0 é DISPID público; entry+4 é chave interna de dispatch, não endereço de callback;
+- recupera dispatcher Automation e preparação/coerção de argumentos;
+- separa outros caminhos Advise/cookies e estruturas TLS de stride 0x0C e lista stride 0x14 do wrapper EVENT_SINK.
+
+Limite essencial: o binder que conecta os seis aux+0x18 do AlteraConfig ao descritor/tabela do runtime não está demonstrado; cookies individuais e Unadvise dos 35 controles continuam pendentes. A revisão explicitamente proíbe confundir cookies de IPropertyNotifySink ou de outros caminhos Advise com cookies dos controles.
+
+### Correção de escopo
+
+REV32-AC e REV32-AD devem ser considerados parte da consolidação de revisões relacionadas ao EVENT_SINK. Elas fecham mais detalhes estáticos do runtime, mas não promovem o ciclo de eventos do AlteraConfig a concluído. O estado continua PARTIAL quanto ao binder/cookies e runtime real.
