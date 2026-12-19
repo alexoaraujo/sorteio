@@ -61,7 +61,7 @@ def main():
     for r in rows:
         by_object.setdefault(r["object"],{"formdata_va":r["formdata_va"],"formdata_size":r["formdata_size"],"formdata_rows":0,"distinct_controls":set(),"types":{}})
         by_object[r["object"]]["formdata_rows"]+=1
-        base_name=re.sub(r"\\(\\d+\\)$","",r["control_name"])
+        base_name=re.sub(r"\(\d+\)$","",r["control_name"])
         by_object[r["object"]]["distinct_controls"].add(base_name)
         by_object[r["object"]]["types"][r["control_type"]]=by_object[r["object"]]["types"].get(r["control_type"],0)+1
     for v in by_object.values():
