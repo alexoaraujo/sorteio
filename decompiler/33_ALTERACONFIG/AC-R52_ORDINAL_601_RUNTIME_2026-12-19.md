@@ -428,3 +428,12 @@ Os nove dossiês solicitados para `004071F0`, `0040AB30`, `0040AE30`, `0040A5B0`
 A revisão byte a byte do dump R60 mostrou que o DWORD de comprimento `0x11` ocupa `004051C8–004051CB`; o byte inicial do campo textual `BMAPIResolveName` está em `004051CC`. O endereço `004051D0` fica quatro bytes dentro do campo textual. O alvo do script AC-R61 foi corrigido para `004051CC`. O campo textual inclui o prefixo literal `B` no bloco bruto; não se remove nem se interpreta esse prefixo sem evidência adicional sobre o formato do descritor.
 
 **Status da correção:** fonte e gatilho do workflow atualizados; nova execução automatizada pendente.
+
+
+### AC-R61-B — revisão do endereço textual e estado de CI
+
+A validação manual do dump R60 confirma que os dez inícios de texto MAPI (incluindo o prefixo binário/textual `B` quando presente) são `00404E68`, `00404EAC`, `00404EF0`, `00404F38`, `00404F84`, `004050A8`, `004050F0`, `00405138`, `00405180` e **`004051CC`**. Para `MAPIResolveName`, o DWORD `0x11` está em `004051C8–004051CB`; os bytes `BMAPIResolveName` começam em `004051CC`.
+
+O código-fonte do script agora consulta `004051CC`. A tentativa de reexecução do workflow [50485546513](https://github.com/alexoaraujo/sorteio/actions/runs/50485546513) foi solicitada, mas a tentativa 2 terminou em falha sem disponibilizar logs de etapas (o endpoint de logs retornou 404). Não atribuo essa falha ao código Java nem declaro o xref validado por CI. A leitura byte a byte do artefato R60 sustenta o endereço textual; a confirmação automatizada permanece pendente de uma execução com logs/artefato acessíveis.
+
+**AC-R61-B: STRING_BOUNDARY_CONFIRMED_FROM_RAW_BYTES; SCRIPT_TARGET_004051CC; CI_RECHECK_UNVERIFIED.**
