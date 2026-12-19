@@ -30,7 +30,7 @@ Commits:
 
 ## Estado
 
-<badge> PENDENTE </badge> A consulta do export ainda não foi executada contra a cópia do runtime. O commit via API não produziu um novo workflow run observável até este checkpoint. O run anterior `50332665886` resolveu apenas 681, 689 e 690; não prova o ordinal 601.
+**Estado: PENDENTE.** A consulta do export ainda não foi executada contra a cópia do runtime. O commit via API não produziu um novo workflow run observável até este checkpoint. O run anterior `50332665886` resolveu apenas 681, 689 e 690; não prova o ordinal 601.
 
 ## Próximo passo
 
