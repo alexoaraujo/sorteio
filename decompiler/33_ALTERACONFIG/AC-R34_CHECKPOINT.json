@@ -1,0 +1,51 @@
+{
+  "milestone": "AC-R34",
+  "component": "AlteraConfig.exe",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "state": "PARTIAL",
+  "binary": {
+    "path": "decompiler/utilitários/AlteraConfig.exe",
+    "blob_sha": "4d85f6841e39be69c224c310b01ce9cf9d3063e3",
+    "bytes": 65536,
+    "image_base": "0x00400000"
+  },
+  "source": "decompiler/vb decompiler/REFERENCIAS/Projeto_AlteraConfig/frmConfigura.frm",
+  "fields": [
+    {
+      "offset": "0x48",
+      "property": "AbreDialogoImpressao",
+      "builder_va": "0x0040B3C8",
+      "array_index": 11,
+      "descriptor": "0x4008",
+      "independent_readers_writers": "PENDING"
+    },
+    {
+      "offset": "0x4C",
+      "property": "ImprimeNotaAbaixoColorida",
+      "builder_va": "0x0040B422",
+      "array_index": 13,
+      "descriptor": "0x4008",
+      "independent_readers_writers": "PENDING"
+    }
+  ],
+  "checks": {
+    "property_name_occurrences_in_disassembly": {
+      "AbreDialogoImpressao": 1,
+      "ImprimeNotaAbaixoColorida": 1
+    },
+    "occurrences_are_builder_entries_only": true,
+    "procedure_invoker": "PENDING",
+    "dispatcher_consumer": "PENDING",
+    "global_variant_consumer": "PENDING",
+    "event_sink_binding": "NOT_DEMONSTRATED"
+  },
+  "next": "AC-R35: PathFotos +0x50; continue invoker/dispatcher tracing",
+  "preservation": {
+    "binary_modified": false,
+    "dll_modified": false,
+    "executable_run": false,
+    "compiled": false,
+    "registry_accessed": false
+  }
+}
