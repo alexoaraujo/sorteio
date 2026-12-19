@@ -80,11 +80,38 @@
     "Do not conflate this callback route with the historical aux+0x18 callback question."
   ],
   "next": [
-    "Map all records containing EVENT_SINK_QueryInterface/AddRef/Release and classify their extra callback slots",
-    "Resolve the descriptor objects at 00402D80 and 00402E00 and the registration root that references their records",
-    "Trace event-sink registration and dispatch for Proc_0_6_40B130",
-    "Continue searching for indirect or aliased reads of 0040E038 via 0040E008 and local pointer propagation"
+    "Inspect AC-R49 artifact after workflow completion; validate pointer-cell clusters and direct xrefs.",
+    "Resolve descriptor objects 00402D80 and 00402E00 plus their registration root.",
+    "Trace event-sink registration and dispatch for 0040B130.",
+    "Continue alias/base-global analysis of 0040E038; consumer remains unresolved until read evidence.",
+    "Continue MARCO05-P0-v7 def-use, vtable identity, and stream-identity work; retain all 23 DSX entries pending."
   ],
   "related_report": "decompiler/33_ALTERACONFIG/AC-R48_READBACK_RESULTADOS_E_AC-R49_PLANO_2026-12-19.md",
-  "related_ac_r48_checkpoint": "decompiler/33_ALTERACONFIG/AC-R48_CHECKPOINT.json"
+  "related_ac_r48_checkpoint": "decompiler/33_ALTERACONFIG/AC-R48_CHECKPOINT.json",
+  "implementation": {
+    "script": "decompiler/33_ALTERACONFIG/ACReadback49.java",
+    "workflow": ".github/workflows/REA-AlteraConfig-Ghidra.yml",
+    "commits": [
+      "409a9290e601f78b249658824b41f404f20f6b72",
+      "53e7c02725a54c069bca320a2c3a351b0c2ba7f1",
+      "a6cb30f377018752a16dcda19255d01dd7aaccac"
+    ],
+    "outputs": [
+      "target-references.tsv",
+      "pointer-hits.tsv",
+      "descriptor-disassembly.tsv",
+      "function-*.c"
+    ],
+    "scan": "all initialized/loaded PE memory blocks, bytewise DWORD candidate scan for known IUnknown/callback/descriptor/global addresses",
+    "safety": "static-only; PE SHA-256 guard; no execution of AlteraConfig.exe",
+    "caveat": "pointer-cell hits are candidates; validate ownership and registration semantics before assigning event-source identity"
+  },
+  "execution": {
+    "run_id": 50458606023,
+    "run_url": "https://github.com/alexoaraujo/sorteio/actions/runs/50458606023",
+    "job_id": 155692742596,
+    "status": "IN_PROGRESS",
+    "last_observed_step": "Install and verify official Ghidra 12.2",
+    "result_artifact": null
+  }
 }
