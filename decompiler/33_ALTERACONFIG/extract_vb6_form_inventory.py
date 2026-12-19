@@ -7,9 +7,9 @@ import json
 import re
 from pathlib import Path
 
-OBJECT_RE = re.compile(r"^\\.object\\s+(\\w+)")
-FORM_RE = re.compile(r"\\.formdata\\s+va=(0x[0-9A-Fa-f]+)\\s+size=(0x[0-9A-Fa-f]+)\\s+stream=(\\d+)\\s+own=(\\d+)")
-CONTROL_RE = re.compile(r"^(\\s*)\\[\\s*(\\d+)\\]\\s+(.+?)\\s+As\\s+(\\w+)(?:\\s+\\((\\d+) bytes\\))?(?:\\s+//\\s*(.*))?$")
+OBJECT_RE = re.compile(r"^\.object\s+(\w+)")
+FORM_RE = re.compile(r"\.formdata\s+va=(0x[0-9A-Fa-f]+)\s+size=(0x[0-9A-Fa-f]+)\s+stream=(\d+)\s+own=(\d+)")
+CONTROL_RE = re.compile(r"^(\s*)\[\s*(\d+)\]\s+(.+?)\s+As\s+(\w+)(?:\s+\((\d+) bytes\))?(?:\s+//\s*(.*))?$")
 
 def parse(text: str):
     obj = None
@@ -54,7 +54,7 @@ def main():
     rows=parse(Path(args.input).read_text(encoding="utf-8",errors="replace"))
     fields=["object","formdata_va","formdata_size","stream","own","control_index","control_name","control_type","parent","indent","binary_size","properties"]
     with Path(args.output).open("w",newline="",encoding="utf-8") as f:
-        w=csv.DictWriter(f,fieldnames=fields,delimiter="\\t")
+        w=csv.DictWriter(f,fieldnames=fields,delimiter="\t")
         w.writeheader()
         w.writerows(rows)
     by_object={}
@@ -65,7 +65,7 @@ def main():
     summary={"total_formdata_controls":len(rows),"objects":by_object,
              "object_table_control_counts":{"frmConfigura":25,"frmVBGuard":10},
              "note":"The object control count includes the Form object itself; formdata row count excludes the Form container."}
-    Path(args.summary).write_text(json.dumps(summary,indent=2)+"\\n",encoding="utf-8")
+    Path(args.summary).write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(summary,indent=2))
 
 if __name__=="__main__":
