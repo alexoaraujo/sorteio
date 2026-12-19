@@ -20,6 +20,7 @@ on:
       - 'decompiler/33_ALTERACONFIG/ACReadback59.java'
       - 'decompiler/33_ALTERACONFIG/ACReadback60.java'
       - 'decompiler/33_ALTERACONFIG/ACReadback61.java'
+      - 'decompiler/33_ALTERACONFIG/ACReadback64.java'
 
 permissions:
   contents: read
@@ -414,6 +415,29 @@ jobs:
           test -s "$out/action-state-xrefs.tsv"
           test -s "$out/descriptor-string-xrefs.tsv"
           test -s "$out/AC-R61-readback-complete.txt"
+
+      - name: Focused AC-R64 descriptor field consumers and resolver callsites
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/rea-alteraconfig/ac-r64"
+          mkdir -p "$out" "${RUNNER_TEMP}/ac-r64-project"
+          expected='1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1'
+          actual="$(sha256sum "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe" | cut -d' ' -f1)"
+          test "$actual" = "$expected"
+          ghidra_cmd=(
+            "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless"
+            "${RUNNER_TEMP}/ac-r64-project" AC_R64
+            -import "${RUNNER_TEMP}/rea-alteraconfig/AlteraConfig.exe"
+            -scriptPath "$GITHUB_WORKSPACE/decompiler/33_ALTERACONFIG"
+            -postScript ACReadback64.java "$out"
+            -deleteProject
+          )
+          "${ghidra_cmd[@]}"
+          test -s "$out/descriptor-dword-consumers.tsv"
+          test -s "$out/resolver-entry-xrefs.tsv"
+          test -s "$out/resolver-callers.tsv"
+          test -s "$out/AC-R64-readback-complete.txt"
 
       - name: Capture focused function dossiers
         shell: bash
