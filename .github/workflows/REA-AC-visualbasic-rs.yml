@@ -68,7 +68,7 @@ jobs:
           mkdir -p extracted-pictures
           cp decompiler/33_ALTERACONFIG/extract_vb6_form_pictures.rs tool-src/examples/extract_vb6_form_pictures.rs
           (cd tool-src && cargo run --locked --release --example extract_vb6_form_pictures -- "$GITHUB_WORKSPACE/decompiler/utilitários/AlteraConfig.exe" "$GITHUB_WORKSPACE/extracted-pictures") 2>&1 | tee picture-extraction.log
-          (cd extracted-pictures && sha256sum *.bin > picture-payloads.sha256)
+          (cd extracted-pictures && sha256sum *.bin *.gif *.ico > picture-payloads.sha256)
       - name: Verify original PE unchanged
         if: always()
         run: |
