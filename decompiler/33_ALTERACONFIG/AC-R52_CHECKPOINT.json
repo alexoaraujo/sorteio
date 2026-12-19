@@ -1,0 +1,47 @@
+{
+  "checkpoint": "AC-R52",
+  "date": "2026-12-19",
+  "branch": "decompiler",
+  "parent": "AC-R51",
+  "status": "PENDING_RUNTIME_EXPORT_LOOKUP",
+  "runtime": {
+    "path": "decompiler/utilitários/MSVBVM60.DLL",
+    "sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+    "image_base": "0x66000000"
+  },
+  "target": {
+    "import_dll": "MSVBVM60.DLL",
+    "ordinal": 601,
+    "caller": "0040B130",
+    "callsite": "0040B575",
+    "prepared_arguments": [
+      "pointer to local Variant/array at EBP-0x24",
+      "pointer to local Variant at EBP-0x20"
+    ],
+    "export_name": "UNRESOLVED"
+  },
+  "implementation": {
+    "script": "decompiler/33_ALTERACONFIG/msvbvm60_ordinal_lookup.py",
+    "script_commit": "bbafa63c7632ad269a7a867d2c8947dbd79335fb",
+    "workflow": ".github/workflows/MSVBVM60-ordinal-lookup.yml",
+    "workflow_commit": "71d9e77c2eb137dac0b8418e4732a2f3fe17de2c",
+    "target_ordinals": [
+      601,
+      681,
+      689,
+      690
+    ],
+    "actions": [
+      "actions/checkout@v7",
+      "actions/setup-python@v7",
+      "actions/upload-artifact@v7"
+    ]
+  },
+  "validation": {
+    "script_updated": true,
+    "workflow_updated": true,
+    "run_for_fix_commit": "NOT_OBSERVED",
+    "export_601": "PENDING"
+  },
+  "safety": "Only analysis script/workflow changed; runtime DLL and AlteraConfig.exe remain unchanged and unexecuted."
+}
