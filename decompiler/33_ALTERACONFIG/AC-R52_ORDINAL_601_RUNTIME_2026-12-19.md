@@ -173,3 +173,47 @@ A relação entre parâmetros e campos segue a ordem de pilha já verificada no 
 A parte textual dos parâmetros de `FUN_0040B5D0` está resolvida para os seis chamadores: o contexto/controlador comum é `frmConfigura`, e o segundo campo recebe `cmdOk_Click`, `Form_Load`, `RecuperaRegistro`, `CRIPTO`, `optLoto_Click` ou `optLotoMania_Click`. O fluxo encaminha o relatório ao objeto global associado estaticamente a `frmVBGuard`. Permanecem pendentes os contratos dos slots `+0x6F8`, `+0x6FC` e `+0x2B0`, a semântica dos elementos do array Variant e o significado de `2798214`.
 
 Próximo marco recomendado: AC-R57 — rastrear, em cada caller, os valores efetivamente preparados no array Variant e os argumentos passados aos três slots de vtable; em paralelo, examinar os handlers próprios de `frmVBGuard`. Não inferir nomes de métodos, interfaces ou eventos pelos offsets.
+
+
+## AC-R57 — primeira leitura dos handlers próprios de frmVBGuard
+
+A partir dos pseudocódigos do artefato Ghidra do run [50466403195](https://github.com/alexoaraujo/sorteio/actions/runs/50466403195), foram examinados os destinos já associados pelo inventário VB6 aos controles `cmdEmail`, `cmdAcao` e `cmdImprimir`. Esta é uma leitura estática dos corpos exportados; offsets de vtable permanecem sem nomes.
+
+### `cmdEmail` — `FUN_0040C730`
+
+- A função consulta um objeto global `DAT_0040E3CC`, obtém dados por chamadas indiretas e chama `Ordinal_527`.
+- Lê propriedades/valores dos objetos associados aos offsets `+0x314` e `+0x30C` do controle recebido, concatena strings em globais e prepara o prefixo literal `SMTP:`.
+- Usa conversões de registro Unicode/ANSI por `__vbaRecUniToAnsi` e `__vbaRecAnsiToUni`, com descritor em `00404C34`, e chama `FUN_00405088`.
+- No caminho em que o resultado local é zero, prepara Variants com HRESULT `0x80020004` e chama `Ordinal_595`. O contrato desse ordinal e a ação externa efetiva não estão resolvidos.
+
+**Conclusão limitada:** o handler tem caminho de preparação/conversão de dados associado a SMTP e a uma operação posterior de erro/retorno. Isso não basta para afirmar que uma mensagem foi enviada, que uma sessão MAPI foi aberta, nem para nomear os membros COM acessados.
+
+### `cmdAcao` — `FUN_0040D200`
+
+O handler recebe um segundo parâmetro apontado como valor curto e trata três valores:
+- índice/valor 0 grava `3` em `DAT_0040E024`;
+- índice/valor 1 grava `5`;
+- índice/valor 2 grava `4`.
+
+Em seguida, chama o slot `+0x704` do objeto de controle e passa uma referência do próprio controle ao objeto global `DAT_0040E3CC` pelo slot `+0x10`, verificando HRESULT. Os três valores são coerentes com os três membros `cmdAcao(0..2)` inventariados, mas a associação de cada texto/ação à semântica do estado global ainda deve ser validada no caller e nos consumidores de `DAT_0040E024`.
+
+### `cmdImprimir` — `FUN_0040D530`
+
+O handler chama o slot `+0x2B8` do objeto de controle recebido, verifica o HRESULT e encerra a rotina. O pseudocódigo disponível não expõe argumentos explícitos nem identifica o método. Portanto, registra-se somente a chamada indireta e o tratamento de falha.
+
+### `Form_Load` — `FUN_0040D5C0`
+
+A leitura anterior de AC-R53 ganha contexto adicional: o handler converte os literais `WIN.INI`, `MAPI` e `MAIL` para ANSI e chama `FUN_00404E38`; depois usa o resultado numa chamada pelo slot `+0x8C` de um objeto obtido do controle pelo slot `+0x304`. Compara ainda uma string/estrutura iniciada em `004046B8` com um valor do controle e, se iguais, executa duas chamadas adicionais pelos slots `+0x8C` e `+0x174`.
+
+**Conclusão limitada:** o Load de `frmVBGuard` consulta configuração WIN.INI sob a seção MAPI e chave MAIL, e usa o resultado em operações sobre objetos obtidos do controle. A função wrapper `FUN_00404E38` e os métodos COM continuam sem identidade conclusiva.
+
+### Estado e próxima etapa
+
+| Handler | Evidência estática alcançada | Pendente |
+|---|---|---|
+| `cmdEmail` | preparação de strings SMTP, conversão de registro ANSI/Unicode, chamada a helper | contrato de helper/ordinal e efeito externo |
+| `cmdAcao(0..2)` | mapeamento de valores curtos para `DAT_0040E024`: 3, 5, 4 | consumidores do estado e semântica de cada ação |
+| `cmdImprimir` | chamada indireta no slot `+0x2B8`, HRESULT | identidade e parâmetros do método |
+| `Form_Load` | leitura WIN.INI / MAPI / MAIL e chamadas indiretas | wrapper de API, propriedades e métodos exatos |
+
+**AC-R57: HANDLER_BODIES_PARTIALLY_CLASSIFIED; COM_CONTRACTS_UNRESOLVED.** Próximo readback: rastrear os consumidores de `DAT_0040E024`, os dados globais usados por `FUN_0040C730`, o helper `FUN_00405088`, o wrapper `FUN_00404E38` e as strings/constantes usadas no Load. Não executar o PE, não ativar COM e não inferir nomes de métodos pelos offsets.
