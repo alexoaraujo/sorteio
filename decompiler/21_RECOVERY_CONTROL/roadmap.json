@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-19",
-  "observed_commit": "69aa2891df832fa304b748b8c986f814d54437b6",
+  "observed_commit": "d69cd3c021c1c20ac7d1a3d29272eb2cd3fa0f3a",
   "metrics": {
     "binaries": 35,
     "evidence_files": 413,
@@ -1337,11 +1337,12 @@
         ],
         "cd_cliente_read": "0040A2E3-0040A317",
         "persistence_semantics": "VB6 GetSetting/SaveSetting under HKCU; META.INI is AppName, not proof of physical INI access",
-        "next_milestone": "AC-R31",
+        "next_milestone": "AC-R32",
         "next_targets": [
-          "trace Variant global 0x0040E038 consumer/interpreter",
-          "whole-image indirect access scan for fields +0x48..+0x54",
-          "avoid conflating control vtable slot +0x54 at 0x0040885E with object field +0x54"
+          "whole-image binary xref scan for fields +0x48..+0x54",
+          "identify reader/consumer of Variant global 0x0040E038",
+          "keep COM vtable slot +0x54 distinct from object field +0x54",
+          "correlate with external consumers only after object/interface identity is proven"
         ],
         "property_pairs": [
           [
@@ -1406,7 +1407,13 @@
           ]
         ],
         "array_bounds_correction": "__vbaRedim upper bound 0x13 and initialization of element 19 establish 20 elements, not 19",
-        "report_correction": "AC-R30.1 corrects the prior element-count error; array contains ten name/address pairs"
+        "report_correction": "AC-R30.1 corrects the prior element-count error; array contains ten name/address pairs",
+        "audit_correction": {
+          "report_header": "20 elements, indices 0..19, ten alternating name/address pairs",
+          "state_table": "corrected to 20 elements",
+          "stale_next_step": "AC-R31 replaced by AC-R32 after AC-R31 completion",
+          "checkpoint_index_semantics": "even index=name, following odd index=field address"
+        }
       },
       "ac_r31": {
         "state": "PARTIAL",
@@ -1427,7 +1434,8 @@
           "whole-image binary xref scan for object fields +0x48..+0x54",
           "identify reader/consumer of Variant global 0x0040E038",
           "do not infer non-use from source-only negative search"
-        ]
+        ],
+        "audit_status": "source-only negative search; no whole-PE xref claim"
       }
     },
     "VideoBingo.dll": {
@@ -2124,7 +2132,8 @@
     "ac_r30": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md",
     "ac_r30_checkpoint": "decompiler/33_ALTERACONFIG/AC-R30_CHECKPOINT.json",
     "ac_r31": "decompiler/33_ALTERACONFIG/AC-R31_CONSUMIDORES_PROPRIEDADES_READBACK_2026-12-19.md",
-    "ac_r31_checkpoint": "decompiler/33_ALTERACONFIG/AC-R31_CHECKPOINT.json"
+    "ac_r31_checkpoint": "decompiler/33_ALTERACONFIG/AC-R31_CHECKPOINT.json",
+    "ac_r30_audit": "decompiler/33_ALTERACONFIG/AC-R30_PROPRIEDADES_FRMCONFIGURA_READBACK_2026-12-19.md"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
@@ -2139,5 +2148,21 @@
       "is_application_config": false
     },
     "report": "decompiler/17_BASE_CONHECIMENTO/MDAC_TYP_2.50_ODBC_JET_INVENTORY_2026-12-18.md"
+  },
+  "audit_ac_2026_12_19": {
+    "status": "DOCUMENTARY_RECONCILIATION_PARTIAL",
+    "findings": [
+      "AC-R30 report scope, state table, and next-step references reconciled",
+      "AC-R30 checkpoint now distinguishes even name indices from odd field-address indices",
+      "AC-R31 remains PARTIAL because its negative result is source-only",
+      "MARCO05 remains PARTIAL and MARCO06 remains BLOCKED",
+      "No general milestone state promoted"
+    ],
+    "pending": [
+      "reconcile exact evidence artifacts and CI readbacks for MARCO01-MARCO06",
+      "review REV31-E, REV32-BP, REV32-AB, and AC-R30/AC-R31 evidence overlap",
+      "independent hash/readback audit for all relevant milestone artifacts"
+    ],
+    "ac_r32_gate": "HOLD until documentary audit AUD-AC-01..04 is complete"
   }
 }
