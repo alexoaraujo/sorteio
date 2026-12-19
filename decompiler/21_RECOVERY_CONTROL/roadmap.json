@@ -630,7 +630,7 @@
     "sha256": "1aaa6693caee852be32111c3c32c5930ee3b2948e88749564a2eef2ef42acac1",
     "binary_count": 1,
     "dbbingo_live": "NOT_FOUND",
-    "next": "AC-R42: trace frmConfigura+0x710 through the runtime/dispatcher path and identify the indirect consumer of Variant global 0x0040E038; keep control +0x300 mapping tied to its static data-flow proof.",
+    "next": "AC-R43: reconstruct frmConfigura event/method descriptor and MSVBVM60 project-global access path; trace startup callbacks. Keep the invoker of frmConfigura+0x710 and consumer of Variant 0x0040E038 pending until positive data-flow evidence.",
     "marco02": {
       "state": "PASS",
       "workflow": "20-alteraconfig-disassembly.yml",
@@ -823,6 +823,25 @@
       "frmConfigura_slot_710_direct_call_candidates": 0,
       "variant_0040E038_consumer": "PENDING",
       "vtable_source": "decompiler/33_ALTERACONFIG/MARCO05_REV8_VTABLES.json"
+    },
+    "ac_r42": {
+      "state": "PARTIAL",
+      "report": "decompiler/33_ALTERACONFIG/AC-R42_DISPATCH_RUNTIME_E_VARIANT_GLOBAL_CONSUMER_2026-12-19.md",
+      "checkpoint": "decompiler/33_ALTERACONFIG/AC-R42_CHECKPOINT.json",
+      "source_index_artifact_id": 16800562688,
+      "source_index_artifact_sha256": "1f7586b434fb06099adb48d95bf7296a228792b376036ec8ed877ca0f48d862a",
+      "disassembly_artifact_id": 16797424078,
+      "disassembly_artifact_sha256": "3bc84f0b6513352adedffb1b9d722694b16acf09b7a9e29eb45fe0359b92dd2b",
+      "decompilation_artifact_id": 16796404688,
+      "decompilation_artifact_sha256": "b5e028e61b748ca454b4f379e291bc78490a00abcce279d573bdcbafd8b87316",
+      "frmConfigura_slot_710_body": "0x0040B130",
+      "thunk": "0x00403C8E",
+      "thunk_absolute_occurrences_in_objdump": 1,
+      "direct_call_slot_710_candidates": 0,
+      "global_variant": "0x0040E038",
+      "global_variant_consumer": "PENDING",
+      "frmVBGuard_SetProgrammerData": "NOT_THE_GLOBAL_VARIANT_CONSUMER",
+      "semantic_equivalence": false
     }
   },
   "parallel_execution": {
@@ -2222,7 +2241,8 @@
     "ac_r38": "decompiler/33_ALTERACONFIG/AC-R38_CHECKPOINT.json",
     "ac_r39": "decompiler/33_ALTERACONFIG/AC-R39_CHECKPOINT.json",
     "ac_r40": "decompiler/33_ALTERACONFIG/AC-R40_CHECKPOINT.json",
-    "ac_r41": "decompiler/33_ALTERACONFIG/AC-R41_CHECKPOINT.json"
+    "ac_r41": "decompiler/33_ALTERACONFIG/AC-R41_CHECKPOINT.json",
+    "ac_r42": "decompiler/33_ALTERACONFIG/AC-R42_CHECKPOINT.json"
   },
   "mdac_inventory": {
     "version": "2.50.4403.12",
