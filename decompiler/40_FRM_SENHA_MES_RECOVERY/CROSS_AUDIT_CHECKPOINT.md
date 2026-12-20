@@ -94,3 +94,16 @@ O run `50661620585` (run 34), para o commit `5ac2aff10c0f04435e9c98fa1211633486f
 ## 12. Proveniência do catálogo DBBINGO — ressalva refinada
 
 A revisão adicional de `decompiler/11_SQL/RECONCILIACAO_CATALOGO_SQLSERVER_NEON_DBBINGO_20261215.md` mostra que o histórico documenta a recepção/análise de `catalago_dbBingo_AUDIT.rpt` e relata extração do catálogo nativo SQL Server (177 tabelas, 1.279 colunas). Porém, o arquivo bruto `.rpt` não está versionado no tree atual e o relatório publicado não contém a listagem nominal completa das 177 tabelas. O subset DSX também cobre apenas 9 tabelas/109 colunas. Portanto, não é correto afirmar que o catálogo nunca foi extraído; o que permanece sem prova reprodutível no repositório é a presença/ausência nominal de `_TabCod`. Solicitar ou recuperar o `catalago_dbBingo_AUDIT.rpt` original ou uma exportação metadata-only de `sys.tables`/ `sys.columns`, sem consultar valores de linhas.
+
+## 13. Confirmação do esquema `_TabCod` pelo responsável — 20/12/2026
+
+O responsável pelo projeto confirmou a existência da tabela `_TabCod` com os campos `CHAVE` e `ULTIMO`, e informou a chave/linha `Cd_Meta`, com o conteúdo mascarado como `***`.
+
+Atualização de classificação:
+- `_TabCod`: **confirmada pelo responsável**.
+- `CHAVE` e `ULTIMO`: **campos confirmados pelo responsável**.
+- `Cd_Meta`: chave informada; nenhum conteúdo sensível associado será lido ou reproduzido.
+- Tipo, tamanho e nulabilidade dos campos: ainda não documentados.
+- Catálogo nominal bruto: ainda não versionado, portanto a confirmação declarativa ainda não foi independentemente reproduzida por consulta a `sys.tables`/`sys.columns`.
+
+Esta seção atualiza as ressalvas das seções 4 e 12: já não se deve reportar a existência da tabela como desconhecida. A pendência é a validação independente do catálogo e a obtenção de tipos/nulabilidade, sempre por metadados somente leitura. O valor real de `ULTIMO` permanece fora do escopo. Nenhuma consulta de linhas, escrita ou alteração de banco foi realizada.
