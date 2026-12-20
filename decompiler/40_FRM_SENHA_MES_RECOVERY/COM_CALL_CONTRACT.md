@@ -56,3 +56,12 @@ O inventário `COBERTURA_ARQUIVOS.csv` registra `basSenhaMes.bas` com 7 procedim
 ## Limites de segurança e reprodutibilidade
 
 Não reconstruir a rotina de senha, não reproduzir constantes ou transformações de credenciais, não ler valores sensíveis do banco e não contornar controles de acesso. O scaffold permanece sem ADO, rede ou persistência. A validação estática não equivale a compilação VB6 nem a equivalência funcional.
+
+
+## Inventário de TypeLibs e limite de atribuição
+
+O inventário de decompiler/15_SORTEIO_EXE/04_TYPELIBS contém somente MSDERUN_TYPELIB_1_1033.tlb. O JSON de extração associado identifica a biblioteca MSDERUN, LIBID 3D5C6BF0-69A3-11D0-B393-00A0C9055D8E, versão 1.0. Não há correspondência demonstrada entre esse LIBID e o descritor 00419C8C usado na inicialização da global 004DCB20.
+
+Os metadados DE_NEW2_INTERFACE_METADATA.json também não resolvem o objeto: referem-se ao objeto-info 0040EDDC e à instância global 004DC064, distintas de 004DCB20. Os mapas COM versionados não correlacionam os callsites 004902C0, 004D9B60, 004DA630, 004D89D0 e 004D96F0 a uma interface nomeada.
+
+Portanto, a classe, CLSID/IID e a semântica dos métodos permanecem não identificados. A única conclusão segura continua sendo o reuso da mesma global/descritor em frmSenhaMes e VBGuard, com offsets de vtable distintos. A ausência de TypeLib correspondente no diretório inspecionado não prova inexistência no executável ou em registros externos.
