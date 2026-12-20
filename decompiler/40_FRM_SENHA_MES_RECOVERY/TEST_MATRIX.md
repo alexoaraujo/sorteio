@@ -18,6 +18,7 @@ Nenhum caso usa senha real, banco real, conexão ADO, credencial ou executável 
 | META-05 | Unicidade do nome de propriedade | Contar o literal `\"Tentativa\"` no descritor exportado de Proc_9_2 | Uma ocorrência no descritor; outras aparições da palavra têm papéis distintos | Revisão estática |
 | META-06 | Destino da transferência Variant | Conferir instruções `00490B6D–00490B75` e export externo | `EDX` aponta para local `var_20`, `ECX` recebe `004DC038`, helper é `MSVBVM60!__vbaVarMove` | Readback Ghidra |
 | META-07 | Referências cruzadas da global | Contar referências IN a `004DC038` e cruzar VAs com mapa nominal | Nove referências de dados em nove funções; sem atribuir semântica ao conteúdo global | Readback Ghidra + mapa de procedimentos |
+| META-08 | Contexto adjacente das nove referências | Inspecionar a instrução imediatamente após cada `MOV ECX,0x4dc038` e resolver o destino do CALL | Nove de nove callsites resolvidos para `MSVBVM60.DLL!__vbaVarMove`; sem leitura do conteúdo global | Readback Ghidra run 50680040704 |
 | MOCK-01 | Adaptador desconectado | Confirmar qualquer texto sintético | smNotConfigured; aviso informativo | Declarado no scaffold |
 | MOCK-02 | Limpeza da entrada | Confirmar texto sintético | campo e variável local limpos após chamada | Declarado no scaffold |
 | DB-01 | Sem conexão | Abrir/confirmar | nenhuma conexão SQL/ADO é iniciada | Revisão estática |
@@ -46,3 +47,8 @@ A geometria e propriedades foram transcritas da fonte original exportada (blob S
 - Comportamento de PedeSenha, GeraSenhaMetaNEW, CRIPTO, Modulo11 ou GetIdentKey.
 - Semântica integral dos sete procedimentos Proc_8_*.
 - Persistência de _TabCod e tipo do campo ULTIMO.
+
+
+## Evidência META-08 — execução 50680040704
+
+O artefato `global-004DC038-context.tsv` contém nove linhas de contexto: as nove instruções `MOV ECX,0x4dc038` são imediatamente seguidas por `CALL dword ptr [0x00401028]`, resolvido em todos os casos como `MSVBVM60.DLL!__vbaVarMove`. O PE manteve o SHA-256 `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` antes/depois. Evidência limitada ao fluxo de instruções e ao destino externo; não classifica o valor global nem implementa o mecanismo no scaffold.
