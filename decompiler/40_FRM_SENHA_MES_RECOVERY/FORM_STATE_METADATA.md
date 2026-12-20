@@ -1,0 +1,46 @@
+# Metadados de estado do formulário — Proc_9_2
+
+## Escopo
+
+Este documento registra somente a estrutura estática do procedimento exportado em `frmSenhaMes.frm`. Não reconstrói a lógica de credenciais, não interpreta valores digitados e não define persistência executável.
+
+## Identificação
+
+- Procedimento exportado: `Proc_9_2_490AB0`
+- Endereço de entrada: `00490AB0`
+- Fonte: `decompiler/02_CODIGO_RECUPERADO/frmSenhaMes.frm`
+- Blob SHA-1 da fonte: `e38dec5408b03b7ed44fd5655a95d02c7be34db7`
+
+## Evidências observáveis
+
+| Endereço | Evidência estática | Registro permitido |
+|---|---|---|
+| `00490B01` | literal `Tentativa` atribuído ao campo de nome do descritor Variant | O nome de propriedade exportado é Tentativa |
+| `00490B08` | descritor Variant com tipo `0x0008` | O nome é representado como BSTR no descritor |
+| `00490B2B–00490B31` | endereço de instância recebido (`arg_8`) acrescido de `0x34`; descritor recebe `0x4002` | O valor da propriedade é referenciado a partir do campo da instância no deslocamento +0x34, com descritor Variant by-reference |
+| `00490B5C` | chamada a `rtcArray` | O procedimento constrói um Variant array |
+| `00490B70–00490B75` | `__vbaVarMove` com destino global `004DC038` | O resultado Variant é movido para a global indicada |
+
+O evento `Form_Load` acessa o campo de instância no deslocamento `+0x34` ao comparar o valor com 1 e compor o título. A correspondência do deslocamento entre os dois eventos é consistente com o campo público `Tentativa As Integer` declarado no formulário. Isso documenta layout/serialização de metadados; não prova quando, por quem ou em qual formato externo a global `004DC038` é consumida.
+
+## Contrato estrutural seguro
+
+- Propriedade nomeada observada: `Tentativa`.
+- Campo da instância relacionado: deslocamento `+0x34`.
+- O procedimento monta um Variant array e transfere o resultado para a global `004DC038`.
+- Não foi adicionado código executável correspondente ao scaffold: não há evidência suficiente para afirmar o ciclo de vida, formato persistido ou consumidores completos desse Variant.
+- A interface reconstruída continua expondo `Public Tentativa As Integer` e mantém o mock desconectado.
+
+## Limitações
+
+- Nenhum conteúdo da global `004DC038` foi lido ou exportado.
+- Nenhuma chave/valor de armazenamento, arquivo de usuário ou conteúdo de propriedade foi consultado.
+- Nenhum valor real de `Tentativa` foi recuperado.
+- Não se infere que esse procedimento autentique, valide ou gere credenciais.
+- A tradução semântica do procedimento permanece fora do escopo; a documentação é de metadados e fluxo de dados apenas.
+
+## Próximos testes permitidos
+
+1. Confirmar por inspeção estática que o nome de propriedade `Tentativa` permanece único no formulário exportado.
+2. Manter a declaração pública e o deslocamento documentados como evidência independente.
+3. Em compilação VB6 isolada, verificar somente a declaração do campo e o evento de título com valores sintéticos 0, 1 e 3, sem invocar o procedimento original.
