@@ -60,3 +60,23 @@ A comparação read-only com Neon confirma correspondência de schema agregado (
 ## 6. Limites
 
 Nenhuma senha, linha de usuário, PII ou segredo foi consultado. Nenhuma escrita foi feita no banco. Não implementar rotina de geração/derivação/validação de senha nem contornar autorização. Não substituir o binário original.
+
+
+## 7. Complemento de inventário COM/TypeLib — 20/12/2026
+
+A inspeção dos diretórios completos de decompiler/15_SORTEIO_EXE identificou apenas um arquivo no diretório 04_TYPELIBS: MSDERUN_TYPELIB_1_1033.tlb. O contrato MSDERUN_TYPELIB_ORIGINAL.json descreve LIBID 3D5C6BF0-69A3-11D0-B393-00A0C9055D8E, versão 1.0, com interfaces da biblioteca MSDERUN. Essa biblioteca não foi correlacionada ao descritor 00419C8C; não deve ser usada para nomear o objeto global 004DCB20.
+
+Também foram examinados DE_NEW2_INTERFACE_METADATA.json (objectinfo 0040EDDC, global_base 004DC05C e global_instance 004DC064), DE_NEW2_CREATION_SITES.csv, DE_NEW2_ALIAS_XREF.csv, COM_VTABLE_SLOT_MAP.csv, COM_VTABLE_CALLS_FORM_FLOW.csv, COM_VTABLE_CALLS_TIMERS_ADO.csv, FORM_METHODLINKS_V4.csv e XREF_REL32_B.csv. Esses artefatos tratam de outros objetos, de interfaces ADO/VB6 ou de chamadas/anchors de formulário; nenhum correlaciona os callsites de senha/VBGuard a uma interface nomeada.
+
+**Resultado:** no inventário atualmente versionado, não foi encontrada TypeLib/TypeInfo correspondente ao objeto inicializado por __vbaNew2(00419C8C). Isso é ausência no conjunto inspecionado, não prova de inexistência no executável original, em registro COM externo ou em outro pacote ainda não fornecido.
+
+## 8. CI — falha diagnosticada
+
+A execução do workflow para o merge-ref do PR #19 foi 50657445812 (run 28), conclusão failure. Treze verificações passaram; uma falhou: COM call contract documents unresolved identity. O log mostra que o contrato contém a informação, mas o checker fazia comparação textual sensível a maiúsculas/minúsculas (não identificado versus Não identificado). O checker foi ajustado para normalizar o texto antes da comparação. A correção só será considerada validada após novo run concluído com sucesso.
+
+## 9. Próximos gates
+
+1. Aguardar/inspecionar novo run do workflow e preservar logs.
+2. Fazer xref de dados global completo de 004DC180 e referências ao descritor 00419C8C em artefatos adicionais, sem inferir semântica de credenciais.
+3. Obter catálogo nominal MDF (somente metadados) para resolver a existência de _TabCod; o resumo atual não basta.
+4. Manter PR draft e não mesclar até aprovação técnica e gates de build/teste isolado.
