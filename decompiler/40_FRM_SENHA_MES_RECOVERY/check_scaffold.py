@@ -14,7 +14,7 @@ checkpoint = (ROOT / "CROSS_AUDIT_CHECKPOINT.md").read_text(encoding="utf-8")
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 tests = (ROOT / "TEST_MATRIX.md").read_text(encoding="utf-8")
 state_metadata = (ROOT / "FORM_STATE_METADATA.md").read_text(encoding="utf-8")
-original_form = (ROOT.parent / "02_CODIGO_RECUPERADO" / "frmSenhaMes.frm").read_text(encoding="utf-8")
+original_form = (ROOT.parent / "02_CODIGO_RECUPERADO" / "frmSenhaMes.frm").read_text(encoding="cp1252")
 procedure_xref = (ROOT / "PROCEDURE_CROSS_REFERENCE.md").read_text(encoding="utf-8")
 
 checks = {
