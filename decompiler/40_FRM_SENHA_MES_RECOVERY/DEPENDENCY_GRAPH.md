@@ -288,3 +288,10 @@ A instrumentação Ghidra foi atualizada no commit `bc8bba69724a04759a06e98c1f62
 A execução [50672360388](https://github.com/alexoaraujo/sorteio/actions/runs/50672360388) validou a correção da API ExternalManager e concluiu com sucesso. O artefato `rea-ghidra-senhames-50672360388` resolve 1.133/1.133 `COMPUTED_CALL` para `MSVBVM60.DLL`; o contexto cobre 1.133/1.133 callsites e todos são instruções `CALL`. Há 91 rótulos externos distintos: 1.028 referências com rótulos simbólicos e 105 referências `Ordinal_N` (22 ordinais distintos). O campo `original_import_name` está vazio em todas as linhas.
 
 Os nomes resolvidos incluem auxiliares de runtime Visual Basic 6 (`__vba*`). Portanto, o recorte agora identifica dependências externas do runtime, não 1.133 chamadas entre funções do projeto nem 1.133 métodos COM. Os 105 ordinais permanecem sem nome e sem interpretação. As sete arestas diretas entre funções-alvo continuam independentes e inalteradas; cobertura global REA permanece desconhecida. Integridade do PE confirmada pelo SHA-256 idêntico antes/depois. Ver seção 26 de `REA_GHIDRA_READBACK_2026-12-20.md`.
+
+
+## Atualização — nomes PE dos 22 ordinais MSVBVM60
+
+A tabela PE da DLL versionada foi lida sem executar a DLL. SHA-256 fixado e conferido: `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`. O ImageBase é `0x66000000`; o diretório contém 635 exports. Os 22 ordinais que correspondiam às 105 referências sem nome no readback anterior foram resolvidos por correspondência direta na tabela de exportações. A distribuição completa ordinal → exportação → contagem/callers está na seção 27 de `REA_GHIDRA_READBACK_2026-12-20.md`.
+
+O total de 105 referências permanece inalterado; apenas a identificação dos destinos externos foi refinada. Arestas para `MSVBVM60.DLL!rtc*` continuam dependências externas do runtime, nunca chamadas internas do projeto. A cobertura global REA continua desconhecida. A extração é reproduzível pelo script `extract_msvbvm60_exports.py` e workflow `REA-Sorteio-MSVBVM60-Exports.yml`.
