@@ -364,3 +364,8 @@ A auditoria dos callsites da global `004DCB20` confirmou que o mesmo objeto `VB6
 A matriz de callsites, endereços e limites de evidência está em [SHARED_VBGLOBAL_CALLSITE_AUDIT.md](SHARED_VBGLOBAL_CALLSITE_AUDIT.md). Manter arestas COM separadas das referências de dados a `004DCB20` e das chamadas internas entre procedimentos. Nenhuma dessas observações estabelece lógica de autenticação ou semântica de credenciais.
 
 A correlação adicional em `frmSorteioRandomico.Form_Load` liga `VBGlobal.App()` (`+0x14`) a consultas de `VB6._App.get_Major/get_Minor/get_Revision` nos endereços `004B50F0`, `004B51E7` e `004B52DE`. Essa evidência de consulta de versão é específica desse evento; não generalizar para os demais callsites `App()`.
+
+
+### Refinamento de VBGlobal+0x18 — objeto retornado
+
+O readback dos quatro CALLs em `frmSorteioRandomico.FinalizarVenda` e `IniciarJogo` mostra que `VBGlobal+0x18` recebe um ponteiro de saída e retorna uma referência de objeto. O código usa imediatamente essa referência em um membro de slot `+0x7C`, com IID de verificação `0041E08C); os operandos imediatos observados são `0x0B` e `0x00`. Os nomes/contratos dos dois membros continuam desconhecidos. Registrar como aresta COM produtor → objeto retornado → chamada COM subsequente, sem atribuir finalidade funcional. Endereços exatos e ressalvas em `SHARED_VBGLOBAL_CALLSITE_AUDIT.md`.
