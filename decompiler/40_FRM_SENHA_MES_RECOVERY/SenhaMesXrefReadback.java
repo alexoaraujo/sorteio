@@ -7,6 +7,7 @@ import ghidra.program.model.listing.Function;
 import ghidra.program.model.listing.Instruction;
 import ghidra.program.model.symbol.Reference;
 import ghidra.program.model.symbol.ReferenceIterator;
+import ghidra.program.model.symbol.ExternalLocation;
 import java.io.File;
 import java.io.PrintWriter;
 import java.util.LinkedHashMap;
@@ -16,6 +17,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
     private PrintWriter refsOut;
     private PrintWriter funcsOut;
     private PrintWriter contextOut;
+    private PrintWriter externalCallsOut;
 
     private static final String[][] TARGETS = {
         {"00489B40", "basSenhaMes.Proc_8_0"},
@@ -51,9 +53,11 @@ public class SenhaMesXrefReadback extends GhidraScript {
         refsOut = new PrintWriter(new File(outDir, "references.tsv"), "UTF-8");
         funcsOut = new PrintWriter(new File(outDir, "functions.tsv"), "UTF-8");
         contextOut = new PrintWriter(new File(outDir, "instruction-context.tsv"), "UTF-8");
+        externalCallsOut = new PrintWriter(new File(outDir, "computed-call-targets.tsv"), "UTF-8");
         refsOut.println("target_va\ttarget_label\tdirection\tfrom_va\tto_va\treference_type\tcontaining_function\tinstruction");
         funcsOut.println("target_va\ttarget_label\tfunction_found\tfunction_name\tentry_va\tbody_min\tbody_max");
         contextOut.println("address\tfunction\tbytes\tmnemonic\tinstruction\tflow_type\tfallthrough\toperand0\toperand1\toperand2\toperand3");
+        externalCallsOut.println("caller_va\tcaller_label\tcallsite_va\ttarget_address\texternal_library\texternal_label\toriginal_import_name\tinstruction");
         try {
             for (String[] target : TARGETS) {
                 monitor.checkCancelled();
@@ -84,6 +88,16 @@ public class SenhaMesXrefReadback extends GhidraScript {
                     for (Instruction ins : currentProgram.getListing().getInstructions(function.getBody(), true)) {
                         for (Reference ref : currentProgram.getReferenceManager().getReferencesFrom(ins.getAddress())) {
                             if (ref.getReferenceType().isCall() || ref.getReferenceType().isJump()) {
+                                writeInstructionContext(ins.getAddress());
+                                if ("COMPUTED_CALL".equals(ref.getReferenceType().toString())) {
+                                    ExternalLocation external = currentProgram.getExternalManager().getExternalLocation(ref.getToAddress());
+                                    externalCallsOut.println(target[0] + "\t" + clean(target[1]) + "\t" +
+                                        ref.getFromAddress() + "\t" + ref.getToAddress() + "\t" +
+                                        (external == null ? "" : clean(external.getLibraryName())) + "\t" +
+                                        (external == null ? "" : clean(external.getLabel())) + "\t" +
+                                        (external == null ? "" : clean(external.getOriginalImportedName())) + "\t" +
+                                        clean(ins.getMnemonicString()));
+                                }
                                 refsOut.println(target[0] + "\t" + target[1] + "\tOUT\t" +
                                     ref.getFromAddress() + "\t" + ref.getToAddress() + "\t" +
                                     ref.getReferenceType() + "\t" + clean(function.getName()) + "@" +
@@ -97,6 +111,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
             refsOut.close();
             funcsOut.close();
             contextOut.close();
+            externalCallsOut.close();
         }
         println("Sorteio frmSenhaMes reference readback complete; pseudocode intentionally omitted.");
     }
