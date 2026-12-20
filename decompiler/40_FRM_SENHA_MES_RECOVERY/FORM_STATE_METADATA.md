@@ -108,3 +108,24 @@ A execução [50680040704](https://github.com/alexoaraujo/sorteio/actions/runs/5
 Em todos os nove callsites, a instrução anterior carrega `004DC038` em ECX (`MOV ECX,0x4dc038`) e a instrução seguinte chama o mesmo helper de movimentação Variant. Portanto, o padrão local de transferência é consistente nos nove consumidores/callers mapeados. Isso não determina se o valor transferido é lido ou escrito em termos de semântica de alto nível, não identifica o conteúdo da global e não prova que os procedimentos tenham a mesma finalidade. O relatório permanece restrito a endereços, instruções e destino externo.
 
 Integridade: o executável permaneceu com SHA-256 `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` antes e depois da execução (909.312 bytes). O workflow concluiu com sucesso e não exportou pseudocódigo nem conteúdo da global.
+
+
+## Contexto de origem das nove transferências — REA/Ghidra run 50682668273
+
+A execução [50682668273](https://github.com/alexoaraujo/sorteio/actions/runs/50682668273), artefato `rea-ghidra-senhames-50682668273`, acrescentou a instrução imediatamente anterior a cada referência. Resultado do `global-004DC038-context.tsv`:
+
+| VA da referência | Função (entrada) | Instrução anterior | Referência | Chamada seguinte |
+|---|---|---|---|---|
+| `0047AC90` | `frmDtIniSorteio.Proc_0_3` (`0047ABD0`) | `0047AC8D LEA EDX,[EBP - 0x20]` | `MOV ECX,0x4dc038` | `0047AC95 __vbaVarMove` |
+| `0047B920` | `envJogoBingo.Proc_1_1` (`0047B890`) | `0047B91D LEA EDX,[EBP - 0x20]` | `MOV ECX,0x4dc038` | `0047B925 __vbaVarMove` |
+| `00481A50` | `frmConfigGeralRodada.Proc_2_11` (`004819C0`) | `00481A4D LEA EDX,[EBP - 0x20]` | `MOV ECX,0x4dc038` | `00481A55 __vbaVarMove` |
+| `00485D90` | `frmFundo.Proc_4_0` (`00485D00`) | `00485D8D LEA EDX,[EBP - 0x20]` | `MOV ECX,0x4dc038` | `00485D95 __vbaVarMove` |
+| `00489733` | `frmSelecConfig.Proc_6_4` (`004894B0`) | `00489730 LEA EDX,[EBP - 0x24]` | `MOV ECX,0x4dc038` | `00489738 __vbaVarMove` |
+| `00489B00` | `frmImgBola.Proc_7_1` (`00489A70`) | `00489AFD LEA EDX,[EBP - 0x20]` | `MOV ECX,0x4dc038` | `00489B05 __vbaVarMove` |
+| `00490B70` | `frmSenhaMes.Proc_9_2` (`00490AB0`) | `00490B6D LEA EDX,[EBP - 0x20]` | `MOV ECX,0x4dc038` | `00490B75 __vbaVarMove` |
+| `0049EEAA` | `frmProgramacao.Proc_10_18` (`0049EC60`) | `0049EEA7 LEA EDX,[EBP - 0x28]` | `MOV ECX,0x4dc038` | `0049EEAF __vbaVarMove` |
+| `004D8957` | `frmSorteioRandomico.Proc_15_48` (`004D7D70`) | `004D8954 LEA EDX,[EBP - 0x30]` | `MOV ECX,0x4dc038` | `004D895C __vbaVarMove` |
+
+Resultado: 9/9 contextos adjacentes apresentam o mesmo padrão local: `LEA EDX,[EBP - n]`, `MOV ECX,0x4dc038` e chamada resolvida para `MSVBVM60.DLL!__vbaVarMove`. Os slots locais são `-0x20` (seis ocorrências), `-0x24`, `-0x28` e `-0x30` (uma ocorrência cada). A diferença de deslocamento não identifica tipo, significado ou direção semântica da transferência. Não se inspecionou o conteúdo de `004DC038`.
+
+Integridade: SHA-256 do PE antes e depois idêntico: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`; tamanho 909.312 bytes. Workflow e upload do artefato concluídos com sucesso.
