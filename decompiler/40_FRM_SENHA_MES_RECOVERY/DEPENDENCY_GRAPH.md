@@ -1,0 +1,89 @@
+# Grafo de dependências — frmSenhaMes / basSenhaMes / RotinasSQL / DBBINGO
+
+## Visão geral
+
+```mermaid
+flowchart TD
+  subgraph UI["frmSenhaMes.frm — interface"]
+    FL["Form_Load (00490700)"]
+    OK["cmdOK_Click (004902C0)"]
+    T["Tentativa (public Integer)"]
+    TXT["txtSenha.Text"]
+    FL --> T
+    TXT --> OK
+  end
+
+  subgraph MOD["basSenhaMes.bas — módulo de senha"]
+    P0["Proc_8_0 (00489B40)"]
+    P1["Proc_8_1 (0048D1E0)"]
+    P2["Proc_8_2 (0048D730)"]
+    P3["Proc_8_3 (0048DDD0)"]
+    P4["Proc_8_4 (0048F4B0)"]
+    P5["Proc_8_5 (0048F850)"]
+    P6["Proc_8_6 (0048FEA0)"]
+    SQL["ADO/Recordset — late-bound calls"]
+    TAB["_TabCod"]
+    KEY["Chave = Cd_Meta"]
+    LAST["ULTIMO"]
+    P0 --> P6
+    P0 --> P1
+    P0 --> P4
+    P0 --> P2
+    P2 --> P3
+    P3 --> P5
+    P0 --> SQL
+    SQL --> TAB
+    TAB --> KEY
+    TAB --> LAST
+  end
+
+  subgraph ROT["RotinasSQL.bas — módulo distinto"]
+    R0["Proc_3_0 (00481A90)"]
+    R1["Proc_3_1 (004833F0)"]
+    R2["Proc_3_2 (00483880)"]
+    DE["DataEnvironment / coleção de controles"]
+    TAG["Tag / ISGDATA"]
+    R0 --> DE
+    R1 --> DE
+    R2 --> DE
+    DE --> TAG
+  end
+
+  subgraph DB["DBBINGO — evidência de catálogo"]
+    MDF["dbBingo.mdf — metadata-only audit"]
+    CAT["177 tabelas / 1.279 colunas"]
+    UNKNOWN["_TabCod: presença no catálogo não demonstrada neste subset"]
+    MDF --> CAT
+    CAT -.-> UNKNOWN
+  end
+
+  OK -. "texto transferido para global 004DC180; fluxo completo não provado" .-> P0
+  SQL -. "consulta observada no código; execução não observada" .-> DB
+  ROT -. "nenhuma chamada direta cruzada demonstrada" .-> MOD
+```
+
+## Arestas e nível de confiança
+
+| Origem | Destino | Evidência | Classificação |
+|---|---|---|---|
+| `Form_Load` | `Tentativa` | leitura do campo do objeto Form em offset `+34h`; título condicional | Alta, estrutura |
+| `cmdOK_Click` | `txtSenha.Text` | chamada de getter no controle e movimentação da BSTR | Alta, instrução |
+| `cmdOK_Click` | global `004DC180` | `__vbaStrMove` recebe a BSTR obtida do controle | Alta, instrução |
+| `Proc_8_0` | `Proc_8_6` | CALL direto em `0048FEA0` | Confirmada, fluxo estático |
+| `Proc_8_0` | `Proc_8_1` | CALL direto em `0048D1E0` | Confirmada, fluxo estático |
+| `Proc_8_0` | `Proc_8_4` | CALL direto em `0048F4B0` | Confirmada, fluxo estático |
+| `Proc_8_0` | `Proc_8_2` | CALL direto em `0048D730` | Confirmada, fluxo estático |
+| `Proc_8_2` | `Proc_8_3` | CALL direto em `0048DDD0` | Confirmada, fluxo estático |
+| `Proc_8_3` | `Proc_8_5` | CALL direto em `0048F850` | Confirmada, fluxo estático |
+| `Proc_8_0` | `_TabCod` | string literal e construção de SQL no corpo; `WHERE Chave = 'Cd_Meta'` | Alta, evidência estática |
+| `Proc_8_0` | `Chave`, `ULTIMO` | descritores/strings de campo em operações Variant/ADO | Alta, evidência estática |
+| `RotinasSQL` | `DataEnvironment` | enumeração de coleção e acesso a `Tag`, filtro `ISGDATA` | Alta, estrutura |
+| `RotinasSQL` | `basSenhaMes` | nenhum CALL direto entre os três procedimentos listados e os sete procedimentos de senha | Não demonstrada |
+| `basSenhaMes` | DBBINGO físico | query e nomes de campos observados; sem trace dinâmico/ligação de conexão comprovada | Hipótese de integração |
+
+## Limitações do grafo
+- As arestas de CALL são estáticas e não provam que um caminho foi executado.
+- As chamadas por vtable/IDispatch não foram convertidas em nomes de métodos sem contrato de TypeInfo correspondente.
+- O texto transferido para `004DC180` é um dado global; o seu consumidor e a ordem temporal de consumo precisam de xref adicional.
+- `RotinasSQL.bas` é uma unidade diferente: três procedimentos `Proc_3_0`, `Proc_3_1`, `Proc_3_2`; o trecho recuperado opera sobre DataEnvironment/coleção de controles e tags. Não foi encontrada referência textual a `_TabCod`, `Cd_Meta` ou `ULTIMO` nesse arquivo.
+- Não desenhar uma aresta direta RotinasSQL → basSenhaMes enquanto não houver CALL, xref de global ou contrato runtime comprovado.
