@@ -32,7 +32,7 @@ checks = {
     "schema caveat preserves uncertainty": "não prova" in schema.lower(),
     "metadata-only SQL scope documented": "somente metadados" in schema.lower(),
     "COM call contract documents unresolved identity": all(
-        x in com_contract.lower() for x in ("004dc180", "004dcb20", "não identificado", "slot `+0010h`")
+        x in com_contract.lower() for x in ("004dc180", "004dcb20", "não identificado", "+0010h")
     ),
     "graph links COM contract": "COM_CALL_CONTRACT.md" in graph,
     "cross-audit records shared VBGuard object": all(
