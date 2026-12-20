@@ -31,10 +31,11 @@ checks = {
     "graph labels unproven integration": "não demonstrada" in graph.lower(),
     "schema caveat preserves uncertainty": "não prova" in schema.lower(),
     "metadata-only SQL scope documented": "somente metadados" in schema.lower(),
-    "COM call contract documents unresolved identity": all(
-        x in com_contract.lower() for x in ("004dc180", "004dcb20", "não identificado", "+0010h")
+    "COM contract resolves VBGlobal and preserves pending Unload signature": all(
+        x in com_contract.lower() for x in ("004dc180", "004dcb20", "vb6.vbglobal", "get_app", "unload(object)", "comdef")
     ),
     "graph links COM contract": "COM_CALL_CONTRACT.md" in graph,
+    "graph distinguishes VBGlobal Unload candidate": "provável Unload(Me)" in graph,
     "cross-audit records shared VBGuard object": all(
         x in checkpoint for x in ("004DCB20", "frmVBGuard.frm", "modVBGuard.bas")
     ),
