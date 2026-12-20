@@ -11,6 +11,9 @@ Nenhum caso usa senha real, banco real, conexão ADO, credencial ou executável 
 | UI-05 | Tentativa padrão | Abrir com Tentativa=0 ou 1 | Caption permanece Senha do Mês | Declarado no scaffold |
 | UI-06 | Tentativa superior a um | Definir Tentativa=3 antes de carregar o formulário | Caption recebe sufixo (3ª tentativa) | Declarado no scaffold |
 | UI-07 | Preservação do campo | Verificar Form_Load | Tentativa não é zerada pelo evento | Revisão estática |
+| META-01 | Nome da propriedade | Inspecionar Proc_9_2 | Campo de metadados nomeado Tentativa | Revisão estática |
+| META-02 | Referência do campo | Inspecionar descritor Variant | Referência ao campo da instância em +0x34 | Revisão estática |
+| META-03 | Transferência do array | Inspecionar sequência rtcArray / __vbaVarMove | Array transferido para 004DC038; scaffold não implementa persistência | Revisão estática |
 | MOCK-01 | Adaptador desconectado | Confirmar qualquer texto sintético | smNotConfigured; aviso informativo | Declarado no scaffold |
 | MOCK-02 | Limpeza da entrada | Confirmar texto sintético | campo e variável local limpos após chamada | Declarado no scaffold |
 | DB-01 | Sem conexão | Abrir/confirmar | nenhuma conexão SQL/ADO é iniciada | Revisão estática |
@@ -20,7 +23,7 @@ Nenhum caso usa senha real, banco real, conexão ADO, credencial ou executável 
 
 ## Evidência de origem da interface
 
-A geometria e propriedades foram transcritas da fonte original exportada (blob SHA e38dec5408b03b7ed44fd5655a95d02c7be34db7). O evento original Form_Load compara o campo Tentativa com 1 e, quando maior, monta o título Senha do Mês (nª tentativa). O scaffold reproduz apenas esse comportamento de apresentação; não reproduz o restante do fluxo de tratamento de erros/telemetria nem qualquer lógica de autenticação.
+A geometria e propriedades foram transcritas da fonte original exportada (blob SHA e38dec5408b03b7ed44fd5655a95d02c7be34db7). O evento original Form_Load compara o campo Tentativa com 1 e, quando maior, monta o título Senha do Mês (nª tentativa). O scaffold reproduz apenas esse comportamento de apresentação; não reproduz o restante do fluxo de tratamento de erros/telemetria nem qualquer lógica de autenticação. A estrutura de metadados de Proc_9_2 está descrita separadamente em FORM_STATE_METADATA.md e não é executada pelo scaffold.
 
 ## Critérios de aceite
 
