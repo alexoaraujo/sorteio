@@ -20,6 +20,7 @@ Separar a interface VB6 do adaptador de persistência/validação, preservar as 
 - COM_CALL_CONTRACT.md: fronteira COM de cmdOK_Click, com contrato VBGlobal identificado.
 - CROSS_AUDIT_CHECKPOINT.md: xrefs com VBGuard, cobertura real de tradução e limites da evidência DBBINGO.
 - PROCEDURE_CROSS_REFERENCE.md: inventário dos dez procedimentos e chamadas diretas observadas.
+- FORM_STATE_METADATA.md: evidência estática da propriedade Tentativa e da estrutura Variant criada por Proc_9_2.
 - SCHEMA_AND_SQL_EVIDENCE.md: cruzamento com SQL e catálogo DBBINGO.
 - TEST_MATRIX.md: casos sintéticos e critérios de aceite.
 
@@ -28,6 +29,8 @@ Separar a interface VB6 do adaptador de persistência/validação, preservar as 
 A fonte original confirma: ScaleMode=1, AutoRedraw=False, FontTransparent=True, BorderStyle=3 (Fixed Dialog), LinkTopic="Form1", sem botões Max/Min, ClientLeft=45, ClientTop=330, ClientWidth=3255, ClientHeight=1050, ShowInTaskbar=False e StartUpPosition=2 (CenterScreen). O botão cmdOK tem Default=True, TabIndex 1 e geometria 2400/600/735/375; txtSenha tem TabIndex 0 e geometria 120/120/3015/375.
 
 O Form_Load exportado não zera Tentativa: compara o campo com 1 e, se maior, altera apenas o Caption para incluir o número da tentativa. O scaffold agora preserva esse contrato de apresentação, sem reconstruir tratamento de erro ou telemetria.
+
+O inventário de estado identifica `Proc_9_2` como construtor de um Variant array com a propriedade `Tentativa`, referenciada no campo da instância em `+0x34` e transferida à global `004DC038`. Esse fluxo está documentado apenas como metadado; não foi reproduzido como persistência no scaffold.
 
 ## Limites de segurança e fidelidade
 1. O código original contém lógica de senha mensal e identificadores de rotina criptográfica/geração. Este pacote não reproduz algoritmo de senha, gerador de credenciais, cálculo de chave, nem caminho de aceitação.
