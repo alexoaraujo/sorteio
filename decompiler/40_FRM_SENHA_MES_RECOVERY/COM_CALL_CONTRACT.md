@@ -111,3 +111,10 @@ O membro separado em `vtable+0x14` usado por VBGuard permanece `VB6.VBGlobal::Ap
 A TypeLib identifica a coclasse `Global` com CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5`, cuja interface default é VBGlobal. A análise pública da vtable confirma a mesma dupla CLSID/IID. Entretanto, sem ler os ponteiros e GUIDs concretos referenciados pelo descritor `00419C8C` do executável Sorteio, não atribuir automaticamente esse CLSID à instância específica criada por `__vbaNew2`. O CLSID da coclasse VB6 Global está identificado; o vínculo binário exato do descritor do Sorteio ainda precisa de readback de dados.
 
 Essa confirmação externa não modifica os fatos do fluxo de UI: `cmdOK_Click` obtém a BSTR do controle e transfere-a para `004DC180`, depois chama `VBGlobal.Unload(Me)`. O consumidor estático conhecido da global `004DC180` continua em `basSenhaMes.Proc_8_2`. Não se atribui semântica à BSTR nem ao procedimento consumidor.
+
+
+## Confirmação local do CLSID/IID pelo descritor COMDEF
+
+O readback estático Ghidra [50675145364](https://github.com/alexoaraujo/sorteio/actions/runs/50675145364), artefato ID `17385154878`, exportou 80 bytes em `00419C60–00419CAF`. Os DWORDs little-endian em `00419C8C`, `00419C90` e `00419C94` são, respectivamente, `2`, `00419C6C` e `00419C7C`. Os dados apontados são o CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e o IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`. Portanto, o descritor COMDEF concreto do executável referencia a coclasse VB6 Global e a interface `VB6.VBGlobal`; a atribuição anteriormente pendente está confirmada por bytes do próprio PE.
+
+Com a IDL/vtable já cruzada, `frmSenhaMes.cmdOK_Click` usa `VB6.VBGlobal::Unload([in] IDispatch* object)` no slot `+0x10`, passando `Me`. Em VBGuard, `+0x14` é `App()` / `get_App`. Isso é ciclo de vida/descarga do formulário, não validação de senha. A instância COM identificada não fornece evidência de equivalência funcional nem autoriza reconstruir rotinas de credenciais. O PE permaneceu íntegro (909.312 bytes; SHA-256 antes/depois `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`).
