@@ -105,3 +105,17 @@ For `FUN_004ACC40`, the artifact contains one direct `CALL` to `00489B40` at `00
 ### Refinement of the anomalous incoming edge at `0040D88A`
 
 The raw TSV row has an empty `containing_function` field for the source at `0040D88A`, and the decoded instruction mnemonic is `JMP`; its destination is `004902C0`. Therefore the source is not assigned to any function by the current Ghidra analysis, and the edge is not a normal in-function callsite. This strengthens the classification as an unresolved transfer/stub candidate, but does not by itself prove a thunk. The follow-up readback adds instruction bytes, rendered operands, flow type and fall-through context so the transfer can be classified from machine-level evidence.
+
+
+### Instruction-class distribution for selected `004DCB20` users
+
+The first artifact's address-only rows show consistent instruction/reference categories across four known callers:
+
+| Function | References | `CMP` | `PUSH` | `MOV` | READ | DATA |
+|---|---:|---:|---:|---:|---:|---:|
+| `RotinasSQL.Proc_3_2` (`00483880`) | 30 | 6 | 6 | 18 | 12 | 18 |
+| `frmSenhaMes.cmdOK_Click` (`004902C0`) | 5 | 1 | 1 | 3 | 2 | 3 |
+| `modVBGuard.Proc_16_0_4D89D0` (`004D89D0`) | 5 | 1 | 1 | 3 | 2 | 3 |
+| `FUN_004ACC40` (`004ACC40`) | 5 | 1 | 1 | 3 | 2 | 3 |
+
+These counts characterize only instruction mnemonics and Ghidra reference categories at the listed addresses. They do not establish the meaning of the global, the object interface, or the purpose of any caller.
