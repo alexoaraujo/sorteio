@@ -90,7 +90,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
     }
 
 
-    private void writeInstructionContext(Address address) {
+    private void writeInstructionContext(Address address) throws Exception {
         Instruction ins = currentProgram.getListing().getInstructionAt(address);
         if (ins == null) return;
         Function owner = currentProgram.getFunctionManager().getFunctionContaining(address);
