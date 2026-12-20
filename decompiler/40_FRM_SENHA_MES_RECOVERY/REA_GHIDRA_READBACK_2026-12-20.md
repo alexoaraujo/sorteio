@@ -154,3 +154,26 @@ O segundo artefato inclui `instruction-context.tsv`, `references.tsv`, `function
 A execução anterior `50665378812` falhou na etapa de readback direcionado, mas a verificação final confirmou o hash do PE original inalterado. O run subsequente `50665467642` executou o readback atualizado com sucesso e é a fonte válida para o contexto de instruções descrito acima. A falha anterior não invalida o artefato de sucesso nem altera o resultado de integridade.
 
 O workflow de scaffold do PR #19 também concluiu com sucesso nos runs `50665616827` e `50665611576`. São gates estáticos do scaffold, não build VB6, execução do executável original ou teste de equivalência.
+
+
+## Terceira leitura: contexto de instrução dos 115 xrefs de 004DCB20
+
+Foi inspecionado o instruction-context.tsv do artefato rea-ghidra-senhames-50665467642 e cruzado com todas as linhas de references.tsv cujo alvo é 004DCB20.
+
+- Total: 115 referências de entrada, em 14 funções.
+- Cobertura do contexto: 115/115 endereços de origem têm uma linha em instruction-context.tsv.
+- Em dez funções aparece um motivo recorrente de cinco referências: CMP [004DCB20],0; PUSH 004DCB20; duas instruções MOV que copiam o endereço global para armazenamento local; e uma instrução MOV de leitura indireta ([EDX], [ECX] ou [EAX], conforme a função).
+- As dez funções com esse grupo são 0047D3E0, 00483880, 004902C0, 00494A40, 004ACC40, 004B4F50, 004B6F90, 004CD2C0, 004CDC20 e 004D89D0.
+- 004D96F0 tem seis referências; 004D9B60, 004DA2B0 e 004DA630 têm três cada, com combinações parciais de CMP, PUSH e MOV.
+
+### Leitura técnica limitada
+
+A repetição de teste de nulidade, passagem do endereço global, cópia local e leitura indireta é compatível com um padrão compartilhado de acesso/inicialização/referência a objeto ou estado global. O dado não determina sozinho se todos os pontos executam a mesma rotina auxiliar, qual é a classe concreta, nem o significado de cada consumidor. Não atribuir a 004DCB20 o rótulo de autenticação ou de objeto de senha.
+
+### Contexto confirmado de 004DC180
+
+- 004903C2: MOV ECX,0x4dc180, no handler FUN_004902c0.
+- 0048D7E2: MOV ECX,0x4dc180, em FUN_0048d730.
+- 0048D9B3: MOV EDX,dword ptr [0x004dc180], em FUN_0048d730.
+
+Isso distingue a passagem do endereço global da leitura de seu conteúdo. Proc_8_2 continua sendo consumidor estático confirmado; a semântica do conteúdo e das chamadas subsequentes permanece fora do escopo.
