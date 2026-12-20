@@ -203,3 +203,28 @@ O inventário `02_CODIGO_RECUPERADO/COM/TYPELIBS.md` lista bibliotecas recuperad
 ### Correção do grafo
 
 O consumidor estático da global `004DC180` permanece `basSenhaMes.Proc_8_2`, confirmado pelo mapa PE absoluto. O grafo deve ser lido em conjunto com as três chamadas diretas de `Proc_8_0` acima. Nenhuma semântica interna de credenciais foi reconstruída ou registrada.
+
+
+## 19. Execução REA + Ghidra 12.2 e validação dos xrefs — 20/12/2026
+
+Workflow: `REA-Sorteio-SenhaMes-Ghidra.yml`; run `50664494123`; resultado `success`. Artifact `rea-ghidra-senhames-50664494123`.
+
+### Integridade e reconhecimento de funções
+- REA 7.1.0 e provedor Ghidra 12.2 verificados com sucesso.
+- PE analisado: x86, base `0x400000), 909.312 bytes.
+- SHA-256 antes/depois: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`; cópia de trabalho validada por `cmp`.
+- Ghidra reconheceu as seis entradas de função solicitadas: `00489B40`, `0048D730`, `0048DDD0`, `004902C0`, `00490700) e `00490AB0`.
+- Resumo REA: 5 segmentos, 317 funções definidas e 2.443 strings definidas. A cobertura de descoberta é explicitamente `unknown`; os totais não provam completude.
+
+### Xrefs corroborados e novos
+- Ghidra confirmou chamadas de `Proc_8_0` para `Proc_8_2` em `0048A9D9`, `0048B806) e `0048C437`.
+- Confirmou `Proc_8_2 → Proc_8_3` em `0048D794`.
+- Confirmou a referência de entrada adicional para `Proc_8_0) em `004AD7B5`, originada em `FUN_004acc40`. Trata-se de nova dependência externa estática, não presente no grafo local anterior.
+- Uma referência para `frmSenhaMes.cmdOK_Click` em `0040D88A` foi classificada como `UNCONDITIONAL_CALL`, mas a instrução fonte é `JMP`. Permanece aresta anômala/candidata a thunk; não tratá-la como chamada convencional.
+- As três referências à global `004DC180` foram reproduzidas exatamente: `004903C2` no handler do formulário, `0048D7E2` e `0048D9B3` em `Proc_8_2`. O fluxo de dados previamente documentado fica corroborado independentemente pelo Ghidra.
+- `004DCB20` tem referências em diversas funções do executável (incluindo `00483880`, `004ACC40`, `004B4F50`, `004B6F90`, `004CD2C0`, `004CDC20), confirmando um cluster global mais amplo. Isso não determina identidade, ownership ou semântica COM; slot `VBGlobal+0x10` segue sem confirmação formal.
+
+### Artefatos e limites
+O relatório detalhado `REA_GHIDRA_READBACK_2026-12-20.md` registra os intervalos de função, referências, hash, limitações e classificação de evidência. O artifact contém `functions.tsv`, `references.tsv`, `rea-overview.json), `ghidra.log` e arquivos de integridade.
+
+A análise foi estática. Não houve execução do programa, tentativa de autenticação, consulta SQL ou acesso a valores de `_TabCod.ULTIMO`. O executável original e o banco permaneceram inalterados. O inventário REA informa cobertura desconhecida; ausência de referência no relatório não prova ausência no PE.
