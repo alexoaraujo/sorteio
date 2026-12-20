@@ -369,3 +369,10 @@ O workflow estático do PR para o novo head deve ser consultado após a gravaç�
 A revisão do artefato 50669245552 mostrou que os 1.133 destinos COMPUTED_CALL aparecem como endereços EXTERNAL numéricos, não como símbolos legíveis. O readback anterior também não gravava o contexto de todos os callsites OUT. A documentação agora registra essas limitações e a distribuição por função no relatório REA.
 
 O script Ghidra foi ampliado na branch decompiler (commit bc8bba69724a04759a06e98c1f62c2b9daaf5c50) para exportar contexto CALL/JMP OUT e um novo TSV com metadados ExternalLocation (biblioteca, label e nome importado original, quando resolvidos). A próxima execução deve validar a compatibilidade da API Ghidra e a utilidade dos metadados. Até lá, os IDs EXTERNAL permanecem sem atribuição semântica. Nenhuma lógica de credenciais foi reconstruída.
+
+
+## 26. Fechamento da resolução ExternalLocation — 20/12/2026
+
+A execução corrigida [50672360388](https://github.com/alexoaraujo/sorteio/actions/runs/50672360388) concluiu com sucesso. O erro anterior de tipo (`Address` em vez de `Symbol`) foi corrigido no commit `405033cd08c2da5ef63b00c2b23e900d2997e21a`. O artefato `rea-ghidra-senhames-50672360388` (ID `17384681986`) apresenta 1.133 destinos COMPUTED_CALL resolvidos para `MSVBVM60.DLL`, com 1.133/1.133 contextos de CALL. Foram observados 91 rótulos distintos; 1.028 referências possuem label simbólico e 105 estão identificadas apenas por ordinal (22 ordinais distintos). `original_import_name` está vazio em todas as linhas.
+
+Conclusão: o conjunto de chamadas indiretas deste recorte é atribuído ao runtime VB6, não a 1.133 métodos COM ou chamadas internas do projeto. Ordinais permanecem sem atribuição semântica. As sete arestas diretas entre funções-alvo não mudam. PE preservado: 909.312 bytes e SHA-256 antes/depois `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`. Não houve leitura de dados SQL, pseudocódigo ou interpretação de credenciais.
