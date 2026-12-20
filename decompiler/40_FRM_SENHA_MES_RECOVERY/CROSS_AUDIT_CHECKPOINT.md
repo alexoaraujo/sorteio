@@ -228,3 +228,14 @@ Workflow: `REA-Sorteio-SenhaMes-Ghidra.yml`; run `50664494123`; resultado `succe
 O relatório detalhado `REA_GHIDRA_READBACK_2026-12-20.md` registra os intervalos de função, referências, hash, limitações e classificação de evidência. O artifact contém `functions.tsv`, `references.tsv`, `rea-overview.json), `ghidra.log` e arquivos de integridade.
 
 A análise foi estática. Não houve execução do programa, tentativa de autenticação, consulta SQL ou acesso a valores de `_TabCod.ULTIMO`. O executável original e o banco permaneceram inalterados. O inventário REA informa cobertura desconhecida; ausência de referência no relatório não prova ausência no PE.
+
+
+## 20. Quantificação do cluster `004DCB20` e refinamento do JMP de entrada
+
+A recontagem direta do `references.tsv` do run REA/Ghidra `50664494123` encontrou 115 referências à global `004DCB20` distribuídas em 14 funções. O maior grupo está em `RotinasSQL.Proc_3_2` (`00483880`), com 30 referências; `frmSenhaMes.cmdOK_Click` e `modVBGuard.Proc_16_0_4D89D0` têm cinco cada. `FUN_004ACC40` também tem cinco referências à global e contém a chamada direta para `Proc_8_0` em `004AD7B5`.
+
+Isso estabelece uma ligação estática entre `RotinasSQL.Proc_3_2` e o cluster global compartilhado, sem provar uma chamada entre `RotinasSQL` e `basSenhaMes`.
+
+A referência de entrada em `0040D88A` para `cmdOK_Click` tem instrução `JMP` e nenhum proprietário de função reconhecido no TSV original. Assim, a origem está fora de uma função identificada pelo Ghidra; permanece transferência/stub candidato, não chamada convencional confirmada.
+
+Uma segunda execução REA/Ghidra foi preparada para ampliar o readback a `004ACC40` e `0040D88A`, exportando bytes, operandos, tipo de fluxo e fall-through em `instruction-context.tsv`. A execução está em andamento; os dados adicionais ainda não são considerados evidência até a conclusão e inspeção do artefato.
