@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Static, offline checks for the frmSenhaMes recovery scaffold."""
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent
+form = (ROOT / "frmSenhaMes.frm").read_text(encoding="utf-8")
+module = (ROOT / "basSenhaMes.bas").read_text(encoding="utf-8")
+project = (ROOT / "frmSenhaMes.vbp").read_text(encoding="utf-8")
+graph = (ROOT / "DEPENDENCY_GRAPH.md").read_text(encoding="utf-8")
+schema = (ROOT / "SCHEMA_AND_SQL_EVIDENCE.md").read_text(encoding="utf-8")
+
+checks = {
+    "form name and controls": all(x in form for x in (
+        "Begin VB.Form frmSenhaMes", "Begin VB.TextBox txtSenha",
+        "Begin VB.CommandButton cmdOK", 'Caption = "Senha do Mês"'
+    )),
+    "public attempt field": "Public Tentativa As Integer" in form,
+    "form uses mock adapter": "SenhaMes_SubmitMock" in form,
+    "input cleared after mock call": "txtSenha.Text = vbNullString" in form,
+    "mock always not configured": "SenhaMes_SubmitMock = smNotConfigured" in module,
+    "no database provider in scaffold": not any(
+        token.lower() in (form + module).lower()
+        for token in ("adodb", "connectionstring", "recordset", "createobject")
+    ),
+    "project includes both VB6 sources": all(
+        x in project for x in ("Form=frmSenhaMes.frm", "Module=basSenhaMes; basSenhaMes.bas")
+    ),
+    "graph labels unproven integration": "não demonstrada" in graph.lower(),
+    "schema caveat preserves uncertainty": "não prova" in schema.lower(),
+    "metadata-only SQL scope documented": "somente metadados" in schema.lower(),
+}
+
+failed = [name for name, ok in checks.items() if not ok]
+for name, ok in checks.items():
+    print(f"{'PASS' if ok else 'FAIL'}: {name}")
+if failed:
+    print(f"{len(failed)} check(s) failed", file=sys.stderr)
+    raise SystemExit(1)
+print(f"PASS: {len(checks)} offline scaffold checks")
