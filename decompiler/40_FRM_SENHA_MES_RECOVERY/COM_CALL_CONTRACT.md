@@ -81,3 +81,15 @@ A revisão do inventário de COM e dos callsites originais refina a conclusão a
 Consequência para o fluxo: cmdOK_Click lê txtSenha.Text, move a BSTR para 004DC180 e em seguida chama o membro global compatível com Unload(Me). Isso **não demonstra validação de senha**. O consumidor posterior da BSTR 004DC180 continua sem xref comprovado. A chamada +0014h em VBGuard é get_App e deve ser documentada separadamente da chamada +0010h do formulário.
 
 A correção não altera o escopo de segurança: não reconstruir nem testar a lógica de senha, não consultar ULTIMO, e não inferir o conteúdo de 004DC180.
+
+## Xref de dados de `004DC180` — consumidor estático localizado
+
+A varredura dos mapas PE em `decompiler/vb decompiler/REFERENCIAS/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_A_2.txt` encontrou referências no mesmo fluxo:
+
+- `frmSenhaMes.cmdOK_Click`, entrada `004902C0`, instrução `004903C2`: carrega o endereço global `004DC180` em `ECX` antes da chamada helper em `004903C7`. A análise de fluxo já registrada identifica essa etapa como transferência da BSTR obtida do controle.
+- `basSenhaMes.Proc_8_2`, entrada `0048D730`, instrução `0048D7E2): carrega o endereço `004DC180` em `ECX) e chama helper em `0048D7E7`.
+- Na mesma rotina, instrução `0048D9B3): lê o conteúdo apontado pela global (`mov EDX,[004DC180]`); em seguida prepara argumentos e chama o helper em `0048D9BE`.
+
+**Conclusão limitada:** `Proc_8_2` é consumidor estático confirmado da global `004DC180`; não é mais correto dizer que nenhum consumidor foi localizado. O contrato desta auditoria termina na existência do fluxo UI → global → `Proc_8_2). Não se atribui semântica à chamada interna, não se reconstrói o processamento de credenciais e não se infere que a chamada COM `VBGlobal+0x10` realize validação. Não consultar `ULTIMO) nem reproduzir valores da BSTR.
+
+O inventário de xrefs diretos REL32 não capturou essa relação porque a referência é um acesso absoluto a dado codificado no fluxo de instruções; por isso a confirmação veio da inspeção dos bytes/mapa PE, não de uma linha nos CSVs `XREF_REL32_A/B`.
