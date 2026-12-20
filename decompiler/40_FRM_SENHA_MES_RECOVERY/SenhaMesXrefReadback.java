@@ -102,9 +102,9 @@ public class SenhaMesXrefReadback extends GhidraScript {
                         for (int i = 0; i < stateOperands.length; i++) {
                             stateOperands[i] = i < stateIns.getNumOperands() ? clean(stateIns.getDefaultOperandRepresentation(i)) : "";
                         }
-                        procStateOut.println(stateIns.getAddress() + "\\t" + stateBytes + "\\t" +
-                            clean(stateIns.getMnemonicString()) + "\\t" + clean(stateIns.toString()) + "\\t" +
-                            String.join("\\t", stateOperands));
+                        procStateOut.println(stateIns.getAddress() + "\t" + stateBytes + "\t" +
+                            clean(stateIns.getMnemonicString()) + "\t" + clean(stateIns.toString()) + "\t" +
+                            String.join("\t", stateOperands));
                     }
                 }
                 if (function != null && function.getBody() != null) {
