@@ -39,6 +39,9 @@ checks = {
     ),
     "graph links COM contract": "COM_CALL_CONTRACT.md" in graph,
     "graph distinguishes VBGlobal Unload candidate": "provável Unload(Me)" in graph,
+    "global 004DC180 consumer is statically localized": all(
+        x in (graph + com_contract).lower() for x in ("0048d7e2", "0048d9b3", "proc_8_2", "004dc180")
+    ),
     "cross-audit records shared VBGuard object": all(
         x in checkpoint for x in ("004DCB20", "frmVBGuard.frm", "modVBGuard.bas")
     ),
