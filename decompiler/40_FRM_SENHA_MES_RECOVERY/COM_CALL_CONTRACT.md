@@ -78,7 +78,7 @@ A revisão do inventário de COM e dos callsites originais refina a conclusão a
 
 **Interpretação:** a interface receptora é VB6.VBGlobal, e não uma classe de autenticação desconhecida. O membro +0010h é fortemente compatível com Unload(Object): o slot fica entre Load (+000Ch) e get_App (+0014h), e o argumento observado é o Form. Como a TypeLib completa de VB6.VBGlobal não está versionada neste pacote, registrar Unload como identificação de alta confiança, ainda pendente de confirmação direta da assinatura.
 
-Consequência para o fluxo: cmdOK_Click lê txtSenha.Text, move a BSTR para 004DC180 e em seguida chama o membro global compatível com Unload(Me). Isso **não demonstra validação de senha**. O consumidor posterior da BSTR 004DC180 continua sem xref comprovado. A chamada +0014h em VBGuard é get_App e deve ser documentada separadamente da chamada +0010h do formulário.
+Consequência para o fluxo: cmdOK_Click lê txtSenha.Text, move a BSTR para 004DC180 e em seguida chama o membro global compatível com Unload(Me). Isso **não demonstra validação de senha**. O consumidor estático da global foi localizado em basSenhaMes.Proc_8_2: a rotina recebe o endereço em 0048D7E2 e lê o conteúdo em 0048D9B3. A chamada +0014h em VBGuard é get_App e deve ser documentada separadamente da chamada +0010h do formulário.
 
 A correção não altera o escopo de segurança: não reconstruir nem testar a lógica de senha, não consultar ULTIMO, e não inferir o conteúdo de 004DC180.
 
