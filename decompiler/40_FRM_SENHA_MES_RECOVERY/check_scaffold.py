@@ -14,6 +14,7 @@ checkpoint = (ROOT / "CROSS_AUDIT_CHECKPOINT.md").read_text(encoding="utf-8")
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 tests = (ROOT / "TEST_MATRIX.md").read_text(encoding="utf-8")
 state_metadata = (ROOT / "FORM_STATE_METADATA.md").read_text(encoding="utf-8")
+original_form = (ROOT.parent / "02_CODIGO_RECUPERADO" / "frmSenhaMes.frm").read_text(encoding="utf-8")
 procedure_xref = (ROOT / "PROCEDURE_CROSS_REFERENCE.md").read_text(encoding="utf-8")
 
 checks = {
@@ -90,11 +91,15 @@ checks = {
     "Proc_9_2 is not mislabeled as a persistence event": all(
         x in state_metadata for x in ("não classificar", "ReadProperties", "WriteProperties", "PropertyBag")
     ),
+    "Proc_9_2 property-name literal occurs once in original export": original_form.count('; "Tentativa"') == 1,
+    "state metadata distinguishes the three Tentativa roles": all(
+        x in state_metadata for x in ("três aparições", "declaração", "string de apresentação", "literal de nome de propriedade")
+    ),
     "procedure cross-reference links state metadata": all(
         x in procedure_xref for x in ("FORM_STATE_METADATA.md", "004DC038", "Tentativa")
     ),
     "test matrix covers state metadata": all(
-        x in tests for x in ("META-01", "META-02", "META-03", "META-04")
+        x in tests for x in ("META-01", "META-02", "META-03", "META-04", "META-05")
     ),
 }
 
