@@ -239,3 +239,26 @@ Isso estabelece uma ligação estática entre `RotinasSQL.Proc_3_2` e o cluster 
 A referência de entrada em `0040D88A` para `cmdOK_Click` tem instrução `JMP` e nenhum proprietário de função reconhecido no TSV original. Assim, a origem está fora de uma função identificada pelo Ghidra; permanece transferência/stub candidato, não chamada convencional confirmada.
 
 Uma segunda execução REA/Ghidra foi preparada para ampliar o readback a `004ACC40` e `0040D88A`, exportando bytes, operandos, tipo de fluxo e fall-through em `instruction-context.tsv`. A execução está em andamento; os dados adicionais ainda não são considerados evidência até a conclusão e inspeção do artefato.
+
+
+## 21. Segunda execução REA/Ghidra — instruções e transferências do formulário
+
+O run `50665467642` (head `d5d43f5fc1500ea6d5f628f0e787abc734ced550`) concluiu com sucesso, incluindo o script de readback direcionado, a verificação de integridade do PE e o upload do artefato `rea-ghidra-senhames-50665467642`.
+
+O arquivo `instruction-context.tsv` confirmou:
+
+| Origem | Bytes | Instrução | Destino | Tipo de fluxo | Fall-through |
+|---|---|---|---|---|---|
+| `0040D88A` | `E9312A0800` | `JMP 004902C0` | `cmdOK_Click` | `CALL_TERMINATOR` | nenhum |
+| `0040D897` | `E9642E0800` | `JMP 00490700` | `Form_Load` | `CALL_TERMINATOR` | nenhum |
+| `0040D8A4` | `E907320800` | `JMP 00490AB0` | `Proc_9_2` | `CALL_TERMINATOR` | nenhum |
+
+Nenhuma das três origens foi atribuída a função reconhecida. Portanto, a referência que o gerenciador havia classificado como chamada para `cmdOK_Click` é, em nível de instrução, uma transferência incondicional por JMP, sem retorno/fall-through na origem. As três são classificadas como stubs de transferência / thunks candidatos; não são callsites convencionais. “Thunk” permanece qualificação candidata até que a estrutura completa de dispatch seja demonstrada.
+
+O mesmo artefato confirmou `FUN_004ACC40` com corpo `004ACC40–004ADCF4` e uma instrução `CALL` em `004AD7B5` para `00489B40`, adicionando a dependência externa `FUN_004ACC40 → basSenhaMes.Proc_8_0`.
+
+### Integridade e CI
+
+O SHA-256 do PE antes e depois da execução permaneceu `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` (909.312 bytes). A cópia temporária foi verificada; o arquivo original não foi alterado. O run anterior `50665378812` falhou na etapa direcionada, mas também concluiu a verificação de hash; a conclusão técnica usa o run subsequente bem-sucedido.
+
+Os workflows estáticos do PR #19, runs `50665616827` e `50665611576`, concluíram com sucesso. A validação cobre o scaffold e a documentação estática, não compila VB6, não executa o PE e não comprova equivalência funcional. O PR permanece Draft e não mesclado.
