@@ -53,7 +53,7 @@ flowchart TD
   subgraph DB["DBBINGO — evidência de catálogo"]
     MDF["dbBingo.mdf — metadata-only audit"]
     CAT["177 tabelas / 1.279 colunas"]
-    UNKNOWN["_TabCod: presença no catálogo completo ainda não demonstrada"]
+    UNKNOWN["_TabCod: existência confirmada pelo responsável; catálogo nominal independente pendente"]
     MDF --> CAT
     CAT -.-> UNKNOWN
   end
@@ -111,3 +111,8 @@ O inventário `COBERTURA_ARQUIVOS.csv` registra 7/7 procedimentos de `basSenhaMe
 - O consumidor e a ordem temporal do global `004DC180` ainda precisam de xref.
 - `RotinasSQL.bas` não é irrelevante ao programa: contém rotinas de DataEnvironment, formatação e controle de versão. Porém, não há evidência direta de que seus três procedimentos sejam chamados pelos sete procedimentos `Proc_8_*` de senha.
 - Não desenhar aresta direta RotinasSQL → basSenhaMes enquanto não houver CALL, xref de global ou contrato runtime comprovado.
+
+
+## Confirmação do esquema fornecida pelo responsável
+
+O responsável confirmou a tabela ` _TabCod` (sem espaço no identificador) e os campos `CHAVE` e `ULTIMO`, com a chave `Cd_Meta` e conteúdo mascarado (`***`). O grafo passa a tratar tabela/campos como confirmados por declaração; tipos, comprimento, nulabilidade e validação independente do catálogo permanecem pendentes. Nenhum valor real de `ULTIMO` foi consultado ou reproduzido.
