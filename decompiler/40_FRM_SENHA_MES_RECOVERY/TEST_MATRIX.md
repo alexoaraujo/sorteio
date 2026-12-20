@@ -64,3 +64,8 @@ O artefato `global-004DC038-context.tsv` contém nove linhas de contexto: as nov
 ## Evidência META-10 — matriz COM compartilhada
 
 A matriz `SHARED_VBGLOBAL_CALLSITE_AUDIT.md` registra 24 callsites observados em 13 procedimentos: seis no slot `+0x10` (Unload), 14 no slot `+0x14` (App/get_App) e quatro no slot `+0x18` (membro não identificado). A classificação é por contrato de interface e instruções de callsite; não atribui semântica funcional uniforme aos procedimentos nem representa cobertura global garantida. `FUN_004ACC40` permanece sem callsite de membro COM classificado no recorte.
+
+
+## Evidência META-11 — forma dos quatro callsites VBGlobal+0x18
+
+Readback estático dos quatro CALLs efetivos em `frmSorteioRandomico.frm`: `004CD36B`, `004CD902`, `004CDCCB`, `004CDF97`. Cada chamada usa a global `004DCB20`, slot `+0x18), e um ponteiro de saída; o objeto retornado é usado no slot `+0x7C`, com IID de verificação `0041E08C`. Os operandos imediatos observados são `0x0B` e `0x00`. Os endereços de verificação HRESULT foram diferenciados dos endereços CALL no relatório. O teste é documental/estático e não nomeia os membros nem interpreta os argumentos; não constitui teste runtime.
