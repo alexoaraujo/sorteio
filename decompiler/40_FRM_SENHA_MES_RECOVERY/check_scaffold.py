@@ -55,7 +55,7 @@ checks = {
         )
     ),
     "graph identifies confirmed VBGlobal lifecycle call": all(
-        x in graph for x in ("VB6.VBGlobal::Unload", "Unload(Me)", "não como autenticação")
+        x in graph for x in ("VB6.VBGlobal::Unload", "Unload(Me)", "ciclo de vida do formulário")
     ),
     "schema caveat preserves uncertainty": "não prova" in schema.lower(),
     "schema evidence records exact _TabCod DDL": all(
