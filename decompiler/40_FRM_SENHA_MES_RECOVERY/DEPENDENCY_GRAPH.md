@@ -302,3 +302,8 @@ O total de 105 referências permanece inalterado; apenas a identificação dos d
 O cruzamento dos labels de `computed-call-targets.tsv` com a tabela PE do runtime fixado confirma 91/91 labels distintos: 69 nomes simbólicos já apresentados pelo ExternalManager existem literalmente na tabela de exports e 22 ordinais foram resolvidos por ordinal. Assim, todas as 1.133 referências COMPUTED_CALL deste recorte têm export correspondente em `MSVBVM60.DLL`; nenhuma permanece sem correspondência. O campo `original_import_name` vazio continua sendo uma limitação documental. Ver seções 27 e 28 de `REA_GHIDRA_READBACK_2026-12-20.md`.
 
 Esta é uma reconciliação nominal do conjunto de chamadas externas, não prova de comportamento funcional nem de cobertura global do executável. Não altera o grafo de sete chamadas internas confirmadas.
+
+
+## Censo RTC por procedimento
+
+O relatório REA, seção 29, agora discrimina os exports `rtc*` por caller. No cluster `basSenhaMes`: `Proc_8_0` tem 21 chamadas RTC, `Proc_8_2` tem 3 e `Proc_8_3` tem 35; `frmSenhaMes.Proc_9_2` tem uma chamada a `rtcArray`. `cmdOK_Click` e `Form_Load` não têm chamadas aos 22 ordinais RTC neste recorte. `RotinasSQL.Proc_3_2` tem 22 chamadas RTC, incluindo uma referência a `rtcGetSetting`. É apenas inventário de dependências externas; não interpreta dados, parâmetros ou lógica de credenciais.
