@@ -411,3 +411,12 @@ Com os ordinais já resolvidos, foi possível separar as chamadas a exports `rtc
 Os três procedimentos `Proc_8_*` somam 59 referências RTC* no recorte; `frmSenhaMes.Proc_9_2` acrescenta uma referência a `rtcArray`. Os eventos `cmdOK_Click` e `Form_Load` não têm chamadas aos 22 ordinais RTC resolvidos neste artefato; suas chamadas externas observadas neste recorte são labels `__vba*`.
 
 O inventário não interpreta parâmetros, retornos ou efeito dessas rotinas sobre valores de credenciais. Ele serve somente para catalogar dependências externas e priorizar a futura tradução estrutural segura. A cobertura global REA permanece desconhecida.
+
+
+## 30. Confirmação formal do membro VB6.VBGlobal no callsite cmdOK_Click
+
+A hipótese anterior sobre `vtable+0x10` foi resolvida por evidência externa convergente. A IDL publicada para VB6.OLB define `VBGlobal : IUnknown` com IID `FCFB3D22-A0FA-1068-A738-08002B3371B5` e métodos em ordem `Load(IDispatch*)`, `Unload(IDispatch*)`, `App(App**)`; isso produz offsets `+0x0C`, `+0x10`, `+0x14` após os três slots IUnknown. A vtable publicada de `CVBApplication` confirma os mesmos nomes/offsets e identifica CLSID da coclasse Global como `FCFB3D23-A0FA-1068-A738-08002B3371B5` e IID VBGlobal como `FCFB3D22-A0FA-1068-A738-08002B3371B5`. Fontes: https://gist.github.com/wqweto/2ed92644768663e3e218333747d4ae1a e https://sandsprite.com/blogs/index.php?pid=498&uid=7&year=all.
+
+No Sorteio, `frmSenhaMes.cmdOK_Click` chama `vtable+0x10` passando o Form e verifica o HRESULT contra o IID VBGlobal. A assinatura formal corresponde a `VB6.VBGlobal::Unload([in] IDispatch* object)`; portanto, a identificação de `Unload(Me)` passa de hipótese de alta confiança a **confirmada pelo contrato IDL e pelo layout da vtable**. O slot separado `+0x14` em VBGuard é `App()` / `get_App`.
+
+A coclasse Global tem CLSID público `FCFB3D23-A0FA-1068-A738-08002B3371B5`, mas o vínculo específico entre esse CLSID e o descritor `00419C8C` do Sorteio ainda não foi confirmado pela leitura de seus ponteiros/dados. Não confundir CLSID da coclasse com IID nem com o endereço do descritor COMDEF. A chamada Unload não demonstra validação de credenciais.
