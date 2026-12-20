@@ -62,3 +62,33 @@ Nos três corpos, os CALLs diretos observados são runtime VB, `004ADD10` em Pro
 ## Metadados de estado — Proc_9_2
 
 O procedimento exporta a propriedade `Tentativa` como entrada de um Variant array. O descritor do valor referencia o campo da instância em `arg_8 + 0x34`, correspondente ao campo público `Tentativa As Integer`, também acessado por `Form_Load`. A chamada `rtcArray` constrói o array e `__vbaVarMove` o transfere para a global `004DC038`. A documentação limita-se a nome, deslocamento, tipo de descritor e destino da transferência; não atribui ciclo de vida ou formato externo ao conteúdo da global. Ver [FORM_STATE_METADATA.md](FORM_STATE_METADATA.md).
+
+
+## Matriz cruzada ampliada — chamadas e referências compartilhadas (REA/Ghidra)
+
+O readback direcionado `50669245552` analisou 22 endereços, incluindo as 14 funções com referências de entrada à global `004DCB20`. Foram observadas 2.178 linhas de referência no TSV (257 IN e 1.921 OUT). As sete arestas abaixo são os destinos CALL/JMP resolvidos que coincidiram com as funções-alvo do recorte; a lista não deve ser lida como callgraph global completo.
+
+| Origem | Callsite | Tipo | Destino |
+|---|---:|---|---|
+| `basSenhaMes.Proc_8_0` | `0048A9D9` | CALL | `basSenhaMes.Proc_8_2` |
+| `basSenhaMes.Proc_8_0` | `0048B806` | CALL | `basSenhaMes.Proc_8_2` |
+| `basSenhaMes.Proc_8_0` | `0048C437` | CALL | `basSenhaMes.Proc_8_2` |
+| `basSenhaMes.Proc_8_2` | `0048D794` | CALL | `basSenhaMes.Proc_8_3` |
+| `Rotinas.Proc_14_13_4ACC40` / `Main` | `004AD7B5` | CALL | `basSenhaMes.Proc_8_0` |
+| `Rotinas.Proc_14_13_4ACC40` / `Main` | `004AD874` | CALL | `RotinasSQL.Proc_3_2` / `VersaoModulo` |
+| `modVBGuard.Proc_16_0_4D89D0` | `004D9018` | CALL | `modVBGuard.Proc_16_2_4D96F0` |
+
+A global `004DCB20` tem 115 referências de entrada distribuídas por 14 funções. A contagem por função está registrada em `CROSS_AUDIT_CHECKPOINT.md`; os principais grupos são `RotinasSQL.Proc_3_2` (30), `frmSorteioRandomico.Form_Load` (15), quatro procedimentos com 10, cinco procedimentos com 5/6 e três procedimentos com 3. A referência compartilhada é um vínculo de dados, não uma aresta de chamada. Em particular, a presença de `004DCB20` em `RotinasSQL.Proc_3_2` não estabelece uma chamada dessa rotina ao módulo de senha.
+
+### Chamadas indiretas e transferências
+
+O readback `50672360388` resolveu 1.133/1.133 destinos COMPUTED_CALL para exports de `MSVBVM60.DLL` (91 labels distintos, incluindo 22 ordinais distintos). Essas chamadas são dependências do runtime VB6; não devem ser somadas às sete arestas internas acima. A cobertura global REA permanece `unknown`.
+
+As transferências `JMP` em `0040D88A`, `0040D897` e `0040D8A4` apontam, respectivamente, para `cmdOK_Click`, `Form_Load` e `Proc_9_2`; não as classificar como CALL convencional. Os bytes e o flow type estão documentados no relatório Ghidra.
+
+### Limites de uso
+
+- O mapa de endereços foi cruzado com `MAPA_PROCEDIMENTOS_142.csv`; status `parcial`, `contrato_slot` e `rastreado_sem_traducao` são preservados.
+- Ausência de aresta no recorte não prova ausência no executável inteiro.
+- Não inferir semântica de credenciais, conteúdo de globals ou efeito funcional de exports RTC/`__vba*` a partir da contagem.
+- Não consultar `_TabCod.ULTIMO`; não executar o binário original.
