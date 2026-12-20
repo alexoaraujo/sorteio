@@ -41,7 +41,7 @@ Uma auditoria posterior de outra cópia/par MDF-LDF registrou catálogo SQL Serv
 | `Cd_Meta` | Literal do filtro SQL | Nenhum valor de linha exportado | Chave de seleção constante no código |
 | `ULTIMO` | Literal no descritor de campo | Tipo/nulabilidade não demonstrados | Campo consumido pelo código; tipo pendente |
 | ADO | chamadas late-bound e criação de objetos | MDF não contém módulos de usuário | Provider, connection string e execução não certificados |
-| RotinasSQL | três procedimentos com DataEnvironment/Tag/ISGDATA | sem relação específica com `_TabCod` neste código | Manter como módulo separado até obter xref |
+| RotinasSQL | três procedimentos: DataEnvironment/Tag, FormataData e controle de versão `META.INI`/`META_SISTEMAS`/`Versao` | sem relação específica com `_TabCod` neste código | Manter como módulo separado; não há CALL direto provado para basSenhaMes |
 
 ## Consultas de catálogo seguras (somente metadados)
 
