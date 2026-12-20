@@ -178,3 +178,25 @@ A nova evidência não muda o fluxo de dados de `004DC180`, nem atribui semânti
 A segunda saída Ghidra contém contexto para todos os 115 endereços de origem (115/115). Dez funções repetem um grupo de cinco referências: CMP [004DCB20],0; PUSH 004DCB20; duas cópias MOV do endereço global para armazenamento local; e uma leitura indireta MOV por registrador. Quatro outras funções têm três ou seis referências e variantes do mesmo padrão.
 
 A leitura permite classificar o cluster como padrão compartilhado de acesso/referência a objeto ou estado global. Não permite nomear a classe, identificar a instância COM concreta ou atribuir função de autenticação. O fluxo 004DC180 foi também precisado: 004903C2 e 0048D7E2 carregam o endereço global; 0048D9B3 lê o conteúdo global. basSenhaMes.Proc_8_2 é o consumidor estático confirmado.
+
+
+## Cruzamento nominal das funções do cluster 004DCB20
+
+O mapa `decompiler/vb decompiler/MAPA_PROCEDIMENTOS_142.csv` foi consultado por VA exata. As dez funções previamente rotuladas `FUN_...` no relatório Ghidra possuem correspondência explícita no inventário:
+
+| VA | Módulo/objeto | Nome lógico | Estado no mapa |
+|---|---|---|---|
+| `0047D3E0` | `frmConfigGeralRodada` | `cmdFechar_UnknownEvent_9` | `contrato_slot` |
+| `00494A40` | `frmProgramacao` | `cmdFechar_Click` | `contrato_slot` |
+| `004B4F50` | `frmSorteioRandomico` | `Form_Load` | `parcial` |
+| `004B6F90` | `frmSorteioRandomico` | `Form_Unload` | `parcial` |
+| `004CD2C0` | `frmSorteioRandomico` | `FinalizarVenda` | `parcial` |
+| `004CDC20` | `frmSorteioRandomico` | `IniciarJogo` | `parcial` |
+| `004D96F0` | `modVBGuard` | `Proc_16_2_4D96F0` | `parcial` |
+| `004D9B60` | `frmVBGuard` | `cmdEmail_Click` | `parcial` |
+| `004DA2B0` | `frmVBGuard` | `Proc_17_6_4DA2B0` | `parcial` |
+| `004DA630` | `frmVBGuard` | `cmdAcao_Click` | `parcial` |
+
+A associação é por VA exata no CSV; não é inferida pelo padrão de instruções. Os estados `parcial` e `contrato_slot` foram preservados. Assim, os rótulos `FUN_...` podem ser substituídos por esses nomes de inventário em relatórios de xref, mas não se deve declarar implementação integral nem atribuir semântica adicional aos consumidores de `004DCB20`.
+
+Fonte de mapeamento: `decompiler/vb decompiler/MAPA_PROCEDIMENTOS_142.csv`, branch `decompiler`, coluna `va` cruzada com `objeto_export`, `declaracao_export`, `arquivo_vb`, `nome_logico` e `status`.
