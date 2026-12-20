@@ -409,3 +409,12 @@ A coclasse VB6 Global possui CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5`; ainda
 O run Ghidra `50675145364` terminou com sucesso; artefato `17385154878`, commit de análise `c2ab6215e2de3d367916200b224f7a846ebb09fb`. O novo `data-windows.tsv` registra a janela `00419C60–00419CAF`. No descritor em `00419C8C`, o DWORD `2` é seguido pelos ponteiros `00419C6C` e `00419C7C`; estes contêm, respectivamente, CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`. A ligação do descritor à coclasse VB6 Global / interface VB6.VBGlobal está confirmada diretamente pelo PE.
 
 O contrato do callsite é consolidado: `frmSenhaMes.cmdOK_Click` chama `VB6.VBGlobal::Unload(Me)` no slot `+0x10`; o uso de `+0x14` em VBGuard é `App()`. Essa operação não é validação de senha. SHA-256 do PE antes/depois idêntico: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` (909.312 bytes). O escopo continua estático; não houve execução do binário, consulta a `ULTIMO`, nem reconstrução de rotinas de credenciais. Cobertura de tradução permanece 0% para 7/7 `Proc_8_*` e 3/3 procedimentos do formulário.
+
+
+## 32. Metadados de estado de frmSenhaMes — Proc_9_2 (20/12/2026)
+
+A fonte exportada `decompiler/02_CODIGO_RECUPERADO/frmSenhaMes.frm` (blob SHA-1 `e38dec5408b03b7ed44fd5655a95d02c7be34db7`) confirma em `00490AB0` o procedimento `Proc_9_2`. O literal `Tentativa` é gravado no descritor de nome BSTR; o descritor do valor referencia o campo da instância recebido em `arg_8 + 0x34` e usa o tipo Variant by-reference `0x4002`. Em seguida, `rtcArray` é chamado e `__vbaVarMove` transfere o resultado para a global `004DC038`. O mesmo deslocamento `+0x34` é consultado por `Form_Load`, consistente com a declaração pública `Tentativa As Integer` no formulário.
+
+Esta é uma conclusão de estrutura e fluxo de dados, não interpretação do conteúdo da global nem prova de persistência externa. Não foi lido/exportado conteúdo de `004DC038`, nem valor real do campo. O scaffold não implementa essa rotina nem serialização. Detalhes e limites em `FORM_STATE_METADATA.md`.
+
+**Nota de reconciliação:** a ressalva da seção 30 sobre a ligação do CLSID ao descritor `00419C8C` foi superada pelo readback direto da seção 31; prevalece a confirmação direta do PE documentada na seção 31 e em `COM_CALL_CONTRACT.md`.
