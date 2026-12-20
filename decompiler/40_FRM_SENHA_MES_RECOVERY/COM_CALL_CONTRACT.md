@@ -65,3 +65,18 @@ O inventário de decompiler/15_SORTEIO_EXE/04_TYPELIBS contém somente MSDERUN_T
 Os metadados DE_NEW2_INTERFACE_METADATA.json também não resolvem o objeto: referem-se ao objeto-info 0040EDDC e à instância global 004DC064, distintas de 004DCB20. Os mapas COM versionados não correlacionam os callsites 004902C0, 004D9B60, 004DA630, 004D89D0 e 004D96F0 a uma interface nomeada.
 
 Portanto, a classe, CLSID/IID e a semântica dos métodos permanecem não identificados. A única conclusão segura continua sendo o reuso da mesma global/descritor em frmSenhaMes e VBGuard, com offsets de vtable distintos. A ausência de TypeLib correspondente no diretório inspecionado não prova inexistência no executável ou em registros externos.
+
+## Revisão de identidade COM — VB6.VBGlobal
+
+A revisão do inventário de COM e dos callsites originais refina a conclusão anterior:
+
+- 00419C7C é o IID FCFB3D22-A0FA-1068-A738-08002B3371B5, identificado como VB6.VBGlobal.
+- 00419C8C é o descritor COMDEF usado como argumento de __vbaNew2; não é IID.
+- Em modVBGuard.Proc_16_0_4D89D0, a mesma instância global 004DCB20 é chamada no slot +0014h e o erro HRESULT é verificado contra 00419C7C. O inventário COM resolve VB6.VBGlobal +0x14 como get_App; a sequência posterior acessa membros de _App.
+- Em frmSenhaMes.cmdOK_Click (004902C0), a mesma instância é chamada no slot +0010h, com o próprio Form (Me) preparado como argumento. O IID de verificação também é 00419C7C.
+
+**Interpretação:** a interface receptora é VB6.VBGlobal, e não uma classe de autenticação desconhecida. O membro +0010h é fortemente compatível com Unload(Object): o slot fica entre Load (+000Ch) e get_App (+0014h), e o argumento observado é o Form. Como a TypeLib completa de VB6.VBGlobal não está versionada neste pacote, registrar Unload como identificação de alta confiança, ainda pendente de confirmação direta da assinatura.
+
+Consequência para o fluxo: cmdOK_Click lê txtSenha.Text, move a BSTR para 004DC180 e em seguida chama o membro global compatível com Unload(Me). Isso **não demonstra validação de senha**. O consumidor posterior da BSTR 004DC180 continua sem xref comprovado. A chamada +0014h em VBGuard é get_App e deve ser documentada separadamente da chamada +0010h do formulário.
+
+A correção não altera o escopo de segurança: não reconstruir nem testar a lógica de senha, não consultar ULTIMO, e não inferir o conteúdo de 004DC180.
