@@ -22,6 +22,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
     private PrintWriter externalCallsOut;
     private PrintWriter dataOut;
     private PrintWriter procStateOut;
+    private PrintWriter globalStateOut;
 
     private static final String[][] TARGETS = {
         {"00489B40", "basSenhaMes.Proc_8_0"},
@@ -61,8 +62,10 @@ public class SenhaMesXrefReadback extends GhidraScript {
         externalCallsOut = new PrintWriter(new File(outDir, "computed-call-targets.tsv"), "UTF-8");
         dataOut = new PrintWriter(new File(outDir, "data-windows.tsv"), "UTF-8");
         procStateOut = new PrintWriter(new File(outDir, "proc-9-2-instructions.tsv"), "UTF-8");
+        globalStateOut = new PrintWriter(new File(outDir, "global-004DC038-context.tsv"), "UTF-8");
         dataOut.println("label\tbase_va\tlength\tbytes_hex\tdwords_le");
         procStateOut.println("address\tbytes\tmnemonic\tinstruction\toperand0\toperand1\toperand2\toperand3");
+        globalStateOut.println("reference_va\tfunction\treference_instruction\tnext_va\tnext_instruction\tcall_target\texternal_library\texternal_label");
         refsOut.println("target_va\ttarget_label\tdirection\tfrom_va\tto_va\treference_type\tcontaining_function\tinstruction");
         funcsOut.println("target_va\ttarget_label\tfunction_found\tfunction_name\tentry_va\tbody_min\tbody_max");
         contextOut.println("address\tfunction\tbytes\tmnemonic\tinstruction\tflow_type\tfallthrough\toperand0\toperand1\toperand2\toperand3");
@@ -87,6 +90,33 @@ public class SenhaMesXrefReadback extends GhidraScript {
                     Reference ref = it.next();
                     Address from = ref.getFromAddress();
                     writeInstructionContext(from);
+                    if ("004DC038".equals(target[0])) {
+                        Instruction refIns = currentProgram.getListing().getInstructionAt(from);
+                        Instruction nextIns = refIns == null ? null : currentProgram.getListing().getInstructionAfter(refIns);
+                        String callTarget = "";
+                        String callLibrary = "";
+                        String callLabel = "";
+                        if (nextIns != null) {
+                            for (Reference nextRef : currentProgram.getReferenceManager().getReferencesFrom(nextIns.getAddress())) {
+                                if (nextRef.getReferenceType().isCall()) {
+                                    callTarget = nextRef.getToAddress().toString();
+                                    ghidra.program.model.symbol.Symbol nextSymbol = currentProgram.getSymbolTable().getPrimarySymbol(nextRef.getToAddress());
+                                    ExternalLocation nextExternal = nextSymbol == null ? null : currentProgram.getExternalManager().getExternalLocation(nextSymbol);
+                                    if (nextExternal != null) {
+                                        callLibrary = clean(nextExternal.getLibraryName());
+                                        callLabel = clean(nextExternal.getLabel());
+                                    }
+                                }
+                            }
+                        }
+                        Function stateOwner = currentProgram.getFunctionManager().getFunctionContaining(from);
+                        globalStateOut.println(from + "\\t" +
+                            (stateOwner == null ? "" : clean(stateOwner.getName()) + "@" + stateOwner.getEntryPoint()) + "\\t" +
+                            (refIns == null ? "" : clean(refIns.toString())) + "\\t" +
+                            (nextIns == null ? "" : nextIns.getAddress().toString()) + "\\t" +
+                            (nextIns == null ? "" : clean(nextIns.toString())) + "\\t" +
+                            callTarget + "\\t" + callLibrary + "\\t" + callLabel);
+                    }
                     Function owner = currentProgram.getFunctionManager().getFunctionContaining(from);
                     Instruction ins = currentProgram.getListing().getInstructionAt(from);
                     refsOut.println(target[0] + "\t" + target[1] + "\tIN\t" + from + "\t" +
@@ -138,6 +168,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
             externalCallsOut.close();
             dataOut.close();
             procStateOut.close();
+            globalStateOut.close();
         }
         println("Sorteio frmSenhaMes reference readback complete; pseudocode intentionally omitted.");
     }
