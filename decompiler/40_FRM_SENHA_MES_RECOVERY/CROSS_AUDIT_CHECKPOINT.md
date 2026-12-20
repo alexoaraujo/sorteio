@@ -85,3 +85,12 @@ A execução do workflow para o merge-ref do PR #19 foi 50657445812 (run 28), co
 ## 10. CI run 32 — causa raiz e segunda correção
 
 O run 32 (`50660911826`) terminou em failure. O log confirma 13 verificações aprovadas e uma falha em `COM call contract documents unresolved identity`. A comparação já estava normalizada para minúsculas, mas o checker ainda exigia a frase formatada exatamente como `slot +0010h`; esse formato é frágil diante de variações de Markdown. A asserção foi simplificada para exigir o token estrutural `+0010h`, além dos endereços e da declaração de identidade não identificada. A validação permanece pendente até novo run.
+
+
+## 11. CI run 34 — aprovado
+
+O run `50661620585` (run 34), para o commit `5ac2aff10c0f04435e9c98fa1211633486f95765`, concluiu com `success`. O job `static-scaffold-check` executou e aprovou as 15 verificações offline, incluindo a checagem do contrato COM. Isso valida somente o checker estático do scaffold; não representa compilação VB6 nem equivalência funcional com o executável original.
+
+## 12. Proveniência do catálogo DBBINGO — ressalva refinada
+
+A revisão adicional de `decompiler/11_SQL/RECONCILIACAO_CATALOGO_SQLSERVER_NEON_DBBINGO_20261215.md` mostra que o histórico documenta a recepção/análise de `catalago_dbBingo_AUDIT.rpt` e relata extração do catálogo nativo SQL Server (177 tabelas, 1.279 colunas). Porém, o arquivo bruto `.rpt` não está versionado no tree atual e o relatório publicado não contém a listagem nominal completa das 177 tabelas. O subset DSX também cobre apenas 9 tabelas/109 colunas. Portanto, não é correto afirmar que o catálogo nunca foi extraído; o que permanece sem prova reprodutível no repositório é a presença/ausência nominal de `_TabCod`. Solicitar ou recuperar o `catalago_dbBingo_AUDIT.rpt` original ou uma exportação metadata-only de `sys.tables`/ `sys.columns`, sem consultar valores de linhas.
