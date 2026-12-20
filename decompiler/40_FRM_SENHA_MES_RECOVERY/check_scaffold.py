@@ -101,11 +101,14 @@ checks = {
     "Proc_9_2 transfer target and helper are Ghidra documented": all(
         x in state_metadata for x in ("00490B6D", "00490B70", "00490B75", "004DC038", "MSVBVM60.DLL!__vbaVarMove")
     ),
+    "shared 004DC038 references are inventoried without semantic claims": all(
+        x in state_metadata for x in ("nove referências de dados IN", "0047AC90", "004D8957", "semântica")
+    ),
     "procedure cross-reference links state metadata": all(
         x in procedure_xref for x in ("FORM_STATE_METADATA.md", "004DC038", "Tentativa")
     ),
     "test matrix covers state metadata": all(
-        x in tests for x in ("META-01", "META-02", "META-03", "META-04", "META-05", "META-06")
+        x in tests for x in ("META-01", "META-02", "META-03", "META-04", "META-05", "META-06", "META-07")
     ),
 }
 
