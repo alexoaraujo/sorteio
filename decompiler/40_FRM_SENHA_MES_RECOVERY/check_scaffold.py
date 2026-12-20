@@ -13,6 +13,8 @@ com_contract = (ROOT / "COM_CALL_CONTRACT.md").read_text(encoding="utf-8")
 checkpoint = (ROOT / "CROSS_AUDIT_CHECKPOINT.md").read_text(encoding="utf-8")
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 tests = (ROOT / "TEST_MATRIX.md").read_text(encoding="utf-8")
+state_metadata = (ROOT / "FORM_STATE_METADATA.md").read_text(encoding="utf-8")
+procedure_xref = (ROOT / "PROCEDURE_CROSS_REFERENCE.md").read_text(encoding="utf-8")
 
 checks = {
     "form name and controls": all(x in form for x in (
@@ -75,6 +77,21 @@ checks = {
     "UI test matrix covers attempt title": all(x in tests for x in ("UI-05", "UI-06", "UI-07")),
     "README documents source UI properties": all(
         x in readme for x in ("ClientWidth=3255", "StartUpPosition=2", "Tentativa")
+    ),
+    "Proc_9_2 state metadata names Tentativa": all(
+        x in state_metadata for x in ("Proc_9_2_490AB0", "Tentativa", "00490B01")
+    ),
+    "Proc_9_2 records by-reference field offset": all(
+        x in state_metadata for x in ("+0x34", "0x4002", "00490B2B")
+    ),
+    "Proc_9_2 records Variant array transfer without implementing it": all(
+        x in state_metadata for x in ("rtcArray", "004DC038", "não foi adicionado código executável")
+    ),
+    "procedure cross-reference links state metadata": all(
+        x in procedure_xref for x in ("FORM_STATE_METADATA.md", "004DC038", "Tentativa")
+    ),
+    "test matrix covers state metadata": all(
+        x in tests for x in ("META-01", "META-02", "META-03")
     ),
 }
 
