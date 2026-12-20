@@ -392,3 +392,22 @@ Foi realizado um segundo cruzamento local entre `computed-call-targets.tsv` do a
 Essa reconciliação combina duas evidências independentes: os labels textuais retornados pelo ExternalManager e a tabela PE extraída do arquivo cujo SHA-256 está fixado na seção 27. O campo `original_import_name` continua vazio no readback; portanto, a prova é a correspondência com o export do runtime versionado, não uma recuperação retroativa do nome original da import table do executável.
 
 **Classificação atualizada:** neste recorte, os 1.133 destinos externos estão identificados nominalmente como exports da DLL VB6. Isso fecha a resolução nominal do conjunto observado, mas não prova a semântica de cada chamada no aplicativo, não aumenta a cobertura global REA (ainda `unknown`) e não cria novas arestas internas entre módulos. As sete arestas CALL internas confirmadas permanecem separadas.
+
+
+## 29. Inventário de chamadas RTC por procedimento do cluster — 20/12/2026
+
+Com os ordinais já resolvidos, foi possível separar as chamadas a exports `rtc*` do conjunto maior de auxiliares `__vba*`. A tabela abaixo é uma contagem de referências CALL no artefato, não uma descrição do algoritmo do caller.
+
+| Procedimento | CALLs externos totais | Labels externos distintos | Chamadas RTC* | Distribuição RTC* |
+|---|---:|---:|---:|---|
+| `basSenhaMes.Proc_8_0` | 201 | 32 | 21 | `rtcGetMonthOfYear` 6; `rtcGetYear` 5; `rtcRightCharVar` 4; `rtcMidCharVar` 3; `rtcIsNull` 2; `rtcLeftCharVar` 1 |
+| `basSenhaMes.Proc_8_2` | 21 | 18 | 3 | `rtcBeep` 1; `rtcVarBstrFromAnsi` 1; `rtcMsgBox` 1 |
+| `basSenhaMes.Proc_8_3` | 127 | 29 | 35 | `rtcMidCharVar` 13; `rtcR8ValFromBstr` 9; `rtcImmediateIf` 6; `rtcRightCharVar` 6; `rtcLeftCharVar` 1 |
+| `frmSenhaMes.cmdOK_Click` | 10 | 8 | 0 | — |
+| `frmSenhaMes.Form_Load` | 10 | 7 | 0 | — |
+| `frmSenhaMes.Proc_9_2` | 6 | 6 | 1 | `rtcArray` 1 |
+| `RotinasSQL.Proc_3_2` / `VersaoModulo` | 188 | 29 | 22 | `rtcVarBstrFromAnsi` 6; `rtcMidCharVar` 6; `rtcMsgBox` 3; `rtcLeftCharVar` 2; `rtcRightCharVar` 2; `rtcBeep` 2; `rtcGetSetting` 1 |
+
+Os três procedimentos `Proc_8_*` somam 59 referências RTC* no recorte; `frmSenhaMes.Proc_9_2` acrescenta uma referência a `rtcArray`. Os eventos `cmdOK_Click` e `Form_Load` não têm chamadas aos 22 ordinais RTC resolvidos neste artefato; suas chamadas externas observadas neste recorte são labels `__vba*`.
+
+O inventário não interpreta parâmetros, retornos ou efeito dessas rotinas sobre valores de credenciais. Ele serve somente para catalogar dependências externas e priorizar a futura tradução estrutural segura. A cobertura global REA permanece desconhecida.
