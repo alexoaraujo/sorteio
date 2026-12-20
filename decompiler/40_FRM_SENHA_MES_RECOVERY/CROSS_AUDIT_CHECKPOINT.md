@@ -164,3 +164,19 @@ A inspeção direta do mapa PE `PE_MAP_A_2.txt` (branch `decompiler`) identifico
 - `Proc_8_2), instrução `0048D9B3): lê o conteúdo da global por `mov EDX,[004DC180]` e segue para chamada interna em `0048D9BE`.
 
 **Resultado:** consumidor estático confirmado: `Proc_8_2). Atualizar o estado anterior “consumidor desconhecido” para “Proc_8_2 — consumidor estático localizado; sem interpretação semântica”. A análise não documenta o processamento interno nem revela lógica de credenciais. Os CSVs `XREF_REL32_A/B` não registram essa relação porque se trata de acesso absoluto a dado, não chamada relativa.
+
+### CI run 63 — validação do xref localizado
+
+O run `50663731429`, no commit `1f791bd4b7765ef77a45d7332757e41db6edbf6a`, concluiu com `success`. O job `static-scaffold-check` aprovou **18 verificações offline**, incluindo a nova asserção que exige o registro de `Proc_8_2` como consumidor estático de `004DC180`. Isso valida a consistência documental do pacote; não compila nem executa o VB6 e não testa autenticação.
+
+### Matriz resumida do xref absoluto de `004DC180`
+
+A busca por bytes little-endian `80 C1 4D 00` nos dez mapas PE A/B versionados encontrou três ocorrências, todas em `PE_MAP_A_2.txt`:
+
+| Módulo/procedimento | VA | Operação estática | Leitura segura |
+|---|---:|---|---|
+| `frmSenhaMes.cmdOK_Click` | `004903C2` | carrega endereço global como destino de helper | transferência da BSTR já documentada |
+| `basSenhaMes.Proc_8_2` | `0048D7E2` | carrega endereço global em ECX | referência ao mesmo destino/global |
+| `basSenhaMes.Proc_8_2` | `0048D9B3` | carrega conteúdo de `[004DC180]` em EDX | leitura/consumo da global |
+
+O mapa PE usa acesso absoluto a dados, não `call rel32`; por isso a relação não aparece nos CSVs `XREF_REL32_A/B`. A varredura é limitada aos dez mapas PE disponíveis, não prova ausência de referências em artefatos/binários ainda não incluídos.
