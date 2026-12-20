@@ -12,12 +12,15 @@ import java.io.File;
 import java.io.PrintWriter;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
 public class SenhaMesXrefReadback extends GhidraScript {
     private PrintWriter refsOut;
     private PrintWriter funcsOut;
     private PrintWriter contextOut;
     private PrintWriter externalCallsOut;
+    private PrintWriter dataOut;
 
     private static final String[][] TARGETS = {
         {"00489B40", "basSenhaMes.Proc_8_0"},
@@ -54,11 +57,14 @@ public class SenhaMesXrefReadback extends GhidraScript {
         funcsOut = new PrintWriter(new File(outDir, "functions.tsv"), "UTF-8");
         contextOut = new PrintWriter(new File(outDir, "instruction-context.tsv"), "UTF-8");
         externalCallsOut = new PrintWriter(new File(outDir, "computed-call-targets.tsv"), "UTF-8");
+        dataOut = new PrintWriter(new File(outDir, "data-windows.tsv"), "UTF-8");
+        dataOut.println("label\tbase_va\tlength\tbytes_hex\tdwords_le");
         refsOut.println("target_va\ttarget_label\tdirection\tfrom_va\tto_va\treference_type\tcontaining_function\tinstruction");
         funcsOut.println("target_va\ttarget_label\tfunction_found\tfunction_name\tentry_va\tbody_min\tbody_max");
         contextOut.println("address\tfunction\tbytes\tmnemonic\tinstruction\tflow_type\tfallthrough\toperand0\toperand1\toperand2\toperand3");
         externalCallsOut.println("caller_va\tcaller_label\tcallsite_va\ttarget_address\texternal_library\texternal_label\toriginal_import_name\tinstruction");
         try {
+            writeDataWindow("VBGlobal_COMDEF_cluster", "00419C60", 0x50);
             for (String[] target : TARGETS) {
                 monitor.checkCancelled();
                 Address address = toAddr("0x" + target[0]);
@@ -113,11 +119,26 @@ public class SenhaMesXrefReadback extends GhidraScript {
             funcsOut.close();
             contextOut.close();
             externalCallsOut.close();
+            dataOut.close();
         }
         println("Sorteio frmSenhaMes reference readback complete; pseudocode intentionally omitted.");
     }
 
 
+    private void writeDataWindow(String label, String baseHex, int length) throws Exception {
+        Address base = toAddr("0x" + baseHex);
+        byte[] bytes = new byte[length];
+        currentProgram.getMemory().getBytes(base, bytes);
+        StringBuilder hex = new StringBuilder();
+        StringBuilder dwords = new StringBuilder();
+        for (int i = 0; i < bytes.length; i++) hex.append(String.format("%02X", bytes[i] & 0xff));
+        ByteBuffer bb = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
+        for (int i = 0; i + 4 <= bytes.length; i += 4) {
+            if (i > 0) dwords.append(";");
+            dwords.append(String.format("%s=0x%08X", base.add(i), bb.getInt(i)));
+        }
+        dataOut.println(clean(label) + "\t" + base + "\t" + length + "\t" + hex + "\t" + dwords);
+    }
     private void writeInstructionContext(Address address) throws Exception {
         Instruction ins = currentProgram.getListing().getInstructionAt(address);
         if (ins == null) return;
