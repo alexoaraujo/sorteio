@@ -11,14 +11,32 @@ graph = (ROOT / "DEPENDENCY_GRAPH.md").read_text(encoding="utf-8")
 schema = (ROOT / "SCHEMA_AND_SQL_EVIDENCE.md").read_text(encoding="utf-8")
 com_contract = (ROOT / "COM_CALL_CONTRACT.md").read_text(encoding="utf-8")
 checkpoint = (ROOT / "CROSS_AUDIT_CHECKPOINT.md").read_text(encoding="utf-8")
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+tests = (ROOT / "TEST_MATRIX.md").read_text(encoding="utf-8")
 
 checks = {
     "form name and controls": all(x in form for x in (
         "Begin VB.Form frmSenhaMes", "Begin VB.TextBox txtSenha",
         "Begin VB.CommandButton cmdOK", 'Caption = "Senha do Mês"'
     )),
+    "original form geometry and display properties": all(x in form for x in (
+        "ScaleMode = 1", "AutoRedraw = 0", "FontTransparent = -1",
+        "BorderStyle = 3", 'LinkTopic = "Form1"', "ClientLeft = 45",
+        "ClientTop = 330", "ClientWidth = 3255", "ClientHeight = 1050",
+        "ShowInTaskbar = 0", "StartUpPosition = 2"
+    )),
+    "original control geometry and tab order": all(x in form for x in (
+        "Left = 2400", "Top = 600", "Width = 735", "Height = 375",
+        "TabIndex = 1", "Default = -1", "Left = 120", "Top = 120",
+        "Width = 3015", "TabIndex = 0"
+    )),
     "public attempt field": "Public Tentativa As Integer" in form,
-    "form uses mock adapter": "SenhaMes_SubmitMock" in form,
+    "Form_Load restores conditional title": all(x in form for x in (
+        "If Tentativa > 1 Then", 'Me.Caption = "Senha do Mês ("',
+        'CStr(Tentativa)', "ª tentativa)"
+    )),
+    "Form_Load does not reset attempt counter": "Tentativa = 0" not in form,
+    "form uses mock adapter only": "SenhaMes_SubmitMock" in form,
     "input cleared after mock call": "txtSenha.Text = vbNullString" in form,
     "mock always not configured": "SenhaMes_SubmitMock = smNotConfigured" in module,
     "no database provider in scaffold": not any(
@@ -29,16 +47,21 @@ checks = {
         x in project for x in ("Form=frmSenhaMes.frm", "Module=basSenhaMes; basSenhaMes.bas")
     ),
     "graph labels unproven integration": "não demonstrada" in graph.lower(),
+    "COM descriptor CLSID and IID confirmed": all(
+        x in com_contract for x in (
+            "FCFB3D23-A0FA-1068-A738-08002B3371B5",
+            "FCFB3D22-A0FA-1068-A738-08002B3371B5",
+            "VB6.VBGlobal::Unload"
+        )
+    ),
+    "graph identifies confirmed VBGlobal lifecycle call": all(
+        x in graph for x in ("VB6.VBGlobal::Unload", "Unload(Me)", "não como autenticação")
+    ),
     "schema caveat preserves uncertainty": "não prova" in schema.lower(),
     "schema evidence records exact _TabCod DDL": all(
         x in schema.lower() for x in ("varchar(50) not null", "varchar(50) null", "sys.tables")
     ),
     "metadata-only SQL scope documented": "somente metadados" in schema.lower(),
-    "COM contract resolves VBGlobal and preserves pending Unload signature": all(
-        x in com_contract.lower() for x in ("004dc180", "004dcb20", "vb6.vbglobal", "get_app", "unload(object)", "comdef")
-    ),
-    "graph links COM contract": "COM_CALL_CONTRACT.md" in graph,
-    "graph distinguishes VBGlobal Unload candidate": "provável Unload(Me)" in graph,
     "global 004DC180 consumer is statically localized": all(
         x in (graph + com_contract).lower() for x in ("0048d7e2", "0048d9b3", "proc_8_2", "004dc180")
     ),
@@ -49,6 +72,10 @@ checks = {
         x in checkpoint for x in ("basSenhaMes.bas` | 7 | 7 | 0%", "frmSenhaMes.frm` | 3 | 3 | 0%")
     ),
     "cross-audit preserves MDF subset uncertainty": "_TabCod" in checkpoint and "não se pode concluir" in checkpoint,
+    "UI test matrix covers attempt title": all(x in tests for x in ("UI-05", "UI-06", "UI-07")),
+    "README documents source UI properties": all(
+        x in readme for x in ("ClientWidth=3255", "StartUpPosition=2", "Tentativa")
+    ),
 }
 
 failed = [name for name, ok in checks.items() if not ok]
