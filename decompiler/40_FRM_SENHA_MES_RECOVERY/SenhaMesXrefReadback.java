@@ -110,12 +110,12 @@ public class SenhaMesXrefReadback extends GhidraScript {
                             }
                         }
                         Function stateOwner = currentProgram.getFunctionManager().getFunctionContaining(from);
-                        globalStateOut.println(from + "\\t" +
-                            (stateOwner == null ? "" : clean(stateOwner.getName()) + "@" + stateOwner.getEntryPoint()) + "\\t" +
-                            (refIns == null ? "" : clean(refIns.toString())) + "\\t" +
-                            (nextIns == null ? "" : nextIns.getAddress().toString()) + "\\t" +
-                            (nextIns == null ? "" : clean(nextIns.toString())) + "\\t" +
-                            callTarget + "\\t" + callLibrary + "\\t" + callLabel);
+                        globalStateOut.println(from + "\t" +
+                            (stateOwner == null ? "" : clean(stateOwner.getName()) + "@" + stateOwner.getEntryPoint()) + "\t" +
+                            (refIns == null ? "" : clean(refIns.toString())) + "\t" +
+                            (nextIns == null ? "" : nextIns.getAddress().toString()) + "\t" +
+                            (nextIns == null ? "" : clean(nextIns.toString())) + "\t" +
+                            callTarget + "\t" + callLibrary + "\t" + callLabel);
                     }
                     Function owner = currentProgram.getFunctionManager().getFunctionContaining(from);
                     Instruction ins = currentProgram.getListing().getInstructionAt(from);
