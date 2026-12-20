@@ -80,3 +80,8 @@ A execução do workflow para o merge-ref do PR #19 foi 50657445812 (run 28), co
 2. Fazer xref de dados global completo de 004DC180 e referências ao descritor 00419C8C em artefatos adicionais, sem inferir semântica de credenciais.
 3. Obter catálogo nominal MDF (somente metadados) para resolver a existência de _TabCod; o resumo atual não basta.
 4. Manter PR draft e não mesclar até aprovação técnica e gates de build/teste isolado.
+
+
+## 10. CI run 32 — causa raiz e segunda correção
+
+O run 32 (`50660911826`) terminou em failure. O log confirma 13 verificações aprovadas e uma falha em `COM call contract documents unresolved identity`. A comparação já estava normalizada para minúsculas, mas o checker ainda exigia a frase formatada exatamente como `slot +0010h`; esse formato é frágil diante de variações de Markdown. A asserção foi simplificada para exigir o token estrutural `+0010h`, além dos endereços e da declaração de identidade não identificada. A validação permanece pendente até novo run.
