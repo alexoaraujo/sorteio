@@ -281,3 +281,10 @@ O artefato preserva somente metadados de endereços, referências e contexto de 
 A execução 50669245552 contém 1.133 referências `COMPUTED_CALL`, distribuídas por 22 funções-alvo. Os destinos foram serializados como identificadores `EXTERNAL:xxxxxxxx`. Até que a resolução via ExternalManager, imports/relocations ou vtables produza símbolos independentes, esses destinos permanecem opacos: não os rotular como métodos COM, IDispatch ou funções VB6 específicas.
 
 A instrumentação Ghidra foi atualizada no commit `bc8bba69724a04759a06e98c1f62c2b9daaf5c50` da branch `decompiler` para exportar contexto de cada callsite e metadados ExternalLocation em `computed-call-targets.tsv`. Aguardando nova execução para validar o script e classificar apenas os destinos com símbolo recuperado.
+
+
+## Atualização — resolução dos destinos indiretos pelo runtime VB6
+
+A execução [50672360388](https://github.com/alexoaraujo/sorteio/actions/runs/50672360388) validou a correção da API ExternalManager e concluiu com sucesso. O artefato `rea-ghidra-senhames-50672360388` resolve 1.133/1.133 `COMPUTED_CALL` para `MSVBVM60.DLL`; o contexto cobre 1.133/1.133 callsites e todos são instruções `CALL`. Há 91 rótulos externos distintos: 1.028 referências com rótulos simbólicos e 105 referências `Ordinal_N` (22 ordinais distintos). O campo `original_import_name` está vazio em todas as linhas.
+
+Os nomes resolvidos incluem auxiliares de runtime Visual Basic 6 (`__vba*`). Portanto, o recorte agora identifica dependências externas do runtime, não 1.133 chamadas entre funções do projeto nem 1.133 métodos COM. Os 105 ordinais permanecem sem nome e sem interpretação. As sete arestas diretas entre funções-alvo continuam independentes e inalteradas; cobertura global REA permanece desconhecida. Integridade do PE confirmada pelo SHA-256 idêntico antes/depois. Ver seção 26 de `REA_GHIDRA_READBACK_2026-12-20.md`.
