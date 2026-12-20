@@ -24,7 +24,7 @@ A análise dos módulos de tratamento de erro encontrou a mesma combinação de 
 - `modVBGuard.bas`, rotina `Proc_16_0_4D89D0`: usa `004DCB20` / `00419C8C`, chama o deslocamento `+0014h` e depois consulta propriedades do objeto retornado.
 - `modVBGuard.bas`, rotina `Proc_16_2_4D96F0`: repete o padrão e chama novamente o deslocamento `+0014h`.
 
-**Conclusão limitada:** `004DCB20` não é exclusivo de `frmSenhaMes`; é um objeto global compartilhado também pelo subsistema `VBGuard`. Isso aumenta a probabilidade de ser um serviço/objeto comum do aplicativo, mas não identifica a classe, o IID, nem a semântica dos métodos. A chamada `+0010h` de `cmdOK_Click` e as chamadas `+0014h` de VBGuard devem permanecer como operações distintas não nomeadas. Não inferir que a chamada do formulário seja autenticação nem que seja apenas tratamento de erro.
+**Conclusão revisada:** `004DCB20` não é exclusivo de `frmSenhaMes`; é uma instância compartilhada. O IID `00419C7C` identifica a interface `VB6.VBGlobal`; `00419C8C` é o descritor `COMDEF` usado na inicialização, não um IID. A chamada `+0014h` de VBGuard é `VB6.VBGlobal.get_App`. A chamada `+0010h` de `cmdOK_Click`, que recebe `Me`, é fortemente compatível com `VB6.VBGlobal.Unload(Object)`, ainda sem confirmação direta da assinatura da TypeLib. Não há evidência de que essa chamada valide credenciais.
 
 ## O que está confirmado e o que não está
 
@@ -36,7 +36,8 @@ A análise dos módulos de tratamento de erro encontrou a mesma combinação de 
 | Descritor `00419C8C` | Confirmado como argumento de inicialização | mesmo endereço usado por Form e VBGuard |
 | Reuso em VBGuard | Confirmado | `frmVBGuard.frm` e `modVBGuard.bas` |
 | Chamadas vtable `+0010h` e `+0014h` | Confirmado | offsets distintos nos callsites |
-| Classe COM / CLSID / IID | Não identificado | metadados de classe/TypeInfo não foram resolvidos |
+| Interface COM / IID | `VB6.VBGlobal` / `FCFB3D22-A0FA-1068-A738-08002B3371B5` confirmado | `00419C7C` no HRESULT check de `+0014h` e `+0010h` |
+| CLSID da instância | Não identificado | `00419C8C` é COMDEF, não CLSID nem IID |
 | Nome e semântica dos métodos | Não identificados | slots sem contrato não dão nomes |
 | Relação entre `004DC180` e o método chamado | Não demonstrada | xref de leitura/consumo não localizado |
 | Resultado funcional | Não certificado | sem execução instrumentada autorizada |
@@ -64,7 +65,7 @@ O inventário de decompiler/15_SORTEIO_EXE/04_TYPELIBS contém somente MSDERUN_T
 
 Os metadados DE_NEW2_INTERFACE_METADATA.json também não resolvem o objeto: referem-se ao objeto-info 0040EDDC e à instância global 004DC064, distintas de 004DCB20. Os mapas COM versionados não correlacionam os callsites 004902C0, 004D9B60, 004DA630, 004D89D0 e 004D96F0 a uma interface nomeada.
 
-Portanto, a classe, CLSID/IID e a semântica dos métodos permanecem não identificados. A única conclusão segura continua sendo o reuso da mesma global/descritor em frmSenhaMes e VBGuard, com offsets de vtable distintos. A ausência de TypeLib correspondente no diretório inspecionado não prova inexistência no executável ou em registros externos.
+A interface VB6.VBGlobal e seu IID estão identificados; o CLSID concreto da instância não está resolvido. `+0014h` é `get_App`; `+0010h` é fortemente compatível com `Unload(Me)`, com confirmação direta da assinatura ainda pendente. A ausência da TypeLib completa de VBGlobal no diretório inspecionado não invalida a identificação da interface por IID/HRESULT.
 
 ## Revisão de identidade COM — VB6.VBGlobal
 
