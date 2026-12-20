@@ -100,3 +100,8 @@ A row-level recount of the first Ghidra artifact gives **115 incoming references
 This establishes a concrete cross-module reference from `RotinasSQL.Proc_3_2` to the same global `004DCB20` already observed in the form and VBGuard modules. It is a shared-global data-reference relationship only; it does not establish that `RotinasSQL` calls a `Proc_8_*` routine, nor does it prove a COM method invocation or object semantics.
 
 For `FUN_004ACC40`, the artifact contains one direct `CALL` to `00489B40` at `004AD7B5` and five references to `004DCB20` at `004AD893`, `004AD89C`, `004AD8AC`, `004AD8C8`, and `004AD8B8`. This is a bounded static description of the caller's relation to the procedure and global; the function's business meaning remains unresolved.
+
+
+### Refinement of the anomalous incoming edge at `0040D88A`
+
+The raw TSV row has an empty `containing_function` field for the source at `0040D88A`, and the decoded instruction mnemonic is `JMP`; its destination is `004902C0`. Therefore the source is not assigned to any function by the current Ghidra analysis, and the edge is not a normal in-function callsite. This strengthens the classification as an unresolved transfer/stub candidate, but does not by itself prove a thunk. The follow-up readback adds instruction bytes, rendered operands, flow type and fall-through context so the transfer can be classified from machine-level evidence.
