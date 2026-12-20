@@ -107,3 +107,18 @@ Atualização de classificação:
 - Catálogo nominal bruto: ainda não versionado, portanto a confirmação declarativa ainda não foi independentemente reproduzida por consulta a `sys.tables`/`sys.columns`.
 
 Esta seção atualiza as ressalvas das seções 4 e 12: já não se deve reportar a existência da tabela como desconhecida. A pendência é a validação independente do catálogo e a obtenção de tipos/nulabilidade, sempre por metadados somente leitura. O valor real de `ULTIMO` permanece fora do escopo. Nenhuma consulta de linhas, escrita ou alteração de banco foi realizada.
+
+## 14. Revisão COM do fluxo de frmSenhaMes — VBGlobal
+
+A revisão dos artefatos COM existentes esclarece parcialmente a identidade antes classificada como desconhecida:
+
+- 00419C7C é o IID FCFB3D22-A0FA-1068-A738-08002B3371B5, identificado como VB6.VBGlobal.
+- 00419C8C é um descritor COMDEF passado a __vbaNew2, não um IID.
+- A instância global 004DCB20 é chamada em modVBGuard.Proc_16_0_4D89D0 no slot +0014h; a verificação usa o IID 00419C7C. O inventário COM_VTABLE_SLOT_MAP_FORM_FLOW.csv resolve VB6.VBGlobal +0x14 como get_App.
+- frmSenhaMes.cmdOK_Click (004902C0) chama a mesma instância no slot +0010h, passando o próprio Form (Me) como argumento e verificando HRESULT com o mesmo IID 00419C7C.
+
+O slot +0010h é fortemente compatível com VB6.VBGlobal.Unload(Object): está entre Load (+000Ch) e get_App (+0014h), e recebe um objeto Form. A TypeLib completa de VB6.VBGlobal não está versionada neste pacote, então Unload fica como identificação de alta confiança, ainda pendente de confirmação direta da assinatura.
+
+**Efeito no grafo:** a chamada cmdOK_Click → VBGlobal+0x10 não deve ser tratada como método de autenticação. A leitura de txtSenha.Text e sua transferência para 004DC180 são confirmadas; a chamada subsequente é compatível com descarregar o próprio formulário. O consumidor posterior da BSTR em 004DC180 continua desconhecido. A chamada VBGuard +0014h (get_App) é distinta.
+
+Esta revisão substitui a afirmação ampla de que a classe receptora era totalmente desconhecida. Permanecem desconhecidos o consumidor de 004DC180 e a confirmação direta da assinatura de +0010h.
