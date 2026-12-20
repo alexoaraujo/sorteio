@@ -105,3 +105,26 @@ A forma lógica de consulta já observada no código permanece apenas um resumo 
 ### Correção da matriz anterior
 
 As frases anteriores que classificavam a existência de `_TabCod` como não confirmada devem ser lidas com esta ressalva: **a tabela e os dois campos estão confirmados por declaração do responsável; a comprovação independente no catálogo nominal versionado continua pendente**. O subset DSX de nove tabelas não contém `_TabCod`, mas não invalida a confirmação declarativa.
+
+
+## 7. Corroboração pelo DDL SQL Server original disponível no Library
+
+Foi localizado o arquivo `dbBingo.sql` (DDL SQL Server, 3.148 linhas), em três versões no Library do projeto. A definição de `dbo._TabCod` é idêntica nas versões examinadas:
+
+```sql
+CREATE TABLE [dbo].[_TabCod](
+    [CHAVE] [varchar](50) NOT NULL,
+    [ULTIMO] [varchar](50) NULL
+)
+```
+
+A definição aparece na região de linhas 2917–2921 do DDL. O script declara banco `dbBingo` em uma versão e `Projeto_Auditoria` em outra; a data de script nos cabeçalhos é 11/12/2026. O arquivo convertido `dbBingo_postgresql18.sql` preserva a mesma estrutura como `varchar(50) NOT NULL` e `varchar(50) NULL`.
+
+**Classificação de evidência atualizada:**
+- Existência de `dbo._TabCod`: confirmada no DDL SQL Server e pelo responsável do projeto.
+- `CHAVE`: `varchar(50) NOT NULL`, confirmado no DDL.
+- `ULTIMO`: `varchar(50) NULL`, confirmado no DDL.
+- Chave `Cd_Meta`: informada pelo responsável e também presente como literal no código recuperado.
+- Conteúdo real de `ULTIMO`: permanece fora do escopo; o marcador `***` é apenas mascaramento, não dado armazenado verificável.
+
+**Ressalva de proveniência:** o DDL é um script de estrutura SQL Server, não uma extração atual de `sys.tables`/`sys.columns` do MDF anexado. O README de extração do MDF ressalta que a presença de nomes no MDF e a correspondência com o DDL não certificam, isoladamente, que a cópia seja o banco histórico original. Portanto, tipos e nulabilidade estão confirmados pelo DDL disponível; a validação independente contra o catálogo nativo do MDF permanece pendente. Nenhuma linha de `_TabCod` foi consultada.
