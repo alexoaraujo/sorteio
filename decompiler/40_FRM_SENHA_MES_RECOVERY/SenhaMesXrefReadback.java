@@ -90,7 +90,8 @@ public class SenhaMesXrefReadback extends GhidraScript {
                             if (ref.getReferenceType().isCall() || ref.getReferenceType().isJump()) {
                                 writeInstructionContext(ins.getAddress());
                                 if ("COMPUTED_CALL".equals(ref.getReferenceType().toString())) {
-                                    ExternalLocation external = currentProgram.getExternalManager().getExternalLocation(ref.getToAddress());
+                                    ghidra.program.model.symbol.Symbol externalSymbol = currentProgram.getSymbolTable().getPrimarySymbol(ref.getToAddress());
+                                    ExternalLocation external = externalSymbol == null ? null : currentProgram.getExternalManager().getExternalLocation(externalSymbol);
                                     externalCallsOut.println(target[0] + "\t" + clean(target[1]) + "\t" +
                                         ref.getFromAddress() + "\t" + ref.getToAddress() + "\t" +
                                         (external == null ? "" : clean(external.getLibraryName())) + "\t" +
