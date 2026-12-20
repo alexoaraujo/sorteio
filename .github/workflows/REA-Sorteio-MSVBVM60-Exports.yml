@@ -1,0 +1,39 @@
+name: MSVBVM60 pinned export ordinal readback
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/40_FRM_SENHA_MES_RECOVERY/extract_msvbvm60_exports.py'
+      - '.github/workflows/REA-Sorteio-MSVBVM60-Exports.yml'
+      - 'decompiler/utilitários/MSVBVM60.DLL'
+
+permissions:
+  contents: read
+
+jobs:
+  export-ordinal-readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: decompiler
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Parse pinned PE export directory (no DLL loading)
+        run: |
+          set -euo pipefail
+          python decompiler/40_FRM_SENHA_MES_RECOVERY/extract_msvbvm60_exports.py \
+            'decompiler/utilitários/MSVBVM60.DLL' \
+            --output "$RUNNER_TEMP/msvbvm60-exports/exports.tsv"
+      - name: Upload export table
+        uses: actions/upload-artifact@v4
+        with:
+          name: msvbvm60-pinned-exports-${{ github.run_id }}
+          path: ${{ runner.temp }}/msvbvm60-exports/exports.tsv
+          if-no-files-found: error
+          retention-days: 30
