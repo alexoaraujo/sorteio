@@ -247,3 +247,31 @@ O readback anterior ainda comprova separadamente estas chamadas internas/externa
 Foi ampliado `SenhaMesXrefReadback.java` na branch `decompiler`, commit `7b02b4d58719e17df8169797b570a89f20ddfc1f`, para incluir como alvos as 12 VAs restantes do cluster `004DCB20`, além dos alvos originais. O script já exporta, para cada função-alvo, referências IN e chamadas/jumps OUT; a nova execução deverá permitir construir matriz de chamadas observadas entre os 14 endereços e identificar as lacunas reais. Até o momento, não foi localizado run REA/Ghidra concluído para esse commit, portanto nenhum resultado de callgraph ampliado é afirmado neste checkpoint.
 
 Critério de leitura: distinguir `CALL`/`COMPUTED_CALL`, `JMP`, referência de dados e padrão de acesso à global. A presença da global em duas funções é relação de estado compartilhado, não prova de chamada ou dependência funcional direta.
+
+## Readback ampliado de chamadas — REA/Ghidra run 50669245552
+
+O readback ampliado executou o script contra as 14 VAs do cluster 004DCB20, as três entradas principais de basSenhaMes, os três procedimentos de frmSenhaMes e os alvos auxiliares. O artefato rea-ghidra-senhames-50669245552 contém functions.tsv, references.tsv e instruction-context.tsv. Foram exportadas 2.178 referências no total (257 IN e 1.921 OUT). O PE manteve SHA-256 idêntico antes/depois: 73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3.
+
+### Chamadas diretas observadas entre as funções-alvo
+
+| Origem | Callsite | Destino | Tipo Ghidra |
+|---|---:|---|---|
+| basSenhaMes.Proc_8_0 | 0048A9D9 | basSenhaMes.Proc_8_2 | UNCONDITIONAL_CALL |
+| basSenhaMes.Proc_8_0 | 0048B806 | basSenhaMes.Proc_8_2 | UNCONDITIONAL_CALL |
+| basSenhaMes.Proc_8_0 | 0048C437 | basSenhaMes.Proc_8_2 | UNCONDITIONAL_CALL |
+| basSenhaMes.Proc_8_2 | 0048D794 | basSenhaMes.Proc_8_3 | UNCONDITIONAL_CALL |
+| Rotinas.Proc_14_13_4ACC40 / Main | 004AD7B5 | basSenhaMes.Proc_8_0 | UNCONDITIONAL_CALL |
+| Rotinas.Proc_14_13_4ACC40 / Main | 004AD874 | RotinasSQL.Proc_3_2 / VersaoModulo | UNCONDITIONAL_CALL |
+| modVBGuard.Proc_16_0_4D89D0 | 004D9018 | modVBGuard.Proc_16_2_4D96F0 | UNCONDITIONAL_CALL |
+
+A nova chamada 004AD874 é evidência direta de Main → RotinasSQL.Proc_3_2. Ela não demonstra uma chamada de RotinasSQL para o módulo de senha. A aresta Main → Proc_8_0 em 004AD7B5 foi reproduzida na mesma execução.
+
+### Limites do grafo ampliado
+
+- As sete linhas acima são as chamadas/jumps resolvidas cujo destino coincide com uma das VAs de função-alvo neste readback.
+- O conjunto de saídas inclui 1.133 referências COMPUTED_CALL; seus destinos indiretos não foram convertidos em nomes de métodos ou funções sem resolução independente. Não as contar como chamadas confirmadas entre módulos.
+- A cobertura de descoberta do REA continua indicada como desconhecida. Ausência de aresta neste recorte não prova ausência de chamada no programa inteiro.
+- Referências de dados à global 004DCB20 permanecem separadas das arestas CALL. A global compartilhada não deve ser usada como substituto de uma relação de chamada.
+- Os stubs JMP em 0040D88A, 0040D897 e 0040D8A4 continuam classificados como transferências candidatas, não como chamadas convencionais.
+
+O artefato preserva somente metadados de endereços, referências e contexto de instrução; não exporta pseudocódigo nem descreve lógica de credenciais. Ver também REA_GHIDRA_READBACK_2026-12-20.md.
