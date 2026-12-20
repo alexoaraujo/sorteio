@@ -248,3 +248,36 @@ O readback anterior ainda comprova separadamente estas chamadas internas/externa
 Foi ampliado `SenhaMesXrefReadback.java` na branch `decompiler`, commit `7b02b4d58719e17df8169797b570a89f20ddfc1f`, para incluir como alvos as 12 VAs restantes do cluster `004DCB20`, além dos alvos originais. O script já exporta, para cada função-alvo, referências IN e chamadas/jumps OUT; a nova execução deverá permitir construir matriz de chamadas observadas entre os 14 endereços e identificar as lacunas reais. Até o momento, não foi localizado run REA/Ghidra concluído para esse commit, portanto nenhum resultado de callgraph ampliado é afirmado neste checkpoint.
 
 Critério de leitura: distinguir `CALL`/`COMPUTED_CALL`, `JMP`, referência de dados e padrão de acesso à global. A presença da global em duas funções é relação de estado compartilhado, não prova de chamada ou dependência funcional direta.
+
+## 24. Readback ampliado das 14 funções e matriz de chamadas — 20/12/2026
+
+### Execução e integridade
+
+- Workflow: REA-Sorteio-SenhaMes-Ghidra.yml.
+- Run: https://github.com/alexoaraujo/sorteio/actions/runs/50669245552, conclusão success.
+- Input commit da branch decompiler: 7b02b4d58719e17df8169797b570a89f20ddfc1f.
+- Artifact: rea-ghidra-senhames-50669245552, ID 17383501835.
+- Ghidra 12.2 / REA 7.1.0; readback direcionado a 22 endereços, incluindo as 14 VAs do cluster 004DCB20.
+- references.tsv: 2.178 linhas de dados, 257 referências IN e 1.921 OUT.
+- functions.tsv: as 14 VAs do cluster foram reconhecidas como entradas de função; as duas globais e a origem 0040D88A não são funções.
+- PE: 909.312 bytes; SHA-256 antes/depois idêntico: 73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3.
+
+### Chamadas diretas resolvidas entre funções-alvo
+
+| Origem | Callsite | Destino |
+|---|---:|---|
+| basSenhaMes.Proc_8_0 | 0048A9D9 | basSenhaMes.Proc_8_2 |
+| basSenhaMes.Proc_8_0 | 0048B806 | basSenhaMes.Proc_8_2 |
+| basSenhaMes.Proc_8_0 | 0048C437 | basSenhaMes.Proc_8_2 |
+| basSenhaMes.Proc_8_2 | 0048D794 | basSenhaMes.Proc_8_3 |
+| Rotinas.Proc_14_13_4ACC40 / Main | 004AD7B5 | basSenhaMes.Proc_8_0 |
+| Rotinas.Proc_14_13_4ACC40 / Main | 004AD874 | RotinasSQL.Proc_3_2 / VersaoModulo |
+| modVBGuard.Proc_16_0_4D89D0 | 004D9018 | modVBGuard.Proc_16_2_4D96F0 |
+
+O achado novo é a chamada direta Main → RotinasSQL.Proc_3_2 em 004AD874. A mesma função Main também chama basSenhaMes.Proc_8_0 em 004AD7B5. Isso estabelece duas arestas de saída independentes de Main; não estabelece uma chamada de RotinasSQL para basSenhaMes.
+
+### Limites de interpretação
+
+As 1.133 referências COMPUTED_CALL nas saídas indicam chamadas indiretas que não foram resolvidas em nomes de destino pelo recorte. As sete arestas listadas são somente as chamadas/jumps cujo destino coincide com as funções-alvo selecionadas. A cobertura global de descoberta do REA continua desconhecida; portanto, não declarar o grafo completo nem interpretar a ausência de outras arestas como prova de inexistência.
+
+O readback não exporta pseudocódigo, não interpreta rotinas de credenciais e não consulta dados do banco. A integridade do PE foi verificada por hash antes/depois.
