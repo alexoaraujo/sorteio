@@ -281,3 +281,30 @@ O achado novo é a chamada direta Main → RotinasSQL.Proc_3_2 em 004AD874. A me
 As 1.133 referências COMPUTED_CALL nas saídas indicam chamadas indiretas que não foram resolvidas em nomes de destino pelo recorte. As sete arestas listadas são somente as chamadas/jumps cujo destino coincide com as funções-alvo selecionadas. A cobertura global de descoberta do REA continua desconhecida; portanto, não declarar o grafo completo nem interpretar a ausência de outras arestas como prova de inexistência.
 
 O readback não exporta pseudocódigo, não interpreta rotinas de credenciais e não consulta dados do banco. A integridade do PE foi verificada por hash antes/depois.
+
+## 25. Auditoria de referências COMPUTED_CALL e ampliação do readback — 20/12/2026
+
+A inspeção local do artefato `rea-ghidra-senhames-50669245552` identificou 1.133 referências `COMPUTED_CALL`. No TSV, os destinos aparecem como endereços da região externa do Ghidra, por exemplo `EXTERNAL:0000002b`, `EXTERNAL:000000d7` e `EXTERNAL:00000022`. Esses identificadores não são, por si só, nomes de funções, métodos COM ou interfaces; não permitem classificar chamadas como IDispatch/COM sem metadados adicionais.
+
+Distribuição observada por função (quantidade de referências COMPUTED_CALL):
+- `basSenhaMes.Proc_8_0`: 201
+- `basSenhaMes.Proc_8_2`: 21
+- `basSenhaMes.Proc_8_3`: 127
+- `frmSenhaMes.cmdOK_Click`: 10
+- `frmSenhaMes.Form_Load`: 10
+- `frmSenhaMes.Proc_9_2`: 6
+- `RotinasSQL.Proc_3_2`: 188
+- `Rotinas.Proc_14_13_4ACC40` / `Main`: 66
+- Demais consumidores do cluster `004DCB20`: 504 no total.
+
+Limitação adicional identificada: a versão anterior de `instruction-context.tsv` exportava contexto das entradas-alvo e das origens de referências IN, mas não de todos os callsites OUT. Portanto, não era possível relacionar cada referência COMPUTED_CALL ao conjunto completo de operandos da instrução.
+
+### Correção da instrumentação
+
+O script `SenhaMesXrefReadback.java` foi ampliado na branch `decompiler`, commit `bc8bba69724a04759a06e98c1f62c2b9daaf5c50`, para:
+- exportar contexto da instrução de cada CALL/JMP de saída;
+- criar `computed-call-targets.tsv` com callsite, endereço de destino e, quando a API do Ghidra resolver, biblioteca, label e nome importado original do `ExternalLocation`.
+
+A próxima execução deverá validar a compilação do script e revelar se os destinos EXTERNAL têm símbolos associados. Se a localização externa retornar nula ou sem nome, manter os IDs como opacos e investigar a tabela de imports/relocations do PE separadamente. Não inferir interface COM ou método a partir do número EXTERNAL.
+
+Nenhum algoritmo de credenciais foi interpretado. A extração continua restrita a metadados de símbolos, endereços e contexto de instrução.
