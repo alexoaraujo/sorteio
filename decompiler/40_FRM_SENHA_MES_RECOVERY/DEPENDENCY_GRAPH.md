@@ -200,3 +200,34 @@ O mapa `decompiler/vb decompiler/MAPA_PROCEDIMENTOS_142.csv` foi consultado por 
 A associação é por VA exata no CSV; não é inferida pelo padrão de instruções. Os estados `parcial` e `contrato_slot` foram preservados. Assim, os rótulos `FUN_...` podem ser substituídos por esses nomes de inventário em relatórios de xref, mas não se deve declarar implementação integral nem atribuir semântica adicional aos consumidores de `004DCB20`.
 
 Fonte de mapeamento: `decompiler/vb decompiler/MAPA_PROCEDIMENTOS_142.csv`, branch `decompiler`, coluna `va` cruzada com `objeto_export`, `declaracao_export`, `arquivo_vb`, `nome_logico` e `status`.
+
+
+## Inventário completo das 14 funções com xrefs de entrada para `004DCB20`
+
+O universo das 14 funções Ghidra foi cruzado integralmente por VA com `MAPA_PROCEDIMENTOS_142.csv`. O resultado completo é:
+
+| VA | Módulo/objeto | Nome lógico | Status do mapa | Observação de xref |
+|---|---|---|---|---|
+| `0047D3E0` | `frmConfigGeralRodada` | `cmdFechar_UnknownEvent_9` | `contrato_slot` | grupo recorrente de cinco refs |
+| `00483880` | `RotinasSQL` | `VersaoModulo` (`Proc_3_2_483880`) | `parcial` | 30 refs; maior cluster |
+| `004902C0` | `frmSenhaMes` | `cmdOK_Click` | `rastreado_sem_traducao` | grupo recorrente de cinco refs |
+| `00494A40` | `frmProgramacao` | `cmdFechar_Click` | `contrato_slot` | grupo recorrente de cinco refs |
+| `004ACC40` | `Rotinas` / `INICIALIZACAO` | `Main` (`Proc_14_13_4ACC40`) | `parcial` | caller com CALL para `Proc_8_0` em `004AD7B5` |
+| `004B4F50` | `frmSorteioRandomico` | `Form_Load` | `parcial` | grupo recorrente de cinco refs |
+| `004B6F90` | `frmSorteioRandomico` | `Form_Unload` | `parcial` | grupo recorrente de cinco refs |
+| `004CD2C0` | `frmSorteioRandomico` | `FinalizarVenda` | `parcial` | grupo recorrente de cinco refs |
+| `004CDC20` | `frmSorteioRandomico` | `IniciarJogo` | `parcial` | grupo recorrente de cinco refs |
+| `004D89D0` | `modVBGuard` | `Proc_16_0_4D89D0` | `parcial` | grupo recorrente de cinco refs |
+| `004D96F0` | `modVBGuard` | `Proc_16_2_4D96F0` | `parcial` | seis refs |
+| `004D9B60` | `frmVBGuard` | `cmdEmail_Click` | `parcial` | três refs |
+| `004DA2B0` | `frmVBGuard` | `Proc_17_6_4DA2B0` | `parcial` | três refs |
+| `004DA630` | `frmVBGuard` | `cmdAcao_Click` | `parcial` | três refs |
+
+### Fechamento do cruzamento
+
+- 14/14 VAs do conjunto de funções com referências a `004DCB20` possuem linha correspondente no mapa nominal.
+- `00483880` é o maior cluster (30 referências) e está mapeado a `RotinasSQL.Proc_3_2` / `VersaoModulo`.
+- `004ACC40` está mapeado a `Rotinas.Proc_14_13_4ACC40` / `Main`; a chamada `CALL` para `basSenhaMes.Proc_8_0` em `004AD7B5` continua sendo evidência independente de callgraph.
+- `004902C0` está mapeado a `frmSenhaMes.cmdOK_Click`, mas seu status no inventário permanece `rastreado_sem_traducao`.
+- Os nomes e status são metadados do inventário. Não atribuem finalidade específica a `004DCB20`, não provam relação de autenticação e não promovem procedimentos parciais a reconstruídos.
+
