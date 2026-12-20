@@ -47,6 +47,10 @@ Não extrapolar o nome de `+0x18` pela posição do slot. O membro precisa de co
 
 A tabela é limitada aos callsites visíveis nas fontes e artefatos examinados. O último item não deve ser interpretado como ausência de chamadas COM no executável; apenas não foi classificado aqui.
 
+### Evidência complementar de uso de App em Form_Load
+
+No procedimento `frmSorteioRandomico.Form_Load`, os três callsites `+0x14` são seguidos pelo uso do objeto `VB6._App`: o mapa `COM_VTABLE_SLOT_MAP_FORM_FLOW.csv` resolve chamadas a `get_Major` em `004B50F0`, `get_Minor` em `004B51E7` e `get_Revision` em `004B52DE`, sob IID `33AD4F79-6699-11CF-B70C-00AA0060D393`. Isso corrobora que esses três callsites `VBGlobal.App()` obtêm o objeto Application para consulta de propriedades de versão. A conclusão é restrita a `Form_Load`; não transferir esse propósito aos demais callsites `+0x14` sem rastrear seus usos subsequentes.
+
 ## Conclusões permitidas
 
 - `004DCB20` é a instância global da coclasse VB6 Global / interface `VB6.VBGlobal`, associada ao descritor `00419C8C`.
