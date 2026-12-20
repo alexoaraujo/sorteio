@@ -385,3 +385,8 @@ A tabela PE de exportações da DLL versionada `decompiler/utilitários/MSVBVM60
 Execução: [workflow 50674509164](https://github.com/alexoaraujo/sorteio/actions/runs/50674509164), sucesso; artefato ID `17385671919`. Script `extract_msvbvm60_exports.py` e workflow `REA-Sorteio-MSVBVM60-Exports.yml` adicionados à branch `decompiler`. A matriz completa de ordinal, export, contagem e callers está na seção 27 do relatório REA.
 
 **Limite:** nomes de export resolvidos não demonstram por si só semântica funcional no chamador. As 1.133 referências continuam sendo chamadas externas ao runtime VB6, separadas das sete arestas internas confirmadas; cobertura global do REA permanece desconhecida. Nenhuma lógica de credenciais foi interpretada.
+
+
+## 28. Reconciliação de todos os destinos externos — 20/12/2026
+
+Comparação local entre os 1.133 registros `COMPUTED_CALL` e o diretório PE de exports da DLL com SHA-256 fixado confirmou 91/91 labels distintos. Os 69 nomes simbólicos do ExternalManager aparecem literalmente na tabela PE; os outros 22 labels ordinais foram resolvidos por ordinal e cobrem 105 referências. Resultado: 1.133/1.133 destinos externos deste recorte correspondem a exports de `MSVBVM60.DLL`; zero sem correspondência. `original_import_name` permanece vazio, e a cobertura global REA continua desconhecida. Não são novas chamadas internas do projeto nem prova de equivalência funcional. Ver seções 27–28 do relatório REA.
