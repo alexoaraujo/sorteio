@@ -59,7 +59,7 @@ flowchart TD
   end
 
   OK -. "texto transferido para global 004DC180; consumidor final pendente" .-> P0
-  OK -. "VB6.VBGlobal +0x10; provável Unload(Me)" .-> GUARD
+  OK -. "VB6.VBGlobal::Unload(Me), contrato confirmado" .-> GUARD
   GUARD -. "mesmo global/descritor; vtable +0x14" .-> ROT
   SQL -. "consulta observada no código; execução/conexão não observada" .-> DB
   ROT -. "nenhuma chamada direta cruzada demonstrada" .-> MOD
@@ -95,7 +95,7 @@ O fluxo de `cmdOK_Click` foi refinado com base na listagem original de `frmSenha
 - teste/inicialização do objeto global `004DCB20` via `__vbaNew2` (metadado associado a `00419C8C`);
 - chamada virtual no slot `+0010h` do objeto global, preparando o objeto do formulário como argumento.
 
-A classe COM, o nome/semântica do método e a relação de leitura entre o método e `004DC180` permanecem desconhecidos. Não desenhar uma aresta `004DC180 → método` como consumo comprovado. O detalhamento está em [COM_CALL_CONTRACT.md](COM_CALL_CONTRACT.md).
+O descritor COMDEF `00419C8C` referencia diretamente o CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e o IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`; a instância é VB6 Global / `VB6.VBGlobal`. O membro `+0x10` é `Unload([in] IDispatch* object)` e recebe `Me`; isso é ciclo de vida do formulário, não validação. Não desenhar aresta `004DC180 → método` como consumo: o consumidor de dados confirmado é `basSenhaMes.Proc_8_2`. Detalhes em [COM_CALL_CONTRACT.md](COM_CALL_CONTRACT.md).
 
 ## Xref COM compartilhado com VBGuard
 
@@ -319,3 +319,8 @@ Isso fecha o nome/assinatura do membro COM, não sua ligação com a lógica de 
 ## Identidade COM consolidada — descritor 00419C8C
 
 A leitura estática de `00419C60–00419CAF` no run Ghidra [50675145364](https://github.com/alexoaraujo/sorteio/actions/runs/50675145364) confirma que o descritor COMDEF em `00419C8C` referencia dois GUIDs: CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` (ponteiro em `00419C90` para `00419C6C`) e IID `FCFB3D22-A0FA-1068-A738-08002B3371B5` (ponteiro em `00419C94` para `00419C7C`). O objeto global é, portanto, a coclasse VB6 Global implementando `VB6.VBGlobal`. A aresta de `frmSenhaMes.cmdOK_Click` no slot `+0x10` é `Unload(Me)`; em VBGuard, `+0x14` é `App()`. Classificar como ciclo de vida do formulário, não como autenticação. Esta identificação não altera o fluxo estático de dados de `004DC180` nem o status opaco das rotinas de credenciais.
+
+
+## Fidelidade estrutural da interface — atualização
+
+A fonte exportada de frmSenhaMes foi cruzada campo a campo com o scaffold. A reconstrução preserva as propriedades do Form (ScaleMode, AutoRedraw, FontTransparent, BorderStyle, LinkTopic, ClientLeft/Top/Width/Height, ShowInTaskbar, StartUpPosition), geometria e TabIndex dos controles, botão Default e o comportamento de apresentação de Form_Load: não zera Tentativa; se Tentativa > 1, altera o Caption para incluir o número da tentativa. O evento cmdOK_Click continua deliberadamente conectado apenas ao mock sem autenticação. Matriz e detalhes em README.md e TEST_MATRIX.md.
