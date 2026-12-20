@@ -93,3 +93,21 @@ A varredura dos mapas PE em `decompiler/vb decompiler/REFERENCIAS/15_SORTEIO_EXE
 **Conclusão limitada:** `Proc_8_2` é consumidor estático confirmado da global `004DC180`; não é mais correto dizer que nenhum consumidor foi localizado. O contrato desta auditoria termina na existência do fluxo UI → global → `Proc_8_2). Não se atribui semântica à chamada interna, não se reconstrói o processamento de credenciais e não se infere que a chamada COM `VBGlobal+0x10` realize validação. Não consultar `ULTIMO) nem reproduzir valores da BSTR.
 
 O inventário de xrefs diretos REL32 não capturou essa relação porque a referência é um acesso absoluto a dado codificado no fluxo de instruções; por isso a confirmação veio da inspeção dos bytes/mapa PE, não de uma linha nos CSVs `XREF_REL32_A/B`.
+
+
+## Revisão final do contrato VB6.VBGlobal — assinatura formal recuperada
+
+A identificação do membro `vtable+0x10` deixou de ser hipótese. Duas fontes técnicas independentes convergem com o callsite do executável:
+
+1. A listagem IDL publicada para a TypeLib VB6.OLB declara `interface VBGlobal : IUnknown`, IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`, com os métodos em ordem: `Load([in] IDispatch* object)`, `Unload([in] IDispatch* object)`, `App([out, retval] App**)`. Como IUnknown ocupa os três primeiros slots, os offsets x86 são respectivamente `+0x0C`, `+0x10` e `+0x14`. Fonte: https://gist.github.com/wqweto/2ed92644768663e3e218333747d4ae1a (seção VB6.OLB / interface VBGlobal).
+2. A análise publicada do objeto VB App mostra a vtable de `CVBApplication` com `+0x0C Load`, `+0x10 Unload`, `+0x14 get_App`, e os GUIDs FCFB3D23 (classe Global) e FCFB3D22 (interface VBGlobal). Fonte: https://sandsprite.com/blogs/index.php?pid=498&uid=7&year=all.
+
+Isso coincide com o executável Sorteio: em `frmSenhaMes.cmdOK_Click` (VA `004902C0`), o receptor global é chamado em `vtable+0x10`, com o objeto Form preparado como argumento; a checagem de HRESULT usa o IID FCFB3D22. **Contrato atualizado: `VB6.VBGlobal::Unload([in] IDispatch* object)` — assinatura e slot confirmados por IDL externa e corroborados pelo layout de vtable.** A chamada observada é compatível com `Unload(Me)`; não é rotina de validação de senha.
+
+O membro separado em `vtable+0x14` usado por VBGuard permanece `VB6.VBGlobal::App()` / `get_App`, com retorno `App**`. A chamada `+0x10` e a chamada `+0x14` não devem ser fundidas.
+
+### Limite de atribuição do CLSID
+
+A TypeLib identifica a coclasse `Global` com CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5`, cuja interface default é VBGlobal. A análise pública da vtable confirma a mesma dupla CLSID/IID. Entretanto, sem ler os ponteiros e GUIDs concretos referenciados pelo descritor `00419C8C` do executável Sorteio, não atribuir automaticamente esse CLSID à instância específica criada por `__vbaNew2`. O CLSID da coclasse VB6 Global está identificado; o vínculo binário exato do descritor do Sorteio ainda precisa de readback de dados.
+
+Essa confirmação externa não modifica os fatos do fluxo de UI: `cmdOK_Click` obtém a BSTR do controle e transfere-a para `004DC180`, depois chama `VBGlobal.Unload(Me)`. O consumidor estático conhecido da global `004DC180` continua em `basSenhaMes.Proc_8_2`. Não se atribui semântica à BSTR nem ao procedimento consumidor.
