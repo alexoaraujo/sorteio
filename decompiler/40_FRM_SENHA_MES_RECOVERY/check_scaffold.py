@@ -9,6 +9,7 @@ module = (ROOT / "basSenhaMes.bas").read_text(encoding="utf-8")
 project = (ROOT / "frmSenhaMes.vbp").read_text(encoding="utf-8")
 graph = (ROOT / "DEPENDENCY_GRAPH.md").read_text(encoding="utf-8")
 schema = (ROOT / "SCHEMA_AND_SQL_EVIDENCE.md").read_text(encoding="utf-8")
+com_contract = (ROOT / "COM_CALL_CONTRACT.md").read_text(encoding="utf-8")
 
 checks = {
     "form name and controls": all(x in form for x in (
@@ -29,6 +30,10 @@ checks = {
     "graph labels unproven integration": "não demonstrada" in graph.lower(),
     "schema caveat preserves uncertainty": "não prova" in schema.lower(),
     "metadata-only SQL scope documented": "somente metadados" in schema.lower(),
+    "COM call contract documents unresolved identity": all(
+        x in com_contract for x in ("004DC180", "004DCB20", "não identificado", "slot `+0010h`")
+    ),
+    "graph links COM contract": "COM_CALL_CONTRACT.md" in graph,
 }
 
 failed = [name for name, ok in checks.items() if not ok]
