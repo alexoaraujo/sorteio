@@ -85,3 +85,23 @@ Não executar `SELECT * FROM _TabCod`, não exportar `ULTIMO`, não copiar valor
 3. Não criar procedures ou rotinas SQL de validação/geração de senha.
 4. Não alterar Neon nem converter esse código em DDL.
 5. A confirmação da tabela exige catálogo de origem autenticado e proveniência conciliada.
+
+## 6. Confirmação complementar fornecida pelo responsável — `_TabCod`
+
+Em 20/12/2026, o responsável pelo projeto confirmou explicitamente a existência da tabela `_TabCod` e informou os campos `CHAVE` e `ULTIMO`. Também informou a linha/chave `Cd_Meta`, mantendo o conteúdo associado a `ULTIMO` mascarado como `***`.
+
+Esta confirmação é registrada como **evidência declarativa do responsável pelo projeto**, distinta de uma inspeção reproduzível do catálogo SQL Server. Para o grafo lógico do código, a existência de `_TabCod` e os nomes `CHAVE`/`ULTIMO` passam a ser considerados confirmados pelo responsável; a extração nominal bruta do catálogo continua pendente para validação independente e proveniência.
+
+| Elemento | Estado atualizado | Limite |
+|---|---|---|
+| Tabela `_TabCod` | Confirmada pelo responsável | Catálogo bruto ainda não anexado/versionado para reprodução independente |
+| Campo `CHAVE` | Confirmado pelo responsável | Tipo, comprimento e nulabilidade não informados |
+| Campo `ULTIMO` | Confirmado pelo responsável | Tipo, comprimento e nulabilidade não informados |
+| Chave `Cd_Meta` | Informada pelo responsável | É identificador/chave; não expor nem inferir conteúdo secreto |
+| Conteúdo associado a `ULTIMO` | Mascarado como `***` | Não consultar, recuperar, registrar ou reproduzir o valor real |
+
+A forma lógica de consulta já observada no código permanece apenas um resumo estático. A confirmação do esquema não demonstra provider, connection string, execução da consulta, nem semântica de autenticação. Não executar consulta de linhas e não alterar SQL Server ou Neon.
+
+### Correção da matriz anterior
+
+As frases anteriores que classificavam a existência de `_TabCod` como não confirmada devem ser lidas com esta ressalva: **a tabela e os dois campos estão confirmados por declaração do responsável; a comprovação independente no catálogo nominal versionado continua pendente**. O subset DSX de nove tabelas não contém `_TabCod`, mas não invalida a confirmação declarativa.
