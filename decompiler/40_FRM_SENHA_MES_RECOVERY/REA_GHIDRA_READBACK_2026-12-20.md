@@ -74,3 +74,29 @@ Ghidra identifies references to this global from multiple procedures outside `fr
 - `rea-overview.json`: normalized PE inventory and coverage limitations.
 - `ghidra.log`: headless analysis log.
 - `source-sha256.txt` / `source-sha256-after.txt`: source integrity evidence.
+
+
+## Additional readback of the shared-global reference cluster
+
+A row-level recount of the first Ghidra artifact gives **115 incoming references to `004DCB20` across 14 recognized functions**. Distribution:
+
+| Containing function | Incoming references |
+|---|---:|
+| `FUN_00483880` (known inventory mapping: `RotinasSQL.Proc_3_2`) | 30 |
+| `FUN_004B4F50` | 15 |
+| `FUN_004B6F90` | 10 |
+| `FUN_004CD2C0` | 10 |
+| `FUN_004CDC20` | 10 |
+| `FUN_004D96F0` | 6 |
+| `FUN_0047D3E0` | 5 |
+| `FUN_004902C0` (`frmSenhaMes.cmdOK_Click`) | 5 |
+| `FUN_00494A40` | 5 |
+| `FUN_004ACC40` | 5 |
+| `FUN_004D89D0` (known inventory mapping: `modVBGuard.Proc_16_0_4D89D0`) | 5 |
+| `FUN_004D9B60` | 3 |
+| `FUN_004DA2B0` | 3 |
+| `FUN_004DA630` | 3 |
+
+This establishes a concrete cross-module reference from `RotinasSQL.Proc_3_2` to the same global `004DCB20` already observed in the form and VBGuard modules. It is a shared-global data-reference relationship only; it does not establish that `RotinasSQL` calls a `Proc_8_*` routine, nor does it prove a COM method invocation or object semantics.
+
+For `FUN_004ACC40`, the artifact contains one direct `CALL` to `00489B40` at `004AD7B5` and five references to `004DCB20` at `004AD893`, `004AD89C`, `004AD8AC`, `004AD8C8`, and `004AD8B8`. This is a bounded static description of the caller's relation to the procedure and global; the function's business meaning remains unresolved.
