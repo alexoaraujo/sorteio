@@ -330,4 +330,21 @@ A fonte exportada de frmSenhaMes foi cruzada campo a campo com o scaffold. A rec
 
 O readback Ghidra 12.2 [50679288655](https://github.com/alexoaraujo/sorteio/actions/runs/50679288655) identifica nove referências de dados IN a `004DC038`, distribuídas entre nove funções/formulários. Cada referência é uma instrução `MOV ECX,0x4dc038` (bytes `B938C04D00`). O conjunto nominal é: `frmDtIniSorteio.Proc_0_3`, `envJogoBingo.Proc_1_1`, `frmConfigGeralRodada.Proc_2_11`, `frmFundo.Proc_4_0`, `frmSelecConfig.Proc_6_4`, `frmImgBola.Proc_7_1`, `frmSenhaMes.Proc_9_2`, `frmProgramacao.Proc_10_18` e `frmSorteioRandomico.Proc_15_48`.
 
-Em `Proc_9_2`, o MOV é seguido por CALL em `00490B75`, resolvido como `MSVBVM60.DLL!__vbaVarMove`, com EDX apontando para a variável local Variant. Isso demonstra uma transferência dirigida à global no caso específico; não demonstra que os outros oito procedimentos tenham a mesma chamada ou a mesma semântica. A identidade funcional, ciclo de vida e conteúdo de `004DC038` permanecem não classificados. Não ler nem exportar seu conteúdo.
+O readback adjacente [50680040704](https://github.com/alexoaraujo/sorteio/actions/runs/50680040704) confirmou que os nove MOVs são seguidos pelo mesmo CALL a `MSVBVM60.DLL!__vbaVarMove`. O readback ampliado [50682668273](https://github.com/alexoaraujo/sorteio/actions/runs/50682668273) também confirmou a instrução imediatamente anterior: todos os nove callsites executam `LEA EDX,[EBP - n]`, depois `MOV ECX,0x4dc038`, e em seguida `__vbaVarMove`. Os offsets locais são `-0x20` (seis callsites), `-0x24`, `-0x28` e `-0x30` (um cada). Isso fecha o padrão estrutural adjacente 9/9, sem identificar conteúdo, direção semântica, finalidade ou ciclo de vida da global. Não ler nem exportar seu conteúdo.
+
+
+### Contexto de origem — 9/9 callsites
+
+| Procedimento | VA do `LEA` | Slot local em EDX | VA do MOV global | VA do CALL |
+|---|---:|---:|---:|---:|
+| `frmDtIniSorteio.Proc_0_3` | `0047AC8D` | `EBP-0x20` | `0047AC90` | `0047AC95` |
+| `envJogoBingo.Proc_1_1` | `0047B91D` | `EBP-0x20` | `0047B920` | `0047B925` |
+| `frmConfigGeralRodada.Proc_2_11` | `00481A4D` | `EBP-0x20` | `00481A50` | `00481A55` |
+| `frmFundo.Proc_4_0` | `00485D8D` | `EBP-0x20` | `00485D90` | `00485D95` |
+| `frmSelecConfig.Proc_6_4` | `00489730` | `EBP-0x24` | `00489733` | `00489738` |
+| `frmImgBola.Proc_7_1` | `00489AFD` | `EBP-0x20` | `00489B00` | `00489B05` |
+| `frmSenhaMes.Proc_9_2` | `00490B6D` | `EBP-0x20` | `00490B70` | `00490B75` |
+| `frmProgramacao.Proc_10_18` | `0049EEA7` | `EBP-0x28` | `0049EEAA` | `0049EEAF` |
+| `frmSorteioRandomico.Proc_15_48` | `004D8954` | `EBP-0x30` | `004D8957` | `004D895C` |
+
+O padrão é compatível com a preparação de um endereço local e a movimentação de Variant por helper runtime. A classificação acima permanece estritamente instrucional: não declara que os nove locais representem a mesma propriedade, persistência ou estado lógico.
