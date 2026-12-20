@@ -155,3 +155,12 @@ A busca nos arquivos do Library encontrou três versões de `dbBingo.sql` (DDL S
 A conversão `dbBingo_postgresql18.sql` preserva esses tipos e a nulabilidade. O cabeçalho de uma versão do DDL declara banco `dbBingo`; outra declara `Projeto_Auditoria`; os cabeçalhos indicam script em 11/12/2026. O responsável já havia confirmado a tabela e os campos, com a chave `Cd_Meta` e conteúdo de `ULTIMO` mascarado como `***`.
 
 **Estado consolidado:** existência, nomes, tipos e nulabilidade de `dbo._TabCod` estão confirmados pelo DDL SQL Server versionado no Library e pela declaração do responsável. A verificação independente contra o catálogo nativo `sys.tables`/`sys.columns` do MDF de origem ainda não foi reproduzida, pois o relatório bruto completo não está no repositório. Não consultar nem exportar valores de linhas; o marcador mascarado não é valor confirmado do banco.
+
+## 17. Xref de dados da global 004DC180 — consumidor localizado
+
+A inspeção direta do mapa PE `PE_MAP_A_2.txt` (branch `decompiler`) identificou:
+- `frmSenhaMes.cmdOK_Click` (`004902C0)), instrução `004903C2): carrega `004DC180` como destino do helper de transferência da BSTR.
+- `basSenhaMes.Proc_8_2` (`0048D730)), instrução `0048D7E2): referencia a mesma global.
+- `Proc_8_2), instrução `0048D9B3): lê o conteúdo da global por `mov EDX,[004DC180]` e segue para chamada interna em `0048D9BE`.
+
+**Resultado:** consumidor estático confirmado: `Proc_8_2). Atualizar o estado anterior “consumidor desconhecido” para “Proc_8_2 — consumidor estático localizado; sem interpretação semântica”. A análise não documenta o processamento interno nem revela lógica de credenciais. Os CSVs `XREF_REL32_A/B` não registram essa relação porque se trata de acesso absoluto a dado, não chamada relativa.
