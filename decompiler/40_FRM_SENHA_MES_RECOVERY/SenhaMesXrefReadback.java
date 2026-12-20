@@ -62,6 +62,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
         dataOut = new PrintWriter(new File(outDir, "data-windows.tsv"), "UTF-8");
         procStateOut = new PrintWriter(new File(outDir, "proc-9-2-instructions.tsv"), "UTF-8");
         dataOut.println("label\tbase_va\tlength\tbytes_hex\tdwords_le");
+        procStateOut.println("address\tbytes\tmnemonic\tinstruction\toperand0\toperand1\toperand2\toperand3");
         refsOut.println("target_va\ttarget_label\tdirection\tfrom_va\tto_va\treference_type\tcontaining_function\tinstruction");
         funcsOut.println("target_va\ttarget_label\tfunction_found\tfunction_name\tentry_va\tbody_min\tbody_max");
         contextOut.println("address\tfunction\tbytes\tmnemonic\tinstruction\tflow_type\tfallthrough\toperand0\toperand1\toperand2\toperand3");
