@@ -331,3 +331,49 @@ A identificação `MSVBVM60.DLL` e os rótulos `__vba*` apontam para auxiliares/
 As sete arestas diretas entre funções-alvo registradas na seção 24 permanecem separadas. As 1.133 chamadas indiretas são dependências externas do runtime no readback; não somá-las como arestas entre módulos do Sorteio. A cobertura global de descoberta REA permanece desconhecida. Não houve pseudocódigo, interpretação de rotinas de credenciais ou consulta ao banco.
 
 Integridade do PE: 909.312 bytes; SHA-256 antes e depois idêntico `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`. Artefato de metadados apenas.
+
+
+## 27. Resolução dos 22 ordinais pela tabela PE de exportações do runtime — 20/12/2026
+
+A revisão foi feita contra o próprio arquivo versionado `decompiler/utilitários/MSVBVM60.DLL`, sem carregar/executar a DLL. O SHA-256 do arquivo foi conferido pelo script antes da leitura: `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`. O parser PE32 leu o diretório de exportações, incluindo ordinal base, EAT, tabela de nomes e tabela de índices ordinais. A imagem informa ImageBase `0x66000000` e 635 entradas exportadas.
+
+**Resultado:** os 22/22 ordinais anteriormente rotulados `Ordinal_N` existem na tabela de exportações e têm nomes públicos associados. O mapeamento é direto por ordinal da DLL, não por heurística de nome, endereço ou semelhança de código.
+
+| Ordinal | Exportação da DLL | Referências COMPUTED_CALL | Callers observados no artefato |
+|---:|---|---:|---|
+| 519 | `rtcTrimBstr` | 1 | frmVBGuard.Proc_17_6_4DA2B0 |
+| 527 | `rtcUpperCaseBstr` | 1 | frmVBGuard.cmdEmail_Click |
+| 528 | `rtcUpperCaseVar` | 2 | modVBGuard.Proc_16_2_4D96F0 |
+| 534 | `rtcBeep` | 7 | basSenhaMes.Proc_8_2; Main; RotinasSQL.Proc_3_2; frmSorteioRandomico.Form_Unload |
+| 545 | `rtcGetMonthOfYear` | 6 | basSenhaMes.Proc_8_0 |
+| 546 | `rtcGetPresentDate` | 1 | modVBGuard.Proc_16_0_4D89D0 |
+| 553 | `rtcGetYear` | 5 | basSenhaMes.Proc_8_0 |
+| 560 | `rtcIsNull` | 2 | basSenhaMes.Proc_8_0 |
+| 581 | `rtcR8ValFromBstr` | 9 | basSenhaMes.Proc_8_3 |
+| 595 | `rtcMsgBox` | 9 | basSenhaMes.Proc_8_2; Main; RotinasSQL.Proc_3_2; frmSorteioRandomico.Form_Unload; frmVBGuard.cmdEmail_Click |
+| 601 | `rtcArray` | 2 | frmSenhaMes.Proc_9_2; modVBGuard.Proc_16_0_4D89D0 |
+| 605 | `rtcGetErl` | 1 | modVBGuard.Proc_16_0_4D89D0 |
+| 607 | `rtcStringVar` | 1 | frmVBGuard.Proc_17_6_4DA2B0 |
+| 608 | `rtcVarBstrFromAnsi` | 8 | basSenhaMes.Proc_8_2; RotinasSQL.Proc_3_2; frmSorteioRandomico.Form_Unload |
+| 617 | `rtcLeftCharVar` | 4 | basSenhaMes.Proc_8_0; basSenhaMes.Proc_8_3; RotinasSQL.Proc_3_2 |
+| 619 | `rtcRightCharVar` | 12 | basSenhaMes.Proc_8_0; basSenhaMes.Proc_8_3; RotinasSQL.Proc_3_2 |
+| 632 | `rtcMidCharVar` | 22 | basSenhaMes.Proc_8_0; basSenhaMes.Proc_8_3; RotinasSQL.Proc_3_2 |
+| 648 | `rtcFreeFile` | 1 | frmVBGuard.Proc_17_6_4DA2B0 |
+| 681 | `rtcImmediateIf` | 6 | basSenhaMes.Proc_8_3 |
+| 685 | `rtcErrObj` | 2 | modVBGuard.Proc_16_0_4D89D0 |
+| 689 | `rtcGetSetting` | 1 | RotinasSQL.Proc_3_2_VersaoModulo |
+| 711 | `rtcSplit` | 2 | modVBGuard.Proc_16_2_4D96F0 |
+
+As contagens totalizam 105 referências, exatamente o conjunto anteriormente não nomeado. Os callers foram agregados a partir de `computed-call-targets.tsv`; os nomes de módulo/procedimento permanecem os rótulos do readback Ghidra. A associação ordinal → exportação foi confirmada independentemente no PE da DLL com hash acima.
+
+### Execução reproduzível
+
+- Workflow: [50674509164](https://github.com/alexoaraujo/sorteio/actions/runs/50674509164), concluído com sucesso.
+- Artefato: `msvbvm60-pinned-exports-50674509164`, ID `17385671919`.
+- Script versionado: `decompiler/40_FRM_SENHA_MES_RECOVERY/extract_msvbvm60_exports.py`.
+- Workflow: `.github/workflows/REA-Sorteio-MSVBVM60-Exports.yml`.
+- O script rejeita qualquer DLL cujo SHA-256 não corresponda ao hash fixado e falha se algum dos 22 ordinais não estiver presente.
+
+### Interpretação e limites
+
+A resolução fecha a identidade nominal das 105 referências, mas não amplia a cobertura do Ghidra nem prova o efeito funcional de cada chamada em runtime. Os rótulos `rtc*` identificam exports do runtime VB6; a tabela não autoriza inferir a lógica interna dos procedimentos do Sorteio, nem reconstruir fluxos de credenciais. As chamadas continuam classificadas como dependências externas do runtime, não como arestas CALL internas entre módulos do aplicativo. A cobertura global REA permanece `unknown`.
