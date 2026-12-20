@@ -491,3 +491,13 @@ A matriz diferencia referências de dados, inicialização COM e invocações de
 ## 36. Correlação de VBGlobal.App com VB6._App em Form_Load
 
 O mapa `decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_VTABLE_SLOT_MAP_FORM_FLOW.csv` identifica, no mesmo fluxo de `frmSorteioRandomico.Form_Load`, três chamadas de `VB6._App`: `get_Major` em `004B50F0`, `get_Minor` em `004B51E7` e `get_Revision` em `004B52DE`, IID `33AD4F79-6699-11CF-B70C-00A0C9055D8E`. Em conjunto com os três callsites `VBGlobal.App()` no slot `+0x14` (`004B50A4`, `004B519B`, `004B5292`), isso corrobora o uso do objeto Application para consultar propriedades de versão neste `Form_Load`. Não generalizar essa finalidade aos outros callsites `+0x14` sem rastrear o objeto retornado em cada procedimento. A matriz principal e o limite estão em `SHARED_VBGLOBAL_CALLSITE_AUDIT.md`.
+
+
+
+## 37. Readback de instruções dos quatro callsites VBGlobal +0x18
+
+A leitura da exportação de `frmSorteioRandomico.frm` separou o endereço da instrução `CALL` do endereço da checagem HRESULT. Os CALLs efetivos são `004CD36B` e `004CD902` em `FinalizarVenda`, e `004CDCCB` e `004CDF97` em `IniciarJogo`. Os endereços anteriormente listados `004CD37F`, `004CD916`, `004CDCDF` e `004CDFAB` são os `PUSH 0x18` dos blocos de verificação HRESULT.
+
+Nos quatro casos, a chamada é feita à instância global `004DCB20`, slot `+0x18`, com ponteiro de saída (`var_30` nos dois primeiros; `var_2C` nos dois últimos) e sem argumento explícito de entrada. O HRESULT é verificado contra IID `00419C7C` (`VB6.VBGlobal`). O objeto retornado é então usado por uma chamada de slot `+0x7C`, cujo HRESULT é verificado com IID `0041E08C`. Argumentos imediatos observados nessa chamada subsequente: `0x0B` em `004CD3C6` e `004CDD26`; `0x00` em `004CD95D` e `004CDFF2`.
+
+Isso descreve somente a forma da chamada e a identidade de interface usada na verificação. Os membros `VBGlobal+0x18` e objeto retornado `+0x7C` permanecem sem identificação nominal/semântica independente. Não atribuir significado aos valores imediatos, nem inferir finalidade dos procedimentos. Detalhes e tabela completa em `SHARED_VBGLOBAL_CALLSITE_AUDIT.md`.
