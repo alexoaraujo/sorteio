@@ -7,6 +7,7 @@ flowchart TD
   subgraph UI["frmSenhaMes.frm — interface"]
     FL["Form_Load (00490700)"]
     OK["cmdOK_Click (004902C0)"]
+    GUARD["VBGuard — objeto global compartilhado 004DCB20"]
     T["Tentativa (public Integer)"]
     TXT["txtSenha.Text"]
     FL --> T
@@ -58,6 +59,8 @@ flowchart TD
   end
 
   OK -. "texto transferido para global 004DC180; consumidor final pendente" .-> P0
+  OK -. "objeto global; vtable +0x10 (sem nome)" .-> GUARD
+  GUARD -. "mesmo global/descritor; vtable +0x14" .-> ROT
   SQL -. "consulta observada no código; execução/conexão não observada" .-> DB
   ROT -. "nenhuma chamada direta cruzada demonstrada" .-> MOD
 ```
@@ -93,6 +96,14 @@ O fluxo de `cmdOK_Click` foi refinado com base na listagem original de `frmSenha
 - chamada virtual no slot `+0010h` do objeto global, preparando o objeto do formulário como argumento.
 
 A classe COM, o nome/semântica do método e a relação de leitura entre o método e `004DC180` permanecem desconhecidos. Não desenhar uma aresta `004DC180 → método` como consumo comprovado. O detalhamento está em [COM_CALL_CONTRACT.md](COM_CALL_CONTRACT.md).
+
+## Xref COM compartilhado com VBGuard
+
+A global `004DCB20`, inicializada com o descritor `00419C8C`, também aparece em `frmVBGuard.frm` e `modVBGuard.bas`. Os callsites de VBGuard usam o deslocamento de vtable `+0014h`; `cmdOK_Click` usa `+0010h`. A identidade da classe e os nomes/semânticas dos métodos permanecem desconhecidos. O objeto não é exclusivo do formulário de senha e não deve ser classificado como validador de senha sem evidência. Ver [COM_CALL_CONTRACT.md](COM_CALL_CONTRACT.md).
+
+## Cobertura real da tradução
+
+O inventário `COBERTURA_ARQUIVOS.csv` registra 7/7 procedimentos de `basSenhaMes.bas` e 3/3 de `frmSenhaMes.frm` como sem tradução (0% de cobertura traduzida). As listagens de assembly e o scaffold mock não alteram esse status. A reconstrução funcional continua não certificada.
 
 ## Limites
 - As arestas CALL são estáticas e não provam que um caminho foi executado.
