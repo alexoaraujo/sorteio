@@ -21,6 +21,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
     private PrintWriter contextOut;
     private PrintWriter externalCallsOut;
     private PrintWriter dataOut;
+    private PrintWriter procStateOut;
 
     private static final String[][] TARGETS = {
         {"00489B40", "basSenhaMes.Proc_8_0"},
@@ -59,6 +60,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
         contextOut = new PrintWriter(new File(outDir, "instruction-context.tsv"), "UTF-8");
         externalCallsOut = new PrintWriter(new File(outDir, "computed-call-targets.tsv"), "UTF-8");
         dataOut = new PrintWriter(new File(outDir, "data-windows.tsv"), "UTF-8");
+        procStateOut = new PrintWriter(new File(outDir, "proc-9-2-instructions.tsv"), "UTF-8");
         dataOut.println("label\tbase_va\tlength\tbytes_hex\tdwords_le");
         refsOut.println("target_va\ttarget_label\tdirection\tfrom_va\tto_va\treference_type\tcontaining_function\tinstruction");
         funcsOut.println("target_va\ttarget_label\tfunction_found\tfunction_name\tentry_va\tbody_min\tbody_max");
@@ -91,6 +93,19 @@ public class SenhaMesXrefReadback extends GhidraScript {
                         (owner == null ? "" : clean(owner.getName()) + "@" + owner.getEntryPoint()) + "\t" +
                         (ins == null ? "" : clean(ins.getMnemonicString())));
                 }
+                if ("00490AB0".equals(target[0]) && function != null && function.getBody() != null) {
+                    for (Instruction stateIns : currentProgram.getListing().getInstructions(function.getBody(), true)) {
+                        StringBuilder stateBytes = new StringBuilder();
+                        for (byte b : stateIns.getBytes()) stateBytes.append(String.format("%02X", b & 0xff));
+                        String[] stateOperands = new String[4];
+                        for (int i = 0; i < stateOperands.length; i++) {
+                            stateOperands[i] = i < stateIns.getNumOperands() ? clean(stateIns.getDefaultOperandRepresentation(i)) : "";
+                        }
+                        procStateOut.println(stateIns.getAddress() + "\\t" + stateBytes + "\\t" +
+                            clean(stateIns.getMnemonicString()) + "\\t" + clean(stateIns.toString()) + "\\t" +
+                            String.join("\\t", stateOperands));
+                    }
+                }
                 if (function != null && function.getBody() != null) {
                     for (Instruction ins : currentProgram.getListing().getInstructions(function.getBody(), true)) {
                         for (Reference ref : currentProgram.getReferenceManager().getReferencesFrom(ins.getAddress())) {
@@ -121,6 +136,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
             contextOut.close();
             externalCallsOut.close();
             dataOut.close();
+            procStateOut.close();
         }
         println("Sorteio frmSenhaMes reference readback complete; pseudocode intentionally omitted.");
     }
