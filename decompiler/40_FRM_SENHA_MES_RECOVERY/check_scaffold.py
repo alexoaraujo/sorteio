@@ -87,11 +87,14 @@ checks = {
     "Proc_9_2 records Variant array transfer without implementing it": all(
         x in state_metadata.lower() for x in ("rtcarray", "004dc038", "não foi adicionado código executável")
     ),
+    "Proc_9_2 is not mislabeled as a persistence event": all(
+        x in state_metadata for x in ("não classificar", "ReadProperties", "WriteProperties", "PropertyBag")
+    ),
     "procedure cross-reference links state metadata": all(
         x in procedure_xref for x in ("FORM_STATE_METADATA.md", "004DC038", "Tentativa")
     ),
     "test matrix covers state metadata": all(
-        x in tests for x in ("META-01", "META-02", "META-03")
+        x in tests for x in ("META-01", "META-02", "META-03", "META-04")
     ),
 }
 
