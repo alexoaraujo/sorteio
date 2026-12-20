@@ -308,3 +308,26 @@ O script `SenhaMesXrefReadback.java` foi ampliado na branch `decompiler`, commit
 A próxima execução deverá validar a compilação do script e revelar se os destinos EXTERNAL têm símbolos associados. Se a localização externa retornar nula ou sem nome, manter os IDs como opacos e investigar a tabela de imports/relocations do PE separadamente. Não inferir interface COM ou método a partir do número EXTERNAL.
 
 Nenhum algoritmo de credenciais foi interpretado. A extração continua restrita a metadados de símbolos, endereços e contexto de instrução.
+
+
+## 26. Resolução ExternalLocation das chamadas indiretas — execução 50672360388
+
+A correção de API foi aplicada em `SenhaMesXrefReadback.java` no commit `405033cd08c2da5ef63b00c2b23e900d2997e21a` da branch `decompiler`. O script agora resolve o símbolo primário no endereço de destino e passa o objeto `Symbol` a `ExternalManager.getExternalLocation()`, conforme a assinatura exigida pelo Ghidra 12.2.
+
+A execução [REA/Ghidra 50672360388](https://github.com/alexoaraujo/sorteio/actions/runs/50672360388) concluiu com sucesso em todas as etapas. Artefato `rea-ghidra-senhames-50672360388` (ID `17384681986`). O arquivo `computed-call-targets.tsv` contém 1.133/1.133 referências COMPUTED_CALL e resolve todas para a biblioteca externa `MSVBVM60.DLL`.
+
+Resultados medidos no artefato:
+- 1.133 chamadas indiretas; 1.133/1.133 contextos correspondentes no `instruction-context.tsv` (100% de cobertura do conjunto COMPUTED_CALL), todos com mnemônico `CALL`.
+- 91 rótulos externos distintos.
+- 1.028 referências com rótulo simbólico nomeado e 105 referências rotuladas `Ordinal_N` (22 ordinais distintos); o campo `original_import_name` ficou vazio nas 1.133 linhas.
+- Biblioteca externa: `MSVBVM60.DLL` em todas as 1.133 linhas.
+- Rótulos mais frequentes: `__vbaHresultCheckObj` (218), `__vbaStrMove` (128), `__vbaStrCat` (81), `__vbaVarCat` (49), `__vbaFreeVarList` (47), `__vbaNew2` (44), `__vbaFreeObj` (43) e `__vbaObjSet` (36).
+- Distribuição por caller preserva os números da auditoria anterior: Proc_8_0 201; Proc_8_2 21; Proc_8_3 127; cmdOK_Click 10; Form_Load 10; Proc_9_2 6; Main candidato 66; RotinasSQL.Proc_3_2 188; frmSorteioRandomico.Form_Load 133; Form_Unload 29; FinalizarVenda 57; IniciarJogo 21; modVBGuard.Proc_16_0 105; Proc_16_2 42; frmVBGuard.cmdEmail_Click 52; Proc_17_6 47; cmdAcao_Click 6; frmConfigGeralRodada 6; frmProgramacao 6.
+
+### Interpretação e limites
+
+A identificação `MSVBVM60.DLL` e os rótulos `__vba*` apontam para auxiliares/imports do runtime Visual Basic 6.0. Isto resolve a biblioteca/destino externo no nível de símbolo exportado, mas não transforma essas referências em chamadas entre procedimentos do projeto, nem em métodos COM de negócio. Os 105 ordinais não foram resolvidos a nomes; não atribuir semântica a eles. Como `original_import_name` está vazio, os labels são os nomes apresentados pelo ExternalManager, não uma recuperação independente do nome original da import table.
+
+As sete arestas diretas entre funções-alvo registradas na seção 24 permanecem separadas. As 1.133 chamadas indiretas são dependências externas do runtime no readback; não somá-las como arestas entre módulos do Sorteio. A cobertura global de descoberta REA permanece desconhecida. Não houve pseudocódigo, interpretação de rotinas de credenciais ou consulta ao banco.
+
+Integridade do PE: 909.312 bytes; SHA-256 antes e depois idêntico `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`. Artefato de metadados apenas.
