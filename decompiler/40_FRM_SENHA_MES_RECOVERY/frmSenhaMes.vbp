@@ -1,0 +1,16 @@
+Type=Exe
+Form=frmSenhaMes.frm
+Module=basSenhaMes; basSenhaMes.bas
+Startup="frmSenhaMes"
+Name="SenhaMesRecovery"
+Title="SenhaMesRecovery - Structural Scaffold"
+ExeName32="SenhaMesRecovery.exe"
+Command32=""
+HelpFile=""
+CompatibleMode="0"
+MajorVer=1
+MinorVer=0
+RevisionVer=0
+AutoIncrementVer=0
+ServerSupportFiles=0
+VersionCompanyName="Sorteio Decompiler - Recovery Scaffold"
