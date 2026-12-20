@@ -83,6 +83,17 @@ flowchart TD
 | `RotinasSQL` | `basSenhaMes` | nenhum CALL direto nos procedimentos analisados | Não demonstrada |
 | `basSenhaMes` | DBBINGO físico | query e nomes de campos observados; sem trace dinâmico/ligação de conexão comprovada | Hipótese de integração |
 
+## Fronteira COM do formulário (xref refinado)
+
+O fluxo de `cmdOK_Click` foi refinado com base na listagem original de `frmSenhaMes.frm`:
+
+- leitura da propriedade do controle de senha por chamada virtual no slot `+00A0h`;
+- transferência do BSTR para a global `004DC180`;
+- teste/inicialização do objeto global `004DCB20` via `__vbaNew2` (metadado associado a `00419C8C`);
+- chamada virtual no slot `+0010h` do objeto global, preparando o objeto do formulário como argumento.
+
+A classe COM, o nome/semântica do método e a relação de leitura entre o método e `004DC180` permanecem desconhecidos. Não desenhar uma aresta `004DC180 → método` como consumo comprovado. O detalhamento está em [COM_CALL_CONTRACT.md](COM_CALL_CONTRACT.md).
+
 ## Limites
 - As arestas CALL são estáticas e não provam que um caminho foi executado.
 - Chamadas por vtable/IDispatch não foram convertidas em nomes de métodos sem TypeInfo/contrato correspondente.
