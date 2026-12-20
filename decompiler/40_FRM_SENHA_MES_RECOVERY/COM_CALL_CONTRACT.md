@@ -22,11 +22,11 @@ Fonte de callsite: `decompiler/02_CODIGO_RECUPERADO/frmSenhaMes.frm`, entrada VA
 5. Usa o objeto global como receptor da chamada virtual em `+0010h), preparando o Form como argumento.
 6. Segue para a saída comum/limpeza.
 
-O readback Ghidra [50675145364](https://github.com/alexoaraujo/sorteio/actions/runs/50675145364), artefato `17385154878`, exportou os bytes de `00419C60–00419CAF`. No descritor `00419C8C), os DWORDs little-endian em `00419C8C`, `00419C90` e `00419C94` são `2`, `00419C6C` e `00419C7C`. Os endereços apontados contêm, respectivamente, o CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e o IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`.
+O readback Ghidra [50675145364](https://github.com/alexoaraujo/sorteio/actions/runs/50675145364), artefato `17385154878`, exportou os bytes de `00419C60–00419CAF`. No descritor `00419C8C`, os DWORDs little-endian em `00419C8C`, `00419C90` e `00419C94` são `2`, `00419C6C` e `00419C7C`. Os endereços apontados contêm, respectivamente, o CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e o IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`.
 
 ## Contrato da interface
 
-A IDL publicada da TypeLib VB6.OLB declara `VBGlobal : IUnknown`, IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`, com `Load(IDispatch*)`, `Unload(IDispatch*)` e `App(App**)`. Considerando os três slots de IUnknown, os offsets x86 são `+0x0C`, `+0x10` e `+0x14). Uma fonte independente de layout de vtable corrobora a mesma ordem.
+A IDL publicada da TypeLib VB6.OLB declara `VBGlobal : IUnknown`, IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`, com `Load(IDispatch*)`, `Unload(IDispatch*)` e `App(App**)`. Considerando os três slots de IUnknown, os offsets x86 são `+0x0C`, `+0x10` e `+0x14`. Uma fonte independente de layout de vtable corrobora a mesma ordem.
 
 - IDL: https://gist.github.com/wqweto/2ed92644768663e3e218333747d4ae1a
 - Layout de vtable: https://sandsprite.com/blogs/index.php?pid=498&uid=7&year=all
@@ -54,4 +54,4 @@ A chamada COM `VBGlobal.Unload(Me)` e o fluxo de dados por `004DC180` são fatos
 
 O inventário `COBERTURA_ARQUIVOS.csv` registra os sete procedimentos de `basSenhaMes.bas` e os três procedimentos de `frmSenhaMes.frm` sem tradução (0%). Os arquivos exportados são listagens de assembly, não fontes VB6 recuperadas. O scaffold independente permanece mock-only.
 
-Não reconstruir, derivar, testar ou validar lógica de credenciais; não consultar `_TabCod.ULTIMO); não inferir conteúdo de `004DC180` nem de outras globals. A auditoria é estática: não houve execução do binário original. CI estática não equivale a compilação VB6 nem certifica equivalência funcional.
+Não reconstruir, derivar, testar ou validar lógica de credenciais; não consultar `_TabCod.ULTIMO`; não inferir conteúdo de `004DC180` nem de outras globals. A auditoria é estática: não houve execução do binário original. CI estática não equivale a compilação VB6 nem certifica equivalência funcional.
