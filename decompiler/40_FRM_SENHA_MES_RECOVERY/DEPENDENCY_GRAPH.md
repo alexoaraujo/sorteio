@@ -231,3 +231,19 @@ O universo das 14 funções Ghidra foi cruzado integralmente por VA com `MAPA_PR
 - `004902C0` está mapeado a `frmSenhaMes.cmdOK_Click`, mas seu status no inventário permanece `rastreado_sem_traducao`.
 - Os nomes e status são metadados do inventário. Não atribuem finalidade específica a `004DCB20`, não provam relação de autenticação e não promovem procedimentos parciais a reconstruídos.
 
+
+
+## Etapa seguinte — separar dependências de dados e chamadas (20/12/2026)
+
+A recontagem do artefato Ghidra `50665467642` confirma que o readback anterior foi direcionado a dez alvos, e não a todos os 14 consumidores da global. Para os 14 procedimentos nomeados, esse artefato fornece o inventário de referências a `004DCB20`, mas não uma matriz completa de chamadas de entrada entre os 14: ausência de linha em `references.tsv` para um endereço não pode ser interpretada como ausência de chamada, pois o endereço não integrava `TARGETS`.
+
+O readback anterior ainda comprova separadamente estas chamadas internas/externas:
+
+- `Rotinas.Proc_14_13_4ACC40` → `basSenhaMes.Proc_8_0` em `004AD7B5` (`CALL`).
+- `basSenhaMes.Proc_8_0` → `Proc_8_2` em `0048A9D9`, `0048B806` e `0048C437` (`CALL`).
+- `basSenhaMes.Proc_8_2` → `Proc_8_3` em `0048D794` (`CALL`).
+- `0040D88A`, `0040D897` e `0040D8A4` transferem por `JMP` para entradas do formulário; não são chamadas convencionais de função identificadas.
+
+Foi ampliado `SenhaMesXrefReadback.java` na branch `decompiler`, commit `7b02b4d58719e17df8169797b570a89f20ddfc1f`, para incluir como alvos as 12 VAs restantes do cluster `004DCB20`, além dos alvos originais. O script já exporta, para cada função-alvo, referências IN e chamadas/jumps OUT; a nova execução deverá permitir construir matriz de chamadas observadas entre os 14 endereços e identificar as lacunas reais. Até o momento, não foi localizado run REA/Ghidra concluído para esse commit, portanto nenhum resultado de callgraph ampliado é afirmado neste checkpoint.
+
+Critério de leitura: distinguir `CALL`/`COMPUTED_CALL`, `JMP`, referência de dados e padrão de acesso à global. A presença da global em duas funções é relação de estado compartilhado, não prova de chamada ou dependência funcional direta.
