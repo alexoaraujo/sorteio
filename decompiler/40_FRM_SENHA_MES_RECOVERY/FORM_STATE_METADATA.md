@@ -53,3 +53,18 @@ O nome `Proc_9_2_490AB0` é um rótulo exportado por endereço; a fonte disponí
 ## Unicidade do identificador de propriedade na fonte exportada
 
 A varredura textual integral da fonte original encontrou três aparições da palavra `Tentativa`, com papéis distintos: a declaração `Public Tentativa As Integer`, a string de apresentação `ª tentativa)` em `Form_Load` e o literal de nome de propriedade `"Tentativa"` em `Proc_9_2` (`00490B01`). Portanto, a palavra não é globalmente única no arquivo; o **literal do nome da propriedade no descritor de `Proc_9_2` aparece uma única vez**. O scaffold conserva a declaração e o uso de apresentação, sem copiar o mecanismo Variant/runtime.
+
+
+## Readback de instruções Ghidra — destino e origem da transferência
+
+A execução Ghidra 12.2 / REA [run 50679114542](https://github.com/alexoaraujo/sorteio/actions/runs/50679114542) exportou as instruções completas da função `00490AB0` sem pseudocódigo. No trecho final:
+
+| VA | Bytes | Instrução | Registro observado |
+|---|---|---|---|
+| `00490B6D` | `8D55E0` | `LEA EDX,[EBP-0x20]` | EDX recebe o endereço da variável local Variant (`var_20`) |
+| `00490B70` | `B938C04D00` | `MOV ECX,0x004DC038` | ECX recebe o endereço da global de destino |
+| `00490B75` | `FF1528104000` | `CALL dword ptr [0x00401028]` | destino externo resolvido como `MSVBVM60.DLL!__vbaVarMove` |
+
+O readback confirma o fluxo estrutural da transferência: endereço da variável local em EDX e endereço `004DC038` em ECX no callsite do helper de movimentação Variant. A ausência de referência IN para `004DC038` em `references.tsv` é explicada pelo fato de o endereço aparecer como imediato numa instrução `MOV` para registrador, e não como operando de memória; a janela de instruções é a evidência apropriada para este caso.
+
+O artefato preserva apenas instruções, bytes, operandos e referências externas. Hash do executável antes/depois: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` (909.312 bytes), idêntico. Nenhum conteúdo armazenado na global foi lido. O run 50679114542 foi executado com uma primeira versão do export TSV cuja separação de colunas estava escapada; os bytes/instruções acima foram lidos diretamente das linhas exportadas. Uma execução de confirmação com separadores TSV corrigidos está em andamento.
