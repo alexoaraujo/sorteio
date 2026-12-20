@@ -67,4 +67,23 @@ A execução Ghidra 12.2 / REA [run 50679114542](https://github.com/alexoaraujo/
 
 O readback confirma o fluxo estrutural da transferência: endereço da variável local em EDX e endereço `004DC038` em ECX no callsite do helper de movimentação Variant. A ausência de referência IN para `004DC038` em `references.tsv` é explicada pelo fato de o endereço aparecer como imediato numa instrução `MOV` para registrador, e não como operando de memória; a janela de instruções é a evidência apropriada para este caso.
 
-O artefato preserva apenas instruções, bytes, operandos e referências externas. Hash do executável antes/depois: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` (909.312 bytes), idêntico. Nenhum conteúdo armazenado na global foi lido. O run 50679114542 foi executado com uma primeira versão do export TSV cuja separação de colunas estava escapada; os bytes/instruções acima foram lidos diretamente das linhas exportadas. Uma execução de confirmação com separadores TSV corrigidos está em andamento.
+O artefato de confirmação [run 50679288655](https://github.com/alexoaraujo/sorteio/actions/runs/50679288655), ID `17387453338`, exporta `proc-9-2-instructions.tsv` com colunas TSV válidas e 67 instruções. O callsite `00490B75` é resolvido em `computed-call-targets.tsv` como `MSVBVM60.DLL!__vbaVarMove`. Hash do executável antes/depois: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` (909.312 bytes), idêntico. Nenhum conteúdo armazenado na global foi lido.
+
+
+## Auditoria de referências compartilhadas a 004DC038
+
+O mesmo readback Ghidra encontrou nove referências de dados IN para `004DC038`, em nove funções distintas. Todas as nove instruções têm os mesmos bytes `B938C04D00` e a forma `MOV ECX,0x4dc038`. O mapa nominal por VA resolve os callers assim:
+
+| VA da instrução | Função/módulo mapeado |
+|---|---|
+| `0047AC90` | `frmDtIniSorteio.Proc_0_3_47ABD0` |
+| `0047B920` | `envJogoBingo.Proc_1_1_47B890` |
+| `00481A50` | `frmConfigGeralRodada.Proc_2_11_4819C0` |
+| `00485D90` | `frmFundo.Proc_4_0_485D00` |
+| `00489733` | `frmSelecConfig.Proc_6_4_4894B0` |
+| `00489B00` | `frmImgBola.Proc_7_1_489A70` |
+| `00490B70` | `frmSenhaMes.Proc_9_2_490AB0` |
+| `0049EEAA` | `frmProgramacao.Proc_10_18_49EC60` |
+| `004D8957` | `frmSorteioRandomico.Proc_15_48_4D7D70` |
+
+Isso comprova que o endereço global é referenciado por um conjunto compartilhado de procedimentos/formulários; não comprova que todos tenham o mesmo ciclo de vida, finalidade ou consumidor. Para `Proc_9_2`, a instrução seguinte é a chamada `00490B75` a `MSVBVM60.DLL!__vbaVarMove`. A identificação do helper após cada um dos outros oito MOVs fica pendente do readback de contexto adjacente, em execução separada. Não ler a memória em `004DC038` nem inferir o conteúdo armazenado.
