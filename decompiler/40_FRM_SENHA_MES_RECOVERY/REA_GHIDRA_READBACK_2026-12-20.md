@@ -119,3 +119,38 @@ The first artifact's address-only rows show consistent instruction/reference cat
 | `FUN_004ACC40` (`004ACC40`) | 5 | 1 | 1 | 3 | 2 | 3 |
 
 These counts characterize only instruction mnemonics and Ghidra reference categories at the listed addresses. They do not establish the meaning of the global, the object interface, or the purpose of any caller.
+
+
+
+## Segunda execução direcionada REA + Ghidra — run 50665467642
+
+- Run: https://github.com/alexoaraujo/sorteio/actions/runs/50665467642
+- Head analisado: `d5d43f5fc1500ea6d5f628f0e787abc734ced550`
+- Artefato: `rea-ghidra-senhames-50665467642` (ID 17382182168).
+- Resultado: job `static-readback` concluído com sucesso; etapa de readback direcionado, verificação de integridade do PE e upload concluídos.
+- SHA-256 antes/depois: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`; ambos idênticos.
+- Tamanho: 909.312 bytes. A análise ocorreu sobre cópia temporária; o executável versionado não foi alterado.
+
+### Contexto de instruções — transferência para cmdOK_Click
+
+O novo `instruction-context.tsv` fornece bytes, operandos e tipo de fluxo:
+
+| Origem | Bytes | Instrução | Destino | Flow type | Fall-through |
+|---|---|---|---|---|---|
+| `0040D88A` | `E9312A0800` | `JMP 0x004902C0` | `004902C0` | `CALL_TERMINATOR` | nenhum |
+| `0040D897` | `E9642E0800` | `JMP 0x00490700` | `00490700` | `CALL_TERMINATOR` | nenhum |
+| `0040D8A4` | `E907320800` | `JMP 0x00490AB0` | `00490AB0` | `CALL_TERMINATOR` | nenhum |
+
+As três origens não pertencem a função reconhecida pelo Ghidra. Os bytes e destinos confirmam transferências incondicionais de controle, sem fall-through, para três entradas de procedimentos do formulário. A classificação mais precisa é **stub de transferência por JMP / thunk candidato**, não callsite convencional. O reference manager havia rotulado a primeira referência como `UNCONDITIONAL_CALL`, mas o decodificador da instrução e o flow type mostram que a instrução executada é JMP. A designação “thunk” permanece candidata, pois não foi demonstrada a semântica de todos os pontos de entrada nem a estrutura completa da tabela de dispatch.
+
+### Caller de Proc_8_0
+
+A função `FUN_004acc40` foi reconhecida com corpo `004ACC40–004ADCF4`. Em `004AD7B5`, bytes `E886C3FDFF`, há `CALL 0x00489B40`, confirmando a aresta de entrada `FUN_004ACC40 → basSenhaMes.Proc_8_0`. A função também referencia `004DCB20` em cinco instruções no intervalo observado. Nenhum significado funcional é atribuído ao caller.
+
+### Referências e limites
+
+O segundo artefato inclui `instruction-context.tsv`, `references.tsv`, `functions.tsv`, `rea-overview.json`, `ghidra.log` e os hashes de integridade. As referências às globais `004DC180` e `004DCB20` mantêm o mesmo caráter de referências estáticas; não foram feitas inferências de semântica COM ou de credenciais.
+
+A execução anterior `50665378812` falhou na etapa de readback direcionado, mas a verificação final confirmou o hash do PE original inalterado. O run subsequente `50665467642` executou o readback atualizado com sucesso e é a fonte válida para o contexto de instruções descrito acima. A falha anterior não invalida o artefato de sucesso nem altera o resultado de integridade.
+
+O workflow de scaffold do PR #19 também concluiu com sucesso nos runs `50665616827` e `50665611576`. São gates estáticos do scaffold, não build VB6, execução do executável original ou teste de equivalência.
