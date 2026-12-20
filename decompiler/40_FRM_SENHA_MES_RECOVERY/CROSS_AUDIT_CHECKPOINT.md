@@ -402,3 +402,10 @@ Contagem estática dos exports RTC no artefato Ghidra: `basSenhaMes.Proc_8_0` = 
 A IDL VB6.OLB identifica `VBGlobal : IUnknown`, IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`, métodos `Load(IDispatch*)`, `Unload(IDispatch*)`, `App(App**)`. Com os três slots IUnknown, `Unload` ocupa `+0x10` e `App` ocupa `+0x14`. Uma segunda fonte de layout de vtable confirma a mesma ordem. No Sorteio, `frmSenhaMes.cmdOK_Click` chama `+0x10` com o Form e confere HRESULT contra IID VBGlobal: contrato confirmado como `VB6.VBGlobal::Unload(Me)`. Fontes: https://gist.github.com/wqweto/2ed92644768663e3e218333747d4ae1a e https://sandsprite.com/blogs/index.php?pid=498&uid=7&year=all.
 
 A coclasse VB6 Global possui CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5`; ainda não foi demonstrado que esse seja o CLSID efetivamente referenciado pelo descritor `00419C8C` do Sorteio. Não inferir identidade concreta da instância sem ler o descritor. A chamada Unload não é validação de senha. O slot `+0x14` de VBGuard continua App/get_App.
+
+
+## Checkpoint 31 — identidade COMDEF resolvida (20/12/2026)
+
+O run Ghidra `50675145364` terminou com sucesso; artefato `17385154878`, commit de análise `c2ab6215e2de3d367916200b224f7a846ebb09fb`. O novo `data-windows.tsv` registra a janela `00419C60–00419CAF`. No descritor em `00419C8C`, o DWORD `2` é seguido pelos ponteiros `00419C6C` e `00419C7C`; estes contêm, respectivamente, CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`. A ligação do descritor à coclasse VB6 Global / interface VB6.VBGlobal está confirmada diretamente pelo PE.
+
+O contrato do callsite é consolidado: `frmSenhaMes.cmdOK_Click` chama `VB6.VBGlobal::Unload(Me)` no slot `+0x10`; o uso de `+0x14` em VBGuard é `App()`. Essa operação não é validação de senha. SHA-256 do PE antes/depois idêntico: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` (909.312 bytes). O escopo continua estático; não houve execução do binário, consulta a `ULTIMO`, nem reconstrução de rotinas de credenciais. Cobertura de tradução permanece 0% para 7/7 `Proc_8_*` e 3/3 procedimentos do formulário.
