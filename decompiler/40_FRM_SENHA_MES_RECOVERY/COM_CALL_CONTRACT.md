@@ -1,4 +1,4 @@
-# Contrato COM pendente — frmSenhaMes
+# Contrato COM confirmado — frmSenhaMes
 
 ## Escopo
 
@@ -118,3 +118,8 @@ Essa confirmação externa não modifica os fatos do fluxo de UI: `cmdOK_Click` 
 O readback estático Ghidra [50675145364](https://github.com/alexoaraujo/sorteio/actions/runs/50675145364), artefato ID `17385154878`, exportou 80 bytes em `00419C60–00419CAF`. Os DWORDs little-endian em `00419C8C`, `00419C90` e `00419C94` são, respectivamente, `2`, `00419C6C` e `00419C7C`. Os dados apontados são o CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e o IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`. Portanto, o descritor COMDEF concreto do executável referencia a coclasse VB6 Global e a interface `VB6.VBGlobal`; a atribuição anteriormente pendente está confirmada por bytes do próprio PE.
 
 Com a IDL/vtable já cruzada, `frmSenhaMes.cmdOK_Click` usa `VB6.VBGlobal::Unload([in] IDispatch* object)` no slot `+0x10`, passando `Me`. Em VBGuard, `+0x14` é `App()` / `get_App`. Isso é ciclo de vida/descarga do formulário, não validação de senha. A instância COM identificada não fornece evidência de equivalência funcional nem autoriza reconstruir rotinas de credenciais. O PE permaneceu íntegro (909.312 bytes; SHA-256 antes/depois `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`).
+
+
+## Estado final do descritor e da chamada
+
+O readback local do PE confirmou que o descritor COMDEF 00419C8C referencia CLSID FCFB3D23-A0FA-1068-A738-08002B3371B5 e IID FCFB3D22-A0FA-1068-A738-08002B3371B5. Portanto, a identidade concreta da coclasse VB6 Global / interface VB6.VBGlobal está confirmada. A assinatura do slot +0x10 é VB6.VBGlobal::Unload([in] IDispatch* object), com Me como argumento em frmSenhaMes.cmdOK_Click. O slot +0x14 observado em VBGuard é App()/get_App. As seções históricas que descrevem essa atribuição como pendente foram superadas por este readback; não devem ser usadas como estado atual.
