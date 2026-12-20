@@ -262,3 +262,12 @@ O mesmo artefato confirmou `FUN_004ACC40` com corpo `004ACC40–004ADCF4` e uma 
 O SHA-256 do PE antes e depois da execução permaneceu `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` (909.312 bytes). A cópia temporária foi verificada; o arquivo original não foi alterado. O run anterior `50665378812` falhou na etapa direcionada, mas também concluiu a verificação de hash; a conclusão técnica usa o run subsequente bem-sucedido.
 
 Os workflows estáticos do PR #19, runs `50665616827` e `50665611576`, concluíram com sucesso. A validação cobre o scaffold e a documentação estática, não compila VB6, não executa o PE e não comprova equivalência funcional. O PR permanece Draft e não mesclado.
+
+
+## 22. Contexto individual dos xrefs de 004DCB20 e precisão do fluxo 004DC180
+
+A inspeção do instruction-context.tsv do run 50665467642 cobriu os 115 endereços de origem das referências a 004DCB20 (115/115). Dez funções exibem o mesmo motivo de cinco referências: teste de nulidade CMP [004DCB20],0; passagem do endereço por PUSH 004DCB20; duas cópias do endereço por MOV para armazenamento local; e uma leitura indireta por registrador. As demais quatro funções exibem variantes com três ou seis referências.
+
+Essa repetição sustenta a existência de um padrão compartilhado de acesso/referência a objeto ou estado global. Não prova a classe concreta, o CLSID, o ownership, o propósito funcional de cada função ou relação com autenticação. As 115 referências não devem ser interpretadas como 115 chamadas ou 115 consumidores semanticamente distintos.
+
+O contexto de 004DC180 diferencia: 004903C2 contém MOV ECX,0x4dc180 em cmdOK_Click; 0048D7E2 contém MOV ECX,0x4dc180 em Proc_8_2; 0048D9B3 contém MOV EDX,[0x004dc180], leitura do conteúdo em Proc_8_2. Portanto, a global é passada por endereço em dois pontos e seu conteúdo é lido no terceiro. O consumidor estático permanece basSenhaMes.Proc_8_2; nenhuma semântica do conteúdo é inferida.
