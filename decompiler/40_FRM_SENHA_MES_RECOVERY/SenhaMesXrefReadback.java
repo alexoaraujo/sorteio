@@ -1,0 +1,88 @@
+// Ghidra headless readback for frmSenhaMes cross-reference inventory.
+// Deliberately exports addresses, reference kinds and containing function names only.
+// It does not export decompiled pseudocode or interpret credential-related behavior.
+import ghidra.app.script.GhidraScript;
+import ghidra.program.model.address.Address;
+import ghidra.program.model.listing.Function;
+import ghidra.program.model.listing.Instruction;
+import ghidra.program.model.symbol.Reference;
+import ghidra.program.model.symbol.ReferenceIterator;
+import java.io.File;
+import java.io.PrintWriter;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class SenhaMesXrefReadback extends GhidraScript {
+    private PrintWriter refsOut;
+    private PrintWriter funcsOut;
+
+    private static final String[][] TARGETS = {
+        {"00489B40", "basSenhaMes.Proc_8_0"},
+        {"0048D730", "basSenhaMes.Proc_8_2"},
+        {"0048DDD0", "basSenhaMes.Proc_8_3"},
+        {"004902C0", "frmSenhaMes.cmdOK_Click"},
+        {"00490700", "frmSenhaMes.Form_Load"},
+        {"00490AB0", "frmSenhaMes.Proc_9_2"},
+        {"004DC180", "global_004DC180"},
+        {"004DCB20", "global_004DCB20"}
+    };
+
+    @Override
+    public void run() throws Exception {
+        String[] args = getScriptArgs();
+        if (args.length < 1) throw new IllegalArgumentException("Output directory argument required");
+        File outDir = new File(args[0]);
+        if (!outDir.exists() && !outDir.mkdirs()) throw new Exception("Cannot create output directory");
+        refsOut = new PrintWriter(new File(outDir, "references.tsv"), "UTF-8");
+        funcsOut = new PrintWriter(new File(outDir, "functions.tsv"), "UTF-8");
+        refsOut.println("target_va\ttarget_label\tdirection\tfrom_va\tto_va\treference_type\tcontaining_function\tinstruction");
+        funcsOut.println("target_va\ttarget_label\tfunction_found\tfunction_name\tentry_va\tbody_min\tbody_max");
+        try {
+            for (String[] target : TARGETS) {
+                monitor.checkCancelled();
+                Address address = toAddr("0x" + target[0]);
+                Function function = currentProgram.getFunctionManager().getFunctionAt(address);
+                if (function == null) function = currentProgram.getFunctionManager().getFunctionContaining(address);
+                if (function == null) {
+                    funcsOut.println(target[0] + "\t" + target[1] + "\tfalse\t\t\t\t");
+                } else {
+                    funcsOut.println(target[0] + "\t" + target[1] + "\ttrue\t" +
+                        clean(function.getName()) + "\t" + function.getEntryPoint() + "\t" +
+                        function.getBody().getMinAddress() + "\t" + function.getBody().getMaxAddress());
+                }
+                ReferenceIterator it = currentProgram.getReferenceManager().getReferencesTo(address);
+                while (it.hasNext()) {
+                    Reference ref = it.next();
+                    Address from = ref.getFromAddress();
+                    Function owner = currentProgram.getFunctionManager().getFunctionContaining(from);
+                    Instruction ins = currentProgram.getListing().getInstructionAt(from);
+                    refsOut.println(target[0] + "\t" + target[1] + "\tIN\t" + from + "\t" +
+                        ref.getToAddress() + "\t" + ref.getReferenceType() + "\t" +
+                        (owner == null ? "" : clean(owner.getName()) + "@" + owner.getEntryPoint()) + "\t" +
+                        (ins == null ? "" : clean(ins.getMnemonicString())));
+                }
+                if (function != null && function.getBody() != null) {
+                    for (Instruction ins : currentProgram.getListing().getInstructions(function.getBody(), true)) {
+                        for (Reference ref : currentProgram.getReferenceManager().getReferencesFrom(ins.getAddress())) {
+                            if (ref.getReferenceType().isCall() || ref.getReferenceType().isJump()) {
+                                refsOut.println(target[0] + "\t" + target[1] + "\tOUT\t" +
+                                    ref.getFromAddress() + "\t" + ref.getToAddress() + "\t" +
+                                    ref.getReferenceType() + "\t" + clean(function.getName()) + "@" +
+                                    function.getEntryPoint() + "\t" + clean(ins.getMnemonicString()));
+                            }
+                        }
+                    }
+                }
+            }
+        } finally {
+            refsOut.close();
+            funcsOut.close();
+        }
+        println("Sorteio frmSenhaMes reference readback complete; pseudocode intentionally omitted.");
+    }
+
+    private String clean(String value) {
+        if (value == null) return "";
+        return value.replace("\\", "/").replace("\t", " ").replace("\r", " ").replace("\n", " ");
+    }
+}
