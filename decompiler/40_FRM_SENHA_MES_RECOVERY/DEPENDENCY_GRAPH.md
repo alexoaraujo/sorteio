@@ -295,3 +295,10 @@ Os nomes resolvidos incluem auxiliares de runtime Visual Basic 6 (`__vba*`). Por
 A tabela PE da DLL versionada foi lida sem executar a DLL. SHA-256 fixado e conferido: `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`. O ImageBase é `0x66000000`; o diretório contém 635 exports. Os 22 ordinais que correspondiam às 105 referências sem nome no readback anterior foram resolvidos por correspondência direta na tabela de exportações. A distribuição completa ordinal → exportação → contagem/callers está na seção 27 de `REA_GHIDRA_READBACK_2026-12-20.md`.
 
 O total de 105 referências permanece inalterado; apenas a identificação dos destinos externos foi refinada. Arestas para `MSVBVM60.DLL!rtc*` continuam dependências externas do runtime, nunca chamadas internas do projeto. A cobertura global REA continua desconhecida. A extração é reproduzível pelo script `extract_msvbvm60_exports.py` e workflow `REA-Sorteio-MSVBVM60-Exports.yml`.
+
+
+## Reconciliação final das chamadas externas — 1.133/1.133
+
+O cruzamento dos labels de `computed-call-targets.tsv` com a tabela PE do runtime fixado confirma 91/91 labels distintos: 69 nomes simbólicos já apresentados pelo ExternalManager existem literalmente na tabela de exports e 22 ordinais foram resolvidos por ordinal. Assim, todas as 1.133 referências COMPUTED_CALL deste recorte têm export correspondente em `MSVBVM60.DLL`; nenhuma permanece sem correspondência. O campo `original_import_name` vazio continua sendo uma limitação documental. Ver seções 27 e 28 de `REA_GHIDRA_READBACK_2026-12-20.md`.
+
+Esta é uma reconciliação nominal do conjunto de chamadas externas, não prova de comportamento funcional nem de cobertura global do executável. Não altera o grafo de sete chamadas internas confirmadas.
