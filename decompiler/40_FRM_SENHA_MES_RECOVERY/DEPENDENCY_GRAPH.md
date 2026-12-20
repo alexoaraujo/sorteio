@@ -150,3 +150,13 @@ O Ghidra também apresenta uma referência de entrada para `frmSenhaMes.cmdOK_Cl
 A global `004DCB20` apresenta um conjunto amplo de referências em outras funções do executável, incluindo `00483880`, `004ACC40`, `004B4F50`, `004B6F90`, `004CD2C0`, `004CDC20` e `004D89D0`, além de `frmSenhaMes.cmdOK_Click`. Isso amplia o cluster de referências compartilhadas, mas não identifica por si só propriedade, identidade COM ou semântica dos métodos. `VBGlobal+0x10) permanece sem assinatura formal confirmada.
 
 Evidência detalhada, hashes e limitações: `REA_GHIDRA_READBACK_2026-12-20.md`.
+
+## Consolidação quantitativa da global compartilhada `004DCB20` — REA/Ghidra
+
+A leitura linha a linha do artefato Ghidra identificou 115 referências de entrada à global em 14 funções. Entre elas:
+- `RotinasSQL.Proc_3_2` (`00483880`): 30 referências.
+- `frmSenhaMes.cmdOK_Click` (`004902C0`): 5 referências.
+- `modVBGuard.Proc_16_0_4D89D0` (`004D89D0`): 5 referências.
+- `FUN_004ACC40` (`004ACC40`): 5 referências, além da chamada direta para `Proc_8_0` em `004AD7B5`.
+
+O achado liga estaticamente `RotinasSQL.Proc_3_2` ao cluster de referências da global usada também pelo formulário e pelo VBGuard. Isso **não** demonstra chamada de `RotinasSQL` a `basSenhaMes`, nem identifica semântica COM, ownership ou comportamento da instância. A contagem por função está documentada no relatório `REA_GHIDRA_READBACK_2026-12-20.md`.
