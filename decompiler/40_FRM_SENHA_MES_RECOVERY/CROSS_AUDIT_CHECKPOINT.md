@@ -180,3 +180,26 @@ A busca por bytes little-endian `80 C1 4D 00` nos dez mapas PE A/B versionados e
 | `basSenhaMes.Proc_8_2` | `0048D9B3` | carrega conteúdo de `[004DC180]` em EDX | leitura/consumo da global |
 
 O mapa PE usa acesso absoluto a dados, não `call rel32`; por isso a relação não aparece nos CSVs `XREF_REL32_A/B`. A varredura é limitada aos dez mapas PE disponíveis, não prova ausência de referências em artefatos/binários ainda não incluídos.
+
+
+## 18. Expansão do xref de chamadas diretas e revisão do inventário TypeLib — 20/12/2026
+
+### Chamadores estáticos de `Proc_8_2` e cadeia local
+
+A revisão dos CSVs versionados `XREF_REL32_A.csv` e `XREF_REL32_B.csv` confirma os seguintes registros direcionados à entrada `0048D730`:
+
+| Origem | Endereço do call | Destino | Classificação |
+|---|---:|---:|---|
+| `basSenhaMes.Proc_8_0_489B40` | `0048A9D9` | `Proc_8_2 (0048D730)` | chamada relativa direta |
+| `basSenhaMes.Proc_8_0_489B40` | `0048B806` | `Proc_8_2 (0048D730)` | chamada relativa direta |
+| `basSenhaMes.Proc_8_0_489B40` | `0048C437` | `Proc_8_2 (0048D730)` | chamada relativa direta |
+
+Dentro de `Proc_8_2`, o xref A registra chamada direta em `0048D794` para `Proc_8_3 (0048DDD0)`. Nenhuma chamada externa adicional para `0048D730` apareceu nos dois CSVs examinados. Esta conclusão é limitada à cobertura dos CSVs REL32 A/B versionados; não abrange chamadas indiretas, dispatch COM ou referências fora desses mapas.
+
+### Inventário TypeLib e limite VBGlobal
+
+O inventário `02_CODIGO_RECUPERADO/COM/TYPELIBS.md` lista bibliotecas recuperadas dos recursos PE e artefatos standalone (stdole, DERuntimeObjects, StdFormat, SASMTPLib, Scripting e controles), mas não lista uma TypeLib para `VB6.VBGlobal`. Portanto, a hipótese `VBGlobal+0x10 ≈ Unload(Object)` continua plausível pela ordem dos slots e argumento `Me`, mas não recebeu confirmação formal por TypeLib neste inventário. Não inferir CLSID para a instância compartilhada.
+
+### Correção do grafo
+
+O consumidor estático da global `004DC180` permanece `basSenhaMes.Proc_8_2`, confirmado pelo mapa PE absoluto. O grafo deve ser lido em conjunto com as três chamadas diretas de `Proc_8_0` acima. Nenhuma semântica interna de credenciais foi reconstruída ou registrada.
