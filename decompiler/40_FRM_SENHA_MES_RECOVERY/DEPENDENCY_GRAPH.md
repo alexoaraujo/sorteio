@@ -59,7 +59,7 @@ flowchart TD
   end
 
   OK -. "texto transferido para global 004DC180; consumidor final pendente" .-> P0
-  OK -. "objeto global; vtable +0x10 (sem nome)" .-> GUARD
+  OK -. "VB6.VBGlobal +0x10; provável Unload(Me)" .-> GUARD
   GUARD -. "mesmo global/descritor; vtable +0x14" .-> ROT
   SQL -. "consulta observada no código; execução/conexão não observada" .-> DB
   ROT -. "nenhuma chamada direta cruzada demonstrada" .-> MOD
@@ -99,7 +99,7 @@ A classe COM, o nome/semântica do método e a relação de leitura entre o mét
 
 ## Xref COM compartilhado com VBGuard
 
-A global `004DCB20`, inicializada com o descritor `00419C8C`, também aparece em `frmVBGuard.frm` e `modVBGuard.bas`. Os callsites de VBGuard usam o deslocamento de vtable `+0014h`; `cmdOK_Click` usa `+0010h`. A identidade da classe e os nomes/semânticas dos métodos permanecem desconhecidos. O objeto não é exclusivo do formulário de senha e não deve ser classificado como validador de senha sem evidência. Ver [COM_CALL_CONTRACT.md](COM_CALL_CONTRACT.md).
+A global `004DCB20`, inicializada com o descritor `00419C8C` (COMDEF), é usada por `frmSenhaMes`, `frmVBGuard` e `modVBGuard`. O IID `00419C7C` identifica `VB6.VBGlobal`; `+0014h` em VBGuard é `get_App`, e `+0010h` em `cmdOK_Click`, recebendo `Me`, é fortemente compatível com `Unload(Me)`. A confirmação direta da assinatura de `+0010h` permanece pendente. Ver [COM_CALL_CONTRACT.md](COM_CALL_CONTRACT.md).
 
 ## Cobertura real da tradução
 
