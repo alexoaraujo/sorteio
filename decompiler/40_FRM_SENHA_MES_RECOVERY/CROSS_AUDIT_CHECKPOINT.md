@@ -271,3 +271,25 @@ A inspeção do instruction-context.tsv do run 50665467642 cobriu os 115 endere�
 Essa repetição sustenta a existência de um padrão compartilhado de acesso/referência a objeto ou estado global. Não prova a classe concreta, o CLSID, o ownership, o propósito funcional de cada função ou relação com autenticação. As 115 referências não devem ser interpretadas como 115 chamadas ou 115 consumidores semanticamente distintos.
 
 O contexto de 004DC180 diferencia: 004903C2 contém MOV ECX,0x4dc180 em cmdOK_Click; 0048D7E2 contém MOV ECX,0x4dc180 em Proc_8_2; 0048D9B3 contém MOV EDX,[0x004dc180], leitura do conteúdo em Proc_8_2. Portanto, a global é passada por endereço em dois pontos e seu conteúdo é lido no terceiro. O consumidor estático permanece basSenhaMes.Proc_8_2; nenhuma semântica do conteúdo é inferida.
+
+
+## 23. Resolução nominal das dez funções Ghidra do cluster 004DCB20
+
+O cruzamento por VA exata com `decompiler/vb decompiler/MAPA_PROCEDIMENTOS_142.csv` resolveu os dez rótulos genéricos `FUN_...` anteriormente usados para as funções que referenciam a global:
+
+| VA | Módulo/objeto | Nome lógico | Status preservado |
+|---|---|---|---|
+| `0047D3E0` | `frmConfigGeralRodada` | `cmdFechar_UnknownEvent_9` | `contrato_slot` |
+| `00494A40` | `frmProgramacao` | `cmdFechar_Click` | `contrato_slot` |
+| `004B4F50` | `frmSorteioRandomico` | `Form_Load` | `parcial` |
+| `004B6F90` | `frmSorteioRandomico` | `Form_Unload` | `parcial` |
+| `004CD2C0` | `frmSorteioRandomico` | `FinalizarVenda` | `parcial` |
+| `004CDC20` | `frmSorteioRandomico` | `IniciarJogo` | `parcial` |
+| `004D96F0` | `modVBGuard` | `Proc_16_2_4D96F0` | `parcial` |
+| `004D9B60` | `frmVBGuard` | `cmdEmail_Click` | `parcial` |
+| `004DA2B0` | `frmVBGuard` | `Proc_17_6_4DA2B0` | `parcial` |
+| `004DA630` | `frmVBGuard` | `cmdAcao_Click` | `parcial` |
+
+O mapeamento é documental e exato por VA; não é inferência semântica. Os estados originais permanecem. O resultado autoriza usar os nomes de inventário nos próximos relatórios de xref, mas não prova que os procedimentos estejam integralmente reconstruídos ou que `004DCB20` tenha um papel funcional específico em cada um.
+
+Fonte: `decompiler/vb decompiler/MAPA_PROCEDIMENTOS_142.csv` (branch `decompiler`), colunas `va`, `objeto_export`, `declaracao_export`, `nome_logico` e `status`.
