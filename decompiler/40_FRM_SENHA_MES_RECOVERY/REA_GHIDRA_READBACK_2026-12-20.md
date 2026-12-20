@@ -420,3 +420,33 @@ A hipótese anterior sobre `vtable+0x10` foi resolvida por evidência externa co
 No Sorteio, `frmSenhaMes.cmdOK_Click` chama `vtable+0x10` passando o Form e verifica o HRESULT contra o IID VBGlobal. A assinatura formal corresponde a `VB6.VBGlobal::Unload([in] IDispatch* object)`; portanto, a identificação de `Unload(Me)` passa de hipótese de alta confiança a **confirmada pelo contrato IDL e pelo layout da vtable**. O slot separado `+0x14` em VBGuard é `App()` / `get_App`.
 
 A coclasse Global tem CLSID público `FCFB3D23-A0FA-1068-A738-08002B3371B5`, mas o vínculo específico entre esse CLSID e o descritor `00419C8C` do Sorteio ainda não foi confirmado pela leitura de seus ponteiros/dados. Não confundir CLSID da coclasse com IID nem com o endereço do descritor COMDEF. A chamada Unload não demonstra validação de credenciais.
+
+
+## 31. Readback dos dados COMDEF: CLSID concreto confirmado — 20/12/2026
+
+O workflow REA/Ghidra [run 50675145364](https://github.com/alexoaraujo/sorteio/actions/runs/50675145364) concluiu com sucesso no commit de análise `c2ab6215e2de3d367916200b224f7a846ebb09fb`. O artefato `rea-ghidra-senhames-50675145364` (ID `17385154878`) inclui `readback/data-windows.tsv`, uma janela estática de 80 bytes iniciada em VA `00419C60`; nenhum código foi executado.
+
+### Bytes e DWORDs relevantes (little-endian)
+
+| VA | DWORD | Interpretação validada |
+|---|---:|---|
+| `00419C6C` | `0xFCFB3D23` | início do CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` |
+| `00419C7C` | `0xFCFB3D22` | início do IID `FCFB3D22-A0FA-1068-A738-08002B3371B5` |
+| `00419C8C` | `0x00000002` | descritor COMDEF: dois elementos referenciados |
+| `00419C90` | `0x00419C6C` | ponteiro para o CLSID acima |
+| `00419C94` | `0x00419C7C` | ponteiro para o IID acima |
+
+Os GUIDs completos foram reconstruídos dos 16 bytes de cada estrutura, respeitando a representação little-endian dos primeiros campos. A sequência de ponteiros no descritor confirma que `00419C8C` associa a coclasse Global (CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5`) à interface `VB6.VBGlobal` (IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`). Assim, a associação que antes estava pendente deixa de ser inferência baseada apenas em fontes externas: está confirmada diretamente pelos dados estáticos do próprio PE.
+
+### Consequência para o callsite
+
+Combinando o descritor local com a IDL/vtable já documentada, a instância COM global em `004DCB20` é identificada como VB6 Global / `VB6.VBGlobal`; o slot `+0x10` em `frmSenhaMes.cmdOK_Click` corresponde a `Unload([in] IDispatch* object)`, recebendo `Me`. O slot `+0x14` observado separadamente em VBGuard corresponde a `App()` / `get_App`. A chamada `Unload(Me)` é operação de ciclo de vida do formulário, não validação de senha.
+
+### Integridade e limites
+
+- PE: 909.312 bytes.
+- SHA-256 antes: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`.
+- SHA-256 depois: o mesmo valor, byte a byte.
+- A análise foi feita sobre cópia temporária e somente leu metadados/bytes do executável; nenhum binário ou banco foi alterado.
+- O resultado confirma identidade COM e contrato do membro chamado, mas não traduz as rotinas de credenciais nem altera a cobertura de tradução (continua 0% para os sete procedimentos `Proc_8_*` e os três procedimentos do formulário).
+- Nenhum valor de `_TabCod.ULTIMO` foi consultado, exportado ou utilizado.
