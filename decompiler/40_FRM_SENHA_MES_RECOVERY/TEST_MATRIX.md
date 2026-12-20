@@ -16,6 +16,7 @@ Nenhum caso usa senha real, banco real, conexão ADO, credencial ou executável 
 | META-03 | Transferência do array | Inspecionar sequência rtcArray / __vbaVarMove | Array transferido para 004DC038; scaffold não implementa persistência | Revisão estática |
 | META-04 | Classificação do procedimento | Conferir nome/assinatura exportados e evidência de chamada | Não classificar como ReadProperties/WriteProperties/PropertyBag sem assinatura/evento comprovado | Revisão estática |
 | META-05 | Unicidade do nome de propriedade | Contar o literal `\"Tentativa\"` no descritor exportado de Proc_9_2 | Uma ocorrência no descritor; outras aparições da palavra têm papéis distintos | Revisão estática |
+| META-06 | Destino da transferência Variant | Conferir instruções `00490B6D–00490B75` e export externo | `EDX` aponta para local `var_20`, `ECX` recebe `004DC038`, helper é `MSVBVM60!__vbaVarMove` | Readback Ghidra |
 | MOCK-01 | Adaptador desconectado | Confirmar qualquer texto sintético | smNotConfigured; aviso informativo | Declarado no scaffold |
 | MOCK-02 | Limpeza da entrada | Confirmar texto sintético | campo e variável local limpos após chamada | Declarado no scaffold |
 | DB-01 | Sem conexão | Abrir/confirmar | nenhuma conexão SQL/ADO é iniciada | Revisão estática |
