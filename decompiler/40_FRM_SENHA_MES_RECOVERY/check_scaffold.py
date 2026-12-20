@@ -10,6 +10,7 @@ project = (ROOT / "frmSenhaMes.vbp").read_text(encoding="utf-8")
 graph = (ROOT / "DEPENDENCY_GRAPH.md").read_text(encoding="utf-8")
 schema = (ROOT / "SCHEMA_AND_SQL_EVIDENCE.md").read_text(encoding="utf-8")
 com_contract = (ROOT / "COM_CALL_CONTRACT.md").read_text(encoding="utf-8")
+checkpoint = (ROOT / "CROSS_AUDIT_CHECKPOINT.md").read_text(encoding="utf-8")
 
 checks = {
     "form name and controls": all(x in form for x in (
@@ -34,6 +35,13 @@ checks = {
         x in com_contract for x in ("004DC180", "004DCB20", "não identificado", "slot `+0010h`")
     ),
     "graph links COM contract": "COM_CALL_CONTRACT.md" in graph,
+    "cross-audit records shared VBGuard object": all(
+        x in checkpoint for x in ("004DCB20", "frmVBGuard.frm", "modVBGuard.bas")
+    ),
+    "cross-audit preserves zero translation coverage": all(
+        x in checkpoint for x in ("basSenhaMes.bas` | 7 | 7 | 0%", "frmSenhaMes.frm` | 3 | 3 | 0%")
+    ),
+    "cross-audit preserves MDF subset uncertainty": "_TabCod" in checkpoint and "não se pode concluir" in checkpoint,
 }
 
 failed = [name for name, ok in checks.items() if not ok]
