@@ -314,3 +314,8 @@ O relatório REA, seção 29, agora discrimina os exports `rtc*` por caller. No 
 O callsite de `frmSenhaMes.cmdOK_Click` em `vtable+0x10` está agora identificado formalmente como `VB6.VBGlobal::Unload([in] IDispatch* object)`, com argumento Form. A IDL de VB6.OLB confirma IID `FCFB3D22-A0FA-1068-A738-08002B3371B5` e ordem `Load`, `Unload`, `App`; o layout publicado da vtable confirma offsets `+0x0C`, `+0x10`, `+0x14`. O slot `+0x14` usado por VBGuard é `App()` / `get_App`. Fontes e limite sobre a atribuição do CLSID ao descritor `00419C8C`: seção 30 do relatório REA e `COM_CALL_CONTRACT.md`.
 
 Isso fecha o nome/assinatura do membro COM, não sua ligação com a lógica de credenciais. `Unload(Me)` não prova validação de senha; a BSTR em `004DC180` continua tendo consumidor estático em `basSenhaMes.Proc_8_2`, sem interpretação de conteúdo.
+
+
+## Identidade COM consolidada — descritor 00419C8C
+
+A leitura estática de `00419C60–00419CAF` no run Ghidra [50675145364](https://github.com/alexoaraujo/sorteio/actions/runs/50675145364) confirma que o descritor COMDEF em `00419C8C` referencia dois GUIDs: CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` (ponteiro em `00419C90` para `00419C6C`) e IID `FCFB3D22-A0FA-1068-A738-08002B3371B5` (ponteiro em `00419C94` para `00419C7C`). O objeto global é, portanto, a coclasse VB6 Global implementando `VB6.VBGlobal`. A aresta de `frmSenhaMes.cmdOK_Click` no slot `+0x10` é `Unload(Me)`; em VBGuard, `+0x14` é `App()`. Classificar como ciclo de vida do formulário, não como autenticação. Esta identificação não altera o fluxo estático de dados de `004DC180` nem o status opaco das rotinas de credenciais.
