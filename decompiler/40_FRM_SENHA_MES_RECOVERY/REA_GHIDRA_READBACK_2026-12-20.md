@@ -177,3 +177,27 @@ A repetição de teste de nulidade, passagem do endereço global, cópia local e
 - 0048D9B3: MOV EDX,dword ptr [0x004dc180], em FUN_0048d730.
 
 Isso distingue a passagem do endereço global da leitura de seu conteúdo. Proc_8_2 continua sendo consumidor estático confirmado; a semântica do conteúdo e das chamadas subsequentes permanece fora do escopo.
+
+
+## Cruzamento de endereços Ghidra com o mapa nominal de procedimentos
+
+Foi cruzada a lista de funções que continham referências a `004DCB20` com o arquivo `decompiler/vb decompiler/MAPA_PROCEDIMENTOS_142.csv`, usando correspondência exata da coluna `va`. O mapa resolve os dez identificadores Ghidra abaixo:
+
+| VA | Identificação no inventário | Estado registrado |
+|---|---|---|
+| `0047D3E0` | `frmConfigGeralRodada.cmdFechar_UnknownEvent_9` | `contrato_slot` |
+| `00494A40` | `frmProgramacao.cmdFechar_Click` | `contrato_slot` |
+| `004B4F50` | `frmSorteioRandomico.Form_Load` | `parcial` |
+| `004B6F90` | `frmSorteioRandomico.Form_Unload` | `parcial` |
+| `004CD2C0` | `frmSorteioRandomico.FinalizarVenda` | `parcial` |
+| `004CDC20` | `frmSorteioRandomico.IniciarJogo` | `parcial` |
+| `004D96F0` | `modVBGuard.Proc_16_2_4D96F0` | `parcial` |
+| `004D9B60` | `frmVBGuard.cmdEmail_Click` | `parcial` |
+| `004DA2B0` | `frmVBGuard.Proc_17_6_4DA2B0` | `parcial` |
+| `004DA630` | `frmVBGuard.cmdAcao_Click` | `parcial` |
+
+### Efeito sobre a interpretação
+
+O cruzamento resolve o nome lógico/módulo associado a cada VA, mas não muda a interpretação limitada do padrão de acesso a `004DCB20`. Em particular, os nomes `FinalizarVenda`, `IniciarJogo`, `cmdEmail_Click` e `cmdAcao_Click` são rótulos do inventário, não evidência de que a global tenha papel específico nesses fluxos. Os status `parcial` e `contrato_slot` são mantidos sem promoção.
+
+Fonte: `decompiler/vb decompiler/MAPA_PROCEDIMENTOS_142.csv`, branch `decompiler`, busca por VA exata. O mapeamento não depende de busca textual global por endereço, que não retornou resultados; depende da tabela estruturada do inventário.
