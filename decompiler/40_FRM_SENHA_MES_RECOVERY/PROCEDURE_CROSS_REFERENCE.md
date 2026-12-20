@@ -36,9 +36,9 @@ Esse encadeamento foi extraído de instruções `CALL rel32` no listing. Não si
 |---|---:|---|
 | `cmdOK_Click` | `004902C0` | lê getter do controle `txtSenha`, transfere a BSTR para global `004DC180`, depois chama método COM por vtable em objeto global |
 | `Form_Load` | `00490700` | consulta `Tentativa`; altera título quando o valor é maior que 1; usa tratamento de erro |
-| `Proc_9_2` | `00490AB0` | constrói Variant array/property bag com a propriedade `Tentativa` e campo de instância do Form |
+| `Proc_9_2` | `00490AB0` | constrói Variant array com a propriedade `Tentativa`; referência ao campo da instância em `+0x34`; move o array para a global `004DC038` |
 
-A semântica do método COM invocado por vtable no final de `cmdOK_Click` não é nomeada aqui porque o contrato exato ainda precisa ser corroborado. O global `004DC180` é um ponto de passagem da entrada, não uma prova isolada do consumidor final.
+O método COM no callsite `cmdOK_Click` está confirmado como `VB6.VBGlobal::Unload(Me)`; trata-se de ciclo de vida do formulário, não validação. O consumidor estático confirmado da global `004DC180` é `basSenhaMes.Proc_8_2`. A estrutura de metadados de `Proc_9_2` está detalhada em [FORM_STATE_METADATA.md](FORM_STATE_METADATA.md).
 
 ## RotinasSQL — procedimentos não pertencentes ao grupo Proc_8_*
 
@@ -57,3 +57,8 @@ Nos três corpos, os CALLs diretos observados são runtime VB, `004ADD10` em Pro
 4. `RotinasSQL` fornece configuração de formulário, formatação e controle de versão, mas não há prova de dependência direta com o módulo de senha.
 5. O catálogo MDF disponível é metadata-only e não prova a existência, definição ou conteúdo de `_TabCod`.
 6. Nenhum procedimento de geração/derivação/validação de senha foi implementado no pacote independente.
+
+
+## Metadados de estado — Proc_9_2
+
+O procedimento exporta a propriedade `Tentativa` como entrada de um Variant array. O descritor do valor referencia o campo da instância em `arg_8 + 0x34`, correspondente ao campo público `Tentativa As Integer`, também acessado por `Form_Load`. A chamada `rtcArray` constrói o array e `__vbaVarMove` o transfere para a global `004DC038`. A documentação limita-se a nome, deslocamento, tipo de descritor e destino da transferência; não atribui ciclo de vida ou formato externo ao conteúdo da global. Ver [FORM_STATE_METADATA.md](FORM_STATE_METADATA.md).
