@@ -122,3 +122,24 @@ O slot +0010h é fortemente compatível com VB6.VBGlobal.Unload(Object): está e
 **Efeito no grafo:** a chamada cmdOK_Click → VBGlobal+0x10 não deve ser tratada como método de autenticação. A leitura de txtSenha.Text e sua transferência para 004DC180 são confirmadas; a chamada subsequente é compatível com descarregar o próprio formulário. O consumidor posterior da BSTR em 004DC180 continua desconhecido. A chamada VBGuard +0014h (get_App) é distinta.
 
 Esta revisão substitui a afirmação ampla de que a classe receptora era totalmente desconhecida. Permanecem desconhecidos o consumidor de 004DC180 e a confirmação direta da assinatura de +0010h.
+
+## 15. Refinamento do contrato VB6.VBGlobal e CI run 50 — 20/12/2026
+
+A revisão de `REVISAO_COM_VBGUARD.md`, `VBGUARD_RECONSTRUCAO.md`, `COM_VTABLE_CALLS_FORM_FLOW.csv` e `COM_VTABLE_SLOT_MAP_FORM_FLOW.csv` esclareceu a interface compartilhada:
+
+- IID `FCFB3D22-A0FA-1068-A738-08002B3371B5), endereço `00419C7C): `VB6.VBGlobal`.
+- Endereço `00419C8C): descritor `COMDEF` passado a `__vbaNew2`; não é IID.
+- `modVBGuard.Proc_16_0_4D89D0`: chamada `004DCB20 + 0x14`, HRESULT verificado contra `00419C7C`; o mapa de slots identifica `VB6.VBGlobal.get_App`.
+- `frmSenhaMes.cmdOK_Click`: chamada na mesma instância, slot `+0010h`, passando o próprio Form (`Me`) e verificando HRESULT contra o mesmo IID.
+
+O slot `+0010h) é fortemente compatível com `VB6.VBGlobal.Unload(Object)`: está entre `Load` (`+000Ch`) e `get_App` (`+0014h`) e recebe um objeto Form. Como a TypeLib completa de `VB6.VBGlobal` não está versionada no pacote, a identificação fica como **provável / alta confiança**, ainda pendente de confirmação direta da assinatura. Portanto, a chamada de `cmdOK_Click) não deve ser descrita como validação de senha. O consumidor posterior da BSTR movida para `004DC180` continua não localizado.
+
+### CI run 50
+
+O run `50663175087` (run 50), no head `74eaee21f38046ae5a7e3f72f565e945d62e6874`, concluiu com `success`. O job `static-scaffold-check` aprovou **16 verificações offline**, incluindo:
+- distinção entre IID `VB6.VBGlobal` e descritor `COMDEF`;
+- documentação de `get_App` e da hipótese `Unload(Me));
+- manutenção do consumidor de `004DC180` como desconhecido;
+- isolamento do scaffold sem ADO/provider/banco/rede.
+
+O resultado valida documentação e scaffold estático. Não houve compilação VB6, execução do PE original, teste de autenticação ou equivalência funcional.
