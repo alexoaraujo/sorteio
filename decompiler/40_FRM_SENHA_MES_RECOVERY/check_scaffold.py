@@ -95,11 +95,14 @@ checks = {
     "state metadata distinguishes the three Tentativa roles": all(
         x in state_metadata for x in ("três aparições", "declaração", "string de apresentação", "literal de nome de propriedade")
     ),
+    "Proc_9_2 transfer target and helper are Ghidra documented": all(
+        x in state_metadata for x in ("00490B6D", "00490B70", "00490B75", "004DC038", "MSVBVM60.DLL!__vbaVarMove")
+    ),
     "procedure cross-reference links state metadata": all(
         x in procedure_xref for x in ("FORM_STATE_METADATA.md", "004DC038", "Tentativa")
     ),
     "test matrix covers state metadata": all(
-        x in tests for x in ("META-01", "META-02", "META-03", "META-04", "META-05")
+        x in tests for x in ("META-01", "META-02", "META-03", "META-04", "META-05", "META-06")
     ),
 }
 
