@@ -30,6 +30,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
         {"00490700", "frmSenhaMes.Form_Load"},
         {"00490AB0", "frmSenhaMes.Proc_9_2"},
         {"004DC180", "global_004DC180"},
+        {"004DC038", "global_004DC038"},
         {"004DCB20", "global_004DCB20"},
         {"004ACC40", "caller_of_Proc_8_0_candidate"},
         {"0047D3E0", "frmConfigGeralRodada.cmdFechar_UnknownEvent_9"},
