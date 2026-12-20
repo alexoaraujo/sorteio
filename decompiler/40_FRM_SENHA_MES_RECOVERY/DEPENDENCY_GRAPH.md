@@ -125,3 +125,12 @@ A chamada de frmSenhaMes.cmdOK_Click usa a mesma instância no slot +0010h e pas
 
 
 O DDL SQL Server dbBingo.sql disponível no Library confirma `dbo._TabCod` com `CHAVE varchar(50) NOT NULL` e `ULTIMO varchar(50) NULL`. A versão convertida dbBingo_postgresql18.sql preserva a mesma estrutura. A validação contra sys.tables/sys.columns do MDF anexado ainda não foi reproduzida; ver SCHEMA_AND_SQL_EVIDENCE.md.
+
+## Nova aresta de dados: `004DC180` → `basSenhaMes.Proc_8_2`
+
+O mapa `PE_MAP_A_2.txt` registra:
+- `frmSenhaMes.cmdOK_Click` (`004902C0)), `004903C2): endereço `004DC180) carregado como destino do helper de transferência da BSTR.
+- `basSenhaMes.Proc_8_2` (`0048D730)), `0048D7E2): referência à mesma global.
+- `Proc_8_2), `0048D9B3): leitura de `[004DC180]`, seguida de chamada interna em `0048D9BE`.
+
+A aresta `frmSenhaMes.cmdOK_Click → 004DC180 → basSenhaMes.Proc_8_2` passa a ser **confirmada como fluxo estático de dados**. Isso identifica um consumidor, mas não revela nem autoriza reconstruir a semântica de credenciais da rotina. O nó da rotina permanece opaco no grafo; os detalhes internos de transformação/validação ficam deliberadamente fora do pacote.
