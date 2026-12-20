@@ -390,3 +390,8 @@ Execução: [workflow 50674509164](https://github.com/alexoaraujo/sorteio/action
 ## 28. Reconciliação de todos os destinos externos — 20/12/2026
 
 Comparação local entre os 1.133 registros `COMPUTED_CALL` e o diretório PE de exports da DLL com SHA-256 fixado confirmou 91/91 labels distintos. Os 69 nomes simbólicos do ExternalManager aparecem literalmente na tabela PE; os outros 22 labels ordinais foram resolvidos por ordinal e cobrem 105 referências. Resultado: 1.133/1.133 destinos externos deste recorte correspondem a exports de `MSVBVM60.DLL`; zero sem correspondência. `original_import_name` permanece vazio, e a cobertura global REA continua desconhecida. Não são novas chamadas internas do projeto nem prova de equivalência funcional. Ver seções 27–28 do relatório REA.
+
+
+## 29. Censo de exports RTC por procedimento
+
+Contagem estática dos exports RTC no artefato Ghidra: `basSenhaMes.Proc_8_0` = 21; `Proc_8_2` = 3; `Proc_8_3` = 35; `frmSenhaMes.Proc_9_2` = 1 (`rtcArray`); `cmdOK_Click` = 0; `Form_Load` = 0; `RotinasSQL.Proc_3_2` = 22. A distribuição por símbolo está no relatório REA, seção 29. Isso é somente censo de dependências externas e não interpretação de credenciais.
