@@ -18,6 +18,7 @@ Separar a interface VB6 do adaptador de persistência/validação, preservar as 
 - `frmSenhaMes.vbp`: projeto VB6 independente.
 - `DEPENDENCY_GRAPH.md`: grafo com arestas classificadas por evidência.
 - `COM_CALL_CONTRACT.md`: fronteira COM de `cmdOK_Click`, com slots e incógnitas explicitadas.
+- `CROSS_AUDIT_CHECKPOINT.md`: xrefs com VBGuard, cobertura real de tradução e limites da evidência DBBINGO.
 - `PROCEDURE_CROSS_REFERENCE.md`: inventário dos dez procedimentos e chamadas diretas observadas.
 - `SCHEMA_AND_SQL_EVIDENCE.md`: cruzamento com SQL e catálogo DBBINGO.
 - `TEST_MATRIX.md`: casos sintéticos e critérios de aceite.
