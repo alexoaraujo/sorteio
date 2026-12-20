@@ -418,3 +418,10 @@ A fonte exportada `decompiler/02_CODIGO_RECUPERADO/frmSenhaMes.frm` (blob SHA-1 
 Esta é uma conclusão de estrutura e fluxo de dados, não interpretação do conteúdo da global nem prova de persistência externa. Não foi lido/exportado conteúdo de `004DC038`, nem valor real do campo. O scaffold não implementa essa rotina nem serialização. Detalhes e limites em `FORM_STATE_METADATA.md`.
 
 **Nota de reconciliação:** a ressalva da seção 30 sobre a ligação do CLSID ao descritor `00419C8C` foi superada pelo readback direto da seção 31; prevalece a confirmação direta do PE documentada na seção 31 e em `COM_CALL_CONTRACT.md`.
+
+
+## 33. Consolidação documental do contrato VB6.VBGlobal — 20/12/2026
+
+O documento `COM_CALL_CONTRACT.md` foi reorganizado no commit `e55c92d2e9ac2e9bf3af547b00c19f8f293044c3` para apresentar primeiro o estado vigente e remover contradições cronológicas. A síntese consolidada preserva os fatos já demonstrados: descritor COMDEF `00419C8C` com CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e IID `FCFB3D22-A0FA-1068-A738-08002B3371B5` confirmados por readback direto do PE; slot `+0x10` = `VB6.VBGlobal::Unload(Me)`; slot `+0x14` em VBGuard = `App()/get_App`; fluxo de dados `004DC180` documentado separadamente.
+
+A revisão é editorial e de rastreabilidade: não altera o scaffold, não modifica o executável, não adiciona interpretação de credenciais e não altera o estado do PR. A consulta de workflows associada ao novo SHA ainda não retornou execução; a aprovação do CI anterior não é atribuída a este commit. PR #19 permanece Draft, aberto e não mesclado.
