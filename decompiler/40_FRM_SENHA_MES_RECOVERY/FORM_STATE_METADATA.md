@@ -23,6 +23,10 @@ Este documento registra somente a estrutura estática do procedimento exportado 
 
 O evento `Form_Load` acessa o campo de instância no deslocamento `+0x34` ao comparar o valor com 1 e compor o título. A correspondência do deslocamento entre os dois eventos é consistente com o campo público `Tentativa As Integer` declarado no formulário. Isso documenta layout/serialização de metadados; não prova quando, por quem ou em qual formato externo a global `004DC038` é consumida.
 
+## Classificação do procedimento — limite de identificação
+
+O nome `Proc_9_2_490AB0` é um rótulo exportado por endereço; a fonte disponível não apresenta um nome simbólico de evento `ReadProperties`/`WriteProperties`, nem uma assinatura de evento que permita classificá-lo como tal. O que está demonstrado é mais restrito: há um nome de propriedade BSTR (`Tentativa`), um descritor Variant by-reference apontando para o campo da instância em `+0x34`, construção de Variant array e transferência para `004DC038`. Portanto, **não classificar** o procedimento como `ReadProperties`, `WriteProperties` ou persistência de PropertyBag. A forma do array, isoladamente, não determina seu consumidor, ciclo de vida ou formato externo.
+
 ## Contrato estrutural seguro
 
 - Propriedade nomeada observada: `Tentativa`.
