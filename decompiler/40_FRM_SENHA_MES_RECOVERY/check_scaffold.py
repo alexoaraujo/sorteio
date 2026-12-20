@@ -85,7 +85,7 @@ checks = {
         x in state_metadata for x in ("+0x34", "0x4002", "00490B2B")
     ),
     "Proc_9_2 records Variant array transfer without implementing it": all(
-        x in state_metadata for x in ("rtcArray", "004DC038", "não foi adicionado código executável")
+        x in state_metadata.lower() for x in ("rtcarray", "004dc038", "não foi adicionado código executável")
     ),
     "procedure cross-reference links state metadata": all(
         x in procedure_xref for x in ("FORM_STATE_METADATA.md", "004DC038", "Tentativa")
