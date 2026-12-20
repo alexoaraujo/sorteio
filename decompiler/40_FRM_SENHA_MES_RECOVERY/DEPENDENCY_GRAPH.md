@@ -275,3 +275,9 @@ A nova chamada 004AD874 é evidência direta de Main → RotinasSQL.Proc_3_2. El
 - Os stubs JMP em 0040D88A, 0040D897 e 0040D8A4 continuam classificados como transferências candidatas, não como chamadas convencionais.
 
 O artefato preserva somente metadados de endereços, referências e contexto de instrução; não exporta pseudocódigo nem descreve lógica de credenciais. Ver também REA_GHIDRA_READBACK_2026-12-20.md.
+
+## Classificação provisória de chamadas indiretas
+
+A execução 50669245552 contém 1.133 referências `COMPUTED_CALL`, distribuídas por 22 funções-alvo. Os destinos foram serializados como identificadores `EXTERNAL:xxxxxxxx`. Até que a resolução via ExternalManager, imports/relocations ou vtables produza símbolos independentes, esses destinos permanecem opacos: não os rotular como métodos COM, IDispatch ou funções VB6 específicas.
+
+A instrumentação Ghidra foi atualizada no commit `bc8bba69724a04759a06e98c1f62c2b9daaf5c50` da branch `decompiler` para exportar contexto de cada callsite e metadados ExternalLocation em `computed-call-targets.tsv`. Aguardando nova execução para validar o script e classificar apenas os destinos com símbolo recuperado.
