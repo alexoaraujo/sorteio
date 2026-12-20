@@ -116,3 +116,9 @@ O inventário `COBERTURA_ARQUIVOS.csv` registra 7/7 procedimentos de `basSenhaMe
 ## Confirmação do esquema fornecida pelo responsável
 
 O responsável confirmou a tabela `_TabCod` e os campos `CHAVE` e `ULTIMO`, com a chave `Cd_Meta` e conteúdo mascarado (`***`). O grafo passa a tratar tabela/campos como confirmados por declaração; tipos, comprimento, nulabilidade e validação independente do catálogo permanecem pendentes. Nenhum valor real de `ULTIMO` foi consultado ou reproduzido.
+
+## Revisão da aresta COM de cmdOK_Click
+
+O inventário COM resolve 00419C7C como IID de VB6.VBGlobal; 00419C8C é um descritor COMDEF, não IID. O slot +0014h em modVBGuard é VB6.VBGlobal.get_App, conforme COM_VTABLE_SLOT_MAP_FORM_FLOW.csv.
+
+A chamada de frmSenhaMes.cmdOK_Click usa a mesma instância no slot +0010h e passa Me como argumento. Isso é fortemente compatível com VB6.VBGlobal.Unload(Object), embora a TypeLib completa não esteja versionada para confirmação direta. O grafo deve classificar a aresta como VBGlobal+0x10 (provável Unload(Me)), não como validação/autenticação. A BSTR transferida para 004DC180 ainda não tem consumidor posterior demonstrado.
