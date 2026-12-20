@@ -307,3 +307,10 @@ Esta é uma reconciliação nominal do conjunto de chamadas externas, não prova
 ## Censo RTC por procedimento
 
 O relatório REA, seção 29, agora discrimina os exports `rtc*` por caller. No cluster `basSenhaMes`: `Proc_8_0` tem 21 chamadas RTC, `Proc_8_2` tem 3 e `Proc_8_3` tem 35; `frmSenhaMes.Proc_9_2` tem uma chamada a `rtcArray`. `cmdOK_Click` e `Form_Load` não têm chamadas aos 22 ordinais RTC neste recorte. `RotinasSQL.Proc_3_2` tem 22 chamadas RTC, incluindo uma referência a `rtcGetSetting`. É apenas inventário de dependências externas; não interpreta dados, parâmetros ou lógica de credenciais.
+
+
+## Contrato COM confirmado — VB6.VBGlobal
+
+O callsite de `frmSenhaMes.cmdOK_Click` em `vtable+0x10` está agora identificado formalmente como `VB6.VBGlobal::Unload([in] IDispatch* object)`, com argumento Form. A IDL de VB6.OLB confirma IID `FCFB3D22-A0FA-1068-A738-08002B3371B5` e ordem `Load`, `Unload`, `App`; o layout publicado da vtable confirma offsets `+0x0C`, `+0x10`, `+0x14`. O slot `+0x14` usado por VBGuard é `App()` / `get_App`. Fontes e limite sobre a atribuição do CLSID ao descritor `00419C8C`: seção 30 do relatório REA e `COM_CALL_CONTRACT.md`.
+
+Isso fecha o nome/assinatura do membro COM, não sua ligação com a lógica de credenciais. `Unload(Me)` não prova validação de senha; a BSTR em `004DC180` continua tendo consumidor estático em `basSenhaMes.Proc_8_2`, sem interpretação de conteúdo.
