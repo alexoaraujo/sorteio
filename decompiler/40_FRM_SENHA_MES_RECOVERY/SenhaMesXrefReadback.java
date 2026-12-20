@@ -65,7 +65,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
         globalStateOut = new PrintWriter(new File(outDir, "global-004DC038-context.tsv"), "UTF-8");
         dataOut.println("label\tbase_va\tlength\tbytes_hex\tdwords_le");
         procStateOut.println("address\tbytes\tmnemonic\tinstruction\toperand0\toperand1\toperand2\toperand3");
-        globalStateOut.println("reference_va\tfunction\treference_instruction\tnext_va\tnext_instruction\tcall_target\texternal_library\texternal_label");
+        globalStateOut.println("reference_va\tfunction\tprevious_va\tprevious_instruction\treference_instruction\tnext_va\tnext_instruction\tcall_target\texternal_library\texternal_label");
         refsOut.println("target_va\ttarget_label\tdirection\tfrom_va\tto_va\treference_type\tcontaining_function\tinstruction");
         funcsOut.println("target_va\ttarget_label\tfunction_found\tfunction_name\tentry_va\tbody_min\tbody_max");
         contextOut.println("address\tfunction\tbytes\tmnemonic\tinstruction\tflow_type\tfallthrough\toperand0\toperand1\toperand2\toperand3");
@@ -92,6 +92,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
                     writeInstructionContext(from);
                     if ("004DC038".equals(target[0])) {
                         Instruction refIns = currentProgram.getListing().getInstructionAt(from);
+                        Instruction prevIns = refIns == null ? null : currentProgram.getListing().getInstructionBefore(refIns.getAddress());
                         Instruction nextIns = refIns == null ? null : currentProgram.getListing().getInstructionAfter(refIns.getAddress());
                         String callTarget = "";
                         String callLibrary = "";
@@ -112,6 +113,8 @@ public class SenhaMesXrefReadback extends GhidraScript {
                         Function stateOwner = currentProgram.getFunctionManager().getFunctionContaining(from);
                         globalStateOut.println(from + "\t" +
                             (stateOwner == null ? "" : clean(stateOwner.getName()) + "@" + stateOwner.getEntryPoint()) + "\t" +
+                            (prevIns == null ? "" : prevIns.getAddress().toString()) + "\t" +
+                            (prevIns == null ? "" : clean(prevIns.toString())) + "\t" +
                             (refIns == null ? "" : clean(refIns.toString())) + "\t" +
                             (nextIns == null ? "" : nextIns.getAddress().toString()) + "\t" +
                             (nextIns == null ? "" : clean(nextIns.toString())) + "\t" +
