@@ -19,7 +19,7 @@ Fonte de callsite: `decompiler/02_CODIGO_RECUPERADO/frmSenhaMes.frm`, entrada VA
 2. Lê a propriedade do controle por chamada virtual no objeto do controle (slot `+00A0h`).
 3. Transfere a BSTR retornada para a global `004DC180` via `__vbaStrMove`.
 4. Verifica a global `004DCB20`; se nula, inicializa-a por `__vbaNew2`, passando o descritor em `00419C8C`.
-5. Usa o objeto global como receptor da chamada virtual em `+0010h), preparando o Form como argumento.
+5. Usa o objeto global como receptor da chamada virtual em `+0010h`, preparando o Form como argumento.
 6. Segue para a saída comum/limpeza.
 
 O readback Ghidra [50675145364](https://github.com/alexoaraujo/sorteio/actions/runs/50675145364), artefato `17385154878`, exportou os bytes de `00419C60–00419CAF`. No descritor `00419C8C`, os DWORDs little-endian em `00419C8C`, `00419C90` e `00419C94` são `2`, `00419C6C` e `00419C7C`. Os endereços apontados contêm, respectivamente, o CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e o IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`.
