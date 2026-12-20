@@ -15,6 +15,7 @@ import java.util.Map;
 public class SenhaMesXrefReadback extends GhidraScript {
     private PrintWriter refsOut;
     private PrintWriter funcsOut;
+    private PrintWriter contextOut;
 
     private static final String[][] TARGETS = {
         {"00489B40", "basSenhaMes.Proc_8_0"},
@@ -24,7 +25,9 @@ public class SenhaMesXrefReadback extends GhidraScript {
         {"00490700", "frmSenhaMes.Form_Load"},
         {"00490AB0", "frmSenhaMes.Proc_9_2"},
         {"004DC180", "global_004DC180"},
-        {"004DCB20", "global_004DCB20"}
+        {"004DCB20", "global_004DCB20"},
+        {"004ACC40", "caller_of_Proc_8_0_candidate"},
+        {"0040D88A", "cmdOK_incoming_jump_source"}
     };
 
     @Override
@@ -35,8 +38,10 @@ public class SenhaMesXrefReadback extends GhidraScript {
         if (!outDir.exists() && !outDir.mkdirs()) throw new Exception("Cannot create output directory");
         refsOut = new PrintWriter(new File(outDir, "references.tsv"), "UTF-8");
         funcsOut = new PrintWriter(new File(outDir, "functions.tsv"), "UTF-8");
+        contextOut = new PrintWriter(new File(outDir, "instruction-context.tsv"), "UTF-8");
         refsOut.println("target_va\ttarget_label\tdirection\tfrom_va\tto_va\treference_type\tcontaining_function\tinstruction");
         funcsOut.println("target_va\ttarget_label\tfunction_found\tfunction_name\tentry_va\tbody_min\tbody_max");
+        contextOut.println("address\tfunction\tbytes\tmnemonic\tinstruction\tflow_type\tfallthrough\toperand0\toperand1\toperand2\toperand3");
         try {
             for (String[] target : TARGETS) {
                 monitor.checkCancelled();
@@ -50,10 +55,12 @@ public class SenhaMesXrefReadback extends GhidraScript {
                         clean(function.getName()) + "\t" + function.getEntryPoint() + "\t" +
                         function.getBody().getMinAddress() + "\t" + function.getBody().getMaxAddress());
                 }
+                writeInstructionContext(address);
                 ReferenceIterator it = currentProgram.getReferenceManager().getReferencesTo(address);
                 while (it.hasNext()) {
                     Reference ref = it.next();
                     Address from = ref.getFromAddress();
+                    writeInstructionContext(from);
                     Function owner = currentProgram.getFunctionManager().getFunctionContaining(from);
                     Instruction ins = currentProgram.getListing().getInstructionAt(from);
                     refsOut.println(target[0] + "\t" + target[1] + "\tIN\t" + from + "\t" +
@@ -77,8 +84,25 @@ public class SenhaMesXrefReadback extends GhidraScript {
         } finally {
             refsOut.close();
             funcsOut.close();
+            contextOut.close();
         }
         println("Sorteio frmSenhaMes reference readback complete; pseudocode intentionally omitted.");
+    }
+
+
+    private void writeInstructionContext(Address address) {
+        Instruction ins = currentProgram.getListing().getInstructionAt(address);
+        if (ins == null) return;
+        Function owner = currentProgram.getFunctionManager().getFunctionContaining(address);
+        StringBuilder bytes = new StringBuilder();
+        for (byte b : ins.getBytes()) bytes.append(String.format("%02X", b & 0xff));
+        String[] operands = new String[4];
+        for (int i = 0; i < operands.length; i++) {
+            operands[i] = i < ins.getNumOperands() ? clean(ins.getDefaultOperandRepresentation(i)) : "";
+        }
+        contextOut.println(address + "\t" + (owner == null ? "" : clean(owner.getName()) + "@" + owner.getEntryPoint()) +
+            "\t" + bytes + "\t" + clean(ins.getMnemonicString()) + "\t" + clean(ins.toString()) +
+            "\t" + ins.getFlowType() + "\t" + ins.getFallThrough() + "\t" + String.join("\t", operands));
     }
 
     private String clean(String value) {
