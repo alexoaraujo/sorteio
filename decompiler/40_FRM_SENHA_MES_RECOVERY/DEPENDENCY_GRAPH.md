@@ -355,3 +355,10 @@ O padrão é compatível com a preparação de um endereço local e a movimenta�
 A chamada `frmSenhaMes.cmdOK_Click` → `VB6.VBGlobal+0x10` está confirmada como `Unload(Me)` pela IDL/vtable e pelo readback local do descritor COMDEF. A ressalva histórica que dizia que a assinatura permanecia pendente foi superada. O slot `+0x14` em VBGuard é `App()/get_App` e permanece separado. A BSTR transferida para `004DC180` tem consumidor estático em `basSenhaMes.Proc_8_2`; não atribuir semântica ao conteúdo nem às operações posteriores.
 
 O inventário da global `004DCB20` totaliza 115 referências em 14 funções. São referências de dados/instruções, não 115 chamadas. O relatório Ghidra identifica, entre outras, `RotinasSQL.Proc_3_2` (30 referências), `frmSenhaMes.cmdOK_Click` (5), `modVBGuard.Proc_16_0_4D89D0` (5), `FUN_004ACC40` (5) e `modVBGuard.Proc_16_2_4D96F0` (6). O restante do mapa nominal consta no `CROSS_AUDIT_CHECKPOINT.md`. Não converter xrefs de dados em arestas CALL; cobertura de descoberta permanece desconhecida.
+
+
+## Call contracts COM observados fora de frmSenhaMes
+
+A auditoria dos callsites da global `004DCB20` confirmou que o mesmo objeto `VB6.VBGlobal` é utilizado em vários procedimentos. Os membros identificados por slot são `+0x10 = Unload(IDispatch*)` e `+0x14 = App()/get_App`. Os procedimentos `frmSorteioRandomico.FinalizarVenda` e `IniciarJogo` invocam `+0x18`, cujo membro permanece sem nome/contrato confirmado; não inferir a partir da posição do slot.
+
+A matriz de callsites, endereços e limites de evidência está em [SHARED_VBGLOBAL_CALLSITE_AUDIT.md](SHARED_VBGLOBAL_CALLSITE_AUDIT.md). Manter arestas COM separadas das referências de dados a `004DCB20` e das chamadas internas entre procedimentos. Nenhuma dessas observações estabelece lógica de autenticação ou semântica de credenciais.
