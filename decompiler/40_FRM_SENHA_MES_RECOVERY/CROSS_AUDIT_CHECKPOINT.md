@@ -469,3 +469,20 @@ As referências não equivalem a chamadas nem a consumidores semanticamente dist
 - Não converter referências de dados, computed calls sem alvo resolvido ou JMPs de dispatch em chamadas diretas.
 
 O `DEPENDENCY_GRAPH.md` foi atualizado para retirar as duas formulações antigas (assinatura de `+0x10` pendente e consumidor de `004DC180` desconhecido). Esta consolidação é documental; não altera PE, banco, scaffold ou comportamento executável.
+
+
+## 35. Auditoria dos callsites da global VB6.VBGlobal — 20/12/2026
+
+Foi feita leitura estática das fontes exportadas de `frmSorteioRandomico.frm`, `frmVBGuard.frm`, `modVBGuard.bas`, `frmConfigGeralRodada.frm`, `frmProgramacao.frm`, `RotinasSQL.bas` e `frmSenhaMes.frm`, cruzando os endereços com o cluster de referências a `004DCB20`.
+
+O padrão recorrente é teste de nulidade de `004DCB20`, inicialização condicional por `__vbaNew2` com descritor `00419C8C`, obtenção da referência global e invocação de membro com IID `00419C7C`, seguida de verificação de HRESULT. A matriz de endereços está em `SHARED_VBGLOBAL_CALLSITE_AUDIT.md`.
+
+Resumo dos callsites identificados no recorte:
+- Slot `+0x10` (`VB6.VBGlobal::Unload(IDispatch*)`): seis callsites — `frmSenhaMes.cmdOK_Click` (`0049044C`), `frmConfigGeralRodada.cmdFechar_UnknownEvent_9` (`0047D4C1`), `frmProgramacao.cmdFechar_UnknownEvent_9` (`00494B21`), dois em `frmSorteioRandomico.Form_Unload` (`004B7211`, `004B72F1`) e `frmVBGuard.cmdAcao_Click` (`004DA70B`). Somente o callsite de `frmSenhaMes` foi aqui explicitamente verificado como passando o próprio Form; nos demais, os argumentos são encaminhados por locais e não se atribui identidade de objeto além do que foi diretamente rastreado.
+- Slot `+0x14` (`VB6.VBGlobal::App()` / `get_App`): 14 callsites — três em `frmSorteioRandomico.Form_Load`; seis em `RotinasSQL.Proc_3_2`; um em `modVBGuard.Proc_16_0_4D89D0`; dois em `modVBGuard.Proc_16_2_4D96F0`; um em `frmVBGuard.cmdEmail_Click`; um em `frmVBGuard.Proc_17_6_4DA2B0`.
+- Slot `+0x18`: quatro callsites — dois em `frmSorteioRandomico.FinalizarVenda` e dois em `frmSorteioRandomico.IniciarJogo`. O membro permanece **não identificado**; não inferir nome ou semântica pela posição.
+- `FUN_004ACC40` continua com referências à global e chamada interna para `basSenhaMes.Proc_8_0`, mas nenhum callsite de membro COM foi classificado nesta rodada. Isso não prova ausência de outros callsites.
+
+Contagem do recorte: 24 callsites de membros identificados por slot (6 em `+0x10`, 14 em `+0x14`, 4 em `+0x18`), distribuídos por 13 procedimentos; um 14º procedimento do inventário (`FUN_004ACC40`) permanece sem membro COM classificado. A contagem é local ao material exportado, não uma prova de cobertura global do PE.
+
+A matriz diferencia referências de dados, inicialização COM e invocações de membros. `+0x10` e `+0x14` têm contrato confirmado por IDL/vtable; `+0x18` não. Não atribuir finalidade funcional uniforme aos procedimentos nem inferir lógica de autenticação. Nenhum valor sensível foi consultado; `_TabCod.ULTIMO` permaneceu fora do escopo.
