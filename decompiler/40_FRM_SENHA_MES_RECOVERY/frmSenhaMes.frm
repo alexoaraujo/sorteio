@@ -1,9 +1,15 @@
 VERSION 5.00
 Begin VB.Form frmSenhaMes
   Caption = "Senha do Mês"
+  ScaleMode = 1
+  AutoRedraw = 0
+  FontTransparent = -1
   BorderStyle = 3
+  LinkTopic = "Form1"
   MaxButton = 0
   MinButton = 0
+  ClientLeft = 45
+  ClientTop = 330
   ClientWidth = 3255
   ClientHeight = 1050
   ShowInTaskbar = 0
@@ -29,10 +35,14 @@ Attribute VB_Name = "frmSenhaMes"
 
 Option Explicit
 
+' Mantido como campo público observado no formulário original.
+' Não é reinicializado no Form_Load: o original o consulta para compor o título.
 Public Tentativa As Integer
 
 Private Sub Form_Load()
-    Tentativa = 0
+    If Tentativa > 1 Then
+        Me.Caption = "Senha do Mês (" & CStr(Tentativa) & "ª tentativa)"
+    End If
 End Sub
 
 Private Sub cmdOK_Click()
