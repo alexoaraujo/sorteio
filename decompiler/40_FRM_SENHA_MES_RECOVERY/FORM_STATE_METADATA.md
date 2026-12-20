@@ -87,3 +87,24 @@ O mesmo readback Ghidra encontrou nove referências de dados IN para `004DC038`,
 | `004D8957` | `frmSorteioRandomico.Proc_15_48_4D7D70` |
 
 Isso comprova que o endereço global é referenciado por um conjunto compartilhado de procedimentos/formulários; não comprova que todos tenham o mesmo ciclo de vida, finalidade ou consumidor. Para `Proc_9_2`, a instrução seguinte é a chamada `00490B75` a `MSVBVM60.DLL!__vbaVarMove`. A identificação do helper após cada um dos outros oito MOVs fica pendente do readback de contexto adjacente, em execução separada. Não ler a memória em `004DC038` nem inferir o conteúdo armazenado.
+
+
+## Readback adjacente das nove referências — REA/Ghidra run 50680040704
+
+A execução [50680040704](https://github.com/alexoaraujo/sorteio/actions/runs/50680040704), artefato `rea-ghidra-senhames-50680040704`, exportou `global-004DC038-context.tsv` com contexto de instrução para as nove referências. Resultado integral:
+
+| VA da referência | Função mapeada | Instrução seguinte | Destino resolvido |
+|---|---|---|---|
+| `0047AC90` | `frmDtIniSorteio.Proc_0_3` | `0047AC95 CALL dword ptr [0x00401028]` | `MSVBVM60.DLL!__vbaVarMove` |
+| `0047B920` | `envJogoBingo.Proc_1_1` | `0047B925 CALL dword ptr [0x00401028]` | `MSVBVM60.DLL!__vbaVarMove` |
+| `00481A50` | `frmConfigGeralRodada.Proc_2_11` | `00481A55 CALL dword ptr [0x00401028]` | `MSVBVM60.DLL!__vbaVarMove` |
+| `00485D90` | `frmFundo.Proc_4_0` | `00485D95 CALL dword ptr [0x00401028]` | `MSVBVM60.DLL!__vbaVarMove` |
+| `00489733` | `frmSelecConfig.Proc_6_4` | `00489738 CALL dword ptr [0x00401028]` | `MSVBVM60.DLL!__vbaVarMove` |
+| `00489B00` | `frmImgBola.Proc_7_1` | `00489B05 CALL dword ptr [0x00401028]` | `MSVBVM60.DLL!__vbaVarMove` |
+| `00490B70` | `frmSenhaMes.Proc_9_2` | `00490B75 CALL dword ptr [0x00401028]` | `MSVBVM60.DLL!__vbaVarMove` |
+| `0049EEAA` | `frmProgramacao.Proc_10_18` | `0049EEAF CALL dword ptr [0x00401028]` | `MSVBVM60.DLL!__vbaVarMove` |
+| `004D8957` | `frmSorteioRandomico.Proc_15_48` | `004D895C CALL dword ptr [0x00401028]` | `MSVBVM60.DLL!__vbaVarMove` |
+
+Em todos os nove callsites, a instrução anterior carrega `004DC038` em ECX (`MOV ECX,0x4dc038`) e a instrução seguinte chama o mesmo helper de movimentação Variant. Portanto, o padrão local de transferência é consistente nos nove consumidores/callers mapeados. Isso não determina se o valor transferido é lido ou escrito em termos de semântica de alto nível, não identifica o conteúdo da global e não prova que os procedimentos tenham a mesma finalidade. O relatório permanece restrito a endereços, instruções e destino externo.
+
+Integridade: o executável permaneceu com SHA-256 `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` antes e depois da execução (909.312 bytes). O workflow concluiu com sucesso e não exportou pseudocódigo nem conteúdo da global.
