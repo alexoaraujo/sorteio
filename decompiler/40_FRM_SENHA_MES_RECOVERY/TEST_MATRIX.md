@@ -14,6 +14,7 @@ Nenhum caso usa senha real, banco real, conexão ADO, credencial ou executável 
 | META-01 | Nome da propriedade | Inspecionar Proc_9_2 | Campo de metadados nomeado Tentativa | Revisão estática |
 | META-02 | Referência do campo | Inspecionar descritor Variant | Referência ao campo da instância em +0x34 | Revisão estática |
 | META-03 | Transferência do array | Inspecionar sequência rtcArray / __vbaVarMove | Array transferido para 004DC038; scaffold não implementa persistência | Revisão estática |
+| META-04 | Classificação do procedimento | Conferir nome/assinatura exportados e evidência de chamada | Não classificar como ReadProperties/WriteProperties/PropertyBag sem assinatura/evento comprovado | Revisão estática |
 | MOCK-01 | Adaptador desconectado | Confirmar qualquer texto sintético | smNotConfigured; aviso informativo | Declarado no scaffold |
 | MOCK-02 | Limpeza da entrada | Confirmar texto sintético | campo e variável local limpos após chamada | Declarado no scaffold |
 | DB-01 | Sem conexão | Abrir/confirmar | nenhuma conexão SQL/ADO é iniciada | Revisão estática |
