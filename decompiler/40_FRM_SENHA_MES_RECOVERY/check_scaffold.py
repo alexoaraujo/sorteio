@@ -92,6 +92,9 @@ checks = {
         x in state_metadata for x in ("não classificar", "ReadProperties", "WriteProperties", "PropertyBag")
     ),
     "Proc_9_2 property-name literal occurs once in original export": original_form.count('; "Tentativa"') == 1,
+    "original export confirms field offset and Variant move target": all(
+        x in original_form for x in ("add edx, 00000034h", "mov ecx, 004DC038h", "__vbaVarMove")
+    ),
     "state metadata distinguishes the three Tentativa roles": all(
         x in state_metadata for x in ("três aparições", "declaração", "string de apresentação", "literal de nome de propriedade")
     ),
