@@ -134,3 +134,19 @@ O mapa `PE_MAP_A_2.txt` registra:
 - `Proc_8_2), `0048D9B3): leitura de `[004DC180]`, seguida de chamada interna em `0048D9BE`.
 
 A aresta `frmSenhaMes.cmdOK_Click → 004DC180 → basSenhaMes.Proc_8_2` passa a ser **confirmada como fluxo estático de dados**. Isso identifica um consumidor, mas não revela nem autoriza reconstruir a semântica de credenciais da rotina. O nó da rotina permanece opaco no grafo; os detalhes internos de transformação/validação ficam deliberadamente fora do pacote.
+
+
+## Confirmação independente por REA + Ghidra (20/12/2026)
+
+O workflow REA/Ghidra 12.2 reconheceu as seis entradas de função já catalogadas e corroborou os xrefs do grafo:
+- `0048A9D9`, `0048B806`, `0048C437`: chamadas de `Proc_8_0` para `Proc_8_2`.
+- `0048D794`: chamada de `Proc_8_2` para `Proc_8_3`.
+- `004903C2`, `0048D7E2`, `0048D9B3`: as três referências observadas à global `004DC180`, com origem/destino coerentes com o fluxo de dados já registrado.
+
+O Ghidra acrescenta uma chamada de entrada para `Proc_8_0` em `004AD7B5`, originada na função auto-nomeada `FUN_004acc40`. Adicionar como dependência externa confirmada por referência estática, sem atribuir semântica funcional à função chamadora.
+
+O Ghidra também apresenta uma referência de entrada para `frmSenhaMes.cmdOK_Click` em `0040D88A`, classificada pelo gerenciador de referências como `UNCONDITIONAL_CALL`, embora a instrução de origem seja `JMP`. É uma aresta anômala candidata a thunk/transferência; não classificá-la como chamada convencional até revisão adicional.
+
+A global `004DCB20` apresenta um conjunto amplo de referências em outras funções do executável, incluindo `00483880`, `004ACC40`, `004B4F50`, `004B6F90`, `004CD2C0`, `004CDC20` e `004D89D0`, além de `frmSenhaMes.cmdOK_Click`. Isso amplia o cluster de referências compartilhadas, mas não identifica por si só propriedade, identidade COM ou semântica dos métodos. `VBGlobal+0x10) permanece sem assinatura formal confirmada.
+
+Evidência detalhada, hashes e limitações: `REA_GHIDRA_READBACK_2026-12-20.md`.
