@@ -1,0 +1,62 @@
+# Checkpoint de auditoria cruzada — 20/12/2026
+
+## 1. Fontes e integridade
+
+Auditoria realizada sobre a branch `decompiler` do repositório `alexoaraujo/sorteio`.
+
+| Fonte | SHA do blob | Uso |
+|---|---|---|
+| `frmSenhaMes.frm` | `e38dec5408b03b7ed44fd5655a95d02c7be34db7` | callsites do Form |
+| `basSenhaMes.bas` | `0d729dbdc92e46d1cf0e4c05b6d4474af10c273c` | chamadas diretas e strings |
+| `frmVBGuard.frm` | `38554154dc710dffdeb9489585ce55276a343ea4` | xrefs de objeto global |
+| `modVBGuard.bas` | `1499290c8f23caf28a52dd247a9e64f4748b3ef7` | xrefs de objeto global |
+| `MODULOS.csv` | `19803528b1b4e0be86e81614e53fcb98c68f482c` | cobertura dos módulos |
+| `PROCEDIMENTOS_A.csv` | `52a7a9b9708f34795bbad8a61f63a072fd056e0c` | spans e endereços |
+| `INVENTARIO_ESTRUTURAL_SENHA.csv` | `77d9f7136176a43ccc7676994a3c8364c5a10e7a` | contagem de procedimentos |
+| `COBERTURA_ARQUIVOS.csv` | `ddcdc4bdc831d0e4b75441a7bb05fd5bd8b939f2` | estado da tradução |
+| `DBBINGO_MDF_SCHEMA_AUDIT.md` | `49f6b28f082aa5e4f768d902a1e8bf413b6622d0` | proveniência do catálogo |
+
+## 2. Achado COM — objeto compartilhado
+
+A global `004DCB20` e o descritor de inicialização `00419C8C` são usados não apenas em `frmSenhaMes.cmdOK_Click`, mas também em rotinas de `frmVBGuard.frm` e `modVBGuard.bas`.
+
+- `frmSenhaMes.cmdOK_Click`: chamada no deslocamento de vtable `+0010h`.
+- `frmVBGuard.frm` (`cmdEmail_Click`, `cmdAcao_Click`): chamadas da mesma global, incluindo deslocamento `+0014h`.
+- `modVBGuard.bas` (`Proc_16_0_4D89D0`, `Proc_16_2_4D96F0`): mesma global/descritor, chamada `+0014h`.
+
+Isso demonstra reuso do objeto global pelo subsistema VBGuard. Não identifica CLSID/IID nem os métodos. Não prova que a chamada de `cmdOK_Click` valide credenciais, nem que seja somente tratamento de erro. A BSTR em `004DC180` ainda não tem consumidor confirmado.
+
+## 3. Cobertura de tradução — correção importante de status
+
+O arquivo `COBERTURA_ARQUIVOS.csv` registra:
+
+| Módulo | Procedimentos exportados | Sem tradução | Cobertura traduzida |
+|---|---:|---:|---:|
+| `basSenhaMes.bas` | 7 | 7 | 0% |
+| `frmSenhaMes.frm` | 3 | 3 | 0% |
+
+Logo, a listagem exportada contém assembly anotado, não uma reconstrução VB6 equivalente. O scaffold em `40_FRM_SENHA_MES_RECOVERY` é uma UI isolada com adaptador mock e não deve ser contabilizado como tradução do módulo original.
+
+## 4. DBBINGO — o que a evidência prova
+
+A auditoria do MDF identifica SQL Server 2008 R2, MDF de 2.359.296 bytes e SHA-256 `4a2c637219ac72d9d4e33d1a75d4602d83c129cdc56bf0642203f7117217a0af`. O catálogo recuperado reporta 177 tabelas e 1.279 colunas, sem exportação de linhas de usuário; o LDF separado não foi fornecido.
+
+O arquivo de resumo contém métricas e fingerprints, mas não lista nomes de todas as tabelas. O JSON DSX é explicitamente um subset de 9 tabelas/109 colunas e não contém `_TabCod`. Portanto:
+- não se pode concluir que `_TabCod` inexiste no MDF;
+- não se pode afirmar que sua presença foi confirmada no catálogo completo;
+- `_TabCod`, `Chave`, `Cd_Meta` e `ULTIMO` permanecem evidência de strings/código, não prova de linha ou valor;
+- não consultar nem exportar o valor de `ULTIMO`.
+
+A comparação read-only com Neon confirma correspondência de schema agregado (177 tabelas/1.279 colunas e fingerprint documentado), mas não substitui a listagem nominal do catálogo nem prova a existência de dados operacionais.
+
+## 5. Próximos gates verificáveis
+
+1. Obter o artefato nominal completo do catálogo MDF (somente nomes/colunas/tipos/nulabilidade) e testar especificamente a existência de `_TabCod`.
+2. Obter TypeInfo/typelib/registro COM já autorizado, se existente, para resolver `00419C8C` e os métodos; sem inferir por nomes de strings.
+3. Fazer xref completo das leituras/escritas de `004DC180`; manter consumidor como desconhecido até evidência.
+4. Executar novamente o workflow estático e registrar o run associado ao novo head.
+5. Fazer build VB6 somente em bancada isolada, sem conexão com DBBINGO e sem executar o PE original.
+
+## 6. Limites
+
+Nenhuma senha, linha de usuário, PII ou segredo foi consultado. Nenhuma escrita foi feita no banco. Não implementar rotina de geração/derivação/validação de senha nem contornar autorização. Não substituir o binário original.
