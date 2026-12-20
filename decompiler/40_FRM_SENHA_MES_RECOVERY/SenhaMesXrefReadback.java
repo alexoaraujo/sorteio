@@ -27,6 +27,18 @@ public class SenhaMesXrefReadback extends GhidraScript {
         {"004DC180", "global_004DC180"},
         {"004DCB20", "global_004DCB20"},
         {"004ACC40", "caller_of_Proc_8_0_candidate"},
+        {"0047D3E0", "frmConfigGeralRodada.cmdFechar_UnknownEvent_9"},
+        {"00483880", "RotinasSQL.Proc_3_2_VersaoModulo"},
+        {"00494A40", "frmProgramacao.cmdFechar_Click"},
+        {"004B4F50", "frmSorteioRandomico.Form_Load"},
+        {"004B6F90", "frmSorteioRandomico.Form_Unload"},
+        {"004CD2C0", "frmSorteioRandomico.FinalizarVenda"},
+        {"004CDC20", "frmSorteioRandomico.IniciarJogo"},
+        {"004D89D0", "modVBGuard.Proc_16_0_4D89D0"},
+        {"004D96F0", "modVBGuard.Proc_16_2_4D96F0"},
+        {"004D9B60", "frmVBGuard.cmdEmail_Click"},
+        {"004DA2B0", "frmVBGuard.Proc_17_6_4DA2B0"},
+        {"004DA630", "frmVBGuard.cmdAcao_Click"},
         {"0040D88A", "cmdOK_incoming_jump_source"}
     };
 
