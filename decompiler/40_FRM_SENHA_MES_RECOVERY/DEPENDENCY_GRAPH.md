@@ -37,28 +37,28 @@ flowchart TD
     TAB --> LAST
   end
 
-  subgraph ROT["RotinasSQL.bas — módulo distinto"]
+  subgraph ROT["RotinasSQL.bas — módulo de suporte distinto"]
     R0["Proc_3_0 (00481A90)"]
     R1["Proc_3_1 (004833F0)"]
     R2["Proc_3_2 (00483880)"]
-    DE["DataEnvironment / coleção de controles"]
-    TAG["Tag / ISGDATA"]
+    DE["DataEnvironment / controles / ISGDATA"]
+    FORMAT["FormataData / formatos de data-hora"]
+    VER["META.INI / META_SISTEMAS / Versao"]
     R0 --> DE
-    R1 --> DE
-    R2 --> DE
-    DE --> TAG
+    R1 --> FORMAT
+    R2 --> VER
   end
 
   subgraph DB["DBBINGO — evidência de catálogo"]
     MDF["dbBingo.mdf — metadata-only audit"]
     CAT["177 tabelas / 1.279 colunas"]
-    UNKNOWN["_TabCod: presença no catálogo não demonstrada neste subset"]
+    UNKNOWN["_TabCod: presença no catálogo completo ainda não demonstrada"]
     MDF --> CAT
     CAT -.-> UNKNOWN
   end
 
-  OK -. "texto transferido para global 004DC180; fluxo completo não provado" .-> P0
-  SQL -. "consulta observada no código; execução não observada" .-> DB
+  OK -. "texto transferido para global 004DC180; consumidor final pendente" .-> P0
+  SQL -. "consulta observada no código; execução/conexão não observada" .-> DB
   ROT -. "nenhuma chamada direta cruzada demonstrada" .-> MOD
 ```
 
@@ -67,7 +67,7 @@ flowchart TD
 | Origem | Destino | Evidência | Classificação |
 |---|---|---|---|
 | `Form_Load` | `Tentativa` | leitura do campo do objeto Form em offset `+34h`; título condicional | Alta, estrutura |
-| `cmdOK_Click` | `txtSenha.Text` | chamada de getter no controle e movimentação da BSTR | Alta, instrução |
+| `cmdOK_Click` | `txtSenha.Text` | getter no controle e movimentação da BSTR | Alta, instrução |
 | `cmdOK_Click` | global `004DC180` | `__vbaStrMove` recebe a BSTR obtida do controle | Alta, instrução |
 | `Proc_8_0` | `Proc_8_6` | CALL direto em `0048FEA0` | Confirmada, fluxo estático |
 | `Proc_8_0` | `Proc_8_1` | CALL direto em `0048D1E0` | Confirmada, fluxo estático |
@@ -75,15 +75,17 @@ flowchart TD
 | `Proc_8_0` | `Proc_8_2` | CALL direto em `0048D730` | Confirmada, fluxo estático |
 | `Proc_8_2` | `Proc_8_3` | CALL direto em `0048DDD0` | Confirmada, fluxo estático |
 | `Proc_8_3` | `Proc_8_5` | CALL direto em `0048F850` | Confirmada, fluxo estático |
-| `Proc_8_0` | `_TabCod` | string literal e construção de SQL no corpo; `WHERE Chave = 'Cd_Meta'` | Alta, evidência estática |
+| `Proc_8_0` | `_TabCod` | literais `SELECT * FROM `, `_TabCod`, `WHERE Chave = 'Cd_Meta'` | Alta, evidência estática |
 | `Proc_8_0` | `Chave`, `ULTIMO` | descritores/strings de campo em operações Variant/ADO | Alta, evidência estática |
-| `RotinasSQL` | `DataEnvironment` | enumeração de coleção e acesso a `Tag`, filtro `ISGDATA` | Alta, estrutura |
-| `RotinasSQL` | `basSenhaMes` | nenhum CALL direto entre os três procedimentos listados e os sete procedimentos de senha | Não demonstrada |
+| `Proc_3_0` | DataEnvironment/controles | enumeração de coleção, acesso a `Tag`, filtro `ISGDATA`, nomes de propriedades visuais | Alta, estrutura |
+| `Proc_3_1` | formatação | literais `hhmmss`, `mm/dd/yyyy hh:mm:ss`, `mm/dd/yyyy`, `FormataData` | Alta, strings de código |
+| `Proc_3_2` | controle de versão | literais `META.INI`, `META_SISTEMAS`, consulta à tabela `Versao`, mensagens de versão | Alta, strings de código |
+| `RotinasSQL` | `basSenhaMes` | nenhum CALL direto nos procedimentos analisados | Não demonstrada |
 | `basSenhaMes` | DBBINGO físico | query e nomes de campos observados; sem trace dinâmico/ligação de conexão comprovada | Hipótese de integração |
 
-## Limitações do grafo
-- As arestas de CALL são estáticas e não provam que um caminho foi executado.
-- As chamadas por vtable/IDispatch não foram convertidas em nomes de métodos sem contrato de TypeInfo correspondente.
-- O texto transferido para `004DC180` é um dado global; o seu consumidor e a ordem temporal de consumo precisam de xref adicional.
-- `RotinasSQL.bas` é uma unidade diferente: três procedimentos `Proc_3_0`, `Proc_3_1`, `Proc_3_2`; o trecho recuperado opera sobre DataEnvironment/coleção de controles e tags. Não foi encontrada referência textual a `_TabCod`, `Cd_Meta` ou `ULTIMO` nesse arquivo.
-- Não desenhar uma aresta direta RotinasSQL → basSenhaMes enquanto não houver CALL, xref de global ou contrato runtime comprovado.
+## Limites
+- As arestas CALL são estáticas e não provam que um caminho foi executado.
+- Chamadas por vtable/IDispatch não foram convertidas em nomes de métodos sem TypeInfo/contrato correspondente.
+- O consumidor e a ordem temporal do global `004DC180` ainda precisam de xref.
+- `RotinasSQL.bas` não é irrelevante ao programa: contém rotinas de DataEnvironment, formatação e controle de versão. Porém, não há evidência direta de que seus três procedimentos sejam chamados pelos sete procedimentos `Proc_8_*` de senha.
+- Não desenhar aresta direta RotinasSQL → basSenhaMes enquanto não houver CALL, xref de global ou contrato runtime comprovado.
