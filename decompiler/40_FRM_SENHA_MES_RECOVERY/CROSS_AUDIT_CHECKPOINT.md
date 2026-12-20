@@ -363,3 +363,9 @@ Total: sete callsites resolvidos entre as funções-alvo. A chamada 004AD874 dem
 O conjunto contém 1.133 referências COMPUTED_CALL, não resolvidas a destinos simbólicos nesta etapa. A cobertura REA é desconhecida, portanto o resultado é um recorte confirmado, não um grafo global completo. Relações de dados via 004DCB20 continuam separadas das chamadas.
 
 O workflow estático do PR para o novo head deve ser consultado após a gravação deste checkpoint. Não alterar o estado Draft nem mesclar automaticamente.
+
+## 25. Referências COMPUTED_CALL — instrumentação corrigida
+
+A revisão do artefato 50669245552 mostrou que os 1.133 destinos COMPUTED_CALL aparecem como endereços EXTERNAL numéricos, não como símbolos legíveis. O readback anterior também não gravava o contexto de todos os callsites OUT. A documentação agora registra essas limitações e a distribuição por função no relatório REA.
+
+O script Ghidra foi ampliado na branch decompiler (commit bc8bba69724a04759a06e98c1f62c2b9daaf5c50) para exportar contexto CALL/JMP OUT e um novo TSV com metadados ExternalLocation (biblioteca, label e nome importado original, quando resolvidos). A próxima execução deve validar a compatibilidade da API Ghidra e a utilidade dos metadados. Até lá, os IDs EXTERNAL permanecem sem atribuição semântica. Nenhuma lógica de credenciais foi reconstruída.
