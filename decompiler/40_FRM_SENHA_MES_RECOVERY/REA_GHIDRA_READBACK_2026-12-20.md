@@ -377,3 +377,18 @@ As contagens totalizam 105 referências, exatamente o conjunto anteriormente nã
 ### Interpretação e limites
 
 A resolução fecha a identidade nominal das 105 referências, mas não amplia a cobertura do Ghidra nem prova o efeito funcional de cada chamada em runtime. Os rótulos `rtc*` identificam exports do runtime VB6; a tabela não autoriza inferir a lógica interna dos procedimentos do Sorteio, nem reconstruir fluxos de credenciais. As chamadas continuam classificadas como dependências externas do runtime, não como arestas CALL internas entre módulos do aplicativo. A cobertura global REA permanece `unknown`.
+
+
+## 28. Reconciliação integral dos labels externos com a tabela PE
+
+Foi realizado um segundo cruzamento local entre `computed-call-targets.tsv` do artefato Ghidra `50672360388` e `exports.tsv` do artefato PE `50674509164`:
+
+- 1.133/1.133 referências `COMPUTED_CALL` continuam apontando exclusivamente para `MSVBVM60.DLL`.
+- 91/91 labels distintos foram reconciliados com a tabela de exports da DLL.
+- 69 labels já nomeados pelo ExternalManager: 69/69 existem literalmente como nomes de exportação no PE.
+- 22 labels `Ordinal_N`: 22/22 resolvidos pelo ordinal da tabela PE, totalizando 105 referências.
+- Não restou label externo sem correspondência na tabela de exportações.
+
+Essa reconciliação combina duas evidências independentes: os labels textuais retornados pelo ExternalManager e a tabela PE extraída do arquivo cujo SHA-256 está fixado na seção 27. O campo `original_import_name` continua vazio no readback; portanto, a prova é a correspondência com o export do runtime versionado, não uma recuperação retroativa do nome original da import table do executável.
+
+**Classificação atualizada:** neste recorte, os 1.133 destinos externos estão identificados nominalmente como exports da DLL VB6. Isso fecha a resolução nominal do conjunto observado, mas não prova a semântica de cada chamada no aplicativo, não aumenta a cobertura global REA (ainda `unknown`) e não cria novas arestas internas entre módulos. As sete arestas CALL internas confirmadas permanecem separadas.
