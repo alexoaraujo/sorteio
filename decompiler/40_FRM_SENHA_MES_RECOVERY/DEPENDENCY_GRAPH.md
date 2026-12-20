@@ -108,7 +108,7 @@ O inventário `COBERTURA_ARQUIVOS.csv` registra 7/7 procedimentos de `basSenhaMe
 ## Limites
 - As arestas CALL são estáticas e não provam que um caminho foi executado.
 - Chamadas por vtable/IDispatch não foram convertidas em nomes de métodos sem TypeInfo/contrato correspondente.
-- O consumidor e a ordem temporal do global `004DC180` ainda precisam de xref.
+- O consumidor estático de `004DC180` está localizado em `basSenhaMes.Proc_8_2`; a ordem temporal completa de todos os acessos ainda não foi reconstruída.
 - `RotinasSQL.bas` não é irrelevante ao programa: contém rotinas de DataEnvironment, formatação e controle de versão. Porém, não há evidência direta de que seus três procedimentos sejam chamados pelos sete procedimentos `Proc_8_*` de senha.
 - Não desenhar aresta direta RotinasSQL → basSenhaMes enquanto não houver CALL, xref de global ou contrato runtime comprovado.
 
@@ -171,3 +171,10 @@ A segunda execução REA/Ghidra confirmou uma aresta adicional de entrada:
 A entrada de `frmSenhaMes.cmdOK_Click` em `004902C0` recebe transferência a partir de `0040D88A`, bytes `E9312A0800`, decodificada como `JMP 0x004902C0`, flow type `CALL_TERMINATOR`, sem fall-through e sem função proprietária reconhecida. O mesmo padrão de transferência aparece em `0040D897 → 00490700` e `0040D8A4 → 00490AB0`. Classificar as três origens como **stubs de transferência por JMP / thunks candidatos**, não como chamadas convencionais. A estrutura completa do dispatch ainda não foi provada.
 
 A nova evidência não muda o fluxo de dados de `004DC180`, nem atribui semântica à função `FUN_004ACC40`. O relatório de execução e bytes está em `REA_GHIDRA_READBACK_2026-12-20.md`.
+
+
+## Contexto de instruções do cluster 004DCB20
+
+A segunda saída Ghidra contém contexto para todos os 115 endereços de origem (115/115). Dez funções repetem um grupo de cinco referências: CMP [004DCB20],0; PUSH 004DCB20; duas cópias MOV do endereço global para armazenamento local; e uma leitura indireta MOV por registrador. Quatro outras funções têm três ou seis referências e variantes do mesmo padrão.
+
+A leitura permite classificar o cluster como padrão compartilhado de acesso/referência a objeto ou estado global. Não permite nomear a classe, identificar a instância COM concreta ou atribuir função de autenticação. O fluxo 004DC180 foi também precisado: 004903C2 e 0048D7E2 carregam o endereço global; 0048D9B3 lê o conteúdo global. basSenhaMes.Proc_8_2 é o consumidor estático confirmado.
