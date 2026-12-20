@@ -425,3 +425,47 @@ Esta é uma conclusão de estrutura e fluxo de dados, não interpretação do co
 O documento `COM_CALL_CONTRACT.md` foi reorganizado no commit `e55c92d2e9ac2e9bf3af547b00c19f8f293044c3` para apresentar primeiro o estado vigente e remover contradições cronológicas. A síntese consolidada preserva os fatos já demonstrados: descritor COMDEF `00419C8C` com CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e IID `FCFB3D22-A0FA-1068-A738-08002B3371B5` confirmados por readback direto do PE; slot `+0x10` = `VB6.VBGlobal::Unload(Me)`; slot `+0x14` em VBGuard = `App()/get_App`; fluxo de dados `004DC180` documentado separadamente.
 
 A revisão é editorial e de rastreabilidade: não altera o scaffold, não modifica o executável, não adiciona interpretação de credenciais e não altera o estado do PR. A consulta de workflows associada ao novo SHA ainda não retornou execução; a aprovação do CI anterior não é atribuída a este commit. PR #19 permanece Draft, aberto e não mesclado.
+
+
+## 34. Estado vigente consolidado — contrato COM e inventário 004DCB20
+
+Esta seção e `COM_CALL_CONTRACT.md` consolidado prevalecem sobre as ressalvas históricas das seções 2, 5, 7, 14 e 15, que foram registradas antes dos readbacks conclusivos:
+
+- O descritor COMDEF `00419C8C` referencia a coclasse VB6 Global, CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5`, e a interface `VB6.VBGlobal`, IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`; a confirmação veio do readback dos bytes do PE no run `50675145364`.
+- `frmSenhaMes.cmdOK_Click` chama `VB6.VBGlobal::Unload([in] IDispatch* object)` no slot `+0x10`, passando `Me`. A assinatura é confirmada pela IDL e pela vtable, corroboradas pelo callsite e pelo IID.
+- O slot `+0x14` nos callsites de VBGuard é `App()/get_App`. Não fundir os dois membros.
+- `Unload(Me)` é ciclo de vida do formulário; não é validação de credenciais.
+- A BSTR transferida para `004DC180` tem consumidor estático localizado em `basSenhaMes.Proc_8_2`; o conteúdo e a semântica do processamento subsequente não são inferidos.
+
+### Referências à global compartilhada
+
+O readback Ghidra contabiliza 115 referências de entrada em 14 funções, cruzadas com `MAPA_PROCEDIMENTOS_142.csv`:
+
+| VA | Módulo/procedimento |
+|---|---|
+| `0047D3E0` | `frmConfigGeralRodada.cmdFechar_UnknownEvent_9` |
+| `00483880` | `RotinasSQL.Proc_3_2` |
+| `004902C0` | `frmSenhaMes.cmdOK_Click` |
+| `00494A40` | `frmProgramacao.cmdFechar_Click` |
+| `004ACC40` | `FUN_004ACC40` |
+| `004B4F50` | `frmSorteioRandomico.Form_Load` |
+| `004B6F90` | `frmSorteioRandomico.Form_Unload` |
+| `004CD2C0` | `frmSorteioRandomico.FinalizarVenda` |
+| `004CDC20` | `frmSorteioRandomico.IniciarJogo` |
+| `004D89D0` | `modVBGuard.Proc_16_0_4D89D0` |
+| `004D96F0` | `modVBGuard.Proc_16_2_4D96F0` |
+| `004D9B60` | `frmVBGuard.cmdEmail_Click` |
+| `004DA2B0` | `frmVBGuard.Proc_17_6_4DA2B0` |
+| `004DA630` | `frmVBGuard.cmdAcao_Click` |
+
+As referências não equivalem a chamadas nem a consumidores semanticamente distintos. Contagens individualmente confirmadas no readback: `RotinasSQL.Proc_3_2` 30; `frmSenhaMes.cmdOK_Click` 5; `modVBGuard.Proc_16_0_4D89D0` 5; `FUN_004ACC40` 5; `modVBGuard.Proc_16_2_4D96F0` 6. A cobertura de descoberta continua desconhecida, portanto o inventário é parcial e não prova completude global.
+
+### Correção de arestas
+
+- A aresta de dados `cmdOK_Click → 004DC180 → Proc_8_2` está confirmada em nível de instrução; não atribuir significado ao valor.
+- A chamada COM `cmdOK_Click → VBGlobal.Unload(Me)` é uma aresta de ciclo de vida separada.
+- A presença de `004DCB20` em `RotinasSQL.Proc_3_2` não prova chamada dessa rotina para `basSenhaMes`.
+- A chamada direta `FUN_004ACC40 → Proc_8_0` permanece evidência independente.
+- Não converter referências de dados, computed calls sem alvo resolvido ou JMPs de dispatch em chamadas diretas.
+
+O `DEPENDENCY_GRAPH.md` foi atualizado para retirar as duas formulações antigas (assinatura de `+0x10` pendente e consumidor de `004DC180` desconhecido). Esta consolidação é documental; não altera PE, banco, scaffold ou comportamento executável.
