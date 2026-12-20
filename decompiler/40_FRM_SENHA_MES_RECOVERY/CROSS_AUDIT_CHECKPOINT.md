@@ -395,3 +395,10 @@ Comparação local entre os 1.133 registros `COMPUTED_CALL` e o diretório PE de
 ## 29. Censo de exports RTC por procedimento
 
 Contagem estática dos exports RTC no artefato Ghidra: `basSenhaMes.Proc_8_0` = 21; `Proc_8_2` = 3; `Proc_8_3` = 35; `frmSenhaMes.Proc_9_2` = 1 (`rtcArray`); `cmdOK_Click` = 0; `Form_Load` = 0; `RotinasSQL.Proc_3_2` = 22. A distribuição por símbolo está no relatório REA, seção 29. Isso é somente censo de dependências externas e não interpretação de credenciais.
+
+
+## 30. Contrato de VBGlobal.Unload confirmado — 20/12/2026
+
+A IDL VB6.OLB identifica `VBGlobal : IUnknown`, IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`, métodos `Load(IDispatch*)`, `Unload(IDispatch*)`, `App(App**)`. Com os três slots IUnknown, `Unload` ocupa `+0x10` e `App` ocupa `+0x14`. Uma segunda fonte de layout de vtable confirma a mesma ordem. No Sorteio, `frmSenhaMes.cmdOK_Click` chama `+0x10` com o Form e confere HRESULT contra IID VBGlobal: contrato confirmado como `VB6.VBGlobal::Unload(Me)`. Fontes: https://gist.github.com/wqweto/2ed92644768663e3e218333747d4ae1a e https://sandsprite.com/blogs/index.php?pid=498&uid=7&year=all.
+
+A coclasse VB6 Global possui CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5`; ainda não foi demonstrado que esse seja o CLSID efetivamente referenciado pelo descritor `00419C8C` do Sorteio. Não inferir identidade concreta da instância sem ler o descritor. A chamada Unload não é validação de senha. O slot `+0x14` de VBGuard continua App/get_App.
