@@ -53,7 +53,7 @@ flowchart TD
   subgraph DB["DBBINGO — evidência de catálogo"]
     MDF["dbBingo.mdf — metadata-only audit"]
     CAT["177 tabelas / 1.279 colunas"]
-    UNKNOWN["_TabCod: existência confirmada pelo responsável; catálogo nominal independente pendente"]
+    UNKNOWN["_TabCod: DDL confirma CHAVE varchar(50) NOT NULL e ULTIMO varchar(50) NULL; catálogo nativo independente pendente"]
     MDF --> CAT
     CAT -.-> UNKNOWN
   end
@@ -122,3 +122,6 @@ O responsável confirmou a tabela `_TabCod` e os campos `CHAVE` e `ULTIMO`, com 
 O inventário COM resolve 00419C7C como IID de VB6.VBGlobal; 00419C8C é um descritor COMDEF, não IID. O slot +0014h em modVBGuard é VB6.VBGlobal.get_App, conforme COM_VTABLE_SLOT_MAP_FORM_FLOW.csv.
 
 A chamada de frmSenhaMes.cmdOK_Click usa a mesma instância no slot +0010h e passa Me como argumento. Isso é fortemente compatível com VB6.VBGlobal.Unload(Object), embora a TypeLib completa não esteja versionada para confirmação direta. O grafo deve classificar a aresta como VBGlobal+0x10 (provável Unload(Me)), não como validação/autenticação. A BSTR transferida para 004DC180 ainda não tem consumidor posterior demonstrado.
+
+
+O DDL SQL Server dbBingo.sql disponível no Library confirma `dbo._TabCod` com `CHAVE varchar(50) NOT NULL` e `ULTIMO varchar(50) NULL`. A versão convertida dbBingo_postgresql18.sql preserva a mesma estrutura. A validação contra sys.tables/sys.columns do MDF anexado ainda não foi reproduzida; ver SCHEMA_AND_SQL_EVIDENCE.md.
