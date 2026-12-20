@@ -19,6 +19,7 @@ Nenhum caso usa senha real, banco real, conexão ADO, credencial ou executável 
 | META-06 | Destino da transferência Variant | Conferir instruções `00490B6D–00490B75` e export externo | `EDX` aponta para local `var_20`, `ECX` recebe `004DC038`, helper é `MSVBVM60!__vbaVarMove` | Readback Ghidra |
 | META-07 | Referências cruzadas da global | Contar referências IN a `004DC038` e cruzar VAs com mapa nominal | Nove referências de dados em nove funções; sem atribuir semântica ao conteúdo global | Readback Ghidra + mapa de procedimentos |
 | META-08 | Contexto adjacente das nove referências | Inspecionar a instrução imediatamente após cada `MOV ECX,0x4dc038` e resolver o destino do CALL | Nove de nove callsites resolvidos para `MSVBVM60.DLL!__vbaVarMove`; sem leitura do conteúdo global | Readback Ghidra run 50680040704 |
+| META-09 | Preparação do endereço local | Inspecionar a instrução imediatamente anterior ao MOV de `004DC038` nos nove callsites | Nove de nove apresentam `LEA EDX,[EBP-n]`; slots `-0x20` (6), `-0x24` (1), `-0x28` (1), `-0x30` (1); sem inferir semântica | Readback Ghidra run 50682668273 |
 | MOCK-01 | Adaptador desconectado | Confirmar qualquer texto sintético | smNotConfigured; aviso informativo | Declarado no scaffold |
 | MOCK-02 | Limpeza da entrada | Confirmar texto sintético | campo e variável local limpos após chamada | Declarado no scaffold |
 | DB-01 | Sem conexão | Abrir/confirmar | nenhuma conexão SQL/ADO é iniciada | Revisão estática |
@@ -52,3 +53,8 @@ A geometria e propriedades foram transcritas da fonte original exportada (blob S
 ## Evidência META-08 — execução 50680040704
 
 O artefato `global-004DC038-context.tsv` contém nove linhas de contexto: as nove instruções `MOV ECX,0x4dc038` são imediatamente seguidas por `CALL dword ptr [0x00401028]`, resolvido em todos os casos como `MSVBVM60.DLL!__vbaVarMove`. O PE manteve o SHA-256 `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` antes/depois. Evidência limitada ao fluxo de instruções e ao destino externo; não classifica o valor global nem implementa o mecanismo no scaffold.
+
+
+## Evidência META-09 — execução 50682668273
+
+`global-004DC038-context.tsv` registra, para cada uma das nove referências, a instrução anterior e posterior. O padrão integral 9/9 é `LEA EDX,[EBP - n]` → `MOV ECX,0x4dc038` → `CALL dword ptr [0x00401028]`, com destino `MSVBVM60.DLL!__vbaVarMove`. Os deslocamentos locais estão discriminados em `FORM_STATE_METADATA.md` e `DEPENDENCY_GRAPH.md`. A leitura foi apenas de instruções e referências; nenhum conteúdo da global foi acessado. Hash PE antes/depois idêntico: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`.
