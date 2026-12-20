@@ -324,3 +324,10 @@ A leitura estática de `00419C60–00419CAF` no run Ghidra [50675145364](https:/
 ## Fidelidade estrutural da interface — atualização
 
 A fonte exportada de frmSenhaMes foi cruzada campo a campo com o scaffold. A reconstrução preserva as propriedades do Form (ScaleMode, AutoRedraw, FontTransparent, BorderStyle, LinkTopic, ClientLeft/Top/Width/Height, ShowInTaskbar, StartUpPosition), geometria e TabIndex dos controles, botão Default e o comportamento de apresentação de Form_Load: não zera Tentativa; se Tentativa > 1, altera o Caption para incluir o número da tentativa. O evento cmdOK_Click continua deliberadamente conectado apenas ao mock sem autenticação. Matriz e detalhes em README.md e TEST_MATRIX.md.
+
+
+## Global Variant compartilhada 004DC038 — evidência de referência
+
+O readback Ghidra 12.2 [50679288655](https://github.com/alexoaraujo/sorteio/actions/runs/50679288655) identifica nove referências de dados IN a `004DC038`, distribuídas entre nove funções/formulários. Cada referência é uma instrução `MOV ECX,0x4dc038` (bytes `B938C04D00`). O conjunto nominal é: `frmDtIniSorteio.Proc_0_3`, `envJogoBingo.Proc_1_1`, `frmConfigGeralRodada.Proc_2_11`, `frmFundo.Proc_4_0`, `frmSelecConfig.Proc_6_4`, `frmImgBola.Proc_7_1`, `frmSenhaMes.Proc_9_2`, `frmProgramacao.Proc_10_18` e `frmSorteioRandomico.Proc_15_48`.
+
+Em `Proc_9_2`, o MOV é seguido por CALL em `00490B75`, resolvido como `MSVBVM60.DLL!__vbaVarMove`, com EDX apontando para a variável local Variant. Isso demonstra uma transferência dirigida à global no caso específico; não demonstra que os outros oito procedimentos tenham a mesma chamada ou a mesma semântica. A identidade funcional, ciclo de vida e conteúdo de `004DC038` permanecem não classificados. Não ler nem exportar seu conteúdo.
