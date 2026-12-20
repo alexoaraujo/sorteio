@@ -1,0 +1,128 @@
+name: REA Sorteio frmSenhaMes Ghidra readback
+on:
+  workflow_dispatch:
+  push:
+    branches: [decompiler]
+    paths:
+      - '.github/workflows/REA-Sorteio-SenhaMes-Ghidra.yml'
+      - 'decompiler/40_FRM_SENHA_MES_RECOVERY/SenhaMesXrefReadback.java'
+      - 'decompiler/sorteio_original/Sorteio.exe'
+
+permissions:
+  contents: read
+
+jobs:
+  static-readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GHIDRA_RELEASE_URL: https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
+      GHIDRA_RELEASE_SHA256: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
+      REA_GHIDRA_STARTUP_TIMEOUT_MS: 1800000
+      GHIDRA_HEADLESS_MAXMEM: 4G
+    steps:
+      - name: Checkout original repository branch
+        uses: actions/checkout@v4
+        with:
+          ref: decompiler
+          persist-credentials: false
+
+      - name: Install Java and Node
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+
+      - name: Install pinned Ghidra 12.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/ghidra"
+          curl --fail --location --retry 3 "${GHIDRA_RELEASE_URL}" -o "${RUNNER_TEMP}/ghidra/ghidra.zip"
+          echo "${GHIDRA_RELEASE_SHA256}  ${RUNNER_TEMP}/ghidra/ghidra.zip" | sha256sum --check -
+          unzip -q "${RUNNER_TEMP}/ghidra/ghidra.zip" -d "${RUNNER_TEMP}/ghidra"
+          echo "GHIDRA_INSTALL_DIR=${RUNNER_TEMP}/ghidra/ghidra_12.2_PUBLIC" >> "$GITHUB_ENV"
+          test -x "${RUNNER_TEMP}/ghidra/ghidra_12.2_PUBLIC/support/analyzeHeadless"
+
+      - name: Install pinned REA CLI and verify Ghidra provider
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "${RUNNER_TEMP}/rea-tool" --no-audit --no-fund --ignore-scripts --save-exact rea-agents@7.1.0
+          echo "${RUNNER_TEMP}/rea-tool/node_modules/.bin" >> "$GITHUB_PATH"
+          rea --version
+          rea doctor --json > "${RUNNER_TEMP}/rea-doctor.json" || true
+          rea providers --json > "${RUNNER_TEMP}/rea-providers.json"
+          node -e '
+            const fs = require("node:fs");
+            const d = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            const p = d.providerInspections?.find(x => x.id === "ghidra");
+            if (!p?.configured || !p?.available || p.providerVersion !== "12.2" ||
+                (p.checks || []).some(x => !x.ok)) {
+              console.error("REA Ghidra provider is not ready:", JSON.stringify(p));
+              process.exit(1);
+            }
+            console.log("REA + Ghidra 12.2 provider readiness: PASS");
+          ' "${RUNNER_TEMP}/rea-doctor.json"
+
+      - name: Preserve source identity and copy PE
+        shell: bash
+        run: |
+          set -euo pipefail
+          src='decompiler/sorteio_original/Sorteio.exe'
+          test -s "$src"
+          mkdir -p "${RUNNER_TEMP}/senha-mes"
+          cp -- "$src" "${RUNNER_TEMP}/senha-mes/Sorteio.exe"
+          sha256sum "$src" | tee "${RUNNER_TEMP}/senha-mes/source-sha256.txt"
+          git rev-parse HEAD > "${RUNNER_TEMP}/senha-mes/source-commit.txt"
+          stat --printf='size_bytes=%s\\n' "$src" > "${RUNNER_TEMP}/senha-mes/source-size.txt"
+          sha256sum "${RUNNER_TEMP}/senha-mes/Sorteio.exe" > "${RUNNER_TEMP}/senha-mes/copy-sha256.txt"
+          cmp -- "$src" "${RUNNER_TEMP}/senha-mes/Sorteio.exe"
+
+      - name: REA static PE overview
+        shell: bash
+        run: |
+          set -euo pipefail
+          rea analyze "${RUNNER_TEMP}/senha-mes/Sorteio.exe" --provider ghidra --json > "${RUNNER_TEMP}/senha-mes/rea-overview.json" 2> "${RUNNER_TEMP}/senha-mes/rea-overview.stderr"
+
+      - name: Ghidra targeted reference readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/senha-mes/project" "${RUNNER_TEMP}/senha-mes/readback"
+          "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless" "${RUNNER_TEMP}/senha-mes/project" SenhaMesReadback \
+            -import "${RUNNER_TEMP}/senha-mes/Sorteio.exe" \
+            -scriptPath "$GITHUB_WORKSPACE/decompiler/40_FRM_SENHA_MES_RECOVERY" \
+            -postScript SenhaMesXrefReadback.java "${RUNNER_TEMP}/senha-mes/readback" \
+            -deleteProject 2>&1 | tee "${RUNNER_TEMP}/senha-mes/ghidra.log"
+          test -s "${RUNNER_TEMP}/senha-mes/readback/references.tsv"
+          test -s "${RUNNER_TEMP}/senha-mes/readback/functions.tsv"
+
+      - name: Verify original PE unchanged
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum 'decompiler/sorteio_original/Sorteio.exe' | tee "${RUNNER_TEMP}/senha-mes/source-sha256-after.txt"
+          cmp -- 'decompiler/sorteio_original/Sorteio.exe' "${RUNNER_TEMP}/senha-mes/Sorteio.exe"
+
+      - name: Upload address-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rea-ghidra-senhames-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/senha-mes/source-sha256.txt
+            ${{ runner.temp }}/senha-mes/source-sha256-after.txt
+            ${{ runner.temp }}/senha-mes/source-commit.txt
+            ${{ runner.temp }}/senha-mes/source-size.txt
+            ${{ runner.temp }}/senha-mes/rea-overview.json
+            ${{ runner.temp }}/senha-mes/rea-overview.stderr
+            ${{ runner.temp }}/senha-mes/ghidra.log
+            ${{ runner.temp }}/senha-mes/readback/
+          if-no-files-found: warn
+          retention-days: 30
