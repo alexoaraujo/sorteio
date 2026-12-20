@@ -4,9 +4,13 @@ Nenhum caso usa senha real, banco real, conexão ADO, credencial ou executável 
 
 | ID | Cenário | Ação | Resultado esperado | Estado |
 |---|---|---|---|---|
-| UI-01 | Abrir formulário | Iniciar o projeto VB6 | Diálogo centralizado, título Senha do Mês | A executar em VB6 |
+| UI-01 | Abrir formulário | Iniciar o projeto VB6 | Diálogo centralizado, título inicial Senha do Mês | A executar em VB6 |
 | UI-02 | Navegação | TAB a partir do campo | Foco passa para cmdOK | A executar em VB6 |
 | UI-03 | Enter | Pressionar Enter | cmdOK é acionado como botão Default | A executar em VB6 |
+| UI-04 | Metadados | Inspecionar .frm | ClientWidth=3255, ClientHeight=1050, Fixed Dialog, sem Max/Min e fora da taskbar | Revisão estática |
+| UI-05 | Tentativa padrão | Abrir com Tentativa=0 ou 1 | Caption permanece Senha do Mês | Declarado no scaffold |
+| UI-06 | Tentativa superior a um | Definir Tentativa=3 antes de carregar o formulário | Caption recebe sufixo (3ª tentativa) | Declarado no scaffold |
+| UI-07 | Preservação do campo | Verificar Form_Load | Tentativa não é zerada pelo evento | Revisão estática |
 | MOCK-01 | Adaptador desconectado | Confirmar qualquer texto sintético | smNotConfigured; aviso informativo | Declarado no scaffold |
 | MOCK-02 | Limpeza da entrada | Confirmar texto sintético | campo e variável local limpos após chamada | Declarado no scaffold |
 | DB-01 | Sem conexão | Abrir/confirmar | nenhuma conexão SQL/ADO é iniciada | Revisão estática |
@@ -14,16 +18,24 @@ Nenhum caso usa senha real, banco real, conexão ADO, credencial ou executável 
 | SEC-02 | Sem autenticação | Qualquer entrada | nenhuma entrada é aceita como credencial | Declarado no adaptador |
 | REG-01 | Preservação | Comparar hashes das fontes originais | nenhum arquivo original alterado | Pré-condição |
 
+## Evidência de origem da interface
+
+A geometria e propriedades foram transcritas da fonte original exportada (blob SHA e38dec5408b03b7ed44fd5655a95d02c7be34db7). O evento original Form_Load compara o campo Tentativa com 1 e, quando maior, monta o título Senha do Mês (nª tentativa). O scaffold reproduz apenas esse comportamento de apresentação; não reproduz o restante do fluxo de tratamento de erros/telemetria nem qualquer lógica de autenticação.
+
 ## Critérios de aceite
+
 - O projeto VB6 compila em bancada licenciada.
 - O formulário abre e respeita a ordem de tabulação.
-- O mock sempre retorna `smNotConfigured`.
+- Propriedades visuais e dimensões correspondem à fonte exportada.
+- Form_Load preserva o valor recebido em Tentativa e só altera o título quando Tentativa > 1.
+- O mock sempre retorna smNotConfigured.
 - Nenhuma referência ADO/SQL ou conexão de rede está presente no scaffold.
 - Não existe caminho de aceitação de senha.
 - Relatório de teste registra versão do VB6, sistema, hash do pacote e resultado; não inclui dados digitados.
 
 ## Não coberto
+
 - Equivalência funcional com o binário original.
-- Comportamento de `PedeSenha`, `GeraSenhaMetaNEW`, `CRIPTO`, `Modulo11` ou `GetIdentKey`.
-- Semântica integral dos sete procedimentos `Proc_8_*`.
-- Persistência de `_TabCod` e tipo do campo `ULTIMO`.
+- Comportamento de PedeSenha, GeraSenhaMetaNEW, CRIPTO, Modulo11 ou GetIdentKey.
+- Semântica integral dos sete procedimentos Proc_8_*.
+- Persistência de _TabCod e tipo do campo ULTIMO.
