@@ -362,3 +362,5 @@ O inventário da global `004DCB20` totaliza 115 referências em 14 funções. S�
 A auditoria dos callsites da global `004DCB20` confirmou que o mesmo objeto `VB6.VBGlobal` é utilizado em vários procedimentos. Os membros identificados por slot são `+0x10 = Unload(IDispatch*)` e `+0x14 = App()/get_App`. Os procedimentos `frmSorteioRandomico.FinalizarVenda` e `IniciarJogo` invocam `+0x18`, cujo membro permanece sem nome/contrato confirmado; não inferir a partir da posição do slot.
 
 A matriz de callsites, endereços e limites de evidência está em [SHARED_VBGLOBAL_CALLSITE_AUDIT.md](SHARED_VBGLOBAL_CALLSITE_AUDIT.md). Manter arestas COM separadas das referências de dados a `004DCB20` e das chamadas internas entre procedimentos. Nenhuma dessas observações estabelece lógica de autenticação ou semântica de credenciais.
+
+A correlação adicional em `frmSorteioRandomico.Form_Load` liga `VBGlobal.App()` (`+0x14`) a consultas de `VB6._App.get_Major/get_Minor/get_Revision` nos endereços `004B50F0`, `004B51E7` e `004B52DE`. Essa evidência de consulta de versão é específica desse evento; não generalizar para os demais callsites `App()`.
