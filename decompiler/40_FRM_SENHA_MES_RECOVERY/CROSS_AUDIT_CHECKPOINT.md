@@ -486,3 +486,8 @@ Resumo dos callsites identificados no recorte:
 Contagem do recorte: 24 callsites de membros identificados por slot (6 em `+0x10`, 14 em `+0x14`, 4 em `+0x18`), distribuídos por 13 procedimentos; um 14º procedimento do inventário (`FUN_004ACC40`) permanece sem membro COM classificado. A contagem é local ao material exportado, não uma prova de cobertura global do PE.
 
 A matriz diferencia referências de dados, inicialização COM e invocações de membros. `+0x10` e `+0x14` têm contrato confirmado por IDL/vtable; `+0x18` não. Não atribuir finalidade funcional uniforme aos procedimentos nem inferir lógica de autenticação. Nenhum valor sensível foi consultado; `_TabCod.ULTIMO` permaneceu fora do escopo.
+
+
+## 36. Correlação de VBGlobal.App com VB6._App em Form_Load
+
+O mapa `decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_VTABLE_SLOT_MAP_FORM_FLOW.csv` identifica, no mesmo fluxo de `frmSorteioRandomico.Form_Load`, três chamadas de `VB6._App`: `get_Major` em `004B50F0`, `get_Minor` em `004B51E7` e `get_Revision` em `004B52DE`, IID `33AD4F79-6699-11CF-B70C-00A0C9055D8E`. Em conjunto com os três callsites `VBGlobal.App()` no slot `+0x14` (`004B50A4`, `004B519B`, `004B5292`), isso corrobora o uso do objeto Application para consultar propriedades de versão neste `Form_Load`. Não generalizar essa finalidade aos outros callsites `+0x14` sem rastrear o objeto retornado em cada procedimento. A matriz principal e o limite estão em `SHARED_VBGLOBAL_CALLSITE_AUDIT.md`.
