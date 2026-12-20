@@ -48,3 +48,8 @@ O nome `Proc_9_2_490AB0` é um rótulo exportado por endereço; a fonte disponí
 1. Confirmar por inspeção estática que o nome de propriedade `Tentativa` permanece único no formulário exportado.
 2. Manter a declaração pública e o deslocamento documentados como evidência independente.
 3. Em compilação VB6 isolada, verificar somente a declaração do campo e o evento de título com valores sintéticos 0, 1 e 3, sem invocar o procedimento original.
+
+
+## Unicidade do identificador de propriedade na fonte exportada
+
+A varredura textual integral da fonte original encontrou três aparições da palavra `Tentativa`, com papéis distintos: a declaração `Public Tentativa As Integer`, a string de apresentação `ª tentativa)` em `Form_Load` e o literal de nome de propriedade `"Tentativa"` em `Proc_9_2` (`00490B01`). Portanto, a palavra não é globalmente única no arquivo; o **literal do nome da propriedade no descritor de `Proc_9_2` aparece uma única vez**. O scaffold conserva a declaração e o uso de apresentação, sem copiar o mecanismo Variant/runtime.
