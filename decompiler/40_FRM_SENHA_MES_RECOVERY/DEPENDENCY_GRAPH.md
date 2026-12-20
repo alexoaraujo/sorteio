@@ -58,7 +58,7 @@ flowchart TD
     CAT -.-> UNKNOWN
   end
 
-  OK -. "texto transferido para global 004DC180; consumidor final pendente" .-> P0
+  OK -. "BSTR transferida para 004DC180; consumidor estático identificado" .-> P2
   OK -. "VB6.VBGlobal::Unload(Me), contrato confirmado" .-> GUARD
   GUARD -. "mesmo global/descritor; vtable +0x14" .-> ROT
   SQL -. "consulta observada no código; execução/conexão não observada" .-> DB
@@ -99,7 +99,7 @@ O descritor COMDEF `00419C8C` referencia diretamente o CLSID `FCFB3D23-A0FA-1068
 
 ## Xref COM compartilhado com VBGuard
 
-A global `004DCB20`, inicializada com o descritor `00419C8C` (COMDEF), é usada por `frmSenhaMes`, `frmVBGuard` e `modVBGuard`. O IID `00419C7C` identifica `VB6.VBGlobal`; `+0014h` em VBGuard é `get_App`, e `+0010h` em `cmdOK_Click`, recebendo `Me`, é fortemente compatível com `Unload(Me)`. A confirmação direta da assinatura de `+0010h` permanece pendente. Ver [COM_CALL_CONTRACT.md](COM_CALL_CONTRACT.md).
+A global `004DCB20`, inicializada pelo descritor COMDEF `00419C8C`, referencia a coclasse VB6 Global e a interface `VB6.VBGlobal`; CLSID/IID foram confirmados por readback direto dos bytes do PE. Em `frmSenhaMes.cmdOK_Click`, o slot `+0x10` é `VB6.VBGlobal::Unload([in] IDispatch* object)` e recebe `Me`. Em VBGuard, o slot `+0x14` é `App()/get_App`. As duas chamadas têm contratos distintos. `Unload(Me)` é ciclo de vida do formulário, não validação. Ver [COM_CALL_CONTRACT.md](COM_CALL_CONTRACT.md).
 
 ## Cobertura real da tradução
 
@@ -348,3 +348,10 @@ O readback adjacente [50680040704](https://github.com/alexoaraujo/sorteio/action
 | `frmSorteioRandomico.Proc_15_48` | `004D8954` | `EBP-0x30` | `004D8957` | `004D895C` |
 
 O padrão é compatível com a preparação de um endereço local e a movimentação de Variant por helper runtime. A classificação acima permanece estritamente instrucional: não declara que os nove locais representem a mesma propriedade, persistência ou estado lógico.
+
+
+## Correção de estado documental
+
+A chamada `frmSenhaMes.cmdOK_Click` → `VB6.VBGlobal+0x10` está confirmada como `Unload(Me)` pela IDL/vtable e pelo readback local do descritor COMDEF. A ressalva histórica que dizia que a assinatura permanecia pendente foi superada. O slot `+0x14` em VBGuard é `App()/get_App` e permanece separado. A BSTR transferida para `004DC180` tem consumidor estático em `basSenhaMes.Proc_8_2`; não atribuir semântica ao conteúdo nem às operações posteriores.
+
+O inventário da global `004DCB20` totaliza 115 referências em 14 funções. São referências de dados/instruções, não 115 chamadas. O relatório Ghidra identifica, entre outras, `RotinasSQL.Proc_3_2` (30 referências), `frmSenhaMes.cmdOK_Click` (5), `modVBGuard.Proc_16_0_4D89D0` (5), `FUN_004ACC40` (5) e `modVBGuard.Proc_16_2_4D96F0` (6). O restante do mapa nominal consta no `CROSS_AUDIT_CHECKPOINT.md`. Não converter xrefs de dados em arestas CALL; cobertura de descoberta permanece desconhecida.
