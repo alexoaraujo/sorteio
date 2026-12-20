@@ -92,7 +92,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
                     writeInstructionContext(from);
                     if ("004DC038".equals(target[0])) {
                         Instruction refIns = currentProgram.getListing().getInstructionAt(from);
-                        Instruction nextIns = refIns == null ? null : currentProgram.getListing().getInstructionAfter(refIns);
+                        Instruction nextIns = refIns == null ? null : currentProgram.getListing().getInstructionAfter(refIns.getAddress());
                         String callTarget = "";
                         String callLibrary = "";
                         String callLabel = "";
