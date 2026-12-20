@@ -143,3 +143,15 @@ O run `50663175087` (run 50), no head `74eaee21f38046ae5a7e3f72f565e945d62e6874`
 - isolamento do scaffold sem ADO/provider/banco/rede.
 
 O resultado valida documentação e scaffold estático. Não houve compilação VB6, execução do PE original, teste de autenticação ou equivalência funcional.
+
+
+## 16. DDL SQL Server localizado — definição nominal e tipos de _TabCod
+
+A busca nos arquivos do Library encontrou três versões de `dbBingo.sql` (DDL SQL Server). Todas apresentam a mesma definição de `dbo._TabCod` na linha 2917:
+
+- `CHAVE varchar(50) NOT NULL`
+- `ULTIMO varchar(50) NULL`
+
+A conversão `dbBingo_postgresql18.sql` preserva esses tipos e a nulabilidade. O cabeçalho de uma versão do DDL declara banco `dbBingo`; outra declara `Projeto_Auditoria`; os cabeçalhos indicam script em 11/12/2026. O responsável já havia confirmado a tabela e os campos, com a chave `Cd_Meta` e conteúdo de `ULTIMO` mascarado como `***`.
+
+**Estado consolidado:** existência, nomes, tipos e nulabilidade de `dbo._TabCod` estão confirmados pelo DDL SQL Server versionado no Library e pela declaração do responsável. A verificação independente contra o catálogo nativo `sys.tables`/`sys.columns` do MDF de origem ainda não foi reproduzida, pois o relatório bruto completo não está no repositório. Não consultar nem exportar valores de linhas; o marcador mascarado não é valor confirmado do banco.
