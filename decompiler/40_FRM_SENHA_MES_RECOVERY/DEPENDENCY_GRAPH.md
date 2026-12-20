@@ -115,4 +115,4 @@ O inventário `COBERTURA_ARQUIVOS.csv` registra 7/7 procedimentos de `basSenhaMe
 
 ## Confirmação do esquema fornecida pelo responsável
 
-O responsável confirmou a tabela ` _TabCod` (sem espaço no identificador) e os campos `CHAVE` e `ULTIMO`, com a chave `Cd_Meta` e conteúdo mascarado (`***`). O grafo passa a tratar tabela/campos como confirmados por declaração; tipos, comprimento, nulabilidade e validação independente do catálogo permanecem pendentes. Nenhum valor real de `ULTIMO` foi consultado ou reproduzido.
+O responsável confirmou a tabela `_TabCod` e os campos `CHAVE` e `ULTIMO`, com a chave `Cd_Meta` e conteúdo mascarado (`***`). O grafo passa a tratar tabela/campos como confirmados por declaração; tipos, comprimento, nulabilidade e validação independente do catálogo permanecem pendentes. Nenhum valor real de `ULTIMO` foi consultado ou reproduzido.
