@@ -54,7 +54,7 @@ This corroborates the static edge `frmSenhaMes.cmdOK_Click → 004DC180 → basS
 
 ### Global `004DCB20`
 
-Ghidra identifies references to this global from multiple procedures outside `frmSenhaMes`, including the functions at `0047D3E0`, `00483880`, `00494A40`, `004ACC40`, `004B4F50`, `004B6F90`, `004CD2C0`, `004CDC20`, `004D89D0`, `004D96F0`, `004D9B60`, `004DA2B0`, and `004DA630`. The `frmSenhaMes.cmdOK_Click` function also references it. This establishes a broader shared-global reference cluster, not the identity or semantic contract of the COM object. The `VBGlobal+0x10` method identification remains unconfirmed.
+Ghidra identifies references to this global from multiple procedures outside `frmSenhaMes`, including the functions at `0047D3E0`, `00483880`, `00494A40`, `004ACC40`, `004B4F50`, `004B6F90`, `004CD2C0`, `004CDC20`, `004D89D0`, `004D96F0`, `004D9B60`, `004DA2B0`, and `004DA630`. The `frmSenhaMes.cmdOK_Click` function also references it. This establishes a broader shared-global reference cluster. The later readback in section 31 confirms the COMDEF identity directly from the PE, and the IDL/vtable contract confirms `VBGlobal+0x10` as `Unload(IDispatch*)`. The references listed here remain data-reference evidence, not method-call edges.
 
 ## Interpretation limits
 
@@ -419,7 +419,7 @@ A hipótese anterior sobre `vtable+0x10` foi resolvida por evidência externa co
 
 No Sorteio, `frmSenhaMes.cmdOK_Click` chama `vtable+0x10` passando o Form e verifica o HRESULT contra o IID VBGlobal. A assinatura formal corresponde a `VB6.VBGlobal::Unload([in] IDispatch* object)`; portanto, a identificação de `Unload(Me)` passa de hipótese de alta confiança a **confirmada pelo contrato IDL e pelo layout da vtable**. O slot separado `+0x14` em VBGuard é `App()` / `get_App`.
 
-A coclasse Global tem CLSID público `FCFB3D23-A0FA-1068-A738-08002B3371B5`, mas o vínculo específico entre esse CLSID e o descritor `00419C8C` do Sorteio ainda não foi confirmado pela leitura de seus ponteiros/dados. Não confundir CLSID da coclasse com IID nem com o endereço do descritor COMDEF. A chamada Unload não demonstra validação de credenciais.
+Nota histórica: esta ressalva foi superada pelo readback direto documentado na seção 31. O descritor `00419C8C` aponta para o CLSID `FCFB3D23-A0FA-1068-A738-08002B3371B5` e IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`, confirmando a coclasse VB6 Global e a interface `VB6.VBGlobal`. A chamada Unload não demonstra validação de credenciais.
 
 
 ## 31. Readback dos dados COMDEF: CLSID concreto confirmado — 20/12/2026
