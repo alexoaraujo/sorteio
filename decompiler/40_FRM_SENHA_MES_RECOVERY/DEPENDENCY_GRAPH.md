@@ -160,3 +160,14 @@ A leitura linha a linha do artefato Ghidra identificou 115 referências de entra
 - `FUN_004ACC40` (`004ACC40`): 5 referências, além da chamada direta para `Proc_8_0` em `004AD7B5`.
 
 O achado liga estaticamente `RotinasSQL.Proc_3_2` ao cluster de referências da global usada também pelo formulário e pelo VBGuard. Isso **não** demonstra chamada de `RotinasSQL` a `basSenhaMes`, nem identifica semântica COM, ownership ou comportamento da instância. A contagem por função está documentada no relatório `REA_GHIDRA_READBACK_2026-12-20.md`.
+
+
+## Refinamento Ghidra: caller externo e stubs de entrada
+
+A segunda execução REA/Ghidra confirmou uma aresta adicional de entrada:
+
+- `FUN_004ACC40` (corpo `004ACC40–004ADCF4`) → `basSenhaMes.Proc_8_0` por `CALL` em `004AD7B5` (bytes `E886C3FDFF`).
+
+A entrada de `frmSenhaMes.cmdOK_Click` em `004902C0` recebe transferência a partir de `0040D88A`, bytes `E9312A0800`, decodificada como `JMP 0x004902C0`, flow type `CALL_TERMINATOR`, sem fall-through e sem função proprietária reconhecida. O mesmo padrão de transferência aparece em `0040D897 → 00490700` e `0040D8A4 → 00490AB0`. Classificar as três origens como **stubs de transferência por JMP / thunks candidatos**, não como chamadas convencionais. A estrutura completa do dispatch ainda não foi provada.
+
+A nova evidência não muda o fluxo de dados de `004DC180`, nem atribui semântica à função `FUN_004ACC40`. O relatório de execução e bytes está em `REA_GHIDRA_READBACK_2026-12-20.md`.
