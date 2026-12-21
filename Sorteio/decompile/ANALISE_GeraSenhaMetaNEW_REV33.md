@@ -175,3 +175,26 @@ Confirmado: global de entrada `004DC188`; componentes mês e dois últimos dígi
 Pendente: localizar o chamador que fornece `arg_10` (não presumir data atual); obter o BSTR final; reconstruir `Proc_0048F4B0`/ `StrZero`; rastrear retorno ByRef e Modulo11 até a validação.
 
 Nenhuma senha foi calculada ou validada nesta revisão.
+
+
+## REV39 — chamador de Proc_8_0_489B40 localizado
+
+A busca integral por referências a `Proc_8_0_489B40` encontrou um call site em `004AD7B5`, no procedimento chamador do fluxo principal:
+
+```vb
+loc_004AD78D: var_2C = "0107"
+loc_004AD797: ecx = var_44
+loc_004AD7A2: var_28 = var_2C
+loc_004AD7B5: Proc_00489B40(var_2C, edx, var_28)
+```
+
+No modelo de argumentos reconstruído pelo BAS, o terceiro argumento da chamada corresponde ao parâmetro `arg_10` (offset `[ebp+10h]`) de `Proc_8_0_489B40`. O valor atribuído a `var_28` imediatamente antes da chamada vem de `var_2C`, que recebe o literal string `"0107"`.
+
+**Nova conclusão, com ressalva de coerção VB6:** o valor fornecido ao parâmetro temporal não deve ser presumido como a data atual do sistema. O call site fornece o texto literal `"0107"` por meio do terceiro argumento. Dentro de `Proc_8_0_489B40`, esse Variant é usado em `Month(arg_10)` e `Year(arg_10)`, de modo que a runtime VB6 precisa convertê-lo segundo as regras de coerção de data/número e a configuração regional efetiva. Ainda não se deve interpretar `0107` como uma data específica (por exemplo, 01/07 ou 01/2007) sem reproduzir a coerção real do runtime e confirmar o subtipo Variant transmitido no call site.
+
+### Próxima verificação
+1. Inspecionar o assembly de `004AD78D–004AD7B5` para confirmar se `"0107"` é passado como BSTR/Variant ou convertido antes da chamada.
+2. Determinar a coerção efetiva de `Month` e `Year` aplicada a esse valor.
+3. Aplicar os resultados à reconstrução de `Proc_0048F4B0` e então calcular o conteúdo concreto de `004DC188`.
+
+Nenhum resultado de senha foi validado.
