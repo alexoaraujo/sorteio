@@ -104,11 +104,11 @@ No helper `66032196`:
 - `EBX=[EBP+0Ch]` é o segundo argumento recebido;
 - `[EBP+8]` permanece o primeiro argumento/contexto;
 - `660321CF` chama `660099B4` usando o primeiro argumento;
-- `6603227F` chama `6600993D) usando o mesmo primeiro argumento;
+- `6603227F` chama `6600993D` usando o mesmo primeiro argumento;
 - `66032360` chama `660329D1` e empilha novamente `[EBP+8]` como arg1;
-- `6603254C–552` lê `context+34h) e depois testa a flag em `subobject+194h).
+- `6603254C–552` lê `context+34h` e depois testa a flag em `subobject+194h`.
 
-Isso demonstra que o argumento 1 é um objeto/contexto estruturado usado em mais de um caminho interno; não identifica sua classe nem sua origem externa. O scan de referências absolutas para `66032156` continua vazio, e não foi localizado callsite direto para essa entrada. Portanto, não se deve chamá-la de método COM específico nem igualá-la ao contexto `[EBX+10h]) do handler tipo 6.
+Isso demonstra que o argumento 1 é um objeto/contexto estruturado usado em mais de um caminho interno; não identifica sua classe nem sua origem externa. O scan de referências absolutas para `66032156` continua vazio, e não foi localizado callsite direto para essa entrada. Portanto, não se deve chamá-la de método COM específico nem igualá-la ao contexto `[EBX+10h]` do handler tipo 6.
 
 Validação v17:
 - Run `50902239770`, job `157125385097`: **success**.
