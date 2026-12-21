@@ -127,5 +127,11 @@ def probe(server_date: date, cd_franquia: int) -> dict[str, object]:
 
 
 if __name__ == "__main__":
+    import argparse
     from pprint import pprint
-    pprint(probe(date.today(), 107))
+
+    parser = argparse.ArgumentParser(description="Probe VB6 Format$ masks using the current Windows thread LCID.")
+    parser.add_argument("--server-date", required=True, help="Server date in YYYY-MM-DD format; do not use the workstation date unless it is the server date.")
+    parser.add_argument("--cd-franquia", required=True, type=int, help="Authorized Cd_Franquia numeric value.")
+    args = parser.parse_args()
+    pprint(probe(date.fromisoformat(args.server_date), args.cd_franquia))
