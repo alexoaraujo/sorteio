@@ -141,3 +141,51 @@ Isso elimina a pendência da correspondência entre os braços de rtcImmediateIf
 ### 10.4 Próximo ponto de prova
 
 A etapa seguinte deve normalizar o laço completo (comparação com sinal, incremento antes/depois da gravação e limites inclusivos) e então produzir a lista exata de índices preenchidos em var_34 para meses ordinários e para novembro. Depois disso, a implementação aritmética poderá usar os parâmetros mensais já demonstrados, sem simular a ordem de IIf.
+## 11. R50 — normalização do laço e índices realmente escritos
+
+O trecho 0048E723–0048E862 fecha a ordem do laço. O primeiro teste ocorre sem incrementar var_68: o salto em 0048E723 vai diretamente para 0048E73A. Se o teste permitir, o código grava o valor atual de var_7C no índice var_68-1. Só depois atualiza var_7C e retorna a 0048E725, onde var_68 recebe var_68 + var_200.
+
+### 11.1 Comparação direcional
+
+Em 0048E73A–0048E75E, o código calcula:
+
+- cx = var_68 XOR (var_200 >> 15)
+- dx = var_204 XOR (var_200 >> 15)
+- encerra quando cx > dx (salto para 0048E867).
+
+Como var_200 só pode ser +1 ou -1, o deslocamento aritmético de 15 bits produz 0 para +1 e -1 (0xFFFF) para -1. Portanto:
+
+- passo +1: compara var_68 > var_204 e continua enquanto var_68 <= var_204;
+- passo -1: comparar os valores complementados inverte a direção, encerrando quando var_68 < var_204 e continuando enquanto var_68 >= var_204.
+
+O teste é inclusivo e acontece antes da gravação. O incremento é executado somente depois da gravação e da atualização de var_7C.
+
+### 11.2 Índices preenchidos
+
+| Caso | Inicial | Passo | Limite inclusivo | Valores de var_68 gravados | Índices físicos (var_68-1) |
+|---|---:|---:|---:|---|---|
+| Meses 1–10 e 12 | 3 | -1 | 2 | 3, 2 | 2, 1 |
+| Novembro | 1 | +1 | 3 | 1, 2, 3 | 0, 1, 2 |
+
+Assim, para meses comuns, var_34 recebe dois valores nos índices físicos 2 e 1, nessa ordem; em novembro, recebe três valores nos índices físicos 0, 1 e 2. O laço não grava outros índices.
+
+### 11.3 Sequência dos valores gravados
+
+var_7C começa com o dígito de controle var_6C. Em cada iteração, grava primeiro o valor atual e depois calcula o próximo: se o valor atual for menor que 9, o próximo é atual+1; caso contrário, o próximo é 2. Como o teste usa o valor anterior à atualização, a sequência gravada é consecutiva com retorno de 9 para 2.
+
+Consequência direta para os vetores:
+- Meses comuns: os dois valores gravados são var_6C e o sucessor cíclico de var_6C, nos índices 2 e 1.
+- Novembro: os três valores gravados são var_6C, o sucessor cíclico e o sucessor seguinte, nos índices 0, 1 e 2.
+
+### 11.4 Efeito no cálculo posicional
+
+A multiplicação posterior percorre as 12 posições da entrada e lê var_34[i-1] para cada posição. O laço acima só escreve duas ou três posições; as demais dependem do estado inicial do vetor/array. Não se deve substituir essas posições por zero, nem por um valor padrão presumido, sem confirmar a inicialização do descritor e dos elementos antes de 0048E407. Essa inicialização passa a ser a pendência específica seguinte para fechar a matriz completa.
+
+### 11.5 Provas de endereço
+
+- 0048E723 salta para 0048E73A, fazendo o teste inicial antes do primeiro incremento.
+- 0048E725–0048E736 incrementa var_68 pelo passo var_200.
+- 0048E73A–0048E75E faz a comparação direcional e salta para o bloco de multiplicação em 0048E867 quando o limite foi cruzado.
+- 0048E764–0048E7A6 converte var_68 em índice zero-based e grava var_7C em var_34[index].
+- 0048E7C5–0048E830 calcula o próximo valor de var_7C, com ciclo 2..9.
+- 0048E862 retorna ao incremento do índice.
