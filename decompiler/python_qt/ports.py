@@ -1,11 +1,11 @@
-"""Portas (interfaces) para infraestrutura; sem implementação de acesso real."""
+"""Contratos de infraestrutura do protótipo; sem implementações concretas."""
 from __future__ import annotations
 
 from datetime import datetime
 from decimal import Decimal
 from typing import Protocol
 
-from sorteio_domain import DrawCommand, DrawResult
+from .sorteio_domain import DrawCommand, DrawResult
 
 
 class AuthorizationPort(Protocol):
@@ -19,15 +19,17 @@ class ClockPort(Protocol):
         ...
 
 
-class DrawRepository(Protocol):
-    def execute_draw(self, command: DrawCommand) -> DrawResult:
-        """Executa contrato de servidor em transação e devolve parâmetros de saída."""
-        ...
-
+class RoundRepository(Protocol):
+    def prepare_round(self, schedule_id: int) -> int: ...
+    def execute_draw(self, command: DrawCommand) -> DrawResult: ...
     def pause_round(self, round_id: int) -> None: ...
     def resume_round(self, round_id: int) -> None: ...
     def cancel_round(self, round_id: int) -> None: ...
     def finalize_round(self, round_id: int) -> None: ...
+
+
+class DrawRepository(RoundRepository, Protocol):
+    """Nome legado mantido como alias estrutural durante a migração."""
 
 
 class ProgramRepository(Protocol):
