@@ -809,3 +809,41 @@ A montagem final tem a forma estrutural:
 `resultado_final = VarCat(VarCat(operando_A, operando_B), Mid$(Ultimo, 9, 2))`
 
 A origem de `Mid$(Ultimo,9,2)` está fechada. Ainda não se deve substituir `operando_A` e `operando_B` por nomes de componentes mês/ano até terminar o mapeamento de cada Variant e confirmar o payload textual produzido por `Format$`. A correspondência dos dois resultados formatados aos operandos reais e a semântica de coerção de `Format$` permanecem pendentes.
+
+
+## REV61 — revisão dos operandos da concatenação e separação do caminho do ano (2026-12-21)
+
+### Evidência nativa reexaminada
+
+Foi refeito o mapeamento dos deslocamentos com sinal no trecho `0048A700–0048A850` do PE32. Os bytes relevantes confirmam duas chamadas distintas a `Proc_0048F4B0` (Format$ com máscara `MM`):
+
+- Primeira chamada em `0048A7DB`: recebe como entrada o Variant local em `[ebp-6Ch]`, cujo valor deriva de `Month(arg_10)` (conversão do mês da data recebida); o destino ByRef é o Variant em `[ebp-7Ch]`; o argumento de comprimento aponta para a WORD `[ebp-170h]` inicializada com 2.
+- Segunda chamada em `0048A7FE`: recebe como entrada `[ebp-0BCh]`, alimentada pelo fluxo `Year(arg_10)` seguido de `Right$(...,2)`; destino ByRef `[ebp-0CCh]`; comprimento WORD `[ebp-174h]` inicializado com 2.
+
+### O que a concatenação efetivamente consome
+
+Na chamada `__vbaVarCat` em `0048A815`, a preparação nativa é:
+
+- destino: `[ebp-9Ch]`;
+- primeiro operando: `[ebp-7Ch]`;
+- segundo operando: `[ebp-8Ch]`.
+
+A segunda concatenação em `0048A82A` combina o resultado da primeira com `[ebp-34h]`. O fluxo de `[ebp-34h]` continua comprovado como `Mid$(ULTIMO,9,2)` (posições 9–10, considerando a indexação VB6 iniciada em 1).
+
+**Correção importante:** o resultado da segunda chamada de formatação, cujo destino é `[ebp-0CCh]`, não é o segundo operando da primeira concatenação. Portanto, não se deve descrever a chave global `004DC188` como concatenação direta de mês + ano + trecho de `Ultimo`. O caminho do ano existe no procedimento, mas sua participação nessa concatenação específica não está demonstrada por essas instruções.
+
+O segundo operando da primeira concatenação é apontado por `[ebp-8Ch]`. A sequência imediatamente anterior contém a construção de um Variant temporário com armazenamento do retorno em `[ebp-84h]` e campo de tipo em `[ebp-8Ch]`. Isso exige tratar o operando como endereço de Variant/temporário, e não interpretar isoladamente o imediato `08` como texto literal `08`. A semântica exata do conteúdo concatenado depende da confirmação do layout e da coerção Variant nessa construção; permanece pendente.
+
+### Expressão estrutural confirmada e limites
+
+A forma estrutural sustentada pelo fluxo é:
+
+`004DC188 = VarCat(VarCat(Variant_Format_Mes, Variant_Temporario), Mid$(ULTIMO,9,2))`
+
+`Variant_Format_Mes` é produzido pela primeira chamada a `Proc_0048F4B0` com entrada derivada de `Month(arg_10)` e máscara `MM`. `Variant_Temporario` é o Variant apontado por `[ebp-8Ch]`; seu valor textual final ainda não foi certificado. O resultado de ano em `[ebp-0CCh]` deve ser rastreado separadamente antes de atribuir-lhe qualquer papel na chave.
+
+### Próxima pendência técnica
+
+1. Reconstruir o layout completo do Variant temporário iniciado em `[ebp-8Ch]` (tipo, payload, ownership e coerção executada por `__vbaVarCat`).
+2. Localizar todos os usos de `[ebp-0CCh]` após a segunda chamada de `Proc_0048F4B0` e determinar a finalidade do ano formatado.
+3. Validar o texto efetivo produzido em `004DC188` com um exemplo de data e valor de `ULTIMO`, sem inferir uma senha a partir de intermediários não confirmados.
