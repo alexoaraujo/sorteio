@@ -447,3 +447,29 @@ O corpo de Proc_15_46_4D6DA0 (004D6DA0) chama Proc_14_3_4A4860 e Proc_14_5_4A719
 - Pendente: verificar se os dois valores temporais são entradas de GeraSenhaMetaNEW; os xrefs atuais não demonstram esse vínculo.
 
 A investigação da senha permanece sem brute force: os parâmetros de data/hora, a normalização numérica e a coerção VB6 ainda precisam ser determinados com exatidão.
+
+
+## REV47 — origem alternativa de 004DC284 e estado inicial de 004DC288 (2026-12-21)
+
+### Atualização pelo timer tmrHora_Timer
+
+A reanálise do bloco nativo `004B7D5A–004B7D68` confirmou a chamada a `Proc_004A1DE0` com os argumentos efetivos provenientes de `Me` (campos/flags em offsets `+34h` e `+38h`) e, em seguida, a gravação do retorno x87 em `004DC284` (`fstp real8 ptr [004DC284]`). Portanto, o valor não é uma cópia simples de `Now`: ele é produzido por uma rotina própria que recebe parâmetros de estado do formulário.
+
+O mesmo procedimento aparece em outros caminhos, inclusive na rotina de controle em torno de `004D33FA` e no bloco `004B86E8`, mostrando que `Proc_004A1DE0` é um conversor/calculador de valor temporal reutilizado pelo fluxo de programação e de sorteio. O corpo nativo inicia em `004A1DE0`; a análise preliminar mostra chamadas a métodos de objeto em offsets variados e construção de argumentos Variant, mas ainda não autoriza nomear sua fórmula como Date, Now ou DateAdd sem terminar a decodificação do corpo.
+
+### Estado de 004DC288
+
+A varredura do PE encontrou seis referências absolutas a `004DC288`, todas em instruções de leitura (por exemplo `mov eax,[004DC288]` em `004B9E8C`, `004BA13D` e `004D6E05`). Não foi localizado store direto por endereço absoluto. O conteúdo inicial no arquivo PE, no segmento `.data`, é zero (bytes `00 00 00 00 00 00 00 00` para o Double em `004DC288`).
+
+Isso permite afirmar apenas que o valor inicial da imagem é `0.0` e que os usos localizados o leem. Ainda não prova que o global permaneça zero durante a execução: ele pode ser alterado por escrita indireta, por alias/Variant, por inicialização do runtime ou por uma referência que não contenha o endereço absoluto literal.
+
+### Implicação para o rastreamento
+
+- Confirmado: `tmrHora_Timer` grava em `004DC284` o retorno de `Proc_004A1DE0`.
+- Confirmado: `Proc_004A1DE0` é chamada também por outras rotinas do fluxo de sorteio/programação.
+- Confirmado: `004DC288` começa com Double zero na imagem PE; os seis xrefs literais identificados são leituras.
+- Pendente: reconstrução completa de `Proc_004A1DE0`, com mapeamento dos argumentos e membros lidos.
+- Pendente: provar ou excluir escritas indiretas em `004DC288` e identificar o papel temporal do valor.
+- Pendente: relação entre os globais e os parâmetros reais de `GeraSenhaMetaNEW`; ainda não há evidência de ligação direta.
+
+A busca de senha não deve avançar por brute force nesta fase. O caminho temporal ainda está em reconstrução e não foi demonstrado que seja entrada da rotina de geração da senha mensal.
