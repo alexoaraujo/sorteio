@@ -951,3 +951,19 @@ A rotina também contém tratamento de erro e uma rota alternativa que consulta 
 ### Limites ainda abertos
 
 O decompilado permite estabelecer a operação de formatação, mas ainda não prova o valor final produzido para `Cd_Franquia`: falta fechar, em nível nativo, qual propriedade/valor dos objetos ADO é colocado em `var_B8` e qual é o tipo efetivo de `var_44` na execução real. Não se deve assumir que `MMMMMMMM` é a máscara efetiva sem validar o tipo do Variant no caller e o resultado em runtime. A próxima análise deve mapear os stores para `var_B8` e `var_44` e os dois acessos COM em `004AD684` e `004AD6E1`.
+
+
+## REV65 — correção do mapeamento de argumentos no caller (21/12/2026)
+
+A leitura byte a byte do caller `004AD74D–004AD780` refinou a interpretação de REV64. Antes de chamar `004ADD10`, o código:
+
+- armazena o endereço global `004DC280` em um Variant local no endereço `[ebp-84h]`;
+- grava `4003h` no campo de tipo desse Variant, identificando `VT_BYREF | VT_I4` (referência a inteiro de 32 bits);
+- grava o valor `4` em `[ebp-B8h]`;
+- passa três endereços de estruturas locais para `004ADD10`, em ordem de pilha reversa: `[ebp-B8h]`, `[ebp-84h]` e `[ebp-BCh]`.
+
+Na entrada da rotina, o terceiro argumento lógico é lido em `[ebp+10h]` e seu primeiro WORD é usado como parâmetro numérico da função VB6 `String`. No caller, o endereço correspondente aponta para o WORD `4`. A rotina usa a literal BSTR `Modulo11` (primeiro caractere `M`) para construir a máscara repetida; portanto, a quantidade observada no caller é quatro caracteres `M`. O segundo argumento aponta para o Variant `VT_BYREF | VT_I4` preparado com o endereço da global `004DC280`.
+
+**Correção de precisão:** REV64 descreveu a operação principal, mas não distinguiu adequadamente a preparação dos argumentos ByRef nem o tipo real do terceiro argumento. O código nativo prova o comprimento `4` da máscara neste caller e prova que o segundo argumento é uma referência a Long em `004DC280`. A identidade exata do primeiro argumento/saída deve ser mantida conforme o layout completo do Variant, sem inferir equivalência entre nomes simbólicos do BAS e slots de pilha adjacentes.
+
+Este achado não revela a senha mensal: `004DC280` recebe `CLng(var_44)`, e a etapa seguinte ainda concatena o resultado formatado com `0107` e o trecho de `ULTIMO`. O valor de entrada precisa ser validado com a linha real da franquia no banco.
