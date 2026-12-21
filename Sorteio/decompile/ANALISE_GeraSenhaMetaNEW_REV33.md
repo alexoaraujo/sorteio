@@ -1381,3 +1381,41 @@ O teste embutido usa funções stub para comprovar a sequência das chamadas e a
 **Limitação importante:** este harness ainda não produz uma chave real confiável. Para isso falta executar as mesmas entradas no runtime VB6 ou implementar e validar as regras de coerção e formatação para o LCID usado pelo aplicativo. Nenhuma saída de chave foi alegada como validada.
 
 **Próxima pendência:** identificar o LCID/locale efetivo do executável e confirmar empiricamente `Format(Variant, "MM")`, `Right$(Year(Date),2)` e `Format(Cd_Franquia,"MMMM")` em MSVBVM60. Em seguida, plugar um adaptador validado ao harness e comparar a saída com o BSTR em `004DC188` durante uma execução autorizada.
+
+
+## REV77 — LCID, recursos PE e limite de emulação de Format (21/12/2026)
+
+### Evidência obtida no executável
+
+A árvore de recursos PE de Sorteio.exe foi decodificada diretamente. O recurso VERSIONINFO (tipo 16, ID 1) tem entrada de idioma 1033 (0x0409). O executável é PE32/i386, timestamp do cabeçalho PE 2004-06-02 15:49:08 UTC. Os demais recursos identificados são ícones e grupo de ícones.
+
+**Interpretação restrita:** o LANGID 1033 identifica o idioma do recurso de versão; não prova que as chamadas VB6 Format usem LCID 0x0409. Não foi encontrado no cabeçalho PE um LCID explícito que possa ser tratado como locale regional de execução. Também não foi encontrado import direto de rtcGetHostLCID (#624) no executável. Portanto, não se pode fixar pt-BR nem en-US a partir desses dados.
+
+### Confirmação dos ordinais e da dependência do locale
+
+A tabela pública de exports do MSVBVM60 identifica:
+- #545 = rtcGetMonthOfYear;
+- #553 = rtcGetYear;
+- #619 = rtcRightCharVar;
+- #624 = rtcGetHostLCID.
+
+A lista de imports do próprio PE confirma que Sorteio.exe referencia #545, #553 e #619 nos IATs 00401380, 0040108C e 00401364, respectivamente. Fontes de referência: https://strontic.github.io/xcyclopedia/library/msvbvm60.dll-9618E4752B19CE24EFD729C662C8DB1E.html e https://www.dllview.com/detail/25759/msvbvm60dll/.
+
+A documentação de Format explica que a saída de formatos de data depende das configurações regionais do sistema em execução; logo, o idioma do VERSIONINFO não é suficiente para simular a chamada. Referência: https://learn.microsoft.com/en-us/office/vba/Language/Reference/User-Interface-Help/format-function-visual-basic-for-applications.
+
+### Consequência para o emulador
+
+O módulo Python criado na REV76 permanece intencionalmente parametrizado por callbacks. Isso é correto: sem LCID/runtime observado e sem confirmação de coerção Variant->Date para os valores concretos, uma implementação baseada em `datetime.strftime` ou `locale` do Python poderia produzir uma chave divergente.
+
+O teste estrutural da REV76 prova apenas a ordem de concatenação e o encadeamento dos callbacks; não prova os resultados de Format. Para uma validação real será necessário executar o binário sob Windows/VB6 runtime com locale registrado, capturar os valores dos Variants nos callsites 0048A7DB e 0048A7FE e o BSTR final em 004DC188, e comparar com o adaptador Python.
+
+### Estado após REV77
+
+- Confirmado: recurso VERSIONINFO com LANGID 1033.
+- Confirmado: LANGID do recurso não equivale a LCID de execução.
+- Confirmado: imports de Month, Year e Right por ordinal.
+- Não determinado: locale regional efetivo no processo no momento da execução.
+- Não validado: coerções de Format(...,"MM") e Format(Cd_Franquia,"MMMM") no runtime usado pela instalação original.
+- Não validado: saída concreta de 004DC188.
+
+**Conclusão REV77:** a investigação localizou a informação de idioma embutida no PE, mas evitou atribuir a ela significado que não possui. A fórmula estrutural segue reconstruída; a reprodução fiel do resultado continua dependente de execução controlada em MSVBVM60 com LCID conhecido. Nenhuma senha foi recuperada ou validada.
