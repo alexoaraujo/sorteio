@@ -2,8 +2,8 @@
 from __future__ import annotations
 from dataclasses import dataclass, field
 from threading import RLock
-from ports_v2 import AuthorizationPort, ClockPort, RoundRepository
-from sorteio_domain import DrawCommand, DrawResult, RoundEvent, RoundState, RoundStateMachine
+from .ports_v2 import AuthorizationPort, ClockPort, RoundRepository
+from .sorteio_domain import DrawCommand, DrawResult, RoundEvent, RoundState, RoundStateMachine
 
 @dataclass
 class RoundCoordinator:
