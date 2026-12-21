@@ -72,3 +72,29 @@ A representação dos argumentos e retorno no BAS é inconsistente (uso de `var_
 
 ## Atualização de fluxo de autenticação
 O fluxo de `Proc_8_2_48D730` usa o resultado de `GeraSenhaMetaNEW` em uma verificação iterativa e, após sucesso, invoca `basSenhaMes.VTable_000006FC` e abre `frmSenhaMes`. O ramo de falha apresenta `Senha INCORRETA.` e termina a aplicação.
+
+## REV35 — convenção de chamada nativa
+
+Inspeção dos bytes do PE em `0048D780–0048D7B8` confirmou a sequência nativa do call site:
+```asm
+0048D78D  lea eax,[ebp-58h]
+0048D790  push eax
+0048D791  call 0048DDD0
+0048D796  lea ecx,[ebp-58h]
+0048D799  push ecx
+0048D79A  call dword ptr [00401040]
+```
+(Ajuste: o alvo direto do CALL em `0048D791` é `0048DDD0`; o segundo CALL é rotina da VB runtime.)
+
+Isso prova que o chamador passa o endereço do slot local `[ebp-58h]` para `GeraSenhaMetaNEW`, e não o endereço de um campo do recordset diretamente. No prólogo da rotina `0048DDD0`, o primeiro argumento explícito é recebido em `[ebp+0Ch]`, coerente com um parâmetro Variant/BSTR passado por referência no modelo VB6.
+
+### Resultado do rastreamento
+- Chamador direto: `Proc_8_2_48D730`.
+- Argumento entregue: endereço do local `[ebp-58h]` do chamador.
+- Tipo/valor contido nesse local antes da chamada: ainda não determinado.
+- Ligação direta entre esse local e `Ultimo` de `_TabCod`: ainda não provada.
+
+A representação BAS `Proc_0048DDD0(var_58, edx, ecx)` omite a semântica de ponteiro; o assembly corrige isso: é passado o endereço de `var_58`. O segundo CALL da VB runtime imediatamente depois não deve ser confundido com a chamada de geração.
+
+## Próxima verificação
+Rastrear todas as escritas em `[ebp-58h]` no frame de `Proc_8_2_48D730` antes de `0048D791`, e identificar se esse Variant recebe conteúdo por inicialização local, retorno de outra rotina, ou cópia do campo `Ultimo`. Também conferir a rotina IAT em `00401040` para interpretar a limpeza/cópia pós-chamada sem depender do pseudocódigo.
