@@ -1,4 +1,4 @@
-name: Sorteio P0 descriptor provenance revision 8
+name: Sorteio P0 descriptor provenance revision 9
 on:
   push:
     branches: [codex/p0-descriptor-provenance-20261216-v12]
