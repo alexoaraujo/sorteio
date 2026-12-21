@@ -106,6 +106,13 @@ def format_numeric_date_mask(value: DateInput, mask: str) -> str:
     return output.value
 
 
+def test_ole_serial_examples() -> None:
+    """Check the OLE DATE epoch arithmetic used by the NLS adapter."""
+    assert ole_serial_to_datetime(12).date() == date(1900, 1, 11)
+    assert ole_serial_to_datetime(26).date() == date(1900, 1, 25)
+    assert ole_serial_to_datetime(107).date() == date(1900, 4, 16)
+
+
 def vb6_right_year(year: int, count: int = 2) -> str:
     if count < 0:
         raise ValueError("count must be non-negative")
@@ -134,4 +141,5 @@ if __name__ == "__main__":
     parser.add_argument("--server-date", required=True, help="Server date in YYYY-MM-DD format; do not use the workstation date unless it is the server date.")
     parser.add_argument("--cd-franquia", required=True, type=int, help="Authorized Cd_Franquia numeric value.")
     args = parser.parse_args()
+    test_ole_serial_examples()
     pprint(probe(date.fromisoformat(args.server_date), args.cd_franquia))
