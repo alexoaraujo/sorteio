@@ -980,3 +980,16 @@ No caller de `004AD780`, o terceiro argumento aponta para um WORD igual a `4`; o
 O primeiro argumento do caller é o endereço local `[ebp-44h]`; o BAS da rotina não mostra esse argumento participando da expressão `Format` da via principal. O resultado aparece em um temporário local `var_30`. A ligação entre esse temporário e o valor que mais tarde chega a `004DC188` ainda não está demonstrada. Portanto, REV65 deve ser lido apenas como prova do valor/ponteiro do segundo argumento e do comprimento quatro, não como prova de que o resultado de `Format` já foi gravado em `var_44` ou concatenado à chave mensal.
 
 **Pendência remanescente:** identificar a vida útil/consumo do temporário `var_30` e a origem efetiva do valor usado em `004DC188`; depois validar a coerção de `Format(..., "MMMM")` com o valor de franquia real. Nenhuma senha foi recuperada ou validada nesta etapa.
+
+
+## REV67 — fluxo nativo após 004ADD10 e chamada de 00489B40 (21/12/2026)
+
+A inspeção do caller em bytes, de 004AD780 a 004AD7B9, impede concluir que o temporário var_30 produzido por Format(..., "MMMM") seja automaticamente a entrada de 00489B40:
+
+- 004AD793 passa o endereço local [ebp-BCh] a uma rotina importada (00401040); esse slot é distinto de [ebp-44h], que foi passado como primeiro argumento a 004ADD10.
+- Em seguida, 004AD7A0 prepara o local [ebp-D8h] por outra rotina importada (00401358).
+- A chamada nativa a 00489B40 em 004AD7B5 empilha, na ordem de chamada, endereços locais [ebp-D4h] e [ebp-D8h], além do endereço global 004DC284 como terceiro argumento. Assim, a data global é o terceiro argumento efetivo desta chamada.
+
+O BAS de Proc_8_0_489B40 confirma que essa rotina consulta _TabCod por Chave = 'Cd_Meta', lê o campo ULTIMO e usa repetidamente arg_10 em operações Month e Year. Isso é consistente com a data global como argumento 3. A rotina também manipula fragmentos de ULTIMO e invoca Proc_0048D1E0; não há base para substituir esse fluxo por uma concatenação direta de var_44.
+
+**Conclusão corrigida:** a trilha comprovada neste trecho é: 004DC284 → terceiro argumento de 00489B40 → extração de mês/ano e processamento de ULTIMO. O vínculo de 004ADD10 com a construção final de 004DC188 permanece aberto; os slots de pilha [ebp-44h] e [ebp-BCh] não podem ser tratados como o mesmo valor. A etapa seguinte é resolver as duas rotinas importadas chamadas em 004AD793 e 004AD7A0, e então acompanhar os locais [ebp-D4h] / [ebp-D8h] até a montagem de 004DC188.
