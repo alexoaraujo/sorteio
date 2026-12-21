@@ -1534,3 +1534,28 @@ A captura deve ocorrer no ponto de montagem da chave, não apenas em um processo
 2. Rastrear a origem do argumento `[ebp+1Ch]` até a inicialização do runtime.
 3. Caso a origem não possa ser resolvida estaticamente, preparar um procedimento de sonda nativa no Windows para registrar #624 e as chamadas Format.
 4. Manter o adaptador Python dependente de callbacks VB6 reais; não substituir por locale presumido nem por `strftime`.
+
+
+## REV80 — fronteira de chamada da rotina que grava o Host LCID
+
+### Refinamento da análise de fluxo
+- O início correto da rotina escritora é RVA `0x4DAD` (o bloco de gravação em `0x4E94` fica dentro dela); `0x4DB0` era apenas uma referência aproximada ao interior do prólogo/corpo.
+- Foi localizado um wrapper imediatamente anterior, em RVA `0x4D80`. Ele encaminha uma sequência de argumentos para a rotina em `0x4DAD`; a instrução CALL em `0x4DA4` é a chamada direta confirmada.
+- Busca de CALLs relativos no binário encontrou apenas essa chamada direta para `0x4DAD`; não encontrou CALL relativo para o wrapper `0x4D80`.
+- A rotina em `0x4DAD` não aparece como export nomeado/ordinal na tabela de exports examinada. Portanto, o caminho de entrada pode envolver callback, ponteiro de função, despacho interno ou inicialização do runtime, mas não é possível escolher entre essas hipóteses só com a tabela de exports e a busca de CALLs.
+- O wrapper encaminha os parâmetros posicionais, incluindo o argumento que chega como `[ebp+1Ch]` na rotina escritora. A origem semântica desse parâmetro continua sem identificação.
+
+### Estado da decisão LCID
+- A análise estática já identificou chamadas a `GetUserDefaultLCID` e `GetSystemDefaultLCID`, mas nenhuma cadeia de dados demonstrada conecta seus retornos ao argumento `[ebp+1Ch]` da rotina escritora.
+- Resultado REV80: **origem do Host LCID inconclusiva**. Não selecionar user-default ou system-default como implementação Python.
+
+### Sonda nativa proposta (não executada)
+Para fechar a questão, a sonda deve ser executada em Windows compatível com o runtime original, no mesmo contexto de inicialização do Sorteio:
+1. Carregar/inicializar a aplicação sob depurador e colocar breakpoint no export #624 (`rtcGetHostLCID`, RVA `0xCCCEF`) e na escrita do global `0x6610E6A0` (RVA `0x4E94`).
+2. Na escrita, registrar o valor de EAX/ECX e o argumento `[EBP+1Ch]`; registrar a pilha de chamadas e o endereço do chamador do wrapper `0x4D80`.
+3. Após inicialização, invocar #624 e registrar o LCID retornado, junto dos resultados das chamadas reais `Format(Variant, "MM")` para os mesmos tipos Variant usados na rotina do EXE.
+4. Registrar também as configurações Windows de usuário e sistema apenas para comparação; não usá-las como substitutas do valor observado.
+5. Repetir em um ambiente de teste controlado com LCIDs diferentes, sem modificar a base de produção, para determinar se o host LCID acompanha a configuração de usuário, de sistema ou um valor fornecido pelo host.
+
+### Critério de encerramento
+REV80 não declara o LCID resolvido: o avanço é a identificação da cadeia wrapper → rotina escritora e a delimitação exata da lacuna. A sonda acima é um procedimento, não evidência de execução. A compatibilidade Python para `Format` permanece pendente até obter valores nativos observados e validar a montagem integral de `004DC188`.
