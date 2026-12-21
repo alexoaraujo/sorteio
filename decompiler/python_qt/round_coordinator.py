@@ -55,8 +55,8 @@ class RoundCoordinator:
 
     def pause(self) -> None:
         with self._lock:
-            if self.round_id is None:
-                raise RuntimeError("Rodada não preparada")
+            if self.machine.state is not RoundState.DRAWING or self.round_id is None:
+                raise RuntimeError("A rodada não está em execução")
             try:
                 self.repository.pause_round(self.round_id)
                 self.machine.apply(RoundEvent.PAUSE_CONFIRMED)
@@ -66,8 +66,8 @@ class RoundCoordinator:
 
     def resume(self) -> None:
         with self._lock:
-            if self.round_id is None:
-                raise RuntimeError("Rodada não preparada")
+            if self.machine.state is not RoundState.PAUSED or self.round_id is None:
+                raise RuntimeError("A rodada não está pausada")
             try:
                 self.repository.resume_round(self.round_id)
                 self.machine.apply(RoundEvent.RESUME_CONFIRMED)
@@ -77,8 +77,8 @@ class RoundCoordinator:
 
     def cancel(self) -> None:
         with self._lock:
-            if self.round_id is None:
-                raise RuntimeError("Rodada não preparada")
+            if self.machine.state not in (RoundState.DRAWING, RoundState.PAUSED) or self.round_id is None:
+                raise RuntimeError("A rodada não pode ser cancelada neste estado")
             try:
                 self.machine.apply(RoundEvent.CANCEL_REQUESTED)
                 self.repository.cancel_round(self.round_id)
