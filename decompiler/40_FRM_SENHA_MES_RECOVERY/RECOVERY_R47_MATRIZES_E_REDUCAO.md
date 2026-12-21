@@ -211,3 +211,63 @@ Para meses comuns, o laço grava primeiro no índice físico 2 e depois no índi
 Na multiplicação em 0048E95A–0048E961, cada elemento de var_50 é multiplicado pelo elemento correspondente de var_34. Portanto, em meses comuns, a posição 0 do produto é zero, as posições 1 e 2 usam os dois valores do ciclo em ordem inversa à gravação (índice 1 recebe o primeiro valor gravado no laço descendente? Não: a sequência gravada é índice 2 = var_6C e índice 1 = sucessor; assim, índice 1 recebe o sucessor e índice 2 recebe var_6C), e as posições 3–11 são zero. Em novembro, só as posições 0–2 podem ser não nulas; as posições 3–11 são zero.
 
 Essa conclusão fecha o vetor secundário sem presumir valores residuais: o array é construído antes do preenchimento, e os slots que o laço não toca conservam zero.
+## 13. R52 — execução aritmética reproduzível para Cd_Meta = |q~e|p~c|u|w
+
+Com a ABI de IIf e a matriz agora resolvidas, é possível executar o caminho aritmético para a cadeia já decifrada do registro fornecido.
+
+### 13.1 Entrada usada
+
+- ULTIMO cifrado: |q~e|p~c|u|w.
+- Chave XOR: LANTAS.
+- Segmentos decifrados: 0001 / 0107 / 04 / 06.
+- Cadeia entregue ao gerador: 000101070406.
+- Mês (posições 9–10): 04.
+- Ano de dois dígitos (posições 11–12): 06.
+
+Este cálculo é condicionado a essa cadeia ser, de fato, o arg_C passado a GeraSenhaMetaNEW na execução que se quer reproduzir. A rotina e a cadeia estão identificadas no fluxo reconstruído; a data SQL histórica que levou àquela chamada continua sendo uma variável externa da execução.
+
+### 13.2 Primeira transformação
+
+Em 0048DF9F–0048E01D, o contador inicial é IIf(mês < 10, mês, mês-9). Para mês 04, começa em 4. Em cada caractere, a rotina soma o contador ao dígito e conserva o último dígito decimal; depois incrementa o contador, retornando a 1 após 9.
+
+| Posição | Entrada | Contador | Soma | Dígito conservado |
+|---:|---:|---:|---:|---:|
+| 1 | 0 | 4 | 4 | 4 |
+| 2 | 0 | 5 | 5 | 5 |
+| 3 | 0 | 6 | 6 | 6 |
+| 4 | 1 | 7 | 8 | 8 |
+| 5 | 0 | 8 | 8 | 8 |
+| 6 | 1 | 9 | 10 | 0 |
+| 7 | 0 | 1 | 1 | 1 |
+| 8 | 7 | 2 | 9 | 9 |
+| 9 | 0 | 3 | 3 | 3 |
+| 10 | 4 | 4 | 8 | 8 |
+| 11 | 0 | 5 | 5 | 5 |
+| 12 | 6 | 6 | 12 | 2 |
+
+Resultado da primeira transformação: 456880193852.
+
+### 13.3 Modulo11
+
+Aplicando os pesos 2 a 9 ciclicamente, da direita para a esquerda, à cadeia 456880193852:
+
+- Soma ponderada = 273.
+- 273 mod 11 = 9.
+- 11 - 9 = 2.
+- O resultado não aciona a correção especial 1→2; var_6C permanece 2.
+
+### 13.4 Segunda matriz e redução
+
+Para mês 04, var_28=False; logo, início=3, passo=-1 e limite inclusivo=2. O laço grava var_6C=2 no índice físico 2; atualiza o dígito para 3 e grava no índice físico 1. Os demais elementos permanecem zero.
+
+- var_50 = [4,5,6,8,8,0,1,9,3,8,5,2].
+- var_34 = [0,3,2,0,0,0,0,0,0,0,0,0].
+- Produtos por posição = [0,15,12,0,0,0,0,0,0,0,0,0].
+- Último dígito de cada produto: 052000000000.
+- Soma em pares: (0+5), (2+0), (0+0), (0+0), (0+0), (0+0).
+
+Resultado aritmético do gerador para essa entrada: 520000.
+
+### 13.5 Status e limite de validação
+
+O valor 520000 é agora um resultado calculado a partir do fluxo de instruções e da entrada decifrada indicada, não um brute force nem um valor inventado. Ainda não equivale a uma validação dinâmica contra o executável/runtime original ou contra uma tentativa aceita pela tela frmSenhaMes. A confirmação final exige executar o binário com a mesma cadeia/data de contexto, ou obter um registro de teste independente que confirme a senha para esse arg_C. Também permanece necessário confirmar que a instância histórica usou exatamente o valor de Cd_Franquia e a data SQL assumidos no registro analisado.
