@@ -125,13 +125,20 @@ def probe(server_date: date, cd_franquia: int) -> dict[str, object]:
     """Return candidate components and locale metadata for a Windows run."""
     _lcid, locale_name = _windows_locale()
     year_right = vb6_right_year(server_date.year, 2)
+    year_component = format_numeric_date_mask(year_right, "MM")
+    month_component = format_numeric_date_mask(server_date.month, "MM")
+    franchise_month = format_numeric_date_mask(cd_franquia, "MMMM")
+    # Static disassembly establishes this concatenation order. The value is a
+    # candidate only until compared with the native BSTR at 004DC188.
+    candidate_key = year_component + month_component + "0107" + franchise_month
     return {
         "thread_lcid": f"0x{_lcid:04X}",
         "locale_name": locale_name,
         "right_year": year_right,
-        "year_component": format_numeric_date_mask(year_right, "MM"),
-        "month_component": format_numeric_date_mask(server_date.month, "MM"),
-        "franchise_month": format_numeric_date_mask(cd_franquia, "MMMM"),
+        "year_component": year_component,
+        "month_component": month_component,
+        "franchise_month": franchise_month,
+        "candidate_key": candidate_key,
     }
 
 
