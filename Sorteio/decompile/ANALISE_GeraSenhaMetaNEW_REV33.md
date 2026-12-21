@@ -684,3 +684,32 @@ Dentro da auxiliar: arg_8 aponta para [ebp-0CCh]; arg_C aponta para [ebp-0BCh]; 
 
 ### Próxima etapa
 Rastrear para trás as inicializações dos Variants do chamador em [ebp-6Ch] e [ebp-0BCh], incluindo tags VT_I2, VT_I4, VT_BSTR ou VT_DATE, e rastrear para frente a cópia final para os destinos [ebp-7Ch] e [ebp-0CCh]. Só então simular a coerção/saída do Format$(valor, "MM") no runtime VB6.
+
+
+## REV56 — Rastreio das origens dos Variants de mês e ano
+
+### Data de origem comum
+Nos dois caminhos, o chamador lê o ponteiro de data de `[ebp+10h]`, copia o valor de 8 bytes para um temporário e prepara o descritor Variant com `0x4007` (VT_DATE):
+- Mês: `0048A740–0048A759`, origem Variant em `[ebp-11Ch]`.
+- Ano: `0048A764–0048A77D`, origem Variant em `[ebp-12Ch]`.
+O tipo de origem é, portanto, VT_DATE nos dois cálculos; não é uma data textual nem um número de ano passado diretamente.
+
+### Caminho do mês
+- `0048A75B–0048A75E` passa o Variant VT_DATE para o runtime ordinal 545 (`MSVBVM60`, IAT `00401380`) com destino temporário em `[ebp-6Ch]`.
+- O valor produzido por Month é o Variant de entrada usado na chamada de formatação em `0048A7DB` (`arg_C` aponta para `[ebp-6Ch]`).
+- A estrutura é consistente com o resultado numérico de Month; o binário não grava manualmente uma tag VT_* para o destino nessa sequência, pois a rotina do runtime é responsável pelo resultado.
+
+### Caminho do ano
+- `0048A77F–0048A785` passa o Variant VT_DATE para o runtime ordinal 553 (`MSVBVM60`, IAT `0040108C`) com destino em `[ebp-0ACh]`.
+- `0048A78B–0048A7A0` chama o runtime ordinal 619 (`MSVBVM60`, IAT `00401364`), equivalente à operação Right$ com comprimento 2, usando o resultado de Year e produzindo a string intermediária no temporário `[ebp-0BCh]`.
+- É esse resultado de Right$ — e não o Variant numérico original de Year — que é passado como `arg_C` na segunda chamada de `Format$` (`0048A7FE`).
+- O retorno de Right$ é textual (BSTR); o subtipo interno exato do recipiente temporário e a coerção aplicada pelo Format$ continuam dependendo do contrato do runtime, mas a origem textual é comprovada pela chamada de Right$.
+
+### Conclusão sobre os dois valores formatados
+- Mês: `Format$(Month(data), "MM")`, com entrada Variant produzida pelo runtime Month.
+- Ano: `Format$(Right$(CStr(Year(data)), 2), "MM")` em termos de fluxo de dados; a conversão textual explícita CStr não está isolada como chamada própria neste trecho, então a forma segura é `Format$(Right$(Year(data), 2), "MM")`, com entrada BSTR produzida por Right$.
+- Assim, os inputs não têm a mesma natureza: Month fornece valor numérico/Variant; Right$ fornece texto de dois caracteres. Não se pode extrapolar a saída do primeiro para o segundo.
+- A máscara `MM` permanece confirmada. O resultado textual final de cada Format$ e a concatenação gravada em `004DC188` ainda exigem validação do comportamento de coerção do runtime VB6.
+
+### Evidência de endereços IAT
+- `00401380` = ordinal 545; `0040108C` = ordinal 553; `00401364` = ordinal 619; `00401374` = ordinal 650 (`Format$`). Os endereços foram obtidos pela tabela de importação do próprio executável.
