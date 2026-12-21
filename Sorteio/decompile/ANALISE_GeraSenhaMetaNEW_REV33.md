@@ -98,3 +98,25 @@ A representação BAS `Proc_0048DDD0(var_58, edx, ecx)` omite a semântica de po
 
 ## Próxima verificação
 Rastrear todas as escritas em `[ebp-58h]` no frame de `Proc_8_2_48D730` antes de `0048D791`, e identificar se esse Variant recebe conteúdo por inicialização local, retorno de outra rotina, ou cópia do campo `Ultimo`. Também conferir a rotina IAT em `00401040` para interpretar a limpeza/cópia pós-chamada sem depender do pseudocódigo.
+
+
+## REV36 — correção dos offsets do call site e mapeamento da runtime
+
+Releitura dos bytes do PE corrigiu os offsets do call site em `Proc_8_2_48D730`:
+
+```asm
+0048D790  8D 45 A8             lea eax,[ebp-58h]
+0048D793  50                   push eax
+0048D794  E8 37 06 00 00       call 0048DDD0
+0048D799  8D 4D A8             lea ecx,[ebp-58h]
+0048D79C  51                   push ecx
+0048D79D  FF 15 40 10 40 00    call dword ptr [00401040]
+```
+
+A IAT do PE identifica `[00401040]` como `MSVBVM60!__vbaStrVarMove`. Portanto, o segundo call é uma operação de movimentação de valor string/Variant da runtime VB6, não uma chamada a algoritmo criptográfico. O endereço `[00401358]` mapeia para `MSVBVM60!__vbaStrMove`.
+
+O slot local passado à rotina é `[ebp-58h]` (deslocamento `A8h`), por endereço. A inspeção do bloco inicial da rotina chamadora não encontrou uma atribuição explícita a esse slot antes do call direto; assim, não há evidência para dizer que ele contém `Ultimo`, a chave XOR, ou qualquer entrada concreta. A hipótese de que seja um slot de saída/temporário gerido pela runtime é plausível, mas ainda não está demonstrada: a rotina chamada usa `arg_C` em operações de leitura de string (`Len`, `Mid$`, conversões numéricas), o que exige esclarecer como o valor chega ao slot antes da leitura.
+
+O corpo de `Proc_8_3_48DDD0` termina em `0048F36C` com saída de Sub e limpeza de runtime; não foi localizada no BAS uma atribuição inequívoca que associe o valor de retorno a `Ultimo`. A rotina executa duas chamadas a `Proc_8_5_48F850` (Modulo11), mas seus retornos e a cadeia de entrada ainda precisam ser rastreados no assembly, sem confiar nos pseudônimos de variáveis gerados pelo decompilador.
+
+**Estado REV36:** endereços do call site corrigidos; IAT de `00401040` e `00401358` identificada; conteúdo/origem efetiva do argumento `arg_C` continua pendente. Nenhuma senha foi validada ou recuperada nesta etapa.
