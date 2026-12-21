@@ -634,3 +634,23 @@ Fonte de nomenclatura dos exports: STRONTIC xCyclopedia, tabela de exports do MS
 - Confirmado: mês vem de `Month(arg_10)`; ano vem de `Right$(Year(arg_10),2)`; ambos passam pela rotina auxiliar com comprimento 2.
 - Confirmado: o padrão-base usado por `String$` deriva da primeira letra da BSTR `Modulo11`, resultando em `MM` como máscara candidata.
 - Pendente: simular/validar a formatação VB6 para os valores Variant concretos e determinar a concatenação final gravada em `004DC188`.
+
+
+## REV54 — Máscara de formatação fechada; sem inferência prematura do resultado
+
+### Construção da máscara no binário
+- `0048F50B` aponta para a BSTR em `0041CCE8`, cujo conteúdo é `Modulo11`.
+- `0048F515` inicializa o comprimento com 8; o runtime ordinal 606 (`rtcStringBstr`) produz a BSTR `MMMMMMMM` pela operação VB6 equivalente a `String$(8, "Modulo11")` (String usa o primeiro caractere do argumento de texto).
+- O segundo passo lê o inteiro de 16 bits apontado por `arg_10`; nos dois callsites esse comprimento é 2. A segunda operação `String$(2, "MMMMMMMM")` resulta exatamente em `MM`.
+- Portanto, a máscara entregue à chamada de formatação é `MM`, e não oito zeros, `Modulo11` literal, nem chamada a `StrZero`.
+
+### O que `MM` significa — limite de conclusão
+- A referência de Visual Basic documenta `mm` como mês com dois dígitos (01–12) quando a expressão é tratada como data. Fonte: Microsoft Learn, Format Function: https://learn.microsoft.com/pt-br/office/vba/Language/reference/user-interface-help/format-function-visual-basic-applications
+- A documentação também separa formatação de números, datas/seriais de data e strings. Em VB6, há comportamento histórico de coerção de strings numéricas; isso torna necessário conhecer o subtipo Variant e o valor exato de `arg_C` em cada chamada antes de afirmar a saída.
+- No callsite mês, o cálculo de `Month(arg_10)` está confirmado; no callsite ano, `Year(arg_10)` é reduzido a dois caracteres por `Right$(...,2)`. O relatório não assume que `Format$(ano2,"MM")` devolva os dois dígitos do ano: a máscara `MM` tem semântica de mês, e a coerção do BSTR numérico pode mudar o resultado.
+- A concatenação final em `004DC188` continua dependente de resolver o valor/subtipo de `arg_C` em ambos os callsites e o destino ByRef do primeiro argumento. Não declarar uma chave textual final ainda.
+
+### Próxima verificação técnica
+1. Mapear os três ponteiros de argumento em cada chamada a `0048F4B0` diretamente a offsets de stack e subtipo Variant.
+2. Determinar se a saída `Format$` é escrita por ByRef em temporário separado ou se algum dos temporários do callsite é também reutilizado como entrada.
+3. Validar a conversão VB6 de BSTR numérico com formato `MM` contra o runtime MSVBVM60 (ou ambiente VB6 compatível), antes de reproduzir o resultado em Python.
