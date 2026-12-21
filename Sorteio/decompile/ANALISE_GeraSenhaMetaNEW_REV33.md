@@ -1620,3 +1620,18 @@ A inspeção da tabela de imports do `Sorteio.exe` não encontrou importação e
 A análise estática fechou a dependência de locale, mas este ambiente de análise não executa o runtime MSVBVM60 nem tem acesso ao Windows do computador onde o Sorteio roda. Portanto, não foi possível comparar os resultados do adaptador Python com o `Format$` nativo nem observar o BSTR de `004DC188`. Não atribuir valores concretos à chave mensal nesta revisão.
 
 **Próxima etapa (REV78):** executar `Probe_Format_VB6_REV77.bas` no ambiente original com os mesmos `dataServidor` e `Cd_Franquia` de uma execução autorizada; registrar LCID e quatro resultados; executar o adaptador Python com os mesmos valores; comparar cada componente e, por fim, conferir a string resultante com `004DC188` em depuração. Se houver divergência, priorizar o resultado nativo e ajustar a emulação às regras efetivas do MSVBVM60.
+
+
+### REV77.1 — casos-limite dos seriais OLE positivos
+
+A tabela de exemplos foi ampliada para não generalizar que todo valor 1–12 resulta em janeiro. Com a época OLE 30/12/1899:
+
+| Entrada numérica | Data OLE | `Format$(entrada,"MM")` previsto |
+|---:|---|---|
+| `1` | 31/12/1899 | `12` |
+| `2` | 01/01/1900 | `01` |
+| `12` | 11/01/1900 | `01` |
+| `26` | 25/01/1900 | `01` |
+| `107` | 16/04/1900 | `04` |
+
+Consequentemente, `Format$(Month(dataServidor),"MM")` pode resultar em `12` quando o mês real é janeiro (Month=1), e `01` para meses reais de fevereiro a dezembro (Month=2..12), sob a hipótese de coerção OLE DATE. Para `Right$(Year(dataServidor),2)`, o sufixo `01` também cai em dezembro de 1899; os outros sufixos precisam ser avaliados individualmente. Esses resultados continuam sendo previsões documentadas, não observações do runtime em execução.
