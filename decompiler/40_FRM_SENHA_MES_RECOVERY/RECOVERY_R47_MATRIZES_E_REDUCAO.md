@@ -189,3 +189,25 @@ A multiplicação posterior percorre as 12 posições da entrada e lê var_34[i-
 - 0048E764–0048E7A6 converte var_68 em índice zero-based e grava var_7C em var_34[index].
 - 0048E7C5–0048E830 calcula o próximo valor de var_7C, com ciclo 2..9.
 - 0048E862 retorna ao incremento do índice.
+## 12. R51 — inicialização dos vetores e conteúdo das posições não escritas
+
+O prólogo de GeraSenhaMetaNEW resolve a pendência sobre o estado inicial dos vetores. Em 0048DE15–0048DE37, antes de qualquer leitura/escrita de elemento, a rotina chama duas vezes __vbaAryConstruct2, com dois descritores locais distintos (baseados em var_40 e var_5C), ambos usando o mesmo descritor de tipo 0041CCB8. Os ponteiros de dados usados mais adiante são var_50 para o primeiro vetor e var_34 para o segundo.
+
+A indexação dos dois vetores é zero-based, com checagem de limite contra 0x14 (20 elementos). Os acessos de elementos são de 16 bits: o primeiro vetor recebe cada dígito convertido por mov [ecx+edx*2], ax em 0048E3B8–0048E3C1; o segundo recebe var_7C por mov [edx+ecx*2], ax em 0048E799–0048E7A6. O mesmo tamanho/stride e o mesmo descritor de tipo sustentam que são vetores locais do mesmo tipo elementar de 16 bits.
+
+Como a construção ocorre antes dos loops de preenchimento, os elementos inteiros começam com o valor padrão zero. O primeiro vetor é então preenchido nas posições 0 a Len(arg_C)-1 (normalmente 0–11). O segundo vetor só substitui as posições descritas em R50; as demais permanecem zero.
+
+### 12.1 Matriz secundária completa para entrada de 12 dígitos
+
+| Mês | Índice 0 | Índice 1 | Índice 2 | Índices 3–11 |
+|---|---|---|---|---|
+| 1–10 e 12 | 0 | segundo valor cíclico | var_6C | 0 |
+| 11 | var_6C | primeiro sucessor cíclico | segundo sucessor cíclico | 0 |
+
+Para meses comuns, o laço grava primeiro no índice físico 2 e depois no índice 1; o índice 0 permanece zero. Para novembro, grava índices 0, 1 e 2. Em todos os meses, os índices 3–11 permanecem zero após a construção do array.
+
+### 12.2 Consequência para o produto
+
+Na multiplicação em 0048E95A–0048E961, cada elemento de var_50 é multiplicado pelo elemento correspondente de var_34. Portanto, em meses comuns, a posição 0 do produto é zero, as posições 1 e 2 usam os dois valores do ciclo em ordem inversa à gravação (índice 1 recebe o primeiro valor gravado no laço descendente? Não: a sequência gravada é índice 2 = var_6C e índice 1 = sucessor; assim, índice 1 recebe o sucessor e índice 2 recebe var_6C), e as posições 3–11 são zero. Em novembro, só as posições 0–2 podem ser não nulas; as posições 3–11 são zero.
+
+Essa conclusão fecha o vetor secundário sem presumir valores residuais: o array é construído antes do preenchimento, e os slots que o laço não toca conservam zero.
