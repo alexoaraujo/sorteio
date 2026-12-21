@@ -390,3 +390,28 @@ O valor usado como data-base por `DateAdd` é o Variant local `var_2C`, previame
 ### Próximo alvo técnico
 
 Cruzar a tabela de métodos/vtable do formulário `frmSorteioRandomico` e as referências à propriedade `Dt` com o slot `+314h`. A rotina `004B84xx` acessa um membro chamado `Dt` e o converte para Date; é uma pista de correlação, não prova de identidade com o getter do timer. Até esse cruzamento, não atribuir a data-base a `Now`, `Date` ou `Dt` por inferência.
+
+
+## REV45 — correlação entre os globais temporais e os timers de sorteio (2026-12-21)
+
+Foi ampliado o rastreamento para `tmrIniSorteio_Timer` (`004B8C80`) e para a rotina de relógio/controle que contém o acesso ao membro `Dt`.
+
+### Evidência em tmrIniSorteio_Timer
+
+O pseudocódigo decompilado mostra, em `004B8D97–004B8DD0`, uma chamada `DateDiff` cujo argumento de data inclui `004DC284`. O timer também prepara `004DC288` em outro argumento de data no bloco `004B8F0D–004B8F64`. Em seguida, calcula diferenças temporais e usa esses resultados para controlar o início/atraso do sorteio. Isso demonstra que `004DC284` e `004DC288` participam do controle temporal do sorteio, e não apenas da exibição de relógio.
+
+### Evidência do membro Dt
+
+Na rotina em torno de `004B8417`, o programa resolve dinamicamente o nome de membro `"Dt"` e converte o valor retornado para Date (armazenado como real8). A mesma rotina compara datas contra `004DC284` e chama `DateDiff` usando esse global. A proximidade funcional torna plausível que `Dt` seja um valor de data da rodada/configuração, mas não demonstra que seja o mesmo getter virtual chamado pelo timer em `004B77A9`.
+
+### Conclusão revisada
+
+- Confirmado: `004DC284` é atualizado por `DateAdd("s",1#,var_2C)` no timer do relógio.
+- Confirmado: `004DC284` é reutilizado por `tmrIniSorteio_Timer` e pela rotina de verificação temporal que acessa o membro `Dt`.
+- Confirmado: `004DC288` é outro global temporal utilizado junto com `004DC284` no controle de início do sorteio.
+- Pendente: valor inicial de `004DC284`, origem de `004DC288`, identidade do método virtual no slot `+314h`, e relação de identidade (ou não) com o membro `Dt`.
+- Não concluir que `Dt` seja a data-base do relógio ou que os globais sejam entradas diretas de `GeraSenhaMetaNEW` sem rastrear os respectivos stores e consumidores.
+
+### Próxima investigação
+
+Rastrear todos os stores para `004DC284` e `004DC288`, além dos consumidores de `004DC188`, e identificar o construtor/loader que inicializa os valores temporais. Priorizar os caminhos de inicialização do formulário e da configuração de rodada, sem executar brute force enquanto o caminho de dados da senha não estiver fechado.
