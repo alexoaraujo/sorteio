@@ -1129,3 +1129,88 @@ Isso sustenta que o fragmento `Mid$(ULTIMO,9,2)` é propagado para um temporári
 ### Próxima ação técnica
 
 Decodificar o frame Variant nativo entre `0048A4A6` e `0048A843`, registrando para cada instrução os offsets de tipo e payload, os ponteiros BSTR e os parâmetros (destino/operandos) de cada `__vbaVarCat`. Depois confrontar o resultado com o corpo de `Proc_0048F4B0` e com dados reais autorizados, sem assumir valores ausentes.
+
+
+## REV71 — mapeamento nativo dos argumentos de Format/VarCat (21/12/2026)
+
+### Helper de formatação identificado
+
+A rotina chamada em `0048A7DB` e `0048A7FE` é `Proc_8_4_48F4B0` (VA `0048F4B0`). O seu corpo nativo e o BAS convergem nos seguintes passos:
+
+- Recebe o endereço de um Variant de saída, o Variant de entrada e um ponteiro para WORD com o comprimento da máscara.
+- Lê o WORD do terceiro argumento e constrói `String$(WORD,"Modulo11")`.
+- A literal `Modulo11` está em `0041CCE8`; o primeiro caractere é `M`.
+- Para WORD igual a 2, a máscara resultante é `MM`.
+- Chama o runtime de formatação com o Variant de entrada e a máscara; o resultado é gravado no Variant de saída por referência.
+- No fluxo normal, não se deve confundir essa rotina com o ramo de erro `StrZero`.
+
+### Callsite 1 — saída e entrada efetivas
+
+```asm
+0048A7C3  66 C7 85 90 FE FF FF 02 00  mov word [ebp-170h],2
+0048A7CC  8D 95 90 FE FF FF             lea edx,[ebp-170h]
+0048A7D2  52                            push edx
+0048A7D3  8D 45 94                      lea eax,[ebp-6Ch]
+0048A7D6  50                            push eax
+0048A7D7  8D 4D 84                      lea ecx,[ebp-7Ch]
+0048A7DA  51                            push ecx
+0048A7DB  E8 D0 4C 00 00                call 0048F4B0
+```
+
+Pela preparação de argumentos, o helper recebe os endereços `[ebp-7Ch]` (Variant de saída), `[ebp-6Ch]` (Variant de entrada) e `[ebp-170h]` (WORD 2). Portanto a primeira formatação usa máscara `MM`; o texto numérico/dataserial de entrada é o conteúdo real do Variant `[ebp-6Ch]`, não uma literal que possa ser inferida só pelo comprimento.
+
+### Callsite 2 — saída e entrada efetivas
+
+```asm
+0048A7E0  66 C7 85 8C FE FF FF 02 00  mov word [ebp-174h],2
+0048A7E9  8D 95 8C FE FF FF             lea edx,[ebp-174h]
+0048A7EF  52                            push edx
+0048A7F0  8D 85 44 FF FF FF             lea eax,[ebp-0BCh]
+0048A7F6  50                            push eax
+0048A7F7  8D 8D 34 FF FF FF             lea ecx,[ebp-0CCh]
+0048A7FD  51                            push ecx
+0048A7FE  E8 AD 4C 00 00                call 0048F4B0
+```
+
+A segunda formatação recebe Variant de saída em `[ebp-0CCh]`, Variant de entrada em `[ebp-0BCh]` e WORD 2 em `[ebp-174h]`. Também usa máscara `MM`. A saída desta chamada é um Variant separado; a presença da chamada, por si só, não demonstra que seu resultado integra a chave mensal.
+
+### Duas chamadas a VarCat: endereços passados
+
+```asm
+0048A803  8D 95 74 FF FF FF             lea edx,[ebp-8Ch]
+0048A809  52                            push edx
+0048A80A  8D 45 84                      lea eax,[ebp-7Ch]
+0048A80D  50                            push eax
+0048A0E  8D 8D 64 FF FF FF             lea ecx,[ebp-9Ch]
+0048A14  51                            push ecx
+0048A815  FF 15 6C 12 40 00             call [0040126C] ; __vbaVarCat
+
+0048A81B  50                            push eax
+0048A81C  8D 95 34 FF FF FF             lea edx,[ebp-0CCh]
+0048A822  52                            push edx
+0048A823  8D 85 24 FF FF FF             lea eax,[ebp-0DCh]
+0048A829  50                            push eax
+0048A82A  FF 15 6C 12 40 00             call [0040126C] ; __vbaVarCat
+```
+
+A leitura literal dos bytes fecha os endereços preparados imediatamente antes das chamadas:
+- primeira VarCat: `[ebp-9Ch]`, `[ebp-7Ch]`, `[ebp-8Ch]`;
+- segunda VarCat: o retorno em EAX da primeira chamada, mais endereços `[ebp-0DCh]` e `[ebp-0CCh]` preparados na pilha.
+
+O retorno da segunda chamada é encaminhado a `__vbaStrVarMove`; em seguida o BSTR é gravado em `004DC188` por `__vbaStrMove` em `0048A830–0048A843`.
+
+**Nota de precisão:** a convenção/ordem semântica dos três parâmetros de `__vbaVarCat` ainda precisa ser validada contra a assinatura documentada do runtime VB6 e o contrato de retorno. Os endereços acima são os argumentos efetivamente preparados pelo código, não uma afirmação de qual slot representa o primeiro ou segundo texto concatenado. O primeiro callsite de formatação tem saída em `[ebp-7Ch]`; o segundo tem saída em `[ebp-0CCh]`. O segundo Variant é claramente passado à região final, mas ainda não está provado que o seu conteúdo numérico represente o ano ou que seja concatenado como texto.
+
+### Estado da reconstrução
+
+- Fechado: ambas as chamadas a `Proc_8_4_48F4B0` usam máscara `MM` (WORD 2).
+- Fechado: primeiro Variant de saída `[ebp-7Ch]`; entrada `[ebp-6Ch]`.
+- Fechado: segundo Variant de saída `[ebp-0CCh]`; entrada `[ebp-0BCh]`.
+- Fechado: a primeira VarCat prepara `[ebp-9Ch]`, `[ebp-7Ch]`, `[ebp-8Ch]`; a segunda prepara retorno EAX e endereços `[ebp-0DCh]`, `[ebp-0CCh]`.
+- Fechado: resultado da segunda VarCat é convertido para BSTR e armazenado em `004DC188`.
+- Ainda aberto: conteúdo e subtipo dos Variants `[ebp-6Ch]`, `[ebp-8Ch]`, `[ebp-0BCh]`, `[ebp-0DCh]`; a ordem lógica dos parâmetros do helper VarCat; a fórmula textual final.
+- Nenhuma senha foi recuperada ou validada.
+
+### Próxima pendência
+
+Mapear as gravações de tipo/payload dos quatro Variants acima desde sua inicialização até os dois calls a VarCat; validar a assinatura de `__vbaVarCat` no runtime VB6 importado; só então declarar a expressão final de `004DC188`. Obter dados reais autorizados de `Cd_Franquia`, `ULTIMO` e locale para validar o valor em execução.
