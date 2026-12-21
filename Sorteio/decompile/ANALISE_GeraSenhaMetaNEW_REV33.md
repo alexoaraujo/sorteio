@@ -1635,3 +1635,54 @@ A tabela de exemplos foi ampliada para não generalizar que todo valor 1–12 re
 | `107` | 16/04/1900 | `04` |
 
 Consequentemente, `Format$(Month(dataServidor),"MM")` pode resultar em `12` quando o mês real é janeiro (Month=1), e `01` para meses reais de fevereiro a dezembro (Month=2..12), sob a hipótese de coerção OLE DATE. Para `Right$(Year(dataServidor),2)`, o sufixo `01` também cai em dezembro de 1899; os outros sufixos precisam ser avaliados individualmente. Esses resultados continuam sendo previsões documentadas, não observações do runtime em execução.
+
+
+## REV82 — primeira execução do adaptador com LCID pt-BR (21/12/2026)
+
+### Entrada informada e saída reproduzida
+Foi recebida a saída do comando:
+
+```powershell
+py -3 vb6_format_compat_rev77.py --server-date 2026-12-21 --cd-franquia 1
+```
+
+Resultado informado:
+
+```python
+{
+    'franchise_month': 'dezembro',
+    'locale_name': 'pt-BR',
+    'month_component': '01',
+    'right_year': '26',
+    'thread_lcid': '0x0416',
+    'year_component': '01'
+}
+```
+
+O ambiente reportou LCID de thread `0x0416` (Português - Brasil). Para os argumentos fornecidos, o adaptador prevê:
+- `Right$(Year(dataServidor), 2)` = `"26"`; aplicado `Format$(..., "MM")`, o adaptador devolveu `"01"`.
+- `Month(dataServidor)` = `12`; aplicado `Format$(..., "MM")`, o adaptador devolveu `"01"`.
+- `Cd_Franquia` = `1`; aplicado `Format$(..., "MMMM")`, o adaptador devolveu `"dezembro"`.
+
+### Chave candidata derivada da concatenação estática
+Com a ordem de concatenação já reconstruída nas REV73–REV75:
+
+```text
+year_component & month_component & "0107" & franchise_month
+"01" & "01" & "0107" & "dezembro"
+=> "01010107dezembro"
+```
+
+Esse valor é **a saída candidata do adaptador para esses argumentos**, não uma senha validada nem uma observação do BSTR nativo em `004DC188`. O resultado confirma que o script está executando e expondo o LCID/segmentos no ambiente informado; não prova equivalência integral com `MSVBVM60!Format$`.
+
+### Ajuste do artefato
+O arquivo `vb6_format_compat_rev77.py` foi atualizado para também imprimir `candidate_key`, calculada pela ordem estrutural observada. O campo está documentado no código como candidato até comparação com o BSTR nativo.
+
+### Ausência do Visual Basic e caminho alternativo
+O usuário informou que não possui Visual Basic. Isso não impede a continuidade: não é necessário instalar a IDE VB6 para a próxima etapa. O probe `.bas` fica dispensado neste ambiente. A validação nativa deverá ser feita instrumentando o processo `Sorteio.exe` já existente, sob Windows compatível, capturando os três resultados de `Format$` e o BSTR em `004DC188`; a sonda de LCID REV81 é apenas um ponto de partida e ainda não captura esses valores. Não executar a captura em base de produção nem alterar dados reais.
+
+### Estado
+- **Concluído:** execução do adaptador com data `2026-12-21`, `Cd_Franquia=1`, LCID reportado `0x0416`.
+- **Concluído:** composição da chave candidata `01010107dezembro` a partir dos segmentos devolvidos e da concatenação estática.
+- **Pendente:** confirmar os segmentos contra o runtime MSVBVM60 e comparar a string completa com `004DC188`.
+- **Não concluído:** recuperação/validação de senha. Nenhuma senha deve ser tratada como correta até teste autorizado no aplicativo.
