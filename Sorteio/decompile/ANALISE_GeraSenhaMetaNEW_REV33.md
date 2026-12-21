@@ -847,3 +847,47 @@ A forma estrutural sustentada pelo fluxo é:
 1. Reconstruir o layout completo do Variant temporário iniciado em `[ebp-8Ch]` (tipo, payload, ownership e coerção executada por `__vbaVarCat`).
 2. Localizar todos os usos de `[ebp-0CCh]` após a segunda chamada de `Proc_0048F4B0` e determinar a finalidade do ano formatado.
 3. Validar o texto efetivo produzido em `004DC188` com um exemplo de data e valor de `ULTIMO`, sem inferir uma senha a partir de intermediários não confirmados.
+
+
+## REV62 — conteúdo do Variant temporário e origem dos argumentos (2026-12-21)
+
+### Identificação do construtor do Variant em [ebp-8Ch]
+
+A sequência nativa em `0048A7A1–0048A7C5` resolve a dúvida da revisão anterior:
+
+- `0048A7A1`–`0048A7B0` carrega os BSTR apontados pelos dois parâmetros iniciais (`[ebp+08h]` e `[ebp+0Ch]`), empilha-os e chama o IAT `00401084`.
+- A tabela de importações do executável identifica `00401084` como `MSVBVM60.DLL!__vbaStrCat`.
+- `0048A7B5` guarda o BSTR retornado em `[ebp-84h]`.
+- `0048A7B9` grava `08h` em `[ebp-8Ch]`, isto é, `VT_BSTR` no campo de tipo do Variant.
+
+Logo, o Variant temporário consumido pela primeira concatenação não é o número literal 8: é um Variant BSTR cujo payload é a concatenação dos dois BSTR recebidos pelo procedimento:
+
+`Variant_Temporario = BSTR(arg_8) & BSTR(arg_C)`
+
+### Valores efetivamente passados pelo chamador
+
+A chamada nativa em `004AD7A5–004AD7B5` empilha, na ordem de chamada, o endereço global `004DC284` (data/hora), o local `[ebp-2Ch]` e o local `[ebp-28h]`. Portanto, dentro de `Proc_8_0_489B40`:
+
+- `arg_8` aponta para o BSTR local `[ebp-28h]`;
+- `arg_C` aponta para o BSTR local `[ebp-2Ch]`;
+- `arg_10` é a data/hora global `004DC284`.
+
+O chamador constrói `[ebp-2Ch]` a partir do literal `"0107"`. O outro BSTR, `[ebp-28h]`, é preparado a partir do valor `var_44` obtido no fluxo de leitura de `Cd_Franquia` e convertido/transportado pelo código VB6 antes da chamada. A cadeia exata de coerção e o conteúdo runtime desse BSTR dependem do valor real retornado pela consulta; não há justificativa para fixá-lo como um número específico sem executar o programa com a base correspondente.
+
+### Expressão de montagem revisada
+
+Com a evidência combinada, a expressão estrutural de `004DC188` fica:
+
+`004DC188 = Format$(Month(004DC284), "MM") & (BSTR(Cd_Franquia) & "0107") & Mid$(ULTIMO,9,2)`
+
+A expressão acima descreve os três operandos da concatenação, não afirma que os dados sejam constantes. O valor de `Cd_Franquia` deve ser obtido da linha/registro efetivamente carregado; o mês vem do relógio/servidor `004DC284`; e o sufixo vem de `_TabCod.ULTIMO`. O fluxo de `Year(arg_10)` e `Right$(...,2)` continua separado: o destino `[ebp-0CCh]` não participa dessa concatenação de `004DC188` nas instruções analisadas.
+
+### Estado e validação
+
+- **Confirmado estaticamente:** `__vbaStrCat` é o construtor do Variant BSTR temporário; `VT_BSTR=8` está no campo de tipo; os parâmetros recebidos são os locais do chamador descritos acima.
+- **Confirmado estaticamente:** o literal `"0107"` é o segundo fragmento do temporário; a primeira parte é o BSTR preparado a partir de `var_44` no fluxo de `Cd_Franquia`.
+- **Ainda não validado em runtime:** conteúdo exato do BSTR derivado de `Cd_Franquia`, coerções regionais/Variant e resultado final em `004DC188`. Não foi recuperada nem validada senha mensal nesta revisão.
+
+### Próxima pendência
+
+Rastrear o getter do campo `Cd_Franquia` e a conversão que preenche `var_44` no chamador, incluindo tipo do Variant e função VB runtime usada para gerar o BSTR. Em paralelo, confirmar por referência de dados os usos do resultado anual em `[ebp-0CCh]`.
