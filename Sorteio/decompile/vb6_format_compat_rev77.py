@@ -108,6 +108,8 @@ def format_numeric_date_mask(value: DateInput, mask: str) -> str:
 
 def test_ole_serial_examples() -> None:
     """Check the OLE DATE epoch arithmetic used by the NLS adapter."""
+    assert ole_serial_to_datetime(1).date() == date(1899, 12, 31)
+    assert ole_serial_to_datetime(2).date() == date(1900, 1, 1)
     assert ole_serial_to_datetime(12).date() == date(1900, 1, 11)
     assert ole_serial_to_datetime(26).date() == date(1900, 1, 25)
     assert ole_serial_to_datetime(107).date() == date(1900, 4, 16)
