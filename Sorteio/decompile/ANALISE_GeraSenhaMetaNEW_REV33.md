@@ -1559,3 +1559,28 @@ Para fechar a questão, a sonda deve ser executada em Windows compatível com o 
 
 ### Critério de encerramento
 REV80 não declara o LCID resolvido: o avanço é a identificação da cadeia wrapper → rotina escritora e a delimitação exata da lacuna. A sonda acima é um procedimento, não evidência de execução. A compatibilidade Python para `Format` permanece pendente até obter valores nativos observados e validar a montagem integral de `004DC188`.
+
+
+## REV81 — artefatos da sonda nativa Windows x86
+
+### Arquivos adicionados ao repositório
+- `Sorteio/decompile/sonda_lcid_win32.cpp`: protótipo de depurador Win32 x86 que anexa a um PID, localiza `MSVBVM60.DLL`, instala breakpoints INT3 temporários em memória nos RVAs `0x4E94` e `0xCCCF4`, registra registradores, argumento `[EBP+1Ch]` e uma janela inicial da pilha, executa uma instrução original e rearma o breakpoint.
+- `Sorteio/decompile/SONDA_LCID_WINDOWS.md`: instruções de compilação, execução, interpretação e limitações.
+
+### Pontos observados pelo protótipo
+- `0x4E94`: captura o EAX que será gravado no global `0x6610E6A0`, além do DWORD em `[EBP+1Ch]`.
+- `0xCCCF4`: captura EAX após a instrução `MOV EAX,[0x6610E6A0]` do getter ordinal #624 e antes do RET.
+- O protótipo restaura os bytes originais no encerramento normal e não altera o arquivo EXE/DLL em disco.
+
+### Validação e limitações
+- Os arquivos foram persistidos no GitHub, mas **não foram compilados nem executados**: este ambiente não é Windows x86 e não tem acesso ao processo Sorteio em execução.
+- Trata-se de protótipo de instrumentação, não de ferramenta certificada. Exige revisão/compilação em VM descartável. A lógica de depuração e o tratamento de exceções devem ser testados antes de uso em qualquer ambiente com dados relevantes.
+- A captura de `Format` e dos Variants que alimentam `004DC188` não está implementada nesta sonda; continua sendo uma etapa separada.
+- Nenhum LCID efetivo foi observado nesta revisão. A origem user-default versus system-default continua inconclusiva.
+
+### Próxima pendência REV82
+1. Revisar e compilar o protótipo em toolchain Windows x86.
+2. Testar os breakpoints em processo VB6 descartável com a mesma versão de `MSVBVM60.DLL`.
+3. Capturar a saída real do Sorteio no fluxo de senha e validar se o argumento de inicialização corresponde ao LCID observado pelo getter.
+4. Instrumentar os pontos do EXE que produzem os três segmentos de `004DC188`, preservando o tipo Variant e o resultado de cada `Format`.
+5. Só então implementar a conversão equivalente no adaptador Python e validar com valores reais capturados.
