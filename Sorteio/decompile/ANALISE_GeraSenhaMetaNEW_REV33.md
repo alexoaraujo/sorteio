@@ -56,3 +56,19 @@ Isso confirma que `Ultimo` é lido no fluxo da chave `Cd_Meta` e que a transform
 
 ## Próxima pendência imediata
 Rastrear o fluxo de dados entre o retorno de `Proc_8_1_48D1E0`, os Variant/BSTR temporários e o eventual chamador de `Proc_8_3_48DDD0`. Em paralelo, mapear a soma x87 de [ebp-14h] até o trecho final em 0048F0F0–0048F36C. Não equiparar automaticamente o valor decodificado, o valor XOR intermediário e a senha gerada.
+
+## REV34 — chamador direto identificado
+
+A busca integral no BAS REV32 encontrou uma chamada direta:
+- `Proc_8_2_48D730`, em `0048D794`, chama `Proc_0048DDD0`, endereço da `Proc_8_3_48DDD0` (`GeraSenhaMetaNEW`).
+- O pseudocódigo representa a chamada como `Proc_0048DDD0(var_58, edx, ecx)`.
+- Em seguida, `0048D79D` representa `var_58 = 0`; em `0048D7D0`, o fluxo testa `word ptr var_34 > 0`, chama `basSenhaMes.VTable_000006FC` e abre `frmSenhaMes`.
+- Em caso de falha, incrementa `var_34` e repete a tentativa; ao esgotar, exibe `Senha INCORRETA.` e encerra.
+
+Isso fecha a relação estrutural entre o fluxo de solicitação da senha mensal e `GeraSenhaMetaNEW`: a rotina é invocada por `Proc_8_2_48D730`, não diretamente pelos pontos de leitura do recordset em `Proc_8_0_489B40`.
+
+### Limite da conclusão
+A representação dos argumentos e retorno no BAS é inconsistente (uso de `var_58`, registradores `edx/ecx`, reset de `var_58` logo após a chamada e teste separado de `var_34`). Portanto, ainda não está provado qual string chega a `arg_C), nem se `var_58` é argumento ByRef, temporário/retorno ou artefato da reconstrução. A próxima etapa é inspecionar a convenção de chamada nativa em `0048D784–0048D7D5` e o prólogo de `0048DDD0`, identificando a pilha de argumentos e os VARIANT descriptors. Não inferir que o campo `Ultimo` seja passado diretamente.
+
+## Atualização de fluxo de autenticação
+O fluxo de `Proc_8_2_48D730` usa o resultado de `GeraSenhaMetaNEW` em uma verificação iterativa e, após sucesso, invoca `basSenhaMes.VTable_000006FC` e abre `frmSenhaMes`. O ramo de falha apresenta `Senha INCORRETA.` e termina a aplicação.
