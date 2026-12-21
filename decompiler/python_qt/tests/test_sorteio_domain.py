@@ -1,13 +1,13 @@
 import unittest
+from decimal import Decimal
 
-from sorteio_domain import (
+from python_qt.sorteio_domain import (
     InvalidTransition,
     RoundEvent,
     RoundState,
     RoundStateMachine,
     validate_money,
 )
-from decimal import Decimal
 
 
 class StateMachineTests(unittest.TestCase):
