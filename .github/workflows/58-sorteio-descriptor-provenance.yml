@@ -1,4 +1,4 @@
-name: Sorteio P0 descriptor provenance revision 16
+name: Sorteio P0 descriptor provenance revision 17
 on:
   push:
     branches: [codex/p0-descriptor-provenance-20261216-v12]
@@ -27,11 +27,11 @@ jobs:
         run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
       - name: Bounded descriptor provenance audit
         run: |
-          mkdir -p "$RUNNER_TEMP/descriptor-v16"
-          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v16.py --out "$RUNNER_TEMP/descriptor-v16"
+          mkdir -p "$RUNNER_TEMP/descriptor-v17"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v17.py --out "$RUNNER_TEMP/descriptor-v17"
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: sorteio-descriptor-provenance-v16
-          path: ${{ runner.temp }}/descriptor-v16/
+          name: sorteio-descriptor-provenance-v17
+          path: ${{ runner.temp }}/descriptor-v17/
           retention-days: 7
           if-no-files-found: error
