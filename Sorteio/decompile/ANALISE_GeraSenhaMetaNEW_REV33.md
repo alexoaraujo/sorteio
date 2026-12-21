@@ -344,3 +344,49 @@ A string em `0041893C` começa com o caractere UTF-16 `s`, compatível com o int
 ### Correção do status REV42
 
 REV42 deixou a unidade em aberto por falta de identificação do ordinal. Essa dúvida está resolvida: `004010A0 = MSVBVM60!rtcDateAdd` ordinal 661 e o intervalo é `"s"`; o incremento é de um segundo. Continua pendente identificar de onde vem a data-base entregue em `[ebp-80h]` e o caminho exato que popula `var_2C`/a referência temporal antes do timer. Não se deve inferir `Now` sem essa rastreabilidade.
+
+
+## REV44 — rastreamento do valor-base no timer (2026-12-21)
+
+### Sequência nativa anterior a DateAdd
+
+A reextração do intervalo `004B7780–004B7860` confirma a seguinte sequência:
+
+```asm
+004B77A0  mov edx,[ebp+08h]       ; Me
+004B77A3  mov eax,[edx]          ; vtable de Me
+004B77A5  mov ecx,[ebp+08h]      ; Me
+004B77A8  push ecx
+004B77A9  call dword ptr [eax+314h]
+004B77AF  push eax
+004B77B0  lea edx,[ebp-2Ch]
+004B77B3  push edx
+004B77B4  call dword ptr [004010FCh]
+004B77BA  mov [ebp-0B8h],eax
+...
+004B7814  lea ecx,[ebp-2Ch]
+004B7817  call dword ptr [004013ACh]
+...
+004B7833  lea edx,[ebp-80h]
+004B7836  push edx
+004B7837  push 1.0
+004B783C  push 0
+004B783E  push 0041893Ch
+004B7843  lea eax,[ebp-40h]
+004B7846  push eax
+004B7847  call dword ptr [004010A0] ; rtcDateAdd
+```
+
+O valor usado como data-base por `DateAdd` é o Variant local `var_2C`, previamente preenchido com o retorno de uma chamada virtual de `Me` (slot de vtable +`314h`). O resultado dessa chamada é copiado para o Variant local por um helper de runtime. O pseudocódigo `Set var_2C = var_2C` não identifica o nome da propriedade nem seu tipo concreto.
+
+### O que está e não está provado
+
+- Confirmado: a data-base não é criada por uma chamada direta a `Now` dentro do bloco nativo analisado; ela vem de um método virtual do objeto `Me`.
+- Confirmado: o Variant obtido desse método é passado a `DateAdd("s", 1#, ...)`.
+- Confirmado: o resultado é gravado no Double global `004DC284`.
+- Pendente: identificar o método associado ao slot de vtable `+314h`, a interface/classe concreta de `Me`, e a cadeia que inicializa o valor retornado.
+- Pendente: provar se esse valor é a propriedade `Dt` encontrada na rotina `004B84xx` ou outro membro temporal.
+
+### Próximo alvo técnico
+
+Cruzar a tabela de métodos/vtable do formulário `frmSorteioRandomico` e as referências à propriedade `Dt` com o slot `+314h`. A rotina `004B84xx` acessa um membro chamado `Dt` e o converte para Date; é uma pista de correlação, não prova de identidade com o getter do timer. Até esse cruzamento, não atribuir a data-base a `Now`, `Date` ou `Dt` por inferência.
