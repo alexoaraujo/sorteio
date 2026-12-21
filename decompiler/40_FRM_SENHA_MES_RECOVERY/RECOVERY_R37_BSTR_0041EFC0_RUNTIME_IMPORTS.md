@@ -104,3 +104,12 @@ O primeiro segmento descriptografado `0001` corresponde ao código de franquia 1
 4. Reproduzir `GeraSenhaMetaNEW` com os argumentos e a semântica VB6 exatos antes de declarar uma senha final.
 
 Não foi executado o binário nem conectado o cliente ao SQL Server. A evidência desta etapa é a leitura direta dos bytes do PE e a resolução da IAT, além do fluxo estático de chamadas já documentado.
+
+
+## 8. Precisão adicional: não atribuir o padding de 0001 ao campo Cd_Franquia
+
+A revisão do trecho `0048A7A1–0048A83E` mostra que, no ramo em que `ULTIMO` é Null, as duas chamadas a `0048F4B0` recebem os componentes extraídos da DATE (mês e ano de dois dígitos). Esse trecho não demonstra que `arg_8` seja convertido de `1` para `0001`.
+
+Consequentemente, a formulação da seção 6 deve ser lida com cautela: embora o segmento descriptografado `0001` coincida numericamente com `Cd_Franquia=1`, o PE ainda não prova que a BSTR original `arg_8` tenha quatro caracteres. O que está fechado é a origem (Variant de `Fields("Cd_Franquia").Value`) e a constante `arg_C="0107"`. A equivalência de comparação entre o primeiro segmento descriptografado e `arg_8` requer terminar a análise dos operadores Variant/igualdade no ramo `ULTIMO` não nulo.
+
+A chamada `0048D1E0` transforma `arg_8` em string XOR e retorna BSTR; a sequência posterior consulta o campo `ULTIMO` e extrai segmentos. Não substituir esse fluxo por uma hipótese de padding que não aparece no trecho observado.
