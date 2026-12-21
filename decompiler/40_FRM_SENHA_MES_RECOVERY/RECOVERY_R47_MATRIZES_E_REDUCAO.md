@@ -271,3 +271,48 @@ Resultado aritmético do gerador para essa entrada: 520000.
 ### 13.5 Status e limite de validação
 
 O valor 520000 é agora um resultado calculado a partir do fluxo de instruções e da entrada decifrada indicada, não um brute force nem um valor inventado. Ainda não equivale a uma validação dinâmica contra o executável/runtime original ou contra uma tentativa aceita pela tela frmSenhaMes. A confirmação final exige executar o binário com a mesma cadeia/data de contexto, ou obter um registro de teste independente que confirme a senha para esse arg_C. Também permanece necessário confirmar que a instância histórica usou exatamente o valor de Cd_Franquia e a data SQL assumidos no registro analisado.
+## 14. R53 — CORREÇÃO CRÍTICA: reconstrução dos VARIANTs de IIf e recálculo
+
+A tentativa 520000 foi rejeitada. A auditoria posterior identificou erro de leitura no relatório R49: em Variants VB6, o campo de tipo e o campo de dados ficam em offsets distintos. O disassembly atribui os valores numéricos nos campos de dados (offset +8) e os tipos nos campos de tipo. A revisão anterior confundiu alguns desses campos com valores inteiros independentes. Portanto, os parâmetros de limite/início da matriz e o cálculo R50–R52 estavam incorretos e ficam formalmente SUPERSEDIDOS por esta seção.
+
+### 14.1 Decodificação correta dos três IIf que definem o laço
+
+Em 0048E5D8, a primeira alternativa é o Variant iniciado em var_E4: seu campo de dados var_DC recebe Len(arg_C), e seu tipo var_E4 é VT_I2. A segunda alternativa é o Variant iniciado em var_F4: seu campo de dados var_EC é 1, e seu tipo var_F4 é VT_I2. Com a convenção IIf(condição, verdadeiro, falso), o limite é Len(arg_C) quando var_28=True e 1 quando False.
+
+Em 0048E649, o Variant iniciado em var_114 tem dado var_10C=+1; o Variant iniciado em var_124 tem dado var_11C=-1. Logo, o passo é +1 em novembro e -1 nos demais meses.
+
+Em 0048E6C2, o Variant iniciado em var_B4 tem dado var_AC=1; o Variant iniciado em var_C4 tem dado var_BC=Len(arg_C). Logo, o índice inicial é 1 em novembro e Len(arg_C) nos demais meses.
+
+Assim, para uma cadeia de 12 caracteres:
+
+| Mês | var_68 inicial | var_200 passo | var_204 limite | Índices físicos gravados |
+|---|---:|---:|---:|---|
+| 1–10 e 12 | 12 | -1 | 1 | 11,10,9,8,7,6,5,4,3,2,1,0 |
+| 11 | 1 | +1 | 12 | 0,1,2,3,4,5,6,7,8,9,10,11 |
+
+O laço preenche as 12 posições da matriz, em ordem inversa nos meses comuns e em ordem crescente em novembro. As conclusões de R50 e R51 sobre apenas duas/três posições preenchidas e zeros nas demais estão erradas.
+
+### 14.2 Correção da atualização cíclica de var_7C
+
+Em 0048E7C5–0048E81D, o Variant iniciado em var_B4 tem dado var_AC=var_7C+1; o Variant iniciado em var_C4 tem dado var_BC=2. A condição é var_7C<9. Portanto IIf(var_7C<9, var_7C+1, 2): incrementa até 9 e depois retorna a 2. A linha de R49 que indicava dois braços iguais a 2 também estava incorreta.
+
+### 14.3 Recálculo para 000101070406 (mês 04)
+
+A primeira transformação e Modulo11 previamente calculados não mudam:
+- Entrada: 000101070406.
+- Primeira transformação: 456880193852.
+- Soma ponderada Modulo11: 273; resto 9; dígito de controle 2.
+
+Para mês 04, o laço começa em var_68=12 e desce até 1. var_7C começa em 2. As gravações (índice físico, valor) são: (11,2), (10,3), (9,4), (8,5), (7,6), (6,7), (5,8), (4,9), (3,2), (2,3), (1,4), (0,5).
+
+- var_50 = [4,5,6,8,8,0,1,9,3,8,5,2].
+- var_34 em ordem de índice = [5,4,3,2,9,8,7,6,5,4,3,2].
+- Produtos = [20,20,18,16,72,0,7,54,15,32,15,4].
+- Último dígito dos produtos = 008620745254.
+- Redução em pares: 0+0→0; 8+6→4; 2+0→2; 7+4→1; 5+2→7; 5+4→9.
+
+Resultado aritmético corrigido para essa entrada: 042179.
+
+### 14.4 Estado de validação
+
+042179 é o resultado do recálculo estático com os parâmetros de matriz corrigidos; ainda não foi confirmado por execução do binário nem por tentativa aceita. O resultado anterior 520000 deve ser descartado. Antes de afirmar a senha válida, é necessário comparar a implementação independente com o executável/runtime ou obter outro vetor de teste conhecido.
