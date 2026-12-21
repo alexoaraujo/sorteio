@@ -72,7 +72,7 @@ O objeto `var_19C` é o Recordset criado em `Proc_8_0` e configurado com os memb
 O mapeamento de `ADODB.Recordset15` é:
 
 - `0x100` = `put_Collect(Index, Value)`.
-- `0xAC` = `Update()`.
+- `0xAC` = `Update(Fields, Values)`; o binário passa dois Variants `VT_ERROR` (`0x80020004`, `DISP_E_PARAMNOTFOUND`), isto é, omite os dois argumentos opcionais.
 
 O padrão dos blocos confirma a ordem dos parâmetros: são preparados dois Variants de 16 bytes (índice e valor), depois o ponteiro `this` do Recordset é empilhado e a chamada é feita em `[vtable+0x100]`. Os índices literais visíveis incluem `"Chave"` e `"ULTIMO"`. No caminho de inicialização, o par é `Index="Chave"`, `Value="Cd_Meta"`; nos caminhos de manutenção, o índice é `"ULTIMO"` e o valor é a cadeia calculada/criptografada pelo fluxo. Em seguida, `[vtable+0xAC]` chama `Update()` para gravar as alterações da linha atual.
 
@@ -81,7 +81,7 @@ Chamadas mapeadas no procedimento:
 - `put_Collect` (`0x100`): 13 call sites, de `0048A1BB` até `0048CD3D`.
 - `Update` (`0xAC`): `0048B406`, `0048C233` e `0048CE64`.
 
-O mapeamento local `COM_VTABLE_SLOT_MAP.csv` foi atualizado com as duas entradas e os call sites observados.
+O mapeamento local `COM_VTABLE_SLOT_MAP.csv` foi atualizado com as duas entradas e os call sites observados. O contrato da interface `Recordset15` confirma IID `0000050E-0000-0010-8000-00AA006D2EA4`; contando os métodos herdados de `IUnknown`/`IDispatch` e os membros de `Recordset15`, os offsets são `Update=0xAC` e `put_Collect=0x100`.
 
 ## 5. Resultado funcional desta etapa
 
@@ -99,3 +99,8 @@ A documentação ADO confirma que `Recordset.Update` grava as alterações da li
 
 - Microsoft Learn — Recordset object (ADO): https://learn.microsoft.com/en-us/office/client-developer/access/desktop-database-reference/recordset-object-ado
 - MinGW ADO compatibility header — Recordset15 vtable, `get_Collect`/`put_Collect`: https://third-party-mirror.googlesource.com/mingw-w64/%2B/1f56b42e08fb513ad1bb3b0fbb12c64700966de3/mingw-w64-headers/include/adoint_backcompat.h
+
+
+## Correção ABI do método Update
+
+A assinatura da interface `Recordset15` é `Update(VARIANT Fields, VARIANT Values)`, não um método sem parâmetros na ABI COM. Antes das chamadas em `0048B406`, `0048C233` e `0048CE64`, o código prepara dois Variants `VT_ERROR` com valor `0x80020004` (`DISP_E_PARAMNOTFOUND`) e então invoca o slot `0xAC`. Portanto, os dois argumentos opcionais são explicitamente omitidos pelo padrão Automation, e a atualização aplica as alterações já pendentes na linha atual. A interface e a ordem dos membros podem ser conferidas no cabeçalho ADO compatível, linhas 2085–2145: https://third-party-mirror.googlesource.com/mingw-w64/%2B/1f56b42e08fb513ad1bb3b0fbb12c64700966de3/mingw-w64-headers/include/adoint_backcompat.h.
