@@ -415,3 +415,35 @@ Na rotina em torno de `004B8417`, o programa resolve dinamicamente o nome de mem
 ### Próxima investigação
 
 Rastrear todos os stores para `004DC284` e `004DC288`, além dos consumidores de `004DC188`, e identificar o construtor/loader que inicializa os valores temporais. Priorizar os caminhos de inicialização do formulário e da configuração de rodada, sem executar brute force enquanto o caminho de dados da senha não estiver fechado.
+
+
+## REV46 — inventário de referências cruzadas dos globais temporais (2026-12-21)
+
+Foi feita varredura byte a byte do PE por referências absolutas aos endereços 004DC284, 004DC288 e 004DC188. O inventário confirma que 004DC188 continua restrito, no código nativo localizado, à construção em 0048A83A e à passagem para GeraSenhaMetaNEW em 0048D78C. Não apareceu uma segunda cadeia independente que justifique tratá-lo como buffer temporal global.
+
+### Referências de 004DC284 / 004DC288
+
+- 004B7827 e 004B7858: o timer grava em 004DC284 o resultado de DateAdd("s", 1#, var_2C).
+- 004B78B2: há outro bloco no mesmo timer que prepara a mesma global como destino de conversão/atribuição temporal; a semântica final deve ser lida com o restante do bloco, não classificada como inicialização independente.
+- 004B7D68: outro store fstp real8 em 004DC284, dentro do handler tmrHora_Timer (004B7C50). Isso prova que o valor também é atualizado por um segundo timer.
+- 004B7E03 e 004B7E3C: o handler tmrHora_Timer prepara 004DC284 como argumento de operações de data/hora; não são stores do global.
+- 004B3DAF e 004B3DB8: código do evento cmdProgramacao_UnknownEvent_9 copia os globais para campos do objeto ([eax+44h] e [edx+48h]). É propagação, não origem.
+- 004B853F, 004B8565 e 004B8596: a rotina que acessa o membro Dt copia 004DC284 e 004DC288 para temporários e os compara.
+- 004B8F09, 004B8DA7 e 004B861C: tmrIniSorteio_Timer lê ambos os globais para cálculos temporais.
+- 004B9E84 e 004BA135: tmrSorteio_Timer também lê os dois globais e os transfere para campos do objeto/temporários.
+- 004D6DFC: Proc_15_46_4D6DA0 lê os dois valores para alimentar operações subsequentes.
+
+### Papel de Proc_15_46_4D6DA0
+
+O corpo de Proc_15_46_4D6DA0 (004D6DA0) chama Proc_14_3_4A4860 e Proc_14_5_4A7190 passando referências aos globais temporais. A rotina segue manipulando controles/objetos do formulário e membros de programação/rodada, incluindo ID_Programacao e Cd_Rodada. Portanto, é um integrador de estado visual/da programação que consome os horários; não há evidência suficiente de que seja o inicializador primário dos dois valores.
+
+### Conclusão da REV46
+
+- Confirmado: 004DC284 possui pelo menos dois pontos de atualização temporizada: tmrRelogio_Timer e tmrHora_Timer.
+- Confirmado: 004DC288 é consumido em conjunto com 004DC284 por timers e rotinas de programação/rodada.
+- Confirmado: cmdProgramacao_UnknownEvent_9 propaga ambos para campos de objeto.
+- Confirmado: Proc_15_46_4D6DA0 é consumidor/integrador e não pode ser declarado como origem dos valores.
+- Pendente: stores iniciais de 004DC288, inicialização antes da primeira execução dos timers, origem concreta do getter virtual [vtable+314h], e vínculo entre esse getter e o membro Dt.
+- Pendente: verificar se os dois valores temporais são entradas de GeraSenhaMetaNEW; os xrefs atuais não demonstram esse vínculo.
+
+A investigação da senha permanece sem brute force: os parâmetros de data/hora, a normalização numérica e a coerção VB6 ainda precisam ser determinados com exatidão.
