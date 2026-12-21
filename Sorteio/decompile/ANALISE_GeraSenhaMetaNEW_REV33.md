@@ -713,3 +713,26 @@ O tipo de origem é, portanto, VT_DATE nos dois cálculos; não é uma data text
 
 ### Evidência de endereços IAT
 - `00401380` = ordinal 545; `0040108C` = ordinal 553; `00401364` = ordinal 619; `00401374` = ordinal 650 (`Format$`). Os endereços foram obtidos pela tabela de importação do próprio executável.
+
+
+## REV57 — Contrato de saída ByRef e concatenação para 004DC188
+
+### Saída real da rotina auxiliar
+O epílogo nativo de `Proc_8_4_48F4B0` em `0048F813–0048F840` lê o ponteiro recebido em `[ebp+08h]` e copia quatro DWORDs consecutivos do Variant local `[ebp-D0h..ebp-DCh]` para os offsets 0, 4, 8 e 12 do destino. Isso confirma que `arg_8` é um destino ByRef de Variant (estrutura de 16 bytes), e não um simples buffer BSTR nem um parâmetro de entrada.
+
+No caminho normal, `0048F57C` chama o runtime ordinal 650 (`Format$`) e guarda o BSTR retornado; `0048F589–0048F592` passa o Variant temporário com tag VT_BSTR pelo helper `__vbaVarMove` (`IAT 00401028`) para o Variant de saída local. O epílogo copia esse Variant completo para o destino do chamador. Portanto, os dois callsites recebem resultados Variant contendo a string formatada.
+
+### Encadeamento de concatenação no chamador
+Após as duas chamadas:
+- O primeiro `__vbaVarCat` (`IAT 0040126C`) prepara destino em `[ebp-9Ch]`, com operandos apontados por `[ebp-7Ch]` (resultado da formatação do mês) e `[ebp-8Ch]` (outro Variant temporário já existente no procedimento).
+- O segundo `__vbaVarCat` prepara destino em `[ebp-DCh]`, combinando `[ebp-CCh]` (resultado da formatação do ano) com o resultado do primeiro `VarCat`.
+- `0048A830–0048A843` move o resultado Variant para a BSTR global `004DC188` usando `__vbaStrVarMove` (`IAT 00401040`) e `__vbaStrMove` (`IAT 00401358`).
+
+### O que está fechado e o que não está
+- Fechado: ambos os resultados `Format$` são retornados como Variant/BSTR por argumento ByRef; são concatenados por duas operações `__vbaVarCat`; o resultado final é movido para `004DC188`, que alimenta `GeraSenhaMetaNEW`.
+- A composição tem um terceiro operando Variant `[ebp-8Ch]` além dos componentes mês e ano. Não é correto reduzir a cadeia a uma concatenação simples `MM & AA` sem rastrear esse temporário.
+- `[ebp-8Ch]` é um Variant local do mesmo procedimento e participa também da preparação anterior do valor `Ultimo`; o seu conteúdo final exato no instante da concatenação precisa ser confirmado seguindo as atribuições/cópias entre `0048A4A6` e `0048A815`.
+- O conteúdo textual produzido por `Format$(Month(data),"MM")` e `Format$(Right$(Year(data),2),"MM")` continua não validado contra MSVBVM60. A tag VT_BSTR do resultado de Format$ é confirmada, mas isso não determina o texto do BSTR.
+
+### Próxima verificação
+Rastrear a cadeia de atribuições de `[ebp-8Ch]` e identificar se o segmento adicional é literal, derivado de `Ultimo` ou valor transformado; em paralelo, fechar a semântica do runtime `Format$` para os dois subtipos de entrada. Só então registrar a expressão exata que produz `004DC188`.
