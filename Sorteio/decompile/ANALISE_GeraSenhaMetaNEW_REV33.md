@@ -598,3 +598,15 @@ A conexão temporal com a entrada da senha está agora comprovada estaticamente.
 1. Reconstruir integralmente a pilha de argumentos nos dois callsites de `Proc_8_4_48F4B0` (`0048A7DB` e `0048A7FE`).
 2. Resolver a coerção Variant e o contrato do runtime para os parâmetros de `String$` e `Format$` nessa versão do MSVBVM60.
 3. Só então fechar o valor textual de `004DC188` e prosseguir para a fórmula matemática de `GeraSenhaMetaNEW`.
+
+
+## REV52 — Identificação dos exports runtime usados pela rotina auxiliar
+
+A tabela pública de exports do `MSVBVM60.DLL` permitiu resolver os dois ordinais que aparecem no corpo nativo de `Proc_8_4_48F4B0`:
+
+- IAT `00401234` importa ordinal 606, identificado como `rtcStringBstr`. É o runtime chamado no bloco reconstruído como `String$(word ptr [ecx], 8)`.
+- IAT `00401374` importa ordinal 650, identificado como `rtcBstrFromFormatVar`. É o runtime chamado no bloco reconstruído como `Format$(arg_C, 8)`.
+- A distinção é importante: o primeiro runtime constrói BSTR por repetição; o segundo produz BSTR a partir de valor Variant e parâmetro de formato. Não são chamadas a `StrZero`.
+- A identificação dos ordinais confirma a natureza das duas operações, mas não autoriza inferir que o inteiro 8 equivale à máscara `00000000`. É necessário decodificar a estrutura Variant passada e a assinatura/ordem de parâmetros da versão efetiva do runtime.
+
+Fonte de nomenclatura dos exports: STRONTIC xCyclopedia, tabela de exports do MSVBVM60, linhas que identificam `rtcBstrFromFormatVar = 650` e `rtcStringBstr = 606`.
