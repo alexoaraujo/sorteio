@@ -290,3 +290,40 @@ O decompilador corrompeu os argumentos da chamada `DateAdd` (inclusive a represe
 Confirmada a rotina que atualiza a global temporal: `tmrRelogio_Timer`. A origem imediata é um resultado de `DateAdd`; a origem de sua data-base e o intervalo/quantidade permanecem pendentes. A reconstrução de `Format$(...,8)` também ainda exige confirmar o conteúdo do Variant de formato e o resultado concreto no runtime VB6.
 
 Nenhuma senha foi calculada ou validada.
+
+
+## REV42 — confirmação nativa do incremento do relógio e limites da reconstrução (2026-12-21)
+
+### Evidência no código nativo de `tmrRelogio_Timer`
+
+Foi reextraído o PE `Sorteio.exe` (909.312 bytes) e convertido o RVA para offsets de arquivo, evitando depender apenas do pseudocódigo do decompilador. No bloco `004B7824–004B7860`, a sequência efetiva é:
+
+```asm
+004B7824  C7 45 88 84 C2 4D 00   mov [ebp-78h],004DC284
+004B782B  C7 45 80 07 40 00 00   mov [ebp-80h],004007h
+004B7833  8D 55 80               lea edx,[ebp-80h]
+004B7836  52                     push edx
+004B7837  68 00 00 F0 3F         push 1.0 (Double)
+004B783C  6A 00                  push 0
+004B783E  68 3C 89 41 00         push 0041893Ch
+004B7843  8D 45 C0               lea eax,[ebp-40h]
+004B7846  50                     push eax
+004B7847  FF 15 A0 10 40 00      call dword ptr [004010A0]
+004B784D  8D 4D C0               lea ecx,[ebp-40h]
+004B7850  FF 15 78 12 40 00      call dword ptr [00401278]
+004B7856  DD 1D 84 C2 4D 00      fstp qword ptr [004DC284]
+```
+
+O resultado da chamada é convertido/transferido e gravado como Double em `004DC284`. Isso confirma o papel de destino temporal do global. A instrução `push 1.0` é um argumento numérico efetivo da operação. O ponteiro `0041893C` e o helper `[004010A0]` ainda exigem resolução inequívoca da tabela de imports/descritor de strings para identificar a unidade de intervalo e a assinatura completa; por isso, não se registra como fato fechado que o incremento seja de um segundo, embora o procedimento também formate o valor como `HH:MM:SS`.
+
+### Origem de `var_2C`
+
+O pseudocódigo mostra `Set var_2C = var_2C` após chamadas COM de propriedade do objeto do formulário e desabilita o timer antes da atualização. Essa linha é uma reconstrução imperfeita de uma chamada de propriedade/Variant e não prova que `var_2C` seja `Now`, a data do sistema ou um valor constante. A data-base exata e a semântica de `0041893C` permanecem pendentes.
+
+### Conclusão operacional
+
+- Confirmado: `004DC284` recebe o resultado temporal da rotina chamada em `004B7847`.
+- Confirmado: o argumento numérico imediato é Double `1.0`.
+- Confirmado: o mesmo global é posteriormente formatado para exibição em `txtDt_Atual` com o padrão textual `HH:MM:SS`.
+- Não confirmado: unidade do intervalo, data-base inicial, e se o valor temporal usado por `GeraSenhaMetaNEW` é exatamente o mesmo estado exibido ao usuário em todos os fluxos.
+- Consequência: ainda não há base suficiente para brute force ou para afirmar uma senha mensal recuperada.
