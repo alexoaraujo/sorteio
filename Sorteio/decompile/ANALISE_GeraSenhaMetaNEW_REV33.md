@@ -120,3 +120,25 @@ O slot local passado à rotina é `[ebp-58h]` (deslocamento `A8h`), por endereç
 O corpo de `Proc_8_3_48DDD0` termina em `0048F36C` com saída de Sub e limpeza de runtime; não foi localizada no BAS uma atribuição inequívoca que associe o valor de retorno a `Ultimo`. A rotina executa duas chamadas a `Proc_8_5_48F850` (Modulo11), mas seus retornos e a cadeia de entrada ainda precisam ser rastreados no assembly, sem confiar nos pseudônimos de variáveis gerados pelo decompilador.
 
 **Estado REV36:** endereços do call site corrigidos; IAT de `00401040` e `00401358` identificada; conteúdo/origem efetiva do argumento `arg_C` continua pendente. Nenhuma senha foi validada ou recuperada nesta etapa.
+
+
+## REV37 — resolução dos argumentos de GeraSenhaMetaNEW
+
+A leitura da pilha no call site `0048D794` resolve a ambiguidade dos argumentos. Antes da chamada, a sequência é:
+
+```asm
+0048D78C  68 88 C1 4D 00       push 004DC188
+0048D791  8D 45 A8             lea eax,[ebp-58h]
+0048D794  50                   push eax
+0048D795  E8 37 06 00 00       call 0048DDD0
+```
+
+Como a chamada x86 empilha os argumentos da direita para a esquerda, no prólogo de `0048DDD0`:
+- `[ebp+08h]` recebe o endereço do slot local `[ebp-58h]` do chamador;
+- `[ebp+0Ch]` recebe o endereço global `004DC188`.
+
+O próprio assembly da rotina confirma que o valor em `[ebp+0Ch]` é usado como entrada: ele é copiado para um temporário e submetido a operações equivalentes a `Len`, `Mid$` e conversões numéricas. Portanto, a entrada textual efetiva de `GeraSenhaMetaNEW` é a string global `004DC188`, e não o slot local `[ebp-58h]`. O slot local é um argumento ByRef separado, provavelmente saída/retorno, embora a semântica final desse parâmetro ainda dependa da análise dos stores feitos pela rotina.
+
+A busca de referências absolutas a `004DC188` no executável encontrou dois locais relevantes: `0048A83A` (escrita/movimentação para a global via `__vbaStrMove`) e `0048D78C` (leitura/passagem como argumento). O pseudocódigo da rotina chamadora mostra que, imediatamente antes da região de escrita, ela calcula mês e ano a partir de `arg_10`, aplica `Proc_0048F4B0` a valores formatados e concatena strings. Isso sugere que a global é construída no fluxo de montagem de uma referência temporal, mas ainda não se deve afirmar seu formato ou conteúdo exato sem decodificar integralmente a sequência de concatenação e o destino de cada temporário.
+
+**Conclusão confirmada REV37:** a origem imediata do texto consumido por `GeraSenhaMetaNEW` é `004DC188`; a rotina chamadora constrói essa string pouco antes do call, na região `0048A7xx–0048A83A`, usando dados derivados de `arg_10` (mês/ano). A origem de `arg_10` e o conteúdo exato da string permanecem pendentes. Nenhuma senha foi validada nesta etapa.
