@@ -112,3 +112,19 @@ O chamador também prepara `"0107"` e chama `Proc_8_0` em `004AD7B5`. O valor de
 - Nenhum acesso ao banco de dados foi executado nesta etapa.
 - Nenhum workflow Ghidra/REA foi disparado.
 - Nenhum valor de franquia foi inventado ou presumido.
+
+## 7. Confirmação adicional da leitura ADO de Cd_Franquia
+
+O arquivo `decompiler/15_SORTEIO_EXE/03_CONTRATOS/COM_VTABLE_SLOT_MAP.csv` fornece correspondência de interface/slot para as duas chamadas do chamador:
+
+- `004AD684: call [eax+28h]` corresponde a `ADODB.Fields15.get_Item` (IID `00000506-0000-0010-8000-00AA006D2EA4`, slot `0x28`).
+- `004AD6E1: call [ecx+34h]` corresponde a `ADODB.Field20.get_Value` (IID `0000054C-0000-0010-8000-00AA006D2EA4`, slot `0x34`).
+
+O nome de campo é preparado em `004AD63A` por meio do ponteiro `0041C224`, identificado no fluxo como `Cd_Franquia`. A sequência é, portanto:
+1. obter `Fields("Cd_Franquia")`;
+2. obter `Field.Value`;
+3. converter o Variant retornado para inteiro em `004AD722–004AD726`;
+4. gravar o inteiro em `004DC280`.
+
+**Conclusão fortalecida:** `004DC280` é o identificador numérico de franquia lido do campo ADO `Cd_Franquia` do registro consultado pelo chamador. A interface/slots ADO estão identificados; o valor numérico efetivo depende dos dados retornados pelo banco em execução.
+
