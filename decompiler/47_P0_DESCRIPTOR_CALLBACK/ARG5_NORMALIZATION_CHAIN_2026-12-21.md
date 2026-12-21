@@ -121,7 +121,7 @@ A leitura dos bytes de `0x6610F080` inicialmente mostrou 44 DWORDs zerados no ar
 
 - `6604430A`: se o primeiro byte do identificador for `>= 0x2Bh`, retorna zero; para valores abaixo de `0x2Bh`, lê `cache[index]`.
 - `66008035`: percorre os índices `0..0x2A`, consulta a máscara de disponibilidade recebida no segundo argumento e, quando o cache está vazio, chama `66008109` com o índice e o descritor associado.
-- `66008109`: encaminha os parâmetros para `6600811E`; este aloca estrutura temporária e consulta uma interface/objeto para obter o valor de classificação.
+- `66008109`: encaminha os parâmetros para `6600811E`; este aloca uma estrutura temporária e executa chamadas indiretas; o contrato semântico dessas chamadas ainda não foi identificado.
 - `660080DD`: armazena o valor retornado em `0x6610F080[index]`.
 - `6600D639`: percorre a tabela e invalida entradas associadas a objetos conforme o tipo do objeto e o estado global; para tipos `0x20` e `0x13`, segue por um caminho separado.
 
