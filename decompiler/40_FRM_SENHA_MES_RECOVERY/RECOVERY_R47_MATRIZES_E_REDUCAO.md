@@ -62,8 +62,14 @@ Portanto, a forma estrutural demonstrada é:
 
 **Fechado nesta revisão:** dimensões observáveis do primeiro vetor; indexação zero-based de ambos; padrão de escrita do segundo vetor; multiplicação posicional; regra de redução dos produtos; regra de redução final por pares.
 
-**Ainda não fechado:** (a) ramo exato de `var_28` e a correspondência de cada braço dos três `rtcImmediateIf`; (b) valor efetivo de `var_74` para o mês; (c) arredondamento/conversão exata do caminho de ponto flutuante usado no teste de `var_28`; (d) os valores de entrada concretos `arg_C` e data SQL da execução que gerou o registro histórico. Não há base suficiente nesta etapa para publicar uma senha final calculada.
+**Ainda não fechado:** (a) ramo exato de `var_28` e a correspondência de cada braço dos três `rtcImmediateIf`; (b) o valor numérico concreto do mês da execução histórica (a origem de `var_74` no argumento já está identificada); (c) arredondamento/conversão exata do caminho de ponto flutuante usado no teste de `var_28`; (d) os valores de entrada concretos `arg_C` e data SQL da execução que gerou o registro histórico. Não há base suficiente nesta etapa para publicar uma senha final calculada.
 
 ## 6. Próxima verificação
 
 A próxima análise deve resolver a ABI/ordem dos argumentos de `rtcImmediateIf` nos call sites 0048E509, 0048E5D8, 0048E649, 0048E6C2 e 0048E81D, e rastrear a origem de `var_74` até o valor numérico do mês. Em paralelo, deve-se validar a conversão de ponto flutuante sem presumir arredondamento. Só então é correto implementar o gerador e comparar vetores de teste.
+
+## 7. Correção de proveniência de `var_74`
+
+A leitura direta do prólogo de `GeraSenhaMetaNEW` fecha a origem de `var_74`: em `0048DE61–0048DE9E`, a rotina executa `Mid$(arg_C, 9, 2)`, converte o resultado com `__vbaI2ErrVar` e grava o inteiro em `var_74`. Logo, `var_74` é o mês numérico codificado nas posições 9–10 de `arg_C`, e não um mês lido de outra fonte. As posições 11–12 são convertidas separadamente para `var_64` (ano de dois dígitos) em `0048DEC2–0048DF1A`.
+
+Isso elimina a pendência sobre a origem do mês; continua pendente apenas o valor efetivo usado na execução histórica e a normalização exata dos ramos de `rtcImmediateIf`.
