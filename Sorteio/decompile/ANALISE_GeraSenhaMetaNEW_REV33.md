@@ -923,3 +923,31 @@ A segunda chamada a `Proc_0048F4B0` continua comprovadamente produzindo um Varia
 ### Próxima pendência técnica
 
 Decompilar `Proc_004ADD10` (entrada em `004ADD10`) e identificar a origem de `var_B8` no chamador; depois rastrear as referências ao resultado anual `[ebp-0CCh]` fora da rotina e validar o BSTR da franquia com um registro real autorizado. A senha mensal permanece não recuperada/não validada.
+
+## REV64 — decomposição de Proc_004ADD10 (21/12/2026)
+
+### Identificação funcional confirmada
+
+A rotina nativa `004ADD10` termina em `004AE03C` e retorna com `ret 0Ch`, portanto recebe três argumentos. O BAS reconstruído identifica o núcleo executado em `004ADDBF` como:
+
+```vb
+var_30 = Format(arg_C, String(word ptr [ecx], 8))
+```
+
+O argumento em `[ebp+10h]` é tratado como Variant: o código nativo lê seu primeiro WORD (campo `vt`, tipo Variant) em `004ADD92–004ADD97`. A rotina prepara também um Variant BSTR cujo endereço de dados aponta para a literal `0041CCE8`; a leitura direta da área de strings do PE confirma que essa literal é **`Modulo11`**, não `0`. O Variant local é marcado com tipo `8` (`VT_BSTR`).
+
+Assim, a reconstrução funcional do núcleo é uma chamada de formatação cujo padrão é construído pela função VB6 `String`, usando a informação de tipo do terceiro argumento e a literal `Modulo11` como argumento-caractere. Como a função VB6 `String(number, character)` usa o primeiro caractere do argumento textual, o caractere-base é `M`. Para um terceiro argumento do tipo `VT_BSTR` (valor de tipo 8), o padrão produzido é, em princípio, `MMMMMMMM`; a saída de `Format` depende ainda do conteúdo e da coerção do segundo argumento. **Não é um preenchimento com zeros**, e não há evidência aqui de XOR/CRIPTO.
+
+### Consequência para a chamada de Cd_Franquia
+
+No caller `004AD634–004AD780`, o BAS registra a recuperação do campo `Cd_Franquia`, operações de acesso a objeto/Variant e, em seguida, `Proc_004ADD10(8, var_B8, var_44)`. Portanto, na chamada específica:
+
+- argumento 1 = literal numérica `8`;
+- argumento 2 = `var_B8`, valor submetido a `Format`;
+- argumento 3 = `var_44`, cujo tipo Variant determina a contagem usada na máscara.
+
+A rotina também contém tratamento de erro e uma rota alternativa que consulta `StrZero` na seção `Rotinas`; essa alternativa não deve ser confundida com o caminho principal de `Format`.
+
+### Limites ainda abertos
+
+O decompilado permite estabelecer a operação de formatação, mas ainda não prova o valor final produzido para `Cd_Franquia`: falta fechar, em nível nativo, qual propriedade/valor dos objetos ADO é colocado em `var_B8` e qual é o tipo efetivo de `var_44` na execução real. Não se deve assumir que `MMMMMMMM` é a máscara efetiva sem validar o tipo do Variant no caller e o resultado em runtime. A próxima análise deve mapear os stores para `var_B8` e `var_44` e os dois acessos COM em `004AD684` e `004AD6E1`.
