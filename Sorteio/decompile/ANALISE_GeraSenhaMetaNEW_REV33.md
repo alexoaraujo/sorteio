@@ -654,3 +654,33 @@ Fonte de nomenclatura dos exports: STRONTIC xCyclopedia, tabela de exports do MS
 1. Mapear os três ponteiros de argumento em cada chamada a `0048F4B0` diretamente a offsets de stack e subtipo Variant.
 2. Determinar se a saída `Format$` é escrita por ByRef em temporário separado ou se algum dos temporários do callsite é também reutilizado como entrada.
 3. Validar a conversão VB6 de BSTR numérico com formato `MM` contra o runtime MSVBVM60 (ou ambiente VB6 compatível), antes de reproduzir o resultado em Python.
+
+
+## REV55 — Mapeamento dos argumentos nativos nos callsites de formatação
+
+### Convenção de chamada confirmada
+A inspeção dos bytes em 0048A7B0–0048A830 confirma que os argumentos são preparados em ordem reversa: terceiro, segundo, primeiro; a rotina 0048F4B0 os recebe em [ebp+10h], [ebp+0Ch] e [ebp+08h], respectivamente.
+
+### Callsite do mês — chamada em 0048A7DB
+Imediatamente antes do call 0048F4B0, o chamador executa:
+- push [ebp-190h]: terceiro argumento; o WORD apontado contém 2.
+- push [ebp-6Ch]: segundo argumento; endereço do Variant que será passado a Format$ (entrada arg_C da auxiliar).
+- push [ebp-7Ch]: primeiro argumento; endereço do temporário/destino associado à saída da auxiliar (arg_8).
+Assim, dentro da auxiliar: arg_8 aponta para [ebp-7Ch] do chamador; arg_C aponta para [ebp-6Ch]; arg_10 aponta para o WORD em [ebp-190h].
+
+### Callsite do ano — chamada em 0048A7FE
+A preparação nativa é análoga:
+- push [ebp-174h]: terceiro argumento; WORD com valor 2.
+- push [ebp-0BCh]: segundo argumento; Variant de entrada de Format$.
+- push [ebp-0CCh]: primeiro argumento; temporário/destino associado à saída.
+Dentro da auxiliar: arg_8 aponta para [ebp-0CCh]; arg_C aponta para [ebp-0BCh]; arg_10 aponta para o WORD em [ebp-174h].
+
+### Consequências e limites
+- O comprimento 2 não é inferido apenas do pseudocódigo: os dois WORDs são inicializados por mov word ptr [...],2 antes das chamadas.
+- O valor entregue a Format$ não é o próprio WORD de comprimento; é o Variant apontado pelo segundo argumento.
+- Os destinos de saída são temporários separados dos Variants de entrada em ambos os callsites. Isso elimina a hipótese de que o ponteiro do primeiro argumento seja o mesmo endereço local passado como segundo argumento.
+- A rotina auxiliar monta a máscara por String$ e invoca Format$ com o Variant de entrada. A sequência de limpeza/movimentação de temporários no restante da auxiliar é compatível com gestão de BSTR/Variant do VB6; não é suficiente, isoladamente, para provar o subtipo interno do Variant do chamador.
+- Ainda não fechado: os subtipos VT_* efetivos em [ebp-6Ch] e [ebp-0BCh], o texto BSTR final copiado para cada destino, e a concatenação resultante em 004DC188. Para isso, é necessário rastrear as gravações/VariantCopy que inicializam esses dois Variants e confirmar o contrato ByRef no bloco final da auxiliar/runtime.
+
+### Próxima etapa
+Rastrear para trás as inicializações dos Variants do chamador em [ebp-6Ch] e [ebp-0BCh], incluindo tags VT_I2, VT_I4, VT_BSTR ou VT_DATE, e rastrear para frente a cópia final para os destinos [ebp-7Ch] e [ebp-0CCh]. Só então simular a coerção/saída do Format$(valor, "MM") no runtime VB6.
