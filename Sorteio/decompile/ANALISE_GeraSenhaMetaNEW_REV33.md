@@ -736,3 +736,29 @@ Após as duas chamadas:
 
 ### Próxima verificação
 Rastrear a cadeia de atribuições de `[ebp-8Ch]` e identificar se o segmento adicional é literal, derivado de `Ultimo` ou valor transformado; em paralelo, fechar a semântica do runtime `Format$` para os dois subtipos de entrada. Só então registrar a expressão exata que produz `004DC188`.
+
+
+## REV58 — Correção do papel de [ebp-8Ch] e revisão da concatenação
+
+### Correção explícita de REV57
+A inspeção do assembly bruto em `0048A7A1–0048A843` demonstra que a interpretação anterior de `[ebp-8Ch]` como terceiro segmento independente relacionado a `Ultimo` estava incorreta.
+
+- `0048A7A1–0048A7B2`: o chamador carrega os ponteiros dos argumentos do helper e chama o runtime em `00401084`.
+- `0048A7B3–0048A7B8`: o retorno/Variant movido é gravado em `[ebp-84h]`.
+- `0048A7B9–0048A7C2`: grava `8` em `[ebp-8Ch]`, o descritor `VT_BSTR` do Variant que começa em `[ebp-8Ch]`; o payload está em `[ebp-84h]`.
+- Portanto, `[ebp-8Ch]` é o cabeçalho de tipo do Variant associado ao BSTR da primeira formatação, e não uma string autônoma nem um terceiro componente de `Ultimo`.
+
+### Segundo resultado e operações de concatenação
+- A segunda chamada `0048A7FE` recebe o endereço `[ebp-0CCh]` como destino ByRef e `[ebp-0BCh]` como Variant de entrada; o resultado é mantido em um Variant separado.
+- `0048A803–0048A81A` prepara e executa uma chamada ao runtime `0040126C` (VarCat), com destino em `[ebp-64h]` e dois operandos temporários apontados por `[ebp-84h]` e `[ebp-74h]`.
+- `0048A81B–0048A843` prepara outra chamada a `VarCat` e move o resultado final para a BSTR global `004DC188`.
+- Os offsets usados pelo código nativo mostram que `[ebp-74h]` é um segundo Variant/operando efetivo da primeira concatenação; não há evidência suficiente para identificá-lo como `Ultimo` ou como separador literal. Atribuição exata do seu payload continua pendente.
+
+### Estado corrigido
+- Confirmado: o Variant em `[ebp-8Ch]` é `VT_BSTR` e contém o resultado textual da primeira formatação, com payload em `[ebp-84h]`.
+- Confirmado: há duas operações `VarCat` em sequência antes da gravação de `004DC188`.
+- Corrigido: não usar `[ebp-8Ch]` como evidência de um terceiro segmento derivado de `Ultimo`.
+- Pendente: decodificar a preparação/identidade do Variant em `[ebp-74h]`, mapear o segundo resultado formatado no segundo `VarCat` e determinar a ordem exata dos operandos sem depender dos nomes de variáveis do pseudocódigo.
+
+### Próxima etapa
+Rastrear o ciclo de vida de `[ebp-74h]` desde o prólogo e as atribuições anteriores, e decodificar os argumentos reais das duas chamadas `VarCat` no chamador. Depois, validar a coerção de `Format$` para o valor Month e para o BSTR `Right$(Year(...),2)`.
