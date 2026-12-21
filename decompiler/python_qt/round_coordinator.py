@@ -1,9 +1,18 @@
 """Controlador de domínio; autorização real é dependência obrigatória."""
 from __future__ import annotations
+
 from dataclasses import dataclass, field
 from threading import RLock
-from .ports_v2 import AuthorizationPort, ClockPort, RoundRepository
-from .sorteio_domain import DrawCommand, DrawResult, RoundEvent, RoundState, RoundStateMachine
+
+from .ports import AuthorizationPort, ClockPort, RoundRepository
+from .sorteio_domain import (
+    DrawCommand,
+    DrawResult,
+    RoundEvent,
+    RoundState,
+    RoundStateMachine,
+)
+
 
 @dataclass
 class RoundCoordinator:
@@ -20,6 +29,7 @@ class RoundCoordinator:
 
     def start(self, franchise_id: int, schedule_id: int) -> int:
         with self._lock:
+            # A validação legítima precede qualquer mutação ou escrita.
             self.authorization.require_authorized(franchise_id, self.clock.server_now())
             self.machine.apply(RoundEvent.START_REQUESTED)
             try:
