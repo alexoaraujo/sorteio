@@ -1,0 +1,69 @@
+# RECOVERY R47 — dimensões, indexação e trilha das duas matrizes de GeraSenhaMetaNEW
+
+Data: 2026-12-21  
+Alvo: `Sorteio.exe`, PE32 x86, `GeraSenhaMetaNEW` em `0048DDD0`  
+Fontes primárias: `decompiler/vb decompiler/REFERENCIAS/02_CODIGO_RECUPERADO/basSenhaMes.bas` e `decompiler/vb decompiler/REFERENCIAS/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_A_2.txt`, trechos 0048E2C9–0048F116.
+
+## 1. Primeira matriz: vetor de dígitos transformados
+
+Em `0048E2C9–0048E3F6`:
+
+- `Len(arg_C)` é convertido para inteiro de 16 bits e guardado em `var_1FC`.
+- O índice `var_68) inicia em 1 e percorre até `var_1FC), incrementando de 1.
+- `rtcMidCharVar(arg_C, var_68, 1)` extrai cada caractere.
+- O caractere passa por `__vbaStrVarVal`, `rtcR8ValFromBstr` e `__vbaFpI2`.
+- O inteiro de 16 bits resultante é gravado em `[var_50 + (var_68 - 1) * 2]`.
+
+Conclusão demonstrada: `var_50` é um vetor zero-based com exatamente `Len(arg_C)` elementos; para a entrada de 12 caracteres são 12 elementos, índices 0 a 11. Cada elemento é o valor numérico de um caractere da cadeia após a primeira transformação da rotina. Como a entrada normal é composta por dígitos, a conversão de texto para número não introduz ambiguidade de separador decimal nesse ponto.
+
+## 2. Construção da segunda matriz
+
+Em `0048E407–0048E862`:
+
+- `var_7C` recebe inicialmente `var_6C`, que é o dígito de controle retornado por `Modulo11` (com a correção 1→2 feita em `0048E2AE–0048E2BC`).
+- `var_28` é um booleano calculado antes do preenchimento, por uma comparação envolvendo `var_74` e divisão por 11. A expressão numérica completa ainda exige fixar a semântica de `__vbaFPInt`/comparação e a ordem dos argumentos de `rtcImmediateIf`.
+- `var_200` é selecionado condicionalmente entre -1 e +1.
+- `var_204` é selecionado condicionalmente entre 2 e 3 (o fluxo de argumentos do helper ainda está sendo normalizado; não atribuir qual ramo corresponde a cada valor sem a ABI validada).
+- `var_68` recebe um valor condicional de 1 ou 2.
+- O laço `0048E725–0048E862` avança `var_68 = var_68 + var_200`; a comparação com `var_204` determina o término.
+- Em cada iteração, grava `var_7C` em `[var_34 + (var_68 - 1) * 2]`.
+- Depois incrementa `var_7C`; se `var_7C < 9`, mantém o incremento, senão reinicia em 2. A condição e o IIf estão em `0048E7B1–0048E830`.
+
+O vetor `var_34` usa os mesmos slots de índice zero-based e o mesmo limite de segurança de 20 elementos que o primeiro vetor. O número de slots efetivamente escritos depende do ramo selecionado por `var_28`; a listagem atual não autoriza reduzir isso a uma matriz fixa constante sem resolver o IIf.
+
+## 3. Produto elemento a elemento e cadeia intermediária
+
+Em `0048E867–0048E9EC`:
+
+- `var_78` começa como cadeia vazia.
+- O laço percorre `Len(arg_C)` posições, com índice de 1 a 12 para a entrada usual.
+- Para cada posição, carrega `var_50[i-1]` e `var_34[i-1]`, multiplica como inteiro de 16 bits (`imul cx, [esi+eax*2]`).
+- O produto passa por `rtcRightCharVar(..., 1)`: só o último caractere decimal do produto é concatenado em `var_78`.
+- A concatenação usa `__vbaVarCat`, seguida de `__vbaStrVarMove` e `__vbaStrMove`.
+
+A multiplicação é posicional, não uma soma matricial: `var_78[i]` recebe o último dígito decimal de `var_50[i-1] * var_34[i-1]`. O código também contém desvio de overflow para o handler VB6.
+
+## 4. Redução final por pares
+
+Em `0048EA07–0048F0F0`, a rotina consome `var_78` em pares adjacentes. Para cada par, converte os dois caracteres em números, soma-os, extrai o último dígito decimal da soma e concatena esse dígito ao acumulador `var_24`. A cadeia acumulada é transferida para o Variant de retorno em `0048F0F7–0048F116`.
+
+Portanto, a forma estrutural demonstrada é:
+
+1. cadeia inicial de 12 dígitos;
+2. transformação sequencial por contador dependente do mês;
+3. dígito Modulo11 (com substituição 1→2);
+4. vetor numérico `var_50`;
+5. vetor posicional `var_34`, dependente de parâmetros derivados do mês e do dígito de controle;
+6. produto posição a posição, mantendo apenas o último dígito decimal;
+7. soma de dígitos em pares, mantendo apenas o último dígito decimal;
+8. BSTR final retornada.
+
+## 5. O que esta etapa fecha e o que permanece aberto
+
+**Fechado nesta revisão:** dimensões observáveis do primeiro vetor; indexação zero-based de ambos; padrão de escrita do segundo vetor; multiplicação posicional; regra de redução dos produtos; regra de redução final por pares.
+
+**Ainda não fechado:** (a) ramo exato de `var_28` e a correspondência de cada braço dos três `rtcImmediateIf`; (b) valor efetivo de `var_74` para o mês; (c) arredondamento/conversão exata do caminho de ponto flutuante usado no teste de `var_28`; (d) os valores de entrada concretos `arg_C` e data SQL da execução que gerou o registro histórico. Não há base suficiente nesta etapa para publicar uma senha final calculada.
+
+## 6. Próxima verificação
+
+A próxima análise deve resolver a ABI/ordem dos argumentos de `rtcImmediateIf` nos call sites 0048E509, 0048E5D8, 0048E649, 0048E6C2 e 0048E81D, e rastrear a origem de `var_74` até o valor numérico do mês. Em paralelo, deve-se validar a conversão de ponto flutuante sem presumir arredondamento. Só então é correto implementar o gerador e comparar vetores de teste.
