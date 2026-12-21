@@ -316,3 +316,38 @@ Resultado aritmético corrigido para essa entrada: 042179.
 ### 14.4 Estado de validação
 
 042179 é o resultado do recálculo estático com os parâmetros de matriz corrigidos; ainda não foi confirmado por execução do binário nem por tentativa aceita. O resultado anterior 520000 deve ser descartado. Antes de afirmar a senha válida, é necessário comparar a implementação independente com o executável/runtime ou obter outro vetor de teste conhecido.
+## 15. R54 — causa provável da rejeição: data de entrada do gerador foi presumida incorretamente
+
+A leitura do bloco 0048A740–0048A83E mostra que o sufixo mês/ano entregue ao gerador não é copiado dos dois últimos segmentos de ULTIMO. O procedimento usa arg_10 como data corrente, extrai Month(arg_10) e Year(arg_10), aplica Right$(Year,2), formata ambos com largura 2 e concatena o resultado a arg_8 + arg_C. O BSTR final é gravado em 004DC188.
+
+Sequência de instruções:
+- 0048A740–0048A75E: rtcGetMonthOfYear(arg_10) → var_6C.
+- 0048A764–0048A785: rtcGetYear(arg_10) → var_AC.
+- 0048A78B–0048A79B: Right$(Year, 2) → var_BC.
+- 0048A7A1–0048A7AD: concatena arg_8 + arg_C.
+- 0048A7C3–0048A7FE: Proc_8_4_48F4B0 formata mês e ano com dois dígitos.
+- 0048A803–0048A83E: concatena os quatro segmentos e grava a cadeia em 004DC188.
+- 0048D78B–0048D794: Proc_8_2 chama GeraSenhaMetaNEW passando 004DC188.
+
+Portanto, o ULTIMO decifrado |q~e|p~c|u|w → 0001 / 0107 / 04 / 06 fornece os segmentos de identificação e a data persistida para a comparação temporal; os bytes 04/06 não provam que o gerador foi chamado com mês 04 e ano 06. O gerador usa o mês e ano do arg_10 corrente, obtido pelo caminho SQL getDate já rastreado no chamador.
+
+Isso explica por que tanto 520000 (calculado com mês/ano 04/06 sob a antiga matriz parcial) quanto 042179 (calculado com a matriz completa, mas ainda usando mês/ano 04/06) podem falhar: ambos dependem de uma data de entrada que não foi demonstrada. A correção de matriz R53 continua válida para a interpretação estática do laço, mas o resultado numérico 042179 é apenas condicional a arg_10 = abril/2006.
+
+### 15.1 Regra de montagem comprovada
+
+Para os segmentos de identificação aceitos pelo ULTIMO fornecido, a cadeia entregue ao gerador tem a forma:
+
+00010107 + MM(arg_10) + Right$(YYYY(arg_10),2)
+
+onde MM é Format$(Month(arg_10), "00") e o ano usa os dois últimos dígitos após Format$(..., "00"). Exemplos de forma, não de senha validada:
+- Se arg_10 = 2006-04-xx, entrada = 000101070406.
+- Se arg_10 = 2004-04-xx, entrada = 000101070404.
+- Se arg_10 = 2026-12-xx, entrada = 000101071226.
+
+### 15.2 Resultado condicional para o cenário de backup
+
+O nome dbBingo_db_200404130430.bak sugere um backup em 2004-04-13 04:30, mas o nome do arquivo não comprova que SQL Server devolvia essa data em uma execução específica. Se — e somente se — arg_10 era abril/2004, a cadeia seria 000101070404. A reprodução aritmética estática dessa entrada, usando a matriz corrigida, resulta em 600115. Este valor também é condicional e não deve ser apresentado como senha confirmada.
+
+### 15.3 Próxima prova necessária
+
+A variável crítica que falta é o valor efetivo de arg_10 (SQL GETDATE) na execução em que a senha foi solicitada. O backup filename não substitui esse dado. Para concluir sem adivinhação, obter a data/hora do SQL Server no ambiente em que a tela foi acionada ou um log/registro de execução que contenha o valor de getDate. Com essa data, a cadeia de 12 dígitos e a saída do gerador ficam determinadas pelo caminho já reconstruído.
