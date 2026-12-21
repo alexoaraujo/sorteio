@@ -1,0 +1,118 @@
+"""Modelo de domínio independente de Qt/SQL para migração do Sorteio.
+
+Este módulo não implementa sorteio aleatório, autenticação/licenciamento,
+nem executa SQL. A autorização deve ser fornecida por um serviço legítimo
+externo antes de permitir o início de uma rodada.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime
+from decimal import Decimal
+from enum import Enum, auto
+from typing import Optional
+from uuid import UUID
+
+
+class RoundState(Enum):
+    WAITING_CONFIGURATION = auto()
+    READY = auto()
+    PREPARING = auto()
+    WAITING_SCHEDULE = auto()
+    COUNTDOWN = auto()
+    DRAWING = auto()
+    PAUSED = auto()
+    CANCELLING = auto()
+    FINALIZING = auto()
+    FINISHED = auto()
+    ERROR = auto()
+
+
+class RoundEvent(Enum):
+    CONFIGURATION_LOADED = auto()
+    START_REQUESTED = auto()
+    ROUND_PREPARED = auto()
+    SCHEDULE_REACHED = auto()
+    DRAW_CONFIRMED = auto()
+    PAUSE_CONFIRMED = auto()
+    RESUME_CONFIRMED = auto()
+    CANCEL_REQUESTED = auto()
+    CANCEL_CONFIRMED = auto()
+    DRAW_FINISHED = auto()
+    FINALIZATION_CONFIRMED = auto()
+    FAILED = auto()
+
+
+class InvalidTransition(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class RoundContext:
+    round_id: Optional[int] = None
+    scheduled_at: Optional[datetime] = None
+    server_now: Optional[datetime] = None
+    ticket_price: Decimal = Decimal("0.00")
+    accumulated_prize: Decimal = Decimal("0.00")
+    correlation_id: UUID = field(default_factory=__import__("uuid").uuid4)
+
+
+_TRANSITIONS = {
+    (RoundState.WAITING_CONFIGURATION, RoundEvent.CONFIGURATION_LOADED): RoundState.READY,
+    (RoundState.READY, RoundEvent.START_REQUESTED): RoundState.PREPARING,
+    (RoundState.PREPARING, RoundEvent.ROUND_PREPARED): RoundState.WAITING_SCHEDULE,
+    (RoundState.WAITING_SCHEDULE, RoundEvent.SCHEDULE_REACHED): RoundState.COUNTDOWN,
+    (RoundState.COUNTDOWN, RoundEvent.DRAW_CONFIRMED): RoundState.DRAWING,
+    (RoundState.DRAWING, RoundEvent.PAUSE_CONFIRMED): RoundState.PAUSED,
+    (RoundState.PAUSED, RoundEvent.RESUME_CONFIRMED): RoundState.DRAWING,
+    (RoundState.DRAWING, RoundEvent.CANCEL_REQUESTED): RoundState.CANCELLING,
+    (RoundState.PAUSED, RoundEvent.CANCEL_REQUESTED): RoundState.CANCELLING,
+    (RoundState.CANCELLING, RoundEvent.CANCEL_CONFIRMED): RoundState.FINISHED,
+    (RoundState.DRAWING, RoundEvent.DRAW_FINISHED): RoundState.FINALIZING,
+    (RoundState.FINALIZING, RoundEvent.FINALIZATION_CONFIRMED): RoundState.FINISHED,
+}
+
+
+@dataclass
+class RoundStateMachine:
+    state: RoundState = RoundState.WAITING_CONFIGURATION
+    history: list[tuple[RoundState, RoundEvent, RoundState]] = field(default_factory=list)
+
+    def apply(self, event: RoundEvent) -> RoundState:
+        if event is RoundEvent.FAILED:
+            if self.state in (RoundState.FINISHED, RoundState.WAITING_CONFIGURATION):
+                raise InvalidTransition(f"Falha não permitida no estado {self.state.name}")
+            old = self.state
+            self.state = RoundState.ERROR
+            self.history.append((old, event, self.state))
+            return self.state
+
+        key = (self.state, event)
+        target = _TRANSITIONS.get(key)
+        if target is None:
+            raise InvalidTransition(f"Evento {event.name} inválido em {self.state.name}")
+        old = self.state
+        self.state = target
+        self.history.append((old, event, target))
+        return target
+
+
+@dataclass(frozen=True)
+class DrawCommand:
+    round_id: int
+    ball_value: int
+    cancel_requested: bool = False
+
+
+@dataclass(frozen=True)
+class DrawResult:
+    play_id: Optional[int]
+    players_to_complete: int
+    card_reference: Optional[str]
+    round_finished: bool
+
+
+def validate_money(value: Decimal) -> Decimal:
+    if not value.is_finite() or value < 0:
+        raise ValueError("Valor monetário deve ser finito e não negativo")
+    return value.quantize(Decimal("0.01"))
