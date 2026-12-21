@@ -369,3 +369,8 @@ A correlação adicional em `frmSorteioRandomico.Form_Load` liga `VBGlobal.App()
 ### Refinamento de VBGlobal+0x18 — objeto retornado
 
 O readback dos quatro CALLs em `frmSorteioRandomico.FinalizarVenda` e `IniciarJogo` mostra que `VBGlobal+0x18` recebe um ponteiro de saída e retorna uma referência de objeto. O código usa imediatamente essa referência em um membro de slot `+0x7C`, com IID de verificação `0041E08C); os operandos imediatos observados são `0x0B` e `0x00`. Os nomes/contratos dos dois membros continuam desconhecidos. Registrar como aresta COM produtor → objeto retornado → chamada COM subsequente, sem atribuir finalidade funcional. Endereços exatos e ressalvas em `SHARED_VBGLOBAL_CALLSITE_AUDIT.md`.
+
+
+### VBGlobal.get_Screen e cursor global
+
+O slot `+0x18` da interface `VB6.VBGlobal` foi identificado como `get_Screen()` pela vtable pública de `MSVBVM60.CVBApplication` para a mesma CLSID/IID. Nos quatro callsites de `FinalizarVenda` e `IniciarJogo`, o objeto Screen retornado recebe imediatamente uma chamada no slot `+0x7C` com valores alternados `0x0B` e `0x00`. Como esses valores correspondem a `vbHourglass` e `vbDefault`, a sequência é fortemente compatível com `Screen.MousePointer` sendo ativado e restaurado. Manter `_Screen+0x7C = put_MousePointer` como correlação de alta confiança até obter TypeInfo/IDL local e confirmar o GUID no descritor `0041E08C`.
