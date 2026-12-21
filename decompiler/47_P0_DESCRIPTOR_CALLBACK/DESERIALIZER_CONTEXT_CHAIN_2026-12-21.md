@@ -86,6 +86,35 @@ Não foi encontrado callsite direto ou referência absoluta para `66032156`; iss
 
 O PASS confirma somente a execução do analisador estático. Nenhum binário original foi executado ou alterado; nenhum COM/ADO/SQL foi executado.
 
+
+## 8. Expansão do CFG de 66032196 — revisão v17
+
+A listagem completa do CFG de `66032196` foi emitida na revisão v17: 345 instruções, 404 arestas, sem esgotamento do orçamento e sem blocos de parada reportados.
+
+O contrato local do wrapper `66032156` fica mais claro:
+
+- `6603215A` empilha a constante `1`;
+- `6603215C–165` encaminha os argumentos 4, 3, 2 e 1;
+- `66032168` chama `66032196`;
+- `66032176` chama `66050CA9` com `&[EBP+14h]`;
+- o wrapper retorna o EAX salvo em ESI.
+
+No helper `66032196`:
+
+- `EBX=[EBP+0Ch]` é o segundo argumento recebido;
+- `[EBP+8]` permanece o primeiro argumento/contexto;
+- `660321CF` chama `660099B4` usando o primeiro argumento;
+- `6603227F` chama `6600993D) usando o mesmo primeiro argumento;
+- `66032360` chama `660329D1` e empilha novamente `[EBP+8]` como arg1;
+- `6603254C–552` lê `context+34h) e depois testa a flag em `subobject+194h).
+
+Isso demonstra que o argumento 1 é um objeto/contexto estruturado usado em mais de um caminho interno; não identifica sua classe nem sua origem externa. O scan de referências absolutas para `66032156` continua vazio, e não foi localizado callsite direto para essa entrada. Portanto, não se deve chamá-la de método COM específico nem igualá-la ao contexto `[EBX+10h]) do handler tipo 6.
+
+Validação v17:
+- Run `50902239770`, job `157125385097`: **success**.
+- Artefato `17481042559`, SHA-256 `6b68e5c6a9bb5c3878a9d3acdfb2efc6982a6e19ee3737d910717cace737748b`, 123.177 bytes.
+- PASS restrito à análise estática.
+
 ## 7. Próxima etapa
 
 1. Identificar como `66032156` é publicado/invocado: interfaces, tabelas de função montadas dinamicamente, thunks e objetos de origem.
