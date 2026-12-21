@@ -1214,3 +1214,29 @@ O retorno da segunda chamada é encaminhado a `__vbaStrVarMove`; em seguida o BS
 ### Próxima pendência
 
 Mapear as gravações de tipo/payload dos quatro Variants acima desde sua inicialização até os dois calls a VarCat; validar a assinatura de `__vbaVarCat` no runtime VB6 importado; só então declarar a expressão final de `004DC188`. Obter dados reais autorizados de `Cd_Franquia`, `ULTIMO` e locale para validar o valor em execução.
+
+
+## REV72 — rastreamento da origem dos campos mensais (21/12/2026)
+
+### Evidência nativa antes das chamadas de formatação
+
+O intervalo `0048A467–0048A623` foi reexaminado diretamente no executável. A sequência do BAS e as instruções nativas confirmam estas operações:
+
+1. Em `0048A4A6`, ocorre uma chamada ao runtime `[00401164]` (`rtcMidCharVar`), cujo resultado é atribuído pelo BAS a `var_8C = Mid$(ULTIMO, 9, 2)`.
+2. Em `0048A5F1`, outra extração é atribuída a `var_BC = Mid$(ULTIMO, 11, 2)`.
+3. Em `0048A612`, o código substitui `var_BC` por `var_8C`; em `0048A61D`, copia esse valor para `var_34`.
+4. Mais adiante, no bloco de preparação da data mensal (`0048A739–0048A7B9`), o BAS registra `Month(arg_10)`, `Year(arg_10)`, `Right$(...,2)` e a atribuição `var_8C = Month(arg_10)`.
+5. As chamadas a `Proc_8_4_48F4B0` em `0048A7DB` e `0048A7FE` ocorrem depois dessa preparação. Portanto, seus operandos devem ser interpretados considerando as atribuições posteriores e sobrescritas, e não apenas a primeira atribuição de cada variável.
+
+### Consequência para a reconstrução
+
+- `Mid$(ULTIMO,9,2)` efetivamente extrai o par de caracteres nas posições 9–10 (índices VB6 iniciados em 1).
+- `Mid$(ULTIMO,11,2)` também é executado, mas o resultado é posteriormente sobrescrito em `var_BC` por `var_8C`. Não se pode afirmar que esse segundo fragmento permaneça como operando da montagem final.
+- `var_8C` e `var_BC` são reutilizados para outros valores no mesmo bloco. A reconstrução deve respeitar a última atribuição alcançável antes de cada uso.
+- O BAS associa a etapa posterior a componentes de mês e ano; a máscara `MM` confirma formatação de dois caracteres, mas não basta, isoladamente, para provar o conteúdo final dos Variants nem a ordem textual da concatenação.
+
+### Limites que permanecem
+
+A análise desta revisão fecha a linhagem de alto nível das duas extrações de `ULTIMO` e identifica a sobrescrita de `var_BC`. Ainda não fecha, por si só, o subtipo e o payload completos dos Variants nativos `[ebp-6Ch]`, `[ebp-8Ch]`, `[ebp-0BCh]`, `[ebp-0DCh]` em cada ponto de uso, nem a ordem semântica dos parâmetros de `__vbaVarCat`. Para isso é necessário decodificar as rotinas de cópia/conversão e validar o contrato do runtime VB6, não inferir a semântica apenas dos endereços passados.
+
+**Conclusão REV72:** está comprovado que o trecho extrai os pares de `ULTIMO` nas posições 9–10 e 11–12, mas o segundo par é sobrescrito antes da montagem final. A trilha também incorpora mês/ano derivados de `arg_10`. A fórmula textual exata de `004DC188` continua pendente; não há senha recuperada ou validada.
