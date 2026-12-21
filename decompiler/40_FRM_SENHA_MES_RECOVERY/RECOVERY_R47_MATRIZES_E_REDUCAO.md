@@ -351,3 +351,25 @@ O nome dbBingo_db_200404130430.bak sugere um backup em 2004-04-13 04:30, mas o n
 ### 15.3 Próxima prova necessária
 
 A variável crítica que falta é o valor efetivo de arg_10 (SQL GETDATE) na execução em que a senha foi solicitada. O backup filename não substitui esse dado. Para concluir sem adivinhação, obter a data/hora do SQL Server no ambiente em que a tela foi acionada ou um log/registro de execução que contenha o valor de getDate. Com essa data, a cadeia de 12 dígitos e a saída do gerador ficam determinadas pelo caminho já reconstruído.
+
+## 16. R55 — cálculo estático com GETDATE informado (2026-12-21 01:46:43.537)
+
+O usuário forneceu o resultado da consulta SQL `GETDATE()`:
+
+`2026-12-21 01:46:43.537`
+
+Para essa execução, Month(arg_10)=12 e Right$(Year(arg_10),2)=26. Mantidos os segmentos de identificação reconstruídos do ULTIMO, a entrada montada pelo caller é:
+
+`0001 + 0107 + 12 + 26 = 000101071226`
+
+Reprodução aritmética de `GeraSenhaMetaNEW`:
+
+1. Mês 12: contador inicial = 12-9 = 3.
+2. Primeira transformação, somando o contador a cada dígito, conservando o último algarismo e avançando o contador com retorno após 9: `345779983561`.
+3. Modulo 11, pesos 2..9 cíclicos da direita para a esquerda: soma ponderada 361; resto 9; controle = 2.
+4. Mês 12 usa o laço ordinário descendente de 12 a 1. A matriz secundária em ordem de índice é `[5,4,3,2,9,8,7,6,5,4,3,2]`.
+5. Produtos por posição: `[15,16,15,14,63,72,63,48,15,20,18,2]`.
+6. Último algarismo de cada produto: `565432385082`.
+7. Soma dos dígitos em pares, conservando o último algarismo: `195150`.
+
+**Resultado estático para a data informada: `195150`.** Este valor ainda não foi validado por execução do `Sorteio.exe`, nem por aceitação na tela `frmSenhaMes`. Pressupõe que o SQL informado é o mesmo `arg_10` usado na tentativa, e que os segmentos `arg_8=`0001`` e `arg_C=`0107`` são os efetivos naquela execução. Não deve ser rotulado como senha confirmada sem esse teste.
