@@ -450,3 +450,14 @@ Combinando o descritor local com a IDL/vtable já documentada, a instância COM 
 - A análise foi feita sobre cópia temporária e somente leu metadados/bytes do executável; nenhum binário ou banco foi alterado.
 - O resultado confirma identidade COM e contrato do membro chamado, mas não traduz as rotinas de credenciais nem altera a cobertura de tradução (continua 0% para os sete procedimentos `Proc_8_*` e os três procedimentos do formulário).
 - Nenhum valor de `_TabCod.ULTIMO` foi consultado, exportado ou utilizado.
+
+
+## 32. IID de _Screen e identificação nominal de put_MousePointer — 21/12/2026
+
+O workflow REA/Ghidra [50710451078](https://github.com/alexoaraujo/sorteio/actions/runs/50710451078) concluiu com sucesso no commit `3524627065c4c8e1a80131d49efd8a78bbd9b2f9`. Artefato `rea-ghidra-senhames-50710451078`, ID `17399987314`, contém `readback/data-windows.tsv` com uma janela de 32 bytes em VA `0041E08C`.
+
+Bytes iniciais: `414FAD339966CF11B70C00AA0060D393`. GUID COM resultante: `33AD4F41-6699-11CF-B70C-00AA0060D393`. A IDL pública da TypeLib VB6 identifica esse IID como interface `_Screen : IDispatch` e declara `MousePointer` propget no slot 30 e propput no slot 31, com argumento `short`. O slot 31 corresponde ao offset `0x7C` em vtable x86.
+
+Assim, os callsites já registrados no Sorteio que invocam `[vtable+0x7C]` no objeto retornado por `VBGlobal.get_Screen()` estão nominalmente identificados como `_Screen::put_MousePointer(short)`. Os argumentos locais `0x0B` e `0x00` correspondem aos valores VB6 `vbHourglass` e `vbDefault`; a sequência representa ativação e restauração do cursor de espera.
+
+Fonte IDL: https://gist.github.com/wqweto/2ed92644768663e3e218333747d4ae1a (interface `_Screen`). O GUID/IID foi lido diretamente do PE; a fonte pública fornece a associação nominal e o layout da interface. O PE manteve SHA-256 `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` antes e depois. Nenhum código foi executado; nenhum valor de `_TabCod.ULTIMO` foi acessado.
