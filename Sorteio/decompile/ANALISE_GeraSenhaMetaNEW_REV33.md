@@ -575,3 +575,26 @@ O `004DC284` é o terceiro argumento de `Proc_8_0_489B40` (`arg_10`). Os locais 
 - Pendente: decodificar exatamente a máscara e as coerções de `Proc_0048F4B0`; determinar se o campo de data do servidor foi capturado no instante do cálculo ou atualizado por timer antes da chamada; reconstruir o cálculo completo de `GeraSenhaMetaNEW` e validar a senha resultante contra o comportamento original.
 
 A conexão temporal com a entrada da senha está agora comprovada estaticamente. Ainda não há senha mensal recuperada/validada e não foi executada força bruta.
+
+
+## REV51 — Rotina auxiliar de formatação `Proc_8_4_48F4B0`
+
+### Evidência nativa
+- Corpo analisado em `0048F4B0–0048F812`.
+- O pseudocódigo reconstruído registra no caminho normal:
+  - `String$(word ptr [ecx], 8)` em `0048F54D`; o ponteiro vem do argumento ByRef `arg_10` (slot `[ebp+10h]`), e o segundo parâmetro é o literal numérico 8.
+  - `Format$(arg_C, 8)` em `0048F57C`; o valor formatado vem do segundo argumento e o segundo parâmetro é o literal numérico 8.
+- O caminho normal salta para a saída em `0048F5AE`; a procura dinâmica por `StrZero` em `basSenhaMes` começa na ramificação de erro, a partir de `0048F5B3`. Portanto, não há evidência de que `StrZero` seja o formatador do caminho normal.
+- A constante em `0041CCE8` contém o texto `Modulo11` e aparece na preparação de contexto/erro da rotina; não há prova de que seja a máscara usada pelo `Format$` normal.
+- A import table confirma que o executável usa MSVBVM60 e que os pontos de chamada são wrappers/runtime VB6. O ordinal 650 é invocado no trecho associado ao `Format$`; não atribuir-lhe um nome de exportação sem resolver a tabela de ordinais da versão exata da DLL.
+
+### Conclusão e limites
+- Confirmadas as duas expressões do pseudocódigo: `String$(arg_10, 8)` e `Format$(arg_C, 8)`.
+- O literal `8` não deve ser reinterpretado como uma máscara de oito zeros. O significado exato depende da coerção VB6 do segundo argumento para o tipo esperado pelo runtime e ainda precisa de validação.
+- O valor de `arg_10` em cada chamada, e a relação entre o resultado de `String$` e o resultado de `Format$`, ainda precisam ser fechados a partir dos callsites e dos temporários Variant.
+- Assim, a forma final da string mensal/ano ainda não está provada. A cadeia temporal estabelecida na REV50 permanece válida, mas não se deve declarar zero-padding nem um formato textual exato.
+
+### Próxima pendência
+1. Reconstruir integralmente a pilha de argumentos nos dois callsites de `Proc_8_4_48F4B0` (`0048A7DB` e `0048A7FE`).
+2. Resolver a coerção Variant e o contrato do runtime para os parâmetros de `String$` e `Format$` nessa versão do MSVBVM60.
+3. Só então fechar o valor textual de `004DC188` e prosseguir para a fórmula matemática de `GeraSenhaMetaNEW`.
