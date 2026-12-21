@@ -1321,3 +1321,49 @@ A expressão acima é **parcial**: o conteúdo exato de BSTR_[ebp-8Ch] ainda dep
 - Validar a saída com dados autorizados de Cd_Franquia, ULTIMO, data do servidor e locale.
 
 **Conclusão REV74:** as duas entradas das rotinas Format(...,"MM") estão associadas no fluxo ao mês e a Right$(Year(arg_10),2), respectivamente. A primeira concatenação recebe ainda um terceiro Variant comprovadamente VT_BSTR, cujo conteúdo continua pendente. Assim, a forma parcial da expressão está reconstruída, mas o texto final de 004DC188 não está fechado e nenhuma senha foi recuperada ou validada.
+
+
+## REV75 — resolução dos helpers importados e fechamento do terceiro componente (21/12/2026)
+
+### Tabela de imports PE corrigida
+
+A tabela de imports foi lida a partir do diretório de importação PE e do FirstThunk (RVA 0x1000), resolvendo os endereços IAT diretamente para os nomes/ordinais reais de MSVBVM60.DLL. Isso corrige a tentativa anterior de mapear a IAT por RVA/offset incorreto.
+
+| IAT | Importação resolvida | Papel no trecho |
+|---|---|---|
+| 00401084 | __vbaStrCat | concatenação BSTR dos argumentos arg_8 e arg_C |
+| 00401364 | ordinal #619 = rtcRightCharVar | Right$ aplicado ao Variant de Year, comprimento 2 |
+| 00401380 | ordinal #545 = rtcGetMonthOfYear | Month(arg_10) |
+| 0040108C | ordinal #553 = rtcGetYear | Year(arg_10) |
+| 0040126C | __vbaVarCat | concatenação Variant, já analisada na REV73 |
+
+As identificações de #545, #553 e #619 são corroboradas pela tabela de exports do runtime MSVBVM60 e por referências técnicas de reversing. A análise do PE confirma que esses ordinais são exatamente os valores importados pelo executável, e não apenas nomes inferidos do BAS.
+
+### Terceiro componente agora identificado
+
+Em 0048A7A0–0048A7B9 o código carrega os BSTRs apontados por arg_8 e arg_C, empilha primeiro arg_8 e depois arg_C, e chama [00401084] (__vbaStrCat). O retorno EAX é armazenado no payload [ebp-84h], e o tipo 8 (VT_BSTR) é gravado em [ebp-8Ch]. Logo, o terceiro componente da primeira VarCat é a concatenação dos dois BSTRs recebidos como argumentos da rotina.
+
+O caller em 004AD7A8–004AD7B5 prepara esses argumentos nesta ordem:
+- arg_8 recebe o BSTR [ebp-28h], produzido por Proc_004ADD10 a partir de Format(Cd_Franquia,"MMMM");
+- arg_C recebe o BSTR [ebp-2Ch], copiado do literal UTF-16LE "0107";
+- arg_10 recebe a data de servidor armazenada em 004DC284.
+
+A chamada __vbaStrCat recebe os ponteiros na ordem de pilha que corresponde a arg_C seguido de arg_8 como operandos da expressão VB6. Assim, o terceiro componente é **"0107" & Format(Cd_Franquia,"MMMM")**. A conclusão deriva tanto da ordem de push no callsite como da ordem dos argumentos do caller; a grafia do mês continua dependente da coerção de Cd_Franquia para data e do locale do runtime.
+
+### Fórmula integral do texto gravado em 004DC188
+
+Com o terceiro componente identificado, e mantendo a ordem de VarCat fechada na REV73, a expressão estrutural do binário é:
+
+**Format(Right$(Year(arg_10),2),"MM") & (Format(Month(arg_10),"MM") & ("0107" & Format(Cd_Franquia,"MMMM")))**
+
+Onde arg_10 é a data do servidor em 004DC284. A rotina grava o resultado textual em 004DC188. A formatação MM aplicada ao resultado de Right$(Year(arg_10),2) é mantida literalmente, pois é o comportamento do executável; não se substitui por uma interpretação presumida de ano.
+
+### Limites e validação
+
+- Fechado estaticamente: helpers Month, Year, Right$ e __vbaStrCat identificados por seus imports reais.
+- Fechado estaticamente: origem dos dois argumentos BSTR no caller e literal "0107".
+- Fechado estruturalmente: fórmula completa por operações VB6 e ordem da concatenação que alimenta 004DC188.
+- Ainda não validado dinamicamente: valor concreto de Format(Cd_Franquia,"MMMM") em cada locale, valor real de 004DC284 no momento da chamada e BSTR final observado em execução.
+- Não foi obtido nem usado qualquer segredo de autenticação; a fórmula reconstruída é uma chave mensal/fragmento de entrada da rotina posterior, não uma senha validada.
+
+**Conclusão REV75:** a pendência do terceiro componente foi resolvida. A expressão de montagem do BSTR em 004DC188 está fechada estaticamente, sujeita à semântica VB6 de coerção de data e locale. Próxima etapa: implementar um emulador Python fiel às conversões e ao Format do VB6 e preparar testes com entradas autorizadas, sem afirmar uma saída concreta antes da validação.
