@@ -1503,3 +1503,34 @@ A captura deve ocorrer no ponto de montagem da chave, não apenas em um processo
 - **Não executado:** sonda nativa Windows/VB6.
 - **Não validado:** saída real de `004DC188` e equivalência final do Python.
 - **Próxima pendência (REV80):** mapear os call sites das APIs de locale e a função que escreve `0x6610E6A0`; se a cadeia estática continuar ambígua, preparar a sonda VB6/Win32 para capturar LCID e resultados de `Format` no processo original.
+
+
+## REV79 — rastreamento estático do LCID no runtime MSVBVM60
+
+### Evidência binária reproduzível
+- A DLL `Sorteio/MSVBVM60.DLL` foi novamente lida diretamente do repositório (PE32/i386, ImageBase `0x66000000`, tamanho 1.386.496 bytes).
+- A tabela de imports foi decodificada a partir dos diretórios PE, sem depender de listas de exports de terceiros. Os IATs identificados são:
+  - `GetLocaleInfoA`: VA `0x66001064` (RVA `0x1064`).
+  - `GetSystemDefaultLCID`: VA `0x660011DC` (RVA `0x11DC`).
+  - `GetUserDefaultLCID`: VA `0x660011E8` (RVA `0x11E8`).
+- Busca de referências absolutas na seção `.text` confirmou callsites distintos para ambas as APIs de LCID:
+  - `GetSystemDefaultLCID`: file/RVA `0x4081` e `0x6135D`.
+  - `GetUserDefaultLCID`: file/RVA `0x32A4`, `0x3E2D`, `0x40DA`, `0x484A`, `0x6475`, `0x6105E`, `0x92ABB`, `0x9FD4A`.
+  - `GetLocaleInfoA`: há referências múltiplas, inclusive `0x4113`, `0x424A`, `0x53896`, `0x6107B`, `0xC61F0`, `0xD07C1`, `0xD0867`, `0xE856E`, `0xE85B0`, `0xE889B`.
+- Em torno de `0x40D8`, a rotina chama `GetUserDefaultLCID`, guarda EAX em global `0x6610E9BC` e segue para outra inicialização regional. Esse global não é o mesmo endereço do host LCID `0x6610E6A0`.
+- Em torno de `0x4080`, outra rotina chama `GetSystemDefaultLCID` e encaminha o valor a um helper junto do endereço `0x6610E79C`. O trecho não demonstra que esse valor seja o que alimenta `0x6610E6A0`.
+- O export ordinal #624 (`rtcGetHostLCID`) permanece um getter trivial: `mov eax,[0x6610E6A0]; ret`.
+- A escrita no global `0x6610E6A0`, em RVA `0x4E94`, ocorre numa rotina que recebe um LCID pelo argumento `[ebp+1Ch]`, reduz/mascara o valor para 16 bits e grava o resultado. A rotina valida/normaliza bits e realiza inicialização adicional; o trecho isolado não identifica a origem do argumento.
+- A rotina que escreve no host LCID não tem callsite direto identificado por busca de instruções CALL relativas no binário. Isso é compatível com invocação indireta/por callback/entry point, mas não prova qual mecanismo de inicialização a invoca.
+
+### Conclusão REV79
+- Está provado que a DLL contém caminhos que consultam tanto o LCID do usuário quanto o LCID do sistema. Portanto, não é correto afirmar que o runtime usa exclusivamente um deles em todos os contextos.
+- Ainda **não está provado** que o valor gravado em `0x6610E6A0` venha de `GetUserDefaultLCID` ou de `GetSystemDefaultLCID`. Os callsites encontrados também atualizam/consultam outros globais e podem atender subsistemas regionais distintos.
+- A hipótese de que o host LCID seja fornecido pelo contêiner/host VB6 por uma rotina de inicialização permanece aberta. O argumento `[ebp+1Ch]` da rotina escritora é a fronteira concreta a rastrear em seguida.
+- Não houve execução nativa da DLL nem captura do valor retornado por #624; não inferir LCID efetivo, idioma, nem comportamento real de `Format(...,"MM")` a partir destes resultados estáticos.
+
+### Próxima pendência REV80
+1. Identificar a rotina escritora em torno de RVA `0x4DB0` e seus possíveis chamadores indiretos/entry points.
+2. Rastrear a origem do argumento `[ebp+1Ch]` até a inicialização do runtime.
+3. Caso a origem não possa ser resolvida estaticamente, preparar um procedimento de sonda nativa no Windows para registrar #624 e as chamadas Format.
+4. Manter o adaptador Python dependente de callbacks VB6 reais; não substituir por locale presumido nem por `strftime`.
