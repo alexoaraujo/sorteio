@@ -2,7 +2,7 @@
 from __future__ import annotations
 from datetime import datetime
 from typing import Protocol
-from sorteio_domain import DrawCommand, DrawResult
+from .sorteio_domain import DrawCommand, DrawResult
 
 class AuthorizationPort(Protocol):
     def require_authorized(self, franchise_id: int, server_now: datetime) -> None: ...
