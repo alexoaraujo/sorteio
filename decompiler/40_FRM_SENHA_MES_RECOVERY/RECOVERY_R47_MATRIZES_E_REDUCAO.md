@@ -388,3 +388,23 @@ No call-site:
 A representação textual exata de `arg_8` após essa conversão ainda requer confirmação do subtipo Variant efetivamente retornado pelo provider e da rotina de conversão chamada pelo thunk `00401040`. Não está demonstrado, neste call-site, um preenchimento com zeros à esquerda. Como o inventário SQL descreve `Cd_Franquia` como inteiro em tabelas relevantes, não se deve presumir que a conversão simples de seu valor numérico 1 resulte na BSTR `0001`.
 
 **Impacto:** o cálculo `195150` reproduz corretamente a rotina para a entrada hipotética de 12 caracteres `000101071226`, mas a proveniência integral do prefixo `0001` continua pendente. O valor deve permanecer classificado como candidato condicional, não senha final. A confirmação precisa fechar o subtipo/valor do Variant e os bytes da BSTR `[ebp-28h]` imediatamente antes de `004AD7B5`, além de verificar se o registro ULTIMO analisado pertence ao mesmo fluxo de franquia.
+
+
+## 18. R57 — identificação do helper de conversão de arg_8
+
+A auditoria cruzada de `basSenhaMes.bas` confirmou a identidade do thunk usado no call-site de `qryBINGO.bas`:
+
+- `004AD793`: `lea edx, [ebp-44h]`.
+- `004AD796`: passa o endereço do Variant local.
+- `004AD797`: chama `[00401040h]`.
+- `00401040h` está rotulado em outras rotinas recuperadas como `__vbaStrVarMove`.
+- `004AD79D`: recebe o ponteiro BSTR retornado em EAX e o move para o destino local `[ebp-28h]` via `__vbaStrMove` (`[00401358h]`).
+- `004AD7A8–004AD7B5`: esse BSTR é passado como `arg_8` para `Proc_11_16_4ACC40`.
+
+Logo, a identificação do helper deixa de ser pendência: trata-se de `__vbaStrVarMove`, seguido por `__vbaStrMove`. Essa rotina converte o conteúdo do Variant para String; ela não adiciona, por si só, uma máscara explícita de quatro dígitos nem prova padding à esquerda.
+
+O que ainda falta é o **conteúdo do Variant**, não o nome do helper. O call-site não revela apenas pelo opcode se o Variant contém `VT_I2`, `VT_I4`, `VT_DECIMAL`, `VT_BSTR` ou outro subtipo, nem qual valor textual exato o provider fornece nesse registro. A conversão para BSTR depende desse conteúdo. A existência de `Cd_Franquia` como coluna SQL inteira é evidência contra assumir automaticamente `"0001"`, mas não substitui a inspeção do Variant efetivamente produzido pelo ADO/provider.
+
+A faixa `004AD722–004AD7B5` também mostra a sequência de preparação dos parâmetros: o campo/valor de franquia é mantido em local Variant, a constante `"0107"` é copiada para a BSTR local `[ebp-2Ch]`, e ambos são encaminhados ao procedimento. Não foi localizada nessa faixa uma operação de `Format$`, `Right$`, concatenação de zeros ou outra normalização aplicada a `arg_8`.
+
+**Conclusão R57:** helper resolvido; valor e subtipo do Variant ainda não resolvidos. O prefixo `"0001"` e, consequentemente, o candidato `195150` continuam condicionais. Próxima análise estática deve seguir a origem do Variant `[ebp-44h]` até a chamada ADO `Fields(...).Value`, identificando o membro de campo e a operação que preenche esse Variant. Se o assembly não codificar o subtipo retornado pelo provider, a prova definitiva exige observação do Variant/BSTR em runtime ou um registro ADO equivalente com o mesmo provider e esquema.
