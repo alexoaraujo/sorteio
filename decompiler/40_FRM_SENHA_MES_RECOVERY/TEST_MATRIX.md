@@ -69,3 +69,8 @@ A matriz `SHARED_VBGLOBAL_CALLSITE_AUDIT.md` registra 24 callsites observados em
 ## Evidência META-11 — forma dos quatro callsites VBGlobal+0x18
 
 Readback estático dos quatro CALLs efetivos em `frmSorteioRandomico.frm`: `004CD36B`, `004CD902`, `004CDCCB`, `004CDF97`. Cada chamada usa a global `004DCB20`, slot `+0x18`, e um ponteiro de saída; o objeto retornado é usado no slot `+0x7C`, com IID de verificação `0041E08C`. Os operandos imediatos observados são `0x0B` e `0x00`. Os endereços de verificação HRESULT foram diferenciados dos endereços CALL no relatório. O teste é documental/estático e não nomeia os membros nem interpreta os argumentos; não constitui teste runtime.
+
+
+## Evidência META-12 — VBGlobal.get_Screen e estado do cursor
+
+A vtable pública de `MSVBVM60.CVBApplication` identifica `VBGlobal+0x18` como `get_Screen()`, compatível com os quatro callsites locais que retornam objeto Screen. As chamadas subsequentes usam slot `+0x7C` com operandos `0x0B` e `0x00`, coincidentes com `vbHourglass=11` e `vbDefault=0`. A sequência é fortemente compatível com `Screen.MousePointer` e sua restauração. O nome `put_MousePointer` para o slot `_Screen+0x7C` continua pendente de TypeInfo/IDL local e leitura do GUID em `0041E08C`; a correlação externa não é tratada como equivalência runtime nem como prova direta do slot nominal.
