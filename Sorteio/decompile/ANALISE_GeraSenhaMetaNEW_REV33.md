@@ -259,3 +259,34 @@ Pendente:
 - obter o BSTR final em `004DC188` e prosseguir com o algoritmo de GeraSenhaMetaNEW.
 
 A conclusão REV39 sobre `"0107"` como terceiro argumento está formalmente substituída por esta revisão. Nenhuma senha foi calculada ou validada.
+
+
+## REV41 — atualização temporal da global 004DC284 localizada
+
+A busca de referências revelou que `004DC284` é atualizada no evento `frmSorteioRandomico.tmrRelogio_Timer` (início em `004B7730`). O pseudocódigo registra:
+
+```vb
+loc_004B7824: var_78 = &H4DC284
+loc_004B782B: var_80 = &H4007
+loc_004B7850: call __vbaDateVar(DateAdd(..., var_2C, ...))
+...
+loc_004B78AF: var_78 = &H4DC284
+loc_004B78B6: var_80 = &H4007
+loc_004B78EA: txtDt_Atual.Text = Format$(&H4007, 8)
+```
+
+O fluxo nativo prepara `004DC284` como destino Variant/Date para o resultado de `DateAdd`, e depois usa o mesmo valor para atualizar o texto exibido em `txtDt_Atual`. Outras rotinas comparam esse valor por Double e o passam a operações de data, coerente com serial OLE Automation.
+
+Combinando REV40 e REV41:
+- `Proc_8_0_489B40` recebe `004DC284` como terceiro argumento ByRef/Variant;
+- `004DC284` é mantida pelo timer de relógio/data da tela `frmSorteioRandomico`;
+- o valor temporal usado por `Month` e `Year` não é o literal `"0107"`;
+- `"0107"` continua sendo um dos argumentos locais de outra finalidade no call site;
+- o valor efetivo depende do resultado de `DateAdd` e do Variant `var_2C` que alimenta essa chamada.
+
+O decompilador corrompeu os argumentos da chamada `DateAdd` (inclusive a representação do intervalo), então ainda não se pode afirmar se o timer aplica algum ajuste ao instante recebido nem qual valor exato de data é armazenado. É necessário resolver a pilha de argumentos nativa de `004B7824–004B7850` e identificar a origem de `var_2C`.
+
+### Estado REV41
+Confirmada a rotina que atualiza a global temporal: `tmrRelogio_Timer`. A origem imediata é um resultado de `DateAdd`; a origem de sua data-base e o intervalo/quantidade permanecem pendentes. A reconstrução de `Format$(...,8)` também ainda exige confirmar o conteúdo do Variant de formato e o resultado concreto no runtime VB6.
+
+Nenhuma senha foi calculada ou validada.
