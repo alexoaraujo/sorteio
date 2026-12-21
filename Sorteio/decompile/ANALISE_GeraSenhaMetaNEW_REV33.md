@@ -1450,3 +1450,56 @@ O teste de callbacks da REV76 foi executado em Python e passou (`OK: structural 
 - Só depois implementar o adaptador real no Python e comparar com a captura do BSTR em 004DC188.
 
 **Conclusão REV78:** o runtime VB6 original está disponível no repositório e confirma os ordinais dos helpers, além de consultar APIs de locale do Windows. A identificação do locale efetivamente usado continua aberta. O teste estrutural do Python passou, mas não é um teste de compatibilidade de Format nem valida uma chave real.
+
+
+## REV79 — rastreamento do LCID no runtime e limite da análise estática
+
+### Evidência disponível no binário distribuído
+
+A análise anterior da DLL `Sorteio/MSVBVM60.DLL` identificou o export ordinal #624 (`rtcGetHostLCID`) como getter do global em `0x6610E6A0`. O trecho observado no endereço associado ao export é:
+
+```asm
+mov eax, [0x6610E6A0]
+ret
+```
+
+Foi também identificada uma referência de escrita ao global no offset de arquivo/RVA informado na REV78 (`0x4E94`). O trecho de bytes é compatível com leitura de um argumento de 16 bits, operações de máscara e gravação em `0x6610E6A0`. Isso demonstra que o LCID retornado pelo getter é estado inicializado/alterado pelo runtime; não demonstra, isoladamente, qual API do Windows forneceu o valor nem qual rotina chama esse inicializador.
+
+### Resultado da tentativa de fechar a origem do LCID
+
+A DLL contém imports associados a APIs de locale, incluindo `GetUserDefaultLCID`, `GetSystemDefaultLCID` e `GetLocaleInfoA`. As referências cruzadas coletadas anteriormente ainda não foram associadas com segurança a funções completas e a uma cadeia de chamadas até a escrita em `0x6610E6A0`.
+
+Portanto, REV79 **não fecha** a escolha entre locale do usuário e locale do sistema. Também não é válido inferir que o LANGID 1033 do recurso VERSIONINFO do EXE seja o LCID efetivo do processo.
+
+### Consequência para a reconstrução Python
+
+O teste informado pelo usuário:
+
+```text
+OK: proven concatenation order; VB6 Format remains runtime-dependent
+```
+
+confirma a ordem estrutural da concatenação e registra que a semântica de `Format` ainda depende do runtime. Não constitui validação de equivalência com VB6, nem valida uma senha/chave concreta.
+
+A implementação Python deve continuar recebendo adaptadores explícitos para `vb6_format` e `vb6_right`. Não substituir esses adaptadores por `datetime.strftime`, `locale.setlocale` ou formatação numérica presumida enquanto não forem conhecidos: (1) o LCID efetivo do processo; (2) os dados regionais relevantes para a coerção Variant -> Date/String; e (3) os resultados nativos de `Format(valor, "MM")` e `Format(valor, "MMMM")` para os tipos Variant realmente usados pelo executável.
+
+### Sonda nativa necessária
+
+A próxima validação deve ocorrer em Windows compatível com VB6/MSVBVM60, preferencialmente no mesmo ambiente regional da instalação original. A sonda deverá registrar, sem alterar a aplicação original:
+
+- retorno de `rtcGetHostLCID` (ordinal #624) no ponto em que `004DC188` é montado;
+- resultados de `GetUserDefaultLCID` e `GetSystemDefaultLCID` no mesmo processo;
+- tipo Variant, valor de entrada, máscara e resultado de cada chamada VB6 `Format`;
+- BSTR final em `004DC188`, incluindo comprimento e unidades UTF-16.
+
+A captura deve ocorrer no ponto de montagem da chave, não apenas em um processo de teste independente, pois o host pode inicializar ou substituir o LCID. Só depois será possível implementar e testar um adaptador Python compatível e comparar byte a byte com o BSTR nativo.
+
+### Estado após REV79
+
+- **Confirmado:** export #624 lê o global de LCID do runtime.
+- **Confirmado:** existe caminho de escrita para esse global a partir de argumento de 16 bits.
+- **Confirmado:** o runtime contém imports/APIs de locale do Windows.
+- **Não confirmado:** se o valor gravado vem de `GetUserDefaultLCID`, `GetSystemDefaultLCID` ou de configuração passada pelo host.
+- **Não executado:** sonda nativa Windows/VB6.
+- **Não validado:** saída real de `004DC188` e equivalência final do Python.
+- **Próxima pendência (REV80):** mapear os call sites das APIs de locale e a função que escreve `0x6610E6A0`; se a cadeia estática continuar ambígua, preparar a sonda VB6/Win32 para capturar LCID e resultados de `Format` no processo original.
