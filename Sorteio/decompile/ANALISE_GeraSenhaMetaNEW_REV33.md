@@ -1240,3 +1240,55 @@ O intervalo `0048A467–0048A623` foi reexaminado diretamente no executável. A 
 A análise desta revisão fecha a linhagem de alto nível das duas extrações de `ULTIMO` e identifica a sobrescrita de `var_BC`. Ainda não fecha, por si só, o subtipo e o payload completos dos Variants nativos `[ebp-6Ch]`, `[ebp-8Ch]`, `[ebp-0BCh]`, `[ebp-0DCh]` em cada ponto de uso, nem a ordem semântica dos parâmetros de `__vbaVarCat`. Para isso é necessário decodificar as rotinas de cópia/conversão e validar o contrato do runtime VB6, não inferir a semântica apenas dos endereços passados.
 
 **Conclusão REV72:** está comprovado que o trecho extrai os pares de `ULTIMO` nas posições 9–10 e 11–12, mas o segundo par é sobrescrito antes da montagem final. A trilha também incorpora mês/ano derivados de `arg_10`. A fórmula textual exata de `004DC188` continua pendente; não há senha recuperada ou validada.
+
+
+## REV73 — assinatura de `__vbaVarCat` e ordem da concatenação (21/12/2026)
+
+### Contrato do helper confirmado
+
+A assinatura nativa foi confrontada com a tabela de helpers do runtime VB6: `__vbaVarCat(result_variant, variant1, variant2)` grava o resultado no primeiro parâmetro, concatena `variant1 & variant2` e também devolve em EAX o endereço do Variant de resultado. A tabela de parâmetros documenta explicitamente a ordem `(result_variant, variant1, variant2)`. Referência: Broadcom/Symantec, documentação de helpers VB6, entrada `__vbaVarCat`.
+
+### Primeira concatenação — ordem efetiva
+
+No callsite `0048A803–0048A815`, os argumentos são empilhados nesta ordem (da primeira instrução para a última):
+
+```asm
+0048A803  lea edx,[ebp-8Ch]   ; push do terceiro argumento
+0048A809  push edx
+0048A80A  lea eax,[ebp-7Ch]   ; push do segundo argumento
+0048A80D  push eax
+0048A80E  lea ecx,[ebp-9Ch]   ; push do primeiro argumento: destino
+0048A814  push ecx
+0048A815  call [0040126C]     ; __vbaVarCat
+```
+
+Como a pilha é consumida na ordem inversa, o contrato confirmado resulta em:
+
+`Variant[ebp-9Ch] = Variant[ebp-7Ch] & Variant[ebp-8Ch]`
+
+### Segunda concatenação — ordem efetiva
+
+```asm
+0048A81B  push eax            ; terceiro argumento: retorno da primeira VarCat
+0048A81C  lea edx,[ebp-0CCh]  ; segundo argumento
+0048A822  push edx
+0048A823  lea eax,[ebp-0DCh]  ; primeiro argumento: destino
+0048A829  push eax
+0048A82A  call [0040126C]     ; __vbaVarCat
+```
+
+Portanto:
+
+`Variant[ebp-0DCh] = Variant[ebp-0CCh] & Variant[ebp-9Ch]`
+
+O EAX retornado pela primeira chamada é o Variant de resultado `[ebp-9Ch]`; ele é passado como terceiro argumento da segunda chamada. A conversão posterior por `__vbaStrVarMove` e a gravação por `__vbaStrMove` em `004DC188` permanecem confirmadas.
+
+### O que fica fechado e o que não fica
+
+- Fechado: a ordem estrutural da concatenação final é `segundo_operando_formatado & (primeiro_operando_formatado & terceiro_componente)`, com os destinos/slots acima.
+- Fechado: a primeira chamada grava em `[ebp-9Ch]`; a segunda grava em `[ebp-0DCh]`.
+- Fechado: o código grava o resultado da segunda chamada em `004DC188`.
+- Ainda não fechado: os valores concretos e a interpretação de calendário dos Variants de entrada `[ebp-6Ch]` e `[ebp-0BCh]`, e o texto exato que chega ao Variant `[ebp-8Ch]`. Os nomes do BAS (`Month`, `Year`, `Right`) ajudam a orientar a leitura, mas não substituem a confirmação do tipo e do conteúdo dos temporários no instante do uso.
+- Não foi executado o programa com uma base real nem com um conjunto autorizado de `Cd_Franquia`, `ULTIMO` e data/locale; portanto, não há saída concreta de `004DC188` validada.
+
+**Conclusão REV73:** a ambiguidade anterior sobre a ordem de `__vbaVarCat` foi resolvida por contrato do runtime e pela ordem dos argumentos na pilha. A expressão de concatenação por slots está determinada; a decodificação dos conteúdos dos operandos e a validação de uma chave real continuam pendentes. Nenhuma senha foi recuperada ou validada.
