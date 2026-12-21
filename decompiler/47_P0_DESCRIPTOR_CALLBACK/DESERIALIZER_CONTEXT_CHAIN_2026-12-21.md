@@ -115,6 +115,22 @@ Validação v17:
 - Artefato `17481042559`, SHA-256 `6b68e5c6a9bb5c3878a9d3acdfb2efc6982a6e19ee3737d910717cace737748b`, 123.177 bytes.
 - PASS restrito à análise estática.
 
+
+## 9. Busca de referências entre módulos — revisão v18
+
+A revisão v18 repetiu a busca de referências para `66032156` em três imagens:
+
+- `MSVBVM60.DLL`: sem referência absoluta ou chamada direta encontrada;
+- `Sorteio.exe`: sem referência absoluta ou chamada direta encontrada;
+- `MSDERUN.DLL`: sem referência absoluta ou chamada direta encontrada.
+
+Isso não prova ausência de invocação em runtime: a entrada pode ser alcançada por interface/vtable construída dinamicamente, por callback externo ou por mecanismo que não deixa um ponteiro absoluto/call relativo estático nesses módulos. O resultado apenas delimita o que a varredura estática atual não encontrou.
+
+Validação v18:
+- Run `50902454568`, job `157126131469`: **success**.
+- Artefato `17482205605`, SHA-256 `55618ec7b36cca139ce8a4bf9ee0040a270bdabc4a492f70c29f4b99b74464a6`, 123.177 bytes.
+- PASS restrito à execução do analisador.
+
 ## 7. Próxima etapa
 
 1. Identificar como `66032156` é publicado/invocado: interfaces, tabelas de função montadas dinamicamente, thunks e objetos de origem.
