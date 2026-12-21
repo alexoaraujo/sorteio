@@ -1181,8 +1181,8 @@ A segunda formatação recebe Variant de saída em `[ebp-0CCh]`, Variant de entr
 0048A809  52                            push edx
 0048A80A  8D 45 84                      lea eax,[ebp-7Ch]
 0048A80D  50                            push eax
-0048A0E  8D 8D 64 FF FF FF             lea ecx,[ebp-9Ch]
-0048A14  51                            push ecx
+0048A80E  8D 8D 64 FF FF FF             lea ecx,[ebp-9Ch]
+0048A814  51                            push ecx
 0048A815  FF 15 6C 12 40 00             call [0040126C] ; __vbaVarCat
 
 0048A81B  50                            push eax
