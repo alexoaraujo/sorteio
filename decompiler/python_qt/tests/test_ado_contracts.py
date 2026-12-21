@@ -1,5 +1,11 @@
 import unittest
-from ado_contracts import Direction, ParameterSpec, SP_SORTEIO_PARAMETERS, validate_parameter_contract
+
+from python_qt.ado_contracts import (
+    Direction,
+    ParameterSpec,
+    SP_SORTEIO_PARAMETERS,
+    validate_parameter_contract,
+)
 
 
 class AdoContractTests(unittest.TestCase):
