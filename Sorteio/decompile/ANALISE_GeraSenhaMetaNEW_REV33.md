@@ -1367,3 +1367,17 @@ Onde arg_10 é a data do servidor em 004DC284. A rotina grava o resultado textua
 - Não foi obtido nem usado qualquer segredo de autenticação; a fórmula reconstruída é uma chave mensal/fragmento de entrada da rotina posterior, não uma senha validada.
 
 **Conclusão REV75:** a pendência do terceiro componente foi resolvida. A expressão de montagem do BSTR em 004DC188 está fechada estaticamente, sujeita à semântica VB6 de coerção de data e locale. Próxima etapa: implementar um emulador Python fiel às conversões e ao Format do VB6 e preparar testes com entradas autorizadas, sem afirmar uma saída concreta antes da validação.
+
+
+## REV76 — harness Python reproduzível da ordem de montagem (21/12/2026)
+
+Foi criado `Sorteio/decompile/reconstruir_chave_mensal_rev75.py`. O módulo separa explicitamente duas camadas:
+
+1. **Camada comprovada pelo binário:** ordem de avaliação/concatenação dos três componentes e concatenação literal `"0107"` com o resultado `Format(Cd_Franquia,"MMMM")`.
+2. **Camada dependente do runtime:** `Right`/`Format` e coerção Variant/Date são injetados por callbacks. O script não finge que `datetime`/`locale` do Python reproduzem exatamente MSVBVM60.DLL em todos os LCIDs.
+
+O teste embutido usa funções stub para comprovar a sequência das chamadas e a concatenação final, sem confundir esse teste estrutural com validação do comportamento real do VB6. A execução esperada do teste é `OK: proven concatenation order; VB6 Format remains runtime-dependent`.
+
+**Limitação importante:** este harness ainda não produz uma chave real confiável. Para isso falta executar as mesmas entradas no runtime VB6 ou implementar e validar as regras de coerção e formatação para o LCID usado pelo aplicativo. Nenhuma saída de chave foi alegada como validada.
+
+**Próxima pendência:** identificar o LCID/locale efetivo do executável e confirmar empiricamente `Format(Variant, "MM")`, `Right$(Year(Date),2)` e `Format(Cd_Franquia,"MMMM")` em MSVBVM60. Em seguida, plugar um adaptador validado ao harness e comparar a saída com o BSTR em `004DC188` durante uma execução autorizada.
