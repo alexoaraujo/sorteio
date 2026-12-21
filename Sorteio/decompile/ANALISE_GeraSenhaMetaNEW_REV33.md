@@ -1292,3 +1292,32 @@ O EAX retornado pela primeira chamada é o Variant de resultado `[ebp-9Ch]`; ele
 - Não foi executado o programa com uma base real nem com um conjunto autorizado de `Cd_Franquia`, `ULTIMO` e data/locale; portanto, não há saída concreta de `004DC188` validada.
 
 **Conclusão REV73:** a ambiguidade anterior sobre a ordem de `__vbaVarCat` foi resolvida por contrato do runtime e pela ordem dos argumentos na pilha. A expressão de concatenação por slots está determinada; a decodificação dos conteúdos dos operandos e a validação de uma chave real continuam pendentes. Nenhuma senha foi recuperada ou validada.
+
+
+## REV74 — mapeamento dos operandos antes das concatenações (21/12/2026)
+
+### Reconstrução nativa de Month, Year e Right
+
+Foi relido o bloco 0048A739–0048A82A no executável e confrontado com o BAS.
+
+1. **Month(arg_10):** em 0048A743–0048A75E o código copia arg_10 para um Variant temporário com tipo VT_BYREF|VT_DATE (0x4007) e chama o helper que o BAS identifica como Month(arg_10). O resultado é mantido no Variant local usado como entrada da primeira chamada de Proc_8_4_48F4B0: [ebp-6Ch]. A chamada 0048A7DB formata esse Variant com máscara MM e grava a saída em [ebp-7Ch].
+2. **Year(arg_10) e Right$(...,2):** em 0048A767–0048A79B é preparado o segundo Variant de data, e o BAS identifica a operação seguinte como Right$(Year(arg_10),2). A segunda chamada de formatação, em 0048A7FE, recebe como entrada o Variant local [ebp-0BCh] e grava a saída em [ebp-0CCh], usando novamente MM. Portanto, a linhagem do segundo operando é Right$(Year(arg_10),2), conforme as atribuições do BAS; o código ainda aplica a máscara MM ao valor recebido.
+3. **Terceiro componente:** antes da primeira VarCat, o código estabelece VT_BSTR (8) no Variant [ebp-8Ch] e guarda o payload BSTR no campo [ebp-84h]. A instrução de tipo está em 0048A7B9; o payload é produzido no bloco imediatamente anterior, que inclui a chamada indireta em 0048A7A0. Isso comprova o tipo e o endereço do texto usado como terceiro argumento da primeira VarCat, mas não identifica ainda, sem resolver o helper indireto, o conteúdo literal desse BSTR.
+4. **Destino da segunda concatenação:** [ebp-0DCh] é o Variant de destino da segunda VarCat, não um dos textos de entrada. A chamada em 0048A82A grava nele [ebp-0CCh] & [ebp-9Ch]; em seguida o resultado é movido para BSTR e gravado em 004DC188.
+
+### Fórmula parcial consolidada
+
+Com a assinatura de __vbaVarCat(result, left, right) validada na REV73 e os slots de formatação identificados nesta revisão, a estrutura comprovada é:
+
+Format(Right$(Year(arg_10),2),"MM") & (Format(Month(arg_10),"MM") & BSTR_[ebp-8Ch])
+
+A expressão acima é **parcial**: o conteúdo exato de BSTR_[ebp-8Ch] ainda depende de resolver a chamada indireta que o produz. Também não foi validado um valor concreto de arg_10 em execução, nem a saída resultante em 004DC188 para uma base real. A formatação MM sobre Right$(Year(...),2) é registrada como comportamento observado do binário, sem normalizá-la para uma interpretação de calendário presumida.
+
+### Próxima investigação técnica
+
+- Resolver o contrato da chamada indireta [00401084] no bloco 0048A7A0 para determinar a origem textual do BSTR em [ebp-84h].
+- Rastrear a inicialização e o conteúdo de [ebp-0BCh] até a chamada 0048A7FE, confrontando os temporários de Year/Right em nível de tipo e payload.
+- Implementar um teste Python reproduzível somente depois de fechar o terceiro componente e a coerção VB6; não substituir o comportamento por uma fórmula suposta.
+- Validar a saída com dados autorizados de Cd_Franquia, ULTIMO, data do servidor e locale.
+
+**Conclusão REV74:** as duas entradas das rotinas Format(...,"MM") estão associadas no fluxo ao mês e a Right$(Year(arg_10),2), respectivamente. A primeira concatenação recebe ainda um terceiro Variant comprovadamente VT_BSTR, cujo conteúdo continua pendente. Assim, a forma parcial da expressão está reconstruída, mas o texto final de 004DC188 não está fechado e nenhuma senha foi recuperada ou validada.
