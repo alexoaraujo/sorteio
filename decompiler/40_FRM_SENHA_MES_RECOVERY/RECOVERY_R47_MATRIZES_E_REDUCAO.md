@@ -73,3 +73,30 @@ A próxima análise deve resolver a ABI/ordem dos argumentos de `rtcImmediateIf`
 A leitura direta do prólogo de `GeraSenhaMetaNEW` fecha a origem de `var_74`: em `0048DE61–0048DE9E`, a rotina executa `Mid$(arg_C, 9, 2)`, converte o resultado com `__vbaI2ErrVar` e grava o inteiro em `var_74`. Logo, `var_74` é o mês numérico codificado nas posições 9–10 de `arg_C`, e não um mês lido de outra fonte. As posições 11–12 são convertidas separadamente para `var_64` (ano de dois dígitos) em `0048DEC2–0048DF1A`.
 
 Isso elimina a pendência sobre a origem do mês; continua pendente apenas o valor efetivo usado na execução histórica e a normalização exata dos ramos de `rtcImmediateIf`.
+
+## 8. Predicado exato que escolhe o ramo da segunda matriz
+
+A análise das instruções FPU em `0048E425–0048E4F8` permite fechar a condição que alimenta `var_28`:
+
+1. O mês `var_74` é convertido para real.
+2. É dividido pela constante double em `00403A10/00403A14`; o valor dessa constante no mapa de dados é 11.0.
+3. O resultado original é preservado em `var_23C`.
+4. O mesmo quociente passa por `__vbaFPInt`, depois por `__vbaFpR8`.
+5. O resultado integral é comparado com o quociente original por `fcomp`; o flag de igualdade define `var_24C`.
+6. O booleano é entregue a `rtcImmediateIf` em `0048E509–0048E525` e convertido para Boolean em `0048E532`, ficando em `var_28`.
+
+Assim, `var_28` testa se `mês / 11` já é inteiro, isto é, se o mês é divisível por 11. Para meses válidos 1–12, isso só ocorre no mês 11. O arredondamento de `__vbaFPInt` não afeta essa conclusão para o teste de integralidade: qualquer quociente não inteiro difere do resultado integral, e 11/11 é exatamente 1.
+
+## 9. Limite da resolução de `rtcImmediateIf`
+
+Os cinco call sites foram isolados e os quatro argumentos em cada chamada foram rastreados até os Variants locais. Entretanto, a listagem recuperada não contém a implementação de `rtcImmediateIf` (é função da runtime VB6), e a convenção de empilhamento isolada não basta para distinguir com segurança qual dos dois Variants de valor é o ramo verdadeiro e qual é o falso. Em particular, não se deve publicar como fato a correspondência entre `var_28` e os valores de início, passo e limite de `var_68`, `var_200` e `var_204` até validar a assinatura/ordem da runtime.
+
+O que está comprovado é:
+- `var_28 = True` somente para mês 11, no domínio de meses 1–12;
+- `var_204` é escolhido entre 2 e 3;
+- `var_200` é escolhido entre -1 e +1;
+- `var_68` é escolhido entre 1 e 3;
+- o laço escreve `var_34[var_68-1]`, avança pelo passo `var_200` e termina ao cruzar o limite `var_204`;
+- para meses diferentes de 11, `var_28=False`; para mês 11, `var_28=True`.
+
+Portanto, o predicado de seleção do ramo está resolvido, mas a direção/limites efetivos ainda não estão certificados. A implementação fiel requer a ordem semântica dos argumentos de `rtcImmediateIf`, não apenas uma suposição baseada nos valores empilhados.
