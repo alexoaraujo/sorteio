@@ -28,10 +28,10 @@ jobs:
       - name: Bounded descriptor provenance audit
         run: |
           mkdir -p "$RUNNER_TEMP/descriptor-v8"
-          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v8.py --out "$RUNNER_TEMP/descriptor-v7"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v8.py --out "$RUNNER_TEMP/descriptor-v8"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: sorteio-descriptor-provenance-v8
-          path: ${{ runner.temp }}/descriptor-v7/
+          path: ${{ runner.temp }}/descriptor-v8/
           retention-days: 7
           if-no-files-found: error
