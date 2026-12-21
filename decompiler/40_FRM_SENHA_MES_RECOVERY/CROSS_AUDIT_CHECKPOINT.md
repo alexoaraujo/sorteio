@@ -510,3 +510,13 @@ A vtable pública de `MSVBVM60.CVBApplication` documenta, para a identidade VBGl
 Em cada procedimento, a chamada subsequente ao objeto retornado usa o slot `+0x7C). Os operandos observados nos quatro callsites são `0x0B` e `0x00`. Esses valores correspondem a `vbHourglass = 11` e `vbDefault = 0`; a documentação VB6 exemplifica precisamente `Screen.MousePointer = vbHourglass` e a restauração `Screen.MousePointer = vbDefault`. Assim, a sequência é fortemente compatível com alteração e restauração do cursor global por `Screen.MousePointer`.
 
 **Limite:** o contrato nominal de `_Screen+0x7C` ainda não foi lido diretamente do IDL/TypeLib do VB6 nem confirmado pelo GUID armazenado no endereço `0041E08C`. Registrar `put_MousePointer` como correlação de alta confiança, não como slot nominal localmente provado. Fontes externas e endereços estão no `SHARED_VBGLOBAL_CALLSITE_AUDIT.md`.
+
+## 39. Fechamento nominal de _Screen+0x7C — 21/12/2026
+
+O readback do workflow [50710451078](https://github.com/alexoaraujo/sorteio/actions/runs/50710451078) leu a janela de 32 bytes em `0041E08C`. Os primeiros 16 bytes produzem o IID `33AD4F41-6699-11CF-B70C-00AA0060D393`, que a IDL pública de VB6 identifica como interface `_Screen`.
+
+Na IDL, `MousePointer` propget ocupa o slot 30 e `MousePointer` propput o slot 31. O slot 31 corresponde a `31 × 4 = 0x7C`; a assinatura declarada é `MousePointer([in] short)`. Portanto, a chamada em `_Screen+0x7C` é nominalmente `put_MousePointer(short)`, não apenas uma correlação por valores imediatos.
+
+Combinado aos quatro callsites locais, o contrato está fechado: `VBGlobal+0x18 = get_Screen()`; em seguida `_Screen+0x7C = put_MousePointer(short)`. Os argumentos observados são `0x0B` e `0x00`, compatíveis com `vbHourglass` e `vbDefault`. Fonte da IDL pública: https://gist.github.com/wqweto/2ed92644768663e3e218333747d4ae1a (interface `_Screen`, IID e membros MousePointer). A interface é identificada pelo IID efetivamente lido no PE; a fonte pública fornece o mapeamento IID→nome e o layout nominal dos métodos.
+
+O workflow terminou com sucesso e confirmou SHA-256 idêntico do PE antes/depois: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`. Nenhum código do executável foi executado. Não houve acesso a dados de credenciais ou a `_TabCod.ULTIMO`.
