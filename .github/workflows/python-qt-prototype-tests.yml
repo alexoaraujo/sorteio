@@ -21,8 +21,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python sources
-        working-directory: decompiler/python_qt
-        run: python -m compileall -q .
+        run: python -m compileall -q decompiler/python_qt
       - name: Run unit tests
-        working-directory: decompiler/python_qt
-        run: python -m unittest discover -s tests -v
+        env:
+          PYTHONPATH: decompiler
+        run: python -m unittest discover -s decompiler/python_qt/tests -v
