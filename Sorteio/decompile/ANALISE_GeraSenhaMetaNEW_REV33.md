@@ -967,3 +967,16 @@ Na entrada da rotina, o terceiro argumento lógico é lido em `[ebp+10h]` e seu 
 **Correção de precisão:** REV64 descreveu a operação principal, mas não distinguiu adequadamente a preparação dos argumentos ByRef nem o tipo real do terceiro argumento. O código nativo prova o comprimento `4` da máscara neste caller e prova que o segundo argumento é uma referência a Long em `004DC280`. A identidade exata do primeiro argumento/saída deve ser mantida conforme o layout completo do Variant, sem inferir equivalência entre nomes simbólicos do BAS e slots de pilha adjacentes.
 
 Este achado não revela a senha mensal: `004DC280` recebe `CLng(var_44)`, e a etapa seguinte ainda concatena o resultado formatado com `0107` e o trecho de `ULTIMO`. O valor de entrada precisa ser validado com a linha real da franquia no banco.
+
+
+## REV66 — semântica real da máscara `MMMM` em `004ADD10` (21/12/2026)
+
+A comparação direta entre o BAS reconstruído e os bytes de `004ADD10–004ADDDA` fecha a expressão principal da rotina: o temporário local `var_30` recebe `Format(arg_C, String(word ptr [ecx], 8))`. O código carrega o terceiro argumento (`[ebp+10h]`), lê seu primeiro WORD e usa esse número como comprimento de `String`. O segundo argumento (`arg_C`) é o valor formatado.
+
+No caller de `004AD780`, o terceiro argumento aponta para um WORD igual a `4`; o segundo aponta para um Variant `VT_BYREF | VT_I4` que referencia a global `004DC280`. Portanto, a máscara gerada é `MMMM` (quatro repetições do primeiro caractere da literal `Modulo11`), e não a string literal `Modulo11` usada integralmente como máscara.
+
+**Correção semântica importante:** em `Format` do VB6, `MMMM` é um especificador de mês por extenso quando o valor é interpretado como data. Não é uma máscara numérica de quatro posições nem prova geração de quatro dígitos. Assim, para um valor numérico em `004DC280`, o resultado depende da coerção/semântica de data aplicada pelo runtime VB6. Sem executar a versão correspondente do runtime com o valor real, não se deve afirmar qual texto é produzido.
+
+O primeiro argumento do caller é o endereço local `[ebp-44h]`; o BAS da rotina não mostra esse argumento participando da expressão `Format` da via principal. O resultado aparece em um temporário local `var_30`. A ligação entre esse temporário e o valor que mais tarde chega a `004DC188` ainda não está demonstrada. Portanto, REV65 deve ser lido apenas como prova do valor/ponteiro do segundo argumento e do comprimento quatro, não como prova de que o resultado de `Format` já foi gravado em `var_44` ou concatenado à chave mensal.
+
+**Pendência remanescente:** identificar a vida útil/consumo do temporário `var_30` e a origem efetiva do valor usado em `004DC188`; depois validar a coerção de `Format(..., "MMMM")` com o valor de franquia real. Nenhuma senha foi recuperada ou validada nesta etapa.
