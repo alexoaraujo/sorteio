@@ -546,3 +546,32 @@ O ramo primário é, portanto, a consulta SQL `GETDATE()` quando o objeto global
 - Pendente: reconstruir a origem exata de `004DC188` e a rotina que concatena os componentes mês/ano antes de `GeraSenhaMetaNEW`.
 
 Esta revisão não altera a conclusão sobre a senha mensal: ainda não existe prova de que `004DC284` ou `004DC288` participem da entrada criptográfica. Nenhuma senha foi validada e não foi executada força bruta.
+
+
+## REV50 — Ligação comprovada entre horário SQL, `004DC188` e `GeraSenhaMetaNEW` (2026-12-21)
+
+Esta revisão fecha um elo de fluxo de dados que permanecia pendente. A função `Proc_8_0_489B40` é a única chamada nativa direta encontrada para o endereço `00489B40` (callsite `004AD7B5`). Nesse callsite, o terceiro argumento efetivo é o global `004DC284`.
+
+### Cadeia de dados confirmada
+
+1. `tmrHora_Timer` chama `Proc_004A1DE0`; a função obtém `GETDATE()` do SQL Server ou, no ramo alternativo, `qryBINGO.Dt_Servidor`; o chamador grava o retorno em `004DC284`.
+2. Em `004AD7A9–004AD7B6`, o chamador de `Proc_8_0_489B40` empilha os dois locais ByRef `[ebp-28h]` e `[ebp-2Ch]` e, como terceiro argumento, o endereço `004DC284`.
+3. Dentro de `Proc_8_0_489B40`, os blocos `0048A743–0048A785` extraem `Month(arg_10)` e `Year(arg_10)`; em `0048A79B`, extraem os dois últimos caracteres do ano (`Right$(...,2)`).
+4. Os dois componentes passam por `Proc_0048F4B0` em `0048A7DB` e `0048A7FE`; em seguida são concatenados e a string resultante é movida para o global `004DC188` em `0048A830–0048A843`.
+5. Mais tarde, em `0048D78C–0048D794`, `004DC188` é passado como segundo argumento de `GeraSenhaMetaNEW` (`Proc_8_3_48DDD0`).
+
+Logo, a entrada de data usada para formar `004DC188` deriva do horário do servidor (`004DC284`), e não de uma data local arbitrária. O componente de ano é explicitamente reduzido aos dois últimos dígitos antes da formatação. O helper `Proc_0048F4B0` é usado para formatar os componentes; o detalhe exato da máscara/zero-padding deve continuar sendo tratado conforme a análise de seu corpo nativo, sem assumir uma string final específica além do fluxo de concatenação.
+
+### Importante: separação dos argumentos
+
+O `004DC284` é o terceiro argumento de `Proc_8_0_489B40` (`arg_10`). Os locais `[ebp-28h]` e `[ebp-2Ch]` são os dois primeiros argumentos ByRef; o literal `0107` observado no pseudocódigo pertence a um desses locais, não substitui o terceiro argumento. Esta distinção preserva a correção introduzida na REV40.
+
+### Impacto para a recuperação
+
+- Confirmado: horário de servidor → `004DC284` → `Proc_8_0_489B40.arg_10`.
+- Confirmado: `Month(arg_10)` e `Right$(CStr(Year(arg_10)),2)` alimentam os componentes usados para construir `004DC188`.
+- Confirmado: `004DC188` é passado diretamente para `GeraSenhaMetaNEW`.
+- Consequência: para reproduzir o valor real de `GeraSenhaMetaNEW`, é necessário usar o mês e o ano efetivos do horário de servidor que alimentou `004DC284` no momento da geração, e não simplesmente a data atual do computador nem uma data inferida.
+- Pendente: decodificar exatamente a máscara e as coerções de `Proc_0048F4B0`; determinar se o campo de data do servidor foi capturado no instante do cálculo ou atualizado por timer antes da chamada; reconstruir o cálculo completo de `GeraSenhaMetaNEW` e validar a senha resultante contra o comportamento original.
+
+A conexão temporal com a entrada da senha está agora comprovada estaticamente. Ainda não há senha mensal recuperada/validada e não foi executada força bruta.
