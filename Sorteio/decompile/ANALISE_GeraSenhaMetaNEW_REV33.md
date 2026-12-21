@@ -993,3 +993,44 @@ A inspeção do caller em bytes, de 004AD780 a 004AD7B9, impede concluir que o t
 O BAS de Proc_8_0_489B40 confirma que essa rotina consulta _TabCod por Chave = 'Cd_Meta', lê o campo ULTIMO e usa repetidamente arg_10 em operações Month e Year. Isso é consistente com a data global como argumento 3. A rotina também manipula fragmentos de ULTIMO e invoca Proc_0048D1E0; não há base para substituir esse fluxo por uma concatenação direta de var_44.
 
 **Conclusão corrigida:** a trilha comprovada neste trecho é: 004DC284 → terceiro argumento de 00489B40 → extração de mês/ano e processamento de ULTIMO. O vínculo de 004ADD10 com a construção final de 004DC188 permanece aberto; os slots de pilha [ebp-44h] e [ebp-BCh] não podem ser tratados como o mesmo valor. A etapa seguinte é resolver as duas rotinas importadas chamadas em 004AD793 e 004AD7A0, e então acompanhar os locais [ebp-D4h] / [ebp-D8h] até a montagem de 004DC188.
+
+
+## REV68 — fechamento do retorno de 004ADD10 até 00489B40 (21/12/2026)
+
+A releitura byte a byte do caller corrigiu a interpretação de REV67 e fecha a transferência do resultado de formatação. Os offsets corretos são deslocamentos negativos hexadecimais de EBP (não [ebp-D4h]/[ebp-D8h]):
+
+```asm
+004AD780  E8 8B 05 00 00       call 004ADD10
+004AD785  BA C0 EF 41 00       mov edx,0041EFC0
+004AD78A  8D 4D D4             lea ecx,[ebp-2Ch]
+004AD78D  FF 15 B8 12 40 00    call [004012B8] ; __vbaStrCopy
+004AD793  8D 55 BC             lea edx,[ebp-44h]
+004AD796  52                   push edx
+004AD797  FF 15 40 10 40 00    call [00401040] ; __vbaStrVarMove
+004AD9D  8B D0                mov edx,eax
+004AD9F  8D 4D D8             lea ecx,[ebp-28h]
+004ADA2  FF 15 58 13 40 00    call [00401358] ; __vbaStrMove
+004ADA8  68 84 C2 4D 00       push 004DC284
+004ADAD  8D 45 D4             lea eax,[ebp-2Ch]
+004ADB0  50                   push eax
+004ADB1  8D 4D D8             lea ecx,[ebp-28h]
+004ADB4  51                   push ecx
+004ADB5  E8 86 C3 FD FF       call 00489B40
+```
+
+(Os endereços 004AD9D/004AD9F/004ADA2 acima são rótulos de leitura; o fluxo contínuo começa em 004AD9D. Os bytes originais confirmam as instruções e os destinos IAT.)
+
+A tabela de importação do próprio PE identifica 004012B8 como MSVBVM60!__vbaStrCopy, 00401040 como __vbaStrVarMove e 00401358 como __vbaStrMove. A literal Unicode em 0041EFC0 é exatamente `0107` (UTF-16LE, terminada em NUL).
+
+**Conclusão funcional:**
+1. 004ADD10 recebe o Variant de franquia (segundo argumento: Variant BYREF|I4 apontando a 004DC280) e o comprimento 4 (terceiro argumento), constrói o padrão `MMMM` e aplica Format.
+2. O resultado produzido pela rotina é colocado no slot Variant local [ebp-44h].
+3. __vbaStrVarMove extrai/move o valor string desse Variant e __vbaStrMove o transfere para o BSTR local [ebp-28h].
+4. O caller copia a literal `0107` para [ebp-2Ch].
+5. Proc_8_0_489B40 recebe [ebp-28h] como primeiro argumento, [ebp-2Ch] como segundo e 004DC284 como terceiro. Logo, o texto produzido por Format(...,"MMMM") de fato entra no processamento que constrói 004DC188, junto de `0107`, data e ULTIMO.
+
+Isso fecha o elo que estava pendente em REV66/REV67: o resultado de Format não é descartado; ele é convertido/movido para BSTR e passado à rotina que monta a chave. A semântica de `MMMM` sobre um valor Long deve ser entendida como formatação de data serial do VB6, sujeita às regras de coerção e às configurações regionais do runtime. O nome do mês resultante não pode ser fixado sem o valor real de Cd_Franquia e o locale efetivo.
+
+**Correção de REV67:** os locais corretos são [ebp-2Ch] e [ebp-28h], e não [ebp-D4h]/[ebp-D8h]. REV67 também subestimou o papel de 004ADD10: o caminho de saída agora está provado pela sequência __vbaStrVarMove → __vbaStrMove → chamada 00489B40.
+
+**Próxima pendência:** resolver a semântica de Format do VB6 para o valor Long efetivo de Cd_Franquia, obter o conteúdo real autorizado desse campo e rastrear a concatenação final dentro de 00489B40 até o BSTR global 004DC188. Ainda não há senha recuperada/validada.
