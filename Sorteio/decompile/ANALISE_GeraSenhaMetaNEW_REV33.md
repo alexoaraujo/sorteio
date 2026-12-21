@@ -327,3 +327,20 @@ O pseudocódigo mostra `Set var_2C = var_2C` após chamadas COM de propriedade d
 - Confirmado: o mesmo global é posteriormente formatado para exibição em `txtDt_Atual` com o padrão textual `HH:MM:SS`.
 - Não confirmado: unidade do intervalo, data-base inicial, e se o valor temporal usado por `GeraSenhaMetaNEW` é exatamente o mesmo estado exibido ao usuário em todos os fluxos.
 - Consequência: ainda não há base suficiente para brute force ou para afirmar uma senha mensal recuperada.
+
+
+## REV43 — resolução da chamada DateAdd e intervalo efetivo (2026-12-21)
+
+A tabela de imports PE foi percorrida diretamente. O slot IAT `004010A0` importa `MSVBVM60.DLL` por ordinal `661`; o ordinal 661 é `rtcDateAdd`. Portanto, a chamada em `004B7847` não é um helper genérico: é efetivamente a função VB6 `DateAdd(Interval, Number, Date)`. Referências técnicas para a identificação do ordinal: documentação/reversing de VB6 e tabela de exports do MSVBVM60. <https://sandsprite.com/vb-reversing/EnigmaGroup_VB%20function%20description%20for%20reversing.pdf> <https://strontic.github.io/xcyclopedia/library/msvbvm60.dll-9618E4752B19CE24EFD729C662C8DB1E.html>
+
+A pilha preparada imediatamente antes da chamada contém:
+- endereço de resultado `[ebp-40h]`;
+- ponteiro para a string de intervalo em `0041893C`;
+- os dois DWORDs `00000000h` e `3FF00000h`, que juntos codificam o Double IEEE-754 `1.0`;
+- endereço do argumento Date em `[ebp-80h]`.
+
+A string em `0041893C` começa com o caractere UTF-16 `s`, compatível com o intervalo VB `"s"` (segundos). Assim, a operação efetiva é `DateAdd("s", 1#, data_base)`: incrementa a data-base em um segundo. O retorno é passado por `__vbaDateVar` e gravado como Double em `004DC284`. A rotina formata depois o mesmo valor para `txtDt_Atual` com `HH:MM:SS`.
+
+### Correção do status REV42
+
+REV42 deixou a unidade em aberto por falta de identificação do ordinal. Essa dúvida está resolvida: `004010A0 = MSVBVM60!rtcDateAdd` ordinal 661 e o intervalo é `"s"`; o incremento é de um segundo. Continua pendente identificar de onde vem a data-base entregue em `[ebp-80h]` e o caminho exato que popula `var_2C`/a referência temporal antes do timer. Não se deve inferir `Now` sem essa rastreabilidade.
