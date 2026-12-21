@@ -1584,3 +1584,39 @@ REV80 não declara o LCID resolvido: o avanço é a identificação da cadeia wr
 3. Capturar a saída real do Sorteio no fluxo de senha e validar se o argumento de inicialização corresponde ao LCID observado pelo getter.
 4. Instrumentar os pontos do EXE que produzem os três segmentos de `004DC188`, preservando o tipo Variant e o resultado de cada `Format`.
 5. Só então implementar a conversão equivalente no adaptador Python e validar com valores reais capturados.
+
+
+## REV77 — coerção de Format$ e dependência do LCID do Windows (21/12/2026)
+
+### Correção semântica necessária para o emulador
+
+O helper `Proc_8_4_48F4B0` não faz preenchimento numérico genérico. A sequência nativa/BAS mostra `String$(WORD, "Modulo11")` para formar a máscara e depois `Format$(arg_C, máscara)`. Nos dois callsites da rotina mensal, WORD=2, logo a máscara é `MM`; na rotina que prepara `Cd_Franquia`, WORD=4, logo a máscara é `MMMM`.
+
+Na linguagem VB6, `MM` e `MMMM` são tokens de data: `MM` representa mês numérico com dois dígitos e `MMMM` representa o nome completo do mês. A documentação de `Format` também reconhece números/seriais de data como entradas válidas para formatos de data/hora; a documentação de migração VB6 registra que `Format` do VB6 converte strings para números quando necessário antes de formatar. Portanto, não se deve modelar `Format$(12,"MM")` como `"12"` nem `Format$("26","MM")` como simples zero-padding. Fontes: Microsoft Learn (Format, tokens de data) e documentação de compatibilidade VB6. Referências: `turn743875search3`, `turn743875search34`.
+
+### Consequência provável da conversão para OLE DATE
+
+Se os argumentos numéricos forem convertidos em seriais OLE DATE, os valores positivos relevantes mapeiam-se assim (época OLE: 30/12/1899):
+
+| Valor antes de Format$ | Data serial correspondente | Resultado da máscara `MM` |
+|---:|---|---|
+| `12` | 11/01/1900 | `01` |
+| `26` | 25/01/1900 | `01` |
+| `107` | 16/04/1900 | `04` (e `MMMM` dá o nome localizado de abril) |
+
+Isso sugere, por exemplo, que para um ano terminado em `26` e um mês extraído igual a `12`, os dois componentes `MM` podem resultar em `01` e `01`, e `Cd_Franquia=107` pode produzir o nome localizado de abril. **Esses são resultados previstos pela coerção de serial de data, ainda não resultados observados no executável.** A validação nativa é obrigatória antes de fixar essa interpretação.
+
+### LCID: conclusão da análise estática
+
+A inspeção da tabela de imports do `Sorteio.exe` não encontrou importação explícita de `GetThreadLocale`, `GetUserDefaultLCID` ou de uma rotina de configuração de locale pelo próprio aplicativo; tampouco foi encontrado um LCID constante nas strings examinadas. O runtime MSVBVM60 oferece `rtcGetHostLCID` (ordinal 624), mas a mera existência desse export não prova qual LCID o processo usou durante esta rotina. Assim, o LCID efetivo não pode ser deduzido apenas do EXE: deve ser lido no Windows em que o aplicativo roda e comparado com a saída real de `Format$`.
+
+### Artefatos REV77 adicionados
+
+- `Sorteio/decompile/vb6_format_compat_rev77.py`: adaptador Windows que lê `GetThreadLocale`, converte serial numérico por `VariantTimeToSystemTime` e chama `GetDateFormatW` com as máscaras exatas `MM`/`MMMM`. O adaptador é explicitamente uma hipótese compatível com NLS, não uma implementação certificada do MSVBVM60. Exige Windows e entradas explícitas `--server-date YYYY-MM-DD --cd-franquia N`; não usa a data local do computador como substituto da data do servidor.
+- `Sorteio/decompile/Probe_Format_VB6_REV77.bas`: pequeno probe nativo VB6 que imprime `GetThreadLocale`, `Format$(Right$(Year(dataServidor),2),"MM")`, `Format$(Month(dataServidor),"MM")` e `Format$(Cd_Franquia,"MMMM")` no Immediate Window. Deve ser executado no mesmo Windows/locale da instalação Sorteio.
+
+### Estado de validação e próxima etapa
+
+A análise estática fechou a dependência de locale, mas este ambiente de análise não executa o runtime MSVBVM60 nem tem acesso ao Windows do computador onde o Sorteio roda. Portanto, não foi possível comparar os resultados do adaptador Python com o `Format$` nativo nem observar o BSTR de `004DC188`. Não atribuir valores concretos à chave mensal nesta revisão.
+
+**Próxima etapa (REV78):** executar `Probe_Format_VB6_REV77.bas` no ambiente original com os mesmos `dataServidor` e `Cd_Franquia` de uma execução autorizada; registrar LCID e quatro resultados; executar o adaptador Python com os mesmos valores; comparar cada componente e, por fim, conferir a string resultante com `004DC188` em depuração. Se houver divergência, priorizar o resultado nativo e ajustar a emulação às regras efetivas do MSVBVM60.
