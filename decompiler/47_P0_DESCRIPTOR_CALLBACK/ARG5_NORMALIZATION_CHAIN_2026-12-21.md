@@ -114,6 +114,24 @@ Os três valores são entradas do normalizador. Não são, por si, prova do rece
 
 O PASS confirma apenas a execução do analisador estático ampliado. Nenhum runtime VB6/COM foi executado e nenhum binário foi alterado.
 
+
+## 10. Revisões v19–v25 — tabela de classificação é dinâmica
+
+A leitura dos bytes de `0x6610F080` inicialmente mostrou 44 DWORDs zerados no arquivo PE. **Isso não autoriza concluir que o classificador sempre retorna zero.** A revisão v23 identificou código que preenche e invalida essa tabela em runtime.
+
+- `6604430A`: se o primeiro byte do identificador for `>= 0x2Bh`, retorna zero; para valores abaixo de `0x2Bh`, lê `cache[index]`.
+- `66008035`: percorre os índices `0..0x2A`, consulta a máscara de disponibilidade recebida no segundo argumento e, quando o cache está vazio, chama `66008109` com o índice e o descritor associado.
+- `66008109`: encaminha os parâmetros para `6600811E`; este aloca estrutura temporária e consulta uma interface/objeto para obter o valor de classificação.
+- `660080DD`: armazena o valor retornado em `0x6610F080[index]`.
+- `6600D639`: percorre a tabela e invalida entradas associadas a objetos conforme o tipo do objeto e o estado global; para tipos `0x20` e `0x13`, segue por um caminho separado.
+
+**Consequência:** a escolha entre o ramo token e o ramo GUID em `6605B589` depende do valor dinâmico em `cache[index]` e da máscara de disponibilidade do contexto. O ramo GUID não pode ser declarado inalcançável com base nos bytes zerados do arquivo. Também não é possível afirmar, sem o estado/runtime correspondente, qual ramo é tomado por cada identificador de entrada.
+
+Validação v25:
+- Run `50903721093`, job `157130494376`: **success**.
+- Artefato `17482910444`, SHA-256 `78dcd9e1bf3eaddf109629fee16d01240ff82cbc79b21d692110538f4529dccd`, 125.678 bytes.
+- PASS restrito à execução do analisador estático.
+
 ## 9. Próxima etapa
 
 1. Identificar o chamador dos três sites `66032BD6`, `66032C9E`, `66032D34` do wrapper de registro e provar a proveniência do contexto arg1.
