@@ -72,6 +72,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
         externalCallsOut.println("caller_va\tcaller_label\tcallsite_va\ttarget_address\texternal_library\texternal_label\toriginal_import_name\tinstruction");
         try {
             writeDataWindow("VBGlobal_COMDEF_cluster", "00419C60", 0x50);
+            writeDataWindow("Screen_IID_descriptor_candidate", "0041E08C", 0x20);
             for (String[] target : TARGETS) {
                 monitor.checkCancelled();
                 Address address = toAddr("0x" + target[0]);
