@@ -97,3 +97,28 @@ A rotina `004A1DE0` é extensa e contém operações COM/ADO; sua semântica int
 4. Só então calcular os dois segmentos de entrada de `Proc_8_0` e reproduzir a geração mensal com data efetiva.
 
 Nenhuma senha final foi inferida ou inventada nesta etapa.
+
+
+## 7. Refinamento da origem de DATE por contrato da rotina 004A1DE0
+
+A leitura do inventário técnico em `decompiler/15_SORTEIO_EXE/README.md` identifica `004A1DE0` como a rotina que executa:
+
+```sql
+SELECT getDate() as Dt_Atual
+```
+
+e abre o Recordset em `004A211A`. Isso fecha a origem lógica do valor que o caller captura em `004ACF6A`: a DATE passada a `Proc_8_0` vem da data/hora do servidor SQL, não necessariamente do relógio local da máquina cliente.
+
+Fluxo confirmado em conjunto:
+
+1. `004ACC40` chama `004A1DE0` em `004ACF65`.
+2. `004A1DE0` consulta `getDate()` no SQL Server.
+3. O valor DATE retornado é armazenado por `FSTP qword ptr [004DC284]` em `004ACF6A`.
+4. `004DC284` é passado como `arg_10` para `Proc_8_0` em `004AD7A8`.
+5. `Proc_8_0` extrai mês e ano dessa DATE com os helpers VB6 já mapeados em R34.
+
+**Consequência:** para reproduzir o cálculo de uma instalação histórica, é necessário conhecer a data efetivamente retornada pelo SQL Server naquele acesso (ou o DATE preservado no estado da execução). A data do backup, a data do arquivo e a data atual do ChatGPT não substituem esse valor.
+
+## 8. Próximo limite restante
+
+A data agora tem origem lógica identificada (`getDate()` do SQL Server). Ainda faltam o texto da constante BSTR `0041EFC0`, a confirmação simbólica dos três helpers de runtime e a leitura do valor efetivo do servidor no instante relevante. Sem esses dados não há base para emitir senha final.
