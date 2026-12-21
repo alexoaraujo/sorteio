@@ -1034,3 +1034,41 @@ Isso fecha o elo que estava pendente em REV66/REV67: o resultado de Format não 
 **Correção de REV67:** os locais corretos são [ebp-2Ch] e [ebp-28h], e não [ebp-D4h]/[ebp-D8h]. REV67 também subestimou o papel de 004ADD10: o caminho de saída agora está provado pela sequência __vbaStrVarMove → __vbaStrMove → chamada 00489B40.
 
 **Próxima pendência:** resolver a semântica de Format do VB6 para o valor Long efetivo de Cd_Franquia, obter o conteúdo real autorizado desse campo e rastrear a concatenação final dentro de 00489B40 até o BSTR global 004DC188. Ainda não há senha recuperada/validada.
+
+
+## REV69 — errata de offsets e inventário de dados externos (21/12/2026)
+
+**Errata formal de REV68:** a sequência do caller deve ser lida com endereços completos abaixo; houve perda do dígito 7 em alguns rótulos de instrução no bloco de assembly publicado em REV68. Os bytes do PE e os alvos IAT, contudo, estavam corretamente identificados.
+
+```asm
+004AD780  E8 8B 05 00 00       call 004ADD10
+004AD785  BA C0 EF 41 00       mov edx,0041EFC0
+004AD78A  8D 4D D4             lea ecx,[ebp-2Ch]
+004AD78D  FF 15 B8 12 40 00    call [004012B8] ; __vbaStrCopy
+004AD793  8D 55 BC             lea edx,[ebp-44h]
+004AD796  52                   push edx
+004AD797  FF 15 40 10 40 00    call [00401040] ; __vbaStrVarMove
+004AD79D  8B D0                mov edx,eax
+004AD79F  8D 4D D8             lea ecx,[ebp-28h]
+004AD7A2  FF 15 58 13 40 00    call [00401358] ; __vbaStrMove
+004AD7A8  68 84 C2 4D 00       push 004DC284
+004AD7AD  8D 45 D4             lea eax,[ebp-2Ch]
+004AD7B0  50                   push eax
+004AD7B1  8D 4D D8             lea ecx,[ebp-28h]
+004AD7B4  51                   push ecx
+004AD7B5  E8 86 C3 FD FF       call 00489B40
+```
+
+A sequência demonstra que o retorno string/Variant de 004ADD10 é movido de [ebp-44h] para o BSTR [ebp-28h]; a literal UTF-16LE em 0041EFC0 é `0107` e é copiada para [ebp-2Ch]. Esses dois BSTRs e a data 004DC284 são então passados a 00489B40. Isso confirma o fluxo de saída, sem depender dos nomes de variáveis corrompidos no pseudocódigo.
+
+### Verificação de disponibilidade dos dados necessários
+
+Foi consultada a árvore completa do repositório público alexoaraujo/sorteio. Ela contém o executável, DLLs/OCXs, fontes BAS e relatórios, mas não contém arquivos de banco de dados ou dumps reconhecíveis (.sql, .mdf, .bak, .mdb, .accdb, .db, .sqlite ou .csv). Portanto, o repositório não fornece o valor efetivo de Cd_Franquia nem o locale/regional settings do Windows/instalação VB6 que executou o programa.
+
+### Estado e próximo alvo
+
+- **Fechado estaticamente:** o resultado de Format(..., "MMMM") chega a 00489B40 como primeiro BSTR; `0107` é o segundo BSTR; 004DC284 é o argumento de data.
+- **Pendente por dado externo:** valor real de Cd_Franquia, tipo/escala da coluna e locale do runtime. Sem esses elementos, não é possível determinar com rigor o mês textual emitido por Format sobre o Long nem reconstruir o conteúdo exato de 004DC188.
+- **Pendente no binário:** mapear a sequência de concatenação/transformação dentro de 00489B40 até cada escrita da global 004DC188 e separar o caminho normal dos ramos de erro/Null.
+
+Não há evidência de senha recuperada ou validada. Próxima análise: rastrear no assembly de 00489B40 os stores de BSTR e os destinos globais, e solicitar/usar uma cópia autorizada do registro _TabCod (Cd_Meta) e do valor de Cd_Franquia para validação de ponta a ponta.
