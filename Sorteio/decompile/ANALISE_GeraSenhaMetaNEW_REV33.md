@@ -473,3 +473,39 @@ Isso permite afirmar apenas que o valor inicial da imagem é `0.0` e que os usos
 - Pendente: relação entre os globais e os parâmetros reais de `GeraSenhaMetaNEW`; ainda não há evidência de ligação direta.
 
 A busca de senha não deve avançar por brute force nesta fase. O caminho temporal ainda está em reconstrução e não foi demonstrado que seja entrada da rotina de geração da senha mensal.
+
+
+## REV48 — Proc_13_0_4A1DE0 identificada como resolvedora de data do servidor (2026-12-21)
+
+A leitura integral do pseudocódigo entre 004A1DE0 e 004A25B1 resolveu a principal ambiguidade da REV47: Proc_004A1DE0 não é apenas uma função matemática de conversão do relógio local. Ela consulta a data/hora do banco de dados e tem um caminho alternativo de leitura de campo do objeto de consulta.
+
+### Evidência direta no código reconstruído
+
+- `004A209C`: monta a instrução SQL literal `Select getDate() as Dt_Atual`.
+- `004A211A`: executa a operação por chamada virtual do objeto de acesso a dados.
+- `004A2245–004A2298`: obtém o campo `Dt_Atual` do recordset/objeto criado.
+- `004A233A–004A2340`: converte o Variant obtido para Date (`__vbaDateVar`) e grava o resultado Double no temporário de retorno `var_28`.
+- Caminho alternativo iniciado em `004A2364`: procura o campo `Dt_Servidor` no objeto `qryBINGO` e segue pelo fluxo de leitura/erro correspondente.
+
+Portanto, o valor retornado por `Proc_004A1DE0` é um serial de data/hora OLE Automation convertido a partir do valor `Dt_Atual` obtido por `GETDATE()` no SQL Server, ou pelo caminho alternativo `qryBINGO.Dt_Servidor` quando o primeiro caminho não é usado/obtido. A rotina não é uma simples soma ou formatação de horário.
+
+### Relação com os timers
+
+- `tmrHora_Timer` chama `Proc_004A1DE0` com dois valores Word lidos de `Me+34h` e `Me+38h`, além de `Me`; o retorno é gravado em `004DC284`.
+- `tmrRelogio_Timer` lê um Variant/Date base obtido de membro virtual de `Me` e executa `DateAdd("s",1#,base)`, atualizando `004DC284` a cada segundo.
+- O valor `004DC284` é assim um relógio baseado em horário de servidor, e não há evidência de que seja `Now()` local.
+- `004DC288` continua com inicialização estática zero observada no PE; sua semântica permanece pendente.
+
+### Implicação para GeraSenhaMetaNEW
+
+A rotina mensal recebe `004DC188`, construído em outro fluxo com mês/ano de referência. A descoberta de que `004DC284` é horário de servidor melhora a compreensão do estado temporal global, mas não demonstra que `004DC284` ou `004DC288` sejam argumentos da senha mensal. Não misturar `Dt_Atual` do servidor com o mês/ano usado para gerar `004DC188` sem rastrear um fluxo de dados que conecte ambos.
+
+### Estado da reconstrução
+
+- Confirmado: `Proc_004A1DE0` consulta `GETDATE()` no SQL Server e converte `Dt_Atual` para Date/Double.
+- Confirmado: existe caminho alternativo envolvendo `qryBINGO.Dt_Servidor`.
+- Confirmado: `tmrHora_Timer` usa o retorno para atualizar `004DC284`.
+- Confirmado: o relógio global não deve ser modelado como `Now()` local.
+- Pendente: mapear exatamente as condições dos dois caminhos e o significado dos dois parâmetros Word; identificar a origem e semântica de `004DC288`; comprovar qualquer influência desses valores na senha mensal.
+
+Nenhum brute force foi executado: a nova evidência não fecha os argumentos de `GeraSenhaMetaNEW` nem a chave efetiva da validação mensal.
