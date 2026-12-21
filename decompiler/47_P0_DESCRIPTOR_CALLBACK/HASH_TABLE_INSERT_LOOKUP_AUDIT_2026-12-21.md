@@ -100,3 +100,31 @@ Há uma divergência documental a corrigir antes de qualquer promoção: a descr
 - Ligação do recurso `004283EC` ao IStream em runtime: **não provada**.
 - Objetivos 6/7/8/10: **permanecem parciais/abertos conforme a evidência anterior**.
 - PR #18: **manter Draft; não mesclar com base apenas neste resultado**.
+
+
+## 9. Revisões v28–v33 — semântica condicional do comparador
+
+A IAT foi resolvida estaticamente:
+
+- `0x66001068` → `KERNEL32!lstrcmpiA`;
+- `0x66001230` → `KERNEL32!CompareStringA`.
+
+A função comparadora `66008D09` tem dois caminhos:
+
+1. Se `[0x6610E738] == 0`, empilha as duas chaves e chama `lstrcmpiA` em `66008D1E`. Nesse modo, a comparação é ANSI e case-insensitive.
+2. Se `[0x6610E738] != 0`, salta para `6601E610`, lê o LCID em `[0x6610E9BC]`, chama `CompareStringA` com flags `0x30001` e comprimentos `-1`, e subtrai 2 do retorno para normalizar `CSTR_EQUAL` para zero.
+
+As flags `0x30001` correspondem a `NORM_IGNORECASE | NORM_IGNOREKANATYPE | NORM_IGNOREWIDTH`. Assim, o segundo modo também ignora caixa, além de kana/width, usando o LCID global.
+
+As variáveis `0x6610E738` (modo) e `0x6610E9BC` (LCID) são globais mutáveis, com referências de escrita no binário. Os bytes iniciais no arquivo são zero, mas isso não prova o valor final em runtime. O valor efetivo do modo e do LCID permanece dependente da inicialização/estado global.
+
+**Conclusão revisada:** inserção e lookup compartilham o mesmo comparador; os dois ramos identificados comparam texto sem distinção de caixa. O hash propriamente dito ainda usa uma função indireta em `[0x6610EC38]`, cujo alvo não foi identificado nesta revisão.
+
+Validação:
+- v30 run `50904682459`, job `157133722277`: success.
+- v31 run `50904846419`, job `157134273726`: success.
+- v32 run `50904980390`, job `157134740299`: success.
+- v33 run `50905140847`, job `157135289916`: success.
+
+Os PASS são restritos aos analisadores estáticos e seus artefatos.
+
