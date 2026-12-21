@@ -72,12 +72,12 @@ Os gates de identidade/alias, alvo nativo concreto e receptor COM permanecem abe
 
 O workflow de auditoria estática v8 foi executado no GitHub Actions:
 
-- Run: `50898821954`
-- Job: `157113719341`
+- Run: `50899192607`
+- Job: `157114970516`
 - Resultado: `success`
-- Artefato: `17480198139`, `sorteio-descriptor-provenance-v8`
+- Artefato: `17479602856`, `sorteio-descriptor-provenance-v8`
 - Tamanho ZIP: 115.854 bytes
-- Digest SHA-256 reportado pelo upload: `06c3b2d48e430d3b90c399e7b8c61132469cb2084ff661a379d822adc86cf38d`
+- Digest SHA-256 reportado pelo upload: `e479d78dc51d1447d1af19301f21452d3839c74e824a28e71967caca51a5f37a`
 
 O job concluiu o validador e publicou o artefato. Esse PASS certifica somente que o analisador estático limitado terminou; não certifica equivalência semântica, execução COM/VB6, nem os gates interprocedurais acima. A revisão do relatório/artefato não deve ser confundida com aprovação do PR.
 
