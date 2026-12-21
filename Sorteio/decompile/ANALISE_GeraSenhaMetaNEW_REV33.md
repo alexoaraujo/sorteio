@@ -509,3 +509,40 @@ A rotina mensal recebe `004DC188`, construído em outro fluxo com mês/ano de re
 - Pendente: mapear exatamente as condições dos dois caminhos e o significado dos dois parâmetros Word; identificar a origem e semântica de `004DC288`; comprovar qualquer influência desses valores na senha mensal.
 
 Nenhum brute force foi executado: a nova evidência não fecha os argumentos de `GeraSenhaMetaNEW` nem a chave efetiva da validação mensal.
+
+
+## REV49 — Parâmetros de Proc_004A1DE0 não influenciam a seleção da data (2026-12-21)
+
+A revisão do corpo nativo completo `004A1DE0–004A25B1`, incluindo a busca por referências aos argumentos de entrada na pilha, esclareceu as chamadas aparentemente inconsistentes observadas na REV48.
+
+### Parâmetros ignorados
+
+As chamadas encontradas em `tmrHora_Timer`, `tmrIniSorteio_Timer`, `Proc_15_45_4D64C0` e outros fluxos passam valores diferentes (campos WORD, `Me`, flags Booleanas e constantes `1,1`). No corpo nativo da rotina não há leitura direta dos argumentos recebidos em `[ebp+08h]`, `[ebp+0Ch]` ou `[ebp+10h]`. A lógica de seleção da data depende de estado global e de objetos acessados pela rotina, não desses valores passados pelos chamadores.
+
+Assim, as chamadas com argumentos diferentes não significam que existam modos de data controlados por esses argumentos. O pseudocódigo do decompilador atribui parâmetros aos callsites, mas a rotina os ignora.
+
+### Fluxo de decisão confirmado
+
+1. Em `004A1E3A–004A1E51`, a rotina lê o objeto global `004DC138`, acessa o membro em `+24h` e testa se o objeto está disponível.
+2. Se disponível, cria o objeto de consulta, configura os parâmetros/propriedades de execução e executa `Select getDate() as Dt_Atual` por chamada virtual em `004A211A`.
+3. Em `004A2245–004A2340`, obtém `Dt_Atual`, converte o Variant para Date e grava o Double de retorno em `var_28`.
+4. Se o objeto global não estiver disponível, desvia em `004A2179` para obter `Dt_Servidor` do objeto `qryBINGO`, via `Proc_004D89D0`; o fluxo valida o resultado e trata erros antes de encerrar.
+
+O ramo primário é, portanto, a consulta SQL `GETDATE()` quando o objeto global de acesso a dados está disponível. O ramo alternativo lê `qryBINGO.Dt_Servidor`. Não é um seletor baseado nos dois primeiros argumentos da chamada.
+
+### Callers e contexto
+
+- `tmrHora_Timer` (`004B7D61`) chama a função depois de testar campos em `Me+34h` e `Me+38h`; esses testes pertencem ao chamador e controlam se a chamada ocorre, mas os campos não são consumidos pela rotina como argumentos.
+- `tmrIniSorteio_Timer` (`004D33FA`) usa o retorno Double em uma comparação temporal.
+- `Proc_15_45_4D64C0` (`004D651B`) usa o retorno em `DateDiff` e em lógica de atualização de `Dt_ProxTurno`.
+- Há também chamada com `1,1` em `004D3444`, sem que esses valores alterem a lógica interna da rotina.
+
+### Implicações e limites
+
+- Confirmado: a rotina é uma função sem parâmetros efetivos, apesar de os callsites empilharem argumentos.
+- Confirmado: a disponibilidade do objeto global `004DC138+24h` seleciona o ramo `GETDATE()` versus `qryBINGO.Dt_Servidor`.
+- Confirmado: o valor retornado é convertido para Date/Double OLE Automation.
+- Pendente: identificar a classe concreta e o ciclo de vida do objeto global `004DC138`; mapear a inicialização de `qryBINGO.Dt_Servidor`; determinar se há algum fluxo indireto que leve esse horário ao código de senha mensal.
+- Pendente: reconstruir a origem exata de `004DC188` e a rotina que concatena os componentes mês/ano antes de `GeraSenhaMetaNEW`.
+
+Esta revisão não altera a conclusão sobre a senha mensal: ainda não existe prova de que `004DC284` ou `004DC288` participem da entrada criptográfica. Nenhuma senha foi validada e não foi executada força bruta.
