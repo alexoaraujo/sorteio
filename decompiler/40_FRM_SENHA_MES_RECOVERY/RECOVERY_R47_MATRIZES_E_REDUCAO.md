@@ -100,3 +100,44 @@ O que está comprovado é:
 - para meses diferentes de 11, `var_28=False`; para mês 11, `var_28=True`.
 
 Portanto, o predicado de seleção do ramo está resolvido, mas a direção/limites efetivos ainda não estão certificados. A implementação fiel requer a ordem semântica dos argumentos de `rtcImmediateIf`, não apenas uma suposição baseada nos valores empilhados.
+
+## 10. R49 — resolução da ABI e dos braços de rtcImmediateIf
+
+A revisão dos call sites no disassembly simbólico fecha a ordem dos argumentos e os valores efetivamente selecionados. rtcImmediateIf implementa a forma VB6 IIf(expressão, parte_verdadeira, parte_falsa). No ABI observado, a rotina recebe o Variant de destino, o Variant da expressão, o Variant da parte verdadeira e o Variant da parte falsa; o compilador empilha esses argumentos em ordem inversa, razão pela qual o destino aparece como último push antes da chamada.
+
+### 10.1 Evidência da ordem
+
+Em cada chamada, os quatro endereços empilhados estão visíveis imediatamente antes de call [004012C0h]. O primeiro argumento lógico é o destino (ex.: var_D4, var_104, var_134); o segundo é a condição; os dois restantes são os braços verdadeiro e falso. A condição de seleção do preenchimento é o Variant var_28, passado por referência com tipo VT_BOOL | VT_BYREF (0000400Bh) nos call sites 0048E5D8, 0048E649, 0048E6C2 e 0048E81D.
+
+No primeiro call site (0048E509), a condição é construída diretamente em var_13C com tipo Boolean VT_BOOL (11), após o teste de integralidade mês/11.
+
+### 10.2 Valores efetivos
+
+| Call site | Destino | Condição | Parte verdadeira | Parte falsa | Resultado |
+|---|---|---|---:|---:|---|
+| 0048E509 | var_D4 → var_28 | mês divisível por 11 | Boolean True | Boolean False | var_28 |
+| 0048E5D8 | var_104 → var_204 | var_28 | 3 | 2 | limite = 3 em novembro; 2 nos demais meses |
+| 0048E649 | var_134 → var_200 | var_28 | +1 | -1 | passo = +1 em novembro; -1 nos demais meses |
+| 0048E6C2 | var_D4 → var_68 | var_28 | 1 | 3 | início = 1 em novembro; 3 nos demais meses |
+| 0048E81D | var_D4 → var_7C | var_7C < 9 | 2 | 2 | incrementa e conserva o valor quando menor que 9; caso contrário reinicia em 2 |
+
+Os braços numéricos são identificáveis diretamente pela disposição dos Variants locais:
+- 0048E5D8: var_E4=3 e var_F4=2, ambos VT_I2.
+- 0048E649: var_10C=+1 e var_11C=-1, ambos VT_I2.
+- 0048E6C2: var_AC=1 e var_C4=3, ambos VT_I2.
+- 0048E81D: ambos os braços são 2; a escolha não altera o valor.
+
+### 10.3 Parâmetros agora fechados por mês
+
+Como var_28 só é verdadeiro quando o mês é 11, os parâmetros que entram no laço da segunda matriz são:
+
+| Mês | var_28 | var_68 inicial | var_200 passo | var_204 limite |
+|---|---:|---:|---:|---:|
+| 1–10 e 12 | False | 3 | -1 | 2 |
+| 11 | True | 1 | +1 | 3 |
+
+Isso elimina a pendência da correspondência entre os braços de rtcImmediateIf: os valores condicionais não são mais hipóteses. A ordem de escrita efetiva dos índices ainda deve ser lida em conjunto com o teste e o incremento do laço em 0048E725–0048E862; esta seção não presume que o valor inicial seja o primeiro índice gravado, pois o fluxo incrementa var_68 antes da gravação.
+
+### 10.4 Próximo ponto de prova
+
+A etapa seguinte deve normalizar o laço completo (comparação com sinal, incremento antes/depois da gravação e limites inclusivos) e então produzir a lista exata de índices preenchidos em var_34 para meses ordinários e para novembro. Depois disso, a implementação aritmética poderá usar os parâmetros mensais já demonstrados, sem simular a ordem de IIf.
