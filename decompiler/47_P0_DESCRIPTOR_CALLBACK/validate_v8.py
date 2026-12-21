@@ -701,22 +701,22 @@ def main():
         "descriptor_arg5_proven": False, "actual_callback_target_proven": False,
         "context_alias_proven": False, "dsx_pending": 23,
     }
-    print("P0_DESCRIPTOR_PROVENANCE_V7 " + json.dumps(compact, sort_keys=True))
-    print("P0_FIELD_SCAN_V7 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x50","0x70","0x74","0xc4","0xdc"]}, sort_keys=True))
-    print("P0_FIELD_SCAN_HIGH_V7 " + json.dumps({k: field_scan["high_samples"].get(k, []) for k in ["0x00","0x04","0x08","0x24","0x28","0x30","0x50","0x70","0x74","0x84","0x404"]}, sort_keys=True))
-    print("P0_FIELD_WRITERS_V7 " + json.dumps(field_writer_reviews, sort_keys=True))
-    print("P0_SOURCE_COPY_CALLSITE_V7 " + json.dumps(nearby_linear_window(rt, 0x6601C6A8), sort_keys=True))
-    print("P0_IMPORTS_V7 " + json.dumps(imports, sort_keys=True))
-    print("P0_IMPORT_WINDOW_V7 " + json.dumps(import_window_rows, sort_keys=True))
-    print("P0_IAT_CALLS_V7 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
-    print("P0_MSDERUN_IAT_CALLS_V7 " + json.dumps({"xrefs":msderun_iat_xrefs,"slices":msderun_iat_callsites}, sort_keys=True))
-    print("P0_VTABLE_V7 " + json.dumps(vtables, sort_keys=True))
-    print("P0_FACTORY_TABLES_V7 " + json.dumps(factory_entry_pointer_tables, sort_keys=True))
-    print("P0_CALLSITE_WINDOWS_V7 " + json.dumps([{ "site":x["site"],"target":x["target"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in callsites if x["target"] in ["6606484B","660714A4","660714F7"]], sort_keys=True))
-    print("P0_IAT_WINDOWS_V7 " + json.dumps([{ "api":x["api"],"site":x["site"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in iat_callsites], sort_keys=True))
+    print("P0_DESCRIPTOR_PROVENANCE_V8 " + json.dumps(compact, sort_keys=True))
+    print("P0_FIELD_SCAN_V8 " + json.dumps({k: field_scan["samples"].get(k, []) for k in ["0x20","0x24","0x28","0x2c","0x30","0x38","0x50","0x70","0x74","0xc4","0xdc"]}, sort_keys=True))
+    print("P0_FIELD_SCAN_HIGH_V8 " + json.dumps({k: field_scan["high_samples"].get(k, []) for k in ["0x00","0x04","0x08","0x24","0x28","0x30","0x50","0x70","0x74","0x84","0x404"]}, sort_keys=True))
+    print("P0_FIELD_WRITERS_V8 " + json.dumps(field_writer_reviews, sort_keys=True))
+    print("P0_SOURCE_COPY_CALLSITE_V8 " + json.dumps(nearby_linear_window(rt, 0x6601C6A8), sort_keys=True))
+    print("P0_IMPORTS_V8 " + json.dumps(imports, sort_keys=True))
+    print("P0_IMPORT_WINDOW_V8 " + json.dumps(import_window_rows, sort_keys=True))
+    print("P0_IAT_CALLS_V8 " + json.dumps({"xrefs":iat_xrefs,"slices":iat_callsites}, sort_keys=True))
+    print("P0_MSDERUN_IAT_CALLS_V8 " + json.dumps({"xrefs":msderun_iat_xrefs,"slices":msderun_iat_callsites}, sort_keys=True))
+    print("P0_VTABLE_V8 " + json.dumps(vtables, sort_keys=True))
+    print("P0_FACTORY_TABLES_V8 " + json.dumps(factory_entry_pointer_tables, sort_keys=True))
+    print("P0_CALLSITE_WINDOWS_V8 " + json.dumps([{ "site":x["site"],"target":x["target"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in callsites if x["target"] in ["6606484B","660714A4","660714F7"]], sort_keys=True))
+    print("P0_IAT_WINDOWS_V8 " + json.dumps([{ "api":x["api"],"site":x["site"],"owner":x.get("owner_candidates",[])[:2],"args":x.get("logical_arguments",[]),"linear":x.get("linear_window_candidate",[]) } for x in iat_callsites], sort_keys=True))
     for name, rows in important_listings.items():
         for row in rows:
-            print("P0_DISASM_V7 " + name + " " + json.dumps(row, sort_keys=True))
+            print("P0_DISASM_V8 " + name + " " + json.dumps(row, sort_keys=True))
     print("P0_REPORT_PATH " + str(out / "report_v8.json"))
 
 if __name__ == "__main__":
