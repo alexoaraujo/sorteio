@@ -762,3 +762,30 @@ A inspeção do assembly bruto em `0048A7A1–0048A843` demonstra que a interpre
 
 ### Próxima etapa
 Rastrear o ciclo de vida de `[ebp-74h]` desde o prólogo e as atribuições anteriores, e decodificar os argumentos reais das duas chamadas `VarCat` no chamador. Depois, validar a coerção de `Format$` para o valor Month e para o BSTR `Right$(Year(...),2)`.
+
+
+## REV59 — Correção dos deslocamentos x86 das chamadas VarCat
+
+### Correção de notação de REV58
+A leitura byte a byte dos operandos ModRM/disp32 esclarece que os bytes `74 FF FF FF` representam deslocamento assinado `-0x8C`, não `-0x74`. Assim, a referência textual a `[ebp-74h]` em REV58 era um erro de leitura do displacement e fica substituída pelo mapeamento abaixo.
+
+### Primeira concatenação — `0048A815`
+Instruções efetivas:
+- `0048A803`: `lea edx,[ebp-8Ch]`; push do endereço do Variant que contém o primeiro resultado formatado (descritor VT_BSTR em `[ebp-8Ch]`, payload em `[ebp-84h]`).
+- `0048A80A`: `lea eax,[ebp-7Ch]`; push do endereço do segundo Variant/temporário de formatação.
+- `0048A80E`: `lea ecx,[ebp-9Ch]`; push do endereço de destino.
+- `0048A815`: chamada `0040126C` (`__vbaVarCat`).
+Logo, a primeira concatenação tem destino `[ebp-9Ch]` e operandos Variant em `[ebp-7Ch]` e `[ebp-8Ch]`.
+
+### Segunda concatenação — `0048A82A`
+- `0048A81B`: push do EAX retornado pela primeira `VarCat`.
+- `0048A81C`: `lea edx,[ebp-34h]`; push do endereço de outro Variant temporário.
+- `0048A822`: `lea eax,[ebp-24h]`; push do endereço do Variant destino.
+- `0048A82A`: chamada `__vbaVarCat`.
+- `0048A830–0048A843`: o resultado é movido para a BSTR global `004DC188` por `__vbaStrVarMove` e `__vbaStrMove`.
+
+### Resultado consolidado
+- A primeira `VarCat` combina os Variants em `[ebp-7Ch]` e `[ebp-8Ch]`, gravando em `[ebp-9Ch]`.
+- A segunda `VarCat` combina o retorno da primeira com o Variant em `[ebp-34h]`, gravando em `[ebp-24h]`; esse é o resultado transferido para `004DC188`.
+- A evidência nativa confirma que existe um terceiro segmento na concatenação final, mas ele é o Variant em `[ebp-34h]`, não `[ebp-8Ch]`.
+- O conteúdo de `[ebp-34h]` e a correspondência exata dos dois Variants de formatação aos campos mês/ano ainda precisam ser rastreados pelas inicializações e cópias de Variant. Não inferir que o terceiro segmento seja separador ou parte de Ultimo sem essa prova.
