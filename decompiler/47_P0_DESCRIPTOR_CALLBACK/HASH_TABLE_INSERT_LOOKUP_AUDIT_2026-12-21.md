@@ -128,3 +128,23 @@ Validação:
 
 Os PASS são restritos aos analisadores estáticos e seus artefatos.
 
+
+
+## 10. Revisões v34–v36 — inicialização de modo e LCID
+
+A inicialização do comparador foi rastreada:
+
+- `0x660011E8` → `KERNEL32!GetUserDefaultLCID`;
+- `660040D8` obtém o LCID do usuário e `660040DF` o armazena em `0x6610E9BC`;
+- `66004129` verifica o identificador primário de idioma (`LCID & 0x3FF`). Retorna 1 para idioma inglês (`9`) e para um conjunto explícito de outros IDs; para os demais, retorna zero;
+- se `0x6610E738) ainda estiver zero, `660040FE` grava o inverso lógico do retorno de `66004129`: os idiomas aceitos mantêm o modo `lstrcmpiA`; os demais selecionam `CompareStringA` com flags `0x30001`;
+- antes disso, `660034A3` grava nesse mesmo global o retorno de uma chamada indireta com seletor `0x0F`. Como `660040FE` só preenche o modo quando o global ainda é zero, esse valor pode funcionar como uma configuração/prioridade sobre o padrão por LCID. O significado nominal do seletor `0x0F` ainda não foi estabelecido.
+
+**Conclusão:** o comparador é explicitamente sensível à configuração e ao LCID do usuário. Não é correto fixar um único modo para todas as instalações. O ramo `CompareStringA` é selecionado pelo padrão de idioma quando não há valor prévio no global; o modo `lstrcmpiA` é usado para inglês e para os IDs de idioma listados pelo probe, salvo configuração anterior não nula.
+
+Validação v34–v36:
+- v34 run `50905377868`, job `157136119302`: success.
+- v35 run `50905531300`, job `157136650742`: success.
+- v36 run `50905712963`, job `157137260985`: success.
+- Artefatos PASS restritos à análise estática.
+
