@@ -789,3 +789,23 @@ Logo, a primeira concatenação tem destino `[ebp-9Ch]` e operandos Variant em `
 - A segunda `VarCat` combina o retorno da primeira com o Variant em `[ebp-34h]`, gravando em `[ebp-24h]`; esse é o resultado transferido para `004DC188`.
 - A evidência nativa confirma que existe um terceiro segmento na concatenação final, mas ele é o Variant em `[ebp-34h]`, não `[ebp-8Ch]`.
 - O conteúdo de `[ebp-34h]` e a correspondência exata dos dois Variants de formatação aos campos mês/ano ainda precisam ser rastreados pelas inicializações e cópias de Variant. Não inferir que o terceiro segmento seja separador ou parte de Ultimo sem essa prova.
+
+
+## REV60 — Identificação do segmento adicional da concatenação
+
+### Origem do Variant em `[ebp-34h]`
+O rastreamento do pseudocódigo de `Proc_8_0_489B40` mostra:
+- `0048A48B`: prepara como fonte o Variant `[var_1BC]`, obtido no caminho de leitura do campo `ULTIMO` do registro `_TabCod`.
+- `0048A4A6`: executa `Mid$(var_1BC, 9, 2)` e grava o resultado em `var_8C`.
+- `0048A612`: copia `var_8C` para `var_BC`.
+- `0048A61D`: copia `var_BC` para `var_34`.
+- Não há outra atribuição a `var_34` entre `0048A61D` e a concatenação final em `0048A82A`; as atribuições posteriores a `var_34` ocorrem somente em ramificações posteriores.
+
+### Significado funcional
+O terceiro operando usado na segunda `VarCat`, `[ebp-34h]`, corresponde ao temporário `var_34` do pseudocódigo e contém os dois caracteres de `ULTIMO` nas posições 9 e 10 (índices VB6 iniciados em 1). Logo, o segmento adicional da concatenação final é derivado de `Ultimo`, não um separador literal inventado nem um componente temporal.
+
+### Expressão parcial comprovada
+A montagem final tem a forma estrutural:
+`resultado_final = VarCat(VarCat(operando_A, operando_B), Mid$(Ultimo, 9, 2))`
+
+A origem de `Mid$(Ultimo,9,2)` está fechada. Ainda não se deve substituir `operando_A` e `operando_B` por nomes de componentes mês/ano até terminar o mapeamento de cada Variant e confirmar o payload textual produzido por `Format$`. A correspondência dos dois resultados formatados aos operandos reais e a semântica de coerção de `Format$` permanecem pendentes.
