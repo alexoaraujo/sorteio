@@ -610,3 +610,27 @@ A tabela pública de exports do `MSVBVM60.DLL` permitiu resolver os dois ordinai
 - A identificação dos ordinais confirma a natureza das duas operações, mas não autoriza inferir que o inteiro 8 equivale à máscara `00000000`. É necessário decodificar a estrutura Variant passada e a assinatura/ordem de parâmetros da versão efetiva do runtime.
 
 Fonte de nomenclatura dos exports: STRONTIC xCyclopedia, tabela de exports do MSVBVM60, linhas que identificam `rtcBstrFromFormatVar = 650` e `rtcStringBstr = 606`.
+
+
+## REV53 — Argumentos efetivos nos dois callsites de `Proc_8_4_48F4B0`
+
+### Callsite 1 — componente mês (`0048A7DB`)
+- `0048A743–0048A75E` invoca `Month(arg_10)`; o resultado é armazenado no temporário Variant associado a `var_170`.
+- `0048A7B9` prepara o contexto de formatação e `0048A7DB` chama `Proc_8_4_48F4B0` com os argumentos reconstruídos no BAS como `(8, var_170, 2)`.
+- Na convenção nativa da rotina auxiliar, o segundo argumento é o valor a formatar (`arg_C`) e o terceiro fornece o inteiro 2 lido por palavra em `[ecx]` para a operação `String$`.
+
+### Callsite 2 — componente ano (`0048A7FE`)
+- `0048A767–0048A785` invoca `Year(arg_10)`.
+- `0048A79B` aplica `Right$(...,2)`, guardando o resultado no temporário `var_BC`.
+- `0048A7FE` chama a mesma rotina com os argumentos reconstruídos como `(var_BC, var_174, var_CC)`; a preparação nativa do terceiro argumento contém o inteiro 2. Assim, o valor a formatar é o ano reduzido a dois caracteres, não o ano integral.
+
+### Interpretação da constante de formato — evidência e ressalva
+- O corpo da rotina auxiliar inicializa um Variant com endereço `0041CCE8` e tag `8` (VT_BSTR); a string armazenada nesse endereço é `Modulo11`.
+- A chamada ao runtime ordinal 606 (`rtcStringBstr`) combina o comprimento 2 com esse Variant BSTR. Como a função VB6 `String$` repete o primeiro caractere de uma string fornecida, a máscara candidata é `MM` (duas ocorrências de `M`).
+- O resultado é então usado pelo runtime ordinal 650 (`rtcBstrFromFormatVar`), correspondente a `Format$`, junto ao valor mês/ano.
+- A interpretação `MM` é fortemente indicada pela estrutura Variant e pelo contrato de `String$`, mas a saída textual efetiva de `Format$` ainda depende das regras de formatação VB6 e do tipo efetivo do Variant (especialmente o tratamento do ano reduzido a dois dígitos). Não afirmar ainda que a saída é `01`, `12` ou qualquer valor concreto sem execução/validação do runtime.
+
+### Estado atualizado
+- Confirmado: mês vem de `Month(arg_10)`; ano vem de `Right$(Year(arg_10),2)`; ambos passam pela rotina auxiliar com comprimento 2.
+- Confirmado: o padrão-base usado por `String$` deriva da primeira letra da BSTR `Modulo11`, resultando em `MM` como máscara candidata.
+- Pendente: simular/validar a formatação VB6 para os valores Variant concretos e determinar a concatenação final gravada em `004DC188`.
