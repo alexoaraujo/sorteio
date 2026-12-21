@@ -373,3 +373,18 @@ Reprodução aritmética de `GeraSenhaMetaNEW`:
 7. Soma dos dígitos em pares, conservando o último algarismo: `195150`.
 
 **Resultado estático para a data informada: `195150`.** Este valor ainda não foi validado por execução do `Sorteio.exe`, nem por aceitação na tela `frmSenhaMes`. Pressupõe que o SQL informado é o mesmo `arg_10` usado na tentativa, e que os segmentos `arg_8=`0001`` e `arg_C=`0107`` são os efetivos naquela execução. Não deve ser rotulado como senha confirmada sem esse teste.
+
+
+## 17. R56 — auditoria de proveniência de arg_8: ressalva antes da validação
+
+A releitura de `PE_MAP_B_2.txt` em `004AD634–004AD7B5`, confrontada com R34/R36, mostra que `arg_8` não pode ser considerado definitivamente igual a `0001` apenas porque o primeiro segmento decifrado de ULTIMO é `0001`.
+
+No call-site:
+- `004AD7A8` passa `004DC284` como `arg_10`.
+- `004AD7AD–004AD7B5` passam os endereços das BSTR locais `[ebp-2Ch]` e `[ebp-28h]` como `arg_C` e `arg_8`.
+- `004AD785–004AD78D` inicializa a BSTR local `[ebp-2Ch]` a partir da constante em `0041EFC0`; a extração posterior identificou o texto `0107`.
+- `004AD793–004AD7A2` converte/transfere o Variant local `[ebp-44h]` para a BSTR `[ebp-28h]`. O fluxo de dados anterior associa esse Variant à leitura de `Fields("Cd_Franquia").Value`.
+
+A representação textual exata de `arg_8` após essa conversão ainda requer confirmação do subtipo Variant efetivamente retornado pelo provider e da rotina de conversão chamada pelo thunk `00401040`. Não está demonstrado, neste call-site, um preenchimento com zeros à esquerda. Como o inventário SQL descreve `Cd_Franquia` como inteiro em tabelas relevantes, não se deve presumir que a conversão simples de seu valor numérico 1 resulte na BSTR `0001`.
+
+**Impacto:** o cálculo `195150` reproduz corretamente a rotina para a entrada hipotética de 12 caracteres `000101071226`, mas a proveniência integral do prefixo `0001` continua pendente. O valor deve permanecer classificado como candidato condicional, não senha final. A confirmação precisa fechar o subtipo/valor do Variant e os bytes da BSTR `[ebp-28h]` imediatamente antes de `004AD7B5`, além de verificar se o registro ULTIMO analisado pertence ao mesmo fluxo de franquia.
