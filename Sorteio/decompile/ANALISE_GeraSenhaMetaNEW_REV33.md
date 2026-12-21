@@ -1419,3 +1419,34 @@ O teste estrutural da REV76 prova apenas a ordem de concatenação e o encadeame
 - Não validado: saída concreta de 004DC188.
 
 **Conclusão REV77:** a investigação localizou a informação de idioma embutida no PE, mas evitou atribuir a ela significado que não possui. A fórmula estrutural segue reconstruída; a reprodução fiel do resultado continua dependente de execução controlada em MSVBVM60 com LCID conhecido. Nenhuma senha foi recuperada ou validada.
+
+
+## REV78 — inspeção da MSVBVM60.DLL distribuída com o aplicativo (21/12/2026)
+
+### Runtime original encontrado no repositório
+
+A árvore do repositório contém `Sorteio/MSVBVM60.DLL` (1.386.496 bytes). O PE da DLL foi analisado independentemente do executável. Sua tabela de exports confirma os ordinais:
+- 545: `rtcGetMonthOfYear`;
+- 553: `rtcGetYear`;
+- 619: `rtcRightCharVar`;
+- 624: `rtcGetHostLCID`.
+
+Isso confirma que os ordinais usados por Sorteio.exe correspondem ao runtime VB6 distribuído junto com o próprio pacote, reduzindo a dependência de tabelas externas de DLLs de outras versões.
+
+### Evidência de locale dentro do runtime
+
+A tabela de imports da DLL distribuída inclui `GetUserDefaultLCID`, `GetSystemDefaultLCID` e `GetLocaleInfoA` de KERNEL32. A exportação `rtcGetHostLCID` retorna um valor global de locale mantido pelo runtime. Portanto, o runtime contém caminhos para consultar as configurações regionais do Windows; não existe base para derivar o LCID efetivo apenas do LANGID 1033 do VERSIONINFO do EXE.
+
+A inspeção estática confirma presença dessas APIs e do accessor `rtcGetHostLCID`, mas não estabelece qual caminho de inicialização foi executado na máquina original nem qual LCID estava ativo durante a rotina. Para isso ainda é necessário observar a execução ou recuperar a configuração regional da instalação original.
+
+### Teste estrutural do harness
+
+O teste de callbacks da REV76 foi executado em Python e passou (`OK: structural callback test`). Ele verifica que o encadeamento dos componentes ocorre na ordem documentada. Como os callbacks são stubs deliberados, o resultado não valida as conversões reais de `Format` do runtime VB6.
+
+### Próxima etapa
+
+- Investigar no código da MSVBVM60.DLL distribuída o caminho que inicializa o valor retornado por `rtcGetHostLCID` e identificar se usa GetUserDefaultLCID ou GetSystemDefaultLCID no caminho relevante.
+- Se a inicialização depender do Windows host, preparar uma pequena sonda VB6/runtime para registrar `GetUserDefaultLCID`, `GetSystemDefaultLCID`, `rtcGetHostLCID` e as três saídas Format utilizadas pelo programa.
+- Só depois implementar o adaptador real no Python e comparar com a captura do BSTR em 004DC188.
+
+**Conclusão REV78:** o runtime VB6 original está disponível no repositório e confirma os ordinais dos helpers, além de consultar APIs de locale do Windows. A identificação do locale efetivamente usado continua aberta. O teste estrutural do Python passou, mas não é um teste de compatibilidade de Format nem valida uma chave real.
