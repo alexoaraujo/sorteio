@@ -501,3 +501,12 @@ A leitura da exportação de `frmSorteioRandomico.frm` separou o endereço da in
 Nos quatro casos, a chamada é feita à instância global `004DCB20`, slot `+0x18`, com ponteiro de saída (`var_30` nos dois primeiros; `var_2C` nos dois últimos) e sem argumento explícito de entrada. O HRESULT é verificado contra IID `00419C7C` (`VB6.VBGlobal`). O objeto retornado é então usado por uma chamada de slot `+0x7C`, cujo HRESULT é verificado com IID `0041E08C`. Argumentos imediatos observados nessa chamada subsequente: `0x0B` em `004CD3C6` e `004CDD26`; `0x00` em `004CD95D` e `004CDFF2`.
 
 Isso descreve somente a forma da chamada e a identidade de interface usada na verificação. Os membros `VBGlobal+0x18` e objeto retornado `+0x7C` permanecem sem identificação nominal/semântica independente. Não atribuir significado aos valores imediatos, nem inferir finalidade dos procedimentos. Detalhes e tabela completa em `SHARED_VBGLOBAL_CALLSITE_AUDIT.md`.
+
+
+## 38. Identificação de VBGlobal+0x18 e correlação com Screen.MousePointer
+
+A vtable pública de `MSVBVM60.CVBApplication` documenta, para a identidade VBGlobal com CLSID/IID `FCFB3D22-A0FA-1068-A738-08002B3371B5`, `+0x14 = get_App` e `+0x18 = get_Screen`. Isso identifica nominalmente o membro chamado nos quatro callsites de `frmSorteioRandomico.FinalizarVenda` e `IniciarJogo`, cujo retorno objeto já havia sido observado no readback local.
+
+Em cada procedimento, a chamada subsequente ao objeto retornado usa o slot `+0x7C). Os operandos observados nos quatro callsites são `0x0B` e `0x00`. Esses valores correspondem a `vbHourglass = 11` e `vbDefault = 0`; a documentação VB6 exemplifica precisamente `Screen.MousePointer = vbHourglass` e a restauração `Screen.MousePointer = vbDefault`. Assim, a sequência é fortemente compatível com alteração e restauração do cursor global por `Screen.MousePointer`.
+
+**Limite:** o contrato nominal de `_Screen+0x7C` ainda não foi lido diretamente do IDL/TypeLib do VB6 nem confirmado pelo GUID armazenado no endereço `0041E08C`. Registrar `put_MousePointer` como correlação de alta confiança, não como slot nominal localmente provado. Fontes externas e endereços estão no `SHARED_VBGLOBAL_CALLSITE_AUDIT.md`.
