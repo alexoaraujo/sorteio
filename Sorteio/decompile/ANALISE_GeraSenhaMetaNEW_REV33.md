@@ -42,3 +42,17 @@ A leitura estática mostra grupos de extração nas posições 1–2, 3–4, 5 e
 3. Rastrear [ebp-14h] até a validação Modulo11 e a saída da rotina.
 4. Encontrar os call sites de GeraSenhaMetaNEW e provar se recebem diretamente o campo `Ultimo` de `_TabCod`.
 5. Só então implementar uma reprodução e testar contra valores conhecidos; nenhum valor de senha deve ser considerado recuperado sem comparação independente.
+
+## Atualização de rastreamento da origem de Ultimo
+
+A rotina `Proc_8_0_489B40` confirma o seguinte fluxo no BAS:
+- 00489BA8 chama `Proc_8_6_48FEA0` antes da consulta;
+- 00489E61–00489E76 monta a consulta para `_TabCod` com `Chave = 'Cd_Meta'`;
+- 0048A27A, 0048A3CA, 0048A503 e outros pontos acessam o campo `ULTIMO` do objeto/recordset;
+- 0048A9EE–0048AA12 chama `Proc_8_1_48D1E0` usando o Variant/BSTR associado ao endereço `004DC18C`;
+- 0048AC39–0048AC5D repete o uso de `Proc_8_1_48D1E0` com outros argumentos.
+
+Isso confirma que `Ultimo` é lido no fluxo da chave `Cd_Meta` e que a transformação de `Proc_8_1_48D1E0` participa desse caminho. **Não confirma**, porém, que o campo bruto `Ultimo` seja passado diretamente como `arg_C` de `Proc_8_3_48DDD0`: não apareceu uma chamada direta identificável a essa rotina no pseudocódigo consultado, e a busca por referência absoluta 0x0048DDD0 no EXE não encontrou correspondência literal. A chamada pode ser indireta ou mediada por dispatch/ponteiro, mas isso ainda precisa ser demonstrado.
+
+## Próxima pendência imediata
+Rastrear o fluxo de dados entre o retorno de `Proc_8_1_48D1E0`, os Variant/BSTR temporários e o eventual chamador de `Proc_8_3_48DDD0`. Em paralelo, mapear a soma x87 de [ebp-14h] até o trecho final em 0048F0F0–0048F36C. Não equiparar automaticamente o valor decodificado, o valor XOR intermediário e a senha gerada.
