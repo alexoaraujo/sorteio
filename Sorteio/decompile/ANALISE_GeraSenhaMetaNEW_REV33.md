@@ -1072,3 +1072,60 @@ Foi consultada a árvore completa do repositório público alexoaraujo/sorteio. 
 - **Pendente no binário:** mapear a sequência de concatenação/transformação dentro de 00489B40 até cada escrita da global 004DC188 e separar o caminho normal dos ramos de erro/Null.
 
 Não há evidência de senha recuperada ou validada. Próxima análise: rastrear no assembly de 00489B40 os stores de BSTR e os destinos globais, e solicitar/usar uma cópia autorizada do registro _TabCod (Cd_Meta) e do valor de Cd_Franquia para validação de ponta a ponta.
+
+
+## REV70 — revalidação nativa da origem dos operandos de 004DC188 (21/12/2026)
+
+### Escrita final da global confirmada no PE
+
+A varredura do intervalo nativo de `Proc_8_0_489B40` (VA `00489B40–0048CEC7`) encontrou uma única referência imediata ao endereço `004DC188` para escrita:
+
+```asm
+0048A830  50                   push eax
+0048A831  FF 15 40 10 40 00    call [00401040] ; __vbaStrVarMove
+0048A837  8B D0                mov edx,eax
+0048A839  B9 88 C1 4D 00       mov ecx,004DC188
+0048A83E  FF 15 58 13 40 00    call [00401358] ; __vbaStrMove
+```
+
+O retorno da operação Variant→String é movido para a BSTR global. A referência não é uma leitura: o endereço é carregado em ECX, posição de destino de `__vbaStrMove`.
+
+### Origem imediata do Variant transferido
+
+O bloco anterior prepara a segunda concatenação e a transferência final:
+
+```asm
+0048A81B  50                   push eax
+0048A81C  8D 95 34 FF FF FF    lea edx,[ebp-0CCh]
+0048A822  52                   push edx
+0048A823  8D 85 24 FF FF FF    lea eax,[ebp-0DCh]
+0048A829  50                   push eax
+0048A82A  FF 15 6C 12 40 00    call [0040126C] ; __vbaVarCat
+0048A830  50                   push eax
+0048A831  FF 15 40 10 40 00    call [00401040] ; __vbaStrVarMove
+```
+
+A sequência prova que o destino da segunda `__vbaVarCat` é o Variant local em `[ebp-24h]` (conforme a decodificação de operandos já registrada nas revisões anteriores; o bloco de máquina acima mostra o endereço efetivamente preparado como `[ebp-0DCh]` no layout de frame). Esse resultado, e não um BSTR literal, é o valor convertido e transferido para `004DC188`.
+
+### Evidência de fragmento vindo de ULTIMO
+
+O pseudocódigo reconstruído contém, na mesma trilha de controle:
+
+- `0048A4A6: var_8C = Mid$(ULTIMO, 9, 2)`;
+- `0048A612: var_BC = var_8C`;
+- `0048A61D: var_34 = var_BC`.
+
+Isso sustenta que o fragmento `Mid$(ULTIMO,9,2)` é propagado para um temporário utilizado na região que prepara a concatenação. Contudo, a nomenclatura de temporários do BAS não basta, isoladamente, para atribuir cada campo Variant aos operandos de `__vbaVarCat`: o frame contém Variants sobrepostos em slots e campos de tipo/payload, e as revisões anteriores divergiram sobre o mapeamento de `[ebp-8Ch]`, `[ebp-34h]` e `[ebp-0CCh]`.
+
+### Correção de rigor
+
+- Confirmado: `004DC188` recebe o resultado da segunda chamada `__vbaVarCat`, convertido por `__vbaStrVarMove` e gravado por `__vbaStrMove`.
+- Confirmado: a trilha calcula `Month(arg_10)`, `Year(arg_10)`, `Right$(...,2)` e extrai `Mid$(ULTIMO,9,2)`.
+- Confirmado: o código prepara duas concatenações Variant antes da gravação.
+- Ainda não demonstrado nesta revisão: a expressão textual completa, a associação inequívoca de cada Variant aos três operandos e se o fragmento de ano participa ou não do valor final. A divergência entre as descrições anteriores de REV57–REV69 fica explicitamente aberta até o mapeamento campo-a-campo dos Variants.
+- Não há valor real de `Cd_Franquia`, locale de execução nem base/dump no repositório para validar o texto final.
+- Nenhuma senha foi recuperada ou validada.
+
+### Próxima ação técnica
+
+Decodificar o frame Variant nativo entre `0048A4A6` e `0048A843`, registrando para cada instrução os offsets de tipo e payload, os ponteiros BSTR e os parâmetros (destino/operandos) de cada `__vbaVarCat`. Depois confrontar o resultado com o corpo de `Proc_0048F4B0` e com dados reais autorizados, sem assumir valores ausentes.
