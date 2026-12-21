@@ -891,3 +891,35 @@ A expressão acima descreve os três operandos da concatenação, não afirma qu
 ### Próxima pendência
 
 Rastrear o getter do campo `Cd_Franquia` e a conversão que preenche `var_44` no chamador, incluindo tipo do Variant e função VB runtime usada para gerar o BSTR. Em paralelo, confirmar por referência de dados os usos do resultado anual em `[ebp-0CCh]`.
+
+## REV63 — origem do fragmento de franquia e separação definitiva do ano (2026-12-21)
+
+### Rastreamento do chamador `004AD7B5`
+
+A sequência nativa do chamador confirma a preparação dos argumentos para `Proc_8_0_489B40`:
+
+- O segundo fragmento é o BSTR literal `"0107"`, guardado no local `[ebp-2Ch]`.
+- O primeiro fragmento é preparado no local `[ebp-28h]` a partir do valor temporário `var_44`.
+- A chamada recebe ainda a data/hora global `004DC284` como terceiro argumento.
+
+Antes disso, o chamador consulta a propriedade/campo identificado como `"Cd_Franquia"` no objeto de dados obtido no fluxo de inicialização. O valor é transportado em `var_44`, convertido por `CLng(var_44)` e armazenado na global `004DC280`. Em seguida, `Proc_004ADD10(8,var_B8,var_44)` prepara o valor que será usado no primeiro fragmento BSTR. O binário contém uma rotina real em `004ADD10`; sua sequência manipula Variants e objetos/valores recebidos por referência, mas a semântica de alto nível ainda não foi fechada com segurança apenas pelo pseudocódigo disponível.
+
+### Expressão estrutural atualizada
+
+`Cd_Franquia (campo consultado) → var_44 → CLng → 004DC280`
+
+`var_44 → Proc_004ADD10(8,var_B8,var_44) → BSTR local [ebp-28h]`
+
+`BSTR local [ebp-28h] & "0107" → Variant BSTR temporário`
+
+`004DC188 = Format$(Month(004DC284),"MM") & (BSTR_CdFranquiaPreparado & "0107") & Mid$(ULTIMO,9,2)`
+
+O valor numérico real de `Cd_Franquia` não pode ser determinado pelo executável isolado: depende do registro retornado pelo banco e do estado dos objetos ADO no momento da execução. A rotina `004ADD10` precisa ser decompilada em separado para confirmar se o BSTR é representação decimal simples ou se há outra transformação.
+
+### Resultado anual — uso não demonstrado na chave
+
+A segunda chamada a `Proc_0048F4B0` continua comprovadamente produzindo um Variant em `[ebp-0CCh]` a partir de `Year(004DC284)` e `Right$(...,2)`. A preparação nativa das concatenações de `004DC188`, porém, consome `[ebp-7Ch]`, o Variant BSTR temporário em `[ebp-8Ch]` e `[ebp-34h]` (trecho de `ULTIMO`). O resultado em `[ebp-0CCh]` não é um dos operandos dessas concatenações. Não há, portanto, evidência suficiente para incluir o ano na expressão da chave global.
+
+### Próxima pendência técnica
+
+Decompilar `Proc_004ADD10` (entrada em `004ADD10`) e identificar a origem de `var_B8` no chamador; depois rastrear as referências ao resultado anual `[ebp-0CCh]` fora da rotina e validar o BSTR da franquia com um registro real autorizado. A senha mensal permanece não recuperada/não validada.
