@@ -101,3 +101,24 @@ Fontes externas de corroboracão:
 - DevX, Track MousePointer Changes: documenta vbHourglass = 11 e vbDefault = 0: https://www.devx.com/tip-bank/track-mousepointer-changes/
 
 Não inferir finalidade adicional para FinalizarVenda/IniciarJogo além desse provável gerenciamento do cursor. O nome get_Screen está identificado; a chamada +0x7C permanece aguardando confirmação nominal no contrato de _Screen.
+
+
+## Fechamento do contrato `_Screen+0x7C` — readback 21/12/2026
+
+O readback Ghidra do workflow [50710451078](https://github.com/alexoaraujo/sorteio/actions/runs/50710451078), commit de análise `3524627065c4c8e1a80131d49efd8a78bbd9b2f9`, exportou 32 bytes a partir de `0041E08C`. Os primeiros 16 bytes são:
+
+`41 4F AD 33 99 66 CF 11 B7 0C 00 AA 00 60 D3 93`
+
+Interpretados como GUID COM little-endian, resultam em **IID `33AD4F41-6699-11CF-B70C-00AA0060D393`**.
+
+A IDL pública extraída da TypeLib VB6 identifica esse IID como interface **`_Screen : IDispatch`**. O mesmo bloco declara a coclasse `Screen` com interface default `_Screen`, e descreve a interface como responsável por manipular formulários e controlar o ponteiro do mouse. Na ordem de métodos, após os sete slots base de IUnknown/IDispatch, a interface apresenta `Missing7` a `Missing19`, `Height` no slot 20, `Missing21`, `FontCount` no 22, `Missing23`, `Fonts` no 24, `Missing25`, `ActiveForm` no 26, `Missing27`, `ActiveControl` no 28, `Missing29`, `MousePointer` propget no 30 e `MousePointer` propput no **slot 31**. Como 31 × 4 = `0x7C`, o endereço de vtable usado nos quatro callsites corresponde exatamente a **`_Screen::put_MousePointer(short)`**.
+
+Isso fecha a associação de interface e membro por duas evidências independentes:
+1. O PE fornece o IID no descritor usado pela verificação HRESULT em `0041E08C`.
+2. A IDL de VB6.Olb associa esse IID a `_Screen` e lista `MousePointer([in] short)` como o slot 31 / `+0x7C`.
+
+Com os operandos imediatos locais já registrados, a interpretação agora é **confirmada pelo contrato**: os quatro callsites fazem `Screen.MousePointer = 11` e `Screen.MousePointer = 0`, correspondentes a `vbHourglass` e `vbDefault`. A IDL confirma o tipo de argumento como `short`; a enumeração dos valores 11 e 0 é corroborada pela documentação VB6 já citada acima.
+
+Fonte IDL pública usada para o contrato `_Screen`: https://gist.github.com/wqweto/2ed92644768663e3e218333747d4ae1a (TypeLib resource ID 3 de MSVBVM60.DLL; trecho `_Screen`, IID `33AD4F41-6699-11CF-B70C-00AA0060D393`, linhas 9554–9594 no readback web). É uma extração pública de TypeLib, não um arquivo de TypeLib extraído do executável Sorteio. A correspondência de IID é, contudo, diretamente comprovada pelos bytes do PE.
+
+**Status atualizado:** `VBGlobal+0x18 = get_Screen()` e `_Screen+0x7C = put_MousePointer(short)` confirmados. A correlação de cursor de espera/restauração deixa de ser apenas hipótese de alta confiança.
