@@ -1105,7 +1105,7 @@ O bloco anterior prepara a segunda concatenação e a transferência final:
 0048A831  FF 15 40 10 40 00    call [00401040] ; __vbaStrVarMove
 ```
 
-A sequência prova que o destino da segunda `__vbaVarCat` é o Variant local em `[ebp-24h]` (conforme a decodificação de operandos já registrada nas revisões anteriores; o bloco de máquina acima mostra o endereço efetivamente preparado como `[ebp-0DCh]` no layout de frame). Esse resultado, e não um BSTR literal, é o valor convertido e transferido para `004DC188`.
+A sequência confirma uma segunda chamada a `__vbaVarCat` imediatamente antes da conversão Variant→BSTR e da gravação em `004DC188`. Os três valores preparados na pilha são um resultado/ponteiro em EAX, o endereço `[ebp-0CCh]` e o endereço `[ebp-0DCh]`. Sem fechar a convenção de chamada e o layout dos Variants para esse helper, não atribuo aqui qual deles é destino e quais são operandos. O retorno usado por `__vbaStrVarMove` é o valor efetivamente encaminhado à global.
 
 ### Evidência de fragmento vindo de ULTIMO
 
