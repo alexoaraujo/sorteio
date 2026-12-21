@@ -1,0 +1,1628 @@
+00418944: Fl_Cancelar
+00418E9C: Data Source
+00418EF8: Initial Catalog
+00418F1C: User ID
+00418F30: Password
+00418E04: DataEnvironment_Initialize
+004183D8: envJogoBingo
+00418F60: Empty
+00419F48: HabilitaControles
+004183F8: frmConfigGeralRodada
+00418F60: Empty
+0041A21C: Tag
+0041A228: ISGDATA
+0041A238: ConnectionOptions
+0041A25C: DataSpecificationChanged
+0041A290: Refresh
+0041A2A4: TRUEDBGRID
+0041A2C0: TDBGRID
+0041A2D0: AlternatingRowStyle
+0041A314: BackColor
+0041A2F8: EvenRowStyle
+0041A168: =ô”DýOIM†à?êò3__vbaVarCmpEq
+0041A078: BackColorOdd
+00419B24: ForeColorEven
+0041A328: SelectTypeRow
+0041A348: F=0
+0041A354: Fundo0
+0041A378: Add
+0041A364: StyleSets
+0041A3E4: Picture
+0041A3F4: AlignmentPicture
+0041A418: Columns
+0041A42C: F=1
+0041A474: PictureBackground
+0041A4A8: PictureDisabled
+0041A1E8: ConfiguraFormSQL
+00418428: RotinasSQL
+00402510: |
+0041A5EC: hhmmss
+0041A600: mm/dd/yyyy hh:mm:ss
+0041A62C: mm/dd/yyyy
+0041A5D0: FormataData
+00418428: RotinasSQL
+0041A6AC: Cliente
+0041A694: META.INI
+0041A6C0: META_SISTEMAS
+0041A700: Select * From Versao Where Modulo = '
+0041A750: '
+0041A758: VersaoMaior
+004193D0: .
+0041A774: VersaoMenor
+0041A790: Revisao
+0041A8E4: Controle de Versão -
+0041A7B4: A versão atual do
+0041A7E0:  (
+0041A830: está diferente da última versão enviada (
+0041A888: ).
+0041A894: Informe o administrador de Sistemas.
+0041A914: NÃO será possível acessar o Módulo
+0041A9BC: Controle de Versão
+0041A960: Erro Interno !!!
+0041A988: Informe a Meta Sistemas
+0041A674: VersaoModulo
+00418428: RotinasSQL
+00418F60: Empty
+0041BC08: LOTO
+0041BC40: LotoGames
+0041BC28: FromName
+0041BC18: EMail
+0041BC74: suporte@lotogames.com.br
+0041BC58: FromAddress
+0041BCC8: 192.168.0.1
+0041BCAC: RemoteHost
+0041BCE4: Email
+0041B6A4: User
+0041B690: Conexao
+00418F30: Password
+0041B6B4: sa
+0041BCF4: meta23408651
+0041B6C0: Nm_Server
+0041B8EC: sqlBINGO
+0041B6EC: Nm_Database
+0041BA10: dbBINGO
+0041B71C: StrConexao
+0041B738: driver={SQL SERVER};server=
+0041B774: ;UID=
+0041B784: ;PWD=
+0041B794: ;database=
+0041BBB8: IniVarConexao
+0041845C: basRotinasBingo
+00402AC8: |
+0041BEA0: Quina
+0041BEB0: Loto
+0041BEC0: Cancel.
+0041B7E4: Em Venda
+0041BED4: Encerrada
+0041BEEC: Proces. Pré-Venda
+0041BE84: DescJogada
+0041845C: basRotinasBingo
+00402BD0: |
+0041BF38: Teste
+0041BF48: Especial
+0041BF60: Padrão
+0041BF74: Prêmio Garantido
+0041BF9C: Especial (Prêmio Garantido)
+0041BF14: DescTipoRodada
+0041845C: basRotinasBingo
+0041C28C: UsuPausa
+0041C2A4: Dt_Pausa
+0041C25C: RodadaEmPausa
+0041845C: basRotinasBingo
+0041C90C: Select Top 0 * From Programacao
+0041C950: Select * From Programacao
+0041C98C: Where Data >=
+0041C9B0:  Order By Data
+0041C8F0: Abre_rsGrid
+00418498: frmSelecConfig
+0041C9D4: rsGrid
+0041C9E8: Fl_Cancelou
+0041CA04: Dt
+0041C678: Cd_Rodada
+0041C874: ID_Programacao
+00418F60: Empty
+0041CAD0: _TabCod
+0041CAE4: SELECT * FROM
+0041CB08:  WHERE Chave = 'Cd_Meta'
+0041CB40: Cd_Meta
+0041CB54: Chave
+0041CB64: ULTIMO
+0041CB78: 01/
+0041CB84: /
+0041CAB8: SenhaMes
+004184D8: basSenhaMes
+00403510: ~
+0041CBA0: CCLSW
+0041CB8C: CRIPTO
+004184D8: basSenhaMes
+00403630: ~
+0041CC70: Senha do Mês
+0041CBFC: Senha INCORRETA.
+0041CC24: Não será possível acessar o Sistema
+0041CA20: PedeSenha
+004184D8: basSenhaMes
+00403790: ~
+0041CC90: GeraSenhaMetaNEW
+004184D8: basSenhaMes
+00403A18: |
+0041CCD4: StrZero
+004184D8: basSenhaMes
+00403AB8: |
+0041CD08: #
+0041CCF0: Modulo11
+004184D8: basSenhaMes
+00403BD8: ~
+0041CD2C: 766578846583
+0041CD10: GetIdentKey
+004184D8: basSenhaMes
+0041CE08: Tentativa
+0041C90C: Select Top 0 * From Programacao
+0041C950: Select * From Programacao
+0041C98C: Where Data >=
+0041B4C8:  and
+0041D7D4: Data <=
+0041D7EC: Order By Data
+0041D1A8: Fl_Inconsistente
+0041D190: 00:00:00
+0041D0EC: data
+0041893C: s
+0041D2A8:  Rodada
+0041C8F0: Abre_rsGrid
+00418510: frmProgramacao
+0041D82C: Habilitar
+00418510: frmProgramacao
+0041C9D4: rsGrid
+0041D664: Fl_Definir
+0041D2C4: Qt_Rodada
+0041D850: qryInsereProgramacao
+0041D89C: sp_SORTEIO
+0041D8B8: ID_Rodada
+0041D8D0: BolaSorteada
+00418944: Fl_Cancelar
+0041D8F0: Cd_Jogada
+0041D908: Qt_JogadoresParaBater
+0041D938: Cartela
+0041D94C: FimRodada
+00418534: qryBINGO
+0041D988: sp_NovaRodada
+0041C678: Cd_Rodada
+0041D9A8: Dt_IniSorteio
+00418534: qryBINGO
+0041DC60: Select getDate() as Dt_Atual
+0041DCA0: Dt_Atual
+0041DC44: Dt_Servidor
+00418534: qryBINGO
+004059C0: ~
+0041DD4C: Select Rodadas_Pausadas.*, Usuarios.Apelido as UsuPausa
+0041DDC4: From Rodadas_Pausadas left join Usuarios on Usuarios.Cd_Usuario = Rodadas_Pausadas.Cd_UsuPausa Where ID_Rodada = ?
+0041D8B8: ID_Rodada
+0041DD38: rsPausa
+004059C0: ~
+0041DD4C: Select Rodadas_Pausadas.*, Usuarios.Apelido as UsuPausa
+0041DDC4: From Rodadas_Pausadas left join Usuarios on Usuarios.Cd_Usuario = Rodadas_Pausadas.Cd_UsuPausa Where ID_Rodada = ?
+0041D8B8: ID_Rodada
+0041DD38: rsPausa
+00418534: qryBINGO
+0041DF0C: UPDATE Programacao SET Situacao = ? WHERE Data = ?
+0041D0FC: Situacao
+0041C864: Data
+0041DEC8: sp_AtualizaSituacaoProgramacao
+00418534: qryBINGO
+0041DF78: sp_FinalizaRodada
+0041D8B8: ID_Rodada
+00418534: qryBINGO
+00405E00: ~
+0041DFA0: sp_AtuInfoRodada_Config
+0041C864: Data
+0041DFD4: Id_Programacao
+0041C678: Cd_Rodada
+0041C874: ID_Programacao
+00418534: qryBINGO
+00405F98: ~
+0041E020: sp_EfetivaCompraCartelas
+0041C4F8: Cd_Jogador
+0041E058: Qt
+0041E064: Fl_VendaAntecipada
+0041E0A0: Fl_ProcessandoPreReserva
+0041DFF8: sp_CompraCartelas
+00418534: qryBINGO
+00406128: ~
+0041E278: Select Top 8 ID_Programacao, Convert(varchar(10), Data, 103) + ' ' + Convert(varchar(5), Data, 114) as Dt,
+0041E354: TpRodada.Descricao As TipoRodada, Cd_Rodada, Vl_Linha, Vl_Bingo, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada,
+0041E46C: Situacao, StProgramacao.Descricao as DescSituacao
+0041E4D8: From Programacao Prog left join DescTipoRodada TpRodada on TpRodada.Cd_TipoRodada = TipoRodada
+0041E660: left join DescSituacaoProgramacao StProgramacao on StProgramacao.Cd_SituacaoProgramacao = Situacao
+0041E72C: Where Data > getDate() and Situacao <>
+0041E780:  Order BY Data
+0041E248: rsAcompProgramacao
+00418534: qryBINGO
+0041E59C: Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt
+0041D8B8: ID_Rodada
+0041CA04: Dt
+0041DA18: StatusRodada
+0041E7A4: VerStatusRodada
+0041E59C: Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt
+0041D8B8: ID_Rodada
+0041CA04: Dt
+0041DA18: StatusRodada
+0041E7A4: VerStatusRodada
+00418534: qryBINGO
+00406468: ~
+0041E83C: Select Count(Distinct Cd_Jogador) as Qt From Cartelas
+0041E8B0: Where Not Cd_Jogador is Null
+0041E7C8: rsQtJogadorRodada
+00418534: qryBINGO
+0041DA18: StatusRodada
+0041E9BC: Fl_Interrompida
+0041D8B8: ID_Rodada
+0041E8F0: sp_AtuStatusRodada
+0041DA18: StatusRodada
+0041E9BC: Fl_Interrompida
+0041D8B8: ID_Rodada
+0041E8F0: sp_AtuStatusRodada
+00418534: qryBINGO
+0041E9E0: sp_InterrompeRodada
+0041D8B8: ID_Rodada
+00418534: qryBINGO
+0041E7F0: sp_RestartaVendaRodada
+0041D8B8: ID_Rodada
+00418534: qryBINGO
+0041E444: sp_AtuTempoRodada
+0041D8B8: ID_Rodada
+00418534: qryBINGO
+00406B68: ~
+0041EA48: Select Top 1 ID_Rodada, Cd_Rodada, Dt_IniRodada, TipoRodada,
+0041EAC8:  StatusRodada, Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda
+0041EB58: From Rodadas Order By ID_Rodada Desc
+0041EA20: rsInfoRodadaAtual
+00418534: qryBINGO
+0041DEB0: SQLOLEDB
+0041F3D0: Sorteio Randômico
+0041F388: Falha ao tentar acesso aos dados.
+0041F3F8: Select * From CadFranquia Where Fl_Ativo =-1 Order By Cd_Franquia
+0041F4D4: BINGONET
+0041F480: Parâmetros da Franquia não encontrados.
+0041F4EC: Fl_Matriz = -1
+0041F510: Parâmetros da Franqueadora não encontrados.
+0041C224: Cd_Franquia
+0041EFC0: 0107
+0041EA0C: SORTEIO
+0041D390: BINGO
+0041F378: Main
+0041854C: basSORTEIO
+00406F98: |
+0041CCD4: StrZero
+00418568: Rotinas
+0041DEB0: SQLOLEDB
+0041F3D0: Sorteio Randômico
+0041F388: Falha ao tentar acesso aos dados.
+0041F3F8: Select * From CadFranquia Where Fl_Ativo =-1 Order By Cd_Franquia
+0041F4D4: BINGONET
+0041F480: Parâmetros da Franquia não encontrados.
+0041F4EC: Fl_Matriz = -1
+0041F510: Parâmetros da Franqueadora não encontrados.
+0041C224: Cd_Franquia
+0041EFC0: 0107
+0041EA0C: SORTEIO
+0041D390: BINGO
+0041F378: Main
+0041854C: basSORTEIO
+00406F98: |
+0041CCD4: StrZero
+00418568: Rotinas
+00406F98: |
+0041CCD4: StrZero
+00418568: Rotinas
+00407038: ~
+0041F868: &h
+0041CBA0: CCLSW
+0041CB8C: CRIPTO
+00418568: Rotinas
+00407210: ~
+0041F884: ,'
+0041F890: ''
+0041A750: '
+0041F89C: ,Null
+0041D358: HH:MM:SS
+0041F8AC: yyyy-mm-dd
+0041D190: 00:00:00
+004193D0: .
+0041F874: fSQL
+00418568: Rotinas
+00407390: |
+0041F8CC: padZero
+00418568: Rotinas
+0041F3D0: Sorteio Randômico
+004204C8: Confirma Interrupção da rodada ?
+00420520: Rodada Nº
+0042053C:  - Interrompida !!!
+0041C394:
+00420568: A Pré-Venda foi desabilidata.
+00420480: CancelarRodada
+0041857C: frmSorteioRandomico
+00420E24: Aguarde... Inicializando rodada
+0041C874: ID_Programacao
+0041C678: Cd_Rodada
+0041CA04: Dt
+00420E68: Inicializando Rodada...
+0041D8B8: ID_Rodada
+00420E9C: Falha na inicialização.
+0041F3D0: Sorteio Randômico
+00420ED0: Falha na inicialização da rodada.
+00420F18: Dt_IniRodada
+00419DD8: TipoRodada
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+00420520: Rodada Nº
+004205F0: Próx
+00420F38: dd/mm
+00420D64:  -
+00419624: hh:mm:ss
+00420F48: Venda de Bilhetes Iniciada !!!
+00420F8C: Rodada
+00420FA4:  - Aguardando p/início do sorteio
+00420E04: IniciaRodada
+0041857C: frmSorteioRandomico
+00420FEC: SortearTodasBolas
+0041857C: frmSorteioRandomico
+00421014: LimpaTela
+0041857C: frmSorteioRandomico
+00421078: Select Cd_Jogador, Qt_Cartela From PreReserva Where Dt_Sorteio =
+00421100:  Order By Chave
+0041C4F8: Cd_Jogador
+00421124: Qt_Cartela
+00421178: Select Cd_Jogador, Qt_Cartela
+004211BC: From PreVenda Where Cd_Prevenda = 0
+00421208: Delete From PreVenda Where Cd_PreVenda = 0
+0042104C: ProcessaPreReserva
+0041857C: frmSorteioRandomico
+00419D84: Vl_Cartela
+00421288: R$
+00419DB0: #0.00
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+00419E24: Vl_Acumulado
+00419E44: Vl_SuperBingo
+00419E64: Qt_BolaMaxima
+00421294: CartelaInicial
+004212B8: CartelaFinal
+004212D8: QtCartelas
+004212F4: QtJogadores
+00421264: VerValoresVenda
+0041857C: frmSorteioRandomico
+00421310: CalcValores
+0041857C: frmSorteioRandomico
+00421140: CalcValoresTeste
+0041857C: frmSorteioRandomico
+00421344: CalcValoresEspecial
+0041857C: frmSorteioRandomico
+004213A0: Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado
+00421480: From Rodadas Where ID_Rodada =
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+0042132C: Vl_IR =
+0042152C: Vl_Meta =
+00421548: Vl_Clube =
+00421564: Vl_ReceitaBruta =
+00421590: Where Id_Rodada =
+00421370: CalcValoresPadraoOLD
+0041857C: frmSorteioRandomico
+004213A0: Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado
+00421480: From Rodadas Where ID_Rodada =
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+0042132C: Vl_IR =
+0042152C: Vl_Meta =
+00421548: Vl_Clube =
+00421564: Vl_ReceitaBruta =
+00421590: Where Id_Rodada =
+004215BC: CalcValoresPadraoComIR
+0041857C: frmSorteioRandomico
+004213A0: Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado
+00421480: From Rodadas Where ID_Rodada =
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+0042132C: Vl_IR =
+0042152C: Vl_Meta =
+00421548: Vl_Clube =
+00421564: Vl_ReceitaBruta =
+00421590: Where Id_Rodada =
+004215F0: CalcValoresPadraoSemIR
+0041857C: frmSorteioRandomico
+004213A0: Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado
+00421480: From Rodadas Where ID_Rodada =
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+0042132C: Vl_IR =
+0042152C: Vl_Meta =
+00421548: Vl_Clube =
+00421564: Vl_ReceitaBruta =
+00421590: Where Id_Rodada =
+00421624: CalcValoresPadraoSemIR_ate_26122001
+0041857C: frmSorteioRandomico
+004216AC: Select Vl_Linha, Vl_Bingo, Vl_Acumulado,
+00421708: (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =
+00421790: ) as Vl_ArrecRodada
+004217C0: From Rodada_Config
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+00421590: Where Id_Rodada =
+00421670: CalcValoresPremioGarantido
+0041857C: frmSorteioRandomico
+004216AC: Select Vl_Linha, Vl_Bingo, Vl_Acumulado,
+00421708: (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =
+00421790: ) as Vl_ArrecRodada
+004217C0: From Rodada_Config
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+00421590: Where Id_Rodada =
+004217EC: CalcValoresPremioGarantidoComIR
+0041857C: frmSorteioRandomico
+004216AC: Select Vl_Linha, Vl_Bingo, Vl_Acumulado,
+00421708: (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =
+00421790: ) as Vl_ArrecRodada
+004217C0: From Rodada_Config
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+00421590: Where Id_Rodada =
+00421830: CalcValoresPremioGarantidoSemIR
+0041857C: frmSorteioRandomico
+004216AC: Select Vl_Linha, Vl_Bingo, Vl_Acumulado,
+00421708: (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =
+00421790: ) as Vl_ArrecRodada
+004217C0: From Rodada_Config
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+00421590: Where Id_Rodada =
+00421874: CalcValoresPremioGarantidoSemIR_ate_26122001
+0041857C: frmSorteioRandomico
+004218F8: Venda de Bilhetes Finalizada !!!
+00421940: INSERT INTO Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem)
+004219B8: SELECT
+004219CC: , Cd_Jogada, Ordem
+004219F8: From Rodada_Jogadas
+00421AA8: Where ID_Rodada = 0 and Not Cd_Jogada in (Select Cd_Jogada From Rodada_Jogadas Where ID_Rodada =
+00421B70: UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado
+00421C0C: FROM Rodada_Config, Rodadas
+00421C4C: WHERE Rodadas.ID_Rodada =
+004218D4: FinalizarVenda
+0041857C: frmSorteioRandomico
+00421A44: Aguarde...Iniciando Jogo
+00421A28: IniciarJogo
+0041857C: frmSorteioRandomico
+0040B610: ~
+00421D98: Select StatusRodada From Rodadas Where ID_Rodada =
+0041DA18: StatusRodada
+00421E54: INFORMAR BOLA SORTEADA
+00421E04: Rodada não Iniciada ou Terminada !!!
+00421D6C: VerRodadaJogoValido
+0041857C: frmSorteioRandomico
+00421EA4: ª bola sorteada
+00421EC8:  para bater o prêmio
+00421E88: SortearBola
+0041857C: frmSorteioRandomico
+00421EF8: SortearBolaOLD
+0041857C: frmSorteioRandomico
+00421F40: Rodada Finalizada !!!
+00421F70: select Jog.Cd_Jogador, Jog.Apelido, Jog.EMail, Jog.FormatoEMail,
+00422024: Gan.Cd_Jogada, Gan.Vl_Premio, EMail_FromName, EMail_FromAddress, EMail_RemoteHost
+004220D0: From GanhadoresRodada Gan left join Jogador Jog on Jog.Cd_Jogador = Gan.Cd_Jogador left join CadFranquia on CadFranquia.Cd_Franquia = Jog.Cd_Franquia
+00421FF8: Where ID_Rodada =
+00422258: Vl_Premio
+00419DB0: #0.00
+00422204: UPDATE Jogador SET Premios = Premios +
+004193D0: .
+00422270:  WHERE Cd_Jogador =
+0041C4F8: Cd_Jogador
+0041D8B8: ID_Rodada
+004222A0: Pausa das Rodadas efetuada por:
+004222E8:  às
+004222F8: hh:mm
+0041A7F4:  de
+00420F38: dd/mm
+00421F1C: FinalizarRodada
+0041857C: frmSorteioRandomico
+00422308: MostraBilheteMaisAvancado
+0041857C: frmSorteioRandomico
+0042235C: MostraCartelaMaisAvancadaOLD
+0041857C: frmSorteioRandomico
+00422410: QtJogadoresLinha
+00422438:  para bater a Linha
+00422464: QtJogadoresBingo
+0042248C:  para bater o Bingo
+004223CC: AchaQtJogadoresBaterLinhaBingo
+0041857C: frmSorteioRandomico
+004224D8: ProxSorteio
+0041857C: frmSorteioRandomico
+0041D2BC: n
+00420BF8: UPDATE Rodada_Config SET Dt_ProxTurno =
+004205F0: Próx
+00420F38: dd/mm
+00420D64:  -
+00419624: hh:mm:ss
+004224F4: VerHorarioSorteio
+0041857C: frmSorteioRandomico
+0041C874: ID_Programacao
+0041C678: Cd_Rodada
+004205F0: Próx
+00420F38: dd/mm
+00420D64:  -
+00419624: hh:mm:ss
+0042251C: ProximaProgramacao
+0041857C: frmSorteioRandomico
+00422548: CodigoAntigo
+0041857C: frmSorteioRandomico
+00422568: Fl_AguardandoInicio
+0042239C: Fl_RodadaEmAndamento
+00422594: Fl_SorteioEmAndamento
+004225C4: Fl_PrimeiraRodada
+00420F18: Dt_IniRodada
+004225EC: Dt_IniProxSorteio
+00422614: Dt_IniSorteioAtual
+00422640: Dt_UltSorteio
+00422660: ID_ProgramacaoAtual
+0042268C: ID_ProxProgramacao
+004226B8: Cd_RodadaProgramacao
+004226E8: Cd_RodadaProxProgramacao
+00422720: rsProgramacao
+0041DD20: Fl_Pausa
+0041D8B8: ID_Rodada
+0041C678: Cd_Rodada
+00419DD8: TipoRodada
+0041DA18: StatusRodada
+00422740: matBolasSorteadas
+00422768: QtBolaSorteada
+0042278C: NBolaAtual
+004227A8: qryAtu_DtHrSorteio
+0041F25C: sp_Creditos
+004227D4: TextoEmail_HTM
+004227F8: TextoEmail_TXT
+0042281C: qryRodada_EmailGanhador
+0040C598: &
+004228D4: Número do Erro      :
+0041C394:
+00422908: Descrição           :
+0042293C: Controle interno    :
+00422970: Aplicação/Rotina    :
+0041CB84: /
+004229A4: Nome do Procedimento:
+004229D8: Numero da Linha     :
+00422A0C: Data e hora         :
+00422A40: Usuário do sistema  :
+00422A74: Nome do Computador  :
+00422ADC: MODULO
+00422AA8: Código do Módulo    :
+00422AF0: Claudio Nunes
+00422B10: META SISTEMAS & ASSESSORIA
+00422B4C: 622961962119
+00422B6C: 2798214
+0041FAD8: -
+00423504: \Erros.txt
+004188E8: cmdOK_Click
+004183B4: frmDtIniSorteio
+00418840: cmdCancelar_Click
+004183B4: frmDtIniSorteio
+0041893C: s
+00418908: Form_Load
+004183B4: frmDtIniSorteio
+00418944: Fl_Cancelar
+00418E9C: Data Source
+00418EF8: Initial Catalog
+00418F1C: User ID
+00418F30: Password
+00418E04: DataEnvironment_Initialize
+004183D8: envJogoBingo
+00418F60: Empty
+00419D54: CONFIG. RODADA ATUAL
+00419D14: Configuração Inexistente !!!
+00419D84: Vl_Cartela
+00419DB0: #0.00
+00419DC0: Vl_Serie
+00419DD8: TipoRodada
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+00419E24: Vl_Acumulado
+00419E44: Vl_SuperBingo
+00419E64: Qt_BolaMaxima
+00419E84: #0
+00419E90: Qt_CartJogador
+00419EB4: TipoSerie
+00419CF0: 12000 cartelas
+00419ED4: 24000 cartelas
+00419EF8: Fl_HabilitarPreVenda
+00419F28: Dt_ProxTurno
+00419CA0: Form_Activate
+004183F8: frmConfigGeralRodada
+00418A04: âym5µ‰@N¦A8Y|lÝÙ
+0041A01C: txtVl_Linha_KeyPress
+004183F8: frmConfigGeralRodada
+00418A04: âym5µ‰@N¦A8Y|lÝÙ
+0041A04C: txtVl_Serie_KeyPress
+004183F8: frmConfigGeralRodada
+00419314: cboTipoRodada_KeyPress
+004183F8: frmConfigGeralRodada
+00419374: Update Rodada_Config  Set Vl_Cartela =
+004193D0: .
+004193D8: ,
+004193E4: Vl_Serie =
+00419400: Vl_Linha =
+0041941C: Vl_Bingo =
+00419438: Vl_Acumulado =
+0041945C: Vl_SuperBingo =
+00419484: Qt_BolaMaxima =
+004194BC: TipoSerie =
+004194FC: Qt_CartJogador =
+00419524: Fl_ValorPremioFixo =
+00419554: TipoRodada =
+00419574: Fl_HabilitarPreVenda =
+004195A8: Dt_ProxTurno = Null
+004195D8: Dt_ProxTurno = '
+00419600: dd/mm/yyyy
+00419624: hh:mm:ss
+0041963C: '
+004196AC: CONFIGURAÇÃO DA RODADA
+00419674: Configuração atualizada !
+00419C08: Alterar Configuração da Rodada
+00419B98: Alterar Configuração para a Rodada que está em Venda
+00419348: cmdAtualizar_Click
+004183F8: frmConfigGeralRodada
+00419C4C: cmdFechar_Click
+004183F8: frmConfigGeralRodada
+004193D0: .
+00419FE8: txtVl_Cartela_KeyPress
+004183F8: frmConfigGeralRodada
+00418A04: âym5µ‰@N¦A8Y|lÝÙ
+00419FB8: txtVl_Bingo_KeyPress
+004183F8: frmConfigGeralRodada
+00418A04: âym5µ‰@N¦A8Y|lÝÙ
+00419F80: txtVl_Acumulado_KeyPress
+004183F8: frmConfigGeralRodada
+00418A04: âym5µ‰@N¦A8Y|lÝÙ
+0041A098: txtVl_SuperBingo_KeyPress
+004183F8: frmConfigGeralRodada
+00419F48: HabilitaControles
+004183F8: frmConfigGeralRodada
+00418F60: Empty
+0041A21C: Tag
+0041A228: ISGDATA
+0041A238: ConnectionOptions
+0041A25C: DataSpecificationChanged
+0041A290: Refresh
+0041A2A4: TRUEDBGRID
+0041A2C0: TDBGRID
+0041A2D0: AlternatingRowStyle
+0041A314: BackColor
+0041A2F8: EvenRowStyle
+0041A168: =ô”DýOIM†à?êò3__vbaVarCmpEq
+0041A078: BackColorOdd
+00419B24: ForeColorEven
+0041A328: SelectTypeRow
+0041A348: F=0
+0041A354: Fundo0
+0041A378: Add
+0041A364: StyleSets
+0041A3E4: Picture
+0041A3F4: AlignmentPicture
+0041A418: Columns
+0041A42C: F=1
+0041A474: PictureBackground
+0041A4A8: PictureDisabled
+0041A1E8: ConfiguraFormSQL
+00418428: RotinasSQL
+00402510: |
+0041A5EC: hhmmss
+0041A600: mm/dd/yyyy hh:mm:ss
+0041A62C: mm/dd/yyyy
+0041A5D0: FormataData
+00418428: RotinasSQL
+0041A6AC: Cliente
+0041A694: META.INI
+0041A6C0: META_SISTEMAS
+0041A700: Select * From Versao Where Modulo = '
+0041A750: '
+0041A758: VersaoMaior
+004193D0: .
+0041A774: VersaoMenor
+0041A790: Revisao
+0041A8E4: Controle de Versão -
+0041A7B4: A versão atual do
+0041A7E0:  (
+0041A830: está diferente da última versão enviada (
+0041A888: ).
+0041A894: Informe o administrador de Sistemas.
+0041A914: NÃO será possível acessar o Módulo
+0041A9BC: Controle de Versão
+0041A960: Erro Interno !!!
+0041A988: Informe a Meta Sistemas
+0041A674: VersaoModulo
+00418428: RotinasSQL
+00418F60: Empty
+0041BC08: LOTO
+0041BC40: LotoGames
+0041BC28: FromName
+0041BC18: EMail
+0041BC74: suporte@lotogames.com.br
+0041BC58: FromAddress
+0041BCC8: 192.168.0.1
+0041BCAC: RemoteHost
+0041BCE4: Email
+0041B6A4: User
+0041B690: Conexao
+00418F30: Password
+0041B6B4: sa
+0041BCF4: meta23408651
+0041B6C0: Nm_Server
+0041B8EC: sqlBINGO
+0041B6EC: Nm_Database
+0041BA10: dbBINGO
+0041B71C: StrConexao
+0041B738: driver={SQL SERVER};server=
+0041B774: ;UID=
+0041B784: ;PWD=
+0041B794: ;database=
+0041BBB8: IniVarConexao
+0041845C: basRotinasBingo
+00402AC8: |
+0041BEA0: Quina
+0041BEB0: Loto
+0041BEC0: Cancel.
+0041B7E4: Em Venda
+0041BED4: Encerrada
+0041BEEC: Proces. Pré-Venda
+0041BE84: DescJogada
+0041845C: basRotinasBingo
+00402BD0: |
+0041BF38: Teste
+0041BF48: Especial
+0041BF60: Padrão
+0041BF74: Prêmio Garantido
+0041BF9C: Especial (Prêmio Garantido)
+0041BF14: DescTipoRodada
+0041845C: basRotinasBingo
+0041C28C: UsuPausa
+0041C2A4: Dt_Pausa
+0041C25C: RodadaEmPausa
+0041845C: basRotinasBingo
+0041C864: Data
+0041C678: Cd_Rodada
+0041C874: ID_Programacao
+0041C838: cmdConfirmar_Click
+00418498: frmSelecConfig
+0041C810: Config. da Rodada
+0041C7C4: Sair sem escolher a Configuração ?
+00418840: cmdCancelar_Click
+00418498: frmSelecConfig
+0041C898: 23:59:59
+0041C810: Config. da Rodada
+0041C8B0: Não há programação definida.
+00418908: Form_Load
+00418498: frmSelecConfig
+0041C90C: Select Top 0 * From Programacao
+0041C950: Select * From Programacao
+0041C98C: Where Data >=
+0041C9B0:  Order By Data
+0041C8F0: Abre_rsGrid
+00418498: frmSelecConfig
+0041C9D4: rsGrid
+0041C9E8: Fl_Cancelou
+0041CA04: Dt
+0041C678: Cd_Rodada
+0041C874: ID_Programacao
+00418908: Form_Load
+004184BC: frmImgBola
+00418F60: Empty
+0041CAD0: _TabCod
+0041CAE4: SELECT * FROM
+0041CB08:  WHERE Chave = 'Cd_Meta'
+0041CB40: Cd_Meta
+0041CB54: Chave
+0041CB64: ULTIMO
+0041CB78: 01/
+0041CB84: /
+0041CAB8: SenhaMes
+004184D8: basSenhaMes
+00403510: ~
+0041CBA0: CCLSW
+0041CB8C: CRIPTO
+004184D8: basSenhaMes
+00403630: ~
+0041CC70: Senha do Mês
+0041CBFC: Senha INCORRETA.
+0041CC24: Não será possível acessar o Sistema
+0041CA20: PedeSenha
+004184D8: basSenhaMes
+00403790: ~
+0041CC90: GeraSenhaMetaNEW
+004184D8: basSenhaMes
+00403A18: |
+0041CCD4: StrZero
+004184D8: basSenhaMes
+00403AB8: |
+0041CD08: #
+0041CCF0: Modulo11
+004184D8: basSenhaMes
+00403BD8: ~
+0041CD2C: 766578846583
+0041CD10: GetIdentKey
+004184D8: basSenhaMes
+0041CDC4: Senha do Mês (
+0041CDE8: ª tentativa)
+00418908: Form_Load
+004184F4: frmSenhaMes
+004188E8: cmdOK_Click
+004184F4: frmSenhaMes
+0041CE08: Tentativa
+0041A04C: txtVl_Serie_KeyPress
+00418510: frmProgramacao
+0041A01C: txtVl_Linha_KeyPress
+00418510: frmProgramacao
+0041CFE8: Programação Diária
+0041CF9C: Confirma exclusão da programação ?
+0041CF78: cmdApagar_Click
+00418510: frmProgramacao
+0041CFE8: Programação Diária
+0041D22C: Gerar programação com o Valor da Cartela ZERADO ?
+0041D294: Data =
+0041D2A8:  Rodada
+0041893C: s
+0041D0EC: data
+00419D84: Vl_Cartela
+00419DC0: Vl_Serie
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+00419E64: Qt_BolaMaxima
+00419EB4: TipoSerie
+00419E90: Qt_CartJogador
+00419DD8: TipoRodada
+00419EF8: Fl_HabilitarPreVenda
+0041D0FC: Situacao
+0041D2BC: n
+0041C864: Data
+0041D2DC: Processo Concluído !!!
+0041D200: cmdProcessar_Click
+00418510: frmProgramacao
+0041D190: 00:00:00
+0041C864: Data
+0041893C: s
+0041D1A8: Fl_Inconsistente
+0041D1D0: Há
+0041D1DC: Inconsistências
+0041D150: cmdChecaInconsistencia_Click
+00418510: frmProgramacao
+0041CFE8: Programação Diária
+0041D704: A Qt. de Bola Máxima não pode ser inferior a 15.
+0041D76C: A Qt. de Bola Máxima não pode ser superior a 90.
+0041D6C8: txtQt_BolaMaxima_LostFocus
+00418510: frmProgramacao
+0041D3BC: Dt_Inicio
+0041D3A0: ProgDiaria
+0041D390: BINGO
+0041D444: 15:00:00
+0041D3D4: Hr_Inicio
+0041AC14: d
+0041D3EC: Dt_Fim
+0041D45C: 01:00:00
+0041D400: Hr_Fim
+00419D84: Vl_Cartela
+00419DC0: Vl_Serie
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+0041D474: BolaMaxima
+00419DD8: TipoRodada
+00419EB4: TipoSerie
+00419E90: Qt_CartJogador
+0041D49C: INSERT INTO Programacao (Data, Vl_Cartela, Vl_Serie,
+0041D50C: Vl_Linha, Vl_Bingo, Qt_BolaMaxima, TipoSerie, Qt_CartJogador,
+0041D590: TipoRodada, Fl_habilitarPreVenda, Situacao)
+0041C864: Data
+00419E64: Qt_BolaMaxima
+00419EF8: Fl_HabilitarPreVenda
+0041D0FC: Situacao
+00418908: Form_Load
+00418510: frmProgramacao
+00419D84: Vl_Cartela
+0041D3A0: ProgDiaria
+0041D390: BINGO
+00419DC0: Vl_Serie
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+0041D474: BolaMaxima
+00419DD8: TipoRodada
+00419EB4: TipoSerie
+00419E90: Qt_CartJogador
+0041D648: Form_Unload
+00418510: frmProgramacao
+00419FB8: txtVl_Bingo_KeyPress
+00418510: frmProgramacao
+0041D2A8:  Rodada
+0041893C: s
+0041D684: grd_AfterDelete
+00418510: frmProgramacao
+0041D6A8: grd_HeadClick
+00418510: frmProgramacao
+004193D0: .
+00419FE8: txtVl_Cartela_KeyPress
+00418510: frmProgramacao
+0041D33C: DD/MM/YYYY
+0041D358: HH:MM:SS
+0041D370: &Nova Seleção
+0041D3BC: Dt_Inicio
+0041D3A0: ProgDiaria
+0041D390: BINGO
+0041D3D4: Hr_Inicio
+0041D3EC: Dt_Fim
+0041D400: Hr_Fim
+0041D414: Definir &Programação
+0041D310: cmdVisualizar_Click
+00418510: frmProgramacao
+00419314: cboTipoRodada_KeyPress
+00418510: frmProgramacao
+0041CFE8: Programação Diária
+0041D014: Confirma Atualização da Programação ?
+0041D064: DELETE FROM Programacao Where Data >= '
+0041D0B8: ' and Data <= '
+0041A750: '
+0041C864: Data
+0041D0EC: data
+00419D84: Vl_Cartela
+00419DC0: Vl_Serie
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+00419E64: Qt_BolaMaxima
+00419EB4: TipoSerie
+00419E90: Qt_CartJogador
+00419DD8: TipoRodada
+00419EF8: Fl_HabilitarPreVenda
+0041D0FC: Situacao
+0041D114: Atualizado com sucesso !!!
+00419348: cmdAtualizar_Click
+00418510: frmProgramacao
+00419C4C: cmdFechar_Click
+00418510: frmProgramacao
+0041C90C: Select Top 0 * From Programacao
+0041C950: Select * From Programacao
+0041C98C: Where Data >=
+0041B4C8:  and
+0041D7D4: Data <=
+0041D7EC: Order By Data
+0041D1A8: Fl_Inconsistente
+0041D190: 00:00:00
+0041D0EC: data
+0041893C: s
+0041D2A8:  Rodada
+0041C8F0: Abre_rsGrid
+00418510: frmProgramacao
+0041D82C: Habilitar
+00418510: frmProgramacao
+0041C9D4: rsGrid
+0041D664: Fl_Definir
+0041D2C4: Qt_Rodada
+0041D850: qryInsereProgramacao
+0041D89C: sp_SORTEIO
+0041D8B8: ID_Rodada
+0041D8D0: BolaSorteada
+00418944: Fl_Cancelar
+0041D8F0: Cd_Jogada
+0041D908: Qt_JogadoresParaBater
+0041D938: Cartela
+0041D94C: FimRodada
+00418534: qryBINGO
+0041D988: sp_NovaRodada
+0041C678: Cd_Rodada
+0041D9A8: Dt_IniSorteio
+00418534: qryBINGO
+0041DC60: Select getDate() as Dt_Atual
+0041DCA0: Dt_Atual
+0041DC44: Dt_Servidor
+00418534: qryBINGO
+004059C0: ~
+0041DD4C: Select Rodadas_Pausadas.*, Usuarios.Apelido as UsuPausa
+0041DDC4: From Rodadas_Pausadas left join Usuarios on Usuarios.Cd_Usuario = Rodadas_Pausadas.Cd_UsuPausa Where ID_Rodada = ?
+0041D8B8: ID_Rodada
+0041DD38: rsPausa
+00418534: qryBINGO
+0041DF0C: UPDATE Programacao SET Situacao = ? WHERE Data = ?
+0041D0FC: Situacao
+0041C864: Data
+0041DEC8: sp_AtualizaSituacaoProgramacao
+00418534: qryBINGO
+0041DF78: sp_FinalizaRodada
+0041D8B8: ID_Rodada
+00418534: qryBINGO
+00405E00: ~
+0041DFA0: sp_AtuInfoRodada_Config
+0041C864: Data
+0041DFD4: Id_Programacao
+0041C678: Cd_Rodada
+0041C874: ID_Programacao
+00418534: qryBINGO
+00405F98: ~
+0041E020: sp_EfetivaCompraCartelas
+0041C4F8: Cd_Jogador
+0041E058: Qt
+0041E064: Fl_VendaAntecipada
+0041E0A0: Fl_ProcessandoPreReserva
+0041DFF8: sp_CompraCartelas
+00418534: qryBINGO
+00406128: ~
+0041E278: Select Top 8 ID_Programacao, Convert(varchar(10), Data, 103) + ' ' + Convert(varchar(5), Data, 114) as Dt,
+0041E354: TpRodada.Descricao As TipoRodada, Cd_Rodada, Vl_Linha, Vl_Bingo, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada,
+0041E46C: Situacao, StProgramacao.Descricao as DescSituacao
+0041E4D8: From Programacao Prog left join DescTipoRodada TpRodada on TpRodada.Cd_TipoRodada = TipoRodada
+0041E660: left join DescSituacaoProgramacao StProgramacao on StProgramacao.Cd_SituacaoProgramacao = Situacao
+0041E72C: Where Data > getDate() and Situacao <>
+0041E780:  Order BY Data
+0041E248: rsAcompProgramacao
+00418534: qryBINGO
+0041E59C: Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt
+0041D8B8: ID_Rodada
+0041CA04: Dt
+0041DA18: StatusRodada
+0041E7A4: VerStatusRodada
+00418534: qryBINGO
+00406468: ~
+0041E83C: Select Count(Distinct Cd_Jogador) as Qt From Cartelas
+0041E8B0: Where Not Cd_Jogador is Null
+0041E7C8: rsQtJogadorRodada
+00418534: qryBINGO
+0041DA18: StatusRodada
+0041E9BC: Fl_Interrompida
+0041D8B8: ID_Rodada
+0041E8F0: sp_AtuStatusRodada
+00418534: qryBINGO
+0041E9E0: sp_InterrompeRodada
+0041D8B8: ID_Rodada
+00418534: qryBINGO
+0041E7F0: sp_RestartaVendaRodada
+0041D8B8: ID_Rodada
+00418534: qryBINGO
+0041E444: sp_AtuTempoRodada
+0041D8B8: ID_Rodada
+00418534: qryBINGO
+00406B68: ~
+0041EA48: Select Top 1 ID_Rodada, Cd_Rodada, Dt_IniRodada, TipoRodada,
+0041EAC8:  StatusRodada, Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda
+0041EB58: From Rodadas Order By ID_Rodada Desc
+0041EA20: rsInfoRodadaAtual
+00418534: qryBINGO
+0041DEB0: SQLOLEDB
+0041F3D0: Sorteio Randômico
+0041F388: Falha ao tentar acesso aos dados.
+0041F3F8: Select * From CadFranquia Where Fl_Ativo =-1 Order By Cd_Franquia
+0041F4D4: BINGONET
+0041F480: Parâmetros da Franquia não encontrados.
+0041F4EC: Fl_Matriz = -1
+0041F510: Parâmetros da Franqueadora não encontrados.
+0041C224: Cd_Franquia
+0041EFC0: 0107
+0041EA0C: SORTEIO
+0041D390: BINGO
+0041F378: Main
+0041854C: basSORTEIO
+00406F98: |
+0041CCD4: StrZero
+00418568: Rotinas
+00407038: ~
+0041F868: &h
+0041CBA0: CCLSW
+0041CB8C: CRIPTO
+00418568: Rotinas
+00407210: ~
+0041F884: ,'
+0041F890: ''
+0041A750: '
+0041F89C: ,Null
+0041D358: HH:MM:SS
+0041F8AC: yyyy-mm-dd
+0041D190: 00:00:00
+004193D0: .
+0041F874: fSQL
+00418568: Rotinas
+00407390: |
+0041F8CC: padZero
+00418568: Rotinas
+004205F0: Próx
+00420600: dd/mm - hh:mm:ss
+0041D8B8: ID_Rodada
+0041D9A8: Dt_IniSorteio
+0041F3D0: Sorteio Randômico
+00420848: Não é posível 'refazer' as programações
+0041C394:
+0042089C: com a venda em andamento.
+004207F0: cmdProgramacao_Click
+0041857C: frmSorteioRandomico
+004208D4: cmdProgramaDia_Click
+0041857C: frmSorteioRandomico
+00420520: Rodada Nº
+004204A4:  - PAUSADA por
+0041CA04: Dt
+0041D2BC: n
+00420BF8: UPDATE Rodada_Config SET Dt_ProxTurno =
+00420A00: tmrHora_Timer
+0041857C: frmSorteioRandomico
+0041893C: s
+0041D358: HH:MM:SS
+00420820: tmrRelogio_Timer
+0041857C: frmSorteioRandomico
+00420DCC: Aguarde...Sorteando Bola
+00420DA4: tmrSorteio_Timer
+0041857C: frmSorteioRandomico
+0041893C: s
+00420C7C: :
+0041E058: Qt
+00420C84: O sorteio previsto para
+00419624: hh:mm:ss
+00420CBC:  não foi realizado.
+00420CE8: UPDATE Rodadas SET Fl_Interrompida = -1 WHERE ID_Rodada =
+00420520: Rodada Nº
+00420D64:  -
+00420D70:  p/o início do sorteio
+00420C50: tmrIniSorteio_Timer
+0041857C: frmSorteioRandomico
+00420418: cboProgramacao_CloseUp
+0041857C: frmSorteioRandomico
+0042044C: cboProgramacao_KeyPress
+0041857C: frmSorteioRandomico
+0041A7E0:  (
+004193D0: .
+00420A24: INSERT INTO Rodada_EmailGanhador (ID_Rodada) VALUES(?)
+0041D8B8: ID_Rodada
+0041F25C: sp_Creditos
+0041C4F8: Cd_Jogador
+0041E058: Qt
+0041F278: Valor
+0041F288: ID
+0041E220: Obs
+0041E22C: Cd_Usuario
+00420A98: UPDATE Rodadas SET Dt_IniSorteio = ? WHERE ID_Rodada = ?
+0041D9A8: Dt_IniSorteio
+00420B10: AGUARDANDO PARA INICIAR RODADAS
+00420B54: <<  Selecione a programação
+00418908: Form_Load
+0041857C: frmSorteioRandomico
+004209C8: Sorteio Virtual Randômico
+00420B90: A rodada está em andamento.
+00420BCC: Sair mesmo assim ?
+0041D648: Form_Unload
+0041857C: frmSorteioRandomico
+00418840: cmdCancelar_Click
+0041857C: frmSorteioRandomico
+0042095C: VER VALORES VENDA
+0042092C: Jogo Já Iniciado !!!
+00420984: Não Existe Rodada Iniciada !!!
+00420904: cmdVerVenda_Click
+0041857C: frmSorteioRandomico
+0042064C: Próx
+00420628: cmdPause_Click
+0041857C: frmSorteioRandomico
+004205F0: Próx
+00420600: dd/mm - hh:mm:ss
+0041D8B8: ID_Rodada
+0041D9A8: Dt_IniSorteio
+004205D4: cmdDt_Click
+0041857C: frmSorteioRandomico
+004205F0: Próx
+00420600: dd/mm - hh:mm:ss
+0041F3D0: Sorteio Randômico
+0042067C: Não há programações definidas.
+0041D0FC: Situacao
+0041CA04: Dt
+004206C0: A rodada com sorteio previsto para
+0041C394:
+0042070C:  foi Interrompida.
+00420740: Continuar a venda da mesma rodada ?
+0042078C: Iniciar rodada com sorteio previsto para
+004207E4:  ?
+0042065C: cmdPlay_Click
+0041857C: frmSorteioRandomico
+004205A8: cmdConfRodada_Click
+0041857C: frmSorteioRandomico
+00421D18: INICIAR RODADA
+00421C88: Não existem Jogos Cadastrados ou Jogos já realizados para a Rodada !
+0041D8F0: Cd_Jogada
+00421D3C: Descricao
+00421D54: Sem Jogo
+00421A7C: AchaJogoRodadaAtual
+0041857C: frmSorteioRandomico
+0041D8B8: ID_Rodada
+0041C678: Cd_Rodada
+00419DD8: TipoRodada
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+00420520: Rodada Nº
+004224B8: AtuInfoRodada
+0041857C: frmSorteioRandomico
+0041F3D0: Sorteio Randômico
+004204C8: Confirma Interrupção da rodada ?
+00420520: Rodada Nº
+0042053C:  - Interrompida !!!
+0041C394:
+00420568: A Pré-Venda foi desabilidata.
+00420480: CancelarRodada
+0041857C: frmSorteioRandomico
+00420E24: Aguarde... Inicializando rodada
+0041C874: ID_Programacao
+0041C678: Cd_Rodada
+0041CA04: Dt
+00420E68: Inicializando Rodada...
+0041D8B8: ID_Rodada
+00420E9C: Falha na inicialização.
+0041F3D0: Sorteio Randômico
+00420ED0: Falha na inicialização da rodada.
+00420F18: Dt_IniRodada
+00419DD8: TipoRodada
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+00420520: Rodada Nº
+004205F0: Próx
+00420F38: dd/mm
+00420D64:  -
+00419624: hh:mm:ss
+00420F48: Venda de Bilhetes Iniciada !!!
+00420F8C: Rodada
+00420FA4:  - Aguardando p/início do sorteio
+00420E04: IniciaRodada
+0041857C: frmSorteioRandomico
+00420FEC: SortearTodasBolas
+0041857C: frmSorteioRandomico
+00421014: LimpaTela
+0041857C: frmSorteioRandomico
+00421078: Select Cd_Jogador, Qt_Cartela From PreReserva Where Dt_Sorteio =
+00421100:  Order By Chave
+0041C4F8: Cd_Jogador
+00421124: Qt_Cartela
+00421178: Select Cd_Jogador, Qt_Cartela
+004211BC: From PreVenda Where Cd_Prevenda = 0
+00421208: Delete From PreVenda Where Cd_PreVenda = 0
+0042104C: ProcessaPreReserva
+0041857C: frmSorteioRandomico
+00419D84: Vl_Cartela
+00421288: R$
+00419DB0: #0.00
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+00419E24: Vl_Acumulado
+00419E44: Vl_SuperBingo
+00419E64: Qt_BolaMaxima
+00421294: CartelaInicial
+004212B8: CartelaFinal
+004212D8: QtCartelas
+004212F4: QtJogadores
+00421264: VerValoresVenda
+0041857C: frmSorteioRandomico
+00421310: CalcValores
+0041857C: frmSorteioRandomico
+00421140: CalcValoresTeste
+0041857C: frmSorteioRandomico
+00421344: CalcValoresEspecial
+0041857C: frmSorteioRandomico
+004213A0: Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado
+00421480: From Rodadas Where ID_Rodada =
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+0042132C: Vl_IR =
+0042152C: Vl_Meta =
+00421548: Vl_Clube =
+00421564: Vl_ReceitaBruta =
+00421590: Where Id_Rodada =
+00421370: CalcValoresPadraoOLD
+0041857C: frmSorteioRandomico
+004213A0: Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado
+00421480: From Rodadas Where ID_Rodada =
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+0042132C: Vl_IR =
+0042152C: Vl_Meta =
+00421548: Vl_Clube =
+00421564: Vl_ReceitaBruta =
+00421590: Where Id_Rodada =
+004215BC: CalcValoresPadraoComIR
+0041857C: frmSorteioRandomico
+004213A0: Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado
+00421480: From Rodadas Where ID_Rodada =
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+0042132C: Vl_IR =
+0042152C: Vl_Meta =
+00421548: Vl_Clube =
+00421564: Vl_ReceitaBruta =
+00421590: Where Id_Rodada =
+004215F0: CalcValoresPadraoSemIR
+0041857C: frmSorteioRandomico
+004213A0: Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado
+00421480: From Rodadas Where ID_Rodada =
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+0042132C: Vl_IR =
+0042152C: Vl_Meta =
+00421548: Vl_Clube =
+00421564: Vl_ReceitaBruta =
+00421590: Where Id_Rodada =
+00421624: CalcValoresPadraoSemIR_ate_26122001
+0041857C: frmSorteioRandomico
+004216AC: Select Vl_Linha, Vl_Bingo, Vl_Acumulado,
+00421708: (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =
+00421790: ) as Vl_ArrecRodada
+004217C0: From Rodada_Config
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+00421590: Where Id_Rodada =
+00421670: CalcValoresPremioGarantido
+0041857C: frmSorteioRandomico
+004216AC: Select Vl_Linha, Vl_Bingo, Vl_Acumulado,
+00421708: (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =
+00421790: ) as Vl_ArrecRodada
+004217C0: From Rodada_Config
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+00421590: Where Id_Rodada =
+004217EC: CalcValoresPremioGarantidoComIR
+0041857C: frmSorteioRandomico
+004216AC: Select Vl_Linha, Vl_Bingo, Vl_Acumulado,
+00421708: (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =
+00421790: ) as Vl_ArrecRodada
+004217C0: From Rodada_Config
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+00421590: Where Id_Rodada =
+00421830: CalcValoresPremioGarantidoSemIR
+0041857C: frmSorteioRandomico
+004216AC: Select Vl_Linha, Vl_Bingo, Vl_Acumulado,
+00421708: (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =
+00421790: ) as Vl_ArrecRodada
+004217C0: From Rodada_Config
+004214C4: Vl_ArrecRodada
+00419E24: Vl_Acumulado
+00419DF4: Vl_Linha
+00419E0C: Vl_Bingo
+004214E8: UPDATE Rodadas SET Vl_Linha =
+004193D0: .
+004193D8: ,
+0041941C: Vl_Bingo =
+00421168: ,
+00419438: Vl_Acumulado =
+00421590: Where Id_Rodada =
+00421874: CalcValoresPremioGarantidoSemIR_ate_26122001
+0041857C: frmSorteioRandomico
+004218F8: Venda de Bilhetes Finalizada !!!
+00421940: INSERT INTO Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem)
+004219B8: SELECT
+004219CC: , Cd_Jogada, Ordem
+004219F8: From Rodada_Jogadas
+00421AA8: Where ID_Rodada = 0 and Not Cd_Jogada in (Select Cd_Jogada From Rodada_Jogadas Where ID_Rodada =
+00421B70: UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado
+00421C0C: FROM Rodada_Config, Rodadas
+00421C4C: WHERE Rodadas.ID_Rodada =
+004218D4: FinalizarVenda
+0041857C: frmSorteioRandomico
+00421A44: Aguarde...Iniciando Jogo
+00421A28: IniciarJogo
+0041857C: frmSorteioRandomico
+0040B610: ~
+00421D98: Select StatusRodada From Rodadas Where ID_Rodada =
+0041DA18: StatusRodada
+00421E54: INFORMAR BOLA SORTEADA
+00421E04: Rodada não Iniciada ou Terminada !!!
+00421D6C: VerRodadaJogoValido
+0041857C: frmSorteioRandomico
+00421EA4: ª bola sorteada
+00421EC8:  para bater o prêmio
+00421E88: SortearBola
+0041857C: frmSorteioRandomico
+00421EF8: SortearBolaOLD
+0041857C: frmSorteioRandomico
+00421F40: Rodada Finalizada !!!
+00421F70: select Jog.Cd_Jogador, Jog.Apelido, Jog.EMail, Jog.FormatoEMail,
+00422024: Gan.Cd_Jogada, Gan.Vl_Premio, EMail_FromName, EMail_FromAddress, EMail_RemoteHost
+004220D0: From GanhadoresRodada Gan left join Jogador Jog on Jog.Cd_Jogador = Gan.Cd_Jogador left join CadFranquia on CadFranquia.Cd_Franquia = Jog.Cd_Franquia
+00421FF8: Where ID_Rodada =
+00422258: Vl_Premio
+00419DB0: #0.00
+00422204: UPDATE Jogador SET Premios = Premios +
+004193D0: .
+00422270:  WHERE Cd_Jogador =
+0041C4F8: Cd_Jogador
+0041D8B8: ID_Rodada
+004222A0: Pausa das Rodadas efetuada por:
+004222E8:  às
+004222F8: hh:mm
+0041A7F4:  de
+00420F38: dd/mm
+00421F1C: FinalizarRodada
+0041857C: frmSorteioRandomico
+00422308: MostraBilheteMaisAvancado
+0041857C: frmSorteioRandomico
+0042235C: MostraCartelaMaisAvancadaOLD
+0041857C: frmSorteioRandomico
+00422410: QtJogadoresLinha
+00422438:  para bater a Linha
+00422464: QtJogadoresBingo
+0042248C:  para bater o Bingo
+004223CC: AchaQtJogadoresBaterLinhaBingo
+0041857C: frmSorteioRandomico
+004224D8: ProxSorteio
+0041857C: frmSorteioRandomico
+0041D2BC: n
+00420BF8: UPDATE Rodada_Config SET Dt_ProxTurno =
+004205F0: Próx
+00420F38: dd/mm
+00420D64:  -
+00419624: hh:mm:ss
+004224F4: VerHorarioSorteio
+0041857C: frmSorteioRandomico
+0041C874: ID_Programacao
+0041C678: Cd_Rodada
+004205F0: Próx
+00420F38: dd/mm
+00420D64:  -
+00419624: hh:mm:ss
+0042251C: ProximaProgramacao
+0041857C: frmSorteioRandomico
+00422548: CodigoAntigo
+0041857C: frmSorteioRandomico
+00422568: Fl_AguardandoInicio
+0042239C: Fl_RodadaEmAndamento
+00422594: Fl_SorteioEmAndamento
+004225C4: Fl_PrimeiraRodada
+00420F18: Dt_IniRodada
+004225EC: Dt_IniProxSorteio
+00422614: Dt_IniSorteioAtual
+00422640: Dt_UltSorteio
+00422660: ID_ProgramacaoAtual
+0042268C: ID_ProxProgramacao
+004226B8: Cd_RodadaProgramacao
+004226E8: Cd_RodadaProxProgramacao
+00422720: rsProgramacao
+0041DD20: Fl_Pausa
+0041D8B8: ID_Rodada
+0041C678: Cd_Rodada
+00419DD8: TipoRodada
+0041DA18: StatusRodada
+00422740: matBolasSorteadas
+00422768: QtBolaSorteada
+0042278C: NBolaAtual
+004227A8: qryAtu_DtHrSorteio
+0041F25C: sp_Creditos
+004227D4: TextoEmail_HTM
+004227F8: TextoEmail_TXT
+0042281C: qryRodada_EmailGanhador
+0040C598: &
+004228D4: Número do Erro      :
+0041C394:
+00422908: Descrição           :
+0042293C: Controle interno    :
+00422970: Aplicação/Rotina    :
+0041CB84: /
+004229A4: Nome do Procedimento:
+004229D8: Numero da Linha     :
+00422A0C: Data e hora         :
+00422A40: Usuário do sistema  :
+00422A74: Nome do Computador  :
+00422ADC: MODULO
+00422AA8: Código do Módulo    :
+00422AF0: Claudio Nunes
+00422B10: META SISTEMAS & ASSESSORIA
+00422B4C: 622961962119
+00422B6C: 2798214
+004233F0:  RELATÓRIO DE ERROS
+0041C394:
+0042341C: Condições onde o erro ocorreu :
+00423460: SMTP:
+00423470: Relatório de Erros enviado para
+004234B8:  !!!!
+004234C8: Error
+004234DC: :
+004235FC: WIN.INI
+004235F0: -1
+004235E0: MAPI
+004235D0: MAIL
+00423620: Não existe endereço de e-mail para envio!
+00423590: Foi feita uma nova tentativa
+00423560: O erro foi ignorado
+00423528: O programa foi terminado
+0041FAD8: -
+00423504: \Erros.txt

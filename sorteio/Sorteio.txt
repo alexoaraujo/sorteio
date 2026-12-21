@@ -1,0 +1,181 @@
+C:\Users\LAMACCHIA\Desktop\sorteio\Sorteio.exe
+
+Compiled to Native Code
+
+Object: frmDtIniSorteio
+Private Sub cmdOK_UnknownEvent_9 Address: 47A420
+Private Sub cmdCancelar_UnknownEvent_9 Address: 47A0D0
+Private Sub Form_Load() Address: 47A770
+Private Sub Proc_0_3_47ABD0 Address: 47ABD0
+
+Object: envJogoBingo
+Private Sub Proc_1_0_47ACD0 Address: 47ACD0
+Private Sub Proc_1_1_47B890 Address: 47B890
+
+Object: frmConfigGeralRodada
+Private Sub Form_Activate() Address: 47D770
+Private Sub txtVl_Linha_UnknownEvent_11(arg_C) Address: 481000
+Private Sub txtVl_Serie_UnknownEvent_11(arg_C) Address: 481340
+Private Sub cboTipoRodada_UnknownEvent_10 Address: 47B960
+Private Sub cmdAtualizar_UnknownEvent_9 Address: 47BCB0
+Private Sub cmdFechar_UnknownEvent_9 Address: 47D3E0
+Private Sub txtVl_Cartela_UnknownEvent_11(arg_C) Address: 480CE0
+Private Sub txtVl_Bingo_UnknownEvent_11(arg_C) Address: 4809A0
+Private Sub txtVl_Acumulado_UnknownEvent_11(arg_C) Address: 480660
+Private Sub txtVl_SuperBingo_UnknownEvent_11(arg_C) Address: 481680
+Private Sub Proc_2_10_47FC00(arg_C) Address: 47FC00
+Private Sub Proc_2_11_4819C0 Address: 4819C0
+
+Object: RotinasSQL
+Private Sub Proc_3_0_481A90 Address: 481A90
+Private Sub Proc_3_1_4833F0(arg_C) Address: 4833F0
+Private Sub Proc_3_2_483880(arg_C) Address: 483880
+
+Object: frmFundo
+Private Sub Proc_4_0_485D00 Address: 485D00
+
+Object: basRotinasBingo
+Private Sub Proc_5_0_485DD0 Address: 485DD0
+Private Sub Proc_5_1_486EA0 Address: 486EA0
+Private Sub Proc_5_2_4872C0 Address: 4872C0
+Private Sub Proc_5_3_487650(arg_C, arg_10) Address: 487650
+
+Object: frmSelecConfig
+Private Sub cmdConfirmar_UnknownEvent_9 Address: 4880B0
+Private Sub cmdCancelar_UnknownEvent_9 Address: 487CB0
+Private Sub Form_Load() Address: 4886E0
+Private Sub Proc_6_3_488BC0(arg_C) Address: 488BC0
+Private Sub Proc_6_4_4894B0 Address: 4894B0
+
+Object: frmImgBola
+Private Sub Form_Load() Address: 489790
+Private Sub Proc_7_1_489A70 Address: 489A70
+
+Object: basSenhaMes
+Private Sub Proc_8_0_489B40(arg_C, arg_10) Address: 489B40
+Private Sub Proc_8_1_48D1E0(arg_C) Address: 48D1E0
+Private Sub Proc_8_2_48D730 Address: 48D730
+Private Sub Proc_8_3_48DDD0(arg_C) Address: 48DDD0
+Private Sub Proc_8_4_48F4B0(arg_C, arg_10) Address: 48F4B0
+Private Sub Proc_8_5_48F850(arg_C) Address: 48F850
+Private Sub Proc_8_6_48FEA0 Address: 48FEA0
+
+Object: frmSenhaMes
+Private Sub Form_Load() Address: 490700
+Private Sub cmdOK_Click() Address: 4902C0
+Private Sub Proc_9_2_490AB0 Address: 490AB0
+
+Object: frmProgramacao
+Private Sub txtVl_Serie_UnknownEvent_11(arg_C) Address: 49B7D0
+Private Sub txtVl_Linha_UnknownEvent_11(arg_C) Address: 49B490
+Private Sub cmdApagar_UnknownEvent_9 Address: 490F00
+Private Sub cmdProcessar_UnknownEvent_9 Address: 494DD0
+Private Sub cmdChecaInconsistencia_UnknownEvent_9 Address: 493D60
+Private Sub txtQt_BolaMaxima_UnknownEvent_1 Address: 49A830
+Private Sub Form_Load() Address: 4975C0
+Private Sub Form_Unload(Cancel As Integer) Address: 499870
+Private Sub txtVl_Bingo_UnknownEvent_11 Address: 49AE30
+Private Sub grd_UnknownEvent_C Address: 499ED0
+Private Sub grd_UnknownEvent_14 Address: 49A3F0
+Private Sub txtVl_Cartela_UnknownEvent_11 Address: 49B170
+Private Sub cmdVisualizar_UnknownEvent_9 Address: 496850
+Private Sub cboTipoRodada_UnknownEvent_10 Address: 490BB0
+Private Sub cmdAtualizar_UnknownEvent_9 Address: 4913F0
+Private Sub cmdFechar_UnknownEvent_9 Address: 494A40
+Private Sub Proc_10_16_49BB10(arg_C, arg_10) Address: 49BB10
+Private Sub Proc_10_17_49E0A0(arg_C) Address: 49E0A0
+Private Sub Proc_10_18_49EC60 Address: 49EC60
+
+Object: qryBINGO
+Private Sub Proc_11_0_49EF10(arg_C, arg_10, arg_14, arg_18, arg_1C, arg_20) Address: 49EF10
+Private Sub Proc_11_1_4A11E0(arg_C) Address: 4A11E0
+Private Sub Proc_11_2_4A1DE0 Address: 4A1DE0
+Private Sub Proc_11_3_4A25E0 Address: 4A25E0
+Private Sub Proc_11_4_4A3230(arg_C) Address: 4A3230
+Private Sub Proc_11_5_4A3EE0 Address: 4A3EE0
+Private Sub Proc_11_6_4A4860(arg_C, arg_10, arg_14) Address: 4A4860
+Private Sub Proc_11_7_4A5D70(arg_C, arg_10, arg_14, arg_18) Address: 4A5D70
+Private Sub Proc_11_8_4A7190(arg_C) Address: 4A7190
+Private Sub Proc_11_9_4A7BA0(arg_C) Address: 4A7BA0
+Private Sub Proc_11_10_4A8C20(arg_C, arg_10) Address: 4A8C20
+Private Sub Proc_11_11_4A9530(arg_C, arg_10) Address: 4A9530
+Private Sub Proc_11_12_4AA570 Address: 4AA570
+Private Sub Proc_11_13_4AAF50 Address: 4AAF50
+Private Sub Proc_11_14_4AB930 Address: 4AB930
+Private Sub Proc_11_15_4AC310(arg_C, arg_10) Address: 4AC310
+Private Sub Proc_11_16_4ACC40(arg_C, arg_10) Address: 4ACC40
+Private Sub Proc_11_17_4ADD10(arg_C, arg_10) Address: 4ADD10
+Private Sub Proc_11_18_4AE070(arg_C) Address: 4AE070
+Private Sub Proc_11_19_4AE990 Address: 4AE990
+Private Sub Proc_11_20_4AF690(arg_C, arg_10) Address: 4AF690
+
+Object: basCONST
+
+Object: basSORTEIO
+
+Object: Rotinas
+
+Object: frmSorteioRandomico
+Private Sub cmdProgramacao_UnknownEvent_9 Address: 4B3B00
+Private Sub cmdProgramaDia_UnknownEvent_9 Address: 4B46B0
+Private Sub tmrHora_Timer() Address: 4B7C50
+Private Sub tmrRelogio_Timer() Address: 4B7730
+Private Sub tmrSorteio_Timer() Address: 4B9E10
+Private Sub tmrIniSorteio_Timer() Address: 4B8C80
+Private Sub cboProgramacao_UnknownEvent_C Address: 4AFC20
+Private Sub cboProgramacao_UnknownEvent_10 Address: 4B00D0
+Private Sub Form_Load() Address: 4B4F50
+Private Sub Form_Unload(Cancel As Integer) Address: 4B6F90
+Private Sub cmdCancelar_UnknownEvent_9 Address: 4B0420
+Private Sub cmdVerVenda_UnknownEvent_9 Address: 4B4AA0
+Private Sub cmdPause_UnknownEvent_9 Address: 4B2140
+Private Sub cmdDt_UnknownEvent_9 Address: 4B1690
+Private Sub cmdPlay_UnknownEvent_9 Address: 4B2610
+Private Sub cmdConfRodada_UnknownEvent_9 Address: 4B12A0
+Public Function AchaJogoRodadaAtual(pID_Rodada) Address: 4CE2B0
+Public Sub AtuInfoRodada() Address: 4D4E40
+Private Sub Proc_15_18_4B0730(arg_C) Address: 4B0730
+Private Sub Proc_15_19_4BA3C0(arg_C, arg_10) Address: 4BA3C0
+Private Sub Proc_15_20_4BC830 Address: 4BC830
+Private Sub Proc_15_21_4BCDF0 Address: 4BCDF0
+Private Sub Proc_15_22_4BE0F0 Address: 4BE0F0
+Private Sub Proc_15_23_4BF5E0 Address: 4BF5E0
+Private Sub Proc_15_24_4C1220 Address: 4C1220
+Private Sub Proc_15_25_4C1600 Address: 4C1600
+Private Sub Proc_15_26_4C18C0 Address: 4C18C0
+Private Sub Proc_15_27_4C1B80 Address: 4C1B80
+Private Sub Proc_15_28_4C31C0 Address: 4C31C0
+Private Sub Proc_15_29_4C4800 Address: 4C4800
+Private Sub Proc_15_30_4C5E40 Address: 4C5E40
+Private Sub Proc_15_31_4C7480 Address: 4C7480
+Private Sub Proc_15_32_4C8C10 Address: 4C8C10
+Private Sub Proc_15_33_4CA3A0 Address: 4CA3A0
+Private Sub Proc_15_34_4CBB30 Address: 4CBB30
+Private Sub Proc_15_35_4CD2C0 Address: 4CD2C0
+Private Sub Proc_15_36_4CDC20 Address: 4CDC20
+Private Sub Proc_15_37_4CFD50(arg_C, arg_10) Address: 4CFD50
+Private Sub Proc_15_38_4D0750 Address: 4D0750
+Private Sub Proc_15_39_4D1A90 Address: 4D1A90
+Private Sub Proc_15_40_4D1D50 Address: 4D1D50
+Private Sub Proc_15_41_4D38A0(arg_C) Address: 4D38A0
+Private Sub Proc_15_42_4D3F70 Address: 4D3F70
+Private Sub Proc_15_43_4D4230 Address: 4D4230
+Private Sub Proc_15_44_4D5EC0(arg_C) Address: 4D5EC0
+Private Sub Proc_15_45_4D64C0 Address: 4D64C0
+Private Sub Proc_15_46_4D6DA0 Address: 4D6DA0
+Private Sub Proc_15_47_4D7AB0 Address: 4D7AB0
+Private Sub Proc_15_48_4D7D70 Address: 4D7D70
+
+Object: modVBGuard
+Private Sub Proc_16_0_4D89D0(arg_C) Address: 4D89D0
+Private Sub Proc_16_1_4D9580 Address: 4D9580
+Private Sub Proc_16_2_4D96F0 Address: 4D96F0
+
+Object: frmVBGuard
+Private Sub cmdEmail_Click() Address: 4D9B60
+Private Sub cmdImprimir_Click() Address: 4DA960
+Private Sub Form_Load() Address: 4DA9F0
+Private Sub cmdAcao_Click(Index As Integer) Address: 4DA630
+Public Sub SetProgrammerData(data) Address: 4DA760
+Public Property Let ErrDetails(arg_C) Address: 4DA8A0
+Private Sub Proc_17_6_4DA2B0(arg_C) Address: 4DA2B0

@@ -1,0 +1,107 @@
+VERSION 5.00
+Begin {C0E45035-5775-11D0-B388-00A0C9055D8E} envJogoBingo 'Offset: 0002844A
+  OleObjectBlob = "envJogoBingo.dsx":0000
+  ClientLeft = 0
+  ClientTop = 0
+  ClientWidth = 9225
+  ClientHeight = 7110
+End
+
+Attribute VB_Name = "envJogoBingo"
+
+
+Private Sub Proc_1_0_47ACD0
+  Dim var_44 As Variant
+  Dim var_2C As Variant
+  Dim var_BC As Variant
+  Dim var_C4 As Me
+  Dim var_CC As Me
+  Dim var_30 As Variant
+  loc_0047AD35: On Error GoTo loc_0047B61B
+  loc_0047AD56: var_44 = Me.DispID_03E9
+  loc_0047AD6B: Set var_2C = Me.DispID_03E9
+  loc_0047AD8A: var_2C.1 = PropBag.ReadProperty(var_30, global_00418EB4)
+  loc_0047AD8F: var_C0 = var_2C
+  loc_0047ADD4: var_7C = "Data Source"
+  loc_0047AE1E: var_2C.var_84 = Forms
+  loc_0047AE23: var_C8 = var_30
+  loc_0047AE62: var_CC = var_34
+  loc_0047AE6E: var_8C = global_004DC0B0
+  loc_0047AEBC: var_2C.PropBag.WriteProperty(var_8C, var_90, var_8C)
+  loc_0047AEC1: var_D0 = var_2C.PropBag.WriteProperty(var_8C, var_90, var_8C)
+  loc_0047AF38: var_44 = Me.DispID_03E9
+  loc_0047AF4D: Set var_2C = Me.DispID_03E9
+  loc_0047AF6C: var_2C.var_88 = PropBag.ReadProperty(var_30, global_00418EB4)
+  loc_0047AF71: var_C0 = var_2C
+  loc_0047AFB6: var_7C = "Initial Catalog"
+  loc_0047B000: var_2C.var_84 = Forms
+  loc_0047B005: var_C8 = var_30
+  loc_0047B044: var_CC = var_34
+  loc_0047B04F: var_8C = global_004DC0B4
+  loc_0047B09D: var_2C.PropBag.WriteProperty(var_8C, var_90, var_8C)
+  loc_0047B0A2: var_D0 = var_2C.PropBag.WriteProperty(var_8C, var_90, var_8C)
+  loc_0047B119: var_44 = Me.DispID_03E9
+  loc_0047B12E: Set var_2C = Me.DispID_03E9
+  loc_0047B14D: var_2C.var_88 = PropBag.ReadProperty(var_30, global_00418EB4)
+  loc_0047B152: var_C0 = var_2C
+  loc_0047B197: var_7C = "User ID"
+  loc_0047B1E1: var_2C.var_84 = Forms
+  loc_0047B1E6: var_C8 = var_30
+  loc_0047B225: var_CC = var_34
+  loc_0047B231: var_8C = global_004DC0B8
+  loc_0047B27F: var_2C.PropBag.WriteProperty(var_8C, var_90, var_8C)
+  loc_0047B284: var_D0 = var_2C.PropBag.WriteProperty(var_8C, var_90, var_8C)
+  loc_0047B2FB: var_44 = Me.DispID_03E9
+  loc_0047B310: Set var_2C = Me.DispID_03E9
+  loc_0047B32F: var_2C.var_88 = PropBag.ReadProperty(var_30, global_00418EB4)
+  loc_0047B334: var_C0 = var_2C
+  loc_0047B379: var_7C = "Password"
+  loc_0047B3C3: var_2C.var_84 = Forms
+  loc_0047B3C8: var_C8 = var_30
+  loc_0047B407: var_CC = var_34
+  loc_0047B413: var_8C = global_004DC0BC
+  loc_0047B461: var_2C.PropBag.WriteProperty(var_8C, var_90, var_8C)
+  loc_0047B466: var_D0 = var_2C.PropBag.WriteProperty(var_8C, var_90, var_8C)
+  loc_0047B4DD: var_54 = Me.DispID_03E9
+  loc_0047B4F8: var_C4 = Me.DispID_03E9
+  loc_0047B512: var_44 = Me.DispID_03E9
+  loc_0047B527: Set var_2C = Me.DispID_03E9
+  loc_0047B52D: var_BC = var_2C
+  loc_0047B546: var_2C.PropBag.WriteProperty(var_24, global_00418EB4, global_00418EB4)
+  loc_0047B54B: var_C0 = var_2C.PropBag.WriteProperty(var_24, global_00418EB4, global_00418EB4)
+  loc_0047B5AB: var_C8 = var_2C.Caption
+  loc_0047B616: GoTo loc_0047B818
+  loc_0047B61B: ' Referenced from: 0047AD35
+  loc_0047B62A: var_28 = "DataEnvironment_Initialize"
+  loc_0047B677: If Proc_16_0_4D89D0("envJogoBingo") <> 3 Then
+  loc_0047B680:   If var_124 = 4 Then GoTo loc_0047B7F8
+  loc_0047B68D:   If var_124 = 5 Then GoTo loc_0047B809
+  loc_0047B693:   GoTo loc_0047B818
+  loc_0047B69D: Else
+  loc_0047B6A4:   var_8008 = Err
+  loc_0047B6F3:   var_800C = Err
+  loc_0047B704:   var_BC = Err
+  loc_0047B720:   var_B8 = Err.Number
+  loc_0047B725:   var_C0 = var_B8
+  loc_0047B787:   Err = var_B8
+  loc_0047B78C:   var_C8 = Err
+  loc_0047B7F6:   GoTo loc_0047B818
+  loc_0047B801:   var_8010 = Resume(-2)
+  loc_0047B807:   GoTo loc_0047B818
+  loc_0047B812:   var_8014 = Resume(-1)
+  loc_0047B818: End If
+  loc_0047B818: ' Referenced from: 0047B7F6
+  loc_0047B818: ' Referenced from: 0047B807
+  loc_0047B818: Exit Sub
+  loc_0047B823: GoTo loc_0047B86B
+  loc_0047B86A: Exit Sub
+  loc_0047B86B: ' Referenced from: 0047B823
+End Sub
+
+Private Sub Proc_1_1_47B890
+  loc_0047B8D4: ReDim var_24(0 To 0)
+  loc_0047B925: global_004DC038 = Array("Empty")
+  loc_0047B930: GoTo loc_0047B948
+  loc_0047B947: Exit Sub
+  loc_0047B948: ' Referenced from: 0047B930
+End Sub
