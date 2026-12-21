@@ -198,3 +198,64 @@ No modelo de argumentos reconstruído pelo BAS, o terceiro argumento da chamada 
 3. Aplicar os resultados à reconstrução de `Proc_0048F4B0` e então calcular o conteúdo concreto de `004DC188`.
 
 Nenhum resultado de senha foi validado.
+
+
+## REV40 — correção da origem de arg_10 e fluxo normal de formatação
+
+### Correção da conclusão REV39: "0107" não é arg_10
+
+A inspeção dos bytes do call site em `004AD78D–004AD7C0` mostra a preparação dos argumentos:
+
+```asm
+; trecho final antes da chamada
+004AD7A9  68 84 C2 4D 00       push 004DC284
+004AD7AE  8D 45 D4             lea eax,[ebp-2Ch]
+004AD7B1  50                   push eax
+004AD7B2  8D 4D D8             lea ecx,[ebp-28h]
+004AD7B5  51                   push ecx
+004AD7B6  E8 86 C3 FD FF       call 00489B40
+```
+
+A convenção x86 (argumentos empilhados da direita para a esquerda) implica:
+- primeiro argumento: endereço do local `[ebp-28h]`;
+- segundo argumento: endereço do local `[ebp-2Ch]`;
+- terceiro argumento, correspondente a `arg_10`: endereço global `004DC284`.
+
+O BAS mostra `var_2C = "0107"` e a cópia desse valor para `var_28`, mas ambos são os dois primeiros argumentos ByRef. Portanto, a afirmação REV39 de que `"0107"` era o valor de `arg_10` está corrigida e deve ser desconsiderada.
+
+### Natureza provável de 004DC284
+
+As referências no BAS mostram que `004DC284` é também usado como valor numérico de precisão dupla:
+- em `004B8543`, é referenciado na rotina de tratamento de estado/data;
+- em `004B8563` e `004B8594`, o código compara valores com o conteúdo de `004DC284` por instruções x87 `FCOMP real8 ptr [004DC284]`;
+- em `004B8616–004B866A`, a mesma global participa de uma chamada `DateDiff` e de comparação temporal;
+- no trecho `004B8417–004B8515`, o fluxo consulta a propriedade identificada como `"Dt"` e converte um Variant para data com `__vbaDateVar`.
+
+Isso é consistente com `004DC284` armazenar um valor de data VB/OLE Automation (serial Double), ou um valor temporal numericamente compatível. O uso como data deve ser confirmado pela escrita efetiva na global e pelo descritor Variant; não assumir ainda qual dia/mês/ano ela representa. O ponto importante é que `GeraSenhaMetaNEW` recebe essa referência temporal, não o literal `"0107"`.
+
+### Proc_0048F4B0: caminho normal e fallback
+
+A leitura do assembly `0048F4B0–0048F812` esclarece o fluxo:
+- `0048F57C` prepara e chama a função de runtime VB6 correspondente a `Format$(arg_C, 8)`;
+- em `0048F58C–0048F5AE`, o resultado é encaminhado e a execução salta diretamente para o epílogo normal;
+- o bloco `0048F5B3–0048F790`, que resolve dinamicamente o nome `StrZero` no módulo `basSenhaMes`, é alcançado pelo caminho de tratamento de erro, não pelo caminho normal após a chamada de `Format$`;
+- a rotina termina com limpeza dos temporários e retorno ByRef/Variant.
+
+Logo, a hipótese de que `StrZero` seja o algoritmo principal de preenchimento estava incorreta: **o caminho normal usa `Format$(arg_C, 8)`**. `StrZero` é uma alternativa/fallback invocada no ramo de erro. O formato exato passado à runtime está representado pelo Variant literal numérico `8` no BAS; a semântica de coerção e o texto produzido dependem da implementação VB6 de `Format$` e do tipo real do argumento.
+
+### Estado após REV40
+
+Confirmado:
+- `arg_10` recebe o endereço de `004DC284`, não o literal `"0107"`;
+- `"0107"` ocupa os dois primeiros argumentos locais da chamada;
+- `004DC284` é tratado em outros trechos como valor numérico Double e participa de operações de data/DateDiff;
+- `Proc_0048F4B0` usa `Format$(arg_C,8)` no caminho normal;
+- `StrZero` pertence ao ramo alternativo de tratamento de erro.
+
+Pendente:
+- localizar a escrita/atribuição efetiva de `004DC284` e determinar seu valor em execução;
+- confirmar o subtipo e o conteúdo de `arg_10` na entrada de `Proc_8_0_489B40`;
+- reproduzir exatamente `Format$(...,8)` no runtime VB6 para os dois componentes;
+- obter o BSTR final em `004DC188` e prosseguir com o algoritmo de GeraSenhaMetaNEW.
+
+A conclusão REV39 sobre `"0107"` como terceiro argumento está formalmente substituída por esta revisão. Nenhuma senha foi calculada ou validada.
