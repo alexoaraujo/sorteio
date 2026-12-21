@@ -32,6 +32,7 @@ public class SenhaMesXrefReadback extends GhidraScript {
         {"00490700", "frmSenhaMes.Form_Load"},
         {"00490AB0", "frmSenhaMes.Proc_9_2"},
         {"004DC180", "global_004DC180"},
+        {"004DC280", "global_004DC280_franchise_value"},
         {"004DC038", "global_004DC038"},
         {"004DCB20", "global_004DCB20"},
         {"004ACC40", "caller_of_Proc_8_0_candidate"},
@@ -72,6 +73,8 @@ public class SenhaMesXrefReadback extends GhidraScript {
         externalCallsOut.println("caller_va\tcaller_label\tcallsite_va\ttarget_address\texternal_library\texternal_label\toriginal_import_name\tinstruction");
         try {
             writeDataWindow("VBGlobal_COMDEF_cluster", "00419C60", 0x50);
+            writeDataWindow("SenhaMes_metadata_0041CCE0", "0041CCE0", 0x40);
+            writeDataWindow("franchise_global_004DC280", "004DC280", 0x20);
             writeDataWindow("Screen_IID_descriptor_candidate", "0041E08C", 0x20);
             for (String[] target : TARGETS) {
                 monitor.checkCancelled();
