@@ -142,3 +142,36 @@ O próprio assembly da rotina confirma que o valor em `[ebp+0Ch]` é usado como 
 A busca de referências absolutas a `004DC188` no executável encontrou dois locais relevantes: `0048A83A` (escrita/movimentação para a global via `__vbaStrMove`) e `0048D78C` (leitura/passagem como argumento). O pseudocódigo da rotina chamadora mostra que, imediatamente antes da região de escrita, ela calcula mês e ano a partir de `arg_10`, aplica `Proc_0048F4B0` a valores formatados e concatena strings. Isso sugere que a global é construída no fluxo de montagem de uma referência temporal, mas ainda não se deve afirmar seu formato ou conteúdo exato sem decodificar integralmente a sequência de concatenação e o destino de cada temporário.
 
 **Conclusão confirmada REV37:** a origem imediata do texto consumido por `GeraSenhaMetaNEW` é `004DC188`; a rotina chamadora constrói essa string pouco antes do call, na região `0048A7xx–0048A83A`, usando dados derivados de `arg_10` (mês/ano). A origem de `arg_10` e o conteúdo exato da string permanecem pendentes. Nenhuma senha foi validada nesta etapa.
+
+
+## REV38 — cadeia de construção de 004DC188 e origem temporal
+
+### Call site corrigido
+A sequência nativa efetiva em `Proc_8_2_48D730` é:
+```asm
+0048D78C  68 88 C1 4D 00       push 004DC188
+0048D791  8D 45 A8             lea eax,[ebp-58h]
+0048D794  50                   push eax
+0048D795  E8 37 06 00 00       call 0048DDD0
+```
+Assim, `[ebp+08h]` da rotina chamada recebe o endereço do slot local `[ebp-58h]`; `[ebp+0Ch]` recebe o ponteiro da global BSTR `004DC188`. Esta sequência prevalece sobre os offsets incorretos registrados em REV35/REV36. O segundo call de runtime em `0048D79D` é independente.
+
+### Construção da entrada textual
+O BAS da rotina `Proc_8_0_489B40` e o trecho nativo `0048A739–0048A85A` demonstram:
+1. `arg_10` é copiado para dois temporários Variant;
+2. são executados `Month(arg_10)` e `Year(arg_10)`;
+3. o ano é reduzido a dois caracteres por `Right$(...,2)`;
+4. mês e dois últimos dígitos do ano são enviados separadamente a `Proc_0048F4B0`;
+5. os resultados são concatenados e movimentados para a global `004DC188`.
+
+A gravação final usa helpers de movimentação de Variant/string e BSTR. Portanto, a entrada de GeraSenhaMetaNEW deriva de uma referência temporal mês/ano. Ainda não se conhece o valor efetivo de `arg_10`, nem o texto final da global.
+
+### Limite da reconstrução de Proc_0048F4B0
+O BAS mostra o literal `0041CCE8 = "Modulo11"`, `String$(...,8)`, `Format$(arg_C,8)` e referência ao helper `StrZero` no módulo `basSenhaMes`. O literal "Modulo11" é contexto/descritor, não o formato numérico. A largura 8 sugere formatação/preenchimento, mas a direção do preenchimento e o tratamento de sinais/decimais ainda não estão provados. Não implementar uma equivalência definitiva até rastrear argumentos e retorno nativos.
+
+### Estado REV38
+Confirmado: global de entrada `004DC188`; componentes mês e dois últimos dígitos do ano derivados de `arg_10`; passagem dos dois componentes por `Proc_0048F4B0`; concatenação e gravação na global; offsets do call site corrigidos.
+
+Pendente: localizar o chamador que fornece `arg_10` (não presumir data atual); obter o BSTR final; reconstruir `Proc_0048F4B0`/ `StrZero`; rastrear retorno ByRef e Modulo11 até a validação.
+
+Nenhuma senha foi calculada ou validada nesta revisão.
