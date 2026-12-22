@@ -240,3 +240,8 @@ A listagem/CFG dos helpers revela diferenças internas que impedem tratá-los co
 O validador fixa os bytes das instruções acima e mantém CFGs limitados separados: 6605C240 (142 instruções/154 arestas) e 6605C3AC (58 instruções/60 arestas), ambos sem esgotar o orçamento e alcançando seus RETs locais. A chamada indireta de 6605C3AC não foi resolvida para nome de API; não se atribui semântica de COM ou tipo ao objeto sem análise adicional.
 
 **Conclusão:** 6605C240 contém consulta explícita à mesma rotina hash 66062D15 e escreve o resultado em um ponteiro de saída; 6605C3AC tem uma estrutura diferente, com buffer temporário e chamada indireta. Isso refina a proveniência do arg5 alternativo, mas não prova que o payload resultante seja equivalente ao nó do lookup primário, nem que qualquer um deles seja child+74h ou receptor do callback +14h. CI desta revisão pendente.
+
+
+## Revisão v46 — seguimento do helper aninhado 6605C433
+
+O helper 6605C3AC chama diretamente 6605C433 em 6605C420. O analisador foi ampliado para recuperar CFG intraprocedural limitado de 6605C433 e inventariar seus callsites diretos. O relatório mantém a fronteira do helper e não atribui tipo ao objeto nem semântica à chamada indireta em 6605C403. CI pendente.
