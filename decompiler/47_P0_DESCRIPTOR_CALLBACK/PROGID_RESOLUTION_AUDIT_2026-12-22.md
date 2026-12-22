@@ -202,9 +202,27 @@ O alocador `0x6600993D` tem dois chamadores diretos:
 
 O segundo callsite está na região de código próxima do leitor serializado/selector, mas a auditoria não encontrou operandos diretos para `0x66031F20`, `0x660327D8` ou `0x66032855` dentro do CFG candidato. Portanto, a proximidade é evidência contextual, não prova de que o objeto alocado seja o mesmo receptor usado no caminho de descritor. A próxima etapa examina o corpo do alocador `0x6600993D`, o helper `0x66032009` e as referências de chamada entre eles.
 
+## v55 — corpo do alocador e helper de descriptor
+
+- Run `51198367926`: sucesso em todas as etapas após correção do resolvedor de IATs do auditor.
+- Artefato `17607296015`, SHA-256 `fbb250f80b23150a71dd72c8a1abc70535e0e49f7b06c43ec9436da2e577604a`.
+- ZIP e `report_v55.json` baixados e parseados localmente.
+
+O corpo de `0x6600993D` é um wrapper de `0x660099B4`: encaminha quatro argumentos, recebe o objeto por `[EBP+10h]`, verifica `[obj+58h]`, chama AddRef pelo slot `+4`, define `[obj+A8h]=1` e ativa o bit 3 em `[obj+22h]`. O construtor/alocador efetivo é `0x660099B4`, que executa `HeapAlloc` e `0x66009A5E`.
+
+O CFG de `0x66032009` alcança 130 instruções/130? arestas e chama `0x66054754` em vários ramos. Ele examina WORDs em `[EBX+2]`, compara `0x2E`, `0x2F` e `0x30`, e copia blocos para offsets como `EDI+44h` e `EAX+54h`. O nome semântico desse helper não está provado.
+
+No caller `0x66032156`, a sequência confirmada é `0x66031F79` (parser/selector após a tabela) → `0x66032009` (transformação de campos) → `0x6600993D` (wrapper de alocação). Isso conecta a construção do objeto IDispatch ao caminho de processamento do selector/descritor; ainda não prova identidade com o campo `child+74h`.
+
+A rotina `0x660099B4` também chama o slot 0 da interface em `[ESI+1Ch]` (`vtable 0x6601AB70`) com três argumentos após `this`. O contrato dessa interface e o destino do objeto criado estão sendo analisados em v56.
+
+## v56 — interface de inicialização e pós-fluxo
+
+O validador `validate_v56.py` foi adicionado para mapear a vtable `0x6601AB70`, o método de slot 0 e o uso posterior do ponteiro de saída no caller `0x66032156`. CI/readback v56 está pendente.
+
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -217,7 +235,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v54 validados, com artefatos inspecionados.
+- PR #22: Draft, aberta, sem merge; v39–v55 validados, com artefatos inspecionados; v56 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
