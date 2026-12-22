@@ -2,7 +2,7 @@
 
 Pacote inicial de domínio, isolado da interface Qt e do banco real.
 
-- Programação: regras de intervalo, avanço temporal e inconsistência parcialmente traduzidas.
+- Programação: regras de intervalo, avanço temporal e inconsistência parcialmente traduzidas. O modelo também preserva `fl_habilitar_venda_antecipada: bool | None` como projeção nullable de `rsAcompProgramacao`; não é campo confirmado do formulário de edição.
 - Substituição: somente em memória; não executa SQL.
 - Bolas: Fisher–Yates descendente recuperado estaticamente.
 - RNG Python: não equivale ao runtime VB6 Rnd/Randomize.
