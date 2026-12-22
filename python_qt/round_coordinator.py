@@ -27,6 +27,8 @@ class RoundCoordinator:
             self.machine.apply(RoundEvent.START_REQUESTED)
             try:
                 prepared_id = self.repository.prepare_round(schedule_id)
+                if type(prepared_id) is not int or prepared_id <= 0:
+                    raise ValueError("O repositório retornou ID_Rodada inválido.")
                 self.round_id = prepared_id
                 self.machine.apply(RoundEvent.ROUND_PREPARED)
                 return prepared_id
