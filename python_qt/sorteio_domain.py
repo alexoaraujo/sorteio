@@ -100,6 +100,15 @@ class DrawCommand:
     ball_value: int
     cancel_requested: bool = False
 
+    def __post_init__(self) -> None:
+        if type(self.round_id) is not int or self.round_id <= 0:
+            raise ValueError("ID_Rodada deve ser inteiro positivo")
+        if type(self.ball_value) is not int or not 1 <= self.ball_value <= 90:
+            raise ValueError("Bola sorteada deve ser inteiro entre 1 e 90")
+        if type(self.cancel_requested) is not bool:
+            raise TypeError("cancel_requested deve ser Boolean")
+
+
 
 @dataclass(frozen=True)
 class DrawResult:
