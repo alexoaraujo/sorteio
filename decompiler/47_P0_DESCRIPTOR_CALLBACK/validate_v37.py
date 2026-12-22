@@ -57,6 +57,20 @@ def main():
         "85dbc70538ec10669d3d0666750ac70538ec10660e490066"
     )
     assert selector == expected_selector, selector.hex()
+
+    # The TEST EBX selector is guarded by earlier state/locale branches.
+    # Record their exact encodings and destinations so the report does not
+    # imply that every direct entry necessarily reaches the selector.
+    selector_entry_guards = [
+        {"va": "6600483B", "bytes": "391d3cec1066", "meaning": "CMP [0x6610EC3C],EBX"},
+        {"va": "66004844", "bytes": "7551", "meaning": "JNE 66004897; bypasses TEST EBX"},
+        {"va": "6600485B", "bytes": "0f842a930100", "meaning": "JE 6601DB8B; bypasses TEST EBX"},
+        {"va": "66004864", "bytes": "0f8407930100", "meaning": "JE 6601DB71; bypasses TEST EBX"},
+        {"va": "6600486B", "bytes": "0f84ec920100", "meaning": "JE 6601DB5D; bypasses TEST EBX"},
+        {"va": "66004873", "bytes": "0f852c930100", "meaning": "JNE 6601DBA5; bypasses TEST EBX"},
+    ]
+    for guard in selector_entry_guards:
+        assert rt.read_raw(int(guard["va"], 16), len(bytes.fromhex(guard["bytes"]))) == bytes.fromhex(guard["bytes"])
     assert rt.read_raw(0x66004838, 3) == bytes.fromhex("5333db")
     assert rt.read_raw(0x66004848, 6) == bytes.fromhex("ff15e8110066")
     assert rt.read_raw(0x66004879, 2) == bytes.fromhex("85db")
@@ -124,7 +138,8 @@ def main():
             "entry_register_setup": "PUSH EBX; XOR EBX,EBX at 66004838..6600483A",
             "ebx_test": "TEST EBX,EBX at 66004879",
             "intervening_call": "IAT call at 66004848; prior v36 IAT audit maps 660011E8 to KERNEL32!GetUserDefaultLCID, whose Win32 x86 ABI preserves EBX",
-            "interpretation": "the function has a direct rel32 caller at 66003D32 and explicitly zeros EBX before the selector test; the ordinary direct-call path selects A. Other indirect entries are not excluded",
+            "entry_guards": selector_entry_guards,
+            "interpretation": "the function has a direct rel32 caller at 66003D32 and explicitly zeros EBX; however, earlier state/locale conditional branches can bypass 66004879. Only paths that reach TEST EBX,EBX select A (EBX is zero there); this is not an unconditional conclusion for every invocation. Other indirect entries are not excluded",
         },
         "hash_candidate_a": {
             "entry": "6600490E",
