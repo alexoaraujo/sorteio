@@ -41,3 +41,29 @@ def status_rodada_to_legacy_long(value: int | None) -> int:
     if type(value) is not int:
         raise TypeError("StatusRodada must be an int or None from the SQL adapter")
     return value
+
+
+@dataclass(frozen=True, slots=True)
+class PauseRowValues:
+    """Raw projected values read by RodadaEmPausa; NULLs remain untouched."""
+
+    user: object
+    paused_at: object
+
+
+def pause_row_values(result: RecordsetResult) -> PauseRowValues | None:
+    """Expose pause fields without inventing NULL/error policy.
+
+    The recovered normal path returns False on EOF and reads UsuPausa before
+    converting Dt_Pausa when a row exists. This projection maps an empty result
+    to None and preserves raw values (including None). VB6 CStr/CDate conversion
+    and ByRef failure semantics remain intentionally unimplemented.
+    """
+    if isinstance(result, EmptyRecordset):
+        return None
+    if not isinstance(result, RecordsetRow):
+        raise TypeError("result must be EmptyRecordset or RecordsetRow")
+    return PauseRowValues(
+        user=result.field("UsuPausa"),
+        paused_at=result.field("Dt_Pausa"),
+    )
