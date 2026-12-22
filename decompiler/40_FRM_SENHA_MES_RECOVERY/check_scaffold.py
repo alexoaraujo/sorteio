@@ -45,8 +45,8 @@ checks = {
     "mock ignores candidate and has no acceptance branch": (
         "Public Function SenhaMes_SubmitMock" in module
         and "End Function" in module
-        and "candidate" not in module.split("Public Function SenhaMes_SubmitMock", 1)[1].split("End Function", 1)[0].lower()
-        and "SenhaMes_SubmitMock = smNotConfigured" in module.split("Public Function SenhaMes_SubmitMock", 1)[1].split("End Function", 1)[0]
+        and "candidate" not in module.split("Public Function SenhaMes_SubmitMock", 1)[1].split(")\\n", 1)[1].split("End Function", 1)[0].lower()
+        and "SenhaMes_SubmitMock = smNotConfigured" in module.split("Public Function SenhaMes_SubmitMock", 1)[1].split(")\\n", 1)[1].split("End Function", 1)[0]
     ),
     "form clears local and visible candidate after mock submission": all(
         x in form for x in ("submittedText = vbNullString", "txtSenha.Text = vbNullString")
