@@ -214,3 +214,14 @@ A leitura do PE_MAP_B_5 identifica o destino chamado por RodadaEmPausa em 00487A
 O helper possui seu próprio frame VB6/handler de erro e uma sequência extensa de chamadas COM tardias, verificações de HRESULT, construção de dados/strings e chamadas a rotinas auxiliares. Isso sustenta a classificação como infraestrutura de guarda/diagnóstico de erro do projeto. Ainda não demonstra que ele capture, transforme ou silencie toda exceção levantada antes da chamada; é necessário reconstruir a condição de entrada, os argumentos e o ramo de retorno.
 
 A nova evidência reduz a pendência de identificação nominal do helper, mas não resolve o efeito de NULL em `CStr(UsuPausa)` / `CDate(Dt_Pausa)`, nem a mutação das saídas ByRef. A implementação Python deve continuar propagando falhas de conversão, sem simular um tratamento não comprovado.
+
+## 17. Projeção Python segura para o resultado de rsPausa
+
+O módulo `python_qt/ado_results.py` acrescenta `PauseRowValues` e `pause_row_values`:
+
+- `EmptyRecordset` resulta em `None`, mantendo distinto o caso sem linha.
+- `RecordsetRow` projeta exatamente `UsuPausa` e `Dt_Pausa` para campos brutos `user` e `paused_at`.
+- Valores `None` são preservados; campo ausente continua levantando `KeyError`.
+- Não são executados `CStr` ou `CDate`, e não se simula a semântica de parâmetros ByRef quando uma conversão falha.
+
+A escolha é deliberadamente limitada: representa a observação de EOF e a ordem/campos da leitura normal sem antecipar a política ainda não demonstrada para NULL e erros VB6. Testes sintéticos cobrem EOF, os dois campos NULL, valores brutos e campo ausente. Isso não é um adaptador ADO/SQL Server nem prova equivalência de runtime.
