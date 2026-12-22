@@ -134,10 +134,10 @@ checks = {
         x in catalog_dependencies for x in ("00489E61", "Cd_Meta", "0048A27A", "ULTIMO")
     ),
     "catalog dependency audit preserves unresolved Variant mapping": all(
-        x in catalog_dependencies for x in ("duas concatenações Variant", "REV70", "não há schema")
+        x in catalog_dependencies for x in ("duas concatenações Variant", "REV70", "schema completo")
     ),
     "catalog dependency audit keeps scaffold non-authenticating": all(
-        x in catalog_dependencies for x in ("smNotConfigured", "não acessa _TabCod", "Nenhuma consulta foi executada")
+        x in catalog_dependencies for x in ("smNotConfigured", "não consulta o candidato", "Nenhuma consulta foi executada")
     ),
     "test matrix covers state metadata": all(
         x in tests for x in ("META-01", "META-02", "META-03", "META-04", "META-05", "META-06", "META-07")
