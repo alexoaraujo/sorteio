@@ -47,3 +47,13 @@ def test_vb6_val_prefix_semantics(raw, expected):
 def test_ball_limit_accepts_vb6_val_numeric_prefix():
     assert validar_quantidade_bolas("15xyz") == 15.0
     assert validar_quantidade_bolas("90.0resto") == 90.0
+
+
+def test_advance_sale_flag_is_nullable_projection_not_form_default():
+    t = datetime(2026, 12, 21, 10)
+    absent = item(t)
+    enabled = item(t, fl_habilitar_venda_antecipada=True)
+    disabled = item(t, fl_habilitar_venda_antecipada=False)
+    assert absent.fl_habilitar_venda_antecipada is None
+    assert enabled.fl_habilitar_venda_antecipada is True
+    assert disabled.fl_habilitar_venda_antecipada is False
