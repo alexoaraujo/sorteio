@@ -84,3 +84,7 @@ Readback do CI 51113070100 (success), artefato sorteio-descriptor-provenance-v37
 - 6606752A → 66067598 → 6605A425: CFG alcança o callsite (52 instruções).
 
 A conectividade local dos três callsites está agora sustentada pelo grafo limitado. Permanecem abertas a recuperação dos registradores/argumentos imediatamente antes dos calls, a proveniência semântica de arg5, a identidade do receptor, a cadeia descritor/child+74h e o destino concreto do slot +14h. Não promover objetivos P0/DSX com base apenas nessa revisão.
+
+### Revisão v39 — origem imediata de arg5 nos três callsites
+
+O readback do relatório v36 preservado no artefato v38/v39 fornece os slices dos argumentos lógicos para os três callsites. O quinto argumento é: `66032935`: `PUSH [EBP-8]` em `6603292A`; `6605AC87`: `PUSH EBX` em `6605AC7B`; `66067598`: `PUSH [ECX+24h]` em `6606758A`. O validador v37 agora preserva esses slices em `arg5_source_evidence`, vinculando a proveniência imediata de pilha ao CFG limitado. Isso não prova o conteúdo/identidade semântica dos valores: o próximo passo é rastrear a escrita do local `[EBP-8]`, a definição de EBX no segundo chamador e a origem do objeto-base ECX no terceiro, mantendo separados os contextos e sem inferir alias.
