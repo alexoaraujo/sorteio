@@ -220,6 +220,24 @@ class RoundCoordinatorTests(unittest.TestCase):
         self.assertIs(coordinator.machine.state, RoundState.FINISHED)
         self.assertEqual(repo.calls[-1], ("finalize", 73))
 
+    def test_finalize_failure_records_finalizing_then_error(self):
+        result = DrawResult(2, 0, "synthetic-card", True)
+        repo = FakeRepository(draw_result=result, finalize_error=RuntimeError("finalize failed"))
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+
+        with self.assertRaisesRegex(RuntimeError, "finalize failed"):
+            coordinator.execute_draw(33)
+
+        self.assertEqual(
+            coordinator.machine.history[-2:],
+            [
+                (RoundState.DRAWING, __import__("python_qt.sorteio_domain", fromlist=["RoundEvent"]).RoundEvent.DRAW_FINISHED, RoundState.FINALIZING),
+                (RoundState.FINALIZING, __import__("python_qt.sorteio_domain", fromlist=["RoundEvent"]).RoundEvent.FAILED, RoundState.ERROR),
+            ],
+        )
+        self.assertIsNot(coordinator.machine.state, RoundState.FINISHED)
+
     def test_finalize_failure_is_not_reported_as_finished(self):
         result = DrawResult(2, 0, "synthetic-card", True)
         repo = FakeRepository(draw_result=result, finalize_error=RuntimeError("finalize failed"))
