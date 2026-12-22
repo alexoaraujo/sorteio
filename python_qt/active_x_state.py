@@ -18,6 +18,8 @@ class TicketState:
     title: str | None = None
 
     def __post_init__(self) -> None:
+        if not isinstance(self.numbers, tuple):
+            raise TypeError("O vetor da cartela deve ser uma tupla imutável.")
         if len(self.numbers) not in (0, 15):
             raise ValueError("A cartela deve conter zero ou quinze posições.")
         if any(not isinstance(value, str) for value in self.numbers):
