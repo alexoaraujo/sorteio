@@ -340,13 +340,23 @@ A vtable-base do objeto retornado por `0x66009A5E` é `0x6601AC20`, referenciada
 
 As rotinas `0x66009BD3`, `0x66009BF6`, `0x66009C70`, `0x66009CF3`, `0x66009A5E` e `0x660099B4` não mostraram acessos diretos a `+A0h` ou `+28h` nos CFGs delimitados. Portanto, a origem de `[objeto+A0h]` não está no trecho de construção inicial auditado; pode ser populada por um método posterior ou o objeto passado em `[EBP+14h]` pode já estar inicializado.
 
-## v66 — métodos da vtable-base e inicialização de +A0h
+## v66 — métodos da vtable-base e leitura de +A0h
 
-O validador `validate_v66.py` examina os métodos da vtable `0x6601AC20` em busca de acessos a `+A0h`, `+28h`, `+74h` e `+148h`, para localizar quem cria o subobjeto que alimenta `child+74h`. CI/readback v66 pendente.
+- Run `51202424689`: sucesso em todas as etapas.
+- Artefato `17608527125`, SHA-256 `c42b65e4d9ed4fdb4a2d19d5cb0f7f92b64d0c9b1bb4cfa9f7b5ec1d0e4d9f8a`.
+- ZIP e `report_v66.json` baixados e parseados localmente.
+
+Na vtable `0x6601AC20`, os métodos `0x66066E6F` (slot `+18h`) e `0x66068516` (slot `+1Ch`) leem `[obj+A0h]`; `0x66065499` e `0x660657F7` leem campos `+74h` em outros receivers. Nos métodos examinados, os hits de `+A0h` foram leituras, não encontramos uma escrita que inicialize esse campo.
+
+O alocador `0x660099B4` chama também `0x66009AF7` (`0x66009A1D`) antes de `0x66009BD3` e do método virtual `0x66009BF6`. `0x66009AF7` não estava incluído na varredura v65 e é o próximo candidato de inicialização; `0x66009BD3` também chama `0x66009D59`, `0x6605A060`, `0x6605A1CF` e `0x6605A34C`.
+
+## v67 — inicializadores indiretos do campo +A0h
+
+O validador `validate_v67.py` vai examinar `0x66009AF7`, `0x66009D59`, `0x6605A060`, `0x6605A1CF`, `0x6605A34C`, `0x66005887` e `0x6600964D`, procurando a escrita que popula `[obj+A0h]` e o ponteiro em `[subobj+28h]`. CI/readback v67 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62/v63/v64/v65, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62/v63/v64/v65/v66, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -359,7 +369,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v65 validados, com artefatos inspecionados; v66 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v66 validados, com artefatos inspecionados; v67 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
