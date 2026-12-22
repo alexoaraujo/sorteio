@@ -129,3 +129,17 @@ A posição das PictureBoxes e a geometria local dos Labels foram extraídas das
 A composição Qt pode agora representar o bilhete como cabeçalho de 1965×255 twips e matriz 3×5 dentro do painel de 1965×915, com células de 400×320 twips e Labels internos 405×255. Manter a sobreposição observada (10 twips entre células na horizontal e 20 na vertical) em vez de redistribuir uniformemente as células. O método Sorteado e o estado de cores continuam sendo lógica separada; não inferir regras de premiação a partir do destaque visual.
 
 **Limite:** a geometria estática e o mapeamento de índices estão recuperados; cores de estado e máscara visual exigem validação diferencial Windows antes de declarar equivalência. Nenhum OCX foi carregado ou executado.
+
+## 23. Máscara Integer e limiar de grupo em ctrlCartela15.Sorteado
+
+O rastreamento do loop nativo de Sorteado (VA 1100CB30–1100D3B6) fecha o mapa dos 15 bits que antes estava deliberadamente não decodificado:
+
+- A rotina percorre três grupos com base 10, 20 e 30; cada grupo percorre posições 1..5 e resolve os índices de controle 11..15, 21..25 e 31..35.
+- Um contador global de posição percorre 1..15. Para cada posição, calcula 2^(posição−1), converte para Integer e aplica AND com o argumento p_Numero (Integer). Quando o resultado é igual ao bit testado, a posição correspondente no vetor interno de 15 flags é marcada.
+- Logo, o bit 0 da máscara corresponde à primeira posição (lblNum(11)); bit 1 à segunda (lblNum(12)); …; bit 14 à décima quinta (lblNum(35)). O bit de sinal 15 não corresponde a uma célula e não participa do laço de 15 posições.
+- O contador de marcações é reiniciado por grupo. Após as cinco posições, o ramo compara a contagem com 4; somente grupos com quatro ou cinco posições marcadas entram no processamento de grupo armado.
+- O ramo de grupo armado percorre as cinco células e aplica o estado visual de acordo com a flag individual. O significado exato de cada propriedade/cor (número versus fundo) continua separado do mapa lógico e deve ser validado contra a interface COM e o estado de cor configurado.
+
+A máscara é um Integer VB6 assinado de 16 bits, preservado no contrato TypeLib. A regra de bits pode ser implementada sem inferir premiação: é somente a representação de flags visuais fornecida ao OCX. A contagem de quatro/cinco é evidência de destaque visual do grupo, não prova de regra de prêmio ou validação de vencedor.
+
+**Resultado:** a ordem dos 15 bits e o limiar 4/5 estão comprovados pelo listing nativo. O estado lógico pode ser exposto no modelo Python como posições selecionadas e grupos visualmente armados; a reprodução exata de cores/backstyle permanece pendente de validação Windows.
