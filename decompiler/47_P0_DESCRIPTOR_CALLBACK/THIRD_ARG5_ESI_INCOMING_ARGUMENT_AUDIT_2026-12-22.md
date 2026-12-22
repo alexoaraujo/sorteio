@@ -82,3 +82,48 @@ Outras relações locais confirmadas:
 - `[EBP-10h]` é um local de controle/ponteiro adicional: recebe zero no prólogo, depois recebe EAX em `6605C662), é testado em `6605C4AE) e participa de chamadas auxiliares. Não foi associado a um dos três objetos acima.
 
 **Conclusão:** os nove dispatches não são um conjunto indiferenciado. O CFG distingue pelo menos três locais de objeto e mostra onde seus valores são inicialmente produzidos/recebidos. Isso reduz a ambiguidade de proveniência local, mas ainda não identifica os alvos runtime, contratos de interface, identidade entre objetos ou relação com `child+74h`/receptor do callback `+14h` da outra cadeia. O relatório v37 permanece uma auditoria estática limitada; não houve execução do EXE/DLL.
+
+
+## Revisão — objeto local [EBP-4] e chamada CoGetClassObject
+
+A expansão do CFG do helper 0x6606FF18 (chamado em 0x6605C57C) e a resolução PE da IAT 0x6600195C identificaram a chamada como ole32!CoGetClassObject. O readback do artefato PR 51190519736 (17603161844, SHA-256 184a97b98237666117d74d39a99280d5a540a993bdd4271a1f338ce618da6fea) confirma também os bytes em 0x660307D0:
+
+01 00 00 00 00 00 00 00 C0 00 00 00 00 00 00 46
+
+Interpretados como GUID little-endian, correspondem a IID_IClassFactory (00000001-0000-0000-C000-000000000046). Portanto, a célula local [EBP-4], passada como quinto argumento de CoGetClassObject, recebe um ponteiro para interface IClassFactory quando a chamada tem sucesso.
+
+### Argumentos e sequência no chamador
+
+Em 0x6605C568–0x6605C57C, a ordem de empilhamento observada corresponde à assinatura x86 de CoGetClassObject(rclsid, dwClsContext, pServerInfo, riid, ppv):
+
+| Argumento | Evidência |
+|---|---|
+| rclsid | endereço do local [EBP-0F8h], preparado em 6605C573–579 |
+| dwClsContext | literal 3 em 6605C579 |
+| pServerInfo | literal 0 em 6605C571 |
+| riid | endereço 0x660307D0 em 6605C56C |
+| ppv | endereço de [EBP-4] em 6605C568 |
+
+A IAT 0x6600195C resolve para ole32.dll!CoGetClassObject. O helper 0x6606FF18 preserva o HRESULT em EBX, trata vários códigos de erro e, no caminho de sucesso, prossegue com processamento adicional. Isso resolve a natureza COM do valor de [EBP-4], mas não identifica por si só o CLSID dinâmico em [EBP-0F8h] nem o destino do callback global usado mais adiante no helper.
+
+### Uso de IClassFactory em 0x6605C433
+
+Depois do retorno de 0x6606FF18, o CFG de 0x6605C433 usa [EBP-4] em dispatches compatíveis com a vtable de IClassFactory/IUnknown:
+- 6605C69A–6A0: passa o próprio ponteiro e chama slot +4, correspondente a IUnknown::AddRef.
+- 6605C6A3–6AB: passa TRUE e o próprio ponteiro, chamando slot +10h, correspondente a IClassFactory::LockServer.
+- 6605C747–753: chama slot +0 com o IID armazenado em 0x660307C0 e uma célula de saída [EBP-8]; slot +0 é IUnknown::QueryInterface.
+
+A chamada QueryInterface explica estruturalmente a origem do segundo objeto local [EBP-8]: ele é o ponteiro de interface retornado pela consulta, caso bem-sucedida. Seus dispatches posteriores em +14h e +18h pertencem à interface consultada, não à vtable de IClassFactory. A identidade dessa segunda interface depende da decodificação do IID em 0x660307C0, capturado pelo validador em uma etapa subsequente.
+
+### Registro do par em helper auxiliar
+
+Em 6605C68A–691, o chamador passa o valor de [EBP-4] e o valor de [EBP-10h] a 0x6605BD62. O CFG desse helper mostra:
+- consulta/obtenção de estado global por 0x66005887;
+- chamada auxiliar 0x6600C194 com os dois valores;
+- manutenção de buffer global com campos em +4E4h, +4E8h e +4ECh;
+- alocação/reallocação por IATs HeapAlloc, HeapReAlloc e HeapFree;
+- gravação de dois DWORDs por entrada, primeiro o argumento de [EBP+8] e depois o de [EBP+0Ch], com incremento do contador.
+
+Isso sustenta apenas uma estrutura global de registros de pares e sua política de crescimento. Não atribuir nome de registro, finalidade de cache, ownership ou lifetime COM sem resolver 0x6600C194 e os consumidores do buffer.
+
+**Conclusão:** [EBP-4] está agora identificado como IClassFactory* produzido por CoGetClassObject; [EBP-8] é estruturalmente a saída de QueryInterface dessa fábrica. Esse é um avanço verificável na cadeia de objetos. Ainda não se prova que [EBP-8], o objeto de [EBP-0Ch], [ECX+24h] do terceiro produtor, child+74h e o receptor do callback +14h sejam a mesma interface/instância. Nenhum binário foi executado.
