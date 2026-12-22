@@ -311,13 +311,32 @@ O chamador `0x66068595` define `EAX=[EDI+30h]`, empilha `[EAX+58h]` como arg2 e 
 
 `0x660329D1` grava em `[ESI+148h]` o resultado de `0x66032C79`; a proveniência de ESI e o contrato de `0x66050CA9` ainda serão rastreados. A relação de qualquer um desses campos com `child+74h` não está provada.
 
-## v64 — origem do contexto ESI e saída de 660329D1
+## v64 — identificação do campo +74h e origem imediata do valor
 
-O validador `validate_v64.py` vai analisar `0x66050CA9`, `0x660329D1`, `0x66032C79` e o pós-fluxo completo de `0x66032196`, com CFG que termina em RET. CI/readback v64 pendente.
+- Run `51201934414`: sucesso em todas as etapas.
+- Artefato `17608006673`, SHA-256 `4a9909bdd79306f76f8a1523cee3da5a3ed80d94a0f39c2d6608fcba4376346a`.
+- ZIP e `report_v64.json` baixados e parseados localmente.
+
+A travessia com RET da função `0x66032196` identifica o campo solicitado:
+- `0x66032382`: `EAX=[EBP+14h]` (objeto/interface em processamento);
+- `0x66032385`: testa `[EBX+74h]`;
+- `0x66032389`: `EDI=[EAX+A0h]`;
+- `0x66032391`: `EAX=[EDI+28h]`;
+- `0x66032394`: grava `EAX` em `[EBX+74h]`, somente se o campo estava nulo.
+
+A proveniência de EBX foi estabelecida em v63: `EBX=[EBP+0Ch]`, encaminhado como arg2 desde `[EAX+58h]` no chamador `0x66068595`. Portanto, o código inicializa o campo `+74h` do objeto apontado por essa cadeia. Se esse objeto é o `child` da nomenclatura do projeto, este é o ponto exato de escrita de `child+74h`.
+
+A origem imediata do valor armazenado é o campo `+28h` do objeto apontado por `[objeto_em_[EBP+14h]+A0h]`. O helper `0x66031F79` também lê um `[ESI+74h]` em `0x66031F90`, mas é outro registrador/base e não deve ser confundido com `[EBX+74h]`.
+
+Os CFGs ret-bounded de `0x66050CA9`, `0x660329D1` e `0x66032C79` foram capturados; `0x660329D1` grava um resultado em `[ESI+148h]`. A origem do subobjeto `[objeto+A0h]` e o significado de seu campo `+28h` ainda precisam ser resolvidos.
+
+## v65 — proveniência do subobjeto +A0h
+
+O validador `validate_v65.py` examina as rotinas `0x66009BD3`, `0x66009BF6`, `0x66009C70`, `0x66009CF3`, o construtor `0x66009A5E`, o alocador `0x660099B4` e a vtable-base `0x6601AC20`, procurando quem inicializa `[objeto+A0h]` e o campo `[subobjeto+28h]`. CI/readback v65 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62/v63, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62/v63/v64, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -330,7 +349,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v63 validados, com artefatos inspecionados; v64 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v64 validados, com artefatos inspecionados; v65 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
