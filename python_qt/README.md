@@ -78,3 +78,8 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 ## Estado puro dos controles ActiveX
 
 `active_x_state.py` fornece modelos sem dependências Qt/COM: `TicketState` preserva vetor de quinze strings, máscara Integer e título sem decodificar bits não comprovados; `BallPanelState` representa 90 legendas fixas e bola atual/anterior, com reset lógico. Os testes estão em `tests/test_active_x_state.py`. A camada visual Qt e a comparação com os OCXs em Windows ainda são etapas separadas.
+
+
+### Compatibilidade DateAdd("n")
+
+O VB6 usa `DateAdd("n", Number, Date)` no avanço da programação. A especificação MS-VBAL determina que um `Number` não inteiro seja arredondado ao intervalo inteiro mais próximo; por isso `proximo_horario` não pode somar frações de minuto diretamente. O Python agora arredonda o intervalo antes de aplicar `timedelta`. Os casos de frações acima/abaixo de meio minuto têm testes; empate exato em meio intervalo permanece pendente de comparação diferencial com o runtime VB6. Fonte: https://learn.microsoft.com/en-us/openspecs/microsoft_general_purpose_programming_languages/ms-vbal/4fd0361f-289b-4395-9623-beae29e39ffc.
