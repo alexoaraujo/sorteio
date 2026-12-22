@@ -533,3 +533,30 @@ Para os dois últimos campos, o catálogo registra apenas os acessos `Recordset1
 Este resultado reforça a correção da seção 25: a atribuição de texto `.Caption` no pseudocódigo não basta para afirmar que os valores foram lidos e escritos em Labels. A divergência entre pseudocódigo e callsites nativos exige rastrear a proveniência dos temporários e os helpers que sucedem cada Item. Não completar a leitura com suposição, nem converter os campos em dinheiro/texto. A projeção Python permanece bruta.
 
 **Limite:** a ausência no catálogo de chamadas mapeadas não prova que o valor nunca seja obtido por outro caminho/helper; prova apenas que não há callsite direto `Field20.Value` identificado para os dois campos no procedimento e mapa atualmente analisados.
+
+
+## 30. Handler de erro e epílogo de IniciaRodada — mapa nativo
+
+A rotina `Proc_15_19_4BA3C0` instala `On Error GoTo loc_004BC566` em `004BA40E`. A revisão do trecho nativo `004BC566–004BC822`, cruzada com o pseudocódigo, fecha a estrutura do handler sem atribuir significado não documentado aos códigos internos do VBGuard:
+
+1. O handler grava o nome `IniciaRodada` em `var_4C` (`004BC575`) e chama `Proc_16_0_4D89D0("frmSorteioRandomico")` (`004BC591`).
+2. Se o resultado for diferente de 3, compara o valor retornado com 4 e 5: igualdade com 4 segue para `004BC758`; igualdade com 5 segue para `004BC769`; os demais valores vão para `004BC778`.
+3. Se o resultado for 3, o caminho lê o objeto `Err` e `Err.Number`, prepara a informação de erro e executa chamadas auxiliares/COM com verificação de HRESULT. O pseudocódigo não permite concluir aqui uma política uniforme de captura, supressão ou propagação.
+4. Os caminhos específicos de 4 e 5 executam, respectivamente, `Resume(-2)` em `004BC761` e `Resume(-1)` em `004BC772`; depois convergem em `004BC778`.
+5. O caminho normal também chega a `004BC561` e salta para `004BC778`. A rotina então executa `Exit Sub`; o bloco de limpeza em `004BC7E7–004BC805` libera temporários Variant/objetos antes do epílogo em `004BC806–004BC822`.
+
+### O que ficou comprovado
+
+- Existe um handler VB6 explícito e um ponto comum de saída.
+- O helper VBGuard participa do despacho de erro e seu retorno é comparado com 3, 4 e 5.
+- Os dois ramos 4/5 usam instruções Resume distintas, não um simples retorno booleano.
+- Há liberação final de temporários antes do retorno.
+
+### O que continua em aberto
+
+- Semântica de cada retorno 3/4/5 do VBGuard, incluindo o significado de `var_228` em todos os contextos.
+- Se a informação de `Err.Number` é propagada, transformada ou consumida por outro helper em cada ramo.
+- Efeitos de Resume sobre o ponto exato de continuação quando os erros vêm de chamadas COM/ADO específicas.
+- Estados parciais do formulário e do Recordset quando o erro ocorre em cada uma das seis leituras.
+
+**Decisão de implementação:** não converter esse handler em `try/except` genérico nem atribuir semântica a códigos 3/4/5 no Python até a função VBGuard e os destinos Resume serem validados diferencialmente. Nenhum provider foi executado.
