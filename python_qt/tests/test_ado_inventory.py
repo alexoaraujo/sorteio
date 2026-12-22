@@ -85,6 +85,10 @@ class AdoInventoryTests(unittest.TestCase):
             ADO_CALL_SITES["rsPausa"].recordset_open,
             ("0x004A2C9D",),
         )
+        self.assertEqual(
+            ADO_CALL_SITES["Dt_Servidor"].recordset_open,
+            ("0x004A211A",),
+        )
 
     def test_inventory_validation_detects_drift(self):
         command = get_command("sp_NovaRodada")
