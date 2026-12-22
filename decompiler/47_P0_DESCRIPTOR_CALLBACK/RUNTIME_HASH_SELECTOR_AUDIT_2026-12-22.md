@@ -98,3 +98,19 @@ Conclusão limitada: no caminho direto observado, EBX é zerado antes do teste e
 - Readback de `report_v37.json`: PASS; confirmou 19 referências ao slot, 17 chamadas indiretas, entrada candidata `66004838`, chamador rel32 `66003D32`, owner CFG `66003A8C`, zeragem de EBX e teste em `66004879`.
 
 A validação continua restrita ao analisador estático e à consistência dos artefatos; não executa a DLL nem prova comportamento runtime.
+
+
+## Revisão complementar — guardas anteriores ao seletor (22/12/2026)
+
+A leitura integral do listing de `66004838` revelou que a seleção em `66004879` não é alcançada incondicionalmente em toda entrada do inicializador. Antes do `TEST EBX,EBX` existem desvios condicionais:
+
+- `6600483B`: compara `[0x6610EC3C]` com EBX;
+- `66004844`: `JNE 66004897`, que salta sobre o seletor;
+- `6600485B`: `JE 6601DB8B`;
+- `66004864`: `JE 6601DB71`;
+- `6600486B`: `JE 6601DB5D`;
+- `66004873`: `JNE 6601DBA5`.
+
+O validador foi ampliado para conferir os bytes exatos dessas guardas e incluí-las em `report_v37.json`. A conclusão correta fica restrita: **quando o fluxo chega a `66004879`, EBX já foi zerado em `66004839` e a variante A (`6600490E`) é escolhida**. Isso não prova que toda invocação do inicializador percorra esse bloco nem determina o comportamento dos caminhos que desviam antes dele. O chamador direto `66003D32` permanece confirmado.
+
+Esta correção refina a conclusão anterior sem alterar os achados de 19 referências/17 chamadas indiretas ao slot. O gate continua estático e não executa a DLL.
