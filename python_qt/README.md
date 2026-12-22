@@ -6,7 +6,7 @@ Pacote inicial de domínio, isolado da interface Qt e do banco real.
 - Substituição: somente em memória; não executa SQL.
 - Bolas: Fisher–Yates descendente recuperado estaticamente.
 - RNG Python: não equivale ao runtime VB6 Rnd/Randomize.
-- Validação 15..90: faixa recuperada; semântica lexical VB6 Val pendente.
+- Validação 15..90: usa parser prefixal compatível com os casos relevantes de VB6 Val (decimal, sinal, expoente, &H e &O); requer ampliar a suíte diferencial antes de certificação total.
 - Persistência, ciclo de rodada, finalização e UI Qt ainda não integrados.
 
 Testes: instalar pytest e executar `python -m pytest python_qt/tests -q`.
@@ -24,3 +24,7 @@ Não conectar ao banco de produção. Corpos T-SQL de sp_SORTEIO e sp_FinalizaRo
 - `settings.py`: porta injetável das preferências BINGO/ProgDiaria, com defaults de Form_Load e gravação dos oito campos observados em Form_Unload.
 - A atualização não declara transação: o trecho VB6 recuperado não comprova BEGIN/COMMIT/ROLLBACK.
 - Falha entre DELETE e INSERT pode deixar atualização parcial; o adaptador real deverá documentar/decidir isso após validação de requisitos e banco.
+
+## Interface PySide6
+
+Execute `python -m pip install -r python_qt/requirements-qt.txt` e depois `python -m python_qt.qt.app`. A janela permite configurar o período e gerar uma prévia local. O botão de atualização do banco permanece desabilitado até que o adaptador SQL e seus contratos sejam recuperados e testados.
