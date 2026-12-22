@@ -59,3 +59,16 @@ Observações estáticas:
 - sorteio/frmSorteioRandomico.frm
 
 Análise estática somente. Nenhum binário foi modificado ou executado; nenhuma rotina de autorização/licenciamento foi alterada.
+
+## Geometria dos hosts ActiveX no formulário
+
+O formulário `sorteio/frmSorteioRandomico.frm` declara `ScaleMode = 1` (twips) e fornece a geometria externa dos dois controles. Esses valores são do host VB6; não representam a disposição interna dos Labels/posições serializados nos blobs FRX.
+
+| Controle | Left | Top | Width | Height | FRX |
+|---|---:|---:|---:|---:|---|
+| `Painel` (`Painel.ctrlPainel`) | 2280 | 600 | 3930 | 2460 | `frmSorteioRandomico.frx:345F` |
+| `Bilhete` (`Cartela15.ctrlCartela15`) | 3255 | 3255 | 1965 | 1155 | `frmSorteioRandomico.frx:0066` |
+
+A área cliente do formulário é 8265 × 5775 twips. A declaração externa do controle Painel não expõe a grade interna dos 90 Labels; a do Bilhete tampouco revela o arranjo das 15 posições. A serialização FRX e a implementação OCX precisam ser decodificadas/analisadas antes de reproduzir coordenadas, espaçamentos, fontes e cores internas no Qt.
+
+**Decisão:** os hosts e dimensões externas estão agora documentados, mas não converter twips para pixels por fator fixo nem implementar uma grade presumida. A conversão final deve respeitar DPI/escala e a geometria interna comprovada dos controles.
