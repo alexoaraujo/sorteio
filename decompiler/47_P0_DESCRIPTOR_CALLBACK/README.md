@@ -134,3 +134,8 @@ Foram recuperados três CALLs diretos ao helper: `6603263D`, `66032735` e `66032
 O script agora preserva os três contextos de chamada, o CFG limitado do leitor, os bytes do sentinela e a listagem/xrefs de `66032855`. Isso delimita melhor o caminho de parsing, mas ainda não prova o intervalo permitido para o byte seletor nem a semântica dos valores 0..43.
 
 Readback v45: run `51124961809` passou no commit do analisador `64d6273a8ab4d2bb00365147da1e41d312560ed7`; artefato `17575229162`, SHA-256 `285e514aecba22f8da6ebc7621f2ef22872d449700b5af88e73cedf388882611`, foi baixado e inspecionado. O JSON confirma os três CALLs ao leitor, os nove CALLs ao auxiliar `66032855`, 48 instruções/49 arestas no CFG limitado e a guarda seletora observada (`CMP CL,0xFF` / `JE`). Não há comparação superior com `0x2B` no CFG do leitor. O relatório não conclui que valores acima de 43 sejam alcançáveis ou usados: isso depende da validação upstream ainda não localizada.
+
+
+### Revisão v42 — CFG do produtor de EBX
+
+O validador amplia o segundo produtor de arg5 com CFG limitado do chamador 6605AA98, xrefs/callsite contexts de 66062D15, 6605C240 e 6605C3AC, e slices byte-backed em 6605ABC5, 6605AC15, 6605AC18 e 6605AC7B. O resultado preserva os ramos de lookup e alternativo sem afirmar equivalência dos payloads. A conclusão aguarda CI e permanece sem identidade semântica ou alias com child+74h.
