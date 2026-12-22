@@ -2,7 +2,8 @@
 from __future__ import annotations
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
-from typing import Iterable, Sequence\nimport re
+from typing import Iterable, Sequence
+import re
 
 CAMPOS_PROGRAMACAO = ("Data", "Vl_Cartela", "Vl_Serie", "Vl_Linha", "Vl_Bingo", "Qt_BolaMaxima", "TipoSerie", "Qt_CartJogador", "TipoRodada", "Fl_HabilitarPreVenda", "Situacao")
 INTERVALO_MINIMO_INCONSISTENCIA_SEGUNDOS = 420
