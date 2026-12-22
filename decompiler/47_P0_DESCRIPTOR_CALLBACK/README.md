@@ -73,3 +73,14 @@ Refinamento da proveniência do seletor: o fragmento `66004838` começa com `PUS
 ### Readback v37 — produtores do argumento 5
 
 O artefato do run 51110734107 confirma os tails de 66032935 → 6605A425, 66067598 → 6605A425 e 6605AC87 → 6605A11F. As janelas lineares iniciadas em 660328DC e 6606752A alcançam os respectivos callsites; a janela iniciada em 6605AA98 não alcança linearmente 6605AC87. O terceiro tail confirma a chamada, mas a conectividade exige CFG próprio. Não inferir inalcançabilidade nem identidade do receptor com child+74h a partir dessa evidência limitada.
+
+### Revisão v38 — CFG intraprocedural dos produtores de arg5
+
+O validador validate_v37.py agora inclui bounded_cfg_listing: percorre instruções alcançáveis em uma janela limitada, resolve destinos imediatos de branches, mantém o fall-through de branches condicionais, trata CALL como continuação no chamador (sem seguir o destino) e interrompe em RET ou no orçamento de instruções. O relatório registra instruções, arestas e se o callsite foi alcançado. Isso é um CFG intraprocedural limitado, não uma análise interprocedural nem prova de alias.
+
+Readback do CI 51113070100 (success), artefato sorteio-descriptor-provenance-v37:
+- 660328DC → 66032935 → 6605A425: CFG alcança o callsite (36 instruções).
+- 6605AA98 → 6605AC87 → 6605A11F: CFG alcança o callsite (157 instruções), embora a desmontagem linear não o alcançasse.
+- 6606752A → 66067598 → 6605A425: CFG alcança o callsite (52 instruções).
+
+A conectividade local dos três callsites está agora sustentada pelo grafo limitado. Permanecem abertas a recuperação dos registradores/argumentos imediatamente antes dos calls, a proveniência semântica de arg5, a identidade do receptor, a cadeia descritor/child+74h e o destino concreto do slot +14h. Não promover objetivos P0/DSX com base apenas nessa revisão.
