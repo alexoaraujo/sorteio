@@ -263,20 +263,36 @@ def main():
     hash_b_special_path = linear_listing(rt, 0x66063DD4, 0x66063DE5)
     selector_field = 0x661108B4
     selector_field_refs = base.raw_refs(rt, selector_field)
-    # Preserve all 256 selector-indexed WORDs as opaque values. Their semantics
-    # are deliberately not labeled as callbacks or descriptors.
+    # The helper indexes a WORD region, but a 512-byte read crosses into code.
+    # Bound the candidate table using the observed contiguous ordinal prefix and
+    # preserve the following bytes as a separate code-boundary diagnostic.
     selector_table_base = 0x66031F20
-    selector_table_raw = rt.read_raw(selector_table_base, 512)
-    assert len(selector_table_raw) == 512
-    selector_table_words = list(struct.unpack("<256H", selector_table_raw))
+    selector_table_raw = rt.read_raw(selector_table_base, 44 * 2)
+    selector_table_words = list(struct.unpack("<44H", selector_table_raw))
+    assert selector_table_words == list(range(44))
+    selector_padding = rt.read_raw(selector_table_base + 88, 1)
+    assert selector_padding == b"\\x00"
+    selector_code_start = selector_table_base + 89
+    selector_code_prefix = rt.read_raw(selector_code_start, 7)
+    assert selector_code_prefix == bytes.fromhex("558bec518b450c")
+    selector_code_listing = linear_listing(rt, selector_code_start, selector_code_start + 0xA0)
+    selector_code_call_xrefs = base.raw_call_xrefs(rt, [selector_code_start]).get(base.hx(selector_code_start), [])
+    selector_table_window = rt.read_raw(selector_table_base, 512)
     selector_table_summary = {
         "base": base.hx(selector_table_base),
-        "entry_count": len(selector_table_words),
+        "candidate_entry_count": len(selector_table_words),
         "entry_width_bytes": 2,
         "raw_bytes": selector_table_raw.hex(),
         "values_u16": selector_table_words,
-        "unique_value_count": len(set(selector_table_words)),
-        "interpretation": "opaque WORD values indexed by the serialized selector; target semantics and consumers unresolved",
+        "values_are_identity_ordinals": selector_table_words == list(range(44)),
+        "following_padding_va": base.hx(selector_table_base + 88),
+        "following_padding_byte": selector_padding.hex(),
+        "candidate_code_start": base.hx(selector_code_start),
+        "candidate_code_prefix": selector_code_prefix.hex(),
+        "candidate_code_listing": selector_code_listing,
+        "candidate_code_direct_call_xrefs": selector_code_call_xrefs,
+        "diagnostic_512_byte_window_sha256": __import__("hashlib").sha256(selector_table_window).hexdigest(),
+        "interpretation": "44 contiguous WORD identity ordinals are observed before a zero byte and an x86 function-prologue candidate; table extent is a candidate pending selector-domain proof, and selector values above 43 are not shown safe",
     }
     selector_field_contexts = []
     for site_text in selector_field_refs:
