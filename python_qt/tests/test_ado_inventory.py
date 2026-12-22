@@ -19,6 +19,14 @@ class AdoInventoryTests(unittest.TestCase):
                 self.assertEqual(command.parameters, ())
                 self.assertEqual(command.command_type, 1)
 
+
+    def test_programming_monitoring_query_projects_advance_sale_flag(self):
+        command = get_command("rsAcompProgramacao")
+        self.assertIn("Fl_HabilitarVendaAntecipada", command.command_text)
+        self.assertIn("Fl_HabilitarPreVenda", command.command_text)
+        self.assertIn("Data > getDate()", command.command_text)
+        self.assertIn("Situacao <> 2", command.command_text)
+
     def test_server_date_query_keeps_unknown_command_type(self):
         command = get_command("Dt_Servidor")
         self.assertEqual(command.command_type, 0)
