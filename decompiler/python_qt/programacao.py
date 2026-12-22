@@ -32,6 +32,7 @@ class ResultadoInconsistencia:
     registro: Programacao
     comparacao_realizada: bool
     diferenca_segundos: int | None
+    fl_inconsistente: bool | None
 
 
 def dentro_do_periodo(atual: datetime, final: datetime) -> bool:
@@ -86,13 +87,11 @@ def marcar_inconsistencia(
     saida: list[ResultadoInconsistencia] = []
     for registro in registros:
         if anterior is None or anterior.time() == datetime.min.time():
-            saida.append(ResultadoInconsistencia(registro, False, None))
+            saida.append(ResultadoInconsistencia(registro, False, None, None))
         else:
             diferenca = int((registro.data - anterior).total_seconds())
-            atualizado = replace(registro, situacao=registro.situacao)
-            # Fl_Inconsistente é um campo auxiliar do recordset, não Situacao.
-            # Mantemos o flag separado no resultado abaixo, sem contaminar o schema.
-            saida.append(ResultadoInconsistencia(atualizado, True, diferenca))
+            # Fl_Inconsistente é auxiliar do recordset, não coluna de Programacao.
+            saida.append(ResultadoInconsistencia(registro, True, diferenca, diferenca < limite_segundos))
         anterior = registro.data
     return saida
 
