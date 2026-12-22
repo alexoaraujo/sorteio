@@ -144,3 +144,11 @@ Os slices de argumentos lógicos preservados no relatório v36 foram incorporado
 O relatório v37 agora inclui `arg5_provenance_chains`, com asserts de bytes para as instruções relevantes. Para `66032935`, arg5 é o conteúdo de `[EBP-8]`, cujo endereço foi passado ao helper `660327D8` como parâmetro de saída; o helper recebe também um campo obtido via `[ESI+58h]+7Ch`. Para `6605AC87`, arg5 é EBX, carregado de `[EAX+0Ch]` após `66062D15` ou, no caminho alternativo, após os helpers `6605C240`/`6605C3AC` por meio de `[EBP-0Ch]`. Para `66067598`, arg5 é `[ECX+24h]`, com `ECX=[ESI+20h]` imediatamente antes do PUSH.
 
 Essas cadeias estreitam a origem imediata, mas não identificam semanticamente os objetos, não provam alias entre caminhos e não ligam qualquer origem a `child+74h` ou ao receptor `+14h`. Os helpers e a proveniência dos objetos-base continuam como trabalho pendente. Nenhum binário foi executado.
+
+## Revisão v41 — tabela serializada e nó de hash como fontes imediatas
+
+O primeiro produtor foi aprofundado: `660327D8` lê o cursor `[ESI+14h]` e o buffer `[ESI+4]`, copia o registro para o buffer de saída e lê o byte seletor. No caminho não-`0xFF`, o endereço `0x66031F20 + 2*seletor` é gravado através do quinto argumento, que no chamador `660328DC` corresponde a `[EBP-8]` e é depois passado como arg5. A origem é, portanto, uma entrada da tabela estática indexada pelo fluxo serializado; a semântica dessa entrada segue aberta.
+
+Para o segundo produtor, `66062D15` calcula bucket por `66008BF0`, compara chaves via `66008D09`, percorre nós pelo campo inicial e retorna o nó correspondente ou nulo. O chamador usa o campo `+0Ch` do nó como EBX/arg5. Um caminho alternativo carrega o mesmo deslocamento a partir de objeto obtido pelos helpers `6605C240`/`6605C3AC`; não foi provada equivalência do payload.
+
+O validador fixa bytes dos pontos-chave e interrompe a análise na fronteira semântica: não atribui tipo ao registro serializado, não nomeia a entrada da tabela, não afirma identidade com `child+74h` e não conclui qual objeto recebe callback `+14h`.
