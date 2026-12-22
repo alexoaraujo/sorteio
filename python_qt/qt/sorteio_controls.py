@@ -1,7 +1,8 @@
 """Composição dos controles ActiveX no host frmSorteioRandomico.
 
 As posições externas foram recuperadas do formulário VB6 e permanecem em
-twips. Este widget não implementa botões, persistência, timers ou autorização.
+twips. A superfície mantém somente o estado visual dos controles; não executa
+SQL, timers, sorteio, autorização ou transições do ciclo operacional.
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ def _host_rect(values: tuple[int, int, int, int], dpi_x: float, dpi_y: float) ->
 
 
 class SorteioControlsSurface(QWidget):
-    """Reproduz somente a composição espacial Painel/Cartela do formulário."""
+    """Host visual Painel/Cartela com operações explícitas de apresentação."""
 
     def __init__(
         self,
@@ -55,8 +56,10 @@ class SorteioControlsSurface(QWidget):
             twips_to_pixels(width, self.dpi_x),
             twips_to_pixels(height, self.dpi_y),
         )
+        self._panel_state = panel_state if panel_state is not None else BallPanelState()
+        self._ticket_state = ticket_state if ticket_state is not None else TicketState()
         self.panel = BallPanelWidget(
-            panel_state,
+            self._panel_state,
             panel_palette,
             dpi_x=self.dpi_x,
             dpi_y=self.dpi_y,
@@ -67,7 +70,7 @@ class SorteioControlsSurface(QWidget):
         )
         self.ticket = TicketWidget(
             ticket_palette,
-            ticket_state,
+            self._ticket_state,
             dpi_x=self.dpi_x,
             dpi_y=self.dpi_y,
             parent=self,
@@ -76,8 +79,35 @@ class SorteioControlsSurface(QWidget):
             _host_rect(TICKET_HOST_RECT_TWIPS, self.dpi_x, self.dpi_y)
         )
 
+    @property
+    def panel_state(self) -> BallPanelState:
+        """Estado visual atual do painel; não representa estado persistido."""
+        return self._panel_state
+
+    @property
+    def ticket_state(self) -> TicketState:
+        """Último snapshot visual da cartela."""
+        return self._ticket_state
+
     def set_panel_state(self, state: BallPanelState) -> None:
+        self._panel_state = state
         self.panel.set_state(state)
 
     def set_ticket_state(self, state: TicketState) -> None:
+        self._ticket_state = state
         self.ticket.set_state(state)
+
+    def mark_ball(self, number: int) -> None:
+        """Atualiza a apresentação após o chamador confirmar uma bola."""
+        self._panel_state.mark(number)
+        self.panel.set_state(self._panel_state)
+
+    def unmark_ball(self, number: int) -> None:
+        """Remove somente o destaque visual da bola indicada."""
+        self._panel_state.unmark(number)
+        self.panel.set_state(self._panel_state)
+
+    def reset_panel(self) -> None:
+        """Restaura o painel visual; não cancela nem finaliza uma rodada."""
+        self._panel_state.reset()
+        self.panel.set_state(self._panel_state)
