@@ -185,6 +185,43 @@ def main():
         window["cfg_listing"] = cfg
         window["cfg_reaches_callsite"] = cfg["reached_stop"]
 
+    # Explicit, byte-backed producer slices for arg5. These records describe
+    # immediate dataflow only; they do not claim object identity or aliasing.
+    arg5_provenance_chains = [
+        {
+            "callsite": "66032935",
+            "arg5_push": "6603292A",
+            "source": "[EBP-8]",
+            "definition": "660328E8 LEA EAX,[EBP-8]; 660328F1 PUSH EAX; 660328F6 MOV EAX,[ESI+58h]; 660328FC PUSH [EAX+7Ch]; 660328FF CALL 660327D8",
+            "interpretation": "local [EBP-8] is passed by address to helper 660327D8; helper output value is then pushed as arg5",
+            "confidence": "immediate local provenance; helper semantics and resulting object identity unresolved",
+        },
+        {
+            "callsite": "6605AC87",
+            "arg5_push": "6605AC7B",
+            "source": "EBX",
+            "definition": "6605ABC5 MOV EBX,[EAX+0Ch] after CALL 66062D15; alternate branch obtains [EBP-0Ch] via 6605C240/6605C3AC then 6605AC15 MOV EAX,[EBP-0Ch]; 6605AC18 MOV EBX,[EAX+0Ch]",
+            "interpretation": "EBX is loaded from field +0Ch of the selected object; the branch may select a lookup result or a helper-produced local",
+            "confidence": "branch-sensitive register provenance; semantic identity and equivalence across branches unresolved",
+        },
+        {
+            "callsite": "66067598",
+            "arg5_push": "6606758A",
+            "source": "[ECX+24h]",
+            "definition": "66067584 MOV ECX,[ESI+20h]; 6606758A PUSH [ECX+24h]",
+            "interpretation": "arg5 is field +24h of the object referenced by [ESI+20h] at this point",
+            "confidence": "immediate memory provenance; relation to descriptor/child+74h unresolved",
+        },
+    ]
+    expected_bytes = {
+        0x660328E8: "8d45f8", 0x660328F1: "50", 0x660328F6: "8b4658",
+        0x660328FC: "ff707c", 0x660328FF: "e8d4feffff",
+        0x6605ABC5: "8b580c", 0x6605AC15: "8b45f4", 0x6605AC18: "8b580c",
+        0x6605AC7B: "53", 0x66067584: "8b4e20", 0x6606758A: "ff7124",
+    }
+    for va, expected in expected_bytes.items():
+        assert rt.read_raw(va, len(bytes.fromhex(expected))) == bytes.fromhex(expected), base.hx(va)
+
     selector_initializer_refs = base.raw_refs(rt, 0x66004838)
     selector_initializer_caller_reports = [
         base.callsite_report(rt, int(site, 16), 0x66004838, 0)
@@ -245,6 +282,10 @@ def main():
         "arg5_source_evidence": {
             "scope": "argument slices recovered by the v36 structural CFG; arg5 is the fifth logical x86 argument, not a semantic object identity",
             "callsites": arg5_source_evidence,
+        },
+        "arg5_provenance_chains": {
+            "scope": "byte-asserted immediate producer slices; no interprocedural helper semantics or object alias is inferred",
+            "chains": arg5_provenance_chains,
         },
         "hash_selector_initializer": {
             "entry_candidate": "66004838",
