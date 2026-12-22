@@ -103,3 +103,8 @@ A auditoria nativa confirmou que os bits 0..14 da máscara Integer correspondem,
 ### Composição espacial do formulário de sorteio
 
 `qt/sorteio_controls.py` posiciona Painel e Bilhete no host com as coordenadas externas recuperadas de `frmSorteioRandomico.frm` (8265×5775 twips). A conversão usa DPI lógica X/Y. A superfície oferece atualização explícita dos estados dos dois controles; não implementa persistência, temporizadores, autorização nem sequência de sorteio. O teste `tests/test_sorteio_controls_surface.py` valida dimensões e posições em 96 DPI, e o smoke Qt do CI instancia a superfície.
+
+
+### Validação da fronteira de persistência do coordenador
+
+`RoundCoordinator.start()` agora valida o identificador devolvido por `prepare_round()` antes de publicar `round_id` ou avançar a máquina de estados: somente `int` positivo (Boolean explicitamente rejeitado) é aceito. Falha no contrato coloca o fluxo em ERROR e não deixa ID inválido disponível para sorteios subsequentes. Testes cobrem ID zero e Boolean. A validação é local e não executa SQL.
