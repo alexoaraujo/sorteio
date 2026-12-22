@@ -29,7 +29,7 @@ v43 = v44.v43
 v42 = v43.v42
 v41 = v42.v41
 v40 = v41.v40
-v39 = v40.v40 if hasattr(v40, "v40") else v40
+v39 = v40.v39
 v37 = v39.v37
 base = v39.base
 
