@@ -106,6 +106,30 @@ class RoundCoordinatorTests(unittest.TestCase):
             coordinator.start(4, 9)
         self.assertIs(coordinator.machine.state, RoundState.ERROR)
 
+    def test_invalid_prepared_round_id_is_rejected_before_state_is_published(self):
+        class InvalidIdRepository(FakeRepository):
+            def prepare_round(self, schedule_id):
+                self.calls.append(("prepare", schedule_id))
+                return 0
+
+        coordinator, _, repo = self.make_coordinator(repository=InvalidIdRepository())
+        with self.assertRaisesRegex(ValueError, "ID_Rodada inválido"):
+            coordinator.start(4, 9)
+        self.assertIs(coordinator.machine.state, RoundState.ERROR)
+        self.assertIsNone(coordinator.round_id)
+        self.assertEqual(repo.calls, [("prepare", 9)])
+
+    def test_boolean_is_not_accepted_as_round_id(self):
+        class BooleanIdRepository(FakeRepository):
+            def prepare_round(self, schedule_id):
+                self.calls.append(("prepare", schedule_id))
+                return True
+
+        coordinator, _, _ = self.make_coordinator(repository=BooleanIdRepository())
+        with self.assertRaisesRegex(ValueError, "ID_Rodada inválido"):
+            coordinator.start(4, 9)
+        self.assertIsNone(coordinator.round_id)
+
     def test_finished_draw_finalizes(self):
         result = DrawResult(2, 0, "synthetic-card", True)
         coordinator, _, repo = self.make_coordinator(repository=FakeRepository(draw_result=result))
