@@ -560,3 +560,22 @@ A rotina `Proc_15_19_4BA3C0` instala `On Error GoTo loc_004BC566` em `004BA40E`.
 - Estados parciais do formulário e do Recordset quando o erro ocorre em cada uma das seis leituras.
 
 **Decisão de implementação:** não converter esse handler em `try/except` genérico nem atribuir semântica a códigos 3/4/5 no Python até a função VBGuard e os destinos Resume serem validados diferencialmente. Nenhum provider foi executado.
+
+
+## 31. Rotina separada de apresentação dos valores de venda — Proc_15_23_4BF5E0
+
+O grafo de chamadas confirma que `Proc_15_19_4BA3C0` chama `Proc_15_23_4BF5E0` em `004BC3FA`. A rotina `Proc_15_23_4BF5E0` (`VerValoresVenda`, conforme o handler em `004C0FA6`) contém a associação nominal dos campos financeiros aos Labels — evidência separada do consumidor de inicialização analisado nas seções 24–30:
+
+| Campo solicitado | Preparação do nome | Objeto Label explícito | Inicialização Caption | Caption posterior |
+|---|---:|---|---:|---:|
+| Vl_Cartela | `004BF94D` | `lblVl_Cartela` em `004BF9F2` | `004BFA95` | `004BFB27` |
+| Vl_Linha | `004BFB71` | `lblVl_Linha` em `004BFC16` | `004BFCB9` | `004BFD4B` |
+| Vl_Bingo | `004BFD95` | `lblVl_Bingo` em `004BFE3A` | `004BFEDD` | `004BFF6F` |
+| Vl_Acumulado | `004BFFB9` | `lblVl_Acumulado` em `004C005E` | `004C0101` | `004C0193` |
+| Vl_SuperBingo | `004C01DD` | `lblVl_SuperBingo` em `004C0282` | `004C02B9` prepara `#0.00` | `004C0325` |
+
+Para os quatro primeiros Labels, o pseudocódigo inicializa explicitamente Caption com `CStr("R$ " & Format(0, "#0.00"))` e depois atribui `var_2C`; o campo SuperBingo também usa prefixo `R$ ` e formato `#0.00`. Assim, há prova nominal de quais Labels a rotina de apresentação atualiza e de seu formato inicial, sem depender do temporário reutilizado em `IniciaRodada`.
+
+A rotina também testa BOF/EOF do Recordset antes de percorrer os campos, fecha o Recordset no fluxo em que a propriedade State indica que está aberto e possui handler VBGuard próprio (`004C0F97–004C1194`). O catálogo ADO identifica os acessos `Recordset.Fields` e `Fields15.Item` para os cinco campos financeiros; a conversão final do valor em `var_2C`, a identidade exata do objeto COM em cada slot compartilhado e a política de NULL ainda exigem dataflow completo.
+
+**Decisão:** a ligação de `Vl_Linha`/`Vl_Bingo` a `lblVl_Linha`/`lblVl_Bingo` está confirmada somente nesta rotina de apresentação. Não retroagir essa identidade para as linhas `004BB96F`/`004BBA14` de `IniciaRodada`. A UI Qt poderá reproduzir o prefixo e a máscara de apresentação depois que o tipo/valor e a coerção de `var_2C` forem fechados; por ora, os resultados ADO permanecem brutos.
