@@ -59,3 +59,8 @@ def test_panel_reset_clears_highlight_state_without_erasing_labels():
 def test_panel_rejects_invalid_ball_numbers(number):
     with pytest.raises(ValueError):
         BallPanelState().mark(number)
+
+@pytest.mark.parametrize("mask", [-32769, 32768])
+def test_ticket_rejects_mask_outside_vb6_integer_range(mask):
+    with pytest.raises(ValueError):
+        TicketState(mask=mask)
