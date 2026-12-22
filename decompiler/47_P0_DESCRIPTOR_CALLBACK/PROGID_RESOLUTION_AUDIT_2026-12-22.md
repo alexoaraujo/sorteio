@@ -280,13 +280,30 @@ A tabela candidata `0x6602818C` contém 23 alvos de método únicos. O slot `+40
 
 O CFG v61, porém, reportou instruções adicionais em `0x66068884`/`0x66068887` (`MOV EAX,[EAX+58h]`; `MOV EAX,[EAX+74h]`) após o RET da listagem linear. Esse resultado é suspeito e não será tratado como acesso pertencente ao método até validação com uma travessia que interrompa explicitamente em RET. O validador v62 foi criado para resolver essa ambiguidade.
 
-## v62 — CFG com terminação explícita em RET
+## v62 — correção do CFG e revalidação dos limites de função
 
-O validador `validate_v62.py` repete a análise dos métodos da tabela com parada explícita em instruções `RET`, e inspeciona separadamente `0x66068884` e o helper `0x66097ACE`. CI/readback v62 pendente.
+- Run `51200929191`: sucesso em todas as etapas.
+- Artefato `17607870951`, SHA-256 `4aff1d38b1a9dfbc152678948e7eae7c8bc0ae852f846554b64d05c3c53287d6`.
+- ZIP e `report_v62.json` baixados e parseados localmente.
+
+**Erratum importante:** a rotina `bounded_cfg_listing` usada nas revisões anteriores não interrompia a travessia ao encontrar `RET`. A implementação em `validate_v37.py` foi corrigida para terminar em `RET`, `INT3` e `UD2`; o validador v62 também recebeu terminação explícita. Por isso, alguns CFGs antigos atravessavam limites de função e atribuíam instruções à função errada.
+
+Correções verificadas no relatório regenerado:
+- `0x6600993D` é wrapper; o alocador real é `0x660099B4`. A IAT `0x660010D0=kernel32!HeapAlloc`, a reserva de `0x104` bytes e a chamada ao construtor `0x66009A5E` pertencem a `0x660099B4`.
+- `0x66032156` é wrapper que chama `0x66032196` em `0x66032168`. O callsite `0x6603227F` está dentro da função `0x66032196`, não dentro de `0x66032156`. O CFG corrigido de `0x66032196` alcança esse callsite em 94 instruções/101 arestas.
+- `0x66032196` chama `0x66031F79`, `0x66032009`, `0x660099B4` e `0x6600993D` em caminhos distintos. Assim, a ligação ao processamento do selector/descritor permanece, agora com a fronteira de função correta.
+- O CFG corrigido de `0x66032156` termina em seu próprio `RET` (26 instruções); o pós-fluxo anteriormente atribuído a ele deve ser reatribuído a `0x66032196` e está sendo revalidado em v63.
+- A tabela candidata `0x6602818C` tem 23 métodos; a travessia com RET mostra que o método `0x66068854` tem 8 instruções e não acessa `+74h`. O aparente acesso em `0x66068884/0x66068887` está após o RET e não pertence a esse método; não há call xref nem referência absoluta para `0x66068884`.
+
+Portanto, o hit `+74h` de v61 está **retirado** como evidência do método da tabela. A equivalência de `[EBX+80h]` com `child+74h` continua não demonstrada.
+
+## v63 — fluxo descriptor com entrada de função corrigida
+
+O validador `validate_v63.py` parte de `0x66032196` (e não do wrapper `0x66032156`) para reconstituir a cadeia de argumentos, as chamadas ao alocador e o uso posterior dos ponteiros, com o CFG corrigido. CI/readback v63 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61, com o hit +74h sob validação:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -299,7 +316,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v61 validados, com artefatos inspecionados; v62 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v62 validados, com artefatos inspecionados; v63 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
