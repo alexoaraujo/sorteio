@@ -117,6 +117,16 @@ class DrawResult:
     card_reference: Optional[str]
     round_finished: bool
 
+    def __post_init__(self) -> None:
+        if self.play_id is not None and (type(self.play_id) is not int or self.play_id <= 0):
+            raise ValueError("play_id deve ser None ou inteiro positivo")
+        if type(self.players_to_complete) is not int or self.players_to_complete < 0:
+            raise ValueError("players_to_complete deve ser inteiro não negativo")
+        if self.card_reference is not None and not isinstance(self.card_reference, str):
+            raise TypeError("card_reference deve ser None ou texto")
+        if type(self.round_finished) is not bool:
+            raise TypeError("round_finished deve ser Boolean")
+
 
 def validate_money(value: Decimal) -> Decimal:
     if not value.is_finite() or value < 0:
