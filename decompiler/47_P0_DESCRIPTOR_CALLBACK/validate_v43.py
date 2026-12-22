@@ -75,7 +75,7 @@ def main():
         "argument_contract_of_callee": {
             "arg1": "[EBP+8] consumed as DISPPARAMS* by DispGetParam",
             "arg2": "[EBP+0Ch] role unresolved in this wrapper",
-            "arg3": "[EBP+10h] passed as EXCEPINFO* to DispGetParam",
+            "arg3": "[EBP+10h] passed as UINT *puArgErr to DispGetParam",
             "callee_cleanup": "RET 0Ch",
         },
         "scope": (
