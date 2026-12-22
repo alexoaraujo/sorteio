@@ -35,7 +35,7 @@ def test_limite_inconsistencia(seconds, inconsistent):
     )
     result = marcar_inconsistencia(rows)
     assert result[1].comparacao_realizada
-    assert (result[1].diferenca_segundos < 420) is inconsistent
+    assert result[1].fl_inconsistente is inconsistent
 
 
 def test_primeiro_registro_nao_compara():
@@ -55,3 +55,11 @@ def test_substituicao_exige_intervalo_consistente():
     repo = Repo()
     substituir_intervalo(repo, start, start, rows)
     assert [c[0] for c in repo.calls] == ["delete", "insert"]
+
+
+def test_meia_noite_anterior_preserva_flag_sem_comparar():
+    midnight = datetime(2026, 12, 21, 0, 0)
+    next_row = Programacao(midnight + timedelta(minutes=1), **valores())
+    result = marcar_inconsistencia([Programacao(midnight, **valores()), next_row])
+    assert not result[1].comparacao_realizada
+    assert result[1].fl_inconsistente is None
