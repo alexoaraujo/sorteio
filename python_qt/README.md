@@ -98,3 +98,8 @@ A auditoria nativa confirmou que os bits 0..14 da máscara Integer correspondem,
 ### Transições de destaque do painel
 
 `BallPanelState` agora preserva o conjunto de bolas destacadas e diferencia a última bola das anteriores. `mark(n)` move o ponteiro de última bola e registra n; `unmark(n)` restaura apenas aquela célula sem mover o ponteiro; `reset()` limpa o conjunto e o ponteiro, mantendo os captions 01..90. Isso acompanha os caminhos True/False de `ctrlPainel.Bola` e `ZeraPainel`; as cores reais continuam configuráveis pela camada visual.
+
+
+### Composição espacial do formulário de sorteio
+
+`qt/sorteio_controls.py` posiciona Painel e Bilhete no host com as coordenadas externas recuperadas de `frmSorteioRandomico.frm` (8265×5775 twips). A conversão usa DPI lógica X/Y. A superfície oferece atualização explícita dos estados dos dois controles; não implementa persistência, temporizadores, autorização nem sequência de sorteio. O teste `tests/test_sorteio_controls_surface.py` valida dimensões e posições em 96 DPI, e o smoke Qt do CI instancia a superfície.
