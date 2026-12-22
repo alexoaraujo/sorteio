@@ -253,3 +253,8 @@ O helper 6605C3AC chama diretamente 6605C433 em 6605C420. O analisador foi ampli
 - Run 51137359923, job 157923625290: success; validou o seguimento de 6605C433. O CFG contém 97 instruções/101 arestas, alcança RET em 6605C4C4 e não esgota o orçamento. Foram observadas oito chamadas no recorte, incluindo duas chamadas indiretas por [ECX+8]; os alvos/objetos dessas chamadas indiretas não foram resolvidos. O único xref CALL direto para 6605C433 encontrado é 6605C420. Artefato 17578154846; SHA-256 do ZIP: 8056ada6fafdc85f8a098bdfbd0ce172ce1496f9ae1aaa285e36d07448f0642b.
 
 Os PASS validam somente os analisadores e os limites de CFG/listings. Não estabelecem tipo semântico, equivalência de payload, identidade COM ou receptor do callback.
+
+
+### Correção de escopo da janela 6605C433
+
+A primeira janela v46 terminava em 6605C540 e, portanto, não alcançava destinos de branch posteriores como 6605C6DC. Os números 97 instruções/101 arestas descrevem somente aquela janela parcial, não o CFG completo do helper. A revisão seguinte amplia o limite até 6605C740 e o orçamento para 384 instruções, para incluir os ramos internos alcançáveis e os retornos adicionais. Não interpretar o readback parcial v46 como função completa.
