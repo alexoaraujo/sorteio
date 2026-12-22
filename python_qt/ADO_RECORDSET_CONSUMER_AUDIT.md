@@ -461,24 +461,16 @@ As atribuições de ID_Rodada, Dt_IniRodada e Cd_Rodada foram identificadas por 
 
 **Decisão de implementação:** manter a projeção bruta em ado_results.py. A subetapa reduziu a incerteza dos três primeiros campos e do texto visual de TipoRodada, mas não fechou as seis leituras, o fluxo de erro, nem a inicialização dos controles. Não alterar a máquina de estados ou valores de prêmio com base em temporários ainda não resolvidos.
 
-## 25. Destinos visuais dos campos Vl_Linha e Vl_Bingo — rastreamento adicional
+## 25. Acessos ADO de Vl_Linha e Vl_Bingo — identidade de temporários não resolvida
 
-A revisão do pseudocódigo recuperado em `sorteio/frmSorteioRandomico.frm` foi estendida através dos dois acessos finais e do bloco imediatamente posterior:
+A primeira leitura do pseudocódigo associou as linhas `004BB96F` e `004BBA14` a `.Caption` de `var_138`. A revisão do listing nativo e do catálogo de chamadas ADO corrige essa interpretação: esses rótulos de pseudocódigo não devem ser tratados como setters de Label.
 
-- `Vl_Linha`: o campo é obtido por `Fields.Item("Vl_Linha").Value`; após a leitura, o pseudocódigo registra `var_138.Caption = var_54` em `004BB96F`.
-- `Vl_Bingo`: o campo é obtido por `Fields.Item("Vl_Bingo").Value`; após a leitura, o pseudocódigo registra `var_138.Caption = var_54` em `004BBA14`.
-- Nos dois casos, o destino explícito recuperado é a propriedade `Caption` do objeto temporário `var_138`, recebendo o valor temporário `var_54`. Não aparece nesse trecho um copyback para global equivalente aos de `ID_Rodada` e `Cd_Rodada`.
-- O pseudocódigo não identifica nominalmente o objeto temporário `var_138` como `lblVl_Linha` ou `lblVl_Bingo`. Embora esses labels existam no formulário, não se deve afirmar que sejam os destinos sem resolver a proveniência COM de `var_138`.
-- O fluxo prossegue para a configuração do rótulo da rodada e do tipo de rodada. Não foi localizada nesse intervalo uma conversão explícita `CCur`, `CStr`, `Format` ou `CLng` aplicada diretamente aos dois valores de prêmio antes da atribuição de Caption. Isso não exclui coerção implícita no setter/controle nem transformação anterior no temporário.
+- Para `Vl_Linha`, o BSTR do nome é preparado em `004BB889`; o código chama `Recordset15.Fields` no slot `+54` em `004BB83F` e `Fields15.Item` no slot `+28` em `004BB8DF`.
+- Para `Vl_Bingo`, o BSTR é preparado em `004BB9B9`; o código chama `Recordset15.Fields` no slot `+54` em `004BB96F` e `Fields15.Item` no slot `+28` em `004BBA0F`. O endereço `004BBA14` é a instrução que armazena o resultado da chamada anterior, não um setter Caption.
+- A tabela de chamadas ADO classifica os slots e IIDs como `Recordset15.Fields` e `Fields15.Item`. Não foi localizado, no intervalo nativo desses dois campos, um callsite `Field20.Value` (+34) que permita fechar a extração do Variant.
+- Os rótulos `.Caption` do pseudocódigo são incompatíveis com a classificação COM comprovada nos endereços correspondentes e não podem fundamentar ligação a `lblVl_Linha` ou `lblVl_Bingo`.
 
-### Estado atualizado do mapeamento
-
-| Campo | Evidência de destino | Limite remanescente |
-|---|---|---|
-| Vl_Linha | `var_54` é atribuído a `var_138.Caption` em `004BB96F` | identidade/proveniência de `var_138`, tipo Variant e formatação final não fechados |
-| Vl_Bingo | `var_54` é atribuído a `var_138.Caption` em `004BBA14` | identidade/proveniência de `var_138`, tipo Variant e formatação final não fechados |
-
-**Decisão de implementação:** ainda não converter os valores em `Decimal`, moeda ou texto formatado, nem atribuí-los diretamente aos labels homônimos no port Qt. O próximo passo seguro é resolver a origem de `var_138` nos callsites e comparar com os procedimentos de inicialização/atualização dos painéis de prêmio. A projeção ADO permanece bruta.
+**Estado corrigido:** nomes de campos, obtenção da coleção Fields e chamadas Item estão confirmados; leitura final do Value, destino visual, coerção e formatação dos dois valores continuam pendentes. Manter ambos brutos em `ado_results.py`; não aplicar `CCur`, `CStr`, `Format` nem atribuir a labels homônimos.
 
 ## 26. Compatibilidade de data zero e DateDiff("s") na classificação
 
@@ -515,17 +507,9 @@ O pseudocódigo recuperado de `sorteio/frmSorteioRandomico.frm` nomeia a condiç
 Isso fecha a finalidade visível do ramo verdadeiro: é o caminho de falha de inicialização, não um ramo genérico de sucesso. A condição depende do argumento `arg_C` e da igualdade entre o identificador global anterior e o valor `var_68` obtido no fluxo. Não generalizar `arg_C` como Boolean: os callsites recuperados incluem 0 e 2, e a avaliação VB6 usa `Not` sobre o Variant/valor real recebido.
 
 
-## 28. Reavaliação da identidade do temporário var_138 em IniciaRodada
+## 28. Reutilização dos temporários do pseudocódigo — nota de cautela
 
-A leitura integral do pseudocódigo da rotina (arquivo `sorteio/frmSorteioRandomico.frm`, região `004BA40E–004BC822`) demonstra que `var_138` é um temporário reutilizado pelo decompilador, não uma variável que preserve uma única referência COM durante toda a rotina:
+O nome local `var_138` é reutilizado pelo decompilador ao longo da rotina e não representa uma referência COM estável. O pseudocódigo o associa em pontos distintos a `lblRodada`, `lblAviso`, `tmrSorteio` e temporários do ramo ADO. Isso impede inferir a identidade de um controle apenas pelo nome local.
 
-- Em `004BA454` e `004BA4D7`, recebe referências/resultado de `lblRodada` e de sua chamada `Refresh`.
-- Em `004BAAB1` e `004BAB34`, recebe `lblAviso` e o resultado de `Refresh`.
-- Em `004BAE63`, recebe o objeto `tmrSorteio` após a alteração de `Enabled`.
-- No ramo de leitura iniciado em `004BB214`, o temporário é novamente alimentado a partir de `var_54`; em seguida aparecem chamadas COM não resolvidas (`UnkVCall_00000028h`) e atribuições descritas pelo pseudocódigo como `.Caption`.
+A cautela desta seção permanece válida, mas a explicação dos acessos `Vl_Linha` e `Vl_Bingo` foi corrigida na seção 25: a desmontagem e o catálogo ADO identificam `Recordset15.Fields` (+54) e `Fields15.Item` (+28), não um setter Caption nesses endereços. A leitura final de `Field20.Value` e o destino visual ainda não foram fechados.
 
-Portanto, a grafia `var_138.Caption` nos pontos `004BB96F` e `004BBA14` não identifica por si só um Label persistente nem autoriza ligá-la a `lblVl_Linha` ou `lblVl_Bingo`. O mesmo nome local foi reutilizado para objetos distintos no fluxo. A seção 25 deve ser lida como evidência de uma operação de setter sobre o temporário naquele ponto, não como identidade comprovada do objeto de destino.
-
-**Decisão corrigida:** manter `Vl_Linha` e `Vl_Bingo` como valores brutos em `ado_results.py`; não atribuir a labels homônimos, não aplicar `CCur`/formatação e não alterar a UI até resolver a proveniência COM nos mapas nativos e o contrato da interface/dispatch. O formulário possui labels com esses nomes, e outras rotinas fazem referência nominal a eles, mas isso não prova que sejam os objetos usados por este consumidor específico.
-
-Limite: a revisão reduz uma inferência indevida sobre identidade de temporário, mas não fecha os setters, o provider, NULL, o handler de erro nem o epílogo.
