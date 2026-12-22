@@ -1,0 +1,165 @@
+# Revisão v37 — seletor de hash em runtime
+
+Data: 2026-12-22  
+PR: #18 — Draft  
+Binário: `decompiler/sorteio_original/MSVBVM60.DLL`  
+SHA-1: `794c35890febf980e4d86402a72bb58d83139110`
+
+## Resultado
+
+A global `0x6610EC38`, chamada indiretamente pelo helper `66008BF0`, contém zero no arquivo PE. A varredura das referências absolutas no código identificou 19 referências: duas escritas de inicialização e 17 chamadas indiretas `FF 15 [0x6610EC38]`.
+
+A inicialização em `0x66004879` seleciona entre dois endereços de função, com base no valor de EBX:
+
+- EBX = 0: grava `0x6600490E` no slot.
+- EBX != 0: mantém/grava `0x66063D9D` no slot.
+
+A sequência local é `TEST EBX,EBX`, gravação inicial de `0x66063D9D`, `JNE +0Ah` e gravação alternativa de `0x6600490E`. A interpretação é confirmada pelos bytes do PE e pela direção do salto. A origem semântica de EBX ainda não foi estabelecida.
+
+## Variantes observadas
+
+### Candidato A — 6600490E
+
+A listagem limitada até o retorno mostra um laço orientado a bytes que consulta dados em `0x66019738`, rotaciona o acumulador à esquerda em dois bits e soma o byte transformado.
+
+### Candidato B — 66063D9D
+
+A segunda rotina também consulta dados em `0x66019738` e usa rotação/soma. O ramo especial compara o byte corrente com dois bytes endereçados por `[ESI + 0x661108B4]`; quando há correspondência, transforma o byte por uma segunda tabela indexada a partir de `0x661106B0`, usando `ESI << 8`, e retorna ao laço principal.
+
+A constante `0x661108B4` aparece em dois operandos: uma escrita `[ECX + disp32]` e uma comparação `[ESI + disp32]`. Como os registradores-base são diferentes, a auditoria não presume alias nem interpreta esses bytes como uma variável global simples. A cadeia de inicialização de ECX/ESI e a proveniência dos dois bytes permanecem pendentes. Não é equivalente, com a evidência atual, à variante A.
+
+## Evidência quantitativa
+
+- Slot no PE: DWORD zero.
+- Referências absolutas ao slot: 19.
+- Chamadas indiretas pelo slot: 17.
+- Escritas de seleção observadas: 2.
+- Variantes de destino observadas: 2.
+
+## Limites
+
+1. O arquivo PE não revela qual valor de EBX será usado numa sessão específica.
+2. A origem e o significado semântico de EBX permanecem desconhecidos.
+3. Os nomes das rotinas são rótulos por endereço, não nomes exportados.
+4. A análise não determina política de caixa, locale, normalização textual, identidade de token ou tratamento de colisões.
+5. A constante `0x661108B4` foi observada como displacement com bases ECX e ESI; não há prova de alias entre os acessos.
+5. Não houve execução de MSVBVM60.DLL, Sorteio.exe, COM, ADO, SQL ou qualquer fluxo de autorização.
+
+## Validação automatizada
+
+O script `validate_v37.py` reaproveita os gates v36 e acrescenta:
+- integridade SHA-1 do DLL;
+- bytes exatos da seleção condicional;
+- confirmação do DWORD inicial zero;
+- contagem de 19 referências e 17 chamadas indiretas;
+- listagens Capstone limitadas das duas variantes até o retorno.
+
+O workflow produz `report_v37.json`. O PASS do workflow atesta apenas o analisador estático, não equivalência em runtime.
+
+## Estado P0
+
+Este resultado fecha a existência de um seletor dinâmico e de duas implementações candidatas de hash no slot. Não fecha o valor efetivo do seletor em runtime, a semântica do comparador dependente de LCID, a identidade do contexto/registro, o receptor de `vtable+14h`, nem a proveniência do IStream. Objetivos 6/7/8/10 permanecem abertos ou parciais; 23 DSX continuam pendentes. PR #18 permanece Draft e não deve ser mesclado com base apenas nesta revisão.
+
+
+## CI v37 — readback final
+
+- Workflow: run `51008721903`, conclusão `success`.
+- Head: `ec9eaa1ad09b3545fab57c0b72353a07c18bc089`.
+- Artefato: `sorteio-descriptor-provenance-v37`, ID `17526275729`.
+- SHA-256 do ZIP: `ed337755a1a2b1f45c07ffdd3817d2946c4bc39b9010f04a38f07242f10a7d5b`.
+- Readback independente de `report_v37.json`: PASS; confirmou 19 referências, 17 chamadas indiretas, dois destinos selecionáveis, os dois contextos de displacement e o salto de retorno `66063DE3 -> 66063DBC`.
+
+A aprovação cobre apenas a execução do analisador estático e a consistência dos bytes/listagens verificadas; não é validação dinâmica.
+
+
+## Proveniência local de EBX — limite de alcance
+
+O fragmento de inicialização a partir de `0x66004838` começa com `PUSH EBX; XOR EBX,EBX`. O registrador é testado em `0x66004879`. Entre a zeragem e o teste, a única chamada observada é a IAT em `0x66004848`, identificada na auditoria v36 como `KERNEL32!GetUserDefaultLCID`; pelo ABI Win32 x86, EBX é preservado pelo chamado. Portanto, no caminho sequencial normal desse fragmento, EBX permanece zero e a variante A (`0x6600490E`) é selecionada.
+
+A varredura de chamadas rel32 encontrou um chamador direto em `0x66003D32`; não foram encontrados ponteiros absolutos para a entrada. A invocação direta confirma que o fragmento é alcançado estaticamente por esse caminho. Como o próprio fragmento zera EBX antes do teste, esse caminho seleciona a variante A. Outras invocações indiretas ou entradas alternativas não são excluídas; a variante B permanece um ramo presente no código, mas não há evidência de que seja selecionada em runtime.
+
+
+## CI e readback da proveniência de EBX
+
+- Workflow run `51009725203`: **success**, head `20bbfd84397073aa76299e22d7bab1b7e137f594`.
+- Artefato `sorteio-descriptor-provenance-v37`, ID `17527300241`, SHA-256 `e07f03edc31e6d5b51595d1ba0c7429daafe20507067dddccf1c3d6c4f97de6c`.
+- Readback de `report_v37.json`: a função candidata `66004838` tem um chamador rel32 direto em `66003D32`, dentro do owner CFG `66003A8C`; o callsite não empilha argumentos.
+- O listing confirmou `PUSH EBX` em `66004838`, `XOR EBX,EBX` em `66004839`, chamada IAT `GetUserDefaultLCID` em `66004848` e `TEST EBX,EBX` em `66004879`.
+
+Conclusão limitada: no caminho direto observado, EBX é zerado antes do teste e a variante A é selecionada. O resultado não exclui outras invocações indiretas nem demonstra comportamento de toda sessão runtime.
+
+
+## CI final do head 47b87e0 — 22/12/2026
+
+- Run `51009909073`: **success**.
+- Head: `47b87e0e8db5720f153030cf08a107ceca671951`.
+- Artefato: `sorteio-descriptor-provenance-v37`, ID `17526477311`.
+- SHA-256 do ZIP: `e39ee2283e0870b88b20079b1164c2ba8303215691ffb265b87a1b0a840fdcde`.
+- Readback de `report_v37.json`: PASS; confirmou 19 referências ao slot, 17 chamadas indiretas, entrada candidata `66004838`, chamador rel32 `66003D32`, owner CFG `66003A8C`, zeragem de EBX e teste em `66004879`.
+
+A validação continua restrita ao analisador estático e à consistência dos artefatos; não executa a DLL nem prova comportamento runtime.
+
+
+## Revisão complementar — guardas anteriores ao seletor (22/12/2026)
+
+A leitura integral do listing de `66004838` revelou que a seleção em `66004879` não é alcançada incondicionalmente em toda entrada do inicializador. Antes do `TEST EBX,EBX` existem desvios condicionais:
+
+- `6600483B`: compara `[0x6610EC3C]` com EBX;
+- `66004844`: `JNE 66004897`, que salta sobre o seletor;
+- `6600485B`: `JE 6601DB8B`;
+- `66004864`: `JE 6601DB71`;
+- `6600486B`: `JE 6601DB5D`;
+- `66004873`: `JNE 6601DBA5`.
+
+O validador foi ampliado para conferir os bytes exatos dessas guardas e incluí-las em `report_v37.json`. A conclusão correta fica restrita: **quando o fluxo chega a `66004879`, EBX já foi zerado em `66004839` e a variante A (`6600490E`) é escolhida**. Isso não prova que toda invocação do inicializador percorra esse bloco nem determina o comportamento dos caminhos que desviam antes dele. O chamador direto `66003D32` permanece confirmado.
+
+Esta correção refina a conclusão anterior sem alterar os achados de 19 referências/17 chamadas indiretas ao slot. O gate continua estático e não executa a DLL.
+
+
+## Revisão complementar — callsites de origem do arg5 (22/12/2026)
+
+O validador v37 agora inclui janelas lineares limitadas e tails iniciados nos endereços de callsite já identificados para os três produtores do arg5 original. Readback do artefato do run 51110734107 (SHA-256 do ZIP: 75b6aa93dc3147e84d68aac9ac8ef1738ff3ed723de89bd611fe530875c58a56) confirmou:
+
+- 66032935 chama 6605A425 e é alcançado pela janela linear iniciada em 660328DC;
+- 66067598 chama 6605A425 e é alcançado pela janela linear iniciada em 6606752A;
+- 6605AC87 chama 6605A11F, mas não é alcançado pela decodificação linear iniciada em 6605AA98; o tail do callsite confirma a instrução de chamada, não a conectividade do CFG até ela.
+
+Essa diferença é importante: não classificar o terceiro callsite como inalcançável nem como comprovadamente conectado ao entry apenas por essa janela. A próxima análise deve recuperar os blocos básicos e os desvios que conduzem a 6605AC87, depois validar o estado de EBX no momento em que é passado como arg5. As janelas são auxiliares de revisão e não constituem prova de alias interprocedural ou identidade com child+74h.
+
+## Revisão v38 — CFG dos produtores do argumento 5
+
+O validador v37 foi estendido com uma travessia intraprocedural limitada de instruções alcançáveis, registrando arestas de branch e continuidade do chamador após CALL. O CI 51113070100 concluiu com sucesso. O artefato confirma:
+- entrada 660328DC: alcança 66032935, que chama 6605A425;
+- entrada 6605AA98: alcança 6605AC87, que chama 6605A11F;
+- entrada 6606752A: alcança 66067598, que chama 6605A425.
+
+O segundo caso não era recuperado pela desmontagem linear, mas é alcançado pelo CFG limitado. O resultado fecha apenas a conectividade intraprocedural na janela analisada. Não demonstra a origem semântica do argumento 5, alias entre bases/registradores, identidade do objeto com child+74h, nem o receptor concreto do callback +14h. As fronteiras de janela e o orçamento de instruções permanecem explícitos no relatório JSON; nenhum binário foi executado.
+
+## Revisão v39 — origem imediata de arg5
+
+Os slices de argumentos lógicos preservados no relatório v36 foram incorporados ao JSON v37/v38 como `arg5_source_evidence`. O quinto argumento dos callsites é carregado por: `6603292A PUSH [EBP-8]` para `66032935`; `6605AC7B PUSH EBX` para `6605AC87`; `6606758A PUSH [ECX+24h]` para `66067598`. Isso identifica a origem imediata do argumento na pilha, não o objeto/valor semântico. Permanecem pendentes a definição do local `[EBP-8]`, a origem de EBX e a proveniência do objeto-base ECX. Não inferir que os três valores sejam equivalentes ou que algum deles seja `child+74h`.
+
+## Revisão v40 — cadeia imediata dos produtores de arg5
+
+O relatório v37 agora inclui `arg5_provenance_chains`, com asserts de bytes para as instruções relevantes. Para `66032935`, arg5 é o conteúdo de `[EBP-8]`, cujo endereço foi passado ao helper `660327D8` como parâmetro de saída; o helper recebe também um campo obtido via `[ESI+58h]+7Ch`. Para `6605AC87`, arg5 é EBX, carregado de `[EAX+0Ch]` após `66062D15` ou, no caminho alternativo, após os helpers `6605C240`/`6605C3AC` por meio de `[EBP-0Ch]`. Para `66067598`, arg5 é `[ECX+24h]`, com `ECX=[ESI+20h]` imediatamente antes do PUSH.
+
+Essas cadeias estreitam a origem imediata, mas não identificam semanticamente os objetos, não provam alias entre caminhos e não ligam qualquer origem a `child+74h` ou ao receptor `+14h`. Os helpers e a proveniência dos objetos-base continuam como trabalho pendente. Nenhum binário foi executado.
+
+## Revisão v41 — tabela serializada e nó de hash como fontes imediatas
+
+O primeiro produtor foi aprofundado: `660327D8` lê o cursor `[ESI+14h]` e o buffer `[ESI+4]`, copia o registro para o buffer de saída e lê o byte seletor. No caminho não-`0xFF`, o endereço `0x66031F20 + 2*seletor` é gravado através do quinto argumento, que no chamador `660328DC` corresponde a `[EBP-8]` e é depois passado como arg5. A origem é, portanto, uma entrada da tabela estática indexada pelo fluxo serializado; a semântica dessa entrada segue aberta.
+
+Para o segundo produtor, `66062D15` calcula bucket por `66008BF0`, compara chaves via `66008D09`, percorre nós pelo campo inicial e retorna o nó correspondente ou nulo. O chamador usa o campo `+0Ch` do nó como EBX/arg5. Um caminho alternativo carrega o mesmo deslocamento a partir de objeto obtido pelos helpers `6605C240`/`6605C3AC`; não foi provada equivalência do payload.
+
+O validador fixa bytes dos pontos-chave e interrompe a análise na fronteira semântica: não atribui tipo ao registro serializado, não nomeia a entrada da tabela, não afirma identidade com `child+74h` e não conclui qual objeto recebe callback `+14h`.
+
+## Revisão adicional — xrefs absolutas da tabela do seletor (22/12/2026)
+
+O validador v37 agora registra todas as referências absolutas ao endereço-base candidato `0x66031F20` e salva os bytes de contexto. O readback do run `51127489589` (success), artefato `sorteio-descriptor-provenance-v37`, confirma:
+
+- Uma referência absoluta ao endereço-base, no site de operando `0x66032834`.
+- Contexto de bytes: `741f0fb6c18d0445201f03668b4d185f`.
+- A referência corresponde ao cálculo de endereço após a leitura do byte seletor no helper `0x660327D8`.
+- O relatório continua registrando 44 WORDs `0..43`, o byte zero separador em `0x66031F78` e início candidato de código em `0x66031F79`.
+
+A busca de xrefs absolutas é um inventário, não prova exaustiva de referências calculadas/indiretas nem prova de validação upstream. O leitor ainda não contém comparação superior com `0x2B`; o domínio alcançável do byte serializado continua aberto. O artefato do run tem SHA-256 `13fbc3b3e73c3a2a5495dd4e150feb5c19eb692b47aecdc45797f0cee6638cb2`.
