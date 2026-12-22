@@ -18,6 +18,7 @@ original_form = (ROOT.parent / "02_CODIGO_RECUPERADO" / "frmSenhaMes.frm").read_
 procedure_xref = (ROOT / "PROCEDURE_CROSS_REFERENCE.md").read_text(encoding="utf-8")
 input_provenance = (ROOT / "PASSWORD_INPUT_PROVENANCE.md").read_text(encoding="utf-8")
 catalog_dependencies = (ROOT / "CATALOG_DATA_DEPENDENCIES.md").read_text(encoding="utf-8")
+format_helper_audit = (ROOT / "RUNTIME_FORMAT_HELPER_AUDIT_2026-12-22.md").read_text(encoding="utf-8")
 
 checks = {
     "form name and controls": all(x in form for x in (
@@ -138,6 +139,28 @@ checks = {
     ),
     "catalog dependency audit keeps scaffold non-authenticating": all(
         x in catalog_dependencies for x in ("smNotConfigured", "não consulta o candidato", "Nenhuma consulta foi executada")
+    ),
+    "runtime format helper documents normal VB6 formatting path": all(
+        token in format_helper_audit for token in (
+            "rtcStringBstr", "rtcBstrFromFormatVar", "arg_10", "arg_C",
+            "0048F532", "0048F576"
+        )
+    ),
+    "runtime format helper separates StrZero error recovery": all(
+        token in format_helper_audit for token in (
+            "StrZero", "0048F5B3", "tratamento de erro", "não prova"
+        )
+    ),
+    "runtime format helper documents Variant ByRef return": all(
+        token in format_helper_audit for token in (
+            "arg_8", "var_30", "0048F813", "Variant por referência"
+        )
+    ),
+    "runtime format helper explicitly keeps scaffold non-authenticating": all(
+        token in format_helper_audit for token in (
+            "smNotConfigured", "não há composição de credencial validada",
+            "Não foi observado"
+        )
     ),
     "test matrix covers state metadata": all(
         x in tests for x in ("META-01", "META-02", "META-03", "META-04", "META-05", "META-06", "META-07")
