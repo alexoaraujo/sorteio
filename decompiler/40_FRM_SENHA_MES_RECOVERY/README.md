@@ -47,3 +47,8 @@ O projeto é um ponto de partida VB6. A compilação deve ser feita em bancada W
 - Obter catálogo SQL Server completo e verificável contendo a definição de _TabCod (nome, colunas, tipos e nulabilidade), sem exportar valores sensíveis.
 - Revisar em bancada VB6 o layout e os eventos do scaffold.
 - Manter a validação de senha fora do pacote; os sete procedimentos Proc_8_* permanecem rastreados sem tradução.
+
+
+## Proveniência da entrada do gerador legado
+
+A cadeia estática de entrada, a referência temporal e os limites para qualquer port Python estão documentados em [PASSWORD_INPUT_PROVENANCE.md](PASSWORD_INPUT_PROVENANCE.md). O adaptador de formatação não é tratado como gerador de credenciais validado; o scaffold permanece não autenticador.
