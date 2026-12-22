@@ -513,3 +513,19 @@ O pseudocódigo recuperado de `sorteio/frmSorteioRandomico.frm` nomeia a condiç
 - Se falsa, o fluxo entra em `004BB214` e continua a leitura dos campos `ID_Rodada`, `Dt_IniRodada`, `Cd_Rodada`, `TipoRodada`, `Vl_Linha` e `Vl_Bingo`, seguido da configuração visual e do ciclo de início.
 
 Isso fecha a finalidade visível do ramo verdadeiro: é o caminho de falha de inicialização, não um ramo genérico de sucesso. A condição depende do argumento `arg_C` e da igualdade entre o identificador global anterior e o valor `var_68` obtido no fluxo. Não generalizar `arg_C` como Boolean: os callsites recuperados incluem 0 e 2, e a avaliação VB6 usa `Not` sobre o Variant/valor real recebido.
+
+
+## 28. Reavaliação da identidade do temporário var_138 em IniciaRodada
+
+A leitura integral do pseudocódigo da rotina (arquivo `sorteio/frmSorteioRandomico.frm`, região `004BA40E–004BC822`) demonstra que `var_138` é um temporário reutilizado pelo decompilador, não uma variável que preserve uma única referência COM durante toda a rotina:
+
+- Em `004BA454` e `004BA4D7`, recebe referências/resultado de `lblRodada` e de sua chamada `Refresh`.
+- Em `004BAAB1` e `004BAB34`, recebe `lblAviso` e o resultado de `Refresh`.
+- Em `004BAE63`, recebe o objeto `tmrSorteio` após a alteração de `Enabled`.
+- No ramo de leitura iniciado em `004BB214`, o temporário é novamente alimentado a partir de `var_54`; em seguida aparecem chamadas COM não resolvidas (`UnkVCall_00000028h`) e atribuições descritas pelo pseudocódigo como `.Caption`.
+
+Portanto, a grafia `var_138.Caption` nos pontos `004BB96F` e `004BBA14` não identifica por si só um Label persistente nem autoriza ligá-la a `lblVl_Linha` ou `lblVl_Bingo`. O mesmo nome local foi reutilizado para objetos distintos no fluxo. A seção 25 deve ser lida como evidência de uma operação de setter sobre o temporário naquele ponto, não como identidade comprovada do objeto de destino.
+
+**Decisão corrigida:** manter `Vl_Linha` e `Vl_Bingo` como valores brutos em `ado_results.py`; não atribuir a labels homônimos, não aplicar `CCur`/formatação e não alterar a UI até resolver a proveniência COM nos mapas nativos e o contrato da interface/dispatch. O formulário possui labels com esses nomes, e outras rotinas fazem referência nominal a eles, mas isso não prova que sejam os objetos usados por este consumidor específico.
+
+Limite: a revisão reduz uma inferência indevida sobre identidade de temporário, mas não fecha os setters, o provider, NULL, o handler de erro nem o epílogo.
