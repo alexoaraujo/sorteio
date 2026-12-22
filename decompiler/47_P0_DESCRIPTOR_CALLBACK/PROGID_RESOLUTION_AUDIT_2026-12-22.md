@@ -299,11 +299,25 @@ Portanto, o hit `+74h` de v61 está **retirado** como evidência do método da t
 
 ## v63 — fluxo descriptor com entrada de função corrigida
 
-O validador `validate_v63.py` parte de `0x66032196` (e não do wrapper `0x66032156`) para reconstituir a cadeia de argumentos, as chamadas ao alocador e o uso posterior dos ponteiros, com o CFG corrigido. CI/readback v63 pendente.
+- Run `51201543764`: sucesso em todas as etapas.
+- Artefato `17606803884`, SHA-256 `ea94ff03c3cb2913ec582eb79482944f4721edca294121f0a318dc5a6c086f89`.
+- ZIP e `report_v63.json` baixados e parseados localmente.
+
+A rotina `0x66032156` é um wrapper de 26 instruções que chama `0x66032196` em `0x66032168`. O CFG corrigido de `0x66032196` contém 160 instruções/179 arestas e mostra a sequência de chamadas a `0x66050CA9`, `0x660099B4`, `0x66031F79`, `0x66032009`, `0x6600993D`, `0x66007FC4`, `0x6600C9B4` e `0x660329D1`.
+
+O chamador `0x66068595` define `EAX=[EDI+30h]`, empilha `[EAX+58h]` como arg2 e `[EAX+2Ch]` como arg1 para `0x66032156`; o wrapper encaminha esses argumentos para `0x66032196`. Nessa função, `EBX=[EBP+0Ch]`, portanto `EBX` deriva de `[EAX+58h]`.
+
+`0x66032196` usa `[EBP+14h]` como objeto/interface de entrada ou saída: se nulo, pode chamar `0x660099B4` diretamente; em outro caminho chama o wrapper `0x6600993D`. O ponteiro resultante é passado como arg3 para `0x660329D1` em `0x66032360`. Já o retorno de `0x66007FC4` (estrutura auxiliar de `0x434` bytes) é armazenado em `[EBX+80h]`. São objetos/caminhos distintos. Não há acesso `+74h` no CFG de `0x66032196`.
+
+`0x660329D1` grava em `[ESI+148h]` o resultado de `0x66032C79`; a proveniência de ESI e o contrato de `0x66050CA9` ainda serão rastreados. A relação de qualquer um desses campos com `child+74h` não está provada.
+
+## v64 — origem do contexto ESI e saída de 660329D1
+
+O validador `validate_v64.py` vai analisar `0x66050CA9`, `0x660329D1`, `0x66032C79` e o pós-fluxo completo de `0x66032196`, com CFG que termina em RET. CI/readback v64 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62/v63, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -316,7 +330,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v62 validados, com artefatos inspecionados; v63 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v63 validados, com artefatos inspecionados; v64 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
