@@ -213,6 +213,29 @@ def main():
             "confidence": "immediate memory provenance; relation to descriptor/child+74h unresolved",
         },
     ]
+    arg5_helper_details = {
+        "serialized_reader_660327D8": {
+            "stream_cursor": "[ESI+14h]",
+            "stream_buffer": "[ESI+4]",
+            "record_copy": "copy DWORD [buffer+cursor] and byte [buffer+cursor+4] to output buffer [EDI]; optional WORD is copied on signed-length path",
+            "selector": "read byte [buffer+advanced_cursor]; if selector != 0xFF, compute 0x66031F20 + 2*selector and store through pointer [EBP+18h]",
+            "caller_output": "caller 660328DC passes &[EBP-8] as fifth argument; that local is later pushed as arg5 at 6603292A",
+            "table_base": "66031F20",
+            "table_stride": 2,
+            "semantic_label": None,
+        },
+        "hash_lookup_66062D15": {
+            "hash_helper": "66008BF0",
+            "bucket_array_base": "[ESI]",
+            "bucket_index": "zero-extended AL from hash helper",
+            "key_compare_helper": "66008D09",
+            "collision_link": "[node]",
+            "return": "matching node pointer in EAX, or null when bucket/chain has no match",
+            "caller_payload": "[node+0Ch] loaded into EBX at 6605ABC5 or 6605AC18",
+            "semantic_label": None,
+        },
+    }
+
     expected_bytes = {
         0x660328E8: "8d45f8", 0x660328F1: "50", 0x660328F6: "8b4658",
         0x660328FC: "ff707c", 0x660328FF: "e8d4feffff",
@@ -295,6 +318,7 @@ def main():
             "scope": "byte-asserted immediate producer slices; no interprocedural helper semantics or object alias is inferred",
             "chains": arg5_provenance_chains,
         },
+        "arg5_helper_details": arg5_helper_details,
         "hash_selector_initializer": {
             "entry_candidate": "66004838",
             "listing": hash_selector_initializer,
