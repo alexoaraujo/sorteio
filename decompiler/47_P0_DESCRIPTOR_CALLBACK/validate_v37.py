@@ -564,6 +564,11 @@ def main():
             "scope": "bounded static view from an address candidate; callsites and instructions do not establish object type, vtable contract, ownership, or runtime target",
         }
 
+    object_helper_iat_imports = {
+        base.hx(address): base.import_at(rt, address)
+        for address in (0x6600195C, 0x660010D0, 0x66001228, 0x660010D4)
+    }
+
     report = {
         "status": "PASS_BOUNDED_RUNTIME_HASH_SELECTOR_AUDIT",
         "source": {
@@ -680,6 +685,7 @@ def main():
         },
         "third_arg5_esi_audit": third_arg5_esi_audit,
         "object_helper_audits": object_helper_audits,
+        "object_helper_iat_imports": object_helper_iat_imports,
         "arg5_provenance_chains": {
             "scope": "byte-asserted immediate producer slices; no interprocedural helper semantics or object alias is inferred",
             "chains": arg5_provenance_chains,
