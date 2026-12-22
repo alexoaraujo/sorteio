@@ -96,11 +96,21 @@ O único chamador direto de `0x6606796A` encontrado na auditoria v42 é `0x66067
 
 ## v44 — reconciliação ABI e correção de parâmetro
 
-O validador `validate_v44.py` foi adicionado para verificar o layout completo de argumentos do candidato `0x660675C2`, decodificar o IID comparado e reconciliar a chamada ao slot `IDispatch::Invoke` (`+18h`). Ele também corrige formalmente o parâmetro final de `DispGetParam`: é `UINT* puArgErr`, não `EXCEPINFO*`. O CI/readback v44 ainda deve ser consultado antes de marcar a reconciliação como aprovada.
+- Run `51195641213`: sucesso em todas as etapas.
+- Artefato `17605996571`, SHA-256 `4fd1baf12b4cf996a0afe3d0714937c20defbc9347caa05937cba97e76dc9bda`.
+- ZIP e `report_v44.json` baixados e parseados localmente.
+
+O candidato `0x660675C2` tem nove slots de argumento no frame e `RET 24h`; os offsets observados correspondem à ABI `IDispatch::Invoke`: `this`, DISPID, REFIID, LCID, flags, DISPPARAMS*, VARIANT*, EXCEPINFO* e `UINT* puArgErr`. O chamador compara 16 bytes do REFIID com o conteúdo em `0x6601AB38` e delega por vtable slot `+18h` (`IDispatch::Invoke`).
+
+O readback v44 mostrou os 16 bytes em `0x6601AB38` como todos zero. O campo booleano `matches_IID_NULL` no relatório v44 ficou falso porque o script usou uma representação incorreta de IID_NULL; v45 corrige a constante para o GUID all-zero e assertará a correspondência. A correção do parâmetro `DispGetParam` já foi aplicada em `validate_v40.py`: o quinto parâmetro é `UINT* puArgErr`, não `EXCEPINFO*`.
+
+## v45 — correção da comparação IID_NULL
+
+O validador `validate_v45.py` foi adicionado para validar que o GUID all-zero em `0x6601AB38` é IID_NULL e atualizar a classificação da rotina `0x660675C2` como implementação compatível com `IDispatch::Invoke`. O CI/readback v45 está pendente; não promover a classificação até o artefato ser inspecionado.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44, com IID_NULL aguardando v45:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -113,7 +123,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v43 validados, com artefatos inspecionados; v44 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v44 validados, com artefatos inspecionados; v45 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
