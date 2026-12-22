@@ -134,7 +134,14 @@ ORDER BY ID_Rodada DESC
 - O DDL integral correspondente ao build do executável e os corpos das procedures não foram recuperados.
 - `Rodadas_Pausadas.*` não revela, por si só, todas as colunas nem o ciclo de vida das pausas.
 - Tipos SQL físicos, nulabilidade, collation, índices e constraints precisam ser confirmados no catálogo da mesma base/build.
-- A existência de `Fl_HabilitarVendaAntecipada` no SQL de acompanhamento deve ser reconciliada com os modelos Python de programação antes de declarar cobertura integral do contrato.
+- `Programacao.fl_habilitar_venda_antecipada: bool | None` agora preserva a projeção SQL `Fl_HabilitarVendaAntecipada`; `None` é o estado inicial explícito quando a origem não forneceu valor. O campo é uma projeção do acompanhamento, não foi adicionado a `CAMPOS_PROGRAMACAO` porque não há evidência de que pertença ao formulário de edição. Testes cobrem True, False e ausência. A conversão do tipo SQL real para Boolean ainda depende do schema/provider.
 - Nenhuma dessas consultas foi executada; sem testes de integração não se certificam coerções ADO/provider, comportamento de NULL nem permissões.
 
 **Resultado:** seis contratos de leitura documentados. Cobertura estática não equivale a integração SQL Server validada.
+
+
+## 5. Reconciliação Python após a auditoria
+
+O modelo `Programacao` recebeu `fl_habilitar_venda_antecipada: bool | None = None` para representar a coluna adicional projetada por `rsAcompProgramacao`. O campo não foi incorporado a `CAMPOS_PROGRAMACAO`, que representa os campos recuperados do formulário de edição; não há evidência para afirmar que a coluna seja editável nesse formulário. Testes unitários cobrem os três estados representáveis (True, False e None), e o teste do inventário garante que a consulta continue projetando `Fl_HabilitarVendaAntecipada`.
+
+A conversão do tipo SQL físico e de NULL para o tipo Python permanece pendente de confirmação do schema e do provider ADO/ODBC usado pelo build original.
