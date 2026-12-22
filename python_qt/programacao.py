@@ -2,7 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
-from typing import Iterable, Sequence
+from typing import Iterable, Sequence\nimport re
 
 CAMPOS_PROGRAMACAO = ("Data", "Vl_Cartela", "Vl_Serie", "Vl_Linha", "Vl_Bingo", "Qt_BolaMaxima", "TipoSerie", "Qt_CartJogador", "TipoRodada", "Fl_HabilitarPreVenda", "Situacao")
 INTERVALO_MINIMO_INCONSISTENCIA_SEGUNDOS = 420
@@ -43,12 +43,40 @@ def avaliar_inconsistencias(registros: Sequence[Programacao]) -> list[Programaca
         anterior = registro.data
     return saida
 
-def validar_quantidade_bolas(valor: str | int | float) -> int:
-    # Faixa confirmada; conversão lexical é estrita até implementar Val do VB6.
+def vb6_val(valor: str | int | float) -> float:
+    """Aproxima Val do VB6: lê prefixo numérico e ignora o sufixo inválido.
+
+    Suporta decimal com ponto, sinal, expoente, hexadecimal (&H) e octal (&O).
+    A vírgula não é separador decimal para Val. Não substitui validação
+    binária do runtime VB6; mantém a semântica relevante do formulário.
+    """
+    texto = str(valor).lstrip()
+    if not texto:
+        return 0.0
+    sign = 1
+    unsigned = texto
+    if unsigned[:1] in ("+", "-"):
+        if unsigned[0] == "-":
+            sign = -1
+        unsigned = unsigned[1:]
+    if unsigned[:2].lower() == "&h":
+        match = re.match(r"&[hH]([0-9A-Fa-f]+)", unsigned)
+        return float(sign * int(match.group(1), 16)) if match else 0.0
+    if unsigned[:2].lower() == "&o":
+        match = re.match(r"&[oO]([0-7]+)", unsigned)
+        return float(sign * int(match.group(1), 8)) if match else 0.0
+    match = re.match(r"(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[Ee][+-]?\\d+)?", unsigned)
+    if not match:
+        return 0.0
     try:
-        numero = int(str(valor).strip())
-    except (TypeError, ValueError) as exc:
-        raise ValueError("Quantidade de bolas deve ser um inteiro.") from exc
+        return sign * float(match.group(0))
+    except ValueError:
+        return 0.0
+
+
+def validar_quantidade_bolas(valor: str | int | float) -> float:
+    """Valida os limites inclusivos 15..90 usando semântica prefixal de Val."""
+    numero = vb6_val(valor)
     if not BOLA_MINIMA <= numero <= BOLA_MAXIMA:
         raise ValueError("Quantidade de bolas deve estar entre 15 e 90.")
     return numero
