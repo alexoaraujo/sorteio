@@ -65,7 +65,7 @@ def vb6_val(valor: str | int | float) -> float:
     if unsigned[:2].lower() == "&o":
         match = re.match(r"&[oO]([0-7]+)", unsigned)
         return float(sign * int(match.group(1), 8)) if match else 0.0
-    match = re.match(r"(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[Ee][+-]?\\d+)?", unsigned)
+    match = re.match(r"(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?", unsigned)
     if not match:
         return 0.0
     try:
