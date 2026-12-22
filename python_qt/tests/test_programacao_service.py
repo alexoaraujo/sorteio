@@ -58,3 +58,31 @@ def test_update_deletes_then_inserts_only_inclusive_interval():
     assert [r.vl_cartela for r in repo.registros] == [1, 99]
     assert repo.operations[0][0] == "delete"
     assert repo.operations[1] == ("insert", t + timedelta(minutes=5))
+
+
+def test_insert_failure_propagates_without_claiming_rollback():
+    class FailingRepository(InMemoryProgramacaoRepository):
+        def __init__(self, registros=()):
+            super().__init__(registros)
+            self.insert_attempts = 0
+
+        def insert(self, registro):
+            self.insert_attempts += 1
+            if self.insert_attempts == 2:
+                raise RuntimeError("synthetic insert failure")
+            super().insert(registro)
+
+    t = datetime(2026, 12, 21, 10)
+    repo = FailingRepository([row(t), row(t + timedelta(minutes=5))])
+    incoming = [row(t, 77), row(t + timedelta(minutes=5), 88)]
+    with pytest.raises(RuntimeError, match="synthetic insert failure"):
+        ProgramacaoService(repo).atualizar_intervalo(
+            incoming, t, t + timedelta(minutes=5), confirmado=True
+        )
+
+    # The in-memory fake confirms the current contract: DELETE happened first,
+    # the exception propagated, and no rollback is provided by this service.
+    # This is not evidence about SQL Server transaction behavior.
+    assert repo.operations[0] == ("delete", t, t + timedelta(minutes=5))
+    assert repo.operations[1] == ("insert", t)
+    assert [r.vl_cartela for r in repo.registros] == [77]
