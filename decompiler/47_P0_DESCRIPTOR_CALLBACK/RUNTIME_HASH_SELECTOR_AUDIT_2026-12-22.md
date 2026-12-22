@@ -1,0 +1,58 @@
+# Revisão v37 — seletor de hash em runtime
+
+Data: 2026-12-22  
+PR: #18 — Draft  
+Binário: `decompiler/sorteio_original/MSVBVM60.DLL`  
+SHA-1: `794c35890febf980e4d86402a72bb58d83139110`
+
+## Resultado
+
+A global `0x6610EC38`, chamada indiretamente pelo helper `66008BF0`, contém zero no arquivo PE. A varredura das referências absolutas no código identificou 19 referências: duas escritas de inicialização e 17 chamadas indiretas `FF 15 [0x6610EC38]`.
+
+A inicialização em `0x66004879` seleciona entre dois endereços de função, com base no valor de EBX:
+
+- EBX = 0: grava `0x6600490E` no slot.
+- EBX != 0: mantém/grava `0x66063D9D` no slot.
+
+A sequência local é `TEST EBX,EBX`, gravação inicial de `0x66063D9D`, `JNE +0Ah` e gravação alternativa de `0x6600490E`. A interpretação é confirmada pelos bytes do PE e pela direção do salto. A origem semântica de EBX ainda não foi estabelecida.
+
+## Variantes observadas
+
+### Candidato A — 6600490E
+
+A listagem limitada até o retorno mostra um laço orientado a bytes que consulta dados em `0x66019738`, rotaciona o acumulador à esquerda em dois bits e soma o byte transformado.
+
+### Candidato B — 66063D9D
+
+A segunda rotina também consulta dados em `0x66019738` e usa rotação/soma, mas inclui um ramo adicional antes da consulta. Não é equivalente, com a evidência atual, à variante A.
+
+## Evidência quantitativa
+
+- Slot no PE: DWORD zero.
+- Referências absolutas ao slot: 19.
+- Chamadas indiretas pelo slot: 17.
+- Escritas de seleção observadas: 2.
+- Variantes de destino observadas: 2.
+
+## Limites
+
+1. O arquivo PE não revela qual valor de EBX será usado numa sessão específica.
+2. A origem e o significado semântico de EBX permanecem desconhecidos.
+3. Os nomes das rotinas são rótulos por endereço, não nomes exportados.
+4. A análise não determina política de caixa, locale, normalização textual, identidade de token ou tratamento de colisões.
+5. Não houve execução de MSVBVM60.DLL, Sorteio.exe, COM, ADO, SQL ou qualquer fluxo de autorização.
+
+## Validação automatizada
+
+O script `validate_v37.py` reaproveita os gates v36 e acrescenta:
+- integridade SHA-1 do DLL;
+- bytes exatos da seleção condicional;
+- confirmação do DWORD inicial zero;
+- contagem de 19 referências e 17 chamadas indiretas;
+- listagens Capstone limitadas das duas variantes até o retorno.
+
+O workflow produz `report_v37.json`. O PASS do workflow atesta apenas o analisador estático, não equivalência em runtime.
+
+## Estado P0
+
+Este resultado fecha a existência de um seletor dinâmico e de duas implementações candidatas de hash no slot. Não fecha o valor efetivo do seletor em runtime, a semântica do comparador dependente de LCID, a identidade do contexto/registro, o receptor de `vtable+14h`, nem a proveniência do IStream. Objetivos 6/7/8/10 permanecem abertos ou parciais; 23 DSX continuam pendentes. PR #18 permanece Draft e não deve ser mesclado com base apenas nesta revisão.
