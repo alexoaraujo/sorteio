@@ -168,6 +168,18 @@ class RoundCoordinatorTests(unittest.TestCase):
         self.assertIs(coordinator.machine.state, RoundState.ERROR)
         self.assertEqual([call[0] for call in repo.calls], ["prepare", "draw"])
 
+    def test_invalid_ball_is_rejected_without_poisoning_active_round(self):
+        repo = FakeRepository()
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+        calls_before = list(repo.calls)
+
+        with self.assertRaisesRegex(ValueError, "Bola sorteada"):
+            coordinator.execute_draw(0)
+
+        self.assertIs(coordinator.machine.state, RoundState.DRAWING)
+        self.assertEqual(repo.calls, calls_before)
+
     def test_draw_repository_failure_moves_to_error_without_finalization(self):
         class FailingDrawRepository(FakeRepository):
             def execute_draw(self, command):
