@@ -228,3 +228,15 @@ Runs de documentação posteriores: 51136717162 e 51136744235 também concluíra
 O validador passou a emitir CFG intraprocedural e listagem linear limitados para os helpers 6605C240 e 6605C3AC, os dois destinos do ramo alternativo do produtor de arg5. Cada janela tem limite explícito e orçamento de 192 instruções; chamadas externas não são seguidas. Os resultados são registrados em hash_payload_alternate_helper_cfgs e hash_payload_alternate_helper_linear no JSON.
 
 O objetivo desta expansão é identificar os acessos locais e os limites de fluxo de cada helper antes de atribuir qualquer contrato. A existência de uma saída por referência nos callsites foi observada, mas não se deve inferir que o helper preencha um objeto de determinado tipo, que retorne um nó de hash, ou que produza o mesmo payload do lookup 66062D15. A extensão aguarda CI.
+
+
+## Revisão v45 — estrutura interna dos helpers alternativos
+
+A listagem/CFG dos helpers revela diferenças internas que impedem tratá-los como um único caminho equivalente:
+
+- 6605C240 recebe o primeiro argumento em ESI e o quarto em EDI; zera o DWORD apontado por EDI em 6605C255. Após validar/obter um campo em [arg1+3Ch], chama 66062D15 em 6605C29C e grava EAX no endereço apontado por EDI em 6605C2A3. A rotina contém outras consultas a 66062D15 e chamadas auxiliares antes de retornar.
+- 6605C3AC recebe o terceiro argumento em EBX e zera o DWORD apontado por EBX em 6605C3BA. No caminho observado, calcula comprimento de uma entrada textual, prepara um buffer temporário, chama a IAT em [0x66001998] em 6605C403 e depois chama 6605C433 em 6605C420.
+
+O validador fixa os bytes das instruções acima e mantém CFGs limitados separados: 6605C240 (142 instruções/154 arestas) e 6605C3AC (58 instruções/60 arestas), ambos sem esgotar o orçamento e alcançando seus RETs locais. A chamada indireta de 6605C3AC não foi resolvida para nome de API; não se atribui semântica de COM ou tipo ao objeto sem análise adicional.
+
+**Conclusão:** 6605C240 contém consulta explícita à mesma rotina hash 66062D15 e escreve o resultado em um ponteiro de saída; 6605C3AC tem uma estrutura diferente, com buffer temporário e chamada indireta. Isso refina a proveniência do arg5 alternativo, mas não prova que o payload resultante seja equivalente ao nó do lookup primário, nem que qualquer um deles seja child+74h ou receptor do callback +14h. CI desta revisão pendente.
