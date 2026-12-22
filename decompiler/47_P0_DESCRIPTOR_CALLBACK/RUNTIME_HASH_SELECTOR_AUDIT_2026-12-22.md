@@ -125,3 +125,12 @@ O validador v37 agora inclui janelas lineares limitadas e tails iniciados nos en
 - 6605AC87 chama 6605A11F, mas não é alcançado pela decodificação linear iniciada em 6605AA98; o tail do callsite confirma a instrução de chamada, não a conectividade do CFG até ela.
 
 Essa diferença é importante: não classificar o terceiro callsite como inalcançável nem como comprovadamente conectado ao entry apenas por essa janela. A próxima análise deve recuperar os blocos básicos e os desvios que conduzem a 6605AC87, depois validar o estado de EBX no momento em que é passado como arg5. As janelas são auxiliares de revisão e não constituem prova de alias interprocedural ou identidade com child+74h.
+
+## Revisão v38 — CFG dos produtores do argumento 5
+
+O validador v37 foi estendido com uma travessia intraprocedural limitada de instruções alcançáveis, registrando arestas de branch e continuidade do chamador após CALL. O CI 51113070100 concluiu com sucesso. O artefato confirma:
+- entrada 660328DC: alcança 66032935, que chama 6605A425;
+- entrada 6605AA98: alcança 6605AC87, que chama 6605A11F;
+- entrada 6606752A: alcança 66067598, que chama 6605A425.
+
+O segundo caso não era recuperado pela desmontagem linear, mas é alcançado pelo CFG limitado. O resultado fecha apenas a conectividade intraprocedural na janela analisada. Não demonstra a origem semântica do argumento 5, alias entre bases/registradores, identidade do objeto com child+74h, nem o receptor concreto do callback +14h. As fronteiras de janela e o orçamento de instruções permanecem explícitos no relatório JSON; nenhum binário foi executado.
