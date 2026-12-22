@@ -12,3 +12,7 @@ Pacote inicial de domínio, isolado da interface Qt e do banco real.
 Testes: instalar pytest e executar `python -m pytest python_qt/tests -q`.
 
 Não conectar ao banco de produção. Corpos T-SQL de sp_SORTEIO e sp_FinalizaRodada permanecem pendentes. Preservar a autorização mensal original.
+
+## Ciclo de rodada
+
+`round_state.py` implementa transições em memória para início, retomada, pausa pendente, conclusão do ciclo, interrupção confirmada e finalização. O inicializador de rodada é injetado; não há persistência, timer ou integração COM/OCX. O modelo conserva os flags independentes recuperados do formulário. Ver testes em `tests/test_round_state.py`.
