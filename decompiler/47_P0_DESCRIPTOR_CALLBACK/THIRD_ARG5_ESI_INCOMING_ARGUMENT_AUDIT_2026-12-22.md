@@ -58,3 +58,27 @@ A janela CFG intraprocedural ampliada a partir de `0x6605C433` registra múltipl
 O padrão de bytes/disassembly demonstra dispatch por slots relativos à primeira DWORD do objeto local, mas não fornece endereço-alvo em tempo de execução. Os slots `+0`, `+4`, `+8`, `+10h`, `+14h` e `+18h` não foram associados a nomes de métodos, interfaces COM, classes ou contratos de retorno. As duas chamadas `+8` em `6605C497/6605C4A7` usam dois locais distintos; isso não prova que os objetos sejam da mesma classe nem que o método tenha semântica de Release/cleanup. A chamada `+14h` em `6605C767` não deve ser confundida com o campo/callback `+14h` de outras estruturas: a base aqui é a vtable obtida por `[EAX]`, não um campo de objeto diretamente identificado.
 
 A conclusão desta rodada é de inventário de callsites e preparação de argumentos, não resolução dos alvos. Para resolver os destinos seriam necessários os valores concretos dos ponteiros de objeto/vtable no contexto de execução ou uma proveniência estática independente para os objetos locais `[EBP-8]`, `[EBP-4]` e `[EBP-0Ch]`; o presente relatório não os inventa nem executa o binário.
+
+
+## Revisão adicional — proveniência local dos objetos dispatchados em 0x6605C433
+
+Readback do artefato do run PR `51189370707`:
+- Artefato `17602618159`, ZIP de 174.372 bytes.
+- SHA-256 local: `534295a8d7806657c8d379298d0b33b5e8ebe3ecea5fb6226647d4bf71ec1c23`.
+- O JSON contém o CFG limitado de `0x6605C433` com 319 instruções e 347 arestas (janela intraprocedural; CALLs não são seguidos).
+
+O readback permite avançar além do inventário dos nove slots: os três locais usados como bases de objeto são inicializados e recebem valores em pontos identificáveis do fluxo.
+
+| Local | Origem observada no CFG | Uso posterior | Limite |
+|---|---|---|---|
+| `[EBP-4]` | Inicializado em zero em `6605C45D`; seu endereço é passado como argumento de saída a `6606FF18` em `6605C568–57C`. | O valor resultante é passado a `6605BD62` (`6605C68A/690`), e depois usado como objeto nos dispatches `6605C6A0`, `6605C6AB` e `6605C753`. | O contrato de `6606FF18` e o tipo concreto do valor retornado não foram resolvidos. |
+| `[EBP-8]` | Inicializado em zero em `6605C460`; o endereço é passado como saída em `6605C747–753` ao dispatch de slot `+0`, com literal `0x660307C0`. | O valor gravado é usado como objeto em `6605C767` (slot `+14h`) e `6605C78B` (slot `+18h`). | O dispatch slot `+0` é indireto e seu alvo/contrato permanecem desconhecidos; não nomear o valor produzido. |
+| `[EBP-0Ch]` | Inicializado em zero em `6605C466`; seu endereço é passado a `6605BED3` em `6605C63E–650`. No ramo alternativo, recebe EAX em `6605C71D`. | O valor é lido em `6605C66E` para campo `[objeto+70h]`; no bloco de saída `6605C7C2–7D4`, é tratado como objeto e enviado ao slot `+8`. | A proveniência varia por ramo. Não está provado que os dois caminhos produzam a mesma classe/instância. |
+
+Outras relações locais confirmadas:
+- `[EBP-4]` é usado como objeto-base nos slots `+4`, `+10h) e `+0`; o slot `+4` ocorre antes do slot `+10h` no mesmo trecho de sucesso (`6605C69A–6AB`).
+- O objeto obtido em `[EBP-8]` só é consumido após a chamada de slot `+0` em `6605C753`; o retorno HRESULT-like é testado em `6605C755–757`, mas o significado/ABI não foi confirmado.
+- O caminho de `[EBP-0Ch]` em `6605C7D4` faz dispatch por slot `+8`; chamá-lo de destrutor/Release seria especulativo.
+- `[EBP-10h]` é um local de controle/ponteiro adicional: recebe zero no prólogo, depois recebe EAX em `6605C662), é testado em `6605C4AE) e participa de chamadas auxiliares. Não foi associado a um dos três objetos acima.
+
+**Conclusão:** os nove dispatches não são um conjunto indiferenciado. O CFG distingue pelo menos três locais de objeto e mostra onde seus valores são inicialmente produzidos/recebidos. Isso reduz a ambiguidade de proveniência local, mas ainda não identifica os alvos runtime, contratos de interface, identidade entre objetos ou relação com `child+74h`/receptor do callback `+14h` da outra cadeia. O relatório v37 permanece uma auditoria estática limitada; não houve execução do EXE/DLL.
