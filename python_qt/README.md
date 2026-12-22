@@ -119,3 +119,7 @@ O workflow `python-qt-tests.yml` agora instala pytest no job Qt e executa direta
 ### Invariantes de `DrawResult`
 
 `DrawResult` agora valida seus campos na criação: `play_id` deve ser `None` ou inteiro positivo (Boolean não é aceito como inteiro); `players_to_complete` deve ser inteiro não negativo; `card_reference` deve ser texto ou `None`; `round_finished` deve ser Boolean estrito. Os testes cobrem valores negativos, Boolean disfarçado de inteiro, tipo inválido de referência e flag numérica, além do caso opcional válido. A validação impede que resultados estruturalmente inválidos atravessem a fronteira do domínio antes do coordenador.
+
+### Validação de entrada antes da fronteira de infraestrutura
+
+O coordenador constrói e valida `DrawCommand` antes de entrar no tratamento de falhas do repositório. Uma bola fora do domínio (1..90) é rejeitada sem chamar o repositório e sem mover uma rodada ativa para `ERROR`; falhas efetivas de execução do repositório continuam levando a `ERROR`. O teste `test_invalid_ball_is_rejected_without_poisoning_active_round` cobre essa separação. Isso é uma regra local do domínio e não altera o contrato ADO nem pressupõe o corpo de `sp_SORTEIO`.
