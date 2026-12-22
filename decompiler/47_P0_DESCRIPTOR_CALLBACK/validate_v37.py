@@ -205,10 +205,10 @@ def main():
         if "ESI" not in upper:
             continue
         first_operand = upper.split(",", 1)[0].strip()
+        mnemonic = row["mnemonic"].lower()
         defines_esi = (
-            first_operand == "ESI"
-            or first_operand.startswith("ESI ")
-            or (row["mnemonic"].lower() == "pop" and upper.strip() == "ESI")
+            (mnemonic not in ("push", "cmp", "test") and first_operand == "ESI")
+            or (mnemonic == "pop" and upper.strip() == "ESI")
         )
         esi_register_flow.append({
             "va": row["va"],
@@ -226,6 +226,21 @@ def main():
         row["va"] == "6606758A" and row["bytes"] == "ff7124"
         for row in third_arg5_cfg_rows
     )
+    third_arg5_direct_call_xrefs = base.raw_call_xrefs(
+        rt, [0x6606752A]
+    ).get("6606752A", [])
+    third_arg5_direct_caller_contexts = []
+    for site_text in third_arg5_direct_call_xrefs:
+        site = int(site_text, 16)
+        third_arg5_direct_caller_contexts.append({
+            "callsite": site_text,
+            "call_bytes": rt.read_raw(site, 5).hex(),
+            "window": linear_listing(rt, max(0x66000000, site - 0x30), site + 0x10),
+        })
+    assert esi_register_flow[0]["va"] == "6606752A"
+    assert esi_register_flow[0]["defines_esi"] is False
+    assert esi_register_flow[1]["va"] == "6606752B"
+    assert esi_register_flow[1]["defines_esi"] is True
     third_arg5_esi_audit = {
         "function_entry": "6606752A",
         "callsite": "66067598",
@@ -234,6 +249,9 @@ def main():
         "base_object_load": "66067584 MOV ECX,[ESI+20h]",
         "arg5_field_load": "6606758A PUSH [ECX+24h]",
         "esi_register_flow": esi_register_flow,
+        "direct_call_xrefs": third_arg5_direct_call_xrefs,
+        "direct_caller_contexts": third_arg5_direct_caller_contexts,
+        "incoming_register_contract": "ESI is loaded from [ESP+8] at function entry 6606752B; it is the second stack argument under the observed x86 entry convention, not an internally constructed object in this function",
         "scope": "bounded intraprocedural instruction inventory; does not resolve the incoming ESI object, its constructor, the provenance of field +20h, or alias with child+74h",
     }
     assert third_arg5_esi_audit["cfg_reaches_callsite"]
