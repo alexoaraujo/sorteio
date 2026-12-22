@@ -272,11 +272,21 @@ O wrapper `660687A4` recebe um ponteiro em `[EBP+8]`, ajusta `ESI=EAX-14h`, cham
 
 ## v61 — métodos vizinhos e offsets do objeto pai
 
-O validador `validate_v61.py` vai examinar os métodos da tabela candidata `0x6602818C`, procurando acessos aos offsets `+58h`, `+74h` e `+80h` e rastreando os campos do mesmo objeto. CI/readback v61 pendente.
+- Run `51200241721`: sucesso em todas as etapas.
+- Artefato `17607147265`, SHA-256 `c52d6bcc1ed5f5299600bfd514abc5688ab83c3aad379364dc17807886f90ecc`.
+- ZIP e `report_v61.json` baixados e parseados localmente.
+
+A tabela candidata `0x6602818C` contém 23 alvos de método únicos. O slot `+40h` aponta para `0x66068854`; sua listagem linear termina em `RET 10h` em `0x6606886D`, após um wrapper que ajusta `this-10h` e chama `0x66097ACE`.
+
+O CFG v61, porém, reportou instruções adicionais em `0x66068884`/`0x66068887` (`MOV EAX,[EAX+58h]`; `MOV EAX,[EAX+74h]`) após o RET da listagem linear. Esse resultado é suspeito e não será tratado como acesso pertencente ao método até validação com uma travessia que interrompa explicitamente em RET. O validador v62 foi criado para resolver essa ambiguidade.
+
+## v62 — CFG com terminação explícita em RET
+
+O validador `validate_v62.py` repete a análise dos métodos da tabela com parada explícita em instruções `RET`, e inspeciona separadamente `0x66068884` e o helper `0x66097ACE`. CI/readback v62 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61, com o hit +74h sob validação:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -289,7 +299,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v60 validados, com artefatos inspecionados; v61 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v61 validados, com artefatos inspecionados; v62 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
