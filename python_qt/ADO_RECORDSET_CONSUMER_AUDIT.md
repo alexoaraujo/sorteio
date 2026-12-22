@@ -193,3 +193,16 @@ A revisão cruzada de `DE_CALL_GRAPH.csv`, `PE_MAP_A_2.txt`, `basRotinasBingoRec
 - O recorte Python/VB auxiliar é uma reconstrução injetável de caminho normal, não a rotina COM/ADO original. A assinatura exata e o destino da data precisam ser comparados com os callsites, pois os callsites visíveis passam ID e uma saída explícita.
 
 A seção 13 fica refinada: o vínculo de chamada a `rsPausa` está confirmado; o que permanece aberto é a conversão de NULL/erro e a reconciliação completa das saídas.
+
+## 15. Leitura adicional do corpo nativo de RodadaEmPausa (PE_MAP_A_2)
+
+A inspeção direta do intervalo completo da procedure 00487650 no listing decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_A_2.txt (linhas 1512–1933; VA 00487650–00487CA9) acrescenta observações de baixo nível:
+
+- O corpo nativo está presente no PE map; a formulação anterior de que o corpo não constava do listing do formulário deve ser entendida como ausência no formulário, não ausência no conjunto de desmontagem.
+- A procedure monta um frame VB6 com estado de erro local, registra o handler via sequência de prólogo VB6 e possui epílogo que restaura FS:[0], registradores preservados e retorna um Boolean armazenado em variável local (00487C95–00487CA9).
+- Após chamar rsPausa em 004876C2, há operações COM/ADO tardias. Os getters/setters são seguidos por FNCLEX, armazenamento do HRESULT e ramificações de sucesso/erro. Isso confirma caminhos de falha COM distintos do ramo de EOF.
+- Há uma chamada ao helper comum 004D89D0 em 00487A69, mas o significado completo desse helper e o mapeamento de cada estado local ainda não foram reconstruídos. Não classificar automaticamente esse endereço como handler que absorve todos os erros.
+- O retorno Boolean final é lido da variável local em [EBP-28]; não inferir o valor em todos os caminhos sem seguir cada bloco de controle até o epílogo.
+- A leitura nativa não basta para fechar a ordem de escrita de UsuPausa e Dt_Pausa, nem a persistência de uma saída ByRef quando uma conversão falha. A evidência auxiliar de caminho normal continua sendo: EOF retorna False sem alterar as saídas; com linha, lê usuário antes de converter a data.
+
+**Próxima reconciliação:** identificar o helper 004D89D0, mapear os ramos de erro que chegam a 00487C49/00487C8B, e alinhar os temporários Variant/Date/String às saídas efetivamente passadas pelos dois callsites. Até lá, manter os erros de conversão como falhas, sem substituição silenciosa por defaults.
