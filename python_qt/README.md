@@ -77,7 +77,7 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 
 ## Estado puro dos controles ActiveX
 
-`active_x_state.py` fornece modelos sem dependências Qt/COM: `TicketState` preserva vetor de quinze strings, máscara Integer e título sem decodificar bits não comprovados; `BallPanelState` representa 90 legendas fixas e bola atual/anterior, com reset lógico. Os testes estão em `tests/test_active_x_state.py`. A camada visual Qt e a comparação com os OCXs em Windows ainda são etapas separadas.
+`active_x_state.py` fornece modelos sem dependências Qt/COM: `TicketState` preserva o vetor BSTR de quinze strings, decodifica os 15 bits e o limiar visual 4/5; `BallPanelState` mantém bolas marcadas, atual/anterior e reset. `qt/active_x_widgets.py` renderiza o Painel e o Bilhete com as geometrias recuperadas em twips e conversão pela DPI lógica; a paleta do Bilhete é injetada até a validação dos OLE_COLOR persistidos. Testes em `tests/test_active_x_state.py` e `tests/test_active_x_widgets.py`.
 
 
 ### Compatibilidade DateAdd("n")
@@ -87,7 +87,7 @@ O VB6 usa `DateAdd("n", Number, Date)` no avanço da programação. A especifica
 
 ### Geometria recuperada dos ActiveX
 
-`active_x_layout.py` mantém em twips as geometrias extraídas dos formulários-fonte: 90 células do Painel em grade 10×9 e 15 células do Bilhete em grade 5×3, incluindo cabeçalho, PictureBoxes e Labels internos. A camada não converte coordenadas nem depende de Qt/COM. Os testes em `tests/test_active_x_layout.py` validam índices, ordem e retângulos recuperados. A conversão para pixels deve usar a escala DPI real da janela quando a camada Qt for implementada.
+`active_x_layout.py` mantém em twips as geometrias extraídas dos formulários-fonte: 90 células do Painel em grade 10×9 e 15 células do Bilhete em grade 5×3. `active_x_widgets.py` converte esses retângulos pela DPI lógica da janela e instancia os widgets PySide6. Os testes estáticos validam a geometria; o workflow Qt smoke instancia ambos offscreen. A paleta do Bilhete continua injetada e a equivalência de cores exige validação Windows.
 
 
 ### Máscara visual da cartela
