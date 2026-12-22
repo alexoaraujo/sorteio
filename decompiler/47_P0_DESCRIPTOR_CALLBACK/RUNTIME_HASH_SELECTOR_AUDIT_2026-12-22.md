@@ -70,3 +70,10 @@ Este resultado fecha a existência de um seletor dinâmico e de duas implementa�
 - Readback independente de `report_v37.json`: PASS; confirmou 19 referências, 17 chamadas indiretas, dois destinos selecionáveis, os dois contextos de displacement e o salto de retorno `66063DE3 -> 66063DBC`.
 
 A aprovação cobre apenas a execução do analisador estático e a consistência dos bytes/listagens verificadas; não é validação dinâmica.
+
+
+## Proveniência local de EBX — limite de alcance
+
+O fragmento de inicialização a partir de `0x66004836` começa com `PUSH EBX; XOR EBX,EBX`. O registrador é testado em `0x66004877`. Entre a zeragem e o teste, a única chamada observada é a IAT em `0x66004846`, identificada na auditoria v36 como `KERNEL32!GetUserDefaultLCID`; pelo ABI Win32 x86, EBX é preservado pelo chamado. Portanto, no caminho sequencial normal desse fragmento, EBX permanece zero e a variante A (`0x6600490E`) é selecionada.
+
+A varredura de chamadas rel32 não encontrou chamador direto para a entrada candidata `0x66004836`, e a busca de referências absolutas também não encontrou ponteiro direto. Isso não exclui invocação indireta nem entrada alternativa em bloco interno. Consequentemente, a variante B está presente como ramo no código, mas sua alcançabilidade/seleção real não está demonstrada; não deve ser descrita como usada em runtime.
