@@ -84,3 +84,13 @@ def test_ticket_widget_renders_mask_and_group_armed_cells(app):
     assert "#008000" in widget.cells[11].styleSheet()
     assert "#FFFF00" in widget.cells[15].styleSheet()
     assert "#FFFFFF" in widget.cells[15].styleSheet() or "transparent" in widget.labels[15].styleSheet()
+def test_ticket_widget_preserves_explicitly_empty_bstr_title(app):
+    state = TicketState(title="")
+    widget = TicketWidget(ticket_palette(), state, dpi_x=96, dpi_y=96)
+    assert widget.title.text() == ""
+
+
+def test_ticket_widget_uses_fallback_only_when_title_is_absent(app):
+    state = TicketState(title=None)
+    widget = TicketWidget(ticket_palette(), state, dpi_x=96, dpi_y=96)
+    assert widget.title.text() == "Cartela Nº XXXXX"
