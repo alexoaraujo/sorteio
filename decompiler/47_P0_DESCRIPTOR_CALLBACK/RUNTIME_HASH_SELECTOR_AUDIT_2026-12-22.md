@@ -192,3 +192,20 @@ A extensão valida por bytes os quatro pontos de carga/encaminhamento e exige qu
 **Limite:** o mesmo deslocamento +0Ch em dois caminhos não prova identidade de tipo, instância, conteúdo ou equivalência. A origem de [EBP-0Ch], os valores retornados pelos helpers e o contrato do nó de hash continuam pendentes. A análise não estabelece relação com child+74h nem com o receptor do callback +14h.
 
 O novo gate depende do CI do head atualizado; até o readback do workflow, esta revisão é uma extensão proposta do analisador, não uma validação concluída.
+
+
+## Revisão v43 — fluxo de retorno do lookup e parâmetros de saída dos helpers
+
+O readback do CFG v42 do chamador 6605AA98 recuperou 157 instruções e 172 arestas, sem esgotar o orçamento, alcançando o callsite 6605AC87. O caminho de lookup contém CALL 66062D15 em 6605ABB9; o EAX retornado é armazenado em [EBP-0Ch] em 6605ABC0. No ramo em que o retorno é não nulo, 6605ABC5 carrega EBX=[EAX+0Ch]. O ramo alternativo usa o endereço da mesma variável local como argumento de saída para os helpers.
+
+Os callsites alternativos têm esta forma observável:
+- 6605ABE8 chama 6605C240; antes da chamada, 6605ABDC/6605ABDF empilha o endereço de [EBP-0Ch].
+- 6605AC06 chama 6605C3AC; antes da chamada, 6605ABFC/6605ABFF empilha o endereço de [EBP-0Ch].
+- Depois do segundo helper, 6605AC15 lê EAX=[EBP-0Ch] e 6605AC18 carrega EBX=[EAX+0Ch].
+- 6605AC7B empilha EBX como arg5 do callsite 6605AC87.
+
+O analisador agora fixa por bytes a chamada do lookup, o armazenamento do retorno, os dois endereços de saída e as chamadas dos helpers. Também preserva os xrefs completos: 66062D15 tem nove callsites diretos no módulo, 6605C240 tem dois e 6605C3AC tem um; os contextos são emitidos no JSON.
+
+**Conclusão limitada:** o segundo arg5 não provém de uma única fonte uniforme. O chamador primeiro tenta um lookup de hash; em um ramo alternativo, chama helpers recebendo por referência o endereço do local [EBP-0Ch]. Ambos os caminhos posteriormente leem o campo +0Ch do objeto apontado e encaminham o valor em EBX. A igualdade de deslocamento e o uso do mesmo local não provam equivalência dos objetos, payload ou semântica dos helpers. Não há identidade demonstrada com child+74h ou com o receptor do callback +14h.
+
+CI: run 51136421333, job 157920388526, conclusão success. O artefato sorteio-descriptor-provenance-v37 (ID 17580526363) foi produzido; SHA-256 do ZIP: 55af95d0db5c7c93ffb7e6866858290eb208e0111a24dec0faa3cabfb9a308c4. O run valida o analisador estático v42 e seus asserts de bytes/CFG, não execução dinâmica nem equivalência dos helpers.
