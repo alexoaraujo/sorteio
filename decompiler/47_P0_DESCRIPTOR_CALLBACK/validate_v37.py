@@ -331,7 +331,7 @@ def main():
     }
     hash_payload_nested_helper = 0x6605C433
     hash_payload_nested_helper_cfg = bounded_cfg_listing(
-        rt, hash_payload_nested_helper, 0x6605C540, instruction_budget=192
+        rt, hash_payload_nested_helper, 0x6605C740, instruction_budget=384
     )
     hash_payload_nested_helper_call_xrefs = base.raw_call_xrefs(
         rt, [hash_payload_nested_helper]
