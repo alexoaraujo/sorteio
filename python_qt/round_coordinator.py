@@ -50,6 +50,10 @@ class RoundCoordinator:
                 raise RuntimeError("Não existe sorteio ativo")
             try:
                 result = self.repository.execute_draw(DrawCommand(self.round_id, ball_value))
+                if not isinstance(result, DrawResult):
+                    raise TypeError("O repositório deve retornar DrawResult.")
+                if type(result.round_finished) is not bool:
+                    raise TypeError("DrawResult.round_finished deve ser Boolean.")
                 if result.round_finished:
                     self.machine.apply(RoundEvent.DRAW_FINISHED)
                     self.repository.finalize_round(self.round_id)
