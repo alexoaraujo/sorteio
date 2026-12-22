@@ -21,6 +21,11 @@ def test_ticket_rejects_wrong_vector_size(numbers):
         TicketState(numbers=numbers)
 
 
+def test_ticket_requires_immutable_tuple_for_vector():
+    with pytest.raises(TypeError):
+        TicketState(numbers=["01"] * 15)
+
+
 def test_ticket_rejects_non_string_positions_and_bool_mask():
     with pytest.raises(TypeError):
         TicketState(numbers=tuple(["01"] * 14 + [1]), mask=0)
