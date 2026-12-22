@@ -13,8 +13,8 @@ from python_qt.qt.active_x_widgets import (
     PanelPalette,
     TicketPalette,
     TicketWidget,
+    twips_to_pixels,
 )
-from python_qt.active_x_layout import twips_to_pixels
 from python_qt.active_x_state import BallPanelState, TicketState
 
 
