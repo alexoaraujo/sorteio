@@ -513,3 +513,23 @@ O nome local `var_138` é reutilizado pelo decompilador ao longo da rotina e nã
 
 A cautela desta seção permanece válida, mas a explicação dos acessos `Vl_Linha` e `Vl_Bingo` foi corrigida na seção 25: a desmontagem e o catálogo ADO identificam `Recordset15.Fields` (+54) e `Fields15.Item` (+28), não um setter Caption nesses endereços. A leitura final de `Field20.Value` e o destino visual ainda não foram fechados.
 
+
+
+## 29. Inventário de getters Field20.Value no consumidor — 22/12/2026
+
+A filtragem integral de `ADO_25_CALLS_PE_V2.csv` pelo procedimento `Proc_15_19_4BA3C0` encontrou oito chamadas classificadas como `Field20.Value` (slot `+34`), correspondentes às primeiras quatro leituras do ramo:
+
+| Campo | Endereço do getter Value |
+|---|---:|
+| ID_Rodada | `004BB32B` |
+| Dt_IniRodada | `004BB4AF` |
+| Cd_Rodada | `004BB633` |
+| TipoRodada | `004BB7B8` |
+| Vl_Linha | não localizado no catálogo de chamadas deste procedimento |
+| Vl_Bingo | não localizado no catálogo de chamadas deste procedimento |
+
+Para os dois últimos campos, o catálogo registra apenas os acessos `Recordset15.Fields` (+54) e `Fields15.Item` (+28): `Vl_Linha` em `004BB83F`/`004BB8DF`; `Vl_Bingo` em `004BB96F`/`004BBA0F`. Não há, no intervalo mapeado, chamada classificada como `Field20.Value` (+34) para nenhum deles.
+
+Este resultado reforça a correção da seção 25: a atribuição de texto `.Caption` no pseudocódigo não basta para afirmar que os valores foram lidos e escritos em Labels. A divergência entre pseudocódigo e callsites nativos exige rastrear a proveniência dos temporários e os helpers que sucedem cada Item. Não completar a leitura com suposição, nem converter os campos em dinheiro/texto. A projeção Python permanece bruta.
+
+**Limite:** a ausência no catálogo de chamadas mapeadas não prova que o valor nunca seja obtido por outro caminho/helper; prova apenas que não há callsite direto `Field20.Value` identificado para os dois campos no procedimento e mapa atualmente analisados.
