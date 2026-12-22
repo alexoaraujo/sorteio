@@ -127,7 +127,7 @@ checks = {
         x in input_provenance for x in ("Format$(arg_C, 8)", "StrZero", "caminho de tratamento de erro")
     ),
     "input provenance explicitly rejects unvalidated credential generator": all(
-        x in input_provenance for x in ("não é um gerador", "Não foi implementado", "smNotConfigured")
+        x in input_provenance for x in ("não um gerador", "Não foi implementado", "smNotConfigured")
     ),
     "test matrix covers state metadata": all(
         x in tests for x in ("META-01", "META-02", "META-03", "META-04", "META-05", "META-06", "META-07")
