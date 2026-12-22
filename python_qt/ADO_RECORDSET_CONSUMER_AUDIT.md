@@ -132,3 +132,30 @@ A inspeção do listing integral `decompiler/02_CODIGO_RECUPERADO/frmSorteioRand
 O listing `frmSorteioRandomico.frm` não contém chamada direta ao VA `004A25E0`. Isso não exclui consumidores em outros formulários ou rotinas. A busca precisa continuar nos demais listings recuperados, incluindo o formulário que contém a ação de pausa e seus chamadores. Até lá, EOF e `UsuPausa` NULL permanecem sem política de consumo comprovada.
 
 **Limite:** os achados acima são rastreamento estático do caminho normal no listing recuperado. Não executam COM/ADO, não validam o provider e não provam comportamento dos handlers em runtime.
+
+
+## 10. Refinamento do consumidor de `rsInfoRodadaAtual`
+
+A leitura integral do trecho `004BA3C0` em `frmSorteioRandomico.frm` permite detalhar o consumidor `Proc_15_19_4BA3C0`:
+
+- Chama `rsInfoRodadaAtual` em `004BAC0E`.
+- Acessa `Fields("ID_Rodada").Value`.
+- O trecho seguinte compara Variants e aplica `__vbaVarAnd` / `__vbaBoolVarNull`. Essa condição não é uma chamada à propriedade `EOF`; sem reconstruir os Variants de entrada, não é seguro interpretar a expressão como uma guarda de Recordset vazio.
+- No ramo que prossegue, lê os campos `Dt_IniRodada`, `Cd_Rodada` e `TipoRodada`, além de `Vl_Linha` e `Vl_Bingo` em etapas posteriores do mesmo bloco.
+- Os quatro primeiros campos alimentam o estado de rodada: ID, data de início, código e tipo. Os dois valores monetários são consumidos pelo restante da inicialização/visualização.
+- O bloco possui caminho de falha com mensagem `Falha na inicialização da rodada.`; isso não demonstra que toda exceção ADO ou Recordset vazio seja tratado com um default específico.
+
+**Conclusão de compatibilidade:** o adaptador Python deve preservar o resultado vazio e os valores NULL sem convertê-los automaticamente em zero, data mínima ou tipo padrão. A regra de abortar/continuar precisa ser implementada somente depois de recuperar a expressão completa de condição e a semântica de erro do provider.
+
+## 11. Consolidação de EOF/NULL por consulta e consumidor
+
+| Consulta | Forma do resultado | Consumidor confirmado | Evidência de EOF/NULL |
+|---|---|---|---|
+| `rsAcompProgramacao` | TOP 8; pode estar vazia | `ProxSorteio`, `ProximaProgramacao` | EOF explícito em `ProximaProgramacao`; não confirmado no consumidor `ProxSorteio` |
+| `rsQtJogadorRodada` | Agregação COUNT sem GROUP BY | `tmrIniSorteio_Timer` | Lê `Qt`; a forma SQL produz uma linha agregada, inclusive zero, quando a consulta executa normalmente |
+| `rsInfoRodadaAtual` | TOP 1; pode estar vazia | `Proc_15_19_4BA3C0` | Lê `ID_Rodada` e outros campos; não há teste direto de propriedade EOF no trecho analisado |
+| `rsPausa` | Consulta parametrizada, clone `Clone(-1)` | Ainda não localizado | Política do consumidor e leitura de `UsuPausa` não comprovadas |
+| `VerStatusRodada` | SELECT escalar com data | `VerRodadaJogoValido` e wrapper | Wrapper mapeia NULL para -1; consumidor independente converte status e aceita somente 10/11 |
+| `Dt_Servidor` | Consulta escalar `GETDATE()` | Callers não detalhados nesta matriz | Wrapper converte campo para Date sem guarda EOF/NULL explícita |
+
+A matriz registra apenas evidência positiva localizada. “Não localizado” não significa “não existe”. Os comportamentos de erro do ADO/provider e as nulabilidades físicas permanecem dependentes de confirmação no banco compatível com o build.
