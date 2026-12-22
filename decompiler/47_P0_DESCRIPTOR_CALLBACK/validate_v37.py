@@ -552,7 +552,7 @@ def main():
                         "6605C403 CALL DWORD PTR [0x66001998]",
                         "6605C420 CALL 6605C433",
                     ],
-                    "scope": "argument/indirect-call sequence only; IAT target and object semantics unresolved",
+                    "scope": "argument/indirect-call sequence; IAT target resolved separately as ole32!OleRegGetMiscStatus; argument/object semantics remain unresolved",
                 },
             ],
             "payload_load_slices": hash_payload_load_slices,
