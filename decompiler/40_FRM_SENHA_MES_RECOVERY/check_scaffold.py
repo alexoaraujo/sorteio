@@ -143,7 +143,13 @@ checks = {
     "runtime format helper documents normal VB6 formatting path": all(
         token in format_helper_audit for token in (
             "rtcStringBstr", "rtcBstrFromFormatVar", "arg_10", "arg_C",
-            "0048F532", "0048F576"
+            "0048F532", "0048F576", "0041CCE8", "Modulo11"
+        )
+    ),
+    "runtime format helper does not mislabel Modulo11 as final format mask": all(
+        token in format_helper_audit for token in (
+            '"Modulo11"', "não deve ser rotulado diretamente",
+            "BSTR produzido por", "segundo Variant"
         )
     ),
     "runtime format helper separates StrZero error recovery": all(
