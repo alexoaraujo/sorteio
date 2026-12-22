@@ -145,3 +145,14 @@ ORDER BY ID_Rodada DESC
 O modelo `Programacao` recebeu `fl_habilitar_venda_antecipada: bool | None = None` para representar a coluna adicional projetada por `rsAcompProgramacao`. O campo não foi incorporado a `CAMPOS_PROGRAMACAO`, que representa os campos recuperados do formulário de edição; não há evidência para afirmar que a coluna seja editável nesse formulário. Testes unitários cobrem os três estados representáveis (True, False e None), e o teste do inventário garante que a consulta continue projetando `Fl_HabilitarVendaAntecipada`.
 
 A conversão do tipo SQL físico e de NULL para o tipo Python permanece pendente de confirmação do schema e do provider ADO/ODBC usado pelo build original.
+
+## 6. Reconciliação com o subset de schema MDF disponível
+
+O artefato `decompiler/17_BASE_CONHECIMENTO/dbbingo_mdf_dsx_schema.json` declara explicitamente ser um **subset apenas de nomes de colunas**, não um DDL completo. Ele lista nove tabelas operacionais, mas não contém `Programacao`, `Rodadas_Pausadas`, `Usuarios`, `DescTipoRodada` nem `DescSituacaoProgramacao`. Consequentemente:
+
+- As colunas dessas cinco tabelas descritas acima estão comprovadas pelo SQL do cliente, não pelo subset de schema.
+- A presença física de `Programacao.Fl_HabilitarVendaAntecipada` no MDF não pode ser confirmada por esse artefato.
+- A propriedade Python nullable representa apenas a projeção esperada pelo Recordset; não prova tipo SQL, nulabilidade nem que o subset MDF corresponda à mesma versão/build do executável.
+- Antes de implementar mapeamento SQL ou constraints, obter catálogo completo da restauração isolada correspondente ao build e conferir `sys.columns`, tipos, nulabilidade, collation, índices e constraints.
+
+O resultado de reconciliação, portanto, é **SQL do cliente confirmado / schema físico não confirmado** para essas consultas.
