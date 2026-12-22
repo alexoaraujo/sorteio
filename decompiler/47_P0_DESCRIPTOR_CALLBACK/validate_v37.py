@@ -271,7 +271,7 @@ def main():
     selector_table_words = list(struct.unpack("<44H", selector_table_raw))
     assert selector_table_words == list(range(44))
     selector_padding = rt.read_raw(selector_table_base + 88, 1)
-    assert selector_padding == b"\\x00"
+    assert selector_padding == bytes([0])
     selector_code_start = selector_table_base + 89
     selector_code_prefix = rt.read_raw(selector_code_start, 7)
     assert selector_code_prefix == bytes.fromhex("558bec518b450c")
