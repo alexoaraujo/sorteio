@@ -140,6 +140,48 @@ class RoundCoordinatorTests(unittest.TestCase):
             coordinator.start(4, 9)
         self.assertIsNone(coordinator.round_id)
 
+    def test_repository_must_return_draw_result(self):
+        class InvalidResultRepository(FakeRepository):
+            def execute_draw(self, command):
+                self.calls.append(("draw", command))
+                return {"round_finished": False}
+
+        repo = InvalidResultRepository()
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+        with self.assertRaisesRegex(TypeError, "DrawResult"):
+            coordinator.execute_draw(12)
+        self.assertIs(coordinator.machine.state, RoundState.ERROR)
+        self.assertEqual([call[0] for call in repo.calls], ["prepare", "draw"])
+
+    def test_draw_finished_flag_must_be_strict_boolean(self):
+        class InvalidFlagRepository(FakeRepository):
+            def execute_draw(self, command):
+                self.calls.append(("draw", command))
+                return DrawResult(1, 0, None, 1)
+
+        repo = InvalidFlagRepository()
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+        with self.assertRaisesRegex(TypeError, "round_finished"):
+            coordinator.execute_draw(12)
+        self.assertIs(coordinator.machine.state, RoundState.ERROR)
+        self.assertEqual([call[0] for call in repo.calls], ["prepare", "draw"])
+
+    def test_draw_repository_failure_moves_to_error_without_finalization(self):
+        class FailingDrawRepository(FakeRepository):
+            def execute_draw(self, command):
+                self.calls.append(("draw", command))
+                raise RuntimeError("draw failed")
+
+        repo = FailingDrawRepository()
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+        with self.assertRaisesRegex(RuntimeError, "draw failed"):
+            coordinator.execute_draw(12)
+        self.assertIs(coordinator.machine.state, RoundState.ERROR)
+        self.assertEqual([call[0] for call in repo.calls], ["prepare", "draw"])
+
     def test_finished_draw_finalizes(self):
         result = DrawResult(2, 0, "synthetic-card", True)
         coordinator, _, repo = self.make_coordinator(repository=FakeRepository(draw_result=result))
