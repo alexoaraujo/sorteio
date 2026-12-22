@@ -586,6 +586,8 @@ def main():
         },
         "iid_pointer": "660307D0",
         "iid_bytes": rt.read_raw(0x660307D0, 16).hex(),
+        "query_interface_iid_pointer": "660307C0",
+        "query_interface_iid_bytes": rt.read_raw(0x660307C0, 16).hex(),
         "clsid_local": "[EBP-0F8h]",
         "clsctx": 3,
         "server_info": 0,
