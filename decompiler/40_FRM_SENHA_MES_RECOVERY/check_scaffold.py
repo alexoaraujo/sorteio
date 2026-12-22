@@ -121,7 +121,7 @@ checks = {
         x in input_provenance for x in ("0048D794", "004DC188", "[ebp-58h]", "entrada textual")
     ),
     "input provenance corrects temporal source and excludes 0107": all(
-        x in input_provenance for x in ("004DC284", "DateAdd", 'literal local "0107"')
+        x in input_provenance for x in ("004DC284", "DateAdd", "0107", "terceiro argumento")
     ),
     "input provenance distinguishes normal Format path from StrZero fallback": all(
         x in input_provenance for x in ("Format$(arg_C, 8)", "StrZero", "caminho de tratamento de erro")
