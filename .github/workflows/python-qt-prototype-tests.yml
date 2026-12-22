@@ -2,14 +2,14 @@ name: Python Qt prototype static tests
 
 on:
   push:
-    branches: [decompiler]
+    branches:
+      - "codex/**"
     paths:
-      - "decompiler/python_qt/**"
+      - "python_qt/**"
       - ".github/workflows/python-qt-prototype-tests.yml"
   pull_request:
-    branches: [decompiler]
     paths:
-      - "decompiler/python_qt/**"
+      - "python_qt/**"
       - ".github/workflows/python-qt-prototype-tests.yml"
 
 jobs:
@@ -21,8 +21,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python sources
-        run: python -m compileall -q decompiler/python_qt
+        run: python -m compileall -q python_qt
       - name: Run unit tests
-        env:
-          PYTHONPATH: decompiler
-        run: python -m unittest discover -s decompiler/python_qt/tests -v
+        run: python -m pytest python_qt/tests -q
