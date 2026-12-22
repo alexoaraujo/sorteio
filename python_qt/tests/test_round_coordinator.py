@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timezone
 
 from python_qt.round_coordinator import RoundCoordinator
-from python_qt.sorteio_domain import DrawResult, RoundState
+from python_qt.sorteio_domain import DrawResult, RoundEvent, RoundState
 
 
 class FakeClock:
@@ -232,8 +232,8 @@ class RoundCoordinatorTests(unittest.TestCase):
         self.assertEqual(
             coordinator.machine.history[-2:],
             [
-                (RoundState.DRAWING, __import__("python_qt.sorteio_domain", fromlist=["RoundEvent"]).RoundEvent.DRAW_FINISHED, RoundState.FINALIZING),
-                (RoundState.FINALIZING, __import__("python_qt.sorteio_domain", fromlist=["RoundEvent"]).RoundEvent.FAILED, RoundState.ERROR),
+                (RoundState.DRAWING, RoundEvent.DRAW_FINISHED, RoundState.FINALIZING),
+                (RoundState.FINALIZING, RoundEvent.FAILED, RoundState.ERROR),
             ],
         )
         self.assertIsNot(coordinator.machine.state, RoundState.FINISHED)
