@@ -74,9 +74,21 @@ O cruzamento de IATs v40 identificou:
 
 O crosswalk confirma ordinal 28 = `DispGetParam`, ordinal 8 = `VariantInit`, ordinal 9 = `VariantClear` e ordinal 7 = `SysStringLen`. Portanto, a identificação do produtor do BSTR como argumento de despacho COM está confirmada por IAT e export table do runtime versionado.
 
+## v42 — referências estáticas ao wrapper de despacho
+
+- Run `51195058626`: sucesso em todas as etapas.
+- Artefato `17603808552`, SHA-256 `1431321fb5c6070dd72a5e39feab0ee0320d2e0d3857bbb9edb2249ec2fb3a95`.
+- ZIP e `report_v42.json` baixados e parseados localmente.
+
+A entrada `0x6606796A` possui um chamador direto rel32 conhecido em `0x6606773D`; a varredura de referências absolutas no `MSVBVM60.DLL` não encontrou ponteiros estáticos para a entrada. A ausência de referências absolutas não exclui dispatch indireto, registro em runtime ou referência em outro módulo. A próxima auditoria v43 examina a preparação dos argumentos no chamador `0x6606773D`.
+
+## v43 — caller do wrapper
+
+O validador `validate_v43.py` foi adicionado para recuperar CFG limitado e argumentos imediatamente anteriores à chamada `0x6606773D`. O CI do commit mais recente está em andamento; aguardar readback antes de promover qualquer interpretação.
+
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -89,7 +101,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39, v40 e v41 validados, com artefatos inspecionados.
+- PR #22: Draft, aberta, sem merge; v39–v42 validados, com artefatos inspecionados; v43 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
