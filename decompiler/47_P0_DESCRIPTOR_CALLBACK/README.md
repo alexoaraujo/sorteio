@@ -68,3 +68,8 @@ A revisão v37 foi refinada para incluir o ramo especial da variante B: compara�
 
 
 Refinamento da proveniência do seletor: o fragmento `66004838` começa com `PUSH EBX; XOR EBX,EBX`; o teste é em `66004879`. A única chamada entre ambos é a IAT `660011E8`, mapeada pela auditoria v36 para `GetUserDefaultLCID`, cujo ABI x86 preserva EBX. Quando o fluxo alcança o teste em `66004879`, EBX já foi zerado e a variante A é selecionada. Guardas condicionais anteriores (`66004844`, `6600485B`, `66004864`, `6600486B` e `66004873`) podem desviar antes do seletor; portanto, a seleção não é incondicional para toda invocação. Foi encontrado um chamador rel32 direto para `66004838` em `66003D32`, dentro do owner CFG `66003A8C`; o callsite não empilha argumentos. O readback do run `51009725203` confirmou a aresta e a sequência `PUSH EBX; XOR EBX,EBX`. Invocação indireta/alcance alternativo permanecem abertos. A variante B não deve ser descrita como runtime-observada.
+
+
+### Readback v37 — produtores do argumento 5
+
+O artefato do run 51110734107 confirma os tails de 66032935 → 6605A425, 66067598 → 6605A425 e 6605AC87 → 6605A11F. As janelas lineares iniciadas em 660328DC e 6606752A alcançam os respectivos callsites; a janela iniciada em 6605AA98 não alcança linearmente 6605AC87. O terceiro tail confirma a chamada, mas a conectividade exige CFG próprio. Não inferir inalcançabilidade nem identidade do receptor com child+74h a partir dessa evidência limitada.
