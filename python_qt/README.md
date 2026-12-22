@@ -38,3 +38,9 @@ Execute `python -m pip install -r python_qt/requirements-qt.txt` e depois `pytho
 - `qt_timer_adapter.py` oferece ciclo de vida controlado de QTimers. Callbacks devem despachar trabalho não bloqueante; nenhum timer executa SQL diretamente.
 
 Os testes usam autorização e repositório fakes com dados sintéticos. O contrato ADO não prova o corpo da procedure, atomicidade, conversões do provider ou idempotência. Timeout após escrita continua sendo resultado potencialmente ambíguo; não fazer retry automático sem chave de idempotência do servidor.
+
+## Inventário ampliado de comandos ADO
+
+`ado_inventory.py` registra dez comandos com seus binders, ordem, tipos ADO e direção recuperados em `PARAMETROS_ADO.csv` e `ADO_AUXILIARES_PARAMETROS.csv`. Inclui o UPDATE de Programacao como `adCmdText`, não como stored procedure. A assinatura de `sp_AtuInfoRodada_Config` preserva a direção `adParamInputOutput` observada nos três parâmetros; não deve ser normalizada para Input.
+
+O inventário não contém os corpos T-SQL. As assinaturas são evidência do cliente ADO, não uma implementação de banco.
