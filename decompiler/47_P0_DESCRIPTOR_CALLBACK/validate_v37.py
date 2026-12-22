@@ -57,6 +57,12 @@ def main():
         "85dbc70538ec10669d3d0666750ac70538ec10660e490066"
     )
     assert selector == expected_selector, selector.hex()
+    hash_initializer = linear_listing(rt, 0x660047A5, 0x6600490E)
+    initializer_callers = base.raw_call_xrefs(rt, [0x660047A5]).get(base.hx(0x660047A5), [])
+    initializer_caller_reports = [
+        base.callsite_report(rt, int(site, 16), 0x660047A5, 7)
+        for site in initializer_callers
+    ]
     hash_a = linear_listing(rt, 0x6600490E, 0x66004934)
     hash_b = linear_listing(rt, 0x66063D9D, 0x66063DE0)
     hash_b_special_path = linear_listing(rt, 0x66063DD4, 0x66063DE5)
@@ -104,6 +110,13 @@ def main():
             "ebx_zero_target": "6600490E",
             "ebx_nonzero_target": "66063D9D",
             "confidence": "instruction-level control-flow interpretation; EBX semantic source remains unresolved",
+        },
+        "hash_initializer": {
+            "entry": "660047A5",
+            "listing": hash_initializer,
+            "direct_callers": initializer_caller_reports,
+            "caller_count": len(initializer_callers),
+            "note": "The selector register EBX must be traced through this initializer and its caller arguments; this listing is evidence, not a runtime value.",
         },
         "hash_candidate_a": {
             "entry": "6600490E",
