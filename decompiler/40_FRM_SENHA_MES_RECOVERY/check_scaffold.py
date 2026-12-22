@@ -16,6 +16,7 @@ tests = (ROOT / "TEST_MATRIX.md").read_text(encoding="utf-8")
 state_metadata = (ROOT / "FORM_STATE_METADATA.md").read_text(encoding="utf-8")
 original_form = (ROOT.parent / "02_CODIGO_RECUPERADO" / "frmSenhaMes.frm").read_text(encoding="cp1252")
 procedure_xref = (ROOT / "PROCEDURE_CROSS_REFERENCE.md").read_text(encoding="utf-8")
+input_provenance = (ROOT / "PASSWORD_INPUT_PROVENANCE.md").read_text(encoding="utf-8")
 
 checks = {
     "form name and controls": all(x in form for x in (
@@ -115,6 +116,18 @@ checks = {
     ),
     "procedure cross-reference links state metadata": all(
         x in procedure_xref for x in ("FORM_STATE_METADATA.md", "004DC038", "Tentativa")
+    ),
+    "input provenance identifies GeraSenhaMetaNEW input BSTR": all(
+        x in input_provenance for x in ("0048D794", "004DC188", "[ebp-58h]", "entrada textual")
+    ),
+    "input provenance corrects temporal source and excludes 0107": all(
+        x in input_provenance for x in ("004DC284", "DateAdd", 'literal local "0107"')
+    ),
+    "input provenance distinguishes normal Format path from StrZero fallback": all(
+        x in input_provenance for x in ("Format$(arg_C, 8)", "StrZero", "caminho de tratamento de erro")
+    ),
+    "input provenance explicitly rejects unvalidated credential generator": all(
+        x in input_provenance for x in ("não é um gerador validado", "Não foi implementado", "smNotConfigured")
     ),
     "test matrix covers state metadata": all(
         x in tests for x in ("META-01", "META-02", "META-03", "META-04", "META-05", "META-06", "META-07")
