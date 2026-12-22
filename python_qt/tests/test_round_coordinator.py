@@ -1,0 +1,128 @@
+import unittest
+from datetime import datetime, timezone
+
+from python_qt.round_coordinator import RoundCoordinator
+from python_qt.sorteio_domain import DrawResult, RoundState
+
+
+class FakeClock:
+    def server_now(self):
+        return datetime(2026, 12, 21, tzinfo=timezone.utc)
+
+
+class FakeAuthorization:
+    def __init__(self, error=None):
+        self.error = error
+        self.calls = []
+
+    def require_authorized(self, franchise_id, server_now):
+        self.calls.append((franchise_id, server_now))
+        if self.error:
+            raise self.error
+
+
+class FakeRepository:
+    def __init__(self, draw_result=None, prepare_error=None, finalize_error=None):
+        self.draw_result = draw_result or DrawResult(1, 0, None, False)
+        self.prepare_error = prepare_error
+        self.finalize_error = finalize_error
+        self.calls = []
+
+    def prepare_round(self, schedule_id):
+        self.calls.append(("prepare", schedule_id))
+        if self.prepare_error:
+            raise self.prepare_error
+        return 73
+
+    def execute_draw(self, command):
+        self.calls.append(("draw", command))
+        return self.draw_result
+
+    def pause_round(self, round_id):
+        self.calls.append(("pause", round_id))
+
+    def resume_round(self, round_id):
+        self.calls.append(("resume", round_id))
+
+    def cancel_round(self, round_id):
+        self.calls.append(("cancel", round_id))
+
+    def finalize_round(self, round_id):
+        self.calls.append(("finalize", round_id))
+        if self.finalize_error:
+            raise self.finalize_error
+
+
+class RoundCoordinatorTests(unittest.TestCase):
+    def make_coordinator(self, authorization=None, repository=None):
+        auth = authorization or FakeAuthorization()
+        repo = repository or FakeRepository()
+        coordinator = RoundCoordinator(auth, FakeClock(), repo)
+        coordinator.configuration_loaded()
+        return coordinator, auth, repo
+
+    def reach_drawing(self, coordinator):
+        coordinator.start(franchise_id=4, schedule_id=9)
+        coordinator.schedule_reached()
+        coordinator.confirm_drawing_started()
+
+    def test_authorization_failure_prevents_repository_write(self):
+        auth = FakeAuthorization(PermissionError("not authorized"))
+        coordinator, _, repo = self.make_coordinator(authorization=auth)
+        with self.assertRaises(PermissionError):
+            coordinator.start(4, 9)
+        self.assertEqual(repo.calls, [])
+        self.assertIs(coordinator.machine.state, RoundState.READY)
+
+    def test_start_and_draw(self):
+        coordinator, auth, repo = self.make_coordinator()
+        self.reach_drawing(coordinator)
+        result = coordinator.execute_draw(12)
+        self.assertFalse(result.round_finished)
+        self.assertEqual(coordinator.round_id, 73)
+        self.assertEqual(len(auth.calls), 1)
+        self.assertEqual([c[0] for c in repo.calls], ["prepare", "draw"])
+
+    def test_pause_resume_cancel(self):
+        coordinator, _, repo = self.make_coordinator()
+        self.reach_drawing(coordinator)
+        coordinator.pause()
+        self.assertIs(coordinator.machine.state, RoundState.PAUSED)
+        coordinator.resume()
+        self.assertIs(coordinator.machine.state, RoundState.DRAWING)
+        coordinator.cancel()
+        self.assertIs(coordinator.machine.state, RoundState.FINISHED)
+        self.assertEqual([c[0] for c in repo.calls], ["prepare", "pause", "resume", "cancel"])
+
+    def test_pause_before_drawing_has_no_side_effect(self):
+        coordinator, _, repo = self.make_coordinator()
+        with self.assertRaises(RuntimeError):
+            coordinator.pause()
+        self.assertEqual(repo.calls, [])
+
+    def test_prepare_failure_moves_to_error(self):
+        coordinator, _, _ = self.make_coordinator(repository=FakeRepository(prepare_error=RuntimeError("offline")))
+        with self.assertRaises(RuntimeError):
+            coordinator.start(4, 9)
+        self.assertIs(coordinator.machine.state, RoundState.ERROR)
+
+    def test_finished_draw_finalizes(self):
+        result = DrawResult(2, 0, "synthetic-card", True)
+        coordinator, _, repo = self.make_coordinator(repository=FakeRepository(draw_result=result))
+        self.reach_drawing(coordinator)
+        coordinator.execute_draw(33)
+        self.assertIs(coordinator.machine.state, RoundState.FINISHED)
+        self.assertEqual(repo.calls[-1], ("finalize", 73))
+
+    def test_finalize_failure_is_not_reported_as_finished(self):
+        result = DrawResult(2, 0, "synthetic-card", True)
+        repo = FakeRepository(draw_result=result, finalize_error=RuntimeError("finalize failed"))
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+        with self.assertRaises(RuntimeError):
+            coordinator.execute_draw(33)
+        self.assertIs(coordinator.machine.state, RoundState.ERROR)
+
+
+if __name__ == "__main__":
+    unittest.main()
