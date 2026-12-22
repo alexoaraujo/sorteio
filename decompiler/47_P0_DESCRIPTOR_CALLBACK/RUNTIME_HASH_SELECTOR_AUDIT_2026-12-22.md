@@ -152,3 +152,14 @@ O primeiro produtor foi aprofundado: `660327D8` lê o cursor `[ESI+14h]` e o buf
 Para o segundo produtor, `66062D15` calcula bucket por `66008BF0`, compara chaves via `66008D09`, percorre nós pelo campo inicial e retorna o nó correspondente ou nulo. O chamador usa o campo `+0Ch` do nó como EBX/arg5. Um caminho alternativo carrega o mesmo deslocamento a partir de objeto obtido pelos helpers `6605C240`/`6605C3AC`; não foi provada equivalência do payload.
 
 O validador fixa bytes dos pontos-chave e interrompe a análise na fronteira semântica: não atribui tipo ao registro serializado, não nomeia a entrada da tabela, não afirma identidade com `child+74h` e não conclui qual objeto recebe callback `+14h`.
+
+## Revisão adicional — xrefs absolutas da tabela do seletor (22/12/2026)
+
+O validador v37 agora registra todas as referências absolutas ao endereço-base candidato `0x66031F20` e salva os bytes de contexto. O readback do run `51127489589` (success), artefato `sorteio-descriptor-provenance-v37`, confirma:
+
+- Uma referência absoluta ao endereço-base, no site de operando `0x66032834`.
+- Contexto de bytes: `741f0fb6c18d0445201f03668b4d185f`.
+- A referência corresponde ao cálculo de endereço após a leitura do byte seletor no helper `0x660327D8`.
+- O relatório continua registrando 44 WORDs `0..43`, o byte zero separador em `0x66031F78` e início candidato de código em `0x66031F79`.
+
+A busca de xrefs absolutas é um inventário, não prova exaustiva de referências calculadas/indiretas nem prova de validação upstream. O leitor ainda não contém comparação superior com `0x2B`; o domínio alcançável do byte serializado continua aberto. O artefato do run tem SHA-256 `13fbc3b3e73c3a2a5495dd4e150feb5c19eb692b47aecdc45797f0cee6638cb2`.
