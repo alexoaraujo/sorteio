@@ -143,3 +143,14 @@ O rastreamento do loop nativo de Sorteado (VA 1100CB30–1100D3B6) fecha o mapa 
 A máscara é um Integer VB6 assinado de 16 bits, preservado no contrato TypeLib. A regra de bits pode ser implementada sem inferir premiação: é somente a representação de flags visuais fornecida ao OCX. A contagem de quatro/cinco é evidência de destaque visual do grupo, não prova de regra de prêmio ou validação de vencedor.
 
 **Resultado:** a ordem dos 15 bits e o limiar 4/5 estão comprovados pelo listing nativo. O estado lógico pode ser exposto no modelo Python como posições selecionadas e grupos visualmente armados; a reprodução exata de cores/backstyle permanece pendente de validação Windows.
+
+## 24. Transição de estado de ctrlPainel.Bola
+
+O dump nativo de Bola (VA 1100B230–1100B61F) permite distinguir o comportamento do argumento Boolean:
+
+- Com p_Fl_Sorteada=True: obtém o Label do número recebido e aplica a cor armazenada em [UserControl+0x5C] (CorUltimaSorteada). Se o índice anterior em [UserControl+0x8C] for diferente de zero, obtém o Label anterior e aplica a cor de [UserControl+0x3C] (CorSorteada). Ao final, grava o número recebido em [UserControl+0x8C].
+- Com p_Fl_Sorteada=False: obtém somente o Label do número informado e aplica a cor de [UserControl+0x7C] (CorNaoSorteada). O ramo não atualiza o índice de última bola em [UserControl+0x8C].
+- ZeraPainel percorre os 90 Labels, restaura ForeColor/BackStyle e zera o índice de última bola; os captions numéricos são preservados.
+- No host frmSorteioRandomico, CorSorteada e CorUltimaSorteada são ambas configuradas como FFFFFF, enquanto CorNaoSorteada é C0C0C0. Portanto, a distinção entre bola corrente e bolas anteriores fica visualmente oculta nessa configuração específica, embora permaneça no estado interno do controle.
+
+O modelo Python pode manter o conjunto de números atualmente destacados e o ponteiro da última bola. Uma chamada False remove apenas o destaque daquele número sem alterar o ponteiro de última bola; o reset remove todos os destaques e zera o ponteiro. Essa modelagem descreve estado visual, não regras de sorteio ou premiação.
