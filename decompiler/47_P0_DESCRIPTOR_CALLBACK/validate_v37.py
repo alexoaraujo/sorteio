@@ -72,6 +72,8 @@ def bounded_cfg_listing(image, start, end, stop_at=None, instruction_budget=512)
                 edges.append({"from": base.hx(ins.address), "to": base.hx(successor)})
             if stop_at is not None and ins.address == stop_at:
                 break
+            if ins.group(cs.CS_GRP_RET) or ins.mnemonic.startswith("ret") or ins.mnemonic in ("int3", "ud2"):
+                break
             if ins.group(cs.CS_GRP_JUMP):
                 for successor in reversed(successors):
                     if successor not in seen:
