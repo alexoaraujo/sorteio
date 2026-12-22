@@ -69,3 +69,36 @@ def test_panel_rejects_invalid_ball_numbers(number):
 def test_ticket_rejects_mask_outside_vb6_integer_range(mask):
     with pytest.raises(ValueError):
         TicketState(mask=mask)
+
+
+
+def test_ticket_mask_bits_follow_the_fifteen_label_order():
+    mask = (1 << 0) | (1 << 4) | (1 << 5) | (1 << 14)
+    ticket = TicketState(mask=mask)
+    expected = tuple(i in {0, 4, 5, 14} for i in range(15))
+    assert ticket.selected_positions == expected
+
+
+def test_ticket_group_is_armed_at_four_marked_positions():
+    ticket = TicketState(mask=(1 << 0) | (1 << 1) | (1 << 2) | (1 << 3))
+    assert ticket.armed_groups == (True, False, False)
+    assert ticket.armed_positions == (False, False, False, False, True) + (False,) * 10
+
+
+def test_ticket_group_with_three_marked_positions_is_not_armed():
+    ticket = TicketState(mask=(1 << 0) | (1 << 1) | (1 << 2))
+    assert ticket.armed_groups == (False, False, False)
+    assert not any(ticket.armed_positions)
+
+
+def test_ticket_all_fifteen_bits_arm_all_groups_without_remaining_cells():
+    ticket = TicketState(mask=0x7FFF)
+    assert ticket.armed_groups == (True, True, True)
+    assert not any(ticket.armed_positions)
+
+
+def test_negative_integer_mask_uses_vb6_signed_bit_pattern():
+    ticket = TicketState(mask=-1)
+    assert all(ticket.selected_positions)
+    assert ticket.armed_groups == (True, True, True)
+    assert not any(ticket.armed_positions)
