@@ -87,3 +87,14 @@ A varredura de chamadas rel32 encontrou um chamador direto em `0x66003D32`; não
 - O listing confirmou `PUSH EBX` em `66004838`, `XOR EBX,EBX` em `66004839`, chamada IAT `GetUserDefaultLCID` em `66004848` e `TEST EBX,EBX` em `66004879`.
 
 Conclusão limitada: no caminho direto observado, EBX é zerado antes do teste e a variante A é selecionada. O resultado não exclui outras invocações indiretas nem demonstra comportamento de toda sessão runtime.
+
+
+## CI final do head 47b87e0 — 22/12/2026
+
+- Run `51009909073`: **success**.
+- Head: `47b87e0e8db5720f153030cf08a107ceca671951`.
+- Artefato: `sorteio-descriptor-provenance-v37`, ID `17526477311`.
+- SHA-256 do ZIP: `e39ee2283e0870b88b20079b1164c2ba8303215691ffb265b87a1b0a840fdcde`.
+- Readback de `report_v37.json`: PASS; confirmou 19 referências ao slot, 17 chamadas indiretas, entrada candidata `66004838`, chamador rel32 `66003D32`, owner CFG `66003A8C`, zeragem de EBX e teste em `66004879`.
+
+A validação continua restrita ao analisador estático e à consistência dos artefatos; não executa a DLL nem prova comportamento runtime.
