@@ -128,7 +128,7 @@ def main():
         ],
     }
     (out / "report_v37.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_RUNTIME_HASH_SELECTOR_V37 " + json.dumps(report, sort_keys=True))
     print("P0_REPORT_V37 " + str(out / "report_v37.json"))
