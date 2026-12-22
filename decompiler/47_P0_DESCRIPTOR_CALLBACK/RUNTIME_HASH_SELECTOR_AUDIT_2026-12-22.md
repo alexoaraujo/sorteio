@@ -209,3 +209,15 @@ O analisador agora fixa por bytes a chamada do lookup, o armazenamento do retorn
 **Conclusão limitada:** o segundo arg5 não provém de uma única fonte uniforme. O chamador primeiro tenta um lookup de hash; em um ramo alternativo, chama helpers recebendo por referência o endereço do local [EBP-0Ch]. Ambos os caminhos posteriormente leem o campo +0Ch do objeto apontado e encaminham o valor em EBX. A igualdade de deslocamento e o uso do mesmo local não provam equivalência dos objetos, payload ou semântica dos helpers. Não há identidade demonstrada com child+74h ou com o receptor do callback +14h.
 
 CI: run 51136421333, job 157920388526, conclusão success. O artefato sorteio-descriptor-provenance-v37 (ID 17580526363) foi produzido; SHA-256 do ZIP: 55af95d0db5c7c93ffb7e6866858290eb208e0111a24dec0faa3cabfb9a308c4. O run valida o analisador estático v42 e seus asserts de bytes/CFG, não execução dinâmica nem equivalência dos helpers.
+
+
+## Readback CI da revisão v43
+
+- Run 51136679463, job 157921284587: success.
+- Head analisado: f1870fc8d28460c66311d4c7b9f2e83c2da5c564.
+- O relatório JSON confirma CFG de 157 instruções/172 arestas, chegada ao callsite 6605AC87 e orçamento não esgotado.
+- Xrefs diretas: 66062D15 em nove callsites; 6605C240 em dois; 6605C3AC em um.
+- O JSON confirma a captura do retorno de 66062D15 em [EBP-0Ch], o ramo de load EBX=[EAX+0Ch] e os dois callsites que passam o endereço de [EBP-0Ch] aos helpers alternativos.
+- Artefato 17581545016; SHA-256 do ZIP: d50c0f89f61799dc7f02ad1c8353e149c8e50b4014aa4a6fc3c236f2b64df159.
+
+Runs de documentação posteriores: 51136717162 e 51136744235 também concluíram success nos commits que atualizaram o relatório e o README. A aprovação valida o analisador estático e as asserções de bytes/CFG; não executa os helpers nem resolve a semântica dos objetos.
