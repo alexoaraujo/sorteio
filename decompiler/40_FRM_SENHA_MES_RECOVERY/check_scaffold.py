@@ -159,7 +159,7 @@ checks = {
     "runtime format helper explicitly keeps scaffold non-authenticating": all(
         token in format_helper_audit for token in (
             "smNotConfigured", "não há composição de credencial validada",
-            "Não foi observado"
+            "não foi observado"
         )
     ),
     "test matrix covers state metadata": all(
