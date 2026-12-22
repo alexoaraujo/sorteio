@@ -86,3 +86,21 @@ def test_insert_failure_propagates_without_claiming_rollback():
     assert repo.operations[0] == ("delete", t, t + timedelta(minutes=5))
     assert repo.operations[1] == ("insert", t)
     assert [r.vl_cartela for r in repo.registros] == [77]
+
+
+
+def test_delete_failure_propagates_and_prevents_inserts():
+    class FailingDeleteRepository(InMemoryProgramacaoRepository):
+        def delete_interval(self, inicio, fim):
+            self.operations.append(("delete_attempt", inicio, fim))
+            raise RuntimeError("synthetic delete failure")
+
+    t = datetime(2026, 12, 21, 10)
+    repo = FailingDeleteRepository([row(t)])
+    with pytest.raises(RuntimeError, match="synthetic delete failure"):
+        ProgramacaoService(repo).atualizar_intervalo(
+            [row(t, 77)], t, t, confirmado=True
+        )
+
+    assert repo.operations == [("delete_attempt", t, t)]
+    assert [r.vl_cartela for r in repo.registros] == [1]
