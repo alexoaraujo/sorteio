@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 import pytest
-from python_qt.programacao import Programacao, avaliar_inconsistencias, diferenca_inconsistente, dentro_do_periodo, proximo_horario, substituir_intervalo, validar_quantidade_bolas
+from python_qt.programacao import Programacao, avaliar_inconsistencias, diferenca_inconsistente, dentro_do_periodo, proximo_horario, substituir_intervalo, validar_quantidade_bolas, vb6_val
 
 def item(data, **kw):
     d = dict(vl_cartela=1, vl_serie=2, vl_linha=3, vl_bingo=4, qt_bola_maxima=90, tipo_serie=1, qt_cart_jogador=1, tipo_rodada=1)
@@ -27,7 +27,7 @@ def test_periodo_inclusivo_e_dateadd():
 def test_faixa_inclusiva(v):
     assert validar_quantidade_bolas(v) == int(v)
 
-@pytest.mark.parametrize("v", [14, 91, "abc", "15xyz"])
+@pytest.mark.parametrize("v", [14, 91, "abc", "90.1"])
 def test_conversao_estrita_pendente_vb6_val(v):
     with pytest.raises(ValueError):
         validar_quantidade_bolas(v)
@@ -38,3 +38,12 @@ def test_substituicao_intervalo_inclusivo():
     new = [item(t + timedelta(minutes=5), vl_cartela=99)]
     got = substituir_intervalo(old, new, t + timedelta(minutes=5), t + timedelta(minutes=10))
     assert [x.vl_cartela for x in got] == [1, 99]
+
+@pytest.mark.parametrize(("raw", "expected"), [("15xyz", 15.0), ("  +15.5abc", 15.5), ("&H10", 16.0), ("&O20", 16.0), ("1,5", 1.0), ("abc", 0.0)])
+def test_vb6_val_prefix_semantics(raw, expected):
+    assert vb6_val(raw) == expected
+
+
+def test_ball_limit_accepts_vb6_val_numeric_prefix():
+    assert validar_quantidade_bolas("15xyz") == 15.0
+    assert validar_quantidade_bolas("90.0resto") == 90.0
