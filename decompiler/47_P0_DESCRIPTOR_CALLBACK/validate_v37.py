@@ -57,12 +57,12 @@ def main():
         "85dbc70538ec10669d3d0666750ac70538ec10660e490066"
     )
     assert selector == expected_selector, selector.hex()
-    assert rt.read_raw(0x66004836, 3) == bytes.fromhex("5333db")
-    assert rt.read_raw(0x66004846, 6) == bytes.fromhex("ff15e8110066")
-    assert rt.read_raw(0x66004877, 2) == bytes.fromhex("85db")
-    hash_selector_initializer = linear_listing(rt, 0x66004836, 0x6600490E)
-    selector_initializer_callers = base.raw_call_xrefs(rt, [0x66004836]).get(base.hx(0x66004836), [])
-    selector_initializer_refs = base.raw_refs(rt, 0x66004836)
+    assert rt.read_raw(0x66004838, 3) == bytes.fromhex("5333db")
+    assert rt.read_raw(0x66004848, 6) == bytes.fromhex("ff15e8110066")
+    assert rt.read_raw(0x66004879, 2) == bytes.fromhex("85db")
+    hash_selector_initializer = linear_listing(rt, 0x66004838, 0x6600490E)
+    selector_initializer_callers = base.raw_call_xrefs(rt, [0x66004838]).get(base.hx(0x66004838), [])
+    selector_initializer_refs = base.raw_refs(rt, 0x66004838)
     hash_a = linear_listing(rt, 0x6600490E, 0x66004934)
     hash_b = linear_listing(rt, 0x66063D9D, 0x66063DE0)
     hash_b_special_path = linear_listing(rt, 0x66063DD4, 0x66063DE5)
@@ -116,8 +116,8 @@ def main():
             "listing": hash_selector_initializer,
             "direct_rel32_callers": selector_initializer_callers,
             "absolute_reference_sites": selector_initializer_refs,
-            "entry_register_setup": "PUSH EBX; XOR EBX,EBX at 66004836..66004838",
-            "ebx_test": "TEST EBX,EBX at 66004877",
+            "entry_register_setup": "PUSH EBX; XOR EBX,EBX at 66004838..6600483A",
+            "ebx_test": "TEST EBX,EBX at 66004879",
             "intervening_call": "IAT call at 66004846; prior v36 IAT audit maps 660011E8 to KERNEL32!GetUserDefaultLCID, whose Win32 x86 ABI preserves EBX",
             "interpretation": "the ordinary sequential initializer path reaches the selector with EBX zero; no direct rel32 caller to the fragment entry was found, so indirect entry/reachability and alternate paths remain open",
         },
