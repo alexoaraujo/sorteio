@@ -228,13 +228,25 @@ O slot 0 (`0x66009BF6`) é chamado pelo alocador `0x660099B4` para inicializar o
 
 No caller descriptor-adjacent `0x66032196`, o ponteiro de saída do alocador fica no slot `[EBP+14h]` e é encaminhado a `0x6600C9B4` e `0x660329D1`; o fluxo também consulta/atualiza `[EBX+80h]`. Ainda não há prova de que `[EBX+80h]` seja o campo `child+74h`: é necessário rastrear a origem/base de EBX e os contratos desses helpers.
 
-## v57 — rastreamento dos helpers pós-alocação
+## v57 — helpers pós-alocação e origem de EBX
 
-O validador `validate_v57.py` vai examinar `0x6600C9B4`, `0x660329D1`, `0x66007FC4` e os três chamadores de `0x66032156`, para acompanhar o ponteiro de saída e determinar a base do campo `[EBX+80h]`. CI/readback v57 pendente.
+- Run `51199149520`: auditoria e upload concluídos com sucesso.
+- Artefato `17607081477`, SHA-256 `08142e04d7bc9ee5715382af30529e747a417e716824dddc016fa4e6a00db34a`.
+- ZIP e `report_v57.json` baixados e parseados localmente.
+
+O helper `0x66007FC4` aloca `0x434` bytes com `HeapAlloc`, flags `0x8`, guarda um argumento em `[obj+400h]` e zera campos `+424h`, `+428h`, `+42Ch`. No caminho descriptor-adjacent, seu retorno é gravado em `[EBX+80h]`. É uma estrutura diferente do objeto IDispatch de `0x104` bytes; não atribuir a mesma identidade.
+
+`0x6600C9B4` manipula flags do objeto recebido (`[ESI+20h]`, `[ESI+21h]`) e executa chamadas auxiliares; seu contrato semântico ainda não foi nomeado. `0x660329D1` recebe quatro argumentos, consulta `[ESI+A0h]`, chama `0x66032BBD`/`0x66032C79` e grava resultados em offsets como `ESI+148h`.
+
+Os chamadores diretos de `0x66032156` são `0x6604E7B3`, `0x660647DC` e `0x660685DA`. No chamador delimitado `0x66068595`, `EDI=ECX`, `EAX=[EDI+30h]` e o segundo argumento encaminhado a `0x66032156` é `[EAX+58h]`; esse valor torna-se EBX em `0x66032196`. Assim, `[EBX+80h]` é um campo de um objeto apontado por `[EAX+58h]`, não uma referência direta a `[EAX+74h]`. A equivalência com `child+74h` continua não provada.
+
+## v58 — origem do objeto pai e comparação de offsets
+
+O validador `validate_v58.py` vai rastrear o objeto em `[EDI+30h]`, o ponteiro em `[EAX+58h]` e referências ao offset `+74h` nos métodos relacionados, para estabelecer ou descartar a relação com `child+74h`. CI/readback v58 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -247,7 +259,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v56 validados, com artefatos inspecionados; v57 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v57 validados, com artefatos inspecionados; v58 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
