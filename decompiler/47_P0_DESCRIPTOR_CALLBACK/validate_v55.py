@@ -33,9 +33,14 @@ def resolve_call_iats(image, rows):
             for value in re.findall(r"0x([0-9a-fA-F]{8})", row["op_str"]):
                 address = int(value, 16)
                 if 0x66000000 <= address <= 0x6601FFFF:
-                    addresses.add(address)
+                    try:
+                        imported = base.import_at(image, address)
+                    except ValueError:
+                        imported = None
+                    if imported:
+                        addresses.add(address)
     return {
-        base.hx(address): list(base.import_at(image, address)) if base.import_at(image, address) else None
+        base.hx(address): list(base.import_at(image, address))
         for address in sorted(addresses)
     }
 
