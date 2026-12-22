@@ -36,3 +36,27 @@ def test_status_rodada_integer_is_preserved(value):
 def test_status_rodada_rejects_non_sql_integer_shapes(value):
     with pytest.raises(TypeError):
         status_rodada_to_legacy_long(value)
+
+
+def test_pause_empty_recordset_has_no_row_and_does_not_invent_values():
+    from python_qt.ado_results import pause_row_values
+
+    assert pause_row_values(EmptyRecordset()) is None
+
+
+def test_pause_row_preserves_nullable_raw_fields_without_conversion():
+    from python_qt.ado_results import PauseRowValues, pause_row_values
+
+    assert pause_row_values(
+        RecordsetRow({"UsuPausa": None, "Dt_Pausa": None})
+    ) == PauseRowValues(user=None, paused_at=None)
+    assert pause_row_values(
+        RecordsetRow({"UsuPausa": "operador", "Dt_Pausa": "2026-12-22"})
+    ) == PauseRowValues(user="operador", paused_at="2026-12-22")
+
+
+def test_pause_projection_does_not_treat_missing_fields_as_null():
+    from python_qt.ado_results import pause_row_values
+
+    with pytest.raises(KeyError):
+        pause_row_values(RecordsetRow({"UsuPausa": "operador"}))
