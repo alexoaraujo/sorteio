@@ -353,3 +353,33 @@ O grafo DE_CALL_GRAPH.csv registra chamadas para 004BA3C0 nos blocos 004B2610, 0
 - Não substituir o operador VB6 And por and Python sem reproduzir a avaliação de ambos os operandos e a conversão Variant/Null.
 - Não acrescentar guarda EOF inexistente no binário; representar separadamente a possibilidade de falha no acesso COM quando o Recordset não tem linha.
 - A próxima subetapa é seguir as definições de arg_C nos quatro callsites e mapear os ramos 004BAE5E e 004BB214 até as saídas do consumidor. Isso fechará a semântica de negócio sem extrapolar o predicado técnico já recuperado.
+
+
+## 22. Origem de arg_C nos quatro callsites de IniciaRodada
+
+Foi seguido o valor efetivamente apontado pelo segundo argumento até suas definições nos chamadores, sem atribuir um nome de domínio global ao parâmetro.
+
+| Callsite | Chamador | Local passado como arg_C | Definição observada |
+|---|---|---|---|
+| 004B35C3 | 004B2610 | [EBP-24] | WORD zero escrito em 004B358B |
+| 004B959A | 004B8C80 (tmrIniSorteio_Timer) | [EBP-F4] | valor produzido em 004B9540 e mantido após a chamada de atualização de Programacao em 004B9558 |
+| 004B9F7B | 004B9E10 | [EBP-C0] | WORD zero escrito em 004B9F64 |
+| 004D348C | 004D1D50 | [EBP-C8] | WORD zero escrito em 004D346C |
+
+### Caso especial do timer de início
+
+No chamador tmrIniSorteio_Timer:
+
+1. 004B953B carrega o literal 2 em ECX.
+2. 004B9540 chama MSVBVM60!__vbaI2I4; o resultado é guardado em [EBP-F4] em 004B9546.
+3. 004B9558 chama 004A3230, passando a data local e o valor de [EBP-F4].
+4. 004A3230 é o procedimento de atualização da programação: seu corpo configura o texto UPDATE Programacao SET Situacao = ? WHERE Data = ?, atribui arg_C ao parâmetro Situacao e arg_8 ao parâmetro Data.
+5. 004B959A passa o endereço de [EBP-F4] como arg_C para IniciaRodada.
+
+Assim, nesse callsite específico, o valor de arg_C é 2, associado ao valor enviado ao parâmetro Situacao da programação. Isso é evidência de fluxo de dados, não autorização para renomear o argumento em todos os contextos.
+
+Nos outros três callsites listados, o valor passado é zero. Logo, a origem de arg_C varia conforme o chamador: três chamadas passam zero; o timer passa o valor 2 que acabou de usar na atualização de Situacao. A expressão recuperada continua sendo (Not arg_C) And (ID_Rodada retornado = Me.ID_Rodada). Não converter ainda o primeiro termo em um Boolean Python: o argumento é um WORD ByRef e o runtime aplica a operação Variant/Not e a combinação VB6. Para os valores concretos 0 e 2, a operação bitwise Not em inteiro VB6 resulta em valores não zero, mas a coerção Variant e o tratamento de Null/erro continuam pertencendo ao contrato do runtime.
+
+### Efeito para a reconstrução
+
+O parâmetro não é um simples sinalizador Boolean uniforme em todos os callsites. A implementação não deve tipá-lo como bool nem atribuir-lhe nomes como retomada/cancelamento sem análise adicional. O contrato recuperado deve manter o valor integral original e o contexto do chamador. Nenhum arquivo .py foi alterado nesta subetapa porque converter esse WORD em bool perderia informação e poderia alterar o comportamento VB6.
