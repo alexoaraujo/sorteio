@@ -163,3 +163,15 @@ O validador v37 agora registra todas as referências absolutas ao endereço-base
 - O relatório continua registrando 44 WORDs `0..43`, o byte zero separador em `0x66031F78` e início candidato de código em `0x66031F79`.
 
 A busca de xrefs absolutas é um inventário, não prova exaustiva de referências calculadas/indiretas nem prova de validação upstream. O leitor ainda não contém comparação superior com `0x2B`; o domínio alcançável do byte serializado continua aberto. O artefato do run tem SHA-256 `13fbc3b3e73c3a2a5495dd4e150feb5c19eb692b47aecdc45797f0cee6638cb2`.
+
+## Revisão adicional — helper compartilhado antes do leitor serializado (22/12/2026)
+
+A revisão do alvo `0x660549E8` evita classificá-lo como construtor: o CFG intraprocedural limitado registra 75 instruções e 83 arestas, e o inventário encontra 25 CALLs diretos no módulo. O helper acessa campos em offsets `+0x04`, `+0x10`, `+0x14`, `+0x18`, `+0x20` e `+0x22` do objeto recebido, com ramificações e uma chamada indireta pela IAT em `0x66054A81`; os nomes/semântica desses campos e do destino IAT não são atribuídos nesta revisão.
+
+Dois callsites se relacionam diretamente com o leitor `0x660327D8`:
+- `0x66032624`: `PUSH EBX` em `0x6603261D` antes do helper; depois `PUSH EBX` em `0x66032639` como argumento 2 do leitor chamado em `0x6603263D`.
+- `0x6603271B`: `PUSH EBX` em `0x6603271A` antes do helper; depois `PUSH EBX` em `0x66032731` como argumento 2 do leitor chamado em `0x66032735`.
+
+O helper preserva EBX no próprio prólogo/epílogo (`PUSH EBX` em `0x660549EE` e `POP EBX` em `0x66054A66`). Portanto, nesses dois contextos o mesmo valor de registrador é encaminhado ao helper e em seguida ao leitor. Isso não prova que `0x660549E8` construa o objeto, não classifica os campos, não demonstra alias com o terceiro callsite `0x660328FF` e não fecha o domínio do seletor `0..43`.
+
+Readback do run `51130852812` (success) validou as novas asserções de bytes e CFG. A análise continua estática, limitada e sem execução de PE/COM.
