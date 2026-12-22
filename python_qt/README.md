@@ -72,7 +72,7 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 
 ## Controles ActiveX próprios
 
-`ACTIVE_X_CONTROL_AUDIT.md` registra os contratos TypeLib e o comportamento visual estático recuperado de `ctrlCartela15.ocx` (Bilhete) e `ctrlPainel.ocx` (painel de 90 bolas). Os controles ainda não foram reimplementados em Qt nem validados dinamicamente; a auditoria separa comportamento visual de regras de premiação.
+`ACTIVE_X_CONTROL_AUDIT.md` registra os contratos TypeLib e o comportamento visual estático recuperado de `ctrlCartela15.ocx` (Bilhete) e `ctrlPainel.ocx` (painel de 90 bolas). A camada Qt foi implementada em `qt/active_x_widgets.py` e composta em `qt/sorteio_controls.py`, com testes offscreen no CI. Isso valida o port visual estrutural em Linux, mas não substitui a comparação dinâmica com os OCXs originais em Windows x86; a auditoria separa comportamento visual de regras de premiação.
 
 
 ## Estado puro dos controles ActiveX
