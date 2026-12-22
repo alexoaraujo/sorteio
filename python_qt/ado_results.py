@@ -67,3 +67,44 @@ def pause_row_values(result: RecordsetResult) -> PauseRowValues | None:
         user=result.field("UsuPausa"),
         paused_at=result.field("Dt_Pausa"),
     )
+
+
+@dataclass(frozen=True, slots=True)
+class CurrentRoundRowValues:
+    """Raw fields projected by rsInfoRodadaAtual; no defaults or coercions."""
+
+    round_id: object
+    round_code: object
+    started_at: object
+    round_type: object
+    status: object
+    line_value: object
+    bingo_value: object
+    start_delay: object
+    sale_end_delay: object
+
+
+def current_round_row_values(
+    result: RecordsetResult,
+) -> CurrentRoundRowValues | None:
+    """Project rsInfoRodadaAtual while preserving EOF, NULL and raw types.
+
+    The recovered TOP 1 query may return no row. This helper deliberately does
+    not interpret "current" as active, invent an ID, or coerce Date/Currency/
+    status values. Consumer policy remains outside this data projection.
+    """
+    if isinstance(result, EmptyRecordset):
+        return None
+    if not isinstance(result, RecordsetRow):
+        raise TypeError("result must be EmptyRecordset or RecordsetRow")
+    return CurrentRoundRowValues(
+        round_id=result.field("ID_Rodada"),
+        round_code=result.field("Cd_Rodada"),
+        started_at=result.field("Dt_IniRodada"),
+        round_type=result.field("TipoRodada"),
+        status=result.field("StatusRodada"),
+        line_value=result.field("Vl_Linha"),
+        bingo_value=result.field("Vl_Bingo"),
+        start_delay=result.field("Tempo_Ini_Rodada"),
+        sale_end_delay=result.field("Tempo_Fim_Venda"),
+    )
