@@ -67,11 +67,16 @@ O cruzamento de IATs v40 identificou:
 
 ## v41 — crosswalk dos exports OLEAUT32
 
-O validador `validate_v41.py` foi adicionado para cruzar os ordinais acima com os nomes exportados pelo `OLEAUT32.DLL` versionado no repositório. O workflow foi atualizado para executar v41. O CI do commit mais recente ainda precisa ser consultado; não marcar o crosswalk como aprovado antes do readback do artefato.
+- Run `51194781270`: sucesso em todas as etapas.
+- Artefato `17604981494`, SHA-256 `4a4683965edd692735a5ecd30861c9af0af694e857775c7efdee9c1b190d6a5d`.
+- ZIP e `report_v41.json` baixados e parseados localmente.
+- SHA-256 do `OLEAUT32.DLL` versionado: `baeb2f7c1b8be56738d34e1d1ddf8e0eebd3a633215dc1575e14656be38b939d`.
+
+O crosswalk confirma ordinal 28 = `DispGetParam`, ordinal 8 = `VariantInit`, ordinal 9 = `VariantClear` e ordinal 7 = `SysStringLen`. Portanto, a identificação do produtor do BSTR como argumento de despacho COM está confirmada por IAT e export table do runtime versionado.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -84,7 +89,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39 e v40 validados; v41 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39, v40 e v41 validados, com artefatos inspecionados.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
