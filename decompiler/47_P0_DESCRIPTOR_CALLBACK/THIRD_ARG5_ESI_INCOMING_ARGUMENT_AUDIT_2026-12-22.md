@@ -127,3 +127,12 @@ Em 6605C68A–691, o chamador passa o valor de [EBP-4] e o valor de [EBP-10h] a 
 Isso sustenta apenas uma estrutura global de registros de pares e sua política de crescimento. Não atribuir nome de registro, finalidade de cache, ownership ou lifetime COM sem resolver 0x6600C194 e os consumidores do buffer.
 
 **Conclusão:** [EBP-4] está agora identificado como IClassFactory* produzido por CoGetClassObject; [EBP-8] é estruturalmente a saída de QueryInterface dessa fábrica. Esse é um avanço verificável na cadeia de objetos. Ainda não se prova que [EBP-8], o objeto de [EBP-0Ch], [ECX+24h] do terceiro produtor, child+74h e o receptor do callback +14h sejam a mesma interface/instância. Nenhum binário foi executado.
+
+
+## Readback do IID solicitado por QueryInterface
+
+O artefato PR do commit 345afd5b0f68fd19b15e30451019d25cecfc123d (run 51190644802; artefato 17603083746; SHA-256 cd1f9dc8615bd5487de7ed35d7c7921179e274ea3407dbf74149ec211c7060df) confirmou os 16 bytes no endereço 0x660307C0:
+
+8F B2 96 B1 B4 BA 1A 10 B6 9C 00 AA 00 34 1D 07
+
+A representação GUID little-endian é B196B28F-BAB4-101A-B69C-00AA00341D07. É um IID específico, distinto de IID_IClassFactory; nesta etapa não foi encontrado contrato/typelib que permita atribuir um nome ou métodos à interface. A origem de [EBP-8] está assim delimitada: é a saída de IUnknown::QueryInterface solicitando exatamente esse IID. Os dispatches +14h e +18h observados depois pertencem a essa interface consultada, mas seus nomes e assinaturas continuam em aberto.
