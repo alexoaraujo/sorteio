@@ -554,6 +554,7 @@ def main():
         "6606AEF7": 0x6606AEF7,
         "6605BA92": 0x6605BA92,
         "6605B952": 0x6605B952,
+        "6607009A": 0x6607009A,
     }
     object_helper_audits = {}
     for name, target in object_helper_targets.items():
@@ -646,6 +647,18 @@ def main():
     assert rt.read_raw(0x6605C78B, 3) == bytes.fromhex("ff5118")
     assert rt.read_raw(0x6605C7A2, 6) == bytes.fromhex("ff15e8190066")
 
+    hash_payload_entry_xrefs = base.raw_call_xrefs(rt, [0x6605AA98]).get(
+        base.hx(0x6605AA98), []
+    )
+    hash_payload_entry_callsite_contexts = []
+    for site_text in hash_payload_entry_xrefs:
+        site = int(site_text, 16)
+        hash_payload_entry_callsite_contexts.append({
+            "callsite": site_text,
+            "call_bytes": rt.read_raw(site, 5).hex(),
+            "window": linear_listing(rt, max(0x66000000, site - 0x20), site + 0x10),
+        })
+
     report = {
         "status": "PASS_BOUNDED_RUNTIME_HASH_SELECTOR_AUDIT",
         "source": {
@@ -698,6 +711,8 @@ def main():
         },
         "hash_payload_producer_audit": {
             "caller_entry": "6605AA98",
+            "caller_direct_call_xrefs": hash_payload_entry_xrefs,
+            "caller_direct_callsite_contexts": hash_payload_entry_callsite_contexts,
             "callsite": "6605AC87",
             "bounded_cfg": hash_payload_caller_cfg,
             "helper_targets": [base.hx(x) for x in hash_payload_helper_targets],
