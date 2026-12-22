@@ -213,6 +213,12 @@ def main():
             "confidence": "immediate memory provenance; relation to descriptor/child+74h unresolved",
         },
     ]
+    serialized_reader_cfg = bounded_cfg_listing(
+        rt, 0x660327D8, 0x66032880, instruction_budget=256
+    )
+    serialized_reader_call_xrefs = base.raw_call_xrefs(rt, [0x660327D8]).get(
+        base.hx(0x660327D8), []
+    )
     arg5_helper_details = {
         "serialized_reader_660327D8": {
             "stream_cursor": "[ESI+14h]",
@@ -363,6 +369,8 @@ def main():
             "chains": arg5_provenance_chains,
         },
         "arg5_helper_details": arg5_helper_details,
+        "serialized_reader_cfg": serialized_reader_cfg,
+        "serialized_reader_direct_call_xrefs": serialized_reader_call_xrefs,
         "serialized_selector_table": selector_table_summary,
         "hash_selector_initializer": {
             "entry_candidate": "66004838",
