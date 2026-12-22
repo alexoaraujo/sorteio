@@ -154,9 +154,31 @@ O TypeLib `MSDERUN_TYPELIB_ORIGINAL.json` atualmente catalogado não lista membr
 
 O validador `validate_v50.py` foi adicionado para decodificar o bloco a partir de `0x66009AAB` e inspecionar a tabela adjacente em `0x6601ACA0`. CI/readback v50 ainda pendente.
 
+## v50 — bloco instalador e interfaces adjacentes
+
+- Run `51197070826`: sucesso em todas as etapas.
+- Artefato `17606371033`, SHA-256 `c5c3e748bdd91e4645c87d54803290fa81052dc3c99c06970bd1f5de11f02ccf`.
+- ZIP e `report_v50.json` baixados e parseados localmente.
+
+O bloco em `0x66009AAB` grava a vtable IDispatch candidata em `[EDI]` e `0x6601ACA0` em `[EDI+4]`. Também grava tabelas em `ESI+0xDC`, `ESI`, `ESI+4`, `ESI+0C`, `ESI+10`, `ESI+14`, `ESI+18` e `ESI+1C`; uma tabela adicional em `ESI+0x78` aparece imediatamente antes. A tabela `0x6601ACA0` tem layout distinto e permanece sem classificação semântica.
+
+## v51 — entrada do construtor e relação EDI/ESI
+
+- Run `51197292144`: sucesso em todas as etapas.
+- Artefato `17606312496`, SHA-256 `4c1e71682cd9f525b2caedf15821ab79080be2d075e2f6cc64832220da46b9d2`.
+- ZIP e `report_v51.json` baixados e parseados localmente.
+
+A sequência coerente inicia em `0x66009A5E`: `PUSH ESI; PUSH EDI; MOV ESI,ECX; CALL 0x66009740`; inicializa campos do objeto; em `0x66009A82` executa `LEA EDI,[ESI+84h]`; passa EDI em ECX ao helper `0x66009740`; instala `0x6601ACB0` em `[EDI]` e `0x6601ACA0` em `[EDI+4]`; retorna `EAX=ESI` e restaura EDI/ESI. A relação `EDI=ESI+84h` coincide exatamente com o ajuste inverso `this-84h` em `0x660675C2`.
+
+Chamadores diretos conhecidos do construtor candidato: `0x660099FE`, `0x6604DE9C`, `0x660884E9` e `0x6608EB5F`. Isso sustenta que o `IDispatch::Invoke` examinado é uma interface em subobjeto do objeto inicializado por `0x66009A5E`. A identidade funcional do objeto e os contratos dos quatro chamadores continuam em análise.
+
+## v52 — proveniência dos quatro chamadores
+
+O validador `validate_v52.py` foi adicionado para capturar CFGs limitados, argumentos e o helper comum `0x66009740` em cada chamador do construtor. CI/readback v52 está pendente.
+
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -169,7 +191,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v49 validados, com artefatos inspecionados; v50 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v51 validados, com artefatos inspecionados; v52 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
