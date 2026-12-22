@@ -263,6 +263,21 @@ def main():
     hash_b_special_path = linear_listing(rt, 0x66063DD4, 0x66063DE5)
     selector_field = 0x661108B4
     selector_field_refs = base.raw_refs(rt, selector_field)
+    # Preserve all 256 selector-indexed WORDs as opaque values. Their semantics
+    # are deliberately not labeled as callbacks or descriptors.
+    selector_table_base = 0x66031F20
+    selector_table_raw = rt.read_raw(selector_table_base, 512)
+    assert len(selector_table_raw) == 512
+    selector_table_words = list(struct.unpack("<256H", selector_table_raw))
+    selector_table_summary = {
+        "base": base.hx(selector_table_base),
+        "entry_count": len(selector_table_words),
+        "entry_width_bytes": 2,
+        "raw_bytes": selector_table_raw.hex(),
+        "values_u16": selector_table_words,
+        "unique_value_count": len(set(selector_table_words)),
+        "interpretation": "opaque WORD values indexed by the serialized selector; target semantics and consumers unresolved",
+    }
     selector_field_contexts = []
     for site_text in selector_field_refs:
         site = int(site_text, 16)
@@ -319,6 +334,7 @@ def main():
             "chains": arg5_provenance_chains,
         },
         "arg5_helper_details": arg5_helper_details,
+        "serialized_selector_table": selector_table_summary,
         "hash_selector_initializer": {
             "entry_candidate": "66004838",
             "listing": hash_selector_initializer,
