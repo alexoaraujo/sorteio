@@ -115,3 +115,7 @@ O workflow `python-qt-tests.yml` agora instala pytest no job Qt e executa direta
 ### Contrato estrito do resultado de sorteio
 
 `RoundCoordinator.execute_draw()` exige que o repositório retorne uma instância de `DrawResult` e que `round_finished` seja Boolean estrito. Shape incorreto ou flag numérica leva a `ERROR` antes de qualquer finalização; falha de execução também leva a `ERROR` e não chama `finalize_round`. Os testes `test_repository_must_return_draw_result`, `test_draw_finished_flag_must_be_strict_boolean` e `test_draw_repository_failure_moves_to_error_without_finalization` cobrem esses limites. Isso valida a fronteira Python, não as coerções do provider ADO nem o comportamento da procedure.
+
+### Invariantes de `DrawResult`
+
+`DrawResult` agora valida seus campos na criação: `play_id` deve ser `None` ou inteiro positivo (Boolean não é aceito como inteiro); `players_to_complete` deve ser inteiro não negativo; `card_reference` deve ser texto ou `None`; `round_finished` deve ser Boolean estrito. Os testes cobrem valores negativos, Boolean disfarçado de inteiro, tipo inválido de referência e flag numérica, além do caso opcional válido. A validação impede que resultados estruturalmente inválidos atravessem a fronteira do domínio antes do coordenador.
