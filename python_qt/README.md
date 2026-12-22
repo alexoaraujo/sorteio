@@ -4,6 +4,8 @@ Pacote inicial de domínio, isolado da interface Qt e do banco real.
 
 - Programação: regras de intervalo, avanço temporal e inconsistência parcialmente traduzidas. O modelo também preserva `fl_habilitar_venda_antecipada: bool | None` como projeção nullable de `rsAcompProgramacao`; não é campo confirmado do formulário de edição.
 - Substituição: somente em memória; não executa SQL.
+
+- Compatibilidade temporal: a comparação `DateDiff("s")` conta fronteiras de segundo; o sentinela `CDate("00:00:00")` é a data OLE zero (30/12/1899), não qualquer meia-noite. Os testes cobrem essas distinções; a equivalência completa do runtime VB6 ainda depende de bancada diferencial.
 - Bolas: Fisher–Yates descendente recuperado estaticamente.
 - RNG Python: não equivale ao runtime VB6 Rnd/Randomize.
 - Validação 15..90: usa parser prefixal compatível com os casos relevantes de VB6 Val (decimal, sinal, expoente, &H e &O); requer ampliar a suíte diferencial antes de certificação total.
