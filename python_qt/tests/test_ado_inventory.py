@@ -8,6 +8,10 @@ class AdoInventoryTests(unittest.TestCase):
     def test_inventory_contains_sixteen_command_binders(self):
         self.assertEqual(len(ADO_COMMANDS), 16)
 
+    def test_all_command_kinds_are_typed_enum_values(self):
+        from python_qt.ado_inventory import CommandType
+        self.assertTrue(all(isinstance(command.command_type, CommandType) for command in ADO_COMMANDS))
+
     def test_parameterless_recordset_queries_are_present(self):
         for name in ("rsAcompProgramacao", "rsQtJogadorRodada", "rsInfoRodadaAtual"):
             with self.subTest(name=name):
