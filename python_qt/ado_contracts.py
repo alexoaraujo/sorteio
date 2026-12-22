@@ -7,6 +7,7 @@ from enum import Enum
 class Direction(Enum):
     INPUT = "input"
     OUTPUT = "output"
+    INPUT_OUTPUT = "input_output"
 
 
 @dataclass(frozen=True)
