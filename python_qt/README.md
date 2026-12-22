@@ -71,3 +71,8 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 ## Controles ActiveX próprios
 
 `ACTIVE_X_CONTROL_AUDIT.md` registra os contratos TypeLib e o comportamento visual estático recuperado de `ctrlCartela15.ocx` (Bilhete) e `ctrlPainel.ocx` (painel de 90 bolas). Os controles ainda não foram reimplementados em Qt nem validados dinamicamente; a auditoria separa comportamento visual de regras de premiação.
+
+
+## Estado puro dos controles ActiveX
+
+`active_x_state.py` fornece modelos sem dependências Qt/COM: `TicketState` preserva vetor de quinze strings, máscara Integer e título sem decodificar bits não comprovados; `BallPanelState` representa 90 legendas fixas e bola atual/anterior, com reset lógico. Os testes estão em `tests/test_active_x_state.py`. A camada visual Qt e a comparação com os OCXs em Windows ainda são etapas separadas.
