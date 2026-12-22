@@ -288,6 +288,16 @@ def main():
     # Bound the candidate table using the observed contiguous ordinal prefix and
     # preserve the following bytes as a separate code-boundary diagnostic.
     selector_table_base = 0x66031F20
+    # Inventory every absolute code/data reference to the candidate table base.
+    # This is a cross-reference inventory, not proof of the serialized byte's domain.
+    selector_table_base_refs = base.raw_refs(rt, selector_table_base)
+    selector_table_base_ref_contexts = [
+        {
+            "operand_site": site_text,
+            "surrounding_bytes": rt.read_raw(max(0x66000000, int(site_text, 16) - 8), 16).hex(),
+        }
+        for site_text in selector_table_base_refs
+    ]
     selector_table_raw = rt.read_raw(selector_table_base, 44 * 2)
     selector_table_words = list(struct.unpack("<44H", selector_table_raw))
     assert selector_table_words == list(range(44))
@@ -399,6 +409,12 @@ def main():
         "stream_advance_helper_listing": stream_advance_helper_listing,
         "stream_advance_helper_direct_call_xrefs": stream_advance_helper_call_xrefs,
         "serialized_selector_table": selector_table_summary,
+        "serialized_selector_table_base_xrefs": {
+            "scope": "absolute references to the table base; inventory only, not a proof of selector-domain validation",
+            "reference_count": len(selector_table_base_refs),
+            "operand_sites": selector_table_base_refs,
+            "contexts": selector_table_base_ref_contexts,
+        },
         "hash_selector_initializer": {
             "entry_candidate": "66004838",
             "listing": hash_selector_initializer,
