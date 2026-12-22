@@ -276,7 +276,18 @@ def main():
     selector_code_prefix = rt.read_raw(selector_code_start, 7)
     assert selector_code_prefix == bytes.fromhex("558bec518b450c")
     selector_code_listing = linear_listing(rt, selector_code_start, selector_code_start + 0xA0)
+    selector_code_cfg = bounded_cfg_listing(rt, selector_code_start, selector_code_start + 0x90, stop_at=0x66031FF7, instruction_budget=128)
     selector_code_call_xrefs = base.raw_call_xrefs(rt, [selector_code_start]).get(base.hx(selector_code_start), [])
+    selector_code_callsite_contexts = []
+    for site_text in selector_code_call_xrefs:
+        site = int(site_text, 16)
+        call_bytes = rt.read_raw(site, 5)
+        assert call_bytes[0] == 0xE8
+        selector_code_callsite_contexts.append({
+            "callsite": site_text,
+            "call_bytes": call_bytes.hex(),
+            "window": linear_listing(rt, site - 0x20, site + 0x10),
+        })
     selector_table_window = rt.read_raw(selector_table_base, 512)
     selector_table_summary = {
         "base": base.hx(selector_table_base),
@@ -290,7 +301,9 @@ def main():
         "candidate_code_start": base.hx(selector_code_start),
         "candidate_code_prefix": selector_code_prefix.hex(),
         "candidate_code_listing": selector_code_listing,
+        "candidate_code_cfg": selector_code_cfg,
         "candidate_code_direct_call_xrefs": selector_code_call_xrefs,
+        "candidate_code_callsite_contexts": selector_code_callsite_contexts,
         "diagnostic_512_byte_window_sha256": __import__("hashlib").sha256(selector_table_window).hexdigest(),
         "interpretation": "44 contiguous WORD identity ordinals are observed before a zero byte and an x86 function-prologue candidate; table extent is a candidate pending selector-domain proof, and selector values above 43 are not shown safe",
     }
