@@ -1,4 +1,4 @@
-name: Sorteio P0 descriptor provenance revision 51
+name: Sorteio P0 descriptor provenance revision 52
 on:
   push:
     branches: [codex/p0-descriptor-provenance-20261216-v12, integration/p0-descriptor-clean-20261222]
@@ -27,11 +27,11 @@ jobs:
         run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
       - name: Bounded descriptor provenance audit
         run: |
-          mkdir -p "$RUNNER_TEMP/descriptor-v51"
-          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v51.py --out "$RUNNER_TEMP/descriptor-v51"
+          mkdir -p "$RUNNER_TEMP/descriptor-v52"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v52.py --out "$RUNNER_TEMP/descriptor-v52"
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: sorteio-descriptor-provenance-v51
-          path: ${{ runner.temp }}/descriptor-v51/
+          name: sorteio-descriptor-provenance-v52
+          path: ${{ runner.temp }}/descriptor-v52/
           retention-days: 7
           if-no-files-found: error
