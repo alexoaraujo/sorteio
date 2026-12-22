@@ -59,12 +59,24 @@ def main():
     assert selector == expected_selector, selector.hex()
     hash_a = linear_listing(rt, 0x6600490E, 0x66004934)
     hash_b = linear_listing(rt, 0x66063D9D, 0x66063DE0)
+    hash_b_special_path = linear_listing(rt, 0x66063DD4, 0x66063DE4)
+    selector_field = 0x661108B4
+    selector_field_refs = base.raw_refs(rt, selector_field)
+    selector_field_contexts = []
+    for site_text in selector_field_refs:
+        site = int(site_text, 16)
+        selector_field_contexts.append({
+            "operand_site": site_text,
+            "instruction_va": base.hx(site - 2),
+            "instruction_bytes": rt.read_raw(site - 2, 6).hex(),
+        })
     assert rt.read_raw(0x6600490E, 9) == bytes.fromhex("8b4c240433c00fbe11")
     assert rt.read_raw(0x66063D9D, 9) == bytes.fromhex("8b54240433c00fbe0a")
     assert slot_initial == 0
     assert len(refs) == 19
     assert len(indirect_calls) == 17
-    assert hash_a and hash_b
+    assert hash_a and hash_b and hash_b_special_path
+    assert len(selector_field_refs) == 2
 
     report = {
         "status": "PASS_BOUNDED_RUNTIME_HASH_SELECTOR_AUDIT",
@@ -99,7 +111,14 @@ def main():
         "hash_candidate_b": {
             "entry": "66063D9D",
             "listing_until_return": hash_b,
-            "observed_structure": "separate byte-oriented path also reads lookup data at 66019738 and rotates/adds; includes an additional pre-lookup branch",
+            "special_branch_path": hash_b_special_path,
+            "special_selector_field": {
+                "displacement": base.hx(selector_field),
+                "reference_count": len(selector_field_refs),
+                "reference_contexts": selector_field_contexts,
+                "alias_status": "unresolved: one access uses ECX+disp32 and the other ESI+disp32; no object/base identity is inferred",
+            },
+            "observed_structure": "separate byte-oriented path also reads lookup data at 66019738 and rotates/adds; a matching branch transforms the byte through a second table selected by ESI<<8 at 661106B0 before returning to the main hash loop",
         },
         "limits": [
             "The PE does not identify which selector value occurs in a particular runtime session.",
