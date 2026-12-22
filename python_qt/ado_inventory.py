@@ -7,15 +7,22 @@ Não executa SQL nem infere corpos T-SQL.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import IntEnum
 
 from .ado_contracts import Direction, ParameterSpec, SP_SORTEIO_PARAMETERS
+
+
+class CommandType(IntEnum):
+    UNKNOWN = 0
+    TEXT = 1
+    STORED_PROCEDURE = 4
 
 
 @dataclass(frozen=True)
 class ADOCommandSpec:
     context: str
     command_text: str
-    command_type: int
+    command_type: CommandType
     binder_va: str
     parameters: tuple[ParameterSpec, ...]
     evidence: str
@@ -30,13 +37,13 @@ INPUT_OUTPUT = Direction.INPUT_OUTPUT
 
 
 ADO_COMMANDS = (
-    ADOCommandSpec("sp_SORTEIO", "sp_SORTEIO", 4, "0x0049EF10", SP_SORTEIO_PARAMETERS,
+    ADOCommandSpec("sp_SORTEIO", "sp_SORTEIO", CommandType.STORED_PROCEDURE, "0x0049EF10", SP_SORTEIO_PARAMETERS,
                    "PARAMETROS_ADO.csv; copyback dos quatro outputs"),
     ADOCommandSpec("sp_NovaRodada", "sp_NovaRodada", 4, "0x004A11E0", (
         p("Cd_Rodada", "adInteger", INPUT),
         p("Dt_IniSorteio", "adDBTimeStamp", INPUT),
     ), "COMANDOS_ADO.csv; PARAMETROS_ADO.csv"),
-    ADOCommandSpec("rsPausa", "Select Rodadas_Pausadas.*, Usuarios.Apelido as UsuPausa From Rodadas_Pausadas left join Usuarios on Usuarios.Cd_Usuario = Rodadas_Pausadas.Cd_UsuPausa Where ID_Rodada = ?", 1, "0x004A25E0", (
+    ADOCommandSpec("rsPausa", "Select Rodadas_Pausadas.*, Usuarios.Apelido as UsuPausa From Rodadas_Pausadas left join Usuarios on Usuarios.Cd_Usuario = Rodadas_Pausadas.Cd_UsuPausa Where ID_Rodada = ?", CommandType.TEXT, "0x004A25E0", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
     ), "COMANDOS_ADO.csv; adCmdText"),
     ADOCommandSpec("sp_AtualizaSituacaoProgramacao", "UPDATE Programacao SET Situacao = ? WHERE Data = ?", 1, "0x004A3230", (
@@ -60,7 +67,7 @@ ADO_COMMANDS = (
     ADOCommandSpec("VerStatusRodada", "Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt", 1, "0x004A7BA0", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
     ), "COMANDOS_ADO.csv; adCmdText"),
-    ADOCommandSpec("Dt_Servidor", "Select getDate() as Dt_Atual", 0, "0x004A1DE0", (),
+    ADOCommandSpec("Dt_Servidor", "Select getDate() as Dt_Atual", CommandType.UNKNOWN, "0x004A1DE0", (),
                    "COMANDOS_ADO.csv; adCmdUnknown, Recordset"),
     ADOCommandSpec("rsAcompProgramacao", "Select Top 8 ID_Programacao, Convert(varchar(10), Data, 103) + ' ' + Convert(varchar(5), Data, 114) as Dt, TpRodada.Descricao As TipoRodada, Cd_Rodada, Vl_Linha, Vl_Bingo, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada, Situacao, StProgramacao.Descricao as DescSituacao From Programacao Prog left join DescTipoRodada TpRodada on TpRodada.Cd_TipoRodada = TipoRodada left join DescSituacaoProgramacao StProgramacao on StProgramacao.Cd_SituacaoProgramacao = Situacao Where Data > getDate() and Situacao <> 2 Order BY Data", 1, "0x004A7190", (),
                    "COMANDOS_ADO.csv; Recordset sem parâmetros"),
