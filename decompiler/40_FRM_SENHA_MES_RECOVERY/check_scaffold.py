@@ -125,8 +125,17 @@ checks = {
     "input provenance corrects temporal source and excludes 0107": all(
         x in input_provenance for x in ("004DC284", "DateAdd", "0107", "terceiro argumento")
     ),
-    "input provenance distinguishes normal Format path from StrZero fallback": all(
-        x in input_provenance for x in ("Format$(arg_C, 8)", "StrZero", "caminho de tratamento de erro")
+    "input provenance distinguishes the two runtime formatting calls and StrZero fallback": all(
+        x in input_provenance for x in (
+            "rtcStringBstr", "rtcBstrFromFormatVar", '"Modulo11"',
+            "StrZero", "recuperação de erro", "RUNTIME_FORMAT_HELPER_AUDIT_2026-12-22.md"
+        )
+    ),
+    "catalog dependency audit links the refined runtime format contract": all(
+        x in catalog_dependencies for x in (
+            "RUNTIME_FORMAT_HELPER_AUDIT_2026-12-22.md", "rtcStringBstr",
+            "rtcBstrFromFormatVar", "não é, diretamente, a máscara final"
+        )
     ),
     "input provenance explicitly rejects unvalidated credential generator": all(
         x in input_provenance for x in ("não um gerador", "Não foi implementado", "smNotConfigured")
