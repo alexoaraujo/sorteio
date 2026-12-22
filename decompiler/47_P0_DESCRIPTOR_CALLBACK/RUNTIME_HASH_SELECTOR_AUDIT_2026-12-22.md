@@ -114,3 +114,14 @@ A leitura integral do listing de `66004838` revelou que a seleção em `66004879
 O validador foi ampliado para conferir os bytes exatos dessas guardas e incluí-las em `report_v37.json`. A conclusão correta fica restrita: **quando o fluxo chega a `66004879`, EBX já foi zerado em `66004839` e a variante A (`6600490E`) é escolhida**. Isso não prova que toda invocação do inicializador percorra esse bloco nem determina o comportamento dos caminhos que desviam antes dele. O chamador direto `66003D32` permanece confirmado.
 
 Esta correção refina a conclusão anterior sem alterar os achados de 19 referências/17 chamadas indiretas ao slot. O gate continua estático e não executa a DLL.
+
+
+## Revisão complementar — callsites de origem do arg5 (22/12/2026)
+
+O validador v37 agora inclui janelas lineares limitadas e tails iniciados nos endereços de callsite já identificados para os três produtores do arg5 original. Readback do artefato do run 51110734107 (SHA-256 do ZIP: 75b6aa93dc3147e84d68aac9ac8ef1738ff3ed723de89bd611fe530875c58a56) confirmou:
+
+- 66032935 chama 6605A425 e é alcançado pela janela linear iniciada em 660328DC;
+- 66067598 chama 6605A425 e é alcançado pela janela linear iniciada em 6606752A;
+- 6605AC87 chama 6605A11F, mas não é alcançado pela decodificação linear iniciada em 6605AA98; o tail do callsite confirma a instrução de chamada, não a conectividade do CFG até ela.
+
+Essa diferença é importante: não classificar o terceiro callsite como inalcançável nem como comprovadamente conectado ao entry apenas por essa janela. A próxima análise deve recuperar os blocos básicos e os desvios que conduzem a 6605AC87, depois validar o estado de EBX no momento em que é passado como arg5. As janelas são auxiliares de revisão e não constituem prova de alias interprocedural ou identidade com child+74h.
