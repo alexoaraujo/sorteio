@@ -111,3 +111,7 @@ A auditoria nativa confirmou que os bits 0..14 da máscara Integer correspondem,
 
 
 O workflow `python-qt-tests.yml` agora instala pytest no job Qt e executa diretamente `test_active_x_widgets.py` e `test_sorteio_controls_surface.py` com `QT_QPA_PLATFORM=offscreen`. Assim, geometria, renderização de estado e composição são assertions automatizadas no CI, além do smoke de instanciação.
+
+### Contrato estrito do resultado de sorteio
+
+`RoundCoordinator.execute_draw()` exige que o repositório retorne uma instância de `DrawResult` e que `round_finished` seja Boolean estrito. Shape incorreto ou flag numérica leva a `ERROR` antes de qualquer finalização; falha de execução também leva a `ERROR` e não chama `finalize_round`. Os testes `test_repository_must_return_draw_result`, `test_draw_finished_flag_must_be_strict_boolean` e `test_draw_repository_failure_moves_to_error_without_finalization` cobrem esses limites. Isso valida a fronteira Python, não as coerções do provider ADO nem o comportamento da procedure.
