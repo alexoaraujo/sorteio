@@ -52,3 +52,8 @@ O projeto é um ponto de partida VB6. A compilação deve ser feita em bancada W
 ## Proveniência da entrada do gerador legado
 
 A cadeia estática de entrada, a referência temporal e os limites para qualquer port Python estão documentados em [PASSWORD_INPUT_PROVENANCE.md](PASSWORD_INPUT_PROVENANCE.md). O adaptador de formatação não é tratado como gerador de credenciais validado; o scaffold permanece não autenticador.
+
+
+## Dependências do catálogo `_TabCod`
+
+A proveniência estática da chave `Cd_Meta`, dos acessos a `ULTIMO` e das dependências externas está em [CATALOG_DATA_DEPENDENCIES.md](CATALOG_DATA_DEPENDENCIES.md). Não há schema nem linha sanitizada disponível para validar o BSTR final; o scaffold continua não autenticador.
