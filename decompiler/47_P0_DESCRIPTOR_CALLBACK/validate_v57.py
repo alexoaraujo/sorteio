@@ -48,7 +48,7 @@ def helper_audit(image, address):
         "entry": address,
         "linear_listing": v37.linear_listing(image, entry, end),
         "cfg": v37.bounded_cfg_listing(image, entry, end, instruction_budget=1536),
-        "direct_call_xrefs": base.raw_call_xrefs(image, [entry]).get(address, []),
+        "direct_call_xrefs": base.raw_call_xrefs(image, [entry]).get(base.hx(entry), []),
     }
 
 
