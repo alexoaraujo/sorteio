@@ -487,3 +487,18 @@ O código recuperado em `basProgramacaoEstadoRecuperado.bas` compara `Anterior` 
 A expressão recuperada também usa `DateDiff("s", Anterior, Atual) < 420`. O cálculo deve contar fronteiras de segundo, não truncar a duração total em segundos. Por exemplo, de 10:00:00.900 para 10:07:00.100 decorrem 419,2 segundos, mas cruzam-se 420 fronteiras de segundo. O Python agora zera microssegundos de cada extremo antes de subtrair, preservando também a direção de intervalos negativos.
 
 Foram adicionados testes para: sentinela OLE zero; meia-noite de uma data real; fronteira 420 com duração inferior a 420 segundos; e intervalo negativo. Essa correção refina o port de regra pura, não certifica todo o runtime Date/Variant do VB6.
+
+## 27. Predicado de bifurcação do consumidor — origem e destino dos dois ramos
+
+A leitura contínua do mapa de instruções `PE_MAP_B_3.txt` fecha a origem da bifurcação que separa os blocos em torno de `004BAE19` e `004BB214`:
+
+1. Em `004BADBF`, o código chama `MSVBVM60!__vbaVarCmpEq` para comparar os Variants preparados nos temporários locais.
+2. Em `004BADCD`, chama `__vbaVarAnd` para combinar o resultado com o outro operando lógico.
+3. Em `004BADD4`, chama `__vbaBoolVarNull` e grava o Boolean convertido em `[EBP-0x148]` (`004BADDA`).
+4. Em `004BAE0A–004BAE13`, o valor é lido como signed Integer e testado. O salto condicional `JZ 004BB214` leva ao ramo falso; o ramo não-zero começa em `004BAE19`.
+
+Isso demonstra que `004BAE5E` é uma chamada COM interna ao ramo não-zero, e não o endereço inicial da bifurcação. O predicado corresponde à combinação de igualdade de `ID_Rodada` e condição lógica envolvendo `arg_C`, já documentada nos callsites; a representação Variant/Boolean pode propagar Null antes da conversão por `__vbaBoolVarNull`. Não se deve substituir essa sequência por um `if` Python simplificado sem preservar a semântica de Null e a ordem de avaliação.
+
+O ramo falso em `004BB214` prossegue com acessos ADO por vtable e copybacks parciais. Os destinos comprovados continuam sendo: `ID_Rodada` em `004BB379`, `Dt_IniRodada` em `004BB4FD`, e `Cd_Rodada` em `004BB681`. Os valores `Vl_Linha` e `Vl_Bingo` seguem com destino temporário `var_138.Caption` (seção 25). O rastreamento de todos os outputs, handlers e epílogo ainda não está fechado.
+
+**Limite:** o mapa comprova a sequência de chamadas, offsets e salto. A interpretação dos Variants e o efeito exato de Null continuam sujeitos à validação diferencial com runtime VB6; nenhum Recordset ou provider foi executado.
