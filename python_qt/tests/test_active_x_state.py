@@ -48,14 +48,20 @@ def test_panel_tracks_current_and_previous_ball():
     panel.mark(87)
     assert panel.current_number == 87
     assert panel.previous_number == 12
+    assert panel.marked_numbers == {12, 87}
+    assert panel.style_for(12) == "marked"
+    assert panel.style_for(87) == "current"
+    assert panel.style_for(13) == "unmarked"
 
 
 def test_panel_reset_clears_highlight_state_without_erasing_labels():
     panel = BallPanelState()
     panel.mark(90)
+    panel.mark(89)
     panel.reset()
     assert panel.current_number is None
     assert panel.previous_number is None
+    assert panel.marked_numbers == set()
     assert panel.labels[0] == "01"
     assert panel.labels[-1] == "90"
 
@@ -102,3 +108,20 @@ def test_negative_integer_mask_uses_vb6_signed_bit_pattern():
     assert all(ticket.selected_positions)
     assert ticket.armed_groups == (True, True, True)
     assert not any(ticket.armed_positions)
+
+
+
+def test_panel_unmark_restores_one_cell_without_changing_last_ball_pointer():
+    panel = BallPanelState()
+    panel.mark(12)
+    panel.mark(87)
+    panel.unmark(87)
+    assert panel.current_number == 87
+    assert panel.previous_number == 12
+    assert panel.style_for(87) == "unmarked"
+    assert panel.style_for(12) == "marked"
+
+
+def test_panel_unmark_rejects_invalid_ball_numbers():
+    with pytest.raises(ValueError):
+        BallPanelState().unmark(0)
