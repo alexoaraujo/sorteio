@@ -147,6 +147,49 @@ class RoundCoordinatorTests(unittest.TestCase):
             coordinator.execute_draw(33)
         self.assertIs(coordinator.machine.state, RoundState.ERROR)
 
+    def test_repository_operations_are_serialized_while_draw_is_in_flight(self):
+        import threading
+        import time
+
+        entered_draw = threading.Event()
+        release_draw = threading.Event()
+        pause_finished = threading.Event()
+
+        class BlockingRepository(FakeRepository):
+            def execute_draw(self, command):
+                self.calls.append(("draw", command))
+                entered_draw.set()
+                if not release_draw.wait(timeout=2):
+                    raise TimeoutError("test did not release draw")
+                return self.draw_result
+
+        repo = BlockingRepository()
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+
+        draw_thread = threading.Thread(target=lambda: coordinator.execute_draw(12))
+        draw_thread.start()
+        self.assertTrue(entered_draw.wait(timeout=1), "draw did not enter repository")
+
+        def pause_operation():
+            coordinator.pause()
+            pause_finished.set()
+
+        pause_thread = threading.Thread(target=pause_operation)
+        pause_thread.start()
+        time.sleep(0.05)
+        self.assertFalse(pause_finished.is_set(), "pause must wait for in-flight draw lock")
+
+        release_draw.set()
+        draw_thread.join(timeout=1)
+        pause_thread.join(timeout=1)
+        self.assertFalse(draw_thread.is_alive())
+        self.assertFalse(pause_thread.is_alive())
+        self.assertTrue(pause_finished.is_set())
+        self.assertIs(coordinator.machine.state, RoundState.PAUSED)
+        self.assertEqual([call[0] for call in repo.calls], ["prepare", "draw", "pause"])
+
+
 
 if __name__ == "__main__":
     unittest.main()
