@@ -108,3 +108,6 @@ A auditoria nativa confirmou que os bits 0..14 da máscara Integer correspondem,
 ### Validação da fronteira de persistência do coordenador
 
 `RoundCoordinator.start()` agora valida o identificador devolvido por `prepare_round()` antes de publicar `round_id` ou avançar a máquina de estados: somente `int` positivo (Boolean explicitamente rejeitado) é aceito. Falha no contrato coloca o fluxo em ERROR e não deixa ID inválido disponível para sorteios subsequentes. Testes cobrem ID zero e Boolean. A validação é local e não executa SQL.
+
+
+O workflow `python-qt-tests.yml` agora instala pytest no job Qt e executa diretamente `test_active_x_widgets.py` e `test_sorteio_controls_surface.py` com `QT_QPA_PLATFORM=offscreen`. Assim, geometria, renderização de estado e composição são assertions automatizadas no CI, além do smoke de instanciação.
