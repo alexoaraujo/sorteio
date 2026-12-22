@@ -460,3 +460,22 @@ Depois da obtenção de TipoRodada, o fluxo obtém a descrição auxiliar e ajus
 As atribuições de ID_Rodada, Dt_IniRodada e Cd_Rodada foram identificadas por nomes de variáveis globais do pseudocódigo, sem renomear esses globais como contratos públicos. CInt e CLng são conversões VB6 observadas; não devem ser substituídas por int() Python sem testes de arredondamento, overflow, Null e erro. Os campos Vl_Linha e Vl_Bingo permanecem sem destino confirmado.
 
 **Decisão de implementação:** manter a projeção bruta em ado_results.py. A subetapa reduziu a incerteza dos três primeiros campos e do texto visual de TipoRodada, mas não fechou as seis leituras, o fluxo de erro, nem a inicialização dos controles. Não alterar a máquina de estados ou valores de prêmio com base em temporários ainda não resolvidos.
+
+## 25. Destinos visuais dos campos Vl_Linha e Vl_Bingo — rastreamento adicional
+
+A revisão do pseudocódigo recuperado em `sorteio/frmSorteioRandomico.frm` foi estendida através dos dois acessos finais e do bloco imediatamente posterior:
+
+- `Vl_Linha`: o campo é obtido por `Fields.Item("Vl_Linha").Value`; após a leitura, o pseudocódigo registra `var_138.Caption = var_54` em `004BB96F`.
+- `Vl_Bingo`: o campo é obtido por `Fields.Item("Vl_Bingo").Value`; após a leitura, o pseudocódigo registra `var_138.Caption = var_54` em `004BBA14`.
+- Nos dois casos, o destino explícito recuperado é a propriedade `Caption` do objeto temporário `var_138`, recebendo o valor temporário `var_54`. Não aparece nesse trecho um copyback para global equivalente aos de `ID_Rodada` e `Cd_Rodada`.
+- O pseudocódigo não identifica nominalmente o objeto temporário `var_138` como `lblVl_Linha` ou `lblVl_Bingo`. Embora esses labels existam no formulário, não se deve afirmar que sejam os destinos sem resolver a proveniência COM de `var_138`.
+- O fluxo prossegue para a configuração do rótulo da rodada e do tipo de rodada. Não foi localizada nesse intervalo uma conversão explícita `CCur`, `CStr`, `Format` ou `CLng` aplicada diretamente aos dois valores de prêmio antes da atribuição de Caption. Isso não exclui coerção implícita no setter/controle nem transformação anterior no temporário.
+
+### Estado atualizado do mapeamento
+
+| Campo | Evidência de destino | Limite remanescente |
+|---|---|---|
+| Vl_Linha | `var_54` é atribuído a `var_138.Caption` em `004BB96F` | identidade/proveniência de `var_138`, tipo Variant e formatação final não fechados |
+| Vl_Bingo | `var_54` é atribuído a `var_138.Caption` em `004BBA14` | identidade/proveniência de `var_138`, tipo Variant e formatação final não fechados |
+
+**Decisão de implementação:** ainda não converter os valores em `Decimal`, moeda ou texto formatado, nem atribuí-los diretamente aos labels homônimos no port Qt. O próximo passo seguro é resolver a origem de `var_138` nos callsites e comparar com os procedimentos de inicialização/atualização dos painéis de prêmio. A projeção ADO permanece bruta.
