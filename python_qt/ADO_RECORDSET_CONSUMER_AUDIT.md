@@ -302,3 +302,54 @@ Não aparece uma chamada identificável a EOF antes desse caminho de comparaçã
 ### Limite técnico remanescente
 
 A IAT resolveu as chamadas do runtime, mas os acessos COM por offsets de vtable (incluindo chamadas indiretas como FF 52 54, FF 52 28 e FF 52 34) ainda exigem identificação da interface/dispinterface e correlação com os metadados ADO/typelibs presentes no repositório. A reconstrução do predicado requer também seguir a origem exata do segundo argumento Variant e o destino de retorno/ByRef nos callsites. Não há impedimento de acesso aos binários; a pendência agora é semântica de interface e fluxo de dados, que pode ser resolvida por análise estática adicional. Até essa resolução, manter a projeção Python bruta e não inventar política para EOF/NULL.
+
+
+## 21. Reconciliação COM/ADO e predicado de identidade da rodada
+
+Esta seção complementa e prevalece sobre as ressalvas de interpretação das seções 19 e 20. A revisão preexistente decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_PREDICADOS_ADO_IIDS.md (base cee2ec09e09fe2e44af99effee9f04256bf8e820, mesmo blob do executável) já correlacionava o fluxo completo com a TypeLib ADO 2.5. A revisão foi conferida novamente contra PE_MAP_B_3.txt, ADO_25_CALLS_PE_V2.csv e ADO_25_VTABLE_INTEGRAL.csv.
+
+### Interface e sequência de chamadas
+
+Os três acessos COM no bloco são identificados sem ambiguidade pelos IIDs e slots da TypeLib ADO 2.5:
+
+| Endereço da chamada | Bytes / slot | IID | Interface e membro |
+|---|---|---|---|
+| 004BAC6B | FF 51 54 / +54 | 0000050E-0000-0010-8000-00AA006D2EA4 | Recordset15.Fields (get) |
+| 004BAD0B | FF 52 28 / +28 | 00000506-0000-0010-8000-00AA006D2EA4 | Fields15.Item (get) |
+| 004BAD68 | FF 50 34 / +34 | 0000054C-0000-0010-8000-00AA006D2EA4 | Field20.Value (get) |
+
+A cadeia recuperada é, portanto:
+
+rsInfoRodadaAtual.Fields("ID_Rodada").Value
+
+O argumento BSTR de Fields15.Item é preparado no bloco 004BACB5–004BACF9; a revisão de predicados correlaciona esse literal com ID_Rodada. Os endereços e interfaces são confirmados pelo CSV de chamadas PE, e os slots pelos metadados expandidos da TypeLib ADO 2.5.
+
+### Predicado recuperado
+
+O fluxo de dados de 004BAC28–004BADD4 (incluindo 004BADBF, 004BADCD e 004BADD4) foi correlacionado com as rotinas __vbaVarCmpEq, __vbaVarAnd e __vbaBoolVarNull. O resultado é armazenado em var_148.
+
+A expressão VB6 reconstruída pela revisão nativa é:
+
+(Not arg_C) And (rsInfoRodadaAtual.Fields("ID_Rodada").Value = Me.ID_Rodada)
+
+O nome de negócio e a intenção de arg_C permanecem deliberadamente não atribuídos. O primeiro termo é calculado a partir do Word recebido no argumento; o segundo compara o ID da linha retornada com o ID do formulário. O operador é And de Variant, não uma avaliação Python de curto-circuito. A ordem de avaliação/cálculo de ambos os operandos deve ser preservada quando a implementação for fechada.
+
+A decisão de fluxo está confirmada: var_148 diferente de zero segue para 004BAE5E; zero desvia para 004BB214. A revisão independente registra a conversão da condição Variant para Boolean como parte do caminho. O comportamento em casos excepcionais/Null deve continuar isolado como semântica VB6, não aproximado por truthiness Python.
+
+### EOF: distinção entre ausência de guarda e resultado vazio
+
+A TypeLib ADO confirma Recordset15.EOF no slot +50 (DISPID 000003EE) e Recordset15.Fields no slot +54. No trecho do consumidor, o acesso observado é FF 51 54 (Fields); não há chamada ao slot +50 (EOF) antes de obter Fields, Item("ID_Rodada") e Value.
+
+Conclusão precisa: este consumidor não executa uma verificação explícita de EOF antes de ler o campo. Isso não prova, isoladamente, se um Recordset vazio lança erro em cada provider/cursor ou qual ramo do handler captura a falha. Também não converte ausência de linha em ID zero ou em igualdade falsa por política inventada.
+
+### Call sites e argumento sem nome
+
+O grafo DE_CALL_GRAPH.csv registra chamadas para 004BA3C0 nos blocos 004B2610, 004B8C80, 004B9E10 e 004D1D50, além de chamadas internas. Nos callsites, o método é invocado via slot do formulário +75C; os chamadores preparam dois argumentos ByRef/locais em layouts distintos. A evidência atual permite identificar o valor de arg_C como Word/Boolean usado no primeiro termo, mas não autoriza atribuir-lhe um nome de domínio comum aos diferentes chamadores. A identificação do valor concreto em cada caller requer rastrear o ciclo de vida dos temporários locais até suas definições, não apenas a instrução imediatamente anterior ao CALL.
+
+### Decisão para o port Python
+
+- Manter current_round_row_values como projeção bruta.
+- Não introduzir ainda is_current_round nem assumir que arg_C significa “rodada já iniciada”, “retomada” ou “cancelamento”.
+- Não substituir o operador VB6 And por and Python sem reproduzir a avaliação de ambos os operandos e a conversão Variant/Null.
+- Não acrescentar guarda EOF inexistente no binário; representar separadamente a possibilidade de falha no acesso COM quando o Recordset não tem linha.
+- A próxima subetapa é seguir as definições de arg_C nos quatro callsites e mapear os ramos 004BAE5E e 004BB214 até as saídas do consumidor. Isso fechará a semântica de negócio sem extrapolar o predicado técnico já recuperado.
