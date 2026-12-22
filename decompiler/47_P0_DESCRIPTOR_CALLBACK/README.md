@@ -98,3 +98,11 @@ A revisão v40 acrescenta ao relatório `arg5_provenance_chains` e fixa os bytes
 - `66067598`: o chamador carrega `ECX=[ESI+20h]` e empilha `[ECX+24h]` como arg5. A proveniência do objeto-base `[ESI+20h]` permanece por resolver.
 
 O script agora verifica os bytes dessas instruções antes de emitir as cadeias. A análise é local e estática; não segue o interior dos helpers nem afirma que os valores são `child+74h`, descritores equivalentes ou o receptor do callback `+14h`.
+
+### Revisão v41 — significado estrutural do primeiro arg5 e lookup do segundo
+
+O helper serializado `660327D8` foi rastreado em suas instruções internas. Ele lê o cursor `[ESI+14h]` e o buffer `[ESI+4]`, copia um registro de cinco bytes para o buffer de saída e lê um byte seletor subsequente. No caminho em que o seletor não é `0xFF`, calcula `0x66031F20 + 2*seletor` e grava esse endereço pelo quinto argumento do helper — o local `[EBP-8]` do chamador `660328DC`. Assim, o primeiro arg5 é um ponteiro para entrada da tabela estática, selecionada por byte do fluxo serializado. A semântica da entrada da tabela não foi estabelecida.
+
+O lookup `66062D15` do segundo chamador usa hash (`66008BF0`), seleciona bucket e compara chaves (`66008D09`), seguindo a cadeia de nós até retornar nó correspondente ou nulo. O chamador carrega EBX do campo `+0Ch` do nó encontrado. No caminho alternativo, EBX é carregado do campo `+0Ch` do objeto colocado em `[EBP-0Ch]` por helpers. O tipo semântico do payload e a equivalência dos caminhos permanecem desconhecidos.
+
+Os novos bytes são validados pelo script antes de emitir o relatório. Isso aproxima a origem dos valores, mas não os identifica como descritor `child+74h` nem prova o receptor do callback `+14h`.
