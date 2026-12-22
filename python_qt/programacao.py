@@ -23,6 +23,9 @@ class Programacao:
     fl_habilitar_pre_venda: bool = True
     situacao: int = 0
     fl_inconsistente: bool = False
+    # Projeção da consulta rsAcompProgramacao; None representa NULL/ausência
+    # de informação, sem presumir um default que o SQL não documenta.
+    fl_habilitar_venda_antecipada: bool | None = None
 
 def dentro_do_periodo(atual: datetime, final: datetime) -> bool:
     return atual <= final
