@@ -83,3 +83,8 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 ### Compatibilidade DateAdd("n")
 
 O VB6 usa `DateAdd("n", Number, Date)` no avanço da programação. A especificação MS-VBAL determina que um `Number` não inteiro seja arredondado ao intervalo inteiro mais próximo; por isso `proximo_horario` não pode somar frações de minuto diretamente. O Python agora arredonda o intervalo antes de aplicar `timedelta`. Os casos de frações acima/abaixo de meio minuto têm testes; empate exato em meio intervalo permanece pendente de comparação diferencial com o runtime VB6. Fonte: https://learn.microsoft.com/en-us/openspecs/microsoft_general_purpose_programming_languages/ms-vbal/4fd0361f-289b-4395-9623-beae29e39ffc.
+
+
+### Geometria recuperada dos ActiveX
+
+`active_x_layout.py` mantém em twips as geometrias extraídas dos formulários-fonte: 90 células do Painel em grade 10×9 e 15 células do Bilhete em grade 5×3, incluindo cabeçalho, PictureBoxes e Labels internos. A camada não converte coordenadas nem depende de Qt/COM. Os testes em `tests/test_active_x_layout.py` validam índices, ordem e retângulos recuperados. A conversão para pixels deve usar a escala DPI real da janela quando a camada Qt for implementada.
