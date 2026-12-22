@@ -330,13 +330,23 @@ A origem imediata do valor armazenado é o campo `+28h` do objeto apontado por `
 
 Os CFGs ret-bounded de `0x66050CA9`, `0x660329D1` e `0x66032C79` foram capturados; `0x660329D1` grava um resultado em `[ESI+148h]`. A origem do subobjeto `[objeto+A0h]` e o significado de seu campo `+28h` ainda precisam ser resolvidos.
 
-## v65 — proveniência do subobjeto +A0h
+## v65 — construtor e vtable-base do objeto de dispatch
 
-O validador `validate_v65.py` examina as rotinas `0x66009BD3`, `0x66009BF6`, `0x66009C70`, `0x66009CF3`, o construtor `0x66009A5E`, o alocador `0x660099B4` e a vtable-base `0x6601AC20`, procurando quem inicializa `[objeto+A0h]` e o campo `[subobjeto+28h]`. CI/readback v65 pendente.
+- Run `51202216685`: sucesso em todas as etapas.
+- Artefato `17606644712`, SHA-256 `38a2a56b917382d73d8f4db91b947cac67b59f1bafd522b4a31b14494f7b48eb`.
+- ZIP e `report_v65.json` baixados e parseados localmente.
+
+A vtable-base do objeto retornado por `0x66009A5E` é `0x6601AC20`, referenciada em `0x66009AC4`. Entradas: `+00=6604F3AE`, `+04=66009D91`, `+08=6600CAC1`, `+0C=660653E8`, `+10=66065499`, `+14=660657F7`, `+18=66066E6F`, `+1C=66068516`, `+20..+34=6607F99D`, `+38=660471A1`, `+3C=66063CCA`.
+
+As rotinas `0x66009BD3`, `0x66009BF6`, `0x66009C70`, `0x66009CF3`, `0x66009A5E` e `0x660099B4` não mostraram acessos diretos a `+A0h` ou `+28h` nos CFGs delimitados. Portanto, a origem de `[objeto+A0h]` não está no trecho de construção inicial auditado; pode ser populada por um método posterior ou o objeto passado em `[EBP+14h]` pode já estar inicializado.
+
+## v66 — métodos da vtable-base e inicialização de +A0h
+
+O validador `validate_v66.py` examina os métodos da vtable `0x6601AC20` em busca de acessos a `+A0h`, `+28h`, `+74h` e `+148h`, para localizar quem cria o subobjeto que alimenta `child+74h`. CI/readback v66 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62/v63/v64, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62/v63/v64/v65, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -349,7 +359,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v64 validados, com artefatos inspecionados; v65 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v65 validados, com artefatos inspecionados; v66 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
