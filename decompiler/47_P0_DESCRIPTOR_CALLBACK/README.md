@@ -139,3 +139,8 @@ Readback v45: run `51124961809` passou no commit do analisador `64d6273a8ab4d2bb
 ### Revisão v42 — CFG do produtor de EBX
 
 O validador amplia o segundo produtor de arg5 com CFG limitado do chamador 6605AA98, xrefs/callsite contexts de 66062D15, 6605C240 e 6605C3AC, e slices byte-backed em 6605ABC5, 6605AC15, 6605AC18 e 6605AC7B. O resultado preserva os ramos de lookup e alternativo sem afirmar equivalência dos payloads. A conclusão aguarda CI e permanece sem identidade semântica ou alias com child+74h.
+
+
+### Revisão v43 — lookup e caminhos alternativos por referência
+
+O CFG limitado do chamador 6605AA98 confirma a chamada ao lookup 66062D15, o armazenamento do retorno em [EBP-0Ch], o load EBX=[EAX+0Ch] no ramo de lookup e os caminhos alternativos que passam o endereço de [EBP-0Ch] aos helpers 6605C240/6605C3AC. O retorno do segundo helper volta a ser lido do local e seu campo +0Ch é carregado em EBX antes do encaminhamento como arg5. Os contratos dos helpers e a equivalência dos payloads continuam não resolvidos. Ver RUNTIME_HASH_SELECTOR_AUDIT_2026-12-22.md, revisão v43; CI run 51136421333 aprovou a revisão v42 do analisador.
