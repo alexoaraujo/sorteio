@@ -9,7 +9,7 @@ A análise estática do PE e o readback Ghidra registram:
 
 1. `basSenhaMes.Proc_8_2` chama `Proc_8_3` (`GeraSenhaMetaNEW`) no callsite `0048D794`.
 2. A preparação nativa empilha o endereço do local `[ebp-58h]` e o endereço da BSTR global `004DC188`. Pela convenção x86, `004DC188` é a entrada textual consumida; o local `[ebp-58h]` é um parâmetro separado passado por endereço.
-3. A BSTR `004DC188` é montada antes, no fluxo de `Proc_8_0`, a partir de componentes derivados de `arg_10): `Month(arg_10)`, `Year(arg_10)), redução do ano por `Right$(...,2)), passagem dos componentes por `Proc_8_4` e concatenação.
+3. A BSTR `004DC188` é montada antes, no fluxo de `Proc_8_0`, a partir de componentes derivados de `arg_10`: `Month(arg_10)`, `Year(arg_10)`, redução do ano por `Right$(...,2)`, passagem dos componentes por `Proc_8_4` e concatenação.
 4. O callsite de `Proc_8_0` fornece a referência temporal por meio da global `004DC284`; não fornece o literal local `"0107"` como terceiro argumento. A correção dos offsets/argumentos está registrada na revisão REV40 da análise estática.
 5. O fluxo de timer `frmSorteioRandomico.tmrRelogio_Timer` atualiza `004DC284` por meio de `DateAdd` e usa o valor também na apresentação de data. Isso não autoriza substituir a fonte por relógio local, nem demonstra que a referência temporal seja a data civil atual.
 
