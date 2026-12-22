@@ -171,3 +171,16 @@ A matriz registra apenas evidência positiva localizada. “Não localizado” n
 - `status_rodada_to_legacy_long`: mantém a conversão específica já observada no wrapper `VerStatusRodada` (NULL para -1).
 
 Testes sintéticos verificam que Recordset vazio, campo NULL e campo ausente são três condições diferentes. O modelo não escolhe política de fallback nem presume que todos os consumidores validem EOF; cada consumidor deve implementar a decisão comprovada no fluxo VB6 correspondente.
+
+
+## 13. Caminho visual de pausa localizado; vínculo ADO ainda não fechado
+
+A leitura de `sorteio/frmSorteioRandomico.frm` localizou o caminho de exibição de pausa em `tmrHora_Timer` (VA `004B7C50`):
+
+- Quando a rodada está em andamento e o relógio alcança o segundo 0 ou 30, o timer chama `Proc_5_3_487650(global_112, var_38)`.
+- O inventário de estado do mesmo formulário identifica `global_112` como `ID_Rodada`.
+- Se a função retorna verdadeiro, o timer monta o texto `Rodada Nº ... - PAUSADA por ...` usando o valor de saída `var_38` e atualiza o label.
+- Isso comprova um consumidor visual de informação de pausa por ID de rodada e nome/identificação do usuário.
+- Ainda não comprova que `Proc_5_3_487650` chama especificamente o binder `rsPausa` (`004A25E0`), nem que `var_38` venha do campo `UsuPausa`. O corpo integral da função `00487650` não está no listing do formulário examinado; essa ligação permanece hipótese.
+
+Próximo passo específico: recuperar o corpo de `Proc_5_3_487650` e verificar se ele chama `004A25E0`, como lê `UsuPausa`, como trata EOF/NULL e como propaga erros. Não preencher nome vazio, NULL ou ausência de linha com um usuário padrão.
