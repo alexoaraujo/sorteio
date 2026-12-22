@@ -190,6 +190,54 @@ def main():
         window["cfg_listing"] = cfg
         window["cfg_reaches_callsite"] = cfg["reached_stop"]
 
+    # The third producer's immediate base [ESI+20h] remains unresolved.
+    # Preserve every ESI use/definition in the bounded CFG so reviewers can
+    # distinguish local register writes from memory-base reads. This is an
+    # instruction inventory, not a reaching-definitions or alias proof.
+    third_arg5_window = next(
+        item for item in arg5_origin_windows if item["callsite"] == "66067598"
+    )
+    third_arg5_cfg_rows = third_arg5_window["cfg_listing"]["instructions"]
+    esi_register_flow = []
+    for row in third_arg5_cfg_rows:
+        operands = row["op_str"]
+        upper = operands.upper()
+        if "ESI" not in upper:
+            continue
+        first_operand = upper.split(",", 1)[0].strip()
+        defines_esi = (
+            first_operand == "ESI"
+            or first_operand.startswith("ESI ")
+            or (row["mnemonic"].lower() == "pop" and upper.strip() == "ESI")
+        )
+        esi_register_flow.append({
+            "va": row["va"],
+            "bytes": row["bytes"],
+            "mnemonic": row["mnemonic"],
+            "op_str": operands,
+            "defines_esi": defines_esi,
+            "uses_esi": True,
+        })
+    assert any(
+        row["va"] == "66067584" and row["bytes"] == "8b4e20"
+        for row in third_arg5_cfg_rows
+    )
+    assert any(
+        row["va"] == "6606758A" and row["bytes"] == "ff7124"
+        for row in third_arg5_cfg_rows
+    )
+    third_arg5_esi_audit = {
+        "function_entry": "6606752A",
+        "callsite": "66067598",
+        "cfg_reaches_callsite": third_arg5_window["cfg_reaches_callsite"],
+        "base_register": "ESI",
+        "base_object_load": "66067584 MOV ECX,[ESI+20h]",
+        "arg5_field_load": "6606758A PUSH [ECX+24h]",
+        "esi_register_flow": esi_register_flow,
+        "scope": "bounded intraprocedural instruction inventory; does not resolve the incoming ESI object, its constructor, the provenance of field +20h, or alias with child+74h",
+    }
+    assert third_arg5_esi_audit["cfg_reaches_callsite"]
+
     # Explicit, byte-backed producer slices for arg5. These records describe
     # immediate dataflow only; they do not claim object identity or aliasing.
     arg5_provenance_chains = [
@@ -592,6 +640,7 @@ def main():
             ],
             "scope": "intraprocedural bounded CFG and byte-backed immediate loads; helper internals are not followed and payload type/equivalence are not inferred",
         },
+        "third_arg5_esi_audit": third_arg5_esi_audit,
         "arg5_provenance_chains": {
             "scope": "byte-asserted immediate producer slices; no interprocedural helper semantics or object alias is inferred",
             "chains": arg5_provenance_chains,
