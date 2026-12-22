@@ -106,3 +106,29 @@ Ainda sem evidência de chamador completo nesta revisão:
 - leitura de `Fl_HabilitarVendaAntecipada` por qualquer chamador de agenda.
 
 A ausência de evidência não autoriza defaults. O próximo passo é recuperar os blocos completos dos chamadores e mapear cada leitura de `Fields(...)` / DISPID para o schema de origem.
+
+
+## 9. Chamadores adicionais localizados no listing integral do formulário
+
+A inspeção do listing integral `decompiler/02_CODIGO_RECUPERADO/frmSorteioRandomico.frm` (blob SHA `325dc3fa76db877deacc3b7f3f4dc51d362e2840`) permitiu localizar dois callsites que não estavam no recorte anterior. A busca foi por endereços dos binders, pois os nomes dos wrappers não aparecem como símbolos no assembly recuperado.
+
+### 9.1 `rsQtJogadorRodada` — `tmrIniSorteio_Timer` (VA 004B8C80)
+
+- O timer chama o binder `004A8C20` em `004B9040` e armazena o objeto Recordset.
+- Em seguida, consulta o campo nomeado `Qt` por dispatch tardio e compara o Variant obtido com o literal numérico 2 usando o predicado menor que.
+- O resultado desse teste controla o caminho que apresenta a mensagem de sorteio previsto não realizado.
+- O trecho inspecionado não mostra teste explícito de EOF entre o retorno do binder e a leitura de `Qt`. Isso é uma observação deste caminho, não prova de que todos os chamadores ignorem EOF.
+- A origem SQL de `Qt` permanece a agregação `COUNT(DISTINCT ...)` sem `GROUP BY`; o consumidor confirma que a coluna é usada no timer, mas não altera o contrato SQL.
+
+### 9.2 `rsInfoRodadaAtual` — `Proc_15_19_4BA3C0` (VA 004BA3C0)
+
+- A rotina chama `004AC310` em `004BAC0E` e guarda a referência retornada.
+- O trecho seguinte acessa o campo `ID_Rodada` via coleção `Fields` e obtém seu valor.
+- No bloco imediatamente posterior ao retorno do binder não foi localizado teste explícito de EOF antes desse acesso ao campo. Como a consulta é `TOP 1`, o caso sem rodadas continua sendo um risco real de Recordset vazio que precisa ser reconciliado com o restante do fluxo de erro.
+- Não se deve introduzir ID padrão, nem transformar Recordset vazio em rodada zero sem evidência adicional.
+
+### 9.3 `rsPausa`: busca ainda inconclusiva
+
+O listing `frmSorteioRandomico.frm` não contém chamada direta ao VA `004A25E0`. Isso não exclui consumidores em outros formulários ou rotinas. A busca precisa continuar nos demais listings recuperados, incluindo o formulário que contém a ação de pausa e seus chamadores. Até lá, EOF e `UsuPausa` NULL permanecem sem política de consumo comprovada.
+
+**Limite:** os achados acima são rastreamento estático do caminho normal no listing recuperado. Não executam COM/ADO, não validam o provider e não provam comportamento dos handlers em runtime.
