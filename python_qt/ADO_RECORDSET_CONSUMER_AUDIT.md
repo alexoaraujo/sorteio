@@ -213,7 +213,7 @@ A leitura do PE_MAP_B_5 identifica o destino chamado por RodadaEmPausa em 00487A
 
 O helper possui seu próprio frame VB6/handler de erro e uma sequência extensa de chamadas COM tardias, verificações de HRESULT, construção de dados/strings e chamadas a rotinas auxiliares. Isso sustenta a classificação como infraestrutura de guarda/diagnóstico de erro do projeto. Ainda não demonstra que ele capture, transforme ou silencie toda exceção levantada antes da chamada; é necessário reconstruir a condição de entrada, os argumentos e o ramo de retorno.
 
-A nova evidência reduz a pendência de identificação nominal do helper, mas não resolve o efeito de NULL em `CStr(UsuPausa)` / `CDate(Dt_Pausa)`, nem a mutação das saídas ByRef. A implementação Python deve continuar propagando falhas de conversão, sem simular um tratamento não comprovado.
+O fluxo de controle em `00487A39` salta sobre o bloco que começa em `00487A3E`; esse bloco prepara dois temporários locais, chama `004D89D0` em `00487A69` e usa o retorno em `[EBP-28]` para despachar comparações com 3, 4 e 5 (`00487A87–00487AB0`). Isso posiciona a chamada ao VBGuard no caminho de tratamento de erro, e não no caminho normal. O que os códigos 3/4/5 significam e se cada ramo absorve, propaga ou reformata a falha ainda não foi estabelecido. Não chamar isso de supressão global de exceções. A nova evidência reduz a pendência de identificação nominal do helper, mas não resolve o efeito de NULL em `CStr(UsuPausa)` / `CDate(Dt_Pausa)`, nem a mutação das saídas ByRef. A implementação Python deve continuar sem simular um tratamento não comprovado.
 
 ## 17. Projeção Python segura para o resultado de rsPausa
 
