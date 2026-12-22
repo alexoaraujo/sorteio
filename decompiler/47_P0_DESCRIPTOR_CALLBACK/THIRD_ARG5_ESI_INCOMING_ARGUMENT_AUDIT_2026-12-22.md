@@ -37,3 +37,24 @@ O relatório v37 encontrou uma única ocorrência bruta candidata em `0x6602D418
 Assim, `0x6602D418` deve permanecer classificado apenas como candidato produzido pela busca de referências brutas, não como caller, endereço de função, referência de tabela de ponteiros ou evidência de chamada indireta. Não há base para seguir esse local como chamador. A conclusão sustentada continua sendo: ESI é recebido como segundo argumento de pilha em `0x6606752B`; sua origem no chamador permanece não resolvida.
 
 O artefato `sorteio-descriptor-provenance-v37` do run PR `51188081593` foi inspecionado. Seu SHA-256 é `5505d63131930f4118d9d392fc1629d5c6fa664788994f1dfc69faadd6e45f90`. O relatório confirma `raw_reference_sites=[0x6602D418]`, `direct_call_xrefs=[]` e o limite intraprocedural acima. A inspeção do artefato é uma revisão de evidência; não altera a classificação automatizada nem amplia o alcance do CFG.
+
+
+## Expansão do inventário dos dispatches em 0x6605C433
+
+A janela CFG intraprocedural ampliada a partir de `0x6605C433` registra múltiplas chamadas por ponteiro carregado da primeira DWORD do objeto apontado por EAX/ECX. Entre os sites alcançados:
+
+| Site | Preparação imediatamente observada | Dispatch |
+|---|---|---|
+| `6605C497` | EAX recebe local `[EBP-8]`; ECX recebe `[EAX]`; EAX é empilhado | `CALL [ECX+8]` |
+| `6605C4A7` | EAX recebe local `[EBP-4]`; ECX recebe `[EAX]`; EAX é empilhado | `CALL [ECX+8]` |
+| `6605C6A0` | EAX recebe `[EBP-4]`; ECX recebe `[EAX]`; EAX é empilhado | `CALL [ECX+4]` |
+| `6605C6AB` | EAX recebe `[EBP-4]`; argumentos imediatos 1 e EAX são empilhados; ECX recebe `[EAX]` | `CALL [ECX+10h]` |
+| `6605C723` | EAX recebe local `[EBP-8]`; ECX recebe `[EAX]`; EAX é empilhado | `CALL [ECX+4]` |
+| `6605C753` | EAX recebe local `[EBP-4]`; ECX recebe `[EAX]`; argumentos de saída e literal `0x660307C0` já empilhados | `CALL [ECX]` |
+| `6605C767` | EAX recebe `[EBP-8]`; endereço de saída e EAX são empilhados; ECX recebe `[EAX]` | `CALL [ECX+14h]` |
+| `6605C78B` | EAX recebe `[EBP-8]`; endereço de saída, zero e EAX são empilhados; ECX recebe `[EAX]` | `CALL [ECX+18h]` |
+| `6605C7D4` | EAX recebe local `[EBP-0Ch]`; ECX recebe `[EAX]`; EAX é empilhado | `CALL [ECX+8]` |
+
+O padrão de bytes/disassembly demonstra dispatch por slots relativos à primeira DWORD do objeto local, mas não fornece endereço-alvo em tempo de execução. Os slots `+0`, `+4`, `+8`, `+10h`, `+14h` e `+18h` não foram associados a nomes de métodos, interfaces COM, classes ou contratos de retorno. As duas chamadas `+8` em `6605C497/6605C4A7` usam dois locais distintos; isso não prova que os objetos sejam da mesma classe nem que o método tenha semântica de Release/cleanup. A chamada `+14h` em `6605C767` não deve ser confundida com o campo/callback `+14h` de outras estruturas: a base aqui é a vtable obtida por `[EAX]`, não um campo de objeto diretamente identificado.
+
+A conclusão desta rodada é de inventário de callsites e preparação de argumentos, não resolução dos alvos. Para resolver os destinos seriam necessários os valores concretos dos ponteiros de objeto/vtable no contexto de execução ou uma proveniência estática independente para os objetos locais `[EBP-8]`, `[EBP-4]` e `[EBP-0Ch]`; o presente relatório não os inventa nem executa o binário.
