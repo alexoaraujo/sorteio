@@ -42,6 +42,12 @@ def test_periodo_inclusivo_e_dateadd():
     assert dentro_do_periodo(end, end)
     assert proximo_horario(t, 10) == end
 
+
+@pytest.mark.parametrize(("intervalo", "minutos_esperados"), [(1.4, 1), (1.6, 2), (-1.4, -1), (-1.6, -2)])
+def test_dateadd_minutos_arredonda_intervalo_fracionario(intervalo, minutos_esperados):
+    base = datetime(2026, 12, 21, 10)
+    assert proximo_horario(base, intervalo) == base + timedelta(minutes=minutos_esperados)
+
 @pytest.mark.parametrize("v", [15, "15", 90, "90"])
 def test_faixa_inclusiva(v):
     assert validar_quantidade_bolas(v) == int(v)
