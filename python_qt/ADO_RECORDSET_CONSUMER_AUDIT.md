@@ -59,7 +59,7 @@ Em particular, ainda não foi comprovado:
 - como rsInfoRodadaAtual é usado quando não há rodadas;
 - se -1 retornado por VerStatusRodada é apenas sentinela ou também é comparado a estados legítimos.
 
-A pesquisa de símbolos no índice GitHub não retornou correspondências para esses nomes, e o material recuperado disponível nesta etapa não inclui o corpo integral dos chamadores. Isso é uma lacuna de evidência, não prova de inexistência de consumidores.
+A busca de código do GitHub não retornou correspondências. A inspeção local de ACCESSORS_CALLS_COMPLETO.csv (308 linhas) também não encontrou acessos com os nomes rsAcompProgramacao, Fl_HabilitarVendaAntecipada, UsuPausa, StatusRodada, Dt_Atual ou Dt_IniRodada; esse CSV registra accessors de propriedades COM, portanto a ausência não exclui leituras ADO dinâmicas via Fields(...). O material disponível nesta etapa não inclui o corpo integral dos chamadores. Isso é uma lacuna de evidência, não prova de inexistência de consumidores.
 
 ## 5. Consequências para o port Python
 
