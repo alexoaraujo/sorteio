@@ -1,0 +1,52 @@
+# Port Python do Sorteio
+
+Pacote inicial de domínio, isolado da interface Qt e do banco real.
+
+- Programação: regras de intervalo, avanço temporal e inconsistência parcialmente traduzidas. O modelo também preserva `fl_habilitar_venda_antecipada: bool | None` como projeção nullable de `rsAcompProgramacao`; não é campo confirmado do formulário de edição.
+- Substituição: somente em memória; não executa SQL.
+- Bolas: Fisher–Yates descendente recuperado estaticamente.
+- RNG Python: não equivale ao runtime VB6 Rnd/Randomize.
+- Validação 15..90: usa parser prefixal compatível com os casos relevantes de VB6 Val (decimal, sinal, expoente, &H e &O); requer ampliar a suíte diferencial antes de certificação total.
+- Persistência, ciclo de rodada, finalização e UI Qt ainda não integrados.
+
+Testes: instalar pytest e executar `python -m pytest python_qt/tests -q`.
+
+Não conectar ao banco de produção. Corpos T-SQL de sp_SORTEIO e sp_FinalizaRodada permanecem pendentes. Preservar a autorização mensal original.
+
+## Ciclo de rodada
+
+`round_state.py` implementa transições em memória para início, retomada, pausa pendente, conclusão do ciclo, interrupção confirmada e finalização. O inicializador de rodada é injetado; não há persistência, timer ou integração COM/OCX. O modelo conserva os flags independentes recuperados do formulário. Ver testes em `tests/test_round_state.py`.
+
+## Serviço de programação e preferências
+
+- `programacao_service.py`: geração de instantes com limite final inclusivo; confirmação explícita para cartela zerada quando TipoRodada != 0; atualização com ordem DELETE inclusivo seguida de INSERTs individuais.
+- `repositories.py`: repositório em memória para testes, não é adaptador SQL Server.
+- `settings.py`: porta injetável das preferências BINGO/ProgDiaria, com defaults de Form_Load e gravação dos oito campos observados em Form_Unload.
+- A atualização não declara transação: o trecho VB6 recuperado não comprova BEGIN/COMMIT/ROLLBACK.
+- Falha entre DELETE e INSERT pode deixar atualização parcial; o adaptador real deverá documentar/decidir isso após validação de requisitos e banco.
+
+## Interface PySide6
+
+Execute `python -m pip install -r python_qt/requirements-qt.txt` e depois `python -m python_qt.qt.app`. A janela permite configurar o período e gerar uma prévia local. O botão de atualização do banco permanece desabilitado até que o adaptador SQL e seus contratos sejam recuperados e testados.
+
+## Coordenação protegida e contrato ADO
+
+- `sorteio_domain.py` modela eventos e estados da rodada sem dependência de Qt ou SQL.
+- `round_coordinator.py` exige autorização legítima via `AuthorizationPort` e horário do servidor via `ClockPort` antes de preparar uma rodada. As operações externas são serializadas por lock.
+- `ports.py` define interfaces abstratas; não há implementação SQL Server.
+- `ado_contracts.py` documenta a assinatura estática observada de `sp_SORTEIO` (3 Input, 4 Output). A particularidade `Fl_Cancelar` = `adInteger` com origem Variant Boolean é mantida sem coerção presumida.
+- `qt_timer_adapter.py` oferece ciclo de vida controlado de QTimers. Callbacks devem despachar trabalho não bloqueante; nenhum timer executa SQL diretamente.
+
+Os testes usam autorização e repositório fakes com dados sintéticos. O contrato ADO não prova o corpo da procedure, atomicidade, conversões do provider ou idempotência. Timeout após escrita continua sendo resultado potencialmente ambíguo; não fazer retry automático sem chave de idempotência do servidor.
+
+## Inventário ampliado de comandos ADO
+
+`ado_inventory.py` registra dezesseis binders ADO (doze parametrizados e quatro consultas sem parâmetros) com contexto, texto real do comando, tipo ADO e direção recuperados em `PARAMETROS_ADO.csv` e `ADO_AUXILIARES_PARAMETROS.csv`. Inclui as consultas parametrizadas `rsPausa` e `VerStatusRodada`, e os UPDATEs de Programacao e Rodadas como `adCmdText`, não stored procedures. O contexto VB6 `sp_CompraCartelas` executa o texto `sp_EfetivaCompraCartelas`. A assinatura de `sp_AtuInfoRodada_Config` preserva a direção `adParamInputOutput` observada nos três parâmetros; não deve ser normalizada para Input.
+
+O inventário não contém os corpos T-SQL. As assinaturas são evidência do cliente ADO, não uma implementação de banco.
+
+O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Command.Execute`, `Connection.Execute`, `Recordset.Open` e tratamento de erro quando recuperados. Esses endereços servem para rastreabilidade estática; não são endereços executáveis no port Python.
+
+## Auditoria de consumo dos Recordsets
+
+`ADO_RECORDSET_CONSUMER_AUDIT.md` registra o comportamento recuperado dos seis wrappers de consulta: conversão NULL para -1 em `VerStatusRodada`, clonagem de `rsPausa`, retornos em cache, requery e ausência de verificações EOF nos wrappers de data/status. O tratamento nos chamadores finais permanece parcialmente desconhecido; nenhum default foi inventado para campos NULL ou Recordsets vazios.
