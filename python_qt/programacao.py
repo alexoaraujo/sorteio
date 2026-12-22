@@ -34,7 +34,11 @@ def dentro_do_periodo(atual: datetime, final: datetime) -> bool:
     return atual <= final
 
 def proximo_horario(atual: datetime, intervalo_minutos: int | float) -> datetime:
-    return atual + timedelta(minutes=intervalo_minutos)
+    # MS-VBAL DateAdd arredonda Number ao intervalo inteiro mais próximo.
+    # Python round usa empate para o par; o caso exato de meio intervalo
+    # ainda requer comparação diferencial com o runtime VB6.
+    minutos_inteiros = round(intervalo_minutos)
+    return atual + timedelta(minutes=minutos_inteiros)
 
 def diferenca_inconsistente(anterior: datetime, atual: datetime, limite_segundos: int = 420) -> bool:
     # DateDiff("s") conta fronteiras de segundo, não trunca a duração total.
