@@ -133,8 +133,8 @@ checks = {
     "catalog dependency audit records Cd_Meta and ULTIMO references": all(
         x in catalog_dependencies for x in ("00489E61", "Cd_Meta", "0048A27A", "ULTIMO")
     ),
-    "catalog dependency audit preserves unresolved Variant mapping": all(
-        x in catalog_dependencies for x in ("duas concatenações Variant", "REV70", "schema completo")
+    "catalog dependency audit traces final Variant operands": all(
+        x in catalog_dependencies for x in ("var_8C", "var_7C", "var_CC", "004DC188", "sobrescrito")
     ),
     "catalog dependency audit keeps scaffold non-authenticating": all(
         x in catalog_dependencies for x in ("smNotConfigured", "não consulta o candidato", "Nenhuma consulta foi executada")
