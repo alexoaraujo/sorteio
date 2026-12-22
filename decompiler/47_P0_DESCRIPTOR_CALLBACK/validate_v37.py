@@ -76,6 +76,28 @@ def main():
     assert rt.read_raw(0x66004879, 2) == bytes.fromhex("85db")
     hash_selector_initializer = linear_listing(rt, 0x66004838, 0x6600490E)
     selector_initializer_callers = base.raw_call_xrefs(rt, [0x66004838]).get(base.hx(0x66004838), [])
+    # Bounded instruction windows for the three documented original arg5
+    # producers. These are review aids, not CFG or alias proofs.
+    arg5_origin_windows = [
+        {
+            "function_entry": "660328DC",
+            "callsite": "66032935",
+            "label": "record_wrapper_660328DC",
+            "listing": linear_listing(rt, 0x660328DC, 0x66032970),
+        },
+        {
+            "function_entry": "6605AA98",
+            "callsite": "6605AC87",
+            "label": "alternate_direct_caller_6605AA98",
+            "listing": linear_listing(rt, 0x6605AA98, 0x6605ACB8),
+        },
+        {
+            "function_entry": "6606752A",
+            "callsite": "66067598",
+            "label": "child_collection_getter_6606752A",
+            "listing": linear_listing(rt, 0x6606752A, 0x660675C0),
+        },
+    ]
     selector_initializer_refs = base.raw_refs(rt, 0x66004838)
     selector_initializer_caller_reports = [
         base.callsite_report(rt, int(site, 16), 0x66004838, 0)
@@ -128,6 +150,10 @@ def main():
             "ebx_zero_target": "6600490E",
             "ebx_nonzero_target": "66063D9D",
             "confidence": "instruction-level control-flow interpretation; EBX semantic source remains unresolved",
+        },
+        "arg5_origin_windows": {
+            "scope": "bounded linear disassembly from documented function-entry candidates; not a recovered CFG and not an interprocedural alias proof",
+            "windows": arg5_origin_windows,
         },
         "hash_selector_initializer": {
             "entry_candidate": "66004838",
