@@ -154,3 +154,10 @@ O dump nativo de Bola (VA 1100B230–1100B61F) permite distinguir o comportament
 - No host frmSorteioRandomico, CorSorteada e CorUltimaSorteada são ambas configuradas como FFFFFF, enquanto CorNaoSorteada é C0C0C0. Portanto, a distinção entre bola corrente e bolas anteriores fica visualmente oculta nessa configuração específica, embora permaneça no estado interno do controle.
 
 O modelo Python pode manter o conjunto de números atualmente destacados e o ponteiro da última bola. Uma chamada False remove apenas o destaque daquele número sem alterar o ponteiro de última bola; o reset remove todos os destaques e zera o ponteiro. Essa modelagem descreve estado visual, não regras de sorteio ou premiação.
+## Cores e valores OLE_COLOR — evidência e limite
+
+A configuração do controle `Painel` no formulário `frmSorteioRandomico.frm` é explícita: `CorSorteada = &HFFFFFF`, `CorUltimaSorteada = &HFFFFFF` e `CorNaoSorteada = &HC0C0C0`. Esses valores são RGB branco, branco e cinza claro, respectivamente, e são aplicados antes de `ZeraPainel`. A camada Qt usa os mesmos valores como paleta padrão do painel.
+
+Para `Bilhete`, o formulário declara a instância `Cartela15.ctrlCartela15` com `OleObjectBlob` no offset `0002C1DE` de `frmSorteioRandomico.frx`; não há atribuições textuais das oito propriedades OLE_COLOR no bloco `.frm`. O método `Inicializa` não lê seus seis argumentos opcionais no corpo nativo já auditado, e o OCX utiliza as cores armazenadas no próprio estado do controle. Portanto, os valores persistidos no blob/estado do OCX ainda não foram decodificados com segurança. Os valores de `TicketPalette` usados nos testes são fixtures sintéticas, não uma recuperação da paleta original.
+
+**Regra de implementação:** manter `TicketPalette` obrigatória e injetada. Não substituir os fixtures por cores presumidas, não equiparar `&H800000` (cor de sistema OLE_COLOR) a um RGB fixo e não declarar equivalência cromática até a leitura validada do blob e comparação em Windows x86.
