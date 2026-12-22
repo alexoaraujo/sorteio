@@ -206,3 +206,11 @@ A inspeção direta do intervalo completo da procedure 00487650 no listing decom
 - A leitura nativa não basta para fechar a ordem de escrita de UsuPausa e Dt_Pausa, nem a persistência de uma saída ByRef quando uma conversão falha. A evidência auxiliar de caminho normal continua sendo: EOF retorna False sem alterar as saídas; com linha, lê usuário antes de converter a data.
 
 **Próxima reconciliação:** identificar o helper 004D89D0, mapear os ramos de erro que chegam a 00487C49/00487C8B, e alinhar os temporários Variant/Date/String às saídas efetivamente passadas pelos dois callsites. Até lá, manter os erros de conversão como falhas, sem substituição silenciosa por defaults.
+
+## 16. Identificação do helper 004D89D0
+
+A leitura do PE_MAP_B_5 identifica o destino chamado por RodadaEmPausa em 00487A69 como `modVBGuard.bas Proc_16_0_4D89D0`, não como uma função anônima do runtime. O corpo começa em 004D89D0 e segue no listing a partir da linha 42122.
+
+O helper possui seu próprio frame VB6/handler de erro e uma sequência extensa de chamadas COM tardias, verificações de HRESULT, construção de dados/strings e chamadas a rotinas auxiliares. Isso sustenta a classificação como infraestrutura de guarda/diagnóstico de erro do projeto. Ainda não demonstra que ele capture, transforme ou silencie toda exceção levantada antes da chamada; é necessário reconstruir a condição de entrada, os argumentos e o ramo de retorno.
+
+A nova evidência reduz a pendência de identificação nominal do helper, mas não resolve o efeito de NULL em `CStr(UsuPausa)` / `CDate(Dt_Pausa)`, nem a mutação das saídas ByRef. A implementação Python deve continuar propagando falhas de conversão, sem simular um tratamento não comprovado.
