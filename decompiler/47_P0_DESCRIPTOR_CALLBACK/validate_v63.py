@@ -56,6 +56,12 @@ def main():
         row for row in descriptor_rows
         if row["mnemonic"] == "call"
     ]
+    callsite_slices = {}
+    for target in ("660099b4", "6600993d", "660329d1"):
+        match = next((i for i, row in enumerate(descriptor_rows)
+                      if row["mnemonic"] == "call" and target in row["op_str"].lower()), None)
+        if match is not None:
+            callsite_slices[target] = descriptor_rows[max(0, match-7):match+1]
     target_addrs = {
         "66031F79": 0x66031F79,
         "66032009": 0x66032009,
@@ -86,7 +92,7 @@ def main():
     )
     parent_arg2 = [
         row for row in parent_cfg["instructions"]
-        if row["va"] in ("660685c5", "660685d4", "660685d7", "660685da")
+        if int(row["va"], 16) in (0x660685C5, 0x660685D4, 0x660685D7, 0x660685DA)
     ]
 
     report["corrected_descriptor_constructor_flow_v63"] = {
@@ -100,6 +106,7 @@ def main():
             "direct_call_xrefs": base.raw_call_xrefs(image, [descriptor_fn]).get(base.hx(descriptor_fn), []),
             "cfg": descriptor_cfg,
             "call_instructions": calls,
+            "callsite_argument_slices": callsite_slices,
             "target_call_xrefs": target_call_xrefs,
             "ebx_definition": "MOV EBX,[EBP+0Ch] at 0x6603219D (arg2)",
             "field_80_accesses": field80,
