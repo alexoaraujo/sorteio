@@ -103,3 +103,38 @@ def validate_command_inventory(actual: ADOCommandSpec) -> None:
     expected = get_command(actual.context)
     if actual != expected:
         raise ValueError(f"Contrato ADO divergente: {actual.context}")
+
+@dataclass(frozen=True)
+class ADOCallSites:
+    command_execute: tuple[str, ...] = ()
+    connection_execute: tuple[str, ...] = ()
+    recordset_open: tuple[str, ...] = ()
+    err_number: str | None = None
+    err_raise: str | None = None
+
+
+# VA fields transcribed from COMANDOS_ADO.csv. Empty tuples mean no call site
+# of that kind was recovered for the binder.
+ADO_CALL_SITES = {
+    "sp_SORTEIO": ADOCallSites(("0x0049FC95", "0x004A08EB"), err_number="0x004A1063", err_raise="0x004A10CA"),
+    "sp_NovaRodada": ADOCallSites(("0x004A1AE8",), err_number="0x004A1C65", err_raise="0x004A1CCC"),
+    "Dt_Servidor": ADOCallSites(connection_execute=("0x004A211A",), recordset_open=("0x004A2469",), err_number="0x004A24D0"),
+    "rsPausa": ADOCallSites(recordset_open=("0x004A2C9D",), err_number="0x004A3097", err_raise="0x004A30FE"),
+    "sp_AtualizaSituacaoProgramacao": ADOCallSites(("0x004A37C3", "0x004A3BEA"), err_number="0x004A3D67", err_raise="0x004A3DCE"),
+    "sp_FinalizaRodada": ADOCallSites(("0x004A42EB", "0x004A4569"), err_number="0x004A46E6", err_raise="0x004A474D"),
+    "sp_AtuInfoRodada_Config": ADOCallSites(("0x004A4FA6", "0x004A5591"), err_number="0x004A5BB4", err_raise="0x004A5C1E"),
+    "sp_CompraCartelas": ADOCallSites(("0x004A6655", "0x004A6E5E"), err_number="0x004A6FDE", err_raise="0x004A7048"),
+    "rsAcompProgramacao": ADOCallSites(recordset_open=("0x004A7801",), err_number="0x004A79F3", err_raise="0x004A7A5D"),
+    "VerStatusRodada": ADOCallSites(recordset_open=("0x004A82B6",), err_number="0x004A8A91", err_raise="0x004A8AF8"),
+    "rsQtJogadorRodada": ADOCallSites(recordset_open=("0x004A91B2",), err_number="0x004A939B", err_raise="0x004A9402"),
+    "sp_AtuStatusRodada": ADOCallSites(("0x004A9CA4", "0x004AA270"), err_number="0x004AA3ED", err_raise="0x004AA454"),
+    "sp_InterrompeRodada": ADOCallSites(("0x004AA9D4", "0x004AAC51"), err_number="0x004AADCE", err_raise="0x004AAE35"),
+    "sp_RestartaVendaRodada": ADOCallSites(("0x004AB3B4", "0x004AB631"), err_number="0x004AB7AE", err_raise="0x004AB815"),
+    "sp_AtuTempoRodada": ADOCallSites(("0x004ABD94", "0x004AC011"), err_number="0x004AC18E", err_raise="0x004AC1F5"),
+    "rsInfoRodadaAtual": ADOCallSites(recordset_open=("0x004AC8C3",), err_number="0x004ACAAF", err_raise="0x004ACB16"),
+}
+
+
+def validate_call_site_coverage() -> None:
+    if set(ADO_CALL_SITES) != {command.context for command in ADO_COMMANDS}:
+        raise ValueError("Cobertura dos call sites ADO diverge do inventário de binders")
