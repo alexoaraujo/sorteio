@@ -88,3 +88,13 @@ A conectividade local dos três callsites está agora sustentada pelo grafo limi
 ### Revisão v39 — origem imediata de arg5 nos três callsites
 
 O readback do relatório v36 preservado no artefato v38/v39 fornece os slices dos argumentos lógicos para os três callsites. O quinto argumento é: `66032935`: `PUSH [EBP-8]` em `6603292A`; `6605AC87`: `PUSH EBX` em `6605AC7B`; `66067598`: `PUSH [ECX+24h]` em `6606758A`. O validador v37 agora preserva esses slices em `arg5_source_evidence`, vinculando a proveniência imediata de pilha ao CFG limitado. Isso não prova o conteúdo/identidade semântica dos valores: o próximo passo é rastrear a escrita do local `[EBP-8]`, a definição de EBX no segundo chamador e a origem do objeto-base ECX no terceiro, mantendo separados os contextos e sem inferir alias.
+
+### Revisão v40 — cadeia imediata dos três produtores de arg5
+
+A revisão v40 acrescenta ao relatório `arg5_provenance_chains` e fixa os bytes das instruções que suportam cada ligação:
+
+- `66032935`: o chamador reserva `[EBP-8]`, passa seu endereço ao helper `660327D8` junto de `[EAX+7Ch]` obtido a partir de `[ESI+58h]`, e depois empilha o conteúdo de `[EBP-8]` como arg5. O valor é saída de helper; não foi atribuído tipo/identidade ao objeto retornado.
+- `6605AC87`: o arg5 é EBX. No caminho principal, EBX recebe `[EAX+0Ch]` após a consulta `66062D15`; no caminho alternativo, o código pode obter `[EBP-0Ch]` por `6605C240`/`6605C3AC` e carregar EBX de `[EAX+0Ch]`. A origem é sensível ao ramo e ainda não prova equivalência entre os resultados.
+- `66067598`: o chamador carrega `ECX=[ESI+20h]` e empilha `[ECX+24h]` como arg5. A proveniência do objeto-base `[ESI+20h]` permanece por resolver.
+
+O script agora verifica os bytes dessas instruções antes de emitir as cadeias. A análise é local e estática; não segue o interior dos helpers nem afirma que os valores são `child+74h`, descritores equivalentes ou o receptor do callback `+14h`.
