@@ -441,3 +441,22 @@ Os nomes foram confirmados diretamente em sorteio/strings.txt. As instruções F
 - A projeção CurrentRoundRowValues continua preservando os nove campos do SELECT. Não houve alteração de modelo Python: o consumidor ainda precisa da reconciliação de coerções, destinos, saídas ByRef e ramos de erro antes de uma política executável segura.
 
 Próxima tarefa: concluir o def-use dos seis valores até seus destinos no formulário, enquanto outra trilha audita os contratos de ctrlCartela15.ocx e ctrlPainel.ocx para a reconstrução Qt, sem misturar evidência do consumidor ADO com regras visuais dos controles.
+
+### 24.3 Copybacks e destinos parcialmente fechados
+
+O pseudocódigo recuperado do mesmo consumidor confirma os seguintes usos após a leitura dos campos. Esta tabela separa a conversão explicitamente visível do tipo SQL/provider, que continua desconhecido:
+
+| Campo | Operação VB6 observada | Destino/uso observado | Estado |
+|---|---|---|---|
+| ID_Rodada | CLng(var_68) | global_112 | copyback confirmado no pseudocódigo em 004BB379 |
+| Dt_IniRodada | atribuição direta de var_68 | global_60 | atribuição confirmada em 004BB4FD; coerção de provider não inferida |
+| Cd_Rodada | CInt(var_68) | global_116 | copyback confirmado em 004BB681 |
+| TipoRodada | CLng(var_68) como argumento do helper Proc_5_2_4872C0, com argumento literal 3 | resultado auxiliar usado no caminho de lblTipoRodada e ajuste de sua geometria | chamada e controle confirmados; semântica interna do helper não rebatizada |
+| Vl_Linha | leitura de campo observada | destino final ainda não fechado | pendente |
+| Vl_Bingo | leitura de campo observada | destino final ainda não fechado | pendente |
+
+Depois da obtenção de TipoRodada, o fluxo obtém a descrição auxiliar e ajusta lblTipoRodada conforme Len da descrição; quando maior que 20, altera Height, e no outro caminho altera Top e Height. Isso confirma o vínculo visual da descrição, mas não autoriza atribuir ao campo SQL o texto literal final sem recuperar o helper.
+
+As atribuições de ID_Rodada, Dt_IniRodada e Cd_Rodada foram identificadas por nomes de variáveis globais do pseudocódigo, sem renomear esses globais como contratos públicos. CInt e CLng são conversões VB6 observadas; não devem ser substituídas por int() Python sem testes de arredondamento, overflow, Null e erro. Os campos Vl_Linha e Vl_Bingo permanecem sem destino confirmado.
+
+**Decisão de implementação:** manter a projeção bruta em ado_results.py. A subetapa reduziu a incerteza dos três primeiros campos e do texto visual de TipoRodada, mas não fechou as seis leituras, o fluxo de erro, nem a inicialização dos controles. Não alterar a máquina de estados ou valores de prêmio com base em temporários ainda não resolvidos.
