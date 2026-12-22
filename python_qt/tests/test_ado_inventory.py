@@ -5,8 +5,20 @@ from python_qt.ado_inventory import ADO_COMMANDS, get_command, validate_command_
 
 
 class AdoInventoryTests(unittest.TestCase):
-    def test_inventory_contains_twelve_parameterized_binders(self):
-        self.assertEqual(len(ADO_COMMANDS), 12)
+    def test_inventory_contains_sixteen_command_binders(self):
+        self.assertEqual(len(ADO_COMMANDS), 16)
+
+    def test_parameterless_recordset_queries_are_present(self):
+        for name in ("rsAcompProgramacao", "rsQtJogadorRodada", "rsInfoRodadaAtual"):
+            with self.subTest(name=name):
+                command = get_command(name)
+                self.assertEqual(command.parameters, ())
+                self.assertEqual(command.command_type, 1)
+
+    def test_server_date_query_keeps_unknown_command_type(self):
+        command = get_command("Dt_Servidor")
+        self.assertEqual(command.command_type, 0)
+        self.assertEqual(command.parameters, ())
 
     def test_programming_status_update_is_adcmdtext(self):
         command = get_command("sp_AtualizaSituacaoProgramacao")
