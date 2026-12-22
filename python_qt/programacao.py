@@ -7,6 +7,9 @@ import re
 
 CAMPOS_PROGRAMACAO = ("Data", "Vl_Cartela", "Vl_Serie", "Vl_Linha", "Vl_Bingo", "Qt_BolaMaxima", "TipoSerie", "Qt_CartJogador", "TipoRodada", "Fl_HabilitarPreVenda", "Situacao")
 INTERVALO_MINIMO_INCONSISTENCIA_SEGUNDOS = 420
+# CDate("00:00:00") no VB6 é a data OLE zero (30/12/1899), não
+# qualquer data civil cujo horário seja meia-noite.
+DATA_VB6_ZERO = datetime(1899, 12, 30)
 BOLA_MINIMA, BOLA_MAXIMA = 15, 90
 
 @dataclass(frozen=True, slots=True)
@@ -34,13 +37,19 @@ def proximo_horario(atual: datetime, intervalo_minutos: int | float) -> datetime
     return atual + timedelta(minutes=intervalo_minutos)
 
 def diferenca_inconsistente(anterior: datetime, atual: datetime, limite_segundos: int = 420) -> bool:
-    # DateDiff("s", anterior, atual) < 420; não usar diferença absoluta.
-    return int((atual - anterior).total_seconds()) < limite_segundos
+    # DateDiff("s") conta fronteiras de segundo, não trunca a duração total.
+    # Remover microssegundos de cada extremo reproduz a diferença dos
+    # componentes temporais inteiros, inclusive em intervalos negativos.
+    anterior_segundo = anterior.replace(microsecond=0)
+    atual_segundo = atual.replace(microsecond=0)
+    delta = atual_segundo - anterior_segundo
+    segundos = delta.days * 86400 + delta.seconds
+    return segundos < limite_segundos
 
 def avaliar_inconsistencias(registros: Sequence[Programacao]) -> list[Programacao]:
     saida, anterior = [], None
     for registro in registros:
-        if anterior is None or anterior.time() == datetime.min.time():
+        if anterior is None or anterior == DATA_VB6_ZERO:
             saida.append(registro)  # a rotina original pula e preserva a flag existente
         else:
             saida.append(replace(registro, fl_inconsistente=diferenca_inconsistente(anterior, registro.data)))
