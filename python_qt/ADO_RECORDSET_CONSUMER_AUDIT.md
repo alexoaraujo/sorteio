@@ -71,3 +71,38 @@ A busca de código do GitHub não retornou correspondências. A inspeção local
 6. Adicionar testes sintéticos para EOF, NULL em StatusRodada, NULL em UsuPausa, descrições ausentes e Recordset vazio de rodada atual.
 
 **Conclusão:** os wrappers recuperados comprovam o mapeamento NULL → -1 de VerStatusRodada, o clone de rsPausa, os retornos cacheados e a ausência de verificações EOF nos wrappers de data/status. O tratamento pelos chamadores finais permanece parcialmente desconhecido; integração SQL continua não validada.
+
+## 6. Chamadores localizados na revisão dos formulários
+
+A revisão estática complementar de `decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_AGENDA_CONSULTAS.md` acrescenta dois consumidores concretos de `rsAcompProgramacao`:
+
+### 6.1 `ProxSorteio` — VA 004D5EC0
+
+- Chama `sp_AtuInfoRodada_Config` e depois `rsAcompProgramacao`.
+- Guarda a referência do Recordset em +68 e atribui o objeto ao controle tardio +3A0 (DISPID 0x3F1).
+- Lê Bookmark e `ID_Programacao` (DISPID 0x2E).
+- O teste de seleção usa `Trim(texto)` comparado a BSTR vazio. O retorno Boolean representa texto não vazio no caminho normal, não um teste numérico de Date diferente de zero.
+- A revisão não demonstra leitura de `Fl_HabilitarVendaAntecipada`; portanto, o novo campo nullable continua sendo projeção disponível, sem consumidor confirmado.
+
+### 6.2 `ProximaProgramacao` — VA 004D6DA0
+
+- Usa `rsAcompProgramacao` e testa explicitamente EOF (004D6F18).
+- Sem EOF: atribui Bookmark, lê `ID_Programacao` e `Cd_Rodada`, obtém texto do controle, converte a data e monta a legenda com data e hora.
+- Com EOF: zera o DISPID 0x2E, `Cd_Rodada`, `ID_Programacao` e data local; a legenda fica apenas `Próx `.
+- O recorte não comprova que o campo `Fl_HabilitarVendaAntecipada` seja lido.
+
+Esses dois callsites mostram que o consumidor da agenda trata EOF em pelo menos um caminho, mas não permitem generalizar esse tratamento para os demais chamadores.
+
+## 7. Validação de rodada antes do uso
+
+A revisão de agenda também documenta `VerRodadaJogoValido` (VA 004CFD50): consulta `StatusRodada` pelo ID, desconecta o Recordset, converte o status para Long e aceita somente 10 ou 11. Fora desses estados exibe aviso e retorna Boolean False. A atribuição do status ocorre antes do teste de validade. Esse é um consumidor concreto do resultado de status, distinto do wrapper `VerStatusRodada`; não se deve assumir que ele recebe o sentinela -1 do wrapper sem confirmar o call graph.
+
+## 8. Pendências de consumidores
+
+Ainda sem evidência de chamador completo nesta revisão:
+- percurso e tratamento de EOF/NULL no consumidor de `rsPausa`;
+- tratamento de EOF em `rsInfoRodadaAtual`;
+- consumidores de `rsQtJogadorRodada` além da agregação SQL;
+- leitura de `Fl_HabilitarVendaAntecipada` por qualquer chamador de agenda.
+
+A ausência de evidência não autoriza defaults. O próximo passo é recuperar os blocos completos dos chamadores e mapear cada leitura de `Fields(...)` / DISPID para o schema de origem.
