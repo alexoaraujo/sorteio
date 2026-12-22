@@ -1,11 +1,32 @@
 """Pure result conversions observed at the legacy ADO boundary.
 
-These helpers do not open connections or execute SQL. They intentionally accept
-only the SQL integer shape expected by the recovered query contract; they are
-not a general reimplementation of VB6 CLng coercion.
+These helpers do not open connections or execute SQL. They preserve distinctions
+at the adapter boundary; they do not choose application policy for empty rows.
 """
 
 from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Mapping, TypeAlias
+
+
+@dataclass(frozen=True, slots=True)
+class EmptyRecordset:
+    """The query returned no current row; this is not a SQL NULL field."""
+
+
+@dataclass(frozen=True, slots=True)
+class RecordsetRow:
+    """A present row whose individual fields may independently be SQL NULL."""
+
+    values: Mapping[str, object]
+
+    def field(self, name: str) -> object:
+        """Return a projected field, preserving None and raising for missing names."""
+        return self.values[name]
+
+
+RecordsetResult: TypeAlias = EmptyRecordset | RecordsetRow
 
 
 def status_rodada_to_legacy_long(value: int | None) -> int:
