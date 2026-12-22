@@ -114,11 +114,19 @@ Os 16 bytes em `0x6601AB38` são zero e decodificam para `IID_NULL` (`00000000-0
 
 ## v46 — condição de despacho e DISPID
 
-O próximo validador vai fixar os bytes do ramo que verifica `DISPID=7` e `wFlags & 1` antes de chamar `0x6606796A`. O objetivo é provar sob quais condições o wrapper extrai o BSTR do `DISPPARAMS`, sem atribuir nome ao método ou inventar o conteúdo do argumento. CI/readback v46 ainda pendente.
+- Run `51196154428`: sucesso em todas as etapas.
+- Artefato `17606430050`, SHA-256 `02716a6b2ab4edd232d95171b4be4b0a3820317c78311865e538b916f085c233`.
+- ZIP e `report_v46.json` baixados e parseados localmente.
+
+O wrapper `0x6606796A` é chamado pelo candidato `IDispatch::Invoke` `0x660675C2` apenas no ramo em que:
+1. `[EBP+0Ch]` (DISPID) é igual a 7;
+2. o bit 0 de `[EBP+18h]` está definido, isto é, `DISPATCH_METHOD`.
+
+Nesse ramo, são encaminhados `DISPPARAMS*` original (`ESI=[EBP+1Ch]`), `pVarResult` (`[EBP+20h]`) e `puArgErr` (`[EBP+28h]`). O wrapper extrai `DISPPARAMS` índice 0 como `VT_BSTR` via `DispGetParam`. O nome semântico do método associado ao DISPID 7 não foi recuperado.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -131,7 +139,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v45 validados, com artefatos inspecionados; v46 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v46 validados, com artefatos inspecionados.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
