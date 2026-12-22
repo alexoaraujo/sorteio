@@ -237,3 +237,21 @@ O módulo `python_qt/ado_results.py` agora inclui `CurrentRoundRowValues` e `cur
 A função retorna `None` para `EmptyRecordset`; para uma linha, preserva valores brutos e `None` por campo. Campo projetado ausente continua sendo erro `KeyError`. Não converte datas, valores monetários ou status; não inventa ID zero; e não interpreta “maior ID” como “rodada ativa”. Isso é uma projeção de dados, não a política do consumidor `Proc_15_19_4BA3C0`.
 
 Testes sintéticos cobrem Recordset vazio, campos NULL, preservação de tipos/valores e coluna ausente. O comportamento do VB6 para EOF, erros ADO e a condição Variant imediatamente posterior à leitura de `ID_Rodada` continua sem fechamento. A implementação não deve ser promovida a integração funcional até que essa condição e o fluxo de erro sejam recuperados.
+
+
+## 19. Rastreamento nativo de Proc_15_19_4BA3C0 — consulta e primeiro acesso ao Recordset
+
+Foi recuperado o corpo nativo no `PE_MAP_B_3.txt` (VA `004BA3C0–004BC822`), em vez de depender apenas do inventário de procedimentos de `Sorteio.txt`.
+
+Observações confirmadas no listing:
+
+- `Proc_15_19_4BA3C0` começa em `004BA3C0`; o prólogo estabelece frame VB6 e handler local.
+- Em `004BAC0E`, a instrução `E8 FD16FFFF` chama exatamente `004AC310` (`qryBINGO.bas Proc_11_15_4AC310`), wrapper identificado no mapa `PE_MAP_B_2.txt` e associado à consulta `rsInfoRodadaAtual`.
+- Imediatamente depois, `004BAC13–004BAC21` transfere o resultado para temporário local e avança o estado do frame.
+- A sequência `004BAC28–004BAC58` consulta o segundo argumento por seu descritor Variant e prepara temporários Variant adicionais. Os bytes mostram leitura do campo `vt`, inversão bit a bit do word e inicializações locais com descritores `0x000B` e `0x8003`; sem a resolução dos destinos IAT/helpers correspondentes, isso não basta para atribuir uma expressão VB6 de alto nível.
+- Em `004BAC58–004BAC9A`, o código inicia chamadas COM tardias sobre o objeto retornado/temporário e ramifica conforme HRESULT. Não há, nesse trecho anterior ao primeiro acesso aos campos, uma verificação explícita de `EOF`.
+- O bloco continua com obtenção de valores de campos e operações Variant; o fluxo de controle inclui ramos de comparação/combinação tri-state, mas a correspondência completa entre os temporários e a expressão VB6 ainda não está demonstrada apenas pelo listing linear.
+
+**Conclusão limitada:** a consulta é chamada antes do primeiro acesso aos campos; o recorte não comprova guarda `EOF` antes desse acesso. Não concluir que Recordset vazio é tratado como linha válida, nem que gera necessariamente erro específico. A condição Variant não deve ser traduzida para `if` Python nem receber default até resolver os helpers/runtime calls e confirmar os valores/ByRef envolvidos.
+
+**Pendência técnica que impede fechar a etapa:** o branch contém os PE maps segmentados, mas não contém o executável PE correspondente nem uma tabela de imports/IAT completa que permita resolver os destinos dos helpers utilizados neste bloco. A cópia binária conhecida anteriormente tinha SHA-256 `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`, mas não está disponível no ambiente de trabalho atual para extração estática. Não foi executado nem alterado nenhum binário. Para concluir sem especulação, é necessário disponibilizar novamente essa cópia exata do executável (ou o projeto Ghidra exportado com a tabela IAT/imports e as referências de chamadas para este intervalo).
