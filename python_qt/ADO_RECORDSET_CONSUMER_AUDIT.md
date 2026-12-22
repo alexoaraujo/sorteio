@@ -173,17 +173,11 @@ A matriz registra apenas evidência positiva localizada. “Não localizado” n
 Testes sintéticos verificam que Recordset vazio, campo NULL e campo ausente são três condições diferentes. O modelo não escolhe política de fallback nem presume que todos os consumidores validem EOF; cada consumidor deve implementar a decisão comprovada no fluxo VB6 correspondente.
 
 
-## 13. Caminho visual de pausa localizado; vínculo ADO ainda não fechado
+## 13. Caminho visual de pausa — histórico, refinado pela seção 14
 
-A leitura de `sorteio/frmSorteioRandomico.frm` localizou o caminho de exibição de pausa em `tmrHora_Timer` (VA `004B7C50`):
+A seção foi inicialmente escrita antes da reconciliação do grafo de chamadas. **Não usar a conclusão provisória abaixo como estado atual.** A seção 14, adicionada posteriormente e baseada no cruzamento de `DE_CALL_GRAPH.csv`, `PE_MAP_A_2.txt`, `basRotinasBingoRecuperado.bas` e `sorteio/frmSorteioRandomico.frm`, confirma que `00487650` chama `rsPausa` (`004A25E0`) e é consumida por `tmrHora_Timer` e `Proc_15_40_4D1D50`.
 
-- Quando a rodada está em andamento e o relógio alcança o segundo 0 ou 30, o timer chama `Proc_5_3_487650(global_112, var_38)`.
-- O inventário de estado do mesmo formulário identifica `global_112` como `ID_Rodada`.
-- Se a função retorna verdadeiro, o timer monta o texto `Rodada Nº ... - PAUSADA por ...` usando o valor de saída `var_38` e atualiza o label.
-- Isso comprova um consumidor visual de informação de pausa por ID de rodada e nome/identificação do usuário.
-- Ainda não comprova que `Proc_5_3_487650` chama especificamente o binder `rsPausa` (`004A25E0`), nem que `var_38` venha do campo `UsuPausa`. O corpo integral da função `00487650` não está no listing do formulário examinado; essa ligação permanece hipótese.
-
-Próximo passo específico: recuperar o corpo de `Proc_5_3_487650` e verificar se ele chama `004A25E0`, como lê `UsuPausa`, como trata EOF/NULL e como propaga erros. Não preencher nome vazio, NULL ou ausência de linha com um usuário padrão.
+O caminho visual está confirmado; o que permanece pendente é a reconciliação do fluxo completo de erro/VBGuard, conversão de `UsuPausa` e `Dt_Pausa` quando NULL, ordem e persistência das saídas em falha, e a assinatura/destino exatos da saída de data. Não atribuir defaults a valores desconhecidos.
 
 
 ## 14. Fechamento do vínculo `rsPausa` com o timer e o encerramento
