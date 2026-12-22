@@ -245,3 +245,11 @@ O validador fixa os bytes das instruções acima e mantém CFGs limitados separa
 ## Revisão v46 — seguimento do helper aninhado 6605C433
 
 O helper 6605C3AC chama diretamente 6605C433 em 6605C420. O analisador foi ampliado para recuperar CFG intraprocedural limitado de 6605C433 e inventariar seus callsites diretos. O relatório mantém a fronteira do helper e não atribui tipo ao objeto nem semântica à chamada indireta em 6605C403. CI pendente.
+
+
+## Readback CI das revisões v45–v46
+
+- Run 51137203997, job 157923086409: success; validou os CFGs e asserts dos helpers 6605C240 e 6605C3AC. O readback confirmou 142 instruções/154 arestas para 6605C240 e 58 instruções/60 arestas para 6605C3AC, ambos com RET alcançado e orçamento não esgotado. Artefato 17580967360; SHA-256  do ZIP: e5b8ea047c5840709771ec839dc5428b1bc24db33c13a11e603d51db6e203cc8.
+- Run 51137359923, job 157923625290: success; validou o seguimento de 6605C433. O CFG contém 97 instruções/101 arestas, alcança RET em 6605C4C4 e não esgota o orçamento. Foram observadas oito chamadas no recorte, incluindo duas chamadas indiretas por [ECX+8]; os alvos/objetos dessas chamadas indiretas não foram resolvidos. O único xref CALL direto para 6605C433 encontrado é 6605C420. Artefato 17578154846; SHA-256 do ZIP: 8056ada6fafdc85f8a098bdfbd0ce172ce1496f9ae1aaa285e36d07448f0642b.
+
+Os PASS validam somente os analisadores e os limites de CFG/listings. Não estabelecem tipo semântico, equivalência de payload, identidade COM ou receptor do callback.
