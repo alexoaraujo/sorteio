@@ -61,3 +61,8 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 ### Projeção de pausa ADO
 
 `ado_results.pause_row_values` separa resultado vazio de linha presente para `rsPausa`. Em EOF retorna `None`; em linha presente preserva os valores brutos de `UsuPausa` e `Dt_Pausa`, inclusive SQL NULL. Não executa `CStr`/`CDate` e não decide a política de erro ou a mutação de argumentos ByRef; essas coerções permanecem pendentes da reconstrução integral de `RodadaEmPausa`.
+
+
+### Projeção bruta da rodada de maior identificador
+
+`ado_results.current_round_row_values` representa as nove colunas de `rsInfoRodadaAtual` sem coerção nem defaults. Um Recordset vazio resulta em `None`; NULLs individuais e tipos originais são preservados. A projeção não afirma que o maior `ID_Rodada` seja uma rodada ativa e não resolve a política do consumidor VB6. Testes sintéticos cobrem EOF, NULL e campo ausente.
