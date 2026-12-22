@@ -69,6 +69,8 @@ def cfg_stop_ret(image, start, end, budget=512):
                 successors.append(nxt)
             for succ in successors:
                 edges.append({"from": base.hx(ins.address), "to": base.hx(succ)})
+            if ins.mnemonic.startswith("ret") or ins.mnemonic in ("int3", "ud2"):
+                break
             if ins.group(cs.CS_GRP_JUMP):
                 for succ in reversed(successors):
                     if succ not in seen:
