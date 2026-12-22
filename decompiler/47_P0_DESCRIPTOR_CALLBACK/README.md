@@ -107,6 +107,12 @@ O lookup `66062D15` do segundo chamador usa hash (`66008BF0`), seleciona bucket 
 
 Os novos bytes são validados pelo script antes de emitir o relatório. Isso aproxima a origem dos valores, mas não os identifica como descritor `child+74h` nem prova o receptor do callback `+14h`.
 
-### Revisão v42 — extração integral da tabela seletora serializada
+### Revisão v42 — readback bruto inicial da região seletora (corrigido na v43)
 
-O validador agora lê os 512 bytes da região `0x66031F20` como 256 WORDs little-endian, alinhados ao índice de byte do seletor e ao stride de dois bytes observado no helper `660327D8`. O relatório registra bytes brutos, valores `u16` e cardinalidade dos valores distintos. Os WORDs são mantidos como dados opacos: ainda não são chamados de ponteiros, callbacks, descriptors ou ordinais, pois os consumidores e a semântica de cada entrada não foram provados. A extração é protegida por assert de tamanho e permanece análise estática do PE.
+A primeira extração de 512 bytes em `0x66031F20` foi deliberadamente exploratória, mas não pode ser descrita como uma tabela de 256 WORDs: o intervalo atravessa dados adjacentes. O relatório v42 preserva essa janela bruta e não deve ser usado para afirmar a extensão da tabela. A revisão seguinte separa o prefixo de dados do código adjacente e testa a hipótese de limite.
+
+### Revisão v43 — limite candidato da tabela seletora e código adjacente
+
+O readback dos bytes de `0x66031F20` revelou um prefixo de 44 WORDs little-endian com valores exatamente `0..43`. Em seguida há um byte zero e, no endereço `0x66031F79`, os bytes `55 8B EC 51 8B 45 0C`, compatíveis com início de prólogo x86 (`PUSH EBP; MOV EBP,ESP; PUSH ECX; MOV EAX,[EBP+0Ch]`). O validador foi corrigido para não contar os 512 bytes como uma tabela: agora fixa por asserts os 44 WORDs, o byte separador e o prefixo de código, e registra uma listagem limitada e referências de chamada diretas ao candidato de código.
+
+**Conclusão limitada:** a extensão de 44 entradas é uma hipótese estrutural fortemente apoiada pela sequência ordinal seguida de prólogo, mas ainda requer comprovar o domínio dos seletores no fluxo serializado. O helper observado testa apenas `selector != 0xFF` antes de calcular `0x66031F20 + 2*selector`; não foi provado neste passo que os valores `0x2C..0xFE` sejam rejeitados antes do lookup. Portanto, não usar o resultado como prova de segurança de bounds nem como semântica de callback/descriptor.
