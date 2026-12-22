@@ -242,11 +242,21 @@ Os chamadores diretos de `0x66032156` são `0x6604E7B3`, `0x660647DC` e `0x66068
 
 ## v58 — origem do objeto pai e comparação de offsets
 
-O validador `validate_v58.py` vai rastrear o objeto em `[EDI+30h]`, o ponteiro em `[EAX+58h]` e referências ao offset `+74h` nos métodos relacionados, para estabelecer ou descartar a relação com `child+74h`. CI/readback v58 pendente.
+- Run `51199454357`: sucesso em todas as etapas.
+- Artefato `17607790825`, SHA-256 `f4c23ab8fa25d1ac3fffc79143897cf654623e8debfd0b24193d0cda164577ca`.
+- ZIP e `report_v58.json` baixados e parseados localmente.
+
+A rotina `0x66068595` usa `EDI=ECX`, lê `EAX=[EDI+30h]`, consulta `[EAX+34h]` e encaminha `[EAX+58h]` como arg2 para `0x66032156` (que vira EBX). Ela não possui referências absolutas encontradas para a entrada e não acessa `+74h` no CFG delimitado. Chamadores diretos de `0x66068595` incluem `0x6606865B`, `0x66068746`, `0x6606877A` e `0x660687B0`.
+
+Os outros dois chamadores de `0x66032156` (`0x6604E7B3` e `0x660647DC`) ainda não têm entrada de função recuperada no intervalo de varredura. O resultado v58 confirma a cadeia de ponteiros `EDI -> [EDI+30h] -> [EAX+58h] -> EBX -> [EBX+80h]`, mas não demonstra equivalência com `child+74h`.
+
+## v59 — chamadores internos de 66068595
+
+O validador `validate_v59.py` vai examinar os quatro callsites de `0x66068595`, recuperar os argumentos e pesquisar os campos `+58h`, `+74h` e `+80h` nas funções relacionadas. CI/readback v59 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -259,7 +269,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v57 validados, com artefatos inspecionados; v58 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v58 validados, com artefatos inspecionados; v59 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
