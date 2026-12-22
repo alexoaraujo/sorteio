@@ -136,3 +136,21 @@ O artefato PR do commit 345afd5b0f68fd19b15e30451019d25cecfc123d (run 5119064480
 8F B2 96 B1 B4 BA 1A 10 B6 9C 00 AA 00 34 1D 07
 
 A representação GUID little-endian é B196B28F-BAB4-101A-B69C-00AA00341D07. É um IID específico, distinto de IID_IClassFactory; nesta etapa não foi encontrado contrato/typelib que permita atribuir um nome ou métodos à interface. A origem de [EBP-8] está assim delimitada: é a saída de IUnknown::QueryInterface solicitando exatamente esse IID. Os dispatches +14h e +18h observados depois pertencem a essa interface consultada, mas seus nomes e assinaturas continuam em aberto.
+
+
+## Revisão — contrato IClassFactory2 e caminho de licenciamento
+
+O CFG e os bytes de 0x6605C433 agora confirmam o contrato padrão de IClassFactory2, sem depender de inferência por nomes locais:
+
+1. QueryInterface em 0x6605C753 solicita IID_IClassFactory2 (GUID B196B28F-BAB4-101A-B69C-00AA00341D07) e grava a interface em [EBP-8].
+2. GetLicInfo é chamado pelo slot +14h em 0x6605C767, com endereço [EBP-2Ch] como LICINFO*. O código testa [EBP-28h], que corresponde ao segundo DWORD do LICINFO, fRuntimeKeyAvail.
+3. Quando esse indicador é diferente de zero, RequestLicKey é chamado pelo slot +18h em 0x6605C78B, com dwReserved=0 e endereço [EBP-18h] como BSTR* de saída.
+4. O BSTR retornado é passado à IAT 0x660019D4 (OLEAUT32 ordinal #7) e depois à IAT 0x660019E8 (OLEAUT32 ordinal #6, SysFreeString). O fluxo observado calcula/consulta o comprimento e libera o BSTR; não há leitura textual, cópia para arquivo, persistência ou emissão do conteúdo da chave no relatório.
+
+O artefato do CI run 51190915657 (commit d7c73b6f57257360c8be3cd8d8e43cb4172c0fee; artefato 17601294404; SHA-256 5dd6d1115669243044fa82e3428010440c31a506c4d98314c86f773170ad0b40) confirma:
+- 0x6600195C = ole32!CoGetClassObject;
+- 0x660019D4 = OLEAUT32 ordinal #7;
+- 0x660019E8 = OLEAUT32 ordinal #6;
+- os três dispatches e as respectivas preparações de argumentos, em CFG limitado com bytes assertados.
+
+**Limite importante:** esse fluxo comprova uma negociação de licença COM por IClassFactory2. Ele não prova que a chave BSTR seja a “senha do mês” do aplicativo, nem autoriza inferir ou gerar seu conteúdo. O trabalho fica restrito ao contrato da interface, às condições de chamada e ao ciclo de vida observável (saída BSTR seguida de consulta de comprimento/liberação). Não recuperar, imprimir, persistir ou reconstruir o valor da chave.
