@@ -1,0 +1,40 @@
+from datetime import datetime, timedelta
+import pytest
+from python_qt.programacao import Programacao, avaliar_inconsistencias, diferenca_inconsistente, dentro_do_periodo, proximo_horario, substituir_intervalo, validar_quantidade_bolas
+
+def item(data, **kw):
+    d = dict(vl_cartela=1, vl_serie=2, vl_linha=3, vl_bingo=4, qt_bola_maxima=90, tipo_serie=1, qt_cart_jogador=1, tipo_rodada=1)
+    d.update(kw)
+    return Programacao(data=data, **d)
+
+@pytest.mark.parametrize(("s", "expected"), [(419, True), (420, False), (421, False)])
+def test_limite_420(s, expected):
+    t = datetime(2026, 12, 21, 10)
+    assert diferenca_inconsistente(t, t + timedelta(seconds=s)) is expected
+
+def test_meia_noite_pula_e_preserva_flag():
+    t = datetime(2026, 12, 21)
+    r = item(t + timedelta(minutes=1), fl_inconsistente=True)
+    assert avaliar_inconsistencias([item(t), r])[1].fl_inconsistente is True
+
+def test_periodo_inclusivo_e_dateadd():
+    t = datetime(2026, 12, 21, 10)
+    end = t + timedelta(minutes=10)
+    assert dentro_do_periodo(end, end)
+    assert proximo_horario(t, 10) == end
+
+@pytest.mark.parametrize("v", [15, "15", 90, "90"])
+def test_faixa_inclusiva(v):
+    assert validar_quantidade_bolas(v) == int(v)
+
+@pytest.mark.parametrize("v", [14, 91, "abc", "15xyz"])
+def test_conversao_estrita_pendente_vb6_val(v):
+    with pytest.raises(ValueError):
+        validar_quantidade_bolas(v)
+
+def test_substituicao_intervalo_inclusivo():
+    t = datetime(2026, 12, 21, 10)
+    old = [item(t), item(t + timedelta(minutes=5)), item(t + timedelta(minutes=10))]
+    new = [item(t + timedelta(minutes=5), vl_cartela=99)]
+    got = substituir_intervalo(old, new, t + timedelta(minutes=5), t + timedelta(minutes=10))
+    assert [x.vl_cartela for x in got] == [1, 99]
