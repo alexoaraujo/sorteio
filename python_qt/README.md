@@ -50,3 +50,8 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 ## Auditoria de consumo dos Recordsets
 
 `ADO_RECORDSET_CONSUMER_AUDIT.md` registra o comportamento recuperado dos seis wrappers de consulta: conversão NULL para -1 em `VerStatusRodada`, clonagem de `rsPausa`, retornos em cache, requery e ausência de verificações EOF nos wrappers de data/status. O tratamento nos chamadores finais permanece parcialmente desconhecido; nenhum default foi inventado para campos NULL ou Recordsets vazios.
+
+
+### Conversões de resultados ADO
+
+`ado_results.py` isola a conversão observada em `VerStatusRodada`: SQL NULL vira o sentinela legado `-1`, enquanto inteiros são preservados. A função aceita apenas o shape `int | None` esperado do adaptador SQL; não pretende reproduzir todas as coerções de `CLng` do VB6. Testes sintéticos em `tests/test_ado_results.py` cobrem NULL, inteiros e rejeição de bool/float/string.
