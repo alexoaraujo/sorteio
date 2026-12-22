@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Bounded audit of the runtime-selected hash callback at MSVBVM60!6610EC38.
+
+This extends v36 without changing its conclusions. It inspects original PE bytes,
+disassembles bounded ranges with Capstone, and never executes the DLL or COM.
+"""
+import argparse
+import json
+import pathlib
+import struct
+
+import capstone as cs
+import validate_v36 as base
+
+
+def linear_listing(image, start, end):
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    raw = image.read_raw(start, end - start)
+    rows = []
+    for ins in md.disasm(raw, start):
+        rows.append({
+            "va": base.hx(ins.address),
+            "bytes": bytes(ins.bytes).hex(),
+            "mnemonic": ins.mnemonic,
+            "op_str": ins.op_str,
+        })
+        if ins.mnemonic.startswith("ret"):
+            break
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=pathlib.Path, required=True)
+    args = parser.parse_args()
+
+    # Preserve all v36 checks and its report before adding the new bounded audit.
+    base.main()
+    out = args.out.resolve()
+    rt = base.PEImage(base.ROOT / "decompiler/sorteio_original/MSVBVM60.DLL")
+    assert base.blob(rt) == base.EXPECTED["MSVBVM60.DLL"]
+
+    slot = 0x6610EC38
+    slot_bytes = rt.read_raw(slot, 4)
+    slot_initial = struct.unpack("<I", slot_bytes)[0]
+    refs = base.raw_refs(rt, slot)
+    indirect_calls = []
+    for site_text in refs:
+        site = int(site_text, 16)
+        if site >= 2 and rt.read_raw(site - 2, 6) == bytes.fromhex("ff1538ec1066"):
+            indirect_calls.append(base.hx(site - 2))
+
+    # The branch is TEST EBX,EBX; install the B target; JNE skips the
+    # alternate A-target write. Therefore EBX==0 selects A, nonzero selects B.
+    selector = rt.read_raw(0x66004879, 22)
+    expected_selector = bytes.fromhex(
+        "85dbc70538ec10669d3d0666750ac70538ec10660e490066"
+    )
+    assert selector == expected_selector, selector.hex()
+    hash_a = linear_listing(rt, 0x6600490E, 0x66004934)
+    hash_b = linear_listing(rt, 0x66063D9D, 0x66063DE0)
+    assert rt.read_raw(0x6600490E, 9) == bytes.fromhex("8b4c240433c00fbe11")
+    assert rt.read_raw(0x66063D9D, 9) == bytes.fromhex("8b54240433c00fbe0a")
+    assert slot_initial == 0
+    assert len(refs) == 19
+    assert len(indirect_calls) == 17
+    assert hash_a and hash_b
+
+    report = {
+        "status": "PASS_BOUNDED_RUNTIME_HASH_SELECTOR_AUDIT",
+        "source": {
+            "file": "decompiler/sorteio_original/MSVBVM60.DLL",
+            "sha1": base.EXPECTED["MSVBVM60.DLL"],
+            "execution_performed": False,
+        },
+        "slot": {
+            "va": base.hx(slot),
+            "raw_bytes": slot_bytes.hex(),
+            "initial_pointer": base.hx(slot_initial),
+            "interpretation": "zero in the on-disk PE; runtime initialization is required before indirect calls",
+            "absolute_reference_count": len(refs),
+            "absolute_reference_sites": refs,
+            "indirect_call_count": len(indirect_calls),
+            "indirect_call_sites": indirect_calls,
+        },
+        "selector": {
+            "range": ["004804879", "00480488F"],
+            "bytes": selector.hex(),
+            "condition": "TEST EBX,EBX followed by JNE +0Ah",
+            "ebx_zero_target": "6600490E",
+            "ebx_nonzero_target": "66063D9D",
+            "confidence": "instruction-level control-flow interpretation; EBX semantic source remains unresolved",
+        },
+        "hash_candidate_a": {
+            "entry": "6600490E",
+            "listing_until_return": hash_a,
+            "observed_structure": "byte-oriented loop reads lookup data at 66019738, rotates accumulator left by 2, and adds the transformed byte",
+        },
+        "hash_candidate_b": {
+            "entry": "66063D9D",
+            "listing_until_return": hash_b,
+            "observed_structure": "separate byte-oriented path also reads lookup data at 66019738 and rotates/adds; includes an additional pre-lookup branch",
+        },
+        "limits": [
+            "The PE does not identify which selector value occurs in a particular runtime session.",
+            "The semantic origin of EBX and the meaning of the two hash variants are not established.",
+            "No final claim is made about case folding, locale equivalence, token identity, or collision policy from this selector alone.",
+            "The analysis does not execute MSVBVM60.DLL, COM, Sorteio.exe, ADO, SQL, or any authorization flow.",
+        ],
+    }
+    (out / "report_v37.json").write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+    )
+    print("P0_RUNTIME_HASH_SELECTOR_V37 " + json.dumps(report, sort_keys=True))
+    print("P0_REPORT_V37 " + str(out / "report_v37.json"))
+
+
+if __name__ == "__main__":
+    main()
