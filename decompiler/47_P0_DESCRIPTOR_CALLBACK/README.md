@@ -65,3 +65,6 @@ A auditoria do slot `0x6610EC38` em `MSVBVM60.DLL` encontrou DWORD inicial zero 
 Relatório: [RUNTIME_HASH_SELECTOR_AUDIT_2026-12-22.md](RUNTIME_HASH_SELECTOR_AUDIT_2026-12-22.md). Validador: `validate_v37.py`; workflow revision 37. O gate herda v36 e acrescenta bytes, referências, contagens e listagens Capstone limitadas. O resultado é estático; não executa DLL/COM/EXE nem prova semântica runtime. Objetivos P0 e 23 DSX permanecem abertos; PR continua Draft.
 
 A revisão v37 foi refinada para incluir o ramo especial da variante B: comparação por dois bytes endereçados com displacement `0x661108B4` e transformação via tabela em `0x661106B0`. Uma referência usa base ECX e a outra ESI; o alias não foi presumido. O validador inclui agora o caminho de branch e os dois contextos de referência. A proveniência dos registradores-base permanece pendente.
+
+
+Refinamento da proveniência do seletor: o fragmento `66004836` começa com `PUSH EBX; XOR EBX,EBX`; o teste é em `66004877`. A única chamada entre ambos é a IAT `660011E8`, mapeada pela auditoria v36 para `GetUserDefaultLCID`, cujo ABI x86 preserva EBX. Assim, o caminho sequencial normal seleciona a variante A. Não foi encontrado chamador rel32 direto para `66004836`; invocação indireta/alcance alternativo permanecem abertos. A variante B não deve ser descrita como runtime-observada.
