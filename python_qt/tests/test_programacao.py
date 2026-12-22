@@ -47,7 +47,7 @@ def test_faixa_inclusiva(v):
     assert validar_quantidade_bolas(v) == int(v)
 
 @pytest.mark.parametrize("v", [14, 91, "abc", "90.1"])
-def test_conversao_estrita_pendente_vb6_val(v):
+def test_valor_fora_da_faixa_rejeitado_apos_vb6_val(v):
     with pytest.raises(ValueError):
         validar_quantidade_bolas(v)
 
