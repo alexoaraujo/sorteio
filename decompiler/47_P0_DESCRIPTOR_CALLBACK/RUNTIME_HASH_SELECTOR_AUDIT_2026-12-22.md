@@ -77,3 +77,13 @@ A aprovação cobre apenas a execução do analisador estático e a consistênci
 O fragmento de inicialização a partir de `0x66004838` começa com `PUSH EBX; XOR EBX,EBX`. O registrador é testado em `0x66004879`. Entre a zeragem e o teste, a única chamada observada é a IAT em `0x66004848`, identificada na auditoria v36 como `KERNEL32!GetUserDefaultLCID`; pelo ABI Win32 x86, EBX é preservado pelo chamado. Portanto, no caminho sequencial normal desse fragmento, EBX permanece zero e a variante A (`0x6600490E`) é selecionada.
 
 A varredura de chamadas rel32 encontrou um chamador direto em `0x66003D32`; não foram encontrados ponteiros absolutos para a entrada. A invocação direta confirma que o fragmento é alcançado estaticamente por esse caminho. Como o próprio fragmento zera EBX antes do teste, esse caminho seleciona a variante A. Outras invocações indiretas ou entradas alternativas não são excluídas; a variante B permanece um ramo presente no código, mas não há evidência de que seja selecionada em runtime.
+
+
+## CI e readback da proveniência de EBX
+
+- Workflow run `51009725203`: **success**, head `20bbfd84397073aa76299e22d7bab1b7e137f594`.
+- Artefato `sorteio-descriptor-provenance-v37`, ID `17527300241`, SHA-256 `e07f03edc31e6d5b51595d1ba0c7429daafe20507067dddccf1c3d6c4f97de6c`.
+- Readback de `report_v37.json`: a função candidata `66004838` tem um chamador rel32 direto em `66003D32`, dentro do owner CFG `66003A8C`; o callsite não empilha argumentos.
+- O listing confirmou `PUSH EBX` em `66004838`, `XOR EBX,EBX` em `66004839`, chamada IAT `GetUserDefaultLCID` em `66004848` e `TEST EBX,EBX` em `66004879`.
+
+Conclusão limitada: no caminho direto observado, EBX é zerado antes do teste e a variante A é selecionada. O resultado não exclui outras invocações indiretas nem demonstra comportamento de toda sessão runtime.
