@@ -108,6 +108,9 @@ def main():
     assert all(item.get("arg5_source") for item in arg5_source_evidence)
     rt = base.PEImage(base.ROOT / "decompiler/sorteio_original/MSVBVM60.DLL")
     assert base.blob(rt) == base.EXPECTED["MSVBVM60.DLL"]
+    # Resolve the previously opaque indirect call through the PE import table.
+    misc_status_import = base.import_at(rt, 0x66001998)
+    assert misc_status_import == ("ole32.dll", "OleRegGetMiscStatus")
 
     slot = 0x6610EC38
     slot_bytes = rt.read_raw(slot, 4)
@@ -501,6 +504,15 @@ def main():
         "arg5_origin_windows": {
             "scope": "bounded linear disassembly from documented function-entry candidates; not a recovered CFG and not an interprocedural alias proof",
             "windows": arg5_origin_windows,
+        },
+        "resolved_iat_imports": {
+            "66001998": {
+                "dll": misc_status_import[0],
+                "symbol": misc_status_import[1],
+                "callsite": "6605C403",
+                "resolution": "PE FirstThunk/OriginalFirstThunk mapping via validate_v36.import_at",
+                "scope": "import identity only; call argument meaning and resulting COM registry status remain separate questions",
+            },
         },
         "arg5_source_evidence": {
             "scope": "argument slices recovered by the v36 structural CFG; arg5 is the fifth logical x86 argument, not a semantic object identity",
