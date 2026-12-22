@@ -66,7 +66,7 @@ def main():
             "660679AC": {
                 "bytes": expected_calls["660679AC"],
                 "stack_order": [
-                    "arg5 = [EBP+10h] (EXCEPINFO*)",
+                    "arg5 = [EBP+10h] (UINT *puArgErr)",
                     "arg4 = &[EBP-1Ch] (VARIANT output)",
                     "arg3 = 8 (VT_BSTR)",
                     "arg2 = 0 (DISPPARAMS argument index)",
@@ -77,7 +77,7 @@ def main():
             "660679C6": {
                 "bytes": expected_calls["660679C6"],
                 "stack_order": [
-                    "arg5 = [EBP+10h] (EXCEPINFO*)",
+                    "arg5 = [EBP+10h] (UINT *puArgErr)",
                     "arg4 = &[EBP-2Ch] (VARIANT output)",
                     "arg3 = 8 (VT_BSTR)",
                     "arg2 = 1 (DISPPARAMS argument index)",
@@ -88,7 +88,7 @@ def main():
             "660679E4": {
                 "bytes": expected_calls["660679E4"],
                 "stack_order": [
-                    "arg5 = [EBP+10h] (EXCEPINFO*)",
+                    "arg5 = [EBP+10h] (UINT *puArgErr)",
                     "arg4 = &[EBP-3Ch] (VARIANT output)",
                     "arg3 = 9 (VT_DISPATCH)",
                     "arg2 = 2 (DISPPARAMS argument index)",
