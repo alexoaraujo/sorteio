@@ -134,3 +134,7 @@ O validador v37 foi estendido com uma travessia intraprocedural limitada de inst
 - entrada 6606752A: alcança 66067598, que chama 6605A425.
 
 O segundo caso não era recuperado pela desmontagem linear, mas é alcançado pelo CFG limitado. O resultado fecha apenas a conectividade intraprocedural na janela analisada. Não demonstra a origem semântica do argumento 5, alias entre bases/registradores, identidade do objeto com child+74h, nem o receptor concreto do callback +14h. As fronteiras de janela e o orçamento de instruções permanecem explícitos no relatório JSON; nenhum binário foi executado.
+
+## Revisão v39 — origem imediata de arg5
+
+Os slices de argumentos lógicos preservados no relatório v36 foram incorporados ao JSON v37/v38 como `arg5_source_evidence`. O quinto argumento dos callsites é carregado por: `6603292A PUSH [EBP-8]` para `66032935`; `6605AC7B PUSH EBX` para `6605AC87`; `6606758A PUSH [ECX+24h]` para `66067598`. Isso identifica a origem imediata do argumento na pilha, não o objeto/valor semântico. Permanecem pendentes a definição do local `[EBP-8]`, a origem de EBX e a proveniência do objeto-base ECX. Não inferir que os três valores sejam equivalentes ou que algum deles seja `child+74h`.
