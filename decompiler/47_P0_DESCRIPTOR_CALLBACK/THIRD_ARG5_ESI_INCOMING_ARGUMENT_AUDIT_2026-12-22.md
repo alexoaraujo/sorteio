@@ -154,3 +154,12 @@ O artefato do CI run 51190915657 (commit d7c73b6f57257360c8be3cd8d8e43cb4172c0fe
 - os três dispatches e as respectivas preparações de argumentos, em CFG limitado com bytes assertados.
 
 **Limite importante:** esse fluxo comprova uma negociação de licença COM por IClassFactory2. Ele não prova que a chave BSTR seja a “senha do mês” do aplicativo, nem autoriza inferir ou gerar seu conteúdo. O trabalho fica restrito ao contrato da interface, às condições de chamada e ao ciclo de vida observável (saída BSTR seguida de consulta de comprimento/liberação). Não recuperar, imprimir, persistir ou reconstruir o valor da chave.
+
+
+## Correlação com a fábrica MSDERUN já documentada
+
+A tabela existente DE_MSDERUN_FACTORY_VTABLE.csv e REVISAO_DE_MSDERUN_FACTORY.md descreve uma fábrica MSDERUN com a sequência de slots IUnknown (+0/+4/+8), IClassFactory (+0Ch/+10h) e IClassFactory2 (+14h/+18h/+1Ch). Isso é coerente com os dispatches observados em 0x6605C433 e com o IID_IClassFactory2 decodificado em 0x660307C0.
+
+A tabela DE_OLEAUT32_IMPORTS.csv também resolve 0x660019D4 como OLEAUT32 ordinal #7 = SysStringLen, e 0x660019E8 como ordinal #6 = SysFreeString. Assim, o caminho posterior a RequestLicKey consulta o comprimento do BSTR e depois o libera.
+
+**Não promover a correlação a identidade comprovada:** a documentação da fábrica MSDERUN descreve uma implementação que suporta IClassFactory2, mas ainda não foi demonstrado que o CLSID dinâmico preparado em [EBP-0F8h] neste chamador seja o CLSID DataEnvironment 3D5C6BF2-69A3-11D0-B393-00A0C9055D8E, nem que o objeto retornado seja a mesma instância da cadeia descriptor/child+74h. A próxima etapa estática permitida é rastrear a origem dos 16 bytes do CLSID em [EBP-0F8h] até o produtor de metadados, sem consultar RequestLicKey além do contrato e sem coletar o BSTR.
