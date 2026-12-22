@@ -52,7 +52,7 @@ def main():
 
     # The branch is TEST EBX,EBX; install the B target; JNE skips the
     # alternate A-target write. Therefore EBX==0 selects A, nonzero selects B.
-    selector = rt.read_raw(0x66004879, 22)
+    selector = rt.read_raw(0x66004879, 24)
     expected_selector = bytes.fromhex(
         "85dbc70538ec10669d3d0666750ac70538ec10660e490066"
     )
@@ -84,7 +84,7 @@ def main():
             "indirect_call_sites": indirect_calls,
         },
         "selector": {
-            "range": ["66004879", "6600488F"],
+            "range": ["66004879", "66004891"],
             "bytes": selector.hex(),
             "condition": "TEST EBX,EBX followed by JNE +0Ah",
             "ebx_zero_target": "6600490E",
