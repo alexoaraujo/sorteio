@@ -24,6 +24,7 @@ Não conectar ao banco de produção. Corpos T-SQL de sp_SORTEIO e sp_FinalizaRo
 - `settings.py`: porta injetável das preferências BINGO/ProgDiaria, com defaults de Form_Load e gravação dos oito campos observados em Form_Unload.
 - A atualização não declara transação: o trecho VB6 recuperado não comprova BEGIN/COMMIT/ROLLBACK.
 - Falha entre DELETE e INSERT pode deixar atualização parcial; o adaptador real deverá documentar/decidir isso após validação de requisitos e banco.
+- `test_programacao_service.py` inclui falha sintética no segundo INSERT: confirma que a exceção é propagada e que o serviço/fake não oferece rollback. Isso documenta o limite atual, não prova o comportamento transacional do SQL Server.
 
 ## Interface PySide6
 
