@@ -218,11 +218,23 @@ A rotina `0x660099B4` também chama o slot 0 da interface em `[ESI+1Ch]` (`vtabl
 
 ## v56 — interface de inicialização e pós-fluxo
 
-O validador `validate_v56.py` foi adicionado para mapear a vtable `0x6601AB70`, o método de slot 0 e o uso posterior do ponteiro de saída no caller `0x66032156`. CI/readback v56 está pendente.
+- Run `51198696043`: sucesso em todas as etapas.
+- Artefato `17606062370`, SHA-256 `911c01f9be77b5355241d6ec9f8f84d0f66d115aeb32c566f8260244b630fe32`.
+- ZIP e `report_v56.json` baixados e parseados localmente.
+
+A interface em `[ESI+1Ch]` usa vtable `0x6601AB70`, referenciada em `0x66009AEE`. Seus slots observados são `+00=66009BF6`, `+04=6600CB1A`, `+08=6604DF57`, `+0C=66048B4B`, `+10=66048B4B`, `+14=6604E94C`, `+18=6604E992`, `+1C=6604E99A`. Não é a vtable IDispatch e o nome da interface continua desconhecido.
+
+O slot 0 (`0x66009BF6`) é chamado pelo alocador `0x660099B4` para inicializar o objeto recém-criado. O método guarda arg1 em `[ESI+10h]`, exige arg2 nulo, estabelece referências internas em `[ESI+60h]`, `[ESI+64h]` e `[ESI+C8h]`, e cria uma estrutura de 255 entradas em `[ESI+CCh]` por `0x66009C70` (tamanho calculado como `16 + 36*n`). Isso confirma uma etapa de inicialização interna, sem nome semântico.
+
+No caller descriptor-adjacent `0x66032196`, o ponteiro de saída do alocador fica no slot `[EBP+14h]` e é encaminhado a `0x6600C9B4` e `0x660329D1`; o fluxo também consulta/atualiza `[EBX+80h]`. Ainda não há prova de que `[EBX+80h]` seja o campo `child+74h`: é necessário rastrear a origem/base de EBX e os contratos desses helpers.
+
+## v57 — rastreamento dos helpers pós-alocação
+
+O validador `validate_v57.py` vai examinar `0x6600C9B4`, `0x660329D1`, `0x66007FC4` e os três chamadores de `0x66032156`, para acompanhar o ponteiro de saída e determinar a base do campo `[EBX+80h]`. CI/readback v57 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -235,7 +247,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v55 validados, com artefatos inspecionados; v56 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v56 validados, com artefatos inspecionados; v57 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
