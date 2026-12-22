@@ -1,7 +1,7 @@
 import unittest
 
 from python_qt.ado_contracts import Direction
-from python_qt.ado_inventory import ADO_COMMANDS, get_command, validate_command_inventory
+from python_qt.ado_inventory import ADO_COMMANDS, CommandType, get_command, validate_command_inventory
 
 
 class AdoInventoryTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class AdoInventoryTests(unittest.TestCase):
 
     def test_programming_status_update_is_adcmdtext(self):
         command = get_command("sp_AtualizaSituacaoProgramacao")
-        self.assertEqual(command.command_type, 1)
+        self.assertIs(command.command_type, CommandType.TEXT)
         self.assertEqual(command.command_text, "UPDATE Programacao SET Situacao = ? WHERE Data = ?")
         self.assertEqual([p.name for p in command.parameters], ["Situacao", "Data"])
 
