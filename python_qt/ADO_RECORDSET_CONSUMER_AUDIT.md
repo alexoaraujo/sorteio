@@ -479,3 +479,11 @@ A revisão do pseudocódigo recuperado em `sorteio/frmSorteioRandomico.frm` foi 
 | Vl_Bingo | `var_54` é atribuído a `var_138.Caption` em `004BBA14` | identidade/proveniência de `var_138`, tipo Variant e formatação final não fechados |
 
 **Decisão de implementação:** ainda não converter os valores em `Decimal`, moeda ou texto formatado, nem atribuí-los diretamente aos labels homônimos no port Qt. O próximo passo seguro é resolver a origem de `var_138` nos callsites e comparar com os procedimentos de inicialização/atualização dos painéis de prêmio. A projeção ADO permanece bruta.
+
+## 26. Compatibilidade de data zero e DateDiff("s") na classificação
+
+O código recuperado em `basProgramacaoEstadoRecuperado.bas` compara `Anterior` com `CDate("00:00:00")` antes de classificar o intervalo. Em VB6, essa expressão representa o valor Date/OLE zero (30/12/1899 00:00:00), e não qualquer data civil cujo componente de hora seja meia-noite. O port Python foi corrigido para usar o sentinela explícito `DATA_VB6_ZERO`; uma programação real iniciada à meia-noite não deve pular a classificação seguinte.
+
+A expressão recuperada também usa `DateDiff("s", Anterior, Atual) < 420`. O cálculo deve contar fronteiras de segundo, não truncar a duração total em segundos. Por exemplo, de 10:00:00.900 para 10:07:00.100 decorrem 419,2 segundos, mas cruzam-se 420 fronteiras de segundo. O Python agora zera microssegundos de cada extremo antes de subtrair, preservando também a direção de intervalos negativos.
+
+Foram adicionados testes para: sentinela OLE zero; meia-noite de uma data real; fronteira 420 com duração inferior a 420 segundos; e intervalo negativo. Essa correção refina o port de regra pura, não certifica todo o runtime Date/Variant do VB6.
