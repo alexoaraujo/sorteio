@@ -1,0 +1,61 @@
+# Auditoria dos controles ActiveX próprios
+
+Escopo: contratos públicos e comportamento visual estaticamente recuperados de ctrlCartela15.ocx e ctrlPainel.ocx, cruzados com frmSorteioRandomico.frm. Nenhum OCX foi carregado, registrado ou executado. Este documento não substitui a implementação visual Qt nem afirma equivalência dinâmica.
+
+## ctrlCartela15.ocx — Bilhete
+
+TypeLib principal: _ctrlCartela15, IID {0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E}, 20 FUNCINFOs.
+
+| Membro | Vtable offset | Contrato recuperado |
+|---|---:|---|
+| Inicializa | +0x7A4 | seis Optional ByRef Variant |
+| TrocaCores | +0x7A8 | oito Optional ByRef Variant |
+| NumerosCartela | +0x7AC | SAFEARRAY(BSTR) unidimensional de 15 posições, Integer e BSTR opcional |
+| Sorteado | +0x7B0 | Long |
+
+Propriedades OLE_COLOR (Let/Get): CorTitulo, CorTitulo_Fundo, CorPadrao_Numero, CorPadrao_Fundo, CorSorteado_Numero, CorSorteado_Fundo, CorArmado_Numero e CorArmado_Fundo.
+
+Observações estáticas:
+- Inicializa declara seis argumentos opcionais, mas o corpo recuperado não os lê; o formulário chama com argc=0 e o controle usa as cores já armazenadas.
+- TrocaCores testa argumentos ausentes e reaplica a máscara por meio de Sorteado.
+- NumerosCartela recebe quinze strings em vetor unidimensional, máscara Integer e identificador/título BSTR opcional; popula a cartela e chama Sorteado internamente.
+- Sorteado reinicia o contador por grupo de cinco. Quando quatro ou cinco posições do mesmo grupo estão marcadas, as demais posições daquele grupo recebem CorArmado. Isto é comportamento visual observado, não prova de regra de premiação.
+- No formulário, Bilhete é uma instância de Cartela15.ctrlCartela15. O caminho recuperado chama Inicializa e NumerosCartela; não há chamada direta encontrada para TrocaCores ou Sorteado.
+
+## ctrlPainel.ocx — Painel de bolas
+
+TypeLib principal: _ctrlPainel, IID {2490DFF7-10CB-4411-8094-7A394BAE4669}, cinco FUNCINFOs.
+
+| Membro | Vtable offset | Contrato recuperado |
+|---|---:|---|
+| CorSorteada Let | +0x7A4 | ByRef Variant |
+| CorUltimaSorteada Let | +0x7A8 | ByRef Variant |
+| CorNaoSorteada Let | +0x7AC | ByRef Variant |
+| Bola | +0x7B0 | Integer ByRef, Boolean ByRef |
+| ZeraPainel | +0x7B4 | sem argumentos |
+
+Observações estáticas:
+- O painel contém 90 Labels indexados de 1 a 90, com legendas de dois dígitos.
+- Bola usa o número como índice e o Boolean para escolher o caminho visual de destaque/restauração. O chamador recuperado passa Bola(numero_atual, True).
+- ZeraPainel percorre 1..90, restaura ForeColor/BackStyle e zera o índice da última bola; não há evidência no corpo revisto de que Caption seja apagado.
+- As três propriedades de cor são Property Let; os valores são preservados como Variant até a aplicação às propriedades dos Labels.
+- O formulário configura CorSorteada=FFFFFF, CorUltimaSorteada=FFFFFF e CorNaoSorteada=C0C0C0 antes de chamar ZeraPainel. Como as duas cores de destaque coincidem, a diferença visual entre bola atual e anterior fica oculta nessa configuração.
+
+## Relação com o formulário e implementação Python/Qt
+
+- frmSorteioRandomico instancia Bilhete (ctrlCartela15) e Painel (ctrlPainel) dentro do painel principal.
+- Os contratos COM públicos estão documentados em decompiler/02_CODIGO_RECUPERADO/COM/ctrlCartela15.typelib.md e ctrlPainel.typelib.md; os corpos nativos e excertos estão em decompiler/02_CODIGO_RECUPERADO/ctrlCartela15.123, ctrlPainel.123 e decompiler/08_DESASSEMBLY/.
+- A etapa seguinte é criar modelos puros de estado para cartela e painel, com testes de vetor, máscara, cores e reset; em seguida, compor widgets Qt e validar renderização offscreen.
+- Não converter a regra visual de CorArmado em regra de vitória, não inventar ordenação de cartela, e não tratar o controle como implementado só porque a TypeLib está recuperada.
+- A compatibilidade final depende de comparar layout serializado FRX, índices dos controles, fontes, cores, eventos e renderização em ambiente Windows x86 com os OCXs originais. Essa validação dinâmica ainda não foi realizada.
+
+## Fontes e limites
+
+- decompiler/02_CODIGO_RECUPERADO/COM/ctrlCartela15.typelib.md
+- decompiler/02_CODIGO_RECUPERADO/COM/ctrlPainel.typelib.md
+- decompiler/10_COMPONENTES/INVENTARIO_DLL_OCX_TLB.md
+- decompiler/08_DESASSEMBLY/ctrlCartela15.Inicializa.asm.excerpt.txt
+- decompiler/08_DESASSEMBLY/ctrlPainel.Bola.asm.excerpt.txt
+- sorteio/frmSorteioRandomico.frm
+
+Análise estática somente. Nenhum binário foi modificado ou executado; nenhuma rotina de autorização/licenciamento foi alterada.
