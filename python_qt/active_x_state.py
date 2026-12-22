@@ -1,8 +1,8 @@
 """Estado puro dos dois controles ActiveX próprios, sem Qt ou COM.
 
-Os contratos são conservadores: a cartela preserva o vetor BSTR de 15
-posições e a máscara Integer sem decodificar bits cuja ordem não foi provada.
-O painel modela somente a bola atual/anterior e o reset documentados.
+A cartela preserva o vetor BSTR de 15 posições e decodifica a máscara Integer
+segundo o mapa de bits comprovado no loop nativo do OCX. O painel modela somente
+a bola atual/anterior e o reset documentados.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True, slots=True)
 class TicketState:
-    """Entradas recuperadas de NumerosCartela, sem inferir o mapa da máscara."""
+    """Entradas recuperadas de NumerosCartela e máscara visual de 15 bits."""
 
     numbers: tuple[str, ...] = ()
     mask: int = 0
@@ -30,6 +30,30 @@ class TicketState:
             raise ValueError("A máscara excede o intervalo do Integer VB6 (16 bits).")
         if self.title is not None and not isinstance(self.title, str):
             raise TypeError("O título deve ser texto ou None.")
+
+    @property
+    def selected_positions(self) -> tuple[bool, ...]:
+        """Bits 0..14 mapeiam, em ordem, lblNum(11..15, 21..25, 31..35)."""
+        return tuple(bool(self.mask & (1 << bit)) for bit in range(15))
+
+    @property
+    def armed_groups(self) -> tuple[bool, bool, bool]:
+        """Grupo de cinco é armado visualmente quando há 4 ou 5 bits ativos."""
+        selected = self.selected_positions
+        return tuple(
+            sum(selected[start : start + 5]) >= 4
+            for start in (0, 5, 10)
+        )
+
+    @property
+    def armed_positions(self) -> tuple[bool, ...]:
+        """Posições não marcadas restantes em grupos que atingiram 4/5."""
+        selected = self.selected_positions
+        groups = self.armed_groups
+        return tuple(
+            groups[index // 5] and not selected[index]
+            for index in range(15)
+        )
 
 
 @dataclass
