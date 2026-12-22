@@ -182,6 +182,24 @@ class RoundCoordinatorTests(unittest.TestCase):
         self.assertIs(coordinator.machine.state, RoundState.ERROR)
         self.assertEqual([call[0] for call in repo.calls], ["prepare", "draw"])
 
+    def test_draw_result_rejects_invalid_domain_fields(self):
+        invalid_values = [
+            ((0, 0, None, False), ValueError),
+            ((True, 0, None, False), ValueError),
+            ((1, -1, None, False), ValueError),
+            ((1, True, None, False), ValueError),
+            ((1, 0, 123, False), TypeError),
+            ((1, 0, None, 1), TypeError),
+        ]
+        for args, error in invalid_values:
+            with self.subTest(args=args):
+                with self.assertRaises(error):
+                    DrawResult(*args)
+
+    def test_draw_result_accepts_optional_play_and_card_reference(self):
+        result = DrawResult(None, 0, None, False)
+        self.assertIsNone(result.play_id)
+        self.assertIsNone(result.card_reference)
     def test_finished_draw_finalizes(self):
         result = DrawResult(2, 0, "synthetic-card", True)
         coordinator, _, repo = self.make_coordinator(repository=FakeRepository(draw_result=result))
