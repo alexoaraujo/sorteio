@@ -412,3 +412,32 @@ A revisão do listing nativo PE_MAP_B_3.txt foi estendida desde o desvio em 004B
 - A auditoria ainda não fecha a política de erro/NULL do provider nem o mapeamento completo dos valores ByRef na interface de chamada. Por isso, nenhum ramo foi convertido em regra Python e nenhum default foi introduzido em ado_results.py.
 
 **Decisão de implementação:** manter CurrentRoundRowValues como projeção bruta e adiar a máquina de decisão de IniciaRodada até que os campos lidos no ramo 004BB214 e os objetos/controles manipulados nos dois ramos sejam associados, um a um, aos seus contratos de formulário/ADO. A ausência de uma guarda EOF permanece uma observação nativa, não uma recomendação para reproduzir cegamente um possível crash.
+
+## 24. Identificação nominal dos campos lidos no ramo 004BB214
+
+A leitura do ramo foi cruzada com o listing nativo PE_MAP_B_3.txt, a tabela de strings sorteio/strings.txt, o catálogo ADO 2.5 e o pseudocódigo recuperado de sorteio/frmSorteioRandomico.frm. A evidência permanece estática; não houve execução do executável nem acesso ao banco.
+
+### 24.1 Sequência de campos
+
+O ramo inicia obtendo Recordset15.Fields no slot +54 e usa Fields15.Item no slot +28 e Field20.Value no slot +34. Os literais BSTR usados nos acessos Item foram reconciliados com as strings do executável:
+
+| VA que prepara o BSTR | Endereço do literal | Campo identificado |
+|---|---|---|
+| 004BB278 | 0041D8B8 | ID_Rodada |
+| 004BB3FC | 00420F18 | Dt_IniRodada |
+| 004BB580 | 0041C678 | Cd_Rodada |
+| 004BB705 | 00419DD8 | TipoRodada |
+| 004BB889 | 00419DF4 | Vl_Linha |
+| 004BB9B9 | 00419E0C | Vl_Bingo |
+
+Os nomes foram confirmados diretamente em sorteio/strings.txt. As instruções FF 52 28 e FF 52 34 correspondem, respectivamente, a Fields15.Item e Field20.Value na TypeLib ADO 2.5. Os temporários e interfaces são reutilizados ao longo do bloco; a tabela associa os endereços de preparação de BSTR aos nomes, sem presumir que o mesmo temporário permaneça válido depois de cada chamada.
+
+### 24.2 Limite de interpretação
+
+- O conjunto nominal de seis campos lidos nesse trecho deixa de ser uma hipótese genérica: há seis nomes ancorados em BSTRs do próprio PE.
+- Isso ainda não fecha os tipos efetivos devolvidos pelo provider, as coerções VB6 aplicadas a cada Variant, nem a associação de cada resultado a um membro específico do formulário.
+- As leituras de TipoRodada, Vl_Linha e Vl_Bingo têm controles relacionados no formulário, mas o vínculo de cada temporário com a escrita final no controle exige seguir os copybacks e as chamadas de propriedade até o destino.
+- Não foi identificada nesta subetapa uma justificativa para ler ou sintetizar StatusRodada, Tempo_Ini_Rodada ou Tempo_Fim_Venda no consumidor. Esses campos pertencem ao SELECT, mas não devem ser confundidos com campos comprovadamente consumidos por este bloco.
+- A projeção CurrentRoundRowValues continua preservando os nove campos do SELECT. Não houve alteração de modelo Python: o consumidor ainda precisa da reconciliação de coerções, destinos, saídas ByRef e ramos de erro antes de uma política executável segura.
+
+Próxima tarefa: concluir o def-use dos seis valores até seus destinos no formulário, enquanto outra trilha audita os contratos de ctrlCartela15.ocx e ctrlPainel.ocx para a reconstrução Qt, sem misturar evidência do consumidor ADO com regras visuais dos controles.
