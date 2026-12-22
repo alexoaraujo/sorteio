@@ -319,6 +319,20 @@ def main():
                 "call_bytes": rt.read_raw(site, 5).hex(),
                 "window": linear_listing(rt, max(0x66000000, site - 0x18), site + 0x10),
             })
+    # Bounded intraprocedural views of the two alternate helpers. Their
+    # exact contracts and any output-object semantics remain unresolved.
+    hash_payload_alternate_helper_cfgs = {
+        "6605C240": bounded_cfg_listing(
+            rt, 0x6605C240, 0x6605C3AC, instruction_budget=192
+        ),
+        "6605C3AC": bounded_cfg_listing(
+            rt, 0x6605C3AC, 0x6605C4C0, instruction_budget=192
+        ),
+    }
+    hash_payload_alternate_helper_linear = {
+        "6605C240": linear_listing(rt, 0x6605C240, 0x6605C3AC),
+        "6605C3AC": linear_listing(rt, 0x6605C3AC, 0x6605C4C0),
+    }
     hash_payload_load_slices = [
         {
             "va": "6605ABC5",
@@ -483,6 +497,8 @@ def main():
             "helper_targets": [base.hx(x) for x in hash_payload_helper_targets],
             "helper_direct_call_xrefs": hash_payload_helper_call_xrefs,
             "helper_call_contexts": hash_payload_helper_call_contexts,
+            "alternate_helper_cfgs": hash_payload_alternate_helper_cfgs,
+            "alternate_helper_linear_listings": hash_payload_alternate_helper_linear,
             "payload_load_slices": hash_payload_load_slices,
             "lookup_and_out_parameter_flow": [
                 {
