@@ -124,9 +124,39 @@ O wrapper `0x6606796A` é chamado pelo candidato `IDispatch::Invoke` `0x660675C2
 
 Nesse ramo, são encaminhados `DISPPARAMS*` original (`ESI=[EBP+1Ch]`), `pVarResult` (`[EBP+20h]`) e `puArgErr` (`[EBP+28h]`). O wrapper extrai `DISPPARAMS` índice 0 como `VT_BSTR` via `DispGetParam`. O nome semântico do método associado ao DISPID 7 não foi recuperado.
 
+## v47 — referências do Invoke e do wrapper
+
+- Run `51196456042`: sucesso em todas as etapas.
+- Artefato `17604483297`, SHA-256 `983b9a992a7a920bd37b6f70109318676f2245fc566e57f9bbc2363d57be46e5`.
+- ZIP e `report_v47.json` baixados e parseados localmente.
+
+A função `0x660675C2` não possui chamadores `E8 rel32` encontrados, mas há uma referência absoluta à sua entrada no endereço `0x6601ACC8`. O wrapper `0x6606796A` tem o chamador direto `0x6606773D` e nenhuma referência absoluta identificada. O padrão é compatível com a entrada `Invoke` sendo publicada em uma vtable.
+
+## v48 — tabela IDispatch candidata
+
+- Run `51196653554`: sucesso em todas as etapas.
+- Artefato `17606670860`, SHA-256 `6b0967c9c29ed467d69faad6791ebe9d29d676bd5ad341f37eb89aad41ae6749`.
+- ZIP e `report_v48.json` baixados e parseados localmente.
+
+A célula `0x6601ACC8` contém `0x660675C2`, e a base candidata da tabela é `0x6601ACB0` (offset `+18h`). Os sete ponteiros correspondem estruturalmente à ordem de vtable IDispatch: `660349A5`, `6604F380`, `6604F397`, `660653DC`, `66065440`, `66065AF8` e `660675C2`. A base `0x6601ACB0` tem uma referência em `0x66009AAD`.
+
+## v49 — local de instalação da vtable
+
+- Run `51196840230`: sucesso em todas as etapas.
+- Artefato `17604219931`, SHA-256 `55d69c0d0c1b2f4b83349f0ae8f16b5a901dff5ffd2b9166510f0a8f65fd76c9`.
+- ZIP e `report_v49.json` baixados e parseados localmente.
+
+O local `0x66009AAD` é o imediato da instrução em `0x66009AAB`, bytes `C7 07 B0 AC 01 66`, que grava `0x6601ACB0` em `[EDI]`. A varredura encontrou 13 padrões candidatos de prólogo no intervalo, mas nenhum CFG limitado alcançou esse local. Assim, a instalação da tabela está provada por bytes; a entrada da função/construtor que contém a instrução ainda não está identificada.
+
+O TypeLib `MSDERUN_TYPELIB_ORIGINAL.json` atualmente catalogado não lista membro com DISPID 7: os membros públicos de `_HDataEnvironment` observados usam DISPIDs `0A`, `0B`, `0C`, `0D` e `14`. Isso não exclui outro objeto/interface ou uma interface não catalogada; portanto, o nome semântico do DISPID 7 permanece desconhecido. A string `DataEnvironment_Initialize` encontrada no executável também não foi ligada a esse DISPID.
+
+## v50 — decodificação do bloco instalador
+
+O validador `validate_v50.py` foi adicionado para decodificar o bloco a partir de `0x66009AAB` e inspecionar a tabela adjacente em `0x6601ACA0`. CI/readback v50 ainda pendente.
+
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -139,7 +169,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v46 validados, com artefatos inspecionados.
+- PR #22: Draft, aberta, sem merge; v39–v49 validados, com artefatos inspecionados; v50 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
