@@ -213,6 +213,24 @@ def main():
             "confidence": "immediate memory provenance; relation to descriptor/child+74h unresolved",
         },
     ]
+    # Trace the state-object factory used immediately before two reader callsites.
+    # This is a bounded caller/callee inventory; it does not assert object aliasing.
+    serialized_state_factory_call_xrefs = base.raw_call_xrefs(rt, [0x660549E8]).get(
+        base.hx(0x660549E8), []
+    )
+    serialized_state_factory_callsite_contexts = []
+    for site_text in serialized_state_factory_call_xrefs:
+        site = int(site_text, 16)
+        serialized_state_factory_callsite_contexts.append({
+            "callsite": site_text,
+            "call_bytes": rt.read_raw(site, 5).hex(),
+            "window": linear_listing(rt, site - 0x20, site + 0x10),
+        })
+    serialized_state_factory_cfg = bounded_cfg_listing(
+        rt, 0x660549E8, 0x66054B20, instruction_budget=256
+    )
+    serialized_state_factory_listing = linear_listing(rt, 0x660549E8, 0x66054B20)
+
     serialized_reader_cfg = bounded_cfg_listing(
         rt, 0x660327D8, 0x66032880, instruction_budget=256
     )
@@ -396,6 +414,14 @@ def main():
         "arg5_helper_details": arg5_helper_details,
         "serialized_reader_cfg": serialized_reader_cfg,
         "serialized_reader_direct_call_xrefs": serialized_reader_call_xrefs,
+        "serialized_state_factory": {
+            "entry_candidate": "660549E8",
+            "direct_call_xrefs": serialized_state_factory_call_xrefs,
+            "callsite_contexts": serialized_state_factory_callsite_contexts,
+            "bounded_cfg": serialized_state_factory_cfg,
+            "linear_listing": serialized_state_factory_listing,
+            "scope": "bounded static view of the candidate factory and its direct callsites; returned-object identity with reader arg2 is not assumed beyond the explicit call argument flow",
+        },
         "serialized_reader_selector_guard": {
             "read_byte": "66032822 MOV CL,[ECX+EAX]",
             "advance_cursor": "66032825 INC EAX",
