@@ -348,6 +348,14 @@ def main():
         },
     ]
     assert hash_payload_caller_cfg["reached_stop"]
+    assert rt.read_raw(0x6605ABB9, 5) == bytes.fromhex("e857810000")
+    assert rt.read_raw(0x6605ABC0, 3) == bytes.fromhex("8945f4")
+    assert rt.read_raw(0x6605ABDC, 3) == bytes.fromhex("8d45f4")
+    assert rt.read_raw(0x6605ABDF, 1) == bytes.fromhex("50")
+    assert rt.read_raw(0x6605ABE8, 5) == bytes.fromhex("e853160000")
+    assert rt.read_raw(0x6605ABFC, 3) == bytes.fromhex("8d45f4")
+    assert rt.read_raw(0x6605ABFF, 1) == bytes.fromhex("50")
+    assert rt.read_raw(0x6605AC06, 5) == bytes.fromhex("e8a1170000")
     assert rt.read_raw(0x6605ABC5, 3) == bytes.fromhex("8b580c")
     assert rt.read_raw(0x6605AC15, 3) == bytes.fromhex("8b45f4")
     assert rt.read_raw(0x6605AC18, 3) == bytes.fromhex("8b580c")
@@ -476,6 +484,30 @@ def main():
             "helper_direct_call_xrefs": hash_payload_helper_call_xrefs,
             "helper_call_contexts": hash_payload_helper_call_contexts,
             "payload_load_slices": hash_payload_load_slices,
+            "lookup_and_out_parameter_flow": [
+                {
+                    "va": "6605ABB9",
+                    "bytes": "e857810000",
+                    "operation": "CALL 66062D15",
+                    "result_capture": "6605ABC0 MOV [EBP-0Ch],EAX",
+                    "found_path": "6605ABC5 MOV EBX,[EAX+0Ch]",
+                    "miss_or_alternate_path": "6605ABDC LEA EAX,[EBP-0Ch] before helper 6605C240",
+                },
+                {
+                    "va": "6605ABE8",
+                    "bytes": "e853160000",
+                    "operation": "CALL 6605C240",
+                    "out_pointer": "address of local [EBP-0Ch] is pushed at 6605ABDC/6605ABDF",
+                    "scope": "callsite argument shape only; helper contract and output semantics unresolved",
+                },
+                {
+                    "va": "6605AC06",
+                    "bytes": "e8a1170000",
+                    "operation": "CALL 6605C3AC",
+                    "out_pointer": "address of local [EBP-0Ch] is pushed at 6605ABFC/6605ABFF",
+                    "scope": "callsite argument shape only; helper contract and output semantics unresolved",
+                },
+            ],
             "scope": "intraprocedural bounded CFG and byte-backed immediate loads; helper internals are not followed and payload type/equivalence are not inferred",
         },
         "arg5_provenance_chains": {
