@@ -15,7 +15,7 @@ A análise estática do PE e o readback Ghidra registram:
 
 ## Limites conhecidos do processamento
 
-- A cadeia de runtime observada em `Proc_8_4` é `rtcStringBstr` (recebe o Variant BSTR `\"Modulo11\"` e o WORD assinado) seguida de `rtcBstrFromFormatVar` (recebe `arg_C` e o BSTR produzido como Variant). O literal `\"Modulo11\"` não é diretamente a máscara final; `StrZero` pertence ao ramo de recuperação de erro. O contrato exato e o resultado nativo permanecem pendentes. Consulte `RUNTIME_FORMAT_HELPER_AUDIT_2026-12-22.md`.
+- A cadeia de runtime observada em `Proc_8_4` é `rtcStringBstr` (recebe o Variant BSTR `"Modulo11"` e o WORD assinado) seguida de `rtcBstrFromFormatVar` (recebe `arg_C` e o BSTR produzido como Variant). O literal `"Modulo11"` não é diretamente a máscara final; `StrZero` pertence ao ramo de recuperação de erro. O contrato exato e o resultado nativo permanecem pendentes. Consulte `RUNTIME_FORMAT_HELPER_AUDIT_2026-12-22.md`.
 - A desmontagem de `GeraSenhaMetaNEW` mostra extração de segmentos, vetores locais, pesos, multiplicações, conversões numéricas, acumulação x87 e chamadas relacionadas a Modulo11.
 - A identidade completa dos argumentos, os VARIANT descriptors em todos os pontos, o BSTR final em runtime, as regras exatas de coerção/locale, o retorno ByRef e a decisão de aceitação não estão todos demonstrados por evidência independente.
 - Não há vetor de referência independente (entrada + resultado esperado) suficiente para certificar equivalência integral.
