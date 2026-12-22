@@ -219,6 +219,20 @@ def main():
     serialized_reader_call_xrefs = base.raw_call_xrefs(rt, [0x660327D8]).get(
         base.hx(0x660327D8), []
     )
+    serialized_reader_callsite_contexts = []
+    for site_text in serialized_reader_call_xrefs:
+        site = int(site_text, 16)
+        call_bytes = rt.read_raw(site, 5)
+        assert call_bytes[0] == 0xE8
+        serialized_reader_callsite_contexts.append({
+            "callsite": site_text,
+            "call_bytes": call_bytes.hex(),
+            "window": linear_listing(rt, site - 0x20, site + 0x10),
+        })
+    stream_advance_helper_listing = linear_listing(rt, 0x66032855, 0x66032890)
+    stream_advance_helper_call_xrefs = base.raw_call_xrefs(rt, [0x66032855]).get(
+        base.hx(0x66032855), []
+    )
     arg5_helper_details = {
         "serialized_reader_660327D8": {
             "stream_cursor": "[ESI+14h]",
@@ -371,6 +385,9 @@ def main():
         "arg5_helper_details": arg5_helper_details,
         "serialized_reader_cfg": serialized_reader_cfg,
         "serialized_reader_direct_call_xrefs": serialized_reader_call_xrefs,
+        "serialized_reader_callsite_contexts": serialized_reader_callsite_contexts,
+        "stream_advance_helper_listing": stream_advance_helper_listing,
+        "stream_advance_helper_direct_call_xrefs": stream_advance_helper_call_xrefs,
         "serialized_selector_table": selector_table_summary,
         "hash_selector_initializer": {
             "entry_candidate": "66004838",
