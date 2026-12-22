@@ -258,3 +258,8 @@ Os PASS validam somente os analisadores e os limites de CFG/listings. Não estab
 ### Correção de escopo da janela 6605C433
 
 A primeira janela v46 terminava em 6605C540 e, portanto, não alcançava destinos de branch posteriores como 6605C6DC. Os números 97 instruções/101 arestas descrevem somente aquela janela parcial, não o CFG completo do helper. A revisão seguinte amplia o limite até 6605C740 e o orçamento para 384 instruções, para incluir os ramos internos alcançáveis e os retornos adicionais. Não interpretar o readback parcial v46 como função completa.
+
+
+### Correção de escopo da janela ampliada 6605C433
+
+O readback da janela 6605C433–6605C740 alcançou instrução em 6605C73A sem capturar o término desse caminho; portanto, mesmo a janela v47 ainda era parcial. O limite foi ampliado novamente até 6605C900 com orçamento de 512 instruções. A extensão só será classificada como cobertura suficiente se o readback demonstrar retorno(s) e ausência de orçamento esgotado; branches externos ao limite continuam sendo registrados como limitação.
