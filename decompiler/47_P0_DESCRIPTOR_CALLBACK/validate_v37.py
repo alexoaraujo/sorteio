@@ -84,7 +84,7 @@ def main():
             "indirect_call_sites": indirect_calls,
         },
         "selector": {
-            "range": ["004804879", "00480488F"],
+            "range": ["66004879", "6600488F"],
             "bytes": selector.hex(),
             "condition": "TEST EBX,EBX followed by JNE +0Ah",
             "ebx_zero_target": "6600490E",
