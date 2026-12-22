@@ -551,6 +551,9 @@ def main():
     object_helper_targets = {
         "6606FF18": 0x6606FF18,
         "6605BD62": 0x6605BD62,
+        "6606AEF7": 0x6606AEF7,
+        "6605BA92": 0x6605BA92,
+        "6605B952": 0x6605B952,
     }
     object_helper_audits = {}
     for name, target in object_helper_targets.items():
