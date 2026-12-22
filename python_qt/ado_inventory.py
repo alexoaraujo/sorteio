@@ -118,7 +118,7 @@ class ADOCallSites:
 ADO_CALL_SITES = {
     "sp_SORTEIO": ADOCallSites(("0x0049FC95", "0x004A08EB"), err_number="0x004A1063", err_raise="0x004A10CA"),
     "sp_NovaRodada": ADOCallSites(("0x004A1AE8",), err_number="0x004A1C65", err_raise="0x004A1CCC"),
-    "Dt_Servidor": ADOCallSites(connection_execute=("0x004A211A",), recordset_open=("0x004A2469",), err_number="0x004A24D0"),
+    "Dt_Servidor": ADOCallSites(recordset_open=("0x004A211A",), err_number="0x004A2469", err_raise="0x004A24D0"),
     "rsPausa": ADOCallSites(recordset_open=("0x004A2C9D",), err_number="0x004A3097", err_raise="0x004A30FE"),
     "sp_AtualizaSituacaoProgramacao": ADOCallSites(("0x004A37C3", "0x004A3BEA"), err_number="0x004A3D67", err_raise="0x004A3DCE"),
     "sp_FinalizaRodada": ADOCallSites(("0x004A42EB", "0x004A4569"), err_number="0x004A46E6", err_raise="0x004A474D"),
