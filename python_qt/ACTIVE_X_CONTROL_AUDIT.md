@@ -110,3 +110,22 @@ A grade calculada foi conferida por extração das 90 declarações individuais:
 O painel pode ser reconstruído com 90 células em uma grade 9 × 10, mantendo as coordenadas e dimensões em twips como geometria-fonte e convertendo por escala DPI do dispositivo (não por fator fixo). A lógica de estado permanece separada: `Bola` recebe Integer + Boolean; `ZeraPainel` percorre 1..90, restaura ForeColor/BackStyle e zera o índice da última bola. As cores de design-time de cada Label não devem ser tratadas como regra de estado; a inicialização do host configura `CorSorteada=FFFFFF`, `CorUltimaSorteada=FFFFFF`, `CorNaoSorteada=C0C0C0` e chama `ZeraPainel`.
 
 **Limite:** geometria, captions iniciais e tipografia estão recuperadas estaticamente. Ainda falta validar dinamicamente no Windows as cores/backstyle após cada chamada `Bola(numero, True/False)`, estados de falha e equivalência pixel a pixel. Nenhum OCX foi carregado ou executado.
+
+## 22. Geometria interna recuperada de ctrlCartela15.123
+
+A inspeção do formulário-fonte recuperado decompiler/02_CODIGO_RECUPERADO/ctrlCartela15.123 resolveu a geometria interna do Bilhete, que não estava codificada no envelope FRX do formulário hospedeiro:
+
+- UserControl ctrlCartela15: área cliente declarada 1965 × 1155; contém picTitulo em (0,0,1965,255) e pnlCartela em (0,240,1965,915).
+- lblTitulo: posição (105,0), tamanho 1680 × 255, alinhamento central, Arial 8,25 pt, negrito; Caption inicial "Cartela Nº XXXXX".
+- O painel contém 15 PictureBox picFundo úteis, em 5 colunas × 3 linhas. Cada célula tem 400 × 320; coordenadas: Left=390 × coluna (0..4), Top=300 × linha (0..2). Índices de controle: 11..15, 21..25, 31..35.
+- Cada PictureBox contém um Label lblNum com posição local (0,0), tamanho 405 × 255, alinhamento central, Arial 12 pt, negrito e fundo transparente. O Label estende 5 twips além da largura do PictureBox, conforme o formulário recuperado.
+- Existe ainda um picFundo(0) auxiliar fora da área útil em (2835,1575), tamanho 400 × 360; não pertence à matriz 15-células.
+- NumerosCartela percorre grupos-base 10, 20 e 30, cada um com índices 1..5, produzindo exatamente os índices 11..15, 21..25 e 31..35. Isso confirma a correspondência entre a sequência recebida e a grade 3×5.
+
+A posição das PictureBoxes e a geometria local dos Labels foram extraídas das 15 declarações individuais; os métodos do OCX confirmam o percurso de índices. A geometria externa do UserControl (1965 × 1155) coincide com o host Bilhete do FRX/FRM.
+
+### Contrato visual reconstruível
+
+A composição Qt pode agora representar o bilhete como cabeçalho de 1965×255 twips e matriz 3×5 dentro do painel de 1965×915, com células de 400×320 twips e Labels internos 405×255. Manter a sobreposição observada (10 twips entre células na horizontal e 20 na vertical) em vez de redistribuir uniformemente as células. O método Sorteado e o estado de cores continuam sendo lógica separada; não inferir regras de premiação a partir do destaque visual.
+
+**Limite:** a geometria estática e o mapeamento de índices estão recuperados; cores de estado e máscara visual exigem validação diferencial Windows antes de declarar equivalência. Nenhum OCX foi carregado ou executado.
