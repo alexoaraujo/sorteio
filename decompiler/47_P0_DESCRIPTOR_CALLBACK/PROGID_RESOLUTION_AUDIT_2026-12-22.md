@@ -184,11 +184,19 @@ Entre os quatro chamadores diretos, o caminho `0x660099FE` é o mais informativo
 
 ## v53 — validação da alocação HeapAlloc
 
-O validador `validate_v53.py` foi adicionado para resolver a IAT `0x660010D0`, verificar os argumentos de alocação e mapear os chamadores do candidato `0x6600993D`. CI/readback v53 está pendente.
+- Run `51197741825`: sucesso em todas as etapas.
+- Artefato `17606161558`, SHA-256 `d0f1bd0b8352d2a350fbe21450190e7cb8a59220b0af572a8b7317397fe5f1f5`.
+- ZIP e `report_v53.json` baixados e parseados localmente.
+
+A IAT `0x660010D0` é `kernel32!HeapAlloc`. A rotina candidata `0x6600993D` aloca `0x104` bytes com flags `0x8` (`HEAP_ZERO_MEMORY`) usando o handle global em `0x6610E6C8`; grava o DWORD de cabeçalho e chama `0x66009A5E` com `ECX=EAX+4`. Os chamadores diretos de `0x6600993D` são `0x66009924` e `0x6603227F`.
+
+## v54 — chamadores do alocador
+
+O validador `validate_v54.py` vai analisar os dois callsites `0x66009924` e `0x6603227F`, incluindo os argumentos e os CFGs dos chamadores. O objetivo é verificar se algum caminho liga a criação do objeto à leitura de descritores; CI/readback v54 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -201,7 +209,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v52 validados, com artefatos inspecionados; v53 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v53 validados, com artefatos inspecionados; v54 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
