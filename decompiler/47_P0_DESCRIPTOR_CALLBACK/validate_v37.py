@@ -564,6 +564,37 @@ def main():
             "scope": "bounded static view from an address candidate; callsites and instructions do not establish object type, vtable contract, ownership, or runtime target",
         }
 
+    class_object_callsite = {
+        "va": "6605C568",
+        "instructions": [
+            "6605C568 LEA EAX,[EBP-4]",
+            "6605C56B PUSH EAX",
+            "6605C56C PUSH 0x660307D0",
+            "6605C571 PUSH 0",
+            "6605C573 LEA EAX,[EBP-0F8h]",
+            "6605C579 PUSH 3",
+            "6605C57B PUSH EAX",
+            "6605C57C CALL 6606FF18",
+        ],
+        "bytes": {
+            base.hx(address): rt.read_raw(address, size).hex()
+            for address, size in (
+                (0x6605C568, 3), (0x6605C56B, 1), (0x6605C56C, 5),
+                (0x6605C571, 2), (0x6605C573, 6), (0x6605C579, 2),
+                (0x6605C57B, 1), (0x6605C57C, 5),
+            )
+        },
+        "iid_pointer": "660307D0",
+        "iid_bytes": rt.read_raw(0x660307D0, 16).hex(),
+        "clsid_local": "[EBP-0F8h]",
+        "clsctx": 3,
+        "server_info": 0,
+        "out_interface_cell": "[EBP-4]",
+        "scope": "stack argument order matches the documented CoGetClassObject ABI; IID identity and returned interface contract are not inferred from the address alone",
+    }
+    assert rt.read_raw(0x6605C57C, 5) == bytes.fromhex("e897390100")
+    assert rt.read_raw(0x6605C56C, 5) == bytes.fromhex("68d0070366")
+
     object_helper_iat_imports = {
         base.hx(address): base.import_at(rt, address)
         for address in (0x6600195C, 0x660010D0, 0x66001228, 0x660010D4)
@@ -686,6 +717,7 @@ def main():
         "third_arg5_esi_audit": third_arg5_esi_audit,
         "object_helper_audits": object_helper_audits,
         "object_helper_iat_imports": object_helper_iat_imports,
+        "class_object_callsite": class_object_callsite,
         "arg5_provenance_chains": {
             "scope": "byte-asserted immediate producer slices; no interprocedural helper semantics or object alias is inferred",
             "chains": arg5_provenance_chains,
