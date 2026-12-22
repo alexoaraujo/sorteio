@@ -192,11 +192,19 @@ A IAT `0x660010D0` é `kernel32!HeapAlloc`. A rotina candidata `0x6600993D` aloc
 
 ## v54 — chamadores do alocador
 
-O validador `validate_v54.py` vai analisar os dois callsites `0x66009924` e `0x6603227F`, incluindo os argumentos e os CFGs dos chamadores. O objetivo é verificar se algum caminho liga a criação do objeto à leitura de descritores; CI/readback v54 pendente.
+- Run `51197976730`: auditoria e upload concluídos com sucesso.
+- Artefato `17607305017`, SHA-256 `290c41c987523946988b70a74553410de1e7eb64720ec319d8a362ec9ccdb764`.
+- ZIP e `report_v54.json` baixados e parseados localmente.
+
+O alocador `0x6600993D` tem dois chamadores diretos:
+- `0x66009924`, em rotina candidata a partir de `0x66009914`, que empilha quatro argumentos derivados de `[ESI+34h]`, `[ESI+0Ch]` e constantes zero;
+- `0x6603227F`, em CFG candidato `0x66032156`, que chama antes `0x66032009` e depois empilha `[EBP+8]`, EBX, `&[EBP+14h]` e `1` para o alocador.
+
+O segundo callsite está na região de código próxima do leitor serializado/selector, mas a auditoria não encontrou operandos diretos para `0x66031F20`, `0x660327D8` ou `0x66032855` dentro do CFG candidato. Portanto, a proximidade é evidência contextual, não prova de que o objeto alocado seja o mesmo receptor usado no caminho de descritor. A próxima etapa examina o corpo do alocador `0x6600993D`, o helper `0x66032009` e as referências de chamada entre eles.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -209,7 +217,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v53 validados, com artefatos inspecionados; v54 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v54 validados, com artefatos inspecionados.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
