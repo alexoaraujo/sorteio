@@ -29,6 +29,67 @@ def linear_listing(image, start, end):
     return rows
 
 
+
+def bounded_cfg_listing(image, start, end, stop_at=None, instruction_budget=512):
+    """Recover bounded intraprocedural instruction reachability; calls are not followed."""
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
+    pending = [start]
+    seen = set()
+    rows = []
+    edges = []
+    while pending and len(seen) < instruction_budget:
+        address = pending.pop()
+        while start <= address < end and address not in seen and len(seen) < instruction_budget:
+            decoded = list(md.disasm(image.read_raw(address, min(15, end - address)), address, count=1))
+            if not decoded:
+                break
+            ins = decoded[0]
+            seen.add(address)
+            row = {
+                "va": base.hx(ins.address),
+                "bytes": bytes(ins.bytes).hex(),
+                "mnemonic": ins.mnemonic,
+                "op_str": ins.op_str,
+            }
+            rows.append(row)
+            next_address = ins.address + ins.size
+            successors = []
+            if ins.group(cs.CS_GRP_RET):
+                successors = []
+            elif ins.group(cs.CS_GRP_JUMP):
+                target = next((op.imm for op in ins.operands if op.type == cs.x86.X86_OP_IMM), None)
+                if target is not None and start <= target < end:
+                    successors.append(target)
+                if ins.mnemonic not in ("jmp", "ljmp") and start <= next_address < end:
+                    successors.append(next_address)
+            elif ins.mnemonic.startswith("call"):
+                if start <= next_address < end:
+                    successors.append(next_address)
+            elif start <= next_address < end:
+                successors.append(next_address)
+            for successor in successors:
+                edges.append({"from": base.hx(ins.address), "to": base.hx(successor)})
+            if stop_at is not None and ins.address == stop_at:
+                break
+            if ins.group(cs.CS_GRP_JUMP):
+                for successor in reversed(successors):
+                    if successor not in seen:
+                        pending.append(successor)
+                break
+            address = next_address
+    rows.sort(key=lambda item: int(item["va"], 16))
+    unique_edges = {(e["from"], e["to"]) for e in edges}
+    return {
+        "instructions": rows,
+        "edges": [{"from": a, "to": b} for a, b in sorted(unique_edges)],
+        "reached_stop": stop_at is not None and stop_at in seen,
+        "instruction_count": len(rows),
+        "budget": instruction_budget,
+        "budget_exhausted": len(seen) >= instruction_budget and bool(pending),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=pathlib.Path, required=True)
@@ -104,6 +165,18 @@ def main():
             "callsite_tail": linear_listing(rt, 0x66067598, 0x660675B8),
         },
     ]
+    # Recover actual branch reachability for each known arg5 producer window.
+    # This is intraprocedural and bounded; call targets are deliberately not followed.
+    for window in arg5_origin_windows:
+        cfg = bounded_cfg_listing(
+            rt,
+            int(window["function_entry"], 16),
+            int(window["callsite"], 16) + 0x20,
+            stop_at=int(window["callsite"], 16),
+        )
+        window["cfg_listing"] = cfg
+        window["cfg_reaches_callsite"] = cfg["reached_stop"]
+
     selector_initializer_refs = base.raw_refs(rt, 0x66004838)
     selector_initializer_caller_reports = [
         base.callsite_report(rt, int(site, 16), 0x66004838, 0)
