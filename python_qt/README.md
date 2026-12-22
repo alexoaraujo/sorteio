@@ -66,3 +66,8 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 ### Projeção bruta da rodada de maior identificador
 
 `ado_results.current_round_row_values` representa as nove colunas de `rsInfoRodadaAtual` sem coerção nem defaults. Um Recordset vazio resulta em `None`; NULLs individuais e tipos originais são preservados. A projeção não afirma que o maior `ID_Rodada` seja uma rodada ativa e não resolve a política do consumidor VB6. Testes sintéticos cobrem EOF, NULL e campo ausente.
+
+
+## Controles ActiveX próprios
+
+`ACTIVE_X_CONTROL_AUDIT.md` registra os contratos TypeLib e o comportamento visual estático recuperado de `ctrlCartela15.ocx` (Bilhete) e `ctrlPainel.ocx` (painel de 90 bolas). Os controles ainda não foram reimplementados em Qt nem validados dinamicamente; a auditoria separa comportamento visual de regras de premiação.
