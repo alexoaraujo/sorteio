@@ -184,3 +184,18 @@ A leitura de `sorteio/frmSorteioRandomico.frm` localizou o caminho de exibição
 - Ainda não comprova que `Proc_5_3_487650` chama especificamente o binder `rsPausa` (`004A25E0`), nem que `var_38` venha do campo `UsuPausa`. O corpo integral da função `00487650` não está no listing do formulário examinado; essa ligação permanece hipótese.
 
 Próximo passo específico: recuperar o corpo de `Proc_5_3_487650` e verificar se ele chama `004A25E0`, como lê `UsuPausa`, como trata EOF/NULL e como propaga erros. Não preencher nome vazio, NULL ou ausência de linha com um usuário padrão.
+
+
+## 14. Fechamento do vínculo `rsPausa` com o timer e o encerramento
+
+A revisão cruzada de `DE_CALL_GRAPH.csv`, `PE_MAP_A_2.txt`, `basRotinasBingoRecuperado.bas` e `sorteio/frmSorteioRandomico.frm` fecha a ligação que permanecia pendente:
+
+- `00487650` é `RodadaEmPausa`; em `004876C2` chama diretamente `rsPausa` (`004A25E0`).
+- `tmrHora_Timer` (`004B7C50`) chama `00487650` em `004B7EF1`, com `ID_Rodada` e saída para a identificação do usuário. Se verdadeiro, exibe `Rodada Nº ... - PAUSADA por ...`.
+- `Proc_15_40_4D1D50` também chama `00487650` em `004D2CA4`; no caminho verdadeiro, compõe a mensagem `Pausa das Rodadas efetuada por: ... às ... de ...`.
+- O recorte normal recuperado em `basRotinasBingoRecuperado.bas` verifica `RS.EOF` antes de ler; EOF resulta em False e não modifica as saídas.
+- Com linha, o recorte retorna True, lê `UsuPausa` e `Dt_Pausa`; a atribuição de usuário precede a conversão da data.
+- Não há guarda `IsNull` explícita antes de `CStr(UsuPausa)` e `CDate(Dt_Pausa)` no recorte. NULL pode provocar erro de conversão VB6; o destino exato das saídas parciais e a resposta do handler/VBGuard ainda precisam ser reconciliados com o fluxo integral. Não substituir NULL por string/data padrão.
+- O recorte Python/VB auxiliar é uma reconstrução injetável de caminho normal, não a rotina COM/ADO original. A assinatura exata e o destino da data precisam ser comparados com os callsites, pois os callsites visíveis passam ID e uma saída explícita.
+
+A seção 13 fica refinada: o vínculo de chamada a `rsPausa` está confirmado; o que permanece aberto é a conversão de NULL/erro e a reconciliação completa das saídas.
