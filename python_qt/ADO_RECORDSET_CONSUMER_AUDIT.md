@@ -1,0 +1,73 @@
+# Auditoria dos consumidores e semântica dos Recordsets ADO
+
+**Escopo:** rastreamento estático do retorno dos seis binders de consulta, com foco em NULL, ausência de linhas, cache e clonagem.
+**Fontes:** decompiler/15_SORTEIO_EXE/02_CODIGO/ADO/basBindersConsultaRecuperados.bas, decompiler/15_SORTEIO_EXE/03_CONTRATOS/COMANDOS_ADO.csv e python_qt/ADO_READ_QUERY_AUDIT.md.
+**Método:** inspeção de código recuperado e contratos; nenhuma conexão ou consulta SQL foi executada.
+
+## 1. Comportamento efetivamente recuperado
+
+| Binder | Retorno no código VB6 recuperado | Tratamento explícito |
+|---|---|---|
+| Dt_Servidor (004A1DE0) | Date obtido de Fields(Dt_Atual).Value | CDate direto; não há teste de EOF/NULL nessa função |
+| rsPausa (004A25E0) | Recordset clonado com Clone(-1) | devolve clone, não a referência do cache |
+| VerStatusRodada (004A7BA0) | Long, com data escrita em argumento ByRef | lê Dt com CDate; se StatusRodada for NULL, retorna -1; caso contrário CLng |
+| rsAcompProgramacao (004A7190) | referência do Recordset em cache | devolve a própria referência; nenhum tratamento de campo projetado nesta função |
+| rsQtJogadorRodada (004A8C20) | referência do Recordset em cache | devolve a própria referência; agregação SQL produz uma linha |
+| rsInfoRodadaAtual (004AC310) | referência do Recordset em cache | devolve a própria referência; SQL TOP 1 pode produzir zero linhas |
+
+## 2. NULL e ausência de linhas
+
+### 2.1 VerStatusRodada
+
+O consumidor imediato do binder não propaga NULL como valor numérico: converte StatusRodada IS NULL em -1. Essa é uma semântica observada do wrapper VB6, não um status de negócio confirmado. O port deve preservar a distinção entre o valor SQL NULL e o sentinela -1 até que os consumidores posteriores sejam rastreados; não tratar -1 como enum de status sem evidência.
+
+A data é convertida por CDate antes da leitura do status. A função não verifica EOF nem Dt IS NULL; uma resposta sem linha ou com data nula pode gerar erro de conversão/ADO, sujeito ao provider.
+
+### 2.2 Dt_Servidor
+
+O binder converte Fields(Dt_Atual).Value diretamente para Date, sem teste de EOF/NULL. A consulta SELECT GETDATE() normalmente retorna uma linha, mas essa expectativa não deve ser confundida com uma validação defensiva no código.
+
+### 2.3 rsPausa
+
+O wrapper devolve RS.Clone(-1). A consulta pode retornar zero ou várias linhas; o wrapper não impõe ordenação e não normaliza UsuPausa nulo. O chamador recebe o clone e deve ser auditado separadamente para saber se testa EOF e como apresenta apelidos ausentes.
+
+### 2.4 rsAcompProgramacao e rsInfoRodadaAtual
+
+O wrapper retorna a referência cacheada sem verificar EOF. rsInfoRodadaAtual usa TOP 1, portanto o SQL permite Recordset vazio. O código de consumo posterior precisa ser rastreado antes de definir defaults ou exceções no adaptador Python.
+
+### 2.5 rsQtJogadorRodada
+
+O SQL agrega com COUNT(DISTINCT ...), sem GROUP BY, produzindo uma linha mesmo quando não há jogadores (valor zero). Isso é consequência do SQL; o wrapper ainda assim apenas retorna a referência do Recordset.
+
+## 3. Cache, reconsulta e parâmetros
+
+- Na primeira chamada, o binder cria Command/Recordset e abre a consulta.
+- Em chamadas subsequentes, atualiza o parâmetro ID_Rodada somente para rsPausa e VerStatusRodada, e executa RS.Requery -1.
+- Os três binders sem parâmetro (rsAcompProgramacao, rsQtJogadorRodada, rsInfoRodadaAtual) retornam a referência do cache.
+- rsPausa clona o Recordset com Clone(-1) tanto após a abertura quanto após requery.
+- A consulta Dt_Servidor usa Recordset.Open diretamente com o texto SQL, sem criar Command; não deve ser modelada como Connection.Execute.
+- Os caches Command e Recordset são distintos por VA, conforme comentário e layout recuperados.
+
+## 4. Limites da auditoria dos consumidores
+
+A fonte recuperada documenta os wrappers, mas não contém o corpo completo de todos os chamadores que percorrem os Recordsets. O inventário de consultas não prova que todos os consumidores tratem EOF, NULL, concorrência de cache ou erros de conversão.
+
+Em particular, ainda não foi comprovado:
+- como a tela de acompanhamento percorre rsAcompProgramacao e se lê Fl_HabilitarVendaAntecipada;
+- se o campo é testado com IsNull, CInt, CBool ou outra coerção;
+- como o consumidor de rsPausa lida com zero linhas e UsuPausa NULL;
+- como rsInfoRodadaAtual é usado quando não há rodadas;
+- se -1 retornado por VerStatusRodada é apenas sentinela ou também é comparado a estados legítimos.
+
+A pesquisa de símbolos no índice GitHub não retornou correspondências para esses nomes, e o material recuperado disponível nesta etapa não inclui o corpo integral dos chamadores. Isso é uma lacuna de evidência, não prova de inexistência de consumidores.
+
+## 5. Consequências para o port Python
+
+1. Manter o valor SQL opcional de StatusRodada separado do sentinela legado -1; criar conversão explícita apenas na fronteira de compatibilidade VB6.
+2. Não converter Fl_HabilitarVendaAntecipada para False quando vier NULL. O modelo nullable atual evita inventar um default.
+3. Representar Recordsets como sequência possivelmente vazia, exceto quando o contrato SQL agrega uma linha; mesmo nesse caso, validar o shape do provider.
+4. Preservar o clone de rsPausa como comportamento de isolamento do cursor, se o adaptador reproduzir a semântica ADO.
+5. Não substituir os erros de conversão observados por defaults silenciosos.
+6. Adicionar testes sintéticos para EOF, NULL em StatusRodada, NULL em UsuPausa, descrições ausentes e Recordset vazio de rodada atual.
+
+**Conclusão:** os wrappers recuperados comprovam o mapeamento NULL → -1 de VerStatusRodada, o clone de rsPausa, os retornos cacheados e a ausência de verificações EOF nos wrappers de data/status. O tratamento pelos chamadores finais permanece parcialmente desconhecido; integração SQL continua não validada.
