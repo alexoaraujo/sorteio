@@ -35,9 +35,9 @@ def main():
     }
     # Exact argument-push sequences for DispGetParam at three DISPIDs/indices.
     expected_calls = {
-        "660679BE": "ff7510688d45e46a086a0053ffd7",
-        "660679D2": "ff7510688d45d46a086a0153ffd7",
-        "660679F0": "ff7510688d45c46a096a0253ffd7",
+        "660679AC": "ff75108b3d101a00668d45e4506a086a0053ffd7",
+        "660679C6": "ff75108d45d4506a086a0153ffd7",
+        "660679E4": "ff75108d45c4506a096a0253ffd7",
     }
     for site, encoding in expected_calls.items():
         assert image.read_raw(int(site, 16), len(bytes.fromhex(encoding))) == bytes.fromhex(encoding)
@@ -61,7 +61,7 @@ def main():
         "dispatch_wrapper_listing": listing,
         "local_variant_field_refs": local_refs,
         "disp_get_param_call_contracts": {
-            "660679BE": {
+            "660679AC": {
                 "bytes": expected_calls["660679BE"],
                 "stack_order": [
                     "arg5 = [EBP+10h] (EXCEPINFO*)",
@@ -72,7 +72,7 @@ def main():
                 ],
                 "variant_bstr_union": "[EBP-14h] = ([EBP-1Ch] + 8)",
             },
-            "660679D2": {
+            "660679C6": {
                 "bytes": expected_calls["660679D2"],
                 "stack_order": [
                     "arg5 = [EBP+10h] (EXCEPINFO*)",
@@ -83,7 +83,7 @@ def main():
                 ],
                 "variant_bstr_union": "[EBP-24h] = ([EBP-2Ch] + 8)",
             },
-            "660679F0": {
+            "660679E4": {
                 "bytes": expected_calls["660679F0"],
                 "stack_order": [
                     "arg5 = [EBP+10h] (EXCEPINFO*)",
