@@ -28,3 +28,12 @@ Deslocamentos iguais não são prova de identidade de objeto nem de equivalênci
 ## Método e limites
 
 Somente parsing PE e disassembly estáticos com limites explícitos de CFG e bytes assertados. Nenhum binário foi executado ou modificado. A análise não altera autenticação, credenciais, banco de dados ou estado de produção.
+
+
+## Revisão das referências brutas à entrada candidata
+
+O relatório v37 encontrou uma única ocorrência bruta candidata em `0x6602D418`, além de zero chamadas diretas `E8 rel32` para `0x6606752A`. A janela de bytes/disassembly ao redor de `0x6602D418` contém instruções inconsistentes com um fluxo de código x86 confiável (por exemplo, sequências de `POP ES`, `POPF` e operandos deslocados), e não demonstra um operando absoluto que aponte para `0x6606752A`, nem uma transferência de controle para a entrada.
+
+Assim, `0x6602D418` deve permanecer classificado apenas como candidato produzido pela busca de referências brutas, não como caller, endereço de função, referência de tabela de ponteiros ou evidência de chamada indireta. Não há base para seguir esse local como chamador. A conclusão sustentada continua sendo: ESI é recebido como segundo argumento de pilha em `0x6606752B`; sua origem no chamador permanece não resolvida.
+
+O artefato `sorteio-descriptor-provenance-v37` do run PR `51188081593` foi inspecionado. Seu SHA-256 é `5505d63131930f4118d9d392fc1629d5c6fa664788994f1dfc69faadd6e45f90`. O relatório confirma `raw_reference_sites=[0x6602D418]`, `direct_call_xrefs=[]` e o limite intraprocedural acima. A inspeção do artefato é uma revisão de evidência; não altera a classificação automatizada nem amplia o alcance do CFG.
