@@ -52,7 +52,7 @@ Em `0x6606796A`, o wrapper prepara três VARIANTs e chama a função importada e
 - arg2: índice 0;
 - arg3: 8 (`VT_BSTR`);
 - arg4: endereço de VARIANT local `[EBP-1Ch]`;
-- arg5: `[EBP+10h]` (EXCEPINFO*).
+- arg5: `[EBP+10h]` (`UINT* puArgErr`).
 
 O union BSTR desse VARIANT ocupa `[EBP-14h]` (offset +8). A rotina consulta seu comprimento pela IAT `0x660019D4` e compara com `0x27` (39). O mesmo valor é então encaminhado por `0x66071147` e `0x6605AA98` para `0x6605C3AC`, que o fornece ao resolver ProgID→CLSID.
 
@@ -86,9 +86,21 @@ A entrada `0x6606796A` possui um chamador direto rel32 conhecido em `0x6606773D`
 
 O validador `validate_v43.py` foi adicionado para recuperar CFG limitado e argumentos imediatamente anteriores à chamada `0x6606773D`. O CI do commit mais recente está em andamento; aguardar readback antes de promover qualquer interpretação.
 
+## v43 — caller direto do wrapper de despacho
+
+- Run `51195243100`: sucesso em todas as etapas.
+- Artefato `17604594719`, SHA-256 `f2a8b5482a4954f28941ebae93976650a5e3375696015aa041baf9a8cbb07106`.
+- ZIP e `report_v43.json` baixados e parseados localmente.
+
+O único chamador direto de `0x6606796A` encontrado na auditoria v42 é `0x6606773D`. O CFG limitado do candidato `0x660675C2` alcança esse callsite (142 instruções/158 arestas). A sequência empilha `[EBP+28h]`, `[EBP+20h]` e `ESI`, antes da chamada. No mesmo candidato, `ESI` é carregado de `[EBP+1Ch]`, o slot de `DISPPARAMS*` no layout de `IDispatch::Invoke`.
+
+## v44 — reconciliação ABI e correção de parâmetro
+
+O validador `validate_v44.py` foi adicionado para verificar o layout completo de argumentos do candidato `0x660675C2`, decodificar o IID comparado e reconciliar a chamada ao slot `IDispatch::Invoke` (`+18h`). Ele também corrige formalmente o parâmetro final de `DispGetParam`: é `UINT* puArgErr`, não `EXCEPINFO*`. O CI/readback v44 ainda deve ser consultado antes de marcar a reconciliação como aprovada.
+
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -101,7 +113,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v42 validados, com artefatos inspecionados; v43 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v43 validados, com artefatos inspecionados; v44 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
