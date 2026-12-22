@@ -1,67 +1,91 @@
-# Auditoria estática da resolução ProgID — v38
+# Auditoria estática da resolução ProgID — v41
 
 Data: 2026-12-22  
 Branch: `integration/p0-descriptor-clean-20261222`  
-PR: #22  
+PR: #22 (Draft)  
 Base binária: `MSVBVM60.DLL`, SHA-1 `794c35890febf980e4d86402a72bb58d83139110`
 
-## Resultado do readback v37
+## Resumo consolidado
 
-O artefato do commit `b80d334131c2de3a7dcb784bb99b917416dfd579` foi baixado e o `report_v37.json` parseado localmente.
+A origem imediata do ProgID foi rastreada até um argumento BSTR recebido por uma rotina de despacho COM. O texto concreto desse BSTR não está no PE estático e não foi obtido em runtime. O caminho de resolução é `CLSIDFromProgIDEx` com fallback `CLSIDFromProgID`.
 
-- Run `51191604396`: job `audit`, **success**.
-- Artefato `17604310605`, SHA-256 declarado `48c6c9561797ea4cbfb6d617e436b31ce5f206bbfaaecbffee4c654be04c4d03`.
-- Status do relatório: `PASS_BOUNDED_RUNTIME_HASH_SELECTOR_AUDIT`.
+## v37/v38 — resolver ProgID→CLSID
 
-## IATs e strings resolvidas em 0x6607009A
+O readback v37/v38 identificou:
 
 | Endereço | Resolução |
 |---|---|
 | `0x66001070` | `kernel32!GetModuleHandleA` |
 | `0x660011F4` | `kernel32!GetProcAddress` |
 | `0x66001954` | `ole32!CLSIDFromProgID` (fallback IAT) |
-| `0x66019A24` | `ole32.dll` (ANSI, 9 bytes) |
-| `0x66019A10` | `CLSIDFromProgIDEx` (ANSI, 17 bytes) |
+| `0x66019A24` | `ole32.dll` (ANSI) |
+| `0x66019A10` | `CLSIDFromProgIDEx` (ANSI) |
 
-O readback byte-backed do artefato v38 confirma os bytes:
-- `ole32.dll`: `6f6c6533322e646c6c`;
-- `CLSIDFromProgIDEx`: `434c53494446726f6d50726f6749444578`.
+O CFG limitado de `0x6607009A` mostra cache global em `0x66110930`, tentativa de `GetModuleHandleA("ole32.dll")`, resolução de `CLSIDFromProgIDEx` por `GetProcAddress`, e fallback para a IAT `ole32!CLSIDFromProgID` se o ponteiro permanecer nulo. A função selecionada é invocada com ponteiro de entrada em `[EBP+8]` e endereço de saída em `[EBP+0Ch]`.
 
-O CFG limitado mostra que a rotina:
-1. lê o cache global `0x66110930`;
-2. se vazio, chama `GetModuleHandleA("ole32.dll")`;
-3. chama `GetProcAddress(module, "CLSIDFromProgIDEx")`;
-4. grava o ponteiro retornado em `0x66110930`;
-5. se o ponteiro permanecer nulo, carrega a entrada IAT `ole32!CLSIDFromProgID`;
-6. invoca o ponteiro selecionado em `0x660700D9`, passando o ProgID recebido em `[EBP+8]` e o endereço de saída em `[EBP+0Ch]`.
+- Run v37: `51191604396`, sucesso.
+- Artefato v37: `17604310605`, SHA-256 `48c6c9561797ea4cbfb6d617e436b31ce5f206bbfaaecbffee4c654be04c4d03`.
+- Run v38: `51192804724`, sucesso.
+- Artefato v38: `17605100677`, SHA-256 `eebf1ee55f88261c235722ebcb8f8236302144d92d4290c47248505997e29bf9`.
 
-**Conclusão refinada:** o caminho primário tenta resolver dinamicamente `ole32!CLSIDFromProgIDEx`; `ole32!CLSIDFromProgID` é o fallback quando o ponteiro não está disponível. A hipótese anterior de `CLSIDFromString` está descartada para esse caminho.
+A hipótese `CLSIDFromString` está descartada para esse caminho.
 
-A janela de `0x6605C3AC` confirma que o resultado da rotina é testado e que o caminho de sucesso segue para `OleRegGetMiscStatus` e depois `0x6605C433`. Isso não revela o valor semântico do ProgID nem o CLSID produzido.
+## v39 — handoff do argumento ProgID
 
-## Validação v38
+- Run `51194059870`: sucesso.
+- Artefato `17603737924`, SHA-256 `4e42943977b64493bb534cf05f9f4fafd184e6746a8c8fe74855385f766fb44b`.
+- O relatório v39 foi baixado e parseado localmente.
 
-- Run `51192804724`: job `audit`, **success** em todas as etapas, inclusive upload do artefato.
-- Artefato `17605100677`, nome `sorteio-descriptor-provenance-v38`.
-- SHA-256 declarado: `eebf1ee55f88261c235722ebcb8f8236302144d92d4290c47248505997e29bf9`.
-- ZIP baixado e `report_v38.json` parseado localmente.
-- Status: `PASS_BOUNDED_RUNTIME_HASH_SELECTOR_AUDIT`.
+O CFG candidato iniciado em `0x6606796A` alcança o callsite `0x66067B7E` com 202 instruções e 218 arestas. O callsite direto `0x66067B70` chama `0x66071147` após empilhar o local `[EBP-14h]` como primeiro argumento e o ESP corrente como segundo. O helper `0x66071147` chama `kernel32!WideCharToMultiByte` (IAT `0x66001224`) para uma operação auxiliar, mas no retorno carrega o primeiro argumento em EAX e executa `RET 8`. Em seguida, o chamador empilha esse EAX como terceiro argumento de `0x6605AA98`.
 
-O validador v38 executa os validadores v36/v37 sem alterar suas conclusões, confirma as três identidades IAT, lê as duas strings ANSI terminadas em NUL, registra o CFG de `0x6607009A` e captura a janela do chamador `0x6605C3AC`.
+Assim, o helper é pass-through do primeiro argumento para a cadeia relevante; ele não é o produtor do texto ProgID. O local `[EBP-14h]` ainda precisava ter sua origem tipada.
 
-## Limites mantidos
+## v40 — origem do BSTR na chamada de despacho
 
-- Não está provado qual ProgID é recebido em uma execução concreta.
-- A seleção runtime entre `CLSIDFromProgIDEx` e o fallback `CLSIDFromProgID` não foi observada.
-- Não está provado qual CLSID concreto é produzido nem se corresponde a uma classe MSDERUN específica.
-- Não está provada identidade entre o objeto COM produzido por `CoGetClassObject` e a cadeia descriptor/child+74h.
-- Nenhum binário foi executado ou modificado.
-- Nenhum BSTR retornado por `IClassFactory2::RequestLicKey` foi lido, copiado ou reconstruído; não há inferência de senha/licença.
+- Run `51194538651`: sucesso em todas as etapas, incluindo upload.
+- Artefato `17605631102`, nome `sorteio-descriptor-provenance-v40`.
+- SHA-256 declarado `bdf9a1814395d62a675cf1c1e2cc4e0c5cf9c9ac3085fe6e2353756fc870d602`.
+- O ZIP foi baixado e `report_v40.json` parseado localmente.
+
+Em `0x6606796A`, o wrapper prepara três VARIANTs e chama a função importada em `0x66001A10` três vezes. A chamada no endereço `0x660679AC` empilha:
+- arg1: EBX, obtido de `[EBP+8]` (estrutura de parâmetros de despacho);
+- arg2: índice 0;
+- arg3: 8 (`VT_BSTR`);
+- arg4: endereço de VARIANT local `[EBP-1Ch]`;
+- arg5: `[EBP+10h]` (EXCEPINFO*).
+
+O union BSTR desse VARIANT ocupa `[EBP-14h]` (offset +8). A rotina consulta seu comprimento pela IAT `0x660019D4` e compara com `0x27` (39). O mesmo valor é então encaminhado por `0x66071147` e `0x6605AA98` para `0x6605C3AC`, que o fornece ao resolver ProgID→CLSID.
+
+As chamadas adjacentes recuperam um segundo BSTR no índice 1 (`VT_BSTR`) e um IDispatch no índice 2 (`VT_DISPATCH`). Eles são entradas separadas e não foram confundidos com o ProgID.
+
+O cruzamento de IATs v40 identificou:
+- `0x66001A10`: OLEAUT32 ordinal 28;
+- `0x660019DC`: OLEAUT32 ordinal 8;
+- `0x660019E0`: OLEAUT32 ordinal 9;
+- `0x660019D4`: OLEAUT32 ordinal 7;
+- `0x66001224`: `kernel32!WideCharToMultiByte`.
+
+## v41 — crosswalk dos exports OLEAUT32
+
+O validador `validate_v41.py` foi adicionado para cruzar os ordinais acima com os nomes exportados pelo `OLEAUT32.DLL` versionado no repositório. O workflow foi atualizado para executar v41. O CI do commit mais recente ainda precisa ser consultado; não marcar o crosswalk como aprovado antes do readback do artefato.
+
+## Conclusão e limites
+
+**Conclusão sustentada por v39/v40:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+
+Ainda não se prova:
+- o texto real do ProgID numa execução concreta;
+- que o ProgID seja o CLSID textual `3D5C6BF2-69A3-11D0-B393-00A0C9055D8E` do descritor startup;
+- qual CLSID concreto resulta da chamada;
+- que o objeto obtido por `CoGetClassObject` seja a mesma instância da cadeia descritor/`child+74h`;
+- a identidade do receptor e o destino semântico do slot `+14h`.
+
+Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::RequestLicKey` foi lido, copiado, emitido ou reconstruído. Não foi criado gerador de senha/licença.
 
 ## Estado das frentes
 
-- PR #22: Draft, sem merge; v38 validado e artefato inspecionado.
-- PR #20: aberta, não mesclada; CI Python/Qt consultado e aprovado no head verificado.
-- PR #21: aberta, não mesclada; CI do scaffold isolado consultado e aprovado no head verificado.
+- PR #22: Draft, aberta, sem merge; v39 e v40 validados; v41 aguardando CI/readback.
+- PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
+- PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
-A aprovação do CI comprova somente os testes e auditorias executados. Não substitui revisão funcional nem aprovação humana.
+CI verde valida apenas os testes/auditorias executados e não substitui revisão funcional ou aprovação humana.
