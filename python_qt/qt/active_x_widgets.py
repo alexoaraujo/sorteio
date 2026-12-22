@@ -158,7 +158,7 @@ class TicketWidget(QWidget):
 
     def set_state(self, state: TicketState) -> None:
         self._state = state
-        self.title.setText(state.title or "Cartela Nº XXXXX")
+        self.title.setText("Cartela Nº XXXXX" if state.title is None else state.title)
         self.header.setStyleSheet(
             f"background-color: {self._palette.title_background};"
         )
