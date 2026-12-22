@@ -225,3 +225,15 @@ O módulo `python_qt/ado_results.py` acrescenta `PauseRowValues` e `pause_row_va
 - Não são executados `CStr` ou `CDate`, e não se simula a semântica de parâmetros ByRef quando uma conversão falha.
 
 A escolha é deliberadamente limitada: representa a observação de EOF e a ordem/campos da leitura normal sem antecipar a política ainda não demonstrada para NULL e erros VB6. Testes sintéticos cobrem EOF, os dois campos NULL, valores brutos e campo ausente. Isso não é um adaptador ADO/SQL Server nem prova equivalência de runtime.
+
+
+## 18. Projeção Python bruta de rsInfoRodadaAtual
+
+O módulo `python_qt/ado_results.py` agora inclui `CurrentRoundRowValues` e `current_round_row_values`, cobrindo exatamente as nove colunas do SELECT TOP 1 documentado em `ADO_READ_QUERY_AUDIT.md`:
+
+- `ID_Rodada`, `Cd_Rodada`, `Dt_IniRodada`, `TipoRodada`, `StatusRodada`;
+- `Vl_Linha`, `Vl_Bingo`, `Tempo_Ini_Rodada`, `Tempo_Fim_Venda`.
+
+A função retorna `None` para `EmptyRecordset`; para uma linha, preserva valores brutos e `None` por campo. Campo projetado ausente continua sendo erro `KeyError`. Não converte datas, valores monetários ou status; não inventa ID zero; e não interpreta “maior ID” como “rodada ativa”. Isso é uma projeção de dados, não a política do consumidor `Proc_15_19_4BA3C0`.
+
+Testes sintéticos cobrem Recordset vazio, campos NULL, preservação de tipos/valores e coluna ausente. O comportamento do VB6 para EOF, erros ADO e a condição Variant imediatamente posterior à leitura de `ID_Rodada` continua sem fechamento. A implementação não deve ser promovida a integração funcional até que essa condição e o fluxo de erro sejam recuperados.
