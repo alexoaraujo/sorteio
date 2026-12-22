@@ -263,3 +263,10 @@ A primeira janela v46 terminava em 6605C540 e, portanto, não alcançava destino
 ### Correção de escopo da janela ampliada 6605C433
 
 O readback da janela 6605C433–6605C740 alcançou instrução em 6605C73A sem capturar o término desse caminho; portanto, mesmo a janela v47 ainda era parcial. O limite foi ampliado novamente até 6605C900 com orçamento de 512 instruções. A extensão só será classificada como cobertura suficiente se o readback demonstrar retorno(s) e ausência de orçamento esgotado; branches externos ao limite continuam sendo registrados como limitação.
+
+
+## Revisão v47 — readback do CFG ampliado de 6605C433
+
+O limite ampliado 6605C433–6605C900 foi executado no CI e recuperou 319 instruções e 347 arestas, sem esgotar o orçamento de 512 instruções. O maior endereço alcançado no CFG foi 6605C7D7; o retorno local alcançável registrado é 6605C4C4. O readback inclui caminhos que passam por 6605C6DC e 6605C7D7 e retornam ao epílogo comum; as chamadas indiretas por [ECX+8] e [0x660019F0] permanecem sem resolução de objeto/alvo.
+
+CI: run 51137842791, job 157925298164, success. Artefato 17581160936; SHA-256 do ZIP: 906c17d078765d9497b10d1fc1a1451ead1ad4d2c76d33f19bdb74392fde5219. O resultado cobre a janela e CFG intraprocedural delimitados, não prova identidade COM nem semântica das chamadas indiretas.
