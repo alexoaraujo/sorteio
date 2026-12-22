@@ -58,7 +58,6 @@ def main():
             "first_instruction": first,
             "prologue_register_pushes": reg_pushes,
             "edi_esi_relation_candidates": relation,
-            "call_xrefs_to_start": base.raw_call_xrefs(image, [start]).get(base.hx(start), []),
             "listing": rows,
         })
     candidates.sort(
@@ -68,6 +67,10 @@ def main():
         ),
         reverse=True,
     )
+
+    for candidate in candidates[:12]:
+        entry = int(candidate["start"], 16)
+        candidate["call_xrefs_to_start"] = base.raw_call_xrefs(image, [entry]).get(base.hx(entry), [])
 
     report["invoke_vtable_constructor_entry_audit"] = {
         "installer_target": base.hx(target),
