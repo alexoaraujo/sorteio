@@ -159,3 +159,15 @@ A leitura integral do trecho `004BA3C0` em `frmSorteioRandomico.frm` permite det
 | `Dt_Servidor` | Consulta escalar `GETDATE()` | Callers não detalhados nesta matriz | Wrapper converte campo para Date sem guarda EOF/NULL explícita |
 
 A matriz registra apenas evidência positiva localizada. “Não localizado” não significa “não existe”. Os comportamentos de erro do ADO/provider e as nulabilidades físicas permanecem dependentes de confirmação no banco compatível com o build.
+
+
+## 12. Modelo de resultado no port Python
+
+`python_qt/ado_results.py` agora distingue explicitamente:
+
+- `EmptyRecordset`: não há linha corrente/resultante.
+- `RecordsetRow`: existe linha; cada campo pode conter `None` (SQL NULL).
+- `RecordsetRow.field(nome)`: campo inexistente levanta `KeyError`, sem converter ausência de projeção em SQL NULL.
+- `status_rodada_to_legacy_long`: mantém a conversão específica já observada no wrapper `VerStatusRodada` (NULL para -1).
+
+Testes sintéticos verificam que Recordset vazio, campo NULL e campo ausente são três condições diferentes. O modelo não escolhe política de fallback nem presume que todos os consumidores validem EOF; cada consumidor deve implementar a decisão comprovada no fluxo VB6 correspondente.
