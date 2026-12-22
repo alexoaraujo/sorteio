@@ -159,9 +159,11 @@ class TicketWidget(QWidget):
     def set_state(self, state: TicketState) -> None:
         self._state = state
         self.title.setText(state.title or "Cartela Nº XXXXX")
-        self.title.setStyleSheet(
-            f"color: {self._palette.title_number}; "
+        self.header.setStyleSheet(
             f"background-color: {self._palette.title_background};"
+        )
+        self.title.setStyleSheet(
+            f"color: {self._palette.title_number}; background: transparent;"
         )
         selected = state.selected_positions
         armed = state.armed_positions
