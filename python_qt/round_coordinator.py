@@ -48,8 +48,11 @@ class RoundCoordinator:
         with self._lock:
             if self.machine.state is not RoundState.DRAWING or self.round_id is None:
                 raise RuntimeError("Não existe sorteio ativo")
+            # Validate caller input before entering the infrastructure-failure path.
+            # An invalid ball must not poison an otherwise active round.
+            command = DrawCommand(self.round_id, ball_value)
             try:
-                result = self.repository.execute_draw(DrawCommand(self.round_id, ball_value))
+                result = self.repository.execute_draw(command)
                 if not isinstance(result, DrawResult):
                     raise TypeError("O repositório deve retornar DrawResult.")
                 if type(result.round_finished) is not bool:
