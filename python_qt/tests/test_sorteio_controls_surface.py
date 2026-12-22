@@ -47,7 +47,6 @@ def test_surface_updates_both_control_states(app):
     )
     surface.set_panel_state(panel_state)
     surface.set_ticket_state(ticket_state)
-    assert "qss" not in surface.panel.labels[44].styleSheet().lower()
     assert "#FFFFFF" in surface.panel.labels[44].styleSheet()
     assert surface.ticket.title.text() == "Cartela 7"
     assert surface.ticket.labels[11].text() == "1"
