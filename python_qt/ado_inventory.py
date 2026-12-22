@@ -60,6 +60,14 @@ ADO_COMMANDS = (
     ADOCommandSpec("VerStatusRodada", "Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt", 1, "0x004A7BA0", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
     ), "COMANDOS_ADO.csv; adCmdText"),
+    ADOCommandSpec("Dt_Servidor", "Select getDate() as Dt_Atual", 0, "0x004A1DE0", (),
+                   "COMANDOS_ADO.csv; adCmdUnknown, Recordset"),
+    ADOCommandSpec("rsAcompProgramacao", "Select Top 8 ID_Programacao, Convert(varchar(10), Data, 103) + ' ' + Convert(varchar(5), Data, 114) as Dt, TpRodada.Descricao As TipoRodada, Cd_Rodada, Vl_Linha, Vl_Bingo, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada, Situacao, StProgramacao.Descricao as DescSituacao From Programacao Prog left join DescTipoRodada TpRodada on TpRodada.Cd_TipoRodada = TipoRodada left join DescSituacaoProgramacao StProgramacao on StProgramacao.Cd_SituacaoProgramacao = Situacao Where Data > getDate() and Situacao <> 2 Order BY Data", 1, "0x004A7190", (),
+                   "COMANDOS_ADO.csv; Recordset sem parâmetros"),
+    ADOCommandSpec("rsQtJogadorRodada", "Select Count(Distinct Cd_Jogador) as Qt From Cartelas Where Not Cd_Jogador is Null", 1, "0x004A8C20", (),
+                   "COMANDOS_ADO.csv; Recordset sem parâmetros"),
+    ADOCommandSpec("rsInfoRodadaAtual", "Select Top 1 ID_Rodada, Cd_Rodada, Dt_IniRodada, TipoRodada, StatusRodada, Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda From Rodadas Order By ID_Rodada Desc", 1, "0x004AC310", (),
+                   "COMANDOS_ADO.csv; Recordset sem parâmetros"),
     ADOCommandSpec("sp_AtuStatusRodada", "Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?", 1, "0x004A9530", (
         p("StatusRodada", "adTinyInt", INPUT),
         p("Fl_Interrompida", "adInteger", INPUT, note="origem Variant Boolean"),
