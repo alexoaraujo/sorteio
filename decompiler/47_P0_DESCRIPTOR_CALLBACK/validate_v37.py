@@ -229,13 +229,13 @@ def main():
     third_arg5_direct_call_xrefs = base.raw_call_xrefs(
         rt, [0x6606752A]
     ).get("6606752A", [])
-    third_arg5_direct_caller_contexts = []
-    for site_text in third_arg5_direct_call_xrefs:
+    third_arg5_raw_reference_sites = base.raw_refs(rt, 0x6606752A)
+    third_arg5_reference_contexts = []
+    for site_text in third_arg5_raw_reference_sites:
         site = int(site_text, 16)
-        third_arg5_direct_caller_contexts.append({
-            "callsite": site_text,
-            "call_bytes": rt.read_raw(site, 5).hex(),
-            "window": linear_listing(rt, max(0x66000000, site - 0x30), site + 0x10),
+        third_arg5_reference_contexts.append({
+            "operand_site": site_text,
+            "window": linear_listing(rt, max(0x66000000, site - 0x10), site + 0x10),
         })
     assert esi_register_flow[0]["va"] == "6606752A"
     assert esi_register_flow[0]["defines_esi"] is False
@@ -250,7 +250,8 @@ def main():
         "arg5_field_load": "6606758A PUSH [ECX+24h]",
         "esi_register_flow": esi_register_flow,
         "direct_call_xrefs": third_arg5_direct_call_xrefs,
-        "direct_caller_contexts": third_arg5_direct_caller_contexts,
+        "raw_reference_sites": third_arg5_raw_reference_sites,
+        "reference_contexts": third_arg5_reference_contexts,
         "incoming_register_contract": "ESI is loaded from [ESP+8] at function entry 6606752B; it is the second stack argument under the observed x86 entry convention, not an internally constructed object in this function",
         "scope": "bounded intraprocedural instruction inventory; does not resolve the incoming ESI object, its constructor, the provenance of field +20h, or alias with child+74h",
     }
