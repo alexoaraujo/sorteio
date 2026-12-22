@@ -42,7 +42,8 @@ def main():
     for site, encoding in expected_calls.items():
         assert image.read_raw(int(site, 16), len(bytes.fromhex(encoding))) == bytes.fromhex(encoding)
 
-    listing = v37.linear_listing(image, 0x6606796A, 0x66067A12)
+    caller_cfg = report["progid_argument_handoff_audit"]["caller_frame_candidates"]["nearest_reaching_candidates"][0]["cfg"]
+    listing = caller_cfg["instructions"]
     local_refs = [
         row for row in listing
         if any(token in row["op_str"] for token in (
@@ -58,11 +59,12 @@ def main():
             address: list(value) if value else None for address, value in imports.items()
         },
         "dispatch_wrapper_entry": "6606796A",
-        "dispatch_wrapper_listing": listing,
+        "dispatch_wrapper_cfg": caller_cfg,
+        "dispatch_wrapper_instruction_listing": listing,
         "local_variant_field_refs": local_refs,
         "disp_get_param_call_contracts": {
             "660679AC": {
-                "bytes": expected_calls["660679BE"],
+                "bytes": expected_calls["660679AC"],
                 "stack_order": [
                     "arg5 = [EBP+10h] (EXCEPINFO*)",
                     "arg4 = &[EBP-1Ch] (VARIANT output)",
@@ -73,7 +75,7 @@ def main():
                 "variant_bstr_union": "[EBP-14h] = ([EBP-1Ch] + 8)",
             },
             "660679C6": {
-                "bytes": expected_calls["660679D2"],
+                "bytes": expected_calls["660679C6"],
                 "stack_order": [
                     "arg5 = [EBP+10h] (EXCEPINFO*)",
                     "arg4 = &[EBP-2Ch] (VARIANT output)",
@@ -84,7 +86,7 @@ def main():
                 "variant_bstr_union": "[EBP-24h] = ([EBP-2Ch] + 8)",
             },
             "660679E4": {
-                "bytes": expected_calls["660679F0"],
+                "bytes": expected_calls["660679E4"],
                 "stack_order": [
                     "arg5 = [EBP+10h] (EXCEPINFO*)",
                     "arg4 = &[EBP-3Ch] (VARIANT output)",
