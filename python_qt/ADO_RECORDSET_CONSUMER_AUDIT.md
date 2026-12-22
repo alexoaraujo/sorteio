@@ -383,3 +383,32 @@ Nos outros três callsites listados, o valor passado é zero. Logo, a origem de 
 ### Efeito para a reconstrução
 
 O parâmetro não é um simples sinalizador Boolean uniforme em todos os callsites. A implementação não deve tipá-lo como bool nem atribuir-lhe nomes como retomada/cancelamento sem análise adicional. O contrato recuperado deve manter o valor integral original e o contexto do chamador. Nenhum arquivo .py foi alterado nesta subetapa porque converter esse WORD em bool perderia informação e poderia alterar o comportamento VB6.
+
+
+## 23. Ramos de IniciaRodada após o predicado de identidade — 22/12/2026
+
+A revisão do listing nativo PE_MAP_B_3.txt foi estendida desde o desvio em 004BAE5E e 004BB214 até o epílogo de Proc_15_19_4BA3C0 (004BC822). A análise é estática; não executa o binário nem instancia ADO.
+
+### 23.1 Ramo var_148 != 0 — destino 004BAE5E
+
+- O bloco inicia uma chamada COM FF 51 5C no endereço 004BAE5E.
+- A TypeLib ADO identifica Recordset15.LockType como propriedade de escrita no slot +5C (DISPID 000003F0).
+- O código prepara o valor inteiro zero antes da chamada; portanto, o efeito observável é atribuir LockType = 0 ao objeto Recordset recebido nesse bloco.
+- O HRESULT é capturado e testado em 004BAE61–004BAE70; em falha, o fluxo chama o helper VB6 de verificação de HRESULT. Não se deve presumir que o setter tenha sucesso em todos os providers/cursors.
+- O bloco continua com inicialização de temporários e configuração/consumo de objetos COM e controles. O fluxo salta de 004BB20F para 004BC561, sem entrar no bloco que começa em 004BB214.
+
+### 23.2 Ramo var_148 == 0 — destino 004BB214
+
+- O primeiro acesso COM é FF 52 54 em 004BB22E, correspondente a Recordset15.Fields (slot +54).
+- O ramo prossegue por uma sequência extensa de obtenção de campos/valores, conversões VB6 e atribuições a objetos/controles; os HRESULTs das chamadas COM são verificados por blocos repetidos.
+- Não há uma chamada explícita à propriedade Recordset15.EOF no início desse ramo. Isso é coerente com a constatação anterior de que o predicado var_148 não é uma guarda EOF.
+- O ramo percorre blocos adicionais até 004BC558, então alcança o ponto comum 004BC561.
+
+### 23.3 Convergência e limites
+
+- Os dois ramos convergem em 004BC561; a rotina segue até 004BC822, com tratamento estruturado de erro/limpeza e epílogo.
+- A condição que escolhe os ramos continua sendo o resultado Variant já documentado: (Not arg_C) And (ID_Rodada retornado = Me.ID_Rodada). Logo, ramo zero não significa automaticamente Recordset vazio, e ramo não zero não prova por si só que exista uma linha válida.
+- A atribuição LockType = 0 é o único efeito de negócio/ADO do primeiro bloco que pode ser nomeado com segurança apenas com o slot e o argumento confirmados. Não foi atribuída semântica de rodada ativa, retomada ou nova rodada aos demais blocos de controles sem a reconciliação de cada objeto e campo.
+- A auditoria ainda não fecha a política de erro/NULL do provider nem o mapeamento completo dos valores ByRef na interface de chamada. Por isso, nenhum ramo foi convertido em regra Python e nenhum default foi introduzido em ado_results.py.
+
+**Decisão de implementação:** manter CurrentRoundRowValues como projeção bruta e adiar a máquina de decisão de IniciaRodada até que os campos lidos no ramo 004BB214 e os objetos/controles manipulados nos dois ramos sejam associados, um a um, aos seus contratos de formulário/ADO. A ausência de uma guarda EOF permanece uma observação nativa, não uma recomendação para reproduzir cegamente um possível crash.
