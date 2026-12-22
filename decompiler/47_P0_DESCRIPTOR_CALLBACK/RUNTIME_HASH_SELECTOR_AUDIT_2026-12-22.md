@@ -24,7 +24,9 @@ A listagem limitada até o retorno mostra um laço orientado a bytes que consult
 
 ### Candidato B — 66063D9D
 
-A segunda rotina também consulta dados em `0x66019738` e usa rotação/soma, mas inclui um ramo adicional antes da consulta. Não é equivalente, com a evidência atual, à variante A.
+A segunda rotina também consulta dados em `0x66019738` e usa rotação/soma. O ramo especial compara o byte corrente com dois bytes endereçados por `[ESI + 0x661108B4]`; quando há correspondência, transforma o byte por uma segunda tabela indexada a partir de `0x661106B0`, usando `ESI << 8`, e retorna ao laço principal.
+
+A constante `0x661108B4` aparece em dois operandos: uma escrita `[ECX + disp32]` e uma comparação `[ESI + disp32]`. Como os registradores-base são diferentes, a auditoria não presume alias nem interpreta esses bytes como uma variável global simples. A cadeia de inicialização de ECX/ESI e a proveniência dos dois bytes permanecem pendentes. Não é equivalente, com a evidência atual, à variante A.
 
 ## Evidência quantitativa
 
@@ -40,6 +42,7 @@ A segunda rotina também consulta dados em `0x66019738` e usa rotação/soma, ma
 2. A origem e o significado semântico de EBX permanecem desconhecidos.
 3. Os nomes das rotinas são rótulos por endereço, não nomes exportados.
 4. A análise não determina política de caixa, locale, normalização textual, identidade de token ou tratamento de colisões.
+5. A constante `0x661108B4` foi observada como displacement com bases ECX e ESI; não há prova de alias entre os acessos.
 5. Não houve execução de MSVBVM60.DLL, Sorteio.exe, COM, ADO, SQL ou qualquer fluxo de autorização.
 
 ## Validação automatizada
