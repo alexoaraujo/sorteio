@@ -59,3 +59,14 @@ O workflow produz `report_v37.json`. O PASS do workflow atesta apenas o analisad
 ## Estado P0
 
 Este resultado fecha a existência de um seletor dinâmico e de duas implementações candidatas de hash no slot. Não fecha o valor efetivo do seletor em runtime, a semântica do comparador dependente de LCID, a identidade do contexto/registro, o receptor de `vtable+14h`, nem a proveniência do IStream. Objetivos 6/7/8/10 permanecem abertos ou parciais; 23 DSX continuam pendentes. PR #18 permanece Draft e não deve ser mesclado com base apenas nesta revisão.
+
+
+## CI v37 — readback final
+
+- Workflow: run `51008721903`, conclusão `success`.
+- Head: `ec9eaa1ad09b3545fab57c0b72353a07c18bc089`.
+- Artefato: `sorteio-descriptor-provenance-v37`, ID `17526275729`.
+- SHA-256 do ZIP: `ed337755a1a2b1f45c07ffdd3817d2946c4bc39b9010f04a38f07242f10a7d5b`.
+- Readback independente de `report_v37.json`: PASS; confirmou 19 referências, 17 chamadas indiretas, dois destinos selecionáveis, os dois contextos de displacement e o salto de retorno `66063DE3 -> 66063DBC`.
+
+A aprovação cobre apenas a execução do analisador estático e a consistência dos bytes/listagens verificadas; não é validação dinâmica.
