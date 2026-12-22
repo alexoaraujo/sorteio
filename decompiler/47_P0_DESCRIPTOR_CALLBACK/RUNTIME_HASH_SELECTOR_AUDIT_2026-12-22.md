@@ -221,3 +221,10 @@ CI: run 51136421333, job 157920388526, conclusão success. O artefato sorteio-de
 - Artefato 17581545016; SHA-256 do ZIP: d50c0f89f61799dc7f02ad1c8353e149c8e50b4014aa4a6fc3c236f2b64df159.
 
 Runs de documentação posteriores: 51136717162 e 51136744235 também concluíram success nos commits que atualizaram o relatório e o README. A aprovação valida o analisador estático e as asserções de bytes/CFG; não executa os helpers nem resolve a semântica dos objetos.
+
+
+## Revisão v44 — CFGs limitados dos helpers alternativos
+
+O validador passou a emitir CFG intraprocedural e listagem linear limitados para os helpers 6605C240 e 6605C3AC, os dois destinos do ramo alternativo do produtor de arg5. Cada janela tem limite explícito e orçamento de 192 instruções; chamadas externas não são seguidas. Os resultados são registrados em hash_payload_alternate_helper_cfgs e hash_payload_alternate_helper_linear no JSON.
+
+O objetivo desta expansão é identificar os acessos locais e os limites de fluxo de cada helper antes de atribuir qualquer contrato. A existência de uma saída por referência nos callsites foi observada, mas não se deve inferir que o helper preencha um objeto de determinado tipo, que retorne um nó de hash, ou que produza o mesmo payload do lookup 66062D15. A extensão aguarda CI.
