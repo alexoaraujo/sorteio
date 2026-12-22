@@ -94,3 +94,20 @@ def test_ticket_widget_uses_fallback_only_when_title_is_absent(app):
     state = TicketState(title=None)
     widget = TicketWidget(ticket_palette(), state, dpi_x=96, dpi_y=96)
     assert widget.title.text() == "Cartela Nº XXXXX"
+
+def test_ticket_widget_state_update_preserves_empty_title(app):
+    widget = TicketWidget(ticket_palette(), TicketState(title="Cartela 1"), dpi_x=96, dpi_y=96)
+    widget.set_state(TicketState(title=""))
+    assert widget.title.text() == ""
+    widget.set_state(TicketState(title=None))
+    assert widget.title.text() == "Cartela Nº XXXXX"
+
+
+def test_ball_panel_widget_unmark_restores_default_color(app):
+    state = BallPanelState()
+    state.mark(12)
+    widget = BallPanelWidget(state, PanelPalette(), dpi_x=96, dpi_y=96)
+    assert "#FFFFFF" in widget.labels[12].styleSheet()
+    state.unmark(12)
+    widget.set_state(state)
+    assert "#C0C0C0" in widget.labels[12].styleSheet()
