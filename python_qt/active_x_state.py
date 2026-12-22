@@ -24,6 +24,8 @@ class TicketState:
             raise TypeError("Cada posição da cartela deve ser texto.")
         if type(self.mask) is not int:
             raise TypeError("A máscara deve preservar o tipo Integer como int.")
+        if not -32768 <= self.mask <= 32767:
+            raise ValueError("A máscara excede o intervalo do Integer VB6 (16 bits).")
         if self.title is not None and not isinstance(self.title, str):
             raise TypeError("O título deve ser texto ou None.")
 
