@@ -350,13 +350,33 @@ Na vtable `0x6601AC20`, os métodos `0x66066E6F` (slot `+18h`) e `0x66068516` (s
 
 O alocador `0x660099B4` chama também `0x66009AF7` (`0x66009A1D`) antes de `0x66009BD3` e do método virtual `0x66009BF6`. `0x66009AF7` não estava incluído na varredura v65 e é o próximo candidato de inicialização; `0x66009BD3` também chama `0x66009D59`, `0x6605A060`, `0x6605A1CF` e `0x6605A34C`.
 
-## v67 — inicializadores indiretos do campo +A0h
+## v67 — inicialização do subobjeto +A0h e origem de +28h
 
-O validador `validate_v67.py` vai examinar `0x66009AF7`, `0x66009D59`, `0x6605A060`, `0x6605A1CF`, `0x6605A34C`, `0x66005887` e `0x6600964D`, procurando a escrita que popula `[obj+A0h]` e o ponteiro em `[subobj+28h]`. CI/readback v67 pendente.
+- Run `51202752623`: sucesso em todas as etapas.
+- Artefato `17609180438`, SHA-256 `81f6557fd4742045769bd288e2c50306ad69b68380f5eb778c1dcbbc731e279a`.
+- ZIP e `report_v67.json` baixados e parseados localmente.
+
+O candidato de inicialização está no bloco `0x6605A1CF`:
+- `0x6605A269`: `ECX=[EBP+10h]` (ponteiro do subobjeto recebido);
+- `0x6605A26C`: testa `[EBX+A0h]`;
+- `0x6605A275`: `EAX=&[EBX+A0h]`;
+- `0x6605A27D`: se o campo estava nulo, grava `ECX` em `[EBX+A0h]`;
+- `0x6605A280`: chama `0x66032876` com o subobjeto;
+- `0x6605A2E6`: lê `[subobjeto+28h]`.
+
+Isso fecha a relação de dados: `0x66032196` lê `[objeto+ A0h]`, obtém `[subobjeto+28h]` e grava o resultado em `[EBX+74h]`. O valor copiado para `child+74h` vem, portanto, do campo `+28h` do subobjeto associado ao objeto de dispatch.
+
+`0x66009AF7` não inicializa `+A0h`; ele cria a tabela em `[objeto+108h]`. `0x66005887`, `0x6600964D`, `0x66009D59`, `0x6605A060` e `0x6605A34C` não apresentaram escrita direta em `+A0h` nos CFGs auditados.
+
+Limite: `0x6605A1CF` começa com uma chamada a `0x66009BD3` e não contém prólogo EBP no endereço de início; a entrada real da função e a origem de EBX ainda precisam ser recuperadas. O validador v68 fará essa recuperação e inspecionará `0x66032876`.
+
+## v68 — entrada real do inicializador e subobjeto +28h
+
+O validador `validate_v68.py` vai recuperar a função que contém `0x6605A1CF`, determinar a proveniência de EBX e analisar `0x66032876` para esclarecer a estrutura apontada por `[objeto+A0h]`. CI/readback v68 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62/v63/v64/v65/v66, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60/v61/v62/v63/v64/v65/v66/v67, com correção de CFG registrada:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -369,7 +389,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v66 validados, com artefatos inspecionados; v67 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v67 validados, com artefatos inspecionados; v68 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
