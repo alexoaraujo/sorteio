@@ -59,3 +59,12 @@ class ProgramacaoSettings:
         for key in self.KEYS:
             if key in valores:
                 self.backend.set(self.APP, self.SECTION, key, str(valores[key]))
+
+    def salvar_periodo(self, *, data_inicio: str, hora_inicio: str,
+                       data_fim: str, hora_fim: str) -> None:
+        """Grava os quatro campos de período no caminho de Visualizar."""
+        for key, value in (
+            ("Dt_Inicio", data_inicio), ("Hr_Inicio", hora_inicio),
+            ("Dt_Fim", data_fim), ("Hr_Fim", hora_fim),
+        ):
+            self.backend.set(self.APP, self.SECTION, key, str(value))
