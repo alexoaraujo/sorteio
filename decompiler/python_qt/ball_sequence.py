@@ -19,7 +19,8 @@ def embaralhar_90(rng: RandomSource | None = None) -> tuple[int, ...]:
     source = rng if rng is not None else Random()
     bolas = list(range(1, 91))
     for i in range(90, 0, -1):
-        j = source.randrange(i + 1)
+        # VB6: j = Fix(i * Rnd()) + 1 (1..i); Python index is 0..i-1.
+        j = source.randrange(i)
         bolas[i - 1], bolas[j] = bolas[j], bolas[i - 1]
     return tuple(bolas)
 
