@@ -213,23 +213,23 @@ def main():
             "confidence": "immediate memory provenance; relation to descriptor/child+74h unresolved",
         },
     ]
-    # Trace the state-object factory used immediately before two reader callsites.
+    # Trace the shared pre-reader stream helper used immediately before two reader callsites.
     # This is a bounded caller/callee inventory; it does not assert object aliasing.
-    serialized_state_factory_call_xrefs = base.raw_call_xrefs(rt, [0x660549E8]).get(
+    serialized_stream_helper_call_xrefs = base.raw_call_xrefs(rt, [0x660549E8]).get(
         base.hx(0x660549E8), []
     )
-    serialized_state_factory_callsite_contexts = []
-    for site_text in serialized_state_factory_call_xrefs:
+    serialized_stream_helper_callsite_contexts = []
+    for site_text in serialized_stream_helper_call_xrefs:
         site = int(site_text, 16)
-        serialized_state_factory_callsite_contexts.append({
+        serialized_stream_helper_callsite_contexts.append({
             "callsite": site_text,
             "call_bytes": rt.read_raw(site, 5).hex(),
             "window": linear_listing(rt, site - 0x20, site + 0x10),
         })
-    serialized_state_factory_cfg = bounded_cfg_listing(
+    serialized_stream_helper_cfg = bounded_cfg_listing(
         rt, 0x660549E8, 0x66054B20, instruction_budget=256
     )
-    serialized_state_factory_listing = linear_listing(rt, 0x660549E8, 0x66054B20)
+    serialized_stream_helper_listing = linear_listing(rt, 0x660549E8, 0x66054B20)
 
     serialized_reader_cfg = bounded_cfg_listing(
         rt, 0x660327D8, 0x66032880, instruction_budget=256
@@ -289,6 +289,12 @@ def main():
         0x6605ABC5: "8b580c", 0x6605AC15: "8b45f4", 0x6605AC18: "8b580c",
         0x6605AC7B: "53", 0x66067584: "8b4e20", 0x6606758A: "ff7124",
     }
+    expected_bytes.update({
+        0x6603261D: "53", 0x66032624: "e8bf230200", 0x66032639: "53",
+        0x6603271A: "53", 0x6603271B: "e8c8220200", 0x66032731: "53",
+        0x660549EE: "53", 0x66054A66: "5b",
+    })
+    assert {"66032624", "6603271B"}.issubset(set(serialized_stream_helper_call_xrefs))
     for va, expected in expected_bytes.items():
         assert rt.read_raw(va, len(bytes.fromhex(expected))) == bytes.fromhex(expected), base.hx(va)
 
@@ -414,13 +420,13 @@ def main():
         "arg5_helper_details": arg5_helper_details,
         "serialized_reader_cfg": serialized_reader_cfg,
         "serialized_reader_direct_call_xrefs": serialized_reader_call_xrefs,
-        "serialized_state_factory": {
+        "serialized_stream_helper": {
             "entry_candidate": "660549E8",
-            "direct_call_xrefs": serialized_state_factory_call_xrefs,
-            "callsite_contexts": serialized_state_factory_callsite_contexts,
-            "bounded_cfg": serialized_state_factory_cfg,
-            "linear_listing": serialized_state_factory_listing,
-            "scope": "bounded static view of the candidate factory and its direct callsites; returned-object identity with reader arg2 is not assumed beyond the explicit call argument flow",
+            "direct_call_xrefs": serialized_stream_helper_call_xrefs,
+            "callsite_contexts": serialized_stream_helper_callsite_contexts,
+            "bounded_cfg": serialized_stream_helper_cfg,
+            "linear_listing": serialized_stream_helper_listing,
+            "scope": "bounded static view of the helper and direct callsites; at 66032624/6603271B EBX is passed to this helper and later forwarded as reader arg2; EBX preservation is byte-checked; this does not establish construction provenance or aliasing in other callers",
         },
         "serialized_reader_selector_guard": {
             "read_byte": "66032822 MOV CL,[ECX+EAX]",
