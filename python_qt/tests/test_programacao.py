@@ -12,10 +12,29 @@ def test_limite_420(s, expected):
     t = datetime(2026, 12, 21, 10)
     assert diferenca_inconsistente(t, t + timedelta(seconds=s)) is expected
 
-def test_meia_noite_pula_e_preserva_flag():
-    t = datetime(2026, 12, 21)
-    r = item(t + timedelta(minutes=1), fl_inconsistente=True)
-    assert avaliar_inconsistencias([item(t), r])[1].fl_inconsistente is True
+def test_data_ole_zero_pula_e_preserva_flag():
+    from python_qt.programacao import DATA_VB6_ZERO
+    r = item(DATA_VB6_ZERO + timedelta(minutes=1), fl_inconsistente=True)
+    assert avaliar_inconsistencias([item(DATA_VB6_ZERO), r])[1].fl_inconsistente is True
+
+
+def test_meia_noite_de_data_real_nao_e_sentinela_vb6():
+    anterior = datetime(2026, 12, 21, 0, 0, 0)
+    atual = anterior + timedelta(minutes=1)
+    assert avaliar_inconsistencias([item(anterior), item(atual)])[1].fl_inconsistente is True
+
+
+def test_datediff_seconds_counts_second_boundaries_not_elapsed_truncation():
+    anterior = datetime(2026, 12, 21, 10, 0, 0, 900000)
+    atual = datetime(2026, 12, 21, 10, 7, 0, 100000)
+    # 419.2 seconds elapsed, but 420 second boundaries were crossed.
+    assert diferenca_inconsistente(anterior, atual) is False
+
+
+def test_datediff_seconds_negative_interval_is_not_absolute():
+    anterior = datetime(2026, 12, 21, 10, 7, 0, 100000)
+    atual = datetime(2026, 12, 21, 10, 0, 0, 900000)
+    assert diferenca_inconsistente(anterior, atual) is True
 
 def test_periodo_inclusivo_e_dateadd():
     t = datetime(2026, 12, 21, 10)
