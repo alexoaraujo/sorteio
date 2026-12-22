@@ -592,15 +592,56 @@ def main():
         "clsctx": 3,
         "server_info": 0,
         "out_interface_cell": "[EBP-4]",
-        "scope": "stack argument order matches the documented CoGetClassObject ABI; IID identity and returned interface contract are not inferred from the address alone",
+        "scope": "stack argument order matches CoGetClassObject ABI; IID bytes are decoded as standard IID_IClassFactory",
     }
     assert rt.read_raw(0x6605C57C, 5) == bytes.fromhex("e897390100")
     assert rt.read_raw(0x6605C56C, 5) == bytes.fromhex("68d0070366")
 
     object_helper_iat_imports = {
         base.hx(address): base.import_at(rt, address)
-        for address in (0x6600195C, 0x660010D0, 0x66001228, 0x660010D4)
+        for address in (0x6600195C, 0x660010D0, 0x66001228, 0x660010D4, 0x660019D4, 0x660019E8)
     }
+
+    class_factory2_license_flow = {
+        "query_interface": {
+            "callsite": "6605C753",
+            "bytes": rt.read_raw(0x6605C747, 12).hex(),
+            "iid_pointer": "660307C0",
+            "iid_bytes": rt.read_raw(0x660307C0, 16).hex(),
+            "iid_guid": "B196B28F-BAB4-101A-B69C-00AA00341D07",
+            "iid_name": "IID_IClassFactory2",
+            "out_cell": "[EBP-8]",
+        },
+        "get_lic_info": {
+            "callsite": "6605C767",
+            "bytes": rt.read_raw(0x6605C760, 8).hex(),
+            "interface": "[EBP-8]",
+            "vtable_slot": "+14h",
+            "method": "IClassFactory2::GetLicInfo",
+            "output": "[EBP-2Ch] (LICINFO-shaped local)",
+            "subsequent_flag_test": "6605C774 CMP DWORD PTR [EBP-28h],0",
+        },
+        "request_lic_key": {
+            "callsite": "6605C78B",
+            "bytes": rt.read_raw(0x6605C781, 11).hex(),
+            "interface": "[EBP-8]",
+            "vtable_slot": "+18h",
+            "method": "IClassFactory2::RequestLicKey",
+            "reserved": 0,
+            "bstr_out_cell": "[EBP-18h]",
+            "post_call": [
+                "6605C794 PUSH [EBP-18h]",
+                "6605C797 CALL [0x660019D4]",
+                "6605C79D PUSH [EBP-18h]",
+                "6605C7A2 CALL [0x660019E8]",
+            ],
+            "scope": "records only the API method dispatch and subsequent BSTR length/free handling; does not read, emit, persist, or reconstruct the license key value",
+        },
+    }
+    assert rt.read_raw(0x6605C753, 2) == bytes.fromhex("ff11")
+    assert rt.read_raw(0x6605C767, 3) == bytes.fromhex("ff5114")
+    assert rt.read_raw(0x6605C78B, 3) == bytes.fromhex("ff5118")
+    assert rt.read_raw(0x6605C7A2, 6) == bytes.fromhex("ff15e8190066")
 
     report = {
         "status": "PASS_BOUNDED_RUNTIME_HASH_SELECTOR_AUDIT",
@@ -720,6 +761,7 @@ def main():
         "object_helper_audits": object_helper_audits,
         "object_helper_iat_imports": object_helper_iat_imports,
         "class_object_callsite": class_object_callsite,
+        "class_factory2_license_flow": class_factory2_license_flow,
         "arg5_provenance_chains": {
             "scope": "byte-asserted immediate producer slices; no interprocedural helper semantics or object alias is inferred",
             "chains": arg5_provenance_chains,
