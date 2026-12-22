@@ -5,13 +5,31 @@ from python_qt.ado_inventory import ADO_COMMANDS, get_command, validate_command_
 
 
 class AdoInventoryTests(unittest.TestCase):
-    def test_inventory_contains_ten_recovered_commands(self):
-        self.assertEqual(len(ADO_COMMANDS), 10)
+    def test_inventory_contains_twelve_parameterized_binders(self):
+        self.assertEqual(len(ADO_COMMANDS), 12)
 
-    def test_inline_programming_update_is_adcmdtext(self):
-        command = get_command("UPDATE Programacao SET Situacao = ? WHERE Data = ?")
+    def test_programming_status_update_is_adcmdtext(self):
+        command = get_command("sp_AtualizaSituacaoProgramacao")
         self.assertEqual(command.command_type, 1)
+        self.assertEqual(command.command_text, "UPDATE Programacao SET Situacao = ? WHERE Data = ?")
         self.assertEqual([p.name for p in command.parameters], ["Situacao", "Data"])
+
+    def test_round_status_context_is_inline_sql_not_stored_procedure(self):
+        command = get_command("sp_AtuStatusRodada")
+        self.assertEqual(command.command_type, 1)
+        self.assertTrue(command.command_text.startswith("Update Rodadas Set StatusRodada"))
+
+    def test_cartela_purchase_context_and_command_text_differ(self):
+        command = get_command("sp_CompraCartelas")
+        self.assertEqual(command.command_type, 4)
+        self.assertEqual(command.command_text, "sp_EfetivaCompraCartelas")
+
+    def test_pause_and_status_queries_have_parameterized_recordset_binders(self):
+        self.assertEqual(get_command("rsPausa").command_type, 1)
+        self.assertEqual(get_command("VerStatusRodada").command_type, 1)
+        for name in ("rsPausa", "VerStatusRodada"):
+            with self.subTest(name=name):
+                self.assertEqual(get_command(name).parameters[0].name, "ID_Rodada")
 
     def test_config_procedure_uses_input_output_parameters(self):
         command = get_command("sp_AtuInfoRodada_Config")
@@ -42,7 +60,7 @@ class AdoInventoryTests(unittest.TestCase):
         command = get_command("sp_NovaRodada")
         validate_command_inventory(command)
         altered = type(command)(
-            command.name, command.command_type, command.binder_va,
+            command.context, command.command_text, command.command_type, command.binder_va,
             tuple(reversed(command.parameters)), command.evidence
         )
         with self.assertRaises(ValueError):
