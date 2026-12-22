@@ -502,3 +502,14 @@ Isso demonstra que `004BAE5E` é uma chamada COM interna ao ramo não-zero, e n�
 O ramo falso em `004BB214` prossegue com acessos ADO por vtable e copybacks parciais. Os destinos comprovados continuam sendo: `ID_Rodada` em `004BB379`, `Dt_IniRodada` em `004BB4FD`, e `Cd_Rodada` em `004BB681`. Os valores `Vl_Linha` e `Vl_Bingo` seguem com destino temporário `var_138.Caption` (seção 25). O rastreamento de todos os outputs, handlers e epílogo ainda não está fechado.
 
 **Limite:** o mapa comprova a sequência de chamadas, offsets e salto. A interpretação dos Variants e o efeito exato de Null continuam sujeitos à validação diferencial com runtime VB6; nenhum Recordset ou provider foi executado.
+
+### 27.1 Resultado observável do ramo condicional
+
+O pseudocódigo recuperado de `sorteio/frmSorteioRandomico.frm` nomeia a condição em `004BAE13` como:
+
+`CBool(Not (arg_C) And (global_112 = var_68))`
+
+- Se verdadeira, o fluxo de `004BAE19` desabilita `tmrSorteio`, limpa `global_58`, `Fl_RodadaEmAndamento`, `Fl_SorteioEmAndamento` e `global_108`, reabilita o comando Play, desabilita Pause e apresenta explicitamente `"Falha na inicialização."` / `"Falha na inicialização da rodada."` com Beep e MsgBox.
+- Se falsa, o fluxo entra em `004BB214` e continua a leitura dos campos `ID_Rodada`, `Dt_IniRodada`, `Cd_Rodada`, `TipoRodada`, `Vl_Linha` e `Vl_Bingo`, seguido da configuração visual e do ciclo de início.
+
+Isso fecha a finalidade visível do ramo verdadeiro: é o caminho de falha de inicialização, não um ramo genérico de sucesso. A condição depende do argumento `arg_C` e da igualdade entre o identificador global anterior e o valor `var_68` obtido no fluxo. Não generalizar `arg_C) como Boolean: os callsites recuperados incluem 0 e 2, e a avaliação VB6 usa `Not` sobre o Variant/valor real recebido.
