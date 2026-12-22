@@ -90,3 +90,23 @@ A conferência reproduz exatamente os quatro valores externos declarados no `.fr
 ### Layout externo recuperado para a composição Qt
 
 A hierarquia do formulário também confirma que os controles são filhos do `pnlTela`, dentro de uma área cliente de 8265 × 5775 twips. A geometria externa do painel e do bilhete permanece exatamente a da tabela acima. Assim, uma futura janela Qt pode posicionar os dois hosts usando um sistema de coordenadas escalável ancorado na área cliente, mas só deve desenhar o conteúdo interno após especificação independente do contrato visual dos OCXs.
+
+
+## 21. Geometria interna recuperada de ctrlPainel.123
+
+A inspeção do formulário-fonte recuperado `decompiler/02_CODIGO_RECUPERADO/ctrlPainel.123` revelou as declarações de todos os 90 Labels indexados — a grade interna já não depende de estimativa visual ou do FRX do formulário hospedeiro.
+
+- `UserControl ctrlPainel`: `ScaleMode=1` (twips), `ClientWidth=3930`, `ClientHeight=2460`.
+- `pnlPainel`: ocupa exatamente `Left=0, Top=0, Width=3930, Height=2460`.
+- `lblPainel(1..90)`: 90 instâncias, todas `375 × 255` twips, captions iniciais `01` a `90`, alinhamento central, fonte Arial 9,75 pt em negrito.
+- Organização: 10 colunas × 9 linhas, ordem row-major (índice cresce da esquerda para a direita e depois de cima para baixo).
+- Fórmulas verificadas em todas as 90 declarações: `Left = 30 + 390 × coluna`, `Top = 30 + 270 × linha`, com coluna 0..9 e linha 0..8. Origem da primeira célula (30,30); última célula (3540,2190). Margem direita e inferior de 15 twips.
+- Espaçamento livre entre Labels: 15 twips na horizontal e 15 twips na vertical.
+
+A grade calculada foi conferida por extração das 90 declarações individuais: cada coluna contém nove índices `c+1, c+11, …, c+81`; largura e altura únicas são 375 e 255. A área cliente e o painel interno coincidem com a dimensão do controle hospedeiro `Painel.ctrlPainel` recuperada do FRX/FRM.
+
+### Implicações para a reconstrução Qt
+
+O painel pode ser reconstruído com 90 células em uma grade 9 × 10, mantendo as coordenadas e dimensões em twips como geometria-fonte e convertendo por escala DPI do dispositivo (não por fator fixo). A lógica de estado permanece separada: `Bola` recebe Integer + Boolean; `ZeraPainel` percorre 1..90, restaura ForeColor/BackStyle e zera o índice da última bola. As cores de design-time de cada Label não devem ser tratadas como regra de estado; a inicialização do host configura `CorSorteada=FFFFFF`, `CorUltimaSorteada=FFFFFF`, `CorNaoSorteada=C0C0C0` e chama `ZeraPainel`.
+
+**Limite:** geometria, captions iniciais e tipografia estão recuperadas estaticamente. Ainda falta validar dinamicamente no Windows as cores/backstyle após cada chamada `Bola(numero, True/False)`, estados de falha e equivalência pixel a pixel. Nenhum OCX foi carregado ou executado.
