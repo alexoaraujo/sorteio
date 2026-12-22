@@ -72,3 +72,21 @@ O formulário `sorteio/frmSorteioRandomico.frm` declara `ScaleMode = 1` (twips) 
 A área cliente do formulário é 8265 × 5775 twips. A declaração externa do controle Painel não expõe a grade interna dos 90 Labels; a do Bilhete tampouco revela o arranjo das 15 posições. A serialização FRX e a implementação OCX precisam ser decodificadas/analisadas antes de reproduzir coordenadas, espaçamentos, fontes e cores internas no Qt.
 
 **Decisão:** os hosts e dimensões externas estão agora documentados, mas não converter twips para pixels por fator fixo nem implementar uma grade presumida. A conversão final deve respeitar DPI/escala e a geometria interna comprovada dos controles.
+
+
+## Inventário binário dos registros FRX do formulário principal
+
+Foi lido estaticamente o blob `sorteio/frmSorteioRandomico.frx` da branch de implementação (14.949 bytes; Git blob `31131ad6ae2b9c251ee160c739b4c26f6fc93779`). A leitura binária confirmou registros com cabeçalho `LB 09 00`, tamanho do payload e quatro coordenadas/tamanhos little-endian em twips. Os valores do cabeçalho foram cruzados com as declarações `OleObjectBlob` e a geometria do arquivo `.frm`.
+
+| Controle | Offset FRX | Tamanho total do registro | Payload | Left | Top | Width | Height |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Bilhete` — `Cartela15.ctrlCartela15` | `0x0066` | 476 B | 452 B | 3255 | 3255 | 1965 | 1155 |
+| `Painel` — `Painel.ctrlPainel` | `0x345F` | 96 B | 72 B | 2280 | 600 | 3930 | 2460 |
+
+A conferência reproduz exatamente os quatro valores externos declarados no `.frm` para os dois OCXs. O arquivo FRX contém 28 offsets de blobs referenciados pelo formulário; os registros dos controles ActiveX próprios são os dois acima. Os registros de outros controles (Threed, SSOleDBCombo e recursos gráficos) também carregam geometria externa, mas não foram convertidos em especificações internas de widget.
+
+**Conclusão delimitada:** o FRX confirma o envelope persistido dos dois controles e elimina a necessidade de inferir suas posições externas. Os payloads de 452 B e 72 B não descrevem, por si, a grade interna de 15 posições nem a distribuição dos 90 Labels; essas estruturas pertencem ao controle OCX e ao seu comportamento interno. Nenhuma coordenada interna foi presumida, nenhum fator fixo twips→pixels foi aplicado e nenhum binário foi alterado ou executado.
+
+### Layout externo recuperado para a composição Qt
+
+A hierarquia do formulário também confirma que os controles são filhos do `pnlTela`, dentro de uma área cliente de 8265 × 5775 twips. A geometria externa do painel e do bilhete permanece exatamente a da tabela acima. Assim, uma futura janela Qt pode posicionar os dois hosts usando um sistema de coordenadas escalável ancorado na área cliente, mas só deve desenhar o conteúdo interno após especificação independente do contrato visual dos OCXs.
