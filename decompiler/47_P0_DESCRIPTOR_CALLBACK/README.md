@@ -106,3 +106,7 @@ O helper serializado `660327D8` foi rastreado em suas instruções internas. Ele
 O lookup `66062D15` do segundo chamador usa hash (`66008BF0`), seleciona bucket e compara chaves (`66008D09`), seguindo a cadeia de nós até retornar nó correspondente ou nulo. O chamador carrega EBX do campo `+0Ch` do nó encontrado. No caminho alternativo, EBX é carregado do campo `+0Ch` do objeto colocado em `[EBP-0Ch]` por helpers. O tipo semântico do payload e a equivalência dos caminhos permanecem desconhecidos.
 
 Os novos bytes são validados pelo script antes de emitir o relatório. Isso aproxima a origem dos valores, mas não os identifica como descritor `child+74h` nem prova o receptor do callback `+14h`.
+
+### Revisão v42 — extração integral da tabela seletora serializada
+
+O validador agora lê os 512 bytes da região `0x66031F20` como 256 WORDs little-endian, alinhados ao índice de byte do seletor e ao stride de dois bytes observado no helper `660327D8`. O relatório registra bytes brutos, valores `u16` e cardinalidade dos valores distintos. Os WORDs são mantidos como dados opacos: ainda não são chamados de ponteiros, callbacks, descriptors ou ordinais, pois os consumidores e a semântica de cada entrada não foram provados. A extração é protegida por assert de tamanho e permanece análise estática do PE.
