@@ -16,7 +16,7 @@ base = previous.base
 
 def read_c_string(image, address, limit=256):
     raw = image.read_raw(address, limit)
-    end = raw.find(b"\\x00")
+    end = raw.find(b"\x00")
     if end < 0:
         raise AssertionError(f"unterminated string at {base.hx(address)}")
     value = raw[:end]
@@ -84,7 +84,7 @@ def main():
     }
 
     (out / "report_v38.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_PROGID_RESOLUTION_V38 " + json.dumps(report["prog_id_resolution_audit"], sort_keys=True))
     print("P0_REPORT_V38 " + str(out / "report_v38.json"))
