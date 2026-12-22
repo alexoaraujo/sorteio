@@ -21,6 +21,9 @@ def test_generation_includes_final_time():
     rows = gerar_registros(dados())
     assert [r.data.minute for r in rows] == [0, 5, 10]
     assert all(r.fl_habilitar_pre_venda and r.situacao == 0 for r in rows)
+    # A rotina de geração recuperada não prova o valor desta coluna adicional
+    # projetada pelo monitoramento SQL; não fabricar True/False.
+    assert all(r.fl_habilitar_venda_antecipada is None for r in rows)
 
 
 def test_generation_requires_confirmation_for_zero_card_value():
