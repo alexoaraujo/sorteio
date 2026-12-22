@@ -28,3 +28,13 @@ Não conectar ao banco de produção. Corpos T-SQL de sp_SORTEIO e sp_FinalizaRo
 ## Interface PySide6
 
 Execute `python -m pip install -r python_qt/requirements-qt.txt` e depois `python -m python_qt.qt.app`. A janela permite configurar o período e gerar uma prévia local. O botão de atualização do banco permanece desabilitado até que o adaptador SQL e seus contratos sejam recuperados e testados.
+
+## Coordenação protegida e contrato ADO
+
+- `sorteio_domain.py` modela eventos e estados da rodada sem dependência de Qt ou SQL.
+- `round_coordinator.py` exige autorização legítima via `AuthorizationPort` e horário do servidor via `ClockPort` antes de preparar uma rodada. As operações externas são serializadas por lock.
+- `ports.py` define interfaces abstratas; não há implementação SQL Server.
+- `ado_contracts.py` documenta a assinatura estática observada de `sp_SORTEIO` (3 Input, 4 Output). A particularidade `Fl_Cancelar` = `adInteger` com origem Variant Boolean é mantida sem coerção presumida.
+- `qt_timer_adapter.py` oferece ciclo de vida controlado de QTimers. Callbacks devem despachar trabalho não bloqueante; nenhum timer executa SQL diretamente.
+
+Os testes usam autorização e repositório fakes com dados sintéticos. O contrato ADO não prova o corpo da procedure, atomicidade, conversões do provider ou idempotência. Timeout após escrita continua sendo resultado potencialmente ambíguo; não fazer retry automático sem chave de idempotência do servidor.
