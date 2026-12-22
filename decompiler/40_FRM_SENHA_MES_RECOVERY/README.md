@@ -57,3 +57,8 @@ A cadeia estática de entrada, a referência temporal e os limites para qualquer
 ## Dependências do catálogo `_TabCod`
 
 A proveniência estática da chave `Cd_Meta`, dos acessos a `ULTIMO` e das dependências externas está em [CATALOG_DATA_DEPENDENCIES.md](CATALOG_DATA_DEPENDENCIES.md). Não há schema nem linha sanitizada disponível para validar o BSTR final; o scaffold continua não autenticador.
+
+
+## Auditoria do helper de formatação
+
+`RUNTIME_FORMAT_HELPER_AUDIT_2026-12-22.md` registra a revisão estática de `Proc_8_4_48F4B0`, distingue o caminho normal (`rtcStringBstr`/`rtcBstrFromFormatVar`) do ramo de recuperação com `StrZero` e documenta os limites de equivalência. Nenhuma credencial é gerada ou validada; o scaffold permanece `smNotConfigured`.
