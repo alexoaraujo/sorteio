@@ -16,3 +16,11 @@ Não conectar ao banco de produção. Corpos T-SQL de sp_SORTEIO e sp_FinalizaRo
 ## Ciclo de rodada
 
 `round_state.py` implementa transições em memória para início, retomada, pausa pendente, conclusão do ciclo, interrupção confirmada e finalização. O inicializador de rodada é injetado; não há persistência, timer ou integração COM/OCX. O modelo conserva os flags independentes recuperados do formulário. Ver testes em `tests/test_round_state.py`.
+
+## Serviço de programação e preferências
+
+- `programacao_service.py`: geração de instantes com limite final inclusivo; confirmação explícita para cartela zerada quando TipoRodada != 0; atualização com ordem DELETE inclusivo seguida de INSERTs individuais.
+- `repositories.py`: repositório em memória para testes, não é adaptador SQL Server.
+- `settings.py`: porta injetável das preferências BINGO/ProgDiaria, com defaults de Form_Load e gravação dos oito campos observados em Form_Unload.
+- A atualização não declara transação: o trecho VB6 recuperado não comprova BEGIN/COMMIT/ROLLBACK.
+- Falha entre DELETE e INSERT pode deixar atualização parcial; o adaptador real deverá documentar/decidir isso após validação de requisitos e banco.
