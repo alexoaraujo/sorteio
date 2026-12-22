@@ -329,6 +329,13 @@ def main():
             rt, 0x6605C3AC, 0x6605C4C0, instruction_budget=192
         ),
     }
+    hash_payload_nested_helper = 0x6605C433
+    hash_payload_nested_helper_cfg = bounded_cfg_listing(
+        rt, hash_payload_nested_helper, 0x6605C540, instruction_budget=192
+    )
+    hash_payload_nested_helper_call_xrefs = base.raw_call_xrefs(
+        rt, [hash_payload_nested_helper]
+    ).get(base.hx(hash_payload_nested_helper), [])
     hash_payload_alternate_helper_linear = {
         "6605C240": linear_listing(rt, 0x6605C240, 0x6605C3AC),
         "6605C3AC": linear_listing(rt, 0x6605C3AC, 0x6605C4C0),
@@ -508,6 +515,11 @@ def main():
             "helper_call_contexts": hash_payload_helper_call_contexts,
             "alternate_helper_cfgs": hash_payload_alternate_helper_cfgs,
             "alternate_helper_linear_listings": hash_payload_alternate_helper_linear,
+            "nested_helper_6605C433": {
+                "bounded_cfg": hash_payload_nested_helper_cfg,
+                "direct_call_xrefs": hash_payload_nested_helper_call_xrefs,
+                "scope": "bounded static follow-up to a direct call from 6605C3AC; no semantic type or equivalence inferred",
+            },
             "alternate_helper_byte_contracts": [
                 {
                     "helper": "6605C240",
