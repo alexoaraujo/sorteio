@@ -221,7 +221,7 @@ def main():
     serialized_stream_helper_callsite_contexts = []
     for site_text in serialized_stream_helper_call_xrefs:
         site = int(site_text, 16)
-        serialized_state_factory_callsite_contexts.append({
+        serialized_stream_helper_callsite_contexts.append({
             "callsite": site_text,
             "call_bytes": rt.read_raw(site, 5).hex(),
             "window": linear_listing(rt, site - 0x20, site + 0x10),
@@ -420,12 +420,12 @@ def main():
         "arg5_helper_details": arg5_helper_details,
         "serialized_reader_cfg": serialized_reader_cfg,
         "serialized_reader_direct_call_xrefs": serialized_reader_call_xrefs,
-        "serialized_state_factory": {
+        "serialized_stream_helper": {
             "entry_candidate": "660549E8",
-            "direct_call_xrefs": serialized_state_factory_call_xrefs,
-            "callsite_contexts": serialized_state_factory_callsite_contexts,
-            "bounded_cfg": serialized_state_factory_cfg,
-            "linear_listing": serialized_state_factory_listing,
+            "direct_call_xrefs": serialized_stream_helper_call_xrefs,
+            "callsite_contexts": serialized_stream_helper_callsite_contexts,
+            "bounded_cfg": serialized_stream_helper_cfg,
+            "linear_listing": serialized_stream_helper_listing,
             "scope": "bounded static view of the helper and direct callsites; at 66032624/6603271B EBX is passed to this helper and later forwarded as reader arg2; EBX preservation is byte-checked; this does not establish construction provenance or aliasing in other callers",
         },
         "serialized_reader_selector_guard": {
