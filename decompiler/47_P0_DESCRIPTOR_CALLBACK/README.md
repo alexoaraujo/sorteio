@@ -124,3 +124,11 @@ A revisão v43 foi ampliada com CFG intraprocedural limitado do prólogo candida
 Essa ligação confirma que `0x66031F79` é alvo de chamada direta, mas não resolve o significado dos 44 valores, nem prova o limite máximo do seletor recebido por `660327D8`. A próxima verificação é seguir o produtor do byte seletor e os limites do fluxo serializado até o helper, sem assumir que o byte está sempre em `0..43`.
 
 Readback v44: run `51124150057` passou no commit do analisador `4064de87ba4239678596ba68a828aa97aff057d1`; artefato `17574961534`, SHA-256 `19a44847a95a5d9c24078bda97631504cea667a09fa6346f510b8ad3cd5b7f64`, foi baixado e inspecionado. O CFG limitado do código candidato contém 61 instruções e 68 arestas, alcançando o `RET 0Ch` em `66031FF7`. O único xref CALL direto encontrado é `660321FB`, com bytes `E8 79 FD FF FF`; a janela confirma os três argumentos empilhados imediatamente antes da chamada. Isso confirma o alvo de chamada, não o significado funcional dos dados seletor.
+
+### Revisão v45 — todos os callsites do leitor serializado
+
+O CFG limitado de `660327D8` foi ampliado com asserts dos bytes do teste seletor. O helper lê `CL` do buffer, incrementa o cursor, compara somente `CL` com `0xFF` e, no caminho diferente do sentinela, faz `MOVZX` e calcula `0x66031F20 + 2*CL`. No recorte do helper não aparece comparação superior com `0x2B`; a validação anterior do domínio do byte, se existir, ainda precisa ser localizada no fluxo produtor.
+
+Foram recuperados três CALLs diretos ao helper: `6603263D`, `66032735` e `660328FF`. Os dois primeiros passam o objeto de estado em EBX e o endereço `[ESI+7Ch]` como primeiro argumento; o terceiro passa o objeto em `[EBP+14h]` e o campo `[EAX+7Ch]` de `[ESI+58h]`. A função auxiliar `66032855` lê um WORD no buffer e atualiza o cursor por `cursor + WORD + 3`; o readback encontrou nove CALLs diretos para esse auxiliar no módulo, sem provar que todos compartilham a mesma instância do objeto de estado.
+
+O script agora preserva os três contextos de chamada, o CFG limitado do leitor, os bytes do sentinela e a listagem/xrefs de `66032855`. Isso delimita melhor o caminho de parsing, mas ainda não prova o intervalo permitido para o byte seletor nem a semântica dos valores 0..43.
