@@ -59,7 +59,7 @@ def main():
     assert selector == expected_selector, selector.hex()
     hash_a = linear_listing(rt, 0x6600490E, 0x66004934)
     hash_b = linear_listing(rt, 0x66063D9D, 0x66063DE0)
-    hash_b_special_path = linear_listing(rt, 0x66063DD4, 0x66063DE4)
+    hash_b_special_path = linear_listing(rt, 0x66063DD4, 0x66063DE5)
     selector_field = 0x661108B4
     selector_field_refs = base.raw_refs(rt, selector_field)
     selector_field_contexts = []
@@ -77,6 +77,8 @@ def main():
     assert len(indirect_calls) == 17
     assert hash_a and hash_b and hash_b_special_path
     assert len(selector_field_refs) == 2
+    assert hash_b_special_path[-1]["mnemonic"] == "jmp"
+    assert hash_b_special_path[-1]["op_str"] == "0x66063dbc"
 
     report = {
         "status": "PASS_BOUNDED_RUNTIME_HASH_SELECTOR_AUDIT",
