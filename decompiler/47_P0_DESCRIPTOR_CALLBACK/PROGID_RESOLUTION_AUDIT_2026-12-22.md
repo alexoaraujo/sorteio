@@ -252,11 +252,21 @@ Os outros dois chamadores de `0x66032156` (`0x6604E7B3` e `0x660647DC`) ainda n�
 
 ## v59 — chamadores internos de 66068595
 
-O validador `validate_v59.py` vai examinar os quatro callsites de `0x66068595`, recuperar os argumentos e pesquisar os campos `+58h`, `+74h` e `+80h` nas funções relacionadas. CI/readback v59 pendente.
+- Run `51199712944`: sucesso em todas as etapas.
+- Artefato `17607516116`, SHA-256 `cd1e34133b465e8370377cfb62289c0abddaf5efc535befbc575d28b189b8985`.
+- ZIP e `report_v59.json` baixados e parseados localmente.
+
+Dos quatro callsites diretos de `0x66068595`, três não tiveram CFG de caller recuperado (`0x6606865B`, `0x66068746`, `0x6606877A`). O callsite `0x660687B0` pertence ao candidato de função `0x660687A4`, que faz `EAX=[EBP+8]`, `ESI=EAX-14h`, `ECX=ESI` e chama `0x66068595`. Isso revela outro ajuste de subobjeto (`-14h`) na cadeia do objeto pai. Nenhum acesso `+74h` apareceu no CFG recuperado.
+
+Os callsites `0x6604E7B3` e `0x660647DC` de `0x66032156` continuam sem candidato alcançável mesmo ampliando a busca para `0x1000` bytes. A ligação com `child+74h` permanece não demonstrada.
+
+## v60 — vtable do wrapper de subobjeto +14h
+
+O validador `validate_v60.py` vai pesquisar a referência absoluta à função `0x660687A4`, recuperar sua tabela de métodos e identificar outros wrappers que compartilham o ajuste `-14h`. CI/readback v60 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -269,7 +279,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v58 validados, com artefatos inspecionados; v59 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v59 validados, com artefatos inspecionados; v60 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
