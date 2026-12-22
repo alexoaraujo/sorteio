@@ -554,6 +554,7 @@ def main():
         "6606AEF7": 0x6606AEF7,
         "6605BA92": 0x6605BA92,
         "6605B952": 0x6605B952,
+        "66071147": 0x66071147,
         "6607009A": 0x6607009A,
     }
     object_helper_audits = {}
@@ -603,7 +604,7 @@ def main():
 
     object_helper_iat_imports = {
         base.hx(address): base.import_at(rt, address)
-        for address in (0x6600195C, 0x660010D0, 0x66001228, 0x660010D4, 0x660019D4, 0x660019E8)
+        for address in (0x6600195C, 0x660010D0, 0x66001228, 0x660010D4, 0x660019D4, 0x660019E8, 0x66001070, 0x660011F4, 0x66001954)
     }
 
     class_factory2_license_flow = {
