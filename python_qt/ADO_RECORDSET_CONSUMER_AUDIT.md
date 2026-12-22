@@ -154,7 +154,7 @@ A leitura integral do trecho `004BA3C0` em `frmSorteioRandomico.frm` permite det
 | `rsAcompProgramacao` | TOP 8; pode estar vazia | `ProxSorteio`, `ProximaProgramacao` | EOF explícito em `ProximaProgramacao`; não confirmado no consumidor `ProxSorteio` |
 | `rsQtJogadorRodada` | Agregação COUNT sem GROUP BY | `tmrIniSorteio_Timer` | Lê `Qt`; a forma SQL produz uma linha agregada, inclusive zero, quando a consulta executa normalmente |
 | `rsInfoRodadaAtual` | TOP 1; pode estar vazia | `Proc_15_19_4BA3C0` | Lê `ID_Rodada` e outros campos; não há teste direto de propriedade EOF no trecho analisado |
-| `rsPausa` | Consulta parametrizada, clone `Clone(-1)` | Ainda não localizado | Política do consumidor e leitura de `UsuPausa` não comprovadas |
+| `rsPausa` | Consulta parametrizada, clone `Clone(-1)` | `tmrHora_Timer` e `Proc_15_40_4D1D50`, via `RodadaEmPausa` | EOF explícito; EOF retorna False e mantém saídas; com linha lê `UsuPausa` e `Dt_Pausa`; NULL/conversões pendentes |
 | `VerStatusRodada` | SELECT escalar com data | `VerRodadaJogoValido` e wrapper | Wrapper mapeia NULL para -1; consumidor independente converte status e aceita somente 10/11 |
 | `Dt_Servidor` | Consulta escalar `GETDATE()` | Callers não detalhados nesta matriz | Wrapper converte campo para Date sem guarda EOF/NULL explícita |
 
