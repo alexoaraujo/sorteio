@@ -60,3 +60,44 @@ def test_pause_projection_does_not_treat_missing_fields_as_null():
 
     with pytest.raises(KeyError):
         pause_row_values(RecordsetRow({"UsuPausa": "operador"}))
+
+
+
+def test_current_round_empty_recordset_does_not_invent_round_zero():
+    from python_qt.ado_results import current_round_row_values
+
+    assert current_round_row_values(EmptyRecordset()) is None
+
+
+def test_current_round_projection_preserves_raw_nullable_fields():
+    from python_qt.ado_results import CurrentRoundRowValues, current_round_row_values
+
+    values = {
+        "ID_Rodada": 42,
+        "Cd_Rodada": "A-42",
+        "Dt_IniRodada": None,
+        "TipoRodada": 3,
+        "StatusRodada": None,
+        "Vl_Linha": "1.25",
+        "Vl_Bingo": None,
+        "Tempo_Ini_Rodada": 10,
+        "Tempo_Fim_Venda": 5,
+    }
+    assert current_round_row_values(RecordsetRow(values)) == CurrentRoundRowValues(
+        round_id=42,
+        round_code="A-42",
+        started_at=None,
+        round_type=3,
+        status=None,
+        line_value="1.25",
+        bingo_value=None,
+        start_delay=10,
+        sale_end_delay=5,
+    )
+
+
+def test_current_round_projection_requires_all_selected_columns():
+    from python_qt.ado_results import current_round_row_values
+
+    with pytest.raises(KeyError):
+        current_round_row_values(RecordsetRow({"ID_Rodada": 42}))
