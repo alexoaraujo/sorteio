@@ -54,4 +54,4 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 
 ### Conversões de resultados ADO
 
-`ado_results.py` isola a conversão observada em `VerStatusRodada`: SQL NULL vira o sentinela legado `-1`, enquanto inteiros são preservados. A função aceita apenas o shape `int | None` esperado do adaptador SQL; não pretende reproduzir todas as coerções de `CLng` do VB6. Testes sintéticos em `tests/test_ado_results.py` cobrem NULL, inteiros e rejeição de bool/float/string.
+`ado_results.py` isola a conversão observada em `VerStatusRodada`: SQL NULL vira o sentinela legado `-1`, enquanto inteiros são preservados. A função aceita apenas o shape `int | None` esperado do adaptador SQL; não pretende reproduzir todas as coerções de `CLng` do VB6. Testes sintéticos em `tests/test_ado_results.py` cobrem NULL, inteiros e rejeição de bool/float/string. O mesmo módulo distingue `EmptyRecordset` de `RecordsetRow` com campos individualmente nullable; campo ausente gera `KeyError`, sem ser confundido com SQL NULL. Esse modelo não define o que o consumidor deve fazer diante de EOF.
