@@ -63,6 +63,10 @@ def main():
     hash_selector_initializer = linear_listing(rt, 0x66004838, 0x6600490E)
     selector_initializer_callers = base.raw_call_xrefs(rt, [0x66004838]).get(base.hx(0x66004838), [])
     selector_initializer_refs = base.raw_refs(rt, 0x66004838)
+    selector_initializer_caller_reports = [
+        base.callsite_report(rt, int(site, 16), 0x66004838, 0)
+        for site in selector_initializer_callers
+    ]
     hash_a = linear_listing(rt, 0x6600490E, 0x66004934)
     hash_b = linear_listing(rt, 0x66063D9D, 0x66063DE0)
     hash_b_special_path = linear_listing(rt, 0x66063DD4, 0x66063DE5)
@@ -112,14 +116,15 @@ def main():
             "confidence": "instruction-level control-flow interpretation; EBX semantic source remains unresolved",
         },
         "hash_selector_initializer": {
-            "entry_candidate": "66004836",
+            "entry_candidate": "66004838",
             "listing": hash_selector_initializer,
             "direct_rel32_callers": selector_initializer_callers,
+            "direct_caller_reports": selector_initializer_caller_reports,
             "absolute_reference_sites": selector_initializer_refs,
             "entry_register_setup": "PUSH EBX; XOR EBX,EBX at 66004838..6600483A",
             "ebx_test": "TEST EBX,EBX at 66004879",
-            "intervening_call": "IAT call at 66004846; prior v36 IAT audit maps 660011E8 to KERNEL32!GetUserDefaultLCID, whose Win32 x86 ABI preserves EBX",
-            "interpretation": "the ordinary sequential initializer path reaches the selector with EBX zero; no direct rel32 caller to the fragment entry was found, so indirect entry/reachability and alternate paths remain open",
+            "intervening_call": "IAT call at 66004848; prior v36 IAT audit maps 660011E8 to KERNEL32!GetUserDefaultLCID, whose Win32 x86 ABI preserves EBX",
+            "interpretation": "the function has a direct rel32 caller at 66003D32 and explicitly zeros EBX before the selector test; the ordinary direct-call path selects A. Other indirect entries are not excluded",
         },
         "hash_candidate_a": {
             "entry": "6600490E",
