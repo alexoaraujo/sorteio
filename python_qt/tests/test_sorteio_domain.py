@@ -33,9 +33,6 @@ class DomainStateTests(unittest.TestCase):
             validate_money(Decimal("NaN"))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
     def test_draw_command_validates_ball_and_round(self):
         self.assertEqual(DrawCommand(1, 90).ball_value, 90)
@@ -47,3 +44,7 @@ if __name__ == "__main__":
     def test_draw_command_requires_boolean_cancel_flag(self):
         with self.assertRaises(TypeError):
             DrawCommand(1, 1, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
