@@ -55,3 +55,8 @@ O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Comman
 ### Conversões de resultados ADO
 
 `ado_results.py` isola a conversão observada em `VerStatusRodada`: SQL NULL vira o sentinela legado `-1`, enquanto inteiros são preservados. A função aceita apenas o shape `int | None` esperado do adaptador SQL; não pretende reproduzir todas as coerções de `CLng` do VB6. Testes sintéticos em `tests/test_ado_results.py` cobrem NULL, inteiros e rejeição de bool/float/string. O mesmo módulo distingue `EmptyRecordset` de `RecordsetRow` com campos individualmente nullable; campo ausente gera `KeyError`, sem ser confundido com SQL NULL. Esse modelo não define o que o consumidor deve fazer diante de EOF.
+
+
+### Projeção de pausa ADO
+
+`ado_results.pause_row_values` separa resultado vazio de linha presente para `rsPausa`. Em EOF retorna `None`; em linha presente preserva os valores brutos de `UsuPausa` e `Dt_Pausa`, inclusive SQL NULL. Não executa `CStr`/`CDate` e não decide a política de erro ou a mutação de argumentos ByRef; essas coerções permanecem pendentes da reconstrução integral de `RodadaEmPausa`.
