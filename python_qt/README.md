@@ -88,3 +88,8 @@ O VB6 usa `DateAdd("n", Number, Date)` no avanço da programação. A especifica
 ### Geometria recuperada dos ActiveX
 
 `active_x_layout.py` mantém em twips as geometrias extraídas dos formulários-fonte: 90 células do Painel em grade 10×9 e 15 células do Bilhete em grade 5×3, incluindo cabeçalho, PictureBoxes e Labels internos. A camada não converte coordenadas nem depende de Qt/COM. Os testes em `tests/test_active_x_layout.py` validam índices, ordem e retângulos recuperados. A conversão para pixels deve usar a escala DPI real da janela quando a camada Qt for implementada.
+
+
+### Máscara visual da cartela
+
+A auditoria nativa confirmou que os bits 0..14 da máscara Integer correspondem, em ordem, aos 15 Labels 11..15, 21..25 e 31..35. Cada grupo de cinco é considerado armado quando contém pelo menos quatro bits ativos. `TicketState` agora expõe `selected_positions`, `armed_groups` e `armed_positions`; isso representa somente o estado visual recuperado, não uma regra de premiação. Testes cobrem a ordem dos bits, limiar 4/5 e máscara Integer assinada.
