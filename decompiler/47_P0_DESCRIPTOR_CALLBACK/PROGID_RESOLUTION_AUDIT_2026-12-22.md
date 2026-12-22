@@ -262,11 +262,21 @@ Os callsites `0x6604E7B3` e `0x660647DC` de `0x66032156` continuam sem candidato
 
 ## v60 — vtable do wrapper de subobjeto +14h
 
-O validador `validate_v60.py` vai pesquisar a referência absoluta à função `0x660687A4`, recuperar sua tabela de métodos e identificar outros wrappers que compartilham o ajuste `-14h`. CI/readback v60 pendente.
+- Run `51199964198`: auditoria e upload concluídos com sucesso.
+- Artefato `17607462283`, SHA-256 `270a54147d5408365e9bc1cfda37e2009d55bff746b1379f479406cdec0358f1`.
+- ZIP e `report_v60.json` baixados e parseados localmente.
+
+A entrada `0x660687A4` tem 34 referências absolutas, todas em células que aparecem no offset `+30h` de tabelas candidatas com métodos vizinhos comuns. Uma tabela representativa começa em `0x6602818C`; a sequência inclui `6606873C` em `+28h`, `66068770` em `+2Ch`, `660687A4` em `+30h`, `66068854` em `+40h` e `660687E3` em `+50h`. Não foram encontrados chamadores diretos `E8 rel32` para `660687A4`, consistente com uso por vtable.
+
+O wrapper `660687A4` recebe um ponteiro em `[EBP+8]`, ajusta `ESI=EAX-14h`, chama `66068595` e, se o resultado for zero, chama `66058D44` com `ESI` e o endereço do argumento original. O slot +30h e o ajuste -14h estão sustentados por bytes; a identidade da interface permanece desconhecida.
+
+## v61 — métodos vizinhos e offsets do objeto pai
+
+O validador `validate_v61.py` vai examinar os métodos da tabela candidata `0x6602818C`, procurando acessos aos offsets `+58h`, `+74h` e `+80h` e rastreando os campos do mesmo objeto. CI/readback v61 pendente.
 
 ## Conclusão e limites
 
-**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
+**Conclusão sustentada por v39/v40/v41/v42/v43/v44/v45/v46/v47/v48/v49/v50/v51/v52/v53/v54/v55/v56/v57/v58/v59/v60:** o ProgID consumido pela rotina de conversão CLSID é proveniente do argumento de despacho COM de índice 0, solicitado como `VT_BSTR` e armazenado no union de `VARIANT [EBP-1Ch]`. O valor textual concreto é externo ao PE e não está provado pelo exame estático.
 
 Ainda não se prova:
 - o texto real do ProgID numa execução concreta;
@@ -279,7 +289,7 @@ Nenhum binário foi executado ou modificado. Nenhum BSTR de `IClassFactory2::Req
 
 ## Estado das frentes
 
-- PR #22: Draft, aberta, sem merge; v39–v59 validados, com artefatos inspecionados; v60 aguardando CI/readback.
+- PR #22: Draft, aberta, sem merge; v39–v60 validados, com artefatos inspecionados; v61 aguardando CI/readback.
 - PR #20: aberta, não mesclada; checks `unit-tests` e `qt-smoke` concluídos com sucesso no head consultado.
 - PR #21: aberta, não mesclada; `static-scaffold-check` concluído com sucesso no head consultado.
 
