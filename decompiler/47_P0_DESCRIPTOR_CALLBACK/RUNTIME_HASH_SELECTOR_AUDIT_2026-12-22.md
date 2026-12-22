@@ -175,3 +175,20 @@ Dois callsites se relacionam diretamente com o leitor `0x660327D8`:
 O helper preserva EBX no próprio prólogo/epílogo (`PUSH EBX` em `0x660549EE` e `POP EBX` em `0x66054A66`). Portanto, nesses dois contextos o mesmo valor de registrador é encaminhado ao helper e em seguida ao leitor. Isso não prova que `0x660549E8` construa o objeto, não classifica os campos, não demonstra alias com o terceiro callsite `0x660328FF` e não fecha o domínio do seletor `0..43`.
 
 Readback do run `51130852812` (success) validou as novas asserções de bytes e CFG. A análise continua estática, limitada e sem execução de PE/COM.
+
+
+## Revisão v42 — CFG do produtor de EBX no segundo callsite arg5 (22/12/2026)
+
+A revisão do produtor 6605AC87 foi ampliada para recuperar o CFG intraprocedural limitado do chamador candidato 6605AA98 até o callsite, além de inventariar callsites diretos dos helpers 66062D15, 6605C240 e 6605C3AC. O relatório JSON passa a preservar os contextos de chamada e os slices de bytes dos loads de payload.
+
+O fluxo imediato conhecido permanece separado por ramo:
+
+- Caminho de lookup: 66062D15 retorna em EAX um nó correspondente ou nulo; 6605ABC5 carrega EBX=[EAX+0Ch].
+- Caminho alternativo: o valor local em [EBP-0Ch] é carregado em EAX em 6605AC15; 6605AC18 carrega EBX=[EAX+0Ch]. Os helpers 6605C240/6605C3AC aparecem na proveniência anterior do valor local, mas não se presume que entreguem payload equivalente ao lookup.
+- Encaminhamento: 6605AC7B empilha EBX como quinto argumento antes do callsite 6605AC87.
+
+A extensão valida por bytes os quatro pontos de carga/encaminhamento e exige que o CFG limitado alcance o callsite. Também registra xrefs e janelas dos helpers, sem seguir chamadas interprocedurais.
+
+**Limite:** o mesmo deslocamento +0Ch em dois caminhos não prova identidade de tipo, instância, conteúdo ou equivalência. A origem de [EBP-0Ch], os valores retornados pelos helpers e o contrato do nó de hash continuam pendentes. A análise não estabelece relação com child+74h nem com o receptor do callback +14h.
+
+O novo gate depende do CI do head atualizado; até o readback do workflow, esta revisão é uma extensão proposta do analisador, não uma validação concluída.
