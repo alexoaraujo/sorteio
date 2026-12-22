@@ -545,6 +545,25 @@ def main():
     assert hash_b_special_path[-1]["mnemonic"] == "jmp"
     assert hash_b_special_path[-1]["op_str"] == "0x66063dbc"
 
+    # Follow the two direct helper boundaries that produce/consume the
+    # [EBP-4] object in 6605C433. These bounded views are evidence inventories,
+    # not semantic interface identification or runtime target resolution.
+    object_helper_targets = {
+        "6606FF18": 0x6606FF18,
+        "6605BD62": 0x6605BD62,
+    }
+    object_helper_audits = {}
+    for name, target in object_helper_targets.items():
+        object_helper_audits[name] = {
+            "entry_candidate": base.hx(target),
+            "direct_call_xrefs": base.raw_call_xrefs(rt, [target]).get(base.hx(target), []),
+            "bounded_cfg": bounded_cfg_listing(
+                rt, target, target + 0x180, instruction_budget=192
+            ),
+            "linear_listing": linear_listing(rt, target, target + 0x180),
+            "scope": "bounded static view from an address candidate; callsites and instructions do not establish object type, vtable contract, ownership, or runtime target",
+        }
+
     report = {
         "status": "PASS_BOUNDED_RUNTIME_HASH_SELECTOR_AUDIT",
         "source": {
@@ -660,6 +679,7 @@ def main():
             "scope": "intraprocedural bounded CFG and byte-backed immediate loads; helper internals are not followed and payload type/equivalence are not inferred",
         },
         "third_arg5_esi_audit": third_arg5_esi_audit,
+        "object_helper_audits": object_helper_audits,
         "arg5_provenance_chains": {
             "scope": "byte-asserted immediate producer slices; no interprocedural helper semantics or object alias is inferred",
             "chains": arg5_provenance_chains,
