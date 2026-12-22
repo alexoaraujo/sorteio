@@ -298,6 +298,61 @@ def main():
     for va, expected in expected_bytes.items():
         assert rt.read_raw(va, len(bytes.fromhex(expected))) == bytes.fromhex(expected), base.hx(va)
 
+    # Extend the second arg5 producer audit: recover bounded control-flow
+    # and direct callsite contexts around the EBX payload loads. Calls are not
+    # followed; this records provenance boundaries, not payload semantics.
+    hash_payload_caller_cfg = bounded_cfg_listing(
+        rt, 0x6605AA98, 0x6605ACA7, stop_at=0x6605AC87, instruction_budget=512
+    )
+    hash_payload_helper_targets = [0x66062D15, 0x6605C240, 0x6605C3AC]
+    hash_payload_helper_call_xrefs = {
+        base.hx(target): base.raw_call_xrefs(rt, [target]).get(base.hx(target), [])
+        for target in hash_payload_helper_targets
+    }
+    hash_payload_helper_call_contexts = []
+    for target_text, sites in hash_payload_helper_call_xrefs.items():
+        for site_text in sites:
+            site = int(site_text, 16)
+            hash_payload_helper_call_contexts.append({
+                "target": target_text,
+                "callsite": site_text,
+                "call_bytes": rt.read_raw(site, 5).hex(),
+                "window": linear_listing(rt, max(0x66000000, site - 0x18), site + 0x10),
+            })
+    hash_payload_load_slices = [
+        {
+            "va": "6605ABC5",
+            "bytes": rt.read_raw(0x6605ABC5, 3).hex(),
+            "instruction": "MOV EBX,[EAX+0Ch]",
+            "preceding_lookup": "66062D15",
+            "scope": "immediate payload load from returned EAX; EAX's semantic object type is unresolved",
+        },
+        {
+            "va": "6605AC15",
+            "bytes": rt.read_raw(0x6605AC15, 6).hex(),
+            "instruction": "MOV EAX,[EBP-0Ch]; MOV EBX,[EAX+0Ch] follows at 6605AC18",
+            "preceding_helpers": ["6605C240", "6605C3AC"],
+            "scope": "alternate object pointer is read from a local; helper return/payload equivalence is unresolved",
+        },
+        {
+            "va": "6605AC18",
+            "bytes": rt.read_raw(0x6605AC18, 3).hex(),
+            "instruction": "MOV EBX,[EAX+0Ch]",
+            "scope": "same displacement as primary path; equal offset does not establish same object or payload",
+        },
+        {
+            "va": "6605AC7B",
+            "bytes": rt.read_raw(0x6605AC7B, 1).hex(),
+            "instruction": "PUSH EBX",
+            "scope": "forwards the current EBX value as logical arg5 at callsite 6605AC87",
+        },
+    ]
+    assert hash_payload_caller_cfg["reached_stop"]
+    assert rt.read_raw(0x6605ABC5, 3) == bytes.fromhex("8b580c")
+    assert rt.read_raw(0x6605AC15, 3) == bytes.fromhex("8b45f4")
+    assert rt.read_raw(0x6605AC18, 3) == bytes.fromhex("8b580c")
+    assert rt.read_raw(0x6605AC7B, 1) == bytes.fromhex("53")
+
     selector_initializer_refs = base.raw_refs(rt, 0x66004838)
     selector_initializer_caller_reports = [
         base.callsite_report(rt, int(site, 16), 0x66004838, 0)
@@ -412,6 +467,16 @@ def main():
         "arg5_source_evidence": {
             "scope": "argument slices recovered by the v36 structural CFG; arg5 is the fifth logical x86 argument, not a semantic object identity",
             "callsites": arg5_source_evidence,
+        },
+        "hash_payload_producer_audit": {
+            "caller_entry": "6605AA98",
+            "callsite": "6605AC87",
+            "bounded_cfg": hash_payload_caller_cfg,
+            "helper_targets": [base.hx(x) for x in hash_payload_helper_targets],
+            "helper_direct_call_xrefs": hash_payload_helper_call_xrefs,
+            "helper_call_contexts": hash_payload_helper_call_contexts,
+            "payload_load_slices": hash_payload_load_slices,
+            "scope": "intraprocedural bounded CFG and byte-backed immediate loads; helper internals are not followed and payload type/equivalence are not inferred",
         },
         "arg5_provenance_chains": {
             "scope": "byte-asserted immediate producer slices; no interprocedural helper semantics or object alias is inferred",
