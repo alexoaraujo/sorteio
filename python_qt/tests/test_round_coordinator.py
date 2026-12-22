@@ -22,10 +22,14 @@ class FakeAuthorization:
 
 
 class FakeRepository:
-    def __init__(self, draw_result=None, prepare_error=None, finalize_error=None):
+    def __init__(self, draw_result=None, prepare_error=None, finalize_error=None,
+                 pause_error=None, resume_error=None, cancel_error=None):
         self.draw_result = draw_result or DrawResult(1, 0, None, False)
         self.prepare_error = prepare_error
         self.finalize_error = finalize_error
+        self.pause_error = pause_error
+        self.resume_error = resume_error
+        self.cancel_error = cancel_error
         self.calls = []
 
     def prepare_round(self, schedule_id):
@@ -40,12 +44,18 @@ class FakeRepository:
 
     def pause_round(self, round_id):
         self.calls.append(("pause", round_id))
+        if self.pause_error:
+            raise self.pause_error
 
     def resume_round(self, round_id):
         self.calls.append(("resume", round_id))
+        if self.resume_error:
+            raise self.resume_error
 
     def cancel_round(self, round_id):
         self.calls.append(("cancel", round_id))
+        if self.cancel_error:
+            raise self.cancel_error
 
     def finalize_round(self, round_id):
         self.calls.append(("finalize", round_id))
@@ -146,6 +156,34 @@ class RoundCoordinatorTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             coordinator.execute_draw(33)
         self.assertIs(coordinator.machine.state, RoundState.ERROR)
+
+    def test_pause_failure_moves_to_error_without_publishing_paused_state(self):
+        repo = FakeRepository(pause_error=RuntimeError("pause failed"))
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+        with self.assertRaisesRegex(RuntimeError, "pause failed"):
+            coordinator.pause()
+        self.assertIs(coordinator.machine.state, RoundState.ERROR)
+        self.assertEqual([call[0] for call in repo.calls], ["prepare", "pause"])
+
+    def test_resume_failure_moves_to_error_without_publishing_drawing_state(self):
+        repo = FakeRepository(resume_error=RuntimeError("resume failed"))
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+        coordinator.pause()
+        with self.assertRaisesRegex(RuntimeError, "resume failed"):
+            coordinator.resume()
+        self.assertIs(coordinator.machine.state, RoundState.ERROR)
+        self.assertEqual([call[0] for call in repo.calls], ["prepare", "pause", "resume"])
+
+    def test_cancel_failure_moves_to_error_without_publishing_finished_state(self):
+        repo = FakeRepository(cancel_error=RuntimeError("cancel failed"))
+        coordinator, _, _ = self.make_coordinator(repository=repo)
+        self.reach_drawing(coordinator)
+        with self.assertRaisesRegex(RuntimeError, "cancel failed"):
+            coordinator.cancel()
+        self.assertIs(coordinator.machine.state, RoundState.ERROR)
+        self.assertEqual([call[0] for call in repo.calls], ["prepare", "cancel"])
 
     def test_repository_operations_are_serialized_while_draw_is_in_flight(self):
         import threading
