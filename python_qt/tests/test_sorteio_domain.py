@@ -1,7 +1,7 @@
 import unittest
 from decimal import Decimal
 
-from python_qt.sorteio_domain import InvalidTransition, RoundEvent, RoundState, RoundStateMachine, validate_money
+from python_qt.sorteio_domain import DrawCommand, InvalidTransition, RoundEvent, RoundState, RoundStateMachine, validate_money
 
 
 class DomainStateTests(unittest.TestCase):
@@ -35,3 +35,15 @@ class DomainStateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_draw_command_validates_ball_and_round(self):
+        self.assertEqual(DrawCommand(1, 90).ball_value, 90)
+        for round_id, ball in ((0, 1), (-1, 1), (1, 0), (1, 91), (True, 1), (1, 2.5)):
+            with self.subTest(round_id=round_id, ball=ball):
+                with self.assertRaises(ValueError):
+                    DrawCommand(round_id, ball)
+
+    def test_draw_command_requires_boolean_cancel_flag(self):
+        with self.assertRaises(TypeError):
+            DrawCommand(1, 1, 1)
