@@ -1,0 +1,239 @@
+{
+  "schema": "sorteio.descriptor-callback-provenance.v7",
+  "as_of": "2026-12-16",
+  "status": "PASS_STATIC_PROVENANCE_EXPANSION_PARTIAL",
+  "validated_source_commit": "905971da8824ef696541469a26bb305a69aeaa38",
+  "branch_head_before_documentation": "85d22a71655f7b09febdd69e60d0cba561410f4c",
+  "sources": {
+    "MSVBVM60.DLL": {
+      "git_blob": "794c35890febf980e4d86402a72bb58d83139110",
+      "sha1_expected_match": true
+    },
+    "Sorteio.exe": {
+      "git_blob": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+      "sha1_expected_match": true
+    },
+    "MSDERUN.DLL": {
+      "git_blob": "c5c130af8992bc7558a7863a546f5d4fa3bd965b",
+      "sha1_expected_match": false,
+      "scope": "observed repository blob; no separate expected hash asserted"
+    }
+  },
+  "descriptor": {
+    "va": "0040D8FC",
+    "table": "0040D8AC",
+    "index": 1,
+    "type": 6,
+    "clsid": "3D5C6BF2-69A3-11D0-B393-00A0C9055D8E",
+    "resource_pointer_field": "0040D944",
+    "resource_va": "004283EC",
+    "resource_header": "0042848F",
+    "resource_magic": "27083417",
+    "resource_version": "00020001",
+    "resource_payload_size": "00003BD8"
+  },
+  "proven_static_chain": [
+    {
+      "step": 1,
+      "from": "0040D8FC+30h",
+      "to": "6606E054",
+      "contract": "descriptor type 6 reaches the type-6 handler through the descriptor factory dispatch"
+    },
+    {
+      "step": 2,
+      "from": "6606E054",
+      "to": "6606DA5B",
+      "contract": "passes descriptor CLSID to type-20 GUID registry lookup"
+    },
+    {
+      "step": 3,
+      "from": "6606DA5B",
+      "to": "registry node +84h",
+      "contract": "lookup compares GUID to node+84h and validates record type at record+37h"
+    },
+    {
+      "step": 4,
+      "from": "lookup result",
+      "to": "child+74h",
+      "contract": "returned node pointer is stored in child+74h"
+    },
+    {
+      "step": 5,
+      "from": "child+74h",
+      "to": "66008A7E",
+      "contract": "node is passed to the registration/association routine"
+    }
+  ],
+  "callback_path": {
+    "wrapper": "6605A425",
+    "normalizer": "6605B589",
+    "activation": "6605A11F",
+    "indirect_call_site": "6605A310",
+    "indirect_call": "call dword ptr [record+14h]",
+    "activation_cfg": {
+      "instructions": 254,
+      "edges": 286,
+      "stops": 0,
+      "budget_exhausted": false
+    },
+    "normalizer_cfg": {
+      "instructions": 79,
+      "edges": 85,
+      "stops": 0,
+      "budget_exhausted": false
+    },
+    "wrapper_cfg": {
+      "instructions": 20,
+      "edges": 21,
+      "stops": 1,
+      "budget_exhausted": false
+    },
+    "descriptor_arg5_proven": false,
+    "descriptor_context_alias_proven": false,
+    "actual_callback_target_proven": false
+  },
+  "guid_string_cache": {
+    "node_accessor": "66052D43",
+    "node_source": "[parent+28h]",
+    "guid_source": "node+84h",
+    "output_buffer": "node+50h",
+    "cached_pointer": "node+70h",
+    "formatter": "6605BE9A",
+    "formatter_helper": "66075F59",
+    "api": "ole32!StringFromGUID2",
+    "api_iat": "66001950",
+    "cfg": {
+      "instructions": 118,
+      "edges": 132,
+      "stops": 1,
+      "budget_exhausted": false
+    },
+    "same_node_instance_as_descriptor_lookup_proven": false
+  },
+  "alternate_activation_path": {
+    "dispatch_method": "6606796A",
+    "activation_wrapper": "6605AA98",
+    "guid_string_parser": "6605C3AC",
+    "guid_parser_helper": "6607009A",
+    "activation": "6605A11F",
+    "callsite": "66067B7E",
+    "arguments": 4,
+    "bstr_arguments_extracted_with": "DispGetParam",
+    "same_descriptor_token_proven": false
+  },
+  "child_context": {
+    "constructor": "66050C2A",
+    "allocation_size": "00A0h",
+    "vtable": "66028AE4",
+    "base_initializer": "66007E51",
+    "base_initializer_contract": "initializes per-thread slots at child+24h using GetCurrentThreadId/TLS helpers",
+    "child_vtable_contains_6606484B": false,
+    "child_to_registry_context_alias_proven": false
+  },
+  "istream": {
+    "runtime_hglobal_method": "6607CD99",
+    "hglobal_to_stream_helper": "6607CBDE",
+    "stream_wrapper": "6607CA7D",
+    "helper_behavior": "wraps object+28h HGLOBAL with CreateStreamOnHGlobal, then seeks through IStream",
+    "runtime_create_stream_calls": [
+      "6607A046",
+      "6607CA92",
+      "6607CC1F",
+      "6608ACCC",
+      "6609FA89",
+      "660C2967"
+    ],
+    "msderun_create_stream_calls": [
+      "5720518D",
+      "572052DD",
+      "57205643"
+    ],
+    "msderun_com_create_calls": [
+      "57203387",
+      "5720369A",
+      "57203714",
+      "57203A01",
+      "5720623A",
+      "572064C5"
+    ],
+    "msderun_load_typelib_calls": [
+      "57207534",
+      "5720826B"
+    ],
+    "msderun_load_typelib_ex_calls": [
+      "57208573"
+    ],
+    "descriptor_resource_to_hglobal_or_stream_proven": false,
+    "ipersiststreaminit_load": "57204C4C",
+    "ipersiststreaminit_vtable": "572126A0",
+    "static_resource_format_link_previously_verified": true,
+    "runtime_descriptor_load_callsite_confirmed": false
+  },
+  "dispatch_tables": {
+    "common_handler": "6606DF91",
+    "aligned_reference_cells": [
+      "66029AB0",
+      "66029AF0",
+      "66029B30",
+      "66029B70",
+      "66029BB0",
+      "66029BF0",
+      "66029C30"
+    ],
+    "count": 7,
+    "semantics": "common function pointer in seven 0x40-stride records; record/table type not yet named"
+  },
+  "cfg": {
+    "descriptor_factory_dispatch": {
+      "instructions": 36,
+      "edges": 37,
+      "stops": 1,
+      "stop_reason": "indirect_jump at 6606DFE7"
+    },
+    "type6_handler": {
+      "instructions": 47,
+      "edges": 47,
+      "stops": 1,
+      "stop_reason": "outside_ranges at 6606DFAD"
+    },
+    "guid_type_lookup": {
+      "instructions": 55,
+      "edges": 62,
+      "stops": 0
+    },
+    "registration": {
+      "instructions": 55,
+      "edges": 59,
+      "stops": 1
+    },
+    "hglobal_stream_caller": {
+      "instructions": 123,
+      "edges": 138,
+      "stops": 0
+    },
+    "hglobal_stream_owner": {
+      "instructions": 159,
+      "edges": 181,
+      "stops": 4
+    },
+    "hglobal_stream_wrapper": {
+      "instructions": 31,
+      "edges": 34,
+      "stops": 3
+    }
+  },
+  "negative_or_unresolved": {
+    "actual_descriptor_receiver_proven": false,
+    "descriptor_arg5_alias_proven": false,
+    "context_alias_proven": false,
+    "callback_plus14_target_resolved": false,
+    "descriptor_payload_004283EC_to_runtime_istream_proven": false,
+    "runtime_msderun_instance_observed": false,
+    "methodlinks_6f8_6fc_base_confirmed": false,
+    "dsx_new_confirmed_calls": 0,
+    "dsx_pending": 23,
+    "vb_decompiler_integration_complete": false,
+    "binaries_executed": false,
+    "original_binaries_modified": false
+  }
+}
