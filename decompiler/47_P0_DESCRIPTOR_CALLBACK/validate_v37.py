@@ -84,18 +84,24 @@ def main():
             "callsite": "66032935",
             "label": "record_wrapper_660328DC",
             "listing": linear_listing(rt, 0x660328DC, 0x66032970),
+            "entry_linear_reaches_callsite": any(row["va"] == "66032935" for row in linear_listing(rt, 0x660328DC, 0x66032970)),
+            "callsite_tail": linear_listing(rt, 0x66032935, 0x66032955),
         },
         {
             "function_entry": "6605AA98",
             "callsite": "6605AC87",
             "label": "alternate_direct_caller_6605AA98",
             "listing": linear_listing(rt, 0x6605AA98, 0x6605ACB8),
+            "entry_linear_reaches_callsite": any(row["va"] == "6605AC87" for row in linear_listing(rt, 0x6605AA98, 0x6605ACB8)),
+            "callsite_tail": linear_listing(rt, 0x6605AC87, 0x6605ACA7),
         },
         {
             "function_entry": "6606752A",
             "callsite": "66067598",
             "label": "child_collection_getter_6606752A",
             "listing": linear_listing(rt, 0x6606752A, 0x660675C0),
+            "entry_linear_reaches_callsite": any(row["va"] == "66067598" for row in linear_listing(rt, 0x6606752A, 0x660675C0)),
+            "callsite_tail": linear_listing(rt, 0x66067598, 0x660675B8),
         },
     ]
     selector_initializer_refs = base.raw_refs(rt, 0x66004838)
