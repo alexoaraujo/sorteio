@@ -254,4 +254,51 @@ Observações confirmadas no listing:
 
 **Conclusão limitada:** a consulta é chamada antes do primeiro acesso aos campos; o recorte não comprova guarda `EOF` antes desse acesso. Não concluir que Recordset vazio é tratado como linha válida, nem que gera necessariamente erro específico. A condição Variant não deve ser traduzida para `if` Python nem receber default até resolver os helpers/runtime calls e confirmar os valores/ByRef envolvidos.
 
-**Correção da pendência de acesso ao artefato:** o executável está, sim, versionado no repositório. O inventário Git da branch `decompiler` confirma `sorteio/Sorteio.exe` (909.312 bytes; Git blob `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`) e uma cópia em `decompiler/sorteio_original/Sorteio.exe` com o mesmo blob. A pasta `decompiler/sorteio_original/` também contém DLLs, OCXs e TLBs legados; há typelibs adicionais em `decompiler/15_SORTEIO_EXE/04_TYPELIBS/`. A falha anterior foi de resolução do caminho/capitalização e limitação do conector GitHub para baixar bytes binários, não ausência do arquivo no repositório. Não é necessária reanexação do usuário. **Pendência técnica real:** transferir a cópia binária do repositório para um ambiente de análise PE/Ghidra ou recuperar a tabela IAT/imports por um mecanismo que suporte bytes binários; até essa transferência, não atribuir semântica aos helpers nem inferir o resultado Variant. Nenhum binário foi executado ou alterado.
+**Correção da pendência de acesso ao artefato:** o executável está, sim, versionado no repositório. O inventário Git da branch `decompiler` confirma `sorteio/Sorteio.exe` (909.312 bytes; Git blob `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`) e uma cópia em `decompiler/sorteio_original/Sorteio.exe` com o mesmo blob. A pasta `decompiler/sorteio_original/` também contém DLLs, OCXs e TLBs legados; há typelibs adicionais em `decompiler/15_SORTEIO_EXE/04_TYPELIBS/`. A falha anterior foi de resolução do caminho/capitalização e limitação do conector GitHub para baixar bytes binários, não ausência do arquivo no repositório. Não é necessária reanexação do usuário. **Resultado da etapa de acesso ao artefato:** os bytes de sorteio/Sorteio.exe foram obtidos diretamente do blob GitHub (909.312 bytes; blob 5019e05de395fb5f3878bb2cc6ec959b7fc03f49) e analisados estaticamente em memória. Não foi necessário reanexar arquivo. A import table foi extraída; detalhes e limitações estão na seção 20. Nenhum binário foi executado ou alterado.
+
+
+## 20. Resolução da IAT e helpers VB6 de Proc_15_19_4BA3C0
+
+A transferência binária foi concluída sem executar o programa. O PE foi lido diretamente do blob versionado sorteio/Sorteio.exe (909.312 bytes; Git blob SHA-1 5019e05de395fb5f3878bb2cc6ec959b7fc03f49). A DLL runtime decompiler/sorteio_original/MSVBVM60.DLL também foi lida estaticamente (1.386.496 bytes; blob 794c35890febf980e4d86402a72bb58d83139110). A análise decodificou a tabela de imports do PE e a tabela de exports da DLL, sem carregar ou executar código.
+
+### Imports resolvidos usados no corpo da procedure
+
+As chamadas indiretas CALL DWORD PTR [IAT] do intervalo 004BA3C0–004BC822 foram cruzadas com a IAT do executável. Entre as chamadas relevantes ao consumidor estão:
+
+| VA da chamada | Slot IAT | Símbolo resolvido |
+|---|---:|---|
+| 004BAC1B | 004010FC | MSVBVM60.DLL!__vbaObjSet |
+| 004BAC94 | 004010A8 | MSVBVM60.DLL!__vbaHresultCheckObj |
+| 004BADBF | 004012F0 | MSVBVM60.DLL!__vbaVarCmpEq |
+| 004BADCD | 00401204 | MSVBVM60.DLL!__vbaVarAnd |
+| 004BADD4 | 0040113C | MSVBVM60.DLL!__vbaBoolVarNull |
+| 004BADEB | 00401058 | MSVBVM60.DLL!__vbaFreeObjList |
+| 004BAE01 | 0040104C | MSVBVM60.DLL!__vbaFreeVarList |
+
+A tabela de exports da DLL permitiu ainda resolver imports originalmente apresentados por ordinal no PE map:
+
+| Slot IAT | Import ordinal | Export da MSVBVM60.DLL |
+|---|---:|---|
+| 00401110 | 598 | rtcDoEvents |
+| 00401270 | 534 | rtcBeep |
+| 00401094 | 660 | rtcVarFromFormatVar |
+| 004012DC | 685 | rtcErrObj |
+| 004010F4 | 595 | rtcMsgBox |
+
+Essas resoluções são nomes de imports/exports, não prova isolada da semântica de alto nível de cada bloco. Os helpers de comparação e combinação tri-state estão agora identificados nominalmente; ainda é necessário acompanhar os operandos Variant, o resultado Boolean/Null e os destinos de cada ramo para reconstruir a expressão original sem equivalência presumida.
+
+### Releitura do primeiro acesso ao Recordset
+
+O trecho de chamada e preparação permanece:
+
+- 004BAC0E: chamada interna para 004AC310, wrapper de rsInfoRodadaAtual.
+- 004BAC13–004BAC21: guarda o objeto retornado com __vbaObjSet.
+- 004BAC28–004BAC58: inspeciona o descritor Variant do segundo argumento e inicializa temporários com os descritores observados 0x000B e 0x8003.
+- 004BAC5B–004BAC9A: chamada COM pelo ponteiro de interface e verificação de HRESULT via __vbaHresultCheckObj.
+- 004BADBF–004BADD4: executa __vbaVarCmpEq, __vbaVarAnd e __vbaBoolVarNull; a sequência confirma que o resultado pode exigir tratamento tri-state (Boolean/Null), mas não revela, sem rastrear os dois operandos e o valor de retorno, qual predicado VB6 foi escrito.
+
+Não aparece uma chamada identificável a EOF antes desse caminho de comparação/acesso. Portanto, a evidência continua insuficiente para afirmar que Recordset vazio é aceito, que é tratado como uma linha, ou que gera uma exceção específica. Também não é seguro converter a sequência diretamente em if, and ou valor padrão Python.
+
+### Limite técnico remanescente
+
+A IAT resolveu as chamadas do runtime, mas os acessos COM por offsets de vtable (incluindo chamadas indiretas como FF 52 54, FF 52 28 e FF 52 34) ainda exigem identificação da interface/dispinterface e correlação com os metadados ADO/typelibs presentes no repositório. A reconstrução do predicado requer também seguir a origem exata do segundo argumento Variant e o destino de retorno/ByRef nos callsites. Não há impedimento de acesso aos binários; a pendência agora é semântica de interface e fluxo de dados, que pode ser resolvida por análise estática adicional. Até essa resolução, manter a projeção Python bruta e não inventar política para EOF/NULL.
