@@ -56,3 +56,10 @@ A revisão 07 ampliou a proveniência do descritor `0040D8FC`: `6606E054` consul
 Esses resultados não provam que a instância do nó é o argumento 5 de `6605A425`, nem resolvem o alvo concreto de `record+14h` em `6605A310`. O HGLOBAL/IStream também não foi ligado ao recurso `004283EC`. Objetivos 6/7/8/10 permanecem parciais; MethodLinks, 23 DSX e integração VB Decompiler permanecem abertos.
 
 Relatório completo: [`REVISAO_07.md`](REVISAO_07.md). Evidência estruturada: [`evidence_v7.json`](evidence_v7.json). Readback independente: [`ci_readback_v7.json`](ci_readback_v7.json).
+
+
+## Revisão v37 — seletor da função hash em runtime (22/12/2026)
+
+A auditoria do slot `0x6610EC38` em `MSVBVM60.DLL` encontrou DWORD inicial zero no PE, 19 referências absolutas (duas escritas e 17 chamadas indiretas) e duas implementações candidatas selecionadas durante a inicialização. O bloco em `0x66004879` testa EBX: EBX zero seleciona `0x6600490E`; EBX não zero seleciona `0x66063D9D`. Ambas as variantes consultam dados em `0x66019738` e usam rotação/soma, mas a variante B contém ramo adicional. A origem semântica de EBX e o comportamento em uma sessão concreta continuam desconhecidos.
+
+Relatório: [RUNTIME_HASH_SELECTOR_AUDIT_2026-12-22.md](RUNTIME_HASH_SELECTOR_AUDIT_2026-12-22.md). Validador: `validate_v37.py`; workflow revision 37. O gate herda v36 e acrescenta bytes, referências, contagens e listagens Capstone limitadas. O resultado é estático; não executa DLL/COM/EXE nem prova semântica runtime. Objetivos P0 e 23 DSX permanecem abertos; PR continua Draft.
