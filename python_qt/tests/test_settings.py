@@ -29,3 +29,11 @@ def test_unload_saves_only_eight_observed_fields():
     fake = FakeSettings()
     ProgramacaoSettings(fake).salvar_campos({"Vl_Cartela":"2.50","Qt_CartJogador":"3","not_a_key":"x"})
     assert [x[2] for x in fake.writes] == ["Vl_Cartela", "Qt_CartJogador"]
+
+
+def test_visualizar_saves_period_values():
+    fake = FakeSettings()
+    ProgramacaoSettings(fake).salvar_periodo(
+        data_inicio="2026-12-21", hora_inicio="15:00:00",
+        data_fim="2026-12-22", hora_fim="01:00:00")
+    assert [x[2] for x in fake.writes] == ["Dt_Inicio", "Hr_Inicio", "Dt_Fim", "Hr_Fim"]
