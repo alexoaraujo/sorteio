@@ -116,3 +116,9 @@ A primeira extração de 512 bytes em `0x66031F20` foi deliberadamente explorat�
 O readback dos bytes de `0x66031F20` revelou um prefixo de 44 WORDs little-endian com valores exatamente `0..43`. Em seguida há um byte zero e, no endereço `0x66031F79`, os bytes `55 8B EC 51 8B 45 0C`, compatíveis com início de prólogo x86 (`PUSH EBP; MOV EBP,ESP; PUSH ECX; MOV EAX,[EBP+0Ch]`). O validador foi corrigido para não contar os 512 bytes como uma tabela: agora fixa por asserts os 44 WORDs, o byte separador e o prefixo de código, e registra uma listagem limitada e referências de chamada diretas ao candidato de código.
 
 **Conclusão limitada:** a extensão de 44 entradas é uma hipótese estrutural fortemente apoiada pela sequência ordinal seguida de prólogo, mas ainda requer comprovar o domínio dos seletores no fluxo serializado. O helper observado testa apenas `selector != 0xFF` antes de calcular `0x66031F20 + 2*selector`; não foi provado neste passo que os valores `0x2C..0xFE` sejam rejeitados antes do lookup. Portanto, não usar o resultado como prova de segurança de bounds nem como semântica de callback/descriptor.
+
+### Revisão v44 — referência direta ao código adjacente
+
+A revisão v43 foi ampliada com CFG intraprocedural limitado do prólogo candidato em `0x66031F79` e janela do callsite direto. O readback do artefato v43 identificou uma referência de chamada direta em `0x660321FB`; a listagem da rotina mostra prólogo x86 e retorno `ret 0Ch` em `0x66031FF7`. O validador agora preserva CFG, bytes do CALL e contexto local desse chamador, com assert de opcode `E8`.
+
+Essa ligação confirma que `0x66031F79` é alvo de chamada direta, mas não resolve o significado dos 44 valores, nem prova o limite máximo do seletor recebido por `660327D8`. A próxima verificação é seguir o produtor do byte seletor e os limites do fluxo serializado até o helper, sem assumir que o byte está sempre em `0..43`.
