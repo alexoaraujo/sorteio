@@ -111,6 +111,8 @@ def main():
     # Resolve the previously opaque indirect call through the PE import table.
     misc_status_import = base.import_at(rt, 0x66001998)
     assert misc_status_import == ("ole32.dll", "OleRegGetMiscStatus")
+    sys_alloc_string_import = base.import_at(rt, 0x660019F0)
+    assert sys_alloc_string_import == ("oleaut32.dll", 2)
 
     slot = 0x6610EC38
     slot_bytes = rt.read_raw(slot, 4)
@@ -512,6 +514,14 @@ def main():
                 "callsite": "6605C403",
                 "resolution": "PE FirstThunk/OriginalFirstThunk mapping via validate_v36.import_at",
                 "scope": "import identity only; call argument meaning and resulting COM registry status remain separate questions",
+            },
+            "660019F0": {
+                "dll": sys_alloc_string_import[0],
+                "ordinal": sys_alloc_string_import[1],
+                "resolved_export": "SysAllocString",
+                "callsite": "inside bounded helper 6605C433",
+                "resolution": "PE IAT ordinal #2 plus OLEAUT32.DLL export ordinal table (ordinal base 1)",
+                "scope": "import identity only; BSTR content/ownership and caller-visible semantics remain unresolved",
             },
         },
         "arg5_source_evidence": {
