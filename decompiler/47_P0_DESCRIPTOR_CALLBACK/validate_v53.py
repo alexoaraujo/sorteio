@@ -36,7 +36,9 @@ def main():
 
     alloc_import = base.import_at(image, 0x660010D0)
     assert alloc_import == ("kernel32.dll", "HeapAlloc"), alloc_import
-    allocator_entry = 0x6600993D
+    wrapper_entry = 0x6600993D
+    wrapper_callers = base.raw_call_xrefs(image, [wrapper_entry]).get(base.hx(wrapper_entry), [])
+    allocator_entry = 0x660099B4
     allocator_callers = base.raw_call_xrefs(image, [allocator_entry]).get(base.hx(allocator_entry), [])
     allocator_cfg = v37.bounded_cfg_listing(
         image, allocator_entry, 0x66009A5E, stop_at=0x660099FE,
@@ -53,7 +55,9 @@ def main():
             "address": "660010D0",
             "import": list(alloc_import),
         },
-        "allocator_candidate_entry": base.hx(allocator_entry),
+        "wrapper_entry": base.hx(wrapper_entry),
+        "wrapper_direct_call_xrefs": wrapper_callers,
+        "allocator_entry": base.hx(allocator_entry),
         "allocator_direct_call_xrefs": allocator_callers,
         "allocator_cfg": allocator_cfg,
         "allocation_sequence": relevant,
@@ -69,7 +73,7 @@ def main():
             "constructor_return": "EAX=object base (ESI inside constructor)",
         },
         "interpretation": (
-            "The candidate allocator obtains 0x104 bytes from HeapAlloc, stores "
+            "The wrapper 0x6600993D calls allocator 0x660099B4, which obtains 0x104 bytes from HeapAlloc, stores "
             "the heap-handle value in the first DWORD, advances the pointer by 4, "
             "and passes that adjusted address as ECX to the multi-interface "
             "constructor that installs the IDispatch subobject at +84h."
