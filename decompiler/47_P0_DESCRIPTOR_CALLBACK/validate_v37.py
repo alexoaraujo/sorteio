@@ -98,6 +98,14 @@ def main():
     # Preserve all v36 checks and its report before adding the new bounded audit.
     base.main()
     out = args.out.resolve()
+    base_report = json.loads((out / "report_v36.json").read_text(encoding="utf-8"))
+    arg5_callsite_addresses = {"66032935", "6605AC87", "66067598"}
+    arg5_source_evidence = [
+        item for item in base_report.get("callsite_argument_slices", [])
+        if item.get("site") in arg5_callsite_addresses
+    ]
+    assert {item["site"] for item in arg5_source_evidence} == arg5_callsite_addresses
+    assert all(item.get("arg5_source") for item in arg5_source_evidence)
     rt = base.PEImage(base.ROOT / "decompiler/sorteio_original/MSVBVM60.DLL")
     assert base.blob(rt) == base.EXPECTED["MSVBVM60.DLL"]
 
@@ -233,6 +241,10 @@ def main():
         "arg5_origin_windows": {
             "scope": "bounded linear disassembly from documented function-entry candidates; not a recovered CFG and not an interprocedural alias proof",
             "windows": arg5_origin_windows,
+        },
+        "arg5_source_evidence": {
+            "scope": "argument slices recovered by the v36 structural CFG; arg5 is the fifth logical x86 argument, not a semantic object identity",
+            "callsites": arg5_source_evidence,
         },
         "hash_selector_initializer": {
             "entry_candidate": "66004838",
