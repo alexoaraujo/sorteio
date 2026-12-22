@@ -25,7 +25,7 @@ A hipótese de que `004DC188` contenha necessariamente o literal `0107` ou quatr
 
 ## Formatação e locale
 
-O helper `Proc_8_4_48F4B0` é chamado duas vezes no fluxo mensal com WORD 2. A análise REV77 descreve a construção da máscara e a chamada a `Format$`, mas os resultados nativos ainda não foram capturados. O LCID de thread `0x0416` e os componentes devolvidos pelo adaptador Python são observações do ambiente de execução do script, não do runtime VB6 original.
+O helper `Proc_8_4_48F4B0` é chamado duas vezes no fluxo mensal com WORD 2. A releitura da pilha, registrada em `RUNTIME_FORMAT_HELPER_AUDIT_2026-12-22.md`, confirma a cadeia `rtcStringBstr` → `rtcBstrFromFormatVar`: o primeiro runtime recebe um Variant BSTR `"Modulo11"` e o WORD assinado; o BSTR produzido é encaminhado como Variant de formato junto com `arg_C` ao segundo runtime. O literal `"Modulo11"` não é, diretamente, a máscara final. A descrição abreviada histórica `Format$(arg_C, 8)` não deve ser tratada como transcrição completa dos argumentos nativos. `StrZero` permanece no ramo de recuperação de erro. Os resultados nativos ainda não foram capturados. O LCID de thread `0x0416` e os componentes devolvidos pelo adaptador Python são observações do ambiente de execução do script, não do runtime VB6 original.
 
 O adaptador `vb6_format_compat_rev77.py` é hipótese de compatibilidade. Sua saída não valida a transformação de `MSVBVM60`, o BSTR `004DC188` nem qualquer credencial.
 
