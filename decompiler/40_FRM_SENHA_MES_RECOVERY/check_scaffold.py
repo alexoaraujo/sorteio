@@ -143,7 +143,7 @@ checks = {
     "runtime format helper documents normal VB6 formatting path": all(
         token in format_helper_audit for token in (
             "rtcStringBstr", "rtcBstrFromFormatVar", "arg_10", "arg_C",
-            "0048F532", "0048F576", "0041CCE8", "Modulo11"
+            "0048F532", "0048F56A", "0048F58C", "0041CCE8", "Modulo11"
         )
     ),
     "runtime format helper does not mislabel Modulo11 as final format mask": all(
@@ -154,7 +154,7 @@ checks = {
     ),
     "runtime format helper separates StrZero error recovery": all(
         token in format_helper_audit for token in (
-            "StrZero", "0048F5B3", "tratamento de erro", "não prova"
+            "StrZero", "0048F5B3", "recuperação de erro", "não prova"
         )
     ),
     "runtime format helper documents Variant ByRef return": all(
@@ -164,7 +164,7 @@ checks = {
     ),
     "runtime format helper explicitly keeps scaffold non-authenticating": all(
         token in format_helper_audit for token in (
-            "smNotConfigured", "não há composição de credencial validada",
+            "smNotConfigured", "Não há composição de credencial validada",
             "não foi observado"
         )
     ),
