@@ -44,3 +44,5 @@ Os testes usam autorização e repositório fakes com dados sintéticos. O contr
 `ado_inventory.py` registra dezesseis binders ADO (doze parametrizados e quatro consultas sem parâmetros) com contexto, texto real do comando, tipo ADO e direção recuperados em `PARAMETROS_ADO.csv` e `ADO_AUXILIARES_PARAMETROS.csv`. Inclui as consultas parametrizadas `rsPausa` e `VerStatusRodada`, e os UPDATEs de Programacao e Rodadas como `adCmdText`, não stored procedures. O contexto VB6 `sp_CompraCartelas` executa o texto `sp_EfetivaCompraCartelas`. A assinatura de `sp_AtuInfoRodada_Config` preserva a direção `adParamInputOutput` observada nos três parâmetros; não deve ser normalizada para Input.
 
 O inventário não contém os corpos T-SQL. As assinaturas são evidência do cliente ADO, não uma implementação de banco.
+
+O mesmo inventário mantém a tabela `ADO_CALL_SITES` com VAs dos pontos `Command.Execute`, `Connection.Execute`, `Recordset.Open` e tratamento de erro quando recuperados. Esses endereços servem para rastreabilidade estática; não são endereços executáveis no port Python.
