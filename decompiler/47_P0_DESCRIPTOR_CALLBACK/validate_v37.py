@@ -370,6 +370,15 @@ def main():
     assert rt.read_raw(0x6605ABFC, 3) == bytes.fromhex("8d45f4")
     assert rt.read_raw(0x6605ABFF, 1) == bytes.fromhex("50")
     assert rt.read_raw(0x6605AC06, 5) == bytes.fromhex("e8a1170000")
+    helper_contract_bytes = {
+        0x6605C248: "8b7508", 0x6605C24C: "8b7d14",
+        0x6605C255: "832700", 0x6605C29C: "e8746a0000",
+        0x6605C2A3: "8907", 0x6605C3B3: "8b5d10",
+        0x6605C3BA: "832300", 0x6605C403: "ff1598190066",
+        0x6605C420: "e80e000000",
+    }
+    for va, expected in helper_contract_bytes.items():
+        assert rt.read_raw(va, len(bytes.fromhex(expected))) == bytes.fromhex(expected), base.hx(va)
     assert rt.read_raw(0x6605ABC5, 3) == bytes.fromhex("8b580c")
     assert rt.read_raw(0x6605AC15, 3) == bytes.fromhex("8b45f4")
     assert rt.read_raw(0x6605AC18, 3) == bytes.fromhex("8b580c")
@@ -499,6 +508,29 @@ def main():
             "helper_call_contexts": hash_payload_helper_call_contexts,
             "alternate_helper_cfgs": hash_payload_alternate_helper_cfgs,
             "alternate_helper_linear_listings": hash_payload_alternate_helper_linear,
+            "alternate_helper_byte_contracts": [
+                {
+                    "helper": "6605C240",
+                    "observed": [
+                        "6605C248 MOV ESI,[EBP+8]",
+                        "6605C24C MOV EDI,[EBP+14h]",
+                        "6605C255 AND DWORD PTR [EDI],0",
+                        "6605C29C CALL 66062D15",
+                        "6605C2A3 MOV [EDI],EAX",
+                    ],
+                    "scope": "argument/field/lookup sequence only; no semantic name assigned to ESI, EDI or output payload",
+                },
+                {
+                    "helper": "6605C3AC",
+                    "observed": [
+                        "6605C3B3 MOV EBX,[EBP+10h]",
+                        "6605C3BA AND DWORD PTR [EBX],0",
+                        "6605C403 CALL DWORD PTR [0x66001998]",
+                        "6605C420 CALL 6605C433",
+                    ],
+                    "scope": "argument/indirect-call sequence only; IAT target and object semantics unresolved",
+                },
+            ],
             "payload_load_slices": hash_payload_load_slices,
             "lookup_and_out_parameter_flow": [
                 {
