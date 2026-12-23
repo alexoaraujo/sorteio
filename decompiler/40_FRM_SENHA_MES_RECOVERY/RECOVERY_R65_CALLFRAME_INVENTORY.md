@@ -76,4 +76,4 @@ Foram extraídas **30 chamadas diretas** para as sete entradas. A tabela registr
 
 ## 6. Resultado
 
-O inventário amplia R64 com sites de chamada, cleanup e pistas de preparação da pilha. **Não certifica assinaturas VB6 nem equivalência funcional.**
+O inventário amplia R64 com sites de chamada, cleanup e pistas de preparação da pilha. **Não certifica assinaturas VB6 nem equivalência funcional.** A classificação completa das instruções CALL dentro das sete fronteiras foi acrescentada em [R67 — classificação de chamadas](RECOVERY_R67_CLASSIFICACAO_CALLS.md).
