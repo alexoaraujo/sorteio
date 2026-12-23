@@ -56,6 +56,8 @@ def main():
         try:
             cur.execute(batch)
             executed += 1
+            if view_match:
+                executed_views.append(view_match.group(2))
         except pyodbc.Error as exc:
             first = next((line.strip() for line in batch.splitlines() if line.strip()), "")
             raise RuntimeError(
@@ -99,6 +101,7 @@ def main():
         "batches_total": len(batches),
         "batches_executed": executed,
         "view_batches_skipped": skipped_views,
+        "views_executed": executed_views,
         "counts": {
             "tables": counts[0],
             "procedures": counts[1],
@@ -109,8 +112,8 @@ def main():
         "required_objects": objects,
         "core_columns": columns,
         "scope": (
-            "Disposable SQL Server 2022 only. Eight view batches are skipped because "
-            "the companion dbVideoBingo database is not provisioned in this smoke test. "
+            "Disposable SQL Server 2022 only. View batches referencing the companion "
+            "dbVideoBingo database are skipped; other local views are installed. "
             "No production database is accessed."
         ),
     }
