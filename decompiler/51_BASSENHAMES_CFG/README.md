@@ -124,6 +124,19 @@ The recovered callee body spans 244 instruction records. Its visible IAT helper-
 This is a static cross-reference and helper inventory only. It does not establish a semantic argument schema, the meaning of any input, or the output value. The eight call references and 244-instruction count are grounded in the versioned recovered disassembly; they are distinct from the locally held 353,773-byte raw dump used by the CFG audit above. No authorization values, computed strings, Variant payloads, or credentials are extracted or published.
 
 
+
+## Shared Recordset receiver across Collect and Update
+
+A second recovered-listing check now validates the receiver setup immediately before all 15 COM calls in `Proc_8_0_489B40`:
+
+- 12/12 `Collect` calls use the same local receiver `var_19C` through vtable slot `+0100h`.
+- 3/3 `Update` calls use that same local receiver through vtable slot `+00ACh`.
+- At each site, the preceding instruction sequence loads the vtable pointer from the `var_19C` object reference and pushes that same reference as the COM `this` argument.
+- Every one of the 15 calls is followed by an annotated `__vbaHresultCheckObj` call.
+- The earlier handoff evidence records `var_30` → `var_19C` through `__vbaObjSetAddref` at `00489F65`.
+
+This closes the static receiver-variable continuity question across the three mutually exclusive paths: Collect and Update do not switch to different recovered local receiver variables. It does not prove runtime COM identity beyond the recovered reference flow, identify the underlying database row, or reveal field/Variant payloads. The validator records each callsite, vtable slot, receiver-load/push sites, and HRESULT-check site in the CI artifact.
+
 ## Shared opaque-call control-flow pattern across all seven procedures
 
 The recovered listing contains seven direct calls to the same still-unresolved target, `004D89D0`, one in each of the seven `Proc_8_*` procedures. The versioned validator now checks the repeated instruction skeleton at all seven sites without decoding the pushed string contents:
