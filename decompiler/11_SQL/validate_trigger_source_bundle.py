@@ -63,9 +63,9 @@ def main() -> None:
         original_names.add(name)
         path = original_dir / f"{name}.sql"
         raw = path.read_bytes()
-        digest = hashlib.sha256(raw).hexdigest()
+        text = raw.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
         assert digest == item["normalized_sha256"], f"normalized hash mismatch: {name}"
-        text = raw.decode("utf-8-sig")
         assert "USE dbBingo;" in text
         assert f"Original definition SHA256: {item['sha256']}" in text
         assert f"SET ANSI_NULLS {'ON' if item['uses_ansi_nulls'] else 'OFF'}" in text
