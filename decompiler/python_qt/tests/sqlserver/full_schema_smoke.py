@@ -462,6 +462,205 @@ def run_serialized_candidate_smoke():
     }
 
 
+def run_serialized_legacy_wrapper_smoke():
+    """Call the unchanged legacy procedure inside a test-only lock/transaction wrapper."""
+    setup = connect("dbBingo")
+    cur = setup.cursor()
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Programacao
+            (TipoRodada, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada, Fl_Estornada, Situacao)
+        VALUES (0, 0, 0, 0, 0);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """)
+    program_id = cur.fetchone()[0]
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Rodadas
+            (Dt_IniRodada, Cd_Rodada, Qt_Jogadores, Qt_Cartelas,
+             Qt_BolaMaxima, Qt_BolaSuperBingo, CartInicial, CartFinal,
+             Vl_Cartela, Vl_Linha, Vl_Bingo, Vl_Acumulado, Vl_SuperBingo,
+             Qt_BolasLinha, Qt_BolasBingo, StatusRodada, Vl_Serie, TipoSerie,
+             Qt_CartJogador, TipoRodada, Fl_Interrompida, ID_Programacao)
+        VALUES
+            (GETDATE(), 6, 1, 1, 90, 90, 1, 1,
+             1, 1, 1, 0, 0,
+             0, 0, 0, 1, 0, 1, 0, 0, ?);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, program_id)
+    round_id = int(cur.fetchone()[0])
+    ball_columns = ", ".join(f"Bola{i:02d}" for i in range(1, 17))
+    placeholders = ", ".join("?" for _ in range(16))
+    card_balls = [7, 8, *range(9, 23)]
+    cur.execute(f"""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Cartelas
+            ({ball_columns}, Sorteado, Qt_BolasLinha1, Qt_BolasLinha2,
+             Qt_BolasLinha3, Qt_BolasLinhaProvavel, Qt_LinhasFechadas,
+             Qt_BolasTotal, Cd_Jogador)
+        VALUES ({placeholders}, 0, 0, 0, 0, 0, 0, 0, 6);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, *card_balls)
+    card_id = int(cur.fetchone()[0])
+    cur.executemany(
+        "INSERT INTO dbo.IndiceBolas (Cd_Cartela, Num, Pos) VALUES (?, ?, ?)",
+        [(card_id, 7, 1), (card_id, 8, 2)],
+    )
+    setup.close()
+
+    resource = f"SorteioLegacyWrapper:Round:{round_id}"
+    first_lock_acquired = threading.Event()
+    second_lock_attempting = threading.Event()
+    release_first = threading.Event()
+    spids = {}
+    spids_lock = threading.Lock()
+
+    def worker(ball, hold_lock=False):
+        conn = connect("dbBingo")
+        try:
+            cursor = conn.cursor()
+            cursor.execute("SELECT @@SPID")
+            spid = int(cursor.fetchone()[0])
+            with spids_lock:
+                spids["first" if hold_lock else "second"] = spid
+            if not hold_lock:
+                second_lock_attempting.set()
+            cursor.execute("""
+                SET NOCOUNT ON;
+                DECLARE @lock_result int;
+                BEGIN TRANSACTION;
+                EXEC @lock_result = sys.sp_getapplock
+                    @Resource=?, @LockMode='Exclusive',
+                    @LockOwner='Transaction', @LockTimeout=15000;
+                IF @lock_result < 0
+                BEGIN
+                    ROLLBACK TRANSACTION;
+                    RAISERROR('legacy wrapper application lock acquisition failed', 16, 1);
+                END;
+                SELECT @lock_result;
+            """, resource)
+            lock_result = int(cursor.fetchone()[0])
+            if hold_lock:
+                first_lock_acquired.set()
+                if not release_first.wait(timeout=15):
+                    raise TimeoutError("legacy wrapper lock holder was not released")
+            cursor.execute("""
+                SET NOCOUNT ON;
+                DECLARE @Cd_Jogada int, @Qt_JogadoresParaBater int;
+                DECLARE @Cartela varchar(255), @FimRodada smallint;
+                EXEC dbo.sp_SORTEIO
+                    @Id_Rodada=?, @BolaSorteada=?, @Cancelar=0,
+                    @Cd_Jogada=@Cd_Jogada OUTPUT,
+                    @Qt_JogadoresParaBater=@Qt_JogadoresParaBater OUTPUT,
+                    @Cartela=@Cartela OUTPUT,
+                    @FimRodada=@FimRodada OUTPUT;
+                SELECT @Cd_Jogada, @Qt_JogadoresParaBater, @Cartela, @FimRodada;
+            """, round_id, ball)
+            row = cursor.fetchone()
+            output = {
+                "cd_jogada": row[0], "jogadores": row[1],
+                "cartela": row[2], "fim": row[3],
+            }
+            cursor.execute("COMMIT TRANSACTION")
+            return {
+                "spid": spid, "ball": ball, "application_lock_result": lock_result,
+                "procedure_output": output,
+            }
+        except Exception:
+            try:
+                cursor.execute("IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION")
+            except Exception:
+                conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=2)
+    first = executor.submit(worker, 7, True)
+    second = None
+    observer = None
+    blocked = []
+    try:
+        if not first_lock_acquired.wait(timeout=15):
+            raise RuntimeError("first legacy wrapper session did not acquire its application lock")
+        second = executor.submit(worker, 8, False)
+        if not second_lock_attempting.wait(timeout=15):
+            raise RuntimeError("second legacy wrapper session did not start its lock attempt")
+        observer = connect("dbBingo")
+        observer_cursor = observer.cursor()
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            with spids_lock:
+                second_spid = spids.get("second")
+                first_spid = spids.get("first")
+            if second_spid is not None:
+                observer_cursor.execute("""
+                    SELECT session_id, blocking_session_id, wait_type, wait_resource
+                    FROM sys.dm_exec_requests
+                    WHERE session_id=? AND wait_type LIKE 'LCK_M_%'
+                """, second_spid)
+                blocked = [
+                    {"spid": int(row[0]), "blocking_spid": int(row[1]),
+                     "wait_type": row[2], "wait_resource": row[3]}
+                    for row in observer_cursor.fetchall()
+                ]
+                if blocked and blocked[0]["blocking_spid"] == first_spid:
+                    break
+            time.sleep(0.05)
+    finally:
+        release_first.set()
+        if observer is not None:
+            observer.close()
+        try:
+            first_result = first.result(timeout=30)
+            second_result = second.result(timeout=30) if second is not None else None
+        finally:
+            executor.shutdown(wait=True, cancel_futures=True)
+
+    if not blocked or second_result is None:
+        raise RuntimeError(
+            f"legacy wrapper application lock did not produce the expected waiter: "
+            f"spids={spids}, blocked={blocked}, results={[first_result, second_result]}"
+        )
+    results = [first_result, second_result]
+    expected_output = {"cd_jogada": 0, "jogadores": -1, "cartela": "", "fim": 0}
+    if any(row["procedure_output"] != expected_output for row in results):
+        raise RuntimeError(f"serialized legacy wrapper outputs mismatch: {results}")
+    if sorted(row["application_lock_result"] for row in results) != [0, 1]:
+        raise RuntimeError(f"serialized legacy wrapper lock results mismatch: {results}")
+
+    verify = connect("dbBingo")
+    verify_cursor = verify.cursor()
+    verify_cursor.execute("""
+        SELECT BolaNum, COUNT(*), COUNT(DISTINCT BolaSorteada)
+        FROM dbo.BolasRodada
+        WHERE ID_Rodada=? AND Fl_Cancelada=0
+        GROUP BY BolaNum ORDER BY BolaNum
+    """, round_id)
+    sequence_groups = [list(row) for row in verify_cursor.fetchall()]
+    verify_cursor.execute(
+        "SELECT Sorteado, Qt_BolasLinha1 FROM dbo.Cartelas WHERE Cd_Cartela=?",
+        card_id,
+    )
+    card_state = list(verify_cursor.fetchone())
+    verify.close()
+    if sequence_groups != [[1, 1, 1], [2, 1, 1]]:
+        raise RuntimeError(f"serialized legacy wrapper still duplicated active sequence: {sequence_groups}")
+    if card_state != [3, 2]:
+        raise RuntimeError(f"serialized legacy wrapper card state mismatch: {card_state}")
+    return {
+        "fixture": "unchanged dbo.sp_SORTEIO invoked inside test-only transaction-owned applock wrapper",
+        "round_id": round_id,
+        "card_id": card_id,
+        "worker_results": results,
+        "blocked_second_session_before_release": blocked,
+        "active_sequence_groups": sequence_groups,
+        "card_state": card_state,
+        "legacy_procedure_modified": False,
+        "contract": "acquire exclusive per-round application lock before invoking dbo.sp_SORTEIO; retain through outer transaction commit",
+    }
+
+
 def main():
     raw = SCHEMA.read_bytes()
     git_blob_sha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
@@ -977,6 +1176,7 @@ def main():
 
     concurrency_smoke = run_concurrency_smoke()
     serialized_candidate_smoke = run_serialized_candidate_smoke()
+    serialized_legacy_wrapper_smoke = run_serialized_legacy_wrapper_smoke()
 
     report = {
         "database": "dbBingo",
@@ -1002,6 +1202,7 @@ def main():
         "winner_smoke": winner_smoke,
         "concurrency_smoke": concurrency_smoke,
         "serialized_candidate_smoke": serialized_candidate_smoke,
+        "serialized_legacy_wrapper_smoke": serialized_legacy_wrapper_smoke,
         "scope": (
             "Disposable SQL Server 2022 only. Views referencing dbVideoBingo or "
             "depending on skipped dbVideoBingo views are skipped; other local views "
