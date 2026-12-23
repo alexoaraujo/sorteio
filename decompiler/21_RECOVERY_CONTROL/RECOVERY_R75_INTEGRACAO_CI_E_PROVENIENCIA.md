@@ -194,7 +194,9 @@ O relatório [R65 — inventário de call frames](../40_FRM_SENHA_MES_RECOVERY/R
 
 ### 10.6 Schema completo em SQL Server descartável
 
-A primeira execução [51251097637](https://github.com/alexoaraujo/sorteio/actions/runs/51251097637) falhou antes de executar batches SQL porque o arquivo está em UTF-16 e o smoke tentava ler UTF-8. A segunda [51251255483](https://github.com/alexoaraujo/sorteio/actions/runs/51251255483) expôs um erro no próprio detector de BOM (bytes literais escapados incorretamente). O detector foi corrigido com `bytes.fromhex`; a terceira execução [51251439860](https://github.com/alexoaraujo/sorteio/actions/runs/51251439860) está na fila. O script contém 161 tabelas, 41 procedures e 8 views; o smoke pula os batches das views porque a base complementar `dbVideoBingo` não foi provisionada. Não tratar como restauração integral até validar objetos, dependências e colunas.
+As duas primeiras execuções falharam antes de executar batches SQL por problemas no decoder UTF-16; ambos foram corrigidos. A terceira [51251439860](https://github.com/alexoaraujo/sorteio/actions/runs/51251439860) passou em SQL Server 2022 descartável: **980/988 batches executados**, 8 batches de views deliberadamente pulados; 161 tabelas, 41 procedures, 2 rules e 4 user-defined types instalados. Todos os objetos obrigatórios foram encontrados: `Cartelas`, `BolasRodada`, `Programacao`, `sp_SORTEIO`, `sp_SORTEIO_Ganhadores` e `sp_FinalizaRodada`. O artefato [sorteio-full-dbBingo-schema-smoke](https://github.com/alexoaraujo/sorteio/actions/runs/51251439860/artifacts/17626754939), ID `17626754939`, também registra as colunas das três tabelas centrais.
+
+O teste ainda não é uma restauração integral: os 8 batches de views dependem da base complementar `dbVideoBingo`, não provisionada neste smoke. A próxima etapa é recuperar essa dependência ou identificar e instalar somente as views que não dependem dela, e então executar os writers contra fixtures sintéticas no schema completo.
 
 ## 11. Pendências após esta execução
 
