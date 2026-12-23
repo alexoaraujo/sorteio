@@ -91,3 +91,13 @@ ObjectInfo frmVBGuard 0040E73C, OptionalObjectInfo 0040E774, 10 ControlInfo em 0
 ## Revisão — TDB inputs, Habilitar e extender
 
 131 TypeInfos e 999 registros MSFT de tidate6/titime6/tinumb6, 331 funções principais. 59 novas associações nominais, 94/152 nomeadas; 58 pendentes (54 ID 8001000D, quatro 80011000). Habilitar 0049E0A0: 22 atribuições, quatro VT_BOOL de NOT(arg_C), 18 VT_BYREF|VT_BOOL de arg_C. 004BBFC0: cboProgramacao, VT_BOOL True. Enabled/SetFocus são hipóteses de extender sem ID exato comprovado. Manifesto 142, 132 abordados; oito evidências refinadas sem alteração de status. Bancada 45 BAS, oito classes, 22 suítes, 544 sites, 598 avaliações previstas. Sem compilação, execução VB6/PE, COM, SQL ou certificação. Exigir 598 PASS, TOTAL=598, FAILURES=0, RESULT=PASS, ausência de FAIL/ERROR/COUNT_MISMATCH. [Validação](VALIDACAO_TDB_INPUTS_EXTENDER.json).
+
+## Estado vigente do manifesto — 22/12/2026
+
+Esta seção prevalece sobre as contagens históricas anteriores (242, 314 e 443 avaliações) descritas em snapshots anteriores deste README. O manifesto atual MANIFESTO_TESTES.json contém 31 suítes, 1.416 assertion sites e 1.470 avaliações esperadas; a soma das contagens por suíte confere exatamente com 1.470.
+
+O projeto SorteioEquivalencia.vbp atualmente referencia 62 módulos BAS e oito classes. SorteioEquivalencia.consolidado.vbp é um VBP alternativo de 69 módulos BAS e oito classes; não substituir o VBP principal por esse candidato sem revisão específica.
+
+Estado de execução comprovado pelo manifesto: compiled=false, executed=false e original_equivalence_certified=0. As validações VALIDACAO_HARNESS.json (242), VALIDACAO_HARNESS_RECORDSET.json (314) e os registros históricos de 443 avaliações são snapshots de escopos anteriores; não representam a contagem atual do manifesto de 1.470.
+
+Gate ainda aberto: compilar a bancada com VB6 SP6 licenciado em Windows x86 isolado, confirmar as referências e dependências, executar as 31 suítes e registrar por caso PASS/FAIL/SKIP. Até esse gate ocorrer, 1.470 é uma quantidade planejada, não testes executados ou equivalência certificada. Não executar Sorteio.exe original, não conectar a banco real e preservar a autorização original.

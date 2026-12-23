@@ -1,0 +1,43 @@
+name: Python Qt domain tests
+on:
+  push:
+    branches:
+      - "codex/**"
+    paths:
+      - "python_qt/**"
+      - ".github/workflows/python-qt-tests.yml"
+  pull_request:
+    paths:
+      - "python_qt/**"
+      - ".github/workflows/python-qt-tests.yml"
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install pytest
+      - name: Compile Python package
+        run: python -m compileall -q python_qt
+      - run: python -m pytest python_qt/tests -q
+
+  qt-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libdbus-1-3 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xfixes0
+      - run: python -m pip install -r python_qt/requirements-qt.txt pytest
+      - name: Instantiate Qt window offscreen
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -c 'from PySide6.QtWidgets import QApplication; from python_qt.qt.programacao_window import ProgramacaoWindow; from python_qt.qt.active_x_widgets import BallPanelWidget, TicketWidget, TicketPalette; from python_qt.qt.sorteio_controls import SorteioControlsSurface; from python_qt.active_x_state import BallPanelState, TicketState; from python_qt.qt_timer_adapter import QtTimerAdapter; app=QApplication([]); w=ProgramacaoWindow(); assert not w.update_button.isEnabled(); assert w.table.rowCount()==0; panel=BallPanelWidget(BallPanelState()); assert len(panel.labels)==90; palette=TicketPalette("#111111","#FFFFC0","#000000","#FFFFFF","#FFFFFF","#008000","#000000","#FFFF00"); ticket=TicketWidget(palette,TicketState(numbers=tuple(f"{n:02d}" for n in range(1,16)),mask=15,title="Cartela 1")); assert len(ticket.cells)==15; assert ticket.labels[11].text()=="01"; surface=SorteioControlsSurface(ticket_palette=palette,dpi_x=96,dpi_y=96); assert surface.panel.geometry().x()==152; assert surface.ticket.geometry().y()==217; t=QtTimerAdapter(lambda:None,lambda:None,lambda:None,lambda:None); t.start("clock"); assert t.is_active("clock"); t.stop_all(); assert not t.is_active("clock"); t.shutdown(); print("Qt window, ActiveX widgets and timer smoke test OK")'
+      - name: Run ActiveX Qt widget tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest python_qt/tests/test_active_x_widgets.py python_qt/tests/test_sorteio_controls_surface.py python_qt/tests/test_sorteio_draw_controller.py -q
