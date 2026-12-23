@@ -66,26 +66,56 @@ def executable_sections(image):
 def candidate_field_writers(image):
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
     md.detail = True
-    hits = {0x28: [], 0xa0: []}
+    writes = {0x28: [], 0xa0: []}
+    references = {0x28: [], 0xa0: []}
+    write_mnemonics = {
+        "mov", "movabs", "movd", "movq", "movss", "movsd",
+        "add", "sub", "and", "or", "xor", "inc", "dec", "xchg",
+        "cmpxchg", "stosb", "stosw", "stosd", "stosq", "neg", "not",
+        "shl", "shr", "sar", "rol", "ror", "btc", "btr", "bts",
+    }
+    section_stats = []
+    total_instructions = 0
     for section in executable_sections(image):
+        section_count = 0
         for ins in md.disasm(section["raw"], section["va"]):
+            section_count += 1
             if not ins.operands:
                 continue
-            dst = ins.operands[0]
-            if dst.type != X86_OP_MEM or dst.access & cs.CS_AC_WRITE == 0:
-                continue
-            disp = dst.mem.disp & 0xffffffff
-            if disp not in hits:
-                continue
-            hits[disp].append({
-                "va": base.hx(ins.address),
-                "bytes": bytes(ins.bytes).hex(),
-                "mnemonic": ins.mnemonic,
-                "op_str": ins.op_str,
-                "section": section["name"],
-            })
-    return hits
-
+            for index, operand in enumerate(ins.operands):
+                if operand.type != X86_OP_MEM:
+                    continue
+                disp = operand.mem.disp & 0xffffffff
+                if disp not in references:
+                    continue
+                item = {
+                    "va": base.hx(ins.address),
+                    "bytes": bytes(ins.bytes).hex(),
+                    "mnemonic": ins.mnemonic,
+                    "op_str": ins.op_str,
+                    "operand_index": index,
+                    "section": section["name"],
+                }
+                references[disp].append(item)
+                if index == 0 and ins.mnemonic.lower() in write_mnemonics:
+                    writes[disp].append(item)
+        total_instructions += section_count
+        section_stats.append({
+            "name": section["name"],
+            "va": base.hx(section["va"]),
+            "raw_size": len(section["raw"]),
+            "linear_instruction_count": section_count,
+        })
+    return {
+        "writes": writes,
+        "references": references,
+        "sections": section_stats,
+        "linear_instruction_count": total_instructions,
+        "classification": (
+            "heuristic: operand 0 is memory and mnemonic is in the explicit "
+            "write-like set; every candidate requires CFG and receiver validation"
+        ),
+    }
 
 def audit(image, entry, end, budget=2048):
     cfg = v37.bounded_cfg_listing(image, entry, end, instruction_budget=budget)
@@ -148,9 +178,13 @@ def main():
             "66032196: EAX=[EDI+28h]; stores EAX in [EBX+74h]",
         ],
         "field_writer_candidates": {
-            "object_plus_28": writers[0x28],
-            "object_plus_A0": writers[0xa0],
-            "method": "linear disassembly of PE sections marked IMAGE_SCN_MEM_EXECUTE; candidates require CFG validation",
+            "object_plus_28": writers["writes"][0x28],
+            "object_plus_A0": writers["writes"][0xa0],
+            "references_plus_28": writers["references"][0x28],
+            "references_plus_A0": writers["references"][0xa0],
+            "sections": writers["sections"],
+            "linear_instruction_count": writers["linear_instruction_count"],
+            "classification": writers["classification"],
         },
         "scope": (
             "The parent-to-argument4-to-A0-to-28 read chain is statically anchored. "
