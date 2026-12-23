@@ -21,7 +21,7 @@ SOURCE_SIZE = 1_386_496
 TARGETS = {
     "receiver_653AB": 0x660653AB,
     "receiver_68595": 0x66068595,
-    "dispatch_cell_687A4": 0x660687A4,
+    "function_entry_687A4": 0x660687A4,
 }
 KNOWN_CALLER = 0x66059C7D
 KNOWN_653AB_CALL = 0x6605A047
@@ -271,8 +271,9 @@ def main():
     require(KNOWN_653AB_CALL in direct["receiver_653AB"], "known direct call to 660653AB")
     require(len(direct["receiver_68595"]) == 4, "four previously inventoried direct calls to 66068595")
 
-    pointer_sites = pointer_refs(img, TARGETS["dispatch_cell_687A4"])
-    operand_sites = operand_candidates(img, TARGETS["dispatch_cell_687A4"])
+    pointer_sites = pointer_refs(img, TARGETS["function_entry_687A4"])
+    require(img.read_raw(0x660687A4, 3) == bytes.fromhex("558BEC"), "660687A4 function prologue")
+    operand_sites = operand_candidates(img, TARGETS["function_entry_687A4"])
 
     target_cfgs = {
         "660653AB": cfg_report(img, TARGETS["receiver_653AB"], 0x180),
@@ -327,12 +328,14 @@ def main():
         "direct_call_sites": {
             name: [f"{site:08X}" for site in sites] for name, sites in direct.items()
         },
-        "dispatch_cell_687A4": {
+        "function_entry_687A4": {
+            "entry_bytes": img.read_raw(0x660687A4, 3).hex(),
             "raw_pointer_reference_count": len(pointer_sites),
             "raw_pointer_reference_sites": [f"{site:08X}" for site in pointer_sites],
             "possible_memory_operand_count": len(operand_sites),
             "possible_memory_operands": operand_sites,
             "instruction_boundary_and_reachability_proven": False,
+            "classification": "x86 function prologue PUSH EBP; MOV EBP,ESP; raw references are not yet classified as callsites or vtable entries",
         },
         "target_cfgs": target_cfgs,
         "known_owner_66059C7D": {
@@ -357,7 +360,8 @@ def main():
         "status": report["status"],
         "semantic_status": report["semantic_status"],
         "direct_call_sites": report["direct_call_sites"],
-        "dispatch_cell_687A4": {
+        "function_entry_687A4": {
+            "entry_bytes": img.read_raw(0x660687A4, 3).hex(),
             "raw_pointer_reference_count": len(pointer_sites),
             "possible_memory_operand_count": len(operand_sites),
         },
