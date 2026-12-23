@@ -75,3 +75,15 @@ Next safe structural work:
 1. Map the `On Error`/exception-handler edges and determine which failures can bypass an Update.
 2. Confirm the Recordset object identity at each Collect/Update path without decoding Variant payloads.
 3. Map the caller and type-coercion contract for `Proc_8_4_48F4B0` without calculating or publishing authorization strings.
+
+## VB6 error-flow inventory (structural only)
+
+A separate readback of the locally held 353,773-byte low-level `basSenhaMes.bas` dump (SHA-256 `92caed55e8045fa91b78a396617c31eb873f6d4ca52839caf03d56f2942a12be`) inventories procedure-level error helpers without extracting authorization values, Variant payloads, or credential-generation logic.
+
+- Seven procedures are present in this source dump; all seven register `__vbaOnError` once and contain two `__vbaResume` call sites.
+- The dump contains 79 `__vbaHresultCheckObj` call sites and one `__vbaEnd` call.
+- In `Proc_8_0_489B40`, the two Resume call sites are `0048D0E0` and `0048D0F1`, preceded by immediate pushes `FFFFFFFE` and `FFFFFFFF` respectively.
+- Two direct conditional branches in that procedure target the corresponding cleanup/error labels `0048D0D7` and `0048D0E8` (`0048CF47` and `0048CF54`).
+- `procedure-error-flow.csv` records per-procedure counts and addresses; `error-flow-summary.json` records the source identity and structural totals.
+
+These are control-flow/helper observations only. The runtime meaning of the Resume modes, error-state transitions, `On Error` target semantics, and COM failure behavior still require the missing VB6 runtime/exception-handler evidence. The report does not claim that all HRESULT failures are swallowed or that `On Error Resume Next` applies globally.
