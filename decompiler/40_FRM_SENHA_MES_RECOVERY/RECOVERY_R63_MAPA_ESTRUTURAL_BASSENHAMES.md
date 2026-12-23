@@ -115,3 +115,11 @@ A migração pode avançar independentemente da rotina de autorização, desde q
 ## 9. Resultado R63
 
 **Inventário estrutural integral concluído; equivalência funcional não declarada.** Os sete procedimentos e os três procedimentos/eventos do formulário foram catalogados, a divisão de responsabilidades foi documentada e os limites de reconstrução foram explicitados. Nenhum valor de autorização foi calculado ou publicado.
+
+## Continuidade dos inventários
+
+- [R64 — grafo de chamadas diretas](RECOVERY_R64_GRAFO_CHAMADAS_E_LIMITES.md)
+- [R65 — call frames e cleanup](RECOVERY_R65_CALLFRAME_INVENTORY.md)
+- [R67 — partição das 715 instruções CALL](RECOVERY_R67_CLASSIFICACAO_CALLS.md)
+
+Essas revisões ampliam o mapa estrutural sem inferir assinaturas VB6 nem implementar lógica de autorização.
