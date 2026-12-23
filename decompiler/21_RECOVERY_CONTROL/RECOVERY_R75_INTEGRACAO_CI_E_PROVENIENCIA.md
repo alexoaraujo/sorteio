@@ -207,7 +207,7 @@ O mesmo run executou com sucesso os writers versionados sobre uma fixture sinté
 
 Artefato [sorteio-full-dbBingo-schema-smoke](https://github.com/alexoaraujo/sorteio/actions/runs/51252416906/artifacts/17629660158), ID `17629660158`, inclui estado anterior/posterior, colunas e hashes do schema: Git blob `f3ca7b1728f383c63539e0b4f56a3e6453821072`, SHA-256 `58e9ad380095b5b29ccb3a1aec01b623346d472a49aed33c6ae2a2520516413d`.
 
-Isso valida os caminhos normais, cancelamento e finalização com dados sintéticos no schema versionado. Não testa os ramos de ganhadores, concorrência entre processos nem a versão implantada em produção.
+Isso valida os caminhos normais, cancelamento e finalização com dados sintéticos no schema versionado. Não testa os ramos de ganhadores, concorrência entre processos nem a versão implantada em produção. Uma nova revisão acrescentou fixtures para os ramos de prêmio Linha (StatusRodada 10) e Bingo (StatusRodada 11), incluindo as inserções em `GanhadoresRodada`, transição de jogada e zeragem do acumulado. A execução [51252915205](https://github.com/alexoaraujo/sorteio/actions/runs/51252915205) está na fila; os ramos só serão considerados validados se esse run passar.
 ## 11. Pendências após esta execução
 
 <badge color="success">Proveniência de 6605B680 resolvida</badge>
