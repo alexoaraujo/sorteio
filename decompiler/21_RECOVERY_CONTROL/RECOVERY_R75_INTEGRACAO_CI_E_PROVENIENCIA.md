@@ -123,7 +123,7 @@ O objetivo é obter evidência estática byte-backed complementar, não substitu
 
 ### 10.3 SQL Server descartável
 
-O run [51246986089](https://github.com/alexoaraujo/sorteio/actions/runs/51246986089) passou com **14/14 testes** em SQL Server 2022 Developer descartável:
+O run [51247207367](https://github.com/alexoaraujo/sorteio/actions/runs/51247207367) passou com **14/14 testes** em SQL Server 2022 Developer descartável:
 - nove caracterizações do SQL legado, incluindo sorteio, cancelamento repetido, reuso de ordinal, finalização por `sp_FinalizaRodada`, rollback em transação ambiente e erro pós-INSERT com efeitos já persistidos;
 - cinco testes do contrato-alvo sintético, cobrindo replay, colisão de payload, rollback, alocação concorrente e recuperação após resposta perdida.
 
