@@ -117,9 +117,14 @@ O log não estabelece a causa raiz nem prova cancelamento manual. A lacuna hist�
 
 A instrumentação foi incluída nos runs [51245555858](https://github.com/alexoaraujo/sorteio/actions/runs/51245555858) e [51245589707](https://github.com/alexoaraujo/sorteio/actions/runs/51245589707). Ambos terminaram com exit code 124 no limite de 620 segundos durante a autoanálise integral do DLL; os artefatos diagnósticos `17624959717` e `17627635386` contêm somente `analysis.log`, sem projeto final nem arquivos `target-owner*`. O log mostra import PE concluído e início de “ANALYZING all memory and code”, mas a análise integral não terminou; portanto, `RuntimeIndex.java` não chegou a produzir a prova de owner.
 
-A evidência de `[ESP+14h]` e dos quatro POPs sugere testar um prólogo de salvamento `push ebx; push ebp; push esi; push edi`, que explica o deslocamento de 0x14 após quatro registradores salvos e o endereço de retorno. Por isso foi criado `validate_v85.py`: procura essa sequência no intervalo executável anterior e só promove candidato se um CFG limitado alcançar `6605B680`. A workflow [v85 run 51247476682](https://github.com/alexoaraujo/sorteio/actions/runs/51247476682) e a execução atualizada [51247523809](https://github.com/alexoaraujo/sorteio/actions/runs/51247523809) estão em execução/fila. O resultado ainda não foi lido. Esta hipótese não prova, por si só, que o owner foi encontrado.
+A evidência v85 agora confirma o owner:
+- [run 51247654211](https://github.com/alexoaraujo/sorteio/actions/runs/51247654211) passou; foram encontrados 17 candidatos de prólogo de quatro registradores no intervalo analisado.
+- Exatamente um candidato tem CFG limitado alcançável até `6605B680`: entrada `6605B67C`, com cinco instruções no caminho: `PUSH EBX`, `PUSH EBP`, `PUSH ESI`, `PUSH EDI`, `MOV EDI,[ESP+14h]`.
+- O run [51247523809](https://github.com/alexoaraujo/sorteio/actions/runs/51247523809) também registrou uma referência de CALL direta para `6605B67C` no site `66059D10`.
 
-O objetivo é obter evidência estática byte-backed complementar, não substituir as revisões v81/v84 nem inferir identidade de objeto com `66068595`.
+Isso estabelece a função proprietária em `6605B67C` e a origem estrutural de `[ESP+14h]): depois dos quatro pushes, o slot é o primeiro argumento da chamada (o endereço de retorno ocupa `[ESP+10h])). O `RET 4` é coerente com a limpeza desse único argumento. O valor semântico efetivamente empilhado pelo caller `66059D10` ainda precisa ser lido; não nomear o objeto como o mesmo receiver de `66068595` até confirmar esse push.
+
+A análise integral Ghidra continua não concluída por timeout 620s; o resultado v85 é Capstone/CFG estático byte-backed e não depende do Ghidra. A probe v86 [run 51247850630](https://github.com/alexoaraujo/sorteio/actions/runs/51247850630) e a atualização [51247871368](https://github.com/alexoaraujo/sorteio/actions/runs/51247871368) buscam recuperar o contexto de caller e o argumento. O objetivo é complementar as revisões v81/v84, sem executar o binário.
 
 ### 10.3 SQL Server descartável
 
@@ -137,7 +142,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Aguardar e ler os artefatos v85; confirmar se algum prólogo `push ebx; push ebp; push esi; push edi` tem CFG alcançável até `6605B680`. Sem caminho alcançável, a entrada/owner permanece não comprovada.
+1. Ler a v86 para identificar o valor realmente empilhado em `66059D10`; só então avaliar se ele é o mesmo receiver visto em `66068595`.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
