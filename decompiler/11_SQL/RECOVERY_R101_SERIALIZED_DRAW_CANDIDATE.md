@@ -42,3 +42,11 @@ A separate Windows-authenticated SQLCMD run executed the same candidate lock con
 - Temporary test tables were dropped; a follow-up catalog check found zero matching tables.
 
 Reproducer: `run_sql2008r2_applock_candidate_smoke.ps1`. Result: `sql2008r2-applock-candidate-smoke.json`. This validates availability and behavior of the candidate synchronization pattern on the SQL Server 2008 R2 SP3 engine, but it still does not call or modify the legacy `sp_SORTEIO` procedure or establish full application equivalence.
+
+## Unchanged legacy procedure under a test-only transaction/application-lock wrapper
+
+The next SQL Server 2022 disposable run added a second, stronger fixture: two independent sessions call the unchanged versioned `dbo.sp_SORTEIO` procedure, but each call is enclosed by an outer transaction that acquires the same exclusive transaction-owned `sp_getapplock` resource for the round. The first session holds the lock while the second attempts acquisition; the DMV confirms the second session waits on `LCK_M_X` for the `APPLICATION` resource.
+
+Run `51362532788` passed. The first worker received application-lock result 0 and the second received 1 after waiting. Both legacy procedure outputs matched the no-winner fixture contract. Distinct balls 7 and 8 persisted as active `BolaNum` 1 and 2 (`[[1,1,1],[2,1,1]]`), and the card state was `[3,2]`. This demonstrates that the candidate wrapper serializes the actual versioned `sp_SORTEIO` writer in the disposable SQL Server 2022 schema.
+
+The wrapper is test-only: `sp_SORTEIO` was not changed. The versioned schema fixture does not install the original 31 triggers, so this is not yet a full trigger-side-effect integration proof. The SQL Server 2008 R2 SP3 run remains a primitive-level synthetic test; it did not invoke `sp_SORTEIO`. Artifact: `sorteio-full-dbBingo-schema-smoke`.
