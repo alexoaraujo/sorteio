@@ -263,6 +263,13 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
         if cur.description is not None:
             cur.fetchone()
 
+
+    def execute_finalize(self, connection=None):
+        cur = (connection or self.conn).cursor()
+        cur.execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=1")
+        while cur.nextset():
+            pass
+
     def scalar(self, sql, *params, connection=None):
         conn = connection or self.conn
         return conn.cursor().execute(sql, *params).fetchone()[0]
@@ -334,7 +341,7 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
 
 
     def test_finalize_procedure_updates_round_program_and_pending_plays(self):
-        self.conn.cursor().execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=1")
+        self.execute_finalize()
         self.assertEqual(
             self.scalar("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE Cd_Jogada=10"),
             -1,
@@ -349,9 +356,8 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
         self.assertEqual(self.scalar("SELECT Situacao FROM dbo.Programacao WHERE ID_Programacao=1"), 4)
 
     def test_finalize_state_can_be_reapplied_but_has_no_operation_ledger(self):
-        cur = self.conn.cursor()
-        cur.execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=1")
-        cur.execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=1")
+        self.execute_finalize()
+        self.execute_finalize()
         self.assertEqual(self.scalar("SELECT Situacao FROM dbo.Programacao WHERE ID_Programacao=1"), 4)
         self.assertEqual(
             self.scalar("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE Cd_Jogada=10"),
@@ -362,7 +368,7 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
     def test_finalize_procedure_respects_ambient_rollback(self):
         conn = connect("SorteioContractTests", autocommit=False)
         try:
-            conn.cursor().execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=1")
+            self.execute_finalize(connection=conn)
             conn.rollback()
         finally:
             conn.close()
