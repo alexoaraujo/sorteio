@@ -4,7 +4,7 @@ on:
     branches: [integration/p0-descriptor-clean-20261222]
     paths:
       - 'decompiler/47_P0_DESCRIPTOR_CALLBACK/**'
-      - '.github/workflows/73-sorteio-descriptor-provenance-v84.yml'
+      - '.github/workflows/73-sorteio-descriptor-provenance-v83.yml'
   pull_request:
     branches: [decompiler]
     paths:
@@ -28,10 +28,10 @@ jobs:
       - name: Recover stack-owning entry context and static references
         run: |
           mkdir -p "$RUNNER_TEMP/descriptor-v84"
-          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v84.py --out "$RUNNER_TEMP/descriptor-v83"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v84.py --out "$RUNNER_TEMP/descriptor-v84"
       - uses: actions/upload-artifact@v7.0.2
         with:
-          name: sorteio-descriptor-provenance-v83
-          path: ${{ runner.temp }}/descriptor-v83/
+          name: sorteio-descriptor-provenance-v84
+          path: ${{ runner.temp }}/descriptor-v84/
           retention-days: 7
           if-no-files-found: error
