@@ -49,9 +49,15 @@ def main():
     cur = conn.cursor()
     executed = 0
     skipped_views = []
+    executed_views = []
     for index, batch in enumerate(batches, 1):
-        if re.search(r"\b(?:CREATE|ALTER)\s+(?:OR\s+ALTER\s+)?VIEW\b", batch, re.I):
-            skipped_views.append(index)
+        view_match = re.search(
+            r"\b(?:CREATE|ALTER)\s+(?:OR\s+ALTER\s+)?VIEW\s+\[?([^\s\].]+)\]?\.\[?([^\s\]]+)\]?",
+            batch,
+            re.I,
+        )
+        if view_match and re.search(r"\bdbVideoBingo\b", batch, re.I):
+            skipped_views.append({"batch": index, "view": view_match.group(2)})
             continue
         try:
             cur.execute(batch)
