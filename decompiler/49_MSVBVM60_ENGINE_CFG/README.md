@@ -99,3 +99,11 @@ A byte-independent follow-on audit now records a conservative per-entry structur
 - `handler-fingerprints.py` regenerates `handler-fingerprints.csv` and `handler-fingerprints-summary.json` from the existing graph and handler preview JSON.
 
 The mnemonic and memory-operation counts are structural descriptors only. They are not names for opcodes, and shared tails or the absence of a direct successor must not be interpreted as a complete handler boundary. Calls remain un-followed; indirect exits remain unresolved.
+
+## Direct/indirect call target inventory
+
+A byte-locked static pass over the engine graph records 140 call instructions: 115 direct calls to 49 unique destinations and 25 indirect calls. The direct destinations split into 18 inside the `ENGINE` address interval and 31 outside it. Six of the outside targets begin with an absolute indirect-jump thunk pattern; the other outside targets are executable code in the same PE image. This is a structural classification only, not an import-name resolution or function-boundary claim.
+
+The 25 indirect calls comprise 10 register-indirect `call eax` sites and 15 memory-indirect sites (`[eax]`, `[eax+4]`, `[eax+8]`). Their targets remain unresolved. The eight indirect exits comprise five indexed jump-table forms, one absolute-memory jump, and two register jumps (`jmp ecx`, `jmp edi`).
+
+`engine_call_target_audit.py` validates the exact original DLL size, SHA-256 and Git blob ID, consumes the generated CFG, and emits three inventories: `direct-call-targets.csv`, `indirect-call-sites.csv`, and `indirect-exit-sites.csv`. It linearly disassembles destination bytes for triage but does not infer function boundaries, COM interfaces, import names, or opcode semantics. The pass was repeated with byte-identical summary and direct-target CSV outputs.

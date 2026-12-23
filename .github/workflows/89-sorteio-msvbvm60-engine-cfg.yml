@@ -25,6 +25,14 @@ jobs:
         run: python decompiler/49_MSVBVM60_ENGINE_CFG/engine_cfg_audit.py --out "$RUNNER_TEMP/msvbvm60-engine-cfg"
       - name: Build conservative per-handler structural fingerprints
         run: python decompiler/49_MSVBVM60_ENGINE_CFG/handler_fingerprints.py --graph "$RUNNER_TEMP/msvbvm60-engine-cfg/engine-dispatch-cfg.json" --handlers "$RUNNER_TEMP/msvbvm60-engine-cfg/opcode-handlers.json" --out "$RUNNER_TEMP/msvbvm60-handler-fingerprints"
+      - name: Inventory direct and indirect engine call targets
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/engine_call_target_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --graph "$RUNNER_TEMP/msvbvm60-engine-cfg/engine-dispatch-cfg.json" --out "$RUNNER_TEMP/msvbvm60-call-targets"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-msvbvm60-call-target-inventory
+          path: ${{ runner.temp }}/msvbvm60-call-targets/
+          retention-days: 30
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: sorteio-msvbvm60-handler-fingerprints

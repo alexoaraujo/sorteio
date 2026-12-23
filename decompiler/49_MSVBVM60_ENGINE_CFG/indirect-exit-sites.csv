@@ -1,0 +1,9 @@
+site,instruction,operand_form
+6610394C,jmp dword ptr [eax*4 + 0x660fe930],dword ptr [eax*4 + 0x660fe930]
+660FD504,jmp dword ptr [eax*4 + 0x660fe530],dword ptr [eax*4 + 0x660fe530]
+660FD4F8,jmp dword ptr [eax*4 + 0x660fe130],dword ptr [eax*4 + 0x660fe130]
+660FD4EC,jmp dword ptr [eax*4 + 0x660fdd30],dword ptr [eax*4 + 0x660fdd30]
+660FD4E0,jmp dword ptr [eax*4 + 0x660fd930],dword ptr [eax*4 + 0x660fd930]
+66101671,jmp dword ptr [0x6610f984],dword ptr [0x6610f984]
+66101D11,jmp edi,edi
+660FD403,jmp ecx,ecx

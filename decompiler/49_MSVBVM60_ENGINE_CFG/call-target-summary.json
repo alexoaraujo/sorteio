@@ -1,0 +1,40 @@
+{
+  "status": "PASS_STATIC_CALL_TARGET_INVENTORY",
+  "semantic_status": "STRUCTURAL_ONLY_NO_OPCODE_OR_COM_SEMANTICS_ASSIGNED",
+  "source": {
+    "size": 1386496,
+    "sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+    "git_blob_sha1": "794c35890febf980e4d86402a72bb58d83139110"
+  },
+  "engine_range": [
+    "660FD000",
+    "66109DF5"
+  ],
+  "graph_call_records": 140,
+  "direct_call_sites": 115,
+  "direct_unique_targets": 49,
+  "direct_targets_inside_engine_range": 18,
+  "direct_targets_outside_engine_range": 31,
+  "direct_targets_matching_graph_instruction_nodes": 0,
+  "absolute_indirect_jump_thunk_candidates": 6,
+  "indirect_call_sites": 25,
+  "indirect_call_operand_forms": {
+    "dword ptr [eax + 4]": 1,
+    "dword ptr [eax + 8]": 2,
+    "dword ptr [eax]": 12,
+    "eax": 10
+  },
+  "indirect_exit_sites": 8,
+  "indirect_exit_operand_forms": {
+    "dword ptr [0x6610f984]": 1,
+    "dword ptr [eax*4 + 0x660fd930]": 1,
+    "dword ptr [eax*4 + 0x660fdd30]": 1,
+    "dword ptr [eax*4 + 0x660fe130]": 1,
+    "dword ptr [eax*4 + 0x660fe530]": 1,
+    "dword ptr [eax*4 + 0x660fe930]": 1,
+    "ecx": 1,
+    "edi": 1
+  },
+  "graph_instruction_count": 2647,
+  "scope": "Direct call target bytes are linearly decoded for inventory only; no function boundaries, import names, COM interfaces, opcode meanings, or runtime reachability are inferred. Indirect calls are not resolved."
+}

@@ -1,0 +1,26 @@
+site,instruction,operand_form,preceding_instructions
+660FD3B7,call eax,eax,"or eax, eax | nop | je 0x66102c6c | cmp byte ptr [0x6610f170], 0 | jne 0x66102c7a"
+6610287A,call dword ptr [eax + 8],dword ptr [eax + 8],"mov eax, dword ptr [ebx + ebp] | or eax, eax | je 0x66102884 | push eax | mov eax, dword ptr [eax]"
+66102E32,call dword ptr [eax],dword ptr [eax],"movzx eax, word ptr [esi] | push ebx | cmp byte ptr [0x6610f170], 0 | jne 0x66102e44 | add eax, dword ptr [ebx]"
+66102EBC,call dword ptr [eax],dword ptr [eax],"movzx eax, word ptr [esi] | push ebx | cmp byte ptr [0x6610f170], 0 | jne 0x66102ecd | add eax, dword ptr [ebx]"
+66102EFF,call dword ptr [eax],dword ptr [eax],"movzx eax, word ptr [esi] | push ebx | cmp byte ptr [0x6610f170], 0 | jne 0x66102f10 | add eax, dword ptr [ebx]"
+66103015,call dword ptr [eax],dword ptr [eax],"movzx eax, word ptr [esi] | push ebx | cmp byte ptr [0x6610f170], 0 | jne 0x66103027 | add eax, dword ptr [ebx]"
+66102FB2,call dword ptr [eax],dword ptr [eax],"movzx eax, word ptr [esi] | push ebx | cmp byte ptr [0x6610f170], 0 | jne 0x66102fc3 | add eax, dword ptr [ebx]"
+66102F40,call dword ptr [eax],dword ptr [eax],"push ecx | mov edi, eax | cmp byte ptr [0x6610f170], 0 | jne 0x66102f62 | add eax, dword ptr [ecx]"
+66102C3C,call eax,eax,"push edx | call 0x66078173 | pop ecx | cmp byte ptr [0x6610f170], 0 | jne 0x66102c54"
+660FD379,call eax,eax,"or eax, eax | nop | je 0x66102b23 | cmp byte ptr [0x6610f170], 0 | jne 0x66102b31"
+66102A50,call eax,eax,"push edx | call 0x66078173 | pop ecx | cmp byte ptr [0x6610f170], 0 | jne 0x66102a75"
+66102AC4,call eax,eax,"push edx | call 0x66078173 | pop ecx | cmp byte ptr [0x6610f170], 0 | jne 0x66102ae5"
+66102AF1,call eax,eax,push esp | push ecx | push dword ptr [ebp - 0x50] | call 0x660cf016 | popal
+66102A81,call eax,eax,push esp | push ecx | push dword ptr [ebp - 0x50] | call 0x660cf016 | popal
+66102B3D,call eax,eax,push esp | push ecx | push dword ptr [ebp - 0x50] | call 0x660cf016 | popal
+66102C60,call eax,eax,push esp | push ecx | push dword ptr [ebp - 0x50] | call 0x660cf016 | popal
+66102F6E,call dword ptr [eax],dword ptr [eax],"push eax | push ecx | call 0x660cf0bd | popal | add eax, dword ptr [ecx]"
+66102FCF,call dword ptr [eax],dword ptr [eax],"push eax | push ebx | call 0x660cf0bd | popal | add eax, dword ptr [ebx]"
+66103033,call dword ptr [eax],dword ptr [eax],"push eax | push ebx | call 0x660cf0bd | popal | add eax, dword ptr [ebx]"
+66102F1C,call dword ptr [eax],dword ptr [eax],"push eax | push ebx | call 0x660cf0bd | popal | add eax, dword ptr [ebx]"
+66102ED9,call dword ptr [eax],dword ptr [eax],"push eax | push ebx | call 0x660cf0bd | popal | add eax, dword ptr [ebx]"
+66102E50,call dword ptr [eax],dword ptr [eax],"push eax | push ebx | call 0x660cf0bd | popal | add eax, dword ptr [ebx]"
+66102C86,call eax,eax,push esp | push ecx | push dword ptr [ebp - 0x50] | call 0x660cf016 | popal
+660FEB02,call dword ptr [eax + 8],dword ptr [eax + 8],"test dword ptr [ebp - 0x48], 0x8000 | je 0x660feb05 | mov ebx, dword ptr [ebp + 8] | push ebx | mov eax, dword ptr [ebx]"
+660FEB4C,call dword ptr [eax + 4],dword ptr [eax + 4],"jmp 0x660feaf2 | mov dword ptr [ebp - 0x48], eax | mov eax, dword ptr [ebp + 8] | push eax | mov eax, dword ptr [eax]"
