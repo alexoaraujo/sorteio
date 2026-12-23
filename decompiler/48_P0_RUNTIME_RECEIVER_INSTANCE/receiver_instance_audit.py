@@ -28,7 +28,7 @@ KNOWN_653AB_CALL = 0x6605A047
 
 
 def blob_sha(data):
-    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 
 def executable_sections(img):
@@ -238,7 +238,7 @@ def main():
         },
         "safety": "Static PE bytes only. No EXE/DLL/COM execution and no memory dump.",
     }
-    (out / "receiver-instance.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    (out / "receiver-instance.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (out / "summary.json").write_text(json.dumps({
         "status": report["status"],
         "semantic_status": report["semantic_status"],
@@ -251,7 +251,7 @@ def main():
             name: item["field_30_accesses"] for name, item in target_cfgs.items()
         },
         "receiver_identity_confirmed": False,
-    }, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report["receiver_identity"], indent=2))
 
 
