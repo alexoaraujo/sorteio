@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Install the versioned dbBingo schema into a disposable SQL Server and inventory it."""
+import concurrent.futures
 import hashlib
 import json
 import os
 import pathlib
 import re
+import threading
+import time
 import pyodbc
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
@@ -29,6 +32,183 @@ def split_batches(source):
         for batch in re.split(r"(?im)^\s*GO\s*(?:--.*)?$", source)
         if batch.strip()
     ]
+
+
+def run_concurrency_smoke():
+    """Reproduce the legacy duplicate BolaNum race with two independent sessions."""
+    setup = connect("dbBingo")
+    cur = setup.cursor()
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Programacao
+            (TipoRodada, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada, Fl_Estornada, Situacao)
+        VALUES (0, 0, 0, 0, 0);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """)
+    program_id = cur.fetchone()[0]
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Rodadas
+            (Dt_IniRodada, Cd_Rodada, Qt_Jogadores, Qt_Cartelas,
+             Qt_BolaMaxima, Qt_BolaSuperBingo, CartInicial, CartFinal,
+             Vl_Cartela, Vl_Linha, Vl_Bingo, Vl_Acumulado, Vl_SuperBingo,
+             Qt_BolasLinha, Qt_BolasBingo, StatusRodada, Vl_Serie, TipoSerie,
+             Qt_CartJogador, TipoRodada, Fl_Interrompida, ID_Programacao)
+        VALUES
+            (GETDATE(), 4, 1, 1, 90, 90, 1, 1,
+             1, 1, 1, 0, 0,
+             0, 0, 0, 1, 0, 1, 0, 0, ?);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, program_id)
+    round_id = cur.fetchone()[0]
+    ball_columns = ", ".join(f"Bola{i:02d}" for i in range(1, 17))
+    placeholders = ", ".join("?" for _ in range(16))
+    card_balls = [7, 8, *range(9, 23)]
+    cur.execute(f"""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Cartelas
+            ({ball_columns}, Sorteado, Qt_BolasLinha1, Qt_BolasLinha2,
+             Qt_BolasLinha3, Qt_BolasLinhaProvavel, Qt_LinhasFechadas,
+             Qt_BolasTotal, Cd_Jogador)
+        VALUES ({placeholders}, 0, 0, 0, 0, 0, 0, 0, 4);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, *card_balls)
+    card_id = cur.fetchone()[0]
+    cur.executemany(
+        "INSERT INTO dbo.IndiceBolas (Cd_Cartela, Num, Pos) VALUES (?, ?, ?)",
+        [(card_id, 7, 1), (card_id, 8, 2)],
+    )
+    setup.close()
+
+    blocker = connect("dbBingo")
+    blocker.autocommit = False
+    blocker_cursor = blocker.cursor()
+    blocker_cursor.execute("BEGIN TRANSACTION")
+    blocker_cursor.execute(
+        "SELECT Cd_Cartela FROM dbo.Cartelas WITH (XLOCK, ROWLOCK, HOLDLOCK) WHERE Cd_Cartela=?",
+        card_id,
+    )
+    if blocker_cursor.fetchone() is None:
+        blocker.rollback()
+        blocker.close()
+        raise RuntimeError("concurrency fixture card was not found for blocker lock")
+
+    barrier = threading.Barrier(3)
+    spids = []
+    spids_lock = threading.Lock()
+
+    def draw_worker(ball):
+        conn = connect("dbBingo")
+        try:
+            cursor = conn.cursor()
+            cursor.execute("SELECT @@SPID")
+            spid = int(cursor.fetchone()[0])
+            with spids_lock:
+                spids.append(spid)
+            barrier.wait(timeout=15)
+            cursor.execute("""
+                SET NOCOUNT ON;
+                DECLARE @Cd_Jogada int, @Qt_JogadoresParaBater int;
+                DECLARE @Cartela varchar(255), @FimRodada smallint;
+                EXEC dbo.sp_SORTEIO
+                    @Id_Rodada=?, @BolaSorteada=?, @Cancelar=0,
+                    @Cd_Jogada=@Cd_Jogada OUTPUT,
+                    @Qt_JogadoresParaBater=@Qt_JogadoresParaBater OUTPUT,
+                    @Cartela=@Cartela OUTPUT,
+                    @FimRodada=@FimRodada OUTPUT;
+                SELECT @Cd_Jogada, @Qt_JogadoresParaBater, @Cartela, @FimRodada;
+            """, round_id, ball)
+            row = cursor.fetchone()
+            return {
+                "spid": spid, "ball": ball, "cd_jogada": row[0],
+                "jogadores": row[1], "cartela": row[2], "fim": row[3],
+            }
+        finally:
+            conn.close()
+
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=2)
+    futures = []
+    observer = None
+    released = False
+    try:
+        futures = [executor.submit(draw_worker, 7), executor.submit(draw_worker, 8)]
+        barrier.wait(timeout=15)
+        deadline = time.monotonic() + 20
+        observer = connect("dbBingo")
+        observer_cursor = observer.cursor()
+        blocked = []
+        while time.monotonic() < deadline:
+            if len(spids) == 2:
+                observer_cursor.execute("""
+                    SELECT session_id, blocking_session_id, wait_type, wait_resource
+                    FROM sys.dm_exec_requests
+                    WHERE session_id IN (?, ?) AND wait_type LIKE 'LCK_M_%'
+                    ORDER BY session_id
+                """, *spids)
+                blocked = [
+                    {"spid": int(row[0]), "blocking_spid": int(row[1]),
+                     "wait_type": row[2], "wait_resource": row[3]}
+                    for row in observer_cursor.fetchall()
+                ]
+                if len(blocked) == 2:
+                    break
+            time.sleep(0.05)
+        if len(blocked) != 2:
+            raise RuntimeError(
+                f"both draw sessions did not reach lock wait; spids={spids}, blocked={blocked}"
+            )
+    finally:
+        blocker.rollback()
+        released = True
+
+    try:
+        results = [future.result(timeout=30) for future in futures]
+    finally:
+        executor.shutdown(wait=True, cancel_futures=True)
+        if observer is not None:
+            observer.close()
+        if not released:
+            blocker.rollback()
+        blocker.close()
+
+    if any(
+        (row["cd_jogada"], row["jogadores"], row["cartela"], row["fim"])
+        != (0, -1, "", 0)
+        for row in results
+    ):
+        raise RuntimeError(f"concurrent legacy draw outputs mismatch: {results}")
+
+    verify = connect("dbBingo")
+    verify_cursor = verify.cursor()
+    verify_cursor.execute("""
+        SELECT BolaNum, COUNT(*), COUNT(DISTINCT BolaSorteada)
+        FROM dbo.BolasRodada
+        WHERE ID_Rodada=? AND Fl_Cancelada=0
+        GROUP BY BolaNum ORDER BY BolaNum
+    """, round_id)
+    sequence_groups = [list(row) for row in verify_cursor.fetchall()]
+    verify_cursor.execute(
+        "SELECT Sorteado, Qt_BolasLinha1 FROM dbo.Cartelas WHERE Cd_Cartela=?",
+        card_id,
+    )
+    card_state = list(verify_cursor.fetchone())
+    verify.close()
+    if sequence_groups != [[1, 2, 2]]:
+        raise RuntimeError(
+            f"expected two distinct active balls with duplicated BolaNum=1; got {sequence_groups}"
+        )
+    if card_state != [3, 2]:
+        raise RuntimeError(f"concurrent card state mismatch: {card_state}")
+    return {
+        "fixture": "one synthetic round/card; two independent sessions; blocker X-lock released after both wait",
+        "round_id": round_id,
+        "card_id": card_id,
+        "worker_results": results,
+        "blocked_sessions_before_release": blocked,
+        "active_sequence_groups": sequence_groups,
+        "card_state": card_state,
+        "observed_duplicate_bola_num": 1,
+    }
 
 
 def main():
@@ -544,6 +724,8 @@ def main():
     if finalized_program_status != 4 or finalized_at is None or finalized_play_status != -1:
         raise RuntimeError(f"sp_FinalizaRodada fixture failed: {procedure_smoke}")
 
+    concurrency_smoke = run_concurrency_smoke()
+
     report = {
         "database": "dbBingo",
         "schema_source": "decompiler/SQL/scripts/schema_dbBingo_2004.sql",
@@ -566,6 +748,7 @@ def main():
         "unique_sequence_indexes": unique_sequence_indexes,
         "procedure_smoke": procedure_smoke,
         "winner_smoke": winner_smoke,
+        "concurrency_smoke": concurrency_smoke,
         "scope": (
             "Disposable SQL Server 2022 only. Views referencing dbVideoBingo or "
             "depending on skipped dbVideoBingo views are skipped; other local views "
