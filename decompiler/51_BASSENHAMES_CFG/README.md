@@ -41,6 +41,22 @@ The shortest entry-to-Update paths show these branch outcomes:
 
 The branch outcomes are structural path facts only; the parser does not infer the business meaning of the tested conditions.
 
+## Shared COM receiver and HRESULT handling
+
+The local dump also confirms one shared object-reference handoff before the three branches:
+
+- `00489F5A`: load the existing object reference from `var_30`.
+- `00489F5D`: push that reference.
+- `00489F5E`: take the address of `var_19C`.
+- `00489F65`: call `__vbaObjSetAddref`.
+
+Each of the three Update callsites uses the same local receiver variable `var_19C` and the same vtable slot `+0ACh`:
+- `0048B406` → HRESULT helper at `0048B435`.
+- `0048C233` → HRESULT helper at `0048C262`.
+- `0048CE64` → HRESULT helper at `0048CE93`.
+
+Each path checks the result through `__vbaHresultCheckObj`. The ADO vtable map identifies slot `+0ACh` as `Recordset15.Update`. This establishes a common COM receiver reference across the mutually exclusive paths; it does not reveal or reconstruct the values assigned to `ULTIMO`.
+
 ## Result
 
 - All 12 Collect callsites: present, reachable, grouped in three sequential chains.
