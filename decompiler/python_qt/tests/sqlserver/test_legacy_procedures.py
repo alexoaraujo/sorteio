@@ -107,7 +107,9 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
                 Vl_Acumulado money NULL,
                 Vl_Linha money NULL,
                 Qt_BolasBingo int NULL,
-                Qt_BolasLinha int NULL
+                Qt_BolasLinha int NULL,
+                ID_Programacao int NULL,
+                Dt_FimRodada datetime NULL
             );
             CREATE TABLE dbo.Cartelas(
                 Cd_Cartela int NOT NULL PRIMARY KEY,
@@ -144,10 +146,12 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
             CREATE TABLE dbo.Rodada_Jogadas(
                 ID_Rodada int, Fl_Jogou int, Cd_Jogada int, Ordem int
             );
+            CREATE TABLE dbo.Programacao(ID_Programacao int PRIMARY KEY, Situacao int NULL);
         """)
         for filename in (
             "dbo.sp_SORTEIO_Ganhadores.StoredProcedure.sql",
             "dbo.sp_SORTEIO.StoredProcedure.sql",
+            "dbo.sp_FinalizaRodada.StoredProcedure.sql",
         ):
             source = read_sql_source(SQL / filename)
             for batch in batches(source):
@@ -229,8 +233,10 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
     def setUp(self):
         cur = self.conn.cursor()
         cur.execute("IF OBJECT_ID('dbo.trg_test_fail_insert','TR') IS NOT NULL DROP TRIGGER dbo.trg_test_fail_insert;")
-        cur.execute("DELETE FROM dbo.BolasRodada; DELETE FROM dbo.IndiceBolas; DELETE FROM dbo.Cartelas; DELETE FROM dbo.Rodadas;")
-        cur.execute("INSERT dbo.Rodadas(ID_Rodada,StatusRodada,Qt_BolaMaxima) VALUES(1,0,75);")
+        cur.execute("DELETE FROM dbo.BolasRodada; DELETE FROM dbo.IndiceBolas; DELETE FROM dbo.Cartelas; DELETE FROM dbo.Rodada_Jogadas; DELETE FROM dbo.Programacao; DELETE FROM dbo.Rodadas;")
+        cur.execute("INSERT dbo.Programacao(ID_Programacao,Situacao) VALUES(1,0);")
+        cur.execute("INSERT dbo.Rodadas(ID_Rodada,StatusRodada,Qt_BolaMaxima,ID_Programacao) VALUES(1,0,75,1);")
+        cur.execute("INSERT dbo.Rodada_Jogadas(ID_Rodada,Fl_Jogou,Cd_Jogada,Ordem) VALUES(1,0,10,1),(1,0,255,2);")
         cur.execute("""
             INSERT dbo.Cartelas(
                 Cd_Cartela,Cd_Jogador,Sorteado,Qt_BolasLinha1,Qt_BolasLinha2,
@@ -326,6 +332,43 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
         self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.BolasRodada"), 1)
 
 
+
+    def test_finalize_procedure_updates_round_program_and_pending_plays(self):
+        self.conn.cursor().execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=1")
+        self.assertEqual(
+            self.scalar("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE Cd_Jogada=10"),
+            -1,
+        )
+        self.assertEqual(
+            self.scalar("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE Cd_Jogada=255"),
+            0,
+        )
+        self.assertIsNotNone(
+            self.conn.cursor().execute("SELECT Dt_FimRodada FROM dbo.Rodadas WHERE ID_Rodada=1").fetchone()[0]
+        )
+        self.assertEqual(self.scalar("SELECT Situacao FROM dbo.Programacao WHERE ID_Programacao=1"), 4)
+
+    def test_finalize_state_can_be_reapplied_but_has_no_operation_ledger(self):
+        cur = self.conn.cursor()
+        cur.execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=1")
+        cur.execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=1")
+        self.assertEqual(self.scalar("SELECT Situacao FROM dbo.Programacao WHERE ID_Programacao=1"), 4)
+        self.assertEqual(
+            self.scalar("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE Cd_Jogada=10"),
+            -1,
+        )
+        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.Rodada_Jogadas WHERE ID_Rodada=1 AND Fl_Jogou=-1 AND Cd_Jogada<>255"), 1)
+
+    def test_finalize_procedure_respects_ambient_rollback(self):
+        conn = connect("SorteioContractTests", autocommit=False)
+        try:
+            conn.cursor().execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=1")
+            conn.rollback()
+        finally:
+            conn.close()
+        self.assertEqual(self.scalar("SELECT Situacao FROM dbo.Programacao WHERE ID_Programacao=1"), 0)
+        self.assertEqual(self.scalar("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE Cd_Jogada=10"), 0)
+        self.assertIsNone(self.conn.cursor().execute("SELECT Dt_FimRodada FROM dbo.Rodadas WHERE ID_Rodada=1").fetchone()[0])
 
     def reset_target_contract(self):
         cur = self.conn.cursor()
