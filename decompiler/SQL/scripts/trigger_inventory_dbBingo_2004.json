@@ -9,7 +9,7 @@
     "tr_NovaRodada",
     "tr_Qt_BolasTotal"
   ],
-  "review_policy": "Only four draw-relevant triggers without credential-keyword or external-database flags are included as SQL source. Other trigger definitions remain in local evidence pending separate dependency and sensitive-literal review.",
+  "review_policy": "All 31 source definitions are preserved. Six definitions reference external dbVideoBingo objects and require that dependency for runtime testing. Four definitions contain credential-related keywords only as identifiers; no credential or connection-string string literals were found. Only the four core round/card triggers are included in the tested draw subset installer.",
   "triggers": [
     {
       "name": "tr_AtualizaAssociado",
@@ -26,7 +26,16 @@
       "review_flags": [
         "external_reference"
       ],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "77bd5a27de3e23c2ff007123b7d9dc410170631c12ef11abf5aa4d384beea5d2",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_AtualizaVendidas",
@@ -43,7 +52,17 @@
       "review_flags": [
         "credential_keyword"
       ],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "4daf80babd4494216a07f91eb99fe8340af3527db33497167a29b0d134a3cf43",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": [
+        "cartelas",
+        "rodadas"
+      ]
     },
     {
       "name": "tr_BonificaAmigo",
@@ -58,7 +77,14 @@
       "definition_size": 1060,
       "sha256": "9142962A238471BD53DB604807CC6BFAAFC18B372D44139E74FECDF70FCCD8AC",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "dca0c438cb6603f79826cdc71040bcb9fbe9801ab44e781ba1ffd7dd90504f15",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_BonificaCompra",
@@ -73,7 +99,14 @@
       "definition_size": 702,
       "sha256": "3A836AE44CBF3C566456978B5B64B979C4BAC5BB19406F67E3CF02DA4F8169A7",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "2dd4166e724c8ef38033c974929fb4a7292bdcf5b7afaaa965bf6c6ed3f9abf8",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_CartelasAUX",
@@ -89,7 +122,17 @@
       "sha256": "EF327254DF8DC3E184D004FA2176DF907BEC6410E765290DCF6964B11BA3BD63",
       "review_flags": [],
       "definition_published": true,
-      "normalized_sha256": "52d0f383b25d096e75d75775a7965ef57dc251a8a4f3f2e2b131a346e3e7b136"
+      "normalized_sha256": "a677c9cc64b928c7283d156b9d173077b2d9fd9ab48dd459ba8ab0be9347a048",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": [
+        "cartelas",
+        "cartelasaux",
+        "rodadas"
+      ]
     },
     {
       "name": "tr_Chat_Usuarios_Entrada",
@@ -104,7 +147,14 @@
       "definition_size": 594,
       "sha256": "E50CEF0755925C80C855C10ABC1BFEC25730F0113751B924FF454C6D28C3E1C5",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "938a30d159edd464a02c1c678ef80c376d9efc984ba3d3875797d2b1738c69ba",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_Chat_Usuarios_Saida",
@@ -119,7 +169,14 @@
       "definition_size": 590,
       "sha256": "2C90579418ED64C3C6D582135AB256266CA6C36A54F79B3687A9CF91D37AB524",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "174c413a9b2d9b3ae607dd710c797818c93934ae7f2a0e992d1bee3893eab591",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_ComissaoAssociado",
@@ -134,7 +191,14 @@
       "definition_size": 1395,
       "sha256": "A67C9CA73349B539C6BB5C8CEA558D2A5F303F3BB113431C70D363287F2366E3",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "59b1e0b6d130da3cb8baca89b5181bfa975c2d3baed860c38404f567c577f8d4",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_CompraMeta",
@@ -150,7 +214,17 @@
       "sha256": "8A3C9BEB213D02ADFAAE10E0A82234F5BE9E393A434E52531F83488C2344ADE9",
       "review_flags": [],
       "definition_published": true,
-      "normalized_sha256": "41d5366b5e240a4118a8c1e817c9be04817ea931bd8221f489a5904cc020d391"
+      "normalized_sha256": "ca7505a03c551ed29f2da0b6df34d8b86172eba0c9063ec8074776780bca280a",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": [
+        "ganhadoresrodada",
+        "rodada_config",
+        "rodadas"
+      ]
     },
     {
       "name": "tr_CortesiaIndicacao",
@@ -165,7 +239,14 @@
       "definition_size": 851,
       "sha256": "398540548FD62D26FBE97C13E1F8C649887596B64D9253671DD0111F29FA7A5F",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "c568a54b7e0651325164004f2e2800e4338f5e72be7503eb17fed1d723b20bd2",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_EmailAlterado",
@@ -180,7 +261,14 @@
       "definition_size": 384,
       "sha256": "3031F44758FC3C331023D353487FA669F448EAB1DB3074C02448BC87BFF8A1CC",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "89f179b4f324667e995351701877aff8937a557d58cd810ae8ded22f89e57f09",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_Jogador",
@@ -195,7 +283,14 @@
       "definition_size": 663,
       "sha256": "716159CBB92E16A7FAA692F48A1A17B2407A8628DE84D991A0DCF1E3232AB85C",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "a3090a03ec5b95179d0ff74f40391f448e6c70a5c4bd57ee591d67ac39544272",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_JogadorPremioLiquido",
@@ -210,7 +305,14 @@
       "definition_size": 670,
       "sha256": "07FC152EF787ABF81B44BC25132FD7CD18A2CAF54CE4984304A684C5CD1CBF2D",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "f83424297be0b1362069d62bb2ee4f615b1c8d54e4543c7093c5c374aa1127b8",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_JogIndicacao",
@@ -225,7 +327,14 @@
       "definition_size": 999,
       "sha256": "9FB2711B5889AA009BBE2E1126ED1ABFC63E7AD7DAA60E48AC45DFD45BA2273B",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "3501d4c939bab6c7be36b4e3d40957a42c93a89c384926a1364482704eb26435",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_NovaRodada",
@@ -241,7 +350,18 @@
       "sha256": "408BB03EF28B00E876B5FAA7DB45CB499EAAB384D0D2C1E192A0356D85488CDA",
       "review_flags": [],
       "definition_published": true,
-      "normalized_sha256": "e4554725caaf994e077ca821142cd760e6eb3a7234a1ba9684cc064656a1732b"
+      "normalized_sha256": "315d0efc464c65aebe924b050e9d72e717f19087ff5e7f8c3662f0c1dd799ebf",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": [
+        "cartelas",
+        "programacao",
+        "rodada_config",
+        "rodadas"
+      ]
     },
     {
       "name": "tr_NovoAssociado",
@@ -258,7 +378,16 @@
       "review_flags": [
         "external_reference"
       ],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "1e00c76175feb689a4adecc3e58ae73655992091329c320883e394ba0590c6bd",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_NovoAssociadoCadAcesso",
@@ -276,7 +405,16 @@
         "credential_keyword",
         "external_reference"
       ],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "be73a4826a234146de42a9cd782074430c78d03d77079f46f3c154ab73b24151",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_Pagto",
@@ -291,7 +429,14 @@
       "definition_size": 937,
       "sha256": "4E8D19257302AD16B8A82FEC70DFA30D32B717A186109F8E3925F4FB28A01D3B",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "bf04856b7dc296c500fda79636c15307de29ffccd05a838e889c40989d825dc5",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_PesqFormaPagto",
@@ -306,7 +451,14 @@
       "definition_size": 208,
       "sha256": "E6F09B2CAC662DA487490AC5F73CBF0F76999177CC546801400A613D1F34346F",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "1c8749f38349e0556549312041ce2c5613cd2814942dcf02caa0d9fad8db31e4",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_Premiacao",
@@ -321,7 +473,16 @@
       "definition_size": 330,
       "sha256": "8002929EDB8B59E72665699E99693D95DE44AAE1D623F72F1F116D9DE52A369E",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "a10da418c88ef90244b606b843af03251235743173a2c68576f179a1f6268650",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": [
+        "premiosganhos"
+      ]
     },
     {
       "name": "tr_PromocaoCredito",
@@ -336,7 +497,14 @@
       "definition_size": 790,
       "sha256": "B9FC9D024947492BD99447891C5396D0550D5DE676FB3A2C80A69F49DF7A5F1E",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "7d7a7d5fb0042306d7d42dbe1517324660a0fc4419bda6c22359828074f870be",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_Qt_BolasTotal",
@@ -352,7 +520,15 @@
       "sha256": "A1B99ED6D76B4334A751045E1B8FC65DBDC3E548C7046A155D9E0EE9A080295D",
       "review_flags": [],
       "definition_published": true,
-      "normalized_sha256": "a9a7e641127641a59770f745d4206774ed85d2e7a3158e1638769d7af5330472"
+      "normalized_sha256": "fe440565599f87ae9b33282f957b784c73ce4d5d5dab5f11c283c4d897208ea3",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": [
+        "cartelas"
+      ]
     },
     {
       "name": "tr_RetornoTecBan",
@@ -367,7 +543,14 @@
       "definition_size": 1028,
       "sha256": "34305FA0744E75ED48531BCB0C95A25A5476ECF6FD653792D7DC6AFB8B1240F2",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "487d4a106f4d3b0f47fc3609377b8adcd56125bb065be72596bcc2ab8580e557",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_SacaPremiacao",
@@ -382,7 +565,17 @@
       "definition_size": 3672,
       "sha256": "D9B13A5119997E0DCE48DEFBF96FA264D8EDB8B73C6B9ECCC98B3939B90610D8",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "ef7e254cdeaa823ed29b0951cfadf521a7ac3a654ca361b9ef9b1313118d69cc",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": [
+        "logcontapremiacao",
+        "rodada_config"
+      ]
     },
     {
       "name": "tr_SaldoPremiacao",
@@ -397,7 +590,14 @@
       "definition_size": 882,
       "sha256": "35A0188349BA5D1CEB9CF8E87891FDC74818AF493A4AA5516D48039E38AE5D93",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "002811829113a3854dfb704ce92f1743e20f3fd0f477674f112fe82fad3b45b8",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_TransfBradesco",
@@ -412,7 +612,14 @@
       "definition_size": 639,
       "sha256": "202166AAD30CB3306FBB673F5275C2C277F95235DC1EAF4642BA6B572CA334AE",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "ef623022ba6c2938e073fb75264bdc903be7390dc13e08a82a358adbcf4c9b51",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_Transferencia",
@@ -427,7 +634,14 @@
       "definition_size": 1248,
       "sha256": "C45734508C616B702E36FA88E1DF89F7B6A92BEEA5CB8EEEB604866BA4A1E676",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "9477b845da185f2dc20a459ea7fe27d0e8f70e4ad5a4654a66bba74720af95c4",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_TransfHSBC",
@@ -442,7 +656,14 @@
       "definition_size": 623,
       "sha256": "D5799FEBCAF7BC46F9C7CA7A719C8A94BC542659B9CB61081C0C11B9E865BBC9",
       "review_flags": [],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "12e2f7081b1304c1c8cd3e7d1607a34288556d26f6287ddba3736a7de9d148b8",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_VideoBingo",
@@ -460,7 +681,16 @@
         "credential_keyword",
         "external_reference"
       ],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "a9b7b199ceb38cbf33ff4a0fb1b802843c4ca9e2e5e09c8ded0dd3651b74cd89",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_VideoBingo_NovoJogador",
@@ -478,7 +708,16 @@
         "credential_keyword",
         "external_reference"
       ],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "99a9334efc9804034174d7c121dcfd1a82e23f0585601710f1aa2b837f6f2dd3",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "draw_relevant_objects": []
     },
     {
       "name": "tr_VideoBingoTransf",
@@ -495,7 +734,23 @@
       "review_flags": [
         "external_reference"
       ],
-      "definition_published": false
+      "definition_published": true,
+      "normalized_sha256": "1bbc695374af1fff43799dd43d8ad60e846d22b62019919bf45465fc3eec5fbe",
+      "credential_keyword_in_string_literal": false,
+      "connection_string_literal_present": false,
+      "long_high_entropy_literal_candidate": false,
+      "dynamic_sql_present": false,
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "draw_relevant_objects": []
     }
-  ]
+  ],
+  "published_definition_count": 31,
+  "literal_review": {
+    "credential_or_connection_string_keyword_in_string_literals": 0,
+    "long_high_entropy_nonspace_literal_candidates": 0,
+    "dynamic_sql_trigger_definitions": 0,
+    "note": "Credential-related keyword flags refer to SQL identifiers/column names, not sensitive string literal values. No matching credential/connection-string literals or long high-entropy literal candidates were found."
+  }
 }
