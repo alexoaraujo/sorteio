@@ -72,3 +72,7 @@ The audit also found zero exact absolute references to the nine-DWORD record bas
 `receiver_pointer_table_audit.py` reproduces the 33-record / four-sequence grouping, validates that all nine entries in each record point into executable sections, and emits `receiver-pointer-records.csv` plus `pointer-table-summary.json`. No COM vtable, class identity, interface identity, or receiver-instance equivalence is asserted. The same-instance question remains **unresolved**.
 
 Scope correction: the exact absolute-reference scan for the 33 nine-DWORD record bases now covers every PE section's raw bytes, not only executable sections. It found zero absolute references to all 33 record bases. The direct relative `E8` callsite scan remains limited to executable sections. This does not exclude address derivation, relocation-based access, or indirect dispatch; the record ownership/access path remains unresolved.
+
+### PE relocation corroboration
+
+The pointer-record audit now parses the PE base-relocation directory and requires every one of the nine DWORD slots in every record to carry an `IMAGE_REL_BASED_HIGHLOW` relocation. All 33 records pass: 297/297 pointer slots are relocated. This independently corroborates that the records contain absolute code pointers rather than coincidental integer patterns. The result still does not prove that any record is a COM vtable or identify how a runtime object selects it.

@@ -21,6 +21,9 @@
     "660687A4"
   ],
   "all_nine_entries_executable": true,
+  "highlow_relocation_type": "IMAGE_REL_BASED_HIGHLOW",
+  "records_with_all_nine_highlow_relocations": 33,
+  "relocated_pointer_slots_total": 297,
   "exact_absolute_references_to_record_bases_all_pe_sections": 0,
   "raw_direct_e8_callsite_counts_to_owner_entries": {
     "66068653": 0,
@@ -131,5 +134,5 @@
       ]
     }
   ],
-  "scope": "Exact DWORD pointer records only; base-reference scan covers all PE raw sections; no class, COM vtable, interface identity, or runtime receiver equivalence inferred."
+  "scope": "Exact DWORD pointer records only; all nine slots per record must have HIGHLOW relocations; base-reference scan covers all PE raw sections; no class, COM vtable, interface identity, or runtime receiver equivalence inferred."
 }
