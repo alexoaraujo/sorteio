@@ -5,6 +5,7 @@ import collections
 import hashlib
 import json
 import pathlib
+import struct
 
 import capstone
 import pefile
@@ -159,6 +160,39 @@ def main():
         "66044389": 1,
     })
 
+    # Search all raw-backed .text bytes for exact E8 rel32 encodings targeting
+    # the 33 candidate entries. Outside the bounded routine bodies these remain
+    # callsite candidates until their caller instruction boundaries are anchored.
+    text_bytes = data[raw_start:raw_end]
+    direct_call_reference_rows = []
+    for offset in range(0, len(text_bytes) - 4):
+        if text_bytes[offset] != 0xE8:
+            continue
+        site_va = text_va + offset
+        relative = struct.unpack_from("<i", text_bytes, offset + 1)[0]
+        target_va = (site_va + 5 + relative) & 0xFFFFFFFF
+        if target_va not in starts:
+            continue
+        decoded = list(md.disasm(text_bytes[offset:offset + 5], site_va, count=1))
+        assert len(decoded) == 1 and decoded[0].size == 5 and decoded[0].mnemonic == "call"
+        assert (decoded[0].operands[0].imm & 0xFFFFFFFF) == target_va
+        inside = any(row["start"] <= site_va < row["end"] for row in routine_rows)
+        direct_call_reference_rows.append({
+            "site": f"{site_va:08X}",
+            "target": f"{target_va:08X}",
+            "inside_bounded_routine_candidate": inside,
+            "instruction_boundary_proven": inside,
+            "evidence": "linear-routine-instruction" if inside else "exact-E8-rel32-byte-pattern-and-Capstone-decode-only",
+        })
+
+    internal_reference_count = sum(row["inside_bounded_routine_candidate"] for row in direct_call_reference_rows)
+    external_reference_count = len(direct_call_reference_rows) - internal_reference_count
+    target_reference_counts = collections.Counter(row["target"] for row in direct_call_reference_rows)
+    assert len(direct_call_reference_rows) == 63
+    assert internal_reference_count == 32 and external_reference_count == 31
+    assert {int(target, 16) for target in target_reference_counts} == starts
+    assert sum(target_reference_counts.values()) == 63
+
     report = {
         "status": "PASS_33_CONSTRUCTOR_SHAPED_ROUTINE_CANDIDATES",
         "semantic_status": "33_DISTINCT_LINEAR_ROUTINE_CANDIDATES_WITH_SHARED_PROLOGUE_EPILOGUE_AND_99_SUBTABLE_INITIALIZERS; FINAL_FUNCTION_BOUNDARIES_AND_CLASS_IDENTITIES_REMAIN_UNPROVEN",
@@ -174,6 +208,17 @@ def main():
             {"target": target, "count": count}
             for target, count in sorted(internal_call_counts.items(), key=lambda item: (-item[1], item[0]))
         ],
+        "direct_call_reference_scan": {
+            "exact_e8_rel32_references_to_candidate_entries": len(direct_call_reference_rows),
+            "inside_bounded_routine_bodies": internal_reference_count,
+            "outside_bounded_routine_bodies": external_reference_count,
+            "all_33_candidate_entries_referenced": len(target_reference_counts) == 33,
+            "target_reference_counts": [
+                {"target": target, "count": count}
+                for target, count in sorted(target_reference_counts.items(), key=lambda item: (-item[1], item[0]))
+            ],
+            "references": direct_call_reference_rows,
+        },
         "routine_size_distribution": [
             {"bytes": size, "count": count}
             for size, count in sorted(collections.Counter(row["size"] for row in routine_rows).items())
@@ -195,6 +240,9 @@ def main():
         "unique_starts": len(starts),
         "initializer_instructions": report["initializer_instruction_count"],
         "direct_calls": report["direct_call_instruction_count"],
+        "direct_call_references": len(direct_call_reference_rows),
+        "internal_reference_count": internal_reference_count,
+        "external_callsite_candidates": external_reference_count,
         "internal_constructor_call_edges": report["internal_constructor_call_edges"],
         "routine_size_distribution": report["routine_size_distribution"],
     }, indent=2))

@@ -1,0 +1,238 @@
+﻿#!/usr/bin/env python3
+"""Bounded CFG audit for external E8 references to descriptor initializer routines."""
+import argparse
+import collections
+import hashlib
+import json
+import pathlib
+import struct
+
+import capstone
+import pefile
+
+SOURCE_SIZE = 1_386_496
+SOURCE_SHA256 = "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e"
+IMAGE_BASE = 0x66000000
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dll", required=True, type=pathlib.Path)
+    ap.add_argument("--constructor-audit", required=True, type=pathlib.Path)
+    ap.add_argument("--out", required=True, type=pathlib.Path)
+    args = ap.parse_args()
+
+    data = args.dll.read_bytes()
+    sha = hashlib.sha256(data).hexdigest()
+    assert len(data) == SOURCE_SIZE and sha == SOURCE_SHA256
+    pe = pefile.PE(data=data, fast_load=False)
+    assert pe.OPTIONAL_HEADER.ImageBase == IMAGE_BASE
+    text = next(sec for sec in pe.sections if sec.Name.rstrip(bytes([0])) == b".text")
+    raw_start = text.PointerToRawData
+    raw_end = raw_start + text.SizeOfRawData
+    text_va = IMAGE_BASE + text.VirtualAddress
+    text_end_va = text_va + text.SizeOfRawData
+
+    evidence = json.loads(args.constructor_audit.read_text(encoding="utf-8"))
+    assert evidence["status"] == "PASS_33_CONSTRUCTOR_SHAPED_ROUTINE_CANDIDATES"
+    constructor_rows = evidence["routine_candidates"]
+    constructor_starts = {int(row["start"]) for row in constructor_rows}
+    constructor_ranges = [(int(row["start"]), int(row["end"])) for row in constructor_rows]
+    external_refs = [
+        row for row in evidence["direct_call_reference_scan"]["references"]
+        if not row["inside_bounded_routine_candidate"]
+    ]
+    assert len(external_refs) == 31
+
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md.detail = True
+    caller_rows = []
+
+    for reference in external_refs:
+        call_va = int(reference["site"], 16)
+        target_va = int(reference["target"], 16)
+        call_offset = raw_start + (call_va - text_va)
+
+        preceding_ret_candidates = []
+        for pos in range(max(raw_start, call_offset - 512), call_offset):
+            if data[pos] not in (0xC2, 0xC3):
+                continue
+            ret_va = text_va + (pos - raw_start)
+            decoded_ret = list(md.disasm(data[pos:pos + 4], ret_va, count=1))
+            if len(decoded_ret) != 1 or not decoded_ret[0].mnemonic.startswith("ret"):
+                continue
+            start_va = ret_va + decoded_ret[0].size
+            if start_va >= call_va:
+                continue
+            start_offset = raw_start + (start_va - text_va)
+            linear = list(md.disasm(data[start_offset:call_offset + 15], start_va))
+            call_index = next(
+                (i for i, insn in enumerate(linear) if insn.address == call_va),
+                None,
+            )
+            if call_index is None:
+                continue
+            if call_index and linear[call_index - 1].address + linear[call_index - 1].size != call_va:
+                continue
+            if any(insn.mnemonic.startswith("ret") for insn in linear[:call_index]):
+                continue
+            call_insn = linear[call_index]
+            if call_insn.mnemonic != "call" or (call_insn.operands[0].imm & 0xFFFFFFFF) != target_va:
+                continue
+            preceding_ret_candidates.append({
+                "previous_ret_va": ret_va,
+                "previous_ret_size": decoded_ret[0].size,
+                "start_va": start_va,
+            })
+
+        assert len(preceding_ret_candidates) == 1, (
+            f"expected one preceding RET boundary for callsite {call_va:08X}, "
+            f"found {len(preceding_ret_candidates)}"
+        )
+        boundary = preceding_ret_candidates[0]
+        start_va = boundary["start_va"]
+
+        # Follow direct control flow only. Calls are treated as fallthrough;
+        # conditional branches enqueue both target and fallthrough.
+        queue = [start_va]
+        visited = set()
+        instruction_map = {}
+        terminal_rets = []
+        branch_edges = []
+        unresolved = []
+        while queue:
+            address = queue.pop(0)
+            if address in visited:
+                continue
+            visited.add(address)
+            if not (text_va <= address < text_end_va) or address - start_va >= 256:
+                unresolved.append({"kind": "out_of_bounds", "address": f"{address:08X}"})
+                continue
+            file_offset = raw_start + (address - text_va)
+            decoded = list(md.disasm(data[file_offset:file_offset + 15], address, count=1))
+            if not decoded:
+                unresolved.append({"kind": "decode_failure", "address": f"{address:08X}"})
+                continue
+            insn = decoded[0]
+            instruction_map[address] = insn
+            next_address = address + insn.size
+
+            if insn.mnemonic.startswith("ret"):
+                terminal_rets.append(insn)
+                continue
+            if insn.mnemonic == "jmp":
+                if insn.operands and insn.operands[0].type == capstone.x86.X86_OP_IMM:
+                    destination = insn.operands[0].imm & 0xFFFFFFFF
+                    branch_edges.append({
+                        "site": f"{address:08X}",
+                        "target": f"{destination:08X}",
+                        "kind": "unconditional",
+                    })
+                    queue.append(destination)
+                else:
+                    unresolved.append({"kind": "indirect_jump", "address": f"{address:08X}"})
+                continue
+            if insn.group(capstone.CS_GRP_JUMP):
+                if insn.operands and insn.operands[0].type == capstone.x86.X86_OP_IMM:
+                    destination = insn.operands[0].imm & 0xFFFFFFFF
+                    branch_edges.append({
+                        "site": f"{address:08X}",
+                        "target": f"{destination:08X}",
+                        "kind": "conditional",
+                    })
+                    queue.append(destination)
+                else:
+                    unresolved.append({"kind": "indirect_conditional", "address": f"{address:08X}"})
+                queue.append(next_address)
+            else:
+                queue.append(next_address)
+
+        call_insn = instruction_map.get(call_va)
+        assert call_insn is not None and call_insn.mnemonic == "call"
+        assert (call_insn.operands[0].imm & 0xFFFFFFFF) == target_va
+        assert len(terminal_rets) == 1
+        assert terminal_rets[0].mnemonic == "ret" and terminal_rets[0].op_str == "0xc"
+        assert not unresolved, f"unresolved CFG edges for caller {start_va:08X}: {unresolved}"
+
+        max_end = max(address + insn.size for address, insn in instruction_map.items())
+        assert max_end - start_va <= 256
+        direct_calls = []
+        for insn in instruction_map.values():
+            if insn.mnemonic == "call" and insn.operands and insn.operands[0].type == capstone.x86.X86_OP_IMM:
+                direct_calls.append({
+                    "site": f"{insn.address:08X}",
+                    "target": f"{insn.operands[0].imm & 0xFFFFFFFF:08X}",
+                })
+        caller_rows.append({
+            "caller_start": f"{start_va:08X}",
+            "caller_end_exclusive": f"{max_end:08X}",
+            "previous_ret_boundary": f"{boundary['previous_ret_va']:08X}",
+            "callsite": f"{call_va:08X}",
+            "constructor_target": f"{target_va:08X}",
+            "instruction_count": len(instruction_map),
+            "branch_edge_count": len(branch_edges),
+            "branch_edges": branch_edges,
+            "terminal_return_count": len(terminal_rets),
+            "terminal_return": {
+                "address": f"{terminal_rets[0].address:08X}",
+                "operand": terminal_rets[0].op_str,
+            },
+            "direct_calls": direct_calls,
+            "cfg_instruction_addresses": [f"{address:08X}" for address in sorted(instruction_map)],
+        })
+
+    caller_starts = {int(row["caller_start"], 16) for row in caller_rows}
+    assert len(caller_rows) == 31 and len(caller_starts) == 31
+    assert caller_starts.isdisjoint(constructor_starts)
+    caller_ranges = sorted(
+        (int(row["caller_start"], 16), int(row["caller_end_exclusive"], 16))
+        for row in caller_rows
+    )
+    assert all(left[1] <= right[0] for left, right in zip(caller_ranges, caller_ranges[1:]))
+    assert all(
+        caller_end <= constructor_start or constructor_end <= caller_start
+        for caller_start, caller_end in caller_ranges
+        for constructor_start, constructor_end in constructor_ranges
+    )
+
+    report = {
+        "status": "PASS_31_EXTERNAL_CALLER_CFG_CANDIDATES",
+        "semantic_status": "31_NONOVERLAPPING_BOUNDED_CALLER_CFGS_REACH_31_CONSTRUCTOR_ENTRIES_AND_TERMINATE_RET_0C; CALLER_NAMES_AND_HIGHER_LEVEL_SEMANTICS_UNPROVEN",
+        "source": {"size": len(data), "sha256": sha, "image_base": f"{IMAGE_BASE:08X}"},
+        "caller_candidate_count": len(caller_rows),
+        "unique_caller_start_count": len(caller_starts),
+        "all_cfgs_reach_expected_constructor_call": True,
+        "all_cfgs_have_one_terminal_ret_0c": True,
+        "all_cfg_edges_resolved_within_text_bound": True,
+        "all_caller_ranges_nonoverlapping": True,
+        "all_caller_ranges_disjoint_from_constructor_candidates": True,
+        "instruction_count_distribution": [
+            {"instructions": count, "callers": n}
+            for count, n in sorted(collections.Counter(row["instruction_count"] for row in caller_rows).items())
+        ],
+        "branch_edge_count_distribution": [
+            {"branch_edges": count, "callers": n}
+            for count, n in sorted(collections.Counter(row["branch_edge_count"] for row in caller_rows).items())
+        ],
+        "caller_candidates": sorted(caller_rows, key=lambda row: int(row["caller_start"], 16)),
+        "interpretation": [
+            "Each caller candidate starts immediately after one uniquely identified preceding RET instruction.",
+            "A bounded CFG walk from that start reaches the expected direct CALL to one of the 33 constructor-shaped routine candidates.",
+            "All reachable branch edges remain within the bounded .text range and resolve; the only terminal is ret 0xC.",
+            "The caller candidates are non-overlapping and disjoint from the 33 constructor-shaped routine candidates.",
+            "These are strong caller-routine candidates, but names, class relationships, and business semantics remain unassigned.",
+        ],
+    }
+    args.out.write_text(json.dumps(report, indent=2) + chr(10), encoding="utf-8")
+    print(json.dumps({
+        "status": report["status"],
+        "callers": len(caller_rows),
+        "unique_starts": len(caller_starts),
+        "instruction_count_distribution": report["instruction_count_distribution"],
+        "branch_edge_count_distribution": report["branch_edge_count_distribution"],
+        "terminal_return": "ret 0xC for all 31",
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

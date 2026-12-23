@@ -74,6 +74,48 @@ C2 08 00             ret 8
 
 The object-like pointer arriving in ECX is copied to ESI, used for the three subtable pointer stores, and returned in EAX. The ret 8 epilogue indicates callee cleanup of eight stack bytes. This is consistent with a thiscall-like object initializer, but the calling convention and class identity are not named from this evidence alone.
 
+## Direct CALL references to the 33 routine candidates
+
+- A full raw-backed .text scan found 63 exact E8 rel32 references to the 33 candidate entries.
+- 32 references are inside the bounded routine bodies and therefore have instruction boundaries established by the linear decode.
+- The 31 outside references were subsequently resolved into 31 bounded caller CFG candidates. Each has a unique preceding RET boundary, reaches the CALL instruction, resolves all branch edges, and terminates at ret 0Ch. See RAW_DWORD_EXTERNAL_CALLER_CFG_20261223.md.
+- All 33 candidate entries have at least one internal or external direct-CALL reference.
+
+| CALL-site candidate | Target routine entry |
+|---:|---:|
+| 66044515 | 66044389 |
+| 6604A313 | 6604A263 |
+| 6607E63B | 6607E5AA |
+| 6607F2E7 | 6607F256 |
+| 6608146B | 660813DA |
+| 66081B87 | 66081AEB |
+| 6608515D | 660850C6 |
+| 66086184 | 660860F3 |
+| 6608663A | 6608659E |
+| 66087509 | 66087475 |
+| 660881CE | 6608813D |
+| 660A6016 | 660A5F85 |
+| 660A6914 | 660A6883 |
+| 660A6EA2 | 660A6E11 |
+| 660A98D4 | 660A9843 |
+| 660AAB9D | 660AAB0C |
+| 660ABB4E | 660ABABD |
+| 660AD185 | 660AD0F4 |
+| 660AE65A | 660AE5C9 |
+| 660AE9E0 | 660AE94F |
+| 660AF70A | 660AF679 |
+| 660AFD10 | 660AFC7F |
+| 660B1B22 | 660B1A91 |
+| 660B2064 | 660B1FD3 |
+| 660B2E4A | 660B2DB9 |
+| 660B370A | 660B366E |
+| 660B462A | 660B4599 |
+| 660B6150 | 660B60AD |
+| 660BAC1B | 660BAB8A |
+| 660BB629 | 660BB598 |
+| 660BBC8E | 660BBBFD |
+
+These 31 outside references are retained as caller-site candidates, not promoted to proven xrefs. The next step is to anchor their surrounding caller instruction streams and identify the caller routines.
 ## Limits
 
 - The ranges are bounded linear candidates from a canonical prologue through the first ret 8 after the three known initializer instructions. They are not promoted to final Ghidra function boundaries.

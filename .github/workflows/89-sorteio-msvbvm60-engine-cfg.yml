@@ -38,6 +38,8 @@ jobs:
         run: python decompiler/49_MSVBVM60_ENGINE_CFG/raw_dword_relocation_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --context "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-context-audit.json" --out "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-relocation-audit.json"
       - name: Audit constructor-shaped routines behind subtable initializers
         run: python decompiler/49_MSVBVM60_ENGINE_CFG/raw_dword_initializer_function_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --relocation-audit "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-relocation-audit.json" --out "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-constructor-audit.json"
+      - name: Resolve bounded caller CFGs for initializer entries
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/raw_dword_external_caller_cfg_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --constructor-audit "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-constructor-audit.json" --out "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-caller-audit.json"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: sorteio-msvbvm60-raw-dword-context
