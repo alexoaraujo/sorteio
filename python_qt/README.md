@@ -123,3 +123,8 @@ O workflow `python-qt-tests.yml` agora instala pytest no job Qt e executa direta
 ### Validação de entrada antes da fronteira de infraestrutura
 
 O coordenador constrói e valida `DrawCommand` antes de entrar no tratamento de falhas do repositório. Uma bola fora do domínio (1..90) é rejeitada sem chamar o repositório e sem mover uma rodada ativa para `ERROR`; falhas efetivas de execução do repositório continuam levando a `ERROR`. O teste `test_invalid_ball_is_rejected_without_poisoning_active_round` cobre essa separação. Isso é uma regra local do domínio e não altera o contrato ADO nem pressupõe o corpo de `sp_SORTEIO`.
+
+
+### Publicação visual após confirmação do sorteio
+
+`qt/sorteio_draw_controller.py` conecta o caso de uso do `RoundCoordinator` à superfície Qt sem acessar o repositório diretamente. O método `draw()` delega a execução ao coordenador, exige um `DrawResult` e só então marca a bola no painel. Exceções de validação, autorização ou infraestrutura são propagadas sem alteração visual. Isso fecha uma fronteira de apresentação testável, mas não liga timers, não implementa o algoritmo RNG e não substitui a confirmação ADO/SQL. O teste `tests/test_sorteio_draw_controller.py` verifica ordem de publicação, falha sem mutação e rejeição de retorno incompatível; foi incluído no job Qt offscreen.
