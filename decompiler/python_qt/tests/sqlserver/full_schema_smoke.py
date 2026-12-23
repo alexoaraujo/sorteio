@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Install the versioned dbBingo schema into a disposable SQL Server and inventory it."""
+import hashlib
 import json
 import os
 import pathlib
@@ -32,6 +33,8 @@ def split_batches(source):
 
 def main():
     raw = SCHEMA.read_bytes()
+    git_blob_sha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\\x00" + raw).hexdigest()
+    schema_sha256 = hashlib.sha256(raw).hexdigest()
     if raw.startswith((bytes.fromhex("fffe"), bytes.fromhex("feff"))):
         source = raw.decode("utf-16")
     else:
@@ -91,7 +94,8 @@ def main():
     report = {
         "database": "dbBingo",
         "schema_source": "decompiler/SQL/scripts/schema_dbBingo_2004.sql",
-        "schema_source_sha": "bd9ee06d43ce9c04a6534a5e85ca7847bfb5edb2",
+        "schema_git_blob_sha": git_blob_sha,
+        "schema_sha256": schema_sha256,
         "batches_total": len(batches),
         "batches_executed": executed,
         "view_batches_skipped": skipped_views,
