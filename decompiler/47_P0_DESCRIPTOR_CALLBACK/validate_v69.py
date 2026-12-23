@@ -66,6 +66,7 @@ def executable_sections(image):
 def candidate_field_writers(image):
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
     md.detail = True
+    md.skipdata = True
     writes = {0x28: [], 0xa0: []}
     references = {0x28: [], 0xa0: []}
     write_mnemonics = {
