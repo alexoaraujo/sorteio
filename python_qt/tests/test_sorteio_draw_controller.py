@@ -71,9 +71,9 @@ def test_controller_does_not_invent_a_result_or_swallow_coordinator_error(app):
 
     controller = SorteioDrawPresentationController(Coordinator(), surface)
 
-    with pytest.raises(AttributeError):
+    with pytest.raises(TypeError, match="DrawResult"):
         # The typed coordinator contract is DrawResult; a malformed adapter
-        # fails before any panel update because the invalid value is returned.
+        # is rejected before any panel update.
         controller.draw(10)
 
     assert surface.panel_state.marked_numbers == set()
