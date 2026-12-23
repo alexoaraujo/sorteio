@@ -148,6 +148,10 @@ A v91 [run 51249184564](https://github.com/alexoaraujo/sorteio/actions/runs/5124
 
 A v92 [run 51249298323](https://github.com/alexoaraujo/sorteio/actions/runs/51249298323) passou e excluiu também `6606539C`: esse bloco termina em `RET` em `660653AA`, não alcança `660653D3` e tem callers `66034B81` e `660A5F4C`. A v93 testa `660653AB`, imediatamente após esse segundo RET, como possível início do bloco que contém o CALL.
 
+A v93 [run 51249382940](https://github.com/alexoaraujo/sorteio/actions/runs/51249382940) passou e confirmou `660653AB` como owner do callsite `660653D3`: CFG de 17 instruções alcança o CALL. O bloco usa ECX como base de objeto (`[ECX+8]`, `[ECX+27h]`, `[ECX+28h]`, `[ECX+30h]`) e executa `PUSH 0; PUSH ECX; CALL 66059C7D`. Assim, nessa rota, o primeiro argumento de `66059C7D` é exatamente o `this` em ECX de `660653AB`. Callers diretos de `660653AB`: `66048E08`, `6604A0D6` e `6605A047`. Artefato [sorteio-660653AB-caller-boundary-v93](https://github.com/alexoaraujo/sorteio/actions/runs/51249382940/artifacts/17627837928), ID `17627837928`.
+
+O layout com campo `+30h` é compatível com o objeto-base observado em `66068595`, mas a identidade da instância ainda não está provada. Próxima etapa: rastrear os três callers de `660653AB` e comparar a origem de ECX com a rota `660687A4 → 66068595`.
+
 A análise integral Ghidra continua não concluída por timeout 620s; os resultados v85–v88 são Capstone/CFG estáticos byte-backed e não dependem do Ghidra.
 ### 10.3 SQL Server descartável
 
@@ -165,7 +169,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Ler a v93 para verificar se `660653AB` é a entrada do bloco que contém `660653D3`; depois rastrear a origem do ECX e comparar o receiver com `66068595`.
+1. Rastrear os callers `66048E08`, `6604A0D6` e `6605A047` de `660653AB`; comparar a origem de ECX com o receiver da rota `660687A4 → 66068595`.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
