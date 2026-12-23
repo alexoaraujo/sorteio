@@ -190,7 +190,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ### 10.5 basSenhaMes — avanço estrutural
 
-O relatório [R65 — inventário de call frames](../40_FRM_SENHA_MES_RECOVERY/RECOVERY_R65_CALLFRAME_INVENTORY.md) acrescenta 30 call sites diretos entre as sete entradas de R63, com cleanup do RET e PUSHes observados na janela anterior. Os PUSHes são tratados apenas como pistas estruturais; nenhuma assinatura VB6 ou semântica de autorização foi inferida.
+O relatório [R65 — inventário de call frames](../40_FRM_SENHA_MES_RECOVERY/RECOVERY_R65_CALLFRAME_INVENTORY.md) acrescenta 30 call sites diretos entre as sete entradas de R63, com cleanup do RET e PUSHes observados na janela anterior. Os PUSHes são tratados apenas como pistas estruturais; nenhuma assinatura VB6 ou semântica de autorização foi inferida. O R67 fecha a partição de 715 instruções CALL: 30 diretas internas, 606 diretas externas (68 alvos únicos) e 79 indiretas por memória: [RECOVERY_R67_CLASSIFICACAO_CALLS.md](../40_FRM_SENHA_MES_RECOVERY/RECOVERY_R67_CLASSIFICACAO_CALLS.md). Os 79 destinos indiretos continuam sem resolução runtime.
 
 ### 10.6 Schema completo e writers em SQL Server descartável
 
