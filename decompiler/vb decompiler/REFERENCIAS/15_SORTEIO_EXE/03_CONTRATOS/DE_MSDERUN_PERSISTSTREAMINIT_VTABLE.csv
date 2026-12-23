@@ -1,0 +1,10 @@
+interface,iid,vtable_va,object_offset,slot,byte_offset,member,target_va,evidence
+IPersistStreamInit,7FD52380-4E07-101B-AE2D-08002B2EC713,572126A0,48,0,00,QueryInterface,572057EA,standard interface order + original vtable bytes
+IPersistStreamInit,7FD52380-4E07-101B-AE2D-08002B2EC713,572126A0,48,1,04,AddRef,572057F4,standard interface order + original vtable bytes
+IPersistStreamInit,7FD52380-4E07-101B-AE2D-08002B2EC713,572126A0,48,2,08,Release,572057FE,standard interface order + original vtable bytes
+IPersistStreamInit,7FD52380-4E07-101B-AE2D-08002B2EC713,572126A0,48,3,0C,GetClassID,57204C36,standard interface order + original vtable bytes
+IPersistStreamInit,7FD52380-4E07-101B-AE2D-08002B2EC713,572126A0,48,4,10,IsDirty,57204EA1,standard interface order + original vtable bytes
+IPersistStreamInit,7FD52380-4E07-101B-AE2D-08002B2EC713,572126A0,48,5,14,Load,57204C4C,standard interface order + original vtable bytes
+IPersistStreamInit,7FD52380-4E07-101B-AE2D-08002B2EC713,572126A0,48,6,18,Save,57204F62,standard interface order + original vtable bytes
+IPersistStreamInit,7FD52380-4E07-101B-AE2D-08002B2EC713,572126A0,48,7,1C,GetSizeMax,57204E9C,standard interface order + original vtable bytes
+IPersistStreamInit,7FD52380-4E07-101B-AE2D-08002B2EC713,572126A0,48,8,20,InitNew,57204C31,standard interface order + original vtable bytes

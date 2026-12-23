@@ -1,0 +1,5 @@
+caller_va,callsite_va,interface_method_offset,method,argument_evidence,target_or_result,confidence,notes
+57204EA7,57204EBF,+10,IStorage::OpenStream candidate,UTF-16 name RuntimeSaveStream; reserved1=0; grfMode=0x10; reserved2=0; output stream pointer at [ebp+0Ch],indirect vtable call,high,Five explicit arguments and slot +10 match IStorage::OpenStream ABI.
+57204EA7,57204ED3,+14,IPersistStreamInit::Load,receiver pointer [ebp+08h]-4; stream pointer [ebp+0Ch],indirect vtable call,high,Matches IPersistStreamInit vtable +14 target 57204C4C.
+57204EA7,57204EDE,+08,IUnknown::Release,stream pointer [ebp+0Ch],indirect vtable call,high,Releases the opened stream.
+57204C4C,57204C63,+0C,IStream::Read,stream pointer [ebp+0Ch]; reads 12-byte header,indirect vtable call,high,Loader compares magic 27083417 and version 00020001.
