@@ -152,6 +152,13 @@ A v93 [run 51249382940](https://github.com/alexoaraujo/sorteio/actions/runs/5124
 
 O layout com campo `+30h` é compatível com o objeto-base observado em `66068595`, mas a identidade da instância ainda não está provada. Próxima etapa: rastrear os três callers de `660653AB` e comparar a origem de ECX com a rota `660687A4 → 66068595`.
 
+A v94 [run 51249511008](https://github.com/alexoaraujo/sorteio/actions/runs/51249511008) passou e publicou [sorteio-660653AB-ecx-receiver-v94](https://github.com/alexoaraujo/sorteio/actions/runs/51249511008/artifacts/17627838122), ID `17627838122`. Os três callers carregam ECX de formas distintas antes de chamar `660653AB`:
+- `66048E08`: `MOV ECX,[ESP+4]` em `66048DF0`, depois `ADD ECX,-0x11C` em `66048E02`;
+- `6604A0D6`: ajusta ECX por `-0xE4` em `6604A0D0`;
+- `6605A047`: `MOV ECX,ESI` em `6605A045`.
+
+As três rotas entregam ECX como `this` para `660653AB`, mas os ajustes e a ausência de owner completo impedem afirmar que apontam para a mesma instância recebida por `66068595`. A rota `6605A047` é a candidata mais próxima para comparar ESI com o caminho `660687A4`.
+
 A análise integral Ghidra continua não concluída por timeout 620s; os resultados v85–v88 são Capstone/CFG estáticos byte-backed e não dependem do Ghidra.
 ### 10.3 SQL Server descartável
 
@@ -169,7 +176,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Rastrear os callers `66048E08`, `6604A0D6` e `6605A047` de `660653AB`; comparar a origem de ECX com o receiver da rota `660687A4 → 66068595`.
+1. Rastrear ESI no caller de `6605A047` e os ajustes `-0x11C`/`-0xE4`; comparar as origens com o receiver da rota `660687A4 → 66068595`.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
