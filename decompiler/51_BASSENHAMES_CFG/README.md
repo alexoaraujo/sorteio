@@ -182,3 +182,12 @@ This proves repeated call-site structure only. It does not identify the implemen
 A legacy recovered listing (`Sorteio_reconstruido_REV32_AQ.bas`) also emits the pseudo-name `Proc_004D89D0` at many unrelated callsites, and a REV33 note uses that label in a server-date fallback discussion. That historical label is not a validated symbol or ABI contract for the seven calls above. Until the target's function boundary and call ABI are independently proven against the matching PE bytes, its implementation and semantic identity remain unresolved; do not transfer the older date-helper interpretation to these callsites.
 
 CI validation: `validate_error_flow_evidence.py` now also parses the committed recovered listing and asserts the eight direct callsite addresses, the 244-instruction callee boundary, and the exact annotated IAT helper-call counts. Run `51399370912` passed on commit `551c8811a4409323376546225657921c57b8bc45`. The check is encoding-tolerant for the recovered Windows-1252 listing. It validates the versioned recovered listing only; it does not reanalyze the original binary or rerun the parser against the uncommitted raw dump.
+
+
+## Recovered module-index cross-reference for opaque target 004D89D0
+
+A read-only lookup in the versioned recovered listing `Sorteio/decompile/Sorteio.txt` (blob `eeb2d5dda63c9fad5c6292e595de07ac8e269f5c`) places the entry `Proc_16_0_4D89D0` under the recovered object heading `modVBGuard`; the next listed entry is `Proc_16_1_4D9580`. This is a useful index-level cross-reference and narrows the symbol lookup for future byte-level review.
+
+It is **not** proof that `004D9580` is the machine-code end boundary of `004D89D0`, nor does it validate the seven callsites' stack contract, argument meanings, return semantics, or relationship to any historical pseudo-name. The listing's module and procedure labels are decompiler metadata. No semantic interpretation is transferred to the seven calls from this index entry.
+
+Next safe check: compare the exact PE image identity and section mapping, then independently validate the entry prologue and control-flow boundary from the matching executable bytes. Until that evidence is available, the seven calls remain opaque and no authorization/credential transformation is reconstructed.
