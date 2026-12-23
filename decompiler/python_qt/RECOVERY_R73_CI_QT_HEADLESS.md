@@ -32,12 +32,18 @@ O workflow instala antes do PySide6 as bibliotecas de runtime:
 
 O ambiente continua usando `QT_QPA_PLATFORM=offscreen`. A alteração foi publicada no commit `e726a56236504b897fd562c6edae62da020ee6d0`.
 
-## Validação pendente
+## Validação concluída
 
-Novo run `51234843548` foi observado como `queued` no momento deste registro. Não declarar homologação até que:
-1. o job conclua;
-2. os testes de diálogo sejam efetivamente descobertos e executados;
-3. todos os testes terminem sem erro.
+O run `51234891376`, associado ao commit `f82b53956b5a8014244571975364cf75e75f8483`, concluiu com `success` em 2026-12-23. O job `unit-tests` confirmou:
+- instalação das bibliotecas Qt nativas: sucesso;
+- instalação de PySide6: sucesso;
+- `python -m compileall -q decompiler/python_qt`: sucesso;
+- descoberta e execução de **22 testes**: `Ran 22 tests ... OK`;
+- os três testes de `test_senha_mes_dialog` foram executados e passaram: campo mascarado/emissão de valor sintético, cancelamento e bloqueio de submissão duplicada.
+
+Run: https://github.com/alexoaraujo/sorteio/actions/runs/51234891376
+
+A validação do protótipo Qt headless está concluída para esse commit. Ela não constitui homologação funcional do programa legado nem teste diferencial VB6/Python.
 
 ## Limites
 
