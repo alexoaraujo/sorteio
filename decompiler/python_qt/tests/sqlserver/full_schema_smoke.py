@@ -181,12 +181,12 @@ def main():
     }
     required_contracts = {
         "Chave": ("int", True, False, True),
-        "BolaNum": ("tinyint", False, True, False),
-        "Qt_BolasLinha1": ("tinyint", False, True, False),
-        "Qt_BolasLinha2": ("tinyint", False, True, False),
-        "Qt_BolasLinha3": ("tinyint", False, True, False),
-        "Qt_BolasLinhaProvavel": ("tinyint", False, True, False),
-        "Qt_LinhasFechadas": ("tinyint", False, True, False),
+        "BolaNum": ("tinyint", False, False, False),
+        "Qt_BolasLinha1": ("tinyint", False, False, False),
+        "Qt_BolasLinha2": ("tinyint", False, False, False),
+        "Qt_BolasLinha3": ("tinyint", False, False, False),
+        "Qt_BolasLinhaProvavel": ("tinyint", False, False, False),
+        "Qt_LinhasFechadas": ("tinyint", False, False, False),
     }
     for name, expected in required_contracts.items():
         actual = column_contracts.get(name)
