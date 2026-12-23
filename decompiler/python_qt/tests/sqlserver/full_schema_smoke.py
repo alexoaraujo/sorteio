@@ -146,6 +146,88 @@ def main():
         """, table)
         columns[table] = [row[0] for row in cur.fetchall()]
 
+    # Assert the restored legacy schema's physical contracts before exercising writers.
+    cur.execute("""
+        SELECT
+          c.name,
+          TYPE_NAME(c.user_type_id) AS type_name,
+          c.is_nullable,
+          ic.column_id IS NOT NULL AS is_identity,
+          CASE WHEN pk.column_id IS NULL THEN 0 ELSE 1 END AS is_primary_key
+        FROM sys.columns c
+        JOIN sys.objects o ON o.object_id=c.object_id
+        LEFT JOIN sys.identity_columns ic
+          ON ic.object_id=c.object_id AND ic.column_id=c.column_id
+        LEFT JOIN (
+          SELECT ic.object_id, ic.column_id
+          FROM sys.indexes i
+          JOIN sys.index_columns ic
+            ON ic.object_id=i.object_id AND ic.index_id=i.index_id
+          WHERE i.is_primary_key=1
+        ) pk ON pk.object_id=c.object_id AND pk.column_id=c.column_id
+        WHERE o.schema_id=SCHEMA_ID('dbo') AND (
+          (o.name='BolasRodada' AND c.name IN ('Chave','BolaNum')) OR
+          (o.name='Cartelas' AND c.name IN
+            ('Qt_BolasLinha1','Qt_BolasLinha2','Qt_BolasLinha3',
+             'Qt_BolasLinhaProvavel','Qt_LinhasFechadas'))
+        )
+    """)
+    column_contracts = {
+        row[0]: {
+            "type": row[1], "nullable": bool(row[2]),
+            "identity": bool(row[3]), "primary_key": bool(row[4]),
+        }
+        for row in cur.fetchall()
+    }
+    required_contracts = {
+        "Chave": ("int", True, False, True),
+        "BolaNum": ("tinyint", False, True, False),
+        "Qt_BolasLinha1": ("tinyint", False, True, False),
+        "Qt_BolasLinha2": ("tinyint", False, True, False),
+        "Qt_BolasLinha3": ("tinyint", False, True, False),
+        "Qt_BolasLinhaProvavel": ("tinyint", False, True, False),
+        "Qt_LinhasFechadas": ("tinyint", False, True, False),
+    }
+    for name, expected in required_contracts.items():
+        actual = column_contracts.get(name)
+        if actual is None or (
+            actual["type"], actual["identity"], actual["nullable"], actual["primary_key"]
+        ) != expected:
+            raise RuntimeError(
+                f"legacy column contract mismatch for {name}: "
+                f"expected={expected}, actual={actual}"
+            )
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM sys.indexes i
+        WHERE i.object_id=OBJECT_ID('dbo.BolasRodada')
+          AND i.is_unique=1
+          AND (
+            SELECT COUNT(*)
+            FROM sys.index_columns ic
+            WHERE ic.object_id=i.object_id AND ic.index_id=i.index_id
+              AND ic.key_ordinal > 0
+          )=2
+          AND EXISTS (
+            SELECT 1 FROM sys.index_columns ic
+            JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id
+            WHERE ic.object_id=i.object_id AND ic.index_id=i.index_id
+              AND ic.key_ordinal=1 AND c.name='ID_Rodada'
+          )
+          AND EXISTS (
+            SELECT 1 FROM sys.index_columns ic
+            JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id
+            WHERE ic.object_id=i.object_id AND ic.index_id=i.index_id
+              AND ic.key_ordinal=2 AND c.name='BolaNum'
+          )
+    """)
+    unique_sequence_indexes = cur.fetchone()[0]
+    if unique_sequence_indexes:
+        raise RuntimeError(
+            "legacy schema unexpectedly enforces uniqueness on (ID_Rodada, BolaNum)"
+        )
+
     # Synthetic, isolated fixture: execute the versioned writers on the restored schema.
     cur.execute("""
         SET NOCOUNT ON;
@@ -249,6 +331,22 @@ def main():
         FROM dbo.BolasRodada WHERE ID_Rodada=?
     """, round_id)
     ball_after_repeated_cancel = list(cur.fetchone())
+    repeated_error_lower = (repeated_cancel_error or "").lower()
+    if repeated_cancel_output is not None:
+        raise RuntimeError(
+            "second legacy cancellation unexpectedly succeeded; "
+            "the full-schema characterization changed"
+        )
+    if not all(token in repeated_error_lower for token in ("220", "tinyint", "-1")):
+        raise RuntimeError(
+            "second legacy cancellation did not produce the expected tinyint "
+            f"overflow (SQL error 220, value -1): {repeated_cancel_error!r}"
+        )
+    if after_repeated_cancel != after_cancel or ball_after_repeated_cancel != ball_after_cancel:
+        raise RuntimeError(
+            "repeated cancellation changed persisted state after the expected overflow: "
+            f"cartela={after_repeated_cancel}, balls={ball_after_repeated_cancel}"
+        )
 
     cur.execute("""
         INSERT INTO dbo.Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem, Fl_Jogou)
@@ -464,6 +562,8 @@ def main():
         },
         "required_objects": objects,
         "core_columns": columns,
+        "legacy_column_contracts": column_contracts,
+        "unique_sequence_indexes": unique_sequence_indexes,
         "procedure_smoke": procedure_smoke,
         "winner_smoke": winner_smoke,
         "scope": (
