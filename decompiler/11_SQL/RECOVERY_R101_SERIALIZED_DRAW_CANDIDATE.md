@@ -100,3 +100,44 @@ All 31 active trigger definitions are now preserved under decompiler/SQL/scripts
 A rollback-only fixture exercised the remaining three draw-related triggers in dbBingo. tr_AtualizaVendidas assigned one card to a synthetic player, updated Rodadas and Rodada_Jogadores counters, debited one credit, and inserted ContaCorrente movement type 11. tr_Premiacao rounded a synthetic prize of 12.345 to 12.35 and added it to Jogador.Premios. tr_SacaPremiacao with TipoOperacao=4 marked the request status 2 and reduced the prize balance from 12.35 to 2.35; this path did not call the credit/conversion procedures. The full fixture was rolled back, all three triggers were dropped, and follow-up counts for all affected tables and user triggers were zero.
 
 Reproducer: run_sql2008r2_downstream_sales_prize_triggers_smoke.ps1. Evidence: sql2008r2-downstream-sales-prize-triggers-smoke.json. The TipoOperacao=1 credit/conversion path in tr_SacaPremiacao remains untested. The 24 non-draw triggers have source preservation and dependency inventory only, not behavioral coverage. Consolidated coverage: trigger_test_coverage.json.
+
+
+## R102 — Remaining trigger validation plan (static dependency triage)
+
+The versioned coverage manifest reports 7 of 31 original triggers behaviorally exercised in isolated fixtures. The remaining 24 are not implicitly considered safe or covered. A static read of `trigger_dependency_inventory.json` partitions the outstanding set as follows:
+
+### External database dependency — 6 triggers
+
+- `tr_AtualizaAssociado`
+- `tr_NovoAssociado`
+- `tr_NovoAssociadoCadAcesso`
+- `tr_VideoBingo`
+- `tr_VideoBingo_NovoJogador`
+- `tr_VideoBingoTransf`
+
+These require a disposable, schema-compatible `dbVideoBingo` fixture before behavioral execution. Do not point tests at the live external database. Three of these definitions (`tr_NovoAssociadoCadAcesso`, `tr_VideoBingo`, `tr_VideoBingo_NovoJogador`) have credential-related keyword matches in SQL identifiers only; the inventory reports zero credential-related string literals and zero connection-string literals. This is a review flag, not evidence of an embedded secret.
+
+### Procedure-coupled triggers — 3 triggers
+
+- `tr_BonificaCompra` calls `sp_BonusCompraConversao`.
+- `tr_PromocaoCredito` calls `sp_Creditos`.
+- `tr_RetornoTecBan` calls `sp_Creditos`.
+
+These should be tested only after the called procedure contracts and their transitive side effects have isolated fixtures. In particular, do not trigger payment/credit conversion paths against a live account or production-like balance.
+
+### Remaining local trigger candidates — 15 triggers
+
+`tr_BonificaAmigo`, `tr_Chat_Usuarios_Entrada`, `tr_Chat_Usuarios_Saida`, `tr_ComissaoAssociado`, `tr_CortesiaIndicacao`, `tr_EmailAlterado`, `tr_Jogador`, `tr_JogadorPremioLiquido`, `tr_JogIndicacao`, `tr_Pagto`, `tr_PesqFormaPagto`, `tr_SaldoPremiacao`, `tr_TransfBradesco`, `tr_Transferencia`, and `tr_TransfHSBC`.
+
+These have no external database reference or direct procedure call in the current names-only inventory. That makes them better candidates for isolated table-level fixtures, but does not establish that their full transitive dependency graph is local.
+
+### Execution gates
+
+1. Read and hash-lock each source definition and its ANSI/quoted-identifier settings.
+2. Resolve referenced tables, procedures, views, and cross-database objects from the disposable catalog; do not infer dependencies solely from regex names.
+3. Build one rollback-only fixture per trigger family, with explicit before/after assertions and cleanup checks.
+4. For credit, payment, transfer, and prize paths, use synthetic accounts and non-production ledgers only; verify both balance and ledger invariants.
+5. For external dependencies, provision a disposable matching `dbVideoBingo` schema or mark the trigger blocked; never silently skip a dependency and claim coverage.
+6. Update `trigger_test_coverage.json` only after behavioral evidence exists. Keep static inventory status separate from behavioral test status.
+
+This triage is documentation derived from the versioned names-only dependency inventory. It executes no SQL, changes no trigger, and does not upgrade any of the 24 remaining triggers to behaviorally tested.
