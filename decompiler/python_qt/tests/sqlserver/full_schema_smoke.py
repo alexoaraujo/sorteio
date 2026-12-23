@@ -99,6 +99,126 @@ def main():
         """, table)
         columns[table] = [row[0] for row in cur.fetchall()]
 
+    # Synthetic, isolated fixture: execute the versioned writers on the restored schema.
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Programacao
+            (TipoRodada, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada, Fl_Estornada, Situacao)
+        VALUES (0, 0, 0, 0, 0);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """)
+    program_id = cur.fetchone()[0]
+
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Rodadas
+            (Dt_IniRodada, Cd_Rodada, Qt_Jogadores, Qt_Cartelas,
+             Qt_BolaMaxima, Qt_BolaSuperBingo, CartInicial, CartFinal,
+             Vl_Cartela, Vl_Linha, Vl_Bingo, Vl_Acumulado, Vl_SuperBingo,
+             Qt_BolasLinha, Qt_BolasBingo, StatusRodada, Vl_Serie, TipoSerie,
+             Qt_CartJogador, TipoRodada, Fl_Interrompida, ID_Programacao)
+        VALUES
+            (GETDATE(), 1, 1, 1, 90, 90, 1, 1,
+             1, 1, 1, 0, 0,
+             0, 0, 0, 1, 0, 1, 0, 0, ?);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, program_id)
+    round_id = cur.fetchone()[0]
+
+    ball_columns = ", ".join(f"Bola{i:02d}" for i in range(1, 17))
+    ball_placeholders = ", ".join("?" for _ in range(16))
+    cur.execute(f"""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Cartelas
+            ({ball_columns}, Sorteado, Qt_BolasLinha1, Qt_BolasLinha2,
+             Qt_BolasLinha3, Qt_BolasLinhaProvavel, Qt_LinhasFechadas,
+             Qt_BolasTotal, Cd_Jogador)
+        VALUES ({ball_placeholders}, 0, 0, 0, 0, 0, 0, 15, 1);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, *range(1, 17))
+    card_id = cur.fetchone()[0]
+    cur.execute(
+        "INSERT INTO dbo.IndiceBolas (Cd_Cartela, Num, Pos) VALUES (?, 1, 1)",
+        card_id,
+    )
+
+    def call_draw(cancel):
+        cur.execute("""
+            SET NOCOUNT ON;
+            DECLARE @Cd_Jogada int, @Qt_JogadoresParaBater int;
+            DECLARE @Cartela varchar(255), @FimRodada smallint;
+            EXEC dbo.sp_SORTEIO
+                @Id_Rodada=?, @BolaSorteada=1, @Cancelar=?,
+                @Cd_Jogada=@Cd_Jogada OUTPUT,
+                @Qt_JogadoresParaBater=@Qt_JogadoresParaBater OUTPUT,
+                @Cartela=@Cartela OUTPUT,
+                @FimRodada=@FimRodada OUTPUT;
+            SELECT @Cd_Jogada, @Qt_JogadoresParaBater, @Cartela, @FimRodada;
+        """, round_id, cancel)
+        row = cur.fetchone()
+        return {"cd_jogada": row[0], "jogadores": row[1], "cartela": row[2], "fim": row[3]}
+
+    draw_output = call_draw(0)
+    cur.execute("""
+        SELECT Sorteado, Qt_BolasLinha1, Qt_BolasLinha2, Qt_BolasLinha3,
+               Qt_BolasLinhaProvavel, Qt_LinhasFechadas
+        FROM dbo.Cartelas WHERE Cd_Cartela=?
+    """, card_id)
+    after_draw = list(cur.fetchone())
+    cur.execute("""
+        SELECT BolaNum, BolaSorteada, Fl_Cancelada
+        FROM dbo.BolasRodada WHERE ID_Rodada=?
+    """, round_id)
+    ball_after_draw = list(cur.fetchone())
+
+    cancel_output = call_draw(1)
+    cur.execute("""
+        SELECT Sorteado, Qt_BolasLinha1, Qt_BolasLinha2, Qt_BolasLinha3,
+               Qt_BolasLinhaProvavel, Qt_LinhasFechadas
+        FROM dbo.Cartelas WHERE Cd_Cartela=?
+    """, card_id)
+    after_cancel = list(cur.fetchone())
+    cur.execute("""
+        SELECT BolaNum, BolaSorteada, Fl_Cancelada
+        FROM dbo.BolasRodada WHERE ID_Rodada=?
+    """, round_id)
+    ball_after_cancel = list(cur.fetchone())
+
+    cur.execute("""
+        INSERT INTO dbo.Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem, Fl_Jogou)
+        VALUES (?, 1, 1, 0)
+    """, round_id)
+    cur.execute("EXEC dbo.sp_FinalizaRodada @ID_Rodada=?", round_id)
+    cur.execute("SELECT Situacao FROM dbo.Programacao WHERE ID_Programacao=?", program_id)
+    finalized_program_status = cur.fetchone()[0]
+    cur.execute("SELECT Dt_FimRodada FROM dbo.Rodadas WHERE ID_Rodada=?", round_id)
+    finalized_at = cur.fetchone()[0]
+    cur.execute("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE ID_Rodada=?", round_id)
+    finalized_play_status = cur.fetchone()[0]
+
+    procedure_smoke = {
+        "fixture": "single synthetic round/card, status 0 to avoid winner branches",
+        "round_id": round_id,
+        "card_id": card_id,
+        "draw_output": draw_output,
+        "after_draw": after_draw,
+        "ball_after_draw": ball_after_draw,
+        "cancel_output": cancel_output,
+        "after_cancel": after_cancel,
+        "ball_after_cancel": ball_after_cancel,
+        "finalization": {
+            "program_status": finalized_program_status,
+            "round_finished": finalized_at is not None,
+            "play_status": finalized_play_status,
+        },
+    }
+    if after_draw[0] != 1 or after_draw[1] != 1 or ball_after_draw != [1, 1, 0]:
+        raise RuntimeError(f"sp_SORTEIO draw fixture failed: {procedure_smoke}")
+    if after_cancel[0] != 0 or after_cancel[1] != 0 or ball_after_cancel != [1, 1, -1]:
+        raise RuntimeError(f"sp_SORTEIO cancel fixture failed: {procedure_smoke}")
+    if finalized_program_status != 4 or finalized_at is None or finalized_play_status != -1:
+        raise RuntimeError(f"sp_FinalizaRodada fixture failed: {procedure_smoke}")
+
     report = {
         "database": "dbBingo",
         "schema_source": "decompiler/SQL/scripts/schema_dbBingo_2004.sql",
@@ -117,6 +237,7 @@ def main():
         },
         "required_objects": objects,
         "core_columns": columns,
+        "procedure_smoke": procedure_smoke,
         "scope": (
             "Disposable SQL Server 2022 only. View batches referencing the companion "
             "dbVideoBingo database are skipped; other local views are installed. "
