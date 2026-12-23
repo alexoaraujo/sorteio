@@ -125,6 +125,13 @@ This is a static cross-reference and helper inventory only. It does not establis
 
 
 
+
+## Call-site ABI shape for Proc_8_4_48F4B0
+
+The eight direct calls from `Proc_8_0_489B40` to `Proc_8_4_48F4B0` have now been checked as a common stack shape. Each call is preceded by exactly three `LEA`/`PUSH` pairs, each pushing the address of a caller-local slot. The validator records the eight callsites and asserts the same three-address argument count at every site.
+
+This is an ABI-shape result only. It does not decode the contents or Variant subtypes of those slots, assign argument semantics, or reconstruct any authorization-related transformation. The 244-instruction callee inventory remains a separate bounded readback.
+
 ## Shared Recordset receiver across Collect and Update
 
 A second recovered-listing check now validates the receiver setup immediately before all 15 COM calls in `Proc_8_0_489B40`:
