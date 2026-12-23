@@ -77,3 +77,83 @@ def test_controller_does_not_invent_a_result_or_swallow_coordinator_error(app):
         controller.draw(10)
 
     assert surface.panel_state.marked_numbers == set()
+
+
+def test_real_round_coordinator_confirms_before_panel_presentation(app):
+    from datetime import datetime, timezone
+
+    from python_qt.round_coordinator import RoundCoordinator
+    from python_qt.sorteio_domain import RoundState
+
+    class Clock:
+        def server_now(self):
+            return datetime(2026, 12, 22, tzinfo=timezone.utc)
+
+    class Authorization:
+        def require_authorized(self, franchise_id, server_now):
+            assert franchise_id == 4
+            assert server_now == datetime(2026, 12, 22, tzinfo=timezone.utc)
+
+    class Repository:
+        def __init__(self):
+            self.calls = []
+
+        def prepare_round(self, schedule_id):
+            self.calls.append(("prepare", schedule_id))
+            return 73
+
+        def execute_draw(self, command):
+            self.calls.append(("draw", command.ball_value))
+            return DrawResult(91, 0, None, False)
+
+    surface = make_surface()
+    repository = Repository()
+    coordinator = RoundCoordinator(Authorization(), Clock(), repository)
+    coordinator.configuration_loaded()
+    coordinator.start(franchise_id=4, schedule_id=9)
+    coordinator.schedule_reached()
+    coordinator.confirm_drawing_started()
+
+    result = SorteioDrawPresentationController(coordinator, surface).draw(28)
+
+    assert result.play_id == 91
+    assert coordinator.machine.state is RoundState.DRAWING
+    assert repository.calls == [("prepare", 9), ("draw", 28)]
+    assert surface.panel_state.current_number == 28
+    assert surface.panel_state.marked_numbers == {28}
+
+
+def test_real_round_coordinator_failure_leaves_panel_unchanged(app):
+    from datetime import datetime, timezone
+
+    from python_qt.round_coordinator import RoundCoordinator
+    from python_qt.sorteio_domain import RoundState
+
+    class Clock:
+        def server_now(self):
+            return datetime(2026, 12, 22, tzinfo=timezone.utc)
+
+    class Authorization:
+        def require_authorized(self, franchise_id, server_now):
+            return None
+
+    class Repository:
+        def prepare_round(self, schedule_id):
+            return 73
+
+        def execute_draw(self, command):
+            raise RuntimeError("ADO indisponível")
+
+    surface = make_surface()
+    coordinator = RoundCoordinator(Authorization(), Clock(), Repository())
+    coordinator.configuration_loaded()
+    coordinator.start(franchise_id=4, schedule_id=9)
+    coordinator.schedule_reached()
+    coordinator.confirm_drawing_started()
+
+    with pytest.raises(RuntimeError, match="ADO indisponível"):
+        SorteioDrawPresentationController(coordinator, surface).draw(28)
+
+    assert coordinator.machine.state is RoundState.ERROR
+    assert surface.panel_state.current_number is None
+    assert surface.panel_state.marked_numbers == set()
