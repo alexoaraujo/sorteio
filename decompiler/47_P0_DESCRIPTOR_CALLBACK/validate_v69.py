@@ -159,7 +159,7 @@ def main():
         ),
     }
     (out / "report_v69.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_DESCRIPTOR_ARGUMENT4_SUBOBJECT_V69 " + json.dumps(
         report["descriptor_argument4_subobject_provenance_v69"], sort_keys=True
