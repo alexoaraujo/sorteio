@@ -106,7 +106,7 @@ Cada caso deve guardar: hash do binário e SQL, versão do banco, fixture, coman
 
 - Caracterização SQL Server R2: **11/11 PASS**, run 51246455875.
 - Contrato-alvo sintético: **5/5 PASS** dentro dos 11 testes.
-- Protocol v2: definido; CI Python/Qt ainda em validação no momento da redação.
+- Protocol v2: definido; CI Python/Qt [run 51246566694](https://github.com/alexoaraujo/sorteio/actions/runs/51246566694) passou com 34 testes, incluindo quatro testes de metadados/estrutura do Protocol v2.
 - Adaptador SQL Server: ausente.
 - Schema integral/restauração de base: ausente.
 - Equivalência diferencial VB6: não certificada.
