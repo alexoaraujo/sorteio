@@ -78,7 +78,7 @@ def main():
         ),
     }
     (out / "report_v79.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_DESCRIPTOR_PARENT_ALIAS_6605B680_V79 " + json.dumps(
         report["descriptor_parent_alias_6605B680_v79"], sort_keys=True
