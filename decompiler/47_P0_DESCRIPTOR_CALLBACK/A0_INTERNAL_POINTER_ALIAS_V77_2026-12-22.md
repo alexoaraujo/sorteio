@@ -21,3 +21,13 @@ A varredura de ramificações confirmou:
 O CFG iniciado em `6605B700) alcança `6605B78C` em 54 instruções; o CFG iniciado em `6605B753) também alcança o store. O caminho confirma o alias interno `[ESI+A0h]=ESI+A4h) no ramo em questão.
 
 A varredura não encontrou CALL/JMP/Jcc externo para `6605B700`, nem referências absolutas diretas aos endereços examinados. Assim, `6605B700` continua sendo uma entrada/bloco candidato, não uma função com proprietário comprovado. O vínculo de ESI ao argumento 4 do descritor permanece a pendência central.
+
+## Correção da hipótese de alias
+
+O ramo que alcança `6605B78C` parte de `6605B758`, antes da instrução `LEA ECX,[ESI+A4h]`. Assim, ECX ainda é o valor carregado em `6605B753: MOV ECX,[EDI+2Ch]`. A conclusão correta é:
+
+```asm
+[ESI+A0h] = [EDI+2Ch]
+```
+
+O alias `[ESI+A0h]=ESI+A4h` foi descartado para esse caminho. O CFG confirma a aresta e o store, mas ainda não identifica se ESI é o argumento 4 do descritor.
