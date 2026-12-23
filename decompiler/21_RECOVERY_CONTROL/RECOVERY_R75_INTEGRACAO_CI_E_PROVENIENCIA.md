@@ -184,7 +184,7 @@ O teste de erro pós-INSERT confirma que a chamada pode retornar erro com os efe
 
 ### 10.4 Protocol v2
 
-`decompiler/python_qt/ports.py` agora define `CommandContext`, `OperationReceipt` e `VersionedRoundRepository` sem substituir o Protocol v1 nem alegar implementação concreta. O run [51248066805](https://github.com/alexoaraujo/sorteio/actions/runs/51248066805) passou com **34 testes Python/Qt** após a inclusão da caracterização de finalização. A revisão mais recente, incluindo o smoke SQL de schema completo, também passou no workflow Python/Qt: [51253184160](https://github.com/alexoaraujo/sorteio/actions/runs/51253184160), 34 testes.
+`decompiler/python_qt/ports.py` agora define `CommandContext`, `OperationReceipt` e `VersionedRoundRepository` sem substituir o Protocol v1 nem alegar implementação concreta. O run [51248066805](https://github.com/alexoaraujo/sorteio/actions/runs/51248066805) passou com **34 testes Python/Qt** após a inclusão da caracterização de finalização. A revisão mais recente, incluindo a caracterização de cancelamento repetido, também passou no workflow Python/Qt: [51253723804](https://github.com/alexoaraujo/sorteio/actions/runs/51253723804), 34 testes.
 
 Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_PERSISTENCIA_SQLSERVER_R2.md).
 
