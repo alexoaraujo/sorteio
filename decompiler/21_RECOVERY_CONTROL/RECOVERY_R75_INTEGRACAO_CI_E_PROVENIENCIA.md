@@ -133,24 +133,28 @@ A probe v86 [run 51247871368](https://github.com/alexoaraujo/sorteio/actions/run
 
 Assim, o argumento recebido por `6605B67C` é o primeiro argumento que o caller `66059C7D` recebeu. A origem está resolvida até a entrada desse caller; o chamador de `66059C7D` ainda precisa ser rastreado para comparar a identidade do receiver com `66068595`.
 
-A probe v87 [run 51248222701](https://github.com/alexoaraujo/sorteio/actions/runs/51248222701) passou e publicou o artefato [sorteio-6605B680-caller-esi-v87](https://github.com/alexoaraujo/sorteio/actions/runs/51248222701/artifacts/17627253036), ID `17627253036`. O CFG de 47 instruções alcança o CALL e identifica uma única definição de ESI antes do push: `66059C80: MOV ESI,[ESP+10h]`. Como o caller já empilhou EBX, EBP e ESI, esse slot é o primeiro argumento que `66059C7D` recebeu; ESI permanece sem redefinição até `PUSH ESI` em `66059D0F`. O caller também lê campos em `[ESI+30h]`, `[ESI+24h]`, `[ESI+38h]` e `[ESI+CEh]`, consistente com o uso de EDI como base de objeto em `6605B680` e `66068595`. Isso é compatibilidade estrutural, não identidade de instância. A probe v88 rastreia quem chamou `66059C7D` e qual ponteiro foi passado.
+A probe v87 [run 51248222701](https://github.com/alexoaraujo/sorteio/actions/runs/51248222701) passou e publicou o artefato [sorteio-6605B680-caller-esi-v87](https://github.com/alexoaraujo/sorteio/actions/runs/51248222701/artifacts/17627253036), ID `17627253036`. O CFG de 47 instruções alcança o CALL e identifica uma única definição de ESI antes do push: `66059C80: MOV ESI,[ESP+10h]`. Como o caller já empilhou EBX, EBP e ESI, esse slot é o primeiro argumento que `66059C7D` recebeu; ESI permanece sem redefinição até `PUSH ESI` em `66059D0F`. O caller também lê campos em `[ESI+30h]`, `[ESI+24h]`, `[ESI+38h]` e `[ESI+CEh]`, consistente com o uso de EDI como base de objeto em `6605B680` e `66068595`. Isso é compatibilidade estrutural, não identidade de instância.
+
+A probe v88 [run 51248396858](https://github.com/alexoaraujo/sorteio/actions/runs/51248396858) passou e publicou [sorteio-6605B680-upstream-caller-v88](https://github.com/alexoaraujo/sorteio/actions/runs/51248396858/artifacts/17627785875), ID `17627785875`. Ela encontrou três CALLs diretos para `66059C7D`: `66034B6A`, `6605B4CC` e `660653D3`. Nenhum dos candidatos com prólogo de quatro pushes teve CFG alcançável até esses três sites; isso não prova ausência de caller, apenas que os chamadores usam outro prólogo/fluxo ou uma entrada indireta. A v89 amplia a busca para prólogos x86 comuns e está pendente.
+
+A análise integral Ghidra continua não concluída por timeout 620s; os resultados v85–v88 são Capstone/CFG estáticos byte-backed e não dependem do Ghidra.
 ### 10.3 SQL Server descartável
 
 O run [51248066823](https://github.com/alexoaraujo/sorteio/actions/runs/51248066823) passou com **15/15 testes** em SQL Server 2022 Developer descartável:
 - nove caracterizações do SQL legado, incluindo sorteio, cancelamento repetido, reuso de ordinal, finalização por `sp_FinalizaRodada`, rollback em transação ambiente e erro pós-INSERT com efeitos já persistidos;
-- cinco testes do contrato-alvo sintético, cobrindo replay, colisão de payload, rollback, alocação concorrente e recuperação após resposta perdida.
+- seis testes do contrato-alvo sintético, cobrindo replay, colisão de payload, versão obsoleta, rollback, alocação concorrente e recuperação após resposta perdida.
 
 O teste de erro pós-INSERT confirma que a chamada pode retornar erro com os efeitos já persistidos no cenário autocommit. Isso reforça a necessidade de idempotência por comando no novo adaptador.
 
 ### 10.4 Protocol v2
 
-`decompiler/python_qt/ports.py` agora define `CommandContext`, `OperationReceipt` e `VersionedRoundRepository` sem substituir o Protocol v1 nem alegar implementação concreta. O run [51248066805](https://github.com/alexoaraujo/sorteio/actions/runs/51246986073) passou com **34 testes Python/Qt** após a inclusão da caracterização de finalização.
+`decompiler/python_qt/ports.py` agora define `CommandContext`, `OperationReceipt` e `VersionedRoundRepository` sem substituir o Protocol v1 nem alegar implementação concreta. O run [51248066805](https://github.com/alexoaraujo/sorteio/actions/runs/51248066805) passou com **34 testes Python/Qt** após a inclusão da caracterização de finalização.
 
 Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_PERSISTENCIA_SQLSERVER_R2.md).
 
 ## 11. Pendências após esta execução
 
-1. Ler a v88 e rastrear o caller de `66059C7D` para recuperar a origem upstream do ponteiro; comparar o receiver com `66068595` sem presumir identidade.
+1. Ler a v89 e identificar os owners dos três CALLs para `66059C7D`; seguir o argumento até o ponto em que a identidade do objeto possa ser comparada com `66068595`.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
