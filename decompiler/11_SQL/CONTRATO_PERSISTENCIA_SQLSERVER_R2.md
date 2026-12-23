@@ -5,7 +5,7 @@ Estado: caracterização SQL legado aprovada em instância descartável; contrat
 
 ## 1. Evidência reproduzível
 
-Workflow [Sorteio disposable SQL Server contract tests — run 51246986089](https://github.com/alexoaraujo/sorteio/actions/runs/51246986089):
+Workflow [Sorteio disposable SQL Server contract tests — run 51247207367](https://github.com/alexoaraujo/sorteio/actions/runs/51247207367):
 - SQL Server 2022 Developer em container efêmero;
 - 14 testes executados;
 - 14 aprovados;
@@ -105,7 +105,7 @@ Cada caso deve guardar: hash do binário e SQL, versão do banco, fixture, coman
 
 ## 7. Estado
 
-- Caracterização SQL Server R2: **14/14 PASS**, run 51246986089.
+- Caracterização SQL Server R2: **14/14 PASS**, run 51247207367.
 - Contrato-alvo sintético: **5/5 PASS** dentro dos 11 testes.
 - Protocol v2: definido; CI Python/Qt [run 51246566694](https://github.com/alexoaraujo/sorteio/actions/runs/51246566694) passou com 34 testes, incluindo quatro testes de metadados/estrutura do Protocol v2.
 - Adaptador SQL Server: ausente.
