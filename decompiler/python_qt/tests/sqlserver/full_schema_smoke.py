@@ -83,15 +83,20 @@ def run_concurrency_smoke():
     blocker = connect("dbBingo")
     blocker.autocommit = False
     blocker_cursor = blocker.cursor()
-    blocker_cursor.execute("BEGIN TRANSACTION")
     blocker_cursor.execute(
-        "SELECT Cd_Cartela FROM dbo.Cartelas WITH (XLOCK, ROWLOCK, HOLDLOCK) WHERE Cd_Cartela=?",
+        "UPDATE dbo.Cartelas WITH (ROWLOCK) SET Sorteado=Sorteado WHERE Cd_Cartela=?",
         card_id,
     )
-    if blocker_cursor.fetchone() is None:
+    if blocker_cursor.rowcount != 1:
         blocker.rollback()
         blocker.close()
-        raise RuntimeError("concurrency fixture card was not found for blocker lock")
+        raise RuntimeError("concurrency fixture card was not updated by blocker lock")
+    blocker_cursor.execute("SELECT @@SPID, @@TRANCOUNT")
+    blocker_spid, blocker_trancount = map(int, blocker_cursor.fetchone())
+    if blocker_trancount < 1:
+        blocker.rollback()
+        blocker.close()
+        raise RuntimeError("blocker session did not retain an open transaction")
 
     barrier = threading.Barrier(3)
     spids = []
@@ -137,6 +142,8 @@ def run_concurrency_smoke():
         observer = connect("dbBingo")
         observer_cursor = observer.cursor()
         blocked = []
+        blocker_locks = []
+        block_error = None
         while time.monotonic() < deadline:
             if len(spids) == 2:
                 observer_cursor.execute("""
@@ -154,8 +161,25 @@ def run_concurrency_smoke():
                     break
             time.sleep(0.05)
         if len(blocked) != 2:
-            raise RuntimeError(
-                f"both draw sessions did not reach lock wait; spids={spids}, blocked={blocked}"
+            observer_cursor.execute("""
+                SELECT resource_type, request_mode, request_status, resource_description
+                FROM sys.dm_tran_locks WHERE request_session_id=?
+                ORDER BY resource_type, request_mode
+            """, blocker_spid)
+            blocker_locks = [list(row) for row in observer_cursor.fetchall()]
+            completed = [future.done() for future in futures]
+            early_results = []
+            for future in futures:
+                if future.done():
+                    try:
+                        early_results.append(future.result())
+                    except Exception as exc:
+                        early_results.append(f"{type(exc).__name__}: {exc}")
+            block_error = (
+                f"both draw sessions did not reach lock wait; blocker_spid={blocker_spid}, "
+                f"blocker_trancount={blocker_trancount}, blocker_locks={blocker_locks}, "
+                f"spids={spids}, completed={completed}, early_results={early_results}, "
+                f"blocked={blocked}"
             )
     finally:
         blocker.rollback()
@@ -170,6 +194,8 @@ def run_concurrency_smoke():
         if not released:
             blocker.rollback()
         blocker.close()
+    if block_error:
+        raise RuntimeError(block_error)
 
     if any(
         (row["cd_jogada"], row["jogadores"], row["cartela"], row["fim"])
