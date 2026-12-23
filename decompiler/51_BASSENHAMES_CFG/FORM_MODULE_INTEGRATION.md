@@ -2,13 +2,12 @@
 
 Date: 2026-12-23
 Branch: `work/bassenhames-update-cfg-20261223`
-Scope: static evidence only; no legacy executable, VB6 runtime, COM component, or original database was executed.
+Scope: evidência estática; nenhum executável legado, runtime VB6, componente COM ou banco original foi executado.
 
-## 1. Object boundary confirmed
+## 1. Fronteiras dos objetos
 
-The recovered object index `Sorteio/decompile/Sorteio.txt` (blob `eeb2d5dda63c9fad5c6292e595de07ac8e269f5c`) lists these adjacent objects and entries:
+O índice recuperado lista sete procedimentos em `basSenhaMes`:
 
-### `basSenhaMes`
 - `Proc_8_0_489B40`
 - `Proc_8_1_48D1E0`
 - `Proc_8_2_48D730`
@@ -17,61 +16,86 @@ The recovered object index `Sorteio/decompile/Sorteio.txt` (blob `eeb2d5dda63c9f
 - `Proc_8_5_48F850`
 - `Proc_8_6_48FEA0`
 
-### `frmSenhaMes`
+O objeto separado `frmSenhaMes` contém:
+
 - `Form_Load` — `00490700`
 - `cmdOK_Click` — `004902C0`
 - `Proc_9_2_490AB0` — `00490AB0`
 
-This proves that the form is a distinct recovered VB6 object, with two named event procedures and one additional procedure. The object index alone does not establish control properties, field names, parameter types, return values, or call order.
+## 2. Evidência primária recuperada
 
-## 2. Caller-side relationship
+Artefato `D:\\Ghidra_Loto\\Nova pasta\\frmSenhaMes.frm`: 668 linhas, 35.783 bytes. O export contém designer e listings x86 completos dos três procedimentos. É um export de decompilação, não o fonte VB6 original.
 
-A separate static analysis note in the repository describes a caller-side transition from the legacy authorization/access workflow into `frmSenhaMes`. That is useful evidence that the form participates in the monthly-access user journey, but the note is not a substitute for the actual event procedure listings or a verified cross-reference table.
+O `Project.vbp` examinado lista explicitamente `Form=frmSenhaMes.frm`, confirmando que o formulário integra o projeto legado.
 
-For safety and clean separation, this document intentionally does not reproduce or specify the proprietary credential-generation, credential-validation, or licensing-gate algorithm. The new system must integrate with an authorized provider contract rather than reimplementing or bypassing that mechanism.
+O designer declara:
+- título inicial `Senha do Mês`;
+- `BorderStyle = 3` (Fixed Dialog), centralizado;
+- campo `txtSenha`;
+- botão padrão `cmdOK`, legenda `&OK`;
+- campo público `Tentativa As Integer`;
+- nenhum botão Cancelar declarado.
 
-## 3. What is not yet proven
+## 3. Comportamento dos eventos
 
-The currently available object index and recovered `basSenhaMes` listing do not prove:
-- which exact `basSenhaMes` method instantiates or displays the form;
-- whether the form is modal or modeless;
-- which controls are read or written by `Form_Load` and `cmdOK_Click`;
-- whether `Proc_9_2_490AB0` is a helper, event continuation, or externally invoked procedure;
-- the form's complete close/cancel behavior;
-- exact inputs/outputs crossing the form/module boundary;
-- which Recordset fields are persisted by each UI action.
+### `Form_Load` — `00490700`
 
-Do not infer these details from procedure names or address proximity.
+A listagem lê `Tentativa`; quando superior a 1, atualiza a legenda do formulário incluindo o número da tentativa. Não lê o texto digitado nem decide aceitação.
 
-## 4. Required evidence to finish the call graph
+### `cmdOK_Click` — `004902C0`
 
-1. Recover the complete disassembly/decompiler listing range for `004902C0`, `00490700`, and `00490AB0`, preserving the original source blob and hashes.
-2. Recover the form metadata (FRM/FRX or equivalent project metadata) to enumerate controls, names, captions, tab order, and event bindings.
-3. Build direct call/xref edges from each `basSenhaMes` procedure to the form procedures and from form procedures back to module procedures. Record callsite address, target, argument setup, and return handling.
-4. Trace only non-sensitive data contracts: UI state, validation outcome category, persistence request/result, cancellation, and error state. Treat the credential provider as an opaque authorized dependency.
-5. Compare each observable UI state transition against an approved product specification; add synthetic tests for success, rejection, cancellation, provider unavailable, persistence failure, and retry.
-6. Keep Recordset field mapping pending until actual field identifiers and assignments are recovered; do not infer schema from COM vtable slots.
+A listagem x86 comprova a seguinte sequência:
+1. obtém o controle `txtSenha`;
+2. lê sua propriedade `Text`;
+3. transfere o valor para o slot global de passagem `004DC180`;
+4. executa `Unload Me`;
+5. realiza limpeza de objetos/Variants e tratamento de erro VB6.
 
-## 5. New-system interface proposal (contract only)
+O evento coleta e devolve a entrada. A decisão de autorização não é feita no handler do botão.
 
-The replacement UI should call an application service through a typed interface, for example:
+### `Proc_9_2_490AB0`
 
-- `LoadMonthlyAccessView()` → non-sensitive display state and allowed actions.
-- `SubmitMonthlyAccess(request)` → typed outcome: accepted, rejected, cancelled, provider unavailable, or persistence failure.
-- `CancelMonthlyAccess()` → cancellation outcome without side effects.
-- `GetMonthlyAccessStatus()` → status needed by the UI, without exposing secret material.
+A listagem mostra preparação de array auxiliar e propriedade identificada como `Tentativa`. A evidência é compatível com suporte de serialização/PropertyBag; não se promove a rotina a API de domínio.
 
-The authorized provider owns any credential/licensing decision. The application service owns request validation, orchestration, persistence transaction boundaries, audit events, and error translation. No secret values should be logged or stored in UI state.
+## 4. Ligação confirmada entre módulo e formulário
 
-These are proposed new-system contracts, not claims about the exact legacy method signatures.
+No listing x86 de `basSenhaMes.bas`, dentro de `Proc_8_2_48D730`, foi localizado o call-site `0048D965`:
+- chamada indireta COM/vtable pelo slot `+02B0h`;
+- o pseudocódigo independente do módulo representa a operação como `frmSenhaMes.Show 1, ...`;
+- o valor `1` corresponde a `vbModal` no método `Form.Show`;
+- depois que a chamada retorna, o módulo retoma o processamento da resposta da interface.
 
-## 6. Completion status
+A preparação do objeto é feita no mesmo bloco por meio do global de instância `004DC19C`. A busca no conjunto de módulos recuperados encontrou um call-site com a instrução de slot `FF91B0020000` em `basSenhaMes.bas`; há uma ocorrência de mesmo slot em `modVBGuard.bas`, mas ela pertence a outro contexto e não foi classificada como chamada deste formulário.
 
-- Object separation and procedure entry points: confirmed from recovered object index.
-- Seven `basSenhaMes` listing boundaries: inventoried in `PROCEDURE_INVENTORY.md`.
-- Caller-side association with the form: documented as secondary static evidence; exact edge/callsite still needs primary listing confirmation.
-- Form event bodies, controls, parameter contracts, and full cross-object call graph: pending.
-- Recordset schema and UI-to-persistence mapping: pending.
-- Runtime/functional equivalence: not established.
+O call-site e o pseudocódigo corroboram a ligação de `Proc_8_2_48D730` a `frmSenhaMes`. Não se afirma que a busca textual seja um grafo interprocedural exaustivo de todos os dispatches indiretos do executável.
 
-No changes were made to the original executable, DLLs, database, or local machine.
+## 5. Contrato não sensível proposto para o novo sistema
+
+Estes são contratos novos, não assinaturas VB6 recuperadas:
+
+- `LoadMonthlyAccessView()`: fornece estado de apresentação não sensível.
+- `SubmitMonthlyAccess(request)`: encaminha a entrada ao serviço/provedor autorizado e retorna resultado tipado.
+- `CancelMonthlyAccess()`: representa cancelamento sem efeitos colaterais.
+- `GetMonthlyAccessStatus()`: fornece estado necessário à UI, sem material secreto.
+
+A tela nova não decide autorização. O provedor autorizado é responsável pela decisão; o serviço de aplicação orquestra estados, erros e persistência. Não se implementa nem contorna mecanismo proprietário.
+
+## 6. Pendências reais
+
+- Comportamento de fechamento por X/Esc e resultado de cancelamento no legado: não exercitado e não comprovado pela listagem.
+- Exaustividade dos callers alternativos, inclusive dispatches indiretos: ainda não certificada.
+- Semântica completa de `Proc_9_2_490AB0`: não promovida a contrato público.
+- Mapeamento dos campos ADO/Recordset para ações da interface: exige atribuições e schema comprovados.
+- Equivalência de runtime VB6/novo sistema: não demonstrada.
+
+## 7. Próximas verificações seguras
+
+1. Construir matriz de todos os call-sites e dispatches do formulário, distinguindo referências diretas, vtable e callbacks.
+2. Definir o contrato de cancelamento/fechamento com requisito aprovado; não presumir comportamento legado.
+3. Criar testes sintéticos para abrir/fechar o diálogo, retorno de entrada, cancelamento, provedor indisponível e falha de serviço.
+4. Mapear persistência apenas a partir de identificadores e atribuições comprovados.
+5. Não declarar equivalência funcional sem testes autorizados e rastreabilidade completa.
+
+## 8. Segurança e integridade
+
+Nenhum executável legado, DLL, runtime VB6, componente COM ou banco original foi iniciado, alterado ou consultado. A leitura foi estática e limitada a artefatos já recuperados.
