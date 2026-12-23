@@ -1,0 +1,17 @@
+﻿{
+    "status":  "PASS_SQLSERVER2008R2_APPLOCK_SERIALIZATION_CANDIDATE",
+    "server_version":  "10.50.6220.0|SP3|-155622469",
+    "lock_resource_scope":  "tempdb only",
+    "worker1_lock_result":  0,
+    "worker2_lock_result":  1,
+    "worker1_output":  "Contexto do banco de dados alterado para \u0027tempdb\u0027.\r\nW1_LOCK|0\r\nW1_BOLA_NUM|1",
+    "worker2_output":  "Contexto do banco de dados alterado para \u0027tempdb\u0027.\r\nW2_LOCK|1\r\nW2_BOLA_NUM|2",
+    "verified_sequence_rows":  [
+                                   "SEQ|1|1|1",
+                                   "SEQ|2|1|1"
+                               ],
+    "card_state":  2,
+    "rollback_error_observed":  true,
+    "card_state_after_rollback":  2,
+    "scope":  "Isolated dbo test tables in tempdb only; no user database or original database accessed; no legacy procedure called or changed."
+}

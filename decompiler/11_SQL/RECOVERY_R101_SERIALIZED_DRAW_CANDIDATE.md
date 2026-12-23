@@ -30,3 +30,15 @@ The expected output is a test-only candidate contract, not proof of equivalence 
 SQL Server 2022 disposable workflow run `51359825903` passed. The candidate's second independent session (SPID 56) was observed waiting on `LCK_M_X` for the `APPLICATION` resource while blocked by SPID 55. After release, the first worker received `BolaNum=1` and the second received `BolaNum=2`; persisted active sequence groups were `[[1,1,1],[2,1,1]]`. The test-only card state advanced to 2. The intentional post-update error was observed, rollback ran, and the state remained 2. Artifact: `sorteio-full-dbBingo-schema-smoke`.
 
 This demonstrates the candidate synchronization contract in the isolated model only. It is not a patch or behavioral certification of `sp_SORTEIO`, and it does not validate execution on SQL Server 2008 R2.
+
+## SQL Server 2008 R2 SP3 compatibility smoke
+
+A separate Windows-authenticated SQLCMD run executed the same candidate lock contract against the local SQL Server 2008 R2 SP3 engine (`10.50.6220.0`). The test was confined to isolated user tables created and dropped in `tempdb`; it did not connect to `dbBingo`, `dbBingo_origem_2004`, or any application database.
+
+- First worker acquired the transaction-owned application lock immediately (`sp_getapplock` return 0) and held it while the second worker attempted the same resource.
+- Second worker received return 1, confirming acquisition after waiting.
+- The two sessions produced distinct sequence values 1 and 2; verification rows were `SEQ|1|1|1` and `SEQ|2|1|1`.
+- The test-state row reached 2; an intentional error after a later update was caught and rolled back, preserving state at 2.
+- Temporary test tables were dropped; a follow-up catalog check found zero matching tables.
+
+Reproducer: `run_sql2008r2_applock_candidate_smoke.ps1`. Result: `sql2008r2-applock-candidate-smoke.json`. This validates availability and behavior of the candidate synchronization pattern on the SQL Server 2008 R2 SP3 engine, but it still does not call or modify the legacy `sp_SORTEIO` procedure or establish full application equivalence.
