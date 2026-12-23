@@ -137,6 +137,13 @@ A probe v87 [run 51248222701](https://github.com/alexoaraujo/sorteio/actions/run
 
 A probe v88 [run 51248396858](https://github.com/alexoaraujo/sorteio/actions/runs/51248396858) passou e publicou [sorteio-6605B680-upstream-caller-v88](https://github.com/alexoaraujo/sorteio/actions/runs/51248396858/artifacts/17627785875), ID `17627785875`. Ela encontrou três CALLs diretos para `66059C7D`: `66034B6A`, `6605B4CC` e `660653D3`. Nenhum dos candidatos com prólogo de quatro pushes teve CFG alcançável até esses três sites; isso não prova ausência de caller, apenas que os chamadores usam outro prólogo/fluxo ou uma entrada indireta. A v89 [run 51248783251](https://github.com/alexoaraujo/sorteio/actions/runs/51248783251) passou; avaliou 64 candidatos de prólogo x86 comum, mas nenhum CFG alcançou os três callsites. Isso não elimina os CALLs diretos já comprovados: apenas deixa a fronteira de função dos três chamadores sem owner reconhecido por esses padrões. A v90 decodifica diretamente os bytes anteriores a cada CALL para recuperar os pushes de argumento sem depender de uma fronteira de função.
 
+A v90 [run 51248987612](https://github.com/alexoaraujo/sorteio/actions/runs/51248987612) passou e publicou [sorteio-66059C7D-call-arguments-v90](https://github.com/alexoaraujo/sorteio/actions/runs/51248987612/artifacts/17626124212), ID `17626124212`. Os bytes confirmam os primeiros argumentos dos três CALLs:
+- `66034B6A`: `66034B69 PUSH EAX` (há também `PUSH EDI` em `66034B68`, como argumento anterior na pilha);
+- `6605B4CC`: `6605B4CB PUSH ESI` (há `PUSH [EBP+0Ch]` em `6605B4C8`);
+- `660653D3`: `660653D2 PUSH ECX` (há `PUSH 0` em `660653D0`).
+
+No último caso, o caller lê `[ECX+30h]` em `660653C7` antes do CALL, compatível com o layout de objeto observado em `6605B680`/`66068595`. A fronteira de função desse caller ainda não foi certificada; a v91 testa se o site pertence à função conhecida `66065395`.
+
 A análise integral Ghidra continua não concluída por timeout 620s; os resultados v85–v88 são Capstone/CFG estáticos byte-backed e não dependem do Ghidra.
 ### 10.3 SQL Server descartável
 
@@ -154,7 +161,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Ler a v90 para identificar os valores empilhados nos três CALLs para `66059C7D`; se necessário, ampliar a busca por owner com padrões de entrada não convencionais e referências indiretas.
+1. Ler a v91 para verificar se `660653D3` pertence à função `66065395`; rastrear os argumentos EAX/ESI/ECX dos outros dois CALLs se a identidade do receiver ainda estiver aberta.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
