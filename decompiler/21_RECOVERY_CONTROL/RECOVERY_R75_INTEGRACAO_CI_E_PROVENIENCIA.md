@@ -201,3 +201,4 @@ A entrada proprietária é `6605B67C`; `[ESP+14h]` é o primeiro argumento depoi
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
 5. Manter equivalência diferencial não certificada até existir oráculo original autorizado e snapshots comparáveis.
+6. Continuar a reconstrução estrutural de `basSenhaMes` a partir de R63–R65: recuperar callers externos, chamadas COM/indiretas e call frames completos; não inferir assinaturas VB6 nem publicar lógica operacional de autorização.
