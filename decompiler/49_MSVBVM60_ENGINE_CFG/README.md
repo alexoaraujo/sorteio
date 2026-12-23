@@ -87,3 +87,15 @@ Next steps:
 2. Identify the semantic meaning of opcode groups and their operand widths.
 3. Trace external or indirect callers of the ProcCallEngine and MethCallEngine entries.
 4. Compare this fresh static readback with the historical Ghidra inventory without inventing missing artifacts.
+
+## Handler structural fingerprints (follow-on audit)
+
+A byte-independent follow-on audit now records a conservative per-entry structural fingerprint for all 252 unique handler targets. The report traverses only the direct intra-`ENGINE` CFG edges already present in `engine-dispatch-cfg.json`; it deliberately excludes all 53,504 `opcode_dispatch` edges and does not follow direct calls. This avoids treating the dispatch overapproximation as evidence that every handler is reachable from every state.
+
+- 252 rows for 252 unique handler targets.
+- 3,913 per-entry reachable instruction visits (shared tails may be counted in multiple rows).
+- 231 direct call-site visits across those per-entry traversals (not unique interprocedural call targets).
+- No opcode semantics or operand contracts are assigned.
+- `handler-fingerprints.py` regenerates `handler-fingerprints.csv` and `handler-fingerprints-summary.json` from the existing graph and handler preview JSON.
+
+The mnemonic and memory-operation counts are structural descriptors only. They are not names for opcodes, and shared tails or the absence of a direct successor must not be interpreted as a complete handler boundary. Calls remain un-followed; indirect exits remain unresolved.
