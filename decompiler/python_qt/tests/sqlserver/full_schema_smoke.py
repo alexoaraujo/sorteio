@@ -32,7 +32,7 @@ def split_batches(source):
 
 def main():
     raw = SCHEMA.read_bytes()
-    if raw.startswith((b"\\xff\\xfe", b"\\xfe\\xff")):
+    if raw.startswith((bytes.fromhex("fffe"), bytes.fromhex("feff"))):
         source = raw.decode("utf-16")
     else:
         source = raw.decode("utf-8-sig")
