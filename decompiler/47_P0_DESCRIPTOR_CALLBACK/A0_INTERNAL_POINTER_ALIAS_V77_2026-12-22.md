@@ -1,4 +1,4 @@
-# Alias interno +A0h/+A4h e referências de ramificação — v77
+# Proveniência do valor gravado em +A0h e referências de ramificação — v77
 
 Data: 2026-12-22  
 PR: #22 — Draft
