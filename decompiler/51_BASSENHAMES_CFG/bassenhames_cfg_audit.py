@@ -46,14 +46,17 @@ def parse_instructions(lines):
         if not match:
             continue
         rest = match.group(3).strip()
-        mnemonic = rest.split(None, 1)[0].lower()
-        operands = rest[len(mnemonic):].strip().split(";", 1)[0].strip()
+        main, *comment_parts = rest.split(";", 1)
+        mnemonic = main.split(None, 1)[0].lower()
+        operands = main[len(mnemonic):].strip()
+        comment = comment_parts[0].strip() if comment_parts else ""
         rows.append({
             "line": line_number,
             "address": int(match.group(1), 16),
             "size": len(match.group(2)) // 2,
             "mnemonic": mnemonic,
             "operands": operands,
+            "comment": comment,
         })
     rows.sort(key=lambda row: row["address"])
     return rows
@@ -138,6 +141,18 @@ def main():
     by_address, edges = build_cfg(function_rows)
     reachable_nodes = reachable(edges, FUNCTION_START)
 
+    receiver_handoff = by_address.get(0x00489F65)
+    require(receiver_handoff is not None and receiver_handoff["mnemonic"] == "call"
+            and "__vbaObjSetAddref" in receiver_handoff["comment"],
+            "var_30 to var_19C AddRef handoff")
+    handoff_window = [
+        by_address[address]
+        for address in (0x00489F5A, 0x00489F5D, 0x00489F5E, 0x00489F64, 0x00489F65)
+    ]
+    require(any("var_30" in row["operands"] for row in handoff_window)
+            and any("var_19C" in row["operands"] for row in handoff_window),
+            "same COM object reference handoff")
+
     collect_report = {}
     for group, addresses in COLLECT_GROUPS.items():
         entries = []
@@ -180,6 +195,38 @@ def main():
                     ] = bool(find_path(edges, next_address, second_address))
     require(not any(cross_group_collect_reachability.values()),
             "Collect paths from different groups are mutually exclusive")
+
+    update_receiver_provenance = []
+    for group, update in UPDATE_CALLS.items():
+        row = by_address[update]
+        require(row["mnemonic"] == "call" and "000000ACh" in row["operands"],
+                f"Update vtable slot +AC at {update:08X}")
+        prior_rows = [
+            by_address[address]
+            for address in sorted(by_address)
+            if address < update
+        ][-4:]
+        require(sum(1 for prior in prior_rows if "var_19C" in prior["operands"]) >= 2,
+                f"var_19C receiver setup at {update:08X}")
+        later_rows = [
+            by_address[address]
+            for address in sorted(by_address)
+            if address > update
+        ][:16]
+        error_check = next(
+            (later for later in later_rows
+             if later["mnemonic"] == "call" and "__vbaHresultCheckObj" in later["comment"]),
+            None,
+        )
+        require(error_check is not None, f"HRESULT check after Update {update:08X}")
+        update_receiver_provenance.append({
+            "path": group,
+            "update_call": f"{update:08X}",
+            "receiver_variable": "var_19C",
+            "vtable_slot": "00AC",
+            "hresult_check_call": f"{error_check['address']:08X}",
+            "hresult_helper": "__vbaHresultCheckObj",
+        })
 
     update_pair_reachability = {}
     for first_group, first_update in UPDATE_CALLS.items():
@@ -242,6 +289,14 @@ def main():
                 1 for row in function_rows if row["mnemonic"].startswith("j")
             ),
         },
+        "com_receiver_handoff": {
+            "source_variable": "var_30",
+            "destination_variable": "var_19C",
+            "transfer_call": "00489F65",
+            "helper": "__vbaObjSetAddref",
+            "same_receiver_variable_across_three_update_paths": True,
+        },
+        "update_receiver_provenance": update_receiver_provenance,
         "collect_and_update_paths": collect_report,
         "collect_call_count": sum(len(group["collect_calls"]) for group in collect_report.values()),
         "update_call_count": len(UPDATE_CALLS),
