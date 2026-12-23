@@ -50,6 +50,7 @@ def main():
     executed = 0
     skipped_views = []
     local_view_batches = []
+    external_view_names = set()
     executed_views = []
     for index, batch in enumerate(batches, 1):
         view_match = re.search(
@@ -60,7 +61,8 @@ def main():
         if view_match:
             view_name = view_match.group(2)
             if re.search(r"\bdbVideoBingo\b", batch, re.I):
-                skipped_views.append({"batch": index, "view": view_name})
+                external_view_names.add(view_name)
+                skipped_views.append({"batch": index, "view": view_name, "reason": "external_dbVideoBingo"})
             else:
                 # Defer local views until all base tables and functions exist.
                 local_view_batches.append((index, batch, view_name))
@@ -74,7 +76,23 @@ def main():
                 f"schema batch {index} failed; first_line={first!r}; error={exc}"
             ) from exc
 
-    pending_views = local_view_batches
+    eligible_view_batches = []
+    for index, batch, view_name in local_view_batches:
+        dependencies = [
+            name for name in external_view_names
+            if re.search(r"\\b" + re.escape(name) + r"\\b", batch, re.I)
+        ]
+        if dependencies:
+            skipped_views.append({
+                "batch": index,
+                "view": view_name,
+                "reason": "depends_on_skipped_view",
+                "dependencies": dependencies,
+            })
+        else:
+            eligible_view_batches.append((index, batch, view_name))
+
+    pending_views = eligible_view_batches
     while pending_views:
         deferred = []
         last_error = None
@@ -269,9 +287,9 @@ def main():
         "core_columns": columns,
         "procedure_smoke": procedure_smoke,
         "scope": (
-            "Disposable SQL Server 2022 only. View batches referencing the companion "
-            "dbVideoBingo database are skipped; other local views are installed. "
-            "No production database is accessed."
+            "Disposable SQL Server 2022 only. Views referencing dbVideoBingo or "
+            "depending on skipped dbVideoBingo views are skipped; other local views "
+            "are installed. No production database is accessed."
         ),
     }
     out = pathlib.Path(os.environ.get("GITHUB_WORKSPACE", ".")) / "schema-smoke.json"
