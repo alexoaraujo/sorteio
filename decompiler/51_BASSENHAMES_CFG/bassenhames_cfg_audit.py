@@ -238,7 +238,7 @@ def main():
     }
     out.mkdir(parents=True)
     (out / "bassenhames-update-path-cfg.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print(json.dumps({
         "status": report["status"],
