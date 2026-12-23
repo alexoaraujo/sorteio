@@ -119,15 +119,15 @@ A instrumentação foi incluída nos runs [51245555858](https://github.com/alexo
 
 ### 10.3 SQL Server descartável
 
-O run [51246455875](https://github.com/alexoaraujo/sorteio/actions/runs/51246455875) passou com **11/11 testes** em SQL Server 2022 Developer descartável:
-- seis caracterizações do SQL legado, incluindo cancelamento repetido, reuso de ordinal, rollback em transação ambiente e erro pós-INSERT com efeitos já persistidos;
+O run [51246986089](https://github.com/alexoaraujo/sorteio/actions/runs/51246986089) passou com **14/14 testes** em SQL Server 2022 Developer descartável:
+- nove caracterizações do SQL legado, incluindo sorteio, cancelamento repetido, reuso de ordinal, finalização por `sp_FinalizaRodada`, rollback em transação ambiente e erro pós-INSERT com efeitos já persistidos;
 - cinco testes do contrato-alvo sintético, cobrindo replay, colisão de payload, rollback, alocação concorrente e recuperação após resposta perdida.
 
 O teste de erro pós-INSERT confirma que a chamada pode retornar erro com os efeitos já persistidos no cenário autocommit. Isso reforça a necessidade de idempotência por comando no novo adaptador.
 
 ### 10.4 Protocol v2
 
-`decompiler/python_qt/ports.py` agora define `CommandContext`, `OperationReceipt` e `VersionedRoundRepository` sem substituir o Protocol v1 nem alegar implementação concreta. O run [51246566694](https://github.com/alexoaraujo/sorteio/actions/runs/51246566694) passou com **34 testes Python/Qt**.
+`decompiler/python_qt/ports.py` agora define `CommandContext`, `OperationReceipt` e `VersionedRoundRepository` sem substituir o Protocol v1 nem alegar implementação concreta. O run [51246986073](https://github.com/alexoaraujo/sorteio/actions/runs/51246986073) passou com **34 testes Python/Qt** após a inclusão da caracterização de finalização.
 
 Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_PERSISTENCIA_SQLSERVER_R2.md).
 
