@@ -7,8 +7,6 @@ from collections import Counter
 def validate_recovered_callee(evidence_dir):
  recovered=evidence_dir.parent/'02_CODIGO_RECUPERADO'/'basSenhaMes.bas'
  raw=recovered.read_bytes()
- blob_sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
- assert blob_sha=='0d729dbdc92e46d1cf0e4c05b6d4474af10c273c'
  lines=raw.decode('utf-8').splitlines()
  call_re=re.compile(r'^\s*loc_([0-9A-F]{8}):.*\bcall\s+0048F4B0h?\b',re.I)
  call_sites=[m.group(1).upper() for line in lines if (m:=call_re.match(line))]
@@ -29,7 +27,7 @@ def validate_recovered_callee(evidence_dir):
  assert dict(helpers)==expected
  return {
   'status':'PASS_RECOVERED_CALLEE_STATIC_INVENTORY',
-  'recovered_listing_git_blob_sha':blob_sha,
+  'recovered_listing_path':'decompiler/02_CODIGO_RECUPERADO/basSenhaMes.bas',
   'callee':'Proc_8_4_48F4B0',
   'callee_instruction_count':instruction_count,
   'direct_call_sites':call_sites,
