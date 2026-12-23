@@ -136,7 +136,7 @@ Assim, o argumento recebido por `6605B67C` é o primeiro argumento que o caller 
 A análise integral Ghidra continua não concluída por timeout 620s; os resultados v85/v86 são Capstone/CFG estáticos byte-backed e não dependem do Ghidra. A probe v87 rastreia o valor de ESI e a origem upstream.
 ### 10.3 SQL Server descartável
 
-O run [51247207367](https://github.com/alexoaraujo/sorteio/actions/runs/51247207367) passou com **14/14 testes** em SQL Server 2022 Developer descartável:
+O run [51248066823](https://github.com/alexoaraujo/sorteio/actions/runs/51248066823) passou com **15/15 testes** em SQL Server 2022 Developer descartável:
 - nove caracterizações do SQL legado, incluindo sorteio, cancelamento repetido, reuso de ordinal, finalização por `sp_FinalizaRodada`, rollback em transação ambiente e erro pós-INSERT com efeitos já persistidos;
 - cinco testes do contrato-alvo sintético, cobrindo replay, colisão de payload, rollback, alocação concorrente e recuperação após resposta perdida.
 
@@ -144,7 +144,7 @@ O teste de erro pós-INSERT confirma que a chamada pode retornar erro com os efe
 
 ### 10.4 Protocol v2
 
-`decompiler/python_qt/ports.py` agora define `CommandContext`, `OperationReceipt` e `VersionedRoundRepository` sem substituir o Protocol v1 nem alegar implementação concreta. O run [51246986073](https://github.com/alexoaraujo/sorteio/actions/runs/51246986073) passou com **34 testes Python/Qt** após a inclusão da caracterização de finalização.
+`decompiler/python_qt/ports.py` agora define `CommandContext`, `OperationReceipt` e `VersionedRoundRepository` sem substituir o Protocol v1 nem alegar implementação concreta. O run [51248066805](https://github.com/alexoaraujo/sorteio/actions/runs/51246986073) passou com **34 testes Python/Qt** após a inclusão da caracterização de finalização.
 
 Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_PERSISTENCIA_SQLSERVER_R2.md).
 
