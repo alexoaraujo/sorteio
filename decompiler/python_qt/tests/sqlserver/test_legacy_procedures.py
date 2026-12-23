@@ -9,6 +9,8 @@ from __future__ import annotations
 import os
 import re
 import time
+import threading
+import uuid
 import unittest
 from pathlib import Path
 
@@ -124,6 +126,79 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
             source = (SQL / filename).read_text(encoding="utf-8-sig")
             for batch in batches(source):
                 cur.execute(batch)
+        cur.execute("""
+            CREATE TABLE dbo.ContractRounds(
+                RoundId int NOT NULL PRIMARY KEY,
+                State varchar(16) NOT NULL,
+                NextSequence int NOT NULL
+            );
+            CREATE TABLE dbo.ContractOperations(
+                OperationId uniqueidentifier NOT NULL PRIMARY KEY,
+                RequestHash varbinary(32) NOT NULL,
+                RoundId int NOT NULL,
+                SequenceNo int NOT NULL
+            );
+            CREATE TABLE dbo.ContractDrawEvents(
+                OperationId uniqueidentifier NOT NULL UNIQUE,
+                RoundId int NOT NULL,
+                SequenceNo int NOT NULL,
+                BallValue tinyint NOT NULL
+            );
+        """)
+        cur.execute("""
+            CREATE OR ALTER PROCEDURE dbo.usp_TestOnlyExecuteDraw
+                @RoundId int,
+                @OperationId uniqueidentifier,
+                @BallValue tinyint,
+                @FailBeforeCommit bit = 0
+            AS
+            BEGIN
+                SET NOCOUNT ON;
+                SET XACT_ABORT ON;
+                DECLARE @RequestHash varbinary(32);
+                DECLARE @ExistingHash varbinary(32);
+                DECLARE @ExistingSequence int;
+                DECLARE @SequenceNo int;
+                SET @RequestHash = HASHBYTES(
+                    'SHA2_256',
+                    CONCAT(CONVERT(varchar(20), @RoundId), ':', CONVERT(varchar(3), @BallValue))
+                );
+                BEGIN TRY
+                    BEGIN TRANSACTION;
+                    SELECT @ExistingHash=RequestHash, @ExistingSequence=SequenceNo
+                    FROM dbo.ContractOperations WITH (UPDLOCK,HOLDLOCK)
+                    WHERE OperationId=@OperationId;
+                    IF @ExistingHash IS NOT NULL
+                    BEGIN
+                        IF @ExistingHash <> @RequestHash
+                            THROW 51001, 'operation id reused with different request', 1;
+                        COMMIT TRANSACTION;
+                        SELECT @ExistingSequence AS SequenceNo;
+                        RETURN;
+                    END;
+                    SELECT @SequenceNo=NextSequence
+                    FROM dbo.ContractRounds WITH (UPDLOCK,HOLDLOCK)
+                    WHERE RoundId=@RoundId AND State='drawing';
+                    IF @SequenceNo IS NULL
+                        THROW 51002, 'round not found or not drawing', 1;
+                    UPDATE dbo.ContractRounds
+                    SET NextSequence=NextSequence+1
+                    WHERE RoundId=@RoundId;
+                    INSERT dbo.ContractDrawEvents(OperationId,RoundId,SequenceNo,BallValue)
+                    VALUES(@OperationId,@RoundId,@SequenceNo,@BallValue);
+                    INSERT dbo.ContractOperations(OperationId,RequestHash,RoundId,SequenceNo)
+                    VALUES(@OperationId,@RequestHash,@RoundId,@SequenceNo);
+                    IF @FailBeforeCommit=1
+                        THROW 51003, 'injected failure before commit', 1;
+                    COMMIT TRANSACTION;
+                    SELECT @SequenceNo AS SequenceNo;
+                END TRY
+                BEGIN CATCH
+                    IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;
+                    THROW;
+                END CATCH;
+            END;
+        """)
 
     def setUp(self):
         cur = self.conn.cursor()
@@ -222,6 +297,82 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
         self.assertEqual(self.scalar("SELECT Sorteado FROM dbo.Cartelas WHERE Cd_Cartela=100"), 1)
         self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.BolasRodada"), 0)
 
+
+
+    def reset_target_contract(self):
+        cur = self.conn.cursor()
+        cur.execute("DELETE FROM dbo.ContractDrawEvents; DELETE FROM dbo.ContractOperations; DELETE FROM dbo.ContractRounds;")
+        cur.execute("INSERT dbo.ContractRounds(RoundId,State,NextSequence) VALUES(1,'drawing',1);")
+
+    def execute_target_command(self, operation_id, ball, fail=0, connection=None):
+        cur = (connection or self.conn).cursor()
+        cur.execute(
+            "EXEC dbo.usp_TestOnlyExecuteDraw @RoundId=?, @OperationId=?, @BallValue=?, @FailBeforeCommit=?",
+            1, str(operation_id), ball, fail,
+        )
+        row = cur.fetchone()
+        return row[0]
+
+    def test_target_contract_deduplicates_replayed_operation(self):
+        self.reset_target_contract()
+        operation_id = uuid.uuid4()
+        first = self.execute_target_command(operation_id, 7)
+        replay = self.execute_target_command(operation_id, 7)
+        self.assertEqual(first, replay)
+        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.ContractDrawEvents"), 1)
+        self.assertEqual(self.scalar("SELECT NextSequence FROM dbo.ContractRounds WHERE RoundId=1"), 2)
+
+    def test_target_contract_rejects_operation_id_payload_collision(self):
+        self.reset_target_contract()
+        operation_id = uuid.uuid4()
+        self.execute_target_command(operation_id, 7)
+        with self.assertRaises(pyodbc.Error):
+            self.execute_target_command(operation_id, 8)
+        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.ContractDrawEvents"), 1)
+
+    def test_target_contract_rolls_back_injected_failure(self):
+        self.reset_target_contract()
+        with self.assertRaises(pyodbc.Error):
+            self.execute_target_command(uuid.uuid4(), 9, fail=1)
+        self.assertEqual(self.scalar("SELECT NextSequence FROM dbo.ContractRounds WHERE RoundId=1"), 1)
+        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.ContractOperations"), 0)
+        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.ContractDrawEvents"), 0)
+
+    def test_target_contract_serializes_concurrent_sequence_allocation(self):
+        self.reset_target_contract()
+        barrier = threading.Barrier(2)
+        results = []
+        errors = []
+        def worker(ball):
+            conn = None
+            try:
+                conn = connect("SorteioContractTests", autocommit=True)
+                barrier.wait(timeout=10)
+                sequence = self.execute_target_command(uuid.uuid4(), ball, connection=conn)
+                results.append(sequence)
+            except Exception as exc:
+                errors.append(exc)
+            finally:
+                if conn is not None:
+                    conn.close()
+        threads = [threading.Thread(target=worker, args=(value,)) for value in (17, 23)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(timeout=20)
+        self.assertFalse(any(thread.is_alive() for thread in threads), "concurrent workers timed out")
+        self.assertEqual(errors, [])
+        self.assertEqual(sorted(results), [1, 2])
+        self.assertEqual(self.scalar("SELECT COUNT(DISTINCT SequenceNo) FROM dbo.ContractDrawEvents"), 2)
+
+    def test_target_contract_replay_recovers_result_after_lost_response(self):
+        self.reset_target_contract()
+        operation_id = uuid.uuid4()
+        committed_sequence = self.execute_target_command(operation_id, 31)
+        recovered_sequence = self.execute_target_command(operation_id, 31)
+        self.assertEqual(recovered_sequence, committed_sequence)
+        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.ContractOperations"), 1)
+        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.ContractDrawEvents"), 1)
 
 if __name__ == "__main__":
     unittest.main()
