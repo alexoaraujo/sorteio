@@ -37,7 +37,7 @@ jobs:
   project:
     if: github.ref == 'refs/heads/decompiler'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -59,7 +59,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/project" "$RUNNER_TEMP/project-evidence"
           cp "$RUNNER_TEMP/prior/historical-report.json" "$RUNNER_TEMP/project-evidence/"
-          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 620s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -import "$GITHUB_WORKSPACE/decompiler/sorteio_original/MSVBVM60.DLL" -max-cpu 2 -analysisTimeoutPerFile 600 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript RuntimeIndex.java "$RUNNER_TEMP/project-evidence" > "$RUNNER_TEMP/project-evidence/analysis.log" 2>&1
+          /usr/bin/time -v timeout --signal=TERM --kill-after=10s 1820s "$GHIDRA_HEADLESS" "$RUNNER_TEMP/project" recovery -import "$GITHUB_WORKSPACE/decompiler/sorteio_original/MSVBVM60.DLL" -max-cpu 2 -analysisTimeoutPerFile 1800 -scriptPath "$GITHUB_WORKSPACE/$SCRIPTS" -postScript RuntimeIndex.java "$RUNNER_TEMP/project-evidence" > "$RUNNER_TEMP/project-evidence/analysis.log" 2>&1
           test -s "$RUNNER_TEMP/project-evidence/functions.tsv"
           test -s "$RUNNER_TEMP/project-evidence/analysis-status.txt"
           test -f "$RUNNER_TEMP/project/recovery.gpr"
