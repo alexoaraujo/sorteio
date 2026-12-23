@@ -113,3 +113,23 @@ The 25 indirect calls comprise 10 register-indirect `call eax` sites and 15 memo
 PE import/export tables resolved all six absolute indirect-jump thunk candidates to named imported APIs: `GetLastError` from `KERNEL32.dll`, `SysFreeString`, `SysAllocStringByteLen`, `SysAllocStringLen`, `SafeArrayLock`, and `SafeArrayUnlock` from `OLEAUT32.dll`. Sixteen direct destinations match named DLL exports; thirteen of those are outside the engine interval and three (`__vbaCastObj`, `__vbaVarMove`, `__vbaVarDup`) are inside it. The remaining twelve outside-engine executable destinations are unexported same-image helper candidates. Names are PE metadata, not inferred behavioral semantics.
 
 The resolved exports include VB runtime conversion/array/string helpers such as `__vbaStrToAnsi`, `__vbaRecUniToAnsi`, `__vbaRecAnsiToUni`, `__vbaErase`, `__vbaLbound`, `__vbaI4Str`, `__vbaI2Var`, `__vbaR8Var`, `__vbaStrCat`, `__vbaLenBstr`, `__vbaLsetFixstr`, `__vbaMidStmtBstr`, and `__vbaCyMulI2`. This gives exact symbol provenance for the call targets without asserting their caller-specific contracts.
+
+
+## All six indexed dispatch tables ? bounded inventory
+
+A separate byte-locked pass now inventories every indexed `jmp dword ptr [eax*4+imm32]` table referenced by the engine's recovered dispatch sites. The pass verifies the exact instruction bytes, the immediately preceding index setup, the table extent, and that every destination maps into an executable PE section. It does not execute the DLL.
+
+| Table VA | Dispatch site | Entries | Unique targets | Duplicate entries |
+|---|---:|---:|---:|---:|
+| `660FD530` | `660FD472` | 256 | 252 | 4 |
+| `660FD930` | `660FD4E0` | 256 | 165 | 91 |
+| `660FDD30` | `660FD4EC` | 256 | 188 | 68 |
+| `660FE130` | `660FD4F8` | 256 | 204 | 52 |
+| `660FE530` | `660FD504` | 256 | 168 | 88 |
+| `660FE930` | `6610394C` | 71 | 55 | 16 |
+
+The first five indices are byte values loaded into AL after clearing EAX, so their domain is 0?255. The final table is different: the caller loads a byte into AL, executes `cmp eax, 46h` and branches to the default path on `ja`; therefore only indices 0?70 are valid. Its bounded extent is 284 bytes, not 1,024 bytes. The 71 entries all resolve to executable targets.
+
+The local exploratory table summary initially read 256 entries from `660FE930`, thereby interpreting 185 bytes beyond the table as data. That over-read is discarded and must not be used as evidence. The corrected audit is `dispatch_table_audit.py`; it emits `dispatch-table-audit.json` and a 1,351-row `dispatch-table-entries.csv`. CI uploads both as `sorteio-msvbvm60-dispatch-tables`.
+
+These six tables are address-level dispatch evidence only. The entries are not assigned opcode semantics, operand widths, or state reachability.
