@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Validate versioned error-flow evidence; does not reconstruct from the uncommitted source dump."""
-import argparse,csv,hashlib,json,pathlib,re
+import argparse,csv,json,pathlib,re
 from collections import Counter
 
 
 def validate_recovered_callee(evidence_dir):
  recovered=evidence_dir.parent/'02_CODIGO_RECUPERADO'/'basSenhaMes.bas'
  raw=recovered.read_bytes()
- lines=raw.decode('utf-8').splitlines()
+ lines=raw.decode('cp1252',errors='replace').splitlines()
  call_re=re.compile(r'^\s*loc_([0-9A-F]{8}):.*\bcall\s+0048F4B0h?\b',re.I)
  call_sites=[m.group(1).upper() for line in lines if (m:=call_re.match(line))]
  assert call_sites==['0048A7DB','0048A7FE','0048ADA9','0048B0AC','0048BBD6','0048BED9','0048C807','0048CB0A']
