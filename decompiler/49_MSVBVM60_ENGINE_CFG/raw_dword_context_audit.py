@@ -66,7 +66,34 @@ def main():
                 "context_hex": window.hex(),
                 "target_byte_offset_in_context": pos - lo,
                 "candidate_operand_decodes": [],
+                "neighboring_executable_address_candidates": [],
             }
+            # Treat neighboring aligned DWORDs only as address-shaped candidates.
+            # Executable-section membership and a decodable first instruction do
+            # not prove that the field is a pointer or a valid function entry.
+            for field_pos in range(lo, hi - 3, 4):
+                if field_pos == pos:
+                    continue
+                value = struct.unpack_from("<I", raw, field_pos)[0]
+                dest_sec = next((candidate for candidate in sections
+                    if candidate["executable"]
+                    and candidate["va"] <= value < candidate["va"] + candidate["raw_size"]), None)
+                if dest_sec:
+                    dest_off = dest_sec["raw_offset"] + value - dest_sec["va"]
+                    md_probe = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+                    first = next(md_probe.disasm(data[dest_off:dest_off + 15], value, count=1), None)
+                    record["neighboring_executable_address_candidates"].append({
+                        "field_va": f"{sec['va'] + field_pos:08X}",
+                        "value": f"{value:08X}",
+                        "candidate_section": dest_sec["name"],
+                        "first_instruction": None if first is None else {
+                            "va": f"{first.address:08X}",
+                            "bytes": bytes(first.bytes).hex(),
+                            "mnemonic": first.mnemonic,
+                            "op_str": first.op_str,
+                        },
+                        "pointer_or_entry_proven": False,
+                    })
             if sec["executable"]:
                 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
                 md.detail = True
@@ -114,7 +141,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     report = {
         "status": "PASS_RAW_DWORD_CONTEXT_EXTRACTION",
-        "semantic_status": "CANDIDATE_DECODES_ONLY_ALIGNMENT_AND_REFERENCE_KIND_UNPROVEN",
+        "semantic_status": "CANDIDATE_DECODES_AND_EXECUTABLE_ADDRESS_SHAPES_ONLY_NOT_POINTER_OR_ENTRY_PROOF",
         "source": {"size": len(data), "sha256": sha, "git_blob_sha1": blob},
         "target": f"{TARGET:08X}",
         "raw_dword_occurrence_count": len(hits),
