@@ -90,7 +90,7 @@ def main():
         ),
     }
     (out / "report_v77.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_A0_INTERNAL_POINTER_ALIAS_V77 " + json.dumps(
         report["a0_internal_pointer_alias_and_branch_refs_v77"], sort_keys=True
