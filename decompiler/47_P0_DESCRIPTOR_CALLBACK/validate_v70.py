@@ -86,7 +86,7 @@ def main():
         ),
     }
     (out / "report_v70.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_A0_WRITER_CFG_VALIDATION_V70 " + json.dumps(
         report["a0_writer_cfg_validation_v70"], sort_keys=True
