@@ -148,3 +148,5 @@ The versioned fingerprint CSV and summary were regenerated from the current hand
 ## Raw DWORD context extraction (2026-12-23)
 
 `raw_dword_context_audit.py` now extracts bounded byte windows around all 33 raw four-byte matches of `660687A4` from the exact hash-locked DLL. For executable-section occurrences it probes possible instruction starts up to 15 bytes before each match and records only candidate Capstone decodes whose immediate or memory displacement equals the target. Candidate starts are explicitly marked as not alignment-proven; the audit does not classify these as pointers, references, code, or data. CI uploads `raw-dword-context-audit.json` as `sorteio-msvbvm60-raw-dword-context`. This provides the byte evidence needed for manual boundary validation without claiming semantics.
+
+See also [RAW_DWORD_CONTEXT_FINDINGS_20261223.md](RAW_DWORD_CONTEXT_FINDINGS_20261223.md): the 33 occurrences collapse into four repeated 52-byte context templates (28/2/2/1); zero candidate operand decodes were found by the conservative probe. The report keeps these as untyped raw DWORD matches pending structure-base xrefs and field-use evidence.
