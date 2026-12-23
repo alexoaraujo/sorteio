@@ -194,7 +194,7 @@ O relatório [R65 — inventário de call frames](../40_FRM_SENHA_MES_RECOVERY/R
 
 ### 10.6 Schema completo em SQL Server descartável
 
-A workflow [run 51251097637](https://github.com/alexoaraujo/sorteio/actions/runs/51251097637) está instalando o script versionado `schema_dbBingo_2004.sql` em SQL Server 2022 efêmero. O script contém 161 tabelas, 41 procedures e 8 views; o smoke atual pula os batches das views porque a base complementar `dbVideoBingo` não foi provisionada. O resultado ainda está pendente; não tratar como restauração integral até validar objetos, dependências e colunas.
+A primeira execução [51251097637](https://github.com/alexoaraujo/sorteio/actions/runs/51251097637) falhou antes de executar batches SQL porque o arquivo está em UTF-16 e o smoke tentava ler UTF-8. O decoder foi corrigido para reconhecer BOM UTF-16LE/BE; a repetição [51251255483](https://github.com/alexoaraujo/sorteio/actions/runs/51251255483) está em execução. O script contém 161 tabelas, 41 procedures e 8 views; o smoke pula os batches das views porque a base complementar `dbVideoBingo` não foi provisionada. Não tratar como restauração integral até validar objetos, dependências e colunas.
 
 ## 11. Pendências após esta execução
 
