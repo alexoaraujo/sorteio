@@ -40,4 +40,4 @@ jobs:
       - name: Run ActiveX Qt widget tests
         env:
           QT_QPA_PLATFORM: offscreen
-        run: python -m pytest python_qt/tests/test_active_x_widgets.py python_qt/tests/test_sorteio_controls_surface.py -q
+        run: python -m pytest python_qt/tests/test_active_x_widgets.py python_qt/tests/test_sorteio_controls_surface.py python_qt/tests/test_sorteio_draw_controller.py -q
