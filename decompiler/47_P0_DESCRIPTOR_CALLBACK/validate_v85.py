@@ -58,8 +58,6 @@ def stack_save_candidates(image, low, high):
                             "prologue_window": rows,
                             "sequence_match": True,
                         })
-                        if len(candidates) >= 128:
-                            return candidates
                         break
                     if len(seen) >= 3:
                         break
@@ -83,12 +81,14 @@ def main():
 
     low = max(0x66000000, TARGET - a.window)
     candidates = stack_save_candidates(image, low, TARGET)
+    candidates.sort(key=lambda item: int(item["entry"], 16), reverse=True)
+    candidates = candidates[:128]
     audited = []
     for item in candidates:
         entry = int(item["entry"], 16)
         cfg = v37.bounded_cfg_listing(
             image, entry, TARGET + 0x113, stop_at=TARGET,
-            instruction_budget=8192,
+            instruction_budget=4096,
         )
         item["cfg_reaches_6605B680"] = cfg["reached_stop"]
         item["cfg_instruction_count"] = cfg["instruction_count"]
