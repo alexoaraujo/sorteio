@@ -192,12 +192,22 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 O relatório [R65 — inventário de call frames](../40_FRM_SENHA_MES_RECOVERY/RECOVERY_R65_CALLFRAME_INVENTORY.md) acrescenta 30 call sites diretos entre as sete entradas de R63, com cleanup do RET e PUSHes observados na janela anterior. Os PUSHes são tratados apenas como pistas estruturais; nenhuma assinatura VB6 ou semântica de autorização foi inferida.
 
-### 10.6 Schema completo em SQL Server descartável
+### 10.6 Schema completo e writers em SQL Server descartável
 
-As duas primeiras execuções falharam antes de executar batches SQL por problemas no decoder UTF-16; ambos foram corrigidos. As execuções [51251439860](https://github.com/alexoaraujo/sorteio/actions/runs/51251439860) e [51251583349](https://github.com/alexoaraujo/sorteio/actions/runs/51251583349) passaram em SQL Server 2022 descartável: **980/988 batches executados**, 8 batches de views deliberadamente pulados; 161 tabelas, 41 procedures, 2 rules e 4 user-defined types instalados. Todos os objetos obrigatórios foram encontrados: `Cartelas`, `BolasRodada`, `Programacao`, `sp_SORTEIO`, `sp_SORTEIO_Ganhadores` e `sp_FinalizaRodada`. O artefato final [sorteio-full-dbBingo-schema-smoke](https://github.com/alexoaraujo/sorteio/actions/runs/51251583349/artifacts/17627584642), ID `17627584642`, registra também as colunas centrais e os hashes do schema: Git blob `f3ca7b1728f383c63539e0b4f56a3e6453821072`, SHA-256 `58e9ad380095b5b29ccb3a1aec01b623346d472a49aed33c6ae2a2520516413d`.
+As execuções [51251439860](https://github.com/alexoaraujo/sorteio/actions/runs/51251439860) e [51251583349](https://github.com/alexoaraujo/sorteio/actions/runs/51251583349) passaram com 980/988 batches, confirmando a instalação das 161 tabelas, 41 procedures, 2 rules e 4 user-defined types. A análise das views mostrou duas dependências diretas de `dbVideoBingo` e duas views agregadoras dependentes delas.
 
-O teste ainda não é uma restauração integral: os 8 batches de views foram inicialmente pulados. A análise do texto mostrou que somente duas referenciam `dbVideoBingo`; uma tentativa de instalar as seis restantes falhou porque `view_LogAcaoBGO` é definida antes da tabela `Associado`. A execução [51252183547](https://github.com/alexoaraujo/sorteio/actions/runs/51252183547) confirmou que `view_LogAcao` e `view_Comissao` dependem das duas views externas que foram puladas. O smoke foi ajustado para pular também essas dependentes e instalar as quatro views locais restantes, após os objetos-base. A execução [51252416906](https://github.com/alexoaraujo/sorteio/actions/runs/51252416906) está na fila. A revisão acrescenta fixtures sintéticas para executar `sp_SORTEIO` (sorteio/cancelamento) e `sp_FinalizaRodada` no schema completo, se a instalação das views passar.
+A execução final [51252416906](https://github.com/alexoaraujo/sorteio/actions/runs/51252416906) passou com **984/988 batches executados**: 161 tabelas, 41 procedures, 2 rules, 4 user-defined types e 4 views locais instaladas. Quatro views foram puladas, com dependências registradas:
+- `view_LogAcaoVBGO` e `view_ComissaoVBGO`: exigem `dbVideoBingo`;
+- `view_LogAcao` e `view_Comissao`: dependem das duas views externas.
 
+O mesmo run executou com sucesso os writers versionados sobre uma fixture sintética no schema completo, com `StatusRodada=0` para não entrar nos ramos de premiação:
+- `sp_SORTEIO` normal: `Cartelas.Sorteado=1`, `Qt_BolasLinha1=1`, `BolasRodada=(BolaNum 1, BolaSorteada 1, Fl_Cancelada 0)`;
+- `sp_SORTEIO` cancelamento: `Sorteado=0`, `Qt_BolasLinha1=0`, `Fl_Cancelada=-1`;
+- `sp_FinalizaRodada`: `Programacao.Situacao=4`, `Rodadas.Dt_FimRodada` preenchido e `Rodada_Jogadas.Fl_Jogou=-1`.
+
+Artefato [sorteio-full-dbBingo-schema-smoke](https://github.com/alexoaraujo/sorteio/actions/runs/51252416906/artifacts/17629660158), ID `17629660158`, inclui estado anterior/posterior, colunas e hashes do schema: Git blob `f3ca7b1728f383c63539e0b4f56a3e6453821072`, SHA-256 `58e9ad380095b5b29ccb3a1aec01b623346d472a49aed33c6ae2a2520516413d`.
+
+Isso valida os caminhos normais, cancelamento e finalização com dados sintéticos no schema versionado. Não testa os ramos de ganhadores, concorrência entre processos nem a versão implantada em produção.
 ## 11. Pendências após esta execução
 
 <badge color="success">Proveniência de 6605B680 resolvida</badge>
