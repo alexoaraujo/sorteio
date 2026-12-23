@@ -48,7 +48,7 @@ def all_module_refs(root, targets):
 def cross_module_branch_refs(root, targets):
     result = {}
     for path in sorted(root.iterdir()):
-        if path.suffix.lower() not in {".dll", ".exe", ".ocx"}:
+        if path.suffix.lower() not in {".dll", ".exe", ".ocx"} or path.stat().st_size > 2_000_000:
             continue
         try:
             image = base.PEImage(path)
