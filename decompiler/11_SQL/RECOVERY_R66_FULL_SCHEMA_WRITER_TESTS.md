@@ -1,8 +1,9 @@
 # R66 — integração dos writers no schema dbBingo completo (fixture sintética)
 
 Data: 2026-12-23  
-Run: [51253183932](https://github.com/alexoaraujo/sorteio/actions/runs/51253183932)  
-Artefato: [sorteio-full-dbBingo-schema-smoke](https://github.com/alexoaraujo/sorteio/actions/runs/51253183932/artifacts/17627669673), ID `17627669673`.
+Run base de writers: [51253183932](https://github.com/alexoaraujo/sorteio/actions/runs/51253183932)  
+Run de caracterização de repetição: [51253723834](https://github.com/alexoaraujo/sorteio/actions/runs/51253723834)  
+Artefato mais recente: [sorteio-full-dbBingo-schema-smoke](https://github.com/alexoaraujo/sorteio/actions/runs/51253723834/artifacts/17628114394), ID `17628114394`.
 
 ## 1. Schema restaurado em SQL Server descartável
 
