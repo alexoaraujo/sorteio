@@ -120,12 +120,20 @@ A instrumentação foi incluída nos runs [51245555858](https://github.com/alexo
 A evidência v85 agora confirma o owner:
 - [run 51247654211](https://github.com/alexoaraujo/sorteio/actions/runs/51247654211) passou; foram encontrados 17 candidatos de prólogo de quatro registradores no intervalo analisado. O artefato reprodutível [sorteio-6605B680-stack-owner-v85](https://github.com/alexoaraujo/sorteio/actions/runs/51247654211/artifacts/17625379604), ID `17625379604`, contém os relatórios v36–v85.
 - Exatamente um candidato tem CFG limitado alcançável até `6605B680`: entrada `6605B67C`, com cinco instruções no caminho: `PUSH EBX`, `PUSH EBP`, `PUSH ESI`, `PUSH EDI`, `MOV EDI,[ESP+14h]`.
-- O run [51247523809](https://github.com/alexoaraujo/sorteio/actions/runs/51247523809) também registrou uma referência de CALL direta para `6605B67C` no site `66059D10`.
+- O run [51247523809](https://github.com/alexoaraujo/sorteio/actions/runs/51247523809) registrou uma referência de CALL direta para `6605B67C` no site `66059D10`.
 
-Isso estabelece a função proprietária em `6605B67C` e a origem estrutural de `[ESP+14h]): depois dos quatro pushes, o slot é o primeiro argumento da chamada (o endereço de retorno ocupa `[ESP+10h])). O `RET 4` é coerente com a limpeza desse único argumento. O valor semântico efetivamente empilhado pelo caller `66059D10` ainda precisa ser lido; não nomear o objeto como o mesmo receiver de `66068595` até confirmar esse push.
+Isso estabelece a função proprietária em `6605B67C` e a origem estrutural de `[ESP+14h]`: depois dos quatro pushes, o slot é o primeiro argumento da chamada (o endereço de retorno ocupa `[ESP+10h]`). O `RET 4` é coerente com a limpeza desse único argumento.
 
-A análise integral Ghidra continua não concluída por timeout 620s; o resultado v85 é Capstone/CFG estático byte-backed e não depende do Ghidra. A probe v86 [run 51247850630](https://github.com/alexoaraujo/sorteio/actions/runs/51247850630) e a atualização [51247871368](https://github.com/alexoaraujo/sorteio/actions/runs/51247871368) buscam recuperar o contexto de caller e o argumento. O objetivo é complementar as revisões v81/v84, sem executar o binário.
+A probe v86 [run 51247871368](https://github.com/alexoaraujo/sorteio/actions/runs/51247871368) passou e publicou o artefato [sorteio-6605B680-caller-argument-v86](https://github.com/alexoaraujo/sorteio/actions/runs/51247871368/artifacts/17626053574), ID `17626053574`. Ela confirmou:
+- o caller alcançável começa em `66059C7D`;
+- `66059D10` chama diretamente `6605B67C`;
+- `66059D0F` executa `PUSH ESI`;
+- no início do caller, `66059C7D` salva `EBX`, `EBP`, `ESI`; em `66059C80`, executa `MOV ESI,[ESP+10h]`;
+- o CFG de 47 instruções alcança o CALL sem redefinir ESI depois dessa carga.
 
+Assim, o argumento recebido por `6605B67C` é o primeiro argumento que o caller `66059C7D` recebeu. A origem está resolvida até a entrada desse caller; o chamador de `66059C7D` ainda precisa ser rastreado para comparar a identidade do receiver com `66068595`.
+
+A análise integral Ghidra continua não concluída por timeout 620s; os resultados v85/v86 são Capstone/CFG estáticos byte-backed e não dependem do Ghidra. A probe v87 rastreia o valor de ESI e a origem upstream.
 ### 10.3 SQL Server descartável
 
 O run [51247207367](https://github.com/alexoaraujo/sorteio/actions/runs/51247207367) passou com **14/14 testes** em SQL Server 2022 Developer descartável:
@@ -142,7 +150,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Ler a v86 para identificar o valor realmente empilhado em `66059D10`; só então avaliar se ele é o mesmo receiver visto em `66068595`.
+1. Ler a v87 e rastrear o caller de `66059C7D` para recuperar a origem upstream do ponteiro e comparar o receiver com `66068595`.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
