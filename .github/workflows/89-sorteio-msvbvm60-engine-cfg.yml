@@ -30,6 +30,14 @@ jobs:
         run: python decompiler/49_MSVBVM60_ENGINE_CFG/engine_cfg_audit.py --out "$RUNNER_TEMP/msvbvm60-engine-cfg"
       - name: Audit all six indexed dispatch tables with proven bounds
         run: python decompiler/49_MSVBVM60_ENGINE_CFG/dispatch_table_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --out "$RUNNER_TEMP/msvbvm60-dispatch-tables"
+      - name: Audit seven byte-locked target windows and direct references
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/target_window_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --out "$RUNNER_TEMP/msvbvm60-target-windows"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-msvbvm60-target-windows
+          path: ${{ runner.temp }}/msvbvm60-target-windows/
+          retention-days: 30
+          if-no-files-found: error
       - name: Build conservative per-handler structural fingerprints
         run: python decompiler/49_MSVBVM60_ENGINE_CFG/handler_fingerprints.py --graph "$RUNNER_TEMP/msvbvm60-engine-cfg/engine-dispatch-cfg.json" --handlers "$RUNNER_TEMP/msvbvm60-engine-cfg/opcode-handlers.json" --out "$RUNNER_TEMP/msvbvm60-handler-fingerprints"
       - name: Inventory direct and indirect engine call targets

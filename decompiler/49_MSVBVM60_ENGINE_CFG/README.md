@@ -140,3 +140,7 @@ These six tables are address-level dispatch evidence only. The entries are not a
 ### Regeneration consistency correction (2026-12-23)
 
 The versioned fingerprint CSV and summary were regenerated from the current handler_fingerprints.py implementation and the existing byte-locked graph/handler inputs. The previous checked-in summary (3,913 instruction visits / 231 call-site visits) did not match the current script's explicit stop-at-peer-handler boundary rule. The regenerated result is 3,787 visits / 221 call-site visits, with 10 peer-handler boundary encounters. Two independent runs produced byte-identical CSV and summary SHA-256 outputs. This corrects the generated structural inventory only; it does not add opcode semantics or function-boundary claims.
+
+## Selected address windows (2026-12-23)
+
+	arget_window_audit.py decodes fixed 48-byte windows for the seven preserved target addresses, verifies 11 direct CALL references by exact instruction decode, and keeps 33 raw DWORD occurrences at 660687A4 explicitly unclassified. See TARGET_WINDOW_AUDIT_20261223.md and the generated JSON/CSV. This is address-level evidence only; no function extents or semantics are inferred.
