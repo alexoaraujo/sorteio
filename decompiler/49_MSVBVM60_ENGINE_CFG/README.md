@@ -144,3 +144,7 @@ The versioned fingerprint CSV and summary were regenerated from the current hand
 ## Selected address windows (2026-12-23)
 
 	arget_window_audit.py decodes fixed 48-byte windows for the seven preserved target addresses, verifies 11 direct CALL references by exact instruction decode, and keeps 33 raw DWORD occurrences at 660687A4 explicitly unclassified. See TARGET_WINDOW_AUDIT_20261223.md and the generated JSON/CSV. This is address-level evidence only; no function extents or semantics are inferred.
+
+## Raw DWORD context extraction (2026-12-23)
+
+`raw_dword_context_audit.py` now extracts bounded byte windows around all 33 raw four-byte matches of `660687A4` from the exact hash-locked DLL. For executable-section occurrences it probes possible instruction starts up to 15 bytes before each match and records only candidate Capstone decodes whose immediate or memory displacement equals the target. Candidate starts are explicitly marked as not alignment-proven; the audit does not classify these as pointers, references, code, or data. CI uploads `raw-dword-context-audit.json` as `sorteio-msvbvm60-raw-dword-context`. This provides the byte evidence needed for manual boundary validation without claiming semantics.
