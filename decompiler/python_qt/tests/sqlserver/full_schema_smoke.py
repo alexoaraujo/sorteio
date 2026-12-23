@@ -241,9 +241,10 @@ def main():
             "play_status": finalized_play_status,
         },
     }
-    if after_draw[0] != 1 or after_draw[1] != 1 or ball_after_draw != [1, 1, 0]:
+    expected_outputs = {"cd_jogada": 0, "jogadores": -1, "cartela": "", "fim": 0}
+    if draw_output != expected_outputs or after_draw != [1, 1, 0, 0, 1, 0] or ball_after_draw != [1, 1, 0]:
         raise RuntimeError(f"sp_SORTEIO draw fixture failed: {procedure_smoke}")
-    if after_cancel[0] != 0 or after_cancel[1] != 0 or ball_after_cancel != [1, 1, -1]:
+    if cancel_output != expected_outputs or after_cancel != [0, 0, 0, 0, 0, 0] or ball_after_cancel != [1, 1, -1]:
         raise RuntimeError(f"sp_SORTEIO cancel fixture failed: {procedure_smoke}")
     if finalized_program_status != 4 or finalized_at is None or finalized_play_status != -1:
         raise RuntimeError(f"sp_FinalizaRodada fixture failed: {procedure_smoke}")
