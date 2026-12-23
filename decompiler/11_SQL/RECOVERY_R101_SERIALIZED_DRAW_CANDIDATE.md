@@ -24,3 +24,9 @@ A unique filtered index on `(ID_Rodada, BolaNum) WHERE Fl_Cancelada=0` is a poss
 - injects an error after a test-state update and verifies rollback preserves the committed state.
 
 The expected output is a test-only candidate contract, not proof of equivalence to the legacy application. SQL Server 2022 CI results do not establish SQL Server 2008 R2 runtime behavior. No production database or original schema is modified.
+
+## CI evidence — 2026-12-23
+
+SQL Server 2022 disposable workflow run `51359825903` passed. The candidate's second independent session (SPID 56) was observed waiting on `LCK_M_X` for the `APPLICATION` resource while blocked by SPID 55. After release, the first worker received `BolaNum=1` and the second received `BolaNum=2`; persisted active sequence groups were `[[1,1,1],[2,1,1]]`. The test-only card state advanced to 2. The intentional post-update error was observed, rollback ran, and the state remained 2. Artifact: `sorteio-full-dbBingo-schema-smoke`.
+
+This demonstrates the candidate synchronization contract in the isolated model only. It is not a patch or behavioral certification of `sp_SORTEIO`, and it does not validate execution on SQL Server 2008 R2.
