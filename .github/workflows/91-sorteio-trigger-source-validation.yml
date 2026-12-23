@@ -7,8 +7,10 @@ on:
       - 'decompiler/SQL/scripts/triggers_original/**'
       - 'decompiler/SQL/scripts/triggers_draw_subset/**'
       - 'decompiler/SQL/scripts/triggers_draw_subset_dbBingo.sql'
+      - 'decompiler/SQL/scripts/triggers_downstream_subset_dbBingo.sql'
       - 'decompiler/SQL/scripts/trigger_inventory_dbBingo_2004.json'
       - 'decompiler/11_SQL/trigger_dependency_inventory.json'
+      - 'decompiler/11_SQL/trigger_test_coverage.json'
       - 'decompiler/11_SQL/validate_trigger_source_bundle.py'
       - '.github/workflows/91-sorteio-trigger-source-validation.yml'
 permissions:
