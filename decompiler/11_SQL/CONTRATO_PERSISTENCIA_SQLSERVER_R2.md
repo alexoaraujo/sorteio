@@ -22,6 +22,8 @@ O harness instala o corpo versionado de `dbo.sp_SORTEIO` e `dbo.sp_SORTEIO_Ganha
 | Cancelamento único | Reverte máscara/contador e marca o evento como cancelado. |
 | Cancelamento repetido | Segunda chamada retorna SQL error `22003` por underflow ao converter `-1` para `tinyint`; o estado permanece cancelado. Não é um no-op idempotente. |
 | Cancelamento seguido de novo sorteio | `COUNT(ativos)+1` reutiliza o ordinal 1 quando o evento anterior foi cancelado. |
+
+A idempotência do contrato-alvo é uma decisão de projeto e diverge do comportamento legado observado: a segunda chamada legada retorna `22003`, embora não altere o estado. Não promover o no-op idempotente sem decisão explícita de compatibilidade.
 | Transação ambiente | O chamador pode envolver a procedure em transação e fazer rollback das duas alterações. |
 | Finalização | `sp_FinalizaRodada` marca jogadas não especiais, grava `Dt_FimRodada` e atualiza `Programacao.Situacao=4`; o estado pode ser reaplicado, mas não há ledger de operação. Também respeita rollback ambiente. |
 | Autocommit com erro pós-INSERT | Um trigger de teste emite `RAISERROR` após o INSERT; o chamador recebe erro, mas a alteração de cartela e a linha de `BolasRodada` permanecem persistidas. |
