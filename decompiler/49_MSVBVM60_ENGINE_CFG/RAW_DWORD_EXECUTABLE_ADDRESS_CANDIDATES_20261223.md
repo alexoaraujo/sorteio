@@ -7,7 +7,7 @@ Source DLL: MSVBVM60.DLL, size 1,386,496 bytes, SHA-256 3ef32e0152cc3fa07c417e6a
 
 - Re-ran raw_dword_context_audit.py locally against the hash-locked original DLL; result: PASS_RAW_DWORD_CONTEXT_EXTRACTION.
 - The 33 raw occurrences were reproduced, all in .text.
-- Each 52-byte context contains 11 neighboring DWORD fields on file-offset 4-byte boundaries (excluding the matched DWORD).
+- Each 52-byte context contains 12 neighboring DWORD slots on file-offset 4-byte boundaries (excluding the matched DWORD): one zero/unrelocated slot and 11 nonzero address candidates.
 - All 363 neighboring field values fall within raw-backed executable PE section ranges; each candidate destination yielded a first-instruction Capstone decode.
 - The 363 field observations collapse to 30 distinct candidate destination values.
 - The audit found zero candidate operand decodes spanning the matched four bytes.

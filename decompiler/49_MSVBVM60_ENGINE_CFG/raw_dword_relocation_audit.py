@@ -1,10 +1,11 @@
 ﻿#!/usr/bin/env python3
-"""Verify PE HIGHLOW relocations for the 660687A4 raw DWORD contexts."""
+"""Verify PE HIGHLOW relocations for every DWORD slot around 660687A4."""
 import argparse
 import collections
 import hashlib
 import json
 import pathlib
+import struct
 
 import pefile
 
@@ -60,13 +61,20 @@ def main():
             "relocation_name": "IMAGE_REL_BASED_HIGHLOW" if match_type == HIGHLOW else None,
             "absolute_va_relocation_proven": match_type == HIGHLOW,
         })
-        for candidate in occurrence["neighboring_executable_address_candidates"]:
-            field_va = int(candidate["field_va"], 16)
-            value = int(candidate["value"], 16)
+
+        context_bytes = bytes.fromhex(occurrence["context_hex"])
+        context_start = int(occurrence["context_start"], 16)
+        target_offset = occurrence["target_byte_offset_in_context"]
+        assert len(context_bytes) == 52 and target_offset == 24
+        for offset in range(0, len(context_bytes) - 3, 4):
+            if offset == target_offset:
+                continue
+            value = struct.unpack_from("<I", context_bytes, offset)[0]
+            field_va = context_start + offset
             relocation_type = relocations.get(field_va - IMAGE_BASE)
             destination_section = next((sec for sec in sections
                 if sec["executable"] and sec["va"] <= value < sec["va"] + sec["raw_size"]), None)
-            destination_counts[candidate["value"]] += 1
+            destination_counts[f"{value:08X}"] += 1
             field_rows.append({
                 "occurrence_site": occurrence["site"],
                 "field_va": f"{field_va:08X}",
@@ -81,10 +89,13 @@ def main():
     highlow_matches = sum(x["relocation_type"] == HIGHLOW for x in match_rows)
     highlow_fields = sum(x["relocation_type"] == HIGHLOW for x in field_rows)
     executable_destinations = sum(x["destination_is_executable_raw_backed"] for x in field_rows)
+    zero_unrelocated_fields = sum(x["value"] == "00000000" and x["relocation_type"] is None for x in field_rows)
     assert highlow_matches == 33, f"expected 33 HIGHLOW target fields, got {highlow_matches}"
-    assert len(field_rows) == 363, f"expected 363 neighboring fields, got {len(field_rows)}"
+    assert len(field_rows) == 396, f"expected 396 neighboring DWORD slots, got {len(field_rows)}"
     assert highlow_fields == 363, f"expected 363 HIGHLOW neighboring fields, got {highlow_fields}"
     assert executable_destinations == 363, f"expected 363 executable raw-backed destinations, got {executable_destinations}"
+    assert zero_unrelocated_fields == 33, f"expected 33 zero/unrelocated slots, got {zero_unrelocated_fields}"
+    assert highlow_fields + zero_unrelocated_fields == len(field_rows)
 
     report = {
         "status": "PASS_HIGHLOW_RELOCATION_BACKED_ABSOLUTE_VA_FIELDS",
@@ -95,10 +106,12 @@ def main():
         "relocation_name": "IMAGE_REL_BASED_HIGHLOW",
         "raw_occurrence_count": len(match_rows),
         "raw_occurrences_with_highlow_relocation": highlow_matches,
-        "neighboring_field_count": len(field_rows),
+        "neighboring_dword_slot_count": len(field_rows),
         "neighboring_fields_with_highlow_relocation": highlow_fields,
+        "zero_neighboring_fields_without_relocation": zero_unrelocated_fields,
         "neighboring_values_in_executable_raw_backed_sections": executable_destinations,
-        "unique_neighboring_destination_values": len(destination_counts),
+        "unique_neighboring_values_including_zero": len(destination_counts),
+        "unique_nonzero_destination_values": len([v for v in destination_counts if v != "00000000"]),
         "destination_value_frequency": [
             {"value": value, "field_observations": count}
             for value, count in sorted(destination_counts.items(), key=lambda x: (-x[1], x[0]))
@@ -107,19 +120,21 @@ def main():
         "neighboring_fields": field_rows,
         "interpretation": [
             "HIGHLOW proves the loader applies the image-base delta to each listed 32-bit field.",
-            "This establishes absolute relocatable VA fields and executable raw-backed destination ranges.",
-            "It does not prove a function entry, function boundary, table owner, field semantics, or runtime reachability.",
+            "All 33 target fields and 363 nonzero neighboring fields are absolute relocatable VA fields.",
+            "The remaining one slot in each 52-byte context is a zero DWORD with no base relocation.",
+            "The 363 nonzero neighboring VAs fall within executable raw-backed image ranges.",
+            "This does not prove a function entry, function boundary, table owner, field semantics, or runtime reachability.",
         ],
     }
     args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": report["status"],
-        "raw_occurrences": len(match_rows),
         "raw_occurrences_highlow": highlow_matches,
-        "neighboring_fields": len(field_rows),
+        "neighboring_dword_slots": len(field_rows),
         "neighboring_fields_highlow": highlow_fields,
+        "zero_unrelocated_slots": zero_unrelocated_fields,
         "executable_raw_backed_destinations": executable_destinations,
-        "unique_destination_values": len(destination_counts),
+        "unique_nonzero_destination_values": report["unique_nonzero_destination_values"],
     }, indent=2))
 
 

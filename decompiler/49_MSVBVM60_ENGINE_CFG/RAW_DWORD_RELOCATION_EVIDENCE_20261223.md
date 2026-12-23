@@ -9,9 +9,9 @@ Validator: raw_dword_relocation_audit.py
 Local execution returned PASS_HIGHLOW_RELOCATION_BACKED_ABSOLUTE_VA_FIELDS.
 
 - All 33 raw occurrences of 660687A4 have a PE base-relocation entry of type 3 (IMAGE_REL_BASED_HIGHLOW) at the field location.
-- All 363 neighboring DWORD fields collected from the 33 bounded contexts also have type-3 HIGHLOW relocations.
-- All 363 neighboring field values map into raw-backed executable PE sections.
-- The 363 neighboring fields contain 30 distinct destination VAs.
+- The 33 contexts contain 396 neighboring DWORD slots in total. Of these, 363 nonzero slots have type-3 HIGHLOW relocations; the remaining 33 slots are zero DWORDs without relocations.
+- All 363 nonzero neighboring field values map into raw-backed executable PE sections.
+- The 363 nonzero neighboring fields contain 30 distinct destination VAs.
 - The relocation table contains 30,554 non-ABSOLUTE relocation entries in the source image.
 
 ## What is proven
@@ -31,6 +31,6 @@ The HIGHLOW relocation proves absolute-VA relocation semantics for the field, no
 
 ## Reproducibility
 
-The validator consumes the prior bounded-context JSON and the exact hash-locked DLL. It asserts 33/33 HIGHLOW-relocated match fields, 363/363 HIGHLOW-relocated neighboring fields, and 363/363 executable raw-backed destinations. The workflow now runs this assertion before uploading the combined raw-DWORD context artifact.
+The validator consumes the prior bounded-context JSON and the exact hash-locked DLL. It asserts 33/33 HIGHLOW-relocated match fields, 363/396 HIGHLOW-relocated neighboring slots, 33/396 zero/unrelocated slots, and 363/396 executable raw-backed destinations. The workflow now runs this assertion before uploading the combined raw-DWORD context artifact.
 
 No DLL execution, process-memory access, COM activation, or database operation was performed.
