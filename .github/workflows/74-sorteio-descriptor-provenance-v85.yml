@@ -1,0 +1,36 @@
+name: Sorteio 6605B680 four-register stack owner probe v85
+on:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v85.py'
+      - '.github/workflows/74-sorteio-descriptor-provenance-v85.yml'
+      - 'decompiler/sorteio_original/MSVBVM60.DLL'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stack-owner-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned disassembly dependencies
+        run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Compile probe
+        run: python -m py_compile decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v85.py
+      - name: Search four-register prologues and bounded paths
+        run: |
+          mkdir -p "$RUNNER_TEMP/descriptor-v85"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v85.py --out "$RUNNER_TEMP/descriptor-v85"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sorteio-6605B680-stack-owner-v85
+          path: ${{ runner.temp }}/descriptor-v85/
+          retention-days: 14
+          if-no-files-found: error
