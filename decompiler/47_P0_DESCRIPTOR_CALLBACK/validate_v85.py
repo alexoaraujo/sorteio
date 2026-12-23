@@ -58,6 +58,8 @@ def stack_save_candidates(image, low, high):
                             "prologue_window": rows,
                             "sequence_match": True,
                         })
+                        if len(candidates) >= 128:
+                            return candidates
                         break
                     if len(seen) >= 3:
                         break
@@ -92,9 +94,6 @@ def main():
         item["cfg_instruction_count"] = cfg["instruction_count"]
         item["cfg_budget_exhausted"] = cfg["budget_exhausted"]
         item["cfg_tail"] = cfg["instructions"][-32:]
-        item["direct_call_xrefs_to_candidate"] = base.raw_call_xrefs(
-            image, [entry]
-        ).get(base.hx(entry), [])
         if cfg["reached_stop"]:
             audited.append(item)
 
