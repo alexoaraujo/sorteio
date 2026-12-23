@@ -71,7 +71,7 @@ def main():
         ),
     }
     (out / "report_v73.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_A0_WRITER_CALLER_REGISTER_PROVENANCE_V73 " + json.dumps(
         report["a0_writer_caller_register_provenance_v73"], sort_keys=True
