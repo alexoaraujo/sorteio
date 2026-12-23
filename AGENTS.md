@@ -10,3 +10,12 @@ Escopo: repositório Sorteio, branch de trabalho baseada em decompiler. Polític
 - Antes de alterações, verificar git status; preservar trabalho existente. Usar commits focados, testes reais e evidências reprodutíveis. Atualizar marcadores somente com resultados observados. Usar PR para trabalho Codex, sem force push ou merge automático.
 
 Preflight Linux: bash decompiler/CODEX_CLOUD/setup.sh e bash decompiler/CODEX_CLOUD/check.sh. Nenhuma autenticação é necessária.
+
+## Validação isolada do laboratório Sorteio
+
+- O workflow `.github/workflows/sorteio-codex-aws.yml` e `tools/sorteio/check.py` fazem somente validação estática/offline; não autenticam na AWS nem executam o laboratório.
+- Manter `FREE_ONLY` e `PLAN_ONLY`, com `deploy=false`, `aws_login_ci=false` e `execute_original=false`. Não adicionar secrets, OIDC, IAM, provisionamento, builds de imagem ou custos.
+- O perfil `peos-winre` só pode ser verificado localmente depois de login explícito no Windows; a CI não comprova identidade, plano, franquias, Skills ou conexão MCP.
+- Preservar os scripts, binários, MDF/LDF e bancos originais. Não executar PE legado nem restaurar bancos como parte do preflight.
+- O checker valida a política, casos negativos, AST Python e presença dos scripts. A CI analisa PowerShell sem executar os scripts. Registrar resultados apenas como validação estática; não inferir acesso AWS ou prontidão operacional.
+
