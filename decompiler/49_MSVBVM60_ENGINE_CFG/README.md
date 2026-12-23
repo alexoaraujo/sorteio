@@ -93,7 +93,8 @@ Next steps:
 A byte-independent follow-on audit now records a conservative per-entry structural fingerprint for all 252 unique handler targets. The report traverses only the direct intra-`ENGINE` CFG edges already present in `engine-dispatch-cfg.json`; it deliberately excludes all 53,504 `opcode_dispatch` edges and does not follow direct calls. This avoids treating the dispatch overapproximation as evidence that every handler is reachable from every state.
 
 - 252 rows for 252 unique handler targets.
-- 3,913 per-entry reachable instruction visits (shared tails may be counted in multiple rows).
+- Traversal stops at a different handler entry and reports that boundary separately; it does not silently attribute the peer handler's body to the current entry.
+- 3,913 per-entry reachable instruction visits (shared non-entry tails may be counted in multiple rows).
 - 231 direct call-site visits across those per-entry traversals (not unique interprocedural call targets).
 - No opcode semantics or operand contracts are assigned.
 - `handler-fingerprints.py` regenerates `handler-fingerprints.csv` and `handler-fingerprints-summary.json` from the existing graph and handler preview JSON.
