@@ -7,18 +7,18 @@ from collections import Counter
 def validate_recovered_callee(evidence_dir):
  recovered=evidence_dir.parent/'02_CODIGO_RECUPERADO'/'basSenhaMes.bas'
  raw=recovered.read_bytes()
- blob_sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest()
+ blob_sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
  assert blob_sha=='0d729dbdc92e46d1cf0e4c05b6d4474af10c273c'
  lines=raw.decode('utf-8').splitlines()
- call_re=re.compile(r'^\\s*loc_([0-9A-F]{8}):.*\\bcall\\s+0048F4B0h?\\b',re.I)
+ call_re=re.compile(r'^\s*loc_([0-9A-F]{8}):.*\bcall\s+0048F4B0h?\b',re.I)
  call_sites=[m.group(1).upper() for line in lines if (m:=call_re.match(line))]
  assert call_sites==['0048A7DB','0048A7FE','0048ADA9','0048B0AC','0048BBD6','0048BED9','0048C807','0048CB0A']
- start=next(i for i,line in enumerate(lines) if re.match(r'^\\s*Private Sub Proc_8_4_48F4B0\\(\\)',line,re.I))
- end=next(i for i in range(start+1,len(lines)) if re.match(r'^\\s*End Sub\\b',lines[i],re.I))
+ start=next(i for i,line in enumerate(lines) if re.match(r'^\s*Private Sub Proc_8_4_48F4B0\(\)',line,re.I))
+ end=next(i for i in range(start+1,len(lines)) if re.match(r'^\s*End Sub\b',lines[i],re.I))
  body=lines[start:end+1]
- instruction_count=sum(bool(re.match(r'^\\s*loc_[0-9A-F]{8}:',line,re.I)) for line in body)
+ instruction_count=sum(bool(re.match(r'^\s*loc_[0-9A-F]{8}:',line,re.I)) for line in body)
  assert instruction_count==244
- helper_re=re.compile(r'\\bcall\\s+\\[[^\\]]+\\]\\s*;\\s*(__vba\\w+)',re.I)
+ helper_re=re.compile(r'\bcall\s+\[[^\]]+\]\s*;\s*(__vba\w+)',re.I)
  helpers=Counter(m.group(1) for line in body if (m:=helper_re.search(line)))
  expected={
   '__vbaOnError':1,'__vbaVarDup':1,'__vbaStrMove':1,'__vbaVarMove':1,
