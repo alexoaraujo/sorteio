@@ -115,7 +115,11 @@ O log não estabelece a causa raiz nem prova cancelamento manual. A lacuna hist�
 - referências estáticas recebidas;
 - últimas 160 instruções do owner até o alvo, com bytes, texto e fluxos.
 
-A instrumentação foi incluída nos runs [51245555858](https://github.com/alexoaraujo/sorteio/actions/runs/51245555858) e [51245589707](https://github.com/alexoaraujo/sorteio/actions/runs/51245589707). Na redação deste addendum, os jobs de projeto ainda estavam em execução; nenhum resultado de owner/stack foi promovido. O objetivo é obter evidência Ghidra complementar, não substituir a análise byte-backed v81/v84.
+A instrumentação foi incluída nos runs [51245555858](https://github.com/alexoaraujo/sorteio/actions/runs/51245555858) e [51245589707](https://github.com/alexoaraujo/sorteio/actions/runs/51245589707). Ambos terminaram com exit code 124 no limite de 620 segundos durante a autoanálise integral do DLL; os artefatos diagnósticos `17624959717` e `17627635386` contêm somente `analysis.log`, sem projeto final nem arquivos `target-owner*`. O log mostra import PE concluído e início de “ANALYZING all memory and code”, mas a análise integral não terminou; portanto, `RuntimeIndex.java` não chegou a produzir a prova de owner.
+
+A evidência de `[ESP+14h]` e dos quatro POPs sugere testar um prólogo de salvamento `push ebx; push ebp; push esi; push edi`, que explica o deslocamento de 0x14 após quatro registradores salvos e o endereço de retorno. Por isso foi criado `validate_v85.py`: procura essa sequência no intervalo executável anterior e só promove candidato se um CFG limitado alcançar `6605B680`. A workflow [v85 run 51247476682](https://github.com/alexoaraujo/sorteio/actions/runs/51247476682) e a execução atualizada [51247523809](https://github.com/alexoaraujo/sorteio/actions/runs/51247523809) estão em execução/fila. O resultado ainda não foi lido. Esta hipótese não prova, por si só, que o owner foi encontrado.
+
+O objetivo é obter evidência estática byte-backed complementar, não substituir as revisões v81/v84 nem inferir identidade de objeto com `66068595`.
 
 ### 10.3 SQL Server descartável
 
@@ -133,7 +137,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Aguardar e ler os artefatos dos runs Ghidra; confirmar se há owner reconhecido para `6605B680` e se as instruções anteriores explicam o frame. Se não houver, registrar explicitamente que a entrada permanece indireta/desconhecida.
+1. Aguardar e ler os artefatos v85; confirmar se algum prólogo `push ebx; push ebp; push esi; push edi` tem CFG alcançável até `6605B680`. Sem caminho alcançável, a entrada/owner permanece não comprovada.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
