@@ -160,7 +160,8 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
             CREATE TABLE dbo.ContractRounds(
                 RoundId int NOT NULL PRIMARY KEY,
                 State varchar(16) NOT NULL,
-                NextSequence int NOT NULL
+                NextSequence int NOT NULL,
+                Version int NOT NULL
             );
             CREATE TABLE dbo.ContractOperations(
                 OperationId uniqueidentifier NOT NULL PRIMARY KEY,
@@ -180,6 +181,7 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
                 @RoundId int,
                 @OperationId uniqueidentifier,
                 @BallValue tinyint,
+                @ExpectedVersion int,
                 @FailBeforeCommit bit = 0
             AS
             BEGIN
@@ -189,6 +191,7 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
                 DECLARE @ExistingHash varbinary(32);
                 DECLARE @ExistingSequence int;
                 DECLARE @SequenceNo int;
+                DECLARE @CurrentVersion int;
                 SET @RequestHash = HASHBYTES(
                     'SHA2_256',
                     CONCAT(CONVERT(varchar(20), @RoundId), ':', CONVERT(varchar(3), @BallValue))
@@ -206,13 +209,15 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
                         SELECT @ExistingSequence AS SequenceNo;
                         RETURN;
                     END;
-                    SELECT @SequenceNo=NextSequence
+                    SELECT @SequenceNo=NextSequence, @CurrentVersion=Version
                     FROM dbo.ContractRounds WITH (UPDLOCK,HOLDLOCK)
                     WHERE RoundId=@RoundId AND State='drawing';
                     IF @SequenceNo IS NULL
                         THROW 51002, 'round not found or not drawing', 1;
+                    IF @CurrentVersion <> @ExpectedVersion
+                        THROW 51004, 'stale expected version', 1;
                     UPDATE dbo.ContractRounds
-                    SET NextSequence=NextSequence+1
+                    SET NextSequence=NextSequence+1, Version=Version+1
                     WHERE RoundId=@RoundId;
                     INSERT dbo.ContractDrawEvents(OperationId,RoundId,SequenceNo,BallValue)
                     VALUES(@OperationId,@RoundId,@SequenceNo,@BallValue);
@@ -379,13 +384,13 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
     def reset_target_contract(self):
         cur = self.conn.cursor()
         cur.execute("DELETE FROM dbo.ContractDrawEvents; DELETE FROM dbo.ContractOperations; DELETE FROM dbo.ContractRounds;")
-        cur.execute("INSERT dbo.ContractRounds(RoundId,State,NextSequence) VALUES(1,'drawing',1);")
+        cur.execute("INSERT dbo.ContractRounds(RoundId,State,NextSequence,Version) VALUES(1,'drawing',1,0);")
 
-    def execute_target_command(self, operation_id, ball, fail=0, connection=None):
+    def execute_target_command(self, operation_id, ball, fail=0, expected_version=0, connection=None):
         cur = (connection or self.conn).cursor()
         cur.execute(
-            "EXEC dbo.usp_TestOnlyExecuteDraw @RoundId=?, @OperationId=?, @BallValue=?, @FailBeforeCommit=?",
-            1, str(operation_id), ball, fail,
+            "EXEC dbo.usp_TestOnlyExecuteDraw @RoundId=?, @OperationId=?, @BallValue=?, @ExpectedVersion=?, @FailBeforeCommit=?",
+            1, str(operation_id), ball, expected_version, fail,
         )
         row = cur.fetchone()
         return row[0]
@@ -415,6 +420,22 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
         self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.ContractOperations"), 0)
         self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.ContractDrawEvents"), 0)
 
+
+    def test_target_contract_rejects_stale_version_without_mutation(self):
+        self.reset_target_contract()
+        self.execute_target_command(uuid.uuid4(), 7, expected_version=0)
+        retry_id = uuid.uuid4()
+        with self.assertRaises(pyodbc.Error):
+            self.execute_target_command(retry_id, 8, expected_version=0)
+        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.ContractDrawEvents"), 1)
+        self.assertEqual(self.scalar("SELECT NextSequence FROM dbo.ContractRounds WHERE RoundId=1"), 2)
+        self.assertEqual(self.scalar("SELECT Version FROM dbo.ContractRounds WHERE RoundId=1"), 1)
+        self.assertEqual(
+            self.execute_target_command(retry_id, 8, expected_version=1),
+            2,
+        )
+        self.assertEqual(self.scalar("SELECT Version FROM dbo.ContractRounds WHERE RoundId=1"), 2)
+
     def test_target_contract_serializes_concurrent_sequence_allocation(self):
         self.reset_target_contract()
         barrier = threading.Barrier(2)
@@ -425,7 +446,15 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
             try:
                 conn = connect("SorteioContractTests", autocommit=True)
                 barrier.wait(timeout=10)
-                sequence = self.execute_target_command(uuid.uuid4(), ball, connection=conn)
+                operation_id = uuid.uuid4()
+                try:
+                    sequence = self.execute_target_command(
+                        operation_id, ball, expected_version=0, connection=conn
+                    )
+                except pyodbc.Error:
+                    sequence = self.execute_target_command(
+                        operation_id, ball, expected_version=1, connection=conn
+                    )
                 results.append(sequence)
             except Exception as exc:
                 errors.append(exc)
