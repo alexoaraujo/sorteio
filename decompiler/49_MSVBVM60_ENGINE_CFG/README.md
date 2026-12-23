@@ -107,3 +107,9 @@ A byte-locked static pass over the engine graph records 140 call instructions: 1
 The 25 indirect calls comprise 10 register-indirect `call eax` sites and 15 memory-indirect sites (`[eax]`, `[eax+4]`, `[eax+8]`). Their targets remain unresolved. The eight indirect exits comprise five indexed jump-table forms, one absolute-memory jump, and two register jumps (`jmp ecx`, `jmp edi`).
 
 `engine_call_target_audit.py` validates the exact original DLL size, SHA-256 and Git blob ID, consumes the generated CFG, and emits three inventories: `direct-call-targets.csv`, `indirect-call-sites.csv`, and `indirect-exit-sites.csv`. It linearly disassembles destination bytes for triage but does not infer function boundaries, COM interfaces, import names, or opcode semantics. The pass was repeated with byte-identical summary and direct-target CSV outputs.
+
+### Import/export resolution for direct targets
+
+PE import/export tables resolved all six absolute indirect-jump thunk candidates to named imported APIs: `GetLastError` from `KERNEL32.dll`, `SysFreeString`, `SysAllocStringByteLen`, `SysAllocStringLen`, `SafeArrayLock`, and `SafeArrayUnlock` from `OLEAUT32.dll`. Sixteen direct destinations match named DLL exports; thirteen of those are outside the engine interval and three (`__vbaCastObj`, `__vbaVarMove`, `__vbaVarDup`) are inside it. The remaining twelve outside-engine executable destinations are unexported same-image helper candidates. Names are PE metadata, not inferred behavioral semantics.
+
+The resolved exports include VB runtime conversion/array/string helpers such as `__vbaStrToAnsi`, `__vbaRecUniToAnsi`, `__vbaRecAnsiToUni`, `__vbaErase`, `__vbaLbound`, `__vbaI4Str`, `__vbaI2Var`, `__vbaR8Var`, `__vbaStrCat`, `__vbaLenBstr`, `__vbaLsetFixstr`, `__vbaMidStmtBstr`, and `__vbaCyMulI2`. This gives exact symbol provenance for the call targets without asserting their caller-specific contracts.

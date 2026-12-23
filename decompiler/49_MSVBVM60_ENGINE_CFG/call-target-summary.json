@@ -17,6 +17,11 @@
   "direct_targets_outside_engine_range": 31,
   "direct_targets_matching_graph_instruction_nodes": 0,
   "absolute_indirect_jump_thunk_candidates": 6,
+  "resolved_import_thunks": 6,
+  "exported_runtime_helper_targets": 16,
+  "exported_targets_outside_engine": 13,
+  "exported_targets_inside_engine": 3,
+  "same_image_unexported_executable_helpers_outside_engine": 12,
   "indirect_call_sites": 25,
   "indirect_call_operand_forms": {
     "dword ptr [eax + 4]": 1,
