@@ -26,6 +26,8 @@ jobs:
           python-version: '3.12'
       - name: Install static disassembly dependencies
         run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Test receiver cross-module and callback-registry auditors
+        run: python -m unittest discover -s decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE -p "test_*.py"
       - name: Audit receiver paths from original DLL bytes
         run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_instance_audit.py --out "$RUNNER_TEMP/receiver-instance"
       - name: Trace stack argument at internal cleanup entry 6605B680
@@ -34,6 +36,22 @@ jobs:
         run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_pointer_table_audit.py --input decompiler/sorteio_original/MSVBVM60.DLL --out "$RUNNER_TEMP/receiver-pointer-table"
       - name: Scan original Sorteio.exe for cross-module pointer references
         run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_cross_module_reference_audit.py --exe decompiler/sorteio_original/Sorteio.exe --pointer-summary decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/pointer-table-summary.json --out "$RUNNER_TEMP/receiver-cross-module"
+      - name: Scan all archived PE modules for runtime receiver and table pointers
+        run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_all_module_xref_audit.py --out "$RUNNER_TEMP/receiver-all-modules"
+      - name: Audit MSVBVM60 callback-like registry tuple
+        run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_callback_registry_audit.py --out "$RUNNER_TEMP/receiver-callback-registry"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-runtime-receiver-callback-registry
+          path: ${{ runner.temp }}/receiver-callback-registry/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-runtime-receiver-all-module-xrefs
+          path: ${{ runner.temp }}/receiver-all-modules/
+          retention-days: 30
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: sorteio-runtime-receiver-cross-module-xrefs

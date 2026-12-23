@@ -103,3 +103,22 @@ Three direct callsites supply that first argument to `66059C7D`:
 The byte-locked audit verifies all four call instructions, their stack setup, the relevant function-entry signatures, and the raw direct-call xref sets. The script is `receiver_stack_argument_audit.py`; local result: `PASS_STATIC_6605B680_STACK_ARGUMENT_PROVENANCE`. CI uploads `stack-argument-provenance.json` as `sorteio-runtime-receiver-stack-argument`.
 
 This resolves the stack slot and immediate provenance. It does not assign a symbolic name to the internal helper, identify a COM class/vtable, or fully trace the ECX input of the `660653AB` caller to every external root.
+
+
+## 2026-12-23 — all-module scan and callback-registry follow-up
+
+See [ALL_MODULE_AND_REGISTRY_AUDIT_2026-12-23.md](ALL_MODULE_AND_REGISTRY_AUDIT_2026-12-23.md) for the full evidence and SHA-256 manifest.
+
+The cross-module scan now covers all 35 archived PE-formatted files in `sorteio_original`: 299 exact absolute-DWORD references and 7 validated rel32 calls/jumps were found, all inside `MSVBVM60.DLL`; the other 34 modules have zero exact matches. All 33 pointer-record bases also have zero exact references in the scanned modules. The scan does not resolve computed addresses or indirect dispatch.
+
+A byte-locked follow-up found a registration-like tuple sequence at `660049AD–660049D8`: the helper `66004AC5` stores/searches three-DWORD keys in the hash table at `6610EC40`, including function pointers `66068653` and `66068685`. The first wrapper loads its receiver from `[EDI]` and calls `66068595`. The tuple-field meanings, containing function owner, later callback consumer, and callback invocation remain unresolved.
+
+New reproducible auditors:
+- `receiver_all_module_xref_audit.py`
+- `receiver_callback_registry_audit.py`
+
+Validation: `py -3.14 -m unittest discover -v -p 'test_*.py'` — **8 tests passed**. The complete six-auditor workflow replay also exited 0 on the Windows analysis device.
+
+The workflow `.github/workflows/88-sorteio-runtime-receiver-instance.yml` now runs both auditors and uploads their JSON/CSV evidence. Same-instance identity remains **UNRESOLVED**; no original binary was executed or modified.
+
+**Next:** trace the lookup/dispatch consumer of `6610EC40`, anchor the registration sequence's containing function, and prove the origin of the receiver passed to `66068653`. Do not infer COM identity or same-instance equivalence from the shared `+0x30` field alone.
