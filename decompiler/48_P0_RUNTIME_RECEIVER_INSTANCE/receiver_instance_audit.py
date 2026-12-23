@@ -6,7 +6,6 @@ import hashlib
 import json
 import pathlib
 import struct
-import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -164,6 +163,97 @@ def caller_window(img, site, width=0x30):
     }
 
 
+
+def bounded_cfg_listing(img, start, end, stop_at=None, instruction_budget=12000):
+    """Reproduce the path-sensitive R98 intraprocedural CFG without following calls."""
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
+    pending = [start]
+    seen = set()
+    rows = []
+    edges = []
+    while pending and len(seen) < instruction_budget:
+        address = pending.pop()
+        while start <= address < end and address not in seen and len(seen) < instruction_budget:
+            decoded = list(md.disasm(img.read_raw(address, min(15, end - address)), address, count=1))
+            if not decoded:
+                break
+            ins = decoded[0]
+            seen.add(address)
+            rows.append({
+                "va": f"{ins.address:08X}",
+                "bytes": bytes(ins.bytes).hex(),
+                "mnemonic": ins.mnemonic,
+                "op_str": ins.op_str,
+            })
+            next_address = ins.address + ins.size
+            successors = []
+            if ins.group(cs.CS_GRP_RET):
+                successors = []
+            elif ins.group(cs.CS_GRP_JUMP):
+                target = next((op.imm for op in ins.operands if op.type == cs.x86.X86_OP_IMM), None)
+                if target is not None and start <= target < end:
+                    successors.append(target)
+                if ins.mnemonic not in ("jmp", "ljmp") and start <= next_address < end:
+                    successors.append(next_address)
+            elif ins.mnemonic.startswith("call"):
+                if start <= next_address < end:
+                    successors.append(next_address)
+            elif start <= next_address < end:
+                successors.append(next_address)
+            for successor in successors:
+                edges.append({"from": f"{ins.address:08X}", "to": f"{successor:08X}"})
+            if stop_at is not None and ins.address == stop_at:
+                break
+            if ins.group(cs.CS_GRP_RET) or ins.mnemonic.startswith("ret") or ins.mnemonic in ("int3", "ud2"):
+                break
+            if ins.group(cs.CS_GRP_JUMP):
+                for successor in reversed(successors):
+                    if successor not in seen:
+                        pending.append(successor)
+                break
+            address = next_address
+    rows.sort(key=lambda item: int(item["va"], 16))
+    unique_edges = {(e["from"], e["to"]) for e in edges}
+    return {
+        "instructions": rows,
+        "edges": [{"from": a, "to": b} for a, b in sorted(unique_edges)],
+        "reached_stop": stop_at is not None and stop_at in seen,
+        "instruction_count": len(rows),
+        "budget_exhausted": len(seen) >= instruction_budget and bool(pending),
+    }
+
+
+def find_path(edges, start, goal):
+    adjacency = {}
+    for edge in edges:
+        adjacency.setdefault(edge["from"], []).append(edge["to"])
+    queue = [start]
+    previous = {start: None}
+    for node in queue:
+        if node == goal:
+            break
+        for successor in adjacency.get(node, []):
+            if successor not in previous:
+                previous[successor] = node
+                queue.append(successor)
+    if goal not in previous:
+        return []
+    path = []
+    node = goal
+    while node is not None:
+        path.append(node)
+        node = previous[node]
+    return list(reversed(path))
+
+
+def writes_reg(row, reg):
+    mnemonic = row["mnemonic"].lower()
+    operands = row["op_str"].strip().lower()
+    dst = operands.split(",", 1)[0].strip() if "," in operands else operands
+    return dst == reg and mnemonic not in ("cmp", "test", "push")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True, type=pathlib.Path)
@@ -188,18 +278,37 @@ def main():
         "660653AB": cfg_report(img, TARGETS["receiver_653AB"], 0x180),
         "66068595": cfg_report(img, TARGETS["receiver_68595"], 0x180),
     }
-    r98_out = out / "r98"
-    r98_out.mkdir()
-    subprocess.run(
-        [sys.executable, str(ROOT / "decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v97.py"),
-         "--out", str(r98_out)],
-        cwd=ROOT, check=True,
+    cfg_continuation = bounded_cfg_listing(
+        img, KNOWN_CALLER, KNOWN_653AB_CALL + 5, stop_at=0x6605A045
     )
-    r98 = json.loads((r98_out / "report_v97.json").read_text(encoding="utf-8"))
-    require(r98["cfg_reaches_6605A045"] and r98["cfg_reaches_66059D10"],
-            "R98 path-sensitive owner CFG")
-    require(r98["direct_calls_to_660653AB"] and "6605A047" in r98["direct_calls_to_660653AB"],
-            "R98 direct callsite to 660653AB")
+    cfg_first_callee = bounded_cfg_listing(
+        img, KNOWN_CALLER, 0x66059D15, stop_at=0x66059D10
+    )
+    path_continuation = find_path(cfg_continuation["edges"], f"{KNOWN_CALLER:08X}", "6605A045")
+    path_first_callee = find_path(cfg_first_callee["edges"], f"{KNOWN_CALLER:08X}", "66059D10")
+    by_va = {row["va"]: row for row in cfg_continuation["instructions"]}
+    continuation_rows = [by_va[va] for va in path_continuation if va in by_va]
+    first_by_va = {row["va"]: row for row in cfg_first_callee["instructions"]}
+    first_rows = [first_by_va[va] for va in path_first_callee if va in first_by_va]
+    esi_defs_continuation = [row for row in continuation_rows if writes_reg(row, "esi")]
+    esi_defs_first = [row for row in first_rows if writes_reg(row, "esi")]
+    require(cfg_continuation["reached_stop"] and cfg_first_callee["reached_stop"],
+            "R98 path-sensitive owner CFG reaches both call paths")
+    require(path_continuation and path_first_callee, "R98 owner CFG paths")
+    require([row["va"] for row in esi_defs_continuation] == ["66059C80"],
+            "ESI redefinition on path to 660653AB")
+    require([row["va"] for row in esi_defs_first] == ["66059C80"],
+            "ESI redefinition on path to 6605B67C")
+    require("66059F01" in path_continuation and "66059D0F" in path_first_callee,
+            "R98 path anchors")
+    r98 = {
+        "cfg_reaches_6605A045": cfg_continuation["reached_stop"],
+        "cfg_reaches_66059D10": cfg_first_callee["reached_stop"],
+        "path_to_6605A045": path_continuation,
+        "path_to_66059D10": path_first_callee,
+        "esi_definitions_on_path_to_6605A045": esi_defs_continuation,
+        "esi_definitions_on_path_to_66059D10": esi_defs_first,
+    }
 
     callsite_windows = {
         "660653AB": [caller_window(img, site) for site in direct["receiver_653AB"]],
