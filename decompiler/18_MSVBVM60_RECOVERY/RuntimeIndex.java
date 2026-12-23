@@ -75,7 +75,7 @@ public class RuntimeIndex extends HeadlessScript {
                         if(flows.length()>0) flows.append(',');
                         flows.append("0x").append(rva(dst));
                     }
-                    f.write("0x"+rva(ins.getAddress())+"\t"+hex(ins.getBytes())+"\t"+clean(ins.getMnemonicString())+"\t"+clean(ins.getDefaultOperandRepresentation(0))+"\t"+clean(ins.getFlowType().toString())+"\t"+flows+"\n");
+                    f.write("0x"+rva(ins.getAddress())+"\t"+hex(ins.getBytes())+"\t"+clean(ins.getMnemonicString())+"\t"+clean(ins.toString())+"\t"+clean(ins.getFlowType().toString())+"\t"+flows+"\n");
                 }
             }
         }
