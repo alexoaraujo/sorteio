@@ -81,3 +81,10 @@ Reproducer: run_sql2008r2_legacy_sp_sorteio_draw_triggers_smoke.ps1. Evidence: s
 A separate transaction-only test exercised the guarded branches of the same four original trigger definitions in dbBingo. It confirmed: tr_NovaRodada populated the matching Programacao ID and SuperBingo value; tr_CompraMeta created two Cd_Jogada=12 rows with prizes 100 and 0 after the two specified Rodadas updates and reset Rodada_Config.Vl_Acumulado to 0; tr_Qt_BolasTotal recalculated Qt_BolasTotal to 1; and tr_CartelasAUX copied one card snapshot with Qt_BolasTotal=1 after the status transition to 255. All test state was rolled back, all four triggers were dropped, and follow-up counts for Rodada_Config, Rodadas, Programacao, Cartelas, GanhadoresRodada, CartelasAux and user triggers were zero.
 
 Reproducer: run_sql2008r2_draw_trigger_branch_smoke.ps1. Evidence: sql2008r2-draw-trigger-branches-smoke.json. This test runs only on the authorized dbBingo copy; it does not execute triggers on or modify dbBingo_Origem_2004.
+
+
+## Full trigger dependency inventory
+
+A names-only, hash-locked regex inventory was generated from all 31 read-only extracted trigger definitions. It identifies seven triggers touching draw/card/round/winner/prize objects: tr_AtualizaVendidas, tr_CartelasAUX, tr_CompraMeta, tr_NovaRodada, tr_Premiacao, tr_Qt_BolasTotal, and tr_SacaPremiacao. Four trigger definitions were selected as the core round/card subset and exercised above. The other three are downstream: tr_AtualizaVendidas has a credential-keyword flag; tr_Premiacao and tr_SacaPremiacao have prize/credit side effects and require separate fixture review. Across all 31 definitions, four contain credential-related keywords and six contain external database references.
+
+The inventory records only object names, procedure-call names, Boolean review flags, and source hashes; it does not expose string literal values. It is a regex-based dependency aid, not a complete SQL parser. Reproducer: trigger_dependency_audit.py. Output: trigger_dependency_inventory.json.

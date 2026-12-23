@@ -1,0 +1,699 @@
+{
+  "status": "PASS_TRIGGER_DEPENDENCY_INVENTORY",
+  "source_database": "dbBingo_Origem_2004",
+  "trigger_count": 31,
+  "credential_keyword_flagged": 4,
+  "external_database_references": 6,
+  "draw_relevant_triggers": 7,
+  "scope": "Names-only regex inventory from read-only extracted DDL; not a SQL parser and does not expose string literal values.",
+  "triggers": [
+    {
+      "name": "tr_AtualizaAssociado",
+      "schema": "dbo",
+      "parent_table": "Associado",
+      "source_sha256": "BBFF8C84043995431BAE363577408B50E07A68CCB35F5C3F7839F3377B1C1ABB",
+      "read_or_join_objects": [
+        "dbvideobingo.dbo"
+      ],
+      "insert_targets": [],
+      "update_targets": [
+        "dbvideobingo.dbo"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_AtualizaVendidas",
+      "schema": "dbo",
+      "parent_table": "CartelasVendidas",
+      "source_sha256": "4B1B38D525E74FAFF2A665EB30E6EC6BD0EF73227AB479768FC2268C45C8A55C",
+      "read_or_join_objects": [
+        "cartelas",
+        "cartelasvendidas",
+        "rodadas"
+      ],
+      "insert_targets": [
+        "contacorrente",
+        "rodada_jogadores"
+      ],
+      "update_targets": [
+        "cartelas",
+        "cartelasvendidas",
+        "jogador",
+        "rodadas"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": true,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [
+        "cartelas",
+        "rodadas"
+      ],
+      "draw_relevant": true
+    },
+    {
+      "name": "tr_BonificaAmigo",
+      "schema": "dbo",
+      "parent_table": "TransFinan",
+      "source_sha256": "9142962A238471BD53DB604807CC6BFAAFC18B372D44139E74FECDF70FCCD8AC",
+      "read_or_join_objects": [
+        "indicacao"
+      ],
+      "insert_targets": [
+        "indicacaoitem"
+      ],
+      "update_targets": [
+        "indicacao"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_BonificaCompra",
+      "schema": "dbo",
+      "parent_table": "TransFinan",
+      "source_sha256": "3A836AE44CBF3C566456978B5B64B979C4BAC5BB19406F67E3CF02DA4F8169A7",
+      "read_or_join_objects": [],
+      "insert_targets": [],
+      "update_targets": [],
+      "delete_targets": [],
+      "procedure_calls": [
+        "sp_bonuscompraconversao"
+      ],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_CartelasAUX",
+      "schema": "dbo",
+      "parent_table": "Rodadas",
+      "source_sha256": "EF327254DF8DC3E184D004FA2176DF907BEC6410E765290DCF6964B11BA3BD63",
+      "read_or_join_objects": [
+        "cartelas"
+      ],
+      "insert_targets": [
+        "cartelasaux"
+      ],
+      "update_targets": [],
+      "delete_targets": [
+        "cartelasaux"
+      ],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [
+        "cartelas",
+        "cartelasaux",
+        "rodadas"
+      ],
+      "draw_relevant": true
+    },
+    {
+      "name": "tr_Chat_Usuarios_Entrada",
+      "schema": "dbo",
+      "parent_table": "Chat_Usuarios",
+      "source_sha256": "E50CEF0755925C80C855C10ABC1BFEC25730F0113751B924FF454C6D28C3E1C5",
+      "read_or_join_objects": [
+        "chat_acao"
+      ],
+      "insert_targets": [
+        "chat_msg"
+      ],
+      "update_targets": [
+        "chat_salas"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_Chat_Usuarios_Saida",
+      "schema": "dbo",
+      "parent_table": "Chat_Usuarios",
+      "source_sha256": "2C90579418ED64C3C6D582135AB256266CA6C36A54F79B3687A9CF91D37AB524",
+      "read_or_join_objects": [
+        "chat_acao"
+      ],
+      "insert_targets": [
+        "chat_msg"
+      ],
+      "update_targets": [
+        "chat_salas"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_ComissaoAssociado",
+      "schema": "dbo",
+      "parent_table": "TransFinan",
+      "source_sha256": "A67C9CA73349B539C6BB5C8CEA558D2A5F303F3BB113431C70D363287F2366E3",
+      "read_or_join_objects": [
+        "associado",
+        "jogador",
+        "transfinan"
+      ],
+      "insert_targets": [
+        "associado_comissao"
+      ],
+      "update_targets": [],
+      "delete_targets": [
+        "associado_comissao"
+      ],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_CompraMeta",
+      "schema": "dbo",
+      "parent_table": "Rodadas",
+      "source_sha256": "8A3C9BEB213D02ADFAAE10E0A82234F5BE9E393A434E52531F83488C2344ADE9",
+      "read_or_join_objects": [
+        "ganhadoresrodada",
+        "jogador",
+        "rodada_config"
+      ],
+      "insert_targets": [
+        "ganhadoresrodada"
+      ],
+      "update_targets": [
+        "rodada_config"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [
+        "sp_comprameta"
+      ],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [
+        "ganhadoresrodada",
+        "rodada_config",
+        "rodadas"
+      ],
+      "draw_relevant": true
+    },
+    {
+      "name": "tr_CortesiaIndicacao",
+      "schema": "dbo",
+      "parent_table": "IndicacaoItem",
+      "source_sha256": "398540548FD62D26FBE97C13E1F8C649887596B64D9253671DD0111F29FA7A5F",
+      "read_or_join_objects": [
+        "jogador"
+      ],
+      "insert_targets": [
+        "contacorrente",
+        "ocorrencias"
+      ],
+      "update_targets": [
+        "jogador"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_EmailAlterado",
+      "schema": "dbo",
+      "parent_table": "JOGADOR",
+      "source_sha256": "3031F44758FC3C331023D353487FA669F448EAB1DB3074C02448BC87BFF8A1CC",
+      "read_or_join_objects": [],
+      "insert_targets": [
+        "jogador_emailalterado"
+      ],
+      "update_targets": [],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_Jogador",
+      "schema": "dbo",
+      "parent_table": "JOGADOR",
+      "source_sha256": "716159CBB92E16A7FAA692F48A1A17B2407A8628DE84D991A0DCF1E3232AB85C",
+      "read_or_join_objects": [],
+      "insert_targets": [],
+      "update_targets": [],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_JogadorPremioLiquido",
+      "schema": "dbo",
+      "parent_table": "JOGADOR",
+      "source_sha256": "07FC152EF787ABF81B44BC25132FD7CD18A2CAF54CE4984304A684C5CD1CBF2D",
+      "read_or_join_objects": [],
+      "insert_targets": [],
+      "update_targets": [
+        "jogador"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_JogIndicacao",
+      "schema": "dbo",
+      "parent_table": "JOGADOR",
+      "source_sha256": "9FB2711B5889AA009BBE2E1126ED1ABFC63E7AD7DAA60E48AC45DFD45BA2273B",
+      "read_or_join_objects": [
+        "indicacaoparam",
+        "jogador"
+      ],
+      "insert_targets": [
+        "indicacao"
+      ],
+      "update_targets": [],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_NovaRodada",
+      "schema": "dbo",
+      "parent_table": "Rodadas",
+      "source_sha256": "408BB03EF28B00E876B5FAA7DB45CB499EAAB384D0D2C1E192A0356D85488CDA",
+      "read_or_join_objects": [
+        "programacao",
+        "rodada_config"
+      ],
+      "insert_targets": [],
+      "update_targets": [
+        "cartelas",
+        "rodadas"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [
+        "cartelas",
+        "programacao",
+        "rodada_config",
+        "rodadas"
+      ],
+      "draw_relevant": true
+    },
+    {
+      "name": "tr_NovoAssociado",
+      "schema": "dbo",
+      "parent_table": "Associado",
+      "source_sha256": "76E8ACC3D7D2B110BE19A776848D4B2E302D152D133C12E5AD8683D59EADED62",
+      "read_or_join_objects": [
+        "associado"
+      ],
+      "insert_targets": [
+        "dbvideobingo.dbo"
+      ],
+      "update_targets": [],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_NovoAssociadoCadAcesso",
+      "schema": "dbo",
+      "parent_table": "Associado_CadAcesso",
+      "source_sha256": "F2FFB4200B983EA8738459F4302A0460FD74E63ED11A6484BD10656F45EF9E1D",
+      "read_or_join_objects": [
+        "associado_cadacesso"
+      ],
+      "insert_targets": [
+        "dbvideobingo.dbo"
+      ],
+      "update_targets": [],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "credential_keyword_present": true,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_Pagto",
+      "schema": "dbo",
+      "parent_table": "TransFinan",
+      "source_sha256": "4E8D19257302AD16B8A82FEC70DFA30D32B717A186109F8E3925F4FB28A01D3B",
+      "read_or_join_objects": [],
+      "insert_targets": [
+        "pagto"
+      ],
+      "update_targets": [],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_PesqFormaPagto",
+      "schema": "dbo",
+      "parent_table": "Pesq_FormaPagto",
+      "source_sha256": "E6F09B2CAC662DA487490AC5F73CBF0F76999177CC546801400A613D1F34346F",
+      "read_or_join_objects": [],
+      "insert_targets": [],
+      "update_targets": [
+        "jogador"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_Premiacao",
+      "schema": "dbo",
+      "parent_table": "PremiosGanhos",
+      "source_sha256": "8002929EDB8B59E72665699E99693D95DE44AAE1D623F72F1F116D9DE52A369E",
+      "read_or_join_objects": [],
+      "insert_targets": [],
+      "update_targets": [
+        "jogador"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [
+        "premiosganhos"
+      ],
+      "draw_relevant": true
+    },
+    {
+      "name": "tr_PromocaoCredito",
+      "schema": "dbo",
+      "parent_table": "PromocaoJogadores",
+      "source_sha256": "B9FC9D024947492BD99447891C5396D0550D5DE676FB3A2C80A69F49DF7A5F1E",
+      "read_or_join_objects": [],
+      "insert_targets": [],
+      "update_targets": [
+        "promocaojogadores"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [
+        "sp_creditos"
+      ],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_Qt_BolasTotal",
+      "schema": "dbo",
+      "parent_table": "Cartelas",
+      "source_sha256": "A1B99ED6D76B4334A751045E1B8FC65DBDC3E548C7046A155D9E0EE9A080295D",
+      "read_or_join_objects": [],
+      "insert_targets": [],
+      "update_targets": [
+        "cartelas"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [
+        "cartelas"
+      ],
+      "draw_relevant": true
+    },
+    {
+      "name": "tr_RetornoTecBan",
+      "schema": "dbo",
+      "parent_table": "AuxTecBan",
+      "source_sha256": "34305FA0744E75ED48531BCB0C95A25A5476ECF6FD653792D7DC6AFB8B1240F2",
+      "read_or_join_objects": [
+        "transfinan"
+      ],
+      "insert_targets": [],
+      "update_targets": [
+        "auxtecban",
+        "transfinan"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [
+        "sp_creditos"
+      ],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_SacaPremiacao",
+      "schema": "dbo",
+      "parent_table": "LogContaPremiacao",
+      "source_sha256": "D9B13A5119997E0DCE48DEFBF96FA264D8EDB8B73C6B9ECCC98B3939B90610D8",
+      "read_or_join_objects": [
+        "jogador",
+        "rodada_config"
+      ],
+      "insert_targets": [],
+      "update_targets": [
+        "jogador",
+        "logcontapremiacao"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [
+        "sp_bonuscompraconversao",
+        "sp_creditos"
+      ],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [
+        "logcontapremiacao",
+        "rodada_config"
+      ],
+      "draw_relevant": true
+    },
+    {
+      "name": "tr_SaldoPremiacao",
+      "schema": "dbo",
+      "parent_table": "ContaPremiacao",
+      "source_sha256": "35A0188349BA5D1CEB9CF8E87891FDC74818AF493A4AA5516D48039E38AE5D93",
+      "read_or_join_objects": [
+        "contapremiacaosaldo"
+      ],
+      "insert_targets": [
+        "contapremiacaosaldo"
+      ],
+      "update_targets": [],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_TransfBradesco",
+      "schema": "dbo",
+      "parent_table": "AuxBradesco",
+      "source_sha256": "202166AAD30CB3306FBB673F5275C2C277F95235DC1EAF4642BA6B572CA334AE",
+      "read_or_join_objects": [
+        "auxbradesco"
+      ],
+      "insert_targets": [],
+      "update_targets": [
+        "auxbradesco"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_Transferencia",
+      "schema": "dbo",
+      "parent_table": "AuxTransferencia",
+      "source_sha256": "C45734508C616B702E36FA88E1DF89F7B6A92BEEA5CB8EEEB604866BA4A1E676",
+      "read_or_join_objects": [
+        "auxtransferencia"
+      ],
+      "insert_targets": [],
+      "update_targets": [
+        "auxtransferencia"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_TransfHSBC",
+      "schema": "dbo",
+      "parent_table": "AuxHSBC",
+      "source_sha256": "D5799FEBCAF7BC46F9C7CA7A719C8A94BC542659B9CB61081C0C11B9E865BBC9",
+      "read_or_join_objects": [
+        "auxhsbc"
+      ],
+      "insert_targets": [],
+      "update_targets": [
+        "auxhsbc"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_VideoBingo",
+      "schema": "dbo",
+      "parent_table": "JOGADOR",
+      "source_sha256": "92CAE8A3090A67DF9328F9AD087227EE7A73385D617151E00341EE394CAFAE80",
+      "read_or_join_objects": [
+        "csr_jog",
+        "dbvideobingo.dbo",
+        "jogador"
+      ],
+      "insert_targets": [
+        "dbvideobingo.dbo"
+      ],
+      "update_targets": [
+        "dbvideobingo.dbo"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "credential_keyword_present": true,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_VideoBingo_NovoJogador",
+      "schema": "dbo",
+      "parent_table": "JOGADOR",
+      "source_sha256": "0777BEBD928BB59E1622B96ADDBA679D43890ABB29AA4E2E9C339D75011A01B8",
+      "read_or_join_objects": [
+        "csr_jog",
+        "dbvideobingo.dbo",
+        "jogador"
+      ],
+      "insert_targets": [
+        "dbvideobingo.dbo"
+      ],
+      "update_targets": [
+        "dbvideobingo.dbo"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "credential_keyword_present": true,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    },
+    {
+      "name": "tr_VideoBingoTransf",
+      "schema": "dbo",
+      "parent_table": "AuxTransferencia",
+      "source_sha256": "2AF2199AE684E2C5818E1E33E9C8EEF4DD74CDC77DE050F790E884459FF12E0C",
+      "read_or_join_objects": [
+        "auxtransferencia",
+        "dbvideobingo.dbo"
+      ],
+      "insert_targets": [
+        "dbvideobingo.dbo"
+      ],
+      "update_targets": [
+        "dbvideobingo.dbo"
+      ],
+      "delete_targets": [],
+      "procedure_calls": [],
+      "external_database_names": [
+        "dbvideobingo"
+      ],
+      "credential_keyword_present": false,
+      "dynamic_sql_present": false,
+      "draw_relevant_objects": [],
+      "draw_relevant": false
+    }
+  ]
+}
