@@ -1,6 +1,11 @@
-﻿name: Sorteio basSenhaMes error-flow evidence integrity
+name: Sorteio basSenhaMes error-flow evidence integrity
 on:
   workflow_dispatch:
+  push:
+    branches: [work/bassenhames-update-cfg-20261223]
+    paths:
+      - 'decompiler/51_BASSENHAMES_CFG/**'
+      - '.github/workflows/90-sorteio-bassenhames-error-flow.yml'
   pull_request:
     branches: [decompiler]
     paths:

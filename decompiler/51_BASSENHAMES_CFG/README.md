@@ -87,3 +87,9 @@ A separate readback of the locally held 353,773-byte low-level `basSenhaMes.bas`
 - `procedure-error-flow.csv` records per-procedure counts and addresses; `error-flow-summary.json` records the source identity and structural totals.
 
 These are control-flow/helper observations only. The runtime meaning of the Resume modes, error-state transitions, `On Error` target semantics, and COM failure behavior still require the missing VB6 runtime/exception-handler evidence. The report does not claim that all HRESULT failures are swallowed or that `On Error Resume Next` applies globally.
+
+## Opaque result-to-Resume control-flow slice
+
+The main procedure's static slice now records the call at `0048CF0D` to an intentionally opaque callee (`004D89D0`), the EAX-to-local storage chain (`var_1A0`, then `var_2D0`), and the subsequent branch selection. The comparisons against raw discriminators 3, 4, and 5 route to three distinct paths: the first reaches the existing Err-object handling block, while the latter two reach separate `__vbaResume` calls with raw pushed arguments `FFFFFFFE` and `FFFFFFFF`. The default branch reaches `__vbaExitProc` at `0048D0F7`.
+
+This is control-flow provenance only. The callee's implementation, the meanings of the discriminators, the Resume modes, and any authorization-related behavior remain deliberately uninterpreted. The parser uses the local byte-identified dump; the dump itself is not committed.

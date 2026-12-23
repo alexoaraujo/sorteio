@@ -1,6 +1,52 @@
 {
   "status": "PASS_BASSENHAMES_ERROR_FLOW_STRUCTURE",
   "semantic_status": "STRUCTURAL_ONLY_NO_AUTHORIZATION_OR_VARIANT_VALUES",
+  "main_control_flow_slice": {
+    "opaque_callee_call_site": "0048CF0D",
+    "opaque_callee_target": "004D89D0",
+    "opaque_return_value_register": "EAX",
+    "return_value_storage_chain": [
+      "0048CF12: var_1A0 = EAX",
+      "0048CF2B: EAX = var_1A0",
+      "0048CF31: var_2D0 = EAX"
+    ],
+    "branch_discriminators": [
+      {
+        "compare_site": "0048CF37",
+        "comparison": "var_2D0 == 3",
+        "branch_site": "0048CF3E",
+        "branch_target": "0048CF64"
+      },
+      {
+        "compare_site": "0048CF40",
+        "comparison": "var_2D0 == 4",
+        "branch_site": "0048CF47",
+        "branch_target": "0048D0D7"
+      },
+      {
+        "compare_site": "0048CF4D",
+        "comparison": "var_2D0 == 5",
+        "branch_site": "0048CF54",
+        "branch_target": "0048D0E8"
+      }
+    ],
+    "resume_paths": [
+      {
+        "entry": "0048D0D7",
+        "push_site": "0048D0DE",
+        "opaque_mode": "FFFFFFFE",
+        "resume_call": "0048D0E0"
+      },
+      {
+        "entry": "0048D0E8",
+        "push_site": "0048D0EF",
+        "opaque_mode": "FFFFFFFF",
+        "resume_call": "0048D0F1"
+      }
+    ],
+    "default_exit_jump": "0048D0F7",
+    "interpretation": "Opaque callee result controls branch selection; numeric discriminators and Resume arguments are recorded as raw control-flow values only. No meaning is assigned to the callee or values."
+  },
   "source": {
     "size": 353773,
     "sha256": "92caed55e8045fa91b78a396617c31eb873f6d4ca52839caf03d56f2942a12be",
