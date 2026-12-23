@@ -41,20 +41,28 @@ def main():
                     "cfg_tail": cfg["instructions"][-48:],
                 })
 
-        context_start = max(0x66000000, site - 0x80)
-        context = v37.linear_listing(image, context_start, site + 5)
-        callsite_rows = [row for row in context if int(row["va"], 16) >= site - 0x20]
-        preceding_pushes = [
-            row for row in callsite_rows
-            if int(row["va"], 16) < site and row["mnemonic"] == "push"
-        ]
+        caller_contexts = []
+        for owner in nearby:
+            owner_entry = int(owner["caller_entry_candidate"], 16)
+            context = v37.linear_listing(image, owner_entry, site + 5)
+            callsite_rows = [
+                row for row in context if int(row["va"], 16) >= site - 0x20
+            ]
+            preceding_pushes = [
+                row for row in callsite_rows
+                if int(row["va"], 16) < site and row["mnemonic"] == "push"
+            ]
+            caller_contexts.append({
+                "caller_entry": base.hx(owner_entry),
+                "last_0x20_bytes_instructions": callsite_rows,
+                "pushes_in_callsite_window": preceding_pushes,
+                "candidate_first_argument": preceding_pushes[-1] if preceding_pushes else None,
+            })
         caller_paths.append({
             "callsite": base.hx(site),
             "target": base.hx(ENTRY),
             "caller_entry_candidates_reaching_callsite": nearby,
-            "last_0x20_bytes_instructions": callsite_rows,
-            "pushes_in_callsite_window": preceding_pushes,
-            "candidate_first_argument": preceding_pushes[-1] if preceding_pushes else None,
+            "caller_contexts": caller_contexts,
         })
 
     report["direct_caller_and_first_argument_v86"] = {
