@@ -74,3 +74,10 @@ The SQL Server 2008 R2 SP3 test ran the unchanged dbo.sp_SORTEIO through the sam
 The fixture did not enter the status conditions for tr_CompraMeta (old status 11) or tr_CartelasAUX (transition to 255); those two triggers were installed but their guarded branches were not exercised. tr_NovaRodada ran on round insertion. Cleanup removed the round, card, program, config, ball/index rows, and all four triggers. Follow-up counts for all relevant tables and user triggers were zero; DBCC CHECKDB(dbBingo) reported no errors.
 
 Reproducer: run_sql2008r2_legacy_sp_sorteio_draw_triggers_smoke.ps1. Evidence: sql2008r2-legacy-sp-sorteio-draw-triggers-smoke.json. Only dbBingo was modified temporarily; dbBingo_Origem_2004 was never modified or used for execution. dbo.sp_SORTEIO was not changed.
+
+
+## SQL Server 2008 R2 SP3 — isolated trigger-branch characterization
+
+A separate transaction-only test exercised the guarded branches of the same four original trigger definitions in dbBingo. It confirmed: tr_NovaRodada populated the matching Programacao ID and SuperBingo value; tr_CompraMeta created two Cd_Jogada=12 rows with prizes 100 and 0 after the two specified Rodadas updates and reset Rodada_Config.Vl_Acumulado to 0; tr_Qt_BolasTotal recalculated Qt_BolasTotal to 1; and tr_CartelasAUX copied one card snapshot with Qt_BolasTotal=1 after the status transition to 255. All test state was rolled back, all four triggers were dropped, and follow-up counts for Rodada_Config, Rodadas, Programacao, Cartelas, GanhadoresRodada, CartelasAux and user triggers were zero.
+
+Reproducer: run_sql2008r2_draw_trigger_branch_smoke.ps1. Evidence: sql2008r2-draw-trigger-branches-smoke.json. This test runs only on the authorized dbBingo copy; it does not execute triggers on or modify dbBingo_Origem_2004.
