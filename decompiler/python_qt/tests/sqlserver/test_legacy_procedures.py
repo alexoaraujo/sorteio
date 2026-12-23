@@ -15,7 +15,7 @@ from pathlib import Path
 import pyodbc
 
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 SQL = ROOT / "decompiler" / "SQL" / "scripts"
 PASSWORD = os.environ["MSSQL_SA_PASSWORD"]
 CONNECTION = (
