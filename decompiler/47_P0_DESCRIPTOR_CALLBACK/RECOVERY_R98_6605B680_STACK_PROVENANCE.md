@@ -101,9 +101,9 @@ Ainda não está provado que a instância seja a mesma da rota `660687A4 → 660
 | v90 | [51248987612](https://github.com/alexoaraujo/sorteio/actions/runs/51248987612) | Registradores empilhados nos três CALLs upstream. |
 | v91–v93 | [51249184564](https://github.com/alexoaraujo/sorteio/actions/runs/51249184564), [51249298323](https://github.com/alexoaraujo/sorteio/actions/runs/51249298323), [51249382940](https://github.com/alexoaraujo/sorteio/actions/runs/51249382940) | Owner `660653AB` e bloco de continuação. |
 | v94–v96 | [51249511008](https://github.com/alexoaraujo/sorteio/actions/runs/51249511008), [51249707603](https://github.com/alexoaraujo/sorteio/actions/runs/51249707603), [51249845506](https://github.com/alexoaraujo/sorteio/actions/runs/51249845506) | Setup de ECX e referências estáticas. |
-| v97 | [51250210929](https://github.com/alexoaraujo/sorteio/actions/runs/51250210929) | **PASS com asserts path-sensitive** para ambos os caminhos de ESI. |
+| v97 | [51250508818](https://github.com/alexoaraujo/sorteio/actions/runs/51250508818) | **PASS com asserts path-sensitive** para ambos os caminhos de ESI. |
 
-Artefato principal v97: [sorteio-66059C7D-shared-owner-esi-v97](https://github.com/alexoaraujo/sorteio/actions/runs/51250210929/artifacts/17627963868), ID `17627963868`.
+Artefato principal v97: [sorteio-66059C7D-shared-owner-esi-v97](https://github.com/alexoaraujo/sorteio/actions/runs/51250508818/artifacts/17627737126), ID `17627737126`.
 
 ## 7. Limites
 
