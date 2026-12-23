@@ -123,4 +123,23 @@ The recovered callee body spans 244 instruction records. Its visible IAT helper-
 
 This is a static cross-reference and helper inventory only. It does not establish a semantic argument schema, the meaning of any input, or the output value. The eight call references and 244-instruction count are grounded in the versioned recovered disassembly; they are distinct from the locally held 353,773-byte raw dump used by the CFG audit above. No authorization values, computed strings, Variant payloads, or credentials are extracted or published.
 
+
+## Shared opaque-call control-flow pattern across all seven procedures
+
+The recovered listing contains seven direct calls to the same still-unresolved target, `004D89D0`, one in each of the seven `Proc_8_*` procedures. The versioned validator now checks the repeated instruction skeleton at all seven sites without decoding the pushed string contents:
+
+| Procedure entry | Call site | EAX result store | String cleanup |
+|---:|---:|---:|---:|
+| `00489B40` | `0048CF0D` | `0048CF12` | `0048CF22` |
+| `0048D1E0` | `0048D4BF` | `0048D4C4` | `0048D4D2` |
+| `0048D730` | `0048DB3E` | `0048DB43` | `0048DB51` |
+| `0048DDD0` | `0048F158` | `0048F15D` | `0048F171` |
+| `0048F4B0` | `0048F5DE` | `0048F5E3` | `0048F5F1` |
+| `0048F850` | `0048FC10` | `0048FC15` | `0048FC23` |
+| `0048FEA0` | `0049005B` | `00490060` | `0049006E` |
+
+All seven sites have the same bounded shape: two stack-pushed local string addresses precede the call; EAX is stored immediately afterward; `__vbaFreeStrList` is then called with count 2; and the subsequent control-flow tests use the same raw discriminator sequence 3, 4, 5. Branch destinations and default jumps are retained per procedure in the validator output.
+
+This proves repeated call-site structure only. It does not identify the implementation at `004D89D0`, reveal the string contents, explain the discriminators, or reconstruct monthly authorization/credential logic. The low-level dump remains uncommitted and is not required by CI.
+
 CI validation: `validate_error_flow_evidence.py` now also parses the committed recovered listing and asserts the eight direct callsite addresses, the 244-instruction callee boundary, and the exact annotated IAT helper-call counts. Run `51399370912` passed on commit `551c8811a4409323376546225657921c57b8bc45`. The check is encoding-tolerant for the recovered Windows-1252 listing. It validates the versioned recovered listing only; it does not reanalyze the original binary or rerun the parser against the uncommitted raw dump.
