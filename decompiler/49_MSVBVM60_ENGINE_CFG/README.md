@@ -1,0 +1,73 @@
+# MSVBVM60 ProcCallEngine / MethCallEngine static recovery
+
+Date: 2026-12-23  
+Branch: `work/msvbvm60-engine-cfg-20261223`  
+Audit script: `engine_cfg_audit.py`  
+Dispatch map: `opcode-dispatch.csv`
+
+## Source identity and method
+
+The audit reads the repository's original `decompiler/sorteio_original/MSVBVM60.DLL` bytes as a PE image and uses Capstone 5.0.9. It never executes the DLL, invokes COM, reads process memory, or creates a dump.
+
+- Size: 1,386,496 bytes.
+- SHA-256: `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e`.
+- Git blob SHA-1: `794c35890febf980e4d86402a72bb58d83139110`.
+- Image base: `66000000`.
+- `ENGINE` section: base `660FD000`; all 252 dispatch targets lie inside it.
+- Local static run: exit code 0; `PASS_STATIC_ENGINE_ENTRY_AND_DISPATCH_RECOVERY`.
+- The repeatable workflow is included but cannot be dispatched until the workflow file exists on the repository's default branch. The local run is not represented as GitHub Actions CI.
+
+## ProcCallEngine
+
+Entry label from the prior recovery inventory: `660FD05D`. The byte-locked window is 551 bytes.
+
+Initial instructions:
+- `660FD05D mov eax, [edx]`
+- `660FD05F pop ecx`
+- `660FD060 mov eax, [eax+18h]`
+- `660FD063 push [eax+10h]`
+- `660FD066 push ecx`
+- `660FD067 mov ecx, 66101DEBh`
+
+The bounded direct-control-flow walk reaches 78 instructions before its first indirect dispatch. Linear decoding of the 551-byte window yields 172 instructions; these are different measures because the indirect jump-table edges are not followed by the bounded walk.
+
+The dispatch loop reads an opcode from `[ESI]`, increments ESI, and jumps through `[EAX*4+660FD530]` at `660FD156`. Other paths read an opcode from `[ESI+2]`, advance by three bytes, and use the same table.
+
+## MethCallEngine and shared body
+
+Entry label from the prior recovery inventory: `66103C99`. Its exact 14 bytes decode to three instructions:
+
+- `66103C99 sub dword ptr [esp+4], eax`
+- `66103C9D mov ecx, 66101E20h`
+- `66103CA2 jmp 660FD06Ch`
+
+The jump target `660FD06C` is exactly `ProcCallEngine + 0Fh), the shared-body entry immediately after the ProcCallEngine-specific setup. Thus MethCallEngine is a short adapter entry: it adjusts the stack argument, supplies a different ECX context (`66101E20` rather than `66101DEB`), then tail-jumps into the common engine body.
+
+The only direct relative branch reference found to the shared entry is the E9 at `66103CA2`. No direct E8/E9 reference to either named entry itself was found inside this DLL. This does not exclude indirect entry from external callers or runtime-populated pointers.
+
+## Opcode dispatch table
+
+The table at `660FD530` contains 256 DWORD entries (1,024 bytes):
+- 256 opcode slots.
+- 252 unique handler targets.
+- All targets are inside the executable `ENGINE` section.
+- Four pairs of opcodes share a target:
+
+| Target | Opcodes |
+|---|---|
+| `660FEBA7` | `00`, `02` |
+| `6610393B` | `01`, `03` |
+| `660FD38F` | `0B`, `5E` |
+| `6610005E` | `3E`, `51` |
+
+The complete 256-row mapping is preserved in [`opcode-dispatch.csv`](opcode-dispatch.csv). The audit artifact also includes the first handler instructions for all 252 unique targets; the workflow will upload that JSON when it can be run from the default branch.
+
+## Result and limitations
+
+This is a fresh, byte-locked static recovery of the two entry paths and the opcode dispatch address map. It is not the missing historical Ghidra checkpoint and does not claim full decompilation of the entire ENGINE section. Opcode semantics have not yet been assigned; handler previews are address-level evidence only.
+
+Next steps:
+1. Recover bounded CFGs for the 252 handlers, following the indirect table edges without executing them.
+2. Identify the semantic meaning of opcode groups and their operand widths.
+3. Trace external or indirect callers of the ProcCallEngine and MethCallEngine entries.
+4. Compare this fresh static readback with the historical Ghidra inventory without inventing missing artifacts.
