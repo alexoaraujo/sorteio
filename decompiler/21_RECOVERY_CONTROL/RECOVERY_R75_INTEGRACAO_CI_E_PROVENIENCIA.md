@@ -77,3 +77,17 @@ O inventário R63 continua sendo estrutural. A tela recuperada coleta e transfer
 ## 7. Limites preservados
 
 Nenhum executável original foi executado ou modificado. Nenhum banco de produção foi acessado. Nenhuma credencial mensal foi calculada, validada ou automatizada. Este relatório não declara equivalência funcional VB6/Python nem conclusão integral do projeto.
+
+
+## 9. Atualização pós-merge — revisão R1
+
+Depois da integração e da primeira publicação deste relatório:
+
+- Commit `d6f87c8883691861596b470f0bfe5e3b353cc13c`: criação deste R75.
+- Commit `88eb1b2aa02958a7595ee96c90a99a1244fdbb6a`: refinamento das conclusões v81/v84, distinguindo CFG do corpo de proveniência da entrada.
+- Run [51244082586](https://github.com/alexoaraujo/sorteio/actions/runs/51244082586): auditoria histórica `success`, 49/49 arquivos verificados, 41/42 checkpoints; permanece ausente somente a fase de decompilation de `MSVBVM60.DLL`; equivalência continua não certificada.
+- Commit `2e994b8d8cc7a0e944923237c731709af213f88b`: fake de persistência restringido para rejeitar cancelamento/finalização antes do início do sorteio, com testes adicionais.
+- Run [51244292720](https://github.com/alexoaraujo/sorteio/actions/runs/51244292720): CI Python/Qt `success`, compileall aprovado e 30 testes aprovados, incluindo `test_cancel_and_finalize_reject_unstarted_round`.
+- Commit `5e5426cc1e3f7f4616ee68a887259c8461a606ad): adição da proposta `decompiler/11_SQL/PROPOSTA_CONTRATO_PERSISTENCIA_PYTHON_R1.md`, que formaliza requisitos candidatos sem atribuí-los ao legado.
+
+HEAD atual de `decompiler` no momento desta atualização: `5e5426cc1e3f7f4616ee68a887259c8461a606ad`. O run de 30 testes valida o commit de código `2e994b8`; o commit posterior contém apenas documentação.
