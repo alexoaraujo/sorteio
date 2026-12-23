@@ -1,0 +1,10 @@
+﻿{
+    "status":  "PASS_SQLSERVER2008R2_DOWNSTREAM_SALES_AND_PRIZE_TRIGGERS",
+    "server_version":  "10.50.6220.0|SP3",
+    "database":  "dbBingo",
+    "tr_AtualizaVendidas":  "assigned card range, updated round and player counters, debited one credit, and inserted ContaCorrente/Rodada_Jogadores",
+    "tr_Premiacao":  "rounded 12.345 to 12.35 and added it to Jogador.Premios",
+    "tr_SacaPremiacao":  "TipoOperacao=4 marked request status 2 and reduced prize balance from 12.35 to 2.35 without invoking credit-conversion procedures",
+    "all_fixture_state_rolled_back":  true,
+    "dbBingo_origem_2004_accessed":  false
+}

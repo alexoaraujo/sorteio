@@ -1,0 +1,38 @@
+name: Sorteio trigger source bundle validation
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/SQL/scripts/triggers_original/**'
+      - 'decompiler/SQL/scripts/triggers_draw_subset/**'
+      - 'decompiler/SQL/scripts/triggers_draw_subset_dbBingo.sql'
+      - 'decompiler/SQL/scripts/triggers_downstream_subset_dbBingo.sql'
+      - 'decompiler/SQL/scripts/trigger_inventory_dbBingo_2004.json'
+      - 'decompiler/11_SQL/trigger_dependency_inventory.json'
+      - 'decompiler/11_SQL/trigger_test_coverage.json'
+      - 'decompiler/11_SQL/validate_trigger_source_bundle.py'
+      - '.github/workflows/91-sorteio-trigger-source-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate-trigger-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Compile trigger inventory validators
+        run: python -m py_compile decompiler/11_SQL/trigger_dependency_audit.py decompiler/11_SQL/validate_trigger_source_bundle.py
+      - name: Validate all 31 original trigger sources and the tested subset
+        run: python decompiler/11_SQL/validate_trigger_source_bundle.py --repo-root . --out "$RUNNER_TEMP/trigger-source-validation"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-trigger-source-bundle-validation
+          path: ${{ runner.temp }}/trigger-source-validation/
+          retention-days: 30
+          if-no-files-found: error

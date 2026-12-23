@@ -1,0 +1,22 @@
+﻿{
+    "status":  "PASS_SQLSERVER2008R2_LEGACY_SP_SORTEIO_WITH_DRAW_TRIGGERS",
+    "server_version":  "10.50.6220.0|SP3",
+    "database":  "dbBingo",
+    "round_id":  4,
+    "card_id":  4,
+    "installed_triggers":  [
+                               "tr_CompraMeta",
+                               "tr_NovaRodada",
+                               "tr_Qt_BolasTotal",
+                               "tr_CartelasAUX"
+                           ],
+    "worker1_output":  "W1_LOCK|0\r\nW1_RESULT|0|-1||0",
+    "worker2_output":  "W2_LOCK|1\r\nW2_RESULT|0|-1||0",
+    "verified_sequence_rows":  [
+                                   "SEQ|1|1|1",
+                                   "SEQ|2|1|1"
+                               ],
+    "card_state":  "CARD|3|2|2",
+    "legacy_procedure_modified":  false,
+    "scope":  "Only four draw-relevant triggers were temporarily installed in authorized dbBingo test copy; all fixture/config rows and triggers are dropped in cleanup; dbBingo_origem_2004 not accessed."
+}

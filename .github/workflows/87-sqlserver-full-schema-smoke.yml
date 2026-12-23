@@ -1,7 +1,7 @@
 name: Sorteio disposable full dbBingo schema smoke
 on:
   push:
-    branches: [decompiler]
+    branches: [decompiler, work/full-schema-legacy-regressions-20261223]
     paths:
       - '.github/workflows/87-sqlserver-full-schema-smoke.yml'
       - 'decompiler/python_qt/tests/sqlserver/full_schema_smoke.py'

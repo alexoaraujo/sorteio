@@ -1,0 +1,12 @@
+﻿{
+    "status":  "PASS_SQLSERVER2008R2_DRAW_TRIGGER_BRANCHES",
+    "server_version":  "10.50.6220.0|SP3",
+    "database":  "dbBingo",
+    "tr_NovaRodada":  "Programacao ID and Vl_SuperBingo initialized",
+    "tr_CompraMeta":  "Two Cd_Jogada=12 rows, prizes 100 and 0; Rodada_Config.Vl_Acumulado reset to 0",
+    "tr_Qt_BolasTotal":  "Qt_BolasTotal recalculated to 1",
+    "tr_CartelasAUX":  "One snapshot row copied with Qt_BolasTotal=1",
+    "all_fixture_state_rolled_back":  true,
+    "dbBingo_origem_2004_accessed":  false,
+    "trigger_definitions_modified":  false
+}

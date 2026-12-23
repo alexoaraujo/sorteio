@@ -1,0 +1,15 @@
+﻿{
+    "status":  "PASS_SQLSERVER2008R2_LEGACY_SP_SORTEIO_APPLOCK_WRAPPER",
+    "server_version":  "10.50.6220.0|SP3",
+    "database":  "dbBingo",
+    "round_id":  1,
+    "card_id":  1,
+    "worker1_output":  "W1_LOCK|0\r\nW1_RESULT|0|-1||0",
+    "worker2_output":  "W2_LOCK|1\r\nW2_RESULT|0|-1||0",
+    "verified_sequence_rows":  [
+                                   "SEQ|1|1|1",
+                                   "SEQ|2|1|1"
+                               ],
+    "card_state":  "CARD|3|2",
+    "scope":  "Test fixture created and removed only in authorized dbBingo copy; dbBingo_origem_2004 not accessed; dbo.sp_SORTEIO unchanged."
+}
