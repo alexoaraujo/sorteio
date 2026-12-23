@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Bounded CFG audit for external E8 references to descriptor initializer routines."""
 import argparse
 import collections
@@ -32,6 +32,13 @@ def main():
     raw_end = raw_start + text.SizeOfRawData
     text_va = IMAGE_BASE + text.VirtualAddress
     text_end_va = text_va + text.SizeOfRawData
+
+    imports_by_iat = {}
+    for import_entry in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []):
+        dll_name = import_entry.dll.decode("ascii", "replace")
+        for imported in import_entry.imports:
+            import_name = imported.name.decode("ascii", "replace") if imported.name else f"ordinal_{imported.ordinal}"
+            imports_by_iat[imported.address] = {"dll": dll_name, "name": import_name}
 
     evidence = json.loads(args.constructor_audit.read_text(encoding="utf-8"))
     assert evidence["status"] == "PASS_33_CONSTRUCTOR_SHAPED_ROUTINE_CANDIDATES"
@@ -163,6 +170,95 @@ def main():
                     "site": f"{insn.address:08X}",
                     "target": f"{insn.operands[0].imm & 0xFFFFFFFF:08X}",
                 })
+        ordered_instructions = [instruction_map[address] for address in sorted(instruction_map)]
+        indirect_iat_calls = []
+        heap_allocation = None
+        for instruction_index, insn in enumerate(ordered_instructions):
+            if not (
+                insn.mnemonic == "call"
+                and insn.operands
+                and insn.operands[0].type == capstone.x86.X86_OP_MEM
+                and insn.operands[0].mem.base == 0
+                and insn.operands[0].mem.index == 0
+            ):
+                continue
+            iat_va = insn.operands[0].mem.disp & 0xFFFFFFFF
+            imported = imports_by_iat.get(iat_va)
+            if not imported:
+                continue
+            iat_row = {
+                "site": f"{insn.address:08X}",
+                "iat_va": f"{iat_va:08X}",
+                "dll": imported["dll"],
+                "name": imported["name"],
+            }
+            indirect_iat_calls.append(iat_row)
+
+            if imported["dll"].lower() == "kernel32.dll" and imported["name"] == "HeapAlloc":
+                assert heap_allocation is None
+                assert instruction_index >= 3
+                pushes = ordered_instructions[instruction_index - 3:instruction_index]
+                assert len(pushes) == 3 and all(item.mnemonic == "push" for item in pushes)
+                assert pushes[0].operands[0].type == capstone.x86.X86_OP_IMM
+                assert pushes[1].operands[0].type == capstone.x86.X86_OP_IMM
+                assert pushes[2].operands[0].type == capstone.x86.X86_OP_REG
+                allocation_size = pushes[0].operands[0].imm & 0xFFFFFFFF
+                allocation_flags = pushes[1].operands[0].imm & 0xFFFFFFFF
+                heap_register = pushes[2].operands[0].reg
+                assert allocation_flags == 8
+                assert heap_register == capstone.x86.X86_REG_ESI
+
+                heap_source = next((
+                    item for item in reversed(ordered_instructions[:instruction_index - 3])
+                    if item.mnemonic == "mov"
+                    and item.operands[0].type == capstone.x86.X86_OP_REG
+                    and item.operands[0].reg == heap_register
+                    and item.operands[1].type == capstone.x86.X86_OP_MEM
+                    and item.operands[1].mem.base == 0
+                    and item.operands[1].mem.index == 0
+                ), None)
+                assert heap_source is not None
+                heap_global_va = heap_source.operands[1].mem.disp & 0xFFFFFFFF
+                assert heap_global_va == 0x6610E6C8
+
+                after = ordered_instructions[instruction_index + 1:]
+                store_index = next((i for i, item in enumerate(after)
+                    if item.mnemonic == "mov"
+                    and item.operands[0].type == capstone.x86.X86_OP_MEM
+                    and item.operands[0].mem.base == capstone.x86.X86_REG_EAX
+                    and item.operands[0].mem.disp == 0
+                    and item.operands[1].type == capstone.x86.X86_OP_REG
+                    and item.operands[1].reg == capstone.x86.X86_REG_ESI), None)
+                adjust_index = next((i for i, item in enumerate(after)
+                    if item.mnemonic == "add" and item.op_str == "eax, 4"), None)
+                receiver_index = next((i for i, item in enumerate(after)
+                    if item.mnemonic == "mov" and item.op_str == "ecx, eax"), None)
+                constructor_index = next((i for i, item in enumerate(after)
+                    if item.mnemonic == "call"
+                    and item.operands[0].type == capstone.x86.X86_OP_IMM
+                    and (item.operands[0].imm & 0xFFFFFFFF) == target_va), None)
+                assert None not in (store_index, adjust_index, receiver_index, constructor_index)
+                assert store_index < adjust_index < receiver_index < constructor_index
+                assert after[constructor_index].address == call_va
+
+                heap_allocation = {
+                    "heapalloc_callsite": f"{insn.address:08X}",
+                    "iat_va": f"{iat_va:08X}",
+                    "allocation_size": f"{allocation_size:08X}",
+                    "object_body_size_after_4_byte_header": f"{allocation_size - 4:08X}",
+                    "allocation_flags": allocation_flags,
+                    "allocation_flags_name": "HEAP_ZERO_MEMORY" if allocation_flags == 8 else None,
+                    "heap_handle_register": "ESI",
+                    "heap_handle_global_va": f"{heap_global_va:08X}",
+                    "heap_handle_load_instruction": f"{heap_source.address:08X}",
+                    "header_store_instruction": f"{after[store_index].address:08X}",
+                    "body_pointer_add_4_instruction": f"{after[adjust_index].address:08X}",
+                    "constructor_receiver_setup_instruction": f"{after[receiver_index].address:08X}",
+                    "constructor_callsite": f"{after[constructor_index].address:08X}",
+                    "constructor_target": f"{target_va:08X}",
+                }
+
+        assert heap_allocation is not None, f"missing HeapAlloc in caller {start_va:08X}"
         caller_rows.append({
             "caller_start": f"{start_va:08X}",
             "caller_end_exclusive": f"{max_end:08X}",
@@ -178,6 +274,8 @@ def main():
                 "operand": terminal_rets[0].op_str,
             },
             "direct_calls": direct_calls,
+            "indirect_iat_calls": indirect_iat_calls,
+            "heap_allocation": heap_allocation,
             "cfg_instruction_addresses": [f"{address:08X}" for address in sorted(instruction_map)],
         })
 
@@ -194,6 +292,23 @@ def main():
         for caller_start, caller_end in caller_ranges
         for constructor_start, constructor_end in constructor_ranges
     )
+
+    heap_sizes = collections.Counter(int(row["heap_allocation"]["allocation_size"], 16) for row in caller_rows)
+    heap_flags = collections.Counter(row["heap_allocation"]["allocation_flags"] for row in caller_rows)
+    heap_globals = collections.Counter(row["heap_allocation"]["heap_handle_global_va"] for row in caller_rows)
+    iat_call_rows = [
+        {"caller_start": row["caller_start"], **call}
+        for row in caller_rows for call in row["indirect_iat_calls"]
+    ]
+    iat_call_counts = collections.Counter((row["dll"], row["name"]) for row in iat_call_rows)
+    assert len(iat_call_rows) == 33
+    assert heap_flags == collections.Counter({8: 31})
+    assert heap_globals == collections.Counter({"6610E6C8": 31})
+    assert iat_call_counts == collections.Counter({
+        ("KERNEL32.dll", "HeapAlloc"): 31,
+        ("KERNEL32.dll", "GetCurrentThreadId"): 1,
+        ("USER32.dll", "SetWindowsHookExA"): 1,
+    })
 
     report = {
         "status": "PASS_31_EXTERNAL_CALLER_CFG_CANDIDATES",
@@ -214,12 +329,32 @@ def main():
             {"branch_edges": count, "callers": n}
             for count, n in sorted(collections.Counter(row["branch_edge_count"] for row in caller_rows).items())
         ],
+        "heap_allocation_count": len(caller_rows),
+        "heap_allocation_flags": [
+            {"value": flag, "count": count, "name": "HEAP_ZERO_MEMORY" if flag == 8 else None}
+            for flag, count in sorted(heap_flags.items())
+        ],
+        "heap_handle_global_values": [
+            {"va": va, "count": count} for va, count in sorted(heap_globals.items())
+        ],
+        "heap_allocation_size_distribution": [
+            {"allocation_bytes": f"{size:08X}", "object_body_bytes_after_header": f"{size - 4:08X}", "count": count}
+            for size, count in sorted(heap_sizes.items())
+        ],
+        "indirect_iat_call_counts": [
+            {"dll": dll, "name": name, "count": count}
+            for (dll, name), count in sorted(iat_call_counts.items())
+        ],
+        "indirect_iat_calls": iat_call_rows,
         "caller_candidates": sorted(caller_rows, key=lambda row: int(row["caller_start"], 16)),
         "interpretation": [
             "Each caller candidate starts immediately after one uniquely identified preceding RET instruction.",
             "A bounded CFG walk from that start reaches the expected direct CALL to one of the 33 constructor-shaped routine candidates.",
             "All reachable branch edges remain within the bounded .text range and resolve; the only terminal is ret 0xC.",
             "The caller candidates are non-overlapping and disjoint from the 33 constructor-shaped routine candidates.",
+            "All 31 callers allocate through KERNEL32!HeapAlloc with flags 8, using the same heap-handle global 6610E6C8.",
+            "Each caller stores the heap handle at allocation offset zero, advances the returned pointer by four bytes, and passes the adjusted pointer in ECX to its constructor target.",
+            "One caller also invokes GetCurrentThreadId and SetWindowsHookExA; its purpose is not inferred.",
             "These are strong caller-routine candidates, but names, class relationships, and business semantics remain unassigned.",
         ],
     }
@@ -230,6 +365,11 @@ def main():
         "unique_starts": len(caller_starts),
         "instruction_count_distribution": report["instruction_count_distribution"],
         "branch_edge_count_distribution": report["branch_edge_count_distribution"],
+        "heap_allocation_count": report["heap_allocation_count"],
+        "heap_allocation_flags": report["heap_allocation_flags"],
+        "heap_handle_global_values": report["heap_handle_global_values"],
+        "heap_allocation_size_distribution": report["heap_allocation_size_distribution"],
+        "indirect_iat_call_counts": report["indirect_iat_call_counts"],
         "terminal_return": "ret 0xC for all 31",
     }, indent=2))
 
