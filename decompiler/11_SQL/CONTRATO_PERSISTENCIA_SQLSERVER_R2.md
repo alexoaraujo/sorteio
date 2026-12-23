@@ -20,7 +20,7 @@ O harness instala o corpo versionado de `dbo.sp_SORTEIO` e `dbo.sp_SORTEIO_Ganha
 |---|---|
 | Sorteio normal | Atualiza máscara/contador da cartela e insere evento ativo em `BolasRodada`. |
 | Cancelamento único | Reverte máscara/contador e marca o evento como cancelado. |
-| Cancelamento repetido | Não é idempotente: o XOR volta a ligar o bit e o contador decrementa novamente. |
+| Cancelamento repetido | Segunda chamada retorna SQL error `22003` por underflow ao converter `-1` para `tinyint`; o estado permanece cancelado. Não é um no-op idempotente. |
 | Cancelamento seguido de novo sorteio | `COUNT(ativos)+1` reutiliza o ordinal 1 quando o evento anterior foi cancelado. |
 | Transação ambiente | O chamador pode envolver a procedure em transação e fazer rollback das duas alterações. |
 | Finalização | `sp_FinalizaRodada` marca jogadas não especiais, grava `Dt_FimRodada` e atualiza `Programacao.Situacao=4`; o estado pode ser reaplicado, mas não há ledger de operação. Também respeita rollback ambiente. |
@@ -70,7 +70,7 @@ Isso demonstra que o padrão transacional escolhido funciona no SQL Server 2022 
 |---|---|---|
 | Identidade do comando | Não há `operation_id` na chamada examinada. | UUID persistente por tentativa lógica. |
 | Retry | Resultado ambíguo após erro pós-INSERT. | Replay pelo mesmo ID e recibo original. |
-| Cancelamento | Por rodada + valor; XOR pode alternar novamente. | Por ID do evento; idempotente e auditável. |
+| Cancelamento | Por rodada + valor; repetição caracterizada com erro `22003` e sem mutação após o primeiro cancelamento. | Por ID do evento; idempotente e auditável. |
 | Sequência | `COUNT(ativos)+1`. | Contador persistido sob lock transacional. |
 | Concorrência | Não demonstrada no script; COUNT+1 não a serializa por si só. | Lock de linha/chave e versão esperada no banco. |
 | Atomicidade | Sem BEGIN/COMMIT explícito no corpo examinado; depende do contexto da chamada. | Unidade transacional explícita por comando. |
