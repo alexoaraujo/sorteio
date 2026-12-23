@@ -1,0 +1,79 @@
+# R75 — integração, CI e correção da trilha de proveniência
+
+Data: 2026-12-23  
+Branch de referência: `decompiler`  
+HEAD integrado: `c88ee62cec52e81b2b0672c892e3d69c0cc9c278`  
+PR: [#22](https://github.com/alexoaraujo/sorteio/pull/22)
+
+## 1. Estado da integração
+
+A PR #22 foi fechada como mesclada em 2026-12-23 04:05:40 UTC. O merge commit é `c88ee62cec52e81b2b0672c892e3d69c0cc9c278`, com pais:
+- base `dcb22f40e6eec845847a4fe4577d22752318e218`;
+- head da PR `8978cf73029351192f46b07659ae1ace564128fe`.
+
+A branch `decompiler` foi confirmada apontando para o merge commit. A PR #22 está `closed`, `merged=true`; nenhuma nova operação de merge foi executada nesta revisão.
+
+## 2. CI do commit integrado
+
+### Protótipo Python/Qt
+- Run [51243694101](https://github.com/alexoaraujo/sorteio/actions/runs/51243694101): `success`.
+- Job `unit-tests`: compilação Python concluída e 29 testes executados, todos `ok`.
+- Cobertura observada nos logs: contratos ADO, coordenador de rodada, fake de repositório em memória (7 testes), diálogo Qt de senha mensal (3 testes), estrutura de senha mensal e máquina de estados do domínio.
+
+O fake de repositório continua sendo um contrato sintético em memória. O resultado não comprova transações SQL Server, concorrência entre processos, equivalência com VB6 ou semântica de produção.
+
+### Custódia de artefatos históricos
+- Run [51243694092](https://github.com/alexoaraujo/sorteio/actions/runs/51243694092): `success`.
+- Arquivos históricos: 49/49 arquivos ZIP verificados.
+- Checkpoints de fase: 41/42 verificados.
+- Fase ausente: `decompiler/sorteio_original/MSVBVM60.DLL` / `decompilation`.
+- `equivalence_certified=false`.
+
+Portanto, o workflow concluiu com sucesso a verificação de custódia delimitada, mas o próprio relatório mantém uma fase ausente e não certifica equivalência.
+
+### Custódia descriptor/callback
+- Run [51243694090](https://github.com/alexoaraujo/sorteio/actions/runs/51243694090): `success`.
+- Artefato `sorteio-descriptor-callback`, ID `17625267122`, publicado com cinco arquivos.
+
+## 3. Revisões estáticas v80–v84: bloco 6605B680
+
+A trilha de validação v80–v84 executou no HEAD da PR `8978cf73029351192f46b07659ae1ace564128fe`:
+- v80: run [51242849223](https://github.com/alexoaraujo/sorteio/actions/runs/51242849223), `success`;
+- v81: run [51242849321](https://github.com/alexoaraujo/sorteio/actions/runs/51242849321), `success`;
+- v82: run [51242849507](https://github.com/alexoaraujo/sorteio/actions/runs/51242849507), `success`;
+- v84: run [51242849262](https://github.com/alexoaraujo/sorteio/actions/runs/51242849262), `success`.
+
+O run v84 publicou o artefato [sorteio-descriptor-provenance-v84](https://github.com/alexoaraujo/sorteio/actions/runs/51242849262/artifacts/17626005967), ID `17626005967`, tamanho 8.482.764 bytes. O validador carrega `decompiler/sorteio_original/MSVBVM60.DLL` e confere o hash do binário contra o manifesto esperado. Assim, é incorreto dizer que o módulo `660...` ou seu binário não foi localizado: o binário versionado e a análise PE estão presentes.
+
+### Evidência confirmada
+- v81 registra um CFG iniciado em `6605B680`, com 99 instruções, alcançando os caminhos de saída observados até `6605B750` e o bloco `6605B753).
+- Bytes no início do bloco: `8b7c2414`, decodificados como `MOV EDI,[ESP+14h]`.
+- O epílogo observado restaura EDI, ESI, EBP e EBX, seguido de `RET 4`.
+- O fluxo contém chamadas para `660566E3`, `6604C692`, `6604C800) e `6605B648`; a v82 documenta esses callees imediatos.
+- v84 encontrou listas vazias para referências absolutas, referências RVA, CALLs diretos e branches imediatos diretamente dirigidos a `6605B680`.
+- A v84 registra bytes e CFGs candidatos anteriores, mas não valida um predecessor alcançável e completo que estabeleça a entrada proprietária e a origem dos quatro valores salvos.
+
+### Conclusão correta
+A existência do binário, do disassembly e do CFG do corpo está confirmada. A origem real do slot `[ESP+14h]`, o prólogo/owner que salva os quatro registradores e a identidade do objeto carregado com o receiver usado em `66068595` continuam **não comprovados**. A ausência de xrefs diretos não exclui despacho indireto, ponteiro calculado em runtime ou caller externo. Não atribuir identidade de objeto nem assinatura de alto nível sem a cadeia de entrada demonstrada.
+
+## 4. Correção em relação ao relatório R74
+
+O relatório R74 foi escrito antes da leitura dos resultados v80–v84 no HEAD final e dizia que o dump do módulo `660...` não havia sido localizado. Essa frase é imprecisa e fica corrigida por este R75: `MSVBVM60.DLL` está no repositório, e o validador v84 gerou disassembly/CFG e artefato reproduzível. A lacuna remanescente não é a ausência do binário; é a ausência de prova suficiente de predecessor/owner/stack provenance.
+
+O restante das ressalvas de R74 sobre ausência de equivalência, fake sintético e limites de persistência permanece válido.
+
+## 5. Senha mensal e UI Qt
+
+O inventário R63 continua sendo estrutural. A tela recuperada coleta e transfere texto; não prova que o próprio evento da UI valida autorização. O protótipo Qt apenas mascara, transfere e descarta texto local; seus testes são sintéticos. Os sete procedimentos listados em R63 não foram certificados como tradução funcional VB6. Não implementar nem publicar gerador, verificador ou automação de credenciais mensais.
+
+## 6. Pendências técnicas objetivas
+
+1. **Stack/owner de 6605B680:** obter caller/dispatcher indireto e reconstruir o caminho que prepara os quatro registradores salvos; preservar bytes, RVA/offset e CFG alcançável. Não inferir a origem de `[ESP+14h]` pela compatibilidade aritmética isolada.
+2. **Custódia histórica:** resolver ou formalizar a ausência do checkpoint de decompilation de `MSVBVM60.DLL`; não confundir 49/49 arquivos de arquivo com 42/42 fases.
+3. **Persistência:** formalizar contratos de transação, idempotência, concorrência, falha e recuperação apenas com evidência SQL/VB6 suficiente. O fake não substitui o backend.
+4. **Senha mensal:** continuar somente na documentação estrutural, UI não autenticadora e testes sintéticos não sensíveis.
+5. **Equivalência:** manter explicitamente não certificada até existir ambiente autorizado, oráculo independente e testes diferenciais válidos.
+
+## 7. Limites preservados
+
+Nenhum executável original foi executado ou modificado. Nenhum banco de produção foi acessado. Nenhuma credencial mensal foi calculada, validada ou automatizada. Este relatório não declara equivalência funcional VB6/Python nem conclusão integral do projeto.
