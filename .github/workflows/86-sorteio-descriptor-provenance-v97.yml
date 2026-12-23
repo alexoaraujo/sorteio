@@ -1,0 +1,36 @@
+name: Sorteio shared owner ESI flow probe v97
+on:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v97.py'
+      - '.github/workflows/86-sorteio-descriptor-provenance-v97.yml'
+      - 'decompiler/sorteio_original/MSVBVM60.DLL'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shared-owner-flow-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned disassembly dependencies
+        run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Compile shared owner probe
+        run: python -m py_compile decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v97.py
+      - name: Test shared owner and ESI flow
+        run: |
+          mkdir -p "$RUNNER_TEMP/descriptor-v97"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v97.py --out "$RUNNER_TEMP/descriptor-v97"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sorteio-66059C7D-shared-owner-esi-v97
+          path: ${{ runner.temp }}/descriptor-v97/
+          retention-days: 14
+          if-no-files-found: error
