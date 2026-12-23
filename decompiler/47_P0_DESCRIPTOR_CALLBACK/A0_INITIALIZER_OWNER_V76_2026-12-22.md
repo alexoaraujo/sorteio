@@ -23,3 +23,15 @@ A janela pós-RET de `6605B750` mostra um bloco distinto:
 - `6605B78C: MOV [ESI+A0h],ECX`
 
 Isso indica que `6605B78C` grava um endereço interno `ESI+A4h` em `ESI+A0h` quando o ramo é tomado. Ainda falta provar se esse ESI é o argumento 4 de `66032196) ou outra instância do mesmo tipo.
+
+## Correção v77 — valor efetivamente gravado em +A0h
+
+A interpretação anterior que atribuía `ESI+A4h` ao campo +A0h foi corrigida após a análise da aresta de controle. `6605B758` salta diretamente para `6605B78C), antes de `6605B763: LEA ECX,[ESI+A4h]`. Portanto, nesse ramo, ECX ainda contém o valor carregado em `6605B753: MOV ECX,[EDI+2Ch]`, e o store efetivo é:
+
+```asm
+6605B753  MOV ECX,[EDI+2Ch]
+6605B758  JE  6605B78C
+6605B78C  MOV [ESI+A0h],ECX
+```
+
+Conclusão corrigida: `[ESI+A0h]=[EDI+2Ch]` nesse caminho. A relação `ESI+A4h` não é a origem do valor gravado nesse ramo. A identidade de ESI/EDI com o argumento 4 continua não provada.
