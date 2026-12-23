@@ -192,6 +192,10 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 O relatório [R65 — inventário de call frames](../40_FRM_SENHA_MES_RECOVERY/RECOVERY_R65_CALLFRAME_INVENTORY.md) acrescenta 30 call sites diretos entre as sete entradas de R63, com cleanup do RET e PUSHes observados na janela anterior. Os PUSHes são tratados apenas como pistas estruturais; nenhuma assinatura VB6 ou semântica de autorização foi inferida.
 
+### 10.6 Schema completo em SQL Server descartável
+
+A workflow [run 51251097637](https://github.com/alexoaraujo/sorteio/actions/runs/51251097637) está instalando o script versionado `schema_dbBingo_2004.sql` em SQL Server 2022 efêmero. O script contém 161 tabelas, 41 procedures e 8 views; o smoke atual pula os batches das views porque a base complementar `dbVideoBingo` não foi provisionada. O resultado ainda está pendente; não tratar como restauração integral até validar objetos, dependências e colunas.
+
 ## 11. Pendências após esta execução
 
 <badge color="success">Proveniência de 6605B680 resolvida</badge>
