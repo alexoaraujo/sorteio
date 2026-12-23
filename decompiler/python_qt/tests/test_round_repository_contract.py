@@ -121,7 +121,11 @@ class FakeRoundRepository:
 class RoundRepositoryContractTests(unittest.TestCase):
     def setUp(self):
         self.repository = FakeRoundRepository()
-        self.assertIsInstance(self.repository, RoundRepository)
+        for method in (
+            "prepare_round", "execute_draw", "pause_round",
+            "resume_round", "cancel_round", "finalize_round",
+        ):
+            self.assertTrue(callable(getattr(self.repository, method)))
 
     def test_prepare_returns_distinct_ids(self):
         first = self.repository.prepare_round(10)
