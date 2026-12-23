@@ -1,0 +1,31 @@
+name: Sorteio MSVBVM60 receiver instance comparison
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/**'
+      - '.github/workflows/88-sorteio-runtime-receiver-instance.yml'
+permissions:
+  contents: read
+jobs:
+  receiver-instance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install static disassembly dependencies
+        run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Audit receiver paths from original DLL bytes
+        run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_instance_audit.py --out "$RUNNER_TEMP/receiver-instance"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-runtime-receiver-instance
+          path: ${{ runner.temp }}/receiver-instance/
+          retention-days: 30
+          if-no-files-found: error
