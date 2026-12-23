@@ -119,7 +119,7 @@ A readback of the versioned recovered disassembly `decompiler/02_CODIGO_RECUPERA
 | 7 | `0048C807` |
 | 8 | `0048CB0A` |
 
-The recovered callee body spans 244 instruction records. Its visible VB6 runtime-helper inventory includes one each of `__vbaOnError`, `__vbaVarDup`, `__vbaStrMove`, `__vbaVarMove`, `__vbaLenVar`-adjacent Variant/string conversion helpers as present in the body, `__vbaI2Var`, `__vbaStrVarVal`, `__vbaFpI2`, and the expected object/HRESULT and cleanup helpers. The exact per-helper inventory should be taken from the recovered body, not inferred from the call sites.
+The recovered callee body spans 244 instruction records. Its visible IAT helper-call inventory is: `__vbaOnError` (1), `__vbaVarDup` (1), `__vbaStrMove` (1), `__vbaVarMove` (1), `__vbaFreeStr` (1), `__vbaFreeVarList` (3), `__vbaStrCopy` (2), `__vbaFreeStrList` (2), `__vbaObjSet` (2), `__vbaHresultCheckObj` (2), `__vbaFreeObjList` (2), `__vbaResume` (2), `__vbaExitProc` (1), and `__vbaFreeVar` (1). This is a count of the explicitly annotated IAT helper calls in the recovered body, not a complete inventory of direct-call runtime helpers.
 
 This is a static cross-reference and helper inventory only. It does not establish a semantic argument schema, the meaning of any input, or the output value. The eight call references and 244-instruction count are grounded in the versioned recovered disassembly; they are distinct from the locally held 353,773-byte raw dump used by the CFG audit above. No authorization values, computed strings, Variant payloads, or credentials are extracted or published.
 
