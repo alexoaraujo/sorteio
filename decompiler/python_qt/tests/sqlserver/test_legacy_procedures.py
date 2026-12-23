@@ -50,7 +50,7 @@ def wait_for_sql_server():
 
 def read_sql_source(path: Path) -> str:
     raw = path.read_bytes()
-    if raw.startswith((b"\\xff\\xfe", b"\\xfe\\xff")):
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
         return raw.decode("utf-16")
     return raw.decode("utf-8-sig")
 
