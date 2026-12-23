@@ -29,13 +29,13 @@ O arquivo é um export desassemblado, não fonte VB6 original. As contagens abai
 | Chamador | Destino | Quantidade | Sites de chamada |
 |---|---|---:|---|
 | `Proc_8_0_489B40` | `Proc_8_6_48FEA0` | 1 | `00489BA8` |
-| `Proc_8_0_489B40` | `Proc_8_1_48D1E0` | 16 | `0048A65F`, `0048A6A4`, `0048AA0D`, `0048AC58`, `0048AF36`, `0048B0AC`, `0048B239`, `0048B73B`, `0048B76D`, `0048B83A`, `0048BA85`, `0048BD63`, `0048C066`, `0048C46B`, `0048C6B6`, `0048C994`, `0048CC97` |
+| `Proc_8_0_489B40` | `Proc_8_1_48D1E0` | 16 | `0048A65F`, `0048A6A4`, `0048AA0D`, `0048AC58`, `0048AF36`, `0048B239`, `0048B73B`, `0048B76D`, `0048B83A`, `0048BA85`, `0048BD63`, `0048C066`, `0048C46B`, `0048C6B6`, `0048C994`, `0048CC97` |
 | `Proc_8_0_489B40` | `Proc_8_4_48F4B0` | 8 | `0048A7DB`, `0048A7FE`, `0048ADA9`, `0048B0AC`, `0048BBD6`, `0048BED9`, `0048C807`, `0048CB0A` |
 | `Proc_8_0_489B40` | `Proc_8_2_48D730` | 3 | `0048A9D9`, `0048B806`, `0048C437` |
 | `Proc_8_2_48D730` | `Proc_8_3_48DDD0` | 1 | `0048D794` |
 | `Proc_8_3_48DDD0` | `Proc_8_5_48F850` | 1 | `0048E278` |
 
-**Total:** 30 chamadas diretas reconhecidas pelo padrão do listing. A lista de sites de `Proc_8_1` contém 17 endereços? A contagem executada pelo script de inventário foi 16; a lista deve ser recontada antes de qualquer uso automatizado. A divergência de contagem/listagem é mantida como ressalva documental, não corrigida por suposição.
+**Total:** 30 chamadas diretas reconhecidas pelo padrão do listing. A contagem foi reconciliada com os sites: 16 chamadas para `Proc_8_1`, 8 para `Proc_8_4`, 3 para `Proc_8_2`, uma para `Proc_8_6`, uma para `Proc_8_3` e uma para `Proc_8_5`.
 
 ## 4. Leitura estrutural permitida
 
@@ -57,4 +57,4 @@ Essas relações não estabelecem por si só assinaturas VB6 de alto nível, tip
 
 ## 6. Resultado
 
-O grafo direto parcial entre as sete entradas foi extraído do export com endereços de call sites. A revisão não fecha assinaturas de alto nível nem equivalência funcional. A divergência entre a contagem calculada e a lista de sites de `Proc_8_1` é um item explícito de validação pendente.
+O grafo direto parcial entre as sete entradas foi extraído do export com endereços de call sites. A revisão não fecha assinaturas de alto nível nem equivalência funcional. A lista de sites foi reconciliada com a contagem por destino; a extração permanece limitada a chamadas diretas explícitas.
