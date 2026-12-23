@@ -214,6 +214,111 @@ def handler_preview(img, target, md):
     return rows
 
 
+
+def global_dispatch_cfg(img, engine_start, engine_end, entry, table_address, table_targets, budget=50000):
+    """Follow direct branches and expand the known 256-way opcode dispatch without executing code."""
+    md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
+    pending = [entry]
+    seen = set()
+    instructions = {}
+    edges = set()
+    calls = []
+    returns = []
+    indirect_exits = []
+    dispatch_sites = []
+    stops = []
+    while pending and len(seen) < budget:
+        address = pending.pop()
+        while engine_start <= address < engine_end and address not in seen and len(seen) < budget:
+            raw = img.read_raw(address, 15)
+            decoded = list(md.disasm(raw, address, count=1)) if raw else []
+            if not decoded:
+                stops.append({"va": f"{address:08X}", "reason": "undecodable"})
+                break
+            ins = decoded[0]
+            seen.add(address)
+            instructions[address] = {
+                "va": f"{address:08X}",
+                "bytes": bytes(ins.bytes).hex(),
+                "mnemonic": ins.mnemonic,
+                "op_str": ins.op_str,
+            }
+            next_address = ins.address + ins.size
+            if ins.group(cs.CS_GRP_RET) or ins.mnemonic.startswith("ret"):
+                returns.append(f"{ins.address:08X}")
+                break
+            if ins.group(cs.CS_GRP_JUMP):
+                target = next((op.imm for op in ins.operands if op.type == cs.x86.X86_OP_IMM), None)
+                if target is not None:
+                    kind = "unconditional_jump" if ins.mnemonic in ("jmp", "ljmp") else "conditional_branch"
+                    edges.add((ins.address, target, kind, None))
+                    if engine_start <= target < engine_end:
+                        pending.append(target)
+                    else:
+                        stops.append({"va": f"{ins.address:08X}", "reason": "branch_outside_ENGINE", "target": f"{target:08X}"})
+                    if ins.mnemonic not in ("jmp", "ljmp") and engine_start <= next_address < engine_end:
+                        edges.add((ins.address, next_address, "fallthrough", None))
+                        pending.append(next_address)
+                else:
+                    table_operand = any(
+                        op.type == cs.x86.X86_OP_MEM
+                        and (op.mem.disp & 0xFFFFFFFF) == table_address
+                        and op.mem.index != 0
+                        for op in ins.operands
+                    )
+                    if table_operand:
+                        dispatch_sites.append(f"{ins.address:08X}")
+                        for opcode, dest in enumerate(table_targets):
+                            edges.add((ins.address, dest, "opcode_dispatch", opcode))
+                            pending.append(dest)
+                    else:
+                        indirect_exits.append({
+                            "va": f"{ins.address:08X}",
+                            "instruction": ins.mnemonic + " " + ins.op_str,
+                        })
+                break
+            if ins.group(cs.CS_GRP_CALL) or ins.mnemonic.startswith("call"):
+                target = next((op.imm for op in ins.operands if op.type == cs.x86.X86_OP_IMM), None)
+                calls.append({
+                    "site": f"{ins.address:08X}",
+                    "target": f"{target:08X}" if target is not None else None,
+                    "instruction": ins.mnemonic + " " + ins.op_str,
+                })
+            if engine_start <= next_address < engine_end:
+                edges.add((ins.address, next_address, "fallthrough", None))
+                address = next_address
+            else:
+                stops.append({"va": f"{ins.address:08X}", "reason": "fallthrough_outside_ENGINE"})
+                break
+    unique_handlers = sorted(set(table_targets))
+    decoded_handlers = [target for target in unique_handlers if target in instructions]
+    serial_edges = [
+        {"from": f"{source:08X}", "to": f"{target:08X}", "kind": kind, "opcode": opcode}
+        for source, target, kind, opcode in sorted(edges, key=lambda item: (item[0], item[1], item[2], -1 if item[3] is None else item[3]))
+    ]
+    return {
+        "entry": f"{entry:08X}",
+        "engine_range": [f"{engine_start:08X}", f"{engine_end:08X}"],
+        "instruction_count": len(instructions),
+        "edge_count": len(serial_edges),
+        "instructions": [instructions[address] for address in sorted(instructions)],
+        "edges": serial_edges,
+        "dispatch_sites": sorted(set(dispatch_sites)),
+        "dispatch_edge_count": sum(1 for edge in serial_edges if edge["kind"] == "opcode_dispatch"),
+        "unique_handler_count": len(unique_handlers),
+        "decoded_handler_entry_count": len(decoded_handlers),
+        "undecoded_handler_entries": [f"{target:08X}" for target in unique_handlers if target not in instructions],
+        "calls": calls,
+        "returns": returns,
+        "indirect_exits": indirect_exits,
+        "stops": stops,
+        "budget_exhausted": len(seen) >= budget and bool(pending),
+        "scope": "Static intrasection CFG with 256 explicit opcode dispatch edges; calls are recorded but not followed.",
+    }
+
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=pathlib.Path, required=True)
@@ -269,6 +374,15 @@ def main():
         "6610005E": [62, 81],
     }, "four duplicate opcode handler pairs")
 
+    engine_cfg = global_dispatch_cfg(
+        img, engine_start, engine_end, PROC, TABLE,
+        [struct.unpack_from("<I", table_raw, opcode * 4)[0] for opcode in range(TABLE_ENTRIES)],
+    )
+    require(engine_cfg["dispatch_sites"], "global CFG reaches opcode dispatch")
+    require(engine_cfg["decoded_handler_entry_count"] == 252,
+            "all 252 unique opcode handler entries decoded from dispatch graph")
+    require(not engine_cfg["budget_exhausted"], "global ENGINE CFG instruction budget")
+
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
     md.detail = True
     handler_rows = []
@@ -312,6 +426,17 @@ def main():
                 "first_instruction": linear_listing(img, SHARED, 7)[0],
             },
         },
+        "engine_dispatch_cfg_summary": {
+            "instruction_count": engine_cfg["instruction_count"],
+            "edge_count": engine_cfg["edge_count"],
+            "dispatch_sites": engine_cfg["dispatch_sites"],
+            "dispatch_edge_count": engine_cfg["dispatch_edge_count"],
+            "unique_handler_count": engine_cfg["unique_handler_count"],
+            "decoded_handler_entry_count": engine_cfg["decoded_handler_entry_count"],
+            "call_count": len(engine_cfg["calls"]),
+            "return_count": len(engine_cfg["returns"]),
+            "budget_exhausted": engine_cfg["budget_exhausted"],
+        },
         "dispatch": {
             "table_address": f"{TABLE:08X}",
             "table_bytes": len(table_raw),
@@ -319,6 +444,13 @@ def main():
             "unique_handler_count": len(groups),
             "duplicate_groups": duplicates,
             "all_targets_within_ENGINE": True,
+        "engine_cfg_instruction_count": engine_cfg["instruction_count"],
+        "engine_cfg_edge_count": engine_cfg["edge_count"],
+        "engine_cfg_dispatch_sites": engine_cfg["dispatch_sites"],
+        "engine_cfg_dispatch_edge_count": engine_cfg["dispatch_edge_count"],
+        "decoded_handler_entry_count": engine_cfg["decoded_handler_entry_count"],
+        "engine_cfg_call_count": len(engine_cfg["calls"]),
+        "engine_cfg_return_count": len(engine_cfg["returns"]),
             "opcode_to_handler": opcodes,
             "handler_previews": handler_rows,
         },
@@ -336,6 +468,7 @@ def main():
             "No DLL/EXE/COM execution or process-memory dump.",
         ],
     }
+    (out / "engine-dispatch-cfg.json").write_text(json.dumps(engine_cfg, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
     (out / "engine-entry-readback.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (out / "opcode-handlers.json").write_text(json.dumps(handler_rows, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     with (out / "opcode-dispatch.csv").open("w", newline="", encoding="utf-8") as stream:
