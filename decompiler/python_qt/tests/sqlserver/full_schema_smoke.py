@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Install the versioned dbBingo schema into a disposable SQL Server and inventory it."""
+import json
+import os
+import pathlib
+import re
+import pyodbc
+
+ROOT = pathlib.Path(__file__).resolve().parents[4]
+SCHEMA = ROOT / "decompiler/SQL/scripts/schema_dbBingo_2004.sql"
+
+
+def connect(database):
+    return pyodbc.connect(
+        "DRIVER={ODBC Driver 18 for SQL Server};"
+        "SERVER=localhost,1433;"
+        f"DATABASE={database};UID=sa;PWD={os.environ['MSSQL_SA_PASSWORD']};"
+        "Encrypt=no;TrustServerCertificate=yes;",
+        autocommit=True,
+        timeout=30,
+    )
+
+
+def split_batches(source):
+    source = source.lstrip("\ufeff")
+    return [
+        batch.strip()
+        for batch in re.split(r"(?im)^\s*GO\s*(?:--.*)?$", source)
+        if batch.strip()
+    ]
+
+
+def main():
+    source = SCHEMA.read_text(encoding="utf-8-sig")
+    batches = split_batches(source)
+    master = connect("master")
+    cur = master.cursor()
+    cur.execute("IF DB_ID(N'dbBingo') IS NULL CREATE DATABASE [dbBingo];")
+    master.close()
+
+    conn = connect("dbBingo")
+    cur = conn.cursor()
+    executed = 0
+    skipped_views = []
+    for index, batch in enumerate(batches, 1):
+        if re.search(r"\b(?:CREATE|ALTER)\s+(?:OR\s+ALTER\s+)?VIEW\b", batch, re.I):
+            skipped_views.append(index)
+            continue
+        try:
+            cur.execute(batch)
+            executed += 1
+        except pyodbc.Error as exc:
+            first = next((line.strip() for line in batch.splitlines() if line.strip()), "")
+            raise RuntimeError(
+                f"schema batch {index} failed; first_line={first!r}; error={exc}"
+            ) from exc
+
+    cur.execute("""
+        SELECT
+          (SELECT COUNT(*) FROM sys.tables) AS tables_count,
+          (SELECT COUNT(*) FROM sys.procedures) AS procedures_count,
+          (SELECT COUNT(*) FROM sys.views) AS views_count,
+          (SELECT COUNT(*) FROM sys.types WHERE is_user_defined=1) AS user_types_count,
+          (SELECT COUNT(*) FROM sys.objects WHERE type='R') AS rules_count
+    """)
+    counts = cur.fetchone()
+    objects = {}
+    for name, typ in [
+        ("Cartelas", "U"), ("BolasRodada", "U"), ("Programacao", "U"),
+        ("sp_SORTEIO", "P"), ("sp_SORTEIO_Ganhadores", "P"),
+        ("sp_FinalizaRodada", "P"),
+    ]:
+        cur.execute("SELECT OBJECT_ID(?, ?)", f"dbo.{name}", typ)
+        objects[name] = cur.fetchone()[0] is not None
+
+    columns = {}
+    for table in ("Cartelas", "BolasRodada", "Programacao"):
+        cur.execute("""
+            SELECT c.name
+            FROM sys.columns c
+            JOIN sys.objects o ON o.object_id=c.object_id
+            WHERE o.schema_id=SCHEMA_ID('dbo') AND o.name=?
+            ORDER BY c.column_id
+        """, table)
+        columns[table] = [row[0] for row in cur.fetchall()]
+
+    report = {
+        "database": "dbBingo",
+        "schema_source": "decompiler/SQL/scripts/schema_dbBingo_2004.sql",
+        "schema_source_sha": "bd9ee06d43ce9c04a6534a5e85ca7847bfb5edb2",
+        "batches_total": len(batches),
+        "batches_executed": executed,
+        "view_batches_skipped": skipped_views,
+        "counts": {
+            "tables": counts[0],
+            "procedures": counts[1],
+            "views": counts[2],
+            "user_types": counts[3],
+            "rules": counts[4],
+        },
+        "required_objects": objects,
+        "core_columns": columns,
+        "scope": (
+            "Disposable SQL Server 2022 only. Eight view batches are skipped because "
+            "the companion dbVideoBingo database is not provisioned in this smoke test. "
+            "No production database is accessed."
+        ),
+    }
+    out = pathlib.Path(os.environ.get("GITHUB_WORKSPACE", ".")) / "schema-smoke.json"
+    out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print("SORTEIO_FULL_SCHEMA_SMOKE " + json.dumps(report, sort_keys=True))
+    conn.close()
+
+
+if __name__ == "__main__":
+    main()
