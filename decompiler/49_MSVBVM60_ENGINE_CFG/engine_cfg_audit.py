@@ -468,7 +468,7 @@ def main():
             "No DLL/EXE/COM execution or process-memory dump.",
         ],
     }
-    (out / "engine-dispatch-cfg.json").write_text(json.dumps(engine_cfg, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    (out / "engine-dispatch-cfg.json").write_text(json.dumps(engine_cfg, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (out / "engine-entry-readback.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (out / "opcode-handlers.json").write_text(json.dumps(handler_rows, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     with (out / "opcode-dispatch.csv").open("w", newline="", encoding="utf-8") as stream:
