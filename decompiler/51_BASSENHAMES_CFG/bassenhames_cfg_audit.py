@@ -167,6 +167,20 @@ def main():
             "update_call": f"{update:08X}",
         }
 
+    cross_group_collect_reachability = {}
+    for first_group, first_addresses in COLLECT_GROUPS.items():
+        for first_address in first_addresses:
+            next_address = first_address + by_address[first_address]["size"]
+            for second_group, second_addresses in COLLECT_GROUPS.items():
+                if first_group == second_group:
+                    continue
+                for second_address in second_addresses:
+                    cross_group_collect_reachability[
+                        f"{first_address:08X}->{second_address:08X}"
+                    ] = bool(find_path(edges, next_address, second_address))
+    require(not any(cross_group_collect_reachability.values()),
+            "Collect paths from different groups are mutually exclusive")
+
     update_pair_reachability = {}
     for first_group, first_update in UPDATE_CALLS.items():
         next_address = first_update + by_address[first_update]["size"]
@@ -229,6 +243,11 @@ def main():
             ),
         },
         "collect_and_update_paths": collect_report,
+        "collect_call_count": sum(len(group["collect_calls"]) for group in collect_report.values()),
+        "update_call_count": len(UPDATE_CALLS),
+        "collect_groups_mutually_exclusive": not any(cross_group_collect_reachability.values()),
+        "cross_group_collect_reachability": cross_group_collect_reachability,
+        "updates_mutually_exclusive": not any(update_pair_reachability.values()),
         "update_call_pair_reachability_after_return": update_pair_reachability,
         "gate_branches": gate_report,
         "entry_to_update_paths": path_report,
@@ -237,6 +256,24 @@ def main():
         "no_credential_generation_or_validation_performed": True,
     }
     out.mkdir(parents=True)
+    summary = {
+        "status": report["status"],
+        "semantic_status": report["semantic_status"],
+        "source": report["source"],
+        "function": report["function"],
+        "collect_call_count": report["collect_call_count"],
+        "update_call_count": report["update_call_count"],
+        "collect_groups_mutually_exclusive": report["collect_groups_mutually_exclusive"],
+        "updates_mutually_exclusive": report["updates_mutually_exclusive"],
+        "gate_branches": report["gate_branches"],
+        "entry_to_update_paths": report["entry_to_update_paths"],
+        "no_authorization_values_extracted": True,
+        "no_variant_payloads_extracted": True,
+        "no_credential_generation_or_validation_performed": True,
+    }
+    (out / "summary.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     (out / "bassenhames-update-path-cfg.json").write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
