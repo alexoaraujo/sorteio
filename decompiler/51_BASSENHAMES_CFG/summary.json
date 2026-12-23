@@ -1,6 +1,13 @@
 {
   "collect_call_count": 12,
   "collect_groups_mutually_exclusive": true,
+  "com_receiver_handoff": {
+    "destination_variable": "var_19C",
+    "helper": "__vbaObjSetAddref",
+    "same_receiver_variable_across_three_update_paths": true,
+    "source_variable": "var_30",
+    "transfer_call": "00489F65"
+  },
   "entry_to_update_paths": {
     "update_B406": {
       "gate_outcomes": {
@@ -65,5 +72,31 @@
   },
   "status": "PASS_BASSENHAMES_UPDATE_PATH_CFG",
   "update_call_count": 3,
+  "update_receiver_provenance": [
+    {
+      "hresult_check_call": "0048B435",
+      "hresult_helper": "__vbaHresultCheckObj",
+      "path": "update_B406",
+      "receiver_variable": "var_19C",
+      "update_call": "0048B406",
+      "vtable_slot": "00AC"
+    },
+    {
+      "hresult_check_call": "0048C262",
+      "hresult_helper": "__vbaHresultCheckObj",
+      "path": "update_C233",
+      "receiver_variable": "var_19C",
+      "update_call": "0048C233",
+      "vtable_slot": "00AC"
+    },
+    {
+      "hresult_check_call": "0048CE93",
+      "hresult_helper": "__vbaHresultCheckObj",
+      "path": "update_CE64",
+      "receiver_variable": "var_19C",
+      "update_call": "0048CE64",
+      "vtable_slot": "00AC"
+    }
+  ],
   "updates_mutually_exclusive": true
 }
