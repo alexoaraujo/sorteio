@@ -107,6 +107,7 @@ Sites: 6602E1B4
 ## Reference scan and limits
 
 - A full-file exact raw-DWORD scan found zero literal occurrences of the 33 matched field VAs and zero literal occurrences of the 33 context-start VAs.
+- A separate exact scan found 99 references to the three subtable-start field addresses (slots 1, 7, and 11); all 99 are verified MOV initializers. See RAW_DWORD_SUBTABLE_POINTER_INITIALIZERS_20261223.md.
 - This does not exclude references computed from another base, indexed access, relative addressing, or indirect references through a pointer stored elsewhere.
 - The repeated vectors are consistent with a family of code-address-bearing descriptors or vtable-like layouts. That is a structural hypothesis only.
 - No COM interface identity, object owner, function-entry boundary, function name, or method semantics is assigned.

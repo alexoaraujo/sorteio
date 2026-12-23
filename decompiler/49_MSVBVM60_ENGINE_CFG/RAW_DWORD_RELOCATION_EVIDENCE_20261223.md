@@ -29,7 +29,7 @@ All 396 HIGHLOW fields (33 matched targets plus 363 neighboring fields) store VA
 - The base address, extent, owner, and runtime use of the repeated records.
 - Whether all four exact byte-context templates share the same semantic layout.
 
-The four exact templates and their shared/variable slots are documented in RAW_DWORD_CODE_ADDRESS_TEMPLATES_20261223.md. An exact raw-DWORD scan found no literal references to the 33 field VAs or their 33 context starts; references through derived bases or indirect access remain possible.
+The four exact templates and their shared/variable slots are documented in RAW_DWORD_CODE_ADDRESS_TEMPLATES_20261223.md. The 99 verified subtable pointer initializers and their ESI field offsets are documented in RAW_DWORD_SUBTABLE_POINTER_INITIALIZERS_20261223.md. An exact raw-DWORD scan found no literal references to the 33 field VAs or their 33 context starts; references through derived bases or indirect access remain possible.
 
 The HIGHLOW relocation proves absolute-VA relocation semantics for the field, not the higher-level meaning of the field or its destination. Function names, pointer types, COM ownership, and runtime reachability remain unassigned.
 

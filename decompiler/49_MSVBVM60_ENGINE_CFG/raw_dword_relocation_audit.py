@@ -2,6 +2,7 @@
 """Verify PE HIGHLOW relocations for all DWORD slots around 660687A4."""
 import argparse
 import collections
+import capstone
 import hashlib
 import json
 import pathlib
@@ -34,6 +35,7 @@ def main():
             "name": sec.Name.rstrip(b"\0").decode("ascii", "replace"),
             "va": IMAGE_BASE + sec.VirtualAddress,
             "raw_size": sec.SizeOfRawData,
+            "raw_offset": sec.PointerToRawData,
             "executable": bool(sec.Characteristics & 0x20000000),
         })
 
@@ -201,6 +203,96 @@ def main():
     assert site_raw_reference_count == 0
     assert context_start_raw_reference_count == 0
 
+    # Recover exact code references to every DWORD field address. The only
+    # referenced slots should be the starts of the three contiguous subtables.
+    disassembler = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    disassembler.detail = True
+    field_reference_rows = []
+    raw_reference_slots = collections.Counter()
+    for occurrence in context["occurrences"]:
+        context_start = int(occurrence["context_start"], 16)
+        per_occurrence_refs = []
+        for slot_index in range(13):
+            field_va = context_start + slot_index * 4
+            needle = struct.pack("<I", field_va)
+            hits = []
+            for sec in sections:
+                raw_start = sec["raw_offset"]
+                raw_end = raw_start + sec["raw_size"]
+                pos = data.find(needle, raw_start, raw_end)
+                while pos >= 0:
+                    hits.append((sec, pos, sec["va"] + (pos - raw_start)))
+                    pos = data.find(needle, pos + 1, raw_end)
+            full_file_hit_count = data.count(needle)
+            assert full_file_hit_count == len(hits), (
+                f"raw references outside mapped PE sections for descriptor field {field_va:08X}"
+            )
+            if not hits:
+                continue
+            raw_reference_slots[slot_index] += len(hits)
+            assert slot_index in (1, 7, 11), f"unexpected literal reference to descriptor slot {slot_index}"
+            assert len(hits) == 1, f"expected one raw reference to {field_va:08X}, got {len(hits)}"
+            sec, file_offset, reference_va = hits[0]
+            assert sec["executable"] and sec["name"] == ".text"
+            assert relocations.get(reference_va - IMAGE_BASE) == HIGHLOW
+
+            decoded = []
+            for back in range(2, 8):
+                if file_offset < sec["raw_offset"] + back:
+                    continue
+                instruction_offset = file_offset - back
+                instruction_va = reference_va - back
+                raw_window = data[instruction_offset:instruction_offset + 15]
+                for insn in disassembler.disasm(raw_window, instruction_va, count=1):
+                    if (insn.mnemonic == "mov"
+                            and insn.imm_size == 4
+                            and insn.address + insn.imm_offset == reference_va
+                            and insn.operands[0].type == capstone.x86.X86_OP_MEM
+                            and insn.operands[0].mem.base == capstone.x86.X86_REG_ESI
+                            and insn.operands[-1].type == capstone.x86.X86_OP_IMM
+                            and (insn.operands[-1].imm & 0xFFFFFFFF) == field_va):
+                        decoded.append(insn)
+            assert len(decoded) == 1, f"could not uniquely decode MOV initializer for {field_va:08X}"
+            insn = decoded[0]
+            object_disp = insn.operands[0].mem.disp
+            expected_disp = {
+                1: {0x14},
+                7: {0x10},
+                11: {0x0C, 0x00},
+            }[slot_index]
+            assert object_disp in expected_disp
+            row = {
+                "descriptor_site": occurrence["site"],
+                "descriptor_context_start": occurrence["context_start"],
+                "descriptor_slot_index": slot_index,
+                "descriptor_field_va": f"{field_va:08X}",
+                "reference_va": f"{reference_va:08X}",
+                "instruction_va": f"{insn.address:08X}",
+                "instruction_size": insn.size,
+                "instruction_bytes": data[insn.address - IMAGE_BASE + next(sec["raw_offset"] - (sec["va"] - IMAGE_BASE) for sec in sections if sec["name"] == ".text"):insn.address - IMAGE_BASE + next(sec["raw_offset"] - (sec["va"] - IMAGE_BASE) for sec in sections if sec["name"] == ".text") + insn.size].hex(),
+                "instruction": f"{insn.mnemonic} {insn.op_str}",
+                "object_register": "ESI",
+                "object_field_offset": f"{object_disp:02X}",
+                "reference_immediate_relocation_type": relocations.get(reference_va - IMAGE_BASE),
+            }
+            per_occurrence_refs.append(row)
+            field_reference_rows.append(row)
+        assert len(per_occurrence_refs) == 3, f"expected three subtable initializers for {occurrence['site']}"
+        assert {row["descriptor_slot_index"] for row in per_occurrence_refs} == {1, 7, 11}
+
+    assert len(field_reference_rows) == 99
+    assert raw_reference_slots == collections.Counter({1: 33, 7: 33, 11: 33})
+    initializer_disp_counts = collections.Counter(
+        (row["descriptor_slot_index"], row["object_field_offset"], row["instruction_size"])
+        for row in field_reference_rows
+    )
+    assert initializer_disp_counts == collections.Counter({
+        (1, "14", 7): 33,
+        (7, "10", 7): 33,
+        (11, "0C", 7): 32,
+        (11, "00", 6): 1,
+    })
+
     highlow_matches = sum(x["relocation_type"] == HIGHLOW for x in match_rows)
     highlow_neighbors = sum(x["relocation_type"] == HIGHLOW for x in field_rows)
     executable_destinations = sum(x["destination_is_executable_raw_backed"] for x in field_rows)
@@ -243,11 +335,34 @@ def main():
         "variable_slot_indices": variable_slot_indices,
         "slot_value_profile": slot_value_profile,
         "context_templates": context_templates,
+        "subtable_layout": [
+            {"start_slot": 1, "end_slot": 6, "entry_count": 6, "initializer_object_field": "ESI+14"},
+            {"start_slot": 7, "end_slot": 10, "entry_count": 4, "initializer_object_field": "ESI+10"},
+            {"start_slot": 11, "end_slot": 12, "entry_count": 2, "initializer_object_field": "ESI+0C (32 cases), ESI+00 (1 case)"},
+        ],
+        "subtable_initializer_count": len(field_reference_rows),
+        "subtable_initializer_highlow_count": sum(
+            row["reference_immediate_relocation_type"] == HIGHLOW for row in field_reference_rows
+        ),
+        "subtable_initializer_disp_counts": [
+            {"slot": slot, "object_field_offset": disp, "instruction_size": size, "count": count}
+            for (slot, disp, size), count in sorted(initializer_disp_counts.items())
+        ],
+        "subtable_initializers": field_reference_rows,
         "exact_raw_dword_reference_scan": {
-            "scope": "full original DLL byte array",
+            "scope": "all 429 DWORD field addresses in the 33 contexts, searched in raw-backed PE sections",
             "site_va_reference_count": site_raw_reference_count,
             "context_start_va_reference_count": context_start_raw_reference_count,
-            "interpretation": "No exact literal DWORD references to the 33 matched field VAs or 33 context-start VAs were found; derived-base and relative references are not excluded.",
+            "descriptor_slot_reference_count": len(field_reference_rows),
+            "descriptor_slot_reference_counts": [
+                {"slot_index": slot, "count": count}
+                for slot, count in sorted(raw_reference_slots.items())
+            ],
+            "verified_mov_initializer_count": len(field_reference_rows),
+            "verified_mov_initializer_highlow_count": sum(
+                row["reference_immediate_relocation_type"] == HIGHLOW for row in field_reference_rows
+            ),
+            "interpretation": "Slots 1, 7, and 11 are referenced by exact absolute MOV immediates; descriptor starts and matched slot 6 have no exact raw-DWORD references. Derived-base and relative references are not excluded.",
         },
         "matched_fields": match_rows,
         "neighboring_fields": field_rows,
@@ -274,6 +389,11 @@ def main():
         "common_slot_indices": common_slot_indices,
         "variable_slot_indices": variable_slot_indices,
         "exact_site_and_context_start_raw_references": [site_raw_reference_count, context_start_raw_reference_count],
+        "verified_subtable_initializers": len(field_reference_rows),
+        "initializer_slot_disp_counts": [
+            {"slot": slot, "object_offset": disp, "count": count}
+            for (slot, disp, size), count in sorted(initializer_disp_counts.items())
+        ],
     }, indent=2))
 
 
