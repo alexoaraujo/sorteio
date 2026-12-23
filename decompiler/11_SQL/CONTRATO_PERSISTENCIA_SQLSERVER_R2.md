@@ -110,5 +110,5 @@ Cada caso deve guardar: hash do binário e SQL, versão do banco, fixture, coman
 - Contrato-alvo sintético: **6/6 PASS** dentro dos 15 testes.
 - Protocol v2: definido; CI Python/Qt [run 51248066805](https://github.com/alexoaraujo/sorteio/actions/runs/51248066805) passou com 34 testes, incluindo quatro testes de metadados/estrutura do Protocol v2.
 - Adaptador SQL Server: ausente.
-- Schema integral/restauração de base: smoke parcial [run 51251439860](https://github.com/alexoaraujo/sorteio/actions/runs/51251439860) passou em SQL Server 2022 descartável; 980/988 batches executados, 161 tabelas, 41 procedures, 2 rules e 4 tipos definidos. Oito views foram puladas por dependência de `dbVideoBingo`; ainda não houve seed de dados nem teste dos writers no schema completo.
+- Schema integral/restauração de base: smoke parcial [run 51251583349](https://github.com/alexoaraujo/sorteio/actions/runs/51251583349) passou em SQL Server 2022 descartável; 980/988 batches executados, 161 tabelas, 41 procedures, 2 rules e 4 tipos definidos. Oito views foram puladas por dependência de `dbVideoBingo`; ainda não houve seed de dados nem teste dos writers no schema completo. Schema Git blob `f3ca7b1728f383c63539e0b4f56a3e6453821072`, SHA-256 `58e9ad380095b5b29ccb3a1aec01b623346d472a49aed33c6ae2a2520516413d`.
 - Equivalência diferencial VB6: não certificada.
