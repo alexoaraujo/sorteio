@@ -5,10 +5,10 @@ Estado: caracterização SQL legado aprovada em instância descartável; contrat
 
 ## 1. Evidência reproduzível
 
-Workflow [Sorteio disposable SQL Server contract tests — run 51246455875](https://github.com/alexoaraujo/sorteio/actions/runs/51246455875):
+Workflow [Sorteio disposable SQL Server contract tests — run 51246986089](https://github.com/alexoaraujo/sorteio/actions/runs/51246986089):
 - SQL Server 2022 Developer em container efêmero;
-- 11 testes executados;
-- 11 aprovados;
+- 14 testes executados;
+- 14 aprovados;
 - banco `SorteioContractTests` descartado no teardown;
 - procedures lidas dos scripts versionados do repositório.
 
@@ -23,6 +23,7 @@ O harness instala o corpo versionado de `dbo.sp_SORTEIO` e `dbo.sp_SORTEIO_Ganha
 | Cancelamento repetido | Não é idempotente: o XOR volta a ligar o bit e o contador decrementa novamente. |
 | Cancelamento seguido de novo sorteio | `COUNT(ativos)+1` reutiliza o ordinal 1 quando o evento anterior foi cancelado. |
 | Transação ambiente | O chamador pode envolver a procedure em transação e fazer rollback das duas alterações. |
+| Finalização | `sp_FinalizaRodada` marca jogadas não especiais, grava `Dt_FimRodada` e atualiza `Programacao.Situacao=4`; o estado pode ser reaplicado, mas não há ledger de operação. Também respeita rollback ambiente. |
 | Autocommit com erro pós-INSERT | Um trigger de teste emite `RAISERROR` após o INSERT; o chamador recebe erro, mas a alteração de cartela e a linha de `BolasRodada` permanecem persistidas. |
 
 A última observação é especialmente importante: **erro recebido pelo cliente não prova rollback**. Em caso de perda de resposta/erro depois do commit, repetir cegamente o comando pode duplicar efeitos.
@@ -104,7 +105,7 @@ Cada caso deve guardar: hash do binário e SQL, versão do banco, fixture, coman
 
 ## 7. Estado
 
-- Caracterização SQL Server R2: **11/11 PASS**, run 51246455875.
+- Caracterização SQL Server R2: **14/14 PASS**, run 51246986089.
 - Contrato-alvo sintético: **5/5 PASS** dentro dos 11 testes.
 - Protocol v2: definido; CI Python/Qt [run 51246566694](https://github.com/alexoaraujo/sorteio/actions/runs/51246566694) passou com 34 testes, incluindo quatro testes de metadados/estrutura do Protocol v2.
 - Adaptador SQL Server: ausente.
