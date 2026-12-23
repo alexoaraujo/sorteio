@@ -102,3 +102,25 @@ The low-level dump now records the registration operands, not just helper counts
 Each procedure also has two indirect `__vbaResume` calls through the same IAT slot `[0040107Ch]`, for 14 Resume calls total. The evidence CSV now carries exception-handler registration sites and pointer, OnError IAT slot, and Resume IAT slots per procedure. The validator enforces one shared handler pointer and the two shared IAT slots across all seven procedures.
 
 This is an address/operand inventory only. It does not establish the implementation or semantics of `0040C696`, decode the IAT targets, interpret Resume modes, or assign any authorization or Variant meaning. The local source dump remains outside the repository; CI validates the versioned evidence bundle rather than rerunning the source parser.
+
+
+## Caller/callee structural inventory for Proc_8_4_48F4B0
+
+A readback of the versioned recovered disassembly `decompiler/02_CODIGO_RECUPERADO/basSenhaMes.bas` (Git blob `0d729dbdc92e46d1cf0e4c05b6d4474af10c273c`) identifies eight direct call references to `Proc_8_4_48F4B0` from the main procedure:
+
+| Call site | Recovered address |
+|---|---|
+| 1 | `0048A7DB` |
+| 2 | `0048A7FE` |
+| 3 | `0048ADA9` |
+| 4 | `0048B0AC` |
+| 5 | `0048BBD6` |
+| 6 | `0048BED9` |
+| 7 | `0048C807` |
+| 8 | `0048CB0A` |
+
+The recovered callee body spans 244 instruction records. Its visible VB6 runtime-helper inventory includes one each of `__vbaOnError`, `__vbaVarDup`, `__vbaStrMove`, `__vbaVarMove`, `__vbaLenVar`-adjacent Variant/string conversion helpers as present in the body, `__vbaI2Var`, `__vbaStrVarVal`, `__vbaFpI2`, and the expected object/HRESULT and cleanup helpers. The exact per-helper inventory should be taken from the recovered body, not inferred from the call sites.
+
+This is a static cross-reference and helper inventory only. It does not establish a semantic argument schema, the meaning of any input, or the output value. The eight call references and 244-instruction count are grounded in the versioned recovered disassembly; they are distinct from the locally held 353,773-byte raw dump used by the CFG audit above. No authorization values, computed strings, Variant payloads, or credentials are extracted or published.
+
+Next validation: add a deterministic parser/test over the versioned recovered disassembly to assert the eight callsite addresses, callee boundary, and helper inventory before treating this readback as a CI-enforced evidence bundle.
