@@ -90,8 +90,8 @@ class FakeRoundRepository:
             row = self.rounds[round_id]
             if row["state"] == "cancelled":
                 return
-            if row["state"] == "finished":
-                raise RuntimeError("rodada finalizada não pode ser cancelada")
+            if row["state"] not in ("drawing", "paused"):
+                raise RuntimeError("rodada só pode ser cancelada durante execução ou pausa")
             row["state"] = "cancelled"
 
         self._atomic(operation)
@@ -99,8 +99,10 @@ class FakeRoundRepository:
     def finalize_round(self, round_id: int) -> None:
         def operation():
             row = self.rounds[round_id]
-            if row["state"] == "cancelled":
-                raise RuntimeError("rodada cancelada não pode ser finalizada")
+            if row["state"] == "finished":
+                return
+            if row["state"] != "drawing":
+                raise RuntimeError("rodada só pode ser finalizada após iniciar o sorteio")
             row["state"] = "finished"
 
         self._atomic(operation)
@@ -151,6 +153,7 @@ class RoundRepositoryContractTests(unittest.TestCase):
 
     def test_cancel_is_idempotent_and_terminal(self):
         round_id = self.repository.prepare_round(10)
+        self.repository.execute_draw(DrawCommand(round_id, 5))
         self.repository.cancel_round(round_id)
         self.repository.cancel_round(round_id)
         self.assertEqual(self.repository.rounds[round_id]["state"], "cancelled")
@@ -159,10 +162,21 @@ class RoundRepositoryContractTests(unittest.TestCase):
 
     def test_finalize_is_terminal(self):
         round_id = self.repository.prepare_round(10)
+        self.repository.execute_draw(DrawCommand(round_id, 8))
+        self.repository.finalize_round(round_id)
         self.repository.finalize_round(round_id)
         self.assertEqual(self.repository.rounds[round_id]["state"], "finished")
         with self.assertRaises(RuntimeError):
             self.repository.cancel_round(round_id)
+
+    def test_cancel_and_finalize_reject_unstarted_round(self):
+        round_id = self.repository.prepare_round(10)
+        before = deepcopy(self.repository.rounds)
+        with self.assertRaisesRegex(RuntimeError, "cancelada"):
+            self.repository.cancel_round(round_id)
+        with self.assertRaisesRegex(RuntimeError, "finalizada"):
+            self.repository.finalize_round(round_id)
+        self.assertEqual(self.repository.rounds, before)
 
     def test_failed_commit_rolls_back_all_mutations(self):
         round_id = self.repository.prepare_round(10)
