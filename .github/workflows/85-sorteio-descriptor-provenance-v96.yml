@@ -1,0 +1,36 @@
+name: Sorteio receiver continuation static reference probe v96
+on:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v96.py'
+      - '.github/workflows/85-sorteio-descriptor-provenance-v96.yml'
+      - 'decompiler/sorteio_original/MSVBVM60.DLL'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-entry-reference-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned disassembly dependencies
+        run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Compile reference probe
+        run: python -m py_compile decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v96.py
+      - name: Scan static references
+        run: |
+          mkdir -p "$RUNNER_TEMP/descriptor-v96"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v96.py --out "$RUNNER_TEMP/descriptor-v96"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sorteio-receiver-continuation-refs-v96
+          path: ${{ runner.temp }}/descriptor-v96/
+          retention-days: 14
+          if-no-files-found: error
