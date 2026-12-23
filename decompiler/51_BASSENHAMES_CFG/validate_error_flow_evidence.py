@@ -216,6 +216,96 @@ def validate_shared_opaque_dispatch_calls(evidence_dir):
         "limits":"Validates the committed recovered disassembly only. It does not identify the callee implementation, decode string contents, infer the meanings of return discriminators, or reproduce the uncommitted low-level dump."
     }
 
+
+def validate_recordset_receiver_calls(evidence_dir):
+    """Verify the same local COM receiver at every recovered Collect/Update call."""
+    recovered=evidence_dir.parent/'02_CODIGO_RECUPERADO'/'basSenhaMes.bas'
+    lines=recovered.read_bytes().decode('cp1252',errors='replace').splitlines()
+    proc_re=re.compile(r"^\s*Private Sub (Proc_8_\d+_[0-9A-F]+)\(\).*?'([0-9A-F]{6,8})",re.I)
+    ins_re=re.compile(r"^\s*loc_([0-9A-F]{8}):\s+(.+?)\s*$",re.I)
+    current=None
+    procedures=[]
+    for line in lines:
+        pm=proc_re.match(line)
+        if pm:
+            current={"name":pm.group(1),"entry":pm.group(2).upper().zfill(8),"instructions":[]}
+            procedures.append(current)
+        if current is not None:
+            im=ins_re.match(line)
+            if im:
+                raw,_,comment=im.group(2).partition(";")
+                parts=raw.strip().split(None,1)
+                current["instructions"].append({
+                    "site":im.group(1).upper(),
+                    "mnemonic":parts[0].lower(),
+                    "operands":parts[1].strip() if len(parts)>1 else "",
+                    "comment":comment.strip()
+                })
+            if line.strip() in ("End Sub","End Function"):
+                current=None
+
+    main=next(proc for proc in procedures if proc["entry"]=="00489B40")
+    instructions=main["instructions"]
+    by_site={row["site"]:i for i,row in enumerate(instructions)}
+    collect_sites=[
+        "0048AA91","0048ACF2","0048AFDC","0048B2DF",
+        "0048B8BE","0048BB1F","0048BE09","0048C10C",
+        "0048C4EF","0048C750","0048CA3A","0048CD3D"
+    ]
+    update_sites=["0048B406","0048C233","0048CE64"]
+    results=[]
+
+    for site,expected_slot,kind in (
+        *((site,0x100,"Collect") for site in collect_sites),
+        *((site,0xAC,"Update") for site in update_sites)
+    ):
+        assert site in by_site, f"missing {kind} callsite {site}"
+        index=by_site[site]
+        call=instructions[index]
+        prior=instructions[index-4:index]
+        assert len(prior)==4
+        first=re.fullmatch(r"([a-z]+),\s*var_19C",prior[0]["operands"],re.I)
+        second=re.fullmatch(r"([a-z]+),\s*\[([a-z]+)\]",prior[1]["operands"],re.I)
+        third=re.fullmatch(r"([a-z]+),\s*var_19C",prior[2]["operands"],re.I)
+        fourth=re.fullmatch(r"([a-z]+)",prior[3]["operands"],re.I)
+        slot=re.fullmatch(r"\[([a-z]+)\+([0-9A-F]+)h\]",call["operands"],re.I)
+        assert prior[0]["mnemonic"]=="mov" and first
+        assert prior[1]["mnemonic"]=="mov" and second and second.group(2).lower()==first.group(1).lower()
+        assert prior[2]["mnemonic"]=="mov" and third
+        assert prior[3]["mnemonic"]=="push" and fourth and fourth.group(1).lower()==third.group(1).lower()
+        assert call["mnemonic"]=="call" and slot
+        assert slot.group(1).lower()==second.group(1).lower()
+        assert int(slot.group(2),16)==expected_slot
+        hresult=next((row for row in instructions[index+1:index+20]
+            if row["mnemonic"]=="call" and "__vbaHresultCheckObj" in row["comment"]),None)
+        assert hresult is not None, f"missing HRESULT check after {kind} {site}"
+        results.append({
+            "kind":kind,
+            "call_site":site,
+            "receiver_local":"var_19C",
+            "vtable_slot":f"{expected_slot:04X}",
+            "receiver_load_site":prior[1]["site"],
+            "receiver_push_site":prior[3]["site"],
+            "hresult_check_site":hresult["site"]
+        })
+
+    assert len([row for row in results if row["kind"]=="Collect"])==12
+    assert len([row for row in results if row["kind"]=="Update"])==3
+    assert {row["receiver_local"] for row in results}=={"var_19C"}
+    assert {row["vtable_slot"] for row in results if row["kind"]=="Collect"}=={"0100"}
+    assert {row["vtable_slot"] for row in results if row["kind"]=="Update"}=={"00AC"}
+    return {
+        "status":"PASS_SHARED_RECORDSET_RECEIVER_CALLS",
+        "collect_call_count":12,
+        "collect_vtable_slot":"0100",
+        "update_call_count":3,
+        "update_vtable_slot":"00AC",
+        "shared_receiver_local":"var_19C",
+        "same_static_receiver_local_across_all_15_calls":True,
+        "call_sites":results,
+        "limits":"Proves the same recovered local receiver and vtable slots in the committed listing. It does not independently establish runtime COM identity or decode any Variant/field payload."
+    }
+
 def main():
  ap=argparse.ArgumentParser(); ap.add_argument('--evidence-dir',required=True,type=pathlib.Path); ap.add_argument('--out',required=True,type=pathlib.Path); a=ap.parse_args()
  summary=json.loads((a.evidence_dir/'error-flow-summary.json').read_text(encoding='utf-8'))
@@ -246,6 +336,7 @@ def main():
  assert flow['default_exit_jump']=='0048D0F7'
  recovered_callee=validate_recovered_callee(a.evidence_dir)
  shared_dispatch=validate_shared_opaque_dispatch_calls(a.evidence_dir)
- report={'status':'PASS_VERSIONED_ERROR_FLOW_EVIDENCE_INTEGRITY','recovered_callee':recovered_callee,'shared_opaque_dispatch':shared_dispatch,'source_reanalysis_performed':False,'procedure_rows':len(rows),'exception_handler_registrations':7,'shared_exception_handler_targets':['0040C696'],'onerror_registrations':7,'shared_onerror_iat_slots':['004010F8'],'resume_calls':14,'shared_resume_iat_slots':['0040107C'],'hresult_checks':79,'vba_end_calls':1,'source_sha256':summary['source']['sha256'],'limits':'Validates committed evidence only; original low-level source dump is not in the repository and this job does not reproduce the source analysis.'}
+ recordset_receiver=validate_recordset_receiver_calls(a.evidence_dir)
+ report={'status':'PASS_VERSIONED_ERROR_FLOW_EVIDENCE_INTEGRITY','recovered_callee':recovered_callee,'shared_opaque_dispatch':shared_dispatch,'recordset_receiver':recordset_receiver,'source_reanalysis_performed':False,'procedure_rows':len(rows),'exception_handler_registrations':7,'shared_exception_handler_targets':['0040C696'],'onerror_registrations':7,'shared_onerror_iat_slots':['004010F8'],'resume_calls':14,'shared_resume_iat_slots':['0040107C'],'hresult_checks':79,'vba_end_calls':1,'source_sha256':summary['source']['sha256'],'limits':'Validates committed evidence only; original low-level source dump is not in the repository and this job does not reproduce the source analysis.'}
  a.out.mkdir(parents=True,exist_ok=False); (a.out/'validation.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8'); print(json.dumps(report,indent=2))
 if __name__=='__main__': main()
