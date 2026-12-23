@@ -188,7 +188,11 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Rastrear a origem do ESI/EAX em `660687A4` e comparar com o ponteiro de `66059C7D`; manter separado o que já está provado (`6605B680` ↔ `660653AB`) do que ainda é apenas compatibilidade estrutural (`66068595`).
+<badge color="success">Proveniência de 6605B680 resolvida</badge>
+
+A entrada proprietária é `6605B67C`; `[ESP+14h]` é o primeiro argumento depois dos quatro registradores salvos; o caller direto é `66059C7D`; o argumento é carregado em ESI a partir do primeiro argumento desse caller e, no caminho CFG comprovado, o mesmo ESI é passado também como `this` para `660653AB`. A proveniência da entrada/argumento está fechada. A comparação com `66068595` é uma questão separada de identidade de instância, não uma lacuna no cálculo de `[ESP+14h]`.
+
+1. Comparar, como investigação adicional, a origem do ESI/EAX em `660687A4` com o ponteiro de `66059C7D`; manter a conclusão limitada ao que foi provado.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
