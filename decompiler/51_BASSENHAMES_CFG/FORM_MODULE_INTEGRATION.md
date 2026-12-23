@@ -99,3 +99,12 @@ A tela nova não decide autorização. O provedor autorizado é responsável pel
 ## 8. Segurança e integridade
 
 Nenhum executável legado, DLL, runtime VB6, componente COM ou banco original foi iniciado, alterado ou consultado. A leitura foi estática e limitada a artefatos já recuperados.
+
+
+## 9. Complemento: grafo, cancelamento e testes sintéticos
+
+A inspeção textual adicional localizou o call-site do formulário em `basSenhaMes.bas` (0048D965) e uma instrução de mesmo slot em `modVBGuard.bas` (004D9435), mas esta última pertence a outro contexto e não foi ligada ao formulário. As ocorrências adicionais de `frmSenhaMes` e do slot global em cópias de recuperação não constituem callers independentes comprovados.
+
+O export de 668 linhas não declara `Form_QueryUnload`, `Form_Unload`, `KeyPreview` nem botão Cancelar. Isso não determina o comportamento nativo do X/Esc; o resultado legado permanece desconhecido.
+
+O contrato não sensível, a fronteira de persistência, a matriz de testes com provedor falso e a rastreabilidade estão detalhados em [FORM_MODULE_CALLGRAPH_CONTRACT_TESTS.md](FORM_MODULE_CALLGRAPH_CONTRACT_TESTS.md). Os testes são especificados, mas ainda não foram implementados nem executados no framework do novo sistema.
