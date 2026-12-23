@@ -159,6 +159,8 @@ A v94 [run 51249511008](https://github.com/alexoaraujo/sorteio/actions/runs/5124
 
 As três rotas entregam ECX como `this` para `660653AB`, mas os ajustes e a ausência de owner completo impedem afirmar que apontam para a mesma instância recebida por `66068595`. A rota `6605A047` é a candidata mais próxima para comparar ESI com o caminho `660687A4`.
 
+A v95 [run 51249707603](https://github.com/alexoaraujo/sorteio/actions/runs/51249707603) passou, mas não encontrou owner com prólogo EBP padrão para nenhum dos três callsites. Também não encontrou referência de dados nem CALL direto para `6605A045`, bloco que contém `MOV ECX,ESI; CALL 660653AB`. A origem de ESI nesse bloco permanece sem fronteira estática identificada; a v96 procura branches imediatos e referências para distinguir bloco de continuação de entrada indireta.
+
 A análise integral Ghidra continua não concluída por timeout 620s; os resultados v85–v88 são Capstone/CFG estáticos byte-backed e não dependem do Ghidra.
 ### 10.3 SQL Server descartável
 
@@ -176,7 +178,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Rastrear ESI no caller de `6605A047` e os ajustes `-0x11C`/`-0xE4`; comparar as origens com o receiver da rota `660687A4 → 66068595`.
+1. Ler a v96 para identificar branches/referências a `6605A045`; depois decidir se a origem de ESI pode ser recuperada estaticamente ou se permanece indireta.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
