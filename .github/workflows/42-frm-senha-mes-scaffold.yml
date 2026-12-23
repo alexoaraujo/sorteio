@@ -1,0 +1,28 @@
+name: frmSenhaMes recovery scaffold
+
+on:
+  push:
+    branches:
+      - recovery/frm-senha-mes-cross-audit
+    paths:
+      - "decompiler/40_FRM_SENHA_MES_RECOVERY/**"
+      - ".github/workflows/42-frm-senha-mes-scaffold.yml"
+  pull_request:
+    paths:
+      - "decompiler/40_FRM_SENHA_MES_RECOVERY/**"
+      - ".github/workflows/42-frm-senha-mes-scaffold.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-scaffold-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate isolated scaffold
+        run: python decompiler/40_FRM_SENHA_MES_RECOVERY/check_scaffold.py
