@@ -48,6 +48,13 @@ def wait_for_sql_server():
     raise RuntimeError(f"SQL Server did not become ready: {last_error}")
 
 
+def read_sql_source(path: Path) -> str:
+    raw = path.read_bytes()
+    if raw.startswith((b"\\xff\\xfe", b"\\xfe\\xff")):
+        return raw.decode("utf-16")
+    return raw.decode("utf-8-sig")
+
+
 def batches(script: str):
     script = script.lstrip("\ufeff")
     script = re.sub(r"(?im)^\s*USE\s+\[[^]]+\]\s*$", "", script)
@@ -123,7 +130,7 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
             "dbo.sp_SORTEIO_Ganhadores.StoredProcedure.sql",
             "dbo.sp_SORTEIO.StoredProcedure.sql",
         ):
-            source = (SQL / filename).read_text(encoding="utf-8-sig")
+            source = read_sql_source(SQL / filename)
             for batch in batches(source):
                 cur.execute(batch)
         cur.execute("""
