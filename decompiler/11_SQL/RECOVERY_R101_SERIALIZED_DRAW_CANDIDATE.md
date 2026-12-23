@@ -93,3 +93,10 @@ The inventory records only object names, procedure-call names, Boolean review fl
 ## Complete trigger-source preservation and literal review
 
 All 31 active trigger definitions are now preserved under decompiler/SQL/scripts/triggers_original/, with original source hashes, ANSI_NULLS/QUOTED_IDENTIFIER settings, and explicit USE dbBingo guards. A lexical review found four credential-related terms only in SQL identifiers/column names; it found zero credential-keyword string literals, zero connection-string literals, zero long high-entropy non-space literal candidates, and zero dynamic-SQL trigger definitions. Six definitions reference external dbVideoBingo objects and need that database for runtime integration tests. The four core draw/card triggers remain the only subset installed and exercised together with sp_SORTEIO so far. Re-run the names-only audit with trigger_dependency_audit.py; the full report is trigger_dependency_inventory.json.
+
+
+## Downstream sales and prize trigger branches — SQL Server 2008 R2 SP3
+
+A rollback-only fixture exercised the remaining three draw-related triggers in dbBingo. tr_AtualizaVendidas assigned one card to a synthetic player, updated Rodadas and Rodada_Jogadores counters, debited one credit, and inserted ContaCorrente movement type 11. tr_Premiacao rounded a synthetic prize of 12.345 to 12.35 and added it to Jogador.Premios. tr_SacaPremiacao with TipoOperacao=4 marked the request status 2 and reduced the prize balance from 12.35 to 2.35; this path did not call the credit/conversion procedures. The full fixture was rolled back, all three triggers were dropped, and follow-up counts for all affected tables and user triggers were zero.
+
+Reproducer: run_sql2008r2_downstream_sales_prize_triggers_smoke.ps1. Evidence: sql2008r2-downstream-sales-prize-triggers-smoke.json. The TipoOperacao=1 credit/conversion path in tr_SacaPremiacao remains untested. The 24 non-draw triggers have source preservation and dependency inventory only, not behavioral coverage. Consolidated coverage: trigger_test_coverage.json.

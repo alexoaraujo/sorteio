@@ -1,0 +1,66 @@
+{
+  "source_database": "dbBingo_Origem_2004",
+  "test_database": "dbBingo",
+  "engine": "Microsoft SQL Server 2008 R2 SP3 (10.50.6220.0)",
+  "original_database_modified": false,
+  "original_database_triggers_executed": false,
+  "total_original_triggers": 31,
+  "draw_related_triggers": 7,
+  "draw_related_trigger_coverage": [
+    {
+      "name": "tr_NovaRodada",
+      "behavioral_tested": true,
+      "test": "run_sql2008r2_draw_trigger_branch_smoke.ps1",
+      "observed": "On Rodadas INSERT, initialized matching ID_Programacao and copied Vl_SuperBingo from Rodada_Config."
+    },
+    {
+      "name": "tr_CompraMeta",
+      "behavioral_tested": true,
+      "test": "run_sql2008r2_draw_trigger_branch_smoke.ps1",
+      "observed": "Two Rodadas updates with old status 11 generated two Cd_Jogada=12 rows with prizes 100 and 0, and reset Rodada_Config.Vl_Acumulado to 0."
+    },
+    {
+      "name": "tr_Qt_BolasTotal",
+      "behavioral_tested": true,
+      "test": "run_sql2008r2_legacy_sp_sorteio_draw_triggers_smoke.ps1; run_sql2008r2_draw_trigger_branch_smoke.ps1",
+      "observed": "Recalculated Qt_BolasTotal after card-line counter updates."
+    },
+    {
+      "name": "tr_CartelasAUX",
+      "behavioral_tested": true,
+      "test": "run_sql2008r2_legacy_sp_sorteio_draw_triggers_smoke.ps1; run_sql2008r2_draw_trigger_branch_smoke.ps1",
+      "observed": "Copied one Cartelas snapshot to CartelasAux on transition to status 255."
+    },
+    {
+      "name": "tr_AtualizaVendidas",
+      "behavioral_tested": true,
+      "test": "run_sql2008r2_downstream_sales_prize_triggers_smoke.ps1",
+      "observed": "Assigned one card to the player, updated round and player counters, debited one credit, and inserted ContaCorrente and Rodada_Jogadores rows."
+    },
+    {
+      "name": "tr_Premiacao",
+      "behavioral_tested": true,
+      "test": "run_sql2008r2_downstream_sales_prize_triggers_smoke.ps1",
+      "observed": "Rounded 12.345 to 12.35 and added it to Jogador.Premios."
+    },
+    {
+      "name": "tr_SacaPremiacao",
+      "behavioral_tested": true,
+      "test": "run_sql2008r2_downstream_sales_prize_triggers_smoke.ps1",
+      "observed": "TipoOperacao=4 marked the request status 2 and reduced prize balance from 12.35 to 2.35."
+    }
+  ],
+  "known_untested_paths": [
+    "tr_SacaPremiacao TipoOperacao=1 credit/conversion path that calls sp_Creditos and sp_BonusCompraConversao.",
+    "Other guarded status and boundary branches in tr_AtualizaVendidas, tr_CompraMeta, tr_CartelasAUX, and tr_NovaRodada.",
+    "The remaining 24 original triggers have not been behaviorally tested.",
+    "Six trigger definitions reference external dbVideoBingo objects; integration requires a disposable matching external database."
+  ],
+  "cleanup": {
+    "all_fixture_transactions_rolled_back_or_rows_deleted": true,
+    "post_test_fixture_table_counts": "zero",
+    "post_test_user_trigger_count": 0,
+    "dbcc_checkdb": "no errors reported"
+  },
+  "scope": "Isolated synthetic fixtures only in the authorized dbBingo copy. The original dbBingo_Origem_2004 was queried for trigger definitions only and never modified or used for execution."
+}
