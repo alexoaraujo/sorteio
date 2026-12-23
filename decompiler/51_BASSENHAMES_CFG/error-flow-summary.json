@@ -1,0 +1,226 @@
+{
+  "status": "PASS_BASSENHAMES_ERROR_FLOW_STRUCTURE",
+  "semantic_status": "STRUCTURAL_ONLY_NO_AUTHORIZATION_OR_VARIANT_VALUES",
+  "main_control_flow_slice": {
+    "opaque_callee_call_site": "0048CF0D",
+    "opaque_callee_target": "004D89D0",
+    "opaque_return_value_register": "EAX",
+    "return_value_storage_chain": [
+      "0048CF12: var_1A0 = EAX",
+      "0048CF2B: EAX = var_1A0",
+      "0048CF31: var_2D0 = EAX"
+    ],
+    "branch_discriminators": [
+      {
+        "compare_site": "0048CF37",
+        "comparison": "var_2D0 == 3",
+        "branch_site": "0048CF3E",
+        "branch_target": "0048CF64"
+      },
+      {
+        "compare_site": "0048CF40",
+        "comparison": "var_2D0 == 4",
+        "branch_site": "0048CF47",
+        "branch_target": "0048D0D7"
+      },
+      {
+        "compare_site": "0048CF4D",
+        "comparison": "var_2D0 == 5",
+        "branch_site": "0048CF54",
+        "branch_target": "0048D0E8"
+      }
+    ],
+    "resume_paths": [
+      {
+        "entry": "0048D0D7",
+        "push_site": "0048D0DE",
+        "opaque_mode": "FFFFFFFE",
+        "resume_call": "0048D0E0"
+      },
+      {
+        "entry": "0048D0E8",
+        "push_site": "0048D0EF",
+        "opaque_mode": "FFFFFFFF",
+        "resume_call": "0048D0F1"
+      }
+    ],
+    "default_exit_jump": "0048D0F7",
+    "interpretation": "Opaque callee result controls branch selection; numeric discriminators and Resume arguments are recorded as raw control-flow values only. No meaning is assigned to the callee or values."
+  },
+  "source": {
+    "size": 353773,
+    "sha256": "92caed55e8045fa91b78a396617c31eb873f6d4ca52839caf03d56f2942a12be",
+    "line_count": 6277
+  },
+  "procedure_count": 7,
+  "procedures_with_vb_onerror": 7,
+  "procedures_with_two_resume_modes": 7,
+  "total_exception_handler_registrations": 7,
+  "shared_exception_handler_targets": [
+    "0040C696"
+  ],
+  "total_onerror_registrations": 7,
+  "shared_onerror_iat_slots": [
+    "004010F8"
+  ],
+  "total_resume_calls": 14,
+  "shared_resume_iat_slots": [
+    "0040107C"
+  ],
+  "total_hresult_checks": 79,
+  "total_vba_end_calls": 1,
+  "branch_reference_count": 313,
+  "main_resume_entry_branch_refs": [
+    {
+      "procedure": "Proc_8_0_489B40",
+      "site": "0048CF47",
+      "mnemonic": "jz",
+      "target": "0048D0D7"
+    },
+    {
+      "procedure": "Proc_8_0_489B40",
+      "site": "0048CF54",
+      "mnemonic": "jz",
+      "target": "0048D0E8"
+    }
+  ],
+  "main_proc0": {
+    "procedure": "Proc_8_0_489B40",
+    "entry": "00489B40",
+    "instruction_count": 3329,
+    "exception_handler_registration_count": 1,
+    "exception_handler_sites": "00489B46",
+    "exception_handler_targets": "0040C696",
+    "onerror_registration_count": 1,
+    "onerror_sites": "00489B8E",
+    "onerror_iat_slots": "004010F8",
+    "resume_call_count": 2,
+    "resume_sites_and_modes": "0048D0E0:FFFFFFFE;0048D0F1:FFFFFFFF",
+    "resume_iat_slots": "0040107C;0040107C",
+    "hresult_check_count": 65,
+    "hresult_check_first": "00489D07",
+    "vba_end_count": 0
+  },
+  "procedure_rows": [
+    {
+      "procedure": "Proc_8_0_489B40",
+      "entry": "00489B40",
+      "instruction_count": 3329,
+      "exception_handler_registration_count": 1,
+      "exception_handler_sites": "00489B46",
+      "exception_handler_targets": "0040C696",
+      "onerror_registration_count": 1,
+      "onerror_sites": "00489B8E",
+      "onerror_iat_slots": "004010F8",
+      "resume_call_count": 2,
+      "resume_sites_and_modes": "0048D0E0:FFFFFFFE;0048D0F1:FFFFFFFF",
+      "resume_iat_slots": "0040107C;0040107C",
+      "hresult_check_count": 65,
+      "hresult_check_first": "00489D07",
+      "vba_end_count": 0
+    },
+    {
+      "procedure": "Proc_8_1_48D1E0",
+      "entry": "0048D1E0",
+      "instruction_count": 344,
+      "exception_handler_registration_count": 1,
+      "exception_handler_sites": "0048D1E6",
+      "exception_handler_targets": "0040C696",
+      "onerror_registration_count": 1,
+      "onerror_sites": "0048D22E",
+      "onerror_iat_slots": "004010F8",
+      "resume_call_count": 2,
+      "resume_sites_and_modes": "0048D683:FFFFFFFE;0048D694:FFFFFFFF",
+      "resume_iat_slots": "0040107C;0040107C",
+      "hresult_check_count": 2,
+      "hresult_check_first": "0048D5C5",
+      "vba_end_count": 0
+    },
+    {
+      "procedure": "Proc_8_2_48D730",
+      "entry": "0048D730",
+      "instruction_count": 397,
+      "exception_handler_registration_count": 1,
+      "exception_handler_sites": "0048D736",
+      "exception_handler_targets": "0040C696",
+      "onerror_registration_count": 1,
+      "onerror_sites": "0048D77E",
+      "onerror_iat_slots": "004010F8",
+      "resume_call_count": 2,
+      "resume_sites_and_modes": "0048DD02:FFFFFFFE;0048DD13:FFFFFFFF",
+      "resume_iat_slots": "0040107C;0040107C",
+      "hresult_check_count": 4,
+      "hresult_check_first": "0048D874",
+      "vba_end_count": 1
+    },
+    {
+      "procedure": "Proc_8_3_48DDD0",
+      "entry": "0048DDD0",
+      "instruction_count": 1276,
+      "exception_handler_registration_count": 1,
+      "exception_handler_sites": "0048DDD6",
+      "exception_handler_targets": "0040C696",
+      "onerror_registration_count": 1,
+      "onerror_sites": "0048DE40",
+      "onerror_iat_slots": "004010F8",
+      "resume_call_count": 2,
+      "resume_sites_and_modes": "0048F355:FFFFFFFE;0048F366:FFFFFFFF",
+      "resume_iat_slots": "0040107C;0040107C",
+      "hresult_check_count": 2,
+      "hresult_check_first": "0048F27F",
+      "vba_end_count": 0
+    },
+    {
+      "procedure": "Proc_8_4_48F4B0",
+      "entry": "0048F4B0",
+      "instruction_count": 244,
+      "exception_handler_registration_count": 1,
+      "exception_handler_sites": "0048F4B6",
+      "exception_handler_targets": "0040C696",
+      "onerror_registration_count": 1,
+      "onerror_sites": "0048F4FE",
+      "onerror_iat_slots": "004010F8",
+      "resume_call_count": 2,
+      "resume_sites_and_modes": "0048F799:FFFFFFFE;0048F7AA:FFFFFFFF",
+      "resume_iat_slots": "0040107C;0040107C",
+      "hresult_check_count": 2,
+      "hresult_check_first": "0048F6E1",
+      "vba_end_count": 0
+    },
+    {
+      "procedure": "Proc_8_5_48F850",
+      "entry": "0048F850",
+      "instruction_count": 394,
+      "exception_handler_registration_count": 1,
+      "exception_handler_sites": "0048F856",
+      "exception_handler_targets": "0040C696",
+      "onerror_registration_count": 1,
+      "onerror_sites": "0048F89E",
+      "onerror_iat_slots": "004010F8",
+      "resume_call_count": 2,
+      "resume_sites_and_modes": "0048FDE0:FFFFFFFE;0048FDF1:FFFFFFFF",
+      "resume_iat_slots": "0040107C;0040107C",
+      "hresult_check_count": 2,
+      "hresult_check_first": "0048FD1C",
+      "vba_end_count": 0
+    },
+    {
+      "procedure": "Proc_8_6_48FEA0",
+      "entry": "0048FEA0",
+      "instruction_count": 272,
+      "exception_handler_registration_count": 1,
+      "exception_handler_sites": "0048FEA6",
+      "exception_handler_targets": "0040C696",
+      "onerror_registration_count": 1,
+      "onerror_sites": "0048FEEE",
+      "onerror_iat_slots": "004010F8",
+      "resume_call_count": 2,
+      "resume_sites_and_modes": "00490216:FFFFFFFE;00490227:FFFFFFFF",
+      "resume_iat_slots": "0040107C;0040107C",
+      "hresult_check_count": 2,
+      "hresult_check_first": "0049015E",
+      "vba_end_count": 0
+    }
+  ],
+  "scope": "Per-procedure static helper inventory; branch targets are recorded but no exception semantics or authorization payloads are inferred."
+}

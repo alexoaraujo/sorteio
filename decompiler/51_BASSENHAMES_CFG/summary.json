@@ -1,0 +1,102 @@
+{
+  "collect_call_count": 12,
+  "collect_groups_mutually_exclusive": true,
+  "com_receiver_handoff": {
+    "destination_variable": "var_19C",
+    "helper": "__vbaObjSetAddref",
+    "same_receiver_variable_across_three_update_paths": true,
+    "source_variable": "var_30",
+    "transfer_call": "00489F65"
+  },
+  "entry_to_update_paths": {
+    "update_B406": {
+      "gate_outcomes": {
+        "0048A9C8": "fallthrough"
+      },
+      "shortest_path_instruction_count": 930,
+      "update_call": "0048B406"
+    },
+    "update_C233": {
+      "gate_outcomes": {
+        "0048A9C8": "taken",
+        "0048B7F5": "fallthrough"
+      },
+      "shortest_path_instruction_count": 1124,
+      "update_call": "0048C233"
+    },
+    "update_CE64": {
+      "gate_outcomes": {
+        "0048A9C8": "taken",
+        "0048B7F5": "taken",
+        "0048C426": "fallthrough"
+      },
+      "shortest_path_instruction_count": 1225,
+      "update_call": "0048CE64"
+    }
+  },
+  "function": {
+    "conditional_and_unconditional_branch_count": 151,
+    "end_exclusive": "0048D1E0",
+    "instruction_line_count": 3329,
+    "name": "Proc_8_0_489B40",
+    "reachable_instruction_count": 3139,
+    "start": "00489B40"
+  },
+  "gate_branches": {
+    "0048A9C8": {
+      "fallthrough": "0048A9CE",
+      "mnemonic": "JZ",
+      "target": "0048B45F"
+    },
+    "0048B7F5": {
+      "fallthrough": "0048B7FB",
+      "mnemonic": "JZ",
+      "target": "0048C28C"
+    },
+    "0048C426": {
+      "fallthrough": "0048C42C",
+      "mnemonic": "JZ",
+      "target": "0048CEBA"
+    }
+  },
+  "no_authorization_values_extracted": true,
+  "no_credential_generation_or_validation_performed": true,
+  "no_variant_payloads_extracted": true,
+  "semantic_status": "STRUCTURE_ONLY_NO_AUTHORIZATION_VALUES",
+  "source": {
+    "filename": "basSenhaMes.bas",
+    "instruction_line_count": 6256,
+    "line_count": 6277,
+    "sha256": "92caed55e8045fa91b78a396617c31eb873f6d4ca52839caf03d56f2942a12be",
+    "size": 353773
+  },
+  "status": "PASS_BASSENHAMES_UPDATE_PATH_CFG",
+  "update_call_count": 3,
+  "update_receiver_provenance": [
+    {
+      "hresult_check_call": "0048B435",
+      "hresult_helper": "__vbaHresultCheckObj",
+      "path": "update_B406",
+      "receiver_variable": "var_19C",
+      "update_call": "0048B406",
+      "vtable_slot": "00AC"
+    },
+    {
+      "hresult_check_call": "0048C262",
+      "hresult_helper": "__vbaHresultCheckObj",
+      "path": "update_C233",
+      "receiver_variable": "var_19C",
+      "update_call": "0048C233",
+      "vtable_slot": "00AC"
+    },
+    {
+      "hresult_check_call": "0048CE93",
+      "hresult_helper": "__vbaHresultCheckObj",
+      "path": "update_CE64",
+      "receiver_variable": "var_19C",
+      "update_call": "0048CE64",
+      "vtable_slot": "00AC"
+    }
+  ],
+  "updates_mutually_exclusive": true
+}

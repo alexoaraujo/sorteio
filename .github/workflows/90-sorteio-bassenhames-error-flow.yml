@@ -1,0 +1,36 @@
+name: Sorteio basSenhaMes error-flow evidence integrity
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/bassenhames-update-cfg-20261223]
+    paths:
+      - 'decompiler/51_BASSENHAMES_CFG/**'
+      - '.github/workflows/90-sorteio-bassenhames-error-flow.yml'
+  pull_request:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/51_BASSENHAMES_CFG/**'
+      - '.github/workflows/90-sorteio-bassenhames-error-flow.yml'
+permissions:
+  contents: read
+jobs:
+  error-flow-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Compile structural parser
+        run: python -m py_compile decompiler/51_BASSENHAMES_CFG/bassenhames_error_flow.py decompiler/51_BASSENHAMES_CFG/validate_error_flow_evidence.py
+      - name: Validate versioned evidence bundle
+        run: python decompiler/51_BASSENHAMES_CFG/validate_error_flow_evidence.py --evidence-dir decompiler/51_BASSENHAMES_CFG --out "$RUNNER_TEMP/bassenhames-error-flow-validation"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-bassenhames-error-flow-evidence-validation
+          path: ${{ runner.temp }}/bassenhames-error-flow-validation/
+          retention-days: 30
+          if-no-files-found: error
