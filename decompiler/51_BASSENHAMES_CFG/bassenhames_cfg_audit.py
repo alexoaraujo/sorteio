@@ -318,6 +318,8 @@ def main():
         "function": report["function"],
         "collect_call_count": report["collect_call_count"],
         "update_call_count": report["update_call_count"],
+        "com_receiver_handoff": report["com_receiver_handoff"],
+        "update_receiver_provenance": report["update_receiver_provenance"],
         "collect_groups_mutually_exclusive": report["collect_groups_mutually_exclusive"],
         "updates_mutually_exclusive": report["updates_mutually_exclusive"],
         "gate_branches": report["gate_branches"],
