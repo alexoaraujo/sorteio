@@ -36,17 +36,13 @@ The function entry has a conventional frame and copies ECX into EDI:
 - `6606859D mov edi, ecx`
 - `660685C5 mov eax, [edi+30h]`
 
-Four direct relative CALL sites were found:
-- `6606865B`
-- `66068746`
-- `6606877A`
-- `660687B0`
-
-Two caller paths now have bounded CFG confirmation:
+Four direct relative CALL sites were found, and all four now have bounded caller-CFG confirmation:
 - Call `6606865B`, owner entry `66068653`: `EDI=[ESP+0Ch]`, then `ECX=[EDI]`.
+- Call `66068746`, owner entry `6606873C`: `EAX=[ESP+4]`, `ESI=EAX-14h`, then `ECX=ESI`.
+- Call `6606877A`, owner entry `66068770`: the same `[ESP+4]-14h` receiver derivation.
 - Call `660687B0`, owner entry `660687A4`: `EAX=[EBP+8]`, `ESI=EAX-14h`, then `ECX=ESI`.
 
-The caller entries for `66068746` and `6606877A` remain unresolved. Their linear windows suggest `ECX=[ESP+4]-14h`, but the audit deliberately does not promote that candidate to proven dataflow.
+The owner entries `6606873C`, `66068770`, and `660687A4` appear together in the repeated nine-DWORD pointer-table sequences described below. This establishes their structural grouping, but does not prove that any particular invocation receives the same object instance as the `660653AB` path.
 
 ## 660687A4 pointer-table context
 
@@ -58,11 +54,11 @@ No exact DWORD pointer references to `660653AB` or `66068595` were found in PE s
 
 ## Conclusion
 
-The shared `+30h` field access is confirmed, but it does not establish object identity. The `660653AB` path receives the owner-proven ESI value as ECX. The `66068595` callers use at least two different receiver derivations, and two of its four callsites still lack owner CFGs. The same-instance question therefore remains **unresolved**, not disproven.
+The shared `+30h` field access is confirmed, but it does not establish object identity. The `660653AB` path receives the owner-proven ESI value as ECX. All four `66068595` caller expressions are now CFG-confirmed, but their incoming argument values have not been linked to that ESI source. The same-instance question therefore remains **unresolved**, not disproven.
 
 ## Next steps
 
-1. Recover the owner CFGs and reaching definitions for calls at `66068746` and `6606877A`.
-2. Trace the argument passed to `660687A4` from its callers and classify the repeated nine-DWORD tables.
-3. Compare those object bases with the `66059C7D` ESI source using path-sensitive dataflow, including any subobject adjustments.
+1. Trace the four proven caller arguments back to their callsites and compare them with the `66059C7D` ESI source.
+2. Classify the repeated nine-DWORD pointer tables and their owning interface/class.
+3. Compare the candidate object bases using path-sensitive dataflow, including subobject adjustments.
 4. Preserve the conclusion as partial until an exact pointer-provenance chain proves identity or disjointness.
