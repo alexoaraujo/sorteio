@@ -1,0 +1,332 @@
+{
+  "status": "PASS_BYTE_LOCKED_TARGET_WINDOWS",
+  "semantic_status": "LINEAR_DECODE_ONLY_NO_FUNCTION_BOUNDARIES_INFERRED",
+  "source": {
+    "size": 1386496,
+    "sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+    "git_blob_sha1": "794c35890febf980e4d86402a72bb58d83139110",
+    "image_base": "66000000"
+  },
+  "window_size": 48,
+  "target_count": 7,
+  "validated_relative_call_jump_reference_count": 11,
+  "targets": [
+    {
+      "target": "6605B67C",
+      "section": ".text",
+      "window_bytes": 48,
+      "linear_instruction_count": 20,
+      "raw_hex": "535556578b7c241433ed8b7730397e6c8b5e347503896e6c397e647503896e64397e687503896e68397e707503896e70",
+      "interpretation": "Linear decode anchored at requested VA only; not a function boundary, reachability, or runtime-semantics claim.",
+      "relative_call_jump_xrefs": [
+        {
+          "site": "66059D10",
+          "opcode": "CALL",
+          "bytes": "e867190000",
+          "section": ".text",
+          "decode_validated": true
+        }
+      ],
+      "raw_dword_xrefs": []
+    },
+    {
+      "target": "66059C7D",
+      "section": ".text",
+      "window_bytes": 48,
+      "linear_instruction_count": 15,
+      "raw_hex": "5355568b7424105733ff8b46303bc70f84500300008b402c894424148bcee8f5b600008b46248b1dd4100066a9000000",
+      "interpretation": "Linear decode anchored at requested VA only; not a function boundary, reachability, or runtime-semantics claim.",
+      "relative_call_jump_xrefs": [
+        {
+          "site": "66034B6A",
+          "opcode": "CALL",
+          "bytes": "e80e510200",
+          "section": ".text",
+          "decode_validated": true
+        },
+        {
+          "site": "6605B4CC",
+          "opcode": "CALL",
+          "bytes": "e8ace7ffff",
+          "section": ".text",
+          "decode_validated": true
+        },
+        {
+          "site": "660653D3",
+          "opcode": "CALL",
+          "bytes": "e8a548ffff",
+          "section": ".text",
+          "decode_validated": true
+        }
+      ],
+      "raw_dword_xrefs": []
+    },
+    {
+      "target": "660653AB",
+      "section": ".text",
+      "window_bytes": 48,
+      "linear_instruction_count": 19,
+      "raw_hex": "ff4908568b710885f67522f641274075148b41288b00f640030874098b4130f640210875086a0051e8a548ffff8bc65e",
+      "interpretation": "Linear decode anchored at requested VA only; not a function boundary, reachability, or runtime-semantics claim.",
+      "relative_call_jump_xrefs": [
+        {
+          "site": "66048E08",
+          "opcode": "CALL",
+          "bytes": "e89ec50100",
+          "section": ".text",
+          "decode_validated": true
+        },
+        {
+          "site": "6604A0D6",
+          "opcode": "CALL",
+          "bytes": "e8d0b20100",
+          "section": ".text",
+          "decode_validated": true
+        },
+        {
+          "site": "6605A047",
+          "opcode": "CALL",
+          "bytes": "e85fb30000",
+          "section": ".text",
+          "decode_validated": true
+        }
+      ],
+      "raw_dword_xrefs": []
+    },
+    {
+      "target": "66068595",
+      "section": ".text",
+      "window_bytes": 48,
+      "linear_instruction_count": 17,
+      "raw_hex": "558bec83ec0c56578bf9f64726020f85a300000080bfce000000ff751368e0e8026668df020a80e89fbeffff5f5ec9c3",
+      "interpretation": "Linear decode anchored at requested VA only; not a function boundary, reachability, or runtime-semantics claim.",
+      "relative_call_jump_xrefs": [
+        {
+          "site": "6606865B",
+          "opcode": "CALL",
+          "bytes": "e835ffffff",
+          "section": ".text",
+          "decode_validated": true
+        },
+        {
+          "site": "66068746",
+          "opcode": "CALL",
+          "bytes": "e84afeffff",
+          "section": ".text",
+          "decode_validated": true
+        },
+        {
+          "site": "6606877A",
+          "opcode": "CALL",
+          "bytes": "e816feffff",
+          "section": ".text",
+          "decode_validated": true
+        },
+        {
+          "site": "660687B0",
+          "opcode": "CALL",
+          "bytes": "e8e0fdffff",
+          "section": ".text",
+          "decode_validated": true
+        }
+      ],
+      "raw_dword_xrefs": []
+    },
+    {
+      "target": "660687A4",
+      "section": ".text",
+      "window_bytes": 48,
+      "linear_instruction_count": 20,
+      "raw_hex": "558bec8b4508568d70ec8bcee8e0fdffff85c075198d45085056e88105ffff85c07d1068e0e8026650e88ebcffff5e5d",
+      "interpretation": "Linear decode anchored at requested VA only; not a function boundary, reachability, or runtime-semantics claim.",
+      "relative_call_jump_xrefs": [],
+      "raw_dword_xrefs": [
+        {
+          "site": "660281BC",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "660282F4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602886C",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "660298DC",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602AB34",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602ABF4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602ACB4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602AD84",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602AE54",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602AF14",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602B0DC",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602B214",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602B2D4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602D474",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602D534",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602D5F4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602D6B4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602D77C",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602D854",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602D914",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602D9E4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602DAA4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602DB64",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602DC24",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602DCE4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602DDA4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602DE6C",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602DF2C",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602E0CC",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602E1B4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602E304",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602E3C4",
+          "section": ".text",
+          "executable": true
+        },
+        {
+          "site": "6602E484",
+          "section": ".text",
+          "executable": true
+        }
+      ]
+    },
+    {
+      "target": "660FD05D",
+      "section": "ENGINE",
+      "window_bytes": 48,
+      "linear_instruction_count": 17,
+      "raw_hex": "8b02598b4018ff701051b9eb1d1066803d70f11066000f85eb190000558bec83ec785356578bda895db0894d948b1580",
+      "interpretation": "Linear decode anchored at requested VA only; not a function boundary, reachability, or runtime-semantics claim.",
+      "relative_call_jump_xrefs": [],
+      "raw_dword_xrefs": []
+    },
+    {
+      "target": "66103C99",
+      "section": "ENGINE",
+      "window_bytes": 48,
+      "linear_instruction_count": 16,
+      "raw_hex": "29442404b9201e1066e9c593ffff5859643b0d0000000074085151e81600000059588b591c8b71148b79188b610c8b69",
+      "interpretation": "Linear decode anchored at requested VA only; not a function boundary, reachability, or runtime-semantics claim.",
+      "relative_call_jump_xrefs": [],
+      "raw_dword_xrefs": []
+    }
+  ]
+}

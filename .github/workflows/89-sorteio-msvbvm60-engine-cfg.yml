@@ -1,0 +1,82 @@
+name: Sorteio MSVBVM60 engine entry and opcode dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/msvbvm60-engine-cfg-20261223]
+    paths:
+      - 'decompiler/49_MSVBVM60_ENGINE_CFG/**'
+      - '.github/workflows/89-sorteio-msvbvm60-engine-cfg.yml'
+  pull_request:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/49_MSVBVM60_ENGINE_CFG/**'
+      - '.github/workflows/89-sorteio-msvbvm60-engine-cfg.yml'
+permissions:
+  contents: read
+jobs:
+  engine-cfg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install static disassembly dependencies
+        run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Recover engine entries and opcode dispatch map
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/engine_cfg_audit.py --out "$RUNNER_TEMP/msvbvm60-engine-cfg"
+      - name: Audit all six indexed dispatch tables with proven bounds
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/dispatch_table_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --out "$RUNNER_TEMP/msvbvm60-dispatch-tables"
+      - name: Audit seven byte-locked target windows and direct references
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/target_window_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --out "$RUNNER_TEMP/msvbvm60-target-windows"
+      - name: Extract bounded contexts for raw DWORD occurrences
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/raw_dword_context_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --out "$RUNNER_TEMP/msvbvm60-raw-dword-context"
+      - name: Verify HIGHLOW relocations for raw DWORD context fields
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/raw_dword_relocation_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --context "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-context-audit.json" --out "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-relocation-audit.json"
+      - name: Audit constructor-shaped routines behind subtable initializers
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/raw_dword_initializer_function_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --relocation-audit "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-relocation-audit.json" --out "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-constructor-audit.json"
+      - name: Resolve bounded caller CFGs for initializer entries
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/raw_dword_external_caller_cfg_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --constructor-audit "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-constructor-audit.json" --out "$RUNNER_TEMP/msvbvm60-raw-dword-context/raw-dword-caller-audit.json"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-msvbvm60-raw-dword-context
+          path: ${{ runner.temp }}/msvbvm60-raw-dword-context/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-msvbvm60-target-windows
+          path: ${{ runner.temp }}/msvbvm60-target-windows/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Build conservative per-handler structural fingerprints
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/handler_fingerprints.py --graph "$RUNNER_TEMP/msvbvm60-engine-cfg/engine-dispatch-cfg.json" --handlers "$RUNNER_TEMP/msvbvm60-engine-cfg/opcode-handlers.json" --out "$RUNNER_TEMP/msvbvm60-handler-fingerprints"
+      - name: Inventory direct and indirect engine call targets
+        run: python decompiler/49_MSVBVM60_ENGINE_CFG/engine_call_target_audit.py --dll decompiler/sorteio_original/MSVBVM60.DLL --graph "$RUNNER_TEMP/msvbvm60-engine-cfg/engine-dispatch-cfg.json" --out "$RUNNER_TEMP/msvbvm60-call-targets"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-msvbvm60-call-target-inventory
+          path: ${{ runner.temp }}/msvbvm60-call-targets/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-msvbvm60-handler-fingerprints
+          path: ${{ runner.temp }}/msvbvm60-handler-fingerprints/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-msvbvm60-dispatch-tables
+          path: ${{ runner.temp }}/msvbvm60-dispatch-tables/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-msvbvm60-engine-cfg
+          path: ${{ runner.temp }}/msvbvm60-engine-cfg/
+          retention-days: 30
+          if-no-files-found: error
