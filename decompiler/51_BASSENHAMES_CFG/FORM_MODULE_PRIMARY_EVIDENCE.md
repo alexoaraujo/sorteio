@@ -88,11 +88,12 @@ O provedor autorizado permanece responsável pela decisão de autorização. Nã
 
 ## 7. Próximas verificações seguras
 
-1. Confirmar no projeto `.vbp` que `frmSenhaMes` é incluído e identificar a versão/ordem dos artefatos exportados.
-2. Confirmar, por leitura estática, se existem callers alternativos do formulário além do call-site já identificado.
-3. Definir o contrato explícito de cancelamento/fechamento na nova UI com base em requisito aprovado, sem presumir o comportamento do VB6.
-4. Criar testes sintéticos para abrir/fechar o diálogo, retorno de texto, cancelamento, provedor indisponível e falha de serviço.
-5. Atualizar a matriz de rastreabilidade após revisão do call graph; não declarar equivalência funcional sem execução de testes autorizados.
+1. Inclusão de `frmSenhaMes.frm` no `Project.vbp`: confirmada por leitura estática.
+2. Um call-site de exibição modal foi localizado em `Proc_8_2_48D730` (`0048D965`); a busca por instrução de slot encontrou também uma ocorrência em `modVBGuard.bas`, mas sem vínculo demonstrado com este formulário.
+3. Exaustividade de callers alternativos e dispatches indiretos: ainda pendente; a busca textual não equivale a um grafo interprocedural completo.
+4. Definir o contrato explícito de cancelamento/fechamento na nova UI com base em requisito aprovado, sem presumir o comportamento do VB6.
+5. Criar testes sintéticos para abrir/fechar o diálogo, retorno de texto, cancelamento, provedor indisponível e falha de serviço.
+6. Atualizar a matriz de rastreabilidade após revisão do call graph; não declarar equivalência funcional sem execução de testes autorizados.
 
 ## 8. Integridade e segurança
 
