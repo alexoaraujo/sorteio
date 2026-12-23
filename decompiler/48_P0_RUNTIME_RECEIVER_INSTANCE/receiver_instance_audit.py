@@ -311,6 +311,45 @@ def main():
         "esi_definitions_on_path_to_66059D10": esi_defs_first,
     }
 
+    owner_68653 = bounded_cfg_listing(img, 0x66068653, 0x66068660, stop_at=0x6606865B)
+    owner_687A4 = bounded_cfg_listing(img, 0x660687A4, 0x660687B5, stop_at=0x660687B0)
+    require(owner_68653["reached_stop"] and owner_687A4["reached_stop"],
+            "two direct 66068595 caller owner CFGs")
+    for address, raw in (
+        (0x66068655, "8b7c240c"), (0x66068659, "8b0f"), (0x6606865B, "e835ffffff"),
+        (0x660687A7, "8b4508"), (0x660687AB, "8d70ec"), (0x660687AE, "8bce"),
+        (0x660687B0, "e8e0fdffff"),
+    ):
+        require(img.read_raw(address, len(bytes.fromhex(raw))) == bytes.fromhex(raw),
+                f"66068595 caller anchor {address:08X}")
+    callsite_owner_proofs = {
+        "6606865B": {
+            "owner_entry": "66068653",
+            "cfg_reaches_call": owner_68653["reached_stop"],
+            "receiver_expression": "ECX = DWORD PTR [DWORD PTR [ESP+0Ch]]",
+            "instruction_chain": ["66068655 mov EDI,[ESP+0Ch]", "66068659 mov ECX,[EDI]"],
+            "cfg_instructions": owner_68653["instructions"],
+        },
+        "660687B0": {
+            "owner_entry": "660687A4",
+            "cfg_reaches_call": owner_687A4["reached_stop"],
+            "receiver_expression": "ECX = ([EBP+8] - 14h)",
+            "instruction_chain": ["660687A7 mov EAX,[EBP+8]", "660687AB lea ESI,[EAX-14h]", "660687AE mov ECX,ESI"],
+            "cfg_instructions": owner_687A4["instructions"],
+        },
+        "66068746": {
+            "owner_entry": None,
+            "cfg_reaches_call": False,
+            "receiver_expression_candidate": "ECX = ([ESP+4] - 14h)",
+            "status": "owner entry and instruction boundaries unresolved",
+        },
+        "6606877A": {
+            "owner_entry": None,
+            "cfg_reaches_call": False,
+            "receiver_expression_candidate": "ECX = ([ESP+4] - 14h)",
+            "status": "owner entry and instruction boundaries unresolved",
+        },
+    }
     callsite_windows = {
         "660653AB": [caller_window(img, site) for site in direct["receiver_653AB"]],
         "66068595": [caller_window(img, site) for site in direct["receiver_68595"]],
@@ -349,6 +388,7 @@ def main():
             "basis": "validate_v97.py rerun against original DLL bytes in this audit",
         },
         "direct_callsite_windows": callsite_windows,
+        "66068595_caller_owner_proofs": callsite_owner_proofs,
         "receiver_identity": {
             "same_instance_660653AB_vs_66068595": False,
             "reason": "The 660653AB path has a proven ESI source for ECX=this; the four 66068595 callsites still require per-caller reaching-definition and ownership analysis. Matching +30h layout is not instance identity.",
