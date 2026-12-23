@@ -93,3 +93,12 @@ These are control-flow/helper observations only. The runtime meaning of the Resu
 The main procedure's static slice now records the call at `0048CF0D` to an intentionally opaque callee (`004D89D0`), the EAX-to-local storage chain (`var_1A0`, then `var_2D0`), and the subsequent branch selection. The comparisons against raw discriminators 3, 4, and 5 route to three distinct paths: the first reaches the existing Err-object handling block, while the latter two reach separate `__vbaResume` calls with raw pushed arguments `FFFFFFFE` and `FFFFFFFF`. The default branch reaches `__vbaExitProc` at `0048D0F7`.
 
 This is control-flow provenance only. The callee's implementation, the meanings of the discriminators, the Resume modes, and any authorization-related behavior remain deliberately uninterpreted. The parser uses the local byte-identified dump; the dump itself is not committed.
+
+
+## Shared VB6 exception-handler registration and IAT call slots
+
+The low-level dump now records the registration operands, not just helper counts. All seven procedures begin with a push of the same pointer `0040C696h` (disassembler comment `__vbaExceptHandler`), at sites `00489B46`, `0048D1E6`, `0048D736`, `0048DDD6`, `0048F4B6`, `0048F856`, and `0048FEA6`. Each procedure then has one indirect `__vbaOnError` call through IAT slot `[004010F8h]`; the seven sites are `00489B8E`, `0048D22E`, `0048D77E`, `0048DE40`, `0048F4FE`, `0048F89E`, and `0048FEEE`.
+
+Each procedure also has two indirect `__vbaResume` calls through the same IAT slot `[0040107Ch]`, for 14 Resume calls total. The evidence CSV now carries exception-handler registration sites and pointer, OnError IAT slot, and Resume IAT slots per procedure. The validator enforces one shared handler pointer and the two shared IAT slots across all seven procedures.
+
+This is an address/operand inventory only. It does not establish the implementation or semantics of `0040C696`, decode the IAT targets, interpret Resume modes, or assign any authorization or Variant meaning. The local source dump remains outside the repository; CI validates the versioned evidence bundle rather than rerunning the source parser.

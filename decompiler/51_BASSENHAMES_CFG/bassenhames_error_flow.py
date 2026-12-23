@@ -18,7 +18,7 @@ def main():
   im=INS_RE.match(line)
   if im:
    rest=im.group(3).split(';',1)[0].strip(); parts=rest.split(None,1); mnemonic=parts[0].lower(); operands=parts[1].strip() if len(parts)>1 else ''
-   current['instructions'].append({'line':n,'va':im.group(1).upper(),'mnemonic':mnemonic,'operands':operands,'comment':line.split(';',1)[1].strip() if ';' in line else ''})
+   current['instructions'].append({'line':n,'va':im.group(1).upper(),'bytes':im.group(2).upper(),'mnemonic':mnemonic,'operands':operands,'comment':line.split(';',1)[1].strip() if ';' in line else ''})
   if line.strip()=='End Sub' or line.strip()=='End Function': current=None
  rows=[]; branch_refs=[]
  for proc in procs:
@@ -31,9 +31,23 @@ def main():
    idx=ins.index(x); prior=ins[idx-1] if idx else None
    mode=(prior['operands'].strip().rstrip('hH').upper() if prior and prior['mnemonic']=='push' else 'unresolved')
    resume_modes.append({'site':x['va'],'prior_push':mode})
-  rows.append({'procedure':proc['name'],'entry':proc['entry'],'instruction_count':len(ins),'exception_handler_registration_count':len(excepts),'onerror_registration_count':len(on),'onerror_sites':','.join(x['va'] for x in on),'resume_call_count':len(resume),'resume_sites_and_modes':';'.join(x['site']+':'+x['prior_push'] for x in resume_modes),'hresult_check_count':len(hr),'hresult_check_first':hr[0]['va'] if hr else '', 'vba_end_count':len(end)})
+  def operand_address(x, pattern):
+   m=re.search(pattern,x['operands'],re.I)
+   return m.group(1).upper() if m else 'unresolved'
+  except_targets=[operand_address(x,r'([0-9A-F]{8})h?') for x in excepts]
+  onerror_slots=[operand_address(x,r'\[([0-9A-F]{8})h?\]') for x in on]
+  resume_slots=[operand_address(x,r'\[([0-9A-F]{8})h?\]') for x in resume]
+  rows.append({'procedure':proc['name'],'entry':proc['entry'],'instruction_count':len(ins),
+   'exception_handler_registration_count':len(excepts),'exception_handler_sites':','.join(x['va'] for x in excepts),
+   'exception_handler_targets':','.join(except_targets),'onerror_registration_count':len(on),
+   'onerror_sites':','.join(x['va'] for x in on),'onerror_iat_slots':','.join(onerror_slots),
+   'resume_call_count':len(resume),'resume_sites_and_modes':';'.join(x['site']+':'+x['prior_push'] for x in resume_modes),
+   'resume_iat_slots':';'.join(resume_slots),'hresult_check_count':len(hr),
+   'hresult_check_first':hr[0]['va'] if hr else '', 'vba_end_count':len(end)})
  assert len([r for r in rows if r['onerror_registration_count']])==7
- assert all(r['onerror_registration_count']==1 and r['resume_call_count']==2 for r in rows if r['onerror_registration_count'])
+ assert all(r['exception_handler_registration_count']==1 and r['exception_handler_targets']=='0040C696' for r in rows)
+ assert all(r['onerror_registration_count']==1 and r['onerror_iat_slots']=='004010F8' and r['resume_call_count']==2 for r in rows)
+ assert all(r['resume_iat_slots']=='0040107C;0040107C' for r in rows)
  assert all(set(x['prior_push'] for x in [{'prior_push':s.split(':',1)[1]} for s in r['resume_sites_and_modes'].split(';')])=={'FFFFFFFE','FFFFFFFF'} for r in rows if r['onerror_registration_count'])
  out=a.out.resolve(); out.mkdir(parents=True,exist_ok=False)
  with (out/'procedure-error-flow.csv').open('w',newline='',encoding='utf-8') as f:
@@ -47,6 +61,6 @@ def main():
  assert by_va['0048CF47']['operands']=='0048D0D7h' and by_va['0048CF54']['operands']=='0048D0E8h' and by_va['0048CF5A']['operands']=='0048D0F7h'
  assert by_va['0048D0DE']['operands']=='FFFFFFFEh' and by_va['0048D0EF']['operands']=='FFFFFFFFh'
  control_slice={'opaque_callee_call_site':'0048CF0D','opaque_callee_target':'004D89D0','opaque_return_value_register':'EAX','return_value_storage_chain':['0048CF12: var_1A0 = EAX','0048CF2B: EAX = var_1A0','0048CF31: var_2D0 = EAX'],'branch_discriminators':[{'compare_site':'0048CF37','comparison':'var_2D0 == 3','branch_site':'0048CF3E','branch_target':'0048CF64'},{'compare_site':'0048CF40','comparison':'var_2D0 == 4','branch_site':'0048CF47','branch_target':'0048D0D7'},{'compare_site':'0048CF4D','comparison':'var_2D0 == 5','branch_site':'0048CF54','branch_target':'0048D0E8'}],'resume_paths':[{'entry':'0048D0D7','push_site':'0048D0DE','opaque_mode':'FFFFFFFE','resume_call':'0048D0E0'},{'entry':'0048D0E8','push_site':'0048D0EF','opaque_mode':'FFFFFFFF','resume_call':'0048D0F1'}],'default_exit_jump':'0048D0F7','interpretation':'Opaque callee result controls branch selection; numeric discriminators and Resume arguments are recorded as raw control-flow values only. No meaning is assigned to the callee or values.'}
- summary={'status':'PASS_BASSENHAMES_ERROR_FLOW_STRUCTURE','semantic_status':'STRUCTURAL_ONLY_NO_AUTHORIZATION_OR_VARIANT_VALUES','main_control_flow_slice':control_slice,'source':{'size':len(raw),'sha256':digest,'line_count':len(lines)},'procedure_count':len(rows),'procedures_with_vb_onerror':sum(r['onerror_registration_count']>0 for r in rows),'procedures_with_two_resume_modes':sum(r['resume_call_count']==2 for r in rows),'total_onerror_registrations':sum(r['onerror_registration_count'] for r in rows),'total_resume_calls':sum(r['resume_call_count'] for r in rows),'total_hresult_checks':sum(r['hresult_check_count'] for r in rows),'total_vba_end_calls':sum(r['vba_end_count'] for r in rows),'branch_reference_count':len(branch_refs),'main_resume_entry_branch_refs':[x for x in branch_refs if x['target'] in ('0048D0D7','0048D0E8')],'main_proc0':next(r for r in rows if r['entry']=='00489B40'),'procedure_rows':rows,'scope':'Per-procedure static helper inventory; branch targets are recorded but no exception semantics or authorization payloads are inferred.'}
+ summary={'status':'PASS_BASSENHAMES_ERROR_FLOW_STRUCTURE','semantic_status':'STRUCTURAL_ONLY_NO_AUTHORIZATION_OR_VARIANT_VALUES','main_control_flow_slice':control_slice,'source':{'size':len(raw),'sha256':digest,'line_count':len(lines)},'procedure_count':len(rows),'procedures_with_vb_onerror':sum(r['onerror_registration_count']>0 for r in rows),'procedures_with_two_resume_modes':sum(r['resume_call_count']==2 for r in rows),'total_exception_handler_registrations':sum(r['exception_handler_registration_count'] for r in rows),'shared_exception_handler_targets':sorted({x for r in rows for x in r['exception_handler_targets'].split(',')}),'total_onerror_registrations':sum(r['onerror_registration_count'] for r in rows),'shared_onerror_iat_slots':sorted({x for r in rows for x in r['onerror_iat_slots'].split(',')}),'total_resume_calls':sum(r['resume_call_count'] for r in rows),'shared_resume_iat_slots':sorted({x for r in rows for x in r['resume_iat_slots'].split(';')}),'total_hresult_checks':sum(r['hresult_check_count'] for r in rows),'total_vba_end_calls':sum(r['vba_end_count'] for r in rows),'branch_reference_count':len(branch_refs),'main_resume_entry_branch_refs':[x for x in branch_refs if x['target'] in ('0048D0D7','0048D0E8')],'main_proc0':next(r for r in rows if r['entry']=='00489B40'),'procedure_rows':rows,'scope':'Per-procedure static helper inventory; branch targets are recorded but no exception semantics or authorization payloads are inferred.'}
  (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8'); print(json.dumps({k:v for k,v in summary.items() if k!='procedure_rows'},indent=2))
 if __name__=='__main__':main()
