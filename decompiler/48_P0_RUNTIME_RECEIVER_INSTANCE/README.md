@@ -62,3 +62,11 @@ The shared `+30h` field access is confirmed, but it does not establish object id
 2. Classify the repeated nine-DWORD pointer tables and their owning interface/class.
 3. Compare the candidate object bases using path-sensitive dataflow, including subobject adjustments.
 4. Preserve the conclusion as partial until an exact pointer-provenance chain proves identity or disjointness.
+
+## Repeated receiver pointer-record grouping
+
+A second byte-locked pass examined the 33 exact DWORD references to `660687A4` across the DLL's PE sections. Each reference is the fifth word in a repeated nine-DWORD executable-pointer record. The 33 records reduce to four exact sequences, with multiplicities 28, 2, 2 and 1. Every sequence shares the same three consecutive entries in slots 2–4: `6606873C`, `66068770`, and `660687A4`; the other six entries vary by group.
+
+The audit also found zero exact absolute references to the nine-DWORD record bases and zero raw relative `E8` callsite matches to the four owner entries (`66068653`, `6606873C`, `66068770`, `660687A4`). These absences are bounded byte-scan results, not proof that the records are unused: indirect dispatch, object-relative lookup, or other access patterns remain possible.
+
+`receiver_pointer_table_audit.py` reproduces the 33-record / four-sequence grouping, validates that all nine entries in each record point into executable sections, and emits `receiver-pointer-records.csv` plus `pointer-table-summary.json`. No COM vtable, class identity, interface identity, or receiver-instance equivalence is asserted. The same-instance question remains **unresolved**.
