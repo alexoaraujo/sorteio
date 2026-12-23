@@ -133,6 +133,72 @@ def validate_shared_opaque_dispatch_calls(evidence_dir):
     assert [x["call_site"] for x in rows]==expected_sites
     assert len(rows)==7
     assert all([b["discriminator"] for b in x["discriminator_branches"]]==[3,4,5] for x in rows)
+
+    with (evidence_dir/"procedure-error-flow.csv").open(encoding="utf-8",newline="") as f:
+        error_rows={row["entry"]:row for row in csv.DictReader(f)}
+    proc_by_entry={proc["entry"]:proc for proc in procedures}
+    for row in rows:
+        proc=proc_by_entry[row["procedure_entry"]]
+        instructions=proc["instructions"]
+        address_index={item["site"]:i for i,item in enumerate(instructions)}
+        resume_pairs=[
+            (site,mode)
+            for site,mode in (part.split(":",1) for part in error_rows[row["procedure_entry"]]["resume_sites_and_modes"].split(";"))
+        ]
+        resume_fe=next(site for site,mode in resume_pairs if mode=="FFFFFFFE")
+        resume_ff=next(site for site,mode in resume_pairs if mode=="FFFFFFFF")
+
+        def reaches(start,end):
+            if start not in address_index or end not in address_index:
+                return False
+            pending=[address_index[start]]
+            visited=set(pending)
+            while pending:
+                index=pending.pop()
+                if index==address_index[end]:
+                    return True
+                item=instructions[index]
+                successors=[]
+                if item["mnemonic"]=="jmp":
+                    match=re.fullmatch(r"([0-9A-F]{8})h?",item["operands"],re.I)
+                    if match and match.group(1).upper() in address_index:
+                        successors.append(address_index[match.group(1).upper()])
+                elif item["mnemonic"].startswith("j"):
+                    match=re.fullmatch(r"([0-9A-F]{8})h?",item["operands"],re.I)
+                    if match and match.group(1).upper() in address_index:
+                        successors.append(address_index[match.group(1).upper()])
+                    if index+1<len(instructions):
+                        successors.append(index+1)
+                elif not item["mnemonic"].startswith("ret") and index+1<len(instructions):
+                    successors.append(index+1)
+                for successor in successors:
+                    if successor not in visited:
+                        visited.add(successor)
+                        pending.append(successor)
+            return False
+
+        target_fe=row["discriminator_branches"][1]["branch_target"]
+        target_ff=row["discriminator_branches"][2]["branch_target"]
+        reachability={
+            "discriminator_4_to_FFFFFFFE_resume":reaches(target_fe,resume_fe),
+            "discriminator_4_to_FFFFFFFF_resume":reaches(target_fe,resume_ff),
+            "discriminator_5_to_FFFFFFFE_resume":reaches(target_ff,resume_fe),
+            "discriminator_5_to_FFFFFFFF_resume":reaches(target_ff,resume_ff)
+        }
+        assert reachability=={
+            "discriminator_4_to_FFFFFFFE_resume":True,
+            "discriminator_4_to_FFFFFFFF_resume":False,
+            "discriminator_5_to_FFFFFFFE_resume":False,
+            "discriminator_5_to_FFFFFFFF_resume":True
+        }, f"Resume path isolation failed in {row['procedure']}: {reachability}"
+        row["resume_path_validation"]={
+            "discriminator_4_target":target_fe,
+            "resume_FFFFFFFE_call":resume_fe,
+            "discriminator_5_target":target_ff,
+            "resume_FFFFFFFF_call":resume_ff,
+            "direct_cfg_reachability":reachability
+        }
+
     return {
         "status":"PASS_SHARED_OPAQUE_DISPATCH_CALL_SKELETON",
         "call_count":len(rows),
