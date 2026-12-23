@@ -37,6 +37,119 @@ def validate_recovered_callee(evidence_dir):
   'limits':'Validates the committed recovered disassembly listing only; does not reanalyze the original binary or infer argument semantics.'
 }
 
+
+def validate_shared_opaque_dispatch_calls(evidence_dir):
+    """Check only the repeated call/return/branch skeleton in the recovered listing."""
+    recovered=evidence_dir.parent/'02_CODIGO_RECUPERADO'/'basSenhaMes.bas'
+    lines=recovered.read_bytes().decode('cp1252',errors='replace').splitlines()
+    proc_re=re.compile(r"^\s*Private Sub (Proc_8_\d+_[0-9A-F]+)\(\).*?'([0-9A-F]{6,8})",re.I)
+    ins_re=re.compile(r"^\s*loc_([0-9A-F]{8}):\s+[0-9A-F]+\s+(.+?)\s*$",re.I)
+    procedures=[]
+    current=None
+    for line in lines:
+        pm=proc_re.match(line)
+        if pm:
+            current={"name":pm.group(1),"entry":pm.group(2).upper().zfill(8),"instructions":[]}
+            procedures.append(current)
+        if current is not None:
+            im=ins_re.match(line)
+            if im:
+                raw=im.group(2).split(';',1)[0].strip()
+                parts=raw.split(None,1)
+                current["instructions"].append({
+                    "site":im.group(1).upper(),
+                    "mnemonic":parts[0].lower(),
+                    "operands":parts[1].strip() if len(parts)>1 else ""
+                })
+            if line.strip() in ("End Sub","End Function"):
+                current=None
+
+    expected_sites=["0048CF0D","0048D4BF","0048DB3E","0048F158","0048F5DE","0048FC10","0049005B"]
+    rows=[]
+    for proc in procedures:
+        ins=proc["instructions"]
+        calls=[i for i,x in enumerate(ins) if x["mnemonic"]=="call" and re.fullmatch(r"004D89D0h?",x["operands"],re.I)]
+        if not calls:
+            continue
+        assert len(calls)==1, f"expected one 004D89D0 call in {proc['name']}"
+        ci=calls[0]
+        assert ci>=4
+        args=ins[ci-4:ci]
+        assert [x["mnemonic"] for x in args]==["lea","push","lea","push"]
+        assert args[0]["operands"].startswith(("edx,","eax,","ecx,"))
+        assert args[1]["operands"] in ("edx","eax","ecx")
+        assert args[2]["operands"].startswith(("edx,","eax,","ecx,"))
+        assert args[3]["operands"] in ("edx","eax","ecx")
+
+        after=ins[ci+1:]
+        result_index=next((i for i,x in enumerate(after)
+            if x["mnemonic"]=="mov" and re.search(r",\s*eax$",x["operands"],re.I)),None)
+        assert result_index==0, f"EAX result not stored immediately in {proc['name']}"
+        free_index=next((i for i,x in enumerate(after)
+            if x["mnemonic"]=="call" and re.search(r"\[004012C8h?\]",x["operands"],re.I)),None)
+        assert free_index is not None and free_index>result_index
+        assert any(x["mnemonic"]=="push" and re.fullmatch(r"00000002h?",x["operands"],re.I)
+            for x in after[result_index+1:free_index])
+        assert any(x["mnemonic"]=="add" and re.fullmatch(r"esp,\s*0000000Ch?",x["operands"],re.I)
+            for x in after[free_index+1:])
+
+        comparisons=[]
+        for i,x in enumerate(after[free_index+1:],start=free_index+1):
+            m=re.fullmatch(r"(var_[0-9A-F]+),\s*0000000([345])h?",x["operands"],re.I) if x["mnemonic"]=="cmp" else None
+            if m:
+                comparisons.append((i,m.group(1).lower(),int(m.group(2))))
+                if len(comparisons)==3:
+                    break
+        assert [x[2] for x in comparisons]==[3,4,5], f"unexpected discriminator sequence in {proc['name']}"
+        assert len({x[1] for x in comparisons})==1, f"comparison local differs in {proc['name']}"
+        branches=[]
+        for index,local,value in comparisons:
+            assert index+1<len(after) and after[index+1]["mnemonic"]=="jz"
+            branches.append({
+                "discriminator":value,
+                "compare_site":after[index]["site"],
+                "branch_site":after[index+1]["site"],
+                "branch_target":after[index+1]["operands"].upper().removesuffix("H")
+            })
+        last_branch_index=comparisons[-1][0]+1
+        default=next((x for x in after[last_branch_index+1:] if x["mnemonic"]=="jmp"),None)
+        assert default is not None
+        rows.append({
+            "procedure":proc["name"],
+            "procedure_entry":proc["entry"],
+            "call_site":ins[ci]["site"],
+            "callee_target":"004D89D0",
+            "argument_push_count":2,
+            "return_register":"EAX",
+            "result_store_site":after[0]["site"],
+            "string_cleanup_call_site":after[free_index]["site"],
+            "string_cleanup_helper":"__vbaFreeStrList",
+            "discriminator_branches":branches,
+            "default_jump_site":default["site"],
+            "default_jump_target":default["operands"].upper().removesuffix("H")
+        })
+
+    rows.sort(key=lambda x:int(x["call_site"],16))
+    assert [x["call_site"] for x in rows]==expected_sites
+    assert len(rows)==7
+    assert all([b["discriminator"] for b in x["discriminator_branches"]]==[3,4,5] for x in rows)
+    return {
+        "status":"PASS_SHARED_OPAQUE_DISPATCH_CALL_SKELETON",
+        "call_count":len(rows),
+        "callee_target":"004D89D0",
+        "procedures":rows,
+        "common_shape":{
+            "arguments":"two stack-pushed local string addresses; string values are not extracted",
+            "return":"EAX stored to a local before string cleanup",
+            "cleanup":"__vbaFreeStrList with count 2",
+            "control_flow":"same raw discriminator sequence 3, 4, 5; per-procedure branch destinations preserved"
+        },
+        "semantic_status":"STRUCTURAL_ONLY_CALLEE_AND_DISCRIMINATOR_MEANINGS_UNRESOLVED",
+        "authorization_values_extracted":False,
+        "credential_logic_reconstructed":False,
+        "limits":"Validates the committed recovered disassembly only. It does not identify the callee implementation, decode string contents, infer the meanings of return discriminators, or reproduce the uncommitted low-level dump."
+    }
+
 def main():
  ap=argparse.ArgumentParser(); ap.add_argument('--evidence-dir',required=True,type=pathlib.Path); ap.add_argument('--out',required=True,type=pathlib.Path); a=ap.parse_args()
  summary=json.loads((a.evidence_dir/'error-flow-summary.json').read_text(encoding='utf-8'))
@@ -66,6 +179,7 @@ def main():
  assert [(x['push_site'],x['opaque_mode'],x['resume_call']) for x in flow['resume_paths']]==[('0048D0DE','FFFFFFFE','0048D0E0'),('0048D0EF','FFFFFFFF','0048D0F1')]
  assert flow['default_exit_jump']=='0048D0F7'
  recovered_callee=validate_recovered_callee(a.evidence_dir)
- report={'status':'PASS_VERSIONED_ERROR_FLOW_EVIDENCE_INTEGRITY','recovered_callee':recovered_callee,'source_reanalysis_performed':False,'procedure_rows':len(rows),'exception_handler_registrations':7,'shared_exception_handler_targets':['0040C696'],'onerror_registrations':7,'shared_onerror_iat_slots':['004010F8'],'resume_calls':14,'shared_resume_iat_slots':['0040107C'],'hresult_checks':79,'vba_end_calls':1,'source_sha256':summary['source']['sha256'],'limits':'Validates committed evidence only; original low-level source dump is not in the repository and this job does not reproduce the source analysis.'}
+ shared_dispatch=validate_shared_opaque_dispatch_calls(a.evidence_dir)
+ report={'status':'PASS_VERSIONED_ERROR_FLOW_EVIDENCE_INTEGRITY','recovered_callee':recovered_callee,'shared_opaque_dispatch':shared_dispatch,'source_reanalysis_performed':False,'procedure_rows':len(rows),'exception_handler_registrations':7,'shared_exception_handler_targets':['0040C696'],'onerror_registrations':7,'shared_onerror_iat_slots':['004010F8'],'resume_calls':14,'shared_resume_iat_slots':['0040107C'],'hresult_checks':79,'vba_end_calls':1,'source_sha256':summary['source']['sha256'],'limits':'Validates committed evidence only; original low-level source dump is not in the repository and this job does not reproduce the source analysis.'}
  a.out.mkdir(parents=True,exist_ok=False); (a.out/'validation.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8'); print(json.dumps(report,indent=2))
 if __name__=='__main__': main()
