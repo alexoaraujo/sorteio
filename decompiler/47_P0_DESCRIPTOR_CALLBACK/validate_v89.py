@@ -56,6 +56,8 @@ def main():
         owners = []
         for candidate in candidates:
             start = candidate["entry"]
+            if start >= site:
+                continue
             cfg = v37.bounded_cfg_listing(
                 image, start, site + 5, stop_at=site, instruction_budget=4096
             )
