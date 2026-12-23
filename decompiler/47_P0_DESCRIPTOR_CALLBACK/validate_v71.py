@@ -107,7 +107,7 @@ def main():
         ),
     }
     (out / "report_v71.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_DESCRIPTOR_A0_WRITER_CORRELATION_V71 " + json.dumps(
         report["descriptor_a0_writer_correlation_v71"], sort_keys=True
