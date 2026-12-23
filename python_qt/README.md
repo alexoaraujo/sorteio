@@ -128,3 +128,5 @@ O coordenador constrói e valida `DrawCommand` antes de entrar no tratamento de 
 ### Publicação visual após confirmação do sorteio
 
 `qt/sorteio_draw_controller.py` conecta o caso de uso do `RoundCoordinator` à superfície Qt sem acessar o repositório diretamente. O método `draw()` delega a execução ao coordenador, exige um `DrawResult` e só então marca a bola no painel. Exceções de validação, autorização ou infraestrutura são propagadas sem alteração visual. Isso fecha uma fronteira de apresentação testável, mas não liga timers, não implementa o algoritmo RNG e não substitui a confirmação ADO/SQL. O teste `tests/test_sorteio_draw_controller.py` verifica ordem de publicação, falha sem mutação e rejeição de retorno incompatível; foi incluído no job Qt offscreen.
+
+Os testes do controlador também percorrem o `RoundCoordinator` real com relógio, autorização e repositório fakes: confirmam que o painel só marca a bola após o retorno bem-sucedido do caso de uso e permanece inalterado quando a operação ADO simulada falha. Esses testes são de integração em memória; não substituem SQL Server ou o provider ADO.
