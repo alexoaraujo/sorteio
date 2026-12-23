@@ -91,3 +91,50 @@ Depois da integração e da primeira publicação deste relatório:
 - Commit `5e5426cc1e3f7f4616ee68a887259c8461a606ad): adição da proposta `decompiler/11_SQL/PROPOSTA_CONTRATO_PERSISTENCIA_PYTHON_R1.md`, que formaliza requisitos candidatos sem atribuí-los ao legado.
 
 HEAD atual de `decompiler` no momento desta atualização: `5e5426cc1e3f7f4616ee68a887259c8461a606ad`. O run de 30 testes valida o commit de código `2e994b8`; o commit posterior contém apenas documentação.
+
+
+## 10. Execução técnica posterior — proveniência e persistência
+
+### 10.1 Lacuna histórica MSVBVM60
+
+A inspeção do log original de [run 49289183316](https://github.com/alexoaraujo/sorteio/actions/runs/49289183316), job `151651998222`, confirmou:
+- contracts publicado: artifact `16753225635`;
+- disassembly publicado: artifact `16752856066`;
+- etapa `batch_disassembly.py --phase decompilation` iniciada em `2026-12-14T12:46:54Z`;
+- em `12:51:14Z`, exit code 143 e mensagem de shutdown signal recebido pelo runner; processos `java` e `decompile` encerrados;
+- nenhum ZIP de decompilation publicado naquele run.
+
+O log não estabelece a causa raiz nem prova cancelamento manual. A lacuna histórica está detalhada em [LACUNA_CUSTODIA_HISTORICA_MSVBVM60_DECOMPILATION.md](LACUNA_CUSTODIA_HISTORICA_MSVBVM60_DECOMPILATION.md). Não se deve preencher o artefato histórico com um arquivo reconstruído posteriormente.
+
+### 10.2 Nova instrumentação Ghidra para 6605B680
+
+`decompiler/18_MSVBVM60_RECOVERY/RuntimeIndex.java` foi ampliado para exportar:
+- função exatamente iniciada em `6605B680`, se reconhecida;
+- função proprietária que contém o endereço;
+- limites e tamanho do corpo;
+- referências estáticas recebidas;
+- últimas 160 instruções do owner até o alvo, com bytes, texto e fluxos.
+
+A instrumentação foi incluída nos runs [51245555858](https://github.com/alexoaraujo/sorteio/actions/runs/51245555858) e [51245589707](https://github.com/alexoaraujo/sorteio/actions/runs/51245589707). Na redação deste addendum, os jobs de projeto ainda estavam em execução; nenhum resultado de owner/stack foi promovido. O objetivo é obter evidência Ghidra complementar, não substituir a análise byte-backed v81/v84.
+
+### 10.3 SQL Server descartável
+
+O run [51246455875](https://github.com/alexoaraujo/sorteio/actions/runs/51246455875) passou com **11/11 testes** em SQL Server 2022 Developer descartável:
+- seis caracterizações do SQL legado, incluindo cancelamento repetido, reuso de ordinal, rollback em transação ambiente e erro pós-INSERT com efeitos já persistidos;
+- cinco testes do contrato-alvo sintético, cobrindo replay, colisão de payload, rollback, alocação concorrente e recuperação após resposta perdida.
+
+O teste de erro pós-INSERT confirma que a chamada pode retornar erro com os efeitos já persistidos no cenário autocommit. Isso reforça a necessidade de idempotência por comando no novo adaptador.
+
+### 10.4 Protocol v2
+
+`decompiler/python_qt/ports.py` agora define `CommandContext`, `OperationReceipt` e `VersionedRoundRepository` sem substituir o Protocol v1 nem alegar implementação concreta. O run [51246566694](https://github.com/alexoaraujo/sorteio/actions/runs/51246566694) passou com **34 testes Python/Qt**.
+
+Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_PERSISTENCIA_SQLSERVER_R2.md).
+
+## 11. Pendências após esta execução
+
+1. Aguardar e ler os artefatos dos runs Ghidra; confirmar se há owner reconhecido para `6605B680` e se as instruções anteriores explicam o frame. Se não houver, registrar explicitamente que a entrada permanece indireta/desconhecida.
+2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
+3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
+4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
+5. Manter equivalência diferencial não certificada até existir oráculo original autorizado e snapshots comparáveis.
