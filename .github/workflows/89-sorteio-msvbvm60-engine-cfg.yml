@@ -1,6 +1,11 @@
 name: Sorteio MSVBVM60 engine entry and opcode dispatch
 on:
   workflow_dispatch:
+  push:
+    branches: [work/msvbvm60-engine-cfg-20261223]
+    paths:
+      - 'decompiler/49_MSVBVM60_ENGINE_CFG/**'
+      - '.github/workflows/89-sorteio-msvbvm60-engine-cfg.yml'
   pull_request:
     branches: [decompiler]
     paths:
