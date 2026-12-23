@@ -48,3 +48,10 @@ A validação do protótipo Qt headless está concluída para esse commit. Ela n
 ## Limites
 
 Esta etapa valida apenas ciclo de vida da interface com texto sintético. Não implementa, calcula, testa ou revela qualquer mecanismo de autorização mensal. Nenhum executável ou componente binário legado foi executado ou alterado.
+## Revalidação no HEAD atual da PR
+
+Após novas alterações na branch, o workflow `Python Qt prototype static tests` foi executado novamente no HEAD `956573c4c6b5b73d2b77373d2f1d4595ae10f4dd`. O run `51241591569` concluiu com `success`; o job `unit-tests` confirmou instalação das bibliotecas Qt, compilação Python e execução de 22 testes (`Ran 22 tests in 0.295s`). Os três testes de `test_senha_mes_dialog` aparecem individualmente como `ok` no log.
+
+Run: https://github.com/alexoaraujo/sorteio/actions/runs/51241591569
+
+Esta revalidação confirma o protótipo no HEAD citado; não altera os limites de escopo nem constitui equivalência funcional com o VB6.
