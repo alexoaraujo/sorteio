@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Verify PE HIGHLOW relocations for all DWORD slots around 660687A4."""
 import argparse
 import collections
@@ -114,6 +114,93 @@ def main():
         expected = {x["field_va"] for x in occurrence_fields if x["field_class"] != "ZERO_NULL_SLOT"}
         assert listed == expected
 
+    # Group the exact 52-byte contexts into deterministic 13-DWORD templates.
+    template_groups = collections.defaultdict(list)
+    all_slot_vectors = []
+    for occurrence in context["occurrences"]:
+        raw_context = bytes.fromhex(occurrence["context_hex"])
+        values = [struct.unpack_from("<I", raw_context, offset)[0]
+                  for offset in range(0, len(raw_context), 4)]
+        assert len(values) == 13
+        all_slot_vectors.append(values)
+        template_groups[occurrence["context_hex"]].append(occurrence)
+
+    common_slot_indices = [
+        index for index in range(13)
+        if len({values[index] for values in all_slot_vectors}) == 1
+    ]
+    variable_slot_indices = [index for index in range(13) if index not in common_slot_indices]
+    assert common_slot_indices == [0, 4, 5, 6, 10]
+    assert variable_slot_indices == [1, 2, 3, 7, 8, 9, 11, 12]
+
+    context_templates = []
+    ordered_templates = sorted(
+        template_groups.items(),
+        key=lambda item: (-len(item[1]), item[0]),
+    )
+    template_frequencies = [len(items) for _, items in ordered_templates]
+    assert template_frequencies == [28, 2, 2, 1]
+    for template_index, (context_hex, items) in enumerate(ordered_templates, 1):
+        representative = items[0]
+        raw_context = bytes.fromhex(context_hex)
+        context_start = int(representative["context_start"], 16)
+        values = [struct.unpack_from("<I", raw_context, offset)[0]
+                  for offset in range(0, len(raw_context), 4)]
+        candidate_by_field = {
+            row["field_va"]: row
+            for row in representative["neighboring_executable_address_candidates"]
+        }
+        slots = []
+        for slot_index, value in enumerate(values):
+            offset = slot_index * 4
+            field_va = context_start + offset
+            candidate = candidate_by_field.get(f"{field_va:08X}")
+            destination_section = next((sec for sec in sections
+                if sec["executable"] and sec["va"] <= value < sec["va"] + sec["raw_size"]), None)
+            if slot_index == 0:
+                field_role = "ZERO_NULL_SLOT"
+            elif slot_index == 6:
+                field_role = "MATCHED_TARGET_CODE_ADDRESS"
+            else:
+                field_role = "NEIGHBORING_CODE_ADDRESS"
+            slots.append({
+                "slot_index": slot_index,
+                "context_offset": offset,
+                "field_va": f"{field_va:08X}",
+                "value": f"{value:08X}",
+                "field_role": field_role,
+                "relocation_type": relocations.get(field_va - IMAGE_BASE),
+                "destination_section": destination_section["name"] if destination_section else None,
+                "first_instruction": candidate.get("first_instruction") if candidate else None,
+            })
+        context_templates.append({
+            "template_id": f"T{template_index}",
+            "occurrence_count": len(items),
+            "sites": [item["site"] for item in items],
+            "context_start_values": [item["context_start"] for item in items],
+            "slot_values": [f"{value:08X}" for value in values],
+            "slots": slots,
+        })
+
+    slot_value_profile = []
+    for slot_index in range(13):
+        counts = collections.Counter(values[slot_index] for values in all_slot_vectors)
+        slot_value_profile.append({
+            "slot_index": slot_index,
+            "unique_value_count": len(counts),
+            "values": [
+                {"value": f"{value:08X}", "occurrence_count": count}
+                for value, count in sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+            ],
+        })
+
+    site_raw_reference_count = sum(data.count(struct.pack("<I", int(item["site"], 16)))
+                                   for item in context["occurrences"])
+    context_start_raw_reference_count = sum(data.count(struct.pack("<I", int(item["context_start"], 16)))
+                                            for item in context["occurrences"])
+    assert site_raw_reference_count == 0
+    assert context_start_raw_reference_count == 0
+
     highlow_matches = sum(x["relocation_type"] == HIGHLOW for x in match_rows)
     highlow_neighbors = sum(x["relocation_type"] == HIGHLOW for x in field_rows)
     executable_destinations = sum(x["destination_is_executable_raw_backed"] for x in field_rows)
@@ -150,6 +237,18 @@ def main():
             {"value": value, "field_observations": count}
             for value, count in sorted(destination_counts.items(), key=lambda x: (-x[1], x[0]))
         ],
+        "context_template_count": len(context_templates),
+        "context_template_frequencies": template_frequencies,
+        "common_slot_indices": common_slot_indices,
+        "variable_slot_indices": variable_slot_indices,
+        "slot_value_profile": slot_value_profile,
+        "context_templates": context_templates,
+        "exact_raw_dword_reference_scan": {
+            "scope": "full original DLL byte array",
+            "site_va_reference_count": site_raw_reference_count,
+            "context_start_va_reference_count": context_start_raw_reference_count,
+            "interpretation": "No exact literal DWORD references to the 33 matched field VAs or 33 context-start VAs were found; derived-base and relative references are not excluded.",
+        },
         "matched_fields": match_rows,
         "neighboring_fields": field_rows,
         "interpretation": [
@@ -171,6 +270,10 @@ def main():
         "zero_null_slots": zero_unrelocated_fields,
         "total_highlow_code_address_fields": highlow_matches + highlow_neighbors,
         "unique_nonzero_neighboring_destination_values": report["unique_nonzero_neighboring_destination_values"],
+        "context_template_frequencies": template_frequencies,
+        "common_slot_indices": common_slot_indices,
+        "variable_slot_indices": variable_slot_indices,
+        "exact_site_and_context_start_raw_references": [site_raw_reference_count, context_start_raw_reference_count],
     }, indent=2))
 
 
