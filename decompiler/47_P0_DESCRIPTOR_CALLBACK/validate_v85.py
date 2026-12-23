@@ -18,7 +18,7 @@ def stack_save_candidates(image, low, high):
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
     md.skipdata = True
     candidates = []
-    for section in v84.v83.v82.executable_sections(image):
+    for section in v84.v83.v82.v81.v80.v79.v78.v77.v76.v75.v74.v73.v72.v71.v70.v69.executable_sections(image):
         raw = section["raw"]
         start = section["va"]
         if start >= high or start + len(raw) <= low:
