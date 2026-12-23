@@ -8,7 +8,6 @@ from __future__ import annotations
 from copy import deepcopy
 import unittest
 
-from python_qt.ports import RoundRepository
 from python_qt.sorteio_domain import DrawCommand, DrawResult
 
 
