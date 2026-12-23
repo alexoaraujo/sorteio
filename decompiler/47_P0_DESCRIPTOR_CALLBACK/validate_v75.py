@@ -76,7 +76,7 @@ def main():
         "the initialization block and register state preceding the +A0 store."
     )
     (out / "report_v75.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_A0_CANDIDATE_INITIALIZATION_BLOCKS_V75 " + json.dumps(
         report["a0_candidate_initialization_blocks_v75"], sort_keys=True
