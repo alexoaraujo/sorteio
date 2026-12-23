@@ -33,7 +33,7 @@ def split_batches(source):
 
 def main():
     raw = SCHEMA.read_bytes()
-    git_blob_sha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\\x00" + raw).hexdigest()
+    git_blob_sha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
     schema_sha256 = hashlib.sha256(raw).hexdigest()
     if raw.startswith((bytes.fromhex("fffe"), bytes.fromhex("feff"))):
         source = raw.decode("utf-16")
