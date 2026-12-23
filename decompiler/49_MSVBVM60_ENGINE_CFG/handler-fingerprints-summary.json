@@ -3,10 +3,11 @@
   "semantic_status": "NO_OPCODE_SEMANTICS_ASSIGNED",
   "handler_count": 252,
   "unique_handler_targets": 252,
-  "direct_cfg_instruction_total": 3913,
-  "direct_call_site_total": 231,
+  "direct_cfg_instruction_total": 3787,
+  "direct_call_site_total": 221,
   "dispatch_edge_count_excluded": 53504,
   "dispatch_sites": 209,
+  "other_handler_entry_boundary_count": 10,
   "all_targets_have_rows": true,
   "source_graph_instruction_count": 2647,
   "scope": "Per-entry reachability over existing direct CFG edges; excludes all opcode-dispatch edges and does not follow calls. Shared instruction tails may appear in multiple handler rows."

@@ -1,8 +1,8 @@
 # MSVBVM60 ProcCallEngine / MethCallEngine static recovery
 
-Date: 2026-12-23  
-Branch: `work/msvbvm60-engine-cfg-20261223`  
-Audit script: `engine_cfg_audit.py`  
+Date: 2026-12-23
+Branch: `work/msvbvm60-engine-cfg-20261223`
+Audit script: `engine_cfg_audit.py`
 Dispatch map: `opcode-dispatch.csv`
 
 ## Source identity and method
@@ -94,8 +94,9 @@ A byte-independent follow-on audit now records a conservative per-entry structur
 
 - 252 rows for 252 unique handler targets.
 - Traversal stops at a different handler entry and reports that boundary separately; it does not silently attribute the peer handler's body to the current entry.
-- 3,913 per-entry reachable instruction visits (shared non-entry tails may be counted in multiple rows).
-- 231 direct call-site visits across those per-entry traversals (not unique interprocedural call targets).
+- 3,787 per-entry reachable instruction visits (shared non-entry tails may be counted in multiple rows).
+- 221 direct call-site visits across those per-entry traversals (not unique interprocedural call targets).
+- 10 boundaries at another handler entry are explicitly reported and excluded from the current handler traversal.
 - No opcode semantics or operand contracts are assigned.
 - `handler-fingerprints.py` regenerates `handler-fingerprints.csv` and `handler-fingerprints-summary.json` from the existing graph and handler preview JSON.
 
@@ -134,3 +135,8 @@ The first five indices are byte values loaded into AL after clearing EAX, so the
 The local exploratory table summary initially read 256 entries from `660FE930`, thereby interpreting 185 bytes beyond the table as data. That over-read is discarded and must not be used as evidence. The corrected audit is `dispatch_table_audit.py`; it emits `dispatch-table-audit.json` and a 1,351-row `dispatch-table-entries.csv`. CI uploads both as `sorteio-msvbvm60-dispatch-tables`.
 
 These six tables are address-level dispatch evidence only. The entries are not assigned opcode semantics, operand widths, or state reachability.
+
+
+### Regeneration consistency correction (2026-12-23)
+
+The versioned fingerprint CSV and summary were regenerated from the current handler_fingerprints.py implementation and the existing byte-locked graph/handler inputs. The previous checked-in summary (3,913 instruction visits / 231 call-site visits) did not match the current script's explicit stop-at-peer-handler boundary rule. The regenerated result is 3,787 visits / 221 call-site visits, with 10 peer-handler boundary encounters. Two independent runs produced byte-identical CSV and summary SHA-256 outputs. This corrects the generated structural inventory only; it does not add opcode semantics or function-boundary claims.
