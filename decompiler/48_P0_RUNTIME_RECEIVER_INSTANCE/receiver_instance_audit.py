@@ -116,6 +116,7 @@ def linear_window(img, start, end):
 def cfg_report(img, entry, span=0x180):
     result = own.structural_cfg(img, entry, [(entry, entry + span)], budget=4096)
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
     accesses = []
     listing = []
     for address, raw_hex in sorted(result["instructions"].items()):
