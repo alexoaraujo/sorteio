@@ -18,7 +18,7 @@ def stack_save_candidates(image, low, high):
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
     md.skipdata = True
     candidates = []
-    for section in v84.v83.v82.v81.v80.v79.v78.v77.v76.v75.v74.v73.v72.v71.v70.v69.executable_sections(image):
+    for section in v84.v83.v82.executable_sections(image):
         raw = section["raw"]
         start = section["va"]
         if start >= high or start + len(raw) <= low:
@@ -99,10 +99,6 @@ def main():
             audited.append(item)
 
     body = report["entry_and_stack_owner_recovery_6605B680_v84"]
-    target_pops = [
-        row for row in body["candidate_entry_cfgs"].get("6605B620", {}).get("instructions", [])
-        if row["mnemonic"] == "pop"
-    ]
     report["four_register_owner_hypothesis_v85"] = {
         "target": base.hx(TARGET),
         "search_window": {"low": base.hx(low), "high_exclusive": base.hx(TARGET)},
@@ -118,7 +114,6 @@ def main():
             "6605B74F: 5B POP EBX",
             "6605B750: C2 04 00 RET 4",
         ],
-        "target_epilogue_order_match": EXPECTED_POPS == ("edi", "esi", "ebp", "ebx"),
         "conclusion": (
             "A candidate is promoted only if its ordered four-register save sequence "
             "has a bounded CFG path reaching 6605B680. A byte-pattern match without "
