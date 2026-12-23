@@ -43,7 +43,7 @@ def validate_shared_opaque_dispatch_calls(evidence_dir):
     recovered=evidence_dir.parent/'02_CODIGO_RECUPERADO'/'basSenhaMes.bas'
     lines=recovered.read_bytes().decode('cp1252',errors='replace').splitlines()
     proc_re=re.compile(r"^\s*Private Sub (Proc_8_\d+_[0-9A-F]+)\(\).*?'([0-9A-F]{6,8})",re.I)
-    ins_re=re.compile(r"^\s*loc_([0-9A-F]{8}):\s+[0-9A-F]+\s+(.+?)\s*$",re.I)
+    ins_re=re.compile(r"^\s*loc_([0-9A-F]{8}):\s+(.+?)\s*$",re.I)
     procedures=[]
     current=None
     for line in lines:
