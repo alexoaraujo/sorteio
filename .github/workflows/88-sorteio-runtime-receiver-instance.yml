@@ -30,6 +30,14 @@ jobs:
         run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_instance_audit.py --out "$RUNNER_TEMP/receiver-instance"
       - name: Group repeated receiver pointer records
         run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_pointer_table_audit.py --input decompiler/sorteio_original/MSVBVM60.DLL --out "$RUNNER_TEMP/receiver-pointer-table"
+      - name: Scan original Sorteio.exe for cross-module pointer references
+        run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_cross_module_reference_audit.py --exe decompiler/sorteio_original/Sorteio.exe --pointer-summary decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/pointer-table-summary.json --out "$RUNNER_TEMP/receiver-cross-module"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-runtime-receiver-cross-module-xrefs
+          path: ${{ runner.temp }}/receiver-cross-module/
+          retention-days: 30
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: sorteio-runtime-receiver-pointer-records

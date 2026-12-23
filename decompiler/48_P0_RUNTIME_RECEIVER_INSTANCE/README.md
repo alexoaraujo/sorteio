@@ -76,3 +76,11 @@ Scope correction: the exact absolute-reference scan for the 33 nine-DWORD record
 ### PE relocation corroboration
 
 The pointer-record audit now parses the PE base-relocation directory and requires every one of the nine DWORD slots in every record to carry an `IMAGE_REL_BASED_HIGHLOW` relocation. All 33 records pass: 297/297 pointer slots are relocated. This independently corroborates that the records contain absolute code pointers rather than coincidental integer patterns. The result still does not prove that any record is a COM vtable or identify how a runtime object selects it.
+
+## Cross-module reference check in the exact original Sorteio.exe
+
+The original executable was extracted from the preserved `Sorteio.CAB` solely for static identification. Its size (909,312 bytes), SHA-256 (`73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`), and Git blob (`5019e05de395fb5f3878bb2cc6ec959b7fc03f49`) match the repository's versioned `decompiler/sorteio_original/Sorteio.exe`.
+
+A separate all-PE-section raw-DWORD scan of this exact EXE searched 54 unique DLL addresses: 33 record bases, 20 unique record function-pointer values, and four receiver owner entries. It found zero matches. This is bounded negative evidence: it does not exclude runtime-generated pointers, computed addresses, or references from other modules. It does mean the static executable does not directly embed any of these exact absolute DWORD values, so the table-selection path remains unresolved.
+
+Reproducer: `receiver_cross_module_reference_audit.py`; outputs: `cross-module-summary.json` and `sorteio-exe-cross-module-xrefs.csv`.
