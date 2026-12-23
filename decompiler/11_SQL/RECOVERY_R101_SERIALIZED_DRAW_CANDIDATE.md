@@ -50,3 +50,16 @@ The next SQL Server 2022 disposable run added a second, stronger fixture: two in
 Run `51362532788` passed. The first worker received application-lock result 0 and the second received 1 after waiting. Both legacy procedure outputs matched the no-winner fixture contract. Distinct balls 7 and 8 persisted as active `BolaNum` 1 and 2 (`[[1,1,1],[2,1,1]]`), and the card state was `[3,2]`. This demonstrates that the candidate wrapper serializes the actual versioned `sp_SORTEIO` writer in the disposable SQL Server 2022 schema.
 
 The wrapper is test-only: `sp_SORTEIO` was not changed. The versioned schema fixture does not install the original 31 triggers, so this is not yet a full trigger-side-effect integration proof. The SQL Server 2008 R2 SP3 run remains a primitive-level synthetic test; it did not invoke `sp_SORTEIO`. Artifact: `sorteio-full-dbBingo-schema-smoke`.
+
+
+## SQL Server 2008 R2 SP3 — unchanged legacy procedure wrapper
+
+A second Windows-authenticated test ran the actual versioned dbo.sp_SORTEIO procedure on SQL Server 2008 R2 SP3 (10.50.6220.0), inside a test-only outer transaction and per-round transaction-owned sp_getapplock. It used the authorized dbBingo test copy only; dbBingo_origem_2004 was never opened. The database had zero pre-existing rows in the fixture tables and zero user triggers.
+
+- Worker 1 acquired the lock immediately (return 0); worker 2 waited and acquired it afterward (return 1).
+- Both unchanged sp_SORTEIO calls returned the expected no-winner outputs.
+- Distinct balls 7 and 8 persisted as active BolaNum 1 and 2; card state was [3,2].
+- Cleanup returned zero remaining rows for the created Rodadas, Cartelas, Programacao, BolasRodada, IndiceBolas, Rodada_Jogadas, and GanhadoresRodada fixture rows.
+- DBCC CHECKDB(dbBingo) completed without reported errors; a follow-up catalog/count query confirmed all fixture tables empty and user triggers still zero.
+
+Reproducer: run_sql2008r2_legacy_sp_sorteio_applock_smoke.ps1. Evidence: sql2008r2-legacy-sp-sorteio-applock-smoke.json. The legacy procedure itself was not edited. The test copy has no original triggers, so trigger integration remains a separate outstanding validation.
