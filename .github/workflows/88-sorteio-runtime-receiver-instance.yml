@@ -23,6 +23,14 @@ jobs:
         run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
       - name: Audit receiver paths from original DLL bytes
         run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_instance_audit.py --out "$RUNNER_TEMP/receiver-instance"
+      - name: Group repeated receiver pointer records
+        run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_pointer_table_audit.py --input decompiler/sorteio_original/MSVBVM60.DLL --out "$RUNNER_TEMP/receiver-pointer-table"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-runtime-receiver-pointer-records
+          path: ${{ runner.temp }}/receiver-pointer-table/
+          retention-days: 30
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: sorteio-runtime-receiver-instance
