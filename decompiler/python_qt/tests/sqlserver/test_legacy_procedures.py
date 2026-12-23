@@ -306,7 +306,7 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
         self.assertEqual(self.scalar("SELECT Sorteado FROM dbo.Cartelas WHERE Cd_Cartela=100"), 0)
         self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.BolasRodada"), 0)
 
-    def test_autocommit_error_after_update_exposes_partial_persistence(self):
+    def test_autocommit_error_can_follow_persisted_draw(self):
         self.conn.cursor().execute("""
             CREATE TRIGGER dbo.trg_test_fail_insert ON dbo.BolasRodada
             AFTER INSERT AS
@@ -320,8 +320,10 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
                 self.execute_draw(7, connection=conn)
         finally:
             conn.close()
+        # RAISERROR in the AFTER INSERT trigger reaches the caller, but the
+        # autocommitted statement is already durable: retry outcome is ambiguous.
         self.assertEqual(self.scalar("SELECT Sorteado FROM dbo.Cartelas WHERE Cd_Cartela=100"), 1)
-        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.BolasRodada"), 0)
+        self.assertEqual(self.scalar("SELECT COUNT(*) FROM dbo.BolasRodada"), 1)
 
 
 
