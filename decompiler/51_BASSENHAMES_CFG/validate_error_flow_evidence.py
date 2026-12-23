@@ -306,6 +306,68 @@ def validate_recordset_receiver_calls(evidence_dir):
         "limits":"Proves the same recovered local receiver and vtable slots in the committed listing. It does not independently establish runtime COM identity or decode any Variant/field payload."
     }
 
+
+def validate_proc_8_4_call_abi(evidence_dir):
+    """Check the repeated stack-address argument shape at the eight direct callers."""
+    recovered=evidence_dir.parent/'02_CODIGO_RECUPERADO'/'basSenhaMes.bas'
+    lines=recovered.read_bytes().decode('cp1252',errors='replace').splitlines()
+    proc_re=re.compile(r"^\s*Private Sub (Proc_8_\d+_[0-9A-F]+)\(\).*?'([0-9A-F]{6,8})",re.I)
+    ins_re=re.compile(r"^\s*loc_([0-9A-F]{8}):\s+(.+?)\s*$",re.I)
+    current=None
+    procedures=[]
+    for line in lines:
+        pm=proc_re.match(line)
+        if pm:
+            current={"name":pm.group(1),"entry":pm.group(2).upper().zfill(8),"instructions":[]}
+            procedures.append(current)
+        if current is not None:
+            im=ins_re.match(line)
+            if im:
+                raw=im.group(2).split(";",1)[0].strip()
+                parts=raw.split(None,1)
+                current["instructions"].append({
+                    "site":im.group(1).upper(),
+                    "mnemonic":parts[0].lower(),
+                    "operands":parts[1].strip() if len(parts)>1 else ""
+                })
+            if line.strip() in ("End Sub","End Function"):
+                current=None
+
+    main=next(proc for proc in procedures if proc["entry"]=="00489B40")
+    instructions=main["instructions"]
+    by_site={row["site"]:i for i,row in enumerate(instructions)}
+    call_sites=["0048A7DB","0048A7FE","0048ADA9","0048B0AC","0048BBD6","0048BED9","0048C807","0048CB0A"]
+    results=[]
+    for site in call_sites:
+        assert site in by_site, f"missing Proc_8_4_48F4B0 caller {site}"
+        index=by_site[site]
+        assert instructions[index]["mnemonic"]=="call"
+        assert re.fullmatch(r"0048F4B0h?",instructions[index]["operands"],re.I)
+        args=instructions[index-6:index]
+        assert len(args)==6
+        assert [row["mnemonic"] for row in args]==["lea","push","lea","push","lea","push"]
+        for pair in range(0,6,2):
+            source=re.fullmatch(r"([a-z]+),\s*(var_[0-9A-F]+)",args[pair]["operands"],re.I)
+            pushed=re.fullmatch(r"([a-z]+)",args[pair+1]["operands"],re.I)
+            assert source and pushed and source.group(1).lower()==pushed.group(1).lower()
+        results.append({
+            "call_site":site,
+            "target":"0048F4B0",
+            "stack_argument_count":3,
+            "argument_form":"three addresses of caller-local slots",
+            "argument_values_decoded":False
+        })
+    return {
+        "status":"PASS_PROC_8_4_CALL_ABI_SHAPE",
+        "callee":"Proc_8_4_48F4B0",
+        "direct_caller_count":len(results),
+        "caller_sites":results,
+        "common_stack_shape":"three caller-local addresses pushed right-to-left",
+        "semantic_status":"STRUCTURAL_ONLY_ARGUMENT_TYPES_AND_MEANINGS_UNRESOLVED",
+        "authorization_values_extracted":False,
+        "limits":"Validates the recovered listing call-site shape only; it does not decode argument contents or infer the helper's business purpose."
+    }
+
 def main():
  ap=argparse.ArgumentParser(); ap.add_argument('--evidence-dir',required=True,type=pathlib.Path); ap.add_argument('--out',required=True,type=pathlib.Path); a=ap.parse_args()
  summary=json.loads((a.evidence_dir/'error-flow-summary.json').read_text(encoding='utf-8'))
@@ -337,6 +399,7 @@ def main():
  recovered_callee=validate_recovered_callee(a.evidence_dir)
  shared_dispatch=validate_shared_opaque_dispatch_calls(a.evidence_dir)
  recordset_receiver=validate_recordset_receiver_calls(a.evidence_dir)
- report={'status':'PASS_VERSIONED_ERROR_FLOW_EVIDENCE_INTEGRITY','recovered_callee':recovered_callee,'shared_opaque_dispatch':shared_dispatch,'recordset_receiver':recordset_receiver,'source_reanalysis_performed':False,'procedure_rows':len(rows),'exception_handler_registrations':7,'shared_exception_handler_targets':['0040C696'],'onerror_registrations':7,'shared_onerror_iat_slots':['004010F8'],'resume_calls':14,'shared_resume_iat_slots':['0040107C'],'hresult_checks':79,'vba_end_calls':1,'source_sha256':summary['source']['sha256'],'limits':'Validates committed evidence only; original low-level source dump is not in the repository and this job does not reproduce the source analysis.'}
+ proc_8_4_abi=validate_proc_8_4_call_abi(a.evidence_dir)
+ report={'status':'PASS_VERSIONED_ERROR_FLOW_EVIDENCE_INTEGRITY','recovered_callee':recovered_callee,'shared_opaque_dispatch':shared_dispatch,'recordset_receiver':recordset_receiver,'proc_8_4_call_abi':proc_8_4_abi,'source_reanalysis_performed':False,'procedure_rows':len(rows),'exception_handler_registrations':7,'shared_exception_handler_targets':['0040C696'],'onerror_registrations':7,'shared_onerror_iat_slots':['004010F8'],'resume_calls':14,'shared_resume_iat_slots':['0040107C'],'hresult_checks':79,'vba_end_calls':1,'source_sha256':summary['source']['sha256'],'limits':'Validates committed evidence only; original low-level source dump is not in the repository and this job does not reproduce the source analysis.'}
  a.out.mkdir(parents=True,exist_ok=False); (a.out/'validation.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8'); print(json.dumps(report,indent=2))
 if __name__=='__main__': main()
