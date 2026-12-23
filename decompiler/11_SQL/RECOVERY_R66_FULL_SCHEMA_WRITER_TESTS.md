@@ -49,6 +49,12 @@ A mesma bola foi cancelada uma vez.
 - `BolasRodada.Fl_Cancelada`: 0 → -1
 - Outputs: `Cd_Jogada=0`, `Qt_JogadoresParaBater=-1`, `FimRodada=0`
 
+A repetição do cancelamento foi caracterizada no run [51253723834](https://github.com/alexoaraujo/sorteio/actions/runs/51253723834), artefato [17628114394](https://github.com/alexoaraujo/sorteio/actions/runs/51253723834/artifacts/17628114394):
+- segunda chamada retorna SQL error `22003`, arithmetic overflow ao converter `-1` para `tinyint`;
+- estado permanece cancelado: `Sorteado=0`, `Qt_BolasLinha1=0`, `Fl_Cancelada=-1`.
+
+A repetição, portanto, não é um no-op idempotente: ela retorna erro, embora a falha não altere o estado após o primeiro cancelamento.
+
 ### 2.3 Linha — StatusRodada 10
 
 A fixture foi preparada para que a bola sintética completasse a quinta posição de uma linha.
