@@ -68,3 +68,19 @@ Implement the module as an explicit application service, keeping the old VB6/COM
 ## Safety and validation scope
 
 No legacy executable, VB6 code, COM component, or original database was executed or modified. This inventory documents recovered listing boundaries and previously validated structural evidence only. CI validation of the evidence bundle is not proof of runtime equivalence or complete functional reconstruction.
+
+
+## Addendum — integração primária com frmSenhaMes (2026-12-23)
+
+A recuperação posterior do artefato `frmSenhaMes.frm` (668 linhas; 35.783 bytes) e a leitura do projeto `Project.vbp` acrescentaram evidência que não estava disponível quando o inventário foi inicialmente escrito:
+
+- `Project.vbp` inclui explicitamente `Form=frmSenhaMes.frm`.
+- O designer confirma `txtSenha`, `cmdOK`, o campo público `Tentativa As Integer`, título e propriedades visuais.
+- `Form_Load` (`00490700`) atualiza a legenda conforme o contador público de apresentação.
+- `cmdOK_Click` (`004902C0`) lê `txtSenha.Text`, transfere a entrada para o slot global de passagem `004DC180` e executa `Unload Me`.
+- Em `Proc_8_2_48D730`, o listing x86 tem call-site de método de formulário em `0048D965`, slot `+02B0h`. O pseudocódigo independente identifica a chamada como `frmSenhaMes.Show 1` (modal).
+- O handler do botão recolhe a entrada; não executa a decisão de autorização. A decisão permanece no chamador/provedor externo e não é especificada aqui.
+
+Isso confirma uma ligação estática entre `Proc_8_2_48D730` e `frmSenhaMes`, mas não fecha todos os dispatches indiretos, comportamento de X/Esc, cancelamento, mapeamento de persistência ou equivalência runtime. Consulte `FORM_MODULE_PRIMARY_EVIDENCE.md` para a matriz detalhada.
+
+A validação CI do pacote de evidências não deve ser interpretada como teste de runtime nem como conclusão da reconstrução funcional.
