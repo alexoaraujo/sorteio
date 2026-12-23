@@ -356,11 +356,17 @@ def main():
     }
 
     owner_68653 = bounded_cfg_listing(img, 0x66068653, 0x66068660, stop_at=0x6606865B)
+    owner_6873C = bounded_cfg_listing(img, 0x6606873C, 0x6606874B, stop_at=0x66068746)
+    owner_68770 = bounded_cfg_listing(img, 0x66068770, 0x6606877F, stop_at=0x6606877A)
     owner_687A4 = bounded_cfg_listing(img, 0x660687A4, 0x660687B5, stop_at=0x660687B0)
-    require(owner_68653["reached_stop"] and owner_687A4["reached_stop"],
-            "two direct 66068595 caller owner CFGs")
+    require(all(cfg["reached_stop"] for cfg in (owner_68653, owner_6873C, owner_68770, owner_687A4)),
+            "all four direct 66068595 caller owner CFGs")
     for address, raw in (
         (0x66068655, "8b7c240c"), (0x66068659, "8b0f"), (0x6606865B, "e835ffffff"),
+        (0x6606873C, "8b442404"), (0x66068740, "56"), (0x66068741, "8d70ec"),
+        (0x66068744, "8bce"), (0x66068746, "e84afeffff"),
+        (0x66068770, "8b442404"), (0x66068774, "56"), (0x66068775, "8d70ec"),
+        (0x66068778, "8bce"), (0x6606877A, "e816feffff"),
         (0x660687A7, "8b4508"), (0x660687AB, "8d70ec"), (0x660687AE, "8bce"),
         (0x660687B0, "e8e0fdffff"),
     ):
@@ -382,16 +388,18 @@ def main():
             "cfg_instructions": owner_687A4["instructions"],
         },
         "66068746": {
-            "owner_entry": None,
-            "cfg_reaches_call": False,
-            "receiver_expression_candidate": "ECX = ([ESP+4] - 14h)",
-            "status": "owner entry and instruction boundaries unresolved",
+            "owner_entry": "6606873C",
+            "cfg_reaches_call": owner_6873C["reached_stop"],
+            "receiver_expression": "ECX = ([ESP+4] - 14h)",
+            "instruction_chain": ["6606873C mov EAX,[ESP+4]", "66068740 push ESI", "66068741 lea ESI,[EAX-14h]", "66068744 mov ECX,ESI"],
+            "cfg_instructions": owner_6873C["instructions"],
         },
         "6606877A": {
-            "owner_entry": None,
-            "cfg_reaches_call": False,
-            "receiver_expression_candidate": "ECX = ([ESP+4] - 14h)",
-            "status": "owner entry and instruction boundaries unresolved",
+            "owner_entry": "66068770",
+            "cfg_reaches_call": owner_68770["reached_stop"],
+            "receiver_expression": "ECX = ([ESP+4] - 14h)",
+            "instruction_chain": ["66068770 mov EAX,[ESP+4]", "66068774 push ESI", "66068775 lea ESI,[EAX-14h]", "66068778 mov ECX,ESI"],
+            "cfg_instructions": owner_68770["instructions"],
         },
     }
     callsite_windows = {
@@ -437,8 +445,8 @@ def main():
         "direct_callsite_windows": callsite_windows,
         "66068595_caller_owner_proofs": callsite_owner_proofs,
         "receiver_identity": {
-            "same_instance_660653AB_vs_66068595": False,
-            "reason": "The 660653AB path has a proven ESI source for ECX=this; the four 66068595 callsites still require per-caller reaching-definition and ownership analysis. Matching +30h layout is not instance identity.",
+            "same_instance_660653AB_vs_66068595": "UNRESOLVED",
+            "reason": "All four 66068595 caller entries and receiver expressions are now CFG-confirmed, but their incoming argument values have not been linked to the ESI source in the 66059C7D path. Matching +30h layout and shared pointer-table membership are not instance identity.",
         },
         "safety": "Static PE bytes only. No EXE/DLL/COM execution and no memory dump.",
     }
@@ -458,6 +466,7 @@ def main():
             name: item["field_30_accesses"] for name, item in target_cfgs.items()
         },
         "receiver_identity_confirmed": False,
+        "same_instance_status": "UNRESOLVED",
     }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report["receiver_identity"], indent=2))
 
