@@ -49,7 +49,7 @@ def main():
 
     sites = base.raw_call_xrefs(image, [TARGET]).get(base.hx(TARGET), [])
     low = max(0x66000000, TARGET - args.window)
-    candidates = pattern_candidates(image, low, TARGET)
+    candidates = pattern_candidates(image, low, TARGET)[:64]
     upstream = []
     for site_text in sites:
         site = int(site_text, 16)
