@@ -1,6 +1,11 @@
 name: Sorteio MSVBVM60 receiver instance comparison
 on:
   workflow_dispatch:
+  push:
+    branches: [work/runtime-receiver-instance-20261223]
+    paths:
+      - 'decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/**'
+      - '.github/workflows/88-sorteio-runtime-receiver-instance.yml'
   pull_request:
     branches: [decompiler]
     paths:

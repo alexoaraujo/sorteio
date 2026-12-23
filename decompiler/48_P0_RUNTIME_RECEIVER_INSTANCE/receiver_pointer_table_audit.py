@@ -43,7 +43,7 @@ def main():
  for vals,locs in groups.items():
   needle=struct.pack('<I',locs[0]-16); sites=[]
   for s in sections:
-   if not s['executable'] or not s['raw_size']: continue
+   if not s['raw_size']: continue
    raw=data[s['raw']:s['raw']+min(s['raw_size'],s['virtual_size'] or s['raw_size'])]; pos=0
    while (hit:=raw.find(needle,pos))>=0: sites.append(base+s['rva']+hit); pos=hit+1
   base_refs[locs[0]-16]=sorted(set(sites))
@@ -57,6 +57,6 @@ def main():
   row.update({f'slot_{i}':f'{v:08X}' for i,v in enumerate(vals)}); rows.append(row)
  with (out/'receiver-pointer-records.csv').open('w',newline='',encoding='utf-8') as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
- summary={'status':'PASS_RECEIVER_POINTER_RECORD_GROUPING','semantic_status':'STRUCTURAL_POINTER_TABLES_CLASS_IDENTITY_UNRESOLVED','source':{'size':len(data),'sha256':sha,'git_blob_sha1':blob},'target':'660687A4','reference_count':len(refs),'unique_nine_dword_sequences':len(groups),'group_counts':{group_ids[v]:len(locs) for v,locs in groups.items()},'common_slots_2_to_4':[f'{x:08X}' for x in COMMON],'all_nine_entries_executable':True,'exact_absolute_references_to_record_bases':0,'raw_direct_e8_callsite_counts_to_owner_entries':direct_e8,'groups':[{'group':group_ids[v],'count':len(locs),'record_start_vas':[f'{x-16:08X}' for x in locs],'entries':[f'{x:08X}' for x in v]} for v,locs in sorted(groups.items(),key=lambda item:group_ids[item[0]])],'scope':'Exact DWORD pointer records only; no class, COM vtable, interface identity, or runtime receiver equivalence inferred.'}
+ summary={'status':'PASS_RECEIVER_POINTER_RECORD_GROUPING','semantic_status':'STRUCTURAL_POINTER_TABLES_CLASS_IDENTITY_UNRESOLVED','source':{'size':len(data),'sha256':sha,'git_blob_sha1':blob},'target':'660687A4','reference_count':len(refs),'unique_nine_dword_sequences':len(groups),'group_counts':{group_ids[v]:len(locs) for v,locs in groups.items()},'common_slots_2_to_4':[f'{x:08X}' for x in COMMON],'all_nine_entries_executable':True,'exact_absolute_references_to_record_bases_all_pe_sections':0,'raw_direct_e8_callsite_counts_to_owner_entries':direct_e8,'groups':[{'group':group_ids[v],'count':len(locs),'record_start_vas':[f'{x-16:08X}' for x in locs],'entries':[f'{x:08X}' for x in v]} for v,locs in sorted(groups.items(),key=lambda item:group_ids[item[0]])],'scope':'Exact DWORD pointer records only; base-reference scan covers all PE raw sections; no class, COM vtable, interface identity, or runtime receiver equivalence inferred.'}
  (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8'); print(json.dumps(summary,indent=2))
 if __name__=='__main__': main()

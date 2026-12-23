@@ -21,7 +21,7 @@
     "660687A4"
   ],
   "all_nine_entries_executable": true,
-  "exact_absolute_references_to_record_bases": 0,
+  "exact_absolute_references_to_record_bases_all_pe_sections": 0,
   "raw_direct_e8_callsite_counts_to_owner_entries": {
     "66068653": 0,
     "6606873C": 0,
@@ -131,5 +131,5 @@
       ]
     }
   ],
-  "scope": "Exact DWORD pointer records only; no class, COM vtable, interface identity, or runtime receiver equivalence inferred."
+  "scope": "Exact DWORD pointer records only; base-reference scan covers all PE raw sections; no class, COM vtable, interface identity, or runtime receiver equivalence inferred."
 }
