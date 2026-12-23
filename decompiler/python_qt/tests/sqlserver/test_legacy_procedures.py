@@ -102,7 +102,12 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
             CREATE TABLE dbo.Rodadas(
                 ID_Rodada int NOT NULL PRIMARY KEY,
                 StatusRodada int NOT NULL,
-                Qt_BolaMaxima int NOT NULL
+                Qt_BolaMaxima int NOT NULL,
+                Vl_Bingo money NULL,
+                Vl_Acumulado money NULL,
+                Vl_Linha money NULL,
+                Qt_BolasBingo int NULL,
+                Qt_BolasLinha int NULL
             );
             CREATE TABLE dbo.Cartelas(
                 Cd_Cartela int NOT NULL PRIMARY KEY,
@@ -112,7 +117,13 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
                 Qt_BolasLinha2 int NOT NULL,
                 Qt_BolasLinha3 int NOT NULL,
                 Qt_BolasLinhaProvavel int NOT NULL,
-                Qt_LinhasFechadas int NOT NULL
+                Qt_LinhasFechadas int NOT NULL,
+                Qt_BolasTotal int NOT NULL,
+                Bola01 tinyint NULL, Bola02 tinyint NULL, Bola03 tinyint NULL,
+                Bola04 tinyint NULL, Bola05 tinyint NULL, Bola06 tinyint NULL,
+                Bola07 tinyint NULL, Bola08 tinyint NULL, Bola09 tinyint NULL,
+                Bola10 tinyint NULL, Bola11 tinyint NULL, Bola12 tinyint NULL,
+                Bola13 tinyint NULL, Bola14 tinyint NULL, Bola15 tinyint NULL
             );
             CREATE TABLE dbo.IndiceBolas(
                 Cd_Cartela int NOT NULL,
@@ -124,6 +135,14 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
                 BolaNum int NOT NULL,
                 BolaSorteada tinyint NOT NULL,
                 Fl_Cancelada int NOT NULL
+            );
+            CREATE TABLE dbo.GanhadoresRodada(
+                Id_Rodada int, Cd_Jogada int, Cd_Jogador int,
+                Cd_Cartela int, Vl_Premio money
+            );
+            CREATE TABLE dbo.Rodada_Config(Vl_Acumulado money NULL);
+            CREATE TABLE dbo.Rodada_Jogadas(
+                ID_Rodada int, Fl_Jogou int, Cd_Jogada int, Ordem int
             );
         """)
         for filename in (
@@ -215,8 +234,8 @@ class LegacyProcedureSqlServerTests(unittest.TestCase):
         cur.execute("""
             INSERT dbo.Cartelas(
                 Cd_Cartela,Cd_Jogador,Sorteado,Qt_BolasLinha1,Qt_BolasLinha2,
-                Qt_BolasLinha3,Qt_BolasLinhaProvavel,Qt_LinhasFechadas
-            ) VALUES(100,10,0,0,0,0,0,0);
+                Qt_BolasLinha3,Qt_BolasLinhaProvavel,Qt_LinhasFechadas,Qt_BolasTotal
+            ) VALUES(100,10,0,0,0,0,0,0,0);
             INSERT dbo.IndiceBolas(Cd_Cartela,Num,Pos) VALUES(100,7,1),(100,8,2);
         """)
 
