@@ -290,7 +290,7 @@ def main():
         SELECT Cd_Jogada, Cd_Jogador, Cd_Cartela, Vl_Premio
         FROM dbo.GanhadoresRodada WHERE ID_Rodada=?
     """, line_round_id)
-    line_winners = [list(row) for row in cur.fetchall()]
+    line_winners = [[row[0], row[1], row[2], int(row[3])] for row in cur.fetchall()]
     cur.execute("SELECT StatusRodada, Qt_BolasLinha FROM dbo.Rodadas WHERE ID_Rodada=?", line_round_id)
     line_round_state = list(cur.fetchone())
     cur.execute("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE ID_Rodada=? AND Cd_Jogada=11", line_round_id)
@@ -369,11 +369,11 @@ def main():
         FROM dbo.GanhadoresRodada WHERE ID_Rodada=?
         ORDER BY Cd_Jogada
     """, bingo_round_id)
-    bingo_winners = [list(row) for row in cur.fetchall()]
+    bingo_winners = [[row[0], row[1], row[2], int(row[3])] for row in cur.fetchall()]
     cur.execute("SELECT Qt_BolasBingo, StatusRodada FROM dbo.Rodadas WHERE ID_Rodada=?", bingo_round_id)
     bingo_round_state = list(cur.fetchone())
     cur.execute("SELECT Vl_Acumulado FROM dbo.Rodada_Config")
-    accumulated_values = [row[0] for row in cur.fetchall()]
+    accumulated_values = [int(row[0]) for row in cur.fetchall()]
     cur.execute("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE ID_Rodada=? AND Cd_Jogada=255", bingo_round_id)
     bingo_final_play_state = cur.fetchone()[0]
     if bingo_output["cd_jogada"] != 255 or bingo_output["jogadores"] != -1 or bingo_output["fim"] != -1:
