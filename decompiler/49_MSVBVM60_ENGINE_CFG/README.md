@@ -76,7 +76,7 @@ The follow-on static CFG expanded each indirect opcode jump through all 256 tabl
 - No reachable `RET` instruction was encountered in this bounded interpreter graph.
 - Instruction budget was not exhausted.
 
-The complete graph is generated as `engine-dispatch-cfg.json` (about 7.2 MB) by the audit script and included in the workflow artifact. It is not checked into Git to avoid adding a large generated graph; the compact opcode map remains versioned as CSV.
+The complete graph is generated as `engine-dispatch-cfg.json` (about 7.2 MB) by the audit script and included in the workflow artifact. It is not checked into Git to avoid adding a large generated graph; the compact opcode map remains versioned as CSV. The 53,504 dispatch edges are a syntactic overapproximation: each of the 209 dispatch sites is expanded to all 256 table entries, without proving that every opcode is valid at every interpreter state.
 
 ## Result and limitations
 
