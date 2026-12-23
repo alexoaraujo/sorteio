@@ -131,12 +131,12 @@ The recovered listing contains seven direct calls to the same still-unresolved t
 | Procedure entry | Call site | EAX result store | String cleanup |
 |---:|---:|---:|---:|
 | `00489B40` | `0048CF0D` | `0048CF12` | `0048CF22` |
-| `0048D1E0` | `0048D4BF` | `0048D4C4` | `0048D4D2` |
-| `0048D730` | `0048DB3E` | `0048DB43` | `0048DB51` |
-| `0048DDD0` | `0048F158` | `0048F15D` | `0048F171` |
-| `0048F4B0` | `0048F5DE` | `0048F5E3` | `0048F5F1` |
-| `0048F850` | `0048FC10` | `0048FC15` | `0048FC23` |
-| `0048FEA0` | `0049005B` | `00490060` | `0049006E` |
+| `0048D1E0` | `0048D4BF` | `0048D4C4` | `0048D4D2` 0048D4D4` |
+| `0048D730` | `0048DB3E` | `0048DB43` | `0048DB51` 0048DB53` |
+| `0048DDD0` | `0048F158` | `0048F15D` | `0048F171` 0048F173` |
+| `0048F4B0` | `0048F5DE` | `0048F5E3` | `0048F5F1` 0048F5F3` |
+| `0048F850` | `0048FC10` | `0048FC15` | `0048FC23` 0048FC25` |
+| `0048FEA0` | `0049005B` | `00490060` | `0049006E` 00490070` |
 
 All seven sites have the same bounded shape: two stack-pushed local string addresses precede the call; EAX is stored immediately afterward; `__vbaFreeStrList` is then called with count 2; and the subsequent control-flow tests use the same raw discriminator sequence 3, 4, 5. Branch destinations and default jumps are retained per procedure in the validator output.
 
