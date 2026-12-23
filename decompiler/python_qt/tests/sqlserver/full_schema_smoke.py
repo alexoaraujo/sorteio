@@ -31,7 +31,11 @@ def split_batches(source):
 
 
 def main():
-    source = SCHEMA.read_text(encoding="utf-8-sig")
+    raw = SCHEMA.read_bytes()
+    if raw.startswith((b"\\xff\\xfe", b"\\xfe\\xff")):
+        source = raw.decode("utf-16")
+    else:
+        source = raw.decode("utf-8-sig")
     batches = split_batches(source)
     master = connect("master")
     cur = master.cursor()
