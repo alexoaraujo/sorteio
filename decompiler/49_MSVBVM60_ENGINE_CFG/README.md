@@ -62,6 +62,22 @@ The table at `660FD530` contains 256 DWORD entries (1,024 bytes):
 
 The complete 256-row mapping is preserved in [`opcode-dispatch.csv`](opcode-dispatch.csv). The audit artifact also includes the first handler instructions for all 252 unique targets; the workflow will upload that JSON when it can be run from the default branch.
 
+## Global dispatch graph recovered
+
+The follow-on static CFG expanded each indirect opcode jump through all 256 table entries and followed direct intra-`ENGINE` branches without executing the DLL.
+
+- 2,647 unique instruction addresses decoded.
+- 56,081 graph edges.
+- 209 indirect dispatch sites.
+- 53,504 opcode-dispatch edges (209 × 256).
+- All 252 unique handler entry addresses decoded; zero undecoded handler entries.
+- 140 direct calls recorded but not followed interprocedurally.
+- 8 other indirect exits recorded.
+- No reachable `RET` instruction was encountered in this bounded interpreter graph.
+- Instruction budget was not exhausted.
+
+The complete graph is generated as `engine-dispatch-cfg.json` (about 7.2 MB) by the audit script and included in the workflow artifact. It is not checked into Git to avoid adding a large generated graph; the compact opcode map remains versioned as CSV.
+
 ## Result and limitations
 
 This is a fresh, byte-locked static recovery of the two entry paths and the opcode dispatch address map. It is not the missing historical Ghidra checkpoint and does not claim full decompilation of the entire ENGINE section. Opcode semantics have not yet been assigned; handler previews are address-level evidence only.
