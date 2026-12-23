@@ -54,7 +54,7 @@ Requisitos normativos propostos para o adaptador futuro:
 
 O harness contém `dbo.usp_TestOnlyExecuteDraw` e tabelas `ContractRounds`, `ContractOperations` e `ContractDrawEvents`. São objetos sintéticos exclusivos dos testes, não scripts de implantação.
 
-Cinco testes passaram:
+Seis testes passaram:
 - replay do mesmo ID não cria evento duplicado;
 - mesmo ID com payload diferente é rejeitado;
 - versão esperada obsoleta é rejeitada sem mutação, e retry com a versão atual é aceito;
@@ -107,7 +107,7 @@ Cada caso deve guardar: hash do binário e SQL, versão do banco, fixture, coman
 ## 7. Estado
 
 - Caracterização SQL Server R2: **15/15 PASS**, run 51248066823.
-- Contrato-alvo sintético: **5/5 PASS** dentro dos 11 testes.
+- Contrato-alvo sintético: **6/6 PASS** dentro dos 15 testes.
 - Protocol v2: definido; CI Python/Qt [run 51248066805](https://github.com/alexoaraujo/sorteio/actions/runs/51248066805) passou com 34 testes, incluindo quatro testes de metadados/estrutura do Protocol v2.
 - Adaptador SQL Server: ausente.
 - Schema integral/restauração de base: ausente.
