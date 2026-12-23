@@ -72,7 +72,7 @@ def main():
         ),
     }
     (out / "report_v74.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_UNANCHORED_A0_WRITER_RESOLUTION_V74 " + json.dumps(
         report["unanchored_a0_writer_resolution_v74"], sort_keys=True
