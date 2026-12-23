@@ -115,7 +115,7 @@ def main():
         ),
     }
     (out / "report_v78.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print("P0_CROSS_MODULE_A0_WRITER_PROVENANCE_V78 " + json.dumps(
         report["cross_module_a0_writer_provenance_v78"], sort_keys=True
