@@ -49,6 +49,7 @@ def main():
     cur = conn.cursor()
     executed = 0
     skipped_views = []
+    local_view_batches = []
     executed_views = []
     for index, batch in enumerate(batches, 1):
         view_match = re.search(
@@ -56,19 +57,47 @@ def main():
             batch,
             re.I,
         )
-        if view_match and re.search(r"\bdbVideoBingo\b", batch, re.I):
-            skipped_views.append({"batch": index, "view": view_match.group(2)})
+        if view_match:
+            view_name = view_match.group(2)
+            if re.search(r"\bdbVideoBingo\b", batch, re.I):
+                skipped_views.append({"batch": index, "view": view_name})
+            else:
+                # Defer local views until all base tables and functions exist.
+                local_view_batches.append((index, batch, view_name))
             continue
         try:
             cur.execute(batch)
             executed += 1
-            if view_match:
-                executed_views.append(view_match.group(2))
         except pyodbc.Error as exc:
             first = next((line.strip() for line in batch.splitlines() if line.strip()), "")
             raise RuntimeError(
                 f"schema batch {index} failed; first_line={first!r}; error={exc}"
             ) from exc
+
+    pending_views = local_view_batches
+    while pending_views:
+        deferred = []
+        last_error = None
+        for index, batch, view_name in pending_views:
+            try:
+                cur.execute(batch)
+                executed += 1
+                executed_views.append(view_name)
+            except pyodbc.Error as exc:
+                message = str(exc)
+                if "Invalid object name" in message or "Could not find object" in message:
+                    deferred.append((index, batch, view_name))
+                    last_error = message
+                else:
+                    raise RuntimeError(
+                        f"view batch {index} ({view_name}) failed: {exc}"
+                    ) from exc
+        if len(deferred) == len(pending_views):
+            unresolved = [name for _, _, name in deferred]
+            raise RuntimeError(
+                f"local views unresolved after dependency retries: {unresolved}; last_error={last_error}"
+            )
+        pending_views = deferred
 
     cur.execute("""
         SELECT
