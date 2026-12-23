@@ -118,7 +118,7 @@ O log não estabelece a causa raiz nem prova cancelamento manual. A lacuna hist�
 A instrumentação foi incluída nos runs [51245555858](https://github.com/alexoaraujo/sorteio/actions/runs/51245555858) e [51245589707](https://github.com/alexoaraujo/sorteio/actions/runs/51245589707). Ambos terminaram com exit code 124 no limite de 620 segundos durante a autoanálise integral do DLL; os artefatos diagnósticos `17624959717` e `17627635386` contêm somente `analysis.log`, sem projeto final nem arquivos `target-owner*`. O log mostra import PE concluído e início de “ANALYZING all memory and code”, mas a análise integral não terminou; portanto, `RuntimeIndex.java` não chegou a produzir a prova de owner.
 
 A evidência v85 agora confirma o owner:
-- [run 51247654211](https://github.com/alexoaraujo/sorteio/actions/runs/51247654211) passou; foram encontrados 17 candidatos de prólogo de quatro registradores no intervalo analisado.
+- [run 51247654211](https://github.com/alexoaraujo/sorteio/actions/runs/51247654211) passou; foram encontrados 17 candidatos de prólogo de quatro registradores no intervalo analisado. O artefato reprodutível [sorteio-6605B680-stack-owner-v85](https://github.com/alexoaraujo/sorteio/actions/runs/51247654211/artifacts/17625379604), ID `17625379604`, contém os relatórios v36–v85.
 - Exatamente um candidato tem CFG limitado alcançável até `6605B680`: entrada `6605B67C`, com cinco instruções no caminho: `PUSH EBX`, `PUSH EBP`, `PUSH ESI`, `PUSH EDI`, `MOV EDI,[ESP+14h]`.
 - O run [51247523809](https://github.com/alexoaraujo/sorteio/actions/runs/51247523809) também registrou uma referência de CALL direta para `6605B67C` no site `66059D10`.
 
