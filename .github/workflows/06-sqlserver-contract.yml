@@ -6,6 +6,7 @@ on:
       - '.github/workflows/06-sqlserver-contract.yml'
       - 'decompiler/SQL/scripts/dbo.sp_SORTEIO.StoredProcedure.sql'
       - 'decompiler/SQL/scripts/dbo.sp_SORTEIO_Ganhadores.StoredProcedure.sql'
+      - 'decompiler/SQL/scripts/dbo.sp_FinalizaRodada.StoredProcedure.sql'
       - 'decompiler/python_qt/tests/sqlserver/**'
   workflow_dispatch:
 permissions:
