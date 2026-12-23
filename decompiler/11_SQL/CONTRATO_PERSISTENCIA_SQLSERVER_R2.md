@@ -5,10 +5,10 @@ Estado: caracterização SQL legado aprovada em instância descartável; contrat
 
 ## 1. Evidência reproduzível
 
-Workflow [Sorteio disposable SQL Server contract tests — run 51247207367](https://github.com/alexoaraujo/sorteio/actions/runs/51247207367):
+Workflow [Sorteio disposable SQL Server contract tests — run 51248066823](https://github.com/alexoaraujo/sorteio/actions/runs/51248066823):
 - SQL Server 2022 Developer em container efêmero;
-- 14 testes executados;
-- 14 aprovados;
+- 15 testes executados;
+- 15 aprovados;
 - banco `SorteioContractTests` descartado no teardown;
 - procedures lidas dos scripts versionados do repositório.
 
@@ -57,8 +57,9 @@ O harness contém `dbo.usp_TestOnlyExecuteDraw` e tabelas `ContractRounds`, `Con
 Cinco testes passaram:
 - replay do mesmo ID não cria evento duplicado;
 - mesmo ID com payload diferente é rejeitado;
+- versão esperada obsoleta é rejeitada sem mutação, e retry com a versão atual é aceito;
 - falha injetada antes do commit reverte sequência, recibo e evento;
-- duas sessões concorrentes recebem sequências distintas;
+- duas sessões concorrentes recebem sequências distintas com controle de versão;
 - replay após resposta simuladamente perdida recupera o mesmo resultado persistido.
 
 Isso demonstra que o padrão transacional escolhido funciona no SQL Server 2022 do CI. Não certifica a implementação de um adaptador real nem as transições de pausa, retomada, cancelamento e finalização.
@@ -105,9 +106,9 @@ Cada caso deve guardar: hash do binário e SQL, versão do banco, fixture, coman
 
 ## 7. Estado
 
-- Caracterização SQL Server R2: **14/14 PASS**, run 51247207367.
+- Caracterização SQL Server R2: **15/15 PASS**, run 51248066823.
 - Contrato-alvo sintético: **5/5 PASS** dentro dos 11 testes.
-- Protocol v2: definido; CI Python/Qt [run 51246566694](https://github.com/alexoaraujo/sorteio/actions/runs/51246566694) passou com 34 testes, incluindo quatro testes de metadados/estrutura do Protocol v2.
+- Protocol v2: definido; CI Python/Qt [run 51248066805](https://github.com/alexoaraujo/sorteio/actions/runs/51248066805) passou com 34 testes, incluindo quatro testes de metadados/estrutura do Protocol v2.
 - Adaptador SQL Server: ausente.
 - Schema integral/restauração de base: ausente.
 - Equivalência diferencial VB6: não certificada.
