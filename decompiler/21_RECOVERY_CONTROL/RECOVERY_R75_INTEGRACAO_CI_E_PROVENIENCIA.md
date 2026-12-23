@@ -221,7 +221,7 @@ A entrada proprietária é `6605B67C`; `[ESP+14h]` é o primeiro argumento depoi
 
 1. Comparar, como investigação adicional, a origem do ESI/EAX em `660687A4` com o ponteiro de `66059C7D`; manter a conclusão limitada ao que foi provado.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
-3. Exercitar os ramos de ganhadores (`StatusRodada` de vitória) no schema completo e resolver as quatro views dependentes de `dbVideoBingo`; os caminhos normais, cancelamento e `sp_FinalizaRodada` já passaram em fixture sintética.
+3. Resolver as quatro views dependentes de `dbVideoBingo` e ampliar os testes para concorrência entre processos e versão implantada; os caminhos normais, cancelamento, Linha, Bingo e `sp_FinalizaRodada` já passaram em fixtures sintéticas no schema versionado.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
 5. Manter equivalência diferencial não certificada até existir oráculo original autorizado e snapshots comparáveis.
 6. Continuar a reconstrução estrutural de `basSenhaMes` a partir de R63–R65: recuperar callers externos, chamadas COM/indiretas e call frames completos; não inferir assinaturas VB6 nem publicar lógica operacional de autorização.
