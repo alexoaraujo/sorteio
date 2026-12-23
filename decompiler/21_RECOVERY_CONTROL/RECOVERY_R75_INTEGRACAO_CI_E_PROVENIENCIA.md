@@ -144,6 +144,8 @@ A v90 [run 51248987612](https://github.com/alexoaraujo/sorteio/actions/runs/5124
 
 No último caso, o caller lê `[ECX+30h]` em `660653C7` antes do CALL, compatível com o layout de objeto observado em `6605B680`/`66068595`. A fronteira de função desse caller ainda não foi certificada; a v91 testa se o site pertence à função conhecida `66065395`.
 
+A v91 [run 51249184564](https://github.com/alexoaraujo/sorteio/actions/runs/51249184564) passou e mostrou que `66065395` não é o owner do CALL em `660653D3`: essa função tem apenas três instruções (`INC [ECX+8]`, `MOV EAX,[ECX+8]`, `RET`) e termina em `6606539B`. Seus callers diretos incluem `66059C9B`, confirmando que `66059C7D` chama esse helper. O bloco com o CALL `660653D3` começa após esse RET; a v92 testa `6606539C` como candidato de entrada.
+
 A análise integral Ghidra continua não concluída por timeout 620s; os resultados v85–v88 são Capstone/CFG estáticos byte-backed e não dependem do Ghidra.
 ### 10.3 SQL Server descartável
 
@@ -161,7 +163,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Ler a v91 para verificar se `660653D3` pertence à função `66065395`; rastrear os argumentos EAX/ESI/ECX dos outros dois CALLs se a identidade do receiver ainda estiver aberta.
+1. Ler a v92 para verificar se `6606539C` é a entrada do bloco que contém `660653D3`; depois rastrear a origem do ECX e comparar o receiver com `66068595`.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
