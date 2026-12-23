@@ -152,7 +152,7 @@ def main():
           c.name,
           TYPE_NAME(c.user_type_id) AS type_name,
           c.is_nullable,
-          ic.column_id IS NOT NULL AS is_identity,
+          CASE WHEN ic.column_id IS NULL THEN 0 ELSE 1 END AS is_identity,
           CASE WHEN pk.column_id IS NULL THEN 0 ELSE 1 END AS is_primary_key
         FROM sys.columns c
         JOIN sys.objects o ON o.object_id=c.object_id
