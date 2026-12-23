@@ -133,7 +133,7 @@ A probe v86 [run 51247871368](https://github.com/alexoaraujo/sorteio/actions/run
 
 Assim, o argumento recebido por `6605B67C` é o primeiro argumento que o caller `66059C7D` recebeu. A origem está resolvida até a entrada desse caller; o chamador de `66059C7D` ainda precisa ser rastreado para comparar a identidade do receiver com `66068595`.
 
-A análise integral Ghidra continua não concluída por timeout 620s; os resultados v85/v86 são Capstone/CFG estáticos byte-backed e não dependem do Ghidra. A probe v87 rastreia o valor de ESI e a origem upstream.
+A probe v87 [run 51248222701](https://github.com/alexoaraujo/sorteio/actions/runs/51248222701) passou. O CFG de 47 instruções alcança o CALL e identifica uma única definição de ESI antes do push: `66059C80: MOV ESI,[ESP+10h]`. Como o caller já empilhou EBX, EBP e ESI, esse slot é o primeiro argumento que `66059C7D` recebeu; ESI permanece sem redefinição até `PUSH ESI` em `66059D0F`. O caller também lê campos em `[ESI+30h]`, `[ESI+24h]`, `[ESI+38h]` e `[ESI+CEh]`, consistente com o uso de EDI como base de objeto em `6605B680` e `66068595`. Isso é compatibilidade estrutural, não identidade de instância. A probe v88 rastreia quem chamou `66059C7D` e qual ponteiro foi passado.
 ### 10.3 SQL Server descartável
 
 O run [51248066823](https://github.com/alexoaraujo/sorteio/actions/runs/51248066823) passou com **15/15 testes** em SQL Server 2022 Developer descartável:
@@ -150,7 +150,7 @@ Contrato detalhado: [CONTRATO_PERSISTENCIA_SQLSERVER_R2.md](../11_SQL/CONTRATO_P
 
 ## 11. Pendências após esta execução
 
-1. Ler a v87 e rastrear o caller de `66059C7D` para recuperar a origem upstream do ponteiro e comparar o receiver com `66068595`.
+1. Ler a v88 e rastrear o caller de `66059C7D` para recuperar a origem upstream do ponteiro; comparar o receiver com `66068595` sem presumir identidade.
 2. Não declarar recuperado o ZIP histórico de decompilation; apenas um checkpoint suplementar novo pode ser criado com proveniência própria.
 3. Expandir o SQL harness para schema completo restaurado e testar os ramos de ganhadores e `sp_FinalizaRodada`; o esquema atual é sintético e o status da rodada evita os ramos de prêmio.
 4. Implementar adaptador SQL real somente depois de definir a semântica de todas as operações e aprovar divergências do legado. O Protocol v2 e o procedimento `usp_TestOnlyExecuteDraw` não são um adaptador.
