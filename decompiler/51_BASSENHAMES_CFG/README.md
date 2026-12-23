@@ -140,6 +140,23 @@ The recovered listing contains seven direct calls to the same still-unresolved t
 
 All seven sites have the same bounded shape: two stack-pushed local string addresses precede the call; EAX is stored immediately afterward; `__vbaFreeStrList` is then called with count 2; and the subsequent control-flow tests use the same raw discriminator sequence 3, 4, 5. Branch destinations and default jumps are retained per procedure in the validator output.
 
+
+### Cross-procedure Resume-path isolation
+
+The validator also builds a bounded direct CFG for each recovered procedure and checks reachability from the discriminator-4 and discriminator-5 branch targets to the two recorded Resume callsites. In all seven procedures, discriminator 4 reaches only the Resume site preceded by `FFFFFFFE`; discriminator 5 reaches only the Resume site preceded by `FFFFFFFF`.
+
+| Procedure entry | Discriminator 4 target | Resume `FFFFFFFE` | Discriminator 5 target | Resume `FFFFFFFF` |
+|---:|---:|---:|---:|---:|
+| `00489B40` | `0048D0D7` | `0048D0E0` | `0048D0E8` | `0048D0F1` |
+| `0048D1E0` | `0048D67A` | `0048D683` | `0048D68B` | `0048D694` |
+| `0048D730` | `0048DCF9` | `0048DD02` | `0048DD0A` | `0048DD13` |
+| `0048DDD0` | `0048F34C` | `0048F355` | `0048F35D` | `0048F366` |
+| `0048F4B0` | `0048F790` | `0048F799` | `0048F7A1` | `0048F7AA` |
+| `0048F850` | `0048FDD7` | `0048FDE0` | `0048FDE8` | `0048FDF1` |
+| `0048FEA0` | `0049020D` | `00490216` | `0049021E` | `00490227` |
+
+The test asserts all four reachability outcomes per procedure: 4→`FFFFFFFE` true, 4→`FFFFFFFF` false, 5→`FFFFFFFE` false, and 5→`FFFFFFFF` true. This establishes separate direct-CFG paths to the two Resume callsites; it does not interpret the runtime meaning of either argument or claim complete VB6 exception equivalence.
+
 This proves repeated call-site structure only. It does not identify the implementation at `004D89D0`, reveal the string contents, explain the discriminators, or reconstruct monthly authorization/credential logic. The low-level dump remains uncommitted and is not required by CI.
 
 CI validation: `validate_error_flow_evidence.py` now also parses the committed recovered listing and asserts the eight direct callsite addresses, the 244-instruction callee boundary, and the exact annotated IAT helper-call counts. Run `51399370912` passed on commit `551c8811a4409323376546225657921c57b8bc45`. The check is encoding-tolerant for the recovered Windows-1252 listing. It validates the versioned recovered listing only; it does not reanalyze the original binary or rerun the parser against the uncommitted raw dump.
