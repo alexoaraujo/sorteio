@@ -231,6 +231,25 @@ def main():
     """, round_id)
     ball_after_cancel = list(cur.fetchone())
 
+    # Characterize a repeated legacy cancellation; do not assume it is idempotent.
+    repeated_cancel_error = None
+    try:
+        repeated_cancel_output = call_draw(round_id, 1)
+    except pyodbc.Error as exc:
+        repeated_cancel_output = None
+        repeated_cancel_error = str(exc)
+    cur.execute("""
+        SELECT Sorteado, Qt_BolasLinha1, Qt_BolasLinha2, Qt_BolasLinha3,
+               Qt_BolasLinhaProvavel, Qt_LinhasFechadas
+        FROM dbo.Cartelas WHERE Cd_Cartela=?
+    """, card_id)
+    after_repeated_cancel = list(cur.fetchone())
+    cur.execute("""
+        SELECT BolaNum, BolaSorteada, Fl_Cancelada
+        FROM dbo.BolasRodada WHERE ID_Rodada=?
+    """, round_id)
+    ball_after_repeated_cancel = list(cur.fetchone())
+
     cur.execute("""
         INSERT INTO dbo.Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem, Fl_Jogou)
         VALUES (?, 1, 1, 0)
@@ -407,6 +426,12 @@ def main():
         "cancel_output": cancel_output,
         "after_cancel": after_cancel,
         "ball_after_cancel": ball_after_cancel,
+        "repeated_cancel": {
+            "output": repeated_cancel_output,
+            "error": repeated_cancel_error,
+            "cartela_state": after_repeated_cancel,
+            "ball_state": ball_after_repeated_cancel,
+        },
         "finalization": {
             "program_status": finalized_program_status,
             "round_finished": finalized_at is not None,
