@@ -58,3 +58,7 @@ Essas relações não estabelecem por si só assinaturas VB6 de alto nível, tip
 ## 6. Resultado
 
 O grafo direto parcial entre as sete entradas foi extraído do export com endereços de call sites. A revisão não fecha assinaturas de alto nível nem equivalência funcional. A lista de sites foi reconciliada com a contagem por destino; a extração permanece limitada a chamadas diretas explícitas.
+
+## 7. Continuação estrutural
+
+O inventário de sites de chamada e cleanup da pilha foi aprofundado em [RECOVERY_R65_CALLFRAME_INVENTORY.md](RECOVERY_R65_CALLFRAME_INVENTORY.md). R65 registra 30 chamadas diretas entre as sete entradas, sem inferir tipos VB6 nem lógica de autorização.
