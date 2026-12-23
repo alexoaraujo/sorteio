@@ -47,7 +47,7 @@ def main():
     assert base.blob(image) == base.EXPECTED["MSVBVM60.DLL"]
 
     block = 0x6605B680
-    low = 0x66000000
+    low = 0x66001000
     candidates = prologues(image, low, block)
     selected = candidates[-256:]
     reaching = []
