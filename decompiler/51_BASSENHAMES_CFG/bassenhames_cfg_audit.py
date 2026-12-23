@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Structural-only CFG audit for a locally held VB6 disassembly; emits no value payloads."""
+import argparse
+import hashlib
+import json
+import pathlib
+import re
+
+SOURCE_SIZE = 353_773
+SOURCE_SHA256 = "92caed55e8045fa91b78a396617c31eb873f6d4ca52839caf03d56f2942a12be"
+FUNCTION_START = 0x00489B40
+FUNCTION_END = 0x0048D1E0
+COLLECT_GROUPS = {
+    "update_B406": [0x0048AA91, 0x0048ACF2, 0x0048AFDC, 0x0048B2DF],
+    "update_C233": [0x0048B8BE, 0x0048BB1F, 0x0048BE09, 0x0048C10C],
+    "update_CE64": [0x0048C4EF, 0x0048C750, 0x0048CA3A, 0x0048CD3D],
+}
+UPDATE_CALLS = {
+    "update_B406": 0x0048B406,
+    "update_C233": 0x0048C233,
+    "update_CE64": 0x0048CE64,
+}
+GATES = {
+    0x0048A9C8: {"target": 0x0048B45F, "fallthrough": 0x0048A9CE},
+    0x0048B7F5: {"target": 0x0048C28C, "fallthrough": 0x0048B7FB},
+    0x0048C426: {"target": 0x0048CEBA, "fallthrough": 0x0048C42C},
+}
+EXPECTED_OUTCOMES = {
+    "update_B406": {"0048A9C8": "fallthrough"},
+    "update_C233": {"0048A9C8": "taken", "0048B7F5": "fallthrough"},
+    "update_CE64": {"0048A9C8": "taken", "0048B7F5": "taken", "0048C426": "fallthrough"},
+}
+INSTRUCTION_RE = re.compile(r"^\s*loc_([0-9A-F]{8}):\s+([0-9A-F]+)\s+(.+?)\s*$", re.I)
+TARGET_RE = re.compile(r"(?:loc_)?([0-9A-F]{6,8})h?(?:\b|$)", re.I)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def parse_instructions(lines):
+    rows = []
+    for line_number, line in enumerate(lines, 1):
+        match = INSTRUCTION_RE.match(line)
+        if not match:
+            continue
+        rest = match.group(3).strip()
+        mnemonic = rest.split(None, 1)[0].lower()
+        operands = rest[len(mnemonic):].strip().split(";", 1)[0].strip()
+        rows.append({
+            "line": line_number,
+            "address": int(match.group(1), 16),
+            "size": len(match.group(2)) // 2,
+            "mnemonic": mnemonic,
+            "operands": operands,
+        })
+    rows.sort(key=lambda row: row["address"])
+    return rows
+
+
+def build_cfg(rows):
+    by_address = {row["address"]: row for row in rows}
+    edges = {}
+    for row in rows:
+        address = row["address"]
+        next_address = address + row["size"]
+        mnemonic = row["mnemonic"]
+        successors = []
+        if mnemonic.startswith("ret"):
+            pass
+        elif mnemonic in ("jmp", "ljmp") or (mnemonic.startswith("j") and len(mnemonic) > 1):
+            match = TARGET_RE.search(row["operands"])
+            target = int(match.group(1), 16) if match else None
+            if target in by_address:
+                successors.append(target)
+            if mnemonic not in ("jmp", "ljmp") and next_address in by_address:
+                successors.append(next_address)
+        elif next_address in by_address:
+            successors.append(next_address)
+        edges[address] = successors
+    return by_address, edges
+
+
+def find_path(edges, start, goal):
+    queue = [start]
+    previous = {start: None}
+    for address in queue:
+        if address == goal:
+            break
+        for successor in edges.get(address, []):
+            if successor not in previous:
+                previous[successor] = address
+                queue.append(successor)
+    if goal not in previous:
+        return []
+    path = []
+    address = goal
+    while address is not None:
+        path.append(address)
+        address = previous[address]
+    return list(reversed(path))
+
+
+def reachable(edges, start):
+    seen = set()
+    pending = [start]
+    while pending:
+        address = pending.pop()
+        if address in seen:
+            continue
+        seen.add(address)
+        pending.extend(edges.get(address, []))
+    return seen
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", required=True, type=pathlib.Path)
+    parser.add_argument("--out", required=True, type=pathlib.Path)
+    args = parser.parse_args()
+    source = args.input.resolve()
+    out = args.out.resolve()
+    require(source.is_file(), "local low-level disassembly file exists")
+    require(not out.exists(), "fresh output directory")
+    raw = source.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    require(len(raw) == SOURCE_SIZE, "low-level dump byte size")
+    require(digest == SOURCE_SHA256, "low-level dump SHA-256")
+    lines = raw.decode("utf-8", errors="replace").splitlines()
+    instructions = parse_instructions(lines)
+    function_rows = [
+        row for row in instructions
+        if FUNCTION_START <= row["address"] < FUNCTION_END
+    ]
+    require(function_rows and function_rows[0]["address"] == FUNCTION_START,
+            "Proc_8_0_489B40 entry")
+    by_address, edges = build_cfg(function_rows)
+    reachable_nodes = reachable(edges, FUNCTION_START)
+
+    collect_report = {}
+    for group, addresses in COLLECT_GROUPS.items():
+        entries = []
+        for address in addresses:
+            row = by_address.get(address)
+            require(row is not None and row["mnemonic"] == "call",
+                    f"Collect callsite {address:08X}")
+            require(address in reachable_nodes, f"Collect reachable {address:08X}")
+            entries.append({"address": f"{address:08X}", "instruction": "CALL", "reachable": True})
+        sequence = []
+        for first, second in zip(addresses, addresses[1:]):
+            next_address = first + by_address[first]["size"]
+            sequence.append(bool(find_path(edges, next_address, second)))
+        last = addresses[-1]
+        update = UPDATE_CALLS[group]
+        require(all(sequence), f"sequential Collect chain for {group}")
+        require(find_path(edges, last + by_address[last]["size"], update),
+                f"last Collect reaches Update {update:08X}")
+        update_row = by_address.get(update)
+        require(update_row is not None and update_row["mnemonic"] == "call",
+                f"Update callsite {update:08X}")
+        require(update in reachable_nodes, f"Update reachable {update:08X}")
+        collect_report[group] = {
+            "collect_calls": entries,
+            "sequential_collect_edges": sequence,
+            "last_collect_reaches_update": True,
+            "update_call": f"{update:08X}",
+        }
+
+    update_pair_reachability = {}
+    for first_group, first_update in UPDATE_CALLS.items():
+        next_address = first_update + by_address[first_update]["size"]
+        for second_group, second_update in UPDATE_CALLS.items():
+            if first_group == second_group:
+                continue
+            update_pair_reachability[f"{first_group}->{second_group}"] = bool(
+                find_path(edges, next_address, second_update)
+            )
+    require(not any(update_pair_reachability.values()),
+            "three Update calls are mutually exclusive within this function CFG")
+
+    gate_report = {}
+    path_report = {}
+    for group, update in UPDATE_CALLS.items():
+        path = find_path(edges, FUNCTION_START, update)
+        require(path, f"entry reaches Update {update:08X}")
+        outcomes = {}
+        for branch, info in GATES.items():
+            if branch in path:
+                index = path.index(branch)
+                next_node = path[index + 1] if index + 1 < len(path) else None
+                outcomes[f"{branch:08X}"] = (
+                    "taken" if next_node == info["target"] else
+                    "fallthrough" if next_node == info["fallthrough"] else "unclassified"
+                )
+        require(outcomes == EXPECTED_OUTCOMES[group], f"gate outcomes for {group}")
+        path_report[group] = {
+            "update_call": f"{update:08X}",
+            "shortest_path_instruction_count": len(path),
+            "gate_outcomes": outcomes,
+        }
+    for branch, info in GATES.items():
+        row = by_address.get(branch)
+        require(row is not None and row["mnemonic"] == "jz", f"gate branch {branch:08X}")
+        gate_report[f"{branch:08X}"] = {
+            "mnemonic": "JZ",
+            "target": f"{info['target']:08X}",
+            "fallthrough": f"{info['fallthrough']:08X}",
+        }
+
+    report = {
+        "status": "PASS_BASSENHAMES_UPDATE_PATH_CFG",
+        "semantic_status": "STRUCTURE_ONLY_NO_AUTHORIZATION_VALUES",
+        "source": {
+            "filename": source.name,
+            "size": len(raw),
+            "sha256": digest,
+            "line_count": len(lines),
+            "instruction_line_count": len(instructions),
+        },
+        "function": {
+            "name": "Proc_8_0_489B40",
+            "start": f"{FUNCTION_START:08X}",
+            "end_exclusive": f"{FUNCTION_END:08X}",
+            "instruction_line_count": len(function_rows),
+            "reachable_instruction_count": len(reachable_nodes),
+            "conditional_and_unconditional_branch_count": sum(
+                1 for row in function_rows if row["mnemonic"].startswith("j")
+            ),
+        },
+        "collect_and_update_paths": collect_report,
+        "update_call_pair_reachability_after_return": update_pair_reachability,
+        "gate_branches": gate_report,
+        "entry_to_update_paths": path_report,
+        "no_authorization_values_extracted": True,
+        "no_variant_payloads_extracted": True,
+        "no_credential_generation_or_validation_performed": True,
+    }
+    out.mkdir(parents=True)
+    (out / "bassenhames-update-path-cfg.json").write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+    )
+    print(json.dumps({
+        "status": report["status"],
+        "function_instruction_line_count": len(function_rows),
+        "reachable_instruction_count": len(reachable_nodes),
+        "collect_calls": sum(len(item["collect_calls"]) for item in collect_report.values()),
+        "update_calls": len(UPDATE_CALLS),
+        "updates_mutually_exclusive": True,
+        "entry_to_update_paths": path_report,
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
