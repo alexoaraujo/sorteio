@@ -1,0 +1,37 @@
+name: Sorteio P0 descriptor provenance revision 82
+on:
+  push:
+    branches: [integration/p0-descriptor-clean-20261222]
+    paths:
+      - 'decompiler/47_P0_DESCRIPTOR_CALLBACK/**'
+      - '.github/workflows/72-sorteio-descriptor-provenance-v82.yml'
+  pull_request:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/47_P0_DESCRIPTOR_CALLBACK/**'
+      - '.github/workflows/72-sorteio-descriptor-provenance-v82.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned disassembly dependencies
+        run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Audit direct callees and callsite contracts
+        run: |
+          mkdir -p "$RUNNER_TEMP/descriptor-v82"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v82.py --out "$RUNNER_TEMP/descriptor-v82"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-descriptor-provenance-v82
+          path: ${{ runner.temp }}/descriptor-v82/
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,37 @@
+name: Sorteio P0 descriptor provenance revision 81
+on:
+  push:
+    branches: [integration/p0-descriptor-clean-20261222]
+    paths:
+      - 'decompiler/47_P0_DESCRIPTOR_CALLBACK/**'
+      - '.github/workflows/71-sorteio-descriptor-provenance-v81.yml'
+  pull_request:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/47_P0_DESCRIPTOR_CALLBACK/**'
+      - '.github/workflows/71-sorteio-descriptor-provenance-v81.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned disassembly dependencies
+        run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Recover complete bounded body and stack shape
+        run: |
+          mkdir -p "$RUNNER_TEMP/descriptor-v81"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v81.py --out "$RUNNER_TEMP/descriptor-v81"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-descriptor-provenance-v81
+          path: ${{ runner.temp }}/descriptor-v81/
+          retention-days: 7
+          if-no-files-found: error
