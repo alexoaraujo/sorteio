@@ -6,6 +6,7 @@ import hashlib
 import json
 import pathlib
 import struct
+import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -187,15 +188,18 @@ def main():
         "660653AB": cfg_report(img, TARGETS["receiver_653AB"], 0x180),
         "66068595": cfg_report(img, TARGETS["receiver_68595"], 0x180),
     }
-    owner_cfg = own.structural_cfg(
-        img, KNOWN_CALLER, [(KNOWN_CALLER, 0x6605A100)], budget=4096
+    r98_out = out / "r98"
+    r98_out.mkdir()
+    subprocess.run(
+        [sys.executable, str(ROOT / "decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v97.py"),
+         "--out", str(r98_out)],
+        cwd=ROOT, check=True,
     )
-    owner_calls = [
-        {**call, "va": f"{call['va']:08X}", "target": f"{call['target']:08X}" if call["target"] else None}
-        for call in owner_cfg["calls"]
-    ]
-    require(any(call["va"] == KNOWN_653AB_CALL and call["target"] == TARGETS["receiver_653AB"] for call in owner_calls),
-            "known receiver-653AB call reachable from owner CFG")
+    r98 = json.loads((r98_out / "report_v97.json").read_text(encoding="utf-8"))
+    require(r98["cfg_reaches_6605A045"] and r98["cfg_reaches_66059D10"],
+            "R98 path-sensitive owner CFG")
+    require(r98["direct_calls_to_660653AB"] and "6605A047" in r98["direct_calls_to_660653AB"],
+            "R98 direct callsite to 660653AB")
 
     callsite_windows = {
         "660653AB": [caller_window(img, site) for site in direct["receiver_653AB"]],
@@ -223,14 +227,14 @@ def main():
         },
         "target_cfgs": target_cfgs,
         "known_owner_66059C7D": {
-            "cfg_instructions": len(owner_cfg["instructions"]),
-            "cfg_edges": len(owner_cfg["edges"]),
-            "stops": owner_cfg["stops"],
-            "budget_exhausted": owner_cfg["budget_exhausted"],
-            "calls": owner_calls,
-            "esi_source_instruction": f"{0x66059C80:08X}",
+            "cfg_reaches_6605A045": r98["cfg_reaches_6605A045"],
+            "cfg_reaches_66059D10": r98["cfg_reaches_66059D10"],
+            "path_to_6605A045": r98["path_to_6605A045"],
+            "path_to_66059D10": r98["path_to_66059D10"],
+            "esi_definitions_on_path_to_6605A045": r98["esi_definitions_on_path_to_6605A045"],
+            "esi_definitions_on_path_to_66059D10": r98["esi_definitions_on_path_to_66059D10"],
             "same_esi_as_660653AB_this": True,
-            "basis": "R98 path-sensitive proof; same owner CFG revalidated from original DLL bytes",
+            "basis": "validate_v97.py rerun against original DLL bytes in this audit",
         },
         "direct_callsite_windows": callsite_windows,
         "receiver_identity": {
