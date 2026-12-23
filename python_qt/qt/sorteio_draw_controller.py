@@ -34,5 +34,7 @@ class SorteioDrawPresentationController:
         propagadas; nesse caso, nenhuma alteração visual é publicada.
         """
         result = self._coordinator.execute_draw(ball_value)
+        if not isinstance(result, DrawResult):
+            raise TypeError("O coordenador deve retornar DrawResult.")
         self._surface.mark_ball(ball_value)
         return result
