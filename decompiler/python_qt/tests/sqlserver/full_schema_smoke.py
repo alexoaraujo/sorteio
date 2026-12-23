@@ -180,7 +180,7 @@ def main():
             ({ball_columns}, Sorteado, Qt_BolasLinha1, Qt_BolasLinha2,
              Qt_BolasLinha3, Qt_BolasLinhaProvavel, Qt_LinhasFechadas,
              Qt_BolasTotal, Cd_Jogador)
-        VALUES ({ball_placeholders}, 0, 0, 0, 0, 0, 0, 15, 1);
+        VALUES ({ball_placeholders}, 0, 0, 0, 0, 0, 0, 0, 1);
         SELECT CONVERT(int, SCOPE_IDENTITY());
     """, *range(1, 17))
     card_id = cur.fetchone()[0]
