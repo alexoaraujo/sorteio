@@ -189,7 +189,7 @@ def main():
         card_id,
     )
 
-    def call_draw(cancel):
+    def call_draw(target_round_id, cancel):
         cur.execute("""
             SET NOCOUNT ON;
             DECLARE @Cd_Jogada int, @Qt_JogadoresParaBater int;
@@ -201,11 +201,11 @@ def main():
                 @Cartela=@Cartela OUTPUT,
                 @FimRodada=@FimRodada OUTPUT;
             SELECT @Cd_Jogada, @Qt_JogadoresParaBater, @Cartela, @FimRodada;
-        """, round_id, cancel)
+        """, target_round_id, cancel)
         row = cur.fetchone()
         return {"cd_jogada": row[0], "jogadores": row[1], "cartela": row[2], "fim": row[3]}
 
-    draw_output = call_draw(0)
+    draw_output = call_draw(round_id, 0)
     cur.execute("""
         SELECT Sorteado, Qt_BolasLinha1, Qt_BolasLinha2, Qt_BolasLinha3,
                Qt_BolasLinhaProvavel, Qt_LinhasFechadas
@@ -218,7 +218,7 @@ def main():
     """, round_id)
     ball_after_draw = list(cur.fetchone())
 
-    cancel_output = call_draw(1)
+    cancel_output = call_draw(round_id, 1)
     cur.execute("""
         SELECT Sorteado, Qt_BolasLinha1, Qt_BolasLinha2, Qt_BolasLinha3,
                Qt_BolasLinhaProvavel, Qt_LinhasFechadas
@@ -242,6 +242,160 @@ def main():
     finalized_at = cur.fetchone()[0]
     cur.execute("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE ID_Rodada=?", round_id)
     finalized_play_status = cur.fetchone()[0]
+
+    # Line-winner fixture: the draw advances one row from four to five.
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Programacao
+            (TipoRodada, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada, Fl_Estornada, Situacao)
+        VALUES (0, 0, 0, 0, 0);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """)
+    line_program_id = cur.fetchone()[0]
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Rodadas
+            (Dt_IniRodada, Cd_Rodada, Qt_Jogadores, Qt_Cartelas,
+             Qt_BolaMaxima, Qt_BolaSuperBingo, CartInicial, CartFinal,
+             Vl_Cartela, Vl_Linha, Vl_Bingo, Vl_Acumulado, Vl_SuperBingo,
+             Qt_BolasLinha, Qt_BolasBingo, StatusRodada, Vl_Serie, TipoSerie,
+             Qt_CartJogador, TipoRodada, Fl_Interrompida, ID_Programacao)
+        VALUES
+            (GETDATE(), 2, 1, 1, 90, 90, 1, 1,
+             1, 100, 200, 100, 0,
+             0, 0, 10, 1, 0, 1, 0, 0, ?);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, line_program_id)
+    line_round_id = cur.fetchone()[0]
+    cur.execute(f"""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Cartelas
+            ({ball_columns}, Sorteado, Qt_BolasLinha1, Qt_BolasLinha2,
+             Qt_BolasLinha3, Qt_BolasLinhaProvavel, Qt_LinhasFechadas,
+             Qt_BolasTotal, Cd_Jogador)
+        VALUES ({ball_placeholders}, 0, 4, 0, 0, 4, 0, 4, 2);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, *range(1, 17))
+    line_card_id = cur.fetchone()[0]
+    cur.execute(
+        "INSERT INTO dbo.IndiceBolas (Cd_Cartela, Num, Pos) VALUES (?, 1, 1)",
+        line_card_id,
+    )
+    cur.execute(
+        "INSERT INTO dbo.Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem, Fl_Jogou) VALUES (?, 11, 2, 0)",
+        line_round_id,
+    )
+    line_output = call_draw(line_round_id, 0)
+    cur.execute("""
+        SELECT Cd_Jogada, Cd_Jogador, Cd_Cartela, Vl_Premio
+        FROM dbo.GanhadoresRodada WHERE ID_Rodada=?
+    """, line_round_id)
+    line_winners = [list(row) for row in cur.fetchall()]
+    cur.execute("SELECT StatusRodada, Qt_BolasLinha FROM dbo.Rodadas WHERE ID_Rodada=?", line_round_id)
+    line_round_state = list(cur.fetchone())
+    cur.execute("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE ID_Rodada=? AND Cd_Jogada=11", line_round_id)
+    line_next_play_state = cur.fetchone()[0]
+    if line_output["cd_jogada"] != 11 or line_output["jogadores"] != -1 or line_output["fim"] != 0:
+        raise RuntimeError(f"line winner output mismatch: {line_output}")
+    if len(line_winners) != 1 or line_winners[0][0] != 10 or line_winners[0][3] != 100:
+        raise RuntimeError(f"line winner rows mismatch: {line_winners}")
+    if line_round_state != [11, 1] or line_next_play_state != -1:
+        raise RuntimeError(f"line winner state mismatch: {line_round_state}, {line_next_play_state}")
+
+    # Bingo-winner fixture: call the versioned winner procedure on a fully marked synthetic card.
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Programacao
+            (TipoRodada, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada, Fl_Estornada, Situacao)
+        VALUES (0, 0, 0, 0, 0);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """)
+    bingo_program_id = cur.fetchone()[0]
+    cur.execute("""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Rodadas
+            (Dt_IniRodada, Cd_Rodada, Qt_Jogadores, Qt_Cartelas,
+             Qt_BolaMaxima, Qt_BolaSuperBingo, CartInicial, CartFinal,
+             Vl_Cartela, Vl_Linha, Vl_Bingo, Vl_Acumulado, Vl_SuperBingo,
+             Qt_BolasLinha, Qt_BolasBingo, StatusRodada, Vl_Serie, TipoSerie,
+             Qt_CartJogador, TipoRodada, Fl_Interrompida, ID_Programacao)
+        VALUES
+            (GETDATE(), 3, 1, 1, 90, 90, 1, 1,
+             1, 100, 200, 100, 0,
+             0, 0, 11, 1, 0, 1, 0, 0, ?);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, bingo_program_id)
+    bingo_round_id = cur.fetchone()[0]
+    cur.execute(f"""
+        SET NOCOUNT ON;
+        INSERT INTO dbo.Cartelas
+            ({ball_columns}, Sorteado, Qt_BolasLinha1, Qt_BolasLinha2,
+             Qt_BolasLinha3, Qt_BolasLinhaProvavel, Qt_LinhasFechadas,
+             Qt_BolasTotal, Cd_Jogador)
+        VALUES ({ball_placeholders}, 32767, 5, 5, 5, 5, 3, 15, 3);
+        SELECT CONVERT(int, SCOPE_IDENTITY());
+    """, *range(1, 17))
+    bingo_card_id = cur.fetchone()[0]
+    cur.execute("""
+        INSERT INTO dbo.Rodada_Config
+            (Vl_Acumulado, Fl_ValorPremioFixo, TipoRodada, Fl_HabilitarPreVenda)
+        VALUES (100, 0, 0, 0)
+    """)
+    cur.execute(
+        "INSERT INTO dbo.Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem, Fl_Jogou) VALUES (?, 255, 1, 0)",
+        bingo_round_id,
+    )
+    cur.execute("""
+        SET NOCOUNT ON;
+        DECLARE @Cd_Jogada int, @Qt_JogadoresParaBater int;
+        DECLARE @Cartela varchar(255), @FimRodada smallint;
+        EXEC dbo.sp_SORTEIO_Ganhadores
+            @ID_Rodada=?, @BolaNum=1,
+            @Cd_Jogada=@Cd_Jogada OUTPUT,
+            @Qt_JogadoresParaBater=@Qt_JogadoresParaBater OUTPUT,
+            @Cartela=@Cartela OUTPUT,
+            @FimRodada=@FimRodada OUTPUT;
+        SELECT @Cd_Jogada, @Qt_JogadoresParaBater, @Cartela, @FimRodada;
+    """, bingo_round_id)
+    bingo_output_row = cur.fetchone()
+    bingo_output = {
+        "cd_jogada": bingo_output_row[0],
+        "jogadores": bingo_output_row[1],
+        "cartela": bingo_output_row[2],
+        "fim": bingo_output_row[3],
+    }
+    cur.execute("""
+        SELECT Cd_Jogada, Cd_Jogador, Cd_Cartela, Vl_Premio
+        FROM dbo.GanhadoresRodada WHERE ID_Rodada=?
+        ORDER BY Cd_Jogada
+    """, bingo_round_id)
+    bingo_winners = [list(row) for row in cur.fetchall()]
+    cur.execute("SELECT Qt_BolasBingo, StatusRodada FROM dbo.Rodadas WHERE ID_Rodada=?", bingo_round_id)
+    bingo_round_state = list(cur.fetchone())
+    cur.execute("SELECT Vl_Acumulado FROM dbo.Rodada_Config")
+    accumulated_values = [row[0] for row in cur.fetchall()]
+    cur.execute("SELECT Fl_Jogou FROM dbo.Rodada_Jogadas WHERE ID_Rodada=? AND Cd_Jogada=255", bingo_round_id)
+    bingo_final_play_state = cur.fetchone()[0]
+    if bingo_output["cd_jogada"] != 255 or bingo_output["jogadores"] != -1 or bingo_output["fim"] != -1:
+        raise RuntimeError(f"bingo winner output mismatch: {bingo_output}")
+    if len(bingo_winners) != 2 or [row[0] for row in bingo_winners] != [11, 90] or [row[3] for row in bingo_winners] != [200, 100]:
+        raise RuntimeError(f"bingo winner rows mismatch: {bingo_winners}")
+    if bingo_round_state != [1, 255] or any(value != 0 for value in accumulated_values) or bingo_final_play_state != -1:
+        raise RuntimeError(f"bingo winner state mismatch: {bingo_round_state}, {accumulated_values}, {bingo_final_play_state}")
+
+    winner_smoke = {
+        "line": {
+            "round_id": line_round_id, "card_id": line_card_id, "output": line_output,
+            "winners": line_winners, "round_state": line_round_state,
+            "next_play_state": line_next_play_state,
+        },
+        "bingo": {
+            "round_id": bingo_round_id, "card_id": bingo_card_id, "output": bingo_output,
+            "winners": bingo_winners, "round_state": bingo_round_state,
+            "accumulated_values": accumulated_values,
+            "final_play_state": bingo_final_play_state,
+        },
+    }
 
     procedure_smoke = {
         "fixture": "single synthetic round/card, status 0 to avoid winner branches",
@@ -286,6 +440,7 @@ def main():
         "required_objects": objects,
         "core_columns": columns,
         "procedure_smoke": procedure_smoke,
+        "winner_smoke": winner_smoke,
         "scope": (
             "Disposable SQL Server 2022 only. Views referencing dbVideoBingo or "
             "depending on skipped dbVideoBingo views are skipped; other local views "
