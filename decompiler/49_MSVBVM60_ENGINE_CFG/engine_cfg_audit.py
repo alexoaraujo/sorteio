@@ -490,6 +490,17 @@ def main():
         "unique_handler_count": len(groups),
         "duplicate_groups": duplicates,
         "all_targets_within_ENGINE": True,
+        "engine_cfg_instruction_count": engine_cfg["instruction_count"],
+        "engine_cfg_edge_count": engine_cfg["edge_count"],
+        "engine_cfg_dispatch_sites": engine_cfg["dispatch_sites"],
+        "engine_cfg_dispatch_site_count": len(engine_cfg["dispatch_sites"]),
+        "engine_cfg_dispatch_edge_count": engine_cfg["dispatch_edge_count"],
+        "decoded_handler_entry_count": engine_cfg["decoded_handler_entry_count"],
+        "engine_cfg_call_count": len(engine_cfg["calls"]),
+        "engine_cfg_return_count": len(engine_cfg["returns"]),
+        "engine_cfg_indirect_exit_count": len(engine_cfg["indirect_exits"]),
+        "engine_cfg_stop_count": len(engine_cfg["stops"]),
+        "engine_cfg_budget_exhausted": engine_cfg["budget_exhausted"],
         "relative_xrefs": xrefs["relative_call_jump_xrefs"],
     }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
@@ -501,6 +512,16 @@ def main():
         "opcode_count": TABLE_ENTRIES,
         "unique_handler_count": len(groups),
         "duplicate_groups": duplicates,
+        "engine_cfg_instruction_count": engine_cfg["instruction_count"],
+        "engine_cfg_edge_count": engine_cfg["edge_count"],
+        "engine_cfg_dispatch_site_count": len(engine_cfg["dispatch_sites"]),
+        "engine_cfg_dispatch_edge_count": engine_cfg["dispatch_edge_count"],
+        "decoded_handler_entry_count": engine_cfg["decoded_handler_entry_count"],
+        "engine_cfg_call_count": len(engine_cfg["calls"]),
+        "engine_cfg_return_count": len(engine_cfg["returns"]),
+        "engine_cfg_indirect_exit_count": len(engine_cfg["indirect_exits"]),
+        "engine_cfg_stop_count": len(engine_cfg["stops"]),
+        "engine_cfg_budget_exhausted": engine_cfg["budget_exhausted"],
     }, indent=2))
 
 
