@@ -14,7 +14,7 @@
     "privacy": "private",
     "network": "package_managers_only",
     "aws_credentials": false,
-    "published": false
+    "published": true
   },
   "aws": {
     "region": "us-east-2",

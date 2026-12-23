@@ -1,12 +1,19 @@
 # Sorteio — Codex Cloud + AWS
 
-Ambiente reutilizável proposto: Sorteio-Decompiler-AWS. GitHub alexoaraujo/sorteio, branch decompiler. Nenhum componente local e nenhum recurso pago. O setup foi preparado no repositório; a publicação do ambiente Codex depende do acesso do titular e não foi realizada pelo conector GitHub.
+Ambiente privado Sorteio-Decompiler-AWS publicado em 15/12/2026 (Only me). Base testada d251a5adc5130589291928474721d51682c3f842, Python 3.12.14, PASS_CODEX_CLOUD_STATIC. Console AWS indisponível pelo Work (HTTP 403). Autenticação e franquias pendentes.
 
 ## Configuração do ambiente
 
-No Codex web: Work in > Cloud > Create environment, selecionar o repositório e nomear o ambiente. Privacidade Only me; Python 3.12; acesso de rede limitado aos gerenciadores de pacotes; sem credenciais AWS, VPN, identidade de saída ou segredo. No Install script, usar:
+Para reproduzir no Codex web: Work in > Cloud > Create environment, selecionar o repositório e nomear o ambiente. Privacidade Only me; Python 3.12; acesso de rede limitado aos gerenciadores de pacotes; sem credenciais AWS, VPN, identidade de saída ou segredo. No Install script, usar:
 
 ```bash
+set -eu
+cd /workspace/sorteio
+git status --short
+test -z "$(git status --porcelain)"
+git fetch origin refs/heads/decompiler
+git switch --detach FETCH_HEAD
+git rev-parse HEAD
 bash decompiler/CODEX_CLOUD/setup.sh
 bash decompiler/CODEX_CLOUD/check.sh
 ```
