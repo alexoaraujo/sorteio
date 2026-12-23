@@ -86,6 +86,12 @@ def main():
         raise SystemExit("ESI is redefined on the path to the 660653AB call")
     if [row["va"] for row in esi_defs_first_callee] != ["66059C80"]:
         raise SystemExit("ESI is redefined on the path to the 6605B67C call")
+    if "66059C80" not in path_to_continuation or "66059C80" not in path_to_first_callee:
+        raise SystemExit("initial ESI load is not on both paths")
+    if "66059D0F" not in path_to_first_callee:
+        raise SystemExit("PUSH ESI is not on the 6605B67C path")
+    if "66059F01" not in path_to_continuation:
+        raise SystemExit("conditional branch to the continuation is not on the CFG path")
     if "66059D10" not in direct_calls_to_first or "6605A047" not in direct_calls_to_second:
         raise SystemExit("direct callee references do not match expected callsites")
     report = {
