@@ -81,6 +81,8 @@ def candidate_field_writers(image):
         section_count = 0
         for ins in md.disasm(section["raw"], section["va"]):
             section_count += 1
+            if ins.mnemonic == ".byte":
+                continue
             if not ins.operands:
                 continue
             for index, operand in enumerate(ins.operands):
