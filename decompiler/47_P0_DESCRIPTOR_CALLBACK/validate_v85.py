@@ -98,7 +98,6 @@ def main():
         if cfg["reached_stop"]:
             audited.append(item)
 
-    body = report["entry_and_stack_owner_recovery_6605B680_v84"]
     report["four_register_owner_hypothesis_v85"] = {
         "target": base.hx(TARGET),
         "search_window": {"low": base.hx(low), "high_exclusive": base.hx(TARGET)},
