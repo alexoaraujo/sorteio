@@ -1,0 +1,36 @@
+name: Sorteio 660653AB ECX receiver setup probe v94
+on:
+  push:
+    branches: [decompiler]
+    paths:
+      - 'decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v94.py'
+      - '.github/workflows/83-sorteio-descriptor-provenance-v94.yml'
+      - 'decompiler/sorteio_original/MSVBVM60.DLL'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ecx-receiver-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned disassembly dependencies
+        run: python -m pip install -r decompiler/16_AUTOMACAO/requirements-disassembly.txt
+      - name: Compile ECX receiver probe
+        run: python -m py_compile decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v94.py
+      - name: Decode receiver setup at callers
+        run: |
+          mkdir -p "$RUNNER_TEMP/descriptor-v94"
+          python decompiler/47_P0_DESCRIPTOR_CALLBACK/validate_v94.py --out "$RUNNER_TEMP/descriptor-v94"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sorteio-660653AB-ecx-receiver-v94
+          path: ${{ runner.temp }}/descriptor-v94/
+          retention-days: 14
+          if-no-files-found: error
