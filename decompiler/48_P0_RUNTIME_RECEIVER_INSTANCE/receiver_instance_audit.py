@@ -45,6 +45,41 @@ def executable_sections(img):
             yield img.base + rva, img.data[raw_off:raw_off + size]
 
 
+def all_section_pointer_refs(img, target):
+    """Find exact DWORD references in every PE section, preserving section classification."""
+    pe = struct.unpack_from("<I", img.data, 0x3C)[0]
+    count = struct.unpack_from("<H", img.data, pe + 6)[0]
+    opt_size = struct.unpack_from("<H", img.data, pe + 20)[0]
+    start = pe + 24 + opt_size
+    needle = struct.pack("<I", target)
+    refs = []
+    for i in range(count):
+        off = start + i * 40
+        name = img.data[off:off + 8].split(bytes(1), 1)[0].decode("ascii", "replace")
+        virtual_size, rva, raw_size, raw_off = struct.unpack_from("<IIII", img.data, off + 8)
+        flags = struct.unpack_from("<I", img.data, off + 36)[0]
+        size = min(raw_size, virtual_size or raw_size)
+        raw = img.data[raw_off:raw_off + size]
+        pos = 0
+        while True:
+            hit = raw.find(needle, pos)
+            if hit < 0:
+                break
+            va = img.base + rva + hit
+            neighbors = []
+            for delta in range(-4, 5):
+                cell = img.read_raw(va + delta * 4, 4)
+                neighbors.append(f"{struct.unpack('<I', cell)[0]:08X}" if cell else None)
+            refs.append({
+                "section": name,
+                "va": f"{va:08X}",
+                "executable": bool(flags & 0x20000000),
+                "neighbor_dwords": neighbors,
+            })
+            pos = hit + 1
+    return refs
+
+
 def direct_call_sites(img, target):
     sites = []
     for base, raw in executable_sections(img):
@@ -271,8 +306,17 @@ def main():
     require(KNOWN_653AB_CALL in direct["receiver_653AB"], "known direct call to 660653AB")
     require(len(direct["receiver_68595"]) == 4, "four previously inventoried direct calls to 66068595")
 
-    pointer_sites = pointer_refs(img, TARGETS["function_entry_687A4"])
+    pointer_sites = all_section_pointer_refs(img, TARGETS["function_entry_687A4"])
+    release_pointer_sites = all_section_pointer_refs(img, TARGETS["receiver_653AB"])
+    receiver_pointer_sites = all_section_pointer_refs(img, TARGETS["receiver_68595"])
     require(img.read_raw(0x660687A4, 3) == bytes.fromhex("558BEC"), "660687A4 function prologue")
+    require(not release_pointer_sites and not receiver_pointer_sites,
+            "660653AB/66068595 have no exact DWORD pointer references in PE sections")
+    require(all(
+        ref["neighbor_dwords"][2:5] == ["6606873C", "66068770", "660687A4"]
+        and ref["neighbor_dwords"][8] == "66068854"
+        for ref in pointer_sites
+    ), "660687A4 repeated nine-DWORD table context")
     operand_sites = operand_candidates(img, TARGETS["function_entry_687A4"])
 
     target_cfgs = {
@@ -370,11 +414,14 @@ def main():
         "function_entry_687A4": {
             "entry_bytes": img.read_raw(0x660687A4, 3).hex(),
             "raw_pointer_reference_count": len(pointer_sites),
-            "raw_pointer_reference_sites": [f"{site:08X}" for site in pointer_sites],
+            "raw_pointer_references": pointer_sites,
             "possible_memory_operand_count": len(operand_sites),
             "possible_memory_operands": operand_sites,
+            "release_653AB_raw_pointer_reference_count": len(release_pointer_sites),
+            "receiver_68595_raw_pointer_reference_count": len(receiver_pointer_sites),
+            "table_context": "Every exact reference is the fifth DWORD in a repeated nine-DWORD sequence; neighbors at slots 2, 3 and 8 are 6606873C, 66068770 and 66068854.",
             "instruction_boundary_and_reachability_proven": False,
-            "classification": "x86 function prologue PUSH EBP; MOV EBP,ESP; raw references are not yet classified as callsites or vtable entries",
+            "classification": "function entry referenced in repeated nine-DWORD pointer-table candidates; table semantics and owner classes remain unresolved",
         },
         "target_cfgs": target_cfgs,
         "known_owner_66059C7D": {
@@ -403,6 +450,8 @@ def main():
         "function_entry_687A4": {
             "entry_bytes": img.read_raw(0x660687A4, 3).hex(),
             "raw_pointer_reference_count": len(pointer_sites),
+            "release_653AB_raw_pointer_reference_count": len(release_pointer_sites),
+            "receiver_68595_raw_pointer_reference_count": len(receiver_pointer_sites),
             "possible_memory_operand_count": len(operand_sites),
         },
         "field_30_accesses": {
