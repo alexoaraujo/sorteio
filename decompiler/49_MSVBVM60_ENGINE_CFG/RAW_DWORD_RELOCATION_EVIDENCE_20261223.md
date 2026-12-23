@@ -9,9 +9,11 @@ Validator: raw_dword_relocation_audit.py
 Local execution returned PASS_HIGHLOW_RELOCATION_BACKED_ABSOLUTE_VA_FIELDS.
 
 - All 33 raw occurrences of 660687A4 have a PE base-relocation entry of type 3 (IMAGE_REL_BASED_HIGHLOW) at the field location.
-- The 33 contexts contain 396 neighboring DWORD slots in total. Of these, 363 nonzero slots have type-3 HIGHLOW relocations; the remaining 33 slots are zero DWORDs without relocations.
-- All 363 nonzero neighboring field values map into raw-backed executable PE sections.
-- The 363 nonzero neighboring fields contain 30 distinct destination VAs.
+Each 52-byte context contains 13 aligned DWORD slots: slot 0 is zero/unrelocated, and slots 1?12 are absolute VAs with type-3 HIGHLOW relocations. The matched 660687A4 is slot 6 in every context.
+
+- The 33 contexts therefore contain 396 neighboring slots: 363 nonzero HIGHLOW fields and 33 zero/unrelocated fields. Including the 33 matched target fields, there are 396 HIGHLOW absolute-VA fields across the 33 contexts.
+- All 363 nonzero neighboring field values and all 33 matched target values map into raw-backed executable PE sections.
+- The 363 nonzero neighboring fields contain 30 distinct destination VAs; including the repeated target value 660687A4, the contexts contain 31 distinct nonzero VAs.
 - The relocation table contains 30,554 non-ABSOLUTE relocation entries in the source image.
 
 ## What is proven
