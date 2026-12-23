@@ -1,0 +1,35 @@
+name: Sorteio Codex AWS offline
+on:
+  push:
+    branches: [ci/sorteio-codex-aws, decompiler]
+    paths: ['tools/sorteio/**', 'AGENTS.md', '.github/workflows/sorteio-codex-aws.yml', 'decompiler/39_WINDOWS_ANALYSIS_LAB/**']
+  pull_request:
+    branches: [decompiler]
+    paths: ['tools/sorteio/**', 'AGENTS.md', '.github/workflows/sorteio-codex-aws.yml', 'decompiler/39_WINDOWS_ANALYSIS_LAB/**']
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/sorteio
+            decompiler/39_WINDOWS_ANALYSIS_LAB
+      - name: Verify policy and parse Python
+        run: python3 -I tools/sorteio/check.py
+      - name: Parse PowerShell without executing lab scripts
+        shell: pwsh
+        run: |
+          foreach ($name in 'provision-toolchain.ps1','restore_dbbingo.ps1') {
+            $path = (Resolve-Path "decompiler/39_WINDOWS_ANALYSIS_LAB/$name").Path
+            $tokens = $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
+            if ($errors.Count) { throw "Invalid syntax in $name" }
+          }
+          "Static checks passed at $env:GITHUB_SHA. FREE_ONLY / PLAN_ONLY. AWS untested." >> $env:GITHUB_STEP_SUMMARY
