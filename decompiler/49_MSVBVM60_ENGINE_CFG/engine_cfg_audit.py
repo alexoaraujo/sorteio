@@ -29,7 +29,7 @@ TABLE_ENTRIES = 256
 
 def require_blob(img):
     data = img.data
-    git_sha = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+    git_sha = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
     sha256 = hashlib.sha256(data).hexdigest()
     require(len(data) == SOURCE_SIZE, "MSVBVM60 size")
     require(git_sha == SOURCE_BLOB, "MSVBVM60 Git blob")
@@ -270,6 +270,7 @@ def main():
     }, "four duplicate opcode handler pairs")
 
     md = cs.Cs(cs.CS_ARCH_X86, cs.CS_MODE_32)
+    md.detail = True
     handler_rows = []
     for target in sorted(groups):
         handler_rows.append({
@@ -335,8 +336,8 @@ def main():
             "No DLL/EXE/COM execution or process-memory dump.",
         ],
     }
-    (out / "engine-entry-readback.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
-    (out / "opcode-handlers.json").write_text(json.dumps(handler_rows, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    (out / "engine-entry-readback.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "opcode-handlers.json").write_text(json.dumps(handler_rows, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     with (out / "opcode-dispatch.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=["opcode", "opcode_hex", "target", "opcode_count"])
         writer.writeheader()
@@ -357,7 +358,7 @@ def main():
         "duplicate_groups": duplicates,
         "all_targets_within_ENGINE": True,
         "relative_xrefs": xrefs["relative_call_jump_xrefs"],
-    }, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": report["status"],
         "proc_linear_instruction_count": len(proc_linear),
