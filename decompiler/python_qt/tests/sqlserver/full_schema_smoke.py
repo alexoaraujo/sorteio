@@ -80,7 +80,7 @@ def main():
     for index, batch, view_name in local_view_batches:
         dependencies = [
             name for name in external_view_names
-            if re.search(r"\\b" + re.escape(name) + r"\\b", batch, re.I)
+            if re.search(r"\b" + re.escape(name) + r"\b", batch, re.I)
         ]
         if dependencies:
             skipped_views.append({
