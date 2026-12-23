@@ -1,4 +1,4 @@
-# Runtime receiver instance comparison — static readback
+﻿# Runtime receiver instance comparison — static readback
 
 Date: 2026-12-23  
 Branch: `work/runtime-receiver-instance-20261223`  
@@ -84,3 +84,22 @@ The original executable was extracted from the preserved `Sorteio.CAB` solely fo
 A separate all-PE-section raw-DWORD scan of this exact EXE searched 54 unique DLL addresses: 33 record bases, 20 unique record function-pointer values, and four receiver owner entries. It found zero matches. This is bounded negative evidence: it does not exclude runtime-generated pointers, computed addresses, or references from other modules. It does mean the static executable does not directly embed any of these exact absolute DWORD values, so the table-selection path remains unresolved.
 
 Reproducer: `receiver_cross_module_reference_audit.py`; outputs: `cross-module-summary.json` and `sorteio-exe-cross-module-xrefs.csv`.
+
+
+## Stack-argument provenance at 6605B680
+
+A byte-locked follow-on audit resolves the apparent entry/argument ambiguity. `6605B680` is not the function entry: it is the first argument-load instruction inside the internal routine beginning at `6605B67C`. The entry starts with four 32-bit register saves (`push ebx; push ebp; push esi; push edi`). Consequently, at `6605B680`, `[ESP+14h]` maps back to `[entry ESP+4]`: **argument 1**, not argument 5. The instruction copies that argument into EDI.
+
+The sole direct relative CALL to `6605B67C` is at `66059D10`. Its caller is `66059C7D`: after saving EBX, EBP and ESI, it loads `ESI=[ESP+10h]` at `66059C80`, which is the caller's own first stack argument. It then pushes ESI at `66059D0F` and calls `6605B67C` at `66059D10`. Thus the argument read at `6605B680` is exactly the first argument received by `66059C7D`.
+
+Three direct callsites supply that first argument to `66059C7D`:
+
+| Callsite | Owner entry | Argument 1 supplied to `66059C7D` |
+|---|---|---|
+| `66034B6A` | `66034B3A` | `[EBP+8]`, loaded into EAX at `66034B3D`, then pushed at `66034B69` |
+| `6605B4CC` | `6605B37D` | `[EBP+8]`, loaded into ESI at `6605B384`, then pushed at `6605B4CB` |
+| `660653D3` | `660653AB` | ECX receiver value, pushed at `660653D2` |
+
+The byte-locked audit verifies all four call instructions, their stack setup, the relevant function-entry signatures, and the raw direct-call xref sets. The script is `receiver_stack_argument_audit.py`; local result: `PASS_STATIC_6605B680_STACK_ARGUMENT_PROVENANCE`. CI uploads `stack-argument-provenance.json` as `sorteio-runtime-receiver-stack-argument`.
+
+This resolves the stack slot and immediate provenance. It does not assign a symbolic name to the internal helper, identify a COM class/vtable, or fully trace the ECX input of the `660653AB` caller to every external root.
