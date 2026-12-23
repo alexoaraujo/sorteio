@@ -63,3 +63,14 @@ A second Windows-authenticated test ran the actual versioned dbo.sp_SORTEIO proc
 - DBCC CHECKDB(dbBingo) completed without reported errors; a follow-up catalog/count query confirmed all fixture tables empty and user triggers still zero.
 
 Reproducer: run_sql2008r2_legacy_sp_sorteio_applock_smoke.ps1. Evidence: sql2008r2-legacy-sp-sorteio-applock-smoke.json. The legacy procedure itself was not edited. The test copy has no original triggers, so trigger integration remains a separate outstanding validation.
+
+
+## SQL Server 2008 R2 SP3 — actual procedure with four draw-relevant triggers
+
+The four draw-relevant trigger definitions were extracted read-only from dbBingo_Origem_2004, reviewed for credential-keyword and external-database flags, and installed temporarily only in the authorized dbBingo test copy. The exact source definitions and hashes are preserved under decompiler/SQL/scripts/triggers_draw_subset/ and trigger_inventory_dbBingo_2004.json.
+
+The SQL Server 2008 R2 SP3 test ran the unchanged dbo.sp_SORTEIO through the same transaction-owned per-round application-lock wrapper while tr_NovaRodada, tr_CompraMeta, tr_Qt_BolasTotal, and tr_CartelasAUX were installed. Worker 1 acquired the lock immediately (0); worker 2 waited and acquired it afterward (1). Both procedure outputs matched the no-winner fixture. Active sequence groups were [[1,1,1],[2,1,1]], and card state was Sorteado=3, Qt_BolasLinha1=2, Qt_BolasTotal=2. The Qt_BolasTotal result confirms the trigger's recalculation path ran.
+
+The fixture did not enter the status conditions for tr_CompraMeta (old status 11) or tr_CartelasAUX (transition to 255); those two triggers were installed but their guarded branches were not exercised. tr_NovaRodada ran on round insertion. Cleanup removed the round, card, program, config, ball/index rows, and all four triggers. Follow-up counts for all relevant tables and user triggers were zero; DBCC CHECKDB(dbBingo) reported no errors.
+
+Reproducer: run_sql2008r2_legacy_sp_sorteio_draw_triggers_smoke.ps1. Evidence: sql2008r2-legacy-sp-sorteio-draw-triggers-smoke.json. Only dbBingo was modified temporarily; dbBingo_Origem_2004 was never modified or used for execution. dbo.sp_SORTEIO was not changed.
