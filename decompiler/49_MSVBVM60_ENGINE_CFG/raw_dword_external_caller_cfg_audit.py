@@ -43,7 +43,8 @@ def main():
     evidence = json.loads(args.constructor_audit.read_text(encoding="utf-8"))
     assert evidence["status"] == "PASS_33_CONSTRUCTOR_SHAPED_ROUTINE_CANDIDATES"
     constructor_rows = evidence["routine_candidates"]
-    constructor_starts = {int(row["start"]) for row in constructor_rows}
+    constructor_by_start = {int(row["start"]): row for row in constructor_rows}
+    constructor_starts = set(constructor_by_start)
     constructor_ranges = [(int(row["start"]), int(row["end"])) for row in constructor_rows]
     external_refs = [
         row for row in evidence["direct_call_reference_scan"]["references"]
@@ -58,6 +59,7 @@ def main():
     for reference in external_refs:
         call_va = int(reference["site"], 16)
         target_va = int(reference["target"], 16)
+        constructor_entry = constructor_by_start[target_va]
         call_offset = raw_start + (call_va - text_va)
 
         preceding_ret_candidates = []
@@ -265,6 +267,8 @@ def main():
             "previous_ret_boundary": f"{boundary['previous_ret_va']:08X}",
             "callsite": f"{call_va:08X}",
             "constructor_target": f"{target_va:08X}",
+            "constructor_template_id": constructor_entry["template_id"],
+            "constructor_descriptor_site": constructor_entry["descriptor_site"],
             "instruction_count": len(instruction_map),
             "branch_edge_count": len(branch_edges),
             "branch_edges": branch_edges,
@@ -294,6 +298,22 @@ def main():
     )
 
     heap_sizes = collections.Counter(int(row["heap_allocation"]["allocation_size"], 16) for row in caller_rows)
+    factory_counts_by_template = collections.Counter(row["constructor_template_id"] for row in caller_rows)
+    factory_targets = {int(row["constructor_target"], 16) for row in caller_rows}
+    assert len(factory_targets) == 31
+    assert factory_counts_by_template == collections.Counter({"T1": 27, "T2": 2, "T3": 1, "T4": 1})
+    base_only_constructors = [
+        row for row in constructor_rows if int(row["start"]) not in factory_targets
+    ]
+    assert {(int(row["start"]), row["template_id"]) for row in base_only_constructors} == {
+        (0x66033014, "T1"),
+        (0x660693AC, "T3"),
+    }
+    template_size_counts = collections.defaultdict(collections.Counter)
+    for row in caller_rows:
+        template_size_counts[row["constructor_template_id"]][
+            int(row["heap_allocation"]["allocation_size"], 16)
+        ] += 1
     heap_flags = collections.Counter(row["heap_allocation"]["allocation_flags"] for row in caller_rows)
     heap_globals = collections.Counter(row["heap_allocation"]["heap_handle_global_va"] for row in caller_rows)
     iat_call_rows = [
@@ -330,6 +350,28 @@ def main():
             for count, n in sorted(collections.Counter(row["branch_edge_count"] for row in caller_rows).items())
         ],
         "heap_allocation_count": len(caller_rows),
+        "factory_count_by_template": [
+            {"template_id": template, "count": count}
+            for template, count in sorted(factory_counts_by_template.items())
+        ],
+        "base_only_constructor_entries": [
+            {
+                "entry": f"{int(row['start']):08X}",
+                "template_id": row["template_id"],
+                "descriptor_site": row["descriptor_site"],
+            }
+            for row in base_only_constructors
+        ],
+        "allocation_size_distribution_by_template": [
+            {
+                "template_id": template,
+                "sizes": [
+                    {"allocation_bytes": f"{size:08X}", "count": count}
+                    for size, count in sorted(counts.items())
+                ],
+            }
+            for template, counts in sorted(template_size_counts.items())
+        ],
         "heap_allocation_flags": [
             {"value": flag, "count": count, "name": "HEAP_ZERO_MEMORY" if flag == 8 else None}
             for flag, count in sorted(heap_flags.items())
@@ -355,6 +397,8 @@ def main():
             "All 31 callers allocate through KERNEL32!HeapAlloc with flags 8, using the same heap-handle global 6610E6C8.",
             "Each caller stores the heap handle at allocation offset zero, advances the returned pointer by four bytes, and passes the adjusted pointer in ECX to its constructor target.",
             "One caller also invokes GetCurrentThreadId and SetWindowsHookExA; its purpose is not inferred.",
+            "The 31 allocation wrappers target 31 distinct constructor entries: 27 T1, 2 T2, 1 T3, and 1 T4.",
+            "Two additional constructor candidates (66033014/T1 and 660693AC/T3) are only called internally and act as shared initializer-chain targets; inheritance is not asserted.",
             "These are strong caller-routine candidates, but names, class relationships, and business semantics remain unassigned.",
         ],
     }
@@ -366,6 +410,9 @@ def main():
         "instruction_count_distribution": report["instruction_count_distribution"],
         "branch_edge_count_distribution": report["branch_edge_count_distribution"],
         "heap_allocation_count": report["heap_allocation_count"],
+        "factory_count_by_template": report["factory_count_by_template"],
+        "base_only_constructor_entries": report["base_only_constructor_entries"],
+        "allocation_size_distribution_by_template": report["allocation_size_distribution_by_template"],
         "heap_allocation_flags": report["heap_allocation_flags"],
         "heap_handle_global_values": report["heap_handle_global_values"],
         "heap_allocation_size_distribution": report["heap_allocation_size_distribution"],

@@ -70,6 +70,19 @@ Branch-edge counts:
 | 6 | 1 |
 | 12 | 1 |
 
+## Factory target coverage by descriptor template
+
+The 31 allocation wrappers target 31 distinct constructor entries. The two remaining constructor entries are shared internal initializer targets and are not directly targeted by a HeapAlloc wrapper.
+
+| Template | Allocation wrappers | Base-only constructor entry |
+|---|---:|---:|
+| T1 | 27 | 66033014 |
+| T2 | 2 | - |
+| T3 | 1 | 660693AC |
+| T4 | 1 | - |
+
+The base-only entries are reached through the direct-call hierarchy recorded in RAW_DWORD_INITIALIZER_ROUTINE_CANDIDATES_20261223.md. This suggests initializer chaining; it does not prove class inheritance.
+
 ## Heap allocation and constructor handoff
 
 - All 31 caller CFGs invoke KERNEL32!HeapAlloc exactly once.
@@ -116,41 +129,49 @@ call constructor_candidate
 | 000001AC | 000001A8 | 1 |
 | 000001C0 | 000001BC | 1 |
 
+### Allocation sizes by descriptor template
+
+| Template | Allocation sizes (bytes, hex) |
+|---|---|
+| T1 | 000000D4 x1, 000000D8 x2, 000000DC x6, 000000E0 x1, 000000E4 x2, 000000E8 x2, 000000EC x1, 000000F0 x2, 000000F4 x1, 000000FC x1, 0000010C x1, 00000140 x1, 00000144 x1, 00000198 x1, 0000019C x1, 000001A8 x1, 000001AC x1, 000001C0 x1 |
+| T2 | 00000170 x1, 000001A0 x1 |
+| T3 | 000000F8 x1 |
+| T4 | 00000128 x1 |
 ### Per-caller allocation records
 
-| Caller start | HeapAlloc site | Allocated bytes | Body bytes | Constructor target |
-|---:|---:|---:|---:|---:|
-| 660444E9 | 660444F8 | 00000170 | 0000016C | 66044389 |
-| 6604A2DC | 6604A2F9 | 000001A0 | 0000019C | 6604A263 |
-| 6607E60F | 6607E61E | 000000FC | 000000F8 | 6607E5AA |
-| 6607F2BB | 6607F2CA | 000000EC | 000000E8 | 6607F256 |
-| 6608143F | 6608144E | 000001C0 | 000001BC | 660813DA |
-| 66081B5B | 66081B6A | 00000198 | 00000194 | 66081AEB |
-| 66085131 | 66085140 | 000000F8 | 000000F4 | 660850C6 |
-| 66086158 | 66086167 | 0000019C | 00000198 | 660860F3 |
-| 6608660E | 6608661D | 00000140 | 0000013C | 6608659E |
-| 660874DA | 660874EB | 000001AC | 000001A8 | 66087475 |
-| 660881A2 | 660881B1 | 000000D8 | 000000D4 | 6608813D |
-| 660A5FEA | 660A5FF9 | 000000DC | 000000D8 | 660A5F85 |
-| 660A68E8 | 660A68F7 | 000000D4 | 000000D0 | 660A6883 |
-| 660A6E76 | 660A6E85 | 0000010C | 00000108 | 660A6E11 |
-| 660A98A8 | 660A98B7 | 000000E0 | 000000DC | 660A9843 |
-| 660AAB71 | 660AAB80 | 000000E8 | 000000E4 | 660AAB0C |
-| 660ABB22 | 660ABB31 | 000000F4 | 000000F0 | 660ABABD |
-| 660AD159 | 660AD168 | 000000E4 | 000000E0 | 660AD0F4 |
-| 660AE62E | 660AE63D | 000000D8 | 000000D4 | 660AE5C9 |
-| 660AE9B4 | 660AE9C3 | 000000DC | 000000D8 | 660AE94F |
-| 660AF6DE | 660AF6ED | 000000DC | 000000D8 | 660AF679 |
-| 660AFCE4 | 660AFCF3 | 000000F0 | 000000EC | 660AFC7F |
-| 660B1AF6 | 660B1B05 | 000000F0 | 000000EC | 660B1A91 |
-| 660B2038 | 660B2047 | 000001A8 | 000001A4 | 660B1FD3 |
-| 660B2E1E | 660B2E2D | 000000DC | 000000D8 | 660B2DB9 |
-| 660B36DE | 660B36ED | 00000144 | 00000140 | 660B366E |
-| 660B45FE | 660B460D | 000000DC | 000000D8 | 660B4599 |
-| 660B6124 | 660B6133 | 00000128 | 00000124 | 660B60AD |
-| 660BABEF | 660BABFE | 000000E8 | 000000E4 | 660BAB8A |
-| 660BB5FD | 660BB60C | 000000E4 | 000000E0 | 660BB598 |
-| 660BBC62 | 660BBC71 | 000000DC | 000000D8 | 660BBBFD |
+| Caller start | Template | Descriptor slot-6 field | HeapAlloc site | Allocated bytes | Body bytes | Constructor target |
+|---:|---|---:|---:|---:|---:|---:|
+| 660444E9 | T2 | 660282F4 | 660444F8 | 00000170 | 0000016C | 66044389 |
+| 6604A2DC | T2 | 6602886C | 6604A2F9 | 000001A0 | 0000019C | 6604A263 |
+| 6607E60F | T1 | 6602AB34 | 6607E61E | 000000FC | 000000F8 | 6607E5AA |
+| 6607F2BB | T1 | 6602ABF4 | 6607F2CA | 000000EC | 000000E8 | 6607F256 |
+| 6608143F | T1 | 6602ACB4 | 6608144E | 000001C0 | 000001BC | 660813DA |
+| 66081B5B | T1 | 6602AD84 | 66081B6A | 00000198 | 00000194 | 66081AEB |
+| 66085131 | T3 | 6602AE54 | 66085140 | 000000F8 | 000000F4 | 660850C6 |
+| 66086158 | T1 | 6602AF14 | 66086167 | 0000019C | 00000198 | 660860F3 |
+| 6608660E | T1 | 6602B0DC | 6608661D | 00000140 | 0000013C | 6608659E |
+| 660874DA | T1 | 6602B214 | 660874EB | 000001AC | 000001A8 | 66087475 |
+| 660881A2 | T1 | 6602B2D4 | 660881B1 | 000000D8 | 000000D4 | 6608813D |
+| 660A5FEA | T1 | 6602D474 | 660A5FF9 | 000000DC | 000000D8 | 660A5F85 |
+| 660A68E8 | T1 | 6602D534 | 660A68F7 | 000000D4 | 000000D0 | 660A6883 |
+| 660A6E76 | T1 | 6602D5F4 | 660A6E85 | 0000010C | 00000108 | 660A6E11 |
+| 660A98A8 | T1 | 6602D6B4 | 660A98B7 | 000000E0 | 000000DC | 660A9843 |
+| 660AAB71 | T1 | 6602D77C | 660AAB80 | 000000E8 | 000000E4 | 660AAB0C |
+| 660ABB22 | T1 | 6602D854 | 660ABB31 | 000000F4 | 000000F0 | 660ABABD |
+| 660AD159 | T1 | 6602D914 | 660AD168 | 000000E4 | 000000E0 | 660AD0F4 |
+| 660AE62E | T1 | 6602D9E4 | 660AE63D | 000000D8 | 000000D4 | 660AE5C9 |
+| 660AE9B4 | T1 | 6602DAA4 | 660AE9C3 | 000000DC | 000000D8 | 660AE94F |
+| 660AF6DE | T1 | 6602DB64 | 660AF6ED | 000000DC | 000000D8 | 660AF679 |
+| 660AFCE4 | T1 | 6602DC24 | 660AFCF3 | 000000F0 | 000000EC | 660AFC7F |
+| 660B1AF6 | T1 | 6602DCE4 | 660B1B05 | 000000F0 | 000000EC | 660B1A91 |
+| 660B2038 | T1 | 6602DDA4 | 660B2047 | 000001A8 | 000001A4 | 660B1FD3 |
+| 660B2E1E | T1 | 6602DE6C | 660B2E2D | 000000DC | 000000D8 | 660B2DB9 |
+| 660B36DE | T1 | 6602DF2C | 660B36ED | 00000144 | 00000140 | 660B366E |
+| 660B45FE | T1 | 6602E0CC | 660B460D | 000000DC | 000000D8 | 660B4599 |
+| 660B6124 | T4 | 6602E1B4 | 660B6133 | 00000128 | 00000124 | 660B60AD |
+| 660BABEF | T1 | 6602E304 | 660BABFE | 000000E8 | 000000E4 | 660BAB8A |
+| 660BB5FD | T1 | 6602E3C4 | 660BB60C | 000000E4 | 000000E0 | 660BB598 |
+| 660BBC62 | T1 | 6602E484 | 660BBC71 | 000000DC | 000000D8 | 660BBBFD |
 
 ### Additional imported APIs
 
@@ -166,7 +187,7 @@ The paired GetCurrentThreadId and SetWindowsHookExA calls are recorded as an exc
 
 The 31 CFGs establish that the external CALL candidates are reachable instructions in distinct bounded code regions, not merely E8 byte patterns. Together with the 33 constructor-shaped routines, this gives 64 non-overlapping routine candidates around the 33 relocated code-address descriptors.
 
-The caller routines may be factory wrappers or higher-level object initializers, but no class names, COM interface identities, or business semantics are assigned. The previous RET boundary is a bounded recovery anchor; these results do not replace a full Ghidra function manager or a complete whole-DLL call graph.
+The 31 routines are factory-like allocation wrappers in the structural sense: each allocates a zeroed block, writes the heap handle prefix, adjusts the body pointer, and calls a descriptor-associated initializer. No class names, COM interface identities, inheritance relationships, or business semantics are assigned. The previous RET boundary is a bounded recovery anchor; these results do not replace a full Ghidra function manager or a complete whole-DLL call graph.
 
 The next step is to trace the 31 caller routines to their own callers and to follow the ESI-based interface-pointer fields into the dispatch/use sites.
 
