@@ -177,3 +177,21 @@ A DLL de referência encontrada no workspace tem assinatura Authenticode ausente
 ## 12. Correção explícita do inventário VBP
 
 A leitura direta do `Project.vbp` localizado em `_analysis_sql_serialization_20261223\\sorteio` mostrou oito declarações `Module=`, incluindo `RotinasSQL` e `Rotinas`. As menções anteriores neste documento a “seis módulos” e à ausência de `Rotinas.bas`/`RotinasSQL.bas` referem-se a um descritor/pasta diferente ou foram incompletas; não devem ser aplicadas a este VBP. O inventário canônico deve manter o caminho do descritor junto da contagem para evitar misturar snapshots.
+
+
+## 13. Verificação de presença e tamanho dos módulos do VBP canônico — 24/12/2026
+
+Varredura direta dos oito caminhos `Module=` no VBP `_analysis_sql_serialization_20261223\\sorteio\\Project.vbp` confirmou que todos os oito arquivos existem. Três estão vazios:
+
+| Módulo | Bytes | Estado físico |
+|---|---:|---|
+| `RotinasSQL.bas` | 14.725 | Presente, não vazio |
+| `basRotinasBingo.bas` | 10.996 | Presente, não vazio |
+| `basSenhaMes.bas` | 25.681 | Presente, não vazio |
+| `qryBINGO.bas` | 74.118 | Presente, não vazio |
+| `basCONST.bas` | 0 | **Vazio** |
+| `basSORTEIO.bas` | 0 | **Vazio** |
+| `Rotinas.bas` | 0 | **Vazio** |
+| `modVBGuard.bas` | 3.627 | Presente, não vazio |
+
+Os nove formulários declarados também existem no diretório do projeto. A presença física não significa que o conteúdo seja fonte VB6 original: os arquivos não vazios deste snapshot são exports recuperados/decompilados já classificados como baixo nível, e ainda não passaram por compilação. Os três módulos vazios continuam como lacunas explícitas. Nenhum deles foi preenchido com pseudocódigo.
