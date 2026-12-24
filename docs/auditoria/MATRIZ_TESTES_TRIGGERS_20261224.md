@@ -2,16 +2,20 @@
 
 Fonte: 31 definições preservadas em `decompiler/SQL/scripts/triggers_original`, extraídas somente por leitura de `dbBingo_Origem_2004`. A matriz não autoriza instalar todas as triggers em conjunto.
 
-## Resumo
+## Resumo atualizado
 
 | Métrica | Quantidade |
 |---|---:|
 | Definições preservadas | 31 |
-| Triggers com algum teste comportamental | 7 |
-| Triggers sem teste comportamental | 24 |
+| Triggers com algum teste comportamental | 24 |
+| Triggers sem teste / bloqueadas | 7 |
 | Triggers com referência a `dbVideoBingo` | 6 |
+| Novos testes comportamentais aprovados nesta sequência | 17 |
+| Bloqueio por incompatibilidade de schema | 1 |
 
-## Triggers com cobertura parcial
+Os 24 casos com cobertura representam pelo menos um caminho sintético, não cobertura integral de todos os eventos, DML multirow, concorrência, repetição ou falha.
+
+## Cobertura histórica mantida
 
 | Trigger | Eventos | Cobertura confirmada |
 |---|---|---|
@@ -21,47 +25,63 @@ Fonte: 31 definições preservadas em `decompiler/SQL/scripts/triggers_original`
 | `tr_CartelasAUX` | UPDATE | Snapshot de cartões na transição para status 255 |
 | `tr_AtualizaVendidas` | INSERT | Atribuição de cartões, contadores e débito |
 | `tr_Premiacao` | INSERT | Arredondamento e atualização de prêmios |
-| `tr_SacaPremiacao` | INSERT | TipoOperacao=4 histórico; TipoOperacao=1 testado em 24/12/2026 |
+| `tr_SacaPremiacao` | INSERT | TipoOperacao=4 histórico; TipoOperacao=1 sem bônus e com bônus ativo |
 
-O teste novo de `tr_SacaPremiacao TipoOperacao=1` foi feito em `Sorteio_Validation_20261224`, com transação revertida, trigger removida e tabelas de fixture zeradas. Não havia regra ativa de bonificação; a ramificação de bônus adicional continua pendente.
+## Novos caminhos comportamentais aprovados
 
-## 24 triggers sem teste comportamental
-
-| Trigger | Evento | Dependência externa |
+| Trigger | Evento | Resultado sintético confirmado |
 |---|---|---|
-| `tr_AtualizaAssociado` | UPDATE | `dbVideoBingo` |
-| `tr_BonificaAmigo` | INSERT, UPDATE | — |
-| `tr_BonificaCompra` | UPDATE | — |
-| `tr_Chat_Usuarios_Entrada` | INSERT | — |
-| `tr_Chat_Usuarios_Saida` | DELETE | — |
-| `tr_ComissaoAssociado` | INSERT, UPDATE | — |
-| `tr_CortesiaIndicacao` | INSERT, UPDATE | — |
-| `tr_EmailAlterado` | UPDATE | — |
-| `tr_Jogador` | UPDATE | — |
-| `tr_JogadorPremioLiquido` | UPDATE | — |
-| `tr_JogIndicacao` | INSERT | — |
-| `tr_NovoAssociado` | INSERT | `dbVideoBingo` |
-| `tr_NovoAssociadoCadAcesso` | INSERT | `dbVideoBingo` |
-| `tr_Pagto` | UPDATE | — |
-| `tr_PesqFormaPagto` | INSERT | — |
-| `tr_PromocaoCredito` | UPDATE | — |
-| `tr_RetornoTecBan` | INSERT | — |
-| `tr_SaldoPremiacao` | INSERT | — |
-| `tr_TransfBradesco` | INSERT | — |
-| `tr_Transferencia` | INSERT | — |
-| `tr_TransfHSBC` | INSERT | — |
-| `tr_VideoBingo` | UPDATE | `dbVideoBingo` |
-| `tr_VideoBingo_NovoJogador` | INSERT | `dbVideoBingo` |
-| `tr_VideoBingoTransf` | INSERT, UPDATE | `dbVideoBingo` |
+| `tr_Chat_Usuarios_Entrada` | INSERT | Incrementa contador da sala e cria mensagem de entrada |
+| `tr_Chat_Usuarios_Saida` | DELETE | Decrementa contador da sala e cria mensagem de saída |
+| `tr_EmailAlterado` | UPDATE | Persiste e-mail anterior e novo |
+| `tr_Jogador` | UPDATE | Atualiza crédito; lançamento de ledger continua comentado |
+| `tr_JogadorPremioLiquido` | UPDATE | Caminho desabilitado por constante `@Fl_AcrescentaSaldoLiquido=0` |
+| `tr_Pagto` | UPDATE | Confirmação paga cria uma linha em `Pagto`; update posterior não duplica |
+| `tr_PesqFormaPagto` | INSERT | Define `Jogador.Fl_Pesq=-1` |
+| `tr_SaldoPremiacao` | INSERT | Crédito de 20 e débito de 5 produzem saldo 20 → 15 |
+| `tr_TransfBradesco` | INSERT | Pedido 10,00 gera identificação 0,01 e 21 cartelas no caso sintético |
+| `tr_TransfHSBC` | INSERT | Pedido 10,00 gera identificação 0,01 e 21 cartelas no caso sintético |
+| `tr_Transferencia` | INSERT | Pedido 10,00 a 0,50/cartela gera identificação 0,00 e 20 cartelas |
+| `tr_BonificaAmigo` | INSERT, UPDATE | Compra confirmada de 50 cartelas gera item de indicação de 10 |
+| `tr_CortesiaIndicacao` | INSERT, UPDATE | Credita indicador, grava ledger e ocorrência 9009 |
+| `tr_ComissaoAssociado` | INSERT, UPDATE | Transação de 100,00 gera comissão de 10% |
+| `tr_BonificaCompra` | UPDATE | Sem regra ativa, transição de situação não gera crédito |
+| `tr_PromocaoCredito` | UPDATE | Chama `sp_Creditos`, credita 5 cartelas e marca `Fl_Creditou=-1` |
+| `tr_JogIndicacao` | INSERT | Caminho de indicação permanece desabilitado por `@PromocaoValida=0` |
 
-## Próximos gates
+Todos esses testes ocorreram em `Sorteio_Validation_20261224`, com fixture sintética, transação revertida e trigger temporária removida. Os detalhes e hashes das fontes estão em `SQL_TRIGGER_VALIDATION_BATCHES_20261224.json`.
 
-1. Para as seis triggers externas, provisionar uma cópia descartável compatível de `dbVideoBingo`; não disparar essas triggers apontadas para a base existente.
-2. Criar fixtures isoladas para as 18 triggers sem referência externa, incluindo transições, falhas e DML multi-row.
-3. Testar o ramo de bônus ativo em `sp_BonusCompraConversao` e `tr_SacaPremiacao`.
-4. Testar todas as triggers de sorteio/vendas/prêmios em conjunto com o writer legado e o wrapper transacional, em base descartável.
-5. Não promover alterações até fechar os testes e a revisão de compatibilidade.
+## Sem teste ou bloqueadas
+
+| Trigger | Evento | Motivo |
+|---|---|---|
+| `tr_AtualizaAssociado` | UPDATE | Dependência `dbVideoBingo` |
+| `tr_NovoAssociado` | INSERT | Dependência `dbVideoBingo` |
+| `tr_NovoAssociadoCadAcesso` | INSERT | Dependência `dbVideoBingo` |
+| `tr_VideoBingo` | UPDATE | Dependência `dbVideoBingo` |
+| `tr_VideoBingo_NovoJogador` | INSERT | Dependência `dbVideoBingo` |
+| `tr_VideoBingoTransf` | INSERT, UPDATE | Dependência `dbVideoBingo` |
+| `tr_RetornoTecBan` | INSERT | Incompatibilidade: fonte referencia `TransFinan.Dt_Retorno`, ausente em `dbBingo`, `dbBingo_Origem_2004` e na base descartável |
+
+### Bloqueio específico: tr_RetornoTecBan
+
+A tentativa de compilar a definição recuperada retornou erro SQL Server 207 (`Invalid column name 'Dt_Retorno'`). A trigger não foi instalada. Nenhuma coluna de compatibilidade foi adicionada; o contrato correto precisa ser reconciliado com a proveniência do schema antes de qualquer alteração.
+
+### Dependências dbVideoBingo
+
+A base `dbVideoBingo` está online, mas o histórico de backup do SQL Server não retornou backups. Não foi validada uma cópia offline. A base ativa não foi copiada nem usada em testes. As seis triggers dependentes permanecem bloqueadas até existir backup verificável ou cópia isolada preparada a partir de fonte autorizada.
 
 ## Integridade
 
-Nenhuma trigger foi instalada em bloco nesta etapa. A nova execução instalou somente `tr_SacaPremiacao` temporariamente na base descartável e a removeu após o teste. Nenhuma trigger foi executada em `dbBingo_Origem_2004` ou em outra base preexistente.
+- Cada teste instalou somente a trigger sob teste, executou DML sintético em transação e reverteu a transação.
+- As triggers temporárias foram removidas; verificação final encontrou zero triggers na base descartável.
+- Zero requests ativos na base de teste e zero linhas residuais nas tabelas de fixture verificadas.
+- Nenhuma escrita em `dbBingo`, `dbBingo_Origem_2004` ou `dbVideoBingo`.
+- Nenhuma correção foi aplicada ao legado ou à produção.
+
+## Próximos gates
+
+1. Reconciliar a definição de `tr_RetornoTecBan` com o schema histórico correto, sem inventar a coluna ausente.
+2. Obter backup verificável de `dbVideoBingo` e montar clone descartável para as seis triggers externas.
+3. Expandir cobertura multirow, concorrência, falhas, duplicidade e replay das 24 triggers com cobertura parcial.
+4. Somente após esses gates, elaborar patches candidatos e regressão completa.
