@@ -195,3 +195,22 @@ Varredura direta dos oito caminhos `Module=` no VBP `_analysis_sql_serialization
 | `modVBGuard.bas` | 3.627 | Presente, não vazio |
 
 Os nove formulários declarados também existem no diretório do projeto. A presença física não significa que o conteúdo seja fonte VB6 original: os arquivos não vazios deste snapshot são exports recuperados/decompilados já classificados como baixo nível, e ainda não passaram por compilação. Os três módulos vazios continuam como lacunas explícitas. Nenhum deles foi preenchido com pseudocódigo.
+
+
+## 14. Reconciliação dos 18 procedimentos do módulo lógico Rotinas — 24/12/2026
+
+A reconciliação do `MAPA_PROCEDIMENTOS_142.csv` com os exports e os auxiliares já existentes confirmou 18 entradas do arquivo lógico `Rotinas.bas`, cada uma associada a uma VA e a um artefato de recuperação. A classificação atual é:
+
+- **14 adaptadores de caminho normal**: `rsPausa`, `sp_AtualizaSituacaoProgramacao`, `sp_FinalizaRodada`, `rsAcompProgramacao`, `VerStatusRodada`, `rsQtJogadorRodada`, `sp_AtuStatusRodada`, `sp_InterrompeRodada`, `sp_RestartaVendaRodada`, `sp_AtuTempoRodada`, `rsInfoRodadaAtual`, `StrZero`, `fSQL` e `padZero`.
+- **4 parciais**: `sp_AtuInfoRodada_Config`, `sp_CompraCartelas`, `Main` e `CRIPTO`.
+
+O mapa liga essas rotinas a artefatos separados sob `15_SORTEIO_EXE\\02_CODIGO`: binders de consulta/comando, copybacks ADO, finalização de rodada, inicialização e rotinas utilitárias. Isso evita duplicar os 18 corpos de baixo nível dentro de `Rotinas.bas`: o arquivo no snapshot principal permanece vazio e o export bruto é evidência não compilável, não fonte VB6 restaurado. Os adaptadores são isolados para testes com mocks; não devem ser ligados diretamente ao banco real. Em particular, `sp_FinalizaRodada` tem um adaptador de caminho normal, mas transações, handler e corpo T-SQL do servidor continuam pendentes; `sp_CompraCartelas` mantém retorno Variant não recuperado; `CRIPTO` não foi reconstruída integralmente.
+
+### Revalidação dos testes Python
+
+Reexecutados no workspace local:
+- `py -3 -m pytest -q python_qt\\tests --ignore=python_qt\\tests\\sqlserver\\test_legacy_procedures.py`: **34 passed**.
+- `py -3 -m compileall -q python_qt`: exit code 0.
+- Diretórios `__pycache__` removidos após a execução; `git status --short` não apresentou alterações.
+
+O teste SQL Server continuou excluído por depender de `pyodbc`/instância SQL configurada. Esses testes Python validam a suíte existente, não compilam os módulos VB6 nem demonstram equivalência do aplicativo legado.
