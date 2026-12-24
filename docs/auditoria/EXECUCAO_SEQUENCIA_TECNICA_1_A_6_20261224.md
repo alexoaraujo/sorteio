@@ -65,3 +65,12 @@ Foi preservada a separação entre metadados estruturais, apresentação/coleta 
 Critérios de fechamento: baseline imutável; resolver VBP e dependências; reconstruir procedimentos com rastreabilidade; compilar com toolchain VB6/OCX corretos; testar SQL em banco isolado; executar comparação diferencial; calcular percentuais somente após critérios de aceite.
 
 **Conclusão:** etapas 1–6 avançaram com evidência. O sistema permanece não liberável até compilação VB6, testes SQL e equivalência funcional.
+
+
+## 7. Verificação complementar de componentes ActiveX
+
+A busca dirigida confirmou que os oito controles OCX declarados no `Project.vbp` estão presentes em `C:\Windows\SysWOW64` e também existem cópias de referência nos diretórios `sorteio_original` dos três workspaces analisados. O runtime `MSDERUN.DLL` foi encontrado nas cópias de referência, mas não foi confirmado em `System32/SysWOW64` por esta busca.
+
+Controles localizados: `tidate6.ocx`, `titime6.ocx`, `tinumb6.ocx`, `ssa3d30.ocx`, `ctrlPainel.ocx`, `ssdw3bo.ocx`, `todg6.ocx` e `ctrlCartela15.ocx`.
+
+**Interpretação:** as dependências binárias ActiveX principais estão disponíveis no sistema. Isso não comprova registro COM correto, compatibilidade de versão, presença das licenças de design-time nem substitui a instalação do compilador VB6. O bloqueio de compilação permanece por ausência de evidência do toolchain VB6.
