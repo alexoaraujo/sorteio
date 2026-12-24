@@ -1,0 +1,76 @@
+{
+  "database": "Sorteio_Validation_20261224",
+  "sql_server": "Microsoft SQL Server 2008 R2 SP3 10.50.6220.0",
+  "sp_Creditos": {
+    "ids_0_to_10": {
+      "status": "PASS",
+      "tested": 11,
+      "each_created_ledger_and_occurrence": true,
+      "occurrence_codes": {"0":"9007","1":"9011","2":"9010","3":"9012","4":"9004","5":"9005","6":"9013","7":"9014","8":"9015","9":"9016","10":"9017"}
+    },
+    "id_5_positive_qt": {
+      "status": "PASS_REPRODUCTION",
+      "ledger_type": "D",
+      "ledger_quantity": 3,
+      "balance_delta": 3,
+      "interpretation": "Caller must pass negative @Qt to debit the player balance; no recovered SQL caller using ID=5 was found."
+    },
+    "id_5_negative_qt": {"status":"PASS","ledger_type":"D","ledger_quantity":-3,"balance_delta":-3},
+    "id_11": {
+      "status":"PASS_REPRODUCTION",
+      "ledger_rows":0,
+      "occurrence_rows":0,
+      "balance_delta":3,
+      "interpretation":"No operation branch matches ID 11, but unconditional final UPDATE still credits the player."
+    },
+    "transaction_explicit_in_body": false
+  },
+  "sp_EstornaProgramacao": {
+    "status":"PASS_REPLAY_CONFIRMED",
+    "fixture":{"programacao_id":1,"player_a_reservations":[2,3],"player_b_reservations":[4]},
+    "after_first_call":{"player_a":{"credit_balance":5,"ledger_rows":1,"occurrences_9017":1},"player_b":{"credit_balance":4,"ledger_rows":1,"occurrences_9017":1},"Fl_Estornada":-1},
+    "after_second_call_same_id":{"player_a":{"credit_balance":10,"ledger_rows":2,"occurrences_9017":2},"player_b":{"credit_balance":8,"ledger_rows":2,"occurrences_9017":2},"Fl_Estornada":-1},
+    "confirmed_risk":"The procedure reprocesses the same PreReserva rows on replay; it does not guard on Fl_Estornada or consume the reservation rows.",
+    "rollback":true
+  },
+  "sp_BonusCompraConversao": {
+    "status":"PASS",
+    "cases":8,
+    "bonus_percent":10,
+    "amounts":[4.99,5.0,9.99,10.0],
+    "expected_cards_for_each_amount":[0,1,1,2],
+    "tested_types":{"0":"purchase / ledger type 8","1":"conversion / ledger type 9"},
+    "rounding":"CONVERT(integer, float expression) truncates fractional cartela count in these tested cases.",
+    "text_truncation":{"status":"CONFIRMED","declared_variable":"DECLARE @Txt varchar","persisted_occurrence_description":"B"},
+    "rollback":true
+  },
+  "sp_EfetivaCompraCartelas": {
+    "status":"PASS_WITH_DEFECT_REPRODUCTION",
+    "cases":{
+      "credit_cap":{"requested":5,"credits":2,"sold":2,"status":"PASS"},
+      "per_player_limit":{"already_owned":8,"limit":10,"requested":5,"sold":2,"status":"PASS"},
+      "insufficient_stock":{"available":2,"requested":5,"sold":2,"Qt_Faltante_persisted":0,"Qt_Faltante_expected":3,"status":"DEFECT_REPRODUCED"},
+      "pre_sale_credit_cap":{"requested":5,"credits":2,"reserved":2,"status":"PASS"}
+    },
+    "rollback":true
+  },
+  "ado_static_trace":{
+    "source":"D:\\Ghidra_Loto\\Nova pasta\\frmSorteioRandomico.frm",
+    "command_object":"var_128",
+    "command_type_value":4,
+    "command_type_interpretation":"adCmdStoredProc",
+    "command_text":"sp_Creditos",
+    "parameters":["Cd_Jogador","Qt","Valor","ID","Obs","Cd_Usuario"],
+    "execute_site":"004B640E-004B6422",
+    "execute_options_argument":-1,
+    "execute_interpretation":"Strong static evidence consistent with ADODB.Command.Execute; actual application runtime invocation not observed.",
+    "type_library_symbolic_confirmation":"Unavailable; local ADO type library could not be loaded."
+  },
+  "cleanup":{"transactions_rolled_back":true,"test_database_trigger_count":0,"active_test_database_requests":0,"fixture_rows_zero":true,"preexisting_databases_modified":false},
+  "scripts":{
+    "test_sp_creditos_ids.py":"452D4742DF00279C7A77C7A3871D82B179FD2B2A2CD5372BBDBC41E5BC34E81F",
+    "test_estorna_programacao_replay.py":"12FF70714F4DB6B80C175F4C91349080C4282858C79A65C2D276DB520A6CC37C",
+    "test_bonus_rounding_boundaries.py":"50A03191FB8C2E009A7ED091546B00B830371E113C254F11A9A02F4E71638B7B",
+    "test_purchase_boundaries.py":"2DA058F96AD9A069B2526E4BBD84E8EEB0F058D71D6E979E8B938E8C28AA65AD"
+  }
+}
