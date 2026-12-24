@@ -49,6 +49,8 @@ Nota de `tr_AtualizaVendidas`: o teste confirmou que somente uma venda produziu 
 
 Somando os seis casos anteriormente confirmados (`tr_TransfBradesco`, `tr_TransfHSBC`, `tr_Transferencia`, `tr_Pagto`, `tr_EmailAlterado` e `tr_ComissaoAssociado`) às 13 novas triggers acima sem duplicar `tr_ComissaoAssociado`, há 19 triggers legadas com defeito multirow reproduzido.
 
+**Adendo AUD-50 (mesma data):** o teste suplementar de `tr_BonificaCompra` confirmou mais um defeito multirow (duas transações elegíveis, mas somente um jogador creditado). Portanto, o inventário consolidado passa a **20 triggers únicas**; ver `AUD-50-TR-BONIFICACAO-COMPRA-MULTIROW-20261224.md`.
+
 ## 3. Candidatas set-based das seis triggers prioritárias
 
 As baterias anteriores de tamanhos 1, 2 e 100 continuam válidas:
