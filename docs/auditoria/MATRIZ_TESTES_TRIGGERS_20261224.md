@@ -12,6 +12,7 @@ Fonte: 31 definições preservadas em `decompiler/SQL/scripts/triggers_original`
 | Triggers com referência a `dbVideoBingo` | 6 |
 | Novos testes comportamentais aprovados nesta sequência | 17 |
 | Bloqueio por incompatibilidade de schema | 1 |
+| Triggers multirow com defeito reproduzido | 6 |
 
 Os 24 casos com cobertura representam pelo menos um caminho sintético, não cobertura integral de todos os eventos, DML multirow, concorrência, repetição ou falha.
 
@@ -51,6 +52,32 @@ Os 24 casos com cobertura representam pelo menos um caminho sintético, não cob
 
 Todos esses testes ocorreram em `Sorteio_Validation_20261224`, com fixture sintética, transação revertida e trigger temporária removida. Os detalhes e hashes das fontes estão em `SQL_TRIGGER_VALIDATION_BATCHES_20261224.json`.
 
+## Nova bateria: DML multirow
+
+Foi executado um comando que afeta duas linhas por trigger, mantendo cada trigger isolada, com transação revertida e remoção confirmada. Os seis testes reproduziram perda de processamento:
+
+| Trigger | DML | Linhas de entrada | Linhas processadas | Resultado |
+|---|---|---:|---:|---|
+| `tr_TransfBradesco` | INSERT | 2 | 1 | DEFECT REPRODUCED |
+| `tr_TransfHSBC` | INSERT | 2 | 1 | DEFECT REPRODUCED |
+| `tr_Transferencia` | INSERT | 2 | 1 | DEFECT REPRODUCED |
+| `tr_Pagto` | UPDATE | 2 | 1 | DEFECT REPRODUCED |
+| `tr_EmailAlterado` | UPDATE | 2 | 1 | DEFECT REPRODUCED |
+| `tr_ComissaoAssociado` | INSERT | 2 | 1 | DEFECT REPRODUCED |
+
+### Evidências observadas
+
+- Nas três triggers de transferência, a primeira linha recebeu identificação `0,01` e 21 cartelas; a segunda manteve identificação `0,00` e `Qt_Cartela=NULL`.
+- `tr_Pagto`: duas transações elegíveis após UPDATE produziram somente uma linha em `Pagto`.
+- `tr_EmailAlterado`: dois jogadores tiveram o e-mail atualizado, mas só uma linha de histórico foi gravada.
+- `tr_ComissaoAssociado`: duas transações de jogadores associados produziram somente uma linha em `Associado_Comissao`.
+
+A causa estática é consistente com o código: atribuição de variáveis escalares por `SELECT ... FROM inserted/deleted`, seguida de operações que usam apenas os valores de uma linha. O comportamento foi confirmado em execução, não é apenas inferência estática.
+
+**Impacto:** comandos administrativos, importações ou integrações que atualizem/inserirem múltiplos registros em uma única instrução podem deixar registros sem identificação, pagamento, histórico ou comissão. A correção precisa ser set-based e deve preservar as regras de sequência/identificação; não foi aplicado patch.
+
+Script local de reprodução: `D:\\Ghidra_Loto\\_build_validation_20261224\\test_trigger_multirow.py`.
+
 ## Sem teste ou bloqueadas
 
 | Trigger | Evento | Motivo |
@@ -69,7 +96,7 @@ A tentativa de compilar a definição recuperada retornou erro SQL Server 207 (`
 
 ### Dependências dbVideoBingo
 
-A base `dbVideoBingo` está online, mas o histórico de backup do SQL Server não retornou backups. Não foi validada uma cópia offline. A base ativa não foi copiada nem usada em testes. As seis triggers dependentes permanecem bloqueadas até existir backup verificável ou cópia isolada preparada a partir de fonte autorizada.
+A base `dbVideoBingo` está online em `D:\projeto_new\Nova pasta\dvVideoBingo_Data.MDF`, mas o histórico de backup do SQL Server não retornou backups. Não foi validada uma cópia offline. A base ativa não foi copiada nem usada em testes. As seis triggers dependentes permanecem bloqueadas até existir backup verificável ou cópia isolada preparada a partir de fonte autorizada.
 
 ## Integridade
 
@@ -81,7 +108,8 @@ A base `dbVideoBingo` está online, mas o histórico de backup do SQL Server nã
 
 ## Próximos gates
 
-1. Reconciliar a definição de `tr_RetornoTecBan` com o schema histórico correto, sem inventar a coluna ausente.
-2. Obter backup verificável de `dbVideoBingo` e montar clone descartável para as seis triggers externas.
-3. Expandir cobertura multirow, concorrência, falhas, duplicidade e replay das 24 triggers com cobertura parcial.
-4. Somente após esses gates, elaborar patches candidatos e regressão completa.
+1. Preparar correções set-based para as seis triggers com defeito multirow e validar paridade em lote de 1, 2 e 100 registros.
+2. Expandir cobertura multirow, concorrência, falhas, duplicidade e replay das demais 18 triggers com cobertura parcial.
+3. Reconciliar a definição de `tr_RetornoTecBan` com o schema histórico correto, sem inventar a coluna ausente.
+4. Obter backup verificável de `dbVideoBingo` e montar clone descartável para as seis triggers externas.
+5. Somente após esses gates, elaborar patches candidatos e regressão completa.
