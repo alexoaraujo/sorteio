@@ -134,3 +134,24 @@ Todas as nove baterias passaram em `Sorteio_Validation_20261224`. As triggers ca
 4. Reconciliar a definição de `tr_RetornoTecBan` com o schema histórico correto, sem inventar a coluna ausente.
 5. Obter backup verificável de `dbVideoBingo` e montar clone descartável para as seis triggers externas.
 6. Somente após esses gates, elaborar patches candidatos e regressão completa.
+
+
+## Correções set-based candidatas — auditoria e comissão
+
+Também foram testadas versões set-based de `tr_Pagto`, `tr_EmailAlterado` e `tr_ComissaoAssociado`.
+
+| Trigger candidata | Lote | Linhas esperadas/obtidas | Resultado |
+|---|---:|---:|---|
+| `tr_Pagto` | 1 | 1/1 | PASS |
+| `tr_Pagto` | 2 | 2/2 | PASS |
+| `tr_Pagto` | 100 | 100/100 | PASS |
+| `tr_EmailAlterado` | 1 | 1/1 | PASS |
+| `tr_EmailAlterado` | 2 | 2/2 | PASS |
+| `tr_EmailAlterado` | 100 | 100/100 | PASS |
+| `tr_ComissaoAssociado` | 1 | 1/1 | PASS |
+| `tr_ComissaoAssociado` | 2 | 2/2 | PASS |
+| `tr_ComissaoAssociado` | 100 | 100/100 | PASS |
+
+A candidata de comissão consulta `Cd_AssociadoIndicacao` na tabela `Associado`, que é a origem correta no schema recuperado. Os três candidatos passaram em lotes de 1, 2 e 100 registros. As triggers foram removidas ao final e nenhuma alteração foi mantida.
+
+**Escopo ainda não fechado:** a candidata `tr_Pagto` preserva a condição de inserção do legado e ainda precisa de análise de idempotência em atualizações repetidas; concorrência, falhas e rollback precisam de testes próprios. Todas as seis candidatas set-based permanecem protótipos de laboratório, não patches de produção.
