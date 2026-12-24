@@ -306,3 +306,10 @@ A cópia `MSDERUN.DLL` localizada no workspace tem assinatura Authenticode ausen
 **Correção de inventário:** o VBP em `D:\\Ghidra_Loto\\_analysis_sql_serialization_20261223\\sorteio\\Project.vbp` declara oito módulos, incluindo `RotinasSQL` e `Rotinas`, mais nove formulários e o designer. Trechos anteriores do relatório que indicavam seis módulos ou ausência desses dois módulos referem-se a outro snapshot ou estavam incompletos; a contagem correta deve sempre ser vinculada ao caminho do VBP. Não misturar snapshots na matriz de recuperação.
 
 O gate de compilação continua FAIL/BLOCKED, nenhum build novo aprovado, nenhuma alteração de Registro/COM realizada e o executável legado permanece preservado. Release permanece BLOCKED / NÃO LIBERAR.
+
+
+## 18. Estado de reconciliação do módulo Rotinas e revalidação automatizada
+
+O mapa de 142 procedimentos foi filtrado para `Rotinas.bas`: há 18 entradas rastreadas por endereço virtual. Quatorze têm adaptadores documentados de caminho normal e quatro permanecem parciais (`sp_AtuInfoRodada_Config`, `sp_CompraCartelas`, `Main`, `CRIPTO`). Os adaptadores estão separados em artefatos de teste e não foram reintegrados como fonte original compilável ao módulo vazio. A reconstrução de `CRIPTO` permanece incompleta e não deve ser usada para autenticação/credenciais. O corpo SQL de servidor, transações e efeitos completos de persistência também não são demonstrados pelos adaptadores.
+
+A suíte Python foi reexecutada: **34 testes passaram**; `compileall` concluiu com código 0. Os testes SQL Server foram excluídos do comando por dependerem de ambiente SQL/driver específico. Os caches Python gerados foram removidos e o repositório local não reportou alterações. Esses resultados não alteram o gate VB6: a compilação continua bloqueada por `DERuntime`, e a equivalência funcional completa não foi executada. Status geral: **BLOCKED / NÃO LIBERAR**.
