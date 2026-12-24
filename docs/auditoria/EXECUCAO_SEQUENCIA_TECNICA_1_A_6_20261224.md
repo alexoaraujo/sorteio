@@ -118,7 +118,7 @@ Foi feita leitura integral em memória dos três exports, sem alterar os arquivo
 |---|---:|---|
 | `basCONST.bas` | 1 | 45 referências a ramos, 18 chamadas COM de vtable; nenhum literal SQL extraído; presença de slot `arg_C`. |
 | `basSORTEIO.bas` | 1 | 32 referências a ramos, 11 chamadas COM de vtable; literal SQL `Select getDate() as Dt_Atual`. |
-| `Rotinas.bas` | 18 | 698 referências a ramos e 252 chamadas COM de vtable no total; 4 procedimentos contêm literais SQL extraídos. |
+| `Rotinas.bas` | 18 | 786 referências a ramos e 252 chamadas COM de vtable no total; 4 procedimentos contêm literais SQL extraídos. |
 
 Os 18 cabeçalhos de `Rotinas.bas` são: `Proc_14_0_4A25E0`, `Proc_14_1_4A3230`, `Proc_14_2_4A3EE0`, `Proc_14_3_4A4860`, `Proc_14_4_4A5D70`, `Proc_14_5_4A7190`, `Proc_14_6_4A7BA0`, `Proc_14_7_4A8C20`, `Proc_14_8_4A9530`, `Proc_14_9_4AA570`, `Proc_14_10_4AAF50`, `Proc_14_11_4AB930`, `Proc_14_12_4AC310`, `Proc_14_13_4ACC40`, `Proc_14_14_4ADD10`, `Proc_14_15_4AE070`, `Proc_14_16_4AE990` e `Proc_14_17_4AF690`.
 
