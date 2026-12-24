@@ -106,10 +106,31 @@ A base `dbVideoBingo` está online em `D:\projeto_new\Nova pasta\dvVideoBingo_Da
 - Nenhuma escrita em `dbBingo`, `dbBingo_Origem_2004` ou `dbVideoBingo`.
 - Nenhuma correção foi aplicada ao legado ou à produção.
 
+## Correções set-based candidatas — transferências
+
+Foram elaboradas versões candidatas de `tr_TransfBradesco`, `tr_TransfHSBC` e `tr_Transferencia`, preservando a regra de identificação incremental por grupo e substituindo a leitura escalar de `inserted` por CTEs com `ROW_NUMBER()`.
+
+| Trigger candidata | Lote | Linhas processadas | Identificadores distintos | Resultado |
+|---|---:|---:|---:|---|
+| `tr_TransfBradesco` | 1 | 1 | 1 | PASS |
+| `tr_TransfBradesco` | 2 | 2 | 2 | PASS |
+| `tr_TransfBradesco` | 100 | 100 | 100 | PASS |
+| `tr_TransfHSBC` | 1 | 1 | 1 | PASS |
+| `tr_TransfHSBC` | 2 | 2 | 2 | PASS |
+| `tr_TransfHSBC` | 100 | 100 | 100 | PASS |
+| `tr_Transferencia` | 1 | 1 | 1 | PASS |
+| `tr_Transferencia` | 2 | 2 | 2 | PASS |
+| `tr_Transferencia` | 100 | 100 | 100 | PASS |
+
+Todas as nove baterias passaram em `Sorteio_Validation_20261224`. As triggers candidatas foram removidas depois de cada bateria; transações revertidas; zero trigger remanescente. O script local é `test_setbased_transfer_candidates.py`.
+
+**Limite importante:** ainda não foram testadas concorrência entre lotes, transações com falha, rollback parcial nem a paridade completa em todos os limiares de identificação. Essas versões são protótipos de validação, não patches prontos para produção.
+
 ## Próximos gates
 
-1. Preparar correções set-based para as seis triggers com defeito multirow e validar paridade em lote de 1, 2 e 100 registros.
-2. Expandir cobertura multirow, concorrência, falhas, duplicidade e replay das demais 18 triggers com cobertura parcial.
-3. Reconciliar a definição de `tr_RetornoTecBan` com o schema histórico correto, sem inventar a coluna ausente.
-4. Obter backup verificável de `dbVideoBingo` e montar clone descartável para as seis triggers externas.
-5. Somente após esses gates, elaborar patches candidatos e regressão completa.
+1. Testar concorrência e limiares de identificação das três candidatas set-based; depois comparar serialização de 1, 2 e 100 registros com o comportamento legado.
+2. Elaborar candidatas set-based para `tr_Pagto`, `tr_EmailAlterado` e `tr_ComissaoAssociado`; validar 1, 2 e 100 registros.
+3. Expandir cobertura multirow, concorrência, falhas, duplicidade e replay das demais 18 triggers com cobertura parcial.
+4. Reconciliar a definição de `tr_RetornoTecBan` com o schema histórico correto, sem inventar a coluna ausente.
+5. Obter backup verificável de `dbVideoBingo` e montar clone descartável para as seis triggers externas.
+6. Somente após esses gates, elaborar patches candidatos e regressão completa.
