@@ -108,3 +108,31 @@ A leitura do final do export `Rotinas.bas` mostra instruções de baixo nível, 
 - A compilação VB6, validação de registro/licenças ActiveX, testes SQL Server e equivalência diferencial permanecem pendentes.
 
 **Estado desta continuação:** avanço de inventário e interpretação preliminar; nenhum gate de compilação ou equivalência funcional foi fechado.
+
+
+## 9. Inventário procedimento-a-procedimento dos exports — 24/12/2026
+
+Foi feita leitura integral em memória dos três exports, sem alterar os arquivos originais, e extração automatizada dos cabeçalhos de procedimento, literais SQL, ramos `GoTo loc_`, chamadas COM de vtable e slots de argumento observados.
+
+| Export | Procedimentos encontrados | Evidência adicional |
+|---|---:|---|
+| `basCONST.bas` | 1 | 45 referências a ramos, 18 chamadas COM de vtable; nenhum literal SQL extraído; presença de slot `arg_C`. |
+| `basSORTEIO.bas` | 1 | 32 referências a ramos, 11 chamadas COM de vtable; literal SQL `Select getDate() as Dt_Atual`. |
+| `Rotinas.bas` | 18 | 698 referências a ramos e 252 chamadas COM de vtable no total; 4 procedimentos contêm literais SQL extraídos. |
+
+Os 18 cabeçalhos de `Rotinas.bas` são: `Proc_14_0_4A25E0`, `Proc_14_1_4A3230`, `Proc_14_2_4A3EE0`, `Proc_14_3_4A4860`, `Proc_14_4_4A5D70`, `Proc_14_5_4A7190`, `Proc_14_6_4A7BA0`, `Proc_14_7_4A8C20`, `Proc_14_8_4A9530`, `Proc_14_9_4AA570`, `Proc_14_10_4AAF50`, `Proc_14_11_4AB930`, `Proc_14_12_4AC310`, `Proc_14_13_4ACC40`, `Proc_14_14_4ADD10`, `Proc_14_15_4AE070`, `Proc_14_16_4AE990` e `Proc_14_17_4AF690`.
+
+### Literais SQL localizados em Rotinas
+
+1. `Proc_14_0_4A25E0`: consulta `Rodadas_Pausadas` com `LEFT JOIN Usuarios` e alias `UsuPausa`, filtrando `ID_Rodada = ?`. Evidência sugere leitura de rodada pausada e apelido do usuário associado; ainda falta rastrear origem do parâmetro e destino do recordset.
+2. `Proc_14_5_4A7190`: consulta `TOP 8` em `ID_Programacao`, com formatação de `Data` em data/hora. A finalidade de UI/ordenação não foi comprovada no trecho.
+3. `Proc_14_7_4A8C20`: consulta `COUNT(DISTINCT Cd_Jogador)` em `Cartelas`. Evidência de contagem de jogadores distintos; filtro/escopo devem ser recuperados do contexto restante.
+4. `Proc_14_12_4AC310`: consulta `TOP 1` em campos `ID_Rodada`, `Cd_Rodada`, `Dt_IniRodada`, `TipoRodada` e campos subsequentes truncados pelo limite de extração. A finalidade exata permanece em aberto.
+
+A extração encontrou 18 procedimentos em `Rotinas`, 1 em `basCONST` e 1 em `basSORTEIO`; isso é cobertura de cabeçalhos no export, não prova que sejam todos os procedimentos do módulo original. O número de ramos e chamadas COM é métrica estática de instruções, não medida de complexidade funcional ou percentual de recuperação.
+
+### Próxima etapa por procedimento
+
+Para cada um dos 20 procedimentos, correlacionar endereço inicial e referências com Ghidra/callers, recuperar argumentos e variáveis globais, mapear objetos COM/recordsets, SQL completo, efeitos de escrita e tratamento de erro. Somente depois elaborar implementação VB6 legível e testes diferenciais. Não copiar pseudocódigo decompilado para a reconstrução.
+
+**Status:** mapeamento estrutural aprofundado; semântica parcial; nenhum módulo declarado 100% reconstruído.
