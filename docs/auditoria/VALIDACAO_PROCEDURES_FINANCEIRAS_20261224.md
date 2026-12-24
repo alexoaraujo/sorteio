@@ -98,9 +98,11 @@ Três correções candidatas foram aplicadas somente dentro de uma transação e
 2. `sp_EfetivaCompraCartelas`: calcular `@Qt_Faltante` antes de substituir `@Qt` por `@Qt_Disponivel`, nos dois ramos. PASS: 2 disponíveis para pedido de 5 persistiram falta 3.
 3. `sp_EstornaProgramacao`: transação/savepoint, atualização condicional protegida por `UPDLOCK,HOLDLOCK` e no-op quando já estornada. PASS em replay sequencial: segunda chamada não duplicou créditos nem ledger.
 
-Após o rollback, os hashes SHA-256 das definições originais das três procedures coincidiram exatamente com os hashes capturados antes dos testes. A verificação final encontrou zero triggers temporárias, zero requests ativos e zero linhas de fixture.
+Após o rollback, os hashes SHA-256 das definições originais das três procedures coincidiram exatamente com os hashes capturados antes dos testes.
 
-**Limite:** o teste de replay da candidata foi sequencial; a serialização concorrente entre duas sessões ainda precisa de um teste específico. Nenhuma correção foi mantida no banco, aplicada ao legado ou enviada como patch de produção.
+**Concorrência validada:** duas sessões foram executadas simultaneamente. A sessão A (SPID 52) manteve a transação aberta após marcar a programação e creditar 5 cartelas. A sessão B (SPID 53) ficou suspensa em `LCK_M_U`, bloqueada pela sessão 52. Após o commit de A, B retornou sem novo crédito. Resultado final: saldo 5, um lançamento, uma ocorrência 9017 e `Fl_Estornada=-1`. A definição original da procedure foi restaurada e a fixture removida.
+
+A serialização concorrente foi confirmada para esse cenário controlado; stress prolongado e falhas no meio do cursor ainda precisam de regressão. Nenhuma correção foi mantida no banco, aplicada ao legado ou enviada como patch de produção.
 
 ## Limpeza final
 
