@@ -122,3 +122,14 @@ Validation: `py -3.14 -m unittest discover -v -p 'test_*.py'` — **8 tests pass
 The workflow `.github/workflows/88-sorteio-runtime-receiver-instance.yml` now runs both auditors and uploads their JSON/CSV evidence. Same-instance identity remains **UNRESOLVED**; no original binary was executed or modified.
 
 **Next:** trace the lookup/dispatch consumer of `6610EC40`, anchor the registration sequence's containing function, and prove the origin of the receiver passed to `66068653`. Do not infer COM identity or same-instance equivalence from the shared `+0x30` field alone.
+
+
+## 2026-12-23 — hash-table owner and per-index array provenance
+
+See [RUNTIME_HASH_TABLE_OWNER_AND_ARRAYS_2026-12-23.md](RUNTIME_HASH_TABLE_OWNER_AND_ARRAYS_2026-12-23.md). This follow-up supersedes the earlier statement that the registration owner was unanchored: the primary initializer is `66004933`, called at `66003D53`; the secondary initializer is `66009AF7`, called at `66009A1D`.
+
+The generic hash descriptor at `6610EC40` encodes three key offsets `0x21/0x0E/0x01`, each four bytes. The primary initializer creates parallel per-index arrays: `6610EC50` for returned entries containing `66068653`, `6610EC58` for `66068685`, and `6610EC54` for the count. The secondary initializer also uses the same generic hash helper for `66067109` and a separate descriptor table at `6610F160`.
+
+GitHub Actions run [51469404943](https://github.com/alexoaraujo/sorteio/actions/runs/51469404943) passed. The artifact `sorteio-runtime-receiver-hash-table-owner` contains the machine-readable CFG, xrefs, descriptor and member-offset scan.
+
+The final indirect invocation consumer remains unidentified. Callback invocation, COM identity and same-instance identity remain **UNPROVEN**. Original PE/COM modules were not executed.
