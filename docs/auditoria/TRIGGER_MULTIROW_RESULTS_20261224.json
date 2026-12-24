@@ -1,0 +1,102 @@
+{
+  "database": "Sorteio_Validation_20261224",
+  "sql_server": "Microsoft SQL Server 2008 R2 SP3 10.50.6220.0",
+  "test": "Multirow DML trigger behavior; each trigger installed alone; synthetic rows; transaction rolled back; trigger dropped",
+  "results": [
+    {
+      "trigger": "tr_TransfBradesco",
+      "event": "INSERT",
+      "input_rows": 2,
+      "processed_rows": 1,
+      "rows": [
+        [
+          810001,
+          "0.0100",
+          21
+        ],
+        [
+          810002,
+          "0.0000",
+          null
+        ]
+      ],
+      "status": "DEFECT_REPRODUCED",
+      "source_sha256": "ef623022ba6c2938e073fb75264bdc903be7390dc13e08a82a358adbcf4c9b51"
+    },
+    {
+      "trigger": "tr_TransfHSBC",
+      "event": "INSERT",
+      "input_rows": 2,
+      "processed_rows": 1,
+      "rows": [
+        [
+          820001,
+          "0.0100",
+          21
+        ],
+        [
+          820002,
+          "0.0000",
+          null
+        ]
+      ],
+      "status": "DEFECT_REPRODUCED",
+      "source_sha256": "12e2f7081b1304c1c8cd3e7d1607a34288556d26f6287ddba3736a7de9d148b8"
+    },
+    {
+      "trigger": "tr_Transferencia",
+      "event": "INSERT",
+      "input_rows": 2,
+      "processed_rows": 1,
+      "rows": [
+        [
+          830001,
+          "0.0100",
+          21
+        ],
+        [
+          830002,
+          "0.0000",
+          null
+        ]
+      ],
+      "status": "DEFECT_REPRODUCED",
+      "source_sha256": "9477b845da185f2dc20a459ea7fe27d0e8f70e4ad5a4654a66bba74720af95c4"
+    },
+    {
+      "trigger": "tr_Pagto",
+      "event": "UPDATE",
+      "input_rows": 2,
+      "processed_rows": 1,
+      "status": "DEFECT_REPRODUCED",
+      "source_sha256": "bf04856b7dc296c500fda79636c15307de29ffccd05a838e889c40989d825dc5"
+    },
+    {
+      "trigger": "tr_EmailAlterado",
+      "event": "UPDATE",
+      "input_rows": 2,
+      "processed_rows": 1,
+      "status": "DEFECT_REPRODUCED",
+      "source_sha256": "89f179b4f324667e995351701877aff8937a557d58cd810ae8ded22f89e57f09"
+    },
+    {
+      "trigger": "tr_ComissaoAssociado",
+      "event": "INSERT",
+      "input_rows": 2,
+      "processed_rows": 1,
+      "status": "DEFECT_REPRODUCED",
+      "source_sha256": "59b1e0b6d130da3cb8baca89b5181bfa975c2d3baed860c38404f567c577f8d4"
+    }
+  ],
+  "common_cause": "Scalar variable assignments from inserted/deleted followed by single-row operations; multirow statements lose processing for all but one row.",
+  "cleanup": {
+    "all_transactions_rolled_back": true,
+    "temporary_triggers_removed": true,
+    "test_database_trigger_count": 0,
+    "active_requests": 0,
+    "fixture_rows_zero": true,
+    "preexisting_databases_modified": false
+  },
+  "patch_applied": false,
+  "next": "Prepare set-based candidate rewrites and compare one-, two-, and 100-row batches plus concurrency and failure cases."
+}
