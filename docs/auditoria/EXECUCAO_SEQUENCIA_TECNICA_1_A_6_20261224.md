@@ -214,3 +214,10 @@ Reexecutados no workspace local:
 - Diretórios `__pycache__` removidos após a execução; `git status --short` não apresentou alterações.
 
 O teste SQL Server continuou excluído por depender de `pyodbc`/instância SQL configurada. Esses testes Python validam a suíte existente, não compilam os módulos VB6 nem demonstram equivalência do aplicativo legado.
+
+
+## 15. Verificação estática do pacote MDAC legado — 24/12/2026
+
+Foi localizado o instalador `MDAC_TYP.EXE` no conjunto original do Sorteio. Metadados locais: versão 2.50.4403.12, 7.856.352 bytes, assinatura Authenticode **Valid**, SHA-256 `B4893E0FBAE52C19E0DA0CD699FCF6CE066C91B7C1C12E36095709A32E3AF6C0`. A listagem do CAB extraído e dos sub-CABs `mdacone.cab`, `mdactwo.cab` e `mtxfiles.cab` não encontrou `MSDERUN.DLL` nem nomes DataEnvironment. Nenhum instalador foi executado.
+
+Isso diferencia a dependência ausente do pacote MDAC 2.5 encontrado: o pacote disponível é autenticado e identificável, mas não fornece o runtime/design-time DataEnvironment que o VB6 requer para carregar `DERuntime`. A cópia separada `MSDERUN.DLL` permanece sem assinatura digital; não foi instalada nem registrada. Próxima ação segura é localizar a mídia/instalador original de Visual Studio/VB6 que contenha o componente DataEnvironment compatível, ou recuperar seu CLSID/TypeLib/registro de uma instalação de referência confiável.
