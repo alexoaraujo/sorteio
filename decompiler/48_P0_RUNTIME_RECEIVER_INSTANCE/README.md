@@ -138,3 +138,8 @@ The final indirect invocation consumer remains unidentified. Callback invocation
 ## 2026-12-23 — targeted Ghidra 12.2 corroboration
 
 See [GHIDRA_TARGETED_DECOMPILATION_2026-12-23.md](GHIDRA_TARGETED_DECOMPILATION_2026-12-23.md) for the successful run, artifact identity, 21 decompilations, exported xrefs, and pseudocode corroboration. GitHub Actions run [51474482105](https://github.com/alexoaraujo/sorteio/actions/runs/51474482105) passed on `1a3a9da096404c825cc1fdf8a737dc2f6318edfe`. The results corroborate the primary/secondary initializers, three-DWORD hash helper, per-index arrays, cleanup, and receiver wrapper paths. Callback invocation, COM class/vtable identity, and same-instance identity remain **UNRESOLVED**.
+
+
+## 2026-12-24 — shared receiver-vector replacement path
+
+See [SHARED_RECEIVER_VECTOR_REPLACEMENT_2026-12-24.md](SHARED_RECEIVER_VECTOR_REPLACEMENT_2026-12-24.md). The Ghidra export from run [51475594089](https://github.com/alexoaraujo/sorteio/actions/runs/51475594089) shows `66059C7D` conditionally calling `66009BD3(param_1, 6610EC50, 0x10)`. The helper copies 16 DWORDs from the pointer in the receiver's first DWORD into the shared buffer, then replaces that first DWORD with the buffer pointer. This establishes a conditional 16-DWORD receiver-vector copy/replacement path at the decompiler level; it does not establish a COM vtable or object identity. Raw-byte CFG and complete use-def provenance are the next validation tasks.
