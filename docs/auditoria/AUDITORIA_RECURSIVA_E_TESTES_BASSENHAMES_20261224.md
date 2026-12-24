@@ -75,3 +75,17 @@ A divergência já observada entre o descriptor e os módulos vazios permanece u
 6. Só atribuir percentual funcional após definir denominador, critérios de aceite, cobertura de caminhos e comparação comportamental.
 
 **Conclusão:** a varredura amplia substancialmente o inventário e os testes direcionados do diálogo/estrutura passaram. O módulo `basSenhaMes` segue parcialmente reconstruído em nível estrutural/pseudocódigo; não há base para declará-lo 100% recuperado ou funcionalmente equivalente.
+
+## 6. Auditoria dos 23 descritores VB6
+
+Foi realizada resolução automática das referências `Form=`, `Module=`, `Class=`, `UserControl=` e `Designer=` em todos os **23 arquivos `.vbp`** encontrados:
+
+- **423 referências** analisadas.
+- **14 referências ausentes**, concentradas em quatro projetos auxiliares de prova/marcos paralelos (`LoteAProbe`, `LoteBProbe`, `LoteCProbe`, `LoteC2Probe`).
+- **11 referências para arquivos vazios**, distribuídas pelos snapshots dos projetos principais/históricos.
+- Os projetos principais em `Nova pasta`, `Nova pasta (2)` e `sorteio` não têm referências declaradas ausentes; porém têm módulos vazios, portanto não estão completos.
+- O projeto consolidado de equivalência tem 77 referências resolvidas; a variante principal tem 70. Isso mede resolução de arquivos, não execução nem cobertura funcional.
+
+Evidência detalhada: `_inventario_recursivo_20261224/vbp_referencias_resolvidas.csv`.
+
+A ausência nos quatro projetos Probe precisa ser tratada como pendência dos respectivos projetos de teste, não automaticamente como ausência de código do produto. Antes de compilar qualquer projeto, separar projetos de produção, probes, equivalência e utilitários e validar cada conjunto com seu próprio critério.
