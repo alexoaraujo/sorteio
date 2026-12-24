@@ -70,7 +70,15 @@ public class MSVBVM60TargetedAnalysis extends GhidraScript {
             Address address = toAddr(target);
             Function f = functionFor(fm, address);
             if (f == null) {
-                missingRows.add(hex(target) + ",NO_FUNCTION");
+                try {
+                    disassemble(address);
+                    f = createFunction(address, null);
+                } catch (Exception ex) {
+                    println("Could not establish targeted function at " + hex(target) + ": " + ex);
+                }
+            }
+            if (f == null) {
+                missingRows.add(hex(target) + ",NO_FUNCTION_AFTER_TARGETED_DISASSEMBLY");
                 continue;
             }
             functions.putIfAbsent(f.getEntryPoint().getOffset(), f);
@@ -164,6 +172,7 @@ public class MSVBVM60TargetedAnalysis extends GhidraScript {
             "- Image base: " + currentProgram.getImageBase() + "\n" +
             "- Language: " + currentProgram.getLanguageID().getIdAsString() + "\n" +
             "- Compiler spec: " + currentProgram.getCompilerSpec().getCompilerSpecID().getIdAsString() + "\n" +
+            "- Analysis mode: targeted disassembly; broad auto-analysis disabled to fit hosted runner limits\n" +
             "- Target addresses requested: " + FUNCTION_TARGETS.length + "\n" +
             "- Unique containing functions decompiled: " + functions.size() + "\n" +
             "- Global references exported: " + globalRows.size() + "\n" +
