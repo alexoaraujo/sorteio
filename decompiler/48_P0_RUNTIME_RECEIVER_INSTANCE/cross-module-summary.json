@@ -1,0 +1,19 @@
+{
+  "status": "PASS_STATIC_CROSS_MODULE_REFERENCE_SCAN",
+  "semantic_status": "BOUNDED_NEGATIVE_EVIDENCE_NO_STATIC_EXE_POINTER_REFERENCES_FOUND",
+  "exe": {
+    "size": 909312,
+    "sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "git_blob_sha1": "5019e05de395fb5f3878bb2cc6ec959b7fc03f49",
+    "image_base": "00400000"
+  },
+  "dll_pointer_summary_sha256": "ff4b3e3f3c302bdc0ab1fbb5c40634432a4a05b692805a25b6ec7c4cbe2dbdc8",
+  "searched_unique_dword_values": 54,
+  "pointer_record_bases_searched": 33,
+  "record_function_pointer_values_searched": 20,
+  "receiver_owner_entries_searched": 4,
+  "values_with_hits": 0,
+  "total_static_hits": 0,
+  "hit_rows": [],
+  "scope": "Search covers raw bytes in all PE sections of the exact original Sorteio.exe. Zero matches do not exclude runtime-generated pointers, computed addresses, or references from other modules."
+}

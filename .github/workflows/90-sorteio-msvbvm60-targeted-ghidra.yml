@@ -1,0 +1,95 @@
+name: SORTEIO MSVBVM60 targeted Ghidra static analysis
+
+on:
+  push:
+    branches: [work/runtime-receiver-instance-20261223]
+    paths:
+      - '.github/workflows/90-sorteio-msvbvm60-targeted-ghidra.yml'
+      - 'decompiler/sorteio_original/MSVBVM60.DLL'
+      - 'decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/**'
+
+permissions:
+  contents: read
+
+jobs:
+  targeted-ghidra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GHIDRA_RELEASE_URL: https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip
+      GHIDRA_RELEASE_SHA256: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
+      GHIDRA_HEADLESS_MAXMEM: 4G
+    steps:
+      - name: Checkout analysis branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: ''
+
+      - name: Install and verify official Ghidra 12.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/ghidra"
+          curl --fail --location --retry 3 "${GHIDRA_RELEASE_URL}" -o "${RUNNER_TEMP}/ghidra/ghidra.zip"
+          echo "${GHIDRA_RELEASE_SHA256}  ${RUNNER_TEMP}/ghidra/ghidra.zip" | sha256sum --check -
+          unzip -q "${RUNNER_TEMP}/ghidra/ghidra.zip" -d "${RUNNER_TEMP}/ghidra"
+          ghidra_dir="${RUNNER_TEMP}/ghidra/ghidra_12.2_PUBLIC"
+          test -x "${ghidra_dir}/support/analyzeHeadless"
+          echo "GHIDRA_INSTALL_DIR=${ghidra_dir}" >> "$GITHUB_ENV"
+          java -version
+
+      - name: Preserve source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          source='decompiler/sorteio_original/MSVBVM60.DLL'
+          out="${RUNNER_TEMP}/msvbvm60-targeted"
+          mkdir -p "$out"
+          sha256sum "$source" | tee "$out/source-sha256.txt"
+          git rev-parse HEAD > "$out/source-commit.txt"
+          stat --printf='size_bytes=%s\n' "$source" > "$out/source-size.txt"
+          cp -- "$source" "${RUNNER_TEMP}/MSVBVM60.DLL"
+          cmp -- "$source" "${RUNNER_TEMP}/MSVBVM60.DLL"
+          sha256sum "${RUNNER_TEMP}/MSVBVM60.DLL" > "$out/working-copy-sha256.txt"
+
+      - name: Run Ghidra auto-analysis and targeted decompilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/msvbvm60-targeted"
+          target="${RUNNER_TEMP}/MSVBVM60.DLL"
+          mkdir -p "${RUNNER_TEMP}/ghidra-project"
+          "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless"             "${RUNNER_TEMP}/ghidra-project" MSVBVM60_Targeted             -noanalysis             -import "$target"             -scriptPath "$GITHUB_WORKSPACE/decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/ghidra_scripts"             -postScript MSVBVM60TargetedAnalysis.java "$out"             -log "$out/ghidra-headless.log"
+
+      - name: Verify static output and preserve hashes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/msvbvm60-targeted"
+          if [ -f "$out/summary.md" ]; then
+            cat "$out/summary.md"
+            test -f "$out/global-xrefs.csv"
+            test -f "$out/function-xrefs.csv"
+            test -f "$out/function-index.csv"
+          else
+            echo "Ghidra summary not produced; preserving logs for diagnosis."
+          fi
+          find "$out" -type f -print0 | sort -z | xargs -0 sha256sum > "$out/SHA256SUMS.txt"
+
+      - name: Upload targeted Ghidra evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: msvbvm60-targeted-ghidra-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/msvbvm60-targeted/
+          if-no-files-found: warn
+          retention-days: 30

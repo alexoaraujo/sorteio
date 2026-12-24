@@ -1,0 +1,138 @@
+{
+  "status": "PASS_RECEIVER_POINTER_RECORD_GROUPING",
+  "semantic_status": "STRUCTURAL_POINTER_TABLES_CLASS_IDENTITY_UNRESOLVED",
+  "source": {
+    "size": 1386496,
+    "sha256": "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e",
+    "git_blob_sha1": "794c35890febf980e4d86402a72bb58d83139110"
+  },
+  "target": "660687A4",
+  "reference_count": 33,
+  "unique_nine_dword_sequences": 4,
+  "group_counts": {
+    "G01": 28,
+    "G03": 2,
+    "G02": 2,
+    "G04": 1
+  },
+  "common_slots_2_to_4": [
+    "6606873C",
+    "66068770",
+    "660687A4"
+  ],
+  "all_nine_entries_executable": true,
+  "highlow_relocation_type": "IMAGE_REL_BASED_HIGHLOW",
+  "records_with_all_nine_highlow_relocations": 33,
+  "relocated_pointer_slots_total": 297,
+  "exact_absolute_references_to_record_bases_all_pe_sections": 0,
+  "raw_direct_e8_callsite_counts_to_owner_entries": {
+    "66068653": 0,
+    "6606873C": 0,
+    "66068770": 0,
+    "660687A4": 0
+  },
+  "groups": [
+    {
+      "group": "G01",
+      "count": 28,
+      "record_start_vas": [
+        "660281AC",
+        "6602AB24",
+        "6602ABE4",
+        "6602ACA4",
+        "6602AD74",
+        "6602AF04",
+        "6602B0CC",
+        "6602B204",
+        "6602B2C4",
+        "6602D464",
+        "6602D524",
+        "6602D5E4",
+        "6602D6A4",
+        "6602D76C",
+        "6602D844",
+        "6602D904",
+        "6602D9D4",
+        "6602DA94",
+        "6602DB54",
+        "6602DC14",
+        "6602DCD4",
+        "6602DD94",
+        "6602DE5C",
+        "6602DF1C",
+        "6602E0BC",
+        "6602E2F4",
+        "6602E3B4",
+        "6602E474"
+      ],
+      "entries": [
+        "66034BD2",
+        "66034BDC",
+        "6606873C",
+        "66068770",
+        "660687A4",
+        "66034BAA",
+        "66034BB4",
+        "66034BBE",
+        "66068854"
+      ]
+    },
+    {
+      "group": "G02",
+      "count": 2,
+      "record_start_vas": [
+        "660298CC",
+        "6602AE44"
+      ],
+      "entries": [
+        "66034BD2",
+        "66034BDC",
+        "6606873C",
+        "66068770",
+        "660687A4",
+        "660698A5",
+        "66034BB4",
+        "66034BBE",
+        "66068854"
+      ]
+    },
+    {
+      "group": "G03",
+      "count": 2,
+      "record_start_vas": [
+        "660282E4",
+        "6602885C"
+      ],
+      "entries": [
+        "66049F43",
+        "66049F4A",
+        "6606873C",
+        "66068770",
+        "660687A4",
+        "66049F21",
+        "66049F2B",
+        "66049F32",
+        "66068854"
+      ]
+    },
+    {
+      "group": "G04",
+      "count": 1,
+      "record_start_vas": [
+        "6602E1A4"
+      ],
+      "entries": [
+        "660BAAC1",
+        "660BAAC8",
+        "6606873C",
+        "66068770",
+        "660687A4",
+        "660BAA9F",
+        "660BAAA9",
+        "660BAAB0",
+        "66068854"
+      ]
+    }
+  ],
+  "scope": "Exact DWORD pointer records only; all nine slots per record must have HIGHLOW relocations; base-reference scan covers all PE raw sections; no class, COM vtable, interface identity, or runtime receiver equivalence inferred."
+}
