@@ -284,3 +284,14 @@ Leitura integral dos exports disponíveis encontrou 1 procedimento em `basCONST.
 Em `basSORTEIO`, foi localizado `Select getDate() as Dt_Atual`. Em `Rotinas`, quatro procedimentos contêm literais SQL: leitura de rodada pausada com apelido do usuário (`Rodadas_Pausadas LEFT JOIN Usuarios`), seleção de até oito registros de programação com data/hora formatada, contagem distinta de `Cd_Jogador` em `Cartelas`, e seleção de um registro de rodada com campos de identificação/data/tipo. São hipóteses semânticas parciais; parâmetros, filtros completos, destinos e efeitos laterais ainda precisam ser rastreados.
 
 O relatório técnico detalha os 18 cabeçalhos e a evidência por procedimento. Os exports permanecem em baixo nível e não foram copiados como fonte VB6. A reconstrução semântica, compilação e equivalência permanecem pendentes. **Não atribuir percentual global de recuperação a partir dessa contagem.**
+
+
+## 16. Confirmação do compilador VB6 e resultado de build isolado — 24/12/2026
+
+A instalação do Microsoft Visual Basic 6.0 Professional Edition foi confirmada no Registro do Windows. O diretório `D:\\Program Files (x86)\\Microsoft Visual Studio\\VB98` contém `VB6.EXE`. Assim, a indicação anterior de que o compilador não estava instalado/localizado fica substituída por evidência positiva de instalação.
+
+O VBP efetivamente usado na tentativa declara **8 módulos**, 9 formulários e o designer DataEnvironment: `RotinasSQL`, `basRotinasBingo`, `basSenhaMes`, `qryBINGO`, `basCONST`, `basSORTEIO`, `Rotinas` e `modVBGuard`. A contagem anterior de seis módulos estava incompleta e foi corrigida para este descritor.
+
+Build de diagnóstico foi executado em cópia isolada `D:\\Ghidra_Loto\\_build_validation_20261224\\project`, sem incluir o executável legado. O primeiro `VB6.EXE /make` falhou (exit code 1) porque o caminho legado da referência `MSDERUN.DLL` não existe. A DLL foi encontrada no workspace de análise (136.192 bytes, versão 6.00.8804, SHA-256 `B49A5BDD1FD88DE34D807D68A8E18068EF906844D925D3A486F5BEA4A031EE84`, PE x86). Após ajustar **somente o VBP de staging** para esse caminho, o VB6 ainda não conseguiu carregar a referência `DERuntime` e voltou a encerrar com código 1.
+
+Não houve registro/desregistro de COM, alteração de DLLs do sistema, modificação do VBP original ou sobrescrita de `C:\\loto\\Sorteio.exe`. Nenhum executável novo foi aprovado. O próximo bloqueio técnico é identificar a origem/registro correto da biblioteca DataEnvironment e confirmar licenças/registro dos controles ActiveX, sem fazer mudanças globais não planejadas. **Build VB6: FAIL/BLOCKED. Equivalência funcional: não executada. Status de release: BLOCKED / NÃO LIBERAR.**
