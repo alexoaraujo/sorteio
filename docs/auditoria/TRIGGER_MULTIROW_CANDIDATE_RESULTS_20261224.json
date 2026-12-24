@@ -94,5 +94,27 @@
     "remaining_triggers": 0,
     "preexisting_databases_modified": false
   },
-  "script": "D:\\Ghidra_Loto\\_build_validation_20261224\\test_setbased_transfer_candidates.py"
+  "script": "D:\\Ghidra_Loto\\_build_validation_20261224\\test_setbased_transfer_candidates.py",
+  "concurrent_test": {
+    "trigger": "tr_TransfBradesco",
+    "status": "PASS_SERIALIZED_NO_IDENTIFIER_COLLISION",
+    "session_a_inserted_uncommitted": true,
+    "session_b_waited_for_a_commit": true,
+    "assigned_rows": [
+      [
+        991001,
+        "0.0100",
+        21
+      ],
+      [
+        991002,
+        "0.0200",
+        21
+      ]
+    ],
+    "distinct_identifiers": 2,
+    "trigger_removed": true,
+    "fixture_rows_remaining": 0,
+    "scope_limit": "Single controlled two-session test; HSBC and Transferencia candidates still need equivalent concurrency tests."
+  }
 }
