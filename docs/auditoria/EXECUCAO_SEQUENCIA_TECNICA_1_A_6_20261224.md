@@ -263,3 +263,32 @@ Após as correções em staging, `VB6.EXE /make` continuou retornando código 1;
 - Próxima ação: localizar/validar a mídia oficial compatível do Data Environment Designer para VB6, confirmar a procedência de `MSDE.DLL` e executar a instalação/registro sob conta administrativa autorizada; depois repetir o build em staging e examinar o próximo erro do compilador.
 
 **Conclusão:** a dependência de runtime `DERuntime` e os TypeLibs dos OCX estão identificados; o bloqueio remanescente está no CLSID do Data Environment Designer. Não há compilação aprovada nem equivalência funcional demonstrada.
+
+## 17. Inventário estático dos comandos do DataEnvironment — 24/12/2026
+
+Foi extraída a sequência de strings UTF-16 do `envJogoBingo.dsx`, sem reproduzir os valores da string de conexão. Foram identificados 34 comandos/objetos SQL:
+
+| Tipo | Quantidade |
+|---|---:|
+| SELECT | 18 |
+| UPDATE | 6 |
+| INSERT | 1 |
+| DELETE | 1 |
+| Stored procedures | 8 |
+| **Total** | **34** |
+
+### Consultas e comandos
+
+- SELECT: `qryNRodadaAtual`, `qryVerBolaSorteada`, `qryCartelasRodada`, `qryJogadoresBaterLinha`, `qryJogadoresBaterBingo`, `qryBuscaConfigRodada`, `qryVerStatusRodada`, `qryCadConfigGeralPreVenda`, `qryCadConfigGeralRodada`, `qryBuscaVlConfigRodadaGeral`, `qryCadTipoJogada`, `qryCadJogoRodadaAtual`, `qryBuscaJogoRodada`, `qryBuscaCadJogada`, `qrySeleJogadorPreVenda`, `qryAchaVlArrecRodada`, `qryBuscaValoresRodada` e `qrySeleTodasCartelas`.
+- UPDATE: `qryAtuConfigRodadRES`, `qryAtuStatusRodada`, `qryAtuConfigGeralPreVenda`, `qryAtuConfigGeralRodada`, `qryAtuJogoRodadaAtual` e `qryAtuConfigRodada`.
+- INSERT: `qryInserirGanhadorRodada`.
+- DELETE: `qryExcluirJogadorPreVenda`.
+- Stored procedures: `sp_NovaRodada`, `sp_BolaSorteada`, `sp_IniciarVenda`, `sp_ProvaveisCartelas_OLD`, `sp_VenderCartelasPreVenda`, `sp_Chat`, `sp_AtuInfoRodada_Config` e `sp_AtuConfigRodadaEmVenda`.
+
+### Correlação preliminar com o código
+
+Busca literal dos nomes dos comandos nos BAS/FRM do staging encontrou duas referências explícitas em `qryBINGO.bas`: `sp_NovaRodada` e `sp_AtuInfoRodada_Config`. A ausência de outras strings não significa que os comandos não sejam usados: o DataEnvironment pode expor comandos via IDispatch/objetos COM e chamadas indiretas. A correlação ainda exige rastrear slots vtable, nomes de propriedades, parâmetros e consumidores dos recordsets.
+
+O `DSX` também contém nomes de parâmetros e parâmetros posicionais para vários comandos; exemplos confirmados incluem os dois parâmetros de `sp_NovaRodada`, três de `sp_BolaSorteada`, dez de `qryAtuConfigRodadRES`, três de `qryAtuStatusRodada` e quatro de `qryInserirGanhadorRodada`. A lista completa de parâmetros deve ser vinculada por comando antes de gerar wrappers VB6/ADO.
+
+**Limite:** 34 é a quantidade de comandos extraídos do blob DSX nesta cópia, não prova que o DataEnvironment seja o único acesso SQL do aplicativo nem que o inventário cubra todas as procedures do banco. Nenhuma consulta foi executada no SQL Server; nenhum banco foi alterado.
