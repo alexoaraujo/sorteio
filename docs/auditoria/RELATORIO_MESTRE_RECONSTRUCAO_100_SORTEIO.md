@@ -279,7 +279,7 @@ Nenhum arquivo original foi sobrescrito, nenhum registro COM foi alterado e nenh
 
 ## 15. Inventário estático dos procedimentos recuperados — 24/12/2026
 
-Leitura integral dos exports disponíveis encontrou 1 procedimento em `basCONST.bas`, 1 em `basSORTEIO.bas` e 18 em `Rotinas.bas`. No conjunto, foram extraídos 775 ramos de fluxo (`GoTo loc_`) e 281 chamadas COM de vtable. Esses números descrevem apenas os exports examinados e não equivalem a percentual de recuperação ou cobertura funcional.
+Leitura integral dos exports disponíveis encontrou 1 procedimento em `basCONST.bas`, 1 em `basSORTEIO.bas` e 18 em `Rotinas.bas`. No conjunto, foram extraídos 863 ramos de fluxo (`GoTo loc_`) e 281 chamadas COM de vtable. Esses números descrevem apenas os exports examinados e não equivalem a percentual de recuperação ou cobertura funcional.
 
 Em `basSORTEIO`, foi localizado `Select getDate() as Dt_Atual`. Em `Rotinas`, quatro procedimentos contêm literais SQL: leitura de rodada pausada com apelido do usuário (`Rodadas_Pausadas LEFT JOIN Usuarios`), seleção de até oito registros de programação com data/hora formatada, contagem distinta de `Cd_Jogador` em `Cartelas`, e seleção de um registro de rodada com campos de identificação/data/tipo. São hipóteses semânticas parciais; parâmetros, filtros completos, destinos e efeitos laterais ainda precisam ser rastreados.
 
