@@ -133,3 +133,8 @@ The generic hash descriptor at `6610EC40` encodes three key offsets `0x21/0x0E/0
 GitHub Actions run [51469404943](https://github.com/alexoaraujo/sorteio/actions/runs/51469404943) passed. The artifact `sorteio-runtime-receiver-hash-table-owner` contains the machine-readable CFG, xrefs, descriptor and member-offset scan.
 
 The final indirect invocation consumer remains unidentified. Callback invocation, COM identity and same-instance identity remain **UNPROVEN**. Original PE/COM modules were not executed.
+
+
+## 2026-12-23 — targeted Ghidra 12.2 corroboration
+
+See [GHIDRA_TARGETED_DECOMPILATION_2026-12-23.md](GHIDRA_TARGETED_DECOMPILATION_2026-12-23.md) for the successful run, artifact identity, 21 decompilations, exported xrefs, and pseudocode corroboration. GitHub Actions run [51474482105](https://github.com/alexoaraujo/sorteio/actions/runs/51474482105) passed on `1a3a9da096404c825cc1fdf8a737dc2f6318edfe`. The results corroborate the primary/secondary initializers, three-DWORD hash helper, per-index arrays, cleanup, and receiver wrapper paths. Callback invocation, COM class/vtable identity, and same-instance identity remain **UNRESOLVED**.
