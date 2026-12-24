@@ -136,3 +136,29 @@ A extração encontrou 18 procedimentos em `Rotinas`, 1 em `basCONST` e 1 em `ba
 Para cada um dos 20 procedimentos, correlacionar endereço inicial e referências com Ghidra/callers, recuperar argumentos e variáveis globais, mapear objetos COM/recordsets, SQL completo, efeitos de escrita e tratamento de erro. Somente depois elaborar implementação VB6 legível e testes diferenciais. Não copiar pseudocódigo decompilado para a reconstrução.
 
 **Status:** mapeamento estrutural aprofundado; semântica parcial; nenhum módulo declarado 100% reconstruído.
+
+
+## 10. Instalação VB6 confirmada e tentativa de compilação isolada — 24/12/2026
+
+A informação de instalação foi confirmada no próprio Windows por chave de instalação e entrada de desinstalação:
+- Produto: Microsoft Visual Basic 6.0 Professional Edition.
+- Diretório registrado: `D:\\Program Files (x86)\\Microsoft Visual Studio\\VB98`.
+- Executável localizado: `D:\\Program Files (x86)\\Microsoft Visual Studio\\VB98\\VB6.EXE`.
+
+A leitura direta do `Project.vbp` usado para a tentativa identificou **8 módulos** (não 6): `RotinasSQL`, `basRotinasBingo`, `basSenhaMes`, `qryBINGO`, `basCONST`, `basSORTEIO`, `Rotinas` e `modVBGuard`; além de 9 formulários e do designer `envJogoBingo.dsr`. Essa evidência corrige a contagem anterior e também corrige a afirmação de que `Rotinas.bas`/`RotinasSQL.bas` não constavam desse VBP específico. A presença de arquivos com esses nomes no projeto não comprova que estejam preenchidos ou semanticamente recuperados.
+
+### Tentativa de build
+
+Foi criada uma cópia de validação em `D:\\Ghidra_Loto\\_build_validation_20261224\\project`, copiando os arquivos do projeto, exceto o executável legado, para que o build não pudesse sobrescrever `C:\\loto\\Sorteio.exe` nem o snapshot-fonte. O primeiro build com `VB6.EXE /make` parou com código 1 porque a referência DataEnvironment aponta para o caminho legado inexistente `C:\\Arquivos de programas\\Arquivos comuns\\Designer\\MSDERUN.DLL`.
+
+Foi localizada uma cópia de `MSDERUN.DLL` em `D:\\Ghidra_Loto\\_analysis_sql_serialization_20261223\\decompiler\\sorteio_original\\MSDERUN.DLL` (136.192 bytes; versão 6.00.8804; SHA-256 `B49A5BDD1FD88DE34D807D68A8E18068EF906844D925D3A486F5BEA4A031EE84`; PE x86). Em uma segunda tentativa, somente a cópia de staging do VBP foi ajustada para apontar para esse arquivo. O VB6 ainda retornou código 1 e informou que a referência `DERuntime` não pôde ser carregada. Nenhum registro COM foi alterado, nenhuma DLL foi registrada e nenhum arquivo do projeto original foi modificado.
+
+### Estado do gate
+
+- [x] Instalação VB6 confirmada e executável encontrado.
+- [x] Build tentado em staging isolado, sem sobrescrever o executável original.
+- [ ] Referência DataEnvironment resolvida e carregável.
+- [ ] Build VB6 concluído com sucesso.
+- [ ] Validação dos OCX, registro COM e licenças design-time.
+
+**Conclusão:** o bloqueio deixou de ser “compilador não localizado” e passou a ser “dependência DataEnvironment DERuntime não carregável”. Não existe build aprovado nesta etapa; a tentativa falhou antes de validar o restante do projeto. O sistema continua BLOCKED / NÃO LIBERAR.
