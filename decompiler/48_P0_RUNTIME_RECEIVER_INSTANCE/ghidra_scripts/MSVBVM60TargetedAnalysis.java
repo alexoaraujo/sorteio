@@ -37,7 +37,7 @@ public class MSVBVM60TargetedAnalysis extends GhidraScript {
 
     private String csv(String value) {
         if (value == null) return "";
-        return "\"" + value.replace("\"", "\"\"").replace("\\r", " ").replace("\\n", " ") + "\"";
+        return "\"" + value.replace("\"", "\"\"").replace("\\r", " ").replace("\n", " ") + "\"";
     }
 
     private String hex(long value) {
@@ -171,8 +171,8 @@ public class MSVBVM60TargetedAnalysis extends GhidraScript {
         }
 
         Files.writeString(out.resolve("instruction-listing.csv"),
-            "function_entry_va,instruction_va,bytes_hex,mnemonic,instruction\\n" +
-            String.join("\\n", listingRows) + (listingRows.isEmpty() ? "" : "\\n"),
+            "function_entry_va,instruction_va,bytes_hex,mnemonic,instruction\n" +
+            String.join("\n", listingRows) + (listingRows.isEmpty() ? "" : "\n"),
             StandardCharsets.UTF_8);
         Files.writeString(out.resolve("function-index.csv"),
             "entry_va,function_name,decompile_status,pseudocode_file\n" +
@@ -197,6 +197,7 @@ public class MSVBVM60TargetedAnalysis extends GhidraScript {
             "- Compiler spec: " + currentProgram.getCompilerSpec().getCompilerSpecID().getIdAsString() + "\n" +
             "- Analysis mode: targeted disassembly; broad auto-analysis disabled to fit hosted runner limits\n" +
             "- Target addresses requested: " + FUNCTION_TARGETS.length + "\n" +
+            "- Machine instructions exported: " + listingRows.size() + "\n" +
             "- Unique containing functions decompiled: " + functions.size() + "\n" +
             "- Global references exported: " + globalRows.size() + "\n" +
             "- Function references exported: " + functionXrefRows.size() + "\n" +
