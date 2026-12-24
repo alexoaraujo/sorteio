@@ -155,3 +155,9 @@ Também foram testadas versões set-based de `tr_Pagto`, `tr_EmailAlterado` e `t
 A candidata de comissão consulta `Cd_AssociadoIndicacao` na tabela `Associado`, que é a origem correta no schema recuperado. Os três candidatos passaram em lotes de 1, 2 e 100 registros. As triggers foram removidas ao final e nenhuma alteração foi mantida.
 
 **Escopo ainda não fechado:** a candidata `tr_Pagto` preserva a condição de inserção do legado e ainda precisa de análise de idempotência em atualizações repetidas; concorrência, falhas e rollback precisam de testes próprios. Todas as seis candidatas set-based permanecem protótipos de laboratório, não patches de produção.
+
+### Concorrência da candidata de identificação Bradesco
+
+Teste controlado com duas sessões na candidata set-based de `tr_TransfBradesco`: a sessão A inseriu uma ordem e manteve a transação sem commit; a sessão B tentou inserir outra ordem do mesmo valor e ficou bloqueada até o commit de A. Depois do commit, B recebeu identificação `0,02`, enquanto A manteve `0,01`; não houve colisão. A trigger candidata foi removida e as duas linhas de fixture foram excluídas.
+
+**Limite:** esta evidência de concorrência cobre somente `tr_TransfBradesco`; as candidatas HSBC e Transferencia ainda precisam do mesmo teste. O bloqueio observado decorre do acesso à tabela durante o cálculo do máximo e não substitui stress concorrente sob diferentes planos/índices.
