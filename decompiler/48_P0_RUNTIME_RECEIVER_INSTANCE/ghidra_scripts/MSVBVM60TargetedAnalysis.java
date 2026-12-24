@@ -5,6 +5,7 @@ import ghidra.program.model.address.Address;
 import ghidra.program.model.listing.Function;
 import ghidra.program.model.listing.FunctionManager;
 import ghidra.program.model.listing.Instruction;
+import ghidra.program.model.listing.InstructionIterator;
 import ghidra.program.model.symbol.Reference;
 import ghidra.program.model.symbol.ReferenceIterator;
 import ghidra.program.model.symbol.ReferenceManager;
@@ -133,6 +134,24 @@ public class MSVBVM60TargetedAnalysis extends GhidraScript {
             }
         }
 
+        List<String> listingRows = new ArrayList<>();
+        for (Map.Entry<Long, Function> entry : functions.entrySet()) {
+            monitor.checkCancelled();
+            Function f = entry.getValue();
+            InstructionIterator instructions = currentProgram.getListing().getInstructions(f.getBody(), true);
+            while (instructions.hasNext()) {
+                Instruction instruction = instructions.next();
+                byte[] raw = instruction.getBytes();
+                StringBuilder bytes = new StringBuilder();
+                for (byte b : raw) bytes.append(String.format(Locale.ROOT, "%02X", b & 0xff));
+                listingRows.add(csv(hex(f.getEntryPoint().getOffset())) + "," +
+                    csv(hex(instruction.getAddress().getOffset())) + "," +
+                    csv(bytes.toString()) + "," +
+                    csv(instruction.getMnemonicString()) + "," +
+                    csv(instruction.toString()));
+            }
+        }
+
         List<String> functionXrefRows = new ArrayList<>();
         for (long target : FUNCTION_TARGETS) {
             monitor.checkCancelled();
@@ -151,6 +170,10 @@ public class MSVBVM60TargetedAnalysis extends GhidraScript {
             }
         }
 
+        Files.writeString(out.resolve("instruction-listing.csv"),
+            "function_entry_va,instruction_va,bytes_hex,mnemonic,instruction\\n" +
+            String.join("\\n", listingRows) + (listingRows.isEmpty() ? "" : "\\n"),
+            StandardCharsets.UTF_8);
         Files.writeString(out.resolve("function-index.csv"),
             "entry_va,function_name,decompile_status,pseudocode_file\n" +
             String.join("\n", functionRows) + (functionRows.isEmpty() ? "" : "\n"),
