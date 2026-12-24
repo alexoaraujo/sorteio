@@ -162,3 +162,18 @@ Foi localizada uma cópia de `MSDERUN.DLL` em `D:\\Ghidra_Loto\\_analysis_sql_se
 - [ ] Validação dos OCX, registro COM e licenças design-time.
 
 **Conclusão:** o bloqueio deixou de ser “compilador não localizado” e passou a ser “dependência DataEnvironment DERuntime não carregável”. Não existe build aprovado nesta etapa; a tentativa falhou antes de validar o restante do projeto. O sistema continua BLOCKED / NÃO LIBERAR.
+
+
+## 11. Diagnóstico dirigido da referência DataEnvironment — 24/12/2026
+
+A inspeção do `envJogoBingo.dsr` confirma que se trata de um designer DataEnvironment (designer CLSID `{C0E45035-5775-11D0-B388-00A0C9055D8E}`) e que o recurso binário é carregado de `envJogoBingo.dsx`. O export do designer contém propriedades de conexão (Data Source, Initial Catalog, User ID e Password); valores de conexão/credenciais não foram reproduzidos nem divulgados.
+
+Consulta dirigida ao Registro, nas chaves `HKCR\\CLSID\\{C0E45035-5775-11D0-B388-00A0C9055D8E}`, `InprocServer32` e chaves TypeLib relacionadas, não encontrou registro para esse CLSID nas visões consultadas. Isso é compatível com a falha de carregamento do DataEnvironment, mas não identifica por si só todos os componentes faltantes nem autoriza registrar DLLs sem validar a origem/versão.
+
+A DLL de referência encontrada no workspace tem assinatura Authenticode ausente. Isso não determina, isoladamente, integridade ou legitimidade; por isso ela foi usada somente para tentativa de leitura/build em staging e não foi instalada nem registrada. Próxima ação: identificar o pacote oficial compatível do Data Environment Designer/Runtime e sua procedência, comparar hashes/versões e só então planejar a instalação controlada. Não registrar DLL de origem incerta nem alterar a máquina de trabalho para forçar o build.
+
+**Resultado:** dependência DataEnvironment e registro do designer continuam bloqueando o build. Projeto original preservado.
+
+## 12. Correção explícita do inventário VBP
+
+A leitura direta do `Project.vbp` localizado em `_analysis_sql_serialization_20261223\\sorteio` mostrou oito declarações `Module=`, incluindo `RotinasSQL` e `Rotinas`. As menções anteriores neste documento a “seis módulos” e à ausência de `Rotinas.bas`/`RotinasSQL.bas` referem-se a um descritor/pasta diferente ou foram incompletas; não devem ser aplicadas a este VBP. O inventário canônico deve manter o caminho do descritor junto da contagem para evitar misturar snapshots.
