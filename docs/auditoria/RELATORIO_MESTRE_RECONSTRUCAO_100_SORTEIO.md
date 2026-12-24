@@ -295,3 +295,14 @@ O VBP efetivamente usado na tentativa declara **8 módulos**, 9 formulários e o
 Build de diagnóstico foi executado em cópia isolada `D:\\Ghidra_Loto\\_build_validation_20261224\\project`, sem incluir o executável legado. O primeiro `VB6.EXE /make` falhou (exit code 1) porque o caminho legado da referência `MSDERUN.DLL` não existe. A DLL foi encontrada no workspace de análise (136.192 bytes, versão 6.00.8804, SHA-256 `B49A5BDD1FD88DE34D807D68A8E18068EF906844D925D3A486F5BEA4A031EE84`, PE x86). Após ajustar **somente o VBP de staging** para esse caminho, o VB6 ainda não conseguiu carregar a referência `DERuntime` e voltou a encerrar com código 1.
 
 Não houve registro/desregistro de COM, alteração de DLLs do sistema, modificação do VBP original ou sobrescrita de `C:\\loto\\Sorteio.exe`. Nenhum executável novo foi aprovado. O próximo bloqueio técnico é identificar a origem/registro correto da biblioteca DataEnvironment e confirmar licenças/registro dos controles ActiveX, sem fazer mudanças globais não planejadas. **Build VB6: FAIL/BLOCKED. Equivalência funcional: não executada. Status de release: BLOCKED / NÃO LIBERAR.**
+
+
+## 17. Diagnóstico dirigido do DataEnvironment e correção de inventário
+
+O arquivo `envJogoBingo.dsr` declara o designer CLSID `{C0E45035-5775-11D0-B388-00A0C9055D8E}` e referencia o recurso `envJogoBingo.dsx`. O export contém propriedades típicas de conexão de dados (Data Source, Initial Catalog, User ID e Password); nenhum valor de conexão ou credencial é publicado neste relatório. A consulta dirigida ao Registro não encontrou a chave desse CLSID em `HKCR\\CLSID` nem as subchaves `InprocServer32`/TypeLib consultadas. Isso reforça o diagnóstico de componente DataEnvironment ausente/não registrado, mas não substitui a identificação do instalador oficial compatível.
+
+A cópia `MSDERUN.DLL` localizada no workspace tem assinatura Authenticode ausente. Ela não foi instalada nem registrada; foi usada apenas para testar o carregamento a partir de staging isolado, e o VB6 continuou sem carregar `DERuntime`. A correção segura exige obter e validar o pacote oficial do componente, sem registrar binários de proveniência incerta.
+
+**Correção de inventário:** o VBP em `D:\\Ghidra_Loto\\_analysis_sql_serialization_20261223\\sorteio\\Project.vbp` declara oito módulos, incluindo `RotinasSQL` e `Rotinas`, mais nove formulários e o designer. Trechos anteriores do relatório que indicavam seis módulos ou ausência desses dois módulos referem-se a outro snapshot ou estavam incompletos; a contagem correta deve sempre ser vinculada ao caminho do VBP. Não misturar snapshots na matriz de recuperação.
+
+O gate de compilação continua FAIL/BLOCKED, nenhum build novo aprovado, nenhuma alteração de Registro/COM realizada e o executável legado permanece preservado. Release permanece BLOCKED / NÃO LIBERAR.
