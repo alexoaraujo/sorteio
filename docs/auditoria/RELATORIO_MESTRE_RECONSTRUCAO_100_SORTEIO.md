@@ -275,3 +275,12 @@ Leitura direta do `Project.vbp` no workspace reconstruído confirmou a referênc
 Leitura parcial do export `basSORTEIO.bas` encontrou a consulta `Select getDate() as Dt_Atual` e referência a `Dt_Servidor` por meio de `qryBINGO`. Trata-se de indício de lógica envolvendo data local/servidor, não de reconstrução integral. O trecho de `Rotinas.bas` lido permanece em formato de instruções de baixo nível; a referência textual a `padZero` não basta para estabelecer contrato ou semântica.
 
 Nenhum arquivo original foi sobrescrito, nenhum registro COM foi alterado e nenhum banco foi modificado. Compilação, testes SQL isolados e equivalência diferencial continuam pendentes. **O status geral permanece BLOCKED / NÃO LIBERAR; progresso global não calculável.**
+
+
+## 15. Inventário estático dos procedimentos recuperados — 24/12/2026
+
+Leitura integral dos exports disponíveis encontrou 1 procedimento em `basCONST.bas`, 1 em `basSORTEIO.bas` e 18 em `Rotinas.bas`. No conjunto, foram extraídos 775 ramos de fluxo (`GoTo loc_`) e 281 chamadas COM de vtable. Esses números descrevem apenas os exports examinados e não equivalem a percentual de recuperação ou cobertura funcional.
+
+Em `basSORTEIO`, foi localizado `Select getDate() as Dt_Atual`. Em `Rotinas`, quatro procedimentos contêm literais SQL: leitura de rodada pausada com apelido do usuário (`Rodadas_Pausadas LEFT JOIN Usuarios`), seleção de até oito registros de programação com data/hora formatada, contagem distinta de `Cd_Jogador` em `Cartelas`, e seleção de um registro de rodada com campos de identificação/data/tipo. São hipóteses semânticas parciais; parâmetros, filtros completos, destinos e efeitos laterais ainda precisam ser rastreados.
+
+O relatório técnico detalha os 18 cabeçalhos e a evidência por procedimento. Os exports permanecem em baixo nível e não foram copiados como fonte VB6. A reconstrução semântica, compilação e equivalência permanecem pendentes. **Não atribuir percentual global de recuperação a partir dessa contagem.**
