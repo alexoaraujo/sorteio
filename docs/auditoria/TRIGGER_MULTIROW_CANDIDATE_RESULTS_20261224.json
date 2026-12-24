@@ -1,0 +1,98 @@
+{
+  "database": "Sorteio_Validation_20261224",
+  "sql_server": "Microsoft SQL Server 2008 R2 SP3 10.50.6220.0",
+  "candidate_type": "Set-based trigger rewrite using ROW_NUMBER per allocation group and maximum existing active identifier excluding rows in inserted",
+  "tests": [
+    {
+      "trigger": "tr_TransfBradesco",
+      "batch_size": 1,
+      "processed": 1,
+      "unique_identifiers": 1,
+      "all_cartela_counts_populated": true,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_TransfBradesco",
+      "batch_size": 2,
+      "processed": 2,
+      "unique_identifiers": 2,
+      "all_cartela_counts_populated": true,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_TransfBradesco",
+      "batch_size": 100,
+      "processed": 100,
+      "unique_identifiers": 100,
+      "all_cartela_counts_populated": true,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_TransfHSBC",
+      "batch_size": 1,
+      "processed": 1,
+      "unique_identifiers": 1,
+      "all_cartela_counts_populated": true,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_TransfHSBC",
+      "batch_size": 2,
+      "processed": 2,
+      "unique_identifiers": 2,
+      "all_cartela_counts_populated": true,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_TransfHSBC",
+      "batch_size": 100,
+      "processed": 100,
+      "unique_identifiers": 100,
+      "all_cartela_counts_populated": true,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_Transferencia",
+      "batch_size": 1,
+      "processed": 1,
+      "unique_identifiers": 1,
+      "all_cartela_counts_populated": true,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_Transferencia",
+      "batch_size": 2,
+      "processed": 2,
+      "unique_identifiers": 2,
+      "all_cartela_counts_populated": true,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_Transferencia",
+      "batch_size": 100,
+      "processed": 100,
+      "unique_identifiers": 100,
+      "all_cartela_counts_populated": true,
+      "status": "PASS"
+    }
+  ],
+  "implementation_constraints": [
+    "Preserve existing active identifier sequence per order/group",
+    "Exclude current inserted batch from the prior MAX calculation",
+    "Order batch rows deterministically by identity key",
+    "Keep original threshold rules for extra card allocation"
+  ],
+  "limits": [
+    "Concurrency/race test pending",
+    "Full identification threshold matrix pending",
+    "Failure and rollback-path matrix pending",
+    "Not deployed to legacy or production"
+  ],
+  "cleanup": {
+    "all_candidate_triggers_removed": true,
+    "all_transactions_rolled_back": true,
+    "remaining_triggers": 0,
+    "preexisting_databases_modified": false
+  },
+  "script": "D:\\Ghidra_Loto\\_build_validation_20261224\\test_setbased_transfer_candidates.py"
+}
