@@ -40,6 +40,14 @@ jobs:
         run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_all_module_xref_audit.py --out "$RUNNER_TEMP/receiver-all-modules"
       - name: Audit MSVBVM60 callback-like registry tuple
         run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_callback_registry_audit.py --out "$RUNNER_TEMP/receiver-callback-registry"
+      - name: Trace MSVBVM60 hash-table owners and per-index arrays
+        run: python decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/receiver_hash_table_owner_audit.py --out "$RUNNER_TEMP/receiver-hash-table-owner"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sorteio-runtime-receiver-hash-table-owner
+          path: ${{ runner.temp }}/receiver-hash-table-owner/
+          retention-days: 30
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: sorteio-runtime-receiver-callback-registry
