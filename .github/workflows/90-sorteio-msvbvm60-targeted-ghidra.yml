@@ -67,7 +67,7 @@ jobs:
           out="${RUNNER_TEMP}/msvbvm60-targeted"
           target="${RUNNER_TEMP}/MSVBVM60.DLL"
           mkdir -p "${RUNNER_TEMP}/ghidra-project"
-          "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless"             "${RUNNER_TEMP}/ghidra-project" MSVBVM60_Targeted             -import "$target"             -scriptPath "$GITHUB_WORKSPACE/decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/ghidra_scripts"             -postScript MSVBVM60TargetedAnalysis.java "$out"             -log "$out/ghidra-headless.log"
+          "${GHIDRA_INSTALL_DIR}/support/analyzeHeadless"             "${RUNNER_TEMP}/ghidra-project" MSVBVM60_Targeted             -noanalysis             -import "$target"             -scriptPath "$GITHUB_WORKSPACE/decompiler/48_P0_RUNTIME_RECEIVER_INSTANCE/ghidra_scripts"             -postScript MSVBVM60TargetedAnalysis.java "$out"             -log "$out/ghidra-headless.log"
 
       - name: Verify static output and preserve hashes
         if: always()
