@@ -74,3 +74,37 @@ A busca dirigida confirmou que os oito controles OCX declarados no `Project.vbp`
 Controles localizados: `tidate6.ocx`, `titime6.ocx`, `tinumb6.ocx`, `ssa3d30.ocx`, `ctrlPainel.ocx`, `ssdw3bo.ocx`, `todg6.ocx` e `ctrlCartela15.ocx`.
 
 **Interpretação:** as dependências binárias ActiveX principais estão disponíveis no sistema. Isso não comprova registro COM correto, compatibilidade de versão, presença das licenças de design-time nem substitui a instalação do compilador VB6. O bloqueio de compilação permanece por ausência de evidência do toolchain VB6.
+
+
+## 8. Continuação da análise de toolchain, VBP e semântica dos módulos — 24/12/2026
+
+### 8.1 Busca de compilador
+
+Foi realizada nova busca dirigida por `VB6.EXE` nos diretórios `C:\\Program Files (x86)`, `C:\\Program Files` e diretórios selecionados de ferramentas/análise em `D:\\Ghidra_Loto`. Nenhuma ocorrência foi retornada. A busca não cobre todos os volumes nem prova inexistência absoluta do compilador.
+
+### 8.2 Dependências declaradas no descritor
+
+Leitura direta de `D:\\Ghidra_Loto\\_analysis_sql_serialization_20261223\\sorteio\\Project.vbp` confirmou:
+- Referência OLE Automation (`stdole2.tlb`).
+- Referência Data Environment Runtime (`MSDERUN.DLL`) apontando para o caminho legado `C:\\Arquivos de programas\\Arquivos comuns\\Designer\\MSDERUN.DLL`.
+- Oito objetos OCX: `tidate6.ocx`, `titime6.ocx`, `tinumb6.ocx`, `ssa3d30.ocx`, `ctrlPainel.ocx`, `ssdw3bo.ocx`, `todg6.ocx` e `ctrlCartela15.ocx`.
+- Seis módulos e nove formulários declarados; `Rotinas.bas` e `RotinasSQL.bas` não constam neste descritor.
+
+Os oito OCX foram localizados anteriormente em `C:\\Windows\\SysWOW64`; cópias de referência também existem nos workspaces. A localização física não demonstra que o COM esteja registrado corretamente, que a versão seja a esperada ou que as licenças de design-time estejam disponíveis. A busca automatizada ampla no Registro não foi concluída; portanto o estado de registro COM permanece **não verificado**. Não foi feita alteração de Registro nem registro de componentes.
+
+### 8.3 Evidência semântica inicial de basSORTEIO
+
+A leitura de um trecho do export `basSORTEIO.bas` encontrou a consulta SQL `Select getDate() as Dt_Atual`, leitura do campo `Dt_Atual` e referências a `Dt_Servidor` obtidas por chamada associada a `qryBINGO`. O trecho também contém caminhos de tratamento de erro e chamadas COM de baixo nível. Isso sustenta uma hipótese de rotina relacionada à obtenção/comparação de data local e data do servidor, mas não permite afirmar a regra de negócio completa, a assinatura VB6 original nem o comportamento integral. Classificação: **indício semântico parcial; sem reconstrução aprovada**.
+
+### 8.4 Limites do export Rotinas
+
+A leitura do final do export `Rotinas.bas` mostra instruções de baixo nível, chamadas de propriedade/método e tratamento de erro; aparece referência textual a `padZero`, mas o fragmento não basta para fixar assinatura, contrato ou semântica da rotina. Não transformar esse pseudocódigo em fonte VB6 sem rastrear caller/callee, argumentos e efeitos observáveis.
+
+### 8.5 Decisões de segurança e integridade
+
+- Nenhum arquivo original, executável, módulo vazio ou dependência foi sobrescrito.
+- Nenhum componente COM foi registrado/desregistrado.
+- Nenhum banco foi modificado ou usado para teste destrutivo.
+- A compilação VB6, validação de registro/licenças ActiveX, testes SQL Server e equivalência diferencial permanecem pendentes.
+
+**Estado desta continuação:** avanço de inventário e interpretação preliminar; nenhum gate de compilação ou equivalência funcional foi fechado.
