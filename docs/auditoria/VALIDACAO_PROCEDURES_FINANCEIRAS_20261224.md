@@ -90,6 +90,18 @@ No export x86 `frmSorteioRandomico.frm`, o bloco entre `004B5A0E` e `004B6422` c
 
 O call site é evidência estática forte de execução ADO configurada para `sp_Creditos`. A execução efetiva em runtime e os valores concretos dos parâmetros ainda não foram observados. O relatório de rastreamento foi atualizado com essa distinção.
 
+## Validação transacional de patches candidatos — sem persistência
+
+Três correções candidatas foram aplicadas somente dentro de uma transação externa na base descartável e depois revertidas:
+
+1. `sp_BonusCompraConversao`: `@Txt varchar(255)`. PASS nos ramos de compra e conversão; descrições completas com 44 e 47 caracteres, em vez de apenas `B`.
+2. `sp_EfetivaCompraCartelas`: calcular `@Qt_Faltante` antes de substituir `@Qt` por `@Qt_Disponivel`, nos dois ramos. PASS: 2 disponíveis para pedido de 5 persistiram falta 3.
+3. `sp_EstornaProgramacao`: transação/savepoint, atualização condicional protegida por `UPDLOCK,HOLDLOCK` e no-op quando já estornada. PASS em replay sequencial: segunda chamada não duplicou créditos nem ledger.
+
+Após o rollback, os hashes SHA-256 das definições originais das três procedures coincidiram exatamente com os hashes capturados antes dos testes. A verificação final encontrou zero triggers temporárias, zero requests ativos e zero linhas de fixture.
+
+**Limite:** o teste de replay da candidata foi sequencial; a serialização concorrente entre duas sessões ainda precisa de um teste específico. Nenhuma correção foi mantida no banco, aplicada ao legado ou enviada como patch de produção.
+
 ## Limpeza final
 
 - Base descartável online, 161 tabelas, 41 procedures, 8 views, 4 tipos, 2 rules.
