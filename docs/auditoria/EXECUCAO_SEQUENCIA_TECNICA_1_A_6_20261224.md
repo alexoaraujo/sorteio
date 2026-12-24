@@ -292,3 +292,21 @@ Busca literal dos nomes dos comandos nos BAS/FRM do staging encontrou duas refer
 O `DSX` também contém nomes de parâmetros e parâmetros posicionais para vários comandos; exemplos confirmados incluem os dois parâmetros de `sp_NovaRodada`, três de `sp_BolaSorteada`, dez de `qryAtuConfigRodadRES`, três de `qryAtuStatusRodada` e quatro de `qryInserirGanhadorRodada`. A lista completa de parâmetros deve ser vinculada por comando antes de gerar wrappers VB6/ADO.
 
 **Limite:** 34 é a quantidade de comandos extraídos do blob DSX nesta cópia, não prova que o DataEnvironment seja o único acesso SQL do aplicativo nem que o inventário cubra todas as procedures do banco. Nenhuma consulta foi executada no SQL Server; nenhum banco foi alterado.
+
+## 18. Correlação estrutural da interface frmSenhaMes com basSenhaMes — 24/12/2026
+
+A leitura do formulário de staging confirma uma interface pequena e separada da lógica do módulo:
+
+- Form `frmSenhaMes`, diálogo fixo, não exibido na barra de tarefas.
+- Controles: `txtSenha` (TextBox) e `cmdOK` (CommandButton).
+- Campo público `Tentativa` do tipo Integer.
+- `Form_Load` usa `Tentativa` para ajustar o texto do título quando aplicável.
+- `cmdOK_Click` lê o texto de `txtSenha`, transfere o valor para o global compartilhado `global_004DC180` e descarrega o formulário.
+
+A correlação estática com o export `basSenhaMes.bas` mostra que o módulo chama `frmSenhaMes.Show` em modo modal e referencia o mesmo global compartilhado. Isso comprova o caminho de entrada UI → global → módulo. A variável `global_004DC038`, em contraste, aparece como Variant de metadados/diagnóstico; no formulário `frmSenhaMes` recebe o descritor `Array("Tentativa")`.
+
+### Limites e decisão de reconstrução
+
+Esta evidência permite especificar o contrato de apresentação e transferência de entrada, mas não documenta nem autoriza reproduzir a regra interna de credencial. Não foram extraídos valores, constantes, transformações ou critérios de autorização. A futura implementação deve manter a UI separada de um serviço legítimo de autorização e não tratar o export decompilado como fonte VB6 compilável.
+
+**Status:** fluxo de apresentação/coleta de entrada identificado; serviço de autorização, persistência e equivalência permanecem separados e pendentes.
