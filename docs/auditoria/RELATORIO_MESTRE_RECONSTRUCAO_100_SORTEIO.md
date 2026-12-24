@@ -266,3 +266,12 @@ Fórmula: soma do peso de cada dimensão multiplicado pela cobertura aprovada (0
 - `_trigger_bundle_validation_final2_20261223\validation.json`.
 
 **Limitações:** inspeção dirigida, não inventário recursivo integral de todos os discos; nem todos os 30 artefatos foram lidos integralmente; não houve restauração de banco nem execução do sistema legado. Este documento é baseline verificável, não substitui auditoria integral.
+
+
+## 14. Atualização de evidências — continuação técnica de 24/12/2026
+
+Leitura direta do `Project.vbp` no workspace reconstruído confirmou a referência OLE Automation, a referência DataEnvironment Runtime `MSDERUN.DLL` pelo caminho legado `C:\\Arquivos de programas\\Arquivos comuns\\Designer\\MSDERUN.DLL`, e oito controles OCX. Os oito arquivos OCX foram localizados em `C:\\Windows\\SysWOW64`, mas registro COM, versões registradas e licenças de design-time não foram comprovados. A busca dirigida por `VB6.EXE` nos diretórios pesquisados não encontrou o compilador; a busca não foi exaustiva em todos os volumes.
+
+Leitura parcial do export `basSORTEIO.bas` encontrou a consulta `Select getDate() as Dt_Atual` e referência a `Dt_Servidor` por meio de `qryBINGO`. Trata-se de indício de lógica envolvendo data local/servidor, não de reconstrução integral. O trecho de `Rotinas.bas` lido permanece em formato de instruções de baixo nível; a referência textual a `padZero` não basta para estabelecer contrato ou semântica.
+
+Nenhum arquivo original foi sobrescrito, nenhum registro COM foi alterado e nenhum banco foi modificado. Compilação, testes SQL isolados e equivalência diferencial continuam pendentes. **O status geral permanece BLOCKED / NÃO LIBERAR; progresso global não calculável.**
