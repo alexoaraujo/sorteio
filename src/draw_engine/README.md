@@ -83,3 +83,5 @@ python -m unittest -v test_draw_engine
 - `test_prize_allocation.py`: 7/7 passed. No prize ledger, payment, or PIX integration is implemented.
 
 - Latest expanded regression after prize precision helper: 11 modules passed `py_compile`; 51/51 tests passed in 43.293s (13 SQL integration, 9 API contract, 2 HTTP wire, 14 ticket projection, 6 phase transition, 7 prize allocation). See `test-results-full-20261225.log`.
+
+- Latest rerun after money helper validation fix: 11 modules passed `py_compile`; 51/51 tests passed in 34.053s, exit code 0. SQL Server positive and negative `money` division behavior is covered by read-only arithmetic checks. See `test-results-full-20261225.log`.
