@@ -74,3 +74,5 @@ python -m unittest -v test_draw_engine
 - Skips already played actions and sentinel `Cd_Jogada=255`; preserves the current phase when no winner exists and ends at 255 when no pending action remains.
 - Rejects duplicate `Ordem` values because the legacy `TOP 1 ORDER BY Ordem` has no tie-breaker.
 - `test_phase_transition.py`: 6/6 tests passed. This helper does not persist transitions; transactional idempotency remains unimplemented.
+
+- Latest expanded full regression: nine modules passed `py_compile`; 44/44 tests passed in 20.740s (13 SQL integration, 9 API contract, 2 HTTP wire, 14 ticket projection, 6 phase transition). A prior transient SQL login timeout was isolated, the affected test passed alone, and the complete rerun passed. See `test-results-full-20261225.log`.
