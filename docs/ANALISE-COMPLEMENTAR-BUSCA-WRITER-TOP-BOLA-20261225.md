@@ -6,7 +6,12 @@ Prosseguir a busca pelo componente que gravou `GanhadoresRodada.Cd_Jogada=91`, s
 ## Novas evidências
 
 ### 1. Port PostgreSQL das procedures
-O arquivo `D:\PROJETO-AUDITORIA\original\PostgreSQL\dbbingo_procedures_batch01_postgresql18.sql` foi inspecionado no trecho da procedure de avaliação de prêmio. O código contém inserções em `dbo.ganhadoresrodada` para `Cd_Jogada=11` (Bingo), `Cd_Jogada=90` (acumulado) e `Cd_Jogada=10` (Linha). Não há inserção de `Cd_Jogada=91` nesse trecho. Trata-se de uma portabilidade PostgreSQL no conjunto de auditoria, não de evidência independente do runtime legado; portanto não identifica o writer ausente.
+O arquivo `D:\PROJETO-AUDITORIA\original\PostgreSQL\dbbingo_procedures_batch01_postgresql18.sql` foi inspecionado no trecho da procedure de avaliação de prêmio. O código contém inserções em `dbo.ganhadoresrodada` para:
+- `Cd_Jogada=11` (Bingo);
+- `Cd_Jogada=90` (acumulado);
+- `Cd_Jogada=10` (Linha).
+
+Não há inserção de `Cd_Jogada=91` nesse trecho. Trata-se de uma portabilidade PostgreSQL no conjunto de auditoria, não de uma nova evidência independente do runtime legado; portanto não identifica o writer ausente.
 
 ### 2. Referências a SuperBingo/CrazyBingo
 Os artefatos de análise em `D:\projeto_new\GitHub_loto\` incluem `LGM-IL-service-to-BD-call-graph-v2.csv`, `LGM-IL-direct-persistence-v2.csv` e `LGM-AVM1-server-equivalence-crosswalk-v2.csv`.
@@ -27,3 +32,7 @@ A expressão que combinava `91`, `Top Bola` e valores separados por vírgula enc
 
 ## Próxima etapa técnica
 Continuar a busca em fontes de instalação/arquivos históricos ainda não inventariados, incluindo serviços externos e possíveis módulos de retaguarda/importação, e obter os binários originais de SuperBingo/CrazyBingo somente se disponíveis em mídia/repositório de origem. Até então, manter Top Bola fora da seleção automática de vencedores. Nenhuma alteração foi feita nos bancos legados, no executável original ou nas DLLs.
+
+
+## Correção de status — 2026-12-25
+A conclusão anterior de writer não identificado foi superada por análise nativa de `D:\Loto\Gerencial.exe`. O fluxo `frmTopBola.cmdLiberar_Click` foi localizado e contém a gravação de `Cd_Jogada=91`, o cálculo `CCur(Rodada_Config.Vl_SuperBingo / RecordCount)`, o incremento de `Jogador.Premios` e a guarda por (ID_Rodada, Cd_Jogador). Portanto, o writer do código 91 está identificado para Gerencial 2.04; a fórmula histórica e os lotes de datas ainda exigem reconciliação. Relatório completo: `RECONSTRUCAO-FLUXO-CMDLIBERAR-TOP-BOLA-20261225.md`.
