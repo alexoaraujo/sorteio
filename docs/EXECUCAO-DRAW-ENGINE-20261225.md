@@ -69,3 +69,20 @@ Esta etapa é uma implantação isolada e validada do backend, não uma implanta
 - Não mesclar PR nem promover para produção até esses gates serem aprovados.
 
 PIX permanece reservado para a fase final do projeto. Nenhuma integração PIX foi iniciada.
+
+
+## Sequência seguinte — adaptador HTTP local autenticado
+
+- Criado `src/draw_engine/draw_service.py`: camada HTTP JSON para criar rodada, consumir uma bola, cancelar evento e consultar estado.
+- Segurança de desenvolvimento: loopback obrigatório (127.0.0.1 por padrão), token Bearer de pelo menos 32 caracteres configurado por variável de ambiente, comparação constante, corpo limitado a 4 KiB, sem log de headers/corpos e sem exposição de detalhes SQL.
+- Criados `src/draw_engine/test_draw_service.py` (9 testes de autenticação/roteamento) e `src/draw_engine/test_draw_http.py` (2 testes HTTP reais em loopback, sem executar sorteios).
+- Suíte combinada: 23 testes aprovados (12 SQL integrados + 9 de serviço + 2 HTTP), `py_compile` concluído, processo com exit code 0. Log em `src/draw_engine/test-results-service.log`.
+- O serviço não foi iniciado como daemon nem ligado ao formulário VB6. É uma interface local de desenvolvimento; não possui TLS, gestor de segredos, rate limiting ou identidade corporativa e não deve ser exposta à rede.
+- Próximos gates: integrar cliente no host novo e só depois especificar transação unificada com Cartelas/ganhadores. Bases originais e executável legado permanecem fora do fluxo.
+
+### SHA-256 adicionais (workspace local)
+- `draw_service.py`: `C9748AA15AB4C2B4D02E94CC54AAFDEBA329B719D7D2CC0A0C15634F21FCEEB4`
+- `test_draw_service.py`: `4D00B1462659461002414E7BB1BAD58118FF8052C4DDA2DA6B2AD338D172E2B4`
+- `test_draw_http.py`: `04C1A5062D51E602DA5331036A0881CBD68978D756ED91C40FB4BEC8921486A3`
+- `README.md`: `87281B6D200B3B553E14F7504D856478A077E6D0CE71A8311335CCD0AF421C3F`
+- `test-results-service.log`: `DD282EEFE72773680B292F57141E89C95A80426ED5EEE0D3CE14359F6C0A7282`
