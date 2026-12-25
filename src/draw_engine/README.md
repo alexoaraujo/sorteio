@@ -14,7 +14,7 @@ Status: isolated implementation and SQL integration tests; not yet connected to 
 2. Persist the sequence and SHA-256 digest before the round is active.
 3. Consume one sequence slot per draw event, in increasing index order.
 4. Require a caller-supplied UUID idempotency key. Replays return the original event without advancing the round.
-5. Serialize draw operations for a round using SQL Server `UPDLOCK,HOLDLOCK`.
+5. Serialize draw operations for a round and lock the unique idempotency-key range using SQL Server `UPDLOCK,HOLDLOCK`.
 6. Commit the event, projection, and round cursor in one database transaction.
 7. Cancellation changes ACTIVE to CANCELLED once. Repeated cancellation is a no-op and never rewinds the cursor.
 8. SQL constraints enforce the range 1..90, unique sequence positions, unique balls per round, and event/projection references to the exact persisted slot.
@@ -26,6 +26,7 @@ Status: isolated implementation and SQL integration tests; not yet connected to 
 - `test-results-final.log`: latest test output.
 - `schema_install.log`: latest schema installation output.
 - `http-sql-e2e-20261225.log`: successful live HTTP-to-SQL test using a disposable round; includes idempotent replay, cancellation repeat, cursor assertions, and cleanup.
+- `test-results-concurrency-20261225.log`: cross-round idempotency race hardening and 24/24 passing test results.
 
 ## Run
 From this directory, with SQL Server running and Windows Integrated Authentication:
@@ -49,10 +50,11 @@ python -m unittest -v test_draw_engine
 - This is a loopback development adapter, not an internet-facing production service. It has no TLS, durable secret manager, Windows service wrapper, rate limiter, or production identity integration. Do not bind it to a LAN interface.
 - Start with a securely generated secret in the process environment; never commit or write the secret to source files.
 - `test_draw_service.py` tests auth/routing; `test_draw_http.py` tests the HTTP wire boundary.
-- Latest `py_compile` plus `python -m unittest -v test_draw_engine test_draw_service test_draw_http`: 23/23 passed on 2026-12-25.
+- Latest `py_compile` plus `python -m unittest -v test_draw_engine test_draw_service test_draw_http`: 24/24 passed on 2026-12-25, including concurrent reuse of one idempotency UUID across different rounds.
 - The live HTTP-to-SQL flow is recorded in `http-sql-e2e-20261225.log`; it passed create, draw, idempotent replay, snapshot, cancel, repeated cancel, and cleanup against the disposable database.
 
 ## VB6 client adapter prototype
+- The three VBScript.RegExp patterns for string, numeric, and boolean fields passed independent tests through Windows VBScript.RegExp against representative service JSON. This does not prove VB6 compilation or constitute a full JSON parser.
 - The local staging workspace contains `modDrawServiceClient.bas`, a late-bound WinHTTP client for create-round, draw, cancel, and snapshot routes.
 - It reads `SORTEIO_DRAW_API_TOKEN` from the process environment and targets loopback only.
 - VB6 compilation is not yet verified: the command-line attempt returned exit code 1 without a useful compiler diagnostic while multiple VB6 build processes were open. Do not integrate this prototype until it compiles in a clean controlled VB6 session.
