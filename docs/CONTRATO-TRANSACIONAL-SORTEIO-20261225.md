@@ -115,3 +115,19 @@ A leitura read-only do corpo integral em `dbBingo` confirmou:
 - Busca por `IndiceBolas.Pos` localizou somente `sp_SORTEIO` e `sp_BolaSorteada` em cada base.
 - Nos corpos dessas procedures, a posição é usada para calcular o bit de `Sorteado` e os contadores das três linhas. A apuração de Linha/Bingo lê as projeções agregadas; não referencia diretamente `Bola16`.
 - Isso não prova que `Bola16` seja inútil: pode ser usado pelo cliente VB6, por outras consultas dinâmicas ou por dados externos não representados em módulos SQL. Seu significado permanece aberto até completar a busca no código cliente e nos metadados de dados.
+
+## Auditoria de integridade dos dados históricos de cartelas
+Consulta agregada read-only em `dbBingo_Origem_2004`:
+- 24.000 cartelas e 360.000 linhas de `IndiceBolas`.
+- Todas as cartelas têm exatamente 15 linhas de índice, 15 números distintos e 15 posições distintas.
+- Posições de 1 a 15, sem nulos; zero cartelas com índice inválido.
+- `Bola16` estava NULL em todas as 24.000 cartelas.
+- 587 cartelas com `Cd_Jogador` não nulo.
+- As tabelas consultadas de `dbBingo` estavam vazias.
+
+## Primeiro protótipo da projeção
+- Criados `ticket_projection.py` e `test_ticket_projection.py` como módulo puro, sem acesso SQL.
+- Projeção deriva bitmap e contadores das três linhas a partir dos eventos ativos; cancelamento é reconstrução, não XOR inverso.
+- Incluída separação entre condição geométrica e elegibilidade de prêmio; apenas cartelas atribuídas entram em `eligible_winner_indices`.
+- 14/14 testes unitários passaram; log local em `src/draw_engine/test-results-ticket-projection-20261225.log`.
+- Ainda não existe carregador SQL, ledger monetário, divisão de prêmios, acumulado, transição de fase ou integração VB6.
