@@ -1,0 +1,10 @@
+Full validation — 2026-12-25
+py_compile: PASS (7 modules)
+unittest: PASS
+Command: python -m unittest -v test_draw_engine test_draw_service test_draw_http test_ticket_projection
+Ran 38 tests in 84.109s
+Result: OK
+Exit code: 0
+Scope: 13 SQL integration tests in Sorteio_Validation_20261224; 9 API contract tests; 2 HTTP wire tests; 14 pure ticket projection tests.
+Legacy databases: read-only; no writes.
+Legacy executable: unchanged.
