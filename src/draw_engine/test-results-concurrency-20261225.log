@@ -1,0 +1,16 @@
+DRAW ENGINE CONCURRENCY HARDENING VALIDATION
+Date: 2026-12-25
+Change:
+- Added UPDLOCK,HOLDLOCK to the idempotency-key lookup on dbo.RebuildDrawEvent.
+- This holds a key-range lock on the unique IdempotencyKey index while the transaction is active, serializing the same UUID even when requests target different round rows.
+- Added test_concurrent_same_key_across_different_rounds_is_conflict_not_sql_error.
+
+Validation command:
+python -m py_compile draw_engine.py draw_service.py test_draw_engine.py test_draw_service.py test_draw_http.py
+python -m unittest -v test_draw_engine test_draw_service test_draw_http
+
+Result:
+24 tests passed; exit code 0; runtime 8.49 seconds.
+New cross-round race test passed: exactly one round advances and the competing request receives IdempotencyConflict rather than an unhandled SQL uniqueness error.
+Existing same-round concurrent idempotency test also passed.
+All writes were confined to Sorteio_Validation_20261224; fixture cleanup is performed by test tearDown.
