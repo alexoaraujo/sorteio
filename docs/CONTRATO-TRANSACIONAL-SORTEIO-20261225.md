@@ -173,3 +173,8 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - `test_draw_engine`, `test_draw_service`, `test_draw_http`, `test_ticket_projection` e `test_phase_transition`: 44/44 aprovados em 20.740s, exit code 0.
 - Uma tentativa anterior sofreu timeout transitório de login SQL; serviço `MSSQLSERVER` estava Running, o teste afetado passou isoladamente e a execução integral subsequente passou.
 - Log: `src/draw_engine/test-results-full-20261225.log`.
+
+## Regressão completa com projeção, fases e precisão monetária
+- `py_compile` aprovado em 11 módulos.
+- Suíte combinada: 51/51 testes aprovados em 43.293s, exit code 0 (13 SQL, 9 API, 2 HTTP, 14 projeção, 6 fase, 7 rateio monetário).
+- Log: `src/draw_engine/test-results-full-20261225.log`.
