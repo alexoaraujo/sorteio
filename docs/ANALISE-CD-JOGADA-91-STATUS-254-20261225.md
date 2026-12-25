@@ -53,6 +53,8 @@ A reconciliação dos dados históricos confirma a operação: existem 428 rodad
 ### Distinção de `dbo.sp_InterrompeRodada` e `dbo.sp_RestartaVendaRodada`
 A procedure `sp_InterrompeRodada` usa `StatusRodada=255`, `Fl_Interrompida=-1`, preenche `Dt_FimRodada`, desabilita pré-venda e marca como realizadas as ações diferentes de 255. Já `sp_RestartaVendaRodada` retorna a rodada a `StatusRodada=1`, limpa `Fl_Interrompida=0` e reabre as ações 10 e 12. Assim, o caminho SQL de interrupção é diferente do cancelamento por `sp_CancelaRodada` (254 + log em `Rodadas_Canceladas`). O valor 255 também é usado no encerramento normal por `sp_SORTEIO_Ganhadores`, portanto 255 sozinho não identifica interrupção.
 
+A mesma definição funcional de `sp_CancelaRodada` foi conferida também em `dbBingo`: atualiza `StatusRodada=254` e grava `Rodadas_Canceladas`. A rotina `sp_InterrompeRodada` e `sp_RestartaVendaRodada` também estão presentes nos dois bancos. Já `tr_CompraMeta` foi encontrada apenas em `dbBingo_Origem_2004` no levantamento atual; não está presente em `dbBingo`. O registro `DescPremio.ID_Premio=91` também foi encontrado no catálogo de dados histórico `dbBingo_Origem_2004`, mas não retornou linha no `DescPremio` vazio de `dbBingo`.
+
 ## 3. Escopo de módulos que escrevem GanhadoresRodada
 A consulta a `sys.sql_modules` por definições contendo `GanhadoresRodada` retornou apenas:
 - `sp_SORTEIO_Ganhadores`;
