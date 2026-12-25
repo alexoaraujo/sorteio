@@ -51,3 +51,9 @@ A evidência torna plausível o caminho que faltava para os 820 registros histó
 
 ## 6. Integridade operacional
 Nenhuma alteração foi feita em `C:\loto\Sorteio.exe`, nos bancos `dbBingo` ou `dbBingo_Origem_2004`, no Gerencial original ou no Registro do Windows. Os scripts auxiliares de inspeção foram gravados somente no workspace de análise.
+
+
+## Atualização conclusiva — 2026-12-25, após disassembly nativo
+A hipótese anterior foi resolvida: `frmTopBola.cmdLiberar_Click` é o writer do código 91 nesta versão do Gerencial. O código nativo divide `Rodada_Config.Vl_SuperBingo` pelo RecordCount da fonte de candidatos, converte por `__vbaCyVar` (Currency VB6), atualiza `Jogador.Premios` e insere `GanhadoresRodada` com `Cd_Jogada=91`. A verificação preparada usa `ID_Rodada` e `Cd_Jogador`; a cartela não faz parte da chave de duplicidade.
+
+A fórmula e os endereços de código foram recuperados em detalhe, e um helper puro foi criado em `src/draw_engine/top_bola_legacy.py`. Ver `docs/RECONSTRUCAO-FLUXO-CMDLIBERAR-TOP-BOLA-20261225.md`. A origem histórica do RecordCount por período e as 270 divergências ainda precisam de reconciliação; não habilitar a política em produção.
