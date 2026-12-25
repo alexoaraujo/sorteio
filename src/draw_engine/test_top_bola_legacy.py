@@ -16,6 +16,11 @@ class LegacyTopBolaTests(unittest.TestCase):
         self.assertEqual(legacy_top_bola_share("1.0000", 7), Decimal("0.1429"))
         self.assertEqual(legacy_top_bola_share("2.0000", 3), Decimal("0.6667"))
 
+    def test_older_daily_top_bola_divisors_from_historical_table(self):
+        self.assertEqual(legacy_top_bola_share("198.0000", 9), Decimal("22.0000"))
+        self.assertEqual(legacy_top_bola_share("196.0000", 7), Decimal("28.0000"))
+        self.assertEqual(legacy_top_bola_share("200.0000", 3), Decimal("66.6667"))
+
     def test_rounding_can_leave_small_overallocation(self):
         share = legacy_top_bola_share("2.0000", 3)
         self.assertEqual(share * 3, Decimal("2.0001"))
