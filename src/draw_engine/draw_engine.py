@@ -6,6 +6,7 @@ import uuid
 from dataclasses import dataclass
 from typing import Optional
 import pyodbc
+from ticket_repository import rebuild_round_projections
 
 DATABASE = "Sorteio_Validation_20261224"
 CONNECTION = (
@@ -131,6 +132,7 @@ def draw(round_id: str, idempotency_key: str, fail_after_event: bool = False) ->
         cur.execute(
             "INSERT dbo.RebuildDrawProjection(RoundId,SeqIndex,Ball,IsActive) VALUES(?,?,?,1)",
             rid,idx,ball)
+        rebuild_round_projections(cur,rid)
         cur.execute(
             "UPDATE dbo.RebuildDrawRound SET NextIndex=? WHERE RoundId=?",idx+1,rid)
         if idx + 1 == 90:
@@ -167,6 +169,7 @@ def cancel(idempotency_key: str) -> CancelResult:
             "INSERT dbo.RebuildDrawAudit(IdempotencyKey,RoundId,SeqIndex,Ball,ActionType) "
             "SELECT IdempotencyKey,RoundId,SeqIndex,Ball,'CANCEL' "
             "FROM dbo.RebuildDrawEvent WHERE IdempotencyKey=?",key)
+        rebuild_round_projections(cur,str(row[1]))
         cn.commit()
         return CancelResult(key,True,"CANCELLED")
     except Exception:
@@ -202,6 +205,9 @@ def delete_test_round(round_id: str):
     cn = connect()
     try:
         cur = cn.cursor()
+        cur.execute("DELETE FROM dbo.RebuildTicketProjection WHERE RoundId=?",rid)
+        cur.execute("DELETE FROM dbo.RebuildTicketPosition WHERE RoundId=?",rid)
+        cur.execute("DELETE FROM dbo.RebuildTicket WHERE RoundId=?",rid)
         cur.execute("DELETE FROM dbo.RebuildDrawAudit WHERE RoundId=?",rid)
         cur.execute("DELETE FROM dbo.RebuildDrawProjection WHERE RoundId=?",rid)
         cur.execute("DELETE FROM dbo.RebuildDrawEvent WHERE RoundId=?",rid)
