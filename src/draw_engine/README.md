@@ -145,3 +145,4 @@ python -m unittest -v test_draw_engine
 - PIX remains deferred. No legacy database, original executable, registry entry, or installed component was modified.
 
 - Full regression after adding the recovered Top Bola compatibility model: 19 Python modules passed `py_compile`; the complete ten-module unittest suite passed **76/76** in 2.685s, exit code 0. All ten validation tables were independently checked empty after the suite. See `test-results-top-bola-20261225.log` and `docs/RECONSTRUCAO-FLUXO-CMDLIBERAR-TOP-BOLA-20261225.md`.
+- Clean rerun after writing the reproducible log: the same 76/76 tests passed in **2.375s**, exit code 0. The clean log contains only unittest output; the prior 2.685s run also passed. Final cleanup check is repeated after this rerun.
