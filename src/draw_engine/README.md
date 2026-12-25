@@ -80,6 +80,11 @@ python -m unittest -v test_draw_engine
 
 - Latest expanded full regression: nine modules passed `py_compile`; 44/44 tests passed in 20.740s (13 SQL integration, 9 API contract, 2 HTTP wire, 14 ticket projection, 6 phase transition). A prior transient SQL login timeout was isolated, the affected test passed alone, and the complete rerun passed. See `test-results-full-20261225.log`.
 
+## Legacy round lifecycle effect model (pure)
+- `round_lifecycle.py` separates four observed SQL operations without executing them: cancellation (status 254 + `Rodadas_Canceladas` audit), interruption (status 255 + `Fl_Interrompida=-1`, end timestamp, pre-sale disabled, non-sentinel actions marked played), sales restart (status 1, flag cleared, actions 10 and 12 reopened), and finalization (end timestamp, non-sentinel actions marked played, `Programacao.Situacao=4`; the procedure itself does not set `StatusRodada`).
+- This avoids treating 254 as interruption or treating every 255 as interruption; normal completion also uses 255.
+- `test_round_lifecycle.py`: 8 pure tests. The module is an effect description only: no SQL writes, no inferred state guards, and no integration with the transactional engine yet.
+
 ## Legacy prize precision helper (isolated)
 - `prize_allocation.py` uses Decimal with four decimal places and truncation toward zero to match observed SQL `money` division; it does not redistribute the residual.
 - Historical audit: 103,476 of 358,721 award rows contain fractional-cent values; SQL checks show 1.0000/3 = 0.3333 and three shares total 0.9999.
@@ -123,3 +128,5 @@ python -m unittest -v test_draw_engine
 - Each batch stores total, winner count, legacy-truncated share and unallocated remainder. Batch UUID is idempotent for an identical payload; reuse with changed payload conflicts. Concurrent same-key requests are serialized.
 - No money is paid, settled or sent to a PSP. PIX remains deferred to the final project phase.
 - Five SQL integration tests pass. Combined suite: 59/59; all ten validation tables empty after tests. See `test-results-full-20261225.log`.
+
+- After adding the pure lifecycle effect model, `py_compile` passed for 17 modules and the complete nine-module unittest suite passed **67/67** in 2.617s, exit code 0. A post-suite query confirmed all ten validation tables empty. Log: `test-results-round-lifecycle-20261225.log`.
