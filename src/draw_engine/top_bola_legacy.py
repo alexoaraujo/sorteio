@@ -1,6 +1,6 @@
-"""Legacy Gerencial 2.04 Top Bola award calculation, recovered statically.
+"""Top Bola compatibility arithmetic recovered from historical data and Gerencial 2.04.
 
-This module is a pure compatibility model. It performs no database I/O.
+This module is pure: it performs no database I/O.
 """
 from __future__ import annotations
 
@@ -54,17 +54,19 @@ class TopBolaPlan:
 
 def legacy_top_bola_share(
     total: Decimal | str | int | float,
-    candidate_count: int,
+    divisor: int,
 ) -> Decimal:
     """Model VB6 Variant division followed by __vbaCyVar/CCur conversion.
 
-    The divisor is the complete candidate recordset RecordCount, not the
-    number of distinct or newly inserted (round, player) keys. The Double
-    conversion is retained before Currency quantization to reproduce the
-    observed VB6 floating-point-to-Currency behavior.
+    The arithmetic is common to both observed eras:
+    - pre-2003 TOPBola data uses TOPBola.QtGanhadorDia as divisor;
+    - Gerencial 2.04 uses the candidate ADO RecordCount as divisor.
+
+    The Double conversion is retained before Currency quantization to
+    reproduce the observed VB6 floating-point-to-Currency behavior.
     """
-    if type(candidate_count) is not int or candidate_count <= 0:
-        raise TopBolaAllocationError("candidate_count must be a positive integer")
+    if type(divisor) is not int or divisor <= 0:
+        raise TopBolaAllocationError("divisor must be a positive integer")
     try:
         amount = total if isinstance(total, Decimal) else Decimal(str(total))
     except (InvalidOperation, ValueError, TypeError):
@@ -72,7 +74,7 @@ def legacy_top_bola_share(
     if not amount.is_finite():
         raise TopBolaAllocationError("total must be finite")
     try:
-        quotient = float(amount) / candidate_count
+        quotient = float(amount) / divisor
         if not isfinite(quotient):
             raise TopBolaAllocationError("share is outside VB6 Currency range")
         return Decimal.from_float(quotient).quantize(
@@ -87,12 +89,14 @@ def plan_legacy_top_bola_awards(
     candidates: Iterable[TopBolaCandidate],
     existing_awards: Iterable[tuple[int, int]] = (),
 ) -> TopBolaPlan:
-    """Plan legacy Top Bola awards in source order.
+    """Plan Gerencial 2.04 awards in source order.
 
     The divisor counts every candidate row, including rows whose
     (round_id, player_id) key is already awarded and duplicate card rows.
     The legacy guard is keyed by round and player, not by card. It skips
     an existing key and also suppresses later duplicate rows in this batch.
+    This plan models the 2.04 candidate-loop semantics, not the older
+    TOPBola daily-table writer whose divisor is QtGanhadorDia.
     """
     rows = tuple(candidates)
     share = legacy_top_bola_share(total, len(rows))
