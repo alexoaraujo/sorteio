@@ -86,7 +86,7 @@ A leitura read-only do corpo integral em `dbBingo` confirmou:
 ### Jogada Linha (StatusRodada = 10)
 - Ordena a cartela exibida por `Qt_BolasLinhaProvavel DESC, Qt_BolasTotal DESC`.
 - Se nenhuma cartela tiver `Qt_BolasLinhaProvavel = 5`, retorna a contagem de cartelas com 4 como `Qt_JogadoresParaBater`.
-- Quando há cartelas com 5, divide `Rodadas.Vl_Linha` pela quantidade de cartelas com 5 e jogador não vazio; insere um registro por cartela elegível em `GanhadoresRodada`, com `Cd_Jogada=10`.
+- Quando há cartelas com 5, divide `Rodadas.Vl_Linha` pela quantidade de cartelas com 5 e jogador não vazio; insere um registro por cartela elegível em `GanhadoresRodada`, com `Cd_Jogada=10).
 - Atualiza `Rodadas.Qt_BolasLinha` com o número da bola corrente.
 
 ### Jogada Bingo (StatusRodada = 11)
@@ -129,30 +129,16 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - Criados `ticket_projection.py` e `test_ticket_projection.py` como módulo puro, sem acesso SQL.
 - Projeção deriva bitmap e contadores das três linhas a partir dos eventos ativos; cancelamento é reconstrução, não XOR inverso.
 - Incluída separação entre condição geométrica e elegibilidade de prêmio; apenas cartelas atribuídas entram em `eligible_winner_indices`.
-- 14/14 testes unitários passaram; log local em `src/draw_engine/test-results-ticket-projection-20261225.log`.
+- 14/14 testes unitários passaram; log em `src/draw_engine/test-results-ticket-projection-20261225.log`.
 - Ainda não existe carregador SQL, ledger monetário, divisão de prêmios, acumulado, transição de fase ou integração VB6.
 
-## Auditoria de integridade dos dados históricos de cartelas
-Consulta agregada read-only em `dbBingo_Origem_2004`:
-- 24.000 cartelas e 360.000 linhas de `IndiceBolas`.
-- Todas as cartelas têm exatamente 15 linhas de índice, 15 números distintos e 15 posições distintas.
-- Posições de 1 a 15, sem nulos; zero cartelas com índice inválido.
-- `Bola16` estava NULL em todas as 24.000 cartelas.
-- 587 cartelas com `Cd_Jogador` não nulo.
-- As tabelas consultadas de `dbBingo` estavam vazias.
-
-## Primeiro protótipo da projeção
-- Criados `ticket_projection.py` e `test_ticket_projection.py` como módulo puro, sem acesso SQL.
-- Projeção deriva bitmap e contadores das três linhas a partir dos eventos ativos; cancelamento é reconstrução, não XOR inverso.
-- Incluída separação entre condição geométrica e elegibilidade de prêmio; apenas cartelas atribuídas entram em `eligible_winner_indices`.
-- 14/14 testes unitários passaram; log local em `src/draw_engine/test-results-ticket-projection-20261225.log`.
-- Ainda não existe carregador SQL, ledger monetário, divisão de prêmios, acumulado, transição de fase ou integração VB6.
-
-## Helper de transição de fase
-- Criados `phase_transition.py` e `test_phase_transition.py`.
-- Seleciona a próxima jogada pendente por `Rodada_Jogadas.Ordem`, exclui 255, mantém a fase quando não há vencedor e encerra com 255 quando não há próxima jogada.
-- Empate em `Ordem` é rejeitado para evitar resultado não determinístico.
-- 6/6 testes passaram. A função é pura; persistência transacional e idempotência por evento permanecem pendentes.
+## Transição de fase (helper puro)
+- `phase_transition.py` escolhe a próxima ação pendente por `Rodada_Jogadas.Ordem`, nunca pelo valor numérico de `Cd_Jogada`.
+- Ignora ações já marcadas como executadas e o sentinela `Cd_Jogada=255`.
+- Sem vencedor, preserva a fase atual; com vencedor e sem ação pendente, encerra em 255.
+- Rejeita empates em `Ordem` para não simular determinismo onde o SQL legado usa `TOP 1 ORDER BY Ordem` sem desempate.
+- `test_phase_transition.py`: 6/6 testes aprovados.
+- A função é apenas uma decisão pura; persistência transacional, idempotência por evento e ledger ainda não foram implementados.
 
 ## Regressão ampliada após helper de fases
 - `py_compile` aprovado em nove módulos.
@@ -168,16 +154,36 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - `Rodada_Jogadas` contém códigos 10,11,255; não houve empate de `Ordem` por rodada. Status 254 ocorre com `Fl_Interrompida` em -1 e 0, portanto não é sinônimo universal da flag.
 - Helper puro `prize_allocation.py` reproduz divisão a quatro casas sem redistribuir resíduo; 7/7 testes passaram. Integração financeira continua pendente.
 
-## Regressão ampliada após helper de fases
-- `py_compile` aprovado em nove módulos.
-- `test_draw_engine`, `test_draw_service`, `test_draw_http`, `test_ticket_projection` e `test_phase_transition`: 44/44 aprovados em 20.740s, exit code 0.
-- Uma tentativa anterior sofreu timeout transitório de login SQL; serviço `MSSQLSERVER` estava Running, o teste afetado passou isoladamente e a execução integral subsequente passou.
-- Log: `src/draw_engine/test-results-full-20261225.log`.
-
 ## Regressão completa com projeção, fases e precisão monetária
 - `py_compile` aprovado em 11 módulos.
 - Suíte combinada: 51/51 testes aprovados em 43.293s, exit code 0 (13 SQL, 9 API, 2 HTTP, 14 projeção, 6 fase, 7 rateio monetário).
 - Log: `src/draw_engine/test-results-full-20261225.log`.
 
-- SQL Server confirmou divisão `money` negativa em direção a zero: -1.0000/3=-0.3333 e -2.0000/3=-0.6666.
+## Confirmação adicional de truncamento e busca no cliente
+- SQL Server também confirmou divisão negativa em direção a zero: -1.0000/3 = -0.3333 e -2.0000/3 = -0.6666.
+- Busca no `frmSorteioRandomico.frm` encontrou consulta de leitura que seleciona `Gan.Cd_Jogada` e `Gan.Vl_Premio` por rodada; não encontrou atribuição explícita do código 91 no trecho pesquisado. A origem do código 91 continua aberta.
+
+- SQL Server confirmou truncamento de divisão `money` também para negativos: -1.0000/3=-0.3333 e -2.0000/3=-0.6666; a regra de helper é truncamento em direção a zero.
 - Após correção de validação de entrada no helper, suíte completa passou novamente: 51/51 em 34.053s, exit 0; `py_compile` em 11 módulos.
+
+
+## Extensão de trilha de auditoria atômica — 2026-12-25
+- Criada `dbo.RebuildDrawAudit` exclusivamente em `Sorteio_Validation_20261224`, com FK para o evento e unicidade `(IdempotencyKey, ActionType)`.
+- O commit de sorteio grava `DRAW` na mesma transação que o evento, a projeção e o cursor.
+- O cancelamento grava `CANCEL` na mesma transação que altera o evento para `CANCELLED` e desativa a projeção.
+- Replay de sorteio e repetição de cancelamento não geram linhas adicionais.
+- Teste de falha injetada após INSERT do evento confirmou rollback integral: zero evento, zero auditoria, cursor inalterado; a mesma chave pôde ser usada na tentativa válida subsequente.
+- Testes de cancelamento confirmaram sequência auditável `DRAW`, `CANCEL` e idempotência do segundo cancelamento.
+- `py_compile` aprovado; suíte combinada 51/51 em 2.479s, exit code 0.
+- Limite: a trilha ainda não possui política de permissão SQL que impeça alterações administrativas diretas; imutabilidade forte e retenção serão requisitos de produção, não alegações deste protótipo.
+- Esta extensão não resolve elegibilidade final de ganhadores, `Cd_Jogada=91`, estado 254, nem a integração transacional de Cartelas/ledger/fase. Esses pontos permanecem bloqueados por lacunas semânticas documentadas.
+
+
+## Cliente VB6 — compilação limpa e smoke real de HTTP — 2026-12-25
+- O host foi inspecionado e não havia processos `VB6.EXE` concorrentes de `/make` no momento da compilação.
+- `modDrawServiceClient.bas` compilou com VB6 6.00.8176 para `DrawServiceClientCompile3.exe` (20.480 bytes), log `src/draw_engine/vb6-client-compile3.log`.
+- Harness independente compilou para `DrawServiceClientSmoke.exe`; executou as rotas reais de loopback: criar rodada, interpretar UUID, sortear, interpretar bola/índice/replayed, cancelar uma vez, repetir cancelamento e ler snapshot.
+- Resultado `PASS`; nesta execução a bola retornada foi 75, índice 0, primeiro cancelamento `changed=true`, repetição `changed=false`, snapshot com `active_events=0`, `events=1`, `next_index=1`.
+- Token Bearer efêmero foi mantido somente no ambiente dos processos de teste. Serviço foi encerrado após o smoke; porta 127.0.0.1:8765 fechada.
+- Limpeza da rodada UUID `0ec4dd40-03ff-4aeb-a713-5bdb9705731a` confirmou zero linhas em Audit, Projection, Event, Sequence e Round.
+- O harness é artefato de teste; o módulo ainda não foi integrado ao formulário VB6 legado. Não há deploy de serviço, TLS ou autorização de produção.
