@@ -66,3 +66,5 @@ python -m unittest -v test_draw_engine
 - Historical read-only audit of `dbBingo_Origem_2004`: 24,000 cards and 360,000 index rows; exactly 15 distinct balls and positions 1..15 per card; no null positions; all 24,000 `Bola16` values were NULL. The queried `dbBingo` tables were empty at that time.
 - Latest pure unit validation: 14/14 tests passed. See `test-results-ticket-projection-20261225.log` in the validation workspace.
 - This is a projection prototype only. No SQL card loader, prize ledger, money split, accumulated prize, game-phase transition, or VB6 integration is implemented.
+
+- Full regression after adding ticket projection: `py_compile` passed for seven modules and all 38 tests passed in 84.109s: 13 SQL integration, 9 API contract, 2 HTTP wire, 14 ticket projection. See `test-results-full-20261225.log`.
