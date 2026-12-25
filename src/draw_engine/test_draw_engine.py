@@ -129,5 +129,22 @@ class DrawEngineIntegrationTests(unittest.TestCase):
             de.draw(r2,key)
         self.assertEqual(de.round_snapshot(r2)["next_index"],0)
 
+    def test_concurrent_same_key_across_different_rounds_is_conflict_not_sql_error(self):
+        r1 = self.new_round()
+        r2 = self.new_round()
+        key = str(uuid.uuid4())
+        def invoke(rid):
+            try:
+                return de.draw(rid,key)
+            except de.IdempotencyConflict:
+                return "CONFLICT"
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(invoke,[r1,r2]))
+        successes = [x for x in results if x != "CONFLICT"]
+        conflicts = [x for x in results if x == "CONFLICT"]
+        self.assertEqual(len(successes),1)
+        self.assertEqual(len(conflicts),1)
+        self.assertEqual(de.round_snapshot(r1)["next_index"] + de.round_snapshot(r2)["next_index"],1)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
