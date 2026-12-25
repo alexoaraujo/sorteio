@@ -118,3 +118,7 @@ Validação local:
 - A rotina mostra UPDATE de saldo e INSERT como comandos separados. Não foi localizada string explícita `BeginTrans`, `CommitTrans` ou `RollbackTrans`; não assumir atomicidade sem análise adicional.
 - O PR #27 permanece Draft até a validação integral dos gates.
 - PIX permanece para a última fase do projeto.
+
+
+## Atualização de reconciliação histórica — 2026-12-25
+A análise posterior das tabelas `TOPBola` e `auxtopbola` fechou a divergência aritmética dos 820 registros. Há duas eras: 339 registros (336 rodadas) com divisor diário `QtGanhadorDia` e pools inferidos 200/198/196; e 481 registros posteriores que coincidem com o Gerencial 2.04 usando pool 200 dividido pelo RecordCount ADO (divisores 1–4). Portanto 820/820 estão alinhados com uma regra observada. O writer/binário da era diária ainda não foi identificado e os pools 198/196 são inferidos, não provenientes de histórico de configuração. Ver `RECONCILIACAO-HISTORICA-TOPBOLA-2002-2004-20261225.md`.
