@@ -59,3 +59,10 @@ python -m unittest -v test_draw_engine
 - It reads `SORTEIO_DRAW_API_TOKEN` from the process environment and targets loopback only.
 - VB6 compilation is not yet verified: the command-line attempt returned exit code 1 without a useful compiler diagnostic while multiple VB6 build processes were open. Do not integrate this prototype until it compiles in a clean controlled VB6 session.
 - The three VBScript.RegExp patterns used for JSON string, numeric, and boolean fields were independently exercised through the Windows VBScript.RegExp COM component against representative service JSON and passed. This is parser-pattern validation only, not a VB6 compile or full JSON parser validation.
+
+## Ticket projection prototype (isolated)
+- `ticket_projection.py` rebuilds the 15-position card bitmap and row counters from active draw events; no SQL connection is used.
+- `test_ticket_projection.py` covers bitmap, rows, line/bingo thresholds, cancellation by full rebuild, assigned-card eligibility, and invalid mappings.
+- Historical read-only audit of `dbBingo_Origem_2004`: 24,000 cards and 360,000 index rows; exactly 15 distinct balls and positions 1..15 per card; no null positions; all 24,000 `Bola16` values were NULL. The queried `dbBingo` tables were empty at that time.
+- Latest pure unit validation: 14/14 tests passed. See `test-results-ticket-projection-20261225.log` in the validation workspace.
+- This is a projection prototype only. No SQL card loader, prize ledger, money split, accumulated prize, game-phase transition, or VB6 integration is implemented.
