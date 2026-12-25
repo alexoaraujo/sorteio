@@ -115,3 +115,11 @@ python -m unittest -v test_draw_engine
 - `Bola16` NULL em todas as 24.000; não é posição jogável.
 - A máscara `Sorteado` e os seis contadores geométricos armazenados coincidem em 24.000/24.000 cartelas; máscaras fora da faixa e divergências = zero.
 - Ver `docs/MAPEAMENTO-CARTELAS-LEGADO-20261225.md`. Nenhum dado real foi copiado; o banco de validação continua com fixtures sintéticas.
+
+
+## Exact-decimal isolated award ledger
+- `003_award_ledger_schema.sql` adds `RebuildAwardBatch` and `RebuildAwardEntry` in the disposable validation DB, both using `DECIMAL(19,4)`.
+- `award_ledger.py` accepts a caller-supplied phase key and already-validated synthetic winner UUIDs; it does not choose winners or infer phase semantics.
+- Each batch stores total, winner count, legacy-truncated share and unallocated remainder. Batch UUID is idempotent for an identical payload; reuse with changed payload conflicts. Concurrent same-key requests are serialized.
+- No money is paid, settled or sent to a PSP. PIX remains deferred to the final project phase.
+- Five SQL integration tests pass. Combined suite: 59/59; all ten validation tables empty after tests. See `test-results-full-20261225.log`.
