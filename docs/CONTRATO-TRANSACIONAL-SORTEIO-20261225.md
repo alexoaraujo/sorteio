@@ -59,7 +59,7 @@ As duas bases possuem as mesmas colunas examinadas nas tabelas:
 2. **Draw event**: UUID idempotente, número sequencial, bola, estado e trilha temporal; uma chave não pode ser reutilizada entre rodadas.
 3. **Ticket projection**: para cada cartela participante, mapear bola para posição por dados equivalentes a `IndiceBolas`; manter bitmap e contadores derivados de forma determinística.
 4. **Prize evaluation**: avaliar Linha/Bingo a partir dos cartões e das regras versionadas da rodada, sem side effects escondidos em triggers.
-5. **Award ledger**: registrar prêmio por rodada/jogada/jogador/cartela com chave idempotente e valores em centavos; não zerar acumulado sem evento de ledger correspondente.
+5. **Award ledger**: registrar prêmio por rodada/jogada/jogador/cartela com chave idempotente e precisão decimal de quatro casas compatível com SQL `money`; não zerar acumulado sem evento de ledger correspondente. A conversão/liquidação em centavos fica separada e explícita.
 6. **Game-phase transition**: avançar `Cd_Jogada` conforme `Rodada_Jogadas.Ordem`, com transição atômica e idempotente.
 7. **Cancellation**: cancelar um evento específico uma única vez e reconstruir projeções derivadas; não aplicar XOR repetido nem simplesmente decrementar contadores cegamente.
 8. **Audit/outbox**: registrar cada transição e publicar efeitos externos somente após commit.
@@ -178,3 +178,6 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - `py_compile` aprovado em 11 módulos.
 - Suíte combinada: 51/51 testes aprovados em 43.293s, exit code 0 (13 SQL, 9 API, 2 HTTP, 14 projeção, 6 fase, 7 rateio monetário).
 - Log: `src/draw_engine/test-results-full-20261225.log`.
+
+- SQL Server confirmou divisão `money` negativa em direção a zero: -1.0000/3=-0.3333 e -2.0000/3=-0.6666.
+- Após correção de validação de entrada no helper, suíte completa passou novamente: 51/51 em 34.053s, exit 0; `py_compile` em 11 módulos.
