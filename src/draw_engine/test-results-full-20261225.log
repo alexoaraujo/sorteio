@@ -1,10 +1,11 @@
-Full validation — 2026-12-25
-py_compile: PASS (7 modules)
+Full validation — 2026-12-25 (expanded with phase transition)
+py_compile: PASS (9 modules)
 unittest: PASS
-Command: python -m unittest -v test_draw_engine test_draw_service test_draw_http test_ticket_projection
-Ran 38 tests in 84.109s
+Command: python -m unittest -v test_draw_engine test_draw_service test_draw_http test_ticket_projection test_phase_transition
+Ran 44 tests in 20.740s
 Result: OK
 Exit code: 0
-Scope: 13 SQL integration tests in Sorteio_Validation_20261224; 9 API contract tests; 2 HTTP wire tests; 14 pure ticket projection tests.
+Scope: 13 SQL integration tests in Sorteio_Validation_20261224; 9 API contract tests; 2 HTTP wire tests; 14 ticket projection tests; 6 phase transition tests.
+A previous attempt encountered one SQL login timeout; MSSQLSERVER was confirmed Running, the affected 90-draw test passed alone, and the complete 44-test rerun then passed.
 Legacy databases: read-only; no writes.
 Legacy executable: unchanged.
