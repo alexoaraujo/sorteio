@@ -131,3 +131,25 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - Incluída separação entre condição geométrica e elegibilidade de prêmio; apenas cartelas atribuídas entram em `eligible_winner_indices`.
 - 14/14 testes unitários passaram; log local em `src/draw_engine/test-results-ticket-projection-20261225.log`.
 - Ainda não existe carregador SQL, ledger monetário, divisão de prêmios, acumulado, transição de fase ou integração VB6.
+
+## Auditoria de integridade dos dados históricos de cartelas
+Consulta agregada read-only em `dbBingo_Origem_2004`:
+- 24.000 cartelas e 360.000 linhas de `IndiceBolas`.
+- Todas as cartelas têm exatamente 15 linhas de índice, 15 números distintos e 15 posições distintas.
+- Posições de 1 a 15, sem nulos; zero cartelas com índice inválido.
+- `Bola16` estava NULL em todas as 24.000 cartelas.
+- 587 cartelas com `Cd_Jogador` não nulo.
+- As tabelas consultadas de `dbBingo` estavam vazias.
+
+## Primeiro protótipo da projeção
+- Criados `ticket_projection.py` e `test_ticket_projection.py` como módulo puro, sem acesso SQL.
+- Projeção deriva bitmap e contadores das três linhas a partir dos eventos ativos; cancelamento é reconstrução, não XOR inverso.
+- Incluída separação entre condição geométrica e elegibilidade de prêmio; apenas cartelas atribuídas entram em `eligible_winner_indices`.
+- 14/14 testes unitários passaram; log local em `src/draw_engine/test-results-ticket-projection-20261225.log`.
+- Ainda não existe carregador SQL, ledger monetário, divisão de prêmios, acumulado, transição de fase ou integração VB6.
+
+## Helper de transição de fase
+- Criados `phase_transition.py` e `test_phase_transition.py`.
+- Seleciona a próxima jogada pendente por `Rodada_Jogadas.Ordem`, exclui 255, mantém a fase quando não há vencedor e encerra com 255 quando não há próxima jogada.
+- Empate em `Ordem` é rejeitado para evitar resultado não determinístico.
+- 6/6 testes passaram. A função é pura; persistência transacional e idempotência por evento permanecem pendentes.
