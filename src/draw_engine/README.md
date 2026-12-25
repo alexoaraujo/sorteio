@@ -55,4 +55,5 @@ python -m unittest -v test_draw_engine
 ## VB6 client adapter prototype
 - The local staging workspace contains `modDrawServiceClient.bas`, a late-bound WinHTTP client for create-round, draw, cancel, and snapshot routes.
 - It reads `SORTEIO_DRAW_API_TOKEN` from the process environment and targets loopback only.
-- VB6 compilation is not yet verified: the command-line attempt returned exit code 1 without a useful compiler diagnostic while multiple VB6 build processes were open. Do not integrate this prototype until it compiles in a clean controlled VB6 session and its response parsing is tested.
+- VB6 compilation is not yet verified: the command-line attempt returned exit code 1 without a useful compiler diagnostic while multiple VB6 build processes were open. Do not integrate this prototype until it compiles in a clean controlled VB6 session.
+- The three VBScript.RegExp patterns used for JSON string, numeric, and boolean fields were independently exercised through the Windows VBScript.RegExp COM component against representative service JSON and passed. This is parser-pattern validation only, not a VB6 compile or full JSON parser validation.
