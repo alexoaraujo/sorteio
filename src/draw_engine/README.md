@@ -99,3 +99,12 @@ python -m unittest -v test_draw_engine
 - Ephemeral Bearer token was process-scoped; service stopped after test. All fixture rows including audit were deleted and independently verified as zero; port 8765 was closed.
 - Files `modDrawServiceClientSmoke.bas`, `DrawServiceClientSmoke.vbp`, and its EXE are test harness artifacts only. This is not yet integrated into the legacy form/application and is not a production service.
 - See `vb6-client-compile3.log`, `vb6-client-smoke-compile.log`, `vb6-client-smoke.result.txt`, and `test-results-full-20261225.log`.
+
+
+## SQL ticket repository and atomic projection rebuild
+- `002_ticket_projection_schema.sql` creates isolated `RebuildTicket`, `RebuildTicketPosition`, and `RebuildTicketProjection` tables in `Sorteio_Validation_20261224` only.
+- `ticket_repository.py` validates exactly 15 distinct balls mapped to positions 1..15, stores synthetic card definitions, and recalculates all derived counters from ACTIVE draw events.
+- `draw_engine.draw()` and `draw_engine.cancel()` invoke the rebuild using their existing SQL cursor before commit. Thus event, audit, draw projection, card counters, and round cursor are committed or rolled back together.
+- Rebuild semantics deliberately avoid delta/XOR cancellation defects: cancelled events are excluded, and every projection is recomputed from the active-event set.
+- Integration tests validate row-one completion, mask/counter values, cancellation rebuild, and rollback after an injected failure. The helper does not decide award eligibility or transition game phases.
+- Last combined validation: 54/54 tests passed; post-suite SQL cleanup verified all eight validation tables empty. See `test-results-full-20261225.log`.
