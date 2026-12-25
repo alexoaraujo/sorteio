@@ -52,6 +52,14 @@ class DrawEngineIntegrationTests(unittest.TestCase):
         self.assertEqual(first.ball,replay.ball)
         self.assertEqual(de.round_snapshot(rid)["next_index"],1)
         self.assertEqual(de.round_snapshot(rid)["events"],1)
+        cn = de.connect()
+        try:
+            count = cn.cursor().execute(
+                "SELECT COUNT(*) FROM dbo.RebuildDrawAudit WHERE IdempotencyKey=? AND ActionType='DRAW'",key
+            ).fetchone()[0]
+            self.assertEqual(count,1)
+        finally:
+            cn.close()
 
     def test_same_round_cannot_draw_same_sequence_index_twice(self):
         rid = self.new_round()
@@ -71,6 +79,14 @@ class DrawEngineIntegrationTests(unittest.TestCase):
         self.assertEqual(two.event_state,"CANCELLED")
         self.assertEqual(snap["next_index"],1)
         self.assertEqual(snap["active_events"],0)
+        cn = de.connect()
+        try:
+            actions = [x[0] for x in cn.cursor().execute(
+                "SELECT ActionType FROM dbo.RebuildDrawAudit WHERE IdempotencyKey=? ORDER BY AuditId",
+                result.idempotency_key).fetchall()]
+            self.assertEqual(actions,["DRAW","CANCEL"])
+        finally:
+            cn.close()
 
     def test_failure_after_event_insert_rolls_back_all_writes(self):
         rid = self.new_round()
@@ -81,6 +97,14 @@ class DrawEngineIntegrationTests(unittest.TestCase):
         self.assertEqual(snap["next_index"],0)
         self.assertEqual(snap["events"],0)
         self.assertEqual(snap["active_events"],0)
+        cn = de.connect()
+        try:
+            audit_count = cn.cursor().execute(
+                "SELECT COUNT(*) FROM dbo.RebuildDrawAudit WHERE IdempotencyKey=?",key
+            ).fetchone()[0]
+            self.assertEqual(audit_count,0)
+        finally:
+            cn.close()
         success = de.draw(rid,key)
         self.assertEqual(success.sequence_index,0)
 
