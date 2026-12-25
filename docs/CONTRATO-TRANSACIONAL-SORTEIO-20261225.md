@@ -79,3 +79,33 @@ As duas bases possuem as mesmas colunas examinadas nas tabelas:
 - Implementação de Cartelas/Ganhadores: pendente.
 - Produção/integração VB6: pendente.
 - PIX: reservado para a fase final.
+
+## Regras de apuração recuperadas integralmente — sp_SORTEIO_Ganhadores
+A leitura read-only do corpo integral em `dbBingo` confirmou:
+
+### Jogada Linha (StatusRodada = 10)
+- Ordena a cartela exibida por `Qt_BolasLinhaProvavel DESC, Qt_BolasTotal DESC`.
+- Se nenhuma cartela tiver `Qt_BolasLinhaProvavel = 5`, retorna a contagem de cartelas com 4 como `Qt_JogadoresParaBater`.
+- Quando há cartelas com 5, divide `Rodadas.Vl_Linha` pela quantidade de cartelas com 5 e jogador não vazio; insere um registro por cartela elegível em `GanhadoresRodada`, com `Cd_Jogada=10`.
+- Atualiza `Rodadas.Qt_BolasLinha` com o número da bola corrente.
+
+### Jogada Bingo (StatusRodada = 11)
+- Ordena a cartela exibida por `Qt_BolasTotal DESC, Cd_Cartela`.
+- Se nenhuma cartela tiver `Qt_BolasTotal = 15`, retorna a contagem de cartelas com 14 como `Qt_JogadoresParaBater`.
+- Quando há 15, divide `Vl_Bingo` pelo número de cartelas com 3 linhas fechadas e jogador não vazio; insere ganhadores com `Cd_Jogada=11`.
+- Se `BolaNum <= Qt_BolaMaxima`, insere também prêmio acumulado com `Cd_Jogada=90` para cartelas com 15 bolas e zera `Rodada_Config.Vl_Acumulado`.
+- Atualiza `Rodadas.Qt_BolasBingo`.
+
+### Transição de fase
+- Após encontrar ganhador, procura a próxima jogada não executada em `Rodada_Jogadas`, excluindo `Cd_Jogada=255`, e escolhe pela menor `Ordem`.
+- Atualiza `Rodadas.StatusRodada` para a próxima jogada e marca `Fl_Jogou=-1`.
+- Sem próxima jogada, define `StatusRodada=255`, `Cd_Jogada=255` e `FimRodada=-1`.
+- Sem ganhador, `FimRodada=0`; saídas nulas são normalizadas para valores padrão.
+
+### Riscos e regras que não podem ser copiadas literalmente
+- A procedure não apresenta chave idempotente ou proteção contra repetição dos INSERTs em `GanhadoresRodada`; repetição do mesmo evento pode duplicar prêmios.
+- Divisões por contagens de ganhadores dependem de haver elegíveis; não há guarda explícita contra divisor zero.
+- O teste de existência de cartela para Linha/Bingo não aplica sempre o mesmo filtro de jogador usado nos INSERTs.
+- O código atual usa `Qt_BolasTotal` e `Qt_BolasLinhaProvavel` como projeções persistidas; no sistema novo devem ser recalculadas/validadas a partir das bolas e da configuração da cartela.
+- Os estados 10, 11 e 255 estão confirmados neste corpo. 90 é código de jogada para acumulado, 12 é código produzido pela trigger histórica `tr_CompraMeta`; 254 é explicitamente excluído da condição da trigger, mas seu significado de negócio ainda precisa ser confirmado.
+- A sequência de fase depende de `Rodada_Jogadas.Ordem`, não de ordenação numérica do código da jogada.
