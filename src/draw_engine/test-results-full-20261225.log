@@ -2,10 +2,10 @@ Full validation — 2026-12-25 (ticket + phase + prize helpers)
 py_compile: PASS (11 modules)
 unittest: PASS
 Command: python -m unittest -v test_draw_engine test_draw_service test_draw_http test_ticket_projection test_phase_transition test_prize_allocation
-Ran 51 tests in 43.293s
+Ran 51 tests in 34.053s
 Result: OK
 Exit code: 0
 Scope: 13 SQL integration tests in Sorteio_Validation_20261224; 9 API contract tests; 2 HTTP wire tests; 14 ticket projection tests; 6 phase transition tests; 7 prize allocation tests.
-Earlier transient SQL login timeout was isolated; MSSQLSERVER was Running, the affected test passed alone, and subsequent complete reruns passed.
+SQL Server money division verified for positive and negative values; truncation is toward zero to four decimals. A prior transient SQL login timeout was isolated; MSSQLSERVER was Running and subsequent complete reruns passed.
 Legacy databases: read-only; no writes.
 Legacy executable: unchanged.
