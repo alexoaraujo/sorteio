@@ -72,10 +72,11 @@ test_empty_candidate_set_rejected (test_top_bola_legacy.LegacyTopBolaTests.test_
 test_existing_award_is_skipped_but_stays_in_divisor (test_top_bola_legacy.LegacyTopBolaTests.test_existing_award_is_skipped_but_stays_in_divisor) ... ok
 test_invalid_amount_and_existing_key_rejected (test_top_bola_legacy.LegacyTopBolaTests.test_invalid_amount_and_existing_key_rejected) ... ok
 test_invalid_candidate_identifier_rejected (test_top_bola_legacy.LegacyTopBolaTests.test_invalid_candidate_identifier_rejected) ... ok
+test_older_daily_top_bola_divisors_from_historical_table (test_top_bola_legacy.LegacyTopBolaTests.test_older_daily_top_bola_divisors_from_historical_table) ... ok
 test_rounding_can_leave_small_overallocation (test_top_bola_legacy.LegacyTopBolaTests.test_rounding_can_leave_small_overallocation) ... ok
 test_same_player_in_different_rounds_can_receive_two_awards (test_top_bola_legacy.LegacyTopBolaTests.test_same_player_in_different_rounds_can_receive_two_awards) ... ok
 
 ----------------------------------------------------------------------
-Ran 76 tests in 2.375s
+Ran 77 tests in 2.513s
 
 OK
