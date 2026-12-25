@@ -204,3 +204,11 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - `py_compile` passou; suíte combinada 54/54 em 4.346s, exit code 0.
 - Após a suíte, consulta independente confirmou zero linhas em TicketProjection, TicketPosition, Ticket, Audit, DrawProjection, DrawEvent, DrawSequence e DrawRound.
 - Escopo ainda não inclui interpretação de elegibilidade final, regra de premiação, persistência de transição de fase ou semântica de `Cd_Jogada=91`/status 254. Nenhuma dessas regras foi presumida.
+
+
+## Reconciliação read-only da geometria das cartelas — 2026-12-25
+- Em `dbBingo_Origem_2004`, foram confirmadas 24.000 cartelas e 360.000 índices; todas as cartelas têm 15 bolas/posições distintas, posições 1..15 completas, nenhum índice órfão e zero divergência entre `IndiceBolas.Num` e `Cartelas.Bola01..Bola15` pela posição.
+- Cada posição 1..15 ocorre em 24.000 linhas. `Bola16` é NULL nas 24.000 cartelas e permanece fora do modelo jogável.
+- Verificação read-only da máscara `Sorteado` e contadores geométricos: máscaras fora de 0..32767 = 0; divergências entre máscara e Qt_BolasLinha1/2/3, Qt_BolasTotal, Qt_BolasLinhaProvavel e Qt_LinhasFechadas = 0/24.000.
+- O teste usou SQL Server 2008 R2 compatível (`POWER(2,Pos-1)`); não se usou operador bitshift, indisponível nessa versão.
+- Detalhamento: `docs/MAPEAMENTO-CARTELAS-LEGADO-20261225.md`. Consultas somente de leitura; nenhuma cartela ou dado de jogador foi copiado para o novo banco.
