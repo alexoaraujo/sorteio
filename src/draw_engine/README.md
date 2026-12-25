@@ -38,3 +38,14 @@ python -m unittest -v test_draw_engine
 - It has not been wired into the legacy VB6 UI, the timer, Cartelas, winner processing, or live payment flows.
 - The production contract still needs an authenticated host/service boundary, operational logging, round lifecycle authorization, backup/recovery, load testing, and a migration/reconciliation plan.
 - The legacy executable was not modified or used as a write target.
+
+
+## Local service adapter (development only)
+- `draw_service.py` exposes a JSON HTTP adapter on loopback (127.0.0.1:8765 by default).
+- The process refuses to start without `SORTEIO_DRAW_API_TOKEN` containing at least 32 characters.
+- Every route requires `Authorization: Bearer <token>`; comparisons use constant-time comparison.
+- The adapter limits request bodies to 4 KiB, does not log request headers/bodies, disables caching, and does not expose SQL errors.
+- Routes: `POST /v1/rounds`, `POST /v1/rounds/{round_id}/draw`, `POST /v1/events/{idempotency_key}/cancel`, `GET /v1/rounds/{round_id}`.
+- This is a loopback development adapter, not an internet-facing production service. It has no TLS, durable secret manager, Windows service wrapper, rate limiter, or production identity integration. Do not bind it to a LAN interface.
+- Start with a securely generated secret in the process environment; never commit or write the secret to source files.
+- `test_draw_service.py` tests the auth/routing contract; `test_draw_http.py` tests the HTTP wire boundary.
