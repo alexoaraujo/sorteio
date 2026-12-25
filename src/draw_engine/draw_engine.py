@@ -99,7 +99,7 @@ def draw(round_id: str, idempotency_key: str, fail_after_event: bool = False) ->
         if row is None:
             raise RoundNotFound(rid)
         prior = cur.execute(
-            "SELECT RoundId,SeqIndex,Ball,EventState FROM dbo.RebuildDrawEvent "
+            "SELECT RoundId,SeqIndex,Ball,EventState FROM dbo.RebuildDrawEvent WITH (UPDLOCK,HOLDLOCK) "
             "WHERE IdempotencyKey=?", key).fetchone()
         if prior is not None:
             if str(prior[0]).lower() != rid.lower():
@@ -125,6 +125,9 @@ def draw(round_id: str, idempotency_key: str, fail_after_event: bool = False) ->
             "VALUES(?,?,?,?,'ACTIVE')",key,rid,idx,ball)
         if fail_after_event:
             raise RuntimeError("injected failure after event insert")
+        cur.execute(
+            "INSERT dbo.RebuildDrawAudit(IdempotencyKey,RoundId,SeqIndex,Ball,ActionType) "
+            "VALUES(?,?,?,?,'DRAW')",key,rid,idx,ball)
         cur.execute(
             "INSERT dbo.RebuildDrawProjection(RoundId,SeqIndex,Ball,IsActive) VALUES(?,?,?,1)",
             rid,idx,ball)
@@ -160,6 +163,10 @@ def cancel(idempotency_key: str) -> CancelResult:
         cur.execute(
             "UPDATE dbo.RebuildDrawProjection SET IsActive=0 WHERE RoundId=? AND SeqIndex=?",
             str(row[1]),int(row[2]))
+        cur.execute(
+            "INSERT dbo.RebuildDrawAudit(IdempotencyKey,RoundId,SeqIndex,Ball,ActionType) "
+            "SELECT IdempotencyKey,RoundId,SeqIndex,Ball,'CANCEL' "
+            "FROM dbo.RebuildDrawEvent WHERE IdempotencyKey=?",key)
         cn.commit()
         return CancelResult(key,True,"CANCELLED")
     except Exception:
@@ -195,6 +202,7 @@ def delete_test_round(round_id: str):
     cn = connect()
     try:
         cur = cn.cursor()
+        cur.execute("DELETE FROM dbo.RebuildDrawAudit WHERE RoundId=?",rid)
         cur.execute("DELETE FROM dbo.RebuildDrawProjection WHERE RoundId=?",rid)
         cur.execute("DELETE FROM dbo.RebuildDrawEvent WHERE RoundId=?",rid)
         cur.execute("DELETE FROM dbo.RebuildDrawSequence WHERE RoundId=?",rid)
