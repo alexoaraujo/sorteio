@@ -36,3 +36,8 @@ py_compile: PASS (12 modules).
 unittest: PASS — 54 tests in 4.346s, exit code 0 (13 draw SQL integration, 9 API contract, 2 HTTP wire, 14 pure ticket projection, 3 ticket repository SQL integration, 6 phase, 7 prize).
 Post-suite cleanup independently verified zero rows in RebuildTicketProjection, RebuildTicketPosition, RebuildTicket, RebuildDrawAudit, RebuildDrawProjection, RebuildDrawEvent, RebuildDrawSequence, RebuildDrawRound.
 Legacy DBs remain read-only; legacy executable unchanged. This is a projection engine only; winner eligibility, final award semantics, Cd_Jogada=91 and status 254 remain unresolved and are not inferred.
+
+Legacy card geometry read-only reconciliation — 2026-12-25
+Source dbBingo_Origem_2004: 24,000 Cartelas; 360,000 IndiceBolas. Every card has 15 distinct numbers and positions 1..15; zero orphan indexes; zero mismatches between IndiceBolas.Num and Cartelas.Bola01..Bola15 selected by Pos; each position count=24,000; Bola16 NULL on all 24,000.
+Sorteado mask validation using SQL Server 2008-compatible POWER(2,Pos-1): out-of-range masks=0; mismatch between bitmask and stored row/total/most-complete/closed-line counters=0 of 24,000.
+Read-only source query only; no customer/player/card rows copied to validation DB.
