@@ -9,3 +9,21 @@ Scope: 13 SQL integration tests in Sorteio_Validation_20261224; 9 API contract t
 SQL Server money division verified for positive and negative values; truncation is toward zero to four decimals. A prior transient SQL login timeout was isolated; MSSQLSERVER was Running and subsequent complete reruns passed.
 Legacy databases: read-only; no writes.
 Legacy executable: unchanged.
+
+Atomic audit extension — 2026-12-25
+Schema: RebuildDrawAudit created only in Sorteio_Validation_20261224.
+Audit semantics: one DRAW record per committed draw event; one CANCEL record per event; replay and repeated cancellation create no duplicate audit rows.
+Transaction tests: injected failure after event insert leaves no event, projection, cursor advance, or audit row; cancellation records DRAW then CANCEL in order.
+py_compile: PASS (draw_engine.py, test_draw_engine.py)
+unittest: PASS — 51 tests in 2.479s, exit code 0.
+Scope: 13 SQL integration, 9 API contract, 2 HTTP wire, 14 ticket projection, 6 phase transition, 7 prize allocation.
+Target DB only: Sorteio_Validation_20261224. Legacy databases read-only; C:\\loto\\Sorteio.exe unchanged.
+
+VB6 client integration smoke — 2026-12-25
+Clean VB6 6.00.8176 compile: PASS (DrawServiceClientCompile3.exe, 20,480 bytes).
+Runtime harness compile: PASS (DrawServiceClientSmoke.exe).
+Loopback HTTP -> VB6 WinHTTP client -> draw_service.py -> SQL disposable DB: PASS.
+Verified create round, JSON UUID parse, draw ball parse (75 in this run), sequence index 0, first cancel changed=true, repeated cancel changed=false, snapshot parse (active_events=0, events=1, next_index=1).
+Ephemeral Bearer token existed only in test process environment; service was stopped after test.
+Cleanup verified zero rows in RebuildDrawAudit, RebuildDrawProjection, RebuildDrawEvent, RebuildDrawSequence, RebuildDrawRound; TCP 127.0.0.1:8765 closed.
+No legacy DB writes; C:\\loto\\Sorteio.exe unchanged. Smoke harness is test-only and not integrated into the application.
