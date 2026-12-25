@@ -1,0 +1,71 @@
+# Implantação isolada do novo mecanismo de sorteio — 2026-12-25
+
+## Resultado
+Implementado e validado um backend de referência para o mecanismo de sorteio, isolado em SQL Server na base descartável `Sorteio_Validation_20261224`.
+
+**Validação automatizada: 12/12 testes aprovados.** `py_compile` e execução de `unittest` concluíram com código de saída 0.
+
+## Arquitetura implantada
+- Sequência aleatória criptograficamente segura: Fisher–Yates descendente, com `secrets.randbelow`, sobre os inteiros 1..90.
+- Persistência prévia da sequência completa e do digest SHA-256.
+- Cursor `NextIndex` persistido para consumir exatamente uma posição por evento.
+- Chave UUID de idempotência única por evento.
+- Serialização de draws por rodada usando `UPDLOCK,HOLDLOCK`.
+- Evento, projeção e avanço do cursor confirmados na mesma transação SQL.
+- Cancelamento como transição de estado ACTIVE → CANCELLED, com segunda chamada sem efeito e sem retroceder o cursor.
+- Constraints para faixa 1..90, posição e bola únicas, integridade referencial com o slot da sequência.
+- Verificação de integridade do digest da sequência.
+
+## Testes executados
+1. 100 permutações geradas contêm exatamente 1..90.
+2. Sequência persistida possui 90 linhas e 90 bolas distintas.
+3. Digest SHA-256 confere com a sequência persistida.
+4. Draw avança exatamente um índice.
+5. Repetição da mesma chave devolve o evento original e não avança o cursor.
+6. Dois draws sucessivos não reutilizam índice ou bola.
+7. Cancelamento repetido é idempotente e não retrocede o cursor.
+8. Falha injetada depois do INSERT de evento faz rollback integral; a mesma chave continua disponível.
+9. Inserção da bola 255 é rejeitada pela constraint do banco.
+10. 90 draws consomem a sequência inteira; a rodada termina e bloqueia novos draws.
+11. Oito chamadas concorrentes com a mesma chave resultam em um único evento.
+12. Reutilizar a chave de idempotência em outra rodada é rejeitado.
+
+Resultado do log: `Ran 12 tests`, `OK`, processo com exit code 0.
+
+## Integridade e isolamento após os testes
+Consulta de auditoria depois da execução:
+- `Sorteio_Validation_20261224`: 0 rodadas, 0 linhas de sequência, 0 eventos e 0 projeções remanescentes (fixtures removidas).
+- `dbBingo`: 0 tabelas `RebuildDraw*`.
+- `dbBingo_Origem_2004`: 0 tabelas `RebuildDraw*`.
+- O schema novo está presente somente em `Sorteio_Validation_20261224`.
+- Nenhuma gravação foi feita nas bases originais. `C:\loto\Sorteio.exe` permaneceu intocado.
+
+## Arquivos sincronizados no workspace
+Diretório:
+`src/draw_engine/`
+
+- `001_schema.sql` — esquema SQL isolado e constraints.
+- `draw_engine.py` — implementação Python/pyodbc.
+- `test_draw_engine.py` — 12 testes de integração.
+- `README.md` — contrato, segurança e instruções de execução.
+- `schema_install.log` — log de implantação do schema.
+- `test-results-final.log` — resultado final dos testes.
+
+## SHA-256 dos artefatos
+- `001_schema.sql`: `ACE5B2DE73F3D93B614906D712FDBB2163573C013C5F66EB7F1A71A1FF9D8F50`
+- `draw_engine.py`: `8D4A7447DE6DB0AE882A2EED604506242B8BF41F9F49A6CD4BAC1C25F4A4E2D9`
+- `test_draw_engine.py`: `3AA6D768047B26C2720DF2F541B72D57DC8D3B93E02E1816880227274BE8D9FE`
+- `README.md`: `10666B4C841AFF177A29D024BA2FED6DAE5C2FF204A6649EE3A18E50957F4901`
+- `test-results-final.log`: `3A43004E19BA25BC65DDB550022BBB990D1137357588371A7E2AB6DBDC9F014D`
+
+## Pendências antes de produção
+Esta etapa é uma implantação isolada e validada do backend, não uma implantação operacional do sistema completo:
+- Integrar o serviço ao host/aplicação nova e ao timer sem acoplar o novo engine ao executável legado.
+- Definir autenticação/autorização de início, pausa, cancelamento e encerramento de rodada.
+- Integrar Cartelas, BolasRodada e processamento de ganhadores no mesmo contrato transacional, após reconciliação de schema/versionamento.
+- Testar falhas reais de conexão, deadlocks, recuperação após reinício, carga concorrente entre chaves diferentes e restauração.
+- Revisar logging, trilha de auditoria, gestão de segredos e política de backup.
+- Executar testes de aceitação e equivalência funcional em ambiente controlado; ainda não foi feita comparação runtime com o binário legado.
+- Não mesclar PR nem promover para produção até esses gates serem aprovados.
+
+PIX permanece reservado para a fase final do projeto. Nenhuma integração PIX foi iniciada.
