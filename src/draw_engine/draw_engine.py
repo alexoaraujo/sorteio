@@ -92,7 +92,7 @@ def draw(round_id: str, idempotency_key: str, fail_after_event: bool = False) ->
     cn = connect()
     try:
         cur = cn.cursor()
-        # Serialize all draws in a round; the lock is held through commit.
+        # Round lock serializes the cursor; key-range lock serializes a UUID globally.
         row = cur.execute(
             "SELECT RoundState,NextIndex FROM dbo.RebuildDrawRound WITH (UPDLOCK,HOLDLOCK) "
             "WHERE RoundId=?", rid).fetchone()
