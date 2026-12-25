@@ -87,7 +87,14 @@ A reconciliação adicional dos 820 registros 91 mostrou:
 
 `PremiosGanhos` contém apenas códigos 10 e 11 na amostra histórica consultada; o único módulo SQL que referencia essa tabela é `tr_Premiacao`. Isso não explica o writer de Top Bola em `GanhadoresRodada`.
 
-## 6. Conclusões e pendências
+## 6. Busca complementar nos binários disponíveis
+Foi feita busca binária estática (ASCII e UTF-16LE) pelos termos `GanhadoresRodada`, `Cd_Jogada`, `DescPremio`, `Top Bola`, `Vl_SuperBingo`, `sp_CancelaRodada` e `PremiosGanhos`:
+- `C:\loto\Sorteio.exe` contém referências UTF-16LE a `GanhadoresRodada` e `Cd_Jogada`, e referências a `Vl_SuperBingo`; não contém `DescPremio`, `Top Bola`, `sp_CancelaRodada` ou `PremiosGanhos` nas buscas realizadas. Isso é coerente com o cliente consumir dados de ganhadores, mas não identifica o writer de Top Bola.
+- `VideoBingo.dll` (430.080 bytes) não apresentou nenhum dos termos pesquisados.
+- `AlteraConfig.exe` (65.536 bytes) não apresentou nenhum dos termos pesquisados.
+- Busca de nomes de arquivo não encontrou binário `Gerencial` em `C:\` ou `D:\`; em `C:\loto` o único EXE localizado foi `Sorteio.exe`. Isso delimita o inventário local, mas não prova inexistência de outro cliente em mídia/host externo.
+
+## 7. Conclusões e pendências
 1. A classificação funcional de `Cd_Jogada=91` como Top Bola está confirmada por `DescPremio`. O componente que grava esses registros continua não identificado; 91 foi excluído dos corpos consultados de `sp_SORTEIO_Ganhadores`, `sp_FinalizaRodada` e `tr_CompraMeta`.
 2. `StatusRodada=254` é o status de cancelamento usado por `sp_CancelaRodada`, que também grava `Rodadas_Canceladas`; a trigger de acumulado exclui explicitamente esse estado. O comportamento posterior de seis rodadas canceladas que aparecem hoje em status 255 requer modelagem separada.
 3. O código de status passado pelo call site cliente analisado deriva de `Rodada_Jogadas.Cd_Jogada`, e não de constante 2/254.
