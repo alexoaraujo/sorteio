@@ -51,7 +51,7 @@ python -m unittest -v test_draw_engine
 - Start with a securely generated secret in the process environment; never commit or write the secret to source files.
 - `test_draw_service.py` tests auth/routing; `test_draw_http.py` tests the HTTP wire boundary.
 - Latest `py_compile` plus `python -m unittest -v test_draw_engine test_draw_service test_draw_http`: 24/24 passed on 2026-12-25, including concurrent reuse of one idempotency UUID across different rounds.
-- The live HTTP-to-SQL flow is recorded in `http-sql-e2e-20261225.log`; it passed create, draw, idempotent replay, snapshot, cancel, repeated cancel, and cleanup against the disposable database.
+- The live HTTP-to-SQL flow is recorded in `http-sql-e2e-20261225.log` and was rerun after the concurrency fix; SQL independently confirmed zero remaining fixture rows and the temporary port was closed.
 
 ## VB6 client adapter prototype
 - The three VBScript.RegExp patterns for string, numeric, and boolean fields passed independent tests through Windows VBScript.RegExp against representative service JSON. This does not prove VB6 compilation or constitute a full JSON parser.
