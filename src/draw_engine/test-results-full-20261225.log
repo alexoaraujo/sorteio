@@ -1,0 +1,52 @@
+Full validation — 2026-12-25 (ticket + phase + prize helpers)
+py_compile: PASS (11 modules)
+unittest: PASS
+Command: python -m unittest -v test_draw_engine test_draw_service test_draw_http test_ticket_projection test_phase_transition test_prize_allocation
+Ran 51 tests in 34.053s
+Result: OK
+Exit code: 0
+Scope: 13 SQL integration tests in Sorteio_Validation_20261224; 9 API contract tests; 2 HTTP wire tests; 14 ticket projection tests; 6 phase transition tests; 7 prize allocation tests.
+SQL Server money division verified for positive and negative values; truncation is toward zero to four decimals. A prior transient SQL login timeout was isolated; MSSQLSERVER was Running and subsequent complete reruns passed.
+Legacy databases: read-only; no writes.
+Legacy executable: unchanged.
+
+Atomic audit extension — 2026-12-25
+Schema: RebuildDrawAudit created only in Sorteio_Validation_20261224.
+Audit semantics: one DRAW record per committed draw event; one CANCEL record per event; replay and repeated cancellation create no duplicate audit rows.
+Transaction tests: injected failure after event insert leaves no event, projection, cursor advance, or audit row; cancellation records DRAW then CANCEL in order.
+py_compile: PASS (draw_engine.py, test_draw_engine.py)
+unittest: PASS — 51 tests in 2.479s, exit code 0.
+Scope: 13 SQL integration, 9 API contract, 2 HTTP wire, 14 ticket projection, 6 phase transition, 7 prize allocation.
+Target DB only: Sorteio_Validation_20261224. Legacy databases read-only; C:\\loto\\Sorteio.exe unchanged.
+
+VB6 client integration smoke — 2026-12-25
+Clean VB6 6.00.8176 compile: PASS (DrawServiceClientCompile3.exe, 20,480 bytes).
+Runtime harness compile: PASS (DrawServiceClientSmoke.exe).
+Loopback HTTP -> VB6 WinHTTP client -> draw_service.py -> SQL disposable DB: PASS.
+Verified create round, JSON UUID parse, draw ball parse (75 in this run), sequence index 0, first cancel changed=true, repeated cancel changed=false, snapshot parse (active_events=0, events=1, next_index=1).
+Ephemeral Bearer token existed only in test process environment; service was stopped after test.
+Cleanup verified zero rows in RebuildDrawAudit, RebuildDrawProjection, RebuildDrawEvent, RebuildDrawSequence, RebuildDrawRound; TCP 127.0.0.1:8765 closed.
+No legacy DB writes; C:\\loto\\Sorteio.exe unchanged. Smoke harness is test-only and not integrated into the application.
+
+Ticket repository + atomic projection integration — 2026-12-25
+Installed 002_ticket_projection_schema.sql only in Sorteio_Validation_20261224.
+Added ticket_repository.py; draw and cancel now rebuild every registered 15-position ticket projection from ACTIVE draw events inside the same SQL transaction as event/audit/projection/cursor changes.
+Integration tests: five deterministic synthetic hits set mask=31, row1=5, total=5, most-complete=5, closed-lines=1; cancellation rebuilds mask=27, row1=4, total=4, closed-lines=0. Injected failure after event insert leaves ticket projection unchanged and cursor at 0. Cancelled ball excluded from rebuilt projection.
+py_compile: PASS (12 modules).
+unittest: PASS — 54 tests in 4.346s, exit code 0 (13 draw SQL integration, 9 API contract, 2 HTTP wire, 14 pure ticket projection, 3 ticket repository SQL integration, 6 phase, 7 prize).
+Post-suite cleanup independently verified zero rows in RebuildTicketProjection, RebuildTicketPosition, RebuildTicket, RebuildDrawAudit, RebuildDrawProjection, RebuildDrawEvent, RebuildDrawSequence, RebuildDrawRound.
+Legacy DBs remain read-only; legacy executable unchanged. This is a projection engine only; winner eligibility, final award semantics, Cd_Jogada=91 and status 254 remain unresolved and are not inferred.
+
+Legacy card geometry read-only reconciliation — 2026-12-25
+Source dbBingo_Origem_2004: 24,000 Cartelas; 360,000 IndiceBolas. Every card has 15 distinct numbers and positions 1..15; zero orphan indexes; zero mismatches between IndiceBolas.Num and Cartelas.Bola01..Bola15 selected by Pos; each position count=24,000; Bola16 NULL on all 24,000.
+Sorteado mask validation using SQL Server 2008-compatible POWER(2,Pos-1): out-of-range masks=0; mismatch between bitmask and stored row/total/most-complete/closed-line counters=0 of 24,000.
+Read-only source query only; no customer/player/card rows copied to validation DB.
+
+Exact-decimal award ledger — 2026-12-25
+Installed 003_award_ledger_schema.sql in Sorteio_Validation_20261224 only; added award_ledger.py and test_award_ledger.py.
+Ledger persists DECIMAL(19,4) batch totals, winner count, truncated per-winner share and unallocated remainder; entries are idempotent by batch UUID and payload. Same key with changed payload conflicts. UPDLOCK/HOLDLOCK serializes concurrent requests.
+Tests: 1.0000 / 3 persists 0.3333 per winner and 0.0001 remainder; 2.0000 / 3 persists 0.6666 and 0.0002. Same-payload replay creates no duplicates; concurrent same-key requests yield one commit and one replay; changed payload, negative/excess precision/overflow, empty or duplicate winners rejected.
+A SQL Server uniqueidentifier sort-order mismatch was found in replay comparison and corrected by canonical Python-side sorting; regression test passes.
+Full suite: py_compile PASS (15 modules); unittest PASS 59/59 in 10.275s, exit code 0.
+Cleanup verified zero rows in all ten validation tables: AwardEntry, AwardBatch, TicketProjection, TicketPosition, Ticket, DrawAudit, DrawProjection, DrawEvent, DrawSequence, DrawRound.
+Ledger is an isolated accounting primitive only. No winner selection, phase interpretation, actual disbursement, payment integration or PIX implemented. No legacy DB writes.

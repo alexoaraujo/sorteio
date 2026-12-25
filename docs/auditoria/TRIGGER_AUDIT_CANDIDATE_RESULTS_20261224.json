@@ -1,0 +1,83 @@
+{
+  "database": "Sorteio_Validation_20261224",
+  "sql_server": "Microsoft SQL Server 2008 R2 SP3 10.50.6220.0",
+  "candidate": "Set-based rewrites for tr_Pagto, tr_EmailAlterado and tr_ComissaoAssociado",
+  "tests": [
+    {
+      "trigger": "tr_Pagto",
+      "batch_size": 1,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_Pagto",
+      "batch_size": 2,
+      "expected_rows": 2,
+      "actual_rows": 2,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_Pagto",
+      "batch_size": 100,
+      "expected_rows": 100,
+      "actual_rows": 100,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_EmailAlterado",
+      "batch_size": 1,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_EmailAlterado",
+      "batch_size": 2,
+      "expected_rows": 2,
+      "actual_rows": 2,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_EmailAlterado",
+      "batch_size": 100,
+      "expected_rows": 100,
+      "actual_rows": 100,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_ComissaoAssociado",
+      "batch_size": 1,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_ComissaoAssociado",
+      "batch_size": 2,
+      "expected_rows": 2,
+      "actual_rows": 2,
+      "status": "PASS"
+    },
+    {
+      "trigger": "tr_ComissaoAssociado",
+      "batch_size": 100,
+      "expected_rows": 100,
+      "actual_rows": 100,
+      "status": "PASS"
+    }
+  ],
+  "commission_indicator_source": "dbo.Associado.Cd_AssociadoIndicacao",
+  "limits": [
+    "tr_Pagto repeated-update idempotency not yet validated",
+    "Concurrency and failure-path tests pending",
+    "Candidates are not deployed"
+  ],
+  "cleanup": {
+    "all_candidate_triggers_removed": true,
+    "all_test_transactions_rolled_back": true,
+    "remaining_triggers": 0,
+    "preexisting_databases_modified": false
+  },
+  "script": "D:\\Ghidra_Loto\\_build_validation_20261224\\test_setbased_audit_candidates.py"
+}
