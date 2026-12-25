@@ -81,3 +81,5 @@ python -m unittest -v test_draw_engine
 - `prize_allocation.py` uses Decimal with four decimal places and truncation toward zero to match observed SQL `money` division; it does not redistribute the residual.
 - Historical audit: 103,476 of 358,721 award rows contain fractional-cent values; SQL checks show 1.0000/3 = 0.3333 and three shares total 0.9999.
 - `test_prize_allocation.py`: 7/7 passed. No prize ledger, payment, or PIX integration is implemented.
+
+- Latest expanded regression after prize precision helper: 11 modules passed `py_compile`; 51/51 tests passed in 43.293s (13 SQL integration, 9 API contract, 2 HTTP wire, 14 ticket projection, 6 phase transition, 7 prize allocation). See `test-results-full-20261225.log`.
