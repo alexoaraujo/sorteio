@@ -193,3 +193,14 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - Busca textual adicional por `Cd_Jogada` em duas árvores de decompilação (`workbench\vb6\Loto\Decompiler` e `D:\Ghidra_Loto\Nova pasta`) retornou 23 ocorrências na primeira e 12 na segunda.
 - Os hits observados concentram-se em `qryBINGO.bas`, `basSORTEIO.bas` e `frmSorteioRandomico.frm`, com referências a campos/ADO e construção de consultas; a busca por associação textual direta entre `Cd_Jogada` e literal 91 não encontrou correspondência.
 - Isso amplia a busca estática, mas não prova ausência no binário inteiro: valores podem ser carregados por parâmetros, aliases, SQL dinâmico ou outro componente. A origem de 91 permanece pendente e não será simulada no novo motor.
+
+
+## Projeção SQL de cartelas dentro da transação do sorteio — 2026-12-25
+- Criado schema isolado `002_ticket_projection_schema.sql`: `RebuildTicket`, `RebuildTicketPosition`, `RebuildTicketProjection`, todos com chaves/constraints e FKs limitadas ao novo schema de validação.
+- Criado `ticket_repository.py`: valida mapeamento de 15 bolas distintas para posições 1..15; recalcula máscara e contadores das três linhas, total, linha mais completa e linhas fechadas a partir do conjunto de eventos ACTIVE.
+- `draw_engine.draw()` e `draw_engine.cancel()` agora chamam a reconstrução de todas as projeções com o mesmo cursor/transação SQL do evento, auditoria, projeção da bola e cursor da rodada.
+- Teste sintético com cinco hits nas posições 1..5 confirmou máscara 31, linha 1=5, total=5, linha provável=5, linhas fechadas=1. Cancelamento de um hit recalculou máscara 27, linha 1=4, total=4, linhas fechadas=0.
+- Falha injetada depois do INSERT do evento deixou a projeção da cartela inalterada e cursor em zero; cancelamento remove bola do conjunto ativo e recalcula, sem XOR/deltas.
+- `py_compile` passou; suíte combinada 54/54 em 4.346s, exit code 0.
+- Após a suíte, consulta independente confirmou zero linhas em TicketProjection, TicketPosition, Ticket, Audit, DrawProjection, DrawEvent, DrawSequence e DrawRound.
+- Escopo ainda não inclui interpretação de elegibilidade final, regra de premiação, persistência de transição de fase ou semântica de `Cd_Jogada=91`/status 254. Nenhuma dessas regras foi presumida.
