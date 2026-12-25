@@ -30,3 +30,7 @@ Consulta read-only em `dbBingo_Origem_2004`:
 
 ## Segurança
 Consultas read-only; nenhuma escrita nos bancos originais e nenhum executável legado alterado.
+
+## Confirmação adicional de truncamento e busca no cliente
+- SQL Server também confirmou divisão negativa em direção a zero: -1.0000/3 = -0.3333 e -2.0000/3 = -0.6666.
+- Busca no `frmSorteioRandomico.frm` encontrou consulta de leitura que seleciona `Gan.Cd_Jogada` e `Gan.Vl_Premio` por rodada; não encontrou atribuição explícita do código 91 no trecho pesquisado. A origem do código 91 continua aberta.
