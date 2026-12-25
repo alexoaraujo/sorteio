@@ -153,3 +153,9 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - Seleciona a próxima jogada pendente por `Rodada_Jogadas.Ordem`, exclui 255, mantém a fase quando não há vencedor e encerra com 255 quando não há próxima jogada.
 - Empate em `Ordem` é rejeitado para evitar resultado não determinístico.
 - 6/6 testes passaram. A função é pura; persistência transacional e idempotência por evento permanecem pendentes.
+
+## Regressão ampliada após helper de fases
+- `py_compile` aprovado em nove módulos.
+- `test_draw_engine`, `test_draw_service`, `test_draw_http`, `test_ticket_projection` e `test_phase_transition`: 44/44 aprovados em 20.740s, exit code 0.
+- Uma tentativa anterior sofreu timeout transitório de login SQL; serviço `MSSQLSERVER` estava Running, o teste afetado passou isoladamente e a execução integral subsequente passou.
+- Log: `src/draw_engine/test-results-full-20261225.log`.
