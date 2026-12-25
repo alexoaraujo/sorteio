@@ -82,3 +82,23 @@ IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_RebuildDrawProjecti
   ALTER TABLE dbo.RebuildDrawProjection ADD CONSTRAINT FK_RebuildDrawProjection_Sequence
   FOREIGN KEY (RoundId,SeqIndex,Ball) REFERENCES dbo.RebuildDrawSequence(RoundId,SeqIndex,Ball);
 GO
+
+/* Atomic audit trail: one DRAW and at most one CANCEL record per event. */
+IF OBJECT_ID('dbo.RebuildDrawAudit','U') IS NULL
+BEGIN
+  CREATE TABLE dbo.RebuildDrawAudit (
+    AuditId bigint IDENTITY(1,1) NOT NULL,
+    IdempotencyKey uniqueidentifier NOT NULL,
+    RoundId uniqueidentifier NOT NULL,
+    SeqIndex tinyint NOT NULL,
+    Ball tinyint NOT NULL,
+    ActionType varchar(10) NOT NULL,
+    CreatedAt datetime NOT NULL CONSTRAINT DF_RebuildDrawAudit_Created DEFAULT(GETDATE()),
+    CONSTRAINT PK_RebuildDrawAudit PRIMARY KEY (AuditId),
+    CONSTRAINT UQ_RebuildDrawAudit_EventAction UNIQUE (IdempotencyKey,ActionType),
+    CONSTRAINT CK_RebuildDrawAudit_Action CHECK (ActionType IN ('DRAW','CANCEL')),
+    CONSTRAINT FK_RebuildDrawAudit_Event FOREIGN KEY (IdempotencyKey)
+      REFERENCES dbo.RebuildDrawEvent(IdempotencyKey)
+  );
+END;
+GO
