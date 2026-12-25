@@ -159,3 +159,17 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - `test_draw_engine`, `test_draw_service`, `test_draw_http`, `test_ticket_projection` e `test_phase_transition`: 44/44 aprovados em 20.740s, exit code 0.
 - Uma tentativa anterior sofreu timeout transitório de login SQL; serviço `MSSQLSERVER` estava Running, o teste afetado passou isoladamente e a execução integral subsequente passou.
 - Log: `src/draw_engine/test-results-full-20261225.log`.
+
+## Precisão monetária e códigos adicionais de jogada
+- Os valores de prêmio usam SQL `money` (quatro casas); 103.476 de 358.721 linhas históricas têm frações de centavo.
+- SQL Server truncou divisão `money`: 1/3=0.3333, 2/3=0.6666, 1/6=0.1666 e 1/7=0.1428; o resíduo não é redistribuído.
+- `tr_CompraMeta` produz `Cd_Jogada=12` ao sair do estado 11 para qualquer estado diferente de 254 quando o limite de bolas permite; replica ganhadores de 11 com o acumulado. `sp_RestartaVendaRodada` reabre ações 10 e 12.
+- `Cd_Jogada=91` aparece em 820 registros/817 rodadas, mas não foi localizado em módulo SQL que insira em `GanhadoresRodada`; origem pendente.
+- `Rodada_Jogadas` contém códigos 10,11,255; não houve empate de `Ordem` por rodada. Status 254 ocorre com `Fl_Interrompida` em -1 e 0, portanto não é sinônimo universal da flag.
+- Helper puro `prize_allocation.py` reproduz divisão a quatro casas sem redistribuir resíduo; 7/7 testes passaram. Integração financeira continua pendente.
+
+## Regressão ampliada após helper de fases
+- `py_compile` aprovado em nove módulos.
+- `test_draw_engine`, `test_draw_service`, `test_draw_http`, `test_ticket_projection` e `test_phase_transition`: 44/44 aprovados em 20.740s, exit code 0.
+- Uma tentativa anterior sofreu timeout transitório de login SQL; serviço `MSSQLSERVER` estava Running, o teste afetado passou isoladamente e a execução integral subsequente passou.
+- Log: `src/draw_engine/test-results-full-20261225.log`.
