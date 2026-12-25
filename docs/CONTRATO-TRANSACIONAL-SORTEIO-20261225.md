@@ -109,3 +109,9 @@ A leitura read-only do corpo integral em `dbBingo` confirmou:
 - O código atual usa `Qt_BolasTotal` e `Qt_BolasLinhaProvavel` como projeções persistidas; no sistema novo devem ser recalculadas/validadas a partir das bolas e da configuração da cartela.
 - Os estados 10, 11 e 255 estão confirmados neste corpo. 90 é código de jogada para acumulado, 12 é código produzido pela trigger histórica `tr_CompraMeta`; 254 é explicitamente excluído da condição da trigger, mas seu significado de negócio ainda precisa ser confirmado.
 - A sequência de fase depende de `Rodada_Jogadas.Ordem`, não de ordenação numérica do código da jogada.
+
+## Verificação complementar de Bola16 e Pos
+- Busca de módulos SQL nas duas bases por referência textual a `Bola16`: nenhum procedimento, função, view ou trigger retornou correspondência.
+- Busca por `IndiceBolas.Pos` localizou somente `sp_SORTEIO` e `sp_BolaSorteada` em cada base.
+- Nos corpos dessas procedures, a posição é usada para calcular o bit de `Sorteado` e os contadores das três linhas. A apuração de Linha/Bingo lê as projeções agregadas; não referencia diretamente `Bola16`.
+- Isso não prova que `Bola16` seja inútil: pode ser usado pelo cliente VB6, por outras consultas dinâmicas ou por dados externos não representados em módulos SQL. Seu significado permanece aberto até completar a busca no código cliente e nos metadados de dados.
