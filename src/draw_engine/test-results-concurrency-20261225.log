@@ -14,3 +14,10 @@ Result:
 New cross-round race test passed: exactly one round advances and the competing request receives IdempotencyConflict rather than an unhandled SQL uniqueness error.
 Existing same-round concurrent idempotency test also passed.
 All writes were confined to Sorteio_Validation_20261224; fixture cleanup is performed by test tearDown.
+
+Post-hardening HTTP-to-SQL regression:
+- Re-ran the real loopback service flow after adding the global idempotency-key range lock.
+- Result: PASS; create, draw, same-key replay, snapshot, cancel, repeated cancel.
+- Round UUID: a45f3640-79b6-428b-8210-1df6f03d76ca; first ball: 50; replayed=true on repeat; cancellation changed flags [true,false]; final NextIndex=1 and ActiveEvents=0.
+- Independent SQL verification confirmed remaining fixture rows [round, sequence, event, projection] = [0,0,0,0].
+- Independent listener check confirmed port 18765 has no listening socket.
