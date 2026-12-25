@@ -57,3 +57,7 @@ Nenhuma alteração foi feita em `C:\loto\Sorteio.exe`, nos bancos `dbBingo` ou 
 A hipótese anterior foi resolvida: `frmTopBola.cmdLiberar_Click` é o writer do código 91 nesta versão do Gerencial. O código nativo divide `Rodada_Config.Vl_SuperBingo` pelo RecordCount da fonte de candidatos, converte por `__vbaCyVar` (Currency VB6), atualiza `Jogador.Premios` e insere `GanhadoresRodada` com `Cd_Jogada=91`. A verificação preparada usa `ID_Rodada` e `Cd_Jogador`; a cartela não faz parte da chave de duplicidade.
 
 A fórmula e os endereços de código foram recuperados em detalhe, e um helper puro foi criado em `src/draw_engine/top_bola_legacy.py`. Ver `docs/RECONSTRUCAO-FLUXO-CMDLIBERAR-TOP-BOLA-20261225.md`. A origem histórica do RecordCount por período e as 270 divergências ainda precisam de reconciliação; não habilitar a política em produção.
+
+
+## Atualização de reconciliação histórica — 2026-12-25
+A análise posterior das tabelas `TOPBola` e `auxtopbola` fechou a divergência aritmética dos 820 registros. Há duas eras: 339 registros (336 rodadas) com divisor diário `QtGanhadorDia` e pools inferidos 200/198/196; e 481 registros posteriores que coincidem com o Gerencial 2.04 usando pool 200 dividido pelo RecordCount ADO (divisores 1–4). Portanto 820/820 estão alinhados com uma regra observada. O writer/binário da era diária ainda não foi identificado e os pools 198/196 são inferidos, não provenientes de histórico de configuração. Ver `RECONCILIACAO-HISTORICA-TOPBOLA-2002-2004-20261225.md`.
