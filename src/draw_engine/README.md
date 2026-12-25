@@ -108,3 +108,10 @@ python -m unittest -v test_draw_engine
 - Rebuild semantics deliberately avoid delta/XOR cancellation defects: cancelled events are excluded, and every projection is recomputed from the active-event set.
 - Integration tests validate row-one completion, mask/counter values, cancellation rebuild, and rollback after an injected failure. The helper does not decide award eligibility or transition game phases.
 - Last combined validation: 54/54 tests passed; post-suite SQL cleanup verified all eight validation tables empty. See `test-results-full-20261225.log`.
+
+
+## Reconciliação do modelo de cartelas legado
+- Inspeção read-only em `dbBingo_Origem_2004`: 24.000 cartões / 360.000 posições; todas as cartelas têm exatamente 15 posições 1..15, zero divergências de `IndiceBolas.Num` contra `Bola01..Bola15`, zero órfãos.
+- `Bola16` NULL em todas as 24.000; não é posição jogável.
+- A máscara `Sorteado` e os seis contadores geométricos armazenados coincidem em 24.000/24.000 cartelas; máscaras fora da faixa e divergências = zero.
+- Ver `docs/MAPEAMENTO-CARTELAS-LEGADO-20261225.md`. Nenhum dado real foi copiado; o banco de validação continua com fixtures sintéticas.
