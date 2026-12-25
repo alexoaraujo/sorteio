@@ -49,3 +49,9 @@ python -m unittest -v test_draw_engine
 - This is a loopback development adapter, not an internet-facing production service. It has no TLS, durable secret manager, Windows service wrapper, rate limiter, or production identity integration. Do not bind it to a LAN interface.
 - Start with a securely generated secret in the process environment; never commit or write the secret to source files.
 - `test_draw_service.py` tests the auth/routing contract; `test_draw_http.py` tests the HTTP wire boundary.
+
+
+## VB6 client adapter prototype
+- The local staging workspace contains `modDrawServiceClient.bas`, a late-bound WinHTTP client for create-round, draw, cancel, and snapshot routes.
+- It reads `SORTEIO_DRAW_API_TOKEN` from the process environment and targets loopback only.
+- VB6 compilation is not yet verified: the command-line attempt returned exit code 1 without a useful compiler diagnostic while multiple VB6 IDE processes were open. Do not integrate this prototype until it compiles in a clean VB6 session and its response parsing is tested.
