@@ -27,3 +27,12 @@ Verified create round, JSON UUID parse, draw ball parse (75 in this run), sequen
 Ephemeral Bearer token existed only in test process environment; service was stopped after test.
 Cleanup verified zero rows in RebuildDrawAudit, RebuildDrawProjection, RebuildDrawEvent, RebuildDrawSequence, RebuildDrawRound; TCP 127.0.0.1:8765 closed.
 No legacy DB writes; C:\\loto\\Sorteio.exe unchanged. Smoke harness is test-only and not integrated into the application.
+
+Ticket repository + atomic projection integration — 2026-12-25
+Installed 002_ticket_projection_schema.sql only in Sorteio_Validation_20261224.
+Added ticket_repository.py; draw and cancel now rebuild every registered 15-position ticket projection from ACTIVE draw events inside the same SQL transaction as event/audit/projection/cursor changes.
+Integration tests: five deterministic synthetic hits set mask=31, row1=5, total=5, most-complete=5, closed-lines=1; cancellation rebuilds mask=27, row1=4, total=4, closed-lines=0. Injected failure after event insert leaves ticket projection unchanged and cursor at 0. Cancelled ball excluded from rebuilt projection.
+py_compile: PASS (12 modules).
+unittest: PASS — 54 tests in 4.346s, exit code 0 (13 draw SQL integration, 9 API contract, 2 HTTP wire, 14 pure ticket projection, 3 ticket repository SQL integration, 6 phase, 7 prize).
+Post-suite cleanup independently verified zero rows in RebuildTicketProjection, RebuildTicketPosition, RebuildTicket, RebuildDrawAudit, RebuildDrawProjection, RebuildDrawEvent, RebuildDrawSequence, RebuildDrawRound.
+Legacy DBs remain read-only; legacy executable unchanged. This is a projection engine only; winner eligibility, final award semantics, Cd_Jogada=91 and status 254 remain unresolved and are not inferred.
