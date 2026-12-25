@@ -1,0 +1,40 @@
+# Isolated Draw Engine
+
+Status: isolated implementation and SQL integration tests; not yet connected to the production application.
+
+## Safety boundary
+- The only configured database is `Sorteio_Validation_20261224`.
+- The module checks `DB_NAME()` on every connection and refuses other databases.
+- It creates only `dbo.RebuildDraw*` tables in that disposable database.
+- It does not call legacy procedures or write to `dbBingo`, `dbBingo_Origem_2004`, or `dbVideoBingo`.
+- It does not alter `C:\loto\Sorteio.exe`.
+
+## Semantics
+1. Create a cryptographically shuffled permutation of 1..90 with descending Fisher-Yates and unbiased `secrets.randbelow`.
+2. Persist the sequence and SHA-256 digest before the round is active.
+3. Consume one sequence slot per draw event, in increasing index order.
+4. Require a caller-supplied UUID idempotency key. Replays return the original event without advancing the round.
+5. Serialize draw operations for a round using SQL Server `UPDLOCK,HOLDLOCK`.
+6. Commit the event, projection, and round cursor in one database transaction.
+7. Cancellation changes ACTIVE to CANCELLED once. Repeated cancellation is a no-op and never rewinds the cursor.
+8. SQL constraints enforce the range 1..90, unique sequence positions, unique balls per round, and event/projection references to the exact persisted slot.
+
+## Files
+- `001_schema.sql`: SQL Server 2008 R2 compatible isolated schema.
+- `draw_engine.py`: Python/pyodbc reference implementation and integration adapter.
+- `test_draw_engine.py`: SQL integration tests.
+- `test-results-final.log`: latest test output.
+- `schema_install.log`: latest schema installation output.
+
+## Run
+From this directory, with SQL Server running and Windows Integrated Authentication:
+```powershell
+& 'C:\Program Files\Microsoft SQL Server\100\Tools\Binn\SQLCMD.EXE' -S localhost -E -d Sorteio_Validation_20261224 -b -i .\001_schema.sql
+python -m unittest -v test_draw_engine
+```
+
+## Important limitations
+- This is an isolated backend reference implementation, not a production deployment.
+- It has not been wired into the legacy VB6 UI, the timer, Cartelas, winner processing, or live payment flows.
+- The production contract still needs an authenticated host/service boundary, operational logging, round lifecycle authorization, backup/recovery, load testing, and a migration/reconciliation plan.
+- The legacy executable was not modified or used as a write target.
