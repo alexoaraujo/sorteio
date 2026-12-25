@@ -104,3 +104,18 @@ PIX permanece reservado para a fase final do projeto. Nenhuma integração PIX f
 - `test_draw_http.py`: `04C1A5062D51E602DA5331036A0881CBD68978D756ED91C40FB4BEC8921486A3`
 - `README.md`: atualizado no workspace após os testes.
 - `test-results-service.log`: `DD282EEFE72773680B292F57141E89C95A80426ED5EEE0D3CE14359F6C0A7282`
+
+
+## Atualização posterior — E2E HTTP/SQL e concorrência global (2026-12-25)
+
+Esta seção substitui os números de teste anteriores quando houver divergência.
+
+- A suíte expandida passou de 23 para 24 testes aprovados: 13 testes SQL do motor, 9 testes de contrato HTTP/API e 2 testes HTTP wire. py_compile também passou; exit code 0.
+- Novo caso: test_concurrent_same_key_across_different_rounds_is_conflict_not_sql_error. Duas rodadas tentam usar a mesma UUID simultaneamente; somente uma avança, a outra recebe IdempotencyConflict.
+- Correção: o lookup de IdempotencyKey em RebuildDrawEvent agora usa WITH (UPDLOCK,HOLDLOCK), além do lock do cursor da rodada. Isso mantém o lock de faixa no índice único durante a transação e fecha a corrida entre rodadas distintas.
+- Teste E2E real após a correção: serviço HTTP temporário em 127.0.0.1:18765, token Bearer efêmero, create → draw → replay → snapshot → cancel → cancel repetido. Resultado PASS; a repetição devolveu o mesmo evento; cancelamentos retornaram changed=true e depois false; NextIndex permaneceu 1 e ActiveEvents terminou em 0.
+- Verificação independente no SQL descartável confirmou 0 linhas remanescentes em RebuildDrawRound, RebuildDrawSequence, RebuildDrawEvent e RebuildDrawProjection para a rodada de teste. Porta 18765 sem listener após o teste.
+- Padrões VBScript.RegExp para campos JSON string, numérico e booleano passaram teste isolado pelo componente COM do Windows. Isso não valida compilação VB6 nem substitui parser JSON completo.
+- A compilação VB6 permanece pendente. Foram encontrados 21 processos VB6.EXE com argumentos /make de diferentes projetos; nenhum foi encerrado. Não houve tentativa concorrente de compilação do cliente de sorteio.
+- Sincronização GitHub na branch docs/relatorio-mestre-reconstrucao-20261224: draw_engine.py, test_draw_engine.py, README e logs de validação atualizados. PR #27 permanece sem promoção/merge; gates funcionais continuam abertos.
+- Não houve writes nas bases legadas nem alteração em C:\loto\Sorteio.exe. PIX continua reservado para a fase final.
