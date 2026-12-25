@@ -128,5 +128,20 @@ python -m unittest -v test_draw_engine
 - Each batch stores total, winner count, legacy-truncated share and unallocated remainder. Batch UUID is idempotent for an identical payload; reuse with changed payload conflicts. Concurrent same-key requests are serialized.
 - No money is paid, settled or sent to a PSP. PIX remains deferred to the final project phase.
 - Five SQL integration tests pass. Combined suite: 59/59; all ten validation tables empty after tests. See `test-results-full-20261225.log`.
-
 - After adding the pure lifecycle effect model, `py_compile` passed for 17 modules and the complete nine-module unittest suite passed **67/67** in 2.617s, exit code 0. A post-suite query confirmed all ten validation tables empty. Log: `test-results-round-lifecycle-20261225.log`.
+
+## Top Bola legacy writer — recovered from Gerencial.exe 2.04
+- Static analysis of `D:\Loto\Gerencial.exe` (SHA-256 `6F344F525F51D8CDBF7A91868670B05E320C847BE385D76726A88B35A5A71233`) identified the `frmTopBola.cmdLiberar_Click` native routine at VA `0x00621ED0`. The executable was not run.
+- The routine reads `Rodada_Config.Vl_SuperBingo`, obtains the candidate source RecordCount, performs VB6 Variant division `Vl_SuperBingo / RecordCount`, then converts the result through `__vbaCyVar` (Currency / CCur semantics, four decimal places).
+- The same per-candidate share is added to `Jogador.Premios` and inserted into `GanhadoresRodada` as `Vl_Premio`. The INSERT column list is `ID_Rodada, Cd_Jogada, Cd_Jogador, Cd_Cartela, Vl_Premio`; the compiled SQL literal sets `Cd_Jogada=91`.
+- A prepared query checks `Cd_Jogada=91 AND ID_Rodada=? AND Cd_Jogador=?`. The duplicate key is round + player, not card. Existing rows are skipped; a second card for the same player/round does not produce another award.
+- The divisor is the full candidate RecordCount, before the per-row duplicate check. Therefore previously awarded or duplicate candidate rows remain in the divisor; skipped rows do not cause the share to be recalculated. No residual redistribution is visible in this routine.
+- This VB6 Currency rounding is distinct from SQL Server `money` division truncation in `prize_allocation.py`. Synthetic CCur checks: 1/3 -> 0.3333, 1/6 -> 0.1667, 1/7 -> 0.1429, 2/3 -> 0.6667.
+- `top_bola_legacy.py` is a pure compatibility model for this recovered behavior; `test_top_bola_legacy.py` covers Currency rounding, candidate-count divisor, existing awards, player-level duplicate suppression, and rounding over/under-allocation. It does not perform SQL writes and is not connected to winner selection or the award ledger.
+- Read-only DB check: `Rodada_Config` in `dbBingo_Origem_2004` currently has one row with `Vl_SuperBingo=200.0000`; `Rodadas.Vl_SuperBingo` distribution is 0.0000 (82,625 rounds), 200.0000 (79,039), and 500.0000 (144). The Gerencial routine reads the configuration table, not the per-round field. The current configuration is not a historical audit trail.
+- The prior 550/820 comparison against `Rodadas.Vl_SuperBingo / count(Cd_Jogada=91)` is therefore not a direct test of this routine: its divisor is the selected candidate RecordCount for the processing period, and its numerator comes from `Rodada_Config`. The 270 mismatches remain to be reconciled against historical release periods/configuration.
+- The legacy form's candidate query includes a `Fl_Concedido` indicator through a left join to `GanhadoresRodada` code 91; the handler separately checks existing round/player awards. The exact historical grouping of operator-selected date ranges is not persisted in the award rows.
+- The SQL balance UPDATE and award INSERT are separate statements in the recovered flow. No explicit transaction API string was found in this binary; atomicity should remain unassumed until a controlled disposable test or deeper call-level review.
+- PIX remains deferred. No legacy database, original executable, registry entry, or installed component was modified.
+
+- Full regression after adding the recovered Top Bola compatibility model: 19 Python modules passed `py_compile`; the complete ten-module unittest suite passed **76/76** in 2.685s, exit code 0. All ten validation tables were independently checked empty after the suite. See `test-results-top-bola-20261225.log` and `docs/RECONSTRUCAO-FLUXO-CMDLIBERAR-TOP-BOLA-20261225.md`.
