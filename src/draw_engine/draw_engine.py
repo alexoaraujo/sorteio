@@ -205,6 +205,8 @@ def delete_test_round(round_id: str):
     cn = connect()
     try:
         cur = cn.cursor()
+        cur.execute("DELETE E FROM dbo.RebuildAwardEntry E JOIN dbo.RebuildAwardBatch B ON B.BatchKey=E.BatchKey WHERE B.RoundId=?",rid)
+        cur.execute("DELETE dbo.RebuildAwardBatch WHERE RoundId=?",rid)
         cur.execute("DELETE FROM dbo.RebuildTicketProjection WHERE RoundId=?",rid)
         cur.execute("DELETE FROM dbo.RebuildTicketPosition WHERE RoundId=?",rid)
         cur.execute("DELETE FROM dbo.RebuildTicket WHERE RoundId=?",rid)
