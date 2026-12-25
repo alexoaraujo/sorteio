@@ -24,7 +24,7 @@ def legacy_money_share(total: Decimal | str | int, winner_count: int) -> Decimal
 
 def legacy_money_split(total: Decimal | str | int, winner_count: int) -> tuple[Decimal, Decimal]:
     """Return (share per winner, unallocated remainder) without redistributing it."""
+    share = legacy_money_share(total, winner_count)
     amount = total if isinstance(total, Decimal) else Decimal(str(total))
-    share = legacy_money_share(amount, winner_count)
     remainder = amount - share * winner_count
     return share, remainder
