@@ -212,3 +212,14 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - Verificação read-only da máscara `Sorteado` e contadores geométricos: máscaras fora de 0..32767 = 0; divergências entre máscara e Qt_BolasLinha1/2/3, Qt_BolasTotal, Qt_BolasLinhaProvavel e Qt_LinhasFechadas = 0/24.000.
 - O teste usou SQL Server 2008 R2 compatível (`POWER(2,Pos-1)`); não se usou operador bitshift, indisponível nessa versão.
 - Detalhamento: `docs/MAPEAMENTO-CARTELAS-LEGADO-20261225.md`. Consultas somente de leitura; nenhuma cartela ou dado de jogador foi copiado para o novo banco.
+
+
+## Ledger isolado de rateio em precisão SQL money — 2026-12-25
+- Criadas `RebuildAwardBatch` e `RebuildAwardEntry` em `Sorteio_Validation_20261224`, com `DECIMAL(19,4)`.
+- `award_ledger.py` persiste lote e entradas em uma transação, usando UUID de idempotência; repetição com payload idêntico retorna replay; payload diferente com a mesma chave gera conflito; `UPDLOCK,HOLDLOCK` serializa concorrência.
+- O chamador deve fornecer fase e vencedores já validados. O módulo não seleciona ganhadores, não interpreta `Cd_Jogada=91` ou status 254, não faz pagamento e não se conecta a PSP.
+- Rateio testado: 1.0000/3 => 0.3333 por vencedor e 0.0001 não alocado; 2.0000/3 => 0.6666 e 0.0002 não alocado. Nenhum resíduo é redistribuído.
+- Rejeita valor negativo, precisão superior a quatro casas, overflow, ausência/duplicidade de vencedores e reutilização de chave com payload alterado.
+- Uma comparação inicial de UUID foi corrigida para ordenar os identificadores em Python, evitando depender da ordenação binária SQL Server `uniqueidentifier`; teste de replay cobre o caso.
+- Suíte integrada 59/59 passou; `py_compile` 15 módulos passou; consulta pós-teste verificou zero linhas nas dez tabelas descartáveis.
+- Este ledger é infraestrutura contábil de protótipo, sem pagamento/settlement; PIX permanece reservado para a fase final.
