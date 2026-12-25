@@ -41,3 +41,12 @@ Legacy card geometry read-only reconciliation — 2026-12-25
 Source dbBingo_Origem_2004: 24,000 Cartelas; 360,000 IndiceBolas. Every card has 15 distinct numbers and positions 1..15; zero orphan indexes; zero mismatches between IndiceBolas.Num and Cartelas.Bola01..Bola15 selected by Pos; each position count=24,000; Bola16 NULL on all 24,000.
 Sorteado mask validation using SQL Server 2008-compatible POWER(2,Pos-1): out-of-range masks=0; mismatch between bitmask and stored row/total/most-complete/closed-line counters=0 of 24,000.
 Read-only source query only; no customer/player/card rows copied to validation DB.
+
+Exact-decimal award ledger — 2026-12-25
+Installed 003_award_ledger_schema.sql in Sorteio_Validation_20261224 only; added award_ledger.py and test_award_ledger.py.
+Ledger persists DECIMAL(19,4) batch totals, winner count, truncated per-winner share and unallocated remainder; entries are idempotent by batch UUID and payload. Same key with changed payload conflicts. UPDLOCK/HOLDLOCK serializes concurrent requests.
+Tests: 1.0000 / 3 persists 0.3333 per winner and 0.0001 remainder; 2.0000 / 3 persists 0.6666 and 0.0002. Same-payload replay creates no duplicates; concurrent same-key requests yield one commit and one replay; changed payload, negative/excess precision/overflow, empty or duplicate winners rejected.
+A SQL Server uniqueidentifier sort-order mismatch was found in replay comparison and corrected by canonical Python-side sorting; regression test passes.
+Full suite: py_compile PASS (15 modules); unittest PASS 59/59 in 10.275s, exit code 0.
+Cleanup verified zero rows in all ten validation tables: AwardEntry, AwardBatch, TicketProjection, TicketPosition, Ticket, DrawAudit, DrawProjection, DrawEvent, DrawSequence, DrawRound.
+Ledger is an isolated accounting primitive only. No winner selection, phase interpretation, actual disbursement, payment integration or PIX implemented. No legacy DB writes.
