@@ -25,6 +25,7 @@ Status: isolated implementation and SQL integration tests; not yet connected to 
 - `test_draw_engine.py`: SQL integration tests.
 - `test-results-final.log`: latest test output.
 - `schema_install.log`: latest schema installation output.
+- `http-sql-e2e-20261225.log`: successful live HTTP-to-SQL test using a disposable round; includes idempotent replay, cancellation repeat, cursor assertions, and cleanup.
 
 ## Run
 From this directory, with SQL Server running and Windows Integrated Authentication:
@@ -36,9 +37,8 @@ python -m unittest -v test_draw_engine
 ## Important limitations
 - This is an isolated backend reference implementation, not a production deployment.
 - It has not been wired into the legacy VB6 UI, the timer, Cartelas, winner processing, or live payment flows.
-- The production contract still needs an authenticated host/service boundary, operational logging, round lifecycle authorization, backup/recovery, load testing, and a migration/reconciliation plan.
+- The production contract still needs production-grade hosting/security, operational logging, round lifecycle authorization, backup/recovery, load testing, and a migration/reconciliation plan.
 - The legacy executable was not modified or used as a write target.
-
 
 ## Local service adapter (development only)
 - `draw_service.py` exposes a JSON HTTP adapter on loopback (127.0.0.1:8765 by default).
@@ -48,10 +48,11 @@ python -m unittest -v test_draw_engine
 - Routes: `POST /v1/rounds`, `POST /v1/rounds/{round_id}/draw`, `POST /v1/events/{idempotency_key}/cancel`, `GET /v1/rounds/{round_id}`.
 - This is a loopback development adapter, not an internet-facing production service. It has no TLS, durable secret manager, Windows service wrapper, rate limiter, or production identity integration. Do not bind it to a LAN interface.
 - Start with a securely generated secret in the process environment; never commit or write the secret to source files.
-- `test_draw_service.py` tests the auth/routing contract; `test_draw_http.py` tests the HTTP wire boundary.
-
+- `test_draw_service.py` tests auth/routing; `test_draw_http.py` tests the HTTP wire boundary.
+- Latest `py_compile` plus `python -m unittest -v test_draw_engine test_draw_service test_draw_http`: 23/23 passed on 2026-12-25.
+- The live HTTP-to-SQL flow is recorded in `http-sql-e2e-20261225.log`; it passed create, draw, idempotent replay, snapshot, cancel, repeated cancel, and cleanup against the disposable database.
 
 ## VB6 client adapter prototype
 - The local staging workspace contains `modDrawServiceClient.bas`, a late-bound WinHTTP client for create-round, draw, cancel, and snapshot routes.
 - It reads `SORTEIO_DRAW_API_TOKEN` from the process environment and targets loopback only.
-- VB6 compilation is not yet verified: the command-line attempt returned exit code 1 without a useful compiler diagnostic while multiple VB6 IDE processes were open. Do not integrate this prototype until it compiles in a clean VB6 session and its response parsing is tested.
+- VB6 compilation is not yet verified: the command-line attempt returned exit code 1 without a useful compiler diagnostic while multiple VB6 build processes were open. Do not integrate this prototype until it compiles in a clean controlled VB6 session and its response parsing is tested.
