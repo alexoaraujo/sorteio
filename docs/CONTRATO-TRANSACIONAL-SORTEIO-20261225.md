@@ -187,3 +187,9 @@ Consulta agregada read-only em `dbBingo_Origem_2004`:
 - Token Bearer efêmero foi mantido somente no ambiente dos processos de teste. Serviço foi encerrado após o smoke; porta 127.0.0.1:8765 fechada.
 - Limpeza da rodada UUID `0ec4dd40-03ff-4aeb-a713-5bdb9705731a` confirmou zero linhas em Audit, Projection, Event, Sequence e Round.
 - O harness é artefato de teste; o módulo ainda não foi integrado ao formulário VB6 legado. Não há deploy de serviço, TLS ou autorização de produção.
+
+
+## Busca ampliada da origem de Cd_Jogada=91 — 2026-12-25
+- Busca textual adicional por `Cd_Jogada` em duas árvores de decompilação (`workbench\vb6\Loto\Decompiler` e `D:\Ghidra_Loto\Nova pasta`) retornou 23 ocorrências na primeira e 12 na segunda.
+- Os hits observados concentram-se em `qryBINGO.bas`, `basSORTEIO.bas` e `frmSorteioRandomico.frm`, com referências a campos/ADO e construção de consultas; a busca por associação textual direta entre `Cd_Jogada` e literal 91 não encontrou correspondência.
+- Isso amplia a busca estática, mas não prova ausência no binário inteiro: valores podem ser carregados por parâmetros, aliases, SQL dinâmico ou outro componente. A origem de 91 permanece pendente e não será simulada no novo motor.
