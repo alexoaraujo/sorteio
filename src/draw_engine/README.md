@@ -146,3 +146,12 @@ python -m unittest -v test_draw_engine
 
 - Full regression after adding the recovered Top Bola compatibility model: 19 Python modules passed `py_compile`; the complete ten-module unittest suite passed **76/76** in 2.685s, exit code 0. All ten validation tables were independently checked empty after the suite. See `test-results-top-bola-20261225.log` and `docs/RECONSTRUCAO-FLUXO-CMDLIBERAR-TOP-BOLA-20261225.md`.
 - Clean rerun after writing the reproducible log: the same 76/76 tests passed in **2.375s**, exit code 0. The clean log contains only unittest output; the prior 2.685s run also passed. Final cleanup check is repeated after this rerun.
+
+## Reconciliação histórica Top Bola (820/820)
+- A análise read-only de `dbBingo_Origem_2004` particionou os 820 registros 91 em duas eras: 339 registros/336 rodadas com `TOPBola` (2002-03-16 a 2003-01-28) e 481 registros/481 rodadas sem essa tabela (2003-01-29 a 2004-04-11).
+- Na era diária, `TOPBola.QtGanhadorDia` coincide com o número de rodadas por data; `auxtopbola` replica a agregação diária sem divergências. Os 339 prêmios se alinham com pools inferidos 200 (282 linhas), 198 (48) e 196 (9), divididos por `QtGanhadorDia`. O writer/binário dessa geração anterior ainda não foi localizado.
+- Na era Gerencial 2.04, os 481 registros se alinham integralmente com pool 200 dividido pelo RecordCount ADO: 342 com divisor 1, 104 com divisor 2, 27 com divisor 3 e 8 com divisor 4.
+- Assim, os 820/820 registros estão aritmeticamente explicados por duas gerações de divisor. Os 270 casos que não coincidiam com a divisão por rodada são 139 casos de RecordCount 2–4, 70 casos de divisor diário e 61 casos da era diária que usam pools inferidos 198/196 em vez do snapshot da rodada.
+- `tr_NovaRodada` copia a configuração atual para `Rodadas.Vl_SuperBingo` na criação; Gerencial 2.04 lê `Rodada_Config.Vl_SuperBingo` na liberação. O histórico de alterações de configuração não foi encontrado.
+- Ver `docs/RECONCILIACAO-HISTORICA-TOPBOLA-2002-2004-20261225.md`.
+- Após incluir os vetores históricos diários (pools 198/196) na suíte, nova validação: 19 módulos aprovados em `py_compile`; **77/77 testes** passaram em 2.513s, exit code 0. Log atualizado em `test-results-top-bola-20261225.log`.
