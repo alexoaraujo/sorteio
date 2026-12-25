@@ -36,3 +36,7 @@ Continuar a busca em fontes de instalação/arquivos históricos ainda não inve
 
 ## Correção de status — 2026-12-25
 A conclusão anterior de writer não identificado foi superada por análise nativa de `D:\Loto\Gerencial.exe`. O fluxo `frmTopBola.cmdLiberar_Click` foi localizado e contém a gravação de `Cd_Jogada=91`, o cálculo `CCur(Rodada_Config.Vl_SuperBingo / RecordCount)`, o incremento de `Jogador.Premios` e a guarda por (ID_Rodada, Cd_Jogador). Portanto, o writer do código 91 está identificado para Gerencial 2.04; a fórmula histórica e os lotes de datas ainda exigem reconciliação. Relatório completo: `RECONSTRUCAO-FLUXO-CMDLIBERAR-TOP-BOLA-20261225.md`.
+
+
+## Atualização de reconciliação histórica — 2026-12-25
+A análise posterior das tabelas `TOPBola` e `auxtopbola` fechou a divergência aritmética dos 820 registros. Há duas eras: 339 registros (336 rodadas) com divisor diário `QtGanhadorDia` e pools inferidos 200/198/196; e 481 registros posteriores que coincidem com o Gerencial 2.04 usando pool 200 dividido pelo RecordCount ADO (divisores 1–4). Portanto 820/820 estão alinhados com uma regra observada. O writer/binário da era diária ainda não foi identificado e os pools 198/196 são inferidos, não provenientes de histórico de configuração. Ver `RECONCILIACAO-HISTORICA-TOPBOLA-2002-2004-20261225.md`.
