@@ -190,3 +190,8 @@ A análise dos nomes UTF-16LE e de suas referências (AUD-303/AUD-304) refinou a
 - O inventário SQL da AUD-304 mostra comandos SELECT/INSERT/DELETE/UPDATE em vários formulários e módulos. A presença de SQL estático no executável não significa que todas as rotinas do objeto `RotinasSQL` sejam executores de SQL.
 
 A tabela de contagens de imports permanece válida; esta errata refina a interpretação funcional por referências de strings.
+
+
+## Errata funcional — Proc_3_1 (AUD-306)
+
+A identificação do GUID `004188D4` como `_ErrObject` e dos offsets `0x1C`/`0x44` como `Number`/`Raise` refina a leitura de `RotinasSQL.Proc_3_1`: além das referências a `FormataData` e `hhmmss`, a rotina contém um caminho de tratamento/propagação de erro VB6. O seu propósito completo e os quatro campos de saída continuam sem definição.
