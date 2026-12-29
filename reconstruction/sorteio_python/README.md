@@ -1,29 +1,34 @@
-# Sorteio em Python — reconstrução parcial
+# Sorteio em Python — reconstrução incremental
 
-Pacote Python independente que reproduz apenas o despacho DWORD comprovado no frame VA `0x004D0750`.
+O pacote contém o classificador parcial do frame 0x004D0750 e um adaptador SQL Server para o contrato recuperado de dbo.sp_SORTEIO.
 
-## Testar
+## Instalação e testes
 
-Em um ambiente Python 3.10+:
+Python 3.10+ e ODBC Driver para SQL Server:
 
-```sh
-python -m pip install -e .
-python -m unittest discover -s tests -v
-```
+    python -m pip install -e .
+    python -m unittest discover -s tests -v
 
-Os testes cobrem os valores 3, 4 e 5, o destino padrão, os limites de DWORD e tipos inválidos. Os testes foram escritos, mas ainda não executados nesta etapa.
+Os testes de contrato não conectam ao banco. pyodbc é importado somente quando uma operação de banco é solicitada.
 
-## Mapeamento confirmado
+## Operação SQL protegida
 
-| DWORD | Destino VA |
-|---:|---:|
-| 3 | `0x004D1872` |
-| 4 | `0x004D19D6` |
-| 5 | `0x004D19E7` |
-| demais | `0x004D19F6` |
+Configure SORTEIO_SQLSERVER_CONNECTION_STRING com uma connection string ODBC válida. Não grave credenciais no repositório.
+
+    python -m sorteio_frame_4d0750 register-ball --round 123 --ball 45 --cancel 0 --confirm-write
+
+A operação chama dbo.sp_SORTEIO, que internamente chama dbo.sp_SORTEIO_Ganhadores. A procedure altera dados de rodada/cartelas e pode registrar ganhadores e prêmios. A confirmação --confirm-write é obrigatória. Não executar contra produção durante a auditoria.
+
+## Contrato observado
+
+Entradas: @Id_Rodada int, @BolaSorteada tinyint, @Cancelar int.
+
+Saídas: @Cd_Jogada int OUTPUT, @Qt_JogadoresParaBater int OUTPUT, @Cartela varchar(255) OUTPUT, @FimRodada smallint OUTPUT.
+
+O adaptador não inventa tabelas, não faz DML direto e não reimplementa regras SQL recuperadas. Usa ODBC/pyodbc; driver e configuração de servidor devem ser fornecidos pelo operador.
 
 ## Limites
 
-Não é o código-fonte original nem uma reimplementação funcional integral. O significado de negócio do DWORD, os efeitos dos ramos, os contratos COM dos slots `+0x1C` e `+0x44`, e a semântica dos helpers IAT ainda não foram comprovados. O projeto deliberadamente não inventa esses contratos.
+A conexão, a procedure e qualquer gravação não foram executadas nesta auditoria. Validar em clone isolado com dados sintéticos. O contrato histórico do VB6 usa driver={SQL SERVER} e configurações lidas por GetSetting/SaveSetting; não foram recuperados host/login/senha nem provada a configuração efetiva em produção.
 
-Evidência primária: AUD-360 e os artefatos de disassembly/xrefs em `decompiler/00_SORTEIO_FRAME_4D0750/output/`.
+O classificador do frame é independente do adaptador de banco. A ordem aleatória VB6 ainda não foi reproduzida bit a bit.
