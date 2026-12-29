@@ -16,6 +16,13 @@ class RepositoryContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             SorteioRepository(" ")
 
+    def test_rejects_invalid_ball_before_database_import(self):
+        repository = SorteioRepository("not-used-in-unit-tests")
+        with self.assertRaises(ValueError):
+            repository.register_ball(1, 256)
+        with self.assertRaises(TypeError):
+            repository.register_ball(1, True)
+
 
 if __name__ == "__main__":
     unittest.main()
