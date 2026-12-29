@@ -128,7 +128,11 @@ if (args.Length == 1 && args[0] == "--self-test")
         IniciaRoundContract.ShouldEnterExistingRoundPath(-1, 42, 42) ||
         IniciaRoundContract.ShouldEnterExistingRoundPath(0, 42, 43) ||
         !IniciaRoundContract.ShouldEnterExistingRoundPath(1, 42, 42) ||
-        !IniciaRoundContract.ShouldEnterExistingRoundPath(short.MinValue, 42, 42))
+        !IniciaRoundContract.ShouldEnterExistingRoundPath(short.MinValue, 42, 42) ||
+        !IniciaRoundContract.ShouldCallSpNovaRodada(0, true) ||
+        IniciaRoundContract.ShouldCallSpNovaRodada(0, false) ||
+        IniciaRoundContract.ShouldCallSpNovaRodada(-1, true) ||
+        IniciaRoundContract.ShouldCallSpNovaRodada(1, true))
         throw new InvalidOperationException("Falha no contrato WORD ByRef de IniciaRodada.");
 
     Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6 + mapeamento RNG Single + LCG MSVBVM60 + sequência 90 bolas.");
