@@ -46,12 +46,21 @@ O campo +4 desse bloco é o mesmo estado consumido pelos helpers rtcRandomNext/r
 | 9 | 0x00D0826B | 0.8144900 |
 | 10 | 0x00B58382 | 0.7090379 |
 
-O prefixo da sequência é um vetor derivado da recorrência, conversão Single, mapeamento Fix(i*Rnd)+1 e trocas descendentes. Não é uma captura dinâmica do EXE.
+O prefixo acima é um vetor-base derivado da seed recém-criada, sem chamada Randomize. Ele valida o estado inicial isoladamente e não representa a sequência efetiva de SortearTodasBolas, que chama Randomize sem argumento antes do embaralhamento.
 
-## 4. Validação pendente
+### Vetor com Randomize/Timer controlado
+
+Para validar a ordem efetiva sem depender do relógio do staging, o self-test injeta um Timer fixo de 12:00:00.125 após criar o estado padrão:
+
+- Estado após Randomize: 0x00870800.
+- Prefixo de dez bolas: 48, 64, 74, 51, 30, 60, 39, 49, 29, 8.
+
+Esse vetor cobre seed padrão → mistura Timer/Single → LCG → mapeamento Fix(i*Rnd)+1 → trocas descendentes. A execução real permanece dependente do Timer capturado no instante do sorteio; o valor fixo serve somente como vetor reprodutível.
+
+## 4. Validação executada
 
 As alterações foram sincronizadas ao staging remoto e validadas:
-- Python: compileall concluído e unittest discover — 25 testes aprovados.
+- Python: compileall concluído e unittest discover — 26 testes aprovados.
 - C#: dotnet build --configuration Release — 0 warnings, 0 errors; self-test — sucesso (6 casos de classificação, conversões VB6, mapeamento RNG Single, LCG e sequência de 90 bolas).
 - O staging possui runtime .NET 10, enquanto o projeto tem target net8.0; o self-test foi executado com DOTNET_ROLL_FORWARD=Major. Isso valida o assembly e o comportamento do self-test no runtime disponível, mas não substitui uma execução em runtime nativo .NET 8.
 
