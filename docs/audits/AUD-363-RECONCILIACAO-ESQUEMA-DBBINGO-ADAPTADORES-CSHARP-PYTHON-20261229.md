@@ -93,3 +93,8 @@ As connection strings desses adaptadores são configurações novas. A evidênci
 2. Mapear os pontos de chamada VB6 que invocam `sp_SORTEIO` e `sp_SORTEIO_Ganhadores`, incluindo parâmetros e ordem de execução.
 3. Reconciliar procedures, tabelas e triggers ausentes entre dbBingo e dbBingo_Origem_2004.
 4. Construir e executar o `--self-test` C# em ambiente isolado; depois criar testes de integração com SQL Server isolado e dados sintéticos.
+
+
+## 8. Rastreabilidade adicional do binder VB6
+
+AUD-364 registrou a evidência independente de `python_qt/ado_inventory.py`: `sp_SORTEIO` é executada por ADO com `CommandType=4`, binder VA `0x0049EF10`, e copyback de quatro outputs. Essa evidência confirma a existência do caminho ADO, mas não fecha a origem dos três argumentos de entrada nem liga o binder ao frame 004D0750. A recuperação de `PARAMETROS_ADO.csv` e `ado_contracts.py` permanece pendente. Consulte [AUD-364](AUD-364-RASTREABILIDADE-CHAMADOR-ADO-SP-SORTEIO-20261229.md).
