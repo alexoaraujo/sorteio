@@ -19,6 +19,13 @@ public static class IniciaRoundContract
         return notArgCBoolean & sameRound;
     }
 
+    /// <summary>
+    /// Mirrors the observed gate at 004BABAE..004BABF2. The slot's meaning
+    /// remains unidentified; this method models only its Boolean result.
+    /// </summary>
+    public static bool ShouldCallSpNovaRodada(short argC, bool slot7C0Result) =>
+        (argC == 0) & slot7C0Result;
+
     public static short ContinueInterruptedSaleArgument => -1;
     public static short StartNewRoundArgument => 0;
 }
