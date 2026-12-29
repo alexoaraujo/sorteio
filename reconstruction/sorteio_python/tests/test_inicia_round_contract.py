@@ -25,7 +25,7 @@ class IniciaRoundContractTests(unittest.TestCase):
     def test_word_bitwise_not_semantics_for_other_values(self):
         # Not is a 16-bit bitwise operation, not logical negation.
         self.assertTrue(should_enter_existing_round_path(1, 42, 42))
-        self.assertFalse(should_enter_existing_round_path(-32768, 42, 42))
+        self.assertTrue(should_enter_existing_round_path(-32768, 42, 42))
 
     def test_rejects_non_word_input(self):
         with self.assertRaises(TypeError):
