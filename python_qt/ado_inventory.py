@@ -63,7 +63,7 @@ ADO_COMMANDS = (
     ), "PARAMETROS_ADO.csv; corpo SQL AUD-387; callsite VB6 0x004B0D93 em AUD-388; adaptadores RoundLifecycleRepository C#/Python"),
     ADOCommandSpec("sp_RestartaVendaRodada", 4, "0x004AAF50", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
-    ), "PARAMETROS_ADO.csv; corpo SQL AUD-387; callsite VB6 0x004BBF34 condicional em AUD-388; adaptadores RoundLifecycleRepository C#/Python; arg_C ainda não semantizado"),
+    ), "PARAMETROS_ADO.csv; corpo SQL AUD-387; callsite VB6 0x004BBF34 condicional em AUD-388; AUD-392 confirma arg_C como ponteiro para int16 signed usado como guarda zero/não-zero, mas origem e semântica de negócio desconhecidas; adaptadores RoundLifecycleRepository C#/Python"),
     ADOCommandSpec("sp_AtuTempoRodada", 4, "0x004AB930", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
     ), "PARAMETROS_ADO.csv"),
