@@ -16,6 +16,11 @@ class LegacyVb6RandomTests(unittest.TestCase):
         self.assertAlmostEqual(rng.next_single(), 0.024984062, places=7)
         self.assertEqual(rng.state, 0x0006655B)
 
+    def test_timer_rounding_to_midnight_is_accepted(self):
+        rng = LegacyVb6Random(0x12345678)
+        rng.randomize_from_time_of_day(23, 59, 59, 999)
+        self.assertNotEqual(rng.state, 0x12345678)
+
     def test_timer_input_is_rounded_to_single_before_bit_mixing(self):
         rng = LegacyVb6Random(0x12345678)
         rng.randomize_from_timer_single(43200.12500001)
