@@ -7,7 +7,8 @@ Este documento centraliza somente os membros de instancia cujo nome foi correlac
 | `+0x60` | `Id_Programacao` | Estado de programacao da rodada | AUD-328 / AUD-330 |
 | `+0x66` | `Cd_Rodada` | Codigo da rodada | AUD-330 |
 | `+0x70` | `ID_Rodada` | Endereco passado ao binder `sp_SORTEIO` como entrada `@Id_Rodada` | AUD-328 / AUD-365 |
-| `+0x84` | `matBolasSorteadas` | Membro identificado nos metadados; sua estrutura/dados internos ainda não foram totalmente tipados | AUD-369; string nominal no índice `0x24` e descritor de endereço `+0x84` no índice `0x25` (`004D8585–004D85EB`) |\n| `+0x9C` | `QtBolaSorteada` | Contador de 16 bits incrementado no frame de sorteio; usado para indexar o ponteiro de dados lido em `+0x90`; zerado em `004BC247` | AUD-369; string nominal no índice `0x26` e descritor de endereço `+0x9C` no índice `0x27` (`004D85F4–004D864B`), incremento/índice `004D082D–004D08A4` |
+| `+0x84` | `matBolasSorteadas` | Membro identificado nos metadados; sua estrutura/dados internos ainda não foram totalmente tipados | AUD-369; string nominal no índice `0x24` e descritor de endereço `+0x84` no índice `0x25` (`004D8585–004D85EB`) |
+| `+0x9C` | `QtBolaSorteada` | Contador de 16 bits incrementado no frame de sorteio; usado para indexar o ponteiro de dados lido em `+0x90`; zerado em `004BC247` | AUD-369; string nominal no índice `0x26` e descritor de endereço `+0x9C` no índice `0x27` (`004D85F4–004D864B`), incremento/índice `004D082D–004D08A4` |
 | `+0xA0` | `NBolaAtual` | Membro atualizado por `__vbaStrCopy` com o valor obtido da coleção; seu conteúdo é encaminhado ao fluxo visual e convertido no binder para `@BolaSorteada` | AUD-368 / AUD-369; string nominal no índice `0x28` e descritor de endereço `+0xA0` no índice `0x29` (`004D8654–004D86AB`), atribuição `004D08DC–004D08E5`, binder `004D138C–004D13A4` |
 
 ## Distincoes importantes
