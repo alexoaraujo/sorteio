@@ -35,6 +35,14 @@ def difference(start: datetime | None, end: datetime | None) -> str | None:
     if not isinstance(start, datetime) or not isinstance(end, datetime):
         raise TypeError("start e end devem ser datetime ou None")
     # DATEDIFF(second) counts crossed second boundaries, not elapsed whole seconds.
-    start_second = int(start.timestamp() // 1)
-    end_second = int(end.timestamp() // 1)
+    def second_boundary(value: datetime) -> int:
+        return (
+            value.toordinal() * 86400
+            + value.hour * 3600
+            + value.minute * 60
+            + value.second
+        )
+
+    start_second = second_boundary(start)
+    end_second = second_boundary(end)
     return from_datediff_seconds(end_second - start_second)
