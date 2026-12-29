@@ -122,6 +122,15 @@ if (args.Length == 1 && args[0] == "--self-test")
     if (LegacyTimeFormat.Difference(boundaryStart, boundaryStart.AddMilliseconds(200)) != "00:01")
         throw new InvalidOperationException("DATEDIFF(second) deve contar limites atravessados.");
 
+    if (IniciaRoundContract.ContinueInterruptedSaleArgument != -1 ||
+        IniciaRoundContract.StartNewRoundArgument != 0 ||
+        !IniciaRoundContract.ShouldEnterExistingRoundPath(0, 42, 42) ||
+        IniciaRoundContract.ShouldEnterExistingRoundPath(-1, 42, 42) ||
+        IniciaRoundContract.ShouldEnterExistingRoundPath(0, 42, 43) ||
+        !IniciaRoundContract.ShouldEnterExistingRoundPath(1, 42, 42) ||
+        IniciaRoundContract.ShouldEnterExistingRoundPath(short.MinValue, 42, 42))
+        throw new InvalidOperationException("Falha no contrato WORD ByRef de IniciaRodada.");
+
     Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6 + mapeamento RNG Single + LCG MSVBVM60 + sequência 90 bolas.");
     return;
 }
