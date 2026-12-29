@@ -122,7 +122,10 @@ if (args.Length == 1 && args[0] == "--self-test")
     if (LegacyTimeFormat.Difference(boundaryStart, boundaryStart.AddMilliseconds(200)) != "00:01")
         throw new InvalidOperationException("DATEDIFF(second) deve contar limites atravessados.");
 
-    if (IniciaRoundContract.ContinueInterruptedSaleArgument != -1 ||
+    if (IniciaRoundContract.InitialByRefOutput != -1 ||
+        IniciaRoundContract.ExplicitFailureByRefOutput != 0 ||
+        IniciaRoundContract.Slot7C0FalseEarlyExitOutput != -1 ||
+        IniciaRoundContract.ContinueInterruptedSaleArgument != -1 ||
         IniciaRoundContract.StartNewRoundArgument != 0 ||
         !IniciaRoundContract.ShouldEnterExistingRoundPath(0, 42, 42) ||
         IniciaRoundContract.ShouldEnterExistingRoundPath(-1, 42, 42) ||
