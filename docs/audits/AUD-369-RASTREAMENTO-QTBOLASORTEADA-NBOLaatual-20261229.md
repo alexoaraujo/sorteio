@@ -56,14 +56,14 @@ Assim, a cadeia estática confirmada é:
 
 `matBolasSorteadas (+0x84)` / ponteiro de dados lido em `+0x90`; `QtBolaSorteada (+0x9C)` → incremento → indexação → cópia para `NBolaAtual (+0xA0)` → conversões VB6 → parâmetro ADO `BolaSorteada`.
 
-Não se deve substituir essa cadeia por um gerador aleatório novo nem por incremento autônomo do número da bola. A seleção da bola depende da coleção/estado carregado pelo programa legado, cuja origem completa ainda precisa ser rastreada.
+AUD-370 identificou a rotina `SortearTodasBolas`, que inicializa e embaralha em memória os valores `1..90`; portanto, não se deve substituir essa cadeia por uma seleção aleatória independente a cada jogada nem por incremento autônomo do número da bola. O RNG VB6 usado no embaralhamento ainda requer reconciliação exata.
 
 ## 6. Consequências para C# e Python
 
 - Adicionar ao modelo de estado uma representação explícita de `QtBolaSorteada` separada de `NBolaAtual`.
 - Preservar a operação de incremento de 16 bits e testar overflow/limites conforme a compatibilidade VB6.
-- Modelar a coleção que alimenta `NBolaAtual` somente depois de identificar a rotina que a popula e sua estrutura real; não presumir que `+0x90` seja uma lista simples de bytes.
-- Não gerar números aleatórios nem calcular a bola seguinte por regra inventada.
+- Modelar a coleção como vetor de 90 strings, conforme AUD-370, mantendo a distinção entre o membro/descriptor `+0x84` e o ponteiro de dados lido em `+0x90`; não presumir que seja uma lista de bytes.
+- Não gerar uma nova escolha aleatória por jogada; reproduzir o vetor previamente embaralhado e seu contador. A equivalência exata do RNG VB6 continua pendente.
 - Continuar passando ao repositório o valor já resolvido de `NBolaAtual`, preservando o contrato de `dbo.sp_SORTEIO`.
 - Manter as chamadas indiretas nos slots `+0x40`, `+0x54` e `+0x7B4` sem nomes de negócio até surgir evidência de interface.
 
