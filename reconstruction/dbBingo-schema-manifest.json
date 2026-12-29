@@ -1,0 +1,54 @@
+{
+  "schema_identity": "dbBingo",
+  "snapshot_date": "2026-12-24",
+  "sql_server": "Microsoft SQL Server 2008 R2 SP3 (10.50.6220.0)",
+  "source_mode": "ODBC read-only catalog metadata plus local schema-only SQL export",
+  "source_schema_sql_sha256": "f8a6864aa840367e89f905f5fdaba0541f84f741453465934027d8b3ea1bcc50",
+  "counts": {
+    "user_tables": 161,
+    "table_columns_from_ddl": 1199,
+    "catalog_column_rows_including_views_and_inline_tvfs": 1232,
+    "view_and_inline_tvf_output_columns": 33,
+    "primary_key_constraints": 83,
+    "foreign_key_constraints": 0,
+    "index_rows": 91,
+    "default_constraints": 141,
+    "stored_procedures": 41,
+    "scalar_functions": 3,
+    "inline_table_valued_functions": 2,
+    "views": 4,
+    "rules": 2,
+    "exported_module_definitions": 52
+  },
+  "catalog_artifact_sha256": {
+    "columns_dbBingo.csv": "4cd9a97ad19e7d0b605ffdfd8bef1285fb0e39685dbc021f5d74e242878211a",
+    "objects_dbBingo.csv": "2ee936fd0432d068464da82d148e00ae9823b0e4f8819d2a91391e3d10c3c373",
+    "indexes_dbBingo.csv": "d10b63dcc2c677c0d05f7249bf18999225ca91a70572fe91bbc8de5bc55f192b",
+    "foreign_keys_dbBingo.csv": "6eb8bf0237e5fd22557640809d825d6ea6481b1ac7e62e4b18518c20aa82e828",
+    "checks_defaults_dbBingo.csv": "24f562b0c8c840171ff5fce5523c1c604a2e4c2d1a649893112421c40338cc99",
+    "modules_dbBingo.csv": "62ace2e4dc45fd03c51bc13cede23f29db2603c6078b0b6c514601cdd199885b"
+  },
+  "reconciliation": {
+    "ddl_tables": 161,
+    "ddl_columns": 1199,
+    "catalog_columns": 1232,
+    "catalog_only_columns": 33,
+    "ddl_only_columns": 0,
+    "catalog_only_objects": [
+      "view_comissaobgo",
+      "view_logacaobgo",
+      "view_quemjoga",
+      "view_ultimarodada",
+      "f_cadastrocomcompra",
+      "f_primeiracompraperiodo"
+    ],
+    "interpretation": "The 33 additional catalog columns are outputs of four views and two inline table-valued functions, not missing table columns."
+  },
+  "guardrails": [
+    "No production database connection was made in this audit step.",
+    "No data rows were read or modified.",
+    "No SQL procedure was executed.",
+    "Do not infer foreign-key relationships: the inspected catalog reports zero foreign-key constraints.",
+    "The 177-table/1279-column inventory belongs to a separate Projeto_Auditoria schema snapshot and must not be conflated with dbBingo."
+  ]
+}
