@@ -6,6 +6,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .vb6_compat import to_vb6_boolean, to_vb6_i2
+
 
 CALL_SQL = """
 DECLARE @Cd_Jogada int;
@@ -35,7 +37,7 @@ class SorteioResult:
     cd_jogada: int
     qt_jogadores_para_bater: int
     cartela: str
-    fim_rodada: int
+    fim_rodada: bool
 
 
 class SorteioRepository:
@@ -65,8 +67,8 @@ class SorteioRepository:
             if row is None:
                 raise RuntimeError("dbo.sp_SORTEIO não retornou a linha de saída")
             return SorteioResult(
-                int(row.Cd_Jogada),
-                int(row.Qt_JogadoresParaBater),
+                to_vb6_i2(row.Cd_Jogada),
+                to_vb6_i2(row.Qt_JogadoresParaBater),
                 "" if row.Cartela is None else str(row.Cartela),
-                int(row.FimRodada),
+                to_vb6_boolean(row.FimRodada),
             )
