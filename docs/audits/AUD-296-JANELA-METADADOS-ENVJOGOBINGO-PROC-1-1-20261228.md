@@ -84,3 +84,17 @@ O campo externo `004016C4 = 0047B932` aponta para dentro da janela curta de `Pro
 ## 6. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — resolução dos slots da janela Proc_1_1 (AUD-300)
+
+As sete chamadas indiretas da janela `0047B890–0047B960` resolvem para:
+- `004011E0` = `__vbaRedim`;
+- `00401330` = `__vbaVarCopy`;
+- `004011F8` = ordinal `#601`;
+- `00401154` = `__vbaErase`;
+- `00401028` = `__vbaVarMove`;
+- `00401034` = `__vbaFreeVar`;
+- `004010C4` = `__vbaAryDestruct`.
+
+A rotina usa helpers VB6 de arrays/Variants. Os nomes dos imports não definem, por si, o objetivo de negócio da rotina nem alteram a correção de limites da AUD-296.
