@@ -10,20 +10,19 @@
  * 0x004D1862: JZ  0x004D19E7
  * 0x004D1868: JMP 0x004D19F6
  *
- * O parâmetro é int32_t porque o operando observado é um DWORD.
- * A origem semântica do valor e o significado dos quatro destinos
- * continuam desconhecidos.
+ * DWORD é modelado como uint32_t. A origem semântica do valor e os efeitos
+ * dos quatro destinos permanecem desconhecidos e não são simulados aqui.
  */
 frame_4d0750_branch
-frame_4d0750_classify_control_value(int32_t value)
+frame_4d0750_classify_control_value(uint32_t value)
 {
-    if (value == 3) {
+    if (value == UINT32_C(3)) {
         return FRAME_4D0750_BRANCH_TARGET_004D1872;
     }
-    if (value == 4) {
+    if (value == UINT32_C(4)) {
         return FRAME_4D0750_BRANCH_TARGET_004D19D6;
     }
-    if (value == 5) {
+    if (value == UINT32_C(5)) {
         return FRAME_4D0750_BRANCH_TARGET_004D19E7;
     }
     return FRAME_4D0750_BRANCH_TARGET_004D19F6;
