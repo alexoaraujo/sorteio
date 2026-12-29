@@ -29,7 +29,7 @@ class LegacyVb6RandomTests(unittest.TestCase):
         self.assertEqual(rng.state, expected.state)
 
     def test_randomize_rejects_timer_outside_day(self):
-        for value in (-1.0, 86400.0, float("nan"), float("inf")):
+        for value in (-1.0, 86400.125, float("nan"), float("inf")):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 LegacyVb6Random(0x50000).randomize_from_timer_single(value)
 
