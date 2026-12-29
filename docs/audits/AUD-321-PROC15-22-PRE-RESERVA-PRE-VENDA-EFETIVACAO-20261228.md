@@ -51,6 +51,16 @@ O wrapper configura `CommandType=adCmdStoredProc`, `CommandText=sp_EfetivaCompra
 
 Os valores concretos dos dois flags ainda não foram estabelecidos; não se atribui aqui qual combinação é usada em cada fluxo.
 
+
+
+## 2.1. Iteração confirmada por Recordset
+
+Os dois fluxos possuem ciclos independentes:
+- consulta de `PreReserva`: `Recordset15.get_EOF` em `004BE637`, leitura dos campos e chamada ao wrapper, seguida de `Recordset15.MoveNext` (HRESULT check `004BE9D6`) e back-edge para o teste do ciclo;
+- consulta de `PreVenda`: `Recordset15.get_EOF` em `004BEE35`, leitura dos campos e chamada ao wrapper, seguida de `Recordset15.MoveNext` (HRESULT check `004BF1D4`) e back-edge para o teste do ciclo.
+
+Portanto, os CALLs `004BE95A` e `004BF158` estão dentro dos respectivos ciclos de registros: a chamada ao wrapper ocorre por linha do Recordset, não apenas uma vez por consulta.
+
 ## 3. Limpeza de PreVenda
 
 Após o fluxo de consulta/efetivação, o procedimento referencia:
