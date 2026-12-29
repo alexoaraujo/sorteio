@@ -130,6 +130,7 @@ Esse perfil complementa a AUD-297/AUD-298: a rotina recebe um ponteiro para estr
 | `__vbaStrMove` | 24 |
 | `__vbaStrCat` | 15 |
 | `__vbaFreeVarList` | 10 |
+| `__vbaFreeVar` | 1 |
 | `__vbaNew2` | 8 |
 | `__vbaInStr` | 8 |
 | `__vbaStrI2` | 6 |
