@@ -73,6 +73,7 @@ As connection strings desses adaptadores são configurações novas. A evidênci
 - Nenhuma conexão ao banco de produção foi tentada.
 - Nenhum dado de negócio foi lido ou alterado.
 - Python: 7 testes unitários/contratuais passaram em staging remoto isolado; `py_compile` dos módulos de CLI/repositório e `python -m sorteio_frame_4d0750 --help` também passaram.
+- A CLI Python recusou a operação quando `--confirm-write` foi omitido; nenhuma conexão foi aberta nesse teste.
 - C#: build e `--self-test` ainda não executados.
 - Nenhum teste abriu conexão SQL; o conjunto Python validou somente o contrato e a proteção de entradas.
 - A CLI pode alterar cartelas, bolas, ganhadores e estado de rodada; o sinalizador de confirmação é obrigatório.
