@@ -18,8 +18,9 @@ class AdoInventoryTests(unittest.TestCase):
         self.assertEqual([p.direction for p in command.parameters], [Direction.INPUT_OUTPUT] * 3)
         self.assertEqual([p.ado_type for p in command.parameters], ["adDate", "adInteger", "adInteger"])
 
-    def test_status_procedure_parameter_order_and_types(self):
-        command = get_command("sp_AtuStatusRodada")
+    def test_round_status_update_is_adcmdtext_and_parameterized(self):
+        command = get_command("UPDATE Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?")
+        self.assertEqual(command.command_type, 1)
         self.assertEqual(
             [(p.name, p.ado_type, p.direction) for p in command.parameters],
             [
@@ -28,6 +29,10 @@ class AdoInventoryTests(unittest.TestCase):
                 ("ID_Rodada", "adInteger", Direction.INPUT),
             ],
         )
+
+    def test_sp_atu_status_rodada_is_not_a_command_text(self):
+        with self.assertRaises(KeyError):
+            get_command("sp_AtuStatusRodada")
 
     def test_single_id_procedures_keep_one_integer_input(self):
         for name in ("sp_FinalizaRodada", "sp_InterrompeRodada", "sp_RestartaVendaRodada", "sp_AtuTempoRodada"):
