@@ -70,6 +70,10 @@ A reconstrução pode agora implementar a lógica observada em uma unidade isola
 
 Não usar `Random.Shared.Shuffle`, `random.shuffle` ou Fisher–Yates padrão como equivalência automática sem reproduzir o intervalo, arredondamento, estado de RNG e compatibilidade da rotina VB6. A implementação deve separar a lógica estrutural confirmada do adaptador de RNG legado ainda não totalmente caracterizado. Testes determinísticos devem injetar uma sequência de índices aleatórios e validar permutação, ausência de duplicatas/perdas e ordem de acesso. A primeira implementação estrutural foi adicionada à branch em `reconstruction/sorteio_csharp/Sorteio.Frame4D0750/LegacyBallSequence.cs` e `reconstruction/sorteio_python/src/sorteio_frame_4d0750/ball_sequence.py`; os testes Python estão em `tests/test_ball_sequence.py`, e o self-test C# foi ampliado. Os seletores são injetados, não representam o RNG VB6.
 
-## 6. Estado da implementação e validação\n\nOs fontes e testes foram publicados na branch de auditoria. A tentativa de sincronizar os dois arquivos novos para o staging remoto terminou em timeout; a execução Python subsequente não encontrou o módulo novo e, portanto, não constitui teste válido da implementação. O build/self-test C# após a adição também permanece pendente. Não declarar os novos testes aprovados até repetir a validação com os arquivos efetivamente presentes no staging.\n\n## 7. Limites
+## 6. Estado da implementação e validação
+
+Os fontes e testes foram publicados na branch de auditoria. A tentativa de sincronizar os dois arquivos novos para o staging remoto terminou em timeout; a execução Python subsequente não encontrou o módulo novo e, portanto, não constitui teste válido da implementação. O build/self-test C# após a adição também permanece pendente. Não declarar os novos testes aprovados até repetir a validação com os arquivos efetivamente presentes no staging.
+
+## 7. Limites
 
 Não houve execução de `Sorteio.exe`, carregamento/registro de ActiveX, conexão SQL, chamada de stored procedure ou DML. A rotina foi reconstruída apenas a partir do desassemblado estático. O comportamento exato do RNG e a relação completa entre descriptor `+0x84` e dados `+0x90` permanecem sujeitos a investigação adicional.
