@@ -30,7 +30,6 @@ Foram inspecionados 14 contextos distribuídos pelo executável; os bytes mostra
 | 0047BA5F | `E8 6C CF 05 00` | 004012C8 |
 | 0047D14B | `E8 80 B8 05 00` | 004012C8 |
 | 0047D527 | `E8 A4 B4 05 00` | 004012C8 |
-| 00483F? | — | — |
 
 Os exemplos adicionais validados incluem `0047F9AC`, `0048041C`, `00486C2E` e `004D181B`. Os endereços de exemplo são amostras de contextos, não uma lista completa de todos os 123.
 
