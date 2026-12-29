@@ -72,7 +72,9 @@ As connection strings desses adaptadores são configurações novas. A evidênci
 - Nenhuma procedure foi executada.
 - Nenhuma conexão ao banco de produção foi tentada.
 - Nenhum dado de negócio foi lido ou alterado.
-- Não foi executado build C# nem teste Python nesta etapa.
+- Python: 7 testes unitários/contratuais passaram em staging remoto isolado; `py_compile` dos módulos de CLI/repositório e `python -m sorteio_frame_4d0750 --help` também passaram.
+- C#: build e `--self-test` ainda não executados.
+- Nenhum teste abriu conexão SQL; o conjunto Python validou somente o contrato e a proteção de entradas.
 - A CLI pode alterar cartelas, bolas, ganhadores e estado de rodada; o sinalizador de confirmação é obrigatório.
 - Próxima validação deve ocorrer somente em clone isolado com o esquema exato e dados sintéticos.
 
@@ -86,7 +88,7 @@ As connection strings desses adaptadores são configurações novas. A evidênci
 
 ## 7. Próxima sequência prioritária
 
-1. Publicar e validar o manifesto do esquema.
+1. Manifesto do esquema publicado em `reconstruction/dbBingo-schema-manifest.json`; reconciliação automatizada 161/1.199 vs 1.232 concluída.
 2. Mapear os pontos de chamada VB6 que invocam `sp_SORTEIO` e `sp_SORTEIO_Ganhadores`, incluindo parâmetros e ordem de execução.
 3. Reconciliar procedures, tabelas e triggers ausentes entre dbBingo e dbBingo_Origem_2004.
-4. Criar testes com SQL Server isolado e dados sintéticos; somente depois avaliar build e equivalência funcional.
+4. Construir e executar o `--self-test` C# em ambiente isolado; depois criar testes de integração com SQL Server isolado e dados sintéticos.
