@@ -13,11 +13,11 @@ Continuação da AUD-272. Foram procurados DWORDs alinhados na seção `.text` c
 
 | Cadeia | VA da cadeia | VA da ocorrência em .text |
 |---|---:|---:|
-| `rsqryBuscaJogoRodada` | 00418B90 | 004EF48 |
-| `rsqryNRodadaAtual` | 00418BA8 | 004EF70 |
-| `rsqryBuscaCadJogada` | 00418BBC | 004EF78 |
-| `rsqryVerBolaSorteada` | 00418BD0 | 004EF90 |
-| `rsqryCadConfigGeralRodada` | 00418BE8 | 004EF? — não localizada na varredura desta rodada |
+| `rsqryBuscaJogoRodada` | 00418B90 | 004EEA8 |
+| `rsqryNRodadaAtual` | 00418BA8 | 004EED0 |
+| `rsqryBuscaCadJogada` | 00418BBC | 004EEF8 |
+| `rsqryVerBolaSorteada` | 00418BD0 | 004EF20 |
+| `rsqryCadConfigGeralRodada` | 00418BE8 | 004EF48 |
 | `rsqrySeleTodasCartelas` | 00418C74 | 004EF98 |
 | `rsqryAchaVlArrecRodada` | 00418C8C | 004EFC0 |
 | `rsqrySeleJogadorPreVenda` | 00418CA4 | 004EFE8 |
@@ -33,7 +33,7 @@ Continuação da AUD-272. Foram procurados DWORDs alinhados na seção `.text` c
 | `rsqryJogadoresBaterLinha` | 00418DBC | 004F1A0 |
 | `DataEnvironment_Initialize` | 00418DD8 | 004180E4 |
 
-**Nota de precisão:** para `rsqryCadConfigGeralRodada`, não foi encontrado DWORD alinhado exato na varredura atual. Não preencher endereço por interpolação. A listagem anterior de AUD-272 também observou que uma busca por string literal em `.text` não equivale a uma busca por ponteiros; esta etapa faz apenas a busca alinhada descrita acima.
+**Nota de precisão:** os endereços da tabela resultam de varredura DWORD alinhada no conteúdo bruto da seção `.text`; não foram inferidos por interpolação. A busca por strings literais e a busca por ponteiros são operações distintas.
 
 ## 3. Padrão espacial
 
@@ -47,7 +47,7 @@ A regularidade é compatível com uma tabela ou conjunto de estruturas de metada
 
 ## 4. O que a evidência permite afirmar
 
-- Há referências DWORD alinhadas exatas, na seção `.text`, para 17 dos 18 nomes qry/rssp listados e para `DataEnvironment_Initialize`.
+- Há referências DWORD alinhadas exatas, na seção `.text`, para os 18 nomes qry/rssp listados e para `DataEnvironment_Initialize`.
 - Isso conecta estruturalmente cadeias nominais específicas a locais da seção `.text`.
 - Não prova que os locais sejam instruções executáveis, chamadas, dispatch de eventos ou consumidores ADO; podem integrar tabelas constantes ou descritores.
 - O padrão alinhado não substitui busca por referências não alinhadas, relocations, offsets relativos ou referências indiretas.
