@@ -104,3 +104,12 @@ A atribuição é de strings ao mesmo procedimento; a execução e os parâmetro
 ## 8. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — execução ADO no código (AUD-307)
+
+A análise de vtables ADO identificou:
+- `Proc_15_35`: duas chamadas a `Connection15.Execute`, nos sites `004CD6B6` e `004CD858`, seguidas de `__vbaHresultCheckObj` em `004CD6DF` e `004CD881`. Os fragmentos de INSERT/SELECT para `Rodada_Jogadas` precedem a primeira; os fragmentos de UPDATE de `Rodada_Config.Vl_Acumulado` precedem a segunda.
+- `Proc_15_40`: Recordset ADO para a consulta de ganhadores, seguido de `Connection15.Execute` e `Command15.Execute`; a coleção `Parameters` é acessada, um parâmetro é removido e `_Parameter.put_Value` é chamado antes da execução do Command. O texto SQL relacionado atualiza `Jogador.Premios`.
+
+Isso comprova a presença de chamadas de execução ADO no código estático. Não comprova execução real, sucesso, commit ou persistência no banco.
