@@ -9,6 +9,11 @@ from sorteio_frame_4d0750.inicia_round_contract import (
 
 
 class IniciaRoundContractTests(unittest.TestCase):
+    def test_observed_byref_output_values(self):
+        self.assertEqual(INITIAL_BYREF_OUTPUT, -1)
+        self.assertEqual(EXPLICIT_FAILURE_BYREF_OUTPUT, 0)
+        self.assertEqual(SLOT_7C0_FALSE_EARLY_EXIT_OUTPUT, -1)
+
     def test_dialog_arguments_are_signed_words(self):
         self.assertEqual(CONTINUE_INTERRUPTED_SALE, -1)
         self.assertEqual(START_NEW_ROUND, 0)
