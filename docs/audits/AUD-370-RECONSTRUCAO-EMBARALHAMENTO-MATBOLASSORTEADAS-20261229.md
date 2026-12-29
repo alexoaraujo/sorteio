@@ -11,18 +11,18 @@ A rotina começa em `004BC830`. Seu bloco de tratamento de erro registra as stri
 
 Os metadados do formulário registram:
 
-- `matBolasSorteadas`: string nominal no índice `0x24`, descritor de membro no índice `0x25`, cujo endereço é `[ebx+0x84]` (`004D8585–004D85EB)).
+- `matBolasSorteadas`: string nominal no índice `0x24`, descritor de membro no índice `0x25`, cujo endereço é `[ebx+0x84]` (`004D8585–004D85EB`).
 - `QtBolaSorteada`: string nominal no índice `0x26`, descritor de membro em `+0x9C), índice `0x27` (`004D85F4–004D864B)).
 - `NBolaAtual`: string nominal no índice `0x28`, descritor de membro em `+0xA0), índice `0x29` (`004D8654–004D86AB)).
 
-**Distinção estrutural:** a rotina lê o ponteiro de dados do vetor em `[arg_8+0x90]`; o membro nomeado `matBolasSorteadas` está em `+0x84). A evidência disponível não autoriza reduzir o descriptor/membro em `+0x84) ao ponteiro interno em `+0x90), nem tipar completamente a estrutura de runtime VB6.
+**Distinção estrutural:** a rotina lê o ponteiro de dados do vetor em `[arg_8+0x90]`; o membro nomeado `matBolasSorteadas` está em `+0x84`. A evidência disponível não autoriza reduzir o descriptor/membro em `+0x84) ao ponteiro interno em `+0x90`, nem tipar completamente a estrutura de runtime VB6.
 
 ## 2. Inicialização dos 90 elementos
 
 Em `004BC88B–004BC93E`:
 
 1. O limite superior é inicializado com `0x5A` (90) em `004BC88B`.
-2. O índice local começa em 1 (`004BC89D)).
+2. O índice local começa em 1 (`004BC89D`).
 3. O loop avança de um em um (`004BC8A5–004BC8B6`) até ultrapassar 90 (`004BC8BA–004BC8C5`).
 4. O índice é convertido para string por `__vbaStrI2` (`004BC8F9–004BC909`).
 5. O ponteiro de dados é lido de `[arg_8+0x90]`; o endereço do slot é calculado como base + índice * 4 (`004BC911–004BC920`).
@@ -37,7 +37,7 @@ A rotina chama `rtcRandomize` em `004BC953–004BC960`. Em seguida, executa um l
 - `004BC96D–004BC985`: inicializa os limites e o índice em 90.
 - `004BC987–004BC99C`: decrementa o índice até abaixo de 1.
 - `004BC9C6`: chama `rtcRandomNext`.
-- `004BC9CC–004BCA1A`: converte o valor aleatório em ponto flutuante, multiplica pelo índice corrente, aplica `__vbaFPFix), soma a constante em `004090DC) e converte o resultado para inteiro de 16 bits.
+- `004BC9CC–004BCA1A`: converte o valor aleatório em ponto flutuante, multiplica pelo índice corrente, aplica `__vbaFPFix`, soma a constante em `004090DC` e converte o resultado para inteiro de 16 bits.
 - `004BCA59–004BCA72`: lê o elemento no índice corrente e converte sua string para inteiro de 16 bits, guardando-o em `var_28`.
 - `004BCAD3–004BCAE2`: lê o elemento do índice aleatório.
 - `004BCAE5–004BCAF7`: grava esse elemento no slot do índice corrente.
@@ -72,4 +72,4 @@ Não usar `Random.Shared.Shuffle`, `random.shuffle` ou Fisher–Yates padrão co
 
 ## 6. Limites
 
-Não houve execução de `Sorteio.exe`, carregamento/registro de ActiveX, conexão SQL, chamada de stored procedure ou DML. A rotina foi reconstruída apenas a partir do desassemblado estático. O comportamento exato do RNG e a relação completa entre descriptor `+0x84) e dados `+0x90) permanecem sujeitos a investigação adicional.
+Não houve execução de `Sorteio.exe`, carregamento/registro de ActiveX, conexão SQL, chamada de stored procedure ou DML. A rotina foi reconstruída apenas a partir do desassemblado estático. O comportamento exato do RNG e a relação completa entre descriptor `+0x84` e dados `+0x90` permanecem sujeitos a investigação adicional.
