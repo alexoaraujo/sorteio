@@ -102,3 +102,19 @@ Os endereços de código contêm referências absolutas às cadeias; isso demons
 ## 6. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado, nenhuma conexão foi aberta, nenhum banco foi acessado e nenhum DML foi realizado. Não houve alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata de atribuição de procedimento — 2026-12-28
+
+A revisão do inventário decompilado, ordenado por VA de entrypoint, corrigiu a janela de `envJogoBingo.Proc_1_1_47B890`: o próximo entrypoint é `0047B960`, não `0047D770`.
+
+Consequentemente:
+- `Proc_1_1` termina no limite do próximo entrypoint listado; não lhe atribuir as referências em `0047BA3C` a `0047CEBB`.
+- `0047BA3C` referencia a cadeia `cboTipoRodada_KeyPress` (`00419314`) dentro de `frmConfigGeralRodada.cboTipoRodada_UnknownEvent_10`, iniciado em `0047B960`.
+- As referências ao prefixo `Update Rodada_Config Set Vl_Cartela = ` e aos fragmentos de campos, entre `0047BE67` e `0047CAD5`, pertencem à janela de `frmConfigGeralRodada.cmdAtualizar_UnknownEvent_9`, iniciado em `0047BCB0).
+- `0047D128` referencia `cmdAtualizar_Click` (`00419348`) dentro dessa mesma janela.
+- `0047CE98` e `0047CEBB` também ficam nessa janela de `cmdAtualizar`.
+- A chamada direta de `0047CACA` para `RotinasSQL.Proc_3_1_4833F0` pertence a `frmConfigGeralRodada.cmdAtualizar_UnknownEvent_9`, não a `envJogoBingo.Proc_1_1`.
+- As referências de `Proc_1_0_47ACD0` a `Data Source`, `Initial Catalog`, `User ID`, `Password` e `DataEnvironment_Initialize` permanecem corretamente atribuídas a `envJogoBingo.Proc_1_0`.
+
+Assim, a evidência de SQL-like text continua válida, mas sua atribuição correta é ao procedimento de atualização de `frmConfigGeralRodada`. A atribuição anterior desse texto a `envJogoBingo.Proc_1_1` fica expressamente revogada.
