@@ -21,13 +21,17 @@ class RoundLifecycleRepository:
         self._connection_string = connection_string
 
     def _execute(self, operation: str, id_rodada: int) -> int:
-        if operation not in PROCEDURES:
+        if not isinstance(operation, str) or operation not in PROCEDURES:
             raise ValueError("operação de ciclo de vida desconhecida")
         if isinstance(id_rodada, bool) or not isinstance(id_rodada, int):
             raise TypeError("id_rodada deve ser int")
+        if not -(2**31) <= id_rodada <= 2**31 - 1:
+            raise ValueError("id_rodada fora do intervalo SQL INT")
 
         import pyodbc
 
+        # No explicit client transaction is introduced. The procedure remains
+        # responsible for its own SQL statements and server-side semantics.
         with pyodbc.connect(self._connection_string, autocommit=True) as connection:
             cursor = connection.cursor()
             cursor.execute(f"{{CALL {PROCEDURES[operation]} (?)}}", id_rodada)
