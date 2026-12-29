@@ -94,6 +94,14 @@ Os seguintes nomes aparecem como CommandText nos procedimentos indicados:
 
 A nomenclatura sugere rotinas de atualização de situação da programação, finalização/estado/tempo da rodada e compra/efetivação de cartelas. Isso descreve a intenção nominal, não a lógica interna ou o efeito real no banco. As definições SQL dessas stored procedures precisam ser obtidas do banco/esquema correspondente para auditoria completa.
 
+
+
+### Distinção por CommandType (AUD-316)
+
+A propriedade `CommandType` esclarece a forma de execução:
+- Confirmado como `adCmdStoredProc` (4): `Proc_14_2` / `sp_FinalizaRodada`, `Proc_14_3` / `sp_AtuInfoRodada_Config`, `Proc_14_4` / `sp_CompraCartelas` e `sp_EfetivaCompraCartelas`, `Proc_14_9` / `sp_InterrompeRodada`, `Proc_14_10` / `sp_RestartaVendaRodada`, `Proc_14_11` / `sp_AtuTempoRodada`.
+- Configurado como `adCmdText` (1): `Proc_14_1` e `Proc_14_8), embora contenham strings com nomes `sp_AtualizaSituacaoProgramacao` e `sp_AtuStatusRodada`. Para estes dois casos, o nome isolado não prova execução com `adCmdStoredProc`; pode integrar texto SQL/execução textual.
+
 ## 5. Relação com o inventário ADO
 
 - `Proc_14_1`, `Proc_14_2`, `Proc_14_3`, `Proc_14_4`, `Proc_14_8`, `Proc_14_9`, `Proc_14_10` e `Proc_14_11` contêm chamadas `Command15.Execute` (AUD-311).
