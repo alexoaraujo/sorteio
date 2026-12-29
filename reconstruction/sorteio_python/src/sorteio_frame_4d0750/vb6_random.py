@@ -39,8 +39,8 @@ class LegacyVb6Random:
     def randomize_from_timer_single(self, timer_seconds: float) -> None:
         """Randomize sem argumento: mistura Timer já arredondado para Single."""
         timer = _to_single(timer_seconds)
-        if not math.isfinite(timer) or not 0.0 <= timer < 86400.0:
-            raise ValueError("Timer deve ser Single finito no intervalo [0, 86400)")
+        if not math.isfinite(timer) or not 0.0 <= timer <= 86400.0:
+            raise ValueError("Timer deve ser Single finito no intervalo [0, 86400]")
         bits = struct.unpack("<I", struct.pack("<f", timer))[0]
         mixed16 = ((bits >> 16) ^ (bits & 0xFFFF)) & 0xFFFF
         self._state = (self._state & 0xFF0000FF) | (mixed16 << 8)
