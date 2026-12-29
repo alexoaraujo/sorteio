@@ -20,6 +20,7 @@ public sealed class RoundLifecycleRepository(string connectionString)
 
     private async Task<int> ExecuteAsync(string procedure, int idRodada, CancellationToken cancellationToken)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
         await using var connection = new SqlConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
         await using var command = new SqlCommand(procedure, connection)
