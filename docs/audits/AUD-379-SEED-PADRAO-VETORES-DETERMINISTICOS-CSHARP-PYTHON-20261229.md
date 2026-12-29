@@ -36,15 +36,15 @@ O campo +4 desse bloco é o mesmo estado consumido pelos helpers rtcRandomNext/r
 | Passo | Estado DWORD após avanço | Single retornado (aprox.) |
 |---:|---:|---:|
 | 1 | 0x00B49EC3 | 0.7055475 |
-| 2 | 0x0088A3DA | 0.5334240 |
-| 3 | 0x00945DF5 | 0.5795186 |
-| 4 | 0x004A1C44 | 0.2895625 |
-| 5 | 0x004D3D57 | 0.3019480 |
-| 6 | 0x00C644DE | 0.7747401 |
+| 2 | 0x00888E7A | 0.5334240 |
+| 3 | 0x00945B55 | 0.5795186 |
+| 4 | 0x004A20C4 | 0.2895625 |
+| 5 | 0x004D4C77 | 0.3019480 |
+| 6 | 0x00C6555E | 0.7747401 |
 | 7 | 0x000396A9 | 0.01401764 |
-| 8 | 0x00C2B3E8 | 0.7607236 |
-| 9 | 0x00D08A0B | 0.8144900 |
-| 10 | 0x00B5A702 | 0.7090379 |
+| 8 | 0x00C2BEC8 | 0.7607236 |
+| 9 | 0x00D0826B | 0.8144900 |
+| 10 | 0x00B58382 | 0.7090379 |
 
 O prefixo da sequência é um vetor derivado da recorrência, conversão Single, mapeamento Fix(i*Rnd)+1 e trocas descendentes. Não é uma captura dinâmica do EXE.
 
