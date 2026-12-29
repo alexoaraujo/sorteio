@@ -25,6 +25,21 @@ O chamador passa:
 
 Assim, o UPDATE é direcionado ao `ID_Rodada` recebido e envia `Fl_Interrompida=0`. O valor concreto de `StatusRodada` é preparado a partir de um Variant/local, mas sua origem semântica não foi fechada nesta etapa.
 
+
+
+## 2.1. Confirmação em nível de instrução — locais do chamador
+
+No trecho em torno de `004CE902–004CE92D`:
+- `004CE902`: `66 C7 85 30 FF FF FF 00 00` zera a palavra baixa do local `[EBP-0xD0]`;
+- `004CE90A`: `LEA EDX,[EBP-0x68]` seguido de chamada indireta pela IAT em `0040127C`;
+- `004CE915`: `MOV [EBP-0xCC],AX` grava a palavra baixa retornada pela chamada no local `[EBP-0xCC]`;
+- `004CE91B` a `004CE92A`: passa os endereços de `[EBP-0xCC]` e `[EBP-0xD0]`, além do argumento `pID_Rodada`;
+- `004CE92D`: chama `Proc_14_8`.
+
+Isso fecha a estrutura dos argumentos: `StatusRodada` vem do retorno de uma chamada auxiliar aplicada ao Variant/local `[EBP-0x68]`; `Fl_Interrompida` vem do local cuja palavra baixa é explicitamente zerada; `ID_Rodada` vem do parâmetro da função. O retorno auxiliar não é um literal imediato 1/2/3/5/6.
+
+A identidade da função importada em `0040127C` e a origem/atribuição anterior do Variant `[EBP-0x68]` permanecem abertas. Portanto, não se atribui ainda um rótulo de negócio ao valor de `StatusRodada`.
+
 ## 3. Contexto da função
 
 A rotina referencia:
