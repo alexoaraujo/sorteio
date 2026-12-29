@@ -108,3 +108,8 @@ Os deslocamentos das ocorrências em relação ao entrypoint associado variam de
 ## 8. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — slot de limpeza resolvido (AUD-300)
+
+O slot `004012C8` usado nos 40 bytes seguintes às 123 ocorrências candidatas de CALL a `004D89D0` é `MSVBVM60.DLL!__vbaFreeStrList`. A observação reforça que a sequência inclui limpeza de strings do runtime; não prova que `Proc_16_0` seja, por si só, uma rotina de limpeza.
