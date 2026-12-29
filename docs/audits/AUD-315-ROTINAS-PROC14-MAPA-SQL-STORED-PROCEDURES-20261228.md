@@ -96,6 +96,12 @@ A nomenclatura sugere rotinas de atualização de situação da programação, f
 
 
 
+
+
+### Errata de Proc_14_4 (AUD-317)
+
+A análise detalhada da vtable mostra `Proc_14_4` configurando `CommandType=adCmdStoredProc` e `CommandText=sp_EfetivaCompraCartelas`. A string `sp_CompraCartelas` é passada ao caminho `modVBGuard.Proc_16_0` como contexto/guarda de erro; não há segunda chamada `Command15.put_CommandText` para essa string no procedimento. Portanto, `sp_CompraCartelas` não fica confirmada como procedure executada por `Proc_14_4`.
+
 ### Distinção por CommandType (AUD-316)
 
 A propriedade `CommandType` esclarece a forma de execução:
