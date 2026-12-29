@@ -152,3 +152,8 @@ O padrão confirma abertura de Recordset, testes BOF/EOF, obtenção de Fields, 
 ## 9. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — finalidade de Proc_3_2 (AUD-308)
+
+A rotina ADO `RotinasSQL.Proc_3_2` lê os campos `VersaoMaior`, `VersaoMenor` e `Revisao` da tabela `Versao`, após montar `Select * From Versao Where Modulo = 'SORTEIO'`. O chamador `Rotinas.Proc_14_13` passa também o identificador `BINGO` para a sequência de metadados `META.INI`/`Cliente`/`META_SISTEMAS`. Assim, trata-se de validação de versão/metadados implementada sobre ADO Recordset, não de um leitor genérico sem contexto.
