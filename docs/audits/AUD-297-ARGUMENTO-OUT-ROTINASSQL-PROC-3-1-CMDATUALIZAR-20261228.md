@@ -101,3 +101,8 @@ Os tipos e significados dos quatro campos continuam desconhecidos. A correção 
 ## Errata — destinos indiretos da Proc_3_1 (AUD-300)
 
 Os slots indiretos usados por `RotinasSQL.Proc_3_1` são entradas da IAT de `MSVBVM60.DLL`, e não destinos sem resolução. Em particular, `004010A8` é `__vbaHresultCheckObj`. A semântica dos demais slots e o significado do identificador em `004188D4` devem ser interpretados no contexto de seus argumentos; a presença de um GUID-like não prova criação de objeto ou interface específica.
+
+
+## Errata — IID _ErrObject e caminho de erro (AUD-306)
+
+O bloco `004188D4` corresponde ao GUID `{A4C466B8-499F-101B-BB78-00AA00383CBB}`, identificado na type library MSVBVM60 como dispinterface `_ErrObject`. Os dois usos de `__vbaHresultCheckObj` em `Proc_3_1` passam offsets `0x1C` e `0x44`, compatíveis com `Err.Number` e `Err.Raise`, respectivamente, pela ordem de métodos da interface. A interpretação anterior de GUID genérico sem identidade fica substituída. Isso reforça que `Proc_3_1` participa de tratamento/propagação de erro VB6; não demonstra SQL.
