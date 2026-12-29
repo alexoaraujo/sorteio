@@ -16,7 +16,7 @@ A varredura de CALL rel32 identificou:
 | 004BBB07 | `Rotinas.Proc_14_14_4ADD10` | helper que referencia `StrZero`; sem operação SQL identificada |
 | 004BBBD0 | `basRotinasBingo.Proc_5_2_4872C0` | helper sem strings nominais identificadas nesta análise |
 | 004BBF3B | `Rotinas.Proc_14_10_4AAF50` | stored procedure `sp_RestartaVendaRodada`, parâmetro `ID_Rodada` |
-| 004BC36C | `Rotinas.Proc_14_1_4A3230` | SQL textual `UPDATE Programacao SET Situacao = ? WHERE Data = ?` |
+| 004BC36C | `Rotinas.Proc_14_1_4A3230` | SQL textual `UPDATE Programacao SET Situacao = ? WHERE Data = ?`, com `Situacao=1` (`adTinyInt`) |
 | 004BC591 | `modVBGuard.Proc_16_0_4D89D0` | guarda/tratamento de erro com contexto `IniciaRodada` |
 
 ## 2. Strings de estado e interface
@@ -40,7 +40,7 @@ A cadeia estática comprova que o procedimento:
 1. consulta a última rodada cadastrada;
 2. executa helpers auxiliares;
 3. chama `sp_RestartaVendaRodada` por meio de `Proc_14_10`;
-4. chama o wrapper de atualização da situação da programação (`Proc_14_1`);
+4. chama o wrapper de atualização da situação da programação (`Proc_14_1`) com `Situacao=1` para a data passada pelo campo do objeto em `+0x44`;
 5. contém mensagens de inicialização, falha, início da venda e espera pelo início do sorteio.
 
 A rotina `Proc_14_1` está configurada como `adCmdText`, com o UPDATE de `Programacao`; a string `sp_AtualizaSituacaoProgramacao` associada a essa rotina é contexto de guarda/erro, não CommandText confirmado (AUD-315/316).
