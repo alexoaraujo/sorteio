@@ -1,26 +1,26 @@
-# Sorteio em C# — reconstrução parcial
+# Sorteio em C# — reconstrução incremental
 
-Projeto .NET 8 independente para documentar e reproduzir somente a classificação DWORD confirmada no frame VA `0x004D0750`.
+Projeto .NET 8 com:
+- classificador parcial do despacho DWORD do frame VA 0x004D0750;
+- adaptador tipado Microsoft.Data.SqlClient para a procedure real dbo.sp_SORTEIO;
+- CLI que exige confirmação explícita para a operação de escrita.
 
-## Executar
+## Classificador
 
-```sh
-dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj -- --self-test
-```
+    dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj -- --self-test
 
-O modo `--self-test` cobre os valores 3, 4, 5 e casos padrão, inclusive `uint.MaxValue`. A execução/build deste projeto ainda não foi realizada nesta etapa; o código foi preparado para validação posterior.
+O modo --self-test cobre os valores 3, 4, 5 e casos padrão, inclusive uint.MaxValue. Build e execução do self-test ainda não foram realizados.
 
-## Mapeamento confirmado
+## Integração SQL protegida
 
-| DWORD | Destino VA |
-|---:|---:|
-| 3 | `0x004D1872` |
-| 4 | `0x004D19D6` |
-| 5 | `0x004D19E7` |
-| demais | `0x004D19F6` |
+Configure SORTEIO_SQLSERVER_CONNECTION_STRING com uma connection string ADO.NET válida.
+
+    dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj -- --sorteio 123 45 0 --confirm-write
+
+A operação chama dbo.sp_SORTEIO, que executa dbo.sp_SORTEIO_Ganhadores internamente. Ela pode atualizar cartelas, bolas, ganhadores e estado da rodada. --confirm-write é obrigatório.
+
+O adaptador preserva as regras no SQL Server, usa parâmetros tipados conforme a assinatura observada e não executa DML direto. Consulte README-DB.md para detalhes.
 
 ## Limites
 
-Isto não é o fonte original nem uma aplicação Sorteio funcional. Os efeitos dos blocos, a semântica de negócio do DWORD, os contratos COM dos slots `+0x1C` e `+0x44`, e alguns helpers IAT continuam sem identificação independente. Nenhum desses comportamentos é inventado neste projeto.
-
-Evidência primária: `docs/audits/AUD-360-DECODIFICACAO-RAMOS-LIMPEZA-FRAME-4D0750-20261229.md` e disassembly/xrefs em `decompiler/00_SORTEIO_FRAME_4D0750/output/`.
+Nenhuma conexão nem execução SQL foi realizada. O adaptador é uma primeira fatia operacional, não equivalência integral ao VB6. O significado dos slots COM do frame 004D0750 e a reprodução bit a bit de Rnd/Randomize permanecem em aberto. Validar em clone isolado com dados sintéticos.
