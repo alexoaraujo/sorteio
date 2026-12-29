@@ -109,6 +109,19 @@ if (args.Length == 1 && args[0] == "--self-test")
     {
     }
 
+    if (LegacyTimeFormat.FromDateDiffSeconds(0) != "00:00" ||
+        LegacyTimeFormat.FromDateDiffSeconds(59) != "00:59" ||
+        LegacyTimeFormat.FromDateDiffSeconds(60) != "01:00" ||
+        LegacyTimeFormat.FromDateDiffSeconds(61) != "01:01" ||
+        LegacyTimeFormat.FromDateDiffSeconds(-61) != "01:121" ||
+        LegacyTimeFormat.FromDateDiffSeconds(6000) != "100:0" ||
+        LegacyTimeFormat.Difference(null, DateTime.Now) is not null)
+        throw new InvalidOperationException("Falha na compatibilidade temporal dbo.f_DifMinSeg.");
+
+    var boundaryStart = new DateTime(2026, 1, 1, 12, 0, 0, 900);
+    if (LegacyTimeFormat.Difference(boundaryStart, boundaryStart.AddMilliseconds(200)) != "00:01")
+        throw new InvalidOperationException("DATEDIFF(second) deve contar limites atravessados.");
+
     Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6 + mapeamento RNG Single + LCG MSVBVM60 + sequência 90 bolas.");
     return;
 }
