@@ -4,7 +4,7 @@ Projeto .NET 8 com:
 - classificador parcial do despacho DWORD do frame VA 0x004D0750;
 - adaptador tipado Microsoft.Data.SqlClient para a procedure real dbo.sp_SORTEIO;
 - modelo `LegacyBallSequence` para vetor textual 1..90 e trocas descendentes;
-- `LegacyVb6Random`, com recorrência LCG de 24 bits e mistura de Timer reconstruídas de MSVBVM60 6.00.9782; o estado inicial do contexto é explícito e ainda não é inferido.
+- `LegacyVb6Random`, com recorrência LCG de 24 bits, mistura de Timer e seed padrão 0x00050000 reconstruídas de MSVBVM60 6.00.9782 (AUD-376/AUD-378/AUD-379).
 - CLI que exige confirmação explícita para a operação de escrita.
 
 ## Classificador
@@ -25,4 +25,4 @@ O adaptador preserva as regras no SQL Server, usa parâmetros tipados conforme a
 
 ## Limites
 
-Nenhuma conexão nem execução SQL foi realizada. O adaptador é uma primeira fatia operacional, não equivalência integral ao VB6. A recorrência e a mistura de Timer do runtime 6.00.9782 estão implementadas, mas o estado inicial do contexto/thread ainda é explícito; não declarar equivalência de sequência completa até fechar a inicialização do objeto de estado. Os slots COM do frame 004D0750 continuam sem contrato independente. Validar em clone isolado com dados sintéticos.
+Nenhuma conexão nem execução SQL foi realizada. O adaptador é uma primeira fatia operacional, não equivalência integral ao VB6. A recorrência e a mistura de Timer do runtime 6.00.9782 estão implementadas, mas o estado inicial do contexto/thread ainda é explícito; não declarar equivalência de sequência completa até fechar a inicialização do objeto de estado. Os slots COM do frame 004D0750 continuam sem contrato independente. A seed padrão e o vetor RNG determinístico foram confirmados por análise estática e testes de autorreferência, não por execução dinâmica do runtime legado. Validar integração SQL apenas em clone isolado com dados sintéticos.
