@@ -10,6 +10,8 @@
 
 A rotina de metadados em `frmSorteioRandomico.frm` permite fechar a correspondência dos membros adjacentes:
 
+- `004D8585–004D85B0`: registra a string nominal `matBolasSorteadas` no índice `0x24`.
+- `004D85B2–004D85EB`: associa o endereço `[ebx+0x84]` ao descritor de membro no índice `0x25`.
 - `004D85F4–004D861C`: registra a string nominal `QtBolaSorteada` no índice `0x26`.
 - `004D861E–004D864B`: associa o endereço `[ebx+0x9C]` ao descritor de membro no índice `0x27`.
 - `004D8654–004D867C`: registra a string nominal `NBolaAtual` no índice `0x28`.
@@ -26,12 +28,12 @@ No frame `004D0750`, trecho `004D082D–004D08E5`:
 3. `004D0841–004D0844`: grava a palavra incrementada novamente em `[arg_8+0x9C]`.
 4. `004D085B–004D0865`: lê o contador atualizado com extensão de sinal.
 5. `004D086B–004D0886`: compara o índice com `0x5B` (91) e chama o helper de erro de limites se o índice for maior ou igual a esse limite.
-6. `004D088C–004D089E`: obtém o endereço base de `[arg_8+0x90]` e calcula o endereço do elemento usando `índice * 4`.
+6. `004D088C–004D089E`: lê o ponteiro de dados em `[arg_8+0x90]` e calcula o endereço do elemento usando `índice * 4`. Separadamente, os metadados identificam `matBolasSorteadas` em `+0x84`; não se deve confundir o membro nomeado com o ponteiro interno de dados observado em `+0x90`.
 7. `004D08A4–004D08C0`: prepara e chama `004ADD10` com os dados do elemento.
 8. `004D08C5–004D08D4`: move o resultado por helpers de Variant/String.
 9. `004D08DC–004D08E5`: chama `__vbaStrCopy` com destino `arg_8+0xA0`, atualizando o membro `NBolaAtual`.
 
-A sequência demonstra que o contador é incrementado antes de ser usado como índice e que o valor obtido da coleção é copiado para `NBolaAtual`. A identidade semântica completa da coleção em `+0x90` e do helper `004ADD10` não é ampliada além do que essas instruções demonstram.
+A sequência demonstra que o contador é incrementado antes de ser usado como índice e que o valor obtido por meio do ponteiro de dados é copiado para `NBolaAtual`. O membro nomeado `matBolasSorteadas` está em `+0x84`, enquanto o código de indexação lê o ponteiro de dados em `+0x90`; a relação estrutural interna entre ambos ainda não foi totalmente tipada. A identidade semântica completa da coleção em `+0x90` e do helper `004ADD10` não é ampliada além do que essas instruções demonstram.
 
 ## 3. Uso subsequente dos membros
 
@@ -52,7 +54,7 @@ No callsite de `sp_SORTEIO`, AUD-365/AUD-368 já estabeleceram que o valor lido 
 
 Assim, a cadeia estática confirmada é:
 
-`QtBolaSorteada (+0x9C)` → incremento → índice da coleção em `+0x90` → cópia para `NBolaAtual (+0xA0)` → conversões VB6 → parâmetro ADO `BolaSorteada`.
+`matBolasSorteadas (+0x84)` / ponteiro de dados lido em `+0x90`; `QtBolaSorteada (+0x9C)` → incremento → indexação → cópia para `NBolaAtual (+0xA0)` → conversões VB6 → parâmetro ADO `BolaSorteada`.
 
 Não se deve substituir essa cadeia por um gerador aleatório novo nem por incremento autônomo do número da bola. A seleção da bola depende da coleção/estado carregado pelo programa legado, cuja origem completa ainda precisa ser rastreada.
 
