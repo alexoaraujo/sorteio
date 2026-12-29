@@ -1,0 +1,68 @@
+# AUD-369 — Rastreio de QtBolaSorteada e produção de NBolaAtual
+
+**Data:** 2026-12-29  
+**Repositório:** `alexoaraujo/sorteio`  
+**Branch:** `docs/aud-242-form-descriptor-20261228`  
+**Binário de referência:** `main:Sorteio/Sorteio.exe`  
+**Escopo:** metadados e fluxo estático de `frmSorteioRandomico`, com foco nos membros `+0x9C` e `+0xA0`.
+
+## 1. Identificação dos dois membros
+
+A rotina de metadados em `frmSorteioRandomico.frm` permite fechar a correspondência dos membros adjacentes:
+
+- `004D85F4–004D861C`: registra a string `QtBolaSorteada`, ordinal `0x28`, associada ao endereço `[ebx+0x9C]`.
+- `004D8659–004D86AB`: registra a string `NBolaAtual`, ordinal `0x29`, associada ao endereço `[ebx+0xA0]`.
+
+Portanto, `+0x9C = QtBolaSorteada` e `+0xA0 = NBolaAtual`. O ordinal é metadado do descriptor; não deve ser confundido com offset em bytes.
+
+## 2. Fluxo de avanço do contador e obtenção da bola atual
+
+No frame `004D0750`, trecho `004D082D–004D08E5`:
+
+1. `004D082D–004D0830`: lê a palavra em `[arg_8+0x9C]`.
+2. `004D0837`: incrementa o valor em um.
+3. `004D0841–004D0844`: grava a palavra incrementada novamente em `[arg_8+0x9C]`.
+4. `004D085B–004D0865`: lê o contador atualizado com extensão de sinal.
+5. `004D086B–004D0886`: compara o índice com `0x5B` (91) e chama o helper de erro de limites se o índice for maior ou igual a esse limite.
+6. `004D088C–004D089E`: obtém o endereço base de `[arg_8+0x90]` e calcula o endereço do elemento usando `índice * 4`.
+7. `004D08A4–004D08C0`: prepara e chama `004ADD10` com os dados do elemento.
+8. `004D08C5–004D08D4`: move o resultado por helpers de Variant/String.
+9. `004D08DC–004D08E5`: chama `__vbaStrCopy` com destino `arg_8+0xA0`, atualizando o membro `NBolaAtual`.
+
+A sequência demonstra que o contador é incrementado antes de ser usado como índice e que o valor obtido da coleção é copiado para `NBolaAtual`. A identidade semântica completa da coleção em `+0x90` e do helper `004ADD10` não é ampliada além do que essas instruções demonstram.
+
+## 3. Uso subsequente dos membros
+
+- `004D0924–004D092F`: lê `QtBolaSorteada` e converte o valor para compor a string literal `ª bola sorteada`.
+- `004D0C04–004D0C0F`: compara `QtBolaSorteada` com `4`.
+- `004D0C40–004D0C5A`: passa o contador para uma chamada indireta em slot `+0x40`; o contrato do slot não é inferido aqui.
+- `004D0CA4–004D0CBD`: lê `NBolaAtual` e passa seu conteúdo a uma chamada indireta em slot `+0x54`. O nome e a semântica desse método COM permanecem desconhecidos.
+- `004B9E9A–004B9EA5`: a rotina `tmrIniSorteio_Timer` compara `QtBolaSorteada` com `0x5A` (90) antes de seguir para o ramo alternativo.
+- `004D4298–004D42A3` e `004D472B–004D4743`: outros ramos verificam os limites `4` e `14`, respectivamente. Não se atribui a esses limiares uma regra universal de negócio sem reconstruir os respectivos contextos completos.
+
+## 4. Reinicialização do contador
+
+Em `004BC247`, o código executa uma gravação imediata de zero em `[ecx+0x9C]`. Isso confirma um caminho explícito de reinicialização de `QtBolaSorteada`. Este relatório não atribui um nome de evento à rotina que contém a instrução sem confirmar a fronteira completa do procedimento.
+
+## 5. Relação com o parâmetro SQL BolaSorteada
+
+No callsite de `sp_SORTEIO`, AUD-365/AUD-368 já estabeleceram que o valor lido do membro `+0xA0` percorre conversões VB6 e chega ao parâmetro ADO `BolaSorteada` (`adUnsignedTinyInt`, Input). AUD-369 acrescenta a proveniência anterior: `NBolaAtual` é atualizado a partir do elemento obtido usando `QtBolaSorteada` como índice.
+
+Assim, a cadeia estática confirmada é:
+
+`QtBolaSorteada (+0x9C)` → incremento → índice da coleção em `+0x90` → cópia para `NBolaAtual (+0xA0)` → conversões VB6 → parâmetro ADO `BolaSorteada`.
+
+Não se deve substituir essa cadeia por um gerador aleatório novo nem por incremento autônomo do número da bola. A seleção da bola depende da coleção/estado carregado pelo programa legado, cuja origem completa ainda precisa ser rastreada.
+
+## 6. Consequências para C# e Python
+
+- Adicionar ao modelo de estado uma representação explícita de `QtBolaSorteada` separada de `NBolaAtual`.
+- Preservar a operação de incremento de 16 bits e testar overflow/limites conforme a compatibilidade VB6.
+- Modelar a coleção que alimenta `NBolaAtual` somente depois de identificar a rotina que a popula e sua estrutura real; não presumir que `+0x90` seja uma lista simples de bytes.
+- Não gerar números aleatórios nem calcular a bola seguinte por regra inventada.
+- Continuar passando ao repositório o valor já resolvido de `NBolaAtual`, preservando o contrato de `dbo.sp_SORTEIO`.
+- Manter as chamadas indiretas nos slots `+0x40`, `+0x54` e `+0x7B4` sem nomes de negócio até surgir evidência de interface.
+
+## 7. Limites e segurança
+
+A análise é estática e baseada no fonte desassemblado. Não houve execução de `Sorteio.exe`, registro/carregamento de OCX/ActiveX, conexão a banco, chamada de stored procedure ou DML. Nenhuma alteração foi feita em `main`; os artefatos são publicados apenas na branch de auditoria.
