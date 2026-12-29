@@ -11,12 +11,12 @@ Foi examinada a região de dados/metadata em VAs `0040EEA8–0040F1C8`, com leit
 
 ## 2. Sequência nominal
 
-Foram delimitadas 20 entradas consecutivas de `0x28` bytes, começando em `0040EEA8`:
-- 18 entradas cujo primeiro campo aponta para os nomes `rsqry...` ou `rssp_...`;
+Foi delimitada uma sequência de 20 registros com stride `0x28`, começando em `0040EE80` e terminando em `0040F1A0`, precedida por um cabeçalho em `0040EE60`:
+- 19 entradas cujo primeiro campo aponta para nomes `rsqry...` ou `rssp_...`;
 - uma entrada cujo nome é `DataEnvironment` (`0040EF70`);
 - uma entrada cujo nome é `conBingo` (`0040F150`).
 
-A última entrada, em `0040F1A0`, tem campos finais diferentes dos registros anteriores e inclui ponteiros para código/tabelas. Não foi forçada para o mesmo esquema lógico.
+A entrada terminal em `0040F1A0` tem campos finais diferentes dos registros anteriores e inclui ponteiros para código/tabelas. O cabeçalho `0040EE60` antecede a sequência e não deve ser contado como um dos 20 registros.
 
 ## 3. Esquema recorrente observado
 
@@ -41,6 +41,7 @@ A regularidade é estrutural, mas os rótulos “identificador”, “tamanho”
 
 | Início | Nome apontado | +04 | +08 | +0C | +10 | +14 | +20 | +24 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| 0040EE80 | `rsqryJogadoresBaterBingo` | 0501 | 000B0008 | 0038 | 00418B14 | 0583 | 0040F204 | 05181D30 |
 | 0040EEA8 | `rsqryBuscaJogoRodada` | 0583 | 000B0008 | 003C | 00418B14 | 0596 | 0040F258 | 05181D30 |
 | 0040EED0 | `rsqryNRodadaAtual` | 0596 | 000B0008 | 0040 | 00418B14 | 04E1 | 0040F2AC | 05181D30 |
 | 0040EEF8 | `rsqryBuscaCadJogada` | 04E1 | 000B0008 | 0044 | 00418B14 | 0433 | 0040F300 | 05181D30 |
@@ -60,6 +61,8 @@ A regularidade é estrutural, mas os rótulos “identificador”, “tamanho”
 | 0040F128 | `rsqryBuscaValoresRodada` | 0534 | 00090008 | 007C | 00418D8C | 03E9 | 0040F77C | 05181D50 |
 | 0040F150 | `conBingo` | 03E9 | 000B0008 | 0080 | 00418B14 | 04FF | 0040F7C8 | 05181D30 |
 | 0040F178 | `rsqryCartelasRodada` | 04FF | 000B0008 | 0084 | 00418B14 | 0500 | 0040F81C | 05181D30 |
+
+| 0040F1A0 | `rsqryJogadoresBaterLinha` | 0500 | terminal especial | — | 0040F878 | — | 0040EDDC | 0040CBD6 |
 
 A última entrada `0040F1A0` aponta para `rsqryJogadoresBaterLinha` e tem:
 - +00 `00418DBC`
@@ -87,7 +90,7 @@ Nenhum GUID/CLSID/ProgID foi resolvido nesta etapa. A semelhança com identifica
 
 ## 6. Conclusões
 
-1. O conjunto de nomes qry/connection/DataEnvironment integra uma sequência estruturada, não apenas strings soltas.
+1. O conjunto de 19 nomes qry/rssp, além de `DataEnvironment` e `conBingo`, integra uma sequência estruturada, não apenas strings soltas.
 2. Há um formato recorrente de 10 DWORDs em stride `0x28`, com exceções claras em `0040EF48`, `0040F128` e no registro terminal `0040F1A0`.
 3. Os campos de nome, códigos, comprimentos e ponteiros podem agora ser acompanhados individualmente; sua semântica e o comportamento runtime continuam em aberto.
 4. A cadeia `DataEnvironment_Initialize` tem referência em `004180E4`, mas isso não prova chamada.
