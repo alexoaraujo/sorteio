@@ -65,7 +65,7 @@ O Ghidra nomeou a função como `FUN_004d0750` e reportou o corpo:
 - `004D1A5E–004D1A67`
 - `004D1A7D–004D1A83`
 
-O corpo é descontínuo. O último bloco normal termina em `004D1A67 RET`; existe também bloco de tratamento/epílogo em `004D1A7D–004D1A83`. **O limite nominal `004D1A90` usado no script é a fronteira superior de segurança da extração, não uma afirmação de que todos os bytes até ali pertencem ao corpo de função.**
+O corpo é descontínuo. O bloco `004D1A5E–004D1A67` contém chamada a `__vbaFreeStr` e `RET`; há ainda um bloco separado `004D1A7D–004D1A83`, que termina em `INT3` e cuja função semântica não foi estabelecida. **Há uma divergência a resolver:** a auditoria manual AUD-341 havia identificado um epílogo `004D1A77–004D1A7C` com `RET 0x04`, mas esse intervalo não aparece no corpo nem no ASM emitido pelo Ghidra. Não se deve substituir uma evidência pela outra sem inspecionar bytes, limites de bloco e fluxo de exceção. O limite nominal `004D1A90` usado no script é a fronteira superior de segurança da extração, não uma afirmação de que todos os bytes até ali pertencem ao corpo de função.
 
 O arquivo ASM contém as instruções que o Ghidra atribuiu ao corpo da função. Ele não deve ser confundido com uma varredura linear de cada byte do intervalo `004D0750–004D1A90`. Blocos não alcançados pelo fluxo de desassemblagem ou não incluídos no corpo permanecem como questão separada para AUD-359.
 
