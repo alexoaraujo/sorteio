@@ -8,9 +8,14 @@ namespace Sorteio.Frame4D0750;
 public sealed class LegacyVb6Random
 {
     public const uint StateMask = 0x00FF_FFFF;
+    public const uint DefaultInitialState = 0x0005_0000;
     private uint _state;
 
-    public LegacyVb6Random(uint initialState) => _state = initialState;
+    /// <summary>Usa a seed instalada pelo inicializador de contexto MSVBVM60 6.00.9782.</summary>
+    public LegacyVb6Random() : this(DefaultInitialState) { }
+
+    /// <summary>Permite injetar um DWORD explícito para vetores e testes controlados.</summary>
+    public LegacyVb6Random(uint initialState = DefaultInitialState) => _state = initialState;
 
     /// <summary>DWORD bruto observado em [state+4].</summary>
     public uint State => _state;
