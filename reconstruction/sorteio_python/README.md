@@ -29,6 +29,6 @@ O adaptador não inventa tabelas, não faz DML direto e não reimplementa regras
 
 ## Limites
 
-A conexão, a procedure e qualquer gravação não foram executadas nesta auditoria. Os 24 testes e compileall passaram no staging. Validar integração em clone isolado com dados sintéticos. O contrato histórico do VB6 usa driver={SQL SERVER} e configurações lidas por GetSetting/SaveSetting; não foram recuperados host/login/senha nem provada a configuração efetiva em produção.
+A conexão, a procedure e qualquer gravação não foram executadas nesta auditoria. Os 25 testes e compileall passaram no staging. Validar integração em clone isolado com dados sintéticos. O contrato histórico do VB6 usa driver={SQL SERVER} e configurações lidas por GetSetting/SaveSetting; não foram recuperados host/login/senha nem provada a configuração efetiva em produção.
 
 O classificador e o modelo estrutural da sequência são independentes do adaptador de banco. A estrutura do embaralhamento está documentada na AUD-370; a recorrência do RNG e a mistura de Timer estão em AUD-376. A sequência completa ainda depende do estado inicial do contexto/thread.
