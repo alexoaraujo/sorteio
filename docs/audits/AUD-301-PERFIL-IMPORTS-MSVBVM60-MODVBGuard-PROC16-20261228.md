@@ -21,6 +21,7 @@ Continuação das AUD-293/AUD-294. As ocorrências `FF 15 imm32` nas três janel
 | `__vbaStrCat` | 29 |
 | `__vbaHresultCheckObj` | 7 |
 | `__vbaVarCopy` | 6 |
+| ordinal `#601` | 1 |
 | `__vbaFreeStrList` | 5 |
 | `__vbaNew2` | 4 |
 | `__vbaFreeObjList` | 2 |
