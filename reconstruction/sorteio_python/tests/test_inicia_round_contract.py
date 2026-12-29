@@ -3,6 +3,9 @@ import unittest
 from sorteio_frame_4d0750.inicia_round_contract import (
     CONTINUE_INTERRUPTED_SALE,
     START_NEW_ROUND,
+    INITIAL_BYREF_OUTPUT,
+    EXPLICIT_FAILURE_BYREF_OUTPUT,
+    SLOT_7C0_FALSE_EARLY_EXIT_OUTPUT,
     should_enter_existing_round_path,
     should_call_sp_nova_rodada,
 )
