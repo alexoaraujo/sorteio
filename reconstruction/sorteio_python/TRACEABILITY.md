@@ -9,4 +9,8 @@
 | padrão → `TARGET_004D19F6` | VA `004D1868` | Alta | Efeitos do destino não implementados |
 | rejeição de bool/não inteiro/faixa inválida | Decisão de robustez da API Python | Projeto | Não é comportamento alegado do binário |
 
+| inicialização textual de 1..90 | AUD-370, VA 004BC88B–004BC93E | Alta | Vetor interno sem tipo VB6 completo |
+| trocas descendentes | AUD-370, VA 004BC945–004BCB59 | Alta para o padrão de trocas | Mapeamento de rtcRandomNext pendente |
+| incremento e leitura sequencial | AUD-369/AUD-370, VA 004D082D–004D08E5 | Alta | Helpers Variant/COM não simulados |
+
 A validação de entrada Python é uma proteção da nova API, não uma afirmação sobre a validação feita pelo executável original. Slots COM, HRESULT e limpeza de temporários continuam apenas documentados na AUD-360, sem implementação especulativa.
