@@ -16,14 +16,14 @@ As rotinas `Proc_14_0–Proc_14_12` formam uma camada de acesso a dados para pro
 | Procedimento | SQL / stored procedure recuperada | Parâmetros ou campos relacionados |
 |---|---|---|
 | `Proc_14_0` (`004A25E0`) | `Select Rodadas_Pausadas.*, Usuarios.Apelido as UsuPausa From Rodadas_Pausadas left join Usuarios on Usuarios.Cd_Usuario = Rodadas_Pausadas.Cd_UsuPausa Where ID_Rodada = ?` | `ID_Rodada`; Recordset nomeado `rsPausa` |
-| `Proc_14_1` (`004A3230`) | `UPDATE Programacao SET Situacao = ? WHERE Data = ?`; também chama `sp_AtualizaSituacaoProgramacao` | `Situacao`, `Data` |
+| `Proc_14_1` (`004A3230`) | `UPDATE Programacao SET Situacao = ? WHERE Data = ?`; string `sp_AtualizaSituacaoProgramacao` aparece no contexto de guarda/erro, não como CommandText confirmado | `Situacao`, `Data` |
 | `Proc_14_2` (`004A3EE0`) | `sp_FinalizaRodada` | `ID_Rodada` |
 | `Proc_14_3` (`004A4860`) | `sp_AtuInfoRodada_Config` (referenciada em dois pontos) | `Cd_Rodada`, `Data`, `ID_Programacao`, `Id_Programacao` |
-| `Proc_14_4` (`004A5D70`) | `sp_CompraCartelas`; `sp_EfetivaCompraCartelas` | `Cd_Jogador`, `Qt`, `Fl_VendaAntecipada`, `Fl_ProcessandoPreReserva` |
+| `Proc_14_4` (`004A5D70`) | CommandText confirmado: `sp_EfetivaCompraCartelas`; `sp_CompraCartelas` aparece no contexto de guarda/erro | `Cd_Jogador`, `Qt`, `Fl_VendaAntecipada`, `Fl_ProcessandoPreReserva` |
 | `Proc_14_5` (`004A7190`) | SELECT TOP 8 de `Programacao`, com joins em `DescTipoRodada` e `DescSituacaoProgramacao`, filtro de data futura e ordenação por `Data` | `ID_Programacao`, `Data`, `TipoRodada`, `Cd_Rodada`, `Vl_Linha`, `Vl_Bingo`, flags de venda e `Situacao` |
 | `Proc_14_6` (`004A7BA0`) | `Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt` | `ID_Rodada`; saída `StatusRodada`, `Dt` |
 | `Proc_14_7` (`004A8C20`) | `Select Count(Distinct Cd_Jogador) as Qt From Cartelas Where Not Cd_Jogador is Null` | contagem distinta de `Cd_Jogador`; Recordset `rsQtJogadorRodada` |
-| `Proc_14_8` (`004A9530`) | `Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?`; também chama `sp_AtuStatusRodada` | `StatusRodada`, `Fl_Interrompida`, `ID_Rodada` |
+| `Proc_14_8` (`004A9530`) | `Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?`; string `sp_AtuStatusRodada` aparece no contexto de guarda/erro, não como CommandText confirmado | `StatusRodada`, `Fl_Interrompida`, `ID_Rodada` |
 | `Proc_14_9` (`004AA570`) | `sp_InterrompeRodada` | `ID_Rodada` |
 | `Proc_14_10` (`004AAF50`) | `sp_RestartaVendaRodada` | `ID_Rodada` |
 | `Proc_14_11` (`004AB930`) | `sp_AtuTempoRodada` | `ID_Rodada` |
@@ -80,19 +80,18 @@ ORDER BY ID_Rodada DESC
 
 ## 4. Stored procedures encontradas
 
-Os seguintes nomes aparecem como CommandText nos procedimentos indicados:
+As seguintes stored procedures estão confirmadas por `Command15.put_CommandText` combinado com `CommandType=adCmdStoredProc`:
 
-- `sp_AtualizaSituacaoProgramacao`;
-- `sp_FinalizaRodada`;
-- `sp_AtuInfoRodada_Config`;
-- `sp_CompraCartelas`;
-- `sp_EfetivaCompraCartelas`;
-- `sp_AtuStatusRodada`;
-- `sp_InterrompeRodada`;
-- `sp_RestartaVendaRodada`;
-- `sp_AtuTempoRodada`.
+- `Proc_14_2`: `sp_FinalizaRodada`;
+- `Proc_14_3`: `sp_AtuInfoRodada_Config`;
+- `Proc_14_4`: `sp_EfetivaCompraCartelas`;
+- `Proc_14_9`: `sp_InterrompeRodada`;
+- `Proc_14_10`: `sp_RestartaVendaRodada`;
+- `Proc_14_11`: `sp_AtuTempoRodada`.
 
-A nomenclatura sugere rotinas de atualização de situação da programação, finalização/estado/tempo da rodada e compra/efetivação de cartelas. Isso descreve a intenção nominal, não a lógica interna ou o efeito real no banco. As definições SQL dessas stored procedures precisam ser obtidas do banco/esquema correspondente para auditoria completa.
+As strings `sp_AtualizaSituacaoProgramacao` (Proc_14_1), `sp_CompraCartelas` (Proc_14_4) e `sp_AtuStatusRodada` (Proc_14_8) são usadas em contexto/guarda de erro e não foram confirmadas como CommandText executado. Para `Proc_14_1` e `Proc_14_8`, o CommandText comprovado é SQL textual e o CommandType é `adCmdText`; para `Proc_14_4`, o CommandText comprovado é `sp_EfetivaCompraCartelas` com `adCmdStoredProc`.
+
+A nomenclatura das procedures confirmadas sugere operações de finalização/estado/tempo da rodada e efetivação de cartelas. Isso descreve a intenção nominal, não a lógica interna ou o efeito real no banco. As definições SQL dessas stored procedures precisam ser obtidas do banco/esquema correspondente para auditoria completa.
 
 
 
