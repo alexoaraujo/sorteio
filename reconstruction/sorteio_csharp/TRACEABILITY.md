@@ -8,9 +8,9 @@ Projeto .NET 8 independente para documentar e reproduzir somente a classificaç�
 dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj -- --self-test
 ```
 
-O modo `--self-test` cobre os valores 3, 4, 5 e casos padrão, inclusive `uint.MaxValue`. A execução/build deste projeto ainda não foi realizada nesta etapa; o código foi preparado para validação posterior.
+O modo `--self-test` cobre os valores 3, 4, 5, casos padrão, conversões VB6 e invariantes do vetor de 90 bolas. O build anterior do classificador foi aprovado; a unidade `LegacyBallSequence` foi adicionada após aquela execução e aguarda build/self-test no staging.
 
-## Mapeamento confirmado
+## Sequência de bolas (AUD-370)\n\n`LegacyBallSequence` inicializa os textos `1..90`, aplica trocas descendentes com índice injetado e avança o contador antes de ler o próximo slot. O seletor injetado é uma fronteira de teste, não uma implementação do RNG VB6.\n\n## Mapeamento confirmado
 
 | DWORD | Destino VA |
 |---:|---:|
