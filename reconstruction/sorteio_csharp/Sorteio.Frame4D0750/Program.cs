@@ -52,6 +52,8 @@ if (args.Length == 1 && args[0] == "--self-test")
     }
 
     var vb6Rng = new LegacyVb6Random();
+    if (vb6Rng.State != LegacyVb6Random.DefaultInitialState || vb6Rng.State != 0x00050000)
+        throw new InvalidOperationException("Seed padrão do contexto VB6 incorreta.");
     uint[] expectedStates = { 0x00B49EC3, 0x00888E7A, 0x00945B55, 0x004A20C4, 0x004D4C77,
         0x00C6555E, 0x000396A9, 0x00C2BEC8, 0x00D0826B, 0x00B58382 };
     float[] expectedValues = { 0.7055475f, 0.5334240f, 0.5795186f, 0.2895625f, 0.3019480f,
