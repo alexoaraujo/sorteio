@@ -58,3 +58,9 @@ Logo, o epílogo manual correto é `004D1A78–004D1A7C`, não `004D1A77–004D1
 ## Resultado
 
 AUD-359 corrige o endereço do epílogo `RET 0x04` e demonstra que `004D17F0–004D19F5` não deve continuar rotulado simplesmente como dados não interpretados. A classificação estrutural permanece **em aberto**. Nenhuma alteração foi feita em `main`.
+
+## 5. Nota de publicação e integridade de branches
+
+Durante a publicação dos scripts, a criação de `Frame4D0750DecodeTail.java` foi inicialmente enviada por engano para `main`. O arquivo foi removido em seguida por um commit corretivo (`3cecf857b7163cde65c24f44a4db1f57159f9dd7`); a leitura da árvore de `main` não mostra esse arquivo e o diff atual `main...main` é vazio. **A árvore foi restaurada quanto a esse arquivo, mas o histórico de `main` recebeu dois commits (adição e remoção)**. Portanto, não afirmar que o histórico de `main` permaneceu intocado.
+
+O compare atual entre `main` e `docs/aud-242-form-descriptor-20261228` retorna `diverged`, branch de auditoria 192 commits à frente e 2 atrás. Nenhum merge, reset, force-push ou promoção foi realizado. A divergência foi preservada deliberadamente para não reescrever o histórico remoto sem autorização.
