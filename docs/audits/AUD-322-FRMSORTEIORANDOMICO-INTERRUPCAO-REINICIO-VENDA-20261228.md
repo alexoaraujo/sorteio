@@ -16,7 +16,10 @@ Strings referenciadas:
 - `CancelarRodada` (VA `00420480`).
 
 CALL rel32:
+- `004B0D68` → `Rotinas.Proc_14_1` (`004A3230`), com `Situacao=6` (`adTinyInt`) e a data passada por referência; o wrapper executa `UPDATE Programacao SET Situacao = ? WHERE Data = ?`;
 - `004B0D9A` → `Rotinas.Proc_14_9` (`004AA570`), cujo CommandText é `sp_InterrompeRodada` e cujo parâmetro é `ID_Rodada` `adInteger` de entrada (AUD-315/316).
+
+A ordem observada é atualização da situação para `6` e, em seguida, chamada de `sp_InterrompeRodada`.
 
 A combinação de confirmação explícita, mensagem de interrupção e chamada ao wrapper `sp_InterrompeRodada` sustenta a classificação desta rotina como fluxo de interrupção da rodada. O token `CancelarRodada` não foi confirmado como CommandText.
 
