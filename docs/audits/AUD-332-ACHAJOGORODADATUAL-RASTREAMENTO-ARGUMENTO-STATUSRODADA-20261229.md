@@ -32,6 +32,20 @@ A ordem dos argumentos do wrapper confirma:
 
 O valor de `StatusRodada` é copiado de `AX` após a chamada indireta em `0040127C`, recebendo como entrada o endereço da Variant local `[ebp-0x68]`. Isso estreita a origem imediata do argumento, mas não identifica ainda a semântica do valor retornado por essa rotina auxiliar nem a origem/atribuição anterior da Variant.
 
+
+
+## 1.1. Resolução da chamada auxiliar e origem imediata de AX
+
+A tabela de imports PE resolve o slot `0040127C` como `MSVBVM60.DLL!__vbaI2Var`. Portanto, não é uma função de negócio nem uma leitura de banco: é o helper VB6 de conversão de inteiro de 16 bits para Variant.
+
+Imediatamente antes do helper, a rotina chama um método virtual no objeto/interface guardado em `[ebp-0xE8]`, usando o slot de vtable `+0x34`. O retorno EAX é preservado em local temporário e o valor de 16 bits é então convertido em Variant por `__vbaI2Var`. O valor AX é copiado para `[ebp-0xCC]), que é o argumento `StatusRodada` do UPDATE.
+
+Assim, a cadeia demonstrada é:
+
+`método COM virtual [interface+0x34] → retorno inteiro 16-bit → __vbaI2Var → [ebp-0xCC] → parâmetro StatusRodada`.
+
+O objeto/interface e a semântica do método virtual ainda não foram identificados. Não é correto rotular seu retorno como um estado específico sem resolver essa interface e o método.
+
 ## 2. Consulta posterior de StatusRodada
 
 A mesma função contém uma referência independente ao SQL textual:
