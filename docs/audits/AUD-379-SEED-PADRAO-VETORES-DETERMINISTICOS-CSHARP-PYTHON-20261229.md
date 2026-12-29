@@ -50,9 +50,10 @@ O prefixo da sequência é um vetor derivado da recorrência, conversão Single,
 
 ## 4. Validação pendente
 
-As alterações foram gravadas na branch isolada. Ainda é necessário sincronizar o staging remoto e executar:
-- Python: compileall e unittest discover;
-- C#: dotnet build --configuration Release e --self-test.
+As alterações foram sincronizadas ao staging remoto e validadas:
+- Python: compileall concluído e unittest discover — 25 testes aprovados.
+- C#: dotnet build --configuration Release — 0 warnings, 0 errors; self-test — sucesso (6 casos de classificação, conversões VB6, mapeamento RNG Single, LCG e sequência de 90 bolas).
+- O staging possui runtime .NET 10, enquanto o projeto tem target net8.0; o self-test foi executado com DOTNET_ROLL_FORWARD=Major. Isso valida o assembly e o comportamento do self-test no runtime disponível, mas não substitui uma execução em runtime nativo .NET 8.
 
 Não executar o EXE legado ou a DLL, não conectar banco, não executar SQL/DML e não promover/mesclar para main.
 
