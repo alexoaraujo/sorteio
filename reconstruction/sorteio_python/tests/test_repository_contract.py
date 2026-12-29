@@ -1,6 +1,7 @@
 import unittest
 
 from sorteio_frame_4d0750.repository import CALL_SQL, SorteioRepository
+from sorteio_frame_4d0750.vb6_compat import to_vb6_boolean, to_vb6_i2
 
 
 class RepositoryContractTests(unittest.TestCase):
@@ -11,6 +12,19 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("@FimRodada = @FimRodada OUTPUT", CALL_SQL)
         self.assertNotIn("INSERT INTO", CALL_SQL.upper())
         self.assertNotIn("UPDATE ", CALL_SQL.upper())
+
+    def test_vb6_i2_conversion_range(self):
+        self.assertEqual(to_vb6_i2(32767), 32767)
+        self.assertEqual(to_vb6_i2(-32768), -32768)
+        with self.assertRaises(OverflowError):
+            to_vb6_i2(32768)
+        with self.assertRaises(OverflowError):
+            to_vb6_i2(-32769)
+
+    def test_vb6_boolean_conversion(self):
+        self.assertFalse(to_vb6_boolean(0))
+        self.assertTrue(to_vb6_boolean(-1))
+        self.assertTrue(to_vb6_boolean(1))
 
     def test_connection_string_required(self):
         with self.assertRaises(ValueError):
