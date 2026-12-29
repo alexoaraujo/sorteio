@@ -1,10 +1,10 @@
 # Reconstrução parcial de Sorteio.exe — frame 004D0750
 
-Este diretório inicia uma reconstrução de código-fonte baseada em evidência estática do executável original. **Não é o código-fonte original recuperado**, não é ainda uma reimplementação funcional e não deve ser compilado para substituir o aplicativo.
+Este diretório contém uma reconstrução incremental de código-fonte baseada em evidência estática do executável original. **Não é o código-fonte original recuperado**, não é ainda uma reimplementação funcional e não deve substituir o aplicativo.
 
-## Estado da reconstrução
+## Estado atual
 
-A primeira unidade implementa somente a classificação do valor de controle observado no endereço `004D1845`. O valor é carregado de `[EBP-0x19C]` (cópia local em `[EBP-0x19C]) / `[EBP-0x19C]` não recebe aqui um significado de negócio) e comparado com os literais 3, 4 e 5:
+A unidade C implementa somente a classificação do valor de controle observado em `004D1845–004D1868`. O valor DWORD é comparado com 3, 4 e 5:
 
 | Valor | Destino observado |
 |---:|---|
@@ -13,22 +13,30 @@ A primeira unidade implementa somente a classificação do valor de controle obs
 | 5 | `004D19E7` |
 | outro | `004D19F6` |
 
-A função C em `src/frame_4d0750_dispatch.c` modela apenas essa decisão. O rótulo `UNKNOWN` não presume o que cada ramo faz.
+O valor vem de uma variável local associada ao frame, mas sua semântica de negócio não está estabelecida. A função C não modela os efeitos dos blocos de destino.
+
+A AUD-360 avançou a decodificação do ramo 3: são observadas chamadas por slots `+0x1C` e `+0x44`, tratamento de retorno, limpeza de dois temporários de objeto e liberação de quatro estruturas de argumento. Os contratos e tipos permanecem desconhecidos. Por isso, esses efeitos ainda não foram convertidos em chamadas C especulativas.
+
+## Estrutura
+
+- `include/frame_4d0750_dispatch.h`: enumeração neutra e protótipo.
+- `src/frame_4d0750_dispatch.c`: classificação do DWORD, diretamente reproduzida das comparações.
+- `TRACEABILITY.md`: ligação entre código, endereços e limites de evidência.
 
 ## Convenções
 
 - `recovered`: comportamento diretamente sustentado por bytes/instruções.
-- `inferred`: hipótese ainda não confirmada; deve ser marcada e justificada.
+- `inferred`: hipótese ainda não confirmada, sempre identificada como tal.
 - `unknown`: sem contrato ou semântica comprovada.
-- Endereços VA referem-se à imagem com base `0x00400000`.
-- Offsets COM/vtable, campos de objetos e chamadas IAT permanecem sem nomes sem contrato independente.
+- Endereços VA usam image base `0x00400000`.
+- Offsets COM/vtable, campos de objetos e chamadas IAT não recebem nomes sem contrato independente.
 
-## Próximos passos
+## Próximas etapas
 
-1. Completar a decodificação dos destinos `004D192F`, `004D1939`, `004D19D6` e `004D19E7`.
-2. Reconstruir o grafo de fluxo e os caminhos de limpeza/erro.
-3. Resolver os produtores e consumidores das variáveis locais antes de criar tipos de domínio.
-4. Adicionar testes apenas para comportamento já comprovado.
-5. Preservar rastreabilidade: cada trecho C deve apontar para endereço e artefato ASM/Ghidra.
+1. Identificar os contratos dos slots `+0x1C` e `+0x44` e dos helpers IAT ainda desconhecidos.
+2. Resolver os tipos das quatro estruturas preparadas em `004D1890–004D18C4`.
+3. Decodificar os blocos de saída/erro próximos de `004D1A68`.
+4. Ampliar o código C apenas quando a semântica estiver comprovada.
+5. Adicionar testes apenas para comportamento reconstruído com evidência suficiente.
 
-A análise permanece estática. Não executar o binário, não acessar banco, não registrar/carregar ActiveX e não promover alterações para `main`.
+Análise estática somente: não executar o binário, acessar banco, registrar/carregar ActiveX, ou promover alterações para `main`.
