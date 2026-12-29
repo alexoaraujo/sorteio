@@ -75,3 +75,24 @@ A coexistência dos fragmentos SQL-like e da chamada ao módulo RotinasSQL não 
 ## 7. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — extensão correta da estrutura de saída
+
+A inspeção da sequência final em `0048384C` foi estendida e identificou uma quarta gravação, omitida na primeira leitura:
+
+```text
+8B 55 08
+8B 45 D0
+89 02
+8B 4D D4
+89 4A 04
+8B 45 D8
+89 42 08
+8B 4D DC
+89 4A 0C
+```
+
+Logo, `RotinasSQL.Proc_3_1` grava **quatro DWORDs** no endereço recebido em `[EBP+08]`, nos offsets `+00`, `+04`, `+08` e `+0C`, provenientes dos locais `[EBP-30]`, `[EBP-2C]`, `[EBP-28]` e `[EBP-24]`. A afirmação anterior de “pelo menos três DWORDs” é substituída por esta delimitação de quatro gravações observadas (16 bytes).
+
+Os tipos e significados dos quatro campos continuam desconhecidos. A correção não altera a conclusão de que o argumento do chamador é um ponteiro para estrutura de saída, não um ponteiro direto para o texto SQL-like.
