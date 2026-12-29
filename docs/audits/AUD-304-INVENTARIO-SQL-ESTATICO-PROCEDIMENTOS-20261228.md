@@ -89,3 +89,8 @@ A ausência de referência DWORD direta não demonstra que as strings sejam órf
 ## 7. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — chamadas ADO de execução confirmadas (AUD-307)
+
+A análise das interfaces COM confirma que os fragmentos SQL em `frmSorteioRandomico.Proc_15_35` são seguidos por duas chamadas estáticas a `Connection15.Execute` (offset vtable `0x40`). Em `Proc_15_40`, o fluxo usa ADO Recordset/Fields e Command/Parameters, incluindo `Command15.Execute`. Portanto, a limitação anterior deve ser lida como: as strings, isoladamente, não provam execução; a análise de chamadas ADO demonstra que o código contém invocações dos métodos de execução. Não prova que o programa foi executado ou que o banco aceitou as operações.
