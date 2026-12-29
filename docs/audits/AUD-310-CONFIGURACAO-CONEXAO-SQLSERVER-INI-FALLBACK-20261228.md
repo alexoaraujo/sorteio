@@ -49,7 +49,7 @@ O código verifica se alguns valores lidos estão vazios e então copia defaults
 |---|---|---|
 | usuário `004DC0B8` | `sa` | string `0041B6B4`, referência em `004861C1` |
 | servidor `004DC0B0` | `sqlBINGO` | string `0041B8EC`, referência em `00486312` |
-| banco `004DC0B4` | `dbBINGO` | string `0041BA10`, referência em `004863C?` |
+| banco `004DC0B4` | `dbBINGO` | string `0041BA10`, referência em `004863D3` |
 
 As strings `servSQL` (`0041B6D8`) e `dbMETA` (`0041B708`) também existem no pool, mas não apresentaram referência DWORD direta no arquivo inteiro. Não são tratadas como defaults ativos.
 
@@ -77,10 +77,10 @@ O valor de `<senha>` não foi recuperado nem reproduzido. A presença do fragmen
 ## 5. Provider e abertura ADO
 
 Em `Rotinas.Proc_14_13_4ACC40`:
-- `004ACD46`: chamada virtual `Connection15.put_Provider` (offset `0x84`), com BSTR `SQLOLEDB` em `0041DEB0`;
-- `004ACD67`: chamada virtual `Connection15.put_ConnectionString` (offset `0x24`), recebendo o valor de `004DC0AC`;
-- `004ACD??`: chamada `Connection15.Open` (offset `0x50`), com argumentos opcionais vazios e opções `-1`;
-- em seguida, `Connection15.get_State` (offset `0x88`).
+- `004ACD17`: chamada virtual `Connection15.put_Provider` (offset `0x84`), com BSTR `SQLOLEDB` em `0041DEB0`;
+- `004ACD7B`: chamada virtual `Connection15.put_ConnectionString` (offset `0x24`), recebendo o valor de `004DC0AC`;
+- `004ACDE3`: chamada virtual `Connection15.Open` (offset `0x50`) (offset `0x50`), com argumentos opcionais vazios e opções `-1`;
+- em seguida, `Connection15.get_State` (offset `0x88`) no site `004ACE41`, com verificação HRESULT em `004ACE70`.
 
 Isso liga a string construída em `basRotinasBingo.Proc_5_0` à inicialização da conexão ADO documentada na AUD-309.
 
