@@ -1,0 +1,38 @@
+import unittest
+
+from sorteio_frame_4d0750.inicia_round_contract import (
+    CONTINUE_INTERRUPTED_SALE,
+    START_NEW_ROUND,
+    should_enter_existing_round_path,
+)
+
+
+class IniciaRoundContractTests(unittest.TestCase):
+    def test_dialog_arguments_are_signed_words(self):
+        self.assertEqual(CONTINUE_INTERRUPTED_SALE, -1)
+        self.assertEqual(START_NEW_ROUND, 0)
+
+    def test_zero_arg_c_and_same_round_enters_existing_round_path(self):
+        self.assertTrue(should_enter_existing_round_path(0, 42, 42))
+
+    def test_minus_one_arg_c_suppresses_existing_round_path(self):
+        self.assertFalse(should_enter_existing_round_path(-1, 42, 42))
+
+    def test_different_round_id_suppresses_existing_round_path(self):
+        self.assertFalse(should_enter_existing_round_path(0, 42, 43))
+        self.assertFalse(should_enter_existing_round_path(-1, 42, 43))
+
+    def test_word_bitwise_not_semantics_for_other_values(self):
+        # Not is a 16-bit bitwise operation, not logical negation.
+        self.assertTrue(should_enter_existing_round_path(1, 42, 42))
+        self.assertFalse(should_enter_existing_round_path(-32768, 42, 42))
+
+    def test_rejects_non_word_input(self):
+        with self.assertRaises(TypeError):
+            should_enter_existing_round_path(True, 42, 42)
+        with self.assertRaises(ValueError):
+            should_enter_existing_round_path(32768, 42, 42)
+
+
+if __name__ == "__main__":
+    unittest.main()
