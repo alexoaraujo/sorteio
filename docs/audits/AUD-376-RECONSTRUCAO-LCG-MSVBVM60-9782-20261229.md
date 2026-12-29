@@ -61,7 +61,7 @@ O helper 0x660DC299:
 3. obtém o estado por 0x660DD32D;
 4. mistura os bits do Single do timer no DWORD [state+4].
 
-A rotina 0x660DBD1E lê quatro WORDs de uma estrutura de 20 bytes:
+A resolução da tabela de imports PE identifica o IAT VA 0x66001100 como KERNEL32.dll!GetLocalTime. Portanto, a rotina 0x660DBD1E lê a estrutura SYSTEMTIME preenchida por GetLocalTime e consome quatro WORDs:
 - [EBP-0x0C]: horas;
 - [EBP-0x0A]: minutos;
 - [EBP-0x08]: segundos;
@@ -78,9 +78,9 @@ Isso substitui os 16 bits centrais do estado e preserva os bytes superior e infe
 
 ## 5. Localização do estado
 
-O accessor 0x660DD32D consulta um contexto associado ao índice global em 0x6610EE7C, lê o membro +0x24 desse contexto e, quando presente, obtém o campo +0x2C do objeto de estado. O campo usado pela rotina de RNG é [state+4].
+O IAT VA 0x660010B8 resolve para KERNEL32.dll!TlsGetValue. O accessor 0x660DD32D empilha o índice TLS global em 0x6610EE7C, chama TlsGetValue, lê o membro +0x24 do contexto retornado e, quando presente, chama 0x660EA889 para obter o membro +0x2C do objeto de estado. A função 0x660EA889 retorna [objeto+0x2C]. O campo usado pela rotina de RNG é [state+4].
 
-A cadeia é compatível com armazenamento de estado por contexto/thread, mas o contrato completo de inicialização, alocação e vida útil do objeto ainda precisa ser reconstruído. Não afirmar que o campo é um global de processo simples.
+A identificação de TlsGetValue confirma que o contexto é recuperado por armazenamento local de thread. AUD-378 fecha a cadeia de alocação/publicação do objeto e prova que o campo +4 inicializado no construtor é o mesmo campo consumido pelo RNG.
 
 ## 6. O que já está fechado e o que permanece aberto
 
@@ -90,13 +90,14 @@ A cadeia é compatível com armazenamento de estado por contexto/thread, mas o c
 - Rnd sem argumento avança a sequência;
 - recorrência LCG de 24 bits e escala 2^-24;
 - fórmula de mistura do valor Timer convertido para Single;
-- localização do estado por cadeia de contexto.
+- GetLocalTime como origem da estrutura SYSTEMTIME;
+- TlsGetValue como recuperação do contexto por TLS;
+- localização e seed inicial do estado por cadeia de contexto (AUD-378).
 
 **Pendente antes de prometer equivalência de sequência completa:**
 - origem/valor inicial dos bytes preservados do estado;
 - criação e inicialização inicial do objeto [contexto+0x24]/[objeto+0x2C];
-- confirmação do contrato do ponteiro de função em 0x66001100 e do layout da estrutura temporal, embora os campos e a fórmula aritmética sejam coerentes com hora/minuto/segundo/milissegundo;
-- comparação controlada de vetores de teste contra uma implementação independente da mesma DLL, sem executar o binário legado.
+- comparação dinâmica contra o runtime original permanece fora do escopo de segurança; vetores estáticos reproduzíveis estão documentados em AUD-379.
 
 A implementação C#/Python não foi alterada nesta etapa: a recorrência já está identificada, mas a inicialização integral do estado ainda não.
 
