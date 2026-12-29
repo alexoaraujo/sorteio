@@ -3,14 +3,15 @@
 Projeto .NET 8 com:
 - classificador parcial do despacho DWORD do frame VA 0x004D0750;
 - adaptador tipado Microsoft.Data.SqlClient para a procedure real dbo.sp_SORTEIO;
-- modelo estrutural `LegacyBallSequence` para vetor textual 1..90, trocas descendentes e avanço de `QtBolaSorteada` com seletor de índice injetado;
+- modelo `LegacyBallSequence` para vetor textual 1..90 e trocas descendentes;
+- `LegacyVb6Random`, com recorrência LCG de 24 bits e mistura de Timer reconstruídas de MSVBVM60 6.00.9782; o estado inicial do contexto é explícito e ainda não é inferido.
 - CLI que exige confirmação explícita para a operação de escrita.
 
 ## Classificador
 
     dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj -- --self-test
 
-O modo --self-test cobre o classificador DWORD, conversões VB6 e invariantes estruturais do vetor de 90 bolas. A parte de vetor/embaralhamento usa seletor de índice injetado; não emula `rtcRandomNext`. O build/self-test anteriores do classificador passaram; a nova unidade de sequência ainda aguarda execução no staging. O dispositivo tem SDK/runtime .NET 10, mas não runtime .NET 8; as validações anteriores usaram `DOTNET_ROLL_FORWARD=Major`. O target permanece net8.0.
+O modo --self-test cobre o classificador DWORD, conversões VB6, mapeamento `Fix(i*r)+1`, recorrência LCG e permutação de 90 bolas. Build Release e self-test passaram no staging com 0 avisos/erros. O dispositivo tem runtime .NET 10, sem runtime .NET 8; o self-test foi executado com `DOTNET_ROLL_FORWARD=Major`. O target permanece net8.0.
 
 ## Integração SQL protegida
 
@@ -24,4 +25,4 @@ O adaptador preserva as regras no SQL Server, usa parâmetros tipados conforme a
 
 ## Limites
 
-Nenhuma conexão nem execução SQL foi realizada. O adaptador é uma primeira fatia operacional, não equivalência integral ao VB6. O significado dos slots COM do frame 004D0750 e a reprodução bit a bit de `Rnd`/`Randomize` permanecem em aberto. A sequência foi reconstruída estruturalmente a partir da AUD-370, mas o mapeamento numérico do RNG legado ainda não está fechado. Validar em clone isolado com dados sintéticos.
+Nenhuma conexão nem execução SQL foi realizada. O adaptador é uma primeira fatia operacional, não equivalência integral ao VB6. A recorrência e a mistura de Timer do runtime 6.00.9782 estão implementadas, mas o estado inicial do contexto/thread ainda é explícito; não declarar equivalência de sequência completa até fechar a inicialização do objeto de estado. Os slots COM do frame 004D0750 continuam sem contrato independente. Validar em clone isolado com dados sintéticos.
