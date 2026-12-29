@@ -1,4 +1,6 @@
+using System.Globalization;
 using Sorteio.Frame4D0750;
+using Sorteio.Frame4D0750.Database;
 
 if (args.Length == 1 && args[0] == "--self-test")
 {
@@ -24,5 +26,23 @@ if (args.Length == 1 && args[0] == "--self-test")
     return;
 }
 
-Console.WriteLine("Sorteio — reconstrução parcial do frame 004D0750");
-Console.WriteLine("Execute com --self-test para validar a tabela de despacho.");
+if (args.Length == 5 && args[0] == "--sorteio" && args[4] == "--confirm-write")
+{
+    var connectionString = Environment.GetEnvironmentVariable("SORTEIO_SQLSERVER_CONNECTION_STRING");
+    if (string.IsNullOrWhiteSpace(connectionString))
+        throw new InvalidOperationException("Defina SORTEIO_SQLSERVER_CONNECTION_STRING.");
+
+    var idRodada = int.Parse(args[1], CultureInfo.InvariantCulture);
+    var bola = byte.Parse(args[2], CultureInfo.InvariantCulture);
+    var cancelar = int.Parse(args[3], CultureInfo.InvariantCulture);
+
+    var repository = new SorteioRepository(connectionString);
+    var result = await repository.RegisterBallAsync(idRodada, bola, cancelar);
+    Console.WriteLine($"Cd_Jogada={result.CdJogada}; Qt_JogadoresParaBater={result.QtJogadoresParaBater}; FimRodada={result.FimRodada}; Cartela={result.Cartela}");
+    return;
+}
+
+Console.WriteLine("Sorteio — reconstrução incremental com adaptador dbBingo.");
+Console.WriteLine("Classificador: --self-test");
+Console.WriteLine("Operação SQL (grava): --sorteio <id-rodada> <bola-0-255> <cancelar-0-ou-1> --confirm-write");
+Console.WriteLine("A operação SQL exige SORTEIO_SQLSERVER_CONNECTION_STRING e confirmação explícita.");
