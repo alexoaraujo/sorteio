@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sorteio-frame-4d0750"
-version = "0.1.0"
-description = "Reconstrução parcial e rastreável do despacho do frame 004D0750"
+version = "0.2.0"
+description = "Reconstrução incremental e rastreável do Sorteio com adaptador SQL Server"
 requires-python = ">=3.10"
+dependencies = ["pyodbc>=5.2,<6"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
