@@ -67,7 +67,11 @@ class LegacyVb6Random:
         return _to_single(self._state * SINGLE_SCALE)
 
     def create_shuffled_ball_sequence(self):
-        """Usa o RNG reconstruído para as 90 trocas descendentes."""
+        """Usa o RNG atual nas 90 trocas descendentes.
+
+        Para reproduzir SortearTodasBolas, aplique randomize_from_time_of_day
+        com o Timer capturado antes de criar a sequência.
+        """
         from .ball_sequence import LegacyBallSequence, map_random_single_to_one_based_index
 
         return LegacyBallSequence.create(
