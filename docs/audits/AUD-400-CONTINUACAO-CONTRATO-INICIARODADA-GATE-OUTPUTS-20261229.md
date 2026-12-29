@@ -27,7 +27,7 @@ Python inicia_round_contract.py contém função equivalente e as mesmas constan
 
 Isto é uma projeção dos pontos de controle comprovados, não uma implementação completa de todos os caminhos de IniciaRodada. Os outros caminhos de erro/Resume permanecem sem modelagem. O slot +7C0 não recebe nome ou significado de negócio. A semântica completa de Variant/Null continua limitada pela evidência estática disponível.
 
-As novas verificações ainda não foram executadas após as alterações. A tentativa anterior de reexecução remota da suíte Python falhou no transporte do serviço; não declarar aprovação. O self-test C# também não foi executado nesta etapa.
+Na revisão de leitura posterior, foi corrigido um import ausente das constantes ByRef no módulo de testes Python e foram adicionados casos explícitos para ShouldCallSpNovaRodada, incluindo rejeição de tipos inválidos. Essa correção foi confirmada por leitura do arquivo no GitHub. As novas verificações ainda não foram executadas após as alterações. A tentativa anterior de reexecução remota da suíte Python falhou no transporte do serviço; não declarar aprovação. O self-test C# também não foi executado nesta etapa.
 
 ## Segurança e escopo
 
