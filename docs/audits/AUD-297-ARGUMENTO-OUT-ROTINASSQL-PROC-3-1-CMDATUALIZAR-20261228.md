@@ -96,3 +96,8 @@ A inspeção da sequência final em `0048384C` foi estendida e identificou uma q
 Logo, `RotinasSQL.Proc_3_1` grava **quatro DWORDs** no endereço recebido em `[EBP+08]`, nos offsets `+00`, `+04`, `+08` e `+0C`, provenientes dos locais `[EBP-30]`, `[EBP-2C]`, `[EBP-28]` e `[EBP-24]`. A afirmação anterior de “pelo menos três DWORDs” é substituída por esta delimitação de quatro gravações observadas (16 bytes).
 
 Os tipos e significados dos quatro campos continuam desconhecidos. A correção não altera a conclusão de que o argumento do chamador é um ponteiro para estrutura de saída, não um ponteiro direto para o texto SQL-like.
+
+
+## Errata — destinos indiretos da Proc_3_1 (AUD-300)
+
+Os slots indiretos usados por `RotinasSQL.Proc_3_1` são entradas da IAT de `MSVBVM60.DLL`, e não destinos sem resolução. Em particular, `004010A8` é `__vbaHresultCheckObj`. A semântica dos demais slots e o significado do identificador em `004188D4` devem ser interpretados no contexto de seus argumentos; a presença de um GUID-like não prova criação de objeto ou interface específica.
