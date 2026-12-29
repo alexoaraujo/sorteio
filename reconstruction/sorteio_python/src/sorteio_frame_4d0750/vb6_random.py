@@ -9,6 +9,7 @@ import math
 import struct
 
 STATE_MASK = 0x00FFFFFF
+DEFAULT_INITIAL_STATE = 0x00050000
 STATE_MULTIPLIER_NEGATIVE = 0x0002BC03
 STATE_INCREMENT_NEGATIVE = 0xFFC39EC3
 SINGLE_SCALE = 1.0 / 16_777_216.0
@@ -24,7 +25,7 @@ def _to_single(value: float) -> float:
 class LegacyVb6Random:
     """LCG de 24 bits observado nos exports rtcRandomNext/rtcRandomize."""
 
-    def __init__(self, initial_state: int) -> None:
+    def __init__(self, initial_state: int = DEFAULT_INITIAL_STATE) -> None:
         if isinstance(initial_state, bool) or not isinstance(initial_state, int):
             raise TypeError("initial_state deve ser int")
         if not 0 <= initial_state <= 0xFFFFFFFF:
