@@ -8,6 +8,22 @@ class AdoInventoryTests(unittest.TestCase):
     def test_inventory_contains_ten_recovered_commands(self):
         self.assertEqual(len(ADO_COMMANDS), 10)
 
+    def test_sp_sorteio_matches_recovered_vb6_binder_contract(self):
+        command = get_command("sp_SORTEIO")
+        self.assertEqual(command.binder_va, "0x0049EF10")
+        self.assertEqual(
+            [(p.name, p.ado_type, p.direction, p.size) for p in command.parameters],
+            [
+                ("ID_Rodada", "adInteger", Direction.INPUT, 0),
+                ("BolaSorteada", "adUnsignedTinyInt", Direction.INPUT, 0),
+                ("Fl_Cancelar", "adInteger", Direction.INPUT, 0),
+                ("Cd_Jogada", "adInteger", Direction.OUTPUT, 0),
+                ("Qt_JogadoresParaBater", "adInteger", Direction.OUTPUT, 0),
+                ("Cartela", "adVarChar", Direction.OUTPUT, 255),
+                ("FimRodada", "adInteger", Direction.OUTPUT, 0),
+            ],
+        )
+
     def test_inline_programming_update_is_adcmdtext(self):
         command = get_command("UPDATE Programacao SET Situacao = ? WHERE Data = ?")
         self.assertEqual(command.command_type, 1)
