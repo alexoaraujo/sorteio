@@ -23,4 +23,4 @@ A validação de entrada Python é uma proteção da nova API, não uma afirmaç
 | LCG 24-bit | MSVBVM60 6.00.9782, rtcRandomNext RVA 0xDC234 | Implementado; teste de transição aprovado |
 | Saída Single | estado × 2^-24 | Implementado |
 | Randomize sem argumento | mistura dos bits do Timer convertido para Single | Implementado com estado inicial explícito |
-| Inicialização do estado por contexto/thread | accessor TLS e objeto de estado | Pendente; não alegar sequência completa idêntica |
+| Inicialização do estado por contexto/thread | AUD-378: construtor 0x660EA815, alocador 0x660093AB, membro +0x2C e accessor 0x660DD32D/0x660EA889 | Seed padrão 0x00050000 confirmada no caminho de criação; vetores estáticos aprovados |
