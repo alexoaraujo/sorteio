@@ -45,7 +45,7 @@ A ordem dos métodos nas interfaces ADO permite mapear os offsets usados com `__
 | Field20 | 0x34 | `get_Value` |
 | Command15 | 0x44 | `Execute` |
 | Command15 | 0x4C | `get_Parameters` |
-| Parameters | 0x30 | `Delete` |
+| Parameters | 0x30 | `get_Item` |
 | _Parameter | 0x2C | `put_Value` |
 
 Os offsets foram conferidos contra as declarações/vtables no header ADO, não inferidos pelo nome do procedimento.
@@ -107,7 +107,7 @@ Janela: `004D1D50–004D38A0`.
 | 004D2AED | Parameters | 0x30 | `Delete` |
 | 004D2B8B | _Parameter | 0x2C | `put_Value` |
 
-A mesma rotina contém strings SELECT de `GanhadoresRodada`/`Jogador`/`CadFranquia` e strings UPDATE de `Jogador.Premios` (AUD-305). A sequência `Command15.get_Parameters` → `Parameters.Delete` → `_Parameter.put_Value` → `Command15.Execute` demonstra uso de Command/Parameters com valor de parâmetro, compatível com atualização parametrizada de `Jogador.Premios`. O nome/valor de cada parâmetro ainda deve ser correlacionado ao BSTR/Variant local.
+A mesma rotina contém strings SELECT de `GanhadoresRodada`/`Jogador`/`CadFranquia` e strings UPDATE de `Jogador.Premios` (AUD-305). A sequência `Command15.get_Parameters` → `Parameters.get_Item` → `_Parameter.put_Value` → `Command15.Execute` demonstra uso de Command/Parameters com valor de parâmetro, compatível com atualização parametrizada de `Jogador.Premios`. O nome/valor de cada parâmetro ainda deve ser correlacionado ao BSTR/Variant local.
 
 ## 5. RotinasSQL.Proc_3_2 — wrapper de leitura ADO Recordset
 
