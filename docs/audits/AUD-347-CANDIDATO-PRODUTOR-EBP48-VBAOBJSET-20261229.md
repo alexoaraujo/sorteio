@@ -17,20 +17,26 @@ A tabela de importação PE resolve:
 
 A distinção é importante: `__vbaObjSet` está associado a operações de atribuição de referência de objeto; `__vbaFreeObj` e `__vbaFreeObjList` são helpers de liberação; `__vbaFreeStr` atua na trilha de strings.
 
-## 2. Uso de EBP-48 como argumento de __vbaObjSet
+## 2. Atribuição de objeto ao local EBP-48 por __vbaObjSet
 
 Em `004D09DB–004D09E4`:
 
 ```
+004D09C?  8B 55 08             MOV EDX,[EBP+0x08]
+004D09C?  8B 02                MOV EAX,[EDX]
+004D09C?  8B 4D 08             MOV ECX,[EBP+0x08]
+004D09C?  51                   PUSH ECX
+004D09C?  FF 90 28 03 00 00    CALL DWORD PTR [EAX+0x328]
+004D09D?  50                   PUSH EAX
 004D09DB  8D 55 B8             LEA EDX,[EBP-0x48]
 004D09DE  52                   PUSH EDX
 004D09DF  FF 15 FC 10 40 00    CALL DWORD PTR [004010FC]
 004D09E5  89 85 00 FF FF FF    MOV [EBP-0x100],EAX
 ```
 
-A chamada em `004D09DF` recebe explicitamente o endereço do local `[EBP-0x48]` como argumento. O retorno EAX é armazenado em `[EBP-0x100]`, não diretamente em `[EBP-0x48]`.
+O bloco empilha primeiro o resultado EAX de uma chamada virtual no objeto recebido em `[EBP+0x08]`, deslocamento de vtable `+0x328`; em seguida empilha o endereço de destino `[EBP-0x48]` e chama `__vbaObjSet`. A ordem dos argumentos é compatível com a operação de atribuição de uma referência de objeto ao local indicado. O valor retornado por `__vbaObjSet` é então armazenado em `[EBP-0x100]`.
 
-Interpretação limitada: este é um candidato relevante a ponto de leitura/atribuição de referência associado ao local, através do helper VB `__vbaObjSet`. O fato de o endereço ser passado ao helper não permite, sem o contrato exato do helper e a análise dos valores de entrada, afirmar que esta instrução inicializa o local com um novo objeto. A gravação visível em `004D09E5` é no temporário `[EBP-0x100]`.
+Conclusão fortalecida: `004D09DF` é evidência direta de uma operação de atribuição de objeto destinada a `[EBP-0x48]`, não apenas de passagem isolada de endereço. O objeto atribuído vem do retorno da chamada virtual em slot `+0x328` sobre o objeto apontado pelo argumento `[EBP+0x08]`. O nome/contrato desse método virtual e a identidade da interface continuam desconhecidos.
 
 ## 3. Contexto anterior e posterior
 
@@ -60,8 +66,8 @@ Chamadas a `__vbaFreeStr` incluem `004D08EE`, `004D0EC6`, `004D1097`, `004D1268`
 1. `004D09DF` chama o helper nominalmente identificado `__vbaObjSet`.
 2. O argumento empilhado imediatamente antes é o endereço `[EBP-0x48]`.
 3. O retorno EAX é armazenado em `[EBP-0x100]`; não há nesta sequência uma gravação direta em `[EBP-0x48]`.
-4. Portanto, `004D09DF` é um ponto prioritário para reconstruir a origem/uso da referência, mas ainda não é prova de primeira inicialização.
-5. A primeira definição válida do conteúdo de `[EBP-0x48]` permanece não determinada.
+4. `004D09DF` constitui uma atribuição de objeto para `[EBP-0x48]`, usando como fonte o retorno do método virtual no slot `+0x328`.
+5. Esta é a primeira atribuição explícita encontrada na sequência linear examinada; não se declara ainda que seja a primeira definição dinâmica em todos os caminhos de controle, pois permanecem possíveis atribuições indiretas anteriores ou caminhos alternativos.
 6. `[EBP-0x34]` e as chamadas `__vbaFreeStr` pertencem à trilha de strings e não devem ser fundidas com o objeto.
 
 ## Próxima sequência
