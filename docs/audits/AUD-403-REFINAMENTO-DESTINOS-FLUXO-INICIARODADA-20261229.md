@@ -2,7 +2,7 @@
 
 Data: 2026-12-29  
 Branch: docs/aud-242-form-descriptor-20261228  
-Fonte primária desta reconciliação: `decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_TIMER_FLUXOS.md` e `REVISAO_PREDICADOS_ADO_IIDS.md`, conferidas entre si. Análise estática בלבד.
+Fonte primária desta reconciliação: `decompiler/15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_TIMER_FLUXOS.md` e `REVISAO_PREDICADOS_ADO_IIDS.md`, conferidas entre si. Análise estática.
 
 ## Correção de precisão sobre os destinos
 
