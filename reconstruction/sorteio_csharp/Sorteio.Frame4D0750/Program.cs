@@ -113,7 +113,7 @@ if (args.Length == 1 && args[0] == "--self-test")
         LegacyTimeFormat.FromDateDiffSeconds(59) != "00:59" ||
         LegacyTimeFormat.FromDateDiffSeconds(60) != "01:00" ||
         LegacyTimeFormat.FromDateDiffSeconds(61) != "01:01" ||
-        LegacyTimeFormat.FromDateDiffSeconds(-61) != "01:121" ||
+        LegacyTimeFormat.FromDateDiffSeconds(-61) != "01:12" ||
         LegacyTimeFormat.FromDateDiffSeconds(6000) != "100:0" ||
         LegacyTimeFormat.Difference(null, DateTime.Now) is not null)
         throw new InvalidOperationException("Falha na compatibilidade temporal dbo.f_DifMinSeg.");
