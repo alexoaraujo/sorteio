@@ -28,18 +28,29 @@ O campo `+0x36` continua sem nome semântico confirmado. A guarda não permite c
 
 O fluxo prova a atribuição de uma data calculada a partir do global com acréscimo de 30 segundos, além da cópia do valor anterior para `+0x4C/+0x50`. Não prova, por si só, a intenção funcional dos membros nem autoriza implementar um agendador com intervalo fixo sem reconstruir os ramos restantes.
 
-## 3. Ramo alternativo e atualização explícita de interrupção
+## 3. Dois ramos distintos após a comparação
 
-No caminho iniciado em `0x004B9946`, alcançado quando o teste `__vbaVarTstLt` em `0x004B8F89` não resulta verdadeiro:
+### 3.1 Resultado falso/zero do teste temporal: mensagem e atualização de tempo
 
-- `0x004B996D–0x004B99B2`: obtém um objeto do formulário e prepara o texto que inclui `"Rodada Nº "`, o valor em `arg_8+0x74`, o temporário `var_3C` e o sufixo `" p/o início do sorteio"`.
+Quando `__vbaVarTstLt` em `0x004B8F89` não resulta verdadeiro, o salto em `0x004B8FA8` leva a `0x004B9946`:
+
+- `0x004B996D–0x004B99B2`: obtém um objeto do formulário e prepara texto com `"Rodada Nº "`, o valor em `arg_8+0x74`, o temporário `var_3C` e o sufixo `" p/o início do sorteio"`.
 - `0x004B9A43–0x004B9A5E`: converte a concatenação para string e a entrega a uma chamada COM indireta no slot `+0x54`. O slot permanece sem identificação de interface.
-- `0x004B943A–0x004B94CE` (ramo alcançável no fluxo de controle desse timer): prepara o comando textual `UPDATE Rodadas SET Fl_Interrompida = -1 WHERE ID_Rodada = ` concatenado com o inteiro em `arg_8+0x70`, e chama o slot COM `+0x40` do objeto local. A montagem do texto e a chamada são evidência de tentativa de executar esse UPDATE pelo cliente; não provam sucesso, commit ou efeito no banco.
 - `0x004B9ADD–0x004B9AE4`: passa o endereço de `arg_8+0x70` à rotina `0x004AB930`, identificada em AUD-383 como binder ADO de `sp_AtuTempoRodada`.
 - `0x004B9AF0` em diante: seguem chamadas adicionais a slots do formulário, sem contrato COM independente que permita nomeá-los.
 
-**Importante:** o UPDATE textual de `Fl_Interrompida` é distinto da stored procedure `sp_AtuTempoRodada`. Não confundir os dois comandos nem transferir o UPDATE para o corpo da procedure temporal.
+### 3.2 Resultado verdadeiro do teste temporal: ramo de atualização de interrupção
 
+O ramo verdadeiro segue de `0x004B8FAE` e contém operações adicionais, incluindo:
+
+- `0x004B8FB5–0x004B8FD0`: lê o inteiro de 16 bits em `[arg_8+0x3A]`; se não zero, zera o próprio campo.
+- `0x004B8FD7–0x004B8FE6`: copia os oito bytes de `arg_8+0x44/+0x48` para `arg_8+0x4C/+0x50`.
+- Mais adiante, no subfluxo que alcança `0x004B943A–0x004B94CE`, prepara o comando textual `UPDATE Rodadas SET Fl_Interrompida = -1 WHERE ID_Rodada = ` concatenado com o inteiro em `arg_8+0x70`, e chama o slot COM `+0x40` do objeto local.
+- A montagem do texto e a chamada COM comprovam uma tentativa de executar esse UPDATE pelo cliente; não provam sucesso, commit ou efeito no banco.
+- Esse UPDATE está no ramo verdadeiro iniciado em `0x004B8FAE`; **não** pertence ao ramo alternativo `0x004B9946` que prepara a mensagem de início e chama `sp_AtuTempoRodada`.
+
+**Importante:** o UPDATE textual de `Fl_Interrompida` é distinto da stored procedure `sp_AtuTempoRodada`. Não confundir os dois comandos nem transferir o UPDATE para o corpo da procedure temporal. A análise estática também não prova que a chamada COM `+0x40` tenha concluído com sucesso.
+ 
 ## 4. Fluxo de erro e limites de interpretação
 
 - `0x004B9B70–0x004B9B9B`: caminho de tratamento de erro identifica textualmente o evento `tmrIniSorteio_Timer` e o formulário `frmSorteioRandomico`, chamando o dispatcher de erro em `0x004D89D0`.
