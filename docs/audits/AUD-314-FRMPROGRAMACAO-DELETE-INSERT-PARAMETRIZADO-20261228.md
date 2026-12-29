@@ -22,8 +22,8 @@ A análise é estática; não se afirma que o fluxo tenha sido executado.
 ## 2. DELETE por intervalo
 
 Fragmentos:
-- `0041C??`: `DELETE FROM Programacao Where Data >= '` (referência em `00491743`);
-- `0041C??`: `' and Data <= '` (referência em `00491757`).
+- `0041D064`: `DELETE FROM Programacao Where Data >= '` (referência em `00491743`);
+- `0041D0B8`: `' and Data <= '` (referência em `00491757`).
 
 Método:
 - CALL virtual `004917FB`: `Connection15.Execute`, vtable offset `0x40`;
