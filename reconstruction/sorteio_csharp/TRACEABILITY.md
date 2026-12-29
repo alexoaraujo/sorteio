@@ -8,11 +8,11 @@ Projeto .NET 8 independente para documentar e reproduzir somente a classificaç�
 dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj -- --self-test
 ```
 
-O modo `--self-test` cobre os valores 3, 4, 5, casos padrão, conversões VB6 e invariantes do vetor de 90 bolas. O build anterior do classificador foi aprovado; a unidade `LegacyBallSequence` foi adicionada após aquela execução e aguarda build/self-test no staging.
+O modo `--self-test` cobre valores 3, 4, 5, casos padrão, conversões VB6, mapeamento Single, recorrência LCG e invariantes do vetor de 90 bolas. Build Release: 0 avisos/erros; self-test aprovado com roll-forward para runtime .NET 10 (target net8.0).
 
 ## Sequência de bolas (AUD-370)
 
-`LegacyBallSequence` inicializa os textos `1..90`, aplica trocas descendentes com índice injetado e avança o contador antes de ler o próximo slot. O seletor injetado é uma fronteira de teste, não uma implementação do RNG VB6.
+`LegacyBallSequence` inicializa os textos `1..90`, aplica trocas descendentes com índice injetado e avança o contador antes de ler o próximo slot. `LegacyVb6Random` implementa a recorrência 24-bit e a mistura do Timer identificadas em MSVBVM60 6.00.9782. O estado inicial é injetado explicitamente; a inicialização completa do contexto ainda está pendente.
 
 ## Mapeamento confirmado
 
@@ -33,3 +33,13 @@ Evidência primária: `docs/audits/AUD-360-DECODIFICACAO-RAMOS-LIMPEZA-FRAME-4D0
 | Integração SQL C# | AUD-363; definição exportada de dbo.sp_SORTEIO | Alta para assinatura | Adaptador chama a procedure; sem execução SQL ou build C# |
 | Parâmetros de entrada/saída | @Id_Rodada int; @BolaSorteada tinyint; @Cancelar int; quatro parâmetros OUTPUT | Alta | Contrato recuperado do módulo SQL, não do slot COM 004D0750 |
 | Guarda de escrita CLI | --confirm-write e variável de ambiente | Projeto | Segurança adicional da aplicação nova, não comportamento VB6 |
+
+
+## RNG legado (AUD-376)
+
+| Componente | Evidência | Estado |
+|---|---|---|
+| LCG 24-bit | MSVBVM60 6.00.9782, rtcRandomNext RVA 0xDC234 | Implementado; testes de transição aprovados |
+| Saída Single | estado × 2^-24 | Implementado |
+| Randomize sem argumento | mistura dos bits do Timer convertido para Single | Implementado com estado inicial explícito |
+| Inicialização do estado por contexto/thread | accessor TLS e objeto de estado | Pendente; não alegar sequência completa idêntica |
