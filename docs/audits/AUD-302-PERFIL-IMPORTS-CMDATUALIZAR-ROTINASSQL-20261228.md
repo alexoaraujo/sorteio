@@ -179,3 +179,14 @@ O grande número de `__vbaHresultCheckObj`, concatenação de strings/Variants, 
 ## 8. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata de identificação funcional — 2026-12-28
+
+A análise dos nomes UTF-16LE e de suas referências (AUD-303/AUD-304) refinou a interpretação das janelas:
+
+- `RotinasSQL.Proc_3_0` referencia `TRUEDBGRID`, `TDBGRID`, `AlternatingRowStyle`, `EvenRowStyle`, `BackColor`, `SelectTypeRow`, `StyleSets`, `Picture`, `AlignmentPicture`, `Columns`, `PictureBackground` e `PictureDisabled`. A evidência direta aponta para configuração/manipulação de uma grade visual via chamadas late-bound; não se deve caracterizá-la como executor SQL.
+- `RotinasSQL.Proc_3_1` referencia `FormataData` e `hhmmss`, compatível com manipulação de data/hora, sem recuperar a semântica exata dos quatro campos de saída.
+- O inventário SQL da AUD-304 mostra comandos SELECT/INSERT/DELETE/UPDATE em vários formulários e módulos. A presença de SQL estático no executável não significa que todas as rotinas do objeto `RotinasSQL` sejam executores de SQL.
+
+A tabela de contagens de imports permanece válida; esta errata refina a interpretação funcional por referências de strings.
