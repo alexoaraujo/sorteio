@@ -52,8 +52,8 @@ if (args.Length == 1 && args[0] == "--self-test")
     }
 
     var vb6Rng = new LegacyVb6Random();
-    uint[] expectedStates = { 0x00B49EC3, 0x0088A3DA, 0x00945DF5, 0x004A1C44, 0x004D3D57,
-        0x00C644DE, 0x000396A9, 0x00C2B3E8, 0x00D08A0B, 0x00B5A702 };
+    uint[] expectedStates = { 0x00B49EC3, 0x00888E7A, 0x00945B55, 0x004A20C4, 0x004D4C77,
+        0x00C6555E, 0x000396A9, 0x00C2BEC8, 0x00D0826B, 0x00B58382 };
     float[] expectedValues = { 0.7055475f, 0.5334240f, 0.5795186f, 0.2895625f, 0.3019480f,
         0.7747401f, 0.01401764f, 0.7607236f, 0.8144900f, 0.7090379f };
     for (var i = 0; i < expectedStates.Length; i++)
