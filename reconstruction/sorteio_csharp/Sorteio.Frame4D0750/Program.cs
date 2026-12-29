@@ -51,6 +51,22 @@ if (args.Length == 1 && args[0] == "--self-test")
     {
     }
 
+    var vb6Rng = new LegacyVb6Random(0x00050000);
+    if (Math.Abs(vb6Rng.NextSingle() - 0.7055475f) > 0.0000001f ||
+        vb6Rng.State != 0x00B49EC3)
+        throw new InvalidOperationException("Falha na recorrência LCG de 24 bits MSVBVM60.");
+
+    var seededRng = new LegacyVb6Random(0x12345678);
+    seededRng.RandomizeFromTimeOfDay(12, 0, 0, 125);
+    if (seededRng.State != 0x12870878 ||
+        Math.Abs(seededRng.NextSingle() - 0.024984062f) > 0.0000001f)
+        throw new InvalidOperationException("Falha na mistura de Timer/Single do Randomize legado.");
+
+    var rngSequence = new LegacyVb6Random(0x00050000).CreateShuffledBallSequence();
+    var rngBalls = Enumerable.Range(0, 90).Select(_ => rngSequence.NextBall()).ToArray();
+    if (rngBalls.Distinct().Count() != 90)
+        throw new InvalidOperationException("RNG legado não produziu permutação de 90 bolas.");
+
     var identity = LegacyBallSequence.Create(i => i);
     if (identity.NextBall() != "1" || identity.NextBall() != "2")
         throw new InvalidOperationException("Falha na sequência inicial 1..90.");
@@ -71,7 +87,7 @@ if (args.Length == 1 && args[0] == "--self-test")
     {
     }
 
-    Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6 + mapeamento RNG Single + sequência 90 bolas.");
+    Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6 + mapeamento RNG Single + LCG MSVBVM60 + sequência 90 bolas.");
     return;
 }
 
