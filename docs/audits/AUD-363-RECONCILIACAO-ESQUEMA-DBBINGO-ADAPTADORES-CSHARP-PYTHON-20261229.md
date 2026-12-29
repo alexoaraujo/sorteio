@@ -74,8 +74,9 @@ As connection strings desses adaptadores são configurações novas. A evidênci
 - Nenhum dado de negócio foi lido ou alterado.
 - Python: 7 testes unitários/contratuais passaram em staging remoto isolado; `py_compile` dos módulos de CLI/repositório e `python -m sorteio_frame_4d0750 --help` também passaram.
 - A CLI Python recusou a operação quando `--confirm-write` foi omitido; nenhuma conexão foi aberta nesse teste.
-- C#: build e `--self-test` ainda não executados.
-- Nenhum teste abriu conexão SQL; o conjunto Python validou somente o contrato e a proteção de entradas.
+- C#: build Release concluído em staging remoto com 0 avisos/0 erros; `--self-test` passou nos 6 casos, usando `DOTNET_ROLL_FORWARD=Major` devido à ausência do runtime .NET 8 no dispositivo (SDK/runtime .NET 10 instalado).
+- Python: 7 testes unitários/contratuais passaram novamente em staging remoto.
+- Nenhum teste abriu conexão SQL; os testes validaram somente o classificador, o contrato e a proteção de entradas.
 - A CLI pode alterar cartelas, bolas, ganhadores e estado de rodada; o sinalizador de confirmação é obrigatório.
 - Próxima validação deve ocorrer somente em clone isolado com o esquema exato e dados sintéticos.
 
