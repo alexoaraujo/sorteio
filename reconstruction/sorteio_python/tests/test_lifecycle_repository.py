@@ -61,7 +61,6 @@ class RoundLifecycleContractTests(unittest.TestCase):
                 ("{CALL dbo.sp_InterrompeRodada (?)}", 12),
             ],
         )
-        self.assertTrue(all(call.kwargs == {} for call in fake_pyodbc.connect.call_args_list))
         self.assertEqual(
             [call.kwargs for call in fake_pyodbc.connect.call_args_list],
             [{"autocommit": True}] * 3,
