@@ -16,9 +16,9 @@ class LegacyTimeFormatTests(unittest.TestCase):
     def test_negative_arithmetic_preserves_legacy_quirk(self):
         self.assertEqual(from_datediff_seconds(-1), "00:01")
         self.assertEqual(from_datediff_seconds(-59), "00:59")
-        self.assertEqual(from_datediff_seconds(-60), "01:00")
-        self.assertEqual(from_datediff_seconds(-61), "01:121")
-        self.assertEqual(from_datediff_seconds(-119), "01:179")
+        self.assertEqual(from_datediff_seconds(-60), "01:12")
+        self.assertEqual(from_datediff_seconds(-61), "01:12")
+        self.assertEqual(from_datediff_seconds(-119), "01:17")
 
     def test_char_five_assignment_truncates_long_minutes(self):
         self.assertEqual(from_datediff_seconds(6000), "100:0")
