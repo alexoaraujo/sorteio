@@ -10,6 +10,10 @@ Este documento centraliza somente os membros de instancia cujo nome foi correlac
 | `+0x84` | `matBolasSorteadas` | Membro identificado nos metadados; rotina `SortearTodasBolas` inicializa e embaralha 90 entradas textuais, usando ponteiro de dados em `+0x90`; descriptor/runtime ainda não totalmente tipado | AUD-369 / AUD-370; metadados `004D8585–004D85EB`, inicialização `004BC88B–004BC93E`, embaralhamento `004BC945–004BCB74` |
 | `+0x9C` | `QtBolaSorteada` | Contador de 16 bits incrementado no frame de sorteio; usado para indexar o vetor cujo ponteiro de dados é lido em `+0x90`; zerado em `004BC247` | AUD-369; string nominal no índice `0x26` e descritor de endereço `+0x9C` no índice `0x27` (`004D85F4–004D864B`), incremento/índice `004D082D–004D08A4` |
 | `+0xA0` | `NBolaAtual` | Membro atualizado por `__vbaStrCopy` com o valor obtido da coleção; seu conteúdo é encaminhado ao fluxo visual e convertido no binder para `@BolaSorteada` | AUD-368 / AUD-369; string nominal no índice `0x28` e descritor de endereço `+0xA0` no índice `0x29` (`004D8654–004D86AB`), atribuição `004D08DC–004D08E5`, binder `004D138C–004D13A4` |
+| `+0x36` | Não identificado | Campo 16-bit lido pelo `tmrIniSorteio_Timer`; o `tmrSorteio_Timer` zera-o no ramo em que `QtBolaSorteada >= 90` | AUD-382; leitura `004B8D74–004B8D84`, zero `004B9F34–004B9F3D` |
+| `+0x3A` | Não identificado | Campo 16-bit que o `tmrIniSorteio_Timer` zera quando o ramo de proximidade temporal é satisfeito | AUD-382; leitura/escrita `004B8FB5–004B8FD0` |
+| `+0x44/+0x48` | Não identificado | Valor de data/hora em dois DWORDs usado em `rtcDateDiff` e `rtcDateAdd`; `+0x44` recebe resultado da adição de 30 segundos | AUD-382; `004B8D8B–004B8DD6`, `004B8F20–004B902A` |
+| `+0x4C/+0x50` | Não identificado | Cópia dos dois DWORDs em `+0x44/+0x48` antes da operação `rtcDateAdd` | AUD-382; `004B8FD7–004B8FE9` |
 
 ## Distincoes importantes
 
