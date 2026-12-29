@@ -9,6 +9,12 @@ from __future__ import annotations
 CONTINUE_INTERRUPTED_SALE: int = -1
 START_NEW_ROUND: int = 0
 
+# Observed local ByRef output values: initial -1 at 004BA9F2; explicit
+# failure writes 0 at 004BAE20; early exit 004BABD8 preserves initial -1.
+INITIAL_BYREF_OUTPUT: int = -1
+EXPLICIT_FAILURE_BYREF_OUTPUT: int = 0
+SLOT_7C0_FALSE_EARLY_EXIT_OUTPUT: int = -1
+
 
 def should_enter_existing_round_path(arg_c: int, latest_round_id: int, form_round_id: int) -> bool:
     """Mirror (Not arg_C) And (latestRoundId = formRoundId) for a VB6 WORD."""
