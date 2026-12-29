@@ -1,11 +1,39 @@
-"""Estrutura observada de SortearTodasBolas, sem emular rtcRandomNext.
+"""Estrutura observada de SortearTodasBolas e mapeamento de índice VB6.
 
-O índice aleatório é injetado até que o mapeamento numérico do RNG VB6
-seja confirmado de forma independente.
+O algoritmo interno/estado de rtcRandomNext não é emulado aqui.
 """
 from collections.abc import Callable
+import math
+import struct
 
 BALL_COUNT = 90
+
+
+def map_random_single_to_one_based_index(current_index: int, random_value: float) -> int:
+    """Aplica Fix(Single(i) * r) + 1 para r no intervalo Single [0, 1).
+
+    O produto usa float Python (binary64): é exato para o produto de dois
+    operandos binary32 de até 24 bits de significando, como no intermediário x87.
+    """
+    if isinstance(current_index, bool) or not isinstance(current_index, int):
+        raise TypeError("current_index deve ser int")
+    if not 1 <= current_index <= BALL_COUNT:
+        raise ValueError("current_index deve estar entre 1 e 90")
+    if isinstance(random_value, bool) or not isinstance(random_value, (int, float)):
+        raise TypeError("random_value deve ser numérico")
+    value = float(random_value)
+    if not math.isfinite(value):
+        raise ValueError("random_value deve ser finito")
+    try:
+        single_value = struct.unpack("<f", struct.pack("<f", value))[0]
+    except OverflowError as exc:
+        raise ValueError("random_value não cabe em Single") from exc
+    if not 0.0 <= single_value < 1.0:
+        raise ValueError("random_value deve estar no intervalo Single [0, 1)")
+    selected = math.trunc(float(current_index) * single_value) + 1
+    if not 1 <= selected <= current_index:
+        raise RuntimeError("o mapeamento RNG produziu índice fora do intervalo VB6")
+    return selected
 
 
 class LegacyBallSequence:
@@ -19,7 +47,8 @@ class LegacyBallSequence:
         """Inicializa '1'..'90' e aplica trocas descendentes.
 
         O seletor recebe i e retorna um índice de base 1 no intervalo [1, i].
-        Não é um gerador aleatório nem uma implementação de rtcRandomNext.
+        Pode usar map_random_single_to_one_based_index, mas não implementa
+        o gerador/estado de rtcRandomNext.
         """
         if not callable(choose_one_based_index):
             raise TypeError("choose_one_based_index deve ser chamável")
