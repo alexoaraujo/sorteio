@@ -195,3 +195,8 @@ A tabela de contagens de imports permanece válida; esta errata refina a interpr
 ## Errata funcional — Proc_3_1 (AUD-306)
 
 A identificação do GUID `004188D4` como `_ErrObject` e dos offsets `0x1C`/`0x44` como `Number`/`Raise` refina a leitura de `RotinasSQL.Proc_3_1`: além das referências a `FormataData` e `hhmmss`, a rotina contém um caminho de tratamento/propagação de erro VB6. O seu propósito completo e os quatro campos de saída continuam sem definição.
+
+
+## Errata — Proc_3_2 identificado como validação de versão (AUD-308)
+
+A rotina `RotinasSQL.Proc_3_2` consulta `Versao` com `Modulo = 'SORTEIO'`, lê `VersaoMaior`, `VersaoMenor`, `Revisao` por ADO Recordset e usa metadados `META.INI`/`Cliente`/`META_SISTEMAS` com argumento `BINGO`. A mensagem `Informe o administrador de Sistemas.` integra um caminho de validação. A caracterização anterior como wrapper genérico de leitura fica refinada para rotina de validação de versão/metadados.
