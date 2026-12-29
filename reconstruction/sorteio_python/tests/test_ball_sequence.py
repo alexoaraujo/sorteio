@@ -1,6 +1,10 @@
 import unittest
 
-from sorteio_frame_4d0750.ball_sequence import BALL_COUNT, LegacyBallSequence
+from sorteio_frame_4d0750.ball_sequence import (
+    BALL_COUNT,
+    LegacyBallSequence,
+    map_random_single_to_one_based_index,
+)
 
 
 class LegacyBallSequenceTests(unittest.TestCase):
@@ -26,6 +30,24 @@ class LegacyBallSequenceTests(unittest.TestCase):
         with self.assertRaises(IndexError):
             sequence.next_ball()
         self.assertEqual(sequence.draw_count, 91)
+
+    def test_rng_mapping_zero_selects_first_slot(self):
+        self.assertEqual(map_random_single_to_one_based_index(90, 0.0), 1)
+
+    def test_rng_mapping_single_below_one_selects_current_slot(self):
+        self.assertEqual(map_random_single_to_one_based_index(90, 0.99999994), 90)
+
+    def test_rng_mapping_one_element_range(self):
+        self.assertEqual(map_random_single_to_one_based_index(1, 0.75), 1)
+
+    def test_rng_mapping_rejects_one_and_non_finite_values(self):
+        for value in (1.0, -0.01, float("nan"), float("inf")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                map_random_single_to_one_based_index(90, value)
+
+    def test_rng_mapping_rejects_invalid_current_index(self):
+        with self.assertRaises(ValueError):
+            map_random_single_to_one_based_index(91, 0.5)
 
     def test_rejects_invalid_selector_result(self):
         with self.assertRaises(ValueError):
