@@ -62,7 +62,7 @@ A regularidade é estrutural, mas os rótulos “identificador”, “tamanho”
 | 0040F150 | `conBingo` | 03E9 | 000B0008 | 0080 | 00418B14 | 04FF | 0040F7C8 | 05181D30 |
 | 0040F178 | `rsqryCartelasRodada` | 04FF | 000B0008 | 0084 | 00418B14 | 0500 | 0040F81C | 05181D30 |
 
-| 0040F1A0 | `rsqryJogadoresBaterLinha` | 0500 | terminal especial | — | 0040F878 | — | 0040EDDC | 0040CBD6 |
+| 0040F1A0 | `rsqryJogadoresBaterLinha` | 0500 | 0040F878 | 0040F885 | 00000000 | 0040EE60 | 0040CBD0 | 0040CBD6 |
 
 A última entrada `0040F1A0` aponta para `rsqryJogadoresBaterLinha` e tem:
 - +00 `00418DBC`
