@@ -5,7 +5,6 @@ Business rules remain in SQL Server. No table names or columns are guessed.
 from __future__ import annotations
 
 from dataclasses import dataclass
-import pyodbc
 
 
 CALL_SQL = """
@@ -41,7 +40,7 @@ class SorteioResult:
 
 class SorteioRepository:
     def __init__(self, connection_string: str) -> None:
-        if not connection_string.strip():
+        if not isinstance(connection_string, str) or not connection_string.strip():
             raise ValueError("connection_string não pode ser vazia")
         self._connection_string = connection_string
 
@@ -55,8 +54,10 @@ class SorteioRepository:
         if isinstance(cancelar, bool) or not isinstance(cancelar, int):
             raise TypeError("cancelar deve ser int")
 
-        # Autocommit is enabled to avoid introducing an outer transaction
-        # whose semantics are not evidenced in the legacy client.
+        import pyodbc
+
+        # Avoid introducing an outer transaction whose semantics are not
+        # evidenced in the legacy client.
         with pyodbc.connect(self._connection_string, autocommit=True) as connection:
             row = connection.cursor().execute(
                 CALL_SQL, id_rodada, bola_sorteada, cancelar
