@@ -13,8 +13,8 @@ Este documento centraliza somente os membros de instancia cujo nome foi correlac
 
 - `NBolaAtual` e o nome do membro de estado VB6; `BolaSorteada` e o nome do parametro ADO/SQL. A relacao observada e de origem do valor, nao identidade de nomes.
 - O valor de `NBolaAtual` passa por `__vbaI2Str` e `__vbaUI1I2` antes de ser colocado em `var_EC`; a reconstrução deve preservar essa conversao quando reproduzir o callsite.
-- O membro `+0xA0) foi identificado pela rotina de metadados: string `NBolaAtual`, ordinal `0x29), endereco `[ebx+0xA0]`. Os metadados adjacentes registram `QtBolaSorteada` no ordinal `0x28) e `qryAtu_DtHrSorteio` no ordinal `0x2A).
-- O slot COM `+0x7B4) permanece sem identificacao de IID, membro ou semantica. Nao e parte do mapa de estado nomeado.
+- O membro `+0xA0` foi identificado pela rotina de metadados: string `NBolaAtual`, ordinal `0x29`, endereco `[ebx+0xA0]`. Os metadados adjacentes registram `QtBolaSorteada` no ordinal `0x28` e `qryAtu_DtHrSorteio` no ordinal `0x2A`.
+- O slot COM `+0x7B4` permanece sem identificacao de IID, membro ou semantica. Nao e parte do mapa de estado nomeado.
 - Este mapa nao define tabelas, colunas, constraints ou regras de negocio adicionais.
 
 ## Uso nos projetos C# e Python
