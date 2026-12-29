@@ -43,10 +43,11 @@ O binder VA `0x0049EF10` é um endereço do módulo VB6, não o endereço do fra
 
 - Contrato SQL tipado implementado nos dois projetos.
 - Testes Python unitários/contratuais passaram em staging remoto, sem conexão SQL.
-- Build C# e self-test ainda não executados.
+- Build C# executado em staging remoto com .NET SDK 10.0.405: sucesso, 0 avisos e 0 erros, compilando o target net8.0.
+- Self-test C# executado com `DOTNET_ROLL_FORWARD=Major` porque o dispositivo tem apenas runtime .NET 10.0.16 instalado; resultado: `OK: 6 casos de classificação`. O target do projeto continua net8.0; o runtime .NET 8 ainda não está instalado no dispositivo.
+- Python: repetição dos testes no staging remoto: 7/7 passaram.
 - Nenhuma procedure executada; nenhuma gravação de banco realizada.
-- A tentativa de busca automatizada recursiva no staging remoto ficou sem resposta e expirou; nenhum resultado dessa execução foi usado como evidência.
-- O Desktop Commander estava online no último status, mas a sessão remota apresentou timeout para operações de escrita/processo; não se considera concluída nenhuma execução adicional nessa sessão.
+- A tentativa anterior de busca automatizada recursiva no staging remoto expirou; nenhum resultado dessa execução foi usado como evidência. A sessão remota voltou a responder e os builds/testes acima foram executados separadamente.
 
 ## 5. Próxima sequência
 
