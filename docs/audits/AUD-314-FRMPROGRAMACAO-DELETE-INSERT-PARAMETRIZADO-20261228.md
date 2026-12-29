@@ -89,11 +89,28 @@ O evento contém 11 sequências alternadas de `Parameters.get_Item` (GUID `00000
 | 10 | 004933D6 | 00493566 |
 | 11 | 00493681 | 00493811 |
 
-Após a atribuição:
+Após a atribuição de cada registro:
 - CALL virtual `00493892`: `Command15.Execute`, offset `0x44`;
 - HRESULT check `004938BB`.
 
 A ordem de criação, os 11 placeholders e as 11 atribuições correspondem às 11 colunas do INSERT. O índice exato e a origem de cada Variant de valor ainda devem ser rastreados até as células/controles da grade.
+
+
+
+## 5.1. Recordset de origem e iteração por linha
+
+O evento também contém:
+- `Recordset20.Clone`: helper em `00491917`;
+- `Recordset15.get_BOF`: `00491999`;
+- `Recordset15.get_EOF`: `004919F0` e `00491AC9`;
+- `Recordset15.MoveFirst`: `00491A6B`;
+- 11 chamadas `Recordset15.get_Fields`, seguidas por 11 `Fields15.get_Item`, uma para cada nome de coluna;
+- `Recordset15.MoveNext`: HRESULT check em `00493941`;
+- back-edge em `00493959` retorna a `00491A83`, antes do teste de EOF em `00491AC9`.
+
+Isso confirma um ciclo sobre um Recordset clonado: inicia no primeiro registro, verifica EOF, recupera os 11 campos, transfere seus valores para os 11 parâmetros, executa o INSERT e avança com MoveNext. O mesmo site estático `Command.Execute` pode ser alcançado repetidamente, uma vez por registro.
+
+Os nomes de parâmetro e de coluna correspondem: `Data`, `Vl_Cartela`, `Vl_Serie`, `Vl_Linha`, `Vl_Bingo`, `Qt_BolaMaxima`, `TipoSerie`, `Qt_CartJogador`, `TipoRodada`, `Fl_HabilitarPreVenda` e `Situacao`. A rotina recupera os campos por nome com `Fields15.get_Item` e atribui o valor ao parâmetro homônimo.
 
 ## 6. Leitura da programação
 
