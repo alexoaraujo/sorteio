@@ -57,7 +57,11 @@ public sealed class LegacyVb6Random
         return (float)(_state / 16_777_216d);
     }
 
-    /// <summary>Aplica o RNG legado ao embaralhamento descendente de 90 bolas.</summary>
+    /// <summary>
+    /// Aplica o RNG legado ao embaralhamento descendente de 90 bolas.
+    /// Para reproduzir SortearTodasBolas, chame RandomizeFromTimeOfDay com
+    /// o Timer capturado antes de criar a sequência.
+    /// </summary>
     public LegacyBallSequence CreateShuffledBallSequence() =>
         LegacyBallSequence.Create(i => LegacyBallSequence.MapRandomSingleToOneBasedIndex(i, NextSingle()));
 }
