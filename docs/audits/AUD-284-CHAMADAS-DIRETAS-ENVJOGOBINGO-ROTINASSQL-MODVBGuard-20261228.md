@@ -48,3 +48,18 @@ As quatro chamadas a `modVBGuard.Proc_16_0` demonstram um vínculo direto com o 
 ## 6. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado, nenhuma conexão foi aberta, nenhum banco foi acessado e nenhum DML foi realizado. Não houve alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata de atribuição de CALL — 2026-12-28
+
+O cruzamento de cada VA com o próximo entrypoint decompilado corrige a coluna de origem da tabela de chamadas:
+
+| VA da CALL | Origem correta | Destino |
+|---|---|---|
+| 0047B646 | `envJogoBingo.Proc_1_0_47ACD0` | `modVBGuard.Proc_16_0_4D89D0` |
+| 0047BA5F | `frmConfigGeralRodada.cboTipoRodada_UnknownEvent_10` | `modVBGuard.Proc_16_0_4D89D0` |
+| 0047CACA | `frmConfigGeralRodada.cmdAtualizar_UnknownEvent_9` | `RotinasSQL.Proc_3_1_4833F0` |
+| 0047D14B | `frmConfigGeralRodada.cmdAtualizar_UnknownEvent_9` | `modVBGuard.Proc_16_0_4D89D0` |
+| 0047D527 | `frmConfigGeralRodada.cmdFechar_UnknownEvent_9` | `modVBGuard.Proc_16_0_4D89D0` |
+
+Apenas a chamada em `0047B646` pertence a `envJogoBingo` entre as cinco linhas acima. As atribuições anteriores de `0047BA5F`, `0047CACA`, `0047D14B` e `0047D527` a `envJogoBingo.Proc_1_1` ficam revogadas. A confirmação dos bytes `E8 rel32` e dos destinos permanece válida; foi corrigida a atribuição dos chamadores.
