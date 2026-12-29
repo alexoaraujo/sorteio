@@ -41,7 +41,7 @@ ADO_COMMANDS = (
     ), "PARAMETROS_ADO.csv; comando adCmdText"),
     ADOCommandSpec("sp_FinalizaRodada", 4, "0x004A3EE0", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
-    ), "PARAMETROS_ADO.csv; Execute observado; corpo T-SQL ausente"),
+    ), "PARAMETROS_ADO.csv; corpo SQL exportado e reconciliado em AUD-387"),
     ADOCommandSpec("sp_AtuInfoRodada_Config", 4, "0x004A4860", (
         p("Data", "adDate", INPUT_OUTPUT, note="adParamInputOutput"),
         p("Id_Programacao", "adInteger", INPUT_OUTPUT, size=4, note="adParamInputOutput"),
@@ -60,10 +60,10 @@ ADO_COMMANDS = (
     ), "binário: CommandType=adCmdText; UPDATE textual; sp_AtuStatusRodada é contexto de guarda/erro"),
     ADOCommandSpec("sp_InterrompeRodada", 4, "0x004AA570", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
-    ), "PARAMETROS_ADO.csv"),
+    ), "PARAMETROS_ADO.csv; corpo SQL exportado e reconciliado em AUD-387"),
     ADOCommandSpec("sp_RestartaVendaRodada", 4, "0x004AAF50", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
-    ), "PARAMETROS_ADO.csv"),
+    ), "PARAMETROS_ADO.csv; corpo SQL exportado e reconciliado em AUD-387"),
     ADOCommandSpec("sp_AtuTempoRodada", 4, "0x004AB930", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
     ), "PARAMETROS_ADO.csv"),
