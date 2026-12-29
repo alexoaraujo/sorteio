@@ -23,7 +23,7 @@ A IAT `004010FC` está resolvida pela tabela PE como `MSVBVM60.DLL!__vbaObjSet`.
 
 ## 1. Origem imediata do valor
 
-O objeto receptor usado para a chamada virtual é carregado de `[EBP+0x08]`. A instrução `MOV EAX,[EDX]` obtém a tabela virtual desse objeto; em seguida, `CALL [EAX+0x328]` invoca o slot de deslocamento `+0x328`, passando o próprio ponteiro `[EBP+0x08]) como argumento explícito.
+O objeto receptor usado para a chamada virtual é carregado de `[EBP+0x08]`. A instrução `MOV EAX,[EDX]` obtém a tabela virtual desse objeto; em seguida, `CALL [EAX+0x328]` invoca o slot de deslocamento `+0x328`, passando o próprio ponteiro `[EBP+0x08] como argumento explícito.
 
 O resultado da chamada virtual em EAX é empilhado em `004D09DA`. Logo depois, o endereço de destino `[EBP-0x48]` é empilhado em `004D09DE`, e o helper `__vbaObjSet` é chamado em `004D09DF`.
 
