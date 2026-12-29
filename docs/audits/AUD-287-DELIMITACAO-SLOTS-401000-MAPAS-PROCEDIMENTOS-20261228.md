@@ -107,3 +107,8 @@ Essas tabelas não foram classificadas como listas de eventos de formulário, vt
 ## 8. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — IAT de MSVBVM60 identificada (AUD-300)
+
+A região `00401000–004013B4` é a IAT do único descriptor de importação, `MSVBVM60.DLL`, não uma tabela opaca de tokens. O PE informa IAT RVA `0x1000`, tamanho `0x3B8`, FirstThunk `0x1000`, OriginalFirstThunk `0xDABFC), 237 importações e DWORD zero terminador em `004013B4`. As 237 entradas são resolvidas pelo INT; os valores `0x66xx` são ponteiros vinculados ao runtime VB6. A região de dados estruturados começa em `004013B8`, após o terminador. Ver AUD-300 para a tabela integral.
