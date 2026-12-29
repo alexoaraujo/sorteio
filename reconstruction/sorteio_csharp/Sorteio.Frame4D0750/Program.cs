@@ -37,7 +37,27 @@ if (args.Length == 1 && args[0] == "--self-test")
     {
     }
 
-    Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6.");
+    var identity = LegacyBallSequence.Create(i => i);
+    if (identity.NextBall() != "1" || identity.NextBall() != "2")
+        throw new InvalidOperationException("Falha na sequência inicial 1..90.");
+
+    var swapped = LegacyBallSequence.Create(_ => 1);
+    var seen = new HashSet<string>();
+    for (var i = 0; i < LegacyBallSequence.BallCount; i++)
+        if (!seen.Add(swapped.NextBall()))
+            throw new InvalidOperationException("Bola duplicada no vetor embaralhado.");
+    if (seen.Count != 90 || !seen.SetEquals(Enumerable.Range(1, 90).Select(x => x.ToString(CultureInfo.InvariantCulture))))
+        throw new InvalidOperationException("O vetor não preservou exatamente 1..90.");
+    try
+    {
+        _ = swapped.NextBall();
+        throw new InvalidOperationException("A 91ª bola deveria exceder o limite.");
+    }
+    catch (IndexOutOfRangeException)
+    {
+    }
+
+    Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6 + sequência 90 bolas.");
     return;
 }
 
