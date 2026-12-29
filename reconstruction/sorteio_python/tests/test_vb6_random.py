@@ -4,10 +4,19 @@ from sorteio_frame_4d0750.vb6_random import LegacyVb6Random
 
 
 class LegacyVb6RandomTests(unittest.TestCase):
-    def test_known_24_bit_lcg_transition(self):
-        rng = LegacyVb6Random(0x00050000)
-        self.assertAlmostEqual(rng.next_single(), 0.7055475, places=7)
-        self.assertEqual(rng.state, 0x00B49EC3)
+    def test_runtime_default_seed_and_known_lcg_vector(self):
+        rng = LegacyVb6Random()
+        expected = [
+            (0x00B49EC3, 0.7055475), (0x0088A3DA, 0.5334240),
+            (0x00945DF5, 0.5795186), (0x004A1C44, 0.2895625),
+            (0x004D3D57, 0.3019480), (0x00C644DE, 0.7747401),
+            (0x000396A9, 0.01401764), (0x00C2B3E8, 0.7607236),
+            (0x00D08A0B, 0.8144900), (0x00B5A702, 0.7090379),
+        ]
+        for state, value in expected:
+            with self.subTest(state=hex(state)):
+                self.assertAlmostEqual(rng.next_single(), value, places=7)
+                self.assertEqual(rng.state, state)
 
     def test_randomize_timer_single_mixes_middle_word_and_preserves_outer_bytes(self):
         rng = LegacyVb6Random(0x12345678)
@@ -33,10 +42,10 @@ class LegacyVb6RandomTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 LegacyVb6Random(0x50000).randomize_from_timer_single(value)
 
-    def test_generated_ball_sequence_is_a_permutation(self):
-        rng = LegacyVb6Random(0x00050000)
-        sequence = rng.create_shuffled_ball_sequence()
+    def test_generated_ball_sequence_matches_deterministic_prefix(self):
+        sequence = LegacyVb6Random().create_shuffled_ball_sequence()
         balls = [sequence.next_ball() for _ in range(90)]
+        self.assertEqual(balls[:10], ["30", "16", "11", "78", "3", "47", "85", "8", "71", "76"])
         self.assertEqual(len(set(balls)), 90)
         self.assertEqual(set(balls), {str(i) for i in range(1, 91)})
 
