@@ -39,9 +39,9 @@ public sealed class SorteioRepository(string connectionString)
         await command.ExecuteNonQueryAsync(cancellationToken);
 
         return new SorteioResult(
-            Convert.ToInt32(cdJogada.Value),
-            Convert.ToInt32(qtJogadores.Value),
+            Vb6Compat.ToInt16(cdJogada.Value),
+            Vb6Compat.ToInt16(qtJogadores.Value),
             cartela.Value is DBNull ? string.Empty : Convert.ToString(cartela.Value) ?? string.Empty,
-            Convert.ToInt16(fimRodada.Value));
+            Vb6Compat.ToBoolean(fimRodada.Value));
     }
 }
