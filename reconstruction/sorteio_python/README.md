@@ -9,7 +9,7 @@ Python 3.10+ e ODBC Driver para SQL Server:
     python -m pip install -e .
     python -m unittest discover -s tests -v
 
-Os testes de contrato, sequência e RNG não conectam ao banco. A recorrência, a mistura do Timer e a seed padrão 0x00050000 estão implementadas. A cadeia construtor → membro +0x2C → accessor TLS foi correlacionada em AUD-378; vetores determinísticos e 25 testes aprovados estão documentados em AUD-379.
+Os testes de contrato, sequência e RNG não conectam ao banco. A recorrência, a mistura do Timer e a seed padrão 0x00050000 estão implementadas. A cadeia construtor → membro +0x2C → accessor TLS foi correlacionada em AUD-378; vetores determinísticos (incluindo Timer controlado após Randomize) e 26 testes aprovados estão documentados em AUD-379.
 
 ## Operação SQL protegida
 
