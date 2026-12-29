@@ -86,3 +86,8 @@ Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve
 ## Errata — slot 004010A8 resolvido (AUD-300)
 
 O slot `004010A8` é `MSVBVM60.DLL!__vbaHresultCheckObj`. As duas chamadas observadas em `00483706` e `0048376D` são verificações de HRESULT de operações com objetos, conforme o helper importado. Isso substitui a caracterização anterior de destino indireto sem identificação; não identifica o objeto ou a interface referenciada por `004188D4`.
+
+
+## Errata — GUID identificado como _ErrObject (AUD-306)
+
+O GUID em `004188D4` é `{A4C466B8-499F-101B-BB78-00AA00383CBB}`, dispinterface `_ErrObject` do runtime VB6. Com o contrato de `__vbaHresultCheckObj`, os offsets `0x1C` e `0x44` correspondem, pela ordem da interface, a `Number` e `Raise`. Portanto, as duas chamadas observadas são compatíveis com leitura do número do erro e reelevação do erro VB6. A referência a `FormataData`/`hhmmss` permanece, mas não autoriza classificar a rotina como executor SQL.
