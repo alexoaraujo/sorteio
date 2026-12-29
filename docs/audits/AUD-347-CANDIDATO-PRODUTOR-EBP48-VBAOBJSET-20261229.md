@@ -22,12 +22,12 @@ A distinção é importante: `__vbaObjSet` está associado a operações de atri
 Em `004D09DB–004D09E4`:
 
 ```
-004D09C?  8B 55 08             MOV EDX,[EBP+0x08]
-004D09C?  8B 02                MOV EAX,[EDX]
-004D09C?  8B 4D 08             MOV ECX,[EBP+0x08]
-004D09C?  51                   PUSH ECX
-004D09C?  FF 90 28 03 00 00    CALL DWORD PTR [EAX+0x328]
-004D09D?  50                   PUSH EAX
+004D09CB  8B 55 08             MOV EDX,[EBP+0x08]
+004D09CE  8B 02                MOV EAX,[EDX]
+004D09D0  8B 4D 08             MOV ECX,[EBP+0x08]
+004D09D3  51                   PUSH ECX
+004D09D4  FF 90 28 03 00 00    CALL DWORD PTR [EAX+0x328]
+004D09DA  50                   PUSH EAX
 004D09DB  8D 55 B8             LEA EDX,[EBP-0x48]
 004D09DE  52                   PUSH EDX
 004D09DF  FF 15 FC 10 40 00    CALL DWORD PTR [004010FC]
