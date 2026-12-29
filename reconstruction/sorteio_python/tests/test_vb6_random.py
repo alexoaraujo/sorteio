@@ -31,6 +31,14 @@ class LegacyVb6RandomTests(unittest.TestCase):
         rng.randomize_from_time_of_day(23, 59, 59, 999)
         self.assertNotEqual(rng.state, 0x12345678)
 
+    def test_default_seed_randomize_timer_and_shuffle_vector(self):
+        rng = LegacyVb6Random()
+        rng.randomize_from_time_of_day(12, 0, 0, 125)
+        self.assertEqual(rng.state, 0x00870800)
+        sequence = rng.create_shuffled_ball_sequence()
+        prefix = [sequence.next_ball() for _ in range(10)]
+        self.assertEqual(prefix, ["48", "64", "74", "51", "30", "60", "39", "49", "29", "8"])
+
     def test_timer_input_is_rounded_to_single_before_bit_mixing(self):
         rng = LegacyVb6Random(0x12345678)
         rng.randomize_from_timer_single(43200.12500001)
