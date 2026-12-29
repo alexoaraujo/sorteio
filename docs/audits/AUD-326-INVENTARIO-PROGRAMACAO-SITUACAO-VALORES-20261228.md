@@ -71,6 +71,20 @@ Strings e SQL referenciados:
 
 A rotina chama `Proc_14_1` com valor 5.
 
+
+
+## 3.1. Connection.Execute confirmados nos timers
+
+A revisão dos vtables confirmou que as strings SQL acima não são apenas referências de erro: há chamadas `Connection15.Execute`:
+
+| Procedimento | CALL virtual Connection.Execute | HRESULT check | SQL |
+|---|---:|---:|---|
+| `tmrHora_Timer` | 004B889D | 004B88C6 | `UPDATE Rodada_Config SET Dt_ProxTurno = ...` |
+| `tmrIniSorteio_Timer` | 004B94CE | 004B94F7 | `UPDATE Rodadas SET Fl_Interrompida = -1 WHERE ID_Rodada = ...` |
+| `Proc_15_45` | 004D6824 | 004D684D | `UPDATE Rodada_Config SET Dt_ProxTurno = ...` |
+
+Assim, o timer de início executa efetivamente o UPDATE textual que define `Rodadas.Fl_Interrompida=-1`; os outros dois fluxos executam o UPDATE textual de `Rodada_Config.Dt_ProxTurno`. Isso comprova os comandos emitidos pelo cliente, não o resultado/commit no servidor.
+
 ## 4. Estado parcial, não enum completo
 
 Os valores 1, 2, 3, 5 e 6 estão comprovados como argumentos de `Programacao.Situacao` em chamadas estáticas. Não foi identificado neste scan um valor 4, mas isso não prova que o estado não exista: pode ser atribuído por outra rotina, indireção, SQL externo ou versão diferente do binário.
