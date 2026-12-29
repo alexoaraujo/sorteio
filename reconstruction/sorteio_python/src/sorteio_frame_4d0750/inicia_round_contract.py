@@ -27,3 +27,14 @@ def should_enter_existing_round_path(arg_c: int, latest_round_id: int, form_roun
     # Bitwise &, rather than short-circuit and, mirrors the recovered VB
     # Variant And after both operands have been evaluated.
     return bool(not_arg_c_boolean & same_round)
+
+
+def should_call_sp_nova_rodada(arg_c: int, slot_7c0_result: bool) -> bool:
+    """Mirror arg_C == 0 And slot(Me+7C0), without naming the slot's meaning."""
+    if isinstance(arg_c, bool) or not isinstance(arg_c, int):
+        raise TypeError("arg_c deve ser WORD inteiro")
+    if not -32768 <= arg_c <= 32767:
+        raise ValueError("arg_c fora do intervalo WORD signed")
+    if not isinstance(slot_7c0_result, bool):
+        raise TypeError("slot_7c0_result deve ser bool")
+    return bool((arg_c == 0) & slot_7c0_result)
