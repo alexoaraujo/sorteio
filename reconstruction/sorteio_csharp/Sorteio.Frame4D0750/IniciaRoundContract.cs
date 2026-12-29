@@ -26,6 +26,13 @@ public static class IniciaRoundContract
     public static bool ShouldCallSpNovaRodada(short argC, bool slot7C0Result) =>
         (argC == 0) & slot7C0Result;
 
+    // Output evidence: 004BA9F2 initializes the local output to -1;
+    // explicit failure branch 004BAE20 writes zero; the 004BABD8 early
+    // exit after slot +7C0 returns zero leaves the initialized -1 intact.
+    public static short InitialByRefOutput => -1;
+    public static short ExplicitFailureByRefOutput => 0;
+    public static short Slot7C0FalseEarlyExitOutput => -1;
+
     public static short ContinueInterruptedSaleArgument => -1;
     public static short StartNewRoundArgument => 0;
 }
