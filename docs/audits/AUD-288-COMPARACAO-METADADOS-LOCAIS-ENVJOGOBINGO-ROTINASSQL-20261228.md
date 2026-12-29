@@ -110,3 +110,16 @@ A chamada direta `envJogoBingo.Proc_1_1`→`RotinasSQL.Proc_3_1`, já confirmada
 ## 8. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata de alcance da estrutura 004016B8 — 2026-12-28
+
+O entrypoint seguinte a `envJogoBingo.Proc_1_1_47B890` é `frmConfigGeralRodada.cboTipoRodada_UnknownEvent_10` em `0047B960`. A estrutura `004016B8` é carregada por `Proc_1_1` em `0047B8B5`, mas a lista de 15 DWORDs iniciada em `004016E8` aponta para endereços `0047B9B5–0047BC31`, dentro da janela de `frmConfigGeralRodada.cboTipoRodada`, não dentro da curta janela de `Proc_1_1`.
+
+Portanto:
+- permanece confirmada a referência do prólogo de `Proc_1_1` à base `004016B8`;
+- fica revogada a afirmação de que os 15 destinos da lista `004016E8` estão dentro da janela de `Proc_1_1`;
+- a estrutura deve ser tratada como metadado compartilhado/associado a um bloco de código adjacente até que sua semântica seja estabelecida;
+- os 15 WORDs da tabela `00401740` continuam pareados por contagem com a lista DWORD, mas sua associação funcional exata não está resolvida.
+
+As estruturas `004015E8` e `00402510` e suas relações com `Proc_1_0` e `RotinasSQL.Proc_3_1` não são alteradas por esta errata.
