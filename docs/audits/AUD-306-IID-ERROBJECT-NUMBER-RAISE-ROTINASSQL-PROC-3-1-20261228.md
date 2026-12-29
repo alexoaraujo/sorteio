@@ -4,7 +4,7 @@
 **Repositório:** `alexoaraujo/sorteio`  
 **Branch:** `docs/aud-242-form-descriptor-20261228`  
 **Binário:** `Sorteio/Sorteio.exe`, ref `main`  
-**Git blob:** `5019e05de395fb5f3878bb2cc6ec959b7fc49`  
+**Git blob:** `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`  
 **Procedimento:** `RotinasSQL.Proc_3_1_4833F0`, janela `004833F0–00483880`
 
 ## 1. IID recuperado
