@@ -12,8 +12,8 @@ A rotina começa em `004BC830`. Seu bloco de tratamento de erro registra as stri
 Os metadados do formulário registram:
 
 - `matBolasSorteadas`: string nominal no índice `0x24`, descritor de membro no índice `0x25`, cujo endereço é `[ebx+0x84]` (`004D8585–004D85EB`).
-- `QtBolaSorteada`: string nominal no índice `0x26`, descritor de membro em `+0x9C), índice `0x27` (`004D85F4–004D864B)).
-- `NBolaAtual`: string nominal no índice `0x28`, descritor de membro em `+0xA0), índice `0x29` (`004D8654–004D86AB)).
+- `QtBolaSorteada`: string nominal no índice `0x26`, descritor de membro em `+0x9C`, índice `0x27` (`004D85F4–004D864B`).
+- `NBolaAtual`: string nominal no índice `0x28`, descritor de membro em `+0xA0`, índice `0x29` (`004D8654–004D86AB`).
 
 **Distinção estrutural:** a rotina lê o ponteiro de dados do vetor em `[arg_8+0x90]`; o membro nomeado `matBolasSorteadas` está em `+0x84`. A evidência disponível não autoriza reduzir o descriptor/membro em `+0x84) ao ponteiro interno em `+0x90`, nem tipar completamente a estrutura de runtime VB6.
 
