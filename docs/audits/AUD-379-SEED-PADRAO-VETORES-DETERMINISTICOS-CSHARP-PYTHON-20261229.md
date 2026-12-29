@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-29  
 **Branch:** docs/aud-242-form-descriptor-20261228  
-**Base:** AUD-376 (recorrência MSVBVM60), AUD-378 (cadeia do construtor/accessor)  
+**Base:** AUD-376 (recorrência MSVBVM60), AUD-378 (cadeia do construtor/accessor), AUD-380 (TlsGetValue/GetLocalTime)  
 **Escopo:** integrar a seed padrão comprovada do runtime 6.00.9782 e validar vetores determinísticos dos dois projetos.
 
 ## 1. Evidência que autoriza o default
