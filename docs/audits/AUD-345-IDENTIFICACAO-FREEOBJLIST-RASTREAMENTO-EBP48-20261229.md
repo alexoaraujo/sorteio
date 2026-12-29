@@ -58,7 +58,6 @@ No intervalo do procedimento `004D0750–004D1A90`, não foram encontrados padr�
 - `004D09DB`: `LEA EDX,[EBP-0x48]`
 - `004D0B14`: `LEA ECX,[EBP-0x48]`
 - `004D0D3D`: `LEA EDX,[EBP-0x48]`
-- `004D0DF?`: nenhuma inferência adicional nesta auditoria.
 - `004D0F0E`: `LEA ECX,[EBP-0x48]`
 - `004D109D`: `LEA ECX,[EBP-0x48]`
 - `004D10DF`: `LEA EAX,[EBP-0x48]`
