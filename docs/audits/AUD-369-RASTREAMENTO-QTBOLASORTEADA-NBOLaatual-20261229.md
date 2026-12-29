@@ -10,10 +10,12 @@
 
 A rotina de metadados em `frmSorteioRandomico.frm` permite fechar a correspondência dos membros adjacentes:
 
-- `004D85F4–004D861C`: registra a string `QtBolaSorteada`, ordinal `0x28`, associada ao endereço `[ebx+0x9C]`.
-- `004D8659–004D86AB`: registra a string `NBolaAtual`, ordinal `0x29`, associada ao endereço `[ebx+0xA0]`.
+- `004D85F4–004D861C`: registra a string nominal `QtBolaSorteada` no índice `0x26`.
+- `004D861E–004D864B`: associa o endereço `[ebx+0x9C]` ao descritor de membro no índice `0x27`.
+- `004D8654–004D867C`: registra a string nominal `NBolaAtual` no índice `0x28`.
+- `004D867E–004D86AB`: associa o endereço `[ebx+0xA0]` ao descritor de membro no índice `0x29`.
 
-Portanto, `+0x9C = QtBolaSorteada` e `+0xA0 = NBolaAtual`. O ordinal é metadado do descriptor; não deve ser confundido com offset em bytes.
+Portanto, `+0x9C = QtBolaSorteada` e `+0xA0 = NBolaAtual`. Os índices da string nominal e do descritor de endereço são entradas adjacentes distintas; não devem ser confundidos com offsets em bytes.
 
 ## 2. Fluxo de avanço do contador e obtenção da bola atual
 
