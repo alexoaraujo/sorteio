@@ -1,6 +1,6 @@
 # Sorteio em C# — reconstrução parcial
 
-Projeto .NET 8 independente para documentar e reproduzir somente a classificação DWORD confirmada no frame VA `0x004D0750`.
+Projeto .NET 8 independente com classificador parcial do frame VA `0x004D0750`, sequência estrutural de 90 bolas, RNG VB6 reconstruído e adaptador dbBingo protegido.
 
 ## Executar
 
@@ -30,7 +30,7 @@ Isto não é o fonte original nem uma aplicação Sorteio funcional. Os efeitos 
 Evidência primária: `docs/audits/AUD-360-DECODIFICACAO-RAMOS-LIMPEZA-FRAME-4D0750-20261229.md` e disassembly/xrefs em `decompiler/00_SORTEIO_FRAME_4D0750/output/`.
 
 
-| Integração SQL C# | AUD-363; definição exportada de dbo.sp_SORTEIO | Alta para assinatura | Adaptador chama a procedure; sem execução SQL ou build C# |
+| Integração SQL C# | AUD-363; definição exportada de dbo.sp_SORTEIO | Alta para assinatura | Adaptador chama a procedure; sem execução SQL; build e self-test C# aprovados em staging |
 | Parâmetros de entrada/saída | @Id_Rodada int; @BolaSorteada tinyint; @Cancelar int; quatro parâmetros OUTPUT | Alta | Contrato recuperado do módulo SQL, não do slot COM 004D0750 |
 | Guarda de escrita CLI | --confirm-write e variável de ambiente | Projeto | Segurança adicional da aplicação nova, não comportamento VB6 |
 
@@ -41,5 +41,5 @@ Evidência primária: `docs/audits/AUD-360-DECODIFICACAO-RAMOS-LIMPEZA-FRAME-4D0
 |---|---|---|
 | LCG 24-bit | MSVBVM60 6.00.9782, rtcRandomNext RVA 0xDC234 | Implementado; testes de transição aprovados |
 | Saída Single | estado × 2^-24 | Implementado |
-| Randomize sem argumento | mistura dos bits do Timer convertido para Single | Implementado com estado inicial explícito |
-| Inicialização do estado por contexto/thread | AUD-378: construtor 0x660EA815, alocador 0x660093AB, membro +0x2C e accessor 0x660DD32D/0x660EA889 | Seed padrão 0x00050000 confirmada no caminho de criação; vetores estáticos aprovados |
+| Randomize sem argumento | AUD-380: KERNEL32!GetLocalTime → SYSTEMTIME; AUD-376: Single e mistura de bits | Implementado; seed inicial 0x00050000 conforme AUD-378 |
+| Inicialização do estado por contexto/thread | AUD-378/AUD-380: construtor, alocador, membro +0x2C e KERNEL32!TlsGetValue | Seed padrão 0x00050000 confirmada; vetores de estado e Timer aprovados (AUD-379) |
