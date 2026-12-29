@@ -21,7 +21,7 @@ public sealed class LegacyVb6Random
     /// </summary>
     public void RandomizeFromTimerSingle(float timerSeconds)
     {
-        if (!float.IsFinite(timerSeconds) || timerSeconds < 0f || timerSeconds >= 86400f)
+        if (!float.IsFinite(timerSeconds) || timerSeconds < 0f || timerSeconds > 86400f)
             throw new ArgumentOutOfRangeException(nameof(timerSeconds));
 
         var bits = BitConverter.SingleToUInt32Bits(timerSeconds);
