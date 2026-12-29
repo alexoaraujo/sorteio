@@ -79,6 +79,16 @@ if (args.Length == 1 && args[0] == "--self-test")
     if (!rngBalls.Take(expectedPrefix.Length).SequenceEqual(expectedPrefix) || rngBalls.Distinct().Count() != 90)
         throw new InvalidOperationException("Falha no vetor determinístico ou permutação de 90 bolas.");
 
+    var timerSeededRng = new LegacyVb6Random();
+    timerSeededRng.RandomizeFromTimeOfDay(12, 0, 0, 125);
+    if (timerSeededRng.State != 0x00870800)
+        throw new InvalidOperationException("Falha na seed Timer controlada a partir do estado padrão.");
+    var timerSeededSequence = timerSeededRng.CreateShuffledBallSequence();
+    var timerSeededPrefix = Enumerable.Range(0, 10).Select(_ => timerSeededSequence.NextBall()).ToArray();
+    string[] expectedTimerPrefix = { "48", "64", "74", "51", "30", "60", "39", "49", "29", "8" };
+    if (!timerSeededPrefix.SequenceEqual(expectedTimerPrefix))
+        throw new InvalidOperationException("Falha no vetor Randomize/Timer + embaralhamento VB6.");
+
     var identity = LegacyBallSequence.Create(i => i);
     if (identity.NextBall() != "1" || identity.NextBall() != "2")
         throw new InvalidOperationException("Falha na sequência inicial 1..90.");
