@@ -71,3 +71,16 @@ Não foi demonstrado que o texto SQL-like seja o argumento de `Proc_3_1`, nem qu
 ## 7. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — semântica dos slots consumidores (AUD-300)
+
+Os slots identificados na janela de `cmdAtualizar` são helpers VB6:
+- `00401268` = `__vbaStrVarVal`;
+- `00401084` = `__vbaStrCat`;
+- `00401358` = `__vbaStrMove`;
+- `0040130C` = `__vbaVarDup`;
+- `0040126C` = `__vbaVarCat`;
+- `00401230` = ordinal `#712`.
+
+A concatenação dos fragmentos de campos por `__vbaStrCat` confirma montagem de strings SQL-like em memória. O slot `#712` permanece identificado apenas por ordinal. A chamada a `RotinasSQL.Proc_3_1` continua passando um ponteiro para estrutura de saída, não o endereço direto do texto SQL.
