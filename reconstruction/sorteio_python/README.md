@@ -1,6 +1,6 @@
 # Sorteio em Python — reconstrução incremental
 
-O pacote contém o classificador parcial do frame 0x004D0750 e um adaptador SQL Server para o contrato recuperado de dbo.sp_SORTEIO.
+O pacote contém o classificador parcial do frame 0x004D0750, o modelo estrutural `LegacyBallSequence` (90 strings, trocas descendentes e contador separado) e um adaptador SQL Server para o contrato recuperado de dbo.sp_SORTEIO.
 
 ## Instalação e testes
 
@@ -9,7 +9,7 @@ Python 3.10+ e ODBC Driver para SQL Server:
     python -m pip install -e .
     python -m unittest discover -s tests -v
 
-Os testes de contrato não conectam ao banco. pyodbc é importado somente quando uma operação de banco é solicitada.
+Os testes de contrato e da sequência não conectam ao banco. O seletor de índice do embaralhamento é injetado; `rtcRandomNext`/`Randomize` não são simulados até fechar a equivalência numérica.
 
 ## Operação SQL protegida
 
@@ -31,4 +31,4 @@ O adaptador não inventa tabelas, não faz DML direto e não reimplementa regras
 
 A conexão, a procedure e qualquer gravação não foram executadas nesta auditoria. Validar em clone isolado com dados sintéticos. O contrato histórico do VB6 usa driver={SQL SERVER} e configurações lidas por GetSetting/SaveSetting; não foram recuperados host/login/senha nem provada a configuração efetiva em produção.
 
-O classificador do frame é independente do adaptador de banco. A ordem aleatória VB6 ainda não foi reproduzida bit a bit.
+O classificador e o modelo estrutural da sequência são independentes do adaptador de banco. A estrutura do embaralhamento foi documentada na AUD-370, mas a ordem aleatória VB6 ainda não foi reproduzida bit a bit.
