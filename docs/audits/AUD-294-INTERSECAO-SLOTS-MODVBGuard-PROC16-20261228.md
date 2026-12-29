@@ -68,3 +68,14 @@ A maior sobreposição é entre o procedimento principal e `Proc_16_2`, coerente
 ## 7. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — nomes dos quatro slots compartilhados (AUD-300)
+
+A interseção entre os três procedimentos agora se resolve como:
+- `00401040` = `__vbaStrVarMove`;
+- `0040104C` = `__vbaFreeVarList`;
+- `004012B8` = `__vbaStrCopy`;
+- `004013A8` = `__vbaFreeStr`.
+
+São helpers do runtime VB6, não destinos desconhecidos de métodos COM/ADO.
