@@ -7,12 +7,12 @@ Este documento centraliza somente os membros de instancia cujo nome foi correlac
 | `+0x60` | `Id_Programacao` | Estado de programacao da rodada | AUD-328 / AUD-330 |
 | `+0x66` | `Cd_Rodada` | Codigo da rodada | AUD-330 |
 | `+0x70` | `ID_Rodada` | Endereco passado ao binder `sp_SORTEIO` como entrada `@Id_Rodada` | AUD-328 / AUD-365 |
-| `+0xA0` | `NBolaAtual` | Valor lido no frame `004D0750`, convertido para byte e passado como `@BolaSorteada` | AUD-368; metadados em `004D8659–004D86AB`, leitura em `004D138C–004D13A4` |
+| `+0x9C` | `QtBolaSorteada` | Contador de 16 bits incrementado no frame de sorteio; usado como índice para consultar a coleção em `+0x90`; zerado em `004BC247` | AUD-369; metadados `004D85F4–004D861C`, incremento/índice `004D082D–004D08A4` |\n| `+0xA0` | `NBolaAtual` | Membro atualizado por `__vbaStrCopy` com o valor obtido da coleção; seu conteúdo é encaminhado ao fluxo visual e convertido no binder para `@BolaSorteada` | AUD-368 / AUD-369; metadados `004D8659–004D86AB`, atribuição `004D08DC–004D08E5`, binder `004D138C–004D13A4` |
 
 ## Distincoes importantes
 
-- `NBolaAtual` e o nome do membro de estado VB6; `BolaSorteada` e o nome do parametro ADO/SQL. A relacao observada e de origem do valor, nao identidade de nomes.
-- O valor de `NBolaAtual` passa por `__vbaI2Str` e `__vbaUI1I2` antes de ser colocado em `var_EC`; a reconstrução deve preservar essa conversao quando reproduzir o callsite.
+- `NBolaAtual` e o nome do membro de estado VB6; `BolaSorteada` e o nome do parametro ADO/SQL. A relacao observada e de origem do valor, nao identidade de nomes. O valor em `NBolaAtual` e copiado por `__vbaStrCopy`; nao o modele como um campo numerico nativo sem preservar a conversao observada.
+- O binder transforma o conteudo de `NBolaAtual` antes de armazenar o byte em `var_EC`; preserve a sequencia exata de conversoes do callsite e valide seus casos de borda antes de simplificar o tipo na reconstrução.\n- `QtBolaSorteada` e incrementado por leitura-modificacao-escrita de 16 bits em `004D082D–004D0844`. O valor atualizado e usado como indice em `[objeto+0x90]` (`004D085B–004D089E`); o resultado e copiado para `NBolaAtual` (`004D08C0–004D08E5`).\n- `QtBolaSorteada` e explicitamente zerado em `004BC247`. A rotina `tmrIniSorteio_Timer` compara o mesmo campo com `0x5A` em `004B9E9D`; outros ramos verificam limites `4` e `14` (`004D0C07`, `004D429B`, `004D473B`). Esses limites sao observacoes de fluxo, nao regras gerais de negocio.
 - O membro `+0xA0` foi identificado pela rotina de metadados: string `NBolaAtual`, ordinal `0x29`, endereco `[ebx+0xA0]`. Os metadados adjacentes registram `QtBolaSorteada` no ordinal `0x28` e `qryAtu_DtHrSorteio` no ordinal `0x2A`.
 - O slot COM `+0x7B4` permanece sem identificacao de IID, membro ou semantica. Nao e parte do mapa de estado nomeado.
 - Este mapa nao define tabelas, colunas, constraints ou regras de negocio adicionais.
