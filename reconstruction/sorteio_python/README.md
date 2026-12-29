@@ -9,7 +9,7 @@ Python 3.10+ e ODBC Driver para SQL Server:
     python -m pip install -e .
     python -m unittest discover -s tests -v
 
-Os testes de contrato, sequência e RNG não conectam ao banco. A recorrência e a mistura do Timer estão implementadas; o estado inicial do contexto continua explícito até a reconstrução da inicialização TLS/runtime.
+Os testes de contrato, sequência e RNG não conectam ao banco. A recorrência, a mistura do Timer e a seed padrão 0x00050000 estão implementadas. A cadeia construtor → membro +0x2C → accessor TLS foi correlacionada em AUD-378; vetores determinísticos e 25 testes aprovados estão documentados em AUD-379.
 
 ## Operação SQL protegida
 
@@ -31,4 +31,4 @@ O adaptador não inventa tabelas, não faz DML direto e não reimplementa regras
 
 A conexão, a procedure e qualquer gravação não foram executadas nesta auditoria. Os 25 testes e compileall passaram no staging. Validar integração em clone isolado com dados sintéticos. O contrato histórico do VB6 usa driver={SQL SERVER} e configurações lidas por GetSetting/SaveSetting; não foram recuperados host/login/senha nem provada a configuração efetiva em produção.
 
-O classificador e o modelo estrutural da sequência são independentes do adaptador de banco. A estrutura do embaralhamento está documentada na AUD-370; a recorrência do RNG e a mistura de Timer estão em AUD-376. A sequência completa ainda depende do estado inicial do contexto/thread.
+O classificador e o modelo estrutural da sequência são independentes do adaptador de banco. A estrutura do embaralhamento está documentada na AUD-370; a recorrência do RNG e a mistura de Timer estão em AUD-376. A sequência determinística reproduzida usa a seed padrão confirmada; a equivalência foi validada por análise estática e vetores internos, não por execução dinâmica do runtime/EXE original.
