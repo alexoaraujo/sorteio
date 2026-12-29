@@ -4,6 +4,7 @@ from sorteio_frame_4d0750.inicia_round_contract import (
     CONTINUE_INTERRUPTED_SALE,
     START_NEW_ROUND,
     should_enter_existing_round_path,
+    should_call_sp_nova_rodada,
 )
 
 
