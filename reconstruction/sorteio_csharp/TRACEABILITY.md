@@ -12,7 +12,7 @@ O modo `--self-test` cobre valores 3, 4, 5, casos padrão, conversões VB6, mape
 
 ## Sequência de bolas (AUD-370)
 
-`LegacyBallSequence` inicializa os textos `1..90`, aplica trocas descendentes com índice injetado e avança o contador antes de ler o próximo slot. `LegacyVb6Random` implementa a recorrência 24-bit e a mistura do Timer identificadas em MSVBVM60 6.00.9782. O estado inicial é injetado explicitamente; a inicialização completa do contexto ainda está pendente.
+`LegacyBallSequence` inicializa os textos `1..90`, aplica trocas descendentes com índice injetado e avança o contador antes de ler o próximo slot. `LegacyVb6Random` implementa a recorrência 24-bit, a mistura do Timer e a seed padrão 0x00050000 identificadas em MSVBVM60 6.00.9782. AUD-378 correlaciona o construtor, o membro +0x2C e o accessor TLS; AUD-379 registra vetores determinísticos e validação.
 
 ## Mapeamento confirmado
 
@@ -42,4 +42,4 @@ Evidência primária: `docs/audits/AUD-360-DECODIFICACAO-RAMOS-LIMPEZA-FRAME-4D0
 | LCG 24-bit | MSVBVM60 6.00.9782, rtcRandomNext RVA 0xDC234 | Implementado; testes de transição aprovados |
 | Saída Single | estado × 2^-24 | Implementado |
 | Randomize sem argumento | mistura dos bits do Timer convertido para Single | Implementado com estado inicial explícito |
-| Inicialização do estado por contexto/thread | accessor TLS e objeto de estado | Pendente; não alegar sequência completa idêntica |
+| Inicialização do estado por contexto/thread | AUD-378: construtor 0x660EA815, alocador 0x660093AB, membro +0x2C e accessor 0x660DD32D/0x660EA889 | Seed padrão 0x00050000 confirmada no caminho de criação; vetores estáticos aprovados |
