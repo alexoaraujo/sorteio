@@ -36,6 +36,18 @@ class IniciaRoundContractTests(unittest.TestCase):
         self.assertTrue(should_enter_existing_round_path(1, 42, 42))
         self.assertTrue(should_enter_existing_round_path(-32768, 42, 42))
 
+    def test_sp_nova_rodada_gate(self):
+        self.assertTrue(should_call_sp_nova_rodada(0, True))
+        self.assertFalse(should_call_sp_nova_rodada(0, False))
+        self.assertFalse(should_call_sp_nova_rodada(-1, True))
+        self.assertFalse(should_call_sp_nova_rodada(1, True))
+
+    def test_sp_nova_rodada_gate_rejects_invalid_inputs(self):
+        with self.assertRaises(TypeError):
+            should_call_sp_nova_rodada(True, True)
+        with self.assertRaises(TypeError):
+            should_call_sp_nova_rodada(0, 1)
+
     def test_rejects_non_word_input(self):
         with self.assertRaises(TypeError):
             should_enter_existing_round_path(True, 42, 42)
