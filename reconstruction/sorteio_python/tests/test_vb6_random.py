@@ -6,6 +6,7 @@ from sorteio_frame_4d0750.vb6_random import LegacyVb6Random
 class LegacyVb6RandomTests(unittest.TestCase):
     def test_runtime_default_seed_and_known_lcg_vector(self):
         rng = LegacyVb6Random()
+        self.assertEqual(rng.state, 0x00050000)
         expected = [
             (0x00B49EC3, 0.7055475), (0x00888E7A, 0.5334240),
             (0x00945B55, 0.5795186), (0x004A20C4, 0.2895625),
