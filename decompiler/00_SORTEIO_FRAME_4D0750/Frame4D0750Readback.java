@@ -81,17 +81,13 @@ public class Frame4D0750Readback extends GhidraScript {
             }
         }
         try (BufferedWriter w = Files.newBufferedWriter(out.resolve("frame-4D0750-references.tsv"), StandardCharsets.UTF_8)) {
-            w.write("target_va\tfrom_va\ttype\tfrom_instruction\n");
-            for (long off=-0x120; off<0x1A90; off+=4) {
-                Address at = entry.add(off);
-                if (!currentProgram.getMemory().contains(at)) continue;
-                ReferenceIterator refs = currentProgram.getReferenceManager().getReferencesTo(at);
-                while (refs.hasNext()) {
-                    Reference ref = refs.next();
-                    Instruction ins = currentProgram.getListing().getInstructionAt(ref.getFromAddress());
-                    w.write(at + "\t" + ref.getFromAddress() + "\t" + ref.getReferenceType() +
-                        "\t" + (ins == null ? "" : clean(ins.toString())) + "\n");
-                }
+            w.write("target_va\\tfrom_va\\ttype\\tfrom_instruction\\n");
+            ReferenceIterator refs = currentProgram.getReferenceManager().getReferencesTo(entry);
+            while (refs.hasNext()) {
+                Reference ref = refs.next();
+                Instruction ins = currentProgram.getListing().getInstructionAt(ref.getFromAddress());
+                w.write(entry + "\\t" + ref.getFromAddress() + "\\t" + ref.getReferenceType() +
+                    "\\t" + (ins == null ? "" : clean(ins.toString())) + "\\n");
             }
         }
         DecompInterface dec = new DecompInterface();
