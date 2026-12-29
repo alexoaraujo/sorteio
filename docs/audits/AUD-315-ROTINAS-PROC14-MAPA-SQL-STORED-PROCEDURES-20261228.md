@@ -1,0 +1,114 @@
+# AUD-315 — Mapa SQL e stored procedures em Rotinas.Proc_14_0–Proc_14_12
+
+**Data:** 2026-12-28  
+**Repositório:** `alexoaraujo/sorteio`  
+**Branch:** `docs/aud-242-form-descriptor-20261228`  
+**Binário:** `Sorteio/Sorteio.exe`, ref `main`  
+**Git blob:** `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`  
+**Escopo:** rotinas `Rotinas.Proc_14_0` a `Rotinas.Proc_14_12`.
+
+## 1. Resumo
+
+As rotinas `Proc_14_0–Proc_14_12` formam uma camada de acesso a dados para programação, rodadas, vendas e cartelas. A análise recuperou SQL textual, nomes de stored procedures, parâmetros e a distribuição de chamadas ADO. Os corpos internos das stored procedures não estão no executável e não foram inferidos.
+
+## 2. Mapa por procedimento
+
+| Procedimento | SQL / stored procedure recuperada | Parâmetros ou campos relacionados |
+|---|---|---|
+| `Proc_14_0` (`004A25E0`) | `Select Rodadas_Pausadas.*, Usuarios.Apelido as UsuPausa From Rodadas_Pausadas left join Usuarios on Usuarios.Cd_Usuario = Rodadas_Pausadas.Cd_UsuPausa Where ID_Rodada = ?` | `ID_Rodada`; Recordset nomeado `rsPausa` |
+| `Proc_14_1` (`004A3230`) | `UPDATE Programacao SET Situacao = ? WHERE Data = ?`; também chama `sp_AtualizaSituacaoProgramacao` | `Situacao`, `Data` |
+| `Proc_14_2` (`004A3EE0`) | `sp_FinalizaRodada` | `ID_Rodada` |
+| `Proc_14_3` (`004A4860`) | `sp_AtuInfoRodada_Config` (referenciada em dois pontos) | `Cd_Rodada`, `Data`, `ID_Programacao`, `Id_Programacao` |
+| `Proc_14_4` (`004A5D70`) | `sp_CompraCartelas`; `sp_EfetivaCompraCartelas` | `Cd_Jogador`, `Qt`, `Fl_VendaAntecipada`, `Fl_ProcessandoPreReserva` |
+| `Proc_14_5` (`004A7190`) | SELECT TOP 8 de `Programacao`, com joins em `DescTipoRodada` e `DescSituacaoProgramacao`, filtro de data futura e ordenação por `Data` | `ID_Programacao`, `Data`, `TipoRodada`, `Cd_Rodada`, `Vl_Linha`, `Vl_Bingo`, flags de venda e `Situacao` |
+| `Proc_14_6` (`004A7BA0`) | `Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt` | `ID_Rodada`; saída `StatusRodada`, `Dt` |
+| `Proc_14_7` (`004A8C20`) | `Select Count(Distinct Cd_Jogador) as Qt From Cartelas Where Not Cd_Jogador is Null` | contagem distinta de `Cd_Jogador`; Recordset `rsQtJogadorRodada` |
+| `Proc_14_8` (`004A9530`) | `Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?`; também chama `sp_AtuStatusRodada` | `StatusRodada`, `Fl_Interrompida`, `ID_Rodada` |
+| `Proc_14_9` (`004AA570`) | `sp_InterrompeRodada` | `ID_Rodada` |
+| `Proc_14_10` (`004AAF50`) | `sp_RestartaVendaRodada` | `ID_Rodada` |
+| `Proc_14_11` (`004AB930`) | `sp_AtuTempoRodada` | `ID_Rodada` |
+| `Proc_14_12` (`004AC310`) | `Select Top 1 ID_Rodada, Cd_Rodada, Dt_IniRodada, TipoRodada, StatusRodada, Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda From Rodadas Order By ID_Rodada Desc` | Recordset `rsInfoRodadaAtual` |
+
+## 3. Consultas textuais recuperadas
+
+### Programação futura — Proc_14_5
+
+O SELECT é montado com estes fragmentos:
+- `Select Top 8 ID_Programacao, Convert(varchar(10), Data, 103) + ' ' + Convert(varchar(5), Data, 114) as Dt,`
+- `TpRodada.Descricao As TipoRodada, Cd_Rodada, Vl_Linha, Vl_Bingo, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada,`
+- `Situacao, StProgramacao.Descricao as DescSituacao`
+- `From Programacao Prog left join DescTipoRodada TpRodada on TpRodada.Cd_TipoRodada = TipoRodada`
+- `left join DescSituacaoProgramacao StProgramacao on StProgramacao.Cd_SituacaoProgramacao = Situacao`
+- `Where Data > getDate() and Situacao <> `
+- `Order BY Data`
+
+O valor que completa `Situacao <> ` é fornecido separadamente no código; não foi consolidado aqui.
+
+### Estado da rodada — Proc_14_6
+
+```sql
+SELECT
+  (SELECT StatusRodada FROM Rodadas WHERE ID_Rodada = ?) AS StatusRodada,
+  getDate() AS Dt
+```
+
+### Contagem de jogadores — Proc_14_7
+
+```sql
+SELECT Count(Distinct Cd_Jogador) AS Qt
+FROM Cartelas
+WHERE Not Cd_Jogador is Null
+```
+
+### Atualização do estado — Proc_14_8
+
+```sql
+UPDATE Rodadas
+SET StatusRodada = ?, Fl_Interrompida = ?
+WHERE ID_Rodada = ?
+```
+
+### Rodada mais recente — Proc_14_12
+
+```sql
+SELECT Top 1
+  ID_Rodada, Cd_Rodada, Dt_IniRodada, TipoRodada, StatusRodada,
+  Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda
+FROM Rodadas
+ORDER BY ID_Rodada DESC
+```
+
+## 4. Stored procedures encontradas
+
+Os seguintes nomes aparecem como CommandText nos procedimentos indicados:
+
+- `sp_AtualizaSituacaoProgramacao`;
+- `sp_FinalizaRodada`;
+- `sp_AtuInfoRodada_Config`;
+- `sp_CompraCartelas`;
+- `sp_EfetivaCompraCartelas`;
+- `sp_AtuStatusRodada`;
+- `sp_InterrompeRodada`;
+- `sp_RestartaVendaRodada`;
+- `sp_AtuTempoRodada`.
+
+A nomenclatura sugere rotinas de atualização de situação da programação, finalização/estado/tempo da rodada e compra/efetivação de cartelas. Isso descreve a intenção nominal, não a lógica interna ou o efeito real no banco. As definições SQL dessas stored procedures precisam ser obtidas do banco/esquema correspondente para auditoria completa.
+
+## 5. Relação com o inventário ADO
+
+- `Proc_14_1`, `Proc_14_2`, `Proc_14_3`, `Proc_14_4`, `Proc_14_8`, `Proc_14_9`, `Proc_14_10` e `Proc_14_11` contêm chamadas `Command15.Execute` (AUD-311).
+- `Proc_14_0` e `Proc_14_6` usam Command/Parameters, mas não apresentam `Command15.Execute` no ponto de execução mapeado; a leitura é feita por fluxo de Recordset.
+- `Proc_14_5`, `Proc_14_7` e `Proc_14_12` são consultas de leitura com Recordset.
+- A contagem de criação/append de parâmetros por rotina está no AUD-312.
+
+## 6. Pontos prioritários para a próxima etapa
+
+1. Recuperar os tipos/direções e valores dos parâmetros de cada stored procedure.
+2. Obter as definições SQL de `sp_CompraCartelas`, `sp_EfetivaCompraCartelas`, `sp_FinalizaRodada` e demais procedures no esquema correspondente.
+3. Confirmar o valor excluído em `Proc_14_5` (`Situacao <> ?`/constante).
+4. Relacionar as rotinas de estado com os estados enumerados no banco, sem inferir equivalência apenas pelo nome.
+5. Correlacionar `Proc_14_3` e `Proc_14_12` com os dados de configuração/rodada já mapeados em outras auditorias.
+
+## 7. Segurança e integridade
+
+Análise estática somente leitura. `Sorteio.exe` não foi executado. Nenhuma stored procedure foi chamada, nenhum banco foi acessado, nenhum DML foi realizado, e não houve alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
