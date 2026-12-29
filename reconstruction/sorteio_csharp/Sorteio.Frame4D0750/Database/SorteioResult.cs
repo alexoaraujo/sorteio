@@ -1,7 +1,7 @@
 namespace Sorteio.Frame4D0750.Database;
 
 public sealed record SorteioResult(
-    int CdJogada,
-    int QtJogadoresParaBater,
+    short CdJogada,
+    short QtJogadoresParaBater,
     string Cartela,
-    short FimRodada);
+    bool FimRodada);
