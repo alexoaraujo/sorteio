@@ -14,10 +14,10 @@ Busca estática no arquivo local encontrou, na seção .text:
 
 A instrução grava 0x00050000 no campo DWORD em +4 de um objeto apontado por ESI. A desmontagem do bloco completo identifica a função iniciada em 0x660093AB e o caminho de criação que a chama:
 
-- 0x660EA815 inicia o construtor do objeto de contexto, guarda a instância em ESI e obtém o contexto atual pela chamada IAT em 0x660EA827.
+- 0x660EA815 inicia o construtor do objeto de contexto, guarda a instância em ESI e obtém o contexto atual pela chamada IAT em 0x660EA827; a tabela de imports resolve esse IAT (VA 0x660010B8) como KERNEL32.dll!TlsGetValue.
 - 0x660EA85E–0x660EA869 calcula &[ESI+0x2C], zera esse campo e chama 0x660093AB com o ponteiro de saída e o argumento zero.
 - Na função 0x660093AB, o caminho de alocação (0x6600942B–0x66009448) reserva e zera o bloco de estado; 0x660093E9–0x660093F2 grava 0x00050000 em [ESI+4]; 0x66009452 publica o ponteiro no endereço de saída recebido.
-- O accessor 0x660DD32D obtém o objeto de contexto corrente, lê seu membro +0x24 e chama 0x660EA889; esta última função retorna exatamente [objeto+0x2C] (0x660EA889–0x660EA890).
+- O accessor 0x660DD32D chama KERNEL32.dll!TlsGetValue com o índice global 0x6610EE7C, obtém o contexto da thread, lê seu membro +0x24 e chama 0x660EA889; esta última função retorna exatamente [objeto+0x2C] (0x660EA889–0x660EA890).
 - Logo, o ponteiro publicado no membro +0x2C pelo construtor é o mesmo ponteiro recuperado pelo accessor utilizado pelo RNG. O campo +4 desse bloco é o estado lido/atualizado por rtcRandomNext e rtcRandomize em AUD-376.
 
 A cadeia construtor → campo +0x2C → accessor 0x660DD32D → bloco de estado e a coincidência do campo +4 estabelecem a identidade do objeto, não apenas uma coincidência de deslocamento.
