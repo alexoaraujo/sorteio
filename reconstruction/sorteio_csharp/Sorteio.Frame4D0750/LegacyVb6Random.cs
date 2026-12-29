@@ -1,9 +1,9 @@
 namespace Sorteio.Frame4D0750;
 
 /// <summary>
-/// Reproduz a recorrência observada nos exports rtcRandomNext/rtcRandomize
-/// de MSVBVM60 6.00.9782. O estado inicial do contexto continua explícito:
-/// não se presume aqui o valor que o runtime instala ao criar a thread.
+/// Reproduz a recorrência e o estado inicial observados em MSVBVM60 6.00.9782.
+/// O construtor padrão usa 0x00050000, confirmado no caminho do construtor
+/// do contexto; um DWORD explícito continua disponível para testes controlados.
 /// </summary>
 public sealed class LegacyVb6Random
 {
