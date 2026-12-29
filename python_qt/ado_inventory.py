@@ -30,7 +30,7 @@ INPUT_OUTPUT = Direction.INPUT_OUTPUT
 
 ADO_COMMANDS = (
     ADOCommandSpec("sp_SORTEIO", 4, "0x0049EF10", SP_SORTEIO_PARAMETERS,
-                   "PARAMETROS_ADO.csv; copyback dos quatro outputs"),
+                   "qryBINGO.bas 0x0049EF10; parâmetros e copyback rastreados em AUD-365"),
     ADOCommandSpec("sp_NovaRodada", 4, "0x004A11E0", (
         p("Cd_Rodada", "adInteger", INPUT),
         p("Dt_IniSorteio", "adDBTimeStamp", INPUT),
