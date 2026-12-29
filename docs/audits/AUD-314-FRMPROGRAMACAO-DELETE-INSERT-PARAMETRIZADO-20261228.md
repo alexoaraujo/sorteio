@@ -110,6 +110,26 @@ O evento também contém:
 
 Isso confirma um ciclo sobre um Recordset clonado: inicia no primeiro registro, verifica EOF, recupera os 11 campos, transfere seus valores para os 11 parâmetros, executa o INSERT e avança com MoveNext. O mesmo site estático `Command.Execute` pode ser alcançado repetidamente, uma vez por registro.
 
+
+
+### Sites de leitura dos campos do Recordset
+
+| Campo | Recordset15.get_Fields (HRESULT) | Fields15.get_Item (HRESULT) |
+|---|---:|---:|
+| `Data` | 00491C30 | 00491CD0 |
+| `Vl_Cartela` | 00491EDB | 00491F7B |
+| `Vl_Serie` | 00492186 | 00492226 |
+| `Vl_Linha` | 00492431 | 004924D1 |
+| `Vl_Bingo` | 004926DC | 0049277C |
+| `Qt_BolaMaxima` | 00492987 | 00492A27 |
+| `TipoSerie` | 00492C32 | 00492CD2 |
+| `Qt_CartJogador` | 00492EDD | 00492F7D |
+| `TipoRodada` | 00493188 | 00493228 |
+| `Fl_HabilitarPreVenda` | 00493433 | 004934D3 |
+| `Situacao` | 004936DE | 0049377E |
+
+O Recordset clonado é preparado antes da iteração: chamada virtual `Recordset20.Clone` em `004918EE`, com HRESULT check em `00491917`. A ordem de leitura dos campos coincide com a ordem de criação dos parâmetros e das atribuições em `cmdAtualizar`.
+
 Os nomes de parâmetro e de coluna correspondem: `Data`, `Vl_Cartela`, `Vl_Serie`, `Vl_Linha`, `Vl_Bingo`, `Qt_BolaMaxima`, `TipoSerie`, `Qt_CartJogador`, `TipoRodada`, `Fl_HabilitarPreVenda` e `Situacao`. A rotina recupera os campos por nome com `Fields15.get_Item` e atribui o valor ao parâmetro homônimo.
 
 ## 6. Leitura da programação
