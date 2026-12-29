@@ -13,7 +13,7 @@ Continuação da AUD-272. Foram procurados DWORDs alinhados na seção `.text` (
 
 | Cadeia | VA da cadeia | VA da ocorrência em .text |
 |---|---:|---:|
-| `rsqryBuscaJogoRodada` | 00418B90 | 004EEA8 |
+| `rsqryBuscaJogoRodada` | 00418B90 | 0040EEA8 |
 | `rsqryNRodadaAtual` | 00418BA8 | 0040EED0 |
 | `rsqryBuscaCadJogada` | 00418BBC | 0040EEF8 |
 | `rsqryVerBolaSorteada` | 00418BD0 | 0040EF20 |
@@ -38,9 +38,9 @@ Continuação da AUD-272. Foram procurados DWORDs alinhados na seção `.text` (
 ## 3. Padrão espacial
 
 As ocorrências de várias cadeias estão espaçadas em incrementos de `0x28`:
-- `004EF48`, `004EF70`, `004EF78`, `004EF90` são um conjunto próximo, mas não perfeitamente uniforme.
-- A sequência de `0040EF98` a `0040F128` contém referências espaçadas por `0x28`.
-- `0040F178` e `0040F1A0` mantêm o mesmo passo.
+- `0040EEA8`, `0040EED0`, `0040EEF8`, `0040EF20` e `0040EF48` formam os cinco primeiros registros de consulta.
+- A sequência de `0040EF98` a `0040F128` contém referências espaçadas por `0x28`, com uma entrada `DataEnvironment` em `0040EF70` antes dela.
+- `0040F178` e `0040F1A0` mantêm o mesmo passo; entre eles há uma entrada nominal `conBingo` em `0040F150`.
 - `DataEnvironment_Initialize` é referenciada separadamente em `004180E4`, fora desse agrupamento.
 
 A regularidade é compatível com uma tabela ou conjunto de estruturas de metadados, mas sem decodificar os bytes circundantes não se atribui o formato, tipo de objeto ou função dos registros.
