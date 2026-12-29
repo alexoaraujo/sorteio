@@ -16,8 +16,8 @@ public static class LegacyTimeFormat
             return null;
 
         var seconds = checked(
-            (long)Math.Floor(end.Value.Ticks / (double)TimeSpan.TicksPerSecond) -
-            (long)Math.Floor(start.Value.Ticks / (double)TimeSpan.TicksPerSecond));
+            (end.Value.Ticks / TimeSpan.TicksPerSecond) -
+            (start.Value.Ticks / TimeSpan.TicksPerSecond));
         if (seconds is < int.MinValue or > int.MaxValue)
             throw new OverflowException("DATEDIFF(second) excedeu o intervalo int do SQL Server.");
 
