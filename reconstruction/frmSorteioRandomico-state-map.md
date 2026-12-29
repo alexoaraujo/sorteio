@@ -25,6 +25,11 @@ Este documento centraliza somente os membros de instancia cujo nome foi correlac
 - O slot COM `+0x7B4` permanece sem identificacao de IID, membro ou semantica. No frame `004D0750`, o callsite `004D13DB–004D13E8` passa o endereço do local `var_24` (output `Cartela` do binder ADO imediatamente anterior) ao método desconhecido do próprio objeto `arg_8`; `rtcDoEvents` ocorre em `004D13F5`. Isso comprova a proveniência do argumento, não a semântica do método. Ver AUD-381.
 - Este mapa nao define tabelas, colunas, constraints ou regras de negocio adicionais.
 
+## Fluxo temporal observado
+
+- `tmrIniSorteio_Timer` (VA `004B8C80`) verifica o campo não identificado `+0x36`, calcula diferenças temporais e, no fluxo observado, chama `qryBINGO.Proc_11_14_4AB930` com o endereço de `ID_Rodada` (`+0x70`). AUD-382/AUD-383 registram a chamada ADO `sp_AtuTempoRodada` com parâmetro único `ID_Rodada` (`adInteger`, Input, size 4). O corpo SQL da procedure ainda não foi recuperado neste fluxo.
+- `tmrSorteio_Timer` (VA `004B9E10`) compara `QtBolaSorteada` (`+0x9C`) com 90; o ramo de conclusão zera `+0x36`. Os campos `+0x36`, `+0x3A` e os pares temporais `+0x44/+0x48`, `+0x4C/+0x50` continuam sem nomes simbólicos confirmados.
+
 ## Uso nos projetos C# e Python
 
 Os adaptadores recebem o valor ja resolvido como `bola_sorteada` / `bolaSorteada`. A camada de UI/reconstrução do estado do formulario pode mapear `NBolaAtual` para esse argumento, mas nao deve simular o metodo COM desconhecido em `+0x7B4`. A chamada SQL continua encapsulada em `dbo.sp_SORTEIO`; nao duplicar suas regras de negocio nos adaptadores.
