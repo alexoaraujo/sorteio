@@ -61,3 +61,8 @@ O endereço está dentro da região compacta `00401000–004013B0` documentada n
 ## 7. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — resolução do slot 004012C8 (AUD-300)
+
+A IAT/INT identifica `004012C8` como `MSVBVM60.DLL!__vbaFreeStrList`. Portanto, as chamadas indiretas posteriores às 123 ocorrências candidatas de CALL a `004D89D0` são operações de limpeza de lista de strings do runtime VB6. A contagem de 359 ocorrências do slot permanece válida. A interpretação anterior do slot como destino opaco de dispatch está revogada; a finalidade de `modVBGuard.Proc_16_0` continua a exigir análise própria.
