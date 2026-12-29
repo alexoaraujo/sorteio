@@ -9,7 +9,7 @@ Projeto .NET 8 com:
 
     dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj -- --self-test
 
-O modo --self-test cobre os valores 3, 4, 5 e casos padrão, inclusive uint.MaxValue. Build e execução do self-test ainda não foram realizados.
+O modo --self-test cobre os valores 3, 4, 5 e casos padrão, inclusive uint.MaxValue. Verificação em staging: build Release concluído com 0 avisos/0 erros; self-test aprovado em 6 casos. O dispositivo tem SDK/runtime .NET 10, mas não runtime .NET 8; o self-test foi executado com DOTNET_ROLL_FORWARD=Major. O target permanece net8.0.
 
 ## Integração SQL protegida
 
