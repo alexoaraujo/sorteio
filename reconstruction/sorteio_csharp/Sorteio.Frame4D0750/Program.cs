@@ -56,6 +56,11 @@ if (args.Length == 1 && args[0] == "--self-test")
         vb6Rng.State != 0x00B49EC3)
         throw new InvalidOperationException("Falha na recorrência LCG de 24 bits MSVBVM60.");
 
+    var midnightRounded = new LegacyVb6Random(0x12345678);
+    midnightRounded.RandomizeFromTimeOfDay(23, 59, 59, 999);
+    if (midnightRounded.State == 0x12345678)
+        throw new InvalidOperationException("Randomize deve aceitar Timer Single arredondado para 86400.");
+
     var seededRng = new LegacyVb6Random(0x12345678);
     seededRng.RandomizeFromTimeOfDay(12, 0, 0, 125);
     if (seededRng.State != 0x12870878 ||
