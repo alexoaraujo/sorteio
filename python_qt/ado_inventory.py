@@ -53,11 +53,11 @@ ADO_COMMANDS = (
         p("Fl_VendaAntecipada", "adInteger", INPUT, size=4, note="origem Variant Boolean"),
         p("Fl_ProcessandoPreReserva", "adInteger", INPUT, size=4, note="origem Variant Boolean"),
     ), "PARAMETROS_ADO.csv"),
-    ADOCommandSpec("sp_AtuStatusRodada", 4, "0x004A9530", (
+    ADOCommandSpec("UPDATE Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?", 1, "0x004A9530", (
         p("StatusRodada", "adTinyInt", INPUT),
         p("Fl_Interrompida", "adInteger", INPUT, note="origem Variant Boolean"),
         p("ID_Rodada", "adInteger", INPUT, size=4),
-    ), "PARAMETROS_ADO.csv"),
+    ), "binário: CommandType=adCmdText; UPDATE textual; sp_AtuStatusRodada é contexto de guarda/erro"),
     ADOCommandSpec("sp_InterrompeRodada", 4, "0x004AA570", (
         p("ID_Rodada", "adInteger", INPUT, size=4),
     ), "PARAMETROS_ADO.csv"),
