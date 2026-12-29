@@ -81,3 +81,8 @@ Não se infere que o slot seja `CoCreateInstance`, `QueryInterface`, ADO ou qual
 ## 7. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — slot 004010A8 resolvido (AUD-300)
+
+O slot `004010A8` é `MSVBVM60.DLL!__vbaHresultCheckObj`. As duas chamadas observadas em `00483706` e `0048376D` são verificações de HRESULT de operações com objetos, conforme o helper importado. Isso substitui a caracterização anterior de destino indireto sem identificação; não identifica o objeto ou a interface referenciada por `004188D4`.
