@@ -1,6 +1,6 @@
 # Sorteio em Python — reconstrução incremental
 
-O pacote contém o classificador parcial do frame 0x004D0750, o modelo estrutural `LegacyBallSequence` (90 strings, trocas descendentes e contador separado) e um adaptador SQL Server para o contrato recuperado de dbo.sp_SORTEIO.
+O pacote contém o classificador parcial do frame 0x004D0750, `LegacyBallSequence` (90 strings, trocas descendentes e contador separado), `LegacyVb6Random` (LCG 24-bit e mistura de Timer reconstruídos em MSVBVM60 6.00.9782) e um adaptador SQL Server para dbo.sp_SORTEIO.
 
 ## Instalação e testes
 
@@ -9,7 +9,7 @@ Python 3.10+ e ODBC Driver para SQL Server:
     python -m pip install -e .
     python -m unittest discover -s tests -v
 
-Os testes de contrato e da sequência não conectam ao banco. O seletor de índice do embaralhamento é injetado; `rtcRandomNext`/`Randomize` não são simulados até fechar a equivalência numérica.
+Os testes de contrato, sequência e RNG não conectam ao banco. A recorrência e a mistura do Timer estão implementadas; o estado inicial do contexto continua explícito até a reconstrução da inicialização TLS/runtime.
 
 ## Operação SQL protegida
 
@@ -29,6 +29,6 @@ O adaptador não inventa tabelas, não faz DML direto e não reimplementa regras
 
 ## Limites
 
-A conexão, a procedure e qualquer gravação não foram executadas nesta auditoria. Validar em clone isolado com dados sintéticos. O contrato histórico do VB6 usa driver={SQL SERVER} e configurações lidas por GetSetting/SaveSetting; não foram recuperados host/login/senha nem provada a configuração efetiva em produção.
+A conexão, a procedure e qualquer gravação não foram executadas nesta auditoria. Os 24 testes e compileall passaram no staging. Validar integração em clone isolado com dados sintéticos. O contrato histórico do VB6 usa driver={SQL SERVER} e configurações lidas por GetSetting/SaveSetting; não foram recuperados host/login/senha nem provada a configuração efetiva em produção.
 
-O classificador e o modelo estrutural da sequência são independentes do adaptador de banco. A estrutura do embaralhamento foi documentada na AUD-370, mas a ordem aleatória VB6 ainda não foi reproduzida bit a bit.
+O classificador e o modelo estrutural da sequência são independentes do adaptador de banco. A estrutura do embaralhamento está documentada na AUD-370; a recorrência do RNG e a mistura de Timer estão em AUD-376. A sequência completa ainda depende do estado inicial do contexto/thread.
