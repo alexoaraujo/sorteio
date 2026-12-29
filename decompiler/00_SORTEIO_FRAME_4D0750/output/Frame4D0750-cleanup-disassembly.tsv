@@ -1,0 +1,31 @@
+range_start	range_end	va	bytes	instruction
+# range 004D19A3-004D19D5 ok=true status=null
+004d19a3	8D 45 C0	LEA EAX,[EBP + -0x40]
+004d19a6	50	PUSH EAX
+004d19a7	8D 4D C4	LEA ECX,[EBP + -0x3c]
+004d19aa	51	PUSH ECX
+004d19ab	6A 02	PUSH 0x2
+004d19ad	FF 15 58 10 40 00	CALL dword ptr [0x00401058]
+004d19b3	83 C4 0C	ADD ESP,0xc
+004d19b6	8D 95 78 FF FF FF	LEA EDX,[EBP + 0xffffff78]
+004d19bc	52	PUSH EDX
+004d19bd	8D 45 88	LEA EAX,[EBP + -0x78]
+004d19c0	50	PUSH EAX
+004d19c1	8D 4D 98	LEA ECX,[EBP + -0x68]
+004d19c4	51	PUSH ECX
+004d19c5	8D 55 A8	LEA EDX,[EBP + -0x58]
+004d19c8	52	PUSH EDX
+004d19c9	6A 04	PUSH 0x4
+004d19cb	FF 15 4C 10 40 00	CALL dword ptr [0x0040104C]
+004d19d1	83 C4 14	ADD ESP,0x14
+004d19d4	EB 20	JMP 0x004d19f6
+# range 004D19F6-004D1A02 ok=true status=Disassembler requires a start which is an undefined code unit
+004d19f6	FF 15 E0 10 40 00	CALL dword ptr [0x004010e0]
+004d19fc	68 68 1A 4D 00	PUSH 0x4d1a68
+004d1a01	EB 5B	JMP 0x004d1a5e
+# range 004D1A5E-004D1A83 ok=true status=Disassembler requires a start which is an undefined code unit
+004d1a5e	8D 4D DC	LEA ECX,[EBP + -0x24]
+004d1a61	FF 15 A8 13 40 00	CALL dword ptr [0x004013a8]
+004d1a67	C3	RET
+004d1a7d	FF 15 88 12 40 00	CALL dword ptr [0x00401288]
+004d1a83	CC	INT3
