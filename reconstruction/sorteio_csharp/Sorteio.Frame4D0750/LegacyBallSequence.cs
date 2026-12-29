@@ -2,8 +2,8 @@ namespace Sorteio.Frame4D0750;
 
 /// <summary>
 /// Reconstrói a estrutura do vetor legado (1..90), o embaralhamento por trocas
-/// e o avanço sequencial observado. A escolha aleatória do índice é injetada:
-/// o mapeamento exato de rtcRandomNext ainda não foi validado.
+/// e o avanço sequencial observado. O algoritmo interno/estado do RNG VB6
+/// permanece externo; o mapeamento do Single retornado foi reconstruído.
 /// </summary>
 public sealed class LegacyBallSequence
 {
@@ -17,9 +17,27 @@ public sealed class LegacyBallSequence
     public string? CurrentBall { get; private set; }
 
     /// <summary>
+    /// Mapeia o Single de rtcRandomNext para o índice VB6 de base 1:
+    /// Fix(Single(i) * r) + 1. A multiplicação usa double para preservar
+    /// o produto exato dos dois operandos binary32, como o intermediário x87.
+    /// </summary>
+    public static int MapRandomSingleToOneBasedIndex(int currentIndex, float randomValue)
+    {
+        if (currentIndex is < 1 or > BallCount)
+            throw new ArgumentOutOfRangeException(nameof(currentIndex));
+        if (!float.IsFinite(randomValue) || randomValue < 0f || randomValue >= 1f)
+            throw new ArgumentOutOfRangeException(nameof(randomValue), "O valor deve estar no intervalo [0, 1).");
+
+        var product = (double)(float)currentIndex * (double)randomValue;
+        var selected = checked((int)Math.Truncate(product) + 1);
+        if (selected < 1 || selected > currentIndex)
+            throw new InvalidOperationException("O mapeamento RNG produziu índice fora do intervalo VB6.");
+        return selected;
+    }
+
+    /// <summary>
     /// Inicializa "1".."90" e executa as trocas em ordem decrescente.
-    /// O seletor recebe o índice corrente (1..i) e deve retornar um índice
-    /// VB6 de base 1 dentro de [1, i]. Não é um gerador aleatório.
+    /// O seletor recebe i e retorna um índice VB6 em [1, i].
     /// </summary>
     public static LegacyBallSequence Create(Func<int, int> chooseOneBasedIndex)
     {
