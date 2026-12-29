@@ -39,10 +39,10 @@ O SELECT é montado com estes fragmentos:
 - `Situacao, StProgramacao.Descricao as DescSituacao`
 - `From Programacao Prog left join DescTipoRodada TpRodada on TpRodada.Cd_TipoRodada = TipoRodada`
 - `left join DescSituacaoProgramacao StProgramacao on StProgramacao.Cd_SituacaoProgramacao = Situacao`
-- `Where Data > getDate() and Situacao <> `
+- `Where Data > getDate() and Situacao <> 2`
 - `Order BY Data`
 
-O valor que completa `Situacao <> ` é fornecido separadamente no código; não foi consolidado aqui.
+O código empilha o inteiro `2`, converte-o para string e concatena ao fragmento. O filtro efetivo recuperado é `Situacao <> 2`.
 
 ### Estado da rodada — Proc_14_6
 
