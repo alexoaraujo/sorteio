@@ -7,11 +7,11 @@ class LegacyVb6RandomTests(unittest.TestCase):
     def test_runtime_default_seed_and_known_lcg_vector(self):
         rng = LegacyVb6Random()
         expected = [
-            (0x00B49EC3, 0.7055475), (0x0088A3DA, 0.5334240),
-            (0x00945DF5, 0.5795186), (0x004A1C44, 0.2895625),
-            (0x004D3D57, 0.3019480), (0x00C644DE, 0.7747401),
-            (0x000396A9, 0.01401764), (0x00C2B3E8, 0.7607236),
-            (0x00D08A0B, 0.8144900), (0x00B5A702, 0.7090379),
+            (0x00B49EC3, 0.7055475), (0x00888E7A, 0.5334240),
+            (0x00945B55, 0.5795186), (0x004A20C4, 0.2895625),
+            (0x004D4C77, 0.3019480), (0x00C6555E, 0.7747401),
+            (0x000396A9, 0.01401764), (0x00C2BEC8, 0.7607236),
+            (0x00D0826B, 0.8144900), (0x00B58382, 0.7090379),
         ]
         for state, value in expected:
             with self.subTest(state=hex(state)):
