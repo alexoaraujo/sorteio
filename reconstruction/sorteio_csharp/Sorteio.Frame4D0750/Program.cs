@@ -22,7 +22,22 @@ if (args.Length == 1 && args[0] == "--self-test")
                 $"DWORD {item.Value}: esperado {item.Expected}, obtido {actual}");
     }
 
-    Console.WriteLine($"OK: {cases.Length} casos de classificação.");
+    if (Vb6Compat.ToInt16(32767) != short.MaxValue ||
+        Vb6Compat.ToInt16(-32768) != short.MinValue ||
+        Vb6Compat.ToBoolean(0) ||
+        !Vb6Compat.ToBoolean(-1))
+        throw new InvalidOperationException("Falha na compatibilidade de conversão VB6.");
+
+    try
+    {
+        _ = Vb6Compat.ToInt16(32768);
+        throw new InvalidOperationException("Overflow VB6 deveria ser rejeitado.");
+    }
+    catch (OverflowException)
+    {
+    }
+
+    Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6.");
     return;
 }
 
