@@ -94,3 +94,40 @@ Uma varredura byte a byte simples pode localizar bytes `E8` dentro de operandos 
 ## 7. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Não houve acesso ao banco, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata — resolução dos slots IAT (AUD-300)
+
+Os slots observados nas duas janelas são importações de `MSVBVM60.DLL`, resolvidas pelo INT:
+
+| Slot | Símbolo |
+|---|---|
+| 00401248 | ordinal #607 |
+| 00401040 | `__vbaStrVarMove` |
+| 0040104C | `__vbaFreeVarList` |
+| 00401308 | `__vbaStrToAnsi` |
+| 0040109C | `__vbaSetSystemError` |
+| 0040122C | `__vbaStrToUnicode` |
+| 004013A8 | `__vbaFreeStr` |
+| 00401294 | `__vbaInStr` |
+| 00401324 | ordinal #616 |
+| 004012B8 | `__vbaStrCopy` |
+| 00401288 | `__vbaErrorOverflow` |
+| 0040129C | `__vbaNew2` |
+| 004010A8 | `__vbaHresultCheckObj` |
+| 0040118C | `__vbaStrCmp` |
+| 0040130C | `__vbaVarDup` |
+| 00401220 | ordinal #711 |
+| 00401028 | `__vbaVarMove` |
+| 00401034 | `__vbaFreeVar` |
+| 00401264 | `__vbaUbound` |
+| 004011C8 | `__vbaLbound` |
+| 00401114 | `__vbaVarIndexLoad` |
+| 00401268 | `__vbaStrVarVal` |
+| 004010D0 | `__vbaVarIndexLoadRefLock` |
+| 00401398 | `__vbaAryUnlock` |
+| 00401198 | `__vbaVarTstEq` |
+| 00401358 | `__vbaStrMove` |
+| 004013AC | `__vbaFreeObj` |
+
+A afirmação anterior de que esses slots permaneciam sem destino resolvido fica substituída pela tabela de importação. Os efeitos de cada chamada no contexto permanecem sujeitos a análise de argumentos e retornos.
