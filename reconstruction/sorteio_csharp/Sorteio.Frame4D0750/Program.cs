@@ -37,6 +37,20 @@ if (args.Length == 1 && args[0] == "--self-test")
     {
     }
 
+    if (LegacyBallSequence.MapRandomSingleToOneBasedIndex(90, 0f) != 1 ||
+        LegacyBallSequence.MapRandomSingleToOneBasedIndex(90, MathF.BitDecrement(1f)) != 90 ||
+        LegacyBallSequence.MapRandomSingleToOneBasedIndex(1, 0.75f) != 1)
+        throw new InvalidOperationException("Falha no mapeamento Single RNG VB6.");
+
+    try
+    {
+        _ = LegacyBallSequence.MapRandomSingleToOneBasedIndex(90, 1f);
+        throw new InvalidOperationException("Valor RNG igual a 1 deveria ser rejeitado.");
+    }
+    catch (ArgumentOutOfRangeException)
+    {
+    }
+
     var identity = LegacyBallSequence.Create(i => i);
     if (identity.NextBall() != "1" || identity.NextBall() != "2")
         throw new InvalidOperationException("Falha na sequência inicial 1..90.");
@@ -57,7 +71,7 @@ if (args.Length == 1 && args[0] == "--self-test")
     {
     }
 
-    Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6 + sequência 90 bolas.");
+    Console.WriteLine($"OK: {cases.Length} casos de classificação + conversões VB6 + mapeamento RNG Single + sequência 90 bolas.");
     return;
 }
 
