@@ -1,7 +1,7 @@
-"""Reprodução estática da recorrência RNG de MSVBVM60 6.00.9782.
+"""Reprodução estática do RNG e da seed inicial de MSVBVM60 6.00.9782.
 
-O estado inicial do contexto permanece explícito; não presumimos o valor
-instalado pelo runtime quando a thread VB6 é criada.
+O construtor padrão usa 0x00050000, confirmado no caminho de criação do
+contexto; um DWORD explícito continua disponível para testes controlados.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def _to_single(value: float) -> float:
 
 
 class LegacyVb6Random:
-    """LCG de 24 bits observado nos exports rtcRandomNext/rtcRandomize."""
+    """LCG de 24 bits e seed padrão observados no runtime VB6."""
 
     def __init__(self, initial_state: int = DEFAULT_INITIAL_STATE) -> None:
         if isinstance(initial_state, bool) or not isinstance(initial_state, int):
