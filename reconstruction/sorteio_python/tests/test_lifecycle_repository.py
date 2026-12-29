@@ -1,4 +1,7 @@
+import sys
+import types
 import unittest
+from unittest.mock import MagicMock, patch
 
 from sorteio_frame_4d0750.lifecycle_repository import PROCEDURES, RoundLifecycleRepository
 
@@ -24,10 +27,45 @@ class RoundLifecycleContractTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(TypeError):
                 repository.finalize_round(invalid)
 
+    def test_sql_int_bounds(self):
+        repository = RoundLifecycleRepository("not-used-in-unit-tests")
+        for invalid in (-(2**31) - 1, 2**31):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                repository.finalize_round(invalid)
+
     def test_unknown_operation_rejected(self):
         repository = RoundLifecycleRepository("not-used-in-unit-tests")
         with self.assertRaises(ValueError):
             repository._execute("invented", 1)
+
+    def test_each_method_calls_only_its_allowlisted_procedure(self):
+        cursor = MagicMock()
+        cursor.rowcount = 1
+        connection = MagicMock()
+        connection.__enter__.return_value = connection
+        connection.cursor.return_value = cursor
+        fake_pyodbc = types.SimpleNamespace(connect=MagicMock(return_value=connection))
+        repository = RoundLifecycleRepository("isolated-test-only")
+
+        with patch.dict(sys.modules, {"pyodbc": fake_pyodbc}):
+            self.assertEqual(repository.finalize_round(10), 1)
+            self.assertEqual(repository.restart_sale(11), 1)
+            self.assertEqual(repository.interrupt_round(12), 1)
+
+        self.assertEqual(fake_pyodbc.connect.call_count, 3)
+        self.assertEqual(
+            [call.args for call in cursor.execute.call_args_list],
+            [
+                ("{CALL dbo.sp_FinalizaRodada (?)}", 10),
+                ("{CALL dbo.sp_RestartaVendaRodada (?)}", 11),
+                ("{CALL dbo.sp_InterrompeRodada (?)}", 12),
+            ],
+        )
+        self.assertTrue(all(call.kwargs == {} for call in fake_pyodbc.connect.call_args_list))
+        self.assertEqual(
+            [call.kwargs for call in fake_pyodbc.connect.call_args_list],
+            [{"autocommit": True}] * 3,
+        )
 
 
 if __name__ == "__main__":
