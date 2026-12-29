@@ -27,7 +27,7 @@ A sequência demonstra cálculo de diferença em segundos, comparação com limi
 
 ### Saídas observadas
 
-- `0x004B9ADD–0x004B9AE9`: passa o endereço `arg_8+0x70` a `0x004AB930`. O contrato dessa rotina não é renomeado aqui.
+- `0x004B9ADD–0x004B9AE9`: passa o endereço `arg_8+0x70` a `0x004AB930`. AUD-383 identifica o literal de comando `sp_AtuTempoRodada` e o parâmetro textual `ID_Rodada` dentro dessa rotina; os slots ADO permanecem sem nomes formais.
 - O procedimento também executa múltiplas chamadas COM em slots do objeto de formulário; sem typelib/IID não são convertidas em nomes de métodos.
 
 ## 2. tmrSorteio_Timer — limite de 90 e caminho de apresentação
