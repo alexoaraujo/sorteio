@@ -51,10 +51,14 @@ if (args.Length == 1 && args[0] == "--self-test")
     {
     }
 
-    var vb6Rng = new LegacyVb6Random(0x00050000);
-    if (Math.Abs(vb6Rng.NextSingle() - 0.7055475f) > 0.0000001f ||
-        vb6Rng.State != 0x00B49EC3)
-        throw new InvalidOperationException("Falha na recorrência LCG de 24 bits MSVBVM60.");
+    var vb6Rng = new LegacyVb6Random();
+    uint[] expectedStates = { 0x00B49EC3, 0x0088A3DA, 0x00945DF5, 0x004A1C44, 0x004D3D57,
+        0x00C644DE, 0x000396A9, 0x00C2B3E8, 0x00D08A0B, 0x00B5A702 };
+    float[] expectedValues = { 0.7055475f, 0.5334240f, 0.5795186f, 0.2895625f, 0.3019480f,
+        0.7747401f, 0.01401764f, 0.7607236f, 0.8144900f, 0.7090379f };
+    for (var i = 0; i < expectedStates.Length; i++)
+        if (Math.Abs(vb6Rng.NextSingle() - expectedValues[i]) > 0.0000001f || vb6Rng.State != expectedStates[i])
+            throw new InvalidOperationException($"Falha no vetor LCG MSVBVM60, passo {i + 1}.");
 
     var midnightRounded = new LegacyVb6Random(0x12345678);
     midnightRounded.RandomizeFromTimeOfDay(23, 59, 59, 999);
@@ -67,10 +71,11 @@ if (args.Length == 1 && args[0] == "--self-test")
         Math.Abs(seededRng.NextSingle() - 0.024984062f) > 0.0000001f)
         throw new InvalidOperationException("Falha na mistura de Timer/Single do Randomize legado.");
 
-    var rngSequence = new LegacyVb6Random(0x00050000).CreateShuffledBallSequence();
+    var rngSequence = new LegacyVb6Random().CreateShuffledBallSequence();
     var rngBalls = Enumerable.Range(0, 90).Select(_ => rngSequence.NextBall()).ToArray();
-    if (rngBalls.Distinct().Count() != 90)
-        throw new InvalidOperationException("RNG legado não produziu permutação de 90 bolas.");
+    string[] expectedPrefix = { "30", "16", "11", "78", "3", "47", "85", "8", "71", "76" };
+    if (!rngBalls.Take(expectedPrefix.Length).SequenceEqual(expectedPrefix) || rngBalls.Distinct().Count() != 90)
+        throw new InvalidOperationException("Falha no vetor determinístico ou permutação de 90 bolas.");
 
     var identity = LegacyBallSequence.Create(i => i);
     if (identity.NextBall() != "1" || identity.NextBall() != "2")
