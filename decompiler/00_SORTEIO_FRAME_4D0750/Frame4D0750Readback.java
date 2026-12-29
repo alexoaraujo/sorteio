@@ -25,7 +25,7 @@ public class Frame4D0750Readback extends GhidraScript {
     private String rva(Address a) {
         return Long.toHexString(a.subtract(currentProgram.getImageBase()));
     }
-    private String bytes(Instruction ins) {
+    private String bytes(Instruction ins) throws Exception {
         byte[] b = ins.getBytes();
         StringBuilder out = new StringBuilder();
         for (int i=0;i<b.length;i++) {
