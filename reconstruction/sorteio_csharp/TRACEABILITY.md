@@ -154,3 +154,9 @@ O índice `Sorteio.txt` contém 142 entradas VA e o texto decompilado `Sorteio.b
 
 ## AUD-718 — cross-reference lexical Proc
 O texto decompilado contém 120 símbolos `Proc_` distintos, com 1.032 ocorrências e 949 linhas de referência fora de declarações. O catálogo é lexical e não comprova chamadas COM indiretas nem contratos SQL. Nenhum método C# foi adicionado a partir desses tokens; ver AUD-718.
+
+## AUD-719 — mapeamentos estáticos de slots VA
+O módulo de links recuperado lista 49 slots com destino VA e seis chamadas prioritárias com destino. É evidência estática de associação, não prova de dispatch COM em runtime nem contrato suficiente para novos métodos C#. Ver AUD-719.
+
+## AUD-720/AUD-721 — inventário lexical dos módulos VB6
+Foram varridos 25 arquivos em `decompiler/02_CODIGO_RECUPERADO`: 14 apresentaram rótulos `loc_` e/ou alvos `call` nos padrões analisados e 11 não. Os catálogos não são xrefs binárias completas e não autorizam implementação C# por inferência. Ver AUD-720 e AUD-721.
