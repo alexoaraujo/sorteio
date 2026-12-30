@@ -136,3 +136,7 @@ Os resultados PASS versionados de sete triggers são testes SQL Server 2008 R2 S
 
 ## AUD-711 — venda e conversão não portadas
 A evidência SQL descreve a atribuição de faixa de cartelas, atualização de contadores, débito/crédito e lançamentos contábeis em triggers e procedures. O teste downstream anterior cobre somente uma venda sintética com Fl_VendaAntecipada=0, prêmio de 12,345 arredondado e saque TipoOperacao=4; não valida venda antecipada, múltiplas linhas em Inserted, limites/wrap da faixa, nem conversão TipoOperacao=1. O BAS contém referência de preparação para sp_Creditos, mas não prova parâmetros efetivos, direção/copyback ou callsite completo. sp_BonusCompraConversao não tem callsite VB6 independente identificado. Manter C# como thin adapter e Python sem lógica de negócio; não adicionar operações de venda/conversão nem reproduzir regras SQL por inferência. Ver docs/audits/AUD-711-VENDA-CARTELAS-PREMIACAO-CONVERSAO-20261230.md.
+
+
+## AUD-712 — binder ADO de sp_Creditos (preparação)
+O Form_Load recuperado configura o objeto de comando sp_Creditos e adiciona seis parâmetros nomeados na ordem Cd_Jogador, Qt, Valor, ID, Obs, Cd_Usuario, com códigos numéricos de tipo/direção/tamanho preservados no relatório AUD-712. Isso amplia a evidência de contrato de preparação, mas não identifica Execute, valores finais ou comportamento de copyback. Nenhum adapter foi adicionado; manter integração como não comprovada até localizar a execução. Ver AUD-712.
