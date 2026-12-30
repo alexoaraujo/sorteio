@@ -181,3 +181,6 @@ Os adapters C#/Python convertem `Cd_Jogada` e `Qt_JogadoresParaBater` para Int16
 
 ## AUD-698 — proveniência dos artefatos primários
 Inventário da árvore Git (586 arquivos) não encontrou projeto/designer VB6 original, FRX, fontes de controles/classes originais ou arquivos SQL. Apenas shell VB6 reconstruído e transcrições decompiladas. A árvore contém binários/OCX/DLL, mas sua presença não comprova identidade de typelib, contrato COM ou banco; não foram carregados/executados. Ver `docs/audits/AUD-698-INVENTARIO-ARTEFATOS-PRIMARIOS-COM-SQL-20261230.md`.
+
+## AUD-700 — artefatos recuperados em outras branches
+A busca além desta branch encontrou, em `audit/dbbingo-origem-2004-20261215` (commit `676640f6769edf5c572ab3751fb934d3bc69eaf7`), `Project.vbp`, FRM/FRX de formulários e binários do executável. O VBP contém metadados `[VB Decompiler]`; classificar os formulários/projeto como recuperados/decompilados, não como fontes autorais originais comprovadas. Há CLS de assinaturas e CTL reconstruídos; OCXs binários estão presentes. Ver `docs/audits/AUD-700-RECONCILIACAO-ARTEFATOS-EM-OUTRAS-BRANCHES-20261230.md`.
