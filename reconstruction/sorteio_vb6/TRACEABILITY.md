@@ -253,3 +253,5 @@ AUD-727 registra 502 callsites COM indiretos, todos localizados como instruçõe
 ## AUD-728 — accessors de controles
 AUD-728 cataloga 306 callsites de acesso a controles, todos validados como `call` nos mapas PE e dentro dos intervalos de procedimento. 305 usam evidência `arg8_pattern`; um é `offset_only_candidate`. Identidade final de receiver, IID/slot e semântica permanecem pendentes. Ver `docs/audits/AUD-728-ACCESSOR-CALLSITES-20261230.md`.
 
+## AUD-729 — chamadas indiretas ME/slot
+AUD-729 documenta 61 chamadas `FF /2` por receiver+slot, com bytes exatos, opcode, displacement, intervalo do procedimento e destino MethodLink validados em 61/61. São 61 callsites adicionais em relação a AUD-727/AUD-728. O receiver efetivo e o dispatch runtime continuam pendentes. Ver `docs/audits/AUD-729-ME-SLOT-INDIRECT-CALLS-20261230.md`.
