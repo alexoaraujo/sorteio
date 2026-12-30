@@ -85,3 +85,6 @@ O VB6 consulta `Programacao` por data e expõe `Dt`, `Cd_Rodada` e `ID_Programac
 
 ## AUD-694 — matriz de cobertura e lacunas de integração
 Os testes Python com mocks verificam allowlists, validação, chamadas ODBC simuladas, `autocommit=True`, outputs fake e fechamento de recursos. Não validam driver/servidor, `rowcount`, transação, outputs reais ou copyback ADO/COM. O caso de sucesso de `sp_SORTEIO` usa um único resultado fake e não cobre saídas numéricas nulas/extremas. Nenhum teste foi executado nesta auditoria. Ver `docs/audits/AUD-694-MATRIZ-COBERTURA-OFFLINE-SP-SORTEIO-LIFECYCLE-20261230.md`.
+
+## AUD-696 — conversão dos outputs e casos-limite
+O adapter converte outputs numéricos por `to_vb6_i2`, booleano por `to_vb6_boolean` e `Cartela None` para vazio. Os testes não cobrem outputs numéricos `None`, overflow no mapeamento completo ou coerções/arredondamento do provider. A diferença `adInteger`/`smallint` para `FimRodada` permanece aberta. Não criar fallback sem contrato primário. Ver `docs/audits/AUD-696-REVISAO-CONVERSAO-OUTPUTS-SP-SORTEIO-EDGE-CASES-20261230.md`.
