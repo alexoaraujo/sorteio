@@ -30,7 +30,7 @@ Após instalar o pacote em ambiente virtual:
 
     python -m unittest discover -s tests -v
 
-Os testes usam `QT_QPA_PLATFORM=offscreen`, verificam as três abas documentadas e inspecionam o módulo da janela para impedir imports diretos dos adapters SQL. AUD-628 registra 10/10 testes aprovados com Python 3.14.7 e PySide6 6.12.1. A execução foi feita com PYTHONPATH apontando para a raiz do repositório e para este diretório.
+Os testes usam `QT_QPA_PLATFORM=offscreen`, verificam as três abas documentadas e inspecionam o módulo da janela para impedir imports diretos dos adapters SQL. AUD-628 registra 10/10 testes aprovados com Python 3.14.7 e PySide6 6.12.1. A aba Validação também exibe as versões Python, PySide6 e Qt carregadas no processo, por meio de diagnóstico local sem rede ou banco. A execução foi feita com PYTHONPATH apontando para a raiz do repositório e para este diretório.
 
 ## Limitações
 
