@@ -76,3 +76,6 @@ O contrato ADO legado registra `FimRodada/adInteger/OUTPUT`; a assinatura SQL do
 
 ## AUD-688 — limite do contrato e copyback
 Os mocks do adapter Python não validam o copyback ADO original, a direção/tipagem efetiva de `FimRodada`, nem o executor COM dos updates de `Dt_ProxTurno`. Os campos de programação e datas permanecem distintos até obtenção das fontes primárias. Ver `docs/audits/AUD-688-ANALISE-SP-SORTEIO-PROGRAMACAO-ADO-COPYBACK-20261230.md`.
+
+## AUD-690 — consulta de programação futura não portada
+A consulta VB6 de até oito programações futuras foi localizada, mas a associação entre resultado, `rsAcompProgramacao`, `ProximaProgramacao` e `ID_ProxProgramacao` não foi demonstrada. O significado do filtro `Situacao <> 2` permanece desconhecido. Não portar seleção de próxima programação por inferência. Ver `docs/audits/AUD-690-CROSSWALK-PROGRAMACAO-FUTURA-PROX-20261230.md`.
