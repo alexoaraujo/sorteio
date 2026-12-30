@@ -31,6 +31,17 @@ class LegacyBallSequenceTests(unittest.TestCase):
             sequence.next_ball()
         self.assertEqual(sequence.draw_count, 91)
 
+    def test_state_properties_are_read_only(self):
+        sequence = LegacyBallSequence.create(lambda i: i)
+        self.assertIsNone(sequence.current_ball)
+        with self.assertRaises(AttributeError):
+            sequence.draw_count = 10
+        with self.assertRaises(AttributeError):
+            sequence.current_ball = "10"
+        self.assertEqual(sequence.next_ball(), "1")
+        self.assertEqual(sequence.draw_count, 1)
+        self.assertEqual(sequence.current_ball, "1")
+
     def test_rng_mapping_zero_selects_first_slot(self):
         self.assertEqual(map_random_single_to_one_based_index(90, 0.0), 1)
 
