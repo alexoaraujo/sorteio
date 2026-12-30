@@ -83,3 +83,13 @@ A estrutura associada a `frmConfigGeralRodada` também aponta para o bloco de me
 ## Atualização integrada — AUD-627
 
 O self-test inclui agora casos de fronteira para os identificadores de rodada signed Int32 (int.MinValue, int.MaxValue e comparação cruzada), além dos casos de contrato WORD já existentes. A alteração amplia somente a cobertura de teste; não muda a lógica do adapter SQL. AUD-628 executou o self-test após esta alteração com SDK 8.0.428; os casos de fronteira Int32 foram incluídos e a execução terminou com exit 0.
+
+## Testes offline dos adapters — AUD-639/AUD-640
+
+O harness sem dependências externas exercita o despacho das três procedures de ciclo de vida e inspeciona o comando desconectado de `dbo.sp_SORTEIO`, incluindo nomes, tipos, direções, tamanho e conversão dos parâmetros de saída. Não abre conexão nem executa SQL.
+
+A partir da raiz do repositório:
+
+    dotnet run --project reconstruction/sorteio_csharp/Sorteio.Frame4D0750.Tests/Sorteio.Frame4D0750.Tests.csproj --configuration Release
+
+Esses testes verificam o contrato do código cliente, não a existência/assinatura real das procedures, nem substituem integração em clone SQL sintético. Não use connection string no harness de testes.
