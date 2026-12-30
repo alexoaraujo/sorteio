@@ -24,6 +24,14 @@ Ou, após instalar o pacote:
 
 O inventário ADO existente em `ado_contracts.py` e `ado_inventory.py` permanece separado da camada gráfica. A aplicação poderá receber componentes de domínio somente após evidência independente dos controles e contratos originais.
 
+## Testes da interface
+
+Após instalar o pacote em ambiente virtual:
+
+    python -m unittest discover -s tests -v
+
+Os testes usam `QT_QPA_PLATFORM=offscreen`, verificam as três abas documentadas e inspecionam o módulo da janela para impedir imports diretos dos adapters SQL. A execução dos testes ainda deve ser registrada com a versão real de Python/PySide6.
+
 ## Limitações
 
 PySide6 é dependência opcional desta aplicação e não foi adicionado às dependências do pacote headless `reconstruction/sorteio_python`. A interface requer instalação própria. A validação de execução/build Qt deve ser registrada separadamente quando executada em ambiente com PySide6 e Qt 6 disponíveis.
