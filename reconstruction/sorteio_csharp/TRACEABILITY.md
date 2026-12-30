@@ -162,7 +162,10 @@ O módulo de links recuperado lista 49 slots com destino VA e seis chamadas prio
 Foram varridos 25 arquivos em `decompiler/02_CODIGO_RECUPERADO`: 14 apresentaram rótulos `loc_` e/ou alvos `call` nos padrões analisados e 11 não. Os catálogos não são xrefs binárias completas e não autorizam implementação C# por inferência. Ver AUD-720 e AUD-721.
 
 ## AUD-722 — catálogo consolidado de referências VA
-AUD-722 registra 98.314 VAs únicos e 98.669 associações de tipo em 20 CSVs, com status e pendências por endereço. O catálogo é evidência estática do legado, não especificação funcional suficiente para implementar novos contratos C#. A validação de xrefs binárias, referências indiretas e semântica COM permanece pendente. Ver `docs/audits/AUD-722-CATALOGO-CONSOLIDADO-REFERENCIAS-VA-20261230.md`.
+AUD-722 registra 98.314 VAs únicos no núcleo CSV; com os 18 VAs novos de agenda em AUD-723, a união passa a 98.332 VAs únicos. AUD-724 acrescenta 32 contextos de binder/lifecycle para endereços já catalogados. O catálogo é evidência estática do legado, não especificação funcional suficiente para implementar novos contratos C#. A validação de xrefs binárias, referências indiretas e semântica COM permanece pendente. Ver `docs/audits/AUD-722-CATALOGO-CONSOLIDADO-REFERENCIAS-VA-20261230.md`.
 
 ## AUD-723 — suplemento de thunks/callsites da agenda
 AUD-723 catalogou 18 thunks de campo, 16 callsites e cinco destinos distintos no módulo VB6 recuperado. Os vínculos são estáticos e não definem contratos C# nem provam dispatch COM em runtime. Nenhum método foi implementado com base apenas nesses endereços; validar ABI, assinatura e xrefs binárias antes de portar comportamento. Ver `docs/audits/AUD-723-REFERENCIAS-VA-AGENDA-THUNKS-CALLSITES-20261230.md`.
+
+## AUD-724 — contextos de binder e lifecycle
+AUD-724 mapeia 32 endereços de binders ADO, parâmetros, callsites de compra, Execute e procedimentos de lifecycle. O mapeamento é evidência estática e não fornece contrato funcional suficiente para implementar operações C#; permanecem pendentes o callsite/retorno de `sp_Creditos`, a proveniência SQL de origem e validações COM/PE. Ver `docs/audits/AUD-724-VA-BINDERS-ADO-E-LIFECYCLE-20261230.csv`.
