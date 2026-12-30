@@ -137,3 +137,6 @@ O módulo de links recuperado contém 49 associações slot→VA e seis associa�
 
 ## AUD-720/AUD-721 — inventário lexical dos módulos VB6
 Foram varridos 25 arquivos de código recuperado: 14 contêm os padrões de rótulo `loc_` e/ou chamada direta `call` pesquisados; 11 não os contêm. Os catálogos não abrangem chamadas indiretas nem referências de dados sem marcador. Nenhuma lógica de venda/conversão foi adicionada ao Python/Qt. Ver AUD-720 e AUD-721.
+
+## AUD-722 — catálogo consolidado de referências VA
+AUD-722 consolida 98.314 VAs únicos em 20 partes CSV, com tipo, status, ocorrências, fonte e pendências. A cobertura é estática e lexical; não comprova referências binárias indiretas nem semântica de runtime. Nenhuma lógica foi portada ao Python/Qt a partir de endereços isolados. Ver `docs/audits/AUD-722-CATALOGO-CONSOLIDADO-REFERENCIAS-VA-20261230.md`.
