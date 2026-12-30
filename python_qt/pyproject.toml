@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sorteio-qt-shell"
+version = "0.1.0"
+description = "Shell PySide6 independente para auditoria do projeto Sorteio"
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.7,<7"]
+
+[project.scripts]
+sorteio-qt = "sorteio_qt.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sorteio_qt*"]
