@@ -187,3 +187,6 @@ A busca além desta branch encontrou, em `audit/dbbingo-origem-2004-20261215` (c
 
 ## AUD-702 — reconciliação do projeto recuperado e SQL
 O `Project.vbp`, `frmSorteioRandomico.frm/.frx`, `COM/TYPELIBS.md` e `MSDERUN_TYPELIB_1_1033.tlb` têm blobs idênticos entre as branches `audit/dbbingo-origem-2004-20261215` e `work/full-schema-legacy-regressions-20261223`. O schema SQL completo e 41 procedures estão na segunda branch, como cópia de teste `dbBingo`; não presumir que os corpos das procedures sejam byte a byte da origem. As 31 triggers em `triggers_original/` são documentadas como extraídas read-only de `dbBingo_Origem_2004`, com SHA-256. Ver `docs/audits/AUD-702-RECUPERACAO-SCHEMA-PROCEDURES-TRIGGERS-SQL-20261230.md`.
+
+## AUD-704 — outputs de sp_SORTEIO e sentinels
+Os corpos SQL recuperados de `sp_SORTEIO` e `sp_SORTEIO_Ganhadores` estabelecem fallbacks no caminho normal: `Cd_Jogada` recebe o status se NULL, `Qt_JogadoresParaBater` recebe -1, `Cartela` recebe string vazia; `FimRodada` inicia em 0 e pode tornar-se -1 ao fim da rodada. A assinatura coincide com o catálogo de parâmetros. A identidade dos corpos da cópia de teste com a origem ainda não está provada. Ver `docs/audits/AUD-704-CONTRATO-OUTPUTS-SP-SORTEIO-CORPOS-SQL-RECUPERADOS-20261230.md`.
