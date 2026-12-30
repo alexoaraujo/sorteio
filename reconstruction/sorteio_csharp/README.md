@@ -20,7 +20,7 @@ No diretório reconstruction/sorteio_csharp:
     dotnet build Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release
     dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release --no-build -- --self-test
 
-Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente e não forneça --sorteio nem --confirm-write. O ramo --self-test é executado antes do ramo SQL e não instancia os repositórios. O restore/build pode acessar feeds NuGet, mas não deve conectar ao SQL Server. Registre a versão real do runtime. A validação nativa .NET 8 de AUD-616 é a evidência de referência para o estado atual do projeto.
+Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente e não forneça --sorteio nem --confirm-write. O ramo --self-test é executado antes do ramo SQL e não instancia os repositórios. O restore/build pode acessar feeds NuGet, mas não deve conectar ao SQL Server. Registre a versão real do runtime. AUD-628 repetiu build Release e self-test no commit aa5e18096004b35b2f59c668125861a0a7199bd9, após os novos casos Int32 de AUD-627: build com 0 avisos/0 erros e self-test exit 0, usando SDK 8.0.428.
 
 ## Integração SQL protegida
 
@@ -82,4 +82,4 @@ A estrutura associada a `frmConfigGeralRodada` também aponta para o bloco de me
 
 ## Atualização integrada — AUD-627
 
-O self-test inclui agora casos de fronteira para os identificadores de rodada signed Int32 (int.MinValue, int.MaxValue e comparação cruzada), além dos casos de contrato WORD já existentes. A alteração amplia somente a cobertura de teste; não muda a lógica do adapter SQL. A execução desse self-test após a alteração está pendente. A validação nativa .NET 8 registrada em AUD-616 antecede esta extensão e não deve ser apresentada como execução do novo caso.
+O self-test inclui agora casos de fronteira para os identificadores de rodada signed Int32 (int.MinValue, int.MaxValue e comparação cruzada), além dos casos de contrato WORD já existentes. A alteração amplia somente a cobertura de teste; não muda a lógica do adapter SQL. AUD-628 executou o self-test após esta alteração com SDK 8.0.428; os casos de fronteira Int32 foram incluídos e a execução terminou com exit 0.
