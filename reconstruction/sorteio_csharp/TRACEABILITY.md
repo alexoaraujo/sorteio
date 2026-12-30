@@ -102,3 +102,6 @@ A chamada C# reconstruída de `sp_SORTEIO` não valida o copyback do binder ADO 
 
 ## AUD-690 — consulta de programação futura não portada
 A consulta VB6 `SELECT TOP 8` de programação futura está documentada, mas não há prova da associação do resultado com `ID_ProxProgramacao` ou `ProximaProgramacao`, nem do significado de `Situacao = 2`. Não implementar seleção automática equivalente no C# até resolver executor, consumo do recordset e contrato primário do banco. Ver `docs/audits/AUD-690-CROSSWALK-PROGRAMACAO-FUTURA-PROX-20261230.md`.
+
+## AUD-692 — seleção de programação não portada
+O VB6 possui tela seletora que consulta programações por data e apresenta `Dt`, `Cd_Rodada` e `ID_Programacao`; a confirmação chama slot COM não identificado. Não implementar seleção ou persistência equivalente em C# até resolver o destino do slot e o contrato SQL primário. A rotina de atualização diária contém DELETE por intervalo, mas o INSERT localizado não foi associado ao mesmo fluxo. Ver `docs/audits/AUD-692-FLUXO-FORM-SELEC-CONFIG-E-PROGRAMACAO-DIARIA-20261230.md`.
