@@ -7,6 +7,8 @@ não executa SQL e não contém comandos que alterem dados.
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
+from .runtime_diagnostics import collect_runtime_diagnostics
+
 from PySide6.QtWidgets import (
     QFrame,
     QLabel,
@@ -82,6 +84,20 @@ class MainWindow(QMainWindow):
         )
         note.setWordWrap(True)
         layout.addWidget(note)
+
+        runtime = collect_runtime_diagnostics()
+        runtime_note = QLabel(
+            "Runtime deste processo: "
+            f"Python {runtime.python_version} | "
+            f"PySide6 {runtime.pyside_version} | "
+            f"Qt {runtime.qt_version}"
+        )
+        runtime_note.setObjectName("runtimeDiagnostics")
+        runtime_note.setWordWrap(True)
+        runtime_note.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextSelectableByMouse
+        )
+        layout.addWidget(runtime_note)
         return page
 
     def _validation_tab(self) -> QWidget:
