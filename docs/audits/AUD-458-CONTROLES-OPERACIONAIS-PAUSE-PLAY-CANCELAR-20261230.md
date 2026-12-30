@@ -1,0 +1,39 @@
+# AUD-458 — Controles operacionais Pause/Play/Cancelar
+
+Data: 2026-12-30  
+Branch: `docs/aud-242-form-descriptor-20261228`
+
+## Fonte e evidência
+
+Fonte estática: `Sorteio/decompile/Sorteio.bas`, blob `633dd994a7db6d281533b3d517be53262a5ba8e3`.
+
+- `cmdCancelar_UnknownEvent_9`, VA `004B0420`: chama `frmSorteioRandomico.Proc_15_18_4B0730(Me, 10, 1)`.
+- `Proc_15_18_4B0730`, VA `004B0730`: possui fluxo de confirmação textual de interrupção; no caminho confirmado, desativa `tmrSorteio.Enabled` em `004B08E6`. O procedimento também contém operações COM em vtable offsets `+0x6C`, `+0x8C`, `+0x7C` e `+0x1C8`, sem contrato/IID independente.
+- `cmdPause_UnknownEvent_9`, VA `004B2140`: executa chamadas `AutoSize` e invoca vtable em `+0x54` e `+0x1C8`. Não há identificação segura dos objetos/interfaces ou efeito de negócio dessas chamadas.
+- `cmdPlay_UnknownEvent_9`, VA `004B2610`: testa um campo de 16 bits em `[edx+0x36]`, manipula propriedades associadas a `Situacao` e `Dt`, mostra diálogos para continuação da venda ou início de rodada e chama `Proc_15_19_4BA3C0`. O slot e os campos não têm contrato completo.
+- `cmdConfRodada_UnknownEvent_9`, VA `004B12A0`: abre `frmConfigGeralRodada` com argumento modal. O designer desse formulário não foi recuperado.
+
+Os nomes `UnknownEvent_9` são nomes de trabalho da decompilação, não prova do evento original (Click/Change/etc.).
+
+## Atualizações nos três projetos
+
+- VB6: atualizado `reconstruction/sorteio_vb6/README.md`; o shell e DTO permanecem sem controles/eventos inventados.
+- C#: atualizado `reconstruction/sorteio_csharp/README.md`; o adaptador SQL/CLI não recebeu uma máquina de estados de UI não comprovada.
+- Python: atualizado `reconstruction/sorteio_python/README.md`; os repositórios SQL não receberam flags/métodos Pause/Play/Cancelar sem contrato.
+
+Os três readbacks foram feitos após os commits:
+- VB6 README: commit `9e7077a5a0235459a7c0fd635238a820ed3e27ac`, blob `ee770131ee41146963d20f463e1cb926f4e22ccb`, 47 linhas.
+- C# README: commit `5e00febe80cd0437aa7a1d0f51aa49834d64ddb8`, blob `95bbfdcf84b19b2e852b2a8ceecbd69d430c0fbd`, 34 linhas.
+- Python README: commit `2c344599e6fde33990a4b409632b74c84be92b41`, blob `b85f011c167c7f01dc6f04c1a6b9c75f5ba4414c`, 40 linhas.
+
+## Decisões e pendências
+
+1. Não mapear os handlers para eventos VB6 nativos até recuperar designers/typelib.
+2. Não inferir estado Pause/Resume a partir de `AutoSize` ou dos offsets COM.
+3. Não inferir que o parâmetro SQL `@Cancelar INT` aceite somente 0/1 ou represente diretamente o botão legado.
+4. Recuperar o formulário `frmConfigGeralRodada`, IID/typelib dos objetos chamados e documentação do contrato antes de implementar paridade funcional.
+5. Manter UI e adaptadores SQL desacoplados; nenhum DML novo foi introduzido.
+
+## Segurança e validação
+
+Somente leitura estática de arquivos versionados e atualização documental por GitHub na branch de auditoria. Nenhum executável legado, OCX/ActiveX, DLL de runtime ou banco foi carregado/acessado. Nenhuma compilação ou teste foi executado nesta rodada. `main` não foi alterada e nenhum merge foi realizado.
