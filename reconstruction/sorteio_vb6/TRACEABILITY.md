@@ -163,3 +163,6 @@ A leitura cruzada de `Proc_15_44_4D5EC0`, `Proc_15_46_4D6DA0`, `Proc_15_45_4D64C
 
 ## AUD-686 — divergência FimRodada ADO/SQL
 O binder VB6 `Proc_11_0_49EF10` mantém `FimRodada` como `adInteger/OUTPUT` (AUD-365), enquanto a assinatura SQL documentada declara `@FimRodada smallint OUTPUT` (AUD-640). Preservar separadas a representação ADO e a assinatura SQL; não corrigir uma camada pela outra sem validação de binding/copyback em SQL Server isolado. Ver `docs/audits/AUD-686-RECONCILIACAO-TIPO-FIMRODADA-ADO-SQL-20261230.md`.
+
+## AUD-688 — binder sp_SORTEIO, copyback e programação
+A leitura estática confirma a preparação de parâmetros nomeados no binder `Proc_11_0_49EF10` e a chamada identificada como `sp_SORTEIO`, mas os slots COM desconhecidos não permitem provar tipo/direção efetivos nem copyback de outputs. `tmrHora_Timer` e `Proc_15_45_4D64C0` montam UPDATE de `Rodada_Config.Dt_ProxTurno` e despacham por vtable não identificada. `Proc_15_46_4D6DA0` acessa `ID_Programacao`/`Cd_Rodada` e atualiza apresentação; a enumeração separada de propriedades não prova equivalência entre IDs/datas. Ver `docs/audits/AUD-688-ANALISE-SP-SORTEIO-PROGRAMACAO-ADO-COPYBACK-20261230.md`.
