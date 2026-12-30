@@ -84,3 +84,7 @@ A verificação da branch `docs/relatorio-mestre-reconstrucao-20261224` encontro
 
 ## AUD-680 — crosswalk de atualização temporal
 Identificado segundo callsite que monta `UPDATE Rodada_Config SET Dt_ProxTurno = ...`: `tmrHora_Timer` (entrada VA `004B7C50`, encaminhamento por vtable desconhecida em `004B889D`), além de `Proc_15_45_4D64C0` (VA `004D64C0`, encaminhamento em `004D6824`). Ambos permanecem sem executor/conexão/transação comprovados. `Proc_15_44_4D5EC0` é chamada por múltiplos fluxos de apresentação/programação, mas seus slots internos não foram resolvidos. Não equiparar `Dt_IniProxSorteio` (propriedade do formulário) a `Rodada_Config.Dt_ProxTurno`. Sem portabilidade funcional. Ver `docs/audits/AUD-680-CROSSWALK-ATUALIZACAO-DT-PROX-TURNO-20261230.md`.
+
+
+## AUD-682 — programação e atualização temporal
+A análise estática encontrou `ID_Programacao` em operações COM late-bound dentro de `Proc_15_46_4D6DA0` e apresentação de `ProximaProgramacao`; `tmrHora_Timer` e `Proc_15_45_4D64C0` montam texto de UPDATE para `Rodada_Config.Dt_ProxTurno`, mas ambos usam vtable desconhecida. `ID_ProgramacaoAtual`, `ID_ProxProgramacao`, `Cd_RodadaProgramacao`, `Cd_RodadaProxProgramacao` e `Dt_IniProxSorteio` aparecem como propriedades distintas. Nenhum mapeamento de schema/DTO ou lógica C# foi inferido ou alterado. Ver `docs/audits/AUD-682-ANALISE-CRUZADA-PROGRAMACAO-PROXIMA-PROGRAMACAO-20261230.md`.
