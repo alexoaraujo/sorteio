@@ -103,3 +103,6 @@ Os corpos SQL disponíveis definem fallbacks para outputs e `FimRodada` 0/-1. O 
 
 ## AUD-706 — limite do adapter Python frente à semântica SQL
 Python permanece thin adapter e não replica lógica de sorteio/premiação. A procedure conta bolas ativas + 1; cancelamento usa XOR e marca a bola cancelada. R100 reproduz corrida concorrente de sequência na cópia de teste. Não corrigir algoritmo/atomicidade no adapter sem contrato aprovado; proveniência exata da procedure com origem ainda aberta. Ver AUD-706.
+
+## AUD-708 — lifecycle e programação
+O adapter Python continua com três operações comprovadas por VA: finalizar, interromper e reiniciar venda. `sp_NovaRodada` e `sp_PausaRodada` têm SQL disponível, mas não foram adicionadas ao adapter porque seus contratos VB6/ADO não foram estabelecidos. A trigger `tr_NovaRodada` associa programação por `Data = Dt_IniSorteio`, com comparação datetime/smalldatetime e sem prova de regra por dia. Ver AUD-708.
