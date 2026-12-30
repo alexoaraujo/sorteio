@@ -154,7 +154,7 @@ if (args.Length == 5 && args[0] == "--sorteio" && args[4] == "--confirm-write")
 
     var repository = new SorteioRepository(connectionString);
     var result = await repository.RegisterBallAsync(idRodada, bola, cancelar);
-    Console.WriteLine($"Cd_Jogada={result.CdJogada}; Qt_JogadoresParaBater={result.QtJogadoresParaBater}; FimRodada={result.FimRodada}; Cartela={result.Cartela}");
+    Console.WriteLine($"Cd_Jogada={result.CdJogada}; Qt_JogadoresParaBater={result.QtJogadoresParaBater}; FimRodada={result.FimRodada}");
     return;
 }
 
