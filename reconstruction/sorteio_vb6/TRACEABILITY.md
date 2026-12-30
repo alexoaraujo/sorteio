@@ -126,3 +126,12 @@ A listagem decompilada contém strings SQL que selecionam dados de ganhadores po
 - `docs/audits/AUD-666-RESOLUCAO-SP-RESTARTA-VENDA-VA-004AAF50-E-CORRECAO-AUD664-20261230.md`: resolve `sp_RestartaVendaRodada` em `Rotinas.Proc_14_10_4AAF50`, VA `004AAF50`; o corpo referencia `ID_Rodada`, `qryBINGO` e slots COM ainda desconhecidos. Corrige a lacuna de correlação registrada em AUD-664/AUD-665.
 
 - `docs/audits/AUD-667-CONTRATOS-ADO-LIFECYCLE-ID-RODADA-E-GUARDA-RESTART-20261230.md`: consolida os três binders StoredProc com `ID_Rodada/adInteger/Input/size 4`; o call site de restart é condicional e `arg_C` é uma guarda Int16 signed zero/não-zero, sem semântica de negócio resolvida. Fontes C#/Python anotados sem mudança funcional.
+
+
+## AUD-668–AUD-670 — reconciliação entre snapshots
+- AUD-668 compara a branch do relatório mestre de 24/12 com a branch de auditoria atual; não foi feito merge ou cópia automática.
+- AUD-669 correlaciona os binders lifecycle por VA: `004A3EE0` (finalização), `004AA570` (interrupção) e `004AAF50` (reinício de venda). Os parâmetros ADO documentados são `ID_Rodada/adInteger/Input/4`; os contratos COM continuam pendentes.
+- O plano histórico `sp_CancelaRodada` não deve ser confundido com o fluxo VB6 `cmdCancelar`, que alcança a rotina associada à interrupção. A equivalência entre evento, helper e procedure não foi demonstrada.
+- O modelo histórico de interrupção não preserva o escopo do UPDATE de `Rodada_Config` sem WHERE; não traduzir essa abstração diretamente para código VB6.
+- AUD-670 registra que o arquivo SQL primário citado em AUD-387 não está presente na árvore atual. Corpos SQL devem ser revalidados contra fonte primária versionada antes de gerar código executável.
+- O shell VB6 continua parcial e não foi atualizado com regras de negócio derivadas exclusivamente dos helpers históricos.
