@@ -88,3 +88,6 @@ Os testes Python com mocks verificam allowlists, validação, chamadas ODBC simu
 
 ## AUD-696 — conversão dos outputs e casos-limite
 O adapter converte outputs numéricos por `to_vb6_i2`, booleano por `to_vb6_boolean` e `Cartela None` para vazio. Os testes não cobrem outputs numéricos `None`, overflow no mapeamento completo ou coerções/arredondamento do provider. A diferença `adInteger`/`smallint` para `FimRodada` permanece aberta. Não criar fallback sem contrato primário. Ver `docs/audits/AUD-696-REVISAO-CONVERSAO-OUTPUTS-SP-SORTEIO-EDGE-CASES-20261230.md`.
+
+## AUD-698 — proveniência primária ausente
+O inventário Git não encontrou export SQL, projeto/designer VB6 original, FRX ou fontes originais de controles/classes. Binários e OCX presentes não foram executados nem usados para inferir contratos. A reconstrução Python permanece condicionada à obtenção de fontes primárias para validar SQL, COM/ADO e comportamento legado. Ver `docs/audits/AUD-698-INVENTARIO-ARTEFATOS-PRIMARIOS-COM-SQL-20261230.md`.
