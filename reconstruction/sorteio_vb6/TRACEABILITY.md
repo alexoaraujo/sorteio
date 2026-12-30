@@ -193,3 +193,6 @@ Os corpos SQL recuperados de `sp_SORTEIO` e `sp_SORTEIO_Ganhadores` estabelecem 
 
 ## AUD-706 — semântica SQL de sorteio e cancelamento
 A procedure SQL disponível calcula `BolaNum` por contagem de bolas ativas + 1; inclusão atualiza bitmap/contadores e insere `BolasRodada`; cancelamento aplica XOR/decrementos e marca `Fl_Cancelada=-1`. `sp_SORTEIO_Ganhadores` avalia Linha/Bingo, grava ganhadores e transita status. R99/R100 reproduzem corrida de sequência duplicada na cópia de teste. Corpos das procedures ainda não têm identidade byte a byte comprovada com a origem. Ver AUD-706.
+
+## AUD-708 — lifecycle SQL e associação de programação
+`sp_NovaRodada` foi localizada no BAS em torno de VA `004A1B6F`; o corpo cria `Rodadas` e atualiza programações vencidas (`Situacao=2`, exceto `4`). A trigger `tr_NovaRodada`, extraída read-only de `dbBingo_Origem_2004` com SHA-256 preservado, zera estado das cartelas e associa `Rodadas.ID_Programacao` por igualdade de `Programacao.Data` com `Dt_IniSorteio`. `sp_FinalizaRodada`, `sp_InterrompeRodada` e `sp_RestartaVendaRodada` têm corpos e aliases VB6 por VA documentados. `sp_PausaRodada` não foi encontrado como string no BAS. Slots COM e parâmetros efetivos de `sp_NovaRodada` permanecem não resolvidos. Ver AUD-708.
