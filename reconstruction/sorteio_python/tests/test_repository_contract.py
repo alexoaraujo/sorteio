@@ -26,6 +26,30 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertTrue(to_vb6_boolean(-1))
         self.assertTrue(to_vb6_boolean(1))
 
+    def test_sql_output_sentinels_from_recovered_procedure(self):
+        import sys
+        import types
+        from collections import namedtuple
+        from unittest.mock import MagicMock, patch
+
+        Row = namedtuple("Row", "Cd_Jogada Qt_JogadoresParaBater Cartela FimRodada")
+        cursor = MagicMock()
+        cursor.execute.return_value.fetchone.return_value = Row(11, -1, "", -1)
+        connection = MagicMock()
+        connection.cursor.return_value = cursor
+        fake_pyodbc = types.SimpleNamespace(connect=MagicMock(return_value=connection))
+        repository = SorteioRepository("isolated-test-only")
+
+        with patch.dict(sys.modules, {"pyodbc": fake_pyodbc}):
+            result = repository.register_ball(10, 25)
+
+        self.assertEqual(result.cd_jogada, 11)
+        self.assertEqual(result.qt_jogadores_para_bater, -1)
+        self.assertEqual(result.cartela, "")
+        self.assertTrue(result.fim_rodada)
+        cursor.close.assert_called_once_with()
+        connection.close.assert_called_once_with()
+
     def test_connection_string_required(self):
         with self.assertRaises(ValueError):
             SorteioRepository(" ")
@@ -56,6 +80,7 @@ class RepositoryContractTests(unittest.TestCase):
 
         self.assertEqual(result.cd_jogada, 7)
         self.assertEqual(result.cartela, "A1")
+        self.assertFalse(result.fim_rodada)
         cursor.close.assert_called_once_with()
         connection.close.assert_called_once_with()
 
