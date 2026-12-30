@@ -60,3 +60,9 @@ O shell VB6 ainda não foi compilado nem aberto no IDE VB6 nesta etapa. Não exe
 ### Achado de cancelamento
 
 `cmdCancelar` e `Form_Unload` alcançam `Proc_15_18_4B0730` por caminhos com argumentos adicionais diferentes. O procedimento contém confirmação opcional, desabilita `tmrSorteio`, prepara a mensagem de rodada interrompida e executa chamadas COM nos offsets `+54`, `+6C`, `+8C`, `+7C` e `+1C8`, além de chamar `Proc_15_46_4D6DA0` e `Proc_004AA570`. Não existe prova suficiente, neste ponto, para mapear essas chamadas a procedures SQL específicas ou reproduzi-las no shell.
+
+- `docs/audits/AUD-647-ANALISE-ESTATICA-PROC-15-46-4D6DA0-20261230.md`: análise estática de `Proc_15_46_4D6DA0` (linhas 23594–23794 da listagem; VA aproximado de entrada `004D6DC9`), callsites, referências a `ID_Programacao`/`Cd_Rodada` e apresentação de próxima programação. Slots COM e semântica de persistência permanecem não resolvidos.
+
+### Achado de próxima programação
+
+O bloco de `Proc_15_46_4D6DA0` contém os textos `ProximaProgramacao`, `Próx`, `dd/mm` e `hh:mm:ss`, referência a `lblProxSorteio` e operações tardias associadas lexicalmente a `ID_Programacao` e `Cd_Rodada`. Isso sustenta a associação com a apresentação da próxima programação, mas não prova como os dados são selecionados, de onde vêm, nem se helpers/COM encapsulam persistência. Não gerar SQL ou código executável a partir dessa evidência isolada.
