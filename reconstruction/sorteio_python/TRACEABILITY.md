@@ -27,3 +27,6 @@ A validação de entrada Python é uma proteção da nova API, não uma afirmaç
 
 ## AUD-664 — evidência lifecycle VB6
 `lifecycle_repository.py` agora documenta que VA `004A3EE0` (`Rotinas.Proc_14_2_4A3EE0`) contém `sp_FinalizaRodada` e VA `004AA570` (`Rotinas.Proc_14_9_4AA570`) contém `sp_InterrompeRodada`. A correspondência para `sp_RestartaVendaRodada` não foi estabelecida. São correlações por VA e string, não prova do contrato COM ou da semântica server-side.
+
+## AUD-666 — reinício de venda
+O módulo `lifecycle_repository.py` documenta a terceira correlação: VA `004AAF50`, `Rotinas.Proc_14_10_4AAF50`, string `sp_RestartaVendaRodada`. A resolução por VA não valida o dispatcher COM nem o servidor.
