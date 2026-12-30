@@ -106,3 +106,6 @@ Python permanece thin adapter e não replica lógica de sorteio/premiação. A p
 
 ## AUD-708 — lifecycle e programação
 O adapter Python continua com três operações comprovadas por VA: finalizar, interromper e reiniciar venda. `sp_NovaRodada` e `sp_PausaRodada` têm SQL disponível, mas não foram adicionadas ao adapter porque seus contratos VB6/ADO não foram estabelecidos. A trigger `tr_NovaRodada` associa programação por `Data = Dt_IniSorteio`, com comparação datetime/smalldatetime e sem prova de regra por dia. Ver AUD-708.
+
+## AUD-709 — cobertura e limites de triggers
+Sete triggers têm evidência de teste em SQL Server 2008 R2 SP3; o workflow R100 do schema SQL Server 2022 não instala triggers. Os testes com application lock usam wrapper de teste e não mudam `sp_SORTEIO`. `TipoOperacao=1` em `tr_SacaPremiacao` e 24 triggers adicionais permanecem sem cobertura comportamental. Ver AUD-709.
