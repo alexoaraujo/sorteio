@@ -243,3 +243,13 @@ AUD-724 relaciona 32 endereços VA usados em binders ADO, parâmetros, callsites
 
 ## AUD-725 — xrefs PE REL32 validadas
 AUD-725 cataloga 1.543 arestas REL32 em 142 procedimentos (1.054 `call`, 489 `jmp`). Todas as origens foram encontradas nos mapas PE, os opcodes E8/E9 e os destinos recalculados coincidiram, e todas as origens ficaram dentro dos intervalos declarados. O catálogo binário é parcial: não cobre indiretas/vtables, callbacks, referências de dados nem todo o PE. Ver `docs/audits/AUD-725-XREF-REL32-PE-20261230.md` e `AUD-725-XREF-REL32-PE-1543.csv`.
+
+## AUD-726 — MethodLinks de dez formulários
+AUD-726 documenta 122 entradas MethodLinks: 104 saltos nativos e 18 thunks de campo, em dez formulários/objetos. Os 104 destinos coincidem com entradas conhecidas; 57 nomes divergem do inventário e permanecem sem renomeação especulativa. Ver `docs/audits/AUD-726-FORM-METHODLINKS-PE-122-20261230.md`.
+
+## AUD-727 — callsites COM por vtable
+AUD-727 registra 502 callsites COM indiretos, todos localizados como instruções `call` nos mapas PE e dentro dos intervalos de procedimento. Dois IID/interface continuam não resolvidos; assinatura e dispatch runtime permanecem pendentes. Ver `docs/audits/AUD-727-COM-VTABLE-CALLSITES-20261230.md`.
+
+## AUD-728 — accessors de controles
+AUD-728 cataloga 306 callsites de acesso a controles, todos validados como `call` nos mapas PE e dentro dos intervalos de procedimento. 305 usam evidência `arg8_pattern`; um é `offset_only_candidate`. Identidade final de receiver, IID/slot e semântica permanecem pendentes. Ver `docs/audits/AUD-728-ACCESSOR-CALLSITES-20261230.md`.
+
