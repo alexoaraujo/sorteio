@@ -41,3 +41,7 @@ O módulo `lifecycle_repository.py` documenta a terceira correlação: VA `004AA
 - O plano histórico de interrupção simplifica o escopo do UPDATE de `Rodada_Config` (sem WHERE no SQL transcrito). Não portar esse helper como reprodução integral do SQL.
 - AUD-670 registra que o export SQL primário citado por AUD-387 não está presente na árvore da branch atual. Os efeitos SQL são, portanto, evidência documental ainda sem readback primário independente neste snapshot.
 - Os helpers históricos de fase, rateio e cartelas permanecem não portados; validar fontes SQL/VB6 primárias antes de promover regras a código executável.
+
+
+## AUD-672 — rastreamento do fluxo de prêmios
+O procedimento `frmSorteioRandomico.Proc_15_40_4D1D50` constrói consulta sobre `GanhadoresRodada`/`Jogador` e um UPDATE aditivo de `Jogador.Premios` por `Cd_Jogador`. O executor permanece em chamadas `Unknown_VTable_Call`; não foi atribuído a `qryBINGO`, `RotinasSQL` ou `Proc_00487650`. Nenhuma regra de rateio/transação foi inferida e nenhuma lógica foi portada. Ver `docs/audits/AUD-672-RASTREAMENTO-EXECUTOR-COM-PREMIOS-4D1D50-20261230.md`.
