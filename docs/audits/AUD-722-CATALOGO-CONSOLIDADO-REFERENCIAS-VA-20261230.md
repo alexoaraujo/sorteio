@@ -113,3 +113,15 @@ AUD-724 documenta 32 referências VA de binders ADO, parâmetros, callsites de c
 ## 5.3 Xrefs binárias REL32 — AUD-725
 AUD-725 acrescenta 1.543 arestas PE REL32 (1.054 `call`, 489 `jmp`) de 142 procedimentos. Cada origem foi conferida contra bytes E8/E9 nos mapas PE, o deslocamento signed little-endian foi recalculado e o destino conferido; 1.543/1.543 também estão dentro do intervalo de procedimento declarado. São 261 destinos distintos, dos quais 37 coincidem com entradas de procedimento conhecidas. A tabela integral está em `AUD-725-XREF-REL32-PE-1543.csv`. O subconjunto não cobre chamadas indiretas, dados, relocations completas ou callbacks/COM dinâmicos.
 
+## 5.4 MethodLinks de dez formulários — AUD-726
+AUD-726 catalogou 122 entradas MethodLinks em dez formulários: 104 `native_jmp` e 18 thunks de acesso a campo. Todos os 104 destinos coincidem com entradas de procedimento conhecidas; 47 nomes coincidem exatamente e 57 permanecem divergentes entre manifesto e inventário. A tabela enriquecida está em `AUD-726-FORM-METHODLINKS-VA-122.csv`.
+
+## 5.5 Callsites COM por vtable — AUD-727
+AUD-727 catalogou 502 callsites COM indiretos (129 form-flow e 373 timers/ADO). Todos foram localizados como instruções `call` nos mapas PE e dentro dos intervalos de procedimento. Dois registros permanecem com interface `Unresolved`; IID, slot, assinatura e dispatch runtime ainda exigem validação. Tabela: `AUD-727-COM-VTABLE-CALLSITES-502.csv`.
+
+## 5.6 Callsites de acesso a controles — AUD-728
+AUD-728 catalogou 306 callsites de acesso a controles: 113 em `frmProgramacao` e 193 em `frmSorteioRandomico`. Todos foram localizados como `call` nos mapas PE A/B e dentro dos intervalos de procedimento; 305 apresentam evidência `arg8_pattern` e um permanece `offset_only_candidate`. Tabela: `AUD-728-ACCESSOR-CALLSITES-306.csv`.
+
+## 5.7 Estado da cobertura binária após AUD-725 a AUD-728
+A cobertura agora inclui 1.543 arestas REL32 validadas por bytes/opcode/destino, 502 callsites COM por vtable e 306 callsites de acesso a controles, além de 122 MethodLinks. Esses conjuntos podem se sobrepor e não devem ser somados como VAs únicos. Ainda não equivalem à totalidade das referências PE: indiretas não inventariadas, dados/ponteiros, relocations, callbacks e dispatch runtime continuam pendentes.
+
