@@ -57,3 +57,7 @@ A verificação da branch `docs/relatorio-mestre-reconstrucao-20261224` encontro
 
 ## AUD-678 — callsite temporal e identidade COM
 `Proc_15_45_4D64C0`, chamada após o fluxo de ganhadores, trata cálculo temporal e apresentação de `lblProxSorteio`; em um ramo monta `UPDATE Rodada_Config SET Dt_ProxTurno = ...` encaminhado por vtable não identificada. Isso não identifica executor nem transação e não prova relação com a persistência de prêmios. `__vbaNew(0041A6ECh)` aparece em muitos callsites, mas o endereço sozinho não identifica ProgID/CLSID/interface ou papel. Sem portabilidade funcional. Ver `docs/audits/AUD-678-CALLSITE-PROXIMO-TURNO-LIMITES-CLASSE-COM-20261230.md`.
+
+
+## AUD-680 — crosswalk de atualização temporal
+Identificado segundo callsite que monta `UPDATE Rodada_Config SET Dt_ProxTurno = ...`: `tmrHora_Timer` (entrada VA `004B7C50`, encaminhamento por vtable desconhecida em `004B889D`), além de `Proc_15_45_4D64C0` (VA `004D64C0`, encaminhamento em `004D6824`). Ambos permanecem sem executor/conexão/transação comprovados. `Proc_15_44_4D5EC0` é chamada por múltiplos fluxos de apresentação/programação, mas seus slots internos não foram resolvidos. Não equiparar `Dt_IniProxSorteio` (propriedade do formulário) a `Rodada_Config.Dt_ProxTurno`. Sem portabilidade funcional. Ver `docs/audits/AUD-680-CROSSWALK-ATUALIZACAO-DT-PROX-TURNO-20261230.md`.
