@@ -129,3 +129,6 @@ C# permanece thin adapter: cálculo de sequência, bitmap, contadores, vencedore
 
 ## AUD-708 — limites dos adapters lifecycle
 Os wrappers existentes permanecem restritos a `sp_FinalizaRodada`, `sp_InterrompeRodada` e `sp_RestartaVendaRodada`, todos com `@ID_Rodada INT`. A análise dos corpos SQL não autoriza acrescentar métodos para `sp_NovaRodada` ou `sp_PausaRodada`: falta callsite/binder VB6 independente e contrato de parâmetros. Finalização usa `Rodadas.ID_Programacao`, preenchido pela trigger `tr_NovaRodada` por igualdade de data; não inferir seleção de programação em C#. Ver AUD-708.
+
+## AUD-709 — limites de integração SQL e triggers
+Os resultados PASS versionados de sete triggers são testes SQL Server 2008 R2 SP3 separados do smoke de schema/procedures R100 (SQL Server 2022). Não atribuir cobertura de trigger ao schema smoke. O lock por rodada aparece somente no wrapper de teste de `sp_SORTEIO`, não no adapter C# nem na procedure legado. 24 triggers e ramos específicos permanecem sem teste comportamental. Ver AUD-709.
