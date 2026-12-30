@@ -212,3 +212,7 @@ No formulário recuperado, sp_Creditos aparece como literal no vetor de descrito
 ## AUD-712/AUD-713 — correção de classificação sp_Creditos
 A string sp_Creditos encontrada em frmSorteioRandomico.frm pertence ao vetor de descritores/propriedades construído por Proc_15_48_4D7D70; não comprova CommandType, CommandText, Parameters, CreateParameter ou Execute. A tabela de parâmetros/tipos/direções anteriormente atribuída a esse trecho foi retirada. O callsite VB6 de crédito/venda permanece não localizado. Ver AUD-713 e correção AUD-712.
 
+
+
+## AUD-714 — binder ADO sp_Creditos
+O Form_Load (VA 004B4F50) cria comando ADO no campo +0xA8, define CommandType=4 e CommandText=sp_Creditos e adiciona seis parâmetros nomeados (Cd_Jogador, Qt, Valor, ID, Obs, Cd_Usuario). As chamadas CreateParameter e seus VAs estão em AUD-714. O bloco VA 004D7D70 é distinto e contém a string dentro de vetor de descritores. Preparação confirmada; Execute/callsite posterior e valores finais não localizados. AUD-713 foi supersedida. Não adicionar integração funcional até completar o callgraph.
