@@ -56,3 +56,6 @@ Leitura estática de arquivos versionados. Nenhuma conexão de banco, SQL, proce
 
 ## Aditivo — atualização paralela dos fontes (AUD-665)
 Os arquivos `RoundLifecycleRepository.cs` e `lifecycle_repository.py` receberam comentários/docstrings que registram as correspondências por VA e a lacuna de `sp_RestartaVendaRodada`. As implementações executáveis não foram alteradas. As matrizes de rastreabilidade C#, Python e VB6 foram atualizadas. Ver AUD-665. Não houve build/teste nesta etapa.
+
+## Errata AUD-666 — correlação de restart sale
+A rotina VB6 correspondente a `sp_RestartaVendaRodada` foi localizada: `Rotinas.Proc_14_10_4AAF50`, VA `004AAF50`. A conclusão anterior de ausência de correspondência está substituída por essa correlação nominal/por VA. Slots COM e assinatura efetiva continuam pendentes. Ver AUD-666.
