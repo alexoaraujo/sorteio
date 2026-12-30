@@ -87,3 +87,17 @@ A estrutura associada a `frmConfigGeralRodada` também aponta para o bloco de me
 ## Atualização integrada — AUD-627
 
 A revisão AUD-622 confirmou que o VBP, o formulário neutro e a classe DTO correspondem ao escopo mínimo versionado. O projeto continua deliberadamente sem controles, handlers, timers, referências COM ou persistência que não tenham contrato independente. Os três membros do DTO permanecem parciais; não adicionar campos ou eventos com base apenas em nomes do decompilado. A compilação VB6/IDE ainda não foi executada. O próximo avanço do projeto VB6 depende da recuperação do designer/FRX e dos contratos COM originais.
+## Artefatos decompilados disponíveis — AUD-643/AUD-644/AUD-645
+
+O repositório contém material de engenharia reversa substancial que deve ser consultado durante a reconstrução:
+
+- `Sorteio/decompile/Sorteio.bas`: listagem principal de 24.574 linhas, com 18 blocos `Object:` e 142 cabeçalhos de procedimentos reconhecidos.
+- `Sorteio/decompile/Sorteio.vdd`: artefato de descritores (1.359.436 bytes).
+- `Sorteio/decompile/Sorteio.txt`: inventário textual.
+- Revisões documentais `Sorteio_inventariado_REV32_AN/AO.bas` e `Sorteio_reconstruido_REV32_AP/AQ.bas`.
+
+Os blocos de `frmSorteioRandomico`, `frmConfigGeralRodada` e `frmProgramacao` estão presentes no `.bas` e permitem mapear eventos, endereços, timers e fluxos. Consulte `reconstruction/sorteio_vb6/OBJECT_INVENTORY.md`, `TRACEABILITY.md` e os relatórios AUD-643/AUD-644/AUD-645.
+
+Essa disponibilidade não deve ser confundida com um projeto canônico restaurado: o pseudocódigo contém labels, registradores, helpers de runtime e chamadas COM desconhecidas; o VDD ainda precisa ser decodificado/correlacionado aos registros do formulário; designers FRM/FRX originais e referências/typelibs completos não foram localizados na árvore Git atual.
+
+**Correção importante:** não falta material VB6 para continuar. A pendência é transformar as evidências decompiladas e descritores em fonte VB6 coerente, preservando proveniência e sem inventar layouts, tipos ou contratos COM.
