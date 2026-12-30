@@ -6,6 +6,9 @@ namespace Sorteio.Frame4D0750.Database;
 /// <summary>
 /// Thin adapters for lifecycle procedures recovered from the legacy dbBingo
 /// schema. All business rules remain inside SQL Server stored procedures.
+/// Each call opens one connection and executes without an explicit client
+/// transaction; this is an adapter implementation choice, not proof of the
+/// legacy VB6 transaction boundary.
 /// </summary>
 public sealed class RoundLifecycleRepository
 {
