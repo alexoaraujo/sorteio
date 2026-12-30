@@ -153,3 +153,8 @@ Readback remoto realizado após cada gravação. O blob SHA de cada readback coi
 ## 10. Conclusão
 
 A evidência de banco independente confirma dois fluxos SQL distintos que atualizam `Rodada_Config`. Um deles possui callsites ADO identificados em `frmSorteioRandomico`, com divergência entre nomes/tipo ADO e assinatura SQL. O outro aparece nos catálogos e dependências, mas sem callsite VB6 estabelecido. Nenhum dos dois foi associado ao handler `cmdAtualizar`; os três projetos permanecem sem novas chamadas ou regras administrativas até a resolução das pendências.
+
+
+## Suplemento de varredura negativa — callsite de sp_AtuConfigRodadaEmVenda
+
+Após a redação inicial, foi feita busca literal em todo `Sorteio/decompile/Sorteio.bas` (24.574 linhas; blob `633dd994a7db6d281533b3d517be53262a5ba8e3`) e em `python_qt/ado_inventory.py` (84 linhas; blob `2d6e887ada10675d5bb65942d238bdec4358df31`). O nome `sp_AtuConfigRodadaEmVenda` teve zero ocorrências nos dois arquivos. O inventário ADO contém `sp_AtuInfoRodada_Config`, mas não a procedure de atualização em venda. A busca não exclui invocação indireta por nome dinâmico ou caminho não representado nesses artefatos; portanto a conclusão continua limitada a “nenhum callsite explícito recuperado”, não a “procedure nunca chamada”.
