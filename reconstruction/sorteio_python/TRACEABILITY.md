@@ -94,3 +94,6 @@ O inventário Git não encontrou export SQL, projeto/designer VB6 original, FRX 
 
 ## AUD-700 — fontes adicionais e proveniência
 A busca em outras branches localizou formulários FRM/FRX recuperados, VBP com metadados do VB Decompiler, binários OCX e TLBs estáticos com hashes. Isso amplia a base de evidências, mas não comprova fontes autorais originais nem resolve todos os contratos COM. Export de catálogo `dbBingo_Origem_2004` está incompleto: 85 corpos de módulos SQL precisam de reexportação sem truncamento. `dbBingo_AUDIT` é snapshot distinto. Ver `docs/audits/AUD-700-RECONCILIACAO-ARTEFATOS-EM-OUTRAS-BRANCHES-20261230.md`.
+
+## AUD-702 — recuperação de SQL e limites de proveniência
+Encontrado schema completo da cópia de teste e 41 corpos de procedures em outra branch; 31 triggers são documentadas como extraídas diretamente de `dbBingo_Origem_2004` com hashes. A identidade exata dos corpos das procedures com a origem ainda não foi comprovada. Não assumir equivalência entre cópia de teste e origem nem aplicar correções. Ver `docs/audits/AUD-702-RECUPERACAO-SCHEMA-PROCEDURES-TRIGGERS-SQL-20261230.md`.
