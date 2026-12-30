@@ -7,6 +7,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtWidgets import QApplication
 
+from sorteio_qt.runtime_diagnostics import collect_runtime_diagnostics
 from sorteio_qt.window import MainWindow
 
 
@@ -39,6 +40,20 @@ class QtWindowTests(unittest.TestCase):
             "repository" in name or "pyodbc" in name or "sqlclient" in name.lower()
             for name in imported
         ))
+
+    def test_runtime_diagnostics_report_loaded_versions(self):
+        diagnostics = collect_runtime_diagnostics()
+        self.assertTrue(diagnostics.python_version)
+        self.assertTrue(diagnostics.pyside_version)
+        self.assertTrue(diagnostics.qt_version)
+
+        window = MainWindow()
+        runtime_label = window.findChild(QLabel, "runtimeDiagnostics")
+        self.assertIsNotNone(runtime_label)
+        self.assertIn(diagnostics.python_version, runtime_label.text())
+        self.assertIn(diagnostics.pyside_version, runtime_label.text())
+        self.assertIn(diagnostics.qt_version, runtime_label.text())
+        window.close()
 
 
 if __name__ == "__main__":
