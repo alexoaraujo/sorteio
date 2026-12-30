@@ -26,12 +26,15 @@ public sealed class RoundLifecycleRepository
         this.execute = execute;
     }
 
+    /// <summary>VB6 evidence: Rotinas.Proc_14_2_4A3EE0 (VA 0x004A3EE0) contains the literal procedure name sp_FinalizaRodada. COM dispatch details remain unresolved.</summary>
     public Task<int> FinalizeRoundAsync(int idRodada, CancellationToken cancellationToken = default) =>
         execute("dbo.sp_FinalizaRodada", "@ID_Rodada", idRodada, cancellationToken);
 
+    /// <summary>No matching VB6 routine has been established for sp_RestartaVendaRodada; retain this adapter only as an independently documented contract.</summary>
     public Task<int> RestartSaleAsync(int idRodada, CancellationToken cancellationToken = default) =>
         execute("dbo.sp_RestartaVendaRodada", "@ID_Rodada", idRodada, cancellationToken);
 
+    /// <summary>VB6 evidence: Rotinas.Proc_14_9_4AA570 (VA 0x004AA570) contains the literal procedure name sp_InterrompeRodada. COM dispatch details remain unresolved.</summary>
     public Task<int> InterruptRoundAsync(int idRodada, CancellationToken cancellationToken = default) =>
         execute("dbo.sp_InterrompeRodada", "@ID_Rodada", idRodada, cancellationToken);
 
