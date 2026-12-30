@@ -11,6 +11,15 @@ Python 3.10+ e ODBC Driver para SQL Server:
 
 Os testes de contrato, sequência e RNG não conectam ao banco. A recorrência, a mistura do Timer e a seed padrão 0x00050000 estão implementadas. A cadeia construtor → membro +0x2C → accessor TLS foi correlacionada em AUD-378. AUD-379 documenta dois vetores distintos: seed padrão sem Randomize (vetor-base do estado) e seed padrão seguida de Randomize com Timer fixo 12:00:00.125 (vetor controlado do fluxo de embaralhamento). A rotina legada SortearTodasBolas chama Randomize antes de embaralhar; o vetor sem Randomize não representa essa execução completa. AUD-380 identifica GetLocalTime e TlsGetValue na DLL. A contagem de testes foi atualizada em AUD-591: a árvore atual contém 51 métodos `test_*` em oito arquivos; essa é uma contagem estática, não uma execução.
 
+## Validação isolada sem banco
+
+No diretório deste projeto, para executar somente compilação de bytecode e testes unitários sem instalar o adaptador ODBC:
+
+    PYTHONPATH=src python -m compileall -q src tests
+    PYTHONPATH=src python -m unittest discover -s tests -v
+
+Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente. Os testes de repositório usam mocks; não execute o subcomando register-ball nesta validação. A contagem de 51 métodos test_* em oito arquivos é estática e não representa resultado de execução.
+
 ## Operação SQL protegida
 
 Configure SORTEIO_SQLSERVER_CONNECTION_STRING com uma connection string ODBC válida. Não grave credenciais no repositório.
