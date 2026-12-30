@@ -169,3 +169,6 @@ A leitura estática confirma a preparação de parâmetros nomeados no binder `P
 
 ## AUD-690 — consulta de programação futura
 `Proc_14_5_4A7190` monta `SELECT TOP 8` em `Programacao`, filtra `Data > getDate()` e `Situacao <> 2`, junta descrições de tipo/situação e ordena por `Data`. A execução é delegada a vtable desconhecida. `rsAcompProgramacao` aparece no mesmo procedimento, mas o consumo do recordset não foi resolvido; `ID_ProxProgramacao` e propriedades correlatas só aparecem na enumeração persistida, sem atribuição textual demonstrada. Não inferir que o primeiro resultado seja `ProximaProgramacao`. Ver `docs/audits/AUD-690-CROSSWALK-PROGRAMACAO-FUTURA-PROX-20261230.md`.
+
+## AUD-692 — seleção de configuração e programação diária
+`frmSelecConfig.Form_Load` chama `Proc_6_3_488BC0`, que consulta `Programacao` a partir de uma data e ordena por `Data`; a grade `rsGrid` enumera `Fl_Cancelou`, `Dt`, `Cd_Rodada` e `ID_Programacao`. O evento confirmar lê `Data`, `Cd_Rodada` e `ID_Programacao`, mas delega a ação final ao slot COM desconhecido `+2B4h`. `frmProgramacao.cmdAtualizar` monta DELETE por intervalo de datas; um INSERT separado para `Programacao` não foi ligado ao mesmo callgraph. Ver `docs/audits/AUD-692-FLUXO-FORM-SELEC-CONFIG-E-PROGRAMACAO-DIARIA-20261230.md`.
