@@ -49,6 +49,8 @@ class SorteioRepository:
     def register_ball(self, id_rodada: int, bola_sorteada: int, cancelar: int = 0) -> SorteioResult:
         if isinstance(id_rodada, bool) or not isinstance(id_rodada, int):
             raise TypeError("id_rodada deve ser int")
+        if not -(2**31) <= id_rodada <= 2**31 - 1:
+            raise ValueError("id_rodada fora do intervalo SQL INT")
         if isinstance(bola_sorteada, bool) or not isinstance(bola_sorteada, int):
             raise TypeError("bola_sorteada deve ser int")
         if not 0 <= bola_sorteada <= 255:
