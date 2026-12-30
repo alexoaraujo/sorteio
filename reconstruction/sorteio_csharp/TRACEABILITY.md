@@ -68,3 +68,7 @@ Os três binders lifecycle usam `ID_Rodada`, `adInteger`, Input, tamanho 4. O ca
 
 ## AUD-672 — rastreamento do fluxo de prêmios
 O procedimento `frmSorteioRandomico.Proc_15_40_4D1D50` constrói consulta sobre `GanhadoresRodada`/`Jogador` e um UPDATE aditivo de `Jogador.Premios` por `Cd_Jogador`. O executor permanece em chamadas `Unknown_VTable_Call`; não foi atribuído a `qryBINGO`, `RotinasSQL` ou `Proc_00487650`. Nenhuma regra de rateio/transação foi inferida e nenhuma lógica foi portada. Ver `docs/audits/AUD-672-RASTREAMENTO-EXECUTOR-COM-PREMIOS-4D1D50-20261230.md`.
+
+
+## AUD-674 — refinamento da lacuna COM de prêmios
+A leitura de `RotinasSQL` (objeto 3) identificou rotinas de formatação de controles, formatação de datas e validação de versão/licenciamento; não há chamada nominal desse objeto em `Proc_15_40_4D1D50`. Portanto, sua presença no inventário não prova que execute a consulta de `GanhadoresRodada` ou o UPDATE de `Jogador.Premios`. O objeto criado via `__vbaNew(0041A6ECh)` e os métodos vtable usados no fluxo continuam sem identidade. Ver `docs/audits/AUD-674-REFINAMENTO-RASTREAMENTO-COM-PREMIOS-20261230.md`; sem portabilidade funcional.
