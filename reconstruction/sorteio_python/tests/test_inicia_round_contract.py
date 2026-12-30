@@ -54,6 +54,13 @@ class IniciaRoundContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             should_enter_existing_round_path(32768, 42, 42)
 
+    def test_rejects_round_ids_outside_signed_sql_int(self):
+        for value in (-(2**31) - 1, 2**31):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                should_enter_existing_round_path(0, value, 42)
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                should_enter_existing_round_path(0, 42, value)
+
 
 if __name__ == "__main__":
     unittest.main()
