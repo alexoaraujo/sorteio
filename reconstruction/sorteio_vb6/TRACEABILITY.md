@@ -94,3 +94,5 @@ A listagem decompilada contém strings SQL que selecionam dados de ganhadores po
 - `docs/audits/AUD-651-ANALISE-ESTATICA-PROC-15-40-4D1D50-QUERY-GANHADORES-UPDATE-PREMIOS-20261230.md`: SQL textual montado para selecionar ganhadores por rodada e atualizar o acumulado lexical `Jogador.Premios`; o mecanismo executor e a transação permanecem desconhecidos. Nenhuma consulta executada.
 
 - `docs/audits/AUD-652-CORRELACAO-PROC-004AA570-BINDER-SP-INTERROMPERODADA-20261230.md`: correlaciona `Proc_004AA570` ao binder ADO `sp_InterrompeRodada` pelo endereço `0x004AA570`, com parâmetro único `ID_Rodada` (`adInteger`, Input, 4 bytes), conforme inventário e AUD-387/AUD-388. A declaração VB6 nomeada não foi localizada, mas o binder possui evidência cruzada. AUD-646 recebeu aditivo corrigindo essa lacuna.
+
+- `docs/audits/AUD-653-ANALISE-ESTATICA-PROC-15-23-4BF5E0-ATUALIZACAO-VISUAL-20261230.md`: mapa da atualização visual de valores de cartela/linha/bingo/acumulados, bola máxima, intervalo e quantidade de cartelas/jogadores; formatação monetária textual `R$`/`#0.00`; dependências de controle/COM não resolvidas.
