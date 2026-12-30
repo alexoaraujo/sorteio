@@ -90,3 +90,5 @@ O bloco de `Proc_15_46_4D6DA0` contém os textos `ProximaProgramacao`, `Próx`, 
 ### Achado de ganhadores/prêmios
 
 A listagem decompilada contém strings SQL que selecionam dados de ganhadores por `ID_Rodada` e montam atualização de `Jogador.Premios` com valor derivado de `Vl_Premio`. Isso constitui evidência textual de SQL legado, mas não comprova o método COM executor, confirmação transacional ou resultado efetivo. Não copiar esses nomes para schema/adapters e não executar a instrução sem contrato e ambiente isolado aprovados.
+
+- `docs/audits/AUD-651-ANALISE-ESTATICA-PROC-15-40-4D1D50-QUERY-GANHADORES-UPDATE-PREMIOS-20261230.md`: SQL textual montado para selecionar ganhadores por rodada e atualizar o acumulado lexical `Jogador.Premios`; o mecanismo executor e a transação permanecem desconhecidos. Nenhuma consulta executada.
