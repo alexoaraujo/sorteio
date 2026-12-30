@@ -33,3 +33,11 @@ O módulo `lifecycle_repository.py` documenta a terceira correlação: VA `004AA
 
 ## AUD-667 — contrato ADO lifecycle
 `sp_FinalizaRodada`, `sp_InterrompeRodada` e `sp_RestartaVendaRodada` são inventariadas como StoredProc com `ID_Rodada/adInteger/Input/size 4`. O restart é chamado condicionalmente e `arg_C` é uma guarda Int16 signed zero/não-zero; semântica de negócio não estabelecida. Docstring no adapter atualizada, sem alteração funcional.
+
+
+## AUD-668–AUD-670 — reconciliação com o relatório mestre de 24/12
+- AUD-668 compara as árvores Git das branches `docs/relatorio-mestre-reconstrucao-20261224` e `docs/aud-242-form-descriptor-20261228`; não houve merge nem cópia em massa.
+- AUD-669 confronta os helpers históricos `round_lifecycle.py`, `phase_transition.py`, `prize_allocation.py` e `ticket_projection.py` com a evidência VB6/ADO posterior. Os três planos de lifecycle (finalizar, interromper e reiniciar venda) têm correspondência documental; CANCEL permanece distinto e sem callsite SQL correspondente comprovado.
+- O plano histórico de interrupção simplifica o escopo do UPDATE de `Rodada_Config` (sem WHERE no SQL transcrito). Não portar esse helper como reprodução integral do SQL.
+- AUD-670 registra que o export SQL primário citado por AUD-387 não está presente na árvore da branch atual. Os efeitos SQL são, portanto, evidência documental ainda sem readback primário independente neste snapshot.
+- Os helpers históricos de fase, rateio e cartelas permanecem não portados; validar fontes SQL/VB6 primárias antes de promover regras a código executável.
