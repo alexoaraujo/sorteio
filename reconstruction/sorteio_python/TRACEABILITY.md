@@ -109,3 +109,7 @@ O adapter Python continua com três operações comprovadas por VA: finalizar, i
 
 ## AUD-709 — cobertura e limites de triggers
 Sete triggers têm evidência de teste em SQL Server 2008 R2 SP3; o workflow R100 do schema SQL Server 2022 não instala triggers. Os testes com application lock usam wrapper de teste e não mudam `sp_SORTEIO`. `TipoOperacao=1` em `tr_SacaPremiacao` e 24 triggers adicionais permanecem sem cobertura comportamental. Ver AUD-709.
+
+
+## AUD-711 — limites da reconstrução de venda e premiação
+A semântica SQL recuperada relaciona venda de cartelas, conversão de prêmio e bônus, mas não há contrato VB6/ADO independente para os parâmetros efetivos de sp_Creditos/sp_BonusCompraConversao, nem callgraph comprovado para os eventos de venda. Os testes históricos downstream cobrem venda normal, arredondamento e saque tipo 4; não cobrem conversão tipo 1, venda antecipada ou entradas multi-row. Não portar cálculo, saldo, tributação ou bônus para Python/C# nem criar adapters até recuperar callsite e binder verificáveis. Ver docs/audits/AUD-711-VENDA-CARTELAS-PREMIACAO-CONVERSAO-20261230.md.
