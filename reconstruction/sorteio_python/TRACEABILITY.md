@@ -53,3 +53,7 @@ A leitura de `RotinasSQL` (objeto 3) identificou rotinas de formatação de cont
 
 ## AUD-676 — proveniência SQL cross-branch
 A verificação da branch `docs/relatorio-mestre-reconstrucao-20261224` encontrou apenas três arquivos SQL do protótipo isolado `src/draw_engine` (schemas RebuildDraw), não o export legado dbBingo. A branch atual continua sem arquivos SQL primários; `sp_SORTEIO_Ganhadores` e o schema original de `GanhadoresRodada` permanecem sem fonte primária verificável. Não copiar schemas do protótipo como contrato legado. Ver `docs/audits/AUD-676-VERIFICACAO-CRUZADA-PROVENIENCIA-SQL-GANHADORES-20261230.md`.
+
+
+## AUD-678 — callsite temporal e identidade COM
+`Proc_15_45_4D64C0`, chamada após o fluxo de ganhadores, trata cálculo temporal e apresentação de `lblProxSorteio`; em um ramo monta `UPDATE Rodada_Config SET Dt_ProxTurno = ...` encaminhado por vtable não identificada. Isso não identifica executor nem transação e não prova relação com a persistência de prêmios. `__vbaNew(0041A6ECh)` aparece em muitos callsites, mas o endereço sozinho não identifica ProgID/CLSID/interface ou papel. Sem portabilidade funcional. Ver `docs/audits/AUD-678-CALLSITE-PROXIMO-TURNO-LIMITES-CLASSE-COM-20261230.md`.
