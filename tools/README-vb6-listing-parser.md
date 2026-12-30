@@ -1,6 +1,6 @@
 # VB6 listing evidence parser
 
-A small standard-library Python utility for organizing output from VB Decompiler's native-code listing. It extracts object headings, procedure signatures, optional native addresses, `loc_...` labels, lexical call tokens, and temporary variable names into JSON, CSV, and Markdown.
+A small standard-library Python utility for organizing output from VB Decompiler's native-code listing. It extracts object headings, procedure signatures, native addresses from signature comments or decompiler-generated procedure names, `loc_...` labels, lexical call tokens, and temporary variable names into JSON, CSV, and Markdown. It also builds a reverse index of extracted addresses. Address extraction from names is heuristic and requires independent validation.
 
 ## Run
 
