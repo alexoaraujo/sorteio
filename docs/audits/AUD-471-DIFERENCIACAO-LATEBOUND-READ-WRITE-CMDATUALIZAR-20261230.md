@@ -75,4 +75,4 @@ Nenhuma alteração funcional nos projetos VB6, C# ou Python. Não se adicionou 
 
 ## 9. Readback
 
-Metadados finais de readback serão registrados após a criação do relatório.
+Readback inicial confirmado. Blob SHA inicial: `c4ad2394f6bed0af27f0bfa969d70b325abd3806`. Commit SHA inicial: `2a42b976205e74547f3a81ddcf1926839e23e450`. Contagem inicial: 79 linhas.
