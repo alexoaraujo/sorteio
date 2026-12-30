@@ -159,3 +159,5 @@ AUD-727 cataloga 502 callsites COM indiretos, validados como instruções `call`
 ## AUD-728 — accessors de controles
 AUD-728 registra 306 callsites de acesso a controles validados nos mapas PE. A semântica do receiver/slot e o caso `offset_only_candidate` permanecem pendentes; nenhuma lógica foi portada ao Python/Qt. Ver `docs/audits/AUD-728-ACCESSOR-CALLSITES-20261230.md`.
 
+## AUD-729 — chamadas indiretas ME/slot
+AUD-729 cataloga 61 chamadas indiretas por receiver+slot, validadas por bytes, slot e correlação MethodLink. O receiver efetivo, ABI e semântica runtime não estão provados; nenhuma lógica foi portada ao Python/Qt. Ver `docs/audits/AUD-729-ME-SLOT-INDIRECT-CALLS-20261230.md`.
