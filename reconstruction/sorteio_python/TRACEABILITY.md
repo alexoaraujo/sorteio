@@ -128,3 +128,6 @@ O binder VB6 `sp_EfetivaCompraCartelas` e dois callsites foram localizados; par�
 
 ## AUD-716/AUD-717 — referências VA do módulo VB6
 O inventário de `Sorteio.txt` registra 142 entradas VA; `Sorteio.bas` contém 24.110 rótulos `loc_` distintos e 37 tokens `Proc_` distintos, catalogados em AUD-716/AUD-717. A cobertura é lexical e limitada aos arquivos citados, não uma recuperação integral de xrefs binárias/indiretas. Nenhuma lógica de venda, crédito ou conversão foi adicionada ao Python/Qt; manter a separação até que os callgraphs e contratos de origem estejam demonstrados.
+
+## AUD-718 — cross-reference lexical Proc
+O texto decompilado contém 120 símbolos `Proc_` distintos, com 1.032 ocorrências e 949 linhas de referência fora de declarações. A lista não constitui xref binária completa nem autoriza portar lógica para Python/Qt. Ver AUD-718.
