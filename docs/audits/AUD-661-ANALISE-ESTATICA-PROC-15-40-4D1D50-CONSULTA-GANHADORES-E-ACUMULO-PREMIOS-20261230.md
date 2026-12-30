@@ -56,3 +56,6 @@ O shell VB6 permanece neutro; nenhuma rotina de persistência foi adicionada.
 ## Conclusão
 
 `Proc_15_40_4D1D50` contém evidência concreta de consulta a `GanhadoresRodada` e de montagem de `UPDATE Jogador SET Premios = Premios + ...`. Isso eleva a prioridade da investigação do contrato de persistência e de proteção contra duplicidade, mas não autoriza reproduzir a operação nos projetos novos sem resolver os executores COM e o ciclo transacional.
+
+## Errata AUD-663 — identificação do helper chamado
+O call site de `Proc_00487650` resolve por VA para `Proc_5_3_487650`, objeto `basRotinasBingo`. A rotina tem corpo próprio, mas a inspeção não encontrou nele executor SQL/procedure explícito. Portanto, não atribuir a esse helper a execução da consulta de ganhadores ou do `UPDATE Jogador.Premios`. O executor efetivo desses textos permanece não identificado. Ver AUD-663.
