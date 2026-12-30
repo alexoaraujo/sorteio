@@ -139,7 +139,10 @@ O módulo de links recuperado contém 49 associações slot→VA e seis associa�
 Foram varridos 25 arquivos de código recuperado: 14 contêm os padrões de rótulo `loc_` e/ou chamada direta `call` pesquisados; 11 não os contêm. Os catálogos não abrangem chamadas indiretas nem referências de dados sem marcador. Nenhuma lógica de venda/conversão foi adicionada ao Python/Qt. Ver AUD-720 e AUD-721.
 
 ## AUD-722 — catálogo consolidado de referências VA
-AUD-722 consolida 98.314 VAs únicos em 20 partes CSV, com tipo, status, ocorrências, fonte e pendências. A cobertura é estática e lexical; não comprova referências binárias indiretas nem semântica de runtime. Nenhuma lógica foi portada ao Python/Qt a partir de endereços isolados. Ver `docs/audits/AUD-722-CATALOGO-CONSOLIDADO-REFERENCIAS-VA-20261230.md`.
+AUD-722 consolida 98.314 VAs únicos no núcleo CSV; com os 18 VAs novos de agenda em AUD-723, a união é de 98.332 VAs únicos. AUD-724 acrescenta 32 contextos de binder/lifecycle para endereços já catalogados. A cobertura é estática e lexical; não comprova referências binárias indiretas nem semântica de runtime. Nenhuma lógica foi portada ao Python/Qt a partir de endereços isolados. Ver `docs/audits/AUD-722-CATALOGO-CONSOLIDADO-REFERENCIAS-VA-20261230.md`.
 
 ## AUD-723 — suplemento de thunks/callsites da agenda
 AUD-723 lista 18 thunks de acesso a campo, 16 callsites e cinco destinos distintos em um módulo VB6 recuperado. São evidências estáticas, sem validação dinâmica de ABI ou dispatch COM. Nenhuma lógica foi portada ao Python/Qt a partir desses endereços; manter as pendências de xref e semântica. Ver `docs/audits/AUD-723-REFERENCIAS-VA-AGENDA-THUNKS-CALLSITES-20261230.md`.
+
+## AUD-724 — contextos de binder e lifecycle
+AUD-724 relaciona 32 VAs de binders ADO, parâmetros, callsites de compra, Execute, retorno VARIANT e procedures de lifecycle. São evidências estáticas; não autorizam portar semântica não comprovada para Python/Qt. Permanecem pendentes o Execute/callsite de `sp_Creditos`, a validação SQL de origem e as xrefs COM/PE. Ver `docs/audits/AUD-724-VA-BINDERS-ADO-E-LIFECYCLE-20261230.csv`.
