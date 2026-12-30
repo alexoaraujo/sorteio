@@ -9,8 +9,9 @@
 
 Foi consolidado o inventário de referências VA das auditorias AUD-716 a AUD-721, com deduplicação por endereço VA e preservação de tipos, fontes, ocorrências e detalhes disponíveis.
 
-- **98.314 endereços VA únicos** na tabela consolidada.
-- **98.669 associações de tipo** (um mesmo VA pode possuir vários tipos).
+- **98.314 endereços VA únicos** no núcleo CSV AUD-716 a AUD-721.
+- **98.332 endereços VA únicos** na união com os suplementos AUD-723 e AUD-724 (18 novos endereços; os 32 contextos de binder/lifecycle de AUD-724 já pertencem ao núcleo).
+- **98.669 associações de tipo** no núcleo; mais 39 mapeamentos de agenda e 32 contextos de binder/lifecycle nos suplementos.
 - **98.307 VAs** aparecem como rótulos `loc_` em pelo menos uma das fontes textuais.
 - **142 entradas declaradas** no índice `Sorteio.txt`.
 - **37 alvos Proc_** listados no catálogo AUD-717.
@@ -100,8 +101,11 @@ Delimitador CSV: ponto e vírgula. Campos que contêm delimitadores ou quebras d
 
 Esta consolidação foi feita por leitura estática dos textos e relatórios versionados. Nenhum `Sorteio.exe`, DLL, OCX ou ActiveX foi executado/carregado. Nenhuma alteração de Registry, acesso a banco ou execução de SQL foi realizada. Nenhum build ou teste dinâmico foi alegado.
 
-**Conclusão:** o catálogo completo de referências VA detectadas nas fontes AUD-716 a AUD-721 está disponível em 20 partes CSV, com status e pendências por VA. A auditoria ainda não comprova a totalidade das referências VA binárias do executável.
+**Conclusão:** o núcleo de 98.314 VAs está disponível em 20 partes CSV; a união com os 18 endereços adicionais de agenda em AUD-723 totaliza 98.332 VAs únicos. AUD-724 acrescenta 32 linhas de contexto de binder/lifecycle para endereços já presentes no núcleo. A auditoria ainda não comprova a totalidade das referências VA binárias do executável.
 
 ## 5.1 Suplemento de agenda — AUD-723
 AUD-723 acrescenta a classificação de 18 thunks de acesso a campo, 16 callsites da agenda e cinco destinos distintos (39 VAs distintos na união dessas três categorias). Esses endereços podem coincidir com VAs já presentes na tabela CSV; AUD-723 preserva a função específica de thunk, callsite ou destino que não era expressa no escopo de AUD-716 a AUD-721. Ver `AUD-723-REFERENCIAS-VA-AGENDA-THUNKS-CALLSITES-20261230.md`.
 
+
+## 5.2 Suplemento de binders ADO e lifecycle — AUD-724
+AUD-724 documenta 32 referências VA de binders ADO, parâmetros, callsites de compra, retornos VARIANT e procedures de lifecycle. Todos os 32 endereços já aparecem no núcleo CSV; o suplemento acrescenta o papel contextual específico e as pendências de cada ocorrência. Ver `AUD-724-VA-BINDERS-ADO-E-LIFECYCLE-20261230.csv`.
