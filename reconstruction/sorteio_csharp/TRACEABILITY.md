@@ -163,3 +163,6 @@ Foram varridos 25 arquivos em `decompiler/02_CODIGO_RECUPERADO`: 14 apresentaram
 
 ## AUD-722 — catálogo consolidado de referências VA
 AUD-722 registra 98.314 VAs únicos e 98.669 associações de tipo em 20 CSVs, com status e pendências por endereço. O catálogo é evidência estática do legado, não especificação funcional suficiente para implementar novos contratos C#. A validação de xrefs binárias, referências indiretas e semântica COM permanece pendente. Ver `docs/audits/AUD-722-CATALOGO-CONSOLIDADO-REFERENCIAS-VA-20261230.md`.
+
+## AUD-723 — suplemento de thunks/callsites da agenda
+AUD-723 catalogou 18 thunks de campo, 16 callsites e cinco destinos distintos no módulo VB6 recuperado. Os vínculos são estáticos e não definem contratos C# nem provam dispatch COM em runtime. Nenhum método foi implementado com base apenas nesses endereços; validar ABI, assinatura e xrefs binárias antes de portar comportamento. Ver `docs/audits/AUD-723-REFERENCIAS-VA-AGENDA-THUNKS-CALLSITES-20261230.md`.
