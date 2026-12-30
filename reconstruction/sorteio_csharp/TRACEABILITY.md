@@ -105,3 +105,6 @@ A consulta VB6 `SELECT TOP 8` de programação futura está documentada, mas nã
 
 ## AUD-692 — seleção de programação não portada
 O VB6 possui tela seletora que consulta programações por data e apresenta `Dt`, `Cd_Rodada` e `ID_Programacao`; a confirmação chama slot COM não identificado. Não implementar seleção ou persistência equivalente em C# até resolver o destino do slot e o contrato SQL primário. A rotina de atualização diária contém DELETE por intervalo, mas o INSERT localizado não foi associado ao mesmo fluxo. Ver `docs/audits/AUD-692-FLUXO-FORM-SELEC-CONFIG-E-PROGRAMACAO-DIARIA-20261230.md`.
+
+## AUD-694 — matriz de cobertura e lacunas de integração
+O harness C# testa dispatch lifecycle via seam e `sp_SORTEIO` com `SqlCommand` desconectado; não abre conexão nem valida provider/SQL Server, transação, outputs reais ou copyback COM/ADO. A cobertura de `DBNull` é demonstrada apenas para `Cartela`; não há cobertura de outputs numéricos ausentes/limites. Nenhuma execução de build/teste foi feita nesta auditoria. Ver `docs/audits/AUD-694-MATRIZ-COBERTURA-OFFLINE-SP-SORTEIO-LIFECYCLE-20261230.md`.
