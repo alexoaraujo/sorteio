@@ -120,3 +120,6 @@ Em `audit/dbbingo-origem-2004-20261215` há VBP/FRM/FRX recuperados/decompilados
 
 ## AUD-702 — evidência de procedures e schema legado
 A branch `work/full-schema-legacy-regressions-20261223` contém schema de teste com 161 tabelas e 41 procedures, inclusive `sp_SORTEIO`, `sp_SORTEIO_Ganhadores`, `sp_InterrompeRodada`, `sp_FinalizaRodada` e `sp_NovaRodada`. A documentação R99/R100 identifica o banco reproduzido como cópia descartável `dbBingo`, não a origem. Os corpos devem ser reconciliados com binders e assinaturas antes de portar. As 31 triggers têm extração read-only da origem documentada separadamente. Ver `docs/audits/AUD-702-RECUPERACAO-SCHEMA-PROCEDURES-TRIGGERS-SQL-20261230.md`.
+
+## AUD-704 — sentinels de outputs cobertos
+Os corpos SQL disponíveis definem `Cd_Jogada` fallback para status, `Qt_JogadoresParaBater=-1`, `Cartela=''` e `FimRodada` como 0/-1. `Vb6Compat` já preserva `-1` e converte booleano não-zero. O harness foi ampliado para verificar esses sentinels e ambos os estados de `FimRodada`; execução pendente. Ver AUD-704.
