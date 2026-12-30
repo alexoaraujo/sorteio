@@ -1,0 +1,54 @@
+# Rastreabilidade da reconstrução VB6
+
+Este documento liga o shell editável aos artefatos de engenharia reversa. Ele não afirma que o shell reproduz o projeto original.
+
+## Fontes primárias versionadas
+
+| Fonte | SHA/blob | Papel |
+|---|---|---|
+| `Sorteio/decompile/Sorteio.bas` | `633dd994a7db6d281533b3d517be53262a5ba8e3` | Pseudocódigo decompilado, endereços VA e blocos por objeto |
+| `Sorteio/decompile/Sorteio.vdd` | `106a6ccb43e27048530cf7dbfcd9096cf6715b0e` | Artefato de descritores; conteúdo binário ainda não interpretado nesta revisão |
+| `Sorteio/decompile/Sorteio.txt` | `eeb2d5dda63c9fad5c6292e595de07ac8e269f5c` | Inventário nominal de objetos e procedimentos |
+| `Sorteio/decompile/Sorteio_reconstruido_REV32_AQ.bas` | `9ce69a0ca503c17f12af5dd7d2d695f462d77e68` | Apêndice documental sobre temporizadores/RNG, sobre a listagem base |
+| `docs/audits/AUD-644-MAPA-EVENTOS-CONTROLES-E-TIMERS-FRMSORTEIORANDOMICO-20261230.md` | relatório auditado | Mapa inicial de handlers/timers |
+
+## Estado de implementação
+
+| Arquivo do shell | Estado | Proveniência/limite |
+|---|---|---|
+| `SorteioReconstrucao.vbp` | Projeto Standard EXE mínimo | Inclui apenas `frmMain` e `cSorteioRandomicoState` |
+| `frmMain.frm` | Formulário neutro | Não contém controles/eventos do formulário original |
+| `cSorteioRandomicoState.cls` | DTO parcial | Três membros documentados em AUD-452/AUD-602; não representa a classe/formulário original |
+
+## Mapa inicial de frmSorteioRandomico
+
+| Membro | VA | Evidência/limite |
+|---|---:|---|
+| `cmdCancelar_UnknownEvent_9` | `004B0420` | Chama `Proc_15_18_4B0730`; sem implementação no shell |
+| `cmdConfRodada_UnknownEvent_9` | `004B12A0` | Mostra `frmConfigGeralRodada` modal; designer não reconstruído |
+| `cmdPause_UnknownEvent_9` | `004B2140` | Usa `AutoSize` e slots COM `+54/+1C8`, ainda não nomeados |
+| `cmdPlay_UnknownEvent_9` | `004B2610` | Fluxos de início/retomada com campos e chamadas COM parcialmente conhecidos |
+| `tmrRelogio_Timer` | `004B7730` | Atualiza `txtDt_Atual` com `HH:MM:SS`; não ativado no shell |
+| `tmrHora_Timer` | `004B7C50` | Usa offsets `+34/+38` e slot COM `+54`; sem semântica presumida |
+| `tmrIniSorteio_Timer` | `004B8C80` | Usa `DateDiff` e aritmética temporal; análise ramo a ramo pendente |
+| `tmrSorteio_Timer` | `004B9E10` | Coordena rotina interna e timer de início; slots COM não resolvidos |
+
+## Política para adicionar código ao projeto
+
+1. Cada novo módulo deve indicar arquivo-fonte, blob SHA, VA inicial/final, callsites e nível de confiança.
+2. Não converter labels/registradores do decompilador em código VB6 executável por tradução mecânica.
+3. Não declarar controles, propriedades ou tipos a partir apenas do identificador lexical.
+4. Não implementar chamadas COM sem IID/typelib e assinatura/semântica independente.
+5. Não ativar timers nem chamadas ADO/SQL no shell até validar a ordem de eventos, parâmetros e ambiente.
+6. Código de domínio puro e comprovado pode ser separado em módulos VB6 sem dependência visual; manter os testes Python/C# como referências cruzadas, sem alegar equivalência de runtime.
+
+## Próximos alvos
+
+- `Proc_15_18_4B0730`: fluxo de cancelamento/interrupção chamado por `cmdCancelar` e `Form_Unload`.
+- `Proc_15_19_4BA3C0`: rotina chamada por `cmdPlay` e `tmrSorteio_Timer`.
+- `Proc_15_38_4D0750`: frame central de sorteio já isolado em artefatos decompilados; aprofundar campos, callsites e efeitos observáveis.
+- `frmConfigGeralRodada`: mapear os 11 procedimentos, parâmetros de configuração e referências a `Rodada_Config` sem implementar SQL.
+
+## Limites de validação
+
+O shell VB6 ainda não foi compilado nem aberto no IDE VB6 nesta etapa. Não executar `Sorteio.exe`; não carregar `MSVBVM60.DLL`, OCX, ActiveX ou typelibs; não alterar Registry; não abrir banco nem executar procedures.
