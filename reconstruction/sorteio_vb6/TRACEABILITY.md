@@ -66,3 +66,9 @@ O shell VB6 ainda não foi compilado nem aberto no IDE VB6 nesta etapa. Não exe
 ### Achado de próxima programação
 
 O bloco de `Proc_15_46_4D6DA0` contém os textos `ProximaProgramacao`, `Próx`, `dd/mm` e `hh:mm:ss`, referência a `lblProxSorteio` e operações tardias associadas lexicalmente a `ID_Programacao` e `Cd_Rodada`. Isso sustenta a associação com a apresentação da próxima programação, mas não prova como os dados são selecionados, de onde vêm, nem se helpers/COM encapsulam persistência. Não gerar SQL ou código executável a partir dessa evidência isolada.
+
+- `docs/audits/AUD-648-ANALISE-ESTATICA-FRAME-SORTEIO-PROC-15-38-4D0750-20261230.md`: análise de `Proc_15_38_4D0750` e helper `Proc_15_41_4D38A0`, incluindo parada/reabilitação condicional de `tmrSorteio`, atualização visual da bola e lacunas dos helpers/slots COM.
+
+### Achado do frame de sorteio
+
+`Proc_15_38_4D0750` desabilita `tmrSorteio`, manipula referências visuais `frmImgBola.imgBola` e `lblBolasRecentes`, prepara o texto `"ª bola sorteada"`, chama `Proc_0049EF10` e `Proc_15_41_4D38A0`, e reabilita o timer em um ramo condicionado. O helper `Proc_15_41_4D38A0` segmenta uma string usando `Len`, `Mid$`, `Right` e `CInt`, mas a gramática da string e os contratos COM continuam desconhecidos. O algoritmo RNG e a persistência não são demonstrados por esse frame.
