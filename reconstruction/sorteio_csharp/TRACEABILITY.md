@@ -169,3 +169,6 @@ AUD-723 catalogou 18 thunks de campo, 16 callsites e cinco destinos distintos no
 
 ## AUD-724 — contextos de binder e lifecycle
 AUD-724 mapeia 32 endereços de binders ADO, parâmetros, callsites de compra, Execute e procedimentos de lifecycle. O mapeamento é evidência estática e não fornece contrato funcional suficiente para implementar operações C#; permanecem pendentes o callsite/retorno de `sp_Creditos`, a proveniência SQL de origem e validações COM/PE. Ver `docs/audits/AUD-724-VA-BINDERS-ADO-E-LIFECYCLE-20261230.csv`.
+
+## AUD-725 — xrefs PE REL32
+AUD-725 validou estaticamente 1.543 arestas REL32 em 142 procedimentos VB6: 1.054 `call` e 489 `jmp`, com opcode, bytes, destino recalculado e intervalo de procedimento conferidos. O escopo não cobre dispatch COM indireto nem define novos contratos funcionais C#. Nenhuma operação foi portada com base apenas nessas arestas. Ver `docs/audits/AUD-725-XREF-REL32-PE-20261230.md`.
