@@ -72,3 +72,9 @@ O bloco de `Proc_15_46_4D6DA0` contém os textos `ProximaProgramacao`, `Próx`, 
 ### Achado do frame de sorteio
 
 `Proc_15_38_4D0750` desabilita `tmrSorteio`, manipula referências visuais `frmImgBola.imgBola` e `lblBolasRecentes`, prepara o texto `"ª bola sorteada"`, chama `Proc_0049EF10` e `Proc_15_41_4D38A0`, e reabilita o timer em um ramo condicionado. O helper `Proc_15_41_4D38A0` segmenta uma string usando `Len`, `Mid$`, `Right` e `CInt`, mas a gramática da string e os contratos COM continuam desconhecidos. O algoritmo RNG e a persistência não são demonstrados por esse frame.
+
+- `docs/audits/AUD-649-DECOMPOSICAO-FLUXO-INICIALIZACAO-PROC-15-19-4BA3C0-20261230.md`: decomposição do fluxo de inicialização/preparação de rodada, ramo de falha, referências lexicais a metadados e habilitação condicional de `tmrIniSorteio`; dependências COM/helpers permanecem pendentes.
+
+### Achado de inicialização da rodada
+
+`Proc_15_19_4BA3C0` apresenta um ramo com mensagem explícita de falha de inicialização e, em outro caminho, consulta identificadores como `ID_Rodada`, `Dt_IniRodada`, `Cd_Rodada`, `TipoRodada`, `Vl_Linha` e `Vl_Bingo`. Prepara a apresentação de próxima programação e estado `Aguardando p/início do sorteio`, e habilita `tmrIniSorteio` no caminho observado. A direção das transferências, o schema, as regras de validação e qualquer persistência continuam sem prova independente.
