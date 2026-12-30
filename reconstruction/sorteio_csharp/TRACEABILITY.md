@@ -117,3 +117,6 @@ O inventário Git não encontrou export SQL nem projeto/designer VB6 original, F
 
 ## AUD-700 — evidências VB6/COM/SQL em branches de auditoria
 Em `audit/dbbingo-origem-2004-20261215` há VBP/FRM/FRX recuperados/decompilados, binários OCX, TLBs verificáveis de MS ADORuntime/ADO e metadados de interfaces. Não tratar fontes CLS/CTL reconstruídas como implementação original. O catálogo `dbBingo_Origem_2004` lista 41 procedures e outros módulos, mas os 85 corpos SQL permanecem truncados/não recuperados integralmente. Ver `docs/audits/AUD-700-RECONCILIACAO-ARTEFATOS-EM-OUTRAS-BRANCHES-20261230.md`.
+
+## AUD-702 — evidência de procedures e schema legado
+A branch `work/full-schema-legacy-regressions-20261223` contém schema de teste com 161 tabelas e 41 procedures, inclusive `sp_SORTEIO`, `sp_SORTEIO_Ganhadores`, `sp_InterrompeRodada`, `sp_FinalizaRodada` e `sp_NovaRodada`. A documentação R99/R100 identifica o banco reproduzido como cópia descartável `dbBingo`, não a origem. Os corpos devem ser reconciliados com binders e assinaturas antes de portar. As 31 triggers têm extração read-only da origem documentada separadamente. Ver `docs/audits/AUD-702-RECUPERACAO-SCHEMA-PROCEDURES-TRIGGERS-SQL-20261230.md`.
