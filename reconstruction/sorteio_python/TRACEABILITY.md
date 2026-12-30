@@ -82,3 +82,6 @@ A consulta VB6 de até oito programações futuras foi localizada, mas a associa
 
 ## AUD-692 — seleção de programação não portada
 O VB6 consulta `Programacao` por data e expõe `Dt`, `Cd_Rodada` e `ID_Programacao` na grade de seleção; a confirmação é delegada a slot COM desconhecido. Não portar seleção/persistência por inferência. O DELETE por intervalo e o INSERT encontrado em outro procedimento não têm ligação de callgraph demonstrada. Ver `docs/audits/AUD-692-FLUXO-FORM-SELEC-E-PROGRAMACAO-DIARIA-20261230.md`.
+
+## AUD-694 — matriz de cobertura e lacunas de integração
+Os testes Python com mocks verificam allowlists, validação, chamadas ODBC simuladas, `autocommit=True`, outputs fake e fechamento de recursos. Não validam driver/servidor, `rowcount`, transação, outputs reais ou copyback ADO/COM. O caso de sucesso de `sp_SORTEIO` usa um único resultado fake e não cobre saídas numéricas nulas/extremas. Nenhum teste foi executado nesta auditoria. Ver `docs/audits/AUD-694-MATRIZ-COBERTURA-OFFLINE-SP-SORTEIO-LIFECYCLE-20261230.md`.
