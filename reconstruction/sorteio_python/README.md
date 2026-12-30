@@ -40,3 +40,9 @@ Não acrescentar flags ou métodos de pausa/retomada/cancelamento aos repositór
 ## Administração de configuração legada — AUD-459
 
 A decompilação de `frmConfigGeralRodada` mostra handlers e montagem de instruções `UPDATE Rodada_Config` para campos de configuração de valores e quantidades. Essa evidência não basta para estabelecer schema, validação, autorização, transação ou regras atuais. Os adaptadores Python continuam limitados às procedures já observadas; não adicionar SQL textual nem CRUD direto com base no pseudocódigo. A capacidade administrativa depende de fonte/designer original e contrato de banco validado em ambiente isolado.
+
+## Contrato DDL parcial de Rodada_Config — AUD-460
+
+Foi feita leitura offline do snapshot de esquema dbBingo em `D:\\PROJETO-AUDITORIA\\AUDITORIA\\data\\schema_Tables_dbBingo.sql` (3.638 linhas; SHA-256 `f8a6864aa840367e89f905f5fdaba0541f84f741453465934027d8b3ea1bcc50`). O DDL define `dbo.Rodada_Config` com os campos de configuração observados em `cmdAtualizar`: seis valores `money NULL`; `Qt_BolaMaxima smallint NULL`; `TipoSerie tinyint NULL`; `Qt_CartJogador int NULL`; `Fl_ValorPremioFixo dbo.TP_FLAG NOT NULL`; `TipoRodada tinyint NOT NULL`; `Fl_HabilitarPreVenda dbo.TP_FLAG NOT NULL`; e `Dt_ProxTurno datetime NULL`. O tipo `dbo.TP_FLAG` está definido no snapshot como alias de `smallint NOT NULL`. O DDL também inclui `Dt_IniProxSorteio datetime NULL`, campo não incluído no UPDATE recuperado em AUD-313.
+
+Defaults documentados no mesmo DDL: `Fl_ValorPremioFixo=0`, `TipoRodada=0` e `Fl_HabilitarPreVenda=0`. Esta correlação confirma tipos/nulabilidade no snapshot, mas não estabelece limites funcionais, validações, permissões, chave da linha ou identidade com o banco efetivamente usado pelo executável. Não implementar CRUD/SQL administrativo com base apenas nesses metadados; manter o adaptador atual sem mudanças funcionais até resolver o escopo do UPDATE e os contratos de validação/autorização.
