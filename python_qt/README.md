@@ -35,3 +35,8 @@ Os testes usam `QT_QPA_PLATFORM=offscreen`, verificam as três abas documentadas
 ## Limitações
 
 PySide6 é dependência opcional desta aplicação e não foi adicionado às dependências do pacote headless `reconstruction/sorteio_python`. A interface requer instalação própria. A validação de execução/build Qt deve ser registrada separadamente quando executada em ambiente com PySide6 e Qt 6 disponíveis.
+
+
+## Integração com a reconstrução headless
+
+A aplicação Qt permanece uma camada de apresentação separada. O pacote reconstruction/sorteio_python contém domínio, compatibilidade VB6 e adapters; a GUI não deve importar diretamente repositories nem abrir conexão. Integrações futuras devem ocorrer por serviços de aplicação sem efeitos colaterais na inicialização, mantendo a confirmação explícita para qualquer operação que grave. Os testes estruturais Qt e as novas guardas da CLI ainda aguardam execução em seus ambientes correspondentes.
