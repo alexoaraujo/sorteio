@@ -148,3 +148,6 @@ A evidência VB6 recuperada confirma a preparação ADO de sp_Creditos no Form_L
 
 ## AUD-715 — compra de cartelas
 O binder VB6 `sp_EfetivaCompraCartelas` e os dois callsites foram identificados, com parâmetros e valores de flags registrados em AUD-715. O C# não recebe nova operação de venda: o corpo SQL examinado está em snapshot de teste, não validado contra origem, e não há contrato de transação/provider suficiente. Ver AUD-715.
+
+## AUD-716/AUD-717 — referências VA do módulo VB6
+O índice `Sorteio.txt` contém 142 entradas VA e o texto decompilado `Sorteio.bas` contém 24.110 rótulos `loc_` distintos e 37 alvos `Proc_` distintos, conforme AUD-716/AUD-717. Esses catálogos são restritos aos artefatos citados e não constituem xrefs binárias completas nem autorizam atribuir nomes originais a eventos desconhecidos. Nenhuma operação C# foi acrescentada; os contratos de compra/crédito permanecem sem portabilidade funcional até fechar os callgraphs e validar a proveniência SQL.
