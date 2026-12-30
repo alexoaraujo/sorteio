@@ -38,6 +38,21 @@ class RoundLifecycleContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             repository._execute("invented", 1)
 
+    def test_execute_failure_still_closes_cursor_and_connection(self):
+        cursor = MagicMock()
+        cursor.execute.side_effect = RuntimeError("provider failure")
+        connection = MagicMock()
+        connection.cursor.return_value = cursor
+        fake_pyodbc = types.SimpleNamespace(connect=MagicMock(return_value=connection))
+        repository = RoundLifecycleRepository("isolated-test-only")
+
+        with patch.dict(sys.modules, {"pyodbc": fake_pyodbc}):
+            with self.assertRaisesRegex(RuntimeError, "provider failure"):
+                repository.finalize_round(10)
+
+        cursor.close.assert_called_once_with()
+        connection.close.assert_called_once_with()
+
     def test_each_method_calls_only_its_allowlisted_procedure(self):
         cursor = MagicMock()
         cursor.rowcount = 1
