@@ -18,7 +18,7 @@ No diretório deste projeto, para executar somente compilação de bytecode e te
     PYTHONPATH=src python -m compileall -q src tests
     PYTHONPATH=src python -m unittest discover -s tests -v
 
-Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente. Os testes de repositório usam mocks; não execute o subcomando register-ball nesta validação. A contagem de 51 métodos test_* em oito arquivos é estática e não representa resultado de execução.
+Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente. Os testes de repositório usam mocks; não execute o subcomando register-ball nesta validação. Última execução integral registrada: AUD-619, 61 testes aprovados em Python 3.14.7. Essa evidência corresponde ao commit indicado no relatório, não é uma promessa de resultado em qualquer ambiente.
 
 ## Operação SQL protegida
 
