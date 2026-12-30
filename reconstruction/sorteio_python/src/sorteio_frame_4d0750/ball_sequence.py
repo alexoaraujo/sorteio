@@ -39,8 +39,18 @@ def map_random_single_to_one_based_index(current_index: int, random_value: float
 class LegacyBallSequence:
     def __init__(self, balls: list[str]) -> None:
         self._balls = balls
-        self.draw_count = 0
-        self.current_ball: str | None = None
+        self._draw_count = 0
+        self._current_ball: str | None = None
+
+    @property
+    def draw_count(self) -> int:
+        """Contador VB6 de 16 bits, exposto somente para leitura."""
+        return self._draw_count
+
+    @property
+    def current_ball(self) -> str | None:
+        """Última bola lida, exposta somente para leitura."""
+        return self._current_ball
 
     @classmethod
     def create(cls, choose_one_based_index: Callable[[int], int]) -> "LegacyBallSequence":
@@ -64,10 +74,11 @@ class LegacyBallSequence:
 
     def next_ball(self) -> str:
         """Incrementa antes de consultar o slot, como no frame 0x004D0750."""
-        if self.draw_count >= 32767:
+        if self._draw_count >= 32767:
             raise OverflowError("overflow de Integer VB6 (16 bits)")
-        self.draw_count += 1
-        if not 1 <= self.draw_count <= BALL_COUNT:
+        self._draw_count += 1
+        if not 1 <= self._draw_count <= BALL_COUNT:
             raise IndexError("QtBolaSorteada ultrapassou o limite de 90 elementos")
-        self.current_ball = self._balls[self.draw_count - 1]
-        return self.current_ball
+        current_ball = self._balls[self._draw_count - 1]
+        self._current_ball = current_ball
+        return current_ball
