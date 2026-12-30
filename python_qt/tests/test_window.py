@@ -48,7 +48,8 @@ class QtWindowTests(unittest.TestCase):
         self.assertTrue(diagnostics.qt_version)
 
         window = MainWindow()
-        runtime_label = window.findChild(QLabel, "runtimeDiagnostics")
+        tabs = window.centralWidget()
+        runtime_label = tabs.widget(2).findChild(QLabel, "runtimeDiagnostics")
         self.assertIsNotNone(runtime_label)
         self.assertIn(diagnostics.python_version, runtime_label.text())
         self.assertIn(diagnostics.pyside_version, runtime_label.text())
