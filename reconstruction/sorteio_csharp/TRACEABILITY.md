@@ -184,3 +184,6 @@ AUD-728 cataloga 306 callsites de controles validados nos mapas PE. A identidade
 
 ## AUD-729 — chamadas indiretas ME/slot
 AUD-729 identifica 61 chamadas indiretas `FF /2` por receiver+slot, com bytes, slot, intervalo do procedimento e alvo MethodLink validados. A identidade do receiver e a semântica do dispatch runtime permanecem pendentes; não implementar handlers C# apenas por associação estática. Ver `docs/audits/AUD-729-ME-SLOT-INDIRECT-CALLS-20261230.md`.
+
+## AUD-730 — candidatos de VA e fronteira do runtime
+AUD-730 separa 40 DWORDs brutos sem def-use, 34 candidatos DSX sem designer call confirmado e 21 assinaturas do runtime em imagem externa. Nenhum candidato foi convertido em contrato funcional C#; VAs do runtime não pertencem ao endereço-base de `Sorteio.exe`. Ver `docs/audits/AUD-730-VA-CANDIDATES-AND-RUNTIME-SIGNATURES-20261230.md`.
