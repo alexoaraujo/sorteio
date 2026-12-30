@@ -123,3 +123,6 @@ A branch `work/full-schema-legacy-regressions-20261223` contém schema de teste 
 
 ## AUD-704 — sentinels de outputs cobertos
 Os corpos SQL disponíveis definem `Cd_Jogada` fallback para status, `Qt_JogadoresParaBater=-1`, `Cartela=''` e `FimRodada` como 0/-1. `Vb6Compat` já preserva `-1` e converte booleano não-zero. O harness foi ampliado para verificar esses sentinels e ambos os estados de `FimRodada`; execução pendente. Ver AUD-704.
+
+## AUD-706 — limite do adapter C# frente à semântica SQL
+C# permanece thin adapter: cálculo de sequência, bitmap, contadores, vencedores, prêmios e transição de status permanecem no SQL. Os corpos recuperados não mostram BEGIN TRAN/COMMIT explícitos; R100 reproduz corrida de `BolaNum` duplicado em cópia descartável. Não adicionar locking, transação ou índice único sem decisão de contrato. Ver AUD-706.
