@@ -190,3 +190,6 @@ O `Project.vbp`, `frmSorteioRandomico.frm/.frx`, `COM/TYPELIBS.md` e `MSDERUN_TY
 
 ## AUD-704 — outputs de sp_SORTEIO e sentinels
 Os corpos SQL recuperados de `sp_SORTEIO` e `sp_SORTEIO_Ganhadores` estabelecem fallbacks no caminho normal: `Cd_Jogada` recebe o status se NULL, `Qt_JogadoresParaBater` recebe -1, `Cartela` recebe string vazia; `FimRodada` inicia em 0 e pode tornar-se -1 ao fim da rodada. A assinatura coincide com o catálogo de parâmetros. A identidade dos corpos da cópia de teste com a origem ainda não está provada. Ver `docs/audits/AUD-704-CONTRATO-OUTPUTS-SP-SORTEIO-CORPOS-SQL-RECUPERADOS-20261230.md`.
+
+## AUD-706 — semântica SQL de sorteio e cancelamento
+A procedure SQL disponível calcula `BolaNum` por contagem de bolas ativas + 1; inclusão atualiza bitmap/contadores e insere `BolasRodada`; cancelamento aplica XOR/decrementos e marca `Fl_Cancelada=-1`. `sp_SORTEIO_Ganhadores` avalia Linha/Bingo, grava ganhadores e transita status. R99/R100 reproduzem corrida de sequência duplicada na cópia de teste. Corpos das procedures ainda não têm identidade byte a byte comprovada com a origem. Ver AUD-706.
