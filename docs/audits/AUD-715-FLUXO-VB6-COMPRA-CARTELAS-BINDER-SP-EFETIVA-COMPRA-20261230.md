@@ -72,3 +72,7 @@ Há agora evidência suficiente para documentar o binder e os dois callsites de 
 ## 8. Execução e segurança
 
 Somente leitura estática de fontes e resultados já versionados. Não houve acesso a banco, execução de SQL/PowerShell, execução de binários VB6, carga de DLL/OCX/ActiveX, alteração de Registry, build ou teste. Nenhuma mudança funcional foi feita.
+
+## 9. Retorno do Execute e caminho de erro
+
+Nos dois chamadores, o Variant de retorno recebido em `var_70` é liberado logo após a chamada (VA `004BE97A–004BE988` e `004BF178–004BF186`), sem leitura de campos/valor no trecho observado. Portanto, o retorno de `Command.Execute` não é usado como resultado de negócio nesses callsites. O binder contém tratamento de erro VB6; no ramo de erro aparece o literal `sp_CompraCartelas` encaminhado ao helper genérico `004D89D0`. Esse ramo não prova uma segunda execução bem-sucedida de `sp_CompraCartelas`; deve ser tratado como tratamento/diagnóstico de erro até que o helper seja resolvido. A assinatura do wrapper SQL `sp_CompraCartelas(@Cd_Jogador int,@Qt int)` define flags 0/0 e delega a `sp_EfetivaCompraCartelas`, mas não há callsite VB6 direto independente para o wrapper no material examinado.
