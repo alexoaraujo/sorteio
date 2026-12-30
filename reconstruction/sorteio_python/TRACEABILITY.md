@@ -65,3 +65,7 @@ Identificado segundo callsite que monta `UPDATE Rodada_Config SET Dt_ProxTurno =
 
 ## AUD-682 — programação e atualização temporal
 A análise estática registra acessos late-bound a `ID_Programacao` e apresentação de `ProximaProgramacao`, além de dois callsites com montagem textual de UPDATE para `Rodada_Config.Dt_ProxTurno` e executor COM não identificado. A lista de propriedades contém nomes separados (`ID_ProgramacaoAtual`, `ID_ProxProgramacao`, `Cd_RodadaProgramacao`, `Cd_RodadaProxProgramacao`, `Dt_IniProxSorteio`); não presumir sinonímia ou regra de seleção. Nenhuma lógica Python foi portada ou alterada. Ver `docs/audits/AUD-682-ANALISE-CRUZADA-PROGRAMACAO-PROXIMA-PROGRAMACAO-20261230.md`.
+
+
+## AUD-684 — limites dos testes offline e transação do adapter
+Os testes com mock validam allowlist, chamada ODBC, `autocommit=True`, retorno `rowcount` e fechamento de recursos, mas não comprovam comportamento do driver/servidor nem transação legada. A docstring/comentário de `lifecycle_repository.py` foi esclarecida para identificar `autocommit=True` como decisão do adapter, não fato histórico. Ver `docs/audits/AUD-684-REVISAO-ESTATICA-COBERTURA-TESTES-ADAPTERS-20261230.md`.
