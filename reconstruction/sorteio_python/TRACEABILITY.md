@@ -118,3 +118,7 @@ A semântica SQL recuperada relaciona venda de cartelas, conversão de prêmio e
 ## AUD-712/AUD-713 — correção de classificação sp_Creditos
 A referência textual sp_Creditos em frmSorteioRandomico.frm pertence a descritor de formulário e não prova chamada ADO. Nenhum contrato de venda/conversão foi identificado; não adicionar lógica correspondente ao Python/Qt. Ver AUD-713.
 
+
+
+## AUD-714 — binder ADO sp_Creditos
+O Form_Load recuperado prepara comando ADO sp_Creditos e seis parâmetros, mas não há Execute/callsite posterior nem valores finais provados. O adapter Python/Qt permanece sem lógica de venda/conversão. AUD-713 supersedida; ver AUD-714.
