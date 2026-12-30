@@ -64,8 +64,10 @@ if (args.Length == 1 && args[0] == "--self-test")
 
     var midnightRounded = new LegacyVb6Random(0x12345678);
     midnightRounded.RandomizeFromTimeOfDay(23, 59, 59, 999);
-    if (midnightRounded.State == 0x12345678)
-        throw new InvalidOperationException("Randomize deve aceitar Timer Single arredondado para 86400.");
+    var midnightSingle = new LegacyVb6Random(0x12345678);
+    midnightSingle.RandomizeFromTimerSingle(86400f);
+    if (midnightRounded.State != midnightSingle.State)
+        throw new InvalidOperationException("23:59:59.999 deve arredondar para Timer Single 86400.");
 
     var seededRng = new LegacyVb6Random(0x12345678);
     seededRng.RandomizeFromTimeOfDay(12, 0, 0, 125);
