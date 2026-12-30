@@ -25,3 +25,13 @@ Este projeto é, portanto, um **esqueleto de reconstrução**, não uma restaura
 ## Validação
 
 O projeto foi criado por inspeção estática do repositório e escrita versionada. Não foi compilado nem aberto no IDE VB6 nesta etapa.
+
+## Estado parcial de frmSorteioRandomico
+
+O projeto inclui `cSorteioRandomicoState.cls`, um DTO explicitamente parcial com três membros cuja representação foi correlacionada estaticamente:
+
+- `ID_Rodada As Long`: parâmetro ADO `@Id_Rodada` identificado como `adInteger` de entrada.
+- `QtBolaSorteada As Integer`: contador de 16 bits no estado reconstruído.
+- `NBolaAtual As String`: membro de texto atribuído por cópia de string e encaminhado ao fluxo de sorteio.
+
+A classe não pretende reproduzir o formulário original. Não contém timers, controles, consultas, chamadas ADO, vetor de bolas ou método COM. Em particular, o slot `+0x7B4` permanece sem contrato/IID conhecido e não foi implementado. A tipagem dos demais membros do formulário não foi inferida.
