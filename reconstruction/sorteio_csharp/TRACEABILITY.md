@@ -96,3 +96,6 @@ A revisão estática confirma que o harness C# testa despacho lifecycle por seam
 
 ## AUD-686 — divergência FimRodada ADO/SQL
 O binder VB6 declara `FimRodada/adInteger/OUTPUT`, mas a assinatura SQL documentada declara `@FimRodada smallint OUTPUT`. O adapter C# usa `SqlDbType.SmallInt`, representando a camada SQL; o teste desconectado não comprova compatibilidade com o copyback ADO original. Manter a distinção até validação controlada de provider. Ver `docs/audits/AUD-686-RECONCILIACAO-TIPO-FIMRODADA-ADO-SQL-20261230.md`.
+
+## AUD-688 — limite do contrato e copyback
+A chamada C# reconstruída de `sp_SORTEIO` não valida o copyback do binder ADO original: os tipos SQL documentados e o teste desconectado não identificam os slots COM nem a direção efetiva dos parâmetros legados. A seleção de programação e a persistência temporal continuam sem contrato comprovado; não inferir equivalência entre IDs ou campos de data. Ver `docs/audits/AUD-688-ANALISE-SP-SORTEIO-PROGRAMACAO-ADO-COPYBACK-20261230.md`.
