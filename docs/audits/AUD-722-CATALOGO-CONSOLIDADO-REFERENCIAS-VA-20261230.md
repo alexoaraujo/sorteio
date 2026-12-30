@@ -1,0 +1,103 @@
+# AUD-722 — Catálogo consolidado de referências VA, status e pendências
+
+**Data:** 2026-12-30  
+**Repositório:** `alexoaraujo/sorteio`  
+**Branch:** `docs/aud-242-form-descriptor-20261228`  
+**HEAD antes da escrita:** `d37a4d23c231ae31febbdf0aea39246eaf066716`
+
+## 1. Resultado consolidado
+
+Foi consolidado o inventário de referências VA das auditorias AUD-716 a AUD-721, com deduplicação por endereço VA e preservação de tipos, fontes, ocorrências e detalhes disponíveis.
+
+- **98.314 endereços VA únicos** na tabela consolidada.
+- **98.669 associações de tipo** (um mesmo VA pode possuir vários tipos).
+- **98.307 VAs** aparecem como rótulos `loc_` em pelo menos uma das fontes textuais.
+- **142 entradas declaradas** no índice `Sorteio.txt`.
+- **37 alvos Proc_** listados no catálogo AUD-717.
+- **120 símbolos Proc_** no cross-reference AUD-718, representando **83 VAs distintos**.
+- **42 alvos `call` diretos** distintos nos módulos FRM/BAS examinados.
+- **49 destinos de slots** e **6 callsites prioritários**; os seis callsites apontam para três VAs de destino distintos.
+
+Os VAs foram normalizados para oito dígitos hexadecimais e deduplicados apenas por igualdade literal do endereço. Não foram convertidos para RVA nem reinterpretados com base em image base não demonstrada.
+
+## 2. Status de auditoria
+
+| Status | Significado | Situação |
+|---|---|---|
+| Entrada indexada; xref parcial | Endereço declarado em `Sorteio.txt`; associação estática disponível | Catalogado; falta validar identidade, assinatura e semântica/runtime |
+| Referência VA lexical/estática; xref parcial | Encontrado como `loc_`, alvo `Proc_`, destino de slot ou callsite/destino explícito | Catalogado no escopo textual; falta xref binária e análise indireta |
+| Sem confirmação dinâmica | Nenhuma chamada foi validada por execução do programa | Pendente para todos os itens |
+| Xref binária integral | Relações PE/RVA, operandos, relocations, referências de dados, vtables e callbacks confirmadas | Não concluído |
+
+## 3. Tipos incluídos
+
+| Tipo | Quantidade distinta |
+|---|---:|
+| Rótulo `loc_` | 98.307 VAs |
+| Entrada declarada em `Sorteio.txt` | 142 VAs |
+| Alvo `Proc_` de AUD-717 | 37 VAs |
+| VA associado a símbolo Proc (incluindo ordinais) | 83 VAs / 120 símbolos |
+| Alvo de chamada direta | 42 VAs |
+| Destino de slot | 49 VAs |
+| Destino de chamada prioritária | 3 VAs |
+| Callsite prioritário | 6 VAs |
+
+As contagens por tipo não devem ser somadas para obter endereços únicos, pois um VA pode constar em várias classes. As ocorrências por fonte são preservadas nas colunas do CSV.
+
+## 4. Estrutura da tabela CSV
+
+Cada registro contém:
+
+1. `VA`: endereço hexadecimal de oito dígitos.
+2. `tipos`: todas as classes observadas para esse VA.
+3. `status`: nível de confirmação estática.
+4. `pendente`: validações que ainda faltam.
+5. `ocorrencias_loc`: ocorrências somadas de rótulos `loc_` nas fontes incluídas.
+6. `ocorrencias_call_direto`: ocorrências de alvos `call` explícitos.
+7. `ocorrencias_proc`: ocorrências dos tokens Proc catalogados em AUD-717/AUD-718.
+8. `nome_ou_simbolo`: nome de entrada ou símbolo Proc, quando disponível.
+9. `slots_ou_callsites`: slot, callsite e destino relacionados, quando disponíveis.
+10. `fontes_auditoria`: artefatos de origem e relatórios que sustentam o registro.
+
+Delimitador CSV: ponto e vírgula. Campos que contêm delimitadores ou quebras de linha estão entre aspas duplas. Os arquivos estão ordenados por VA crescente e não possuem cabeçalho repetido além do cabeçalho próprio de cada parte.
+
+## 5. Partes da tabela completa
+
+- [AUD-722-VA-REFERENCES-01.csv](./AUD-722-VA-REFERENCES-01.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-02.csv](./AUD-722-VA-REFERENCES-02.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-03.csv](./AUD-722-VA-REFERENCES-03.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-04.csv](./AUD-722-VA-REFERENCES-04.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-05.csv](./AUD-722-VA-REFERENCES-05.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-06.csv](./AUD-722-VA-REFERENCES-06.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-07.csv](./AUD-722-VA-REFERENCES-07.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-08.csv](./AUD-722-VA-REFERENCES-08.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-09.csv](./AUD-722-VA-REFERENCES-09.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-10.csv](./AUD-722-VA-REFERENCES-10.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-11.csv](./AUD-722-VA-REFERENCES-11.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-12.csv](./AUD-722-VA-REFERENCES-12.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-13.csv](./AUD-722-VA-REFERENCES-13.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-14.csv](./AUD-722-VA-REFERENCES-14.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-15.csv](./AUD-722-VA-REFERENCES-15.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-16.csv](./AUD-722-VA-REFERENCES-16.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-17.csv](./AUD-722-VA-REFERENCES-17.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-18.csv](./AUD-722-VA-REFERENCES-18.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-19.csv](./AUD-722-VA-REFERENCES-19.csv) — 5000 VAs
+- [AUD-722-VA-REFERENCES-20.csv](./AUD-722-VA-REFERENCES-20.csv) — 3314 VAs
+
+**Cobertura:** partes 01–19 têm 5.000 registros cada; parte 20 tem 3.314 registros. Total: 98.314 VAs únicos. Todas as partes foram gravadas e relidas para confirmação de conteúdo exato.
+
+## 6. Pendências globais
+
+1. Gerar xrefs binárias independentes a partir do PE original, com mapeamento VA↔RVA/image base comprovado.
+2. Identificar referências de dados, operandos e ponteiros que não aparecem como rótulos `loc_`.
+3. Resolver chamadas indiretas, vtables COM, callbacks e dispatch do runtime sem carregar ou executar os controles legados.
+4. Reconciliar cada slot com typelib/FRM/FRX original e confirmar identidade de classe, interface e assinatura.
+5. Resolver discrepâncias de ordinal e nomes `UnknownEvent` sem renomeação especulativa.
+6. Separar endereços de entrada, rótulos internos, callsites e destinos de chamada em grafo de fluxo/callgraph validado.
+7. Não declarar “todas as referências VA do executável” até que as referências binárias e indiretas tenham sido cobertas.
+
+## 7. Limites de segurança e execução
+
+Esta consolidação foi feita por leitura estática dos textos e relatórios versionados. Nenhum `Sorteio.exe`, DLL, OCX ou ActiveX foi executado/carregado. Nenhuma alteração de Registry, acesso a banco ou execução de SQL foi realizada. Nenhum build ou teste dinâmico foi alegado.
+
+**Conclusão:** o catálogo completo de referências VA detectadas nas fontes AUD-716 a AUD-721 está disponível em 20 partes CSV, com status e pendências por VA. A auditoria ainda não comprova a totalidade das referências VA binárias do executável.
