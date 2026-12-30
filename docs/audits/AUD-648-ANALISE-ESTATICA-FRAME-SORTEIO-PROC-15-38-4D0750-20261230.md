@@ -56,3 +56,7 @@ Nenhuma mudança de código VB6/C#/Python é autorizada por esta evidência isol
 ## Segurança e validação
 
 Somente leitura estática da listagem. Nenhum binário/DLL/OCX/ActiveX/typelib carregado; nenhum Registry alterado; nenhuma conexão ou procedure de banco executada; nenhum build VB6 alegado.
+
+## Aditivo de correlação ADO — AUD-654
+
+A chamada `Proc_0049EF10` na linha 22384 está correlacionada pelo endereço `0x0049EF10` ao binder ADO `sp_SORTEIO`, conforme `python_qt/ado_inventory.py` e AUD-654. O contrato conhecido contém três entradas (`@Id_Rodada`, `@BolaSorteada`, `@Cancelar`) e quatro saídas (`@Cd_Jogada`, `@Qt_JogadoresParaBater`, `@Cartela`, `@FimRodada`), detalhadas e testadas de forma desconectada em AUD-640. Os valores concretos e o copyback do call site do frame ainda não estão resolvidos. Nenhuma procedure foi executada.
