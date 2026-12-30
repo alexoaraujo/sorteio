@@ -132,3 +132,7 @@ Os wrappers existentes permanecem restritos a `sp_FinalizaRodada`, `sp_Interromp
 
 ## AUD-709 — limites de integração SQL e triggers
 Os resultados PASS versionados de sete triggers são testes SQL Server 2008 R2 SP3 separados do smoke de schema/procedures R100 (SQL Server 2022). Não atribuir cobertura de trigger ao schema smoke. O lock por rodada aparece somente no wrapper de teste de `sp_SORTEIO`, não no adapter C# nem na procedure legado. 24 triggers e ramos específicos permanecem sem teste comportamental. Ver AUD-709.
+
+
+## AUD-711 — venda e conversão não portadas
+A evidência SQL descreve a atribuição de faixa de cartelas, atualização de contadores, débito/crédito e lançamentos contábeis em triggers e procedures. O teste downstream anterior cobre somente uma venda sintética com Fl_VendaAntecipada=0, prêmio de 12,345 arredondado e saque TipoOperacao=4; não valida venda antecipada, múltiplas linhas em Inserted, limites/wrap da faixa, nem conversão TipoOperacao=1. O BAS contém referência de preparação para sp_Creditos, mas não prova parâmetros efetivos, direção/copyback ou callsite completo. sp_BonusCompraConversao não tem callsite VB6 independente identificado. Manter C# como thin adapter e Python sem lógica de negócio; não adicionar operações de venda/conversão nem reproduzir regras SQL por inferência. Ver docs/audits/AUD-711-VENDA-CARTELAS-PREMIACAO-CONVERSAO-20261230.md.
