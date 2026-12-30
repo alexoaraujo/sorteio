@@ -172,3 +172,6 @@ A leitura estática confirma a preparação de parâmetros nomeados no binder `P
 
 ## AUD-692 — seleção de configuração e programação diária
 `frmSelecConfig.Form_Load` chama `Proc_6_3_488BC0`, que consulta `Programacao` a partir de uma data e ordena por `Data`; a grade `rsGrid` enumera `Fl_Cancelou`, `Dt`, `Cd_Rodada` e `ID_Programacao`. O evento confirmar lê `Data`, `Cd_Rodada` e `ID_Programacao`, mas delega a ação final ao slot COM desconhecido `+2B4h`. `frmProgramacao.cmdAtualizar` monta DELETE por intervalo de datas; um INSERT separado para `Programacao` não foi ligado ao mesmo callgraph. Ver `docs/audits/AUD-692-FLUXO-FORM-SELEC-CONFIG-E-PROGRAMACAO-DIARIA-20261230.md`.
+
+## AUD-694 — limites da cobertura offline dos adapters
+A inspeção estática dos harnesses C#/Python confirma testes locais de despacho, validação de entrada, construção de comando, conversão e limpeza de recursos. Eles não executam SQL Server nem provam provider, outputs reais, transação, `SET NOCOUNT`, copyback ADO/COM ou compatibilidade do contrato primário. Nenhum build/teste foi executado nesta auditoria. Ver `docs/audits/AUD-694-MATRIZ-COBERTURA-OFFLINE-SP-SORTEIO-LIFECYCLE-20261230.md`.
