@@ -125,3 +125,6 @@ AUD-728 catalogou 306 callsites de acesso a controles: 113 em `frmProgramacao` e
 ## 5.7 Estado da cobertura binária após AUD-725 a AUD-728
 A cobertura agora inclui 1.543 arestas REL32 validadas por bytes/opcode/destino, 502 callsites COM por vtable e 306 callsites de acesso a controles, além de 122 MethodLinks. Esses conjuntos podem se sobrepor e não devem ser somados como VAs únicos. Ainda não equivalem à totalidade das referências PE: indiretas não inventariadas, dados/ponteiros, relocations, callbacks e dispatch runtime continuam pendentes.
 
+## 5.8 Grafo de chamadas e indiretas ME/slot — AUD-729
+O `DE_CALL_GRAPH.csv` contém 302 arestas: 241 `rel32`, já incluídas no subconjunto de AUD-725, e 61 chamadas indiretas `me_slot`. As 61 novas arestas foram validadas por bytes exatos nos PE_MAPs, opcode `call`, displacement do slot, intervalo do procedimento e correlação formulário/slot/destino com MethodLinks V4 (61/61). São 61 callsites distintos, 30 destinos e 28 slots. Ver `AUD-729-ME-SLOT-INDIRECT-CALLS-20261230.md` e CSV associado.
+
