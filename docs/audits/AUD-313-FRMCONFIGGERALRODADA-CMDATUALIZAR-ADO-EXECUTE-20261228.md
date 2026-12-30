@@ -96,3 +96,27 @@ O evento `frmConfigGeralRodada.cmdAtualizar` monta um UPDATE de configuração c
 ## 7. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Nenhum banco foi acessado, nenhum DML foi realizado, e não houve alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+## Errata binária — endereços UTF-16 dos fragmentos (AUD-464)
+
+A reextração do blob do executável `5019e05de395fb5f3878bb2cc6ec959b7fc03f49` mostrou que vários VAs da tabela da seção 2 deste relatório não são o início dos literais correspondentes. Com o mapeamento PE validado (`.text` RVA/RawPointer `0x1000`), as strings UTF-16LE e suas referências no handler são:
+
+| Literal | VA do início UTF-16LE | VA da referência no handler |
+|---|---:|---:|
+| Prefixo `Update Rodada_Config Set Vl_Cartela =` | `00419374` | `0047BE67` |
+| `Vl_Serie =` | `004193E4` | `0047BF2A` |
+| `Vl_Linha =` | `00419400` | `0047C003` |
+| `Vl_Bingo =` | `0041941C` | `0047C0DC` |
+| `Vl_Acumulado =` | `00419438` | `0047C1B5` |
+| `Vl_SuperBingo =` | `0041945C` | `0047C28E` |
+| `Qt_BolaMaxima =` | `00419484` | `0047C33A` |
+| `TipoSerie =` | `004194BC` | `0047C3F0` |
+| `Qt_CartJogador =` | `004194FC` | `0047C566` |
+| `Fl_ValorPremioFixo =` | `00419524` | `0047C64D` |
+| `TipoRodada =` | `00419554` | `0047C782` |
+| `Fl_HabilitarPreVenda =` | `00419574` | `0047C83E` |
+| `Dt_ProxTurno = Null` | `004195A8` | `0047C95A` |
+| `Dt_ProxTurno = '` | `004195D8` | `0047C9E0` |
+
+A referência `0047C64D` aponta diretamente para `00419524`, e o CALL `0047C651` usa o helper `__vbaStrCat` conforme AUD-299. O endereço `004194E8` anteriormente atribuído a `Fl_ValorPremioFixo` não inicia essa string; a leitura UTF-16LE correta começa em `00419524`. Esta errata corrige somente os endereços de dados, sem alterar a conclusão de que o valor dinâmico concatenado não teve sua origem no controle/propriedade identificada.
