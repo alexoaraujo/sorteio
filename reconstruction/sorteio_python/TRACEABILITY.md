@@ -49,3 +49,7 @@ O procedimento `frmSorteioRandomico.Proc_15_40_4D1D50` constrói consulta sobre 
 
 ## AUD-674 — refinamento da lacuna COM de prêmios
 A leitura de `RotinasSQL` (objeto 3) identificou rotinas de formatação de controles, formatação de datas e validação de versão/licenciamento; não há chamada nominal desse objeto em `Proc_15_40_4D1D50`. Portanto, sua presença no inventário não prova que execute a consulta de `GanhadoresRodada` ou o UPDATE de `Jogador.Premios`. O objeto criado via `__vbaNew(0041A6ECh)` e os métodos vtable usados no fluxo continuam sem identidade. Ver `docs/audits/AUD-674-REFINAMENTO-RASTREAMENTO-COM-PREMIOS-20261230.md`; sem portabilidade funcional.
+
+
+## AUD-676 — proveniência SQL cross-branch
+A verificação da branch `docs/relatorio-mestre-reconstrucao-20261224` encontrou apenas três arquivos SQL do protótipo isolado `src/draw_engine` (schemas RebuildDraw), não o export legado dbBingo. A branch atual continua sem arquivos SQL primários; `sp_SORTEIO_Ganhadores` e o schema original de `GanhadoresRodada` permanecem sem fonte primária verificável. Não copiar schemas do protótipo como contrato legado. Ver `docs/audits/AUD-676-VERIFICACAO-CRUZADA-PROVENIENCIA-SQL-GANHADORES-20261230.md`.
