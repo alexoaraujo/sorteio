@@ -1,4 +1,8 @@
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from vb6_listing_parser import parse_listing
 
 SAMPLE = """' Listing created by VB Decompiler
@@ -24,7 +28,7 @@ class ParserTests(unittest.TestCase):
         self.assertIn("Proc_00402000", result["procedures"][0]["calls"])
 
     def test_marks_missing_address(self):
-        result = parse_listing("Object: X\nPrivate Sub Test()\nEnd Sub\n")
+        result = parse_listing("Object: X\\nPrivate Sub Test()\\nEnd Sub\\n")
         self.assertEqual(result["statistics"]["procedure_without_address"], 1)
 
 if __name__ == "__main__":
