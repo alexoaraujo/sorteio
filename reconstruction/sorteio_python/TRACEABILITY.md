@@ -122,3 +122,6 @@ A referência textual sp_Creditos em frmSorteioRandomico.frm pertence a descrito
 
 ## AUD-714 — binder ADO sp_Creditos
 O Form_Load recuperado prepara comando ADO sp_Creditos e seis parâmetros, mas não há Execute/callsite posterior nem valores finais provados. O adapter Python/Qt permanece sem lógica de venda/conversão. AUD-713 supersedida; ver AUD-714.
+
+## AUD-715 — compra de cartelas
+O binder VB6 `sp_EfetivaCompraCartelas` e dois callsites foram localizados; parâmetros e flags estão documentados em AUD-715. Python/Qt permanece sem lógica de venda, débito/crédito ou pré-venda, pois o corpo SQL disponível não foi comprovado contra a origem e os efeitos continuam server-side. Ver AUD-715.
