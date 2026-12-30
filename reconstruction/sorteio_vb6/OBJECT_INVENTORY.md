@@ -1,6 +1,18 @@
 # Inventário estático de objetos VB6 decompilados
 
-Fonte: `Sorteio/decompile/Sorteio.txt` (listagem de objetos/procedures produzida pela ferramenta de decompilação). Este inventário é nominal; não recupera declarações, controles, propriedades, referências, eventos reais nem metadados do projeto original.
+## Fontes e artefatos disponíveis
+
+O repositório contém mais que uma listagem nominal. Os principais artefatos versionados são:
+
+- `Sorteio/decompile/Sorteio.bas`: saída principal do VB Decompiler 8.3.538, 24.574 linhas.
+- `Sorteio/decompile/Sorteio.vdd`: artefato de descritores, 1.359.436 bytes.
+- `Sorteio/decompile/Sorteio.txt`: inventário de objetos e procedures.
+- `Sorteio/decompile/Sorteio_inventariado_REV32_AN.bas` e `..._AO.bas`: revisões documentais.
+- `Sorteio/decompile/Sorteio_reconstruido_REV32_AP.bas` e `..._AQ.bas`: revisões de reconstrução documental.
+
+As revisões documentais preservam os 18 cabeçalhos `Object:` e 142 declarações de procedimentos extraídas da listagem principal. São material de engenharia reversa valioso, mas não são automaticamente fontes canônicas VB6 nem projetos compiláveis.
+
+## Inventário nominal de objetos
 
 | Objeto listado | Prefixo/nome | Classificação nominal (não confirmada) |
 |---|---|---|
@@ -23,10 +35,29 @@ Fonte: `Sorteio/decompile/Sorteio.txt` (listagem de objetos/procedures produzida
 | modVBGuard | mod | módulo, tipo não confirmado |
 | frmVBGuard | frm | formulário provável |
 
-## Decisão de reconstrução
+## Cobertura concreta nos blocos decompilados
 
-O projeto em `reconstruction/sorteio_vb6/` permanece um Standard EXE isolado com apenas `frmMain`. Não foram criados formulários vazios para os nomes acima: fazê-lo poderia dar aparência enganosa de recuperação de controles, layouts, eventos e contratos que não estão presentes na listagem. Também não foram adicionados módulos `.bas` decompilados, porque os arquivos grandes de saída não equivalem a fontes originais validados.
+- `frmSorteioRandomico`: 10.730 linhas e 47 cabeçalhos de procedimentos. Inclui handlers para `cmdPlay`, `cmdPause`, `cmdCancelar`, `cmdConfRodada`, quatro timers nomeados e rotinas auxiliares `Proc_15_18` a `Proc_15_48`.
+- `frmConfigGeralRodada`: 1.447 linhas e 11 cabeçalhos, incluindo `Form_Activate`, `cmdAtualizar`, `cmdFechar` e handlers de campos de configuração.
+- `frmProgramacao`: 3.309 linhas e 19 cabeçalhos, incluindo processamento, atualização, checagem de inconsistências e eventos da grade.
+- `qryBINGO`: inclui o binder decompilado `Proc_11_0_49EF10`.
 
-## Próxima evidência necessária
+Os nomes `UnknownEvent_*`, `Unknown_VTable_Call` e os endereços VA são evidência parcial, não nomes finais de eventos nem contratos de interfaces COM. Preservar a associação com o endereço e com o bloco original.
 
-Para promover qualquer objeto a fonte VB6 compilável, obter e revisar seu bloco completo no módulo decompilado, identificar declarações e dependências, comparar com referências independentes (tipelib/IID, inventário de controles e recursos) e registrar o grau de confiança. Componentes COM/ActiveX e referências externas continuam excluídos até validação independente.
+## Projeto VB6 editável de reconstrução
+
+O projeto em `reconstruction/sorteio_vb6/` permanece um Standard EXE isolado com `frmMain` neutro e `cSorteioRandomicoState` parcial. Ele é uma estrutura de reconstrução, não substitui os artefatos decompilados nem afirma ser o VBP original.
+
+Não foram criados formulários vazios para os 18 objetos. Também não foram copiados automaticamente os grandes `.bas` decompilados para o VBP: pseudocódigo com `loc_*`, registradores, chamadas de runtime e stubs COM não é fonte VB6 compilável sem reconstrução e validação.
+
+## Próximas ações
+
+1. Produzir mapas por objeto com procedimento, endereço VA, evento/control citado, chamadas internas, campos/offsets e confiança.
+2. Reconciliar os handlers e timers com xrefs independentes e relatórios AUD existentes.
+3. Separar rotinas puramente VB6 reconstruíveis das chamadas COM cujo IID/typelib/slot não está resolvido.
+4. Comparar os arquivos locais mencionados pelo usuário com os blobs versionados quando o acesso local estiver disponível; registrar SHA-256 e proveniência.
+5. Incorporar ao VBP somente módulos cuja sintaxe, dependências e semântica estejam suficientemente comprovadas.
+
+## Limites de designer e segurança
+
+A árvore examinada não contém um VBP original nem FRM/FRX de designers originais. Isso é uma lacuna de designer/projeto, não ausência de artefatos decompilados. Não carregar nem registrar DLL, OCX, ActiveX ou `MSVBVM60.DLL`; não executar `Sorteio.exe`; não alterar Registry ou conectar a banco de produção.
