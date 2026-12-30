@@ -61,4 +61,4 @@ Próximo passo necessário: desmontagem estática independente de `0047C632–00
 
 ## 7. Readback
 
-Metadados de readback serão acrescentados após a criação do arquivo.
+Readback concluído; o conteúdo retornado corresponde ao arquivo criado. Blob SHA inicial: `1dcb1a722b07db873d5d9cdc62b1eb4139ecc65c`. Commit SHA inicial: `768c54443eb15fa334df9cb225ef0d5752e3103c`. Contagem de linhas no readback inicial: 65.
