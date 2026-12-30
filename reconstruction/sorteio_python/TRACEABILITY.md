@@ -61,3 +61,7 @@ A verificação da branch `docs/relatorio-mestre-reconstrucao-20261224` encontro
 
 ## AUD-680 — crosswalk de atualização temporal
 Identificado segundo callsite que monta `UPDATE Rodada_Config SET Dt_ProxTurno = ...`: `tmrHora_Timer` (entrada VA `004B7C50`, encaminhamento por vtable desconhecida em `004B889D`), além de `Proc_15_45_4D64C0` (VA `004D64C0`, encaminhamento em `004D6824`). Ambos permanecem sem executor/conexão/transação comprovados. `Proc_15_44_4D5EC0` é chamada por múltiplos fluxos de apresentação/programação, mas seus slots internos não foram resolvidos. Não equiparar `Dt_IniProxSorteio` (propriedade do formulário) a `Rodada_Config.Dt_ProxTurno`. Sem portabilidade funcional. Ver `docs/audits/AUD-680-CROSSWALK-ATUALIZACAO-DT-PROX-TURNO-20261230.md`.
+
+
+## AUD-682 — programação e atualização temporal
+A análise estática registra acessos late-bound a `ID_Programacao` e apresentação de `ProximaProgramacao`, além de dois callsites com montagem textual de UPDATE para `Rodada_Config.Dt_ProxTurno` e executor COM não identificado. A lista de propriedades contém nomes separados (`ID_ProgramacaoAtual`, `ID_ProxProgramacao`, `Cd_RodadaProgramacao`, `Cd_RodadaProxProgramacao`, `Dt_IniProxSorteio`); não presumir sinonímia ou regra de seleção. Nenhuma lógica Python foi portada ou alterada. Ver `docs/audits/AUD-682-ANALISE-CRUZADA-PROGRAMACAO-PROXIMA-PROGRAMACAO-20261230.md`.
