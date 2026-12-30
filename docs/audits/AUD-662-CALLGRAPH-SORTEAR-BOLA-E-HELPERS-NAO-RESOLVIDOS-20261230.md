@@ -49,3 +49,6 @@ AUD-661 identificou montagem de consulta de ganhadores e texto de atualização 
 ## Segurança
 
 Inspeção somente de texto versionado. Nenhum executável ou componente legado foi carregado; nenhuma conexão a banco, SQL, procedure ou alteração de Registry ocorreu. Nenhum build/teste foi executado nesta auditoria.
+
+## Errata AUD-663 — aliases resolvidos por VA
+A classificação anterior de três helpers como sem declaração foi corrigida. Os endereços correspondem a `Proc_5_3_487650` (`basRotinasBingo`), `Proc_13_0_4A1DE0` (`basSORTEIO`) e `Proc_14_2_4A3EE0` (`Rotinas`). `Proc_00487650` não foi identificado como executor SQL; os contratos COM permanecem pendentes. Ver AUD-663.
