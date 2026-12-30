@@ -36,6 +36,29 @@ class RepositoryContractTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 repository.register_ball(invalid, 1)
 
+
+    def test_successful_call_closes_cursor_and_connection(self):
+        import sys
+        import types
+        from unittest.mock import MagicMock, patch
+        from collections import namedtuple
+
+        Row = namedtuple("Row", "Cd_Jogada Qt_JogadoresParaBater Cartela FimRodada")
+        cursor = MagicMock()
+        cursor.execute.return_value.fetchone.return_value = Row(7, 2, "A1", 0)
+        connection = MagicMock()
+        fake_pyodbc = types.SimpleNamespace(connect=MagicMock(return_value=connection))
+        connection.cursor.return_value = cursor
+        repository = SorteioRepository("isolated-test-only")
+
+        with patch.dict(sys.modules, {"pyodbc": fake_pyodbc}):
+            result = repository.register_ball(10, 25)
+
+        self.assertEqual(result.cd_jogada, 7)
+        self.assertEqual(result.cartela, "A1")
+        cursor.close.assert_called_once_with()
+        connection.close.assert_called_once_with()
+
     def test_rejects_invalid_ball_before_database_import(self):
         repository = SorteioRepository("not-used-in-unit-tests")
         with self.assertRaises(ValueError):
