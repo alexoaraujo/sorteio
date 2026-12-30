@@ -44,3 +44,7 @@
 ## Segurança
 
 Nenhum SQL/procedure/conexão/banco foi executado/acessado; nenhum executável/DLL/OCX/ActiveX/typelib carregado; nenhuma alteração de Registry; nenhum build ou teste dinâmico alegado.
+
+## Aditivo — único call site direto encontrado
+
+A busca integral por `Proc_15_24_4C1220` na listagem principal encontrou um único chamador direto: `Proc_15_23_4BF5E0`, linha 18290, com chamada decompilada `Proc_15_24_4C1220(Me, 00000001h, edi, esi)`. A rotina chamadora executa a chamada dentro de seu fluxo de atualização da interface. Isso reforça que o dispatcher é alcançado pelo caminho de `Proc_15_23_4BF5E0`, mas não resolve qual argumento formal corresponde ao temporário `var_D8`, nem prova que o literal 1 seja o valor testado no dispatcher. A assinatura reconstruída é incompleta e a chamada contém temporários de registradores/argumentos do decompilador.
