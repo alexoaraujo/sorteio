@@ -24191,3 +24191,6 @@ AUD-716 enumera 142 declarações `Address:` em `Sorteio.txt`. AUD-717 complemen
 6. Nenhum binário, DLL, OCX ou ActiveX foi carregado ou executado nesta etapa.
 
 **Conclusão:** AUD-717 enumera integralmente os 24110 rótulos `loc_` e 37 tokens `Proc_` encontrados por padrões explícitos no blob citado. A expressão “todas as referências VA” só pode ser afirmada dentro desse escopo lexical; xrefs binárias e referências indiretas permanecem em aberto.
+
+## 6. Complemento de símbolos Proc com ordinal
+AUD-718 amplia o padrão para incluir também tokens `Proc_n_n_XXXXXXXX`, além de `Proc_XXXXXXXX`. No mesmo blob foram identificados 120 símbolos Proc distintos, 1.032 ocorrências lexicais e 949 linhas de referência fora de declarações. Os 37 alvos contados nesta auditoria são apenas a forma `Proc_XXXXXXXX`; não representam o conjunto total de símbolos Proc. Ver AUD-718.
