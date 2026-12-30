@@ -20,7 +20,7 @@ No diretório reconstruction/sorteio_csharp:
     dotnet build Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release
     dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release --no-build -- --self-test
 
-Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente e não forneça --sorteio nem --confirm-write. O ramo --self-test é executado antes do ramo SQL e não instancia os repositórios. O restore/build pode acessar feeds NuGet, mas não deve conectar ao SQL Server. Registre a versão real do runtime. AUD-628 repetiu build Release e self-test no commit aa5e18096004b35b2f59c668125861a0a7199bd9, após os novos casos Int32 de AUD-627: build com 0 avisos/0 erros e self-test exit 0, usando SDK 8.0.428.
+Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente e não forneça --sorteio nem --confirm-write. O ramo --self-test é executado antes do ramo SQL e não instancia os repositórios. O restore/build pode acessar feeds NuGet, mas não deve conectar ao SQL Server. Registre a versão real do runtime. AUD-628 repetiu build Release e self-test após AUD-627. AUD-631 repetiu build Release e self-test após acrescentar o caso WORD positivo short.MaxValue: build com 0 avisos/0 erros e self-test exit 0, usando SDK 8.0.428.
 
 ## Integração SQL protegida
 
