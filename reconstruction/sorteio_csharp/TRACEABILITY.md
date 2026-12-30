@@ -108,3 +108,6 @@ O VB6 possui tela seletora que consulta programações por data e apresenta `Dt`
 
 ## AUD-694 — matriz de cobertura e lacunas de integração
 O harness C# testa dispatch lifecycle via seam e `sp_SORTEIO` com `SqlCommand` desconectado; não abre conexão nem valida provider/SQL Server, transação, outputs reais ou copyback COM/ADO. A cobertura de `DBNull` é demonstrada apenas para `Cartela`; não há cobertura de outputs numéricos ausentes/limites. Nenhuma execução de build/teste foi feita nesta auditoria. Ver `docs/audits/AUD-694-MATRIZ-COBERTURA-OFFLINE-SP-SORTEIO-LIFECYCLE-20261230.md`.
+
+## AUD-696 — conversão dos outputs e casos-limite
+`ReadResult` converte dois outputs numéricos por `Convert.ToInt16`, `FimRodada` por `Convert.ToBoolean` e `DBNull Cartela` para vazio. O harness não cobre outputs numéricos `DBNull`, overflow via `ReadResult` nem coerções de tipos do provider. O tipo `SmallInt` de `@FimRodada` permanece não conciliado com o registro ADO `adInteger`; não alterar sem contrato primário. Ver `docs/audits/AUD-696-REVISAO-CONVERSAO-OUTPUTS-SP-SORTEIO-EDGE-CASES-20261230.md`.
