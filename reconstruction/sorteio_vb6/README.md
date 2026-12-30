@@ -76,3 +76,9 @@ Os wrappers `txtVl_*` e `cboTipoRodada_*` incluem nomes de contexto terminados e
 ## Lacuna de origem do campo Fl_ValorPremioFixo — AUD-463
 
 O fragmento SQL `Fl_ValorPremioFixo =` foi localizado no binário em `004194E8`, com consumidor associado em `0047C64D` no inventário AUD-299/AUD-313. Entretanto, a listagem `Sorteio/decompile/Sorteio.bas` (24.574 linhas; blob `633dd994a7db6d281533b3d517be53262a5ba8e3`) não contém o literal `Fl_ValorPremioFixo`, inclusive no bloco `Form_Activate`. O valor/control que alimenta essa atribuição permanece sem mapeamento. A árvore GitHub da branch não contém o designer original `frmConfigGeralRodada.frm` nem arquivo `.frx`; o único `.frm` versionado é o `reconstruction/sorteio_vb6/frmMain.frm`. Não criar checkbox, propriedade, valor default ou validação para preencher essa lacuna.
+
+## Correção de endereços dos literais SQL de cmdAtualizar — AUD-464
+
+A leitura direta do PE32 e das referências UTF-16LE corrige o endereço do literal `Fl_ValorPremioFixo =`: início `00419524`, referência no handler `0047C64D`, CALL `0047C651` (`__vbaStrCat`). O endereço `004194E8` citado em AUD-313/AUD-463 não é o início desse texto. O mapa de strings completo e a errata estão em AUD-464 e no suplemento de AUD-313. A correção identifica o literal e sua referência, mas não identifica a origem do valor dinâmico nem o controle da tela; não adicionar propriedade/campo de domínio com base apenas nessa evidência.
+
+A estrutura associada a `frmConfigGeralRodada` também aponta para o bloco de metadata `0041891C`, compartilhado por pelo menos três registros. Ele contém a string UTF-16LE `Fl_Cancelar` e `VBA6.DLL`, mas não é exclusivo do formulário. A ocorrência de `Fl_Cancelar` no decompilado pertence a outros contextos (`frmDtIniSorteio` e `qryBINGO`); não a atribuir a um controle de `frmConfigGeralRodada`.
