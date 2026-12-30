@@ -15,6 +15,7 @@ public sealed class SorteioRepository(string connectionString)
         int cancelar,
         CancellationToken cancellationToken = default)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
         await using var connection = new SqlConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
 
