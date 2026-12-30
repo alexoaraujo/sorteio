@@ -151,3 +151,6 @@ O binder VB6 `sp_EfetivaCompraCartelas` e os dois callsites foram identificados,
 
 ## AUD-716/AUD-717 — referências VA do módulo VB6
 O índice `Sorteio.txt` contém 142 entradas VA e o texto decompilado `Sorteio.bas` contém 24.110 rótulos `loc_` distintos e 37 alvos `Proc_` distintos, conforme AUD-716/AUD-717. Esses catálogos são restritos aos artefatos citados e não constituem xrefs binárias completas nem autorizam atribuir nomes originais a eventos desconhecidos. Nenhuma operação C# foi acrescentada; os contratos de compra/crédito permanecem sem portabilidade funcional até fechar os callgraphs e validar a proveniência SQL.
+
+## AUD-718 — cross-reference lexical Proc
+O texto decompilado contém 120 símbolos `Proc_` distintos, com 1.032 ocorrências e 949 linhas de referência fora de declarações. O catálogo é lexical e não comprova chamadas COM indiretas nem contratos SQL. Nenhum método C# foi adicionado a partir desses tokens; ver AUD-718.
