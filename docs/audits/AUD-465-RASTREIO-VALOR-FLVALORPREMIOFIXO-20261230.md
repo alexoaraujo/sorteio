@@ -63,4 +63,4 @@ Permanecem válidas as conclusões conservadoras da AUD-463/AUD-464: o fragmento
 
 ## 8. Readback
 
-O relatório deve ser relido após o commit e seu blob SHA, commit SHA e contagem de linhas registrados no fechamento desta auditoria.
+Readback concluído após a criação do arquivo. O conteúdo retornado coincide com o relatório enviado. Blob SHA: `3fadf20a722146e04bc20eb2b30570a091bb62ed`. Commit SHA: `aa23b6f8c8b08275298fe418cbc885a3a887cfd2`. Contagem observada no readback inicial: 67 linhas.
