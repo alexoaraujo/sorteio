@@ -92,9 +92,9 @@ class MainWindow(QMainWindow):
             "A abertura desta janela não executa testes nem acessa SQL.",
         )
         note = QLabel(
-            "Python: última suíte integral registrada em AUD-619, "
-            "61 testes aprovados.\n"
-            "C#: build e self-test nativos .NET 8 registrados em AUD-616.\n"
+            "Python headless: 63 testes aprovados (AUD-628).\n"
+            "Python Qt: 10 testes aprovados; PySide6 6.12.1 (AUD-628).\n"
+            "C#: build Release e self-test .NET 8 aprovados após AUD-627.\n"
             "VB6: compilação ainda não verificada."
         )
         note.setWordWrap(True)
