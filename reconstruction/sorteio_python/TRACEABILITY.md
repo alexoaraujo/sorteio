@@ -73,3 +73,6 @@ Os testes com mock validam allowlist, chamada ODBC, `autocommit=True`, retorno `
 
 ## AUD-686 — divergência FimRodada ADO/SQL
 O contrato ADO legado registra `FimRodada/adInteger/OUTPUT`; a assinatura SQL documentada usa `smallint OUTPUT`. O adapter Python mantém a variável SQL `smallint` e conversão VB6, mas mocks não provam o copyback ODBC/ADO. Não alterar o inventário do cliente para refletir o tipo SQL. Ver `docs/audits/AUD-686-RECONCILIACAO-TIPO-FIMRODADA-ADO-SQL-20261230.md`.
+
+## AUD-688 — limite do contrato e copyback
+Os mocks do adapter Python não validam o copyback ADO original, a direção/tipagem efetiva de `FimRodada`, nem o executor COM dos updates de `Dt_ProxTurno`. Os campos de programação e datas permanecem distintos até obtenção das fontes primárias. Ver `docs/audits/AUD-688-ANALISE-SP-SORTEIO-PROGRAMACAO-ADO-COPYBACK-20261230.md`.
