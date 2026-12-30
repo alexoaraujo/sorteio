@@ -69,7 +69,7 @@ Nenhuma alteração funcional em VB6, C# ou Python. Não há contrato COM sufici
 
 ## 8. Segurança e validação
 
-- Análise estática בלבד; o executável não foi iniciado.
+- Análise estática apenas; o executável não foi iniciado.
 - Nenhuma DLL, OCX ou ActiveX foi carregada.
 - Nenhuma alteração de Registry ou acesso a banco de produção.
 - Nenhum build ou teste foi executado nesta etapa.
