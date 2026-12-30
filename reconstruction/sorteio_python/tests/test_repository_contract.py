@@ -66,6 +66,18 @@ class RepositoryContractTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             repository.register_ball(1, True)
 
+    def test_rejects_cancel_flag_outside_sql_int_before_database_import(self):
+        repository = SorteioRepository("not-used-in-unit-tests")
+        for invalid in (-(2**31) - 1, 2**31):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                repository.register_ball(1, 1, invalid)
+
+    def test_rejects_non_integer_cancel_flag_before_database_import(self):
+        repository = SorteioRepository("not-used-in-unit-tests")
+        for invalid in (True, "0", 0.5):
+            with self.subTest(invalid=invalid), self.assertRaises(TypeError):
+                repository.register_ball(1, 1, invalid)
+
 
 if __name__ == "__main__":
     unittest.main()
