@@ -175,5 +175,5 @@ if (args.Length == 5 && args[0] == "--sorteio" && args[4] == "--confirm-write")
 
 Console.WriteLine("Sorteio — reconstrução incremental com adaptador dbBingo.");
 Console.WriteLine("Classificador: --self-test");
-Console.WriteLine("Operação SQL (grava): --sorteio <id-rodada> <bola-0-255> <cancelar-0-ou-1> --confirm-write");
+Console.WriteLine("Operação SQL (grava): --sorteio <id-rodada> <bola-0-255> <cancelar-int> --confirm-write");
 Console.WriteLine("A operação SQL exige SORTEIO_SQLSERVER_CONNECTION_STRING e confirmação explícita.");
