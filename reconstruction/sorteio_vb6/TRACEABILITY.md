@@ -175,3 +175,6 @@ A leitura estática confirma a preparação de parâmetros nomeados no binder `P
 
 ## AUD-694 — limites da cobertura offline dos adapters
 A inspeção estática dos harnesses C#/Python confirma testes locais de despacho, validação de entrada, construção de comando, conversão e limpeza de recursos. Eles não executam SQL Server nem provam provider, outputs reais, transação, `SET NOCOUNT`, copyback ADO/COM ou compatibilidade do contrato primário. Nenhum build/teste foi executado nesta auditoria. Ver `docs/audits/AUD-694-MATRIZ-COBERTURA-OFFLINE-SP-SORTEIO-LIFECYCLE-20261230.md`.
+
+## AUD-696 — conversão dos outputs de sp_SORTEIO
+Os adapters C#/Python convertem `Cd_Jogada` e `Qt_JogadoresParaBater` para Int16, `FimRodada` para booleano e `Cartela` nula para string vazia. Os testes cobrem valores ordinários e `Cartela` nula, mas não definem comportamento para outputs numéricos NULL, coerção de tipos ou arredondamento do provider. O binder COM/ADO ainda não prova copyback nem resolve a divergência `adInteger`/`smallint`. Não inferir fallback. Ver `docs/audits/AUD-696-REVISAO-CONVERSAO-OUTPUTS-SP-SORTEIO-EDGE-CASES-20261230.md`.
