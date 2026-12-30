@@ -128,3 +128,6 @@ A cobertura agora inclui 1.543 arestas REL32 validadas por bytes/opcode/destino,
 ## 5.8 Grafo de chamadas e indiretas ME/slot — AUD-729
 O `DE_CALL_GRAPH.csv` contém 302 arestas: 241 `rel32`, já incluídas no subconjunto de AUD-725, e 61 chamadas indiretas `me_slot`. As 61 novas arestas foram validadas por bytes exatos nos PE_MAPs, opcode `call`, displacement do slot, intervalo do procedimento e correlação formulário/slot/destino com MethodLinks V4 (61/61). São 61 callsites distintos, 30 destinos e 28 slots. Ver `AUD-729-ME-SLOT-INDIRECT-CALLS-20261230.md` e CSV associado.
 
+## 5.9 Candidatos de literais/DSX e runtime — AUD-730
+AUD-730 separa 40 DWORDs brutos `raw_dword_not_def_use`, 34 candidatos textuais DSX sem designer call verificado e 21 VAs de assinatura do runtime em domínio de imagem separado. Os candidatos não foram promovidos a xrefs; as assinaturas externas não entram no conjunto de VA de `Sorteio.exe`. Ver `AUD-730-VA-CANDIDATES-AND-RUNTIME-SIGNATURES-20261230.md` e CSV associado.
+
