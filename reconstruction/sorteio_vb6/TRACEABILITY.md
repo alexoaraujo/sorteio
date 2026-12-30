@@ -166,3 +166,6 @@ O binder VB6 `Proc_11_0_49EF10` mantém `FimRodada` como `adInteger/OUTPUT` (AUD
 
 ## AUD-688 — binder sp_SORTEIO, copyback e programação
 A leitura estática confirma a preparação de parâmetros nomeados no binder `Proc_11_0_49EF10` e a chamada identificada como `sp_SORTEIO`, mas os slots COM desconhecidos não permitem provar tipo/direção efetivos nem copyback de outputs. `tmrHora_Timer` e `Proc_15_45_4D64C0` montam UPDATE de `Rodada_Config.Dt_ProxTurno` e despacham por vtable não identificada. `Proc_15_46_4D6DA0` acessa `ID_Programacao`/`Cd_Rodada` e atualiza apresentação; a enumeração separada de propriedades não prova equivalência entre IDs/datas. Ver `docs/audits/AUD-688-ANALISE-SP-SORTEIO-PROGRAMACAO-ADO-COPYBACK-20261230.md`.
+
+## AUD-690 — consulta de programação futura
+`Proc_14_5_4A7190` monta `SELECT TOP 8` em `Programacao`, filtra `Data > getDate()` e `Situacao <> 2`, junta descrições de tipo/situação e ordena por `Data`. A execução é delegada a vtable desconhecida. `rsAcompProgramacao` aparece no mesmo procedimento, mas o consumo do recordset não foi resolvido; `ID_ProxProgramacao` e propriedades correlatas só aparecem na enumeração persistida, sem atribuição textual demonstrada. Não inferir que o primeiro resultado seja `ProximaProgramacao`. Ver `docs/audits/AUD-690-CROSSWALK-PROGRAMACAO-FUTURA-PROX-20261230.md`.
