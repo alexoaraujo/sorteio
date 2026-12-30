@@ -149,3 +149,13 @@ AUD-724 relaciona 32 VAs de binders ADO, parâmetros, callsites de compra, Execu
 
 ## AUD-725 — xrefs PE REL32
 AUD-725 registrou 1.543 arestas REL32 validadas estaticamente em 142 procedimentos (1.054 `call`, 489 `jmp`). A validação confirma bytes/opcodes e destinos recalculados, mas não cobre chamadas COM indiretas, callbacks ou referências de dados. Nenhuma lógica foi portada ao Python/Qt a partir dessas arestas isoladas. Ver `docs/audits/AUD-725-XREF-REL32-PE-20261230.md`.
+
+## AUD-726 — MethodLinks PE/COM
+AUD-726 mapeia 122 MethodLinks de dez formulários: 104 destinos nativos coincidem com entradas de procedimento e 18 são thunks de campo. As divergências de nomes e contratos de ABI/runtime continuam pendentes; nenhuma lógica foi portada ao Python/Qt. Ver `docs/audits/AUD-726-FORM-METHODLINKS-PE-122-20261230.md`.
+
+## AUD-727 — callsites COM por vtable
+AUD-727 cataloga 502 callsites COM indiretos, validados como instruções `call` e associados a intervalos de procedimento. IID/assinatura de dois casos e dispatch runtime permanecem pendentes. Ver `docs/audits/AUD-727-COM-VTABLE-CALLSITES-20261230.md`.
+
+## AUD-728 — accessors de controles
+AUD-728 registra 306 callsites de acesso a controles validados nos mapas PE. A semântica do receiver/slot e o caso `offset_only_candidate` permanecem pendentes; nenhuma lógica foi portada ao Python/Qt. Ver `docs/audits/AUD-728-ACCESSOR-CALLSITES-20261230.md`.
+
