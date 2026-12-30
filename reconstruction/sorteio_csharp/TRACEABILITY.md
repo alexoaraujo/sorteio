@@ -99,3 +99,6 @@ O binder VB6 declara `FimRodada/adInteger/OUTPUT`, mas a assinatura SQL document
 
 ## AUD-688 — limite do contrato e copyback
 A chamada C# reconstruída de `sp_SORTEIO` não valida o copyback do binder ADO original: os tipos SQL documentados e o teste desconectado não identificam os slots COM nem a direção efetiva dos parâmetros legados. A seleção de programação e a persistência temporal continuam sem contrato comprovado; não inferir equivalência entre IDs ou campos de data. Ver `docs/audits/AUD-688-ANALISE-SP-SORTEIO-PROGRAMACAO-ADO-COPYBACK-20261230.md`.
+
+## AUD-690 — consulta de programação futura não portada
+A consulta VB6 `SELECT TOP 8` de programação futura está documentada, mas não há prova da associação do resultado com `ID_ProxProgramacao` ou `ProximaProgramacao`, nem do significado de `Situacao = 2`. Não implementar seleção automática equivalente no C# até resolver executor, consumo do recordset e contrato primário do banco. Ver `docs/audits/AUD-690-CROSSWALK-PROGRAMACAO-FUTURA-PROX-20261230.md`.
