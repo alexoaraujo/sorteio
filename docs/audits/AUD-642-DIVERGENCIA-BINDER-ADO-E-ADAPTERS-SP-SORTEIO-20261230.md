@@ -1,39 +1,30 @@
-# AUD-642 — Divergência entre binder ADO legado e adapters de dbo.sp_SORTEIO
+# AUD-642 — Releitura da diferença entre binder ADO e adapters de dbo.sp_SORTEIO
 Data: 2026-12-30
 
 ## Identidade
 Repositório: `alexoaraujo/sorteio`
 Branch autorizada: `docs/aud-242-form-descriptor-20261228`
-HEAD verificado: `5fc4a158459bff89783e2bc61be14d2c4983b4a4`
+HEAD verificado antes da errata: `df99eef7d633426b28c1dfff9c4c121e02384b4c`
 
-## Evidências versionadas comparadas
-1. `python_qt/ado_inventory.py`, blob `2d6e887ada10675d5bb65942d238bdec4358df31`, registra o binder VB6 `sp_SORTEIO` no VA `0x0049EF10` com:
-   - `ID_Rodada`: adInteger/Input
-   - `BolaSorteada`: adUnsignedTinyInt/Input
-   - `Fl_Cancelar`: adInteger/Input
-   - `Cd_Jogada`: adInteger/Output
-   - `Qt_JogadoresParaBater`: adInteger/Output
-   - `Cartela`: adVarChar/Output/255
-   - `FimRodada`: adInteger/Output
-2. `reconstruction/sorteio_python/src/sorteio_frame_4d0750/repository.py`, blob `b46386bf5d77b85cd9108f47ef4b780e55d11ecb`, constrói SQL nomeado com `@Cancelar` e variável de saída `@FimRodada smallint`.
-3. `reconstruction/sorteio_csharp/Sorteio.Frame4D0750/Database/SorteioRepository.cs` usa `@Cancelar` como SqlDbType.Int e `@FimRodada` como SqlDbType.SmallInt.
-4. O harness C# AUD-640 testa exatamente os nomes/tipos implementados no adapter. Esse teste verifica consistência interna do código, não confirma o binder ADO legado.
+## Motivo da releitura
+A comparação inicial dos arquivos atuais identificou diferenças literais entre o inventário do binder ADO e os adapters. Antes de classificá-las como defeitos, foram relidos os relatórios primários AUD-365 e AUD-570, que já reconciliam as três camadas. Esta errata substitui qualquer interpretação de que as diferenças, por si só, provem incompatibilidade.
 
-## Divergências
-- Nome do parâmetro de cancelamento: `Fl_Cancelar` no inventário ADO versus `@Cancelar` nos adapters Python/C#.
-- Tipo ADO de `FimRodada`: `adInteger` no inventário VB6 versus `smallint` nos adapters.
-- A ordem e quantidade dos sete parâmetros coincidem, mas isso não resolve nome, tipo efetivo, alias ou conversão do binder.
-- O contrato SQL Server formal precisa ser comparado com o binder COM/ADO decompilado e com o caminho de copyback antes de decidir qual representação deve prevalecer.
+## Evidências
+1. AUD-365 recupera o binder ADO no VA `0x0049EF10`, com sete argumentos e a ordem:
+   `ID_Rodada`, `BolaSorteada`, `Fl_Cancelar`, `Cd_Jogada`, `Qt_JogadoresParaBater`, `Cartela`, `FimRodada`.
+2. AUD-365 registra `Fl_Cancelar` como adInteger/Input e `FimRodada` como adInteger/Output.
+3. AUD-365 também compara o binder com a assinatura SQL exportada e registra a correspondência posicional `Fl_Cancelar` ↔ `@Cancelar int`, bem como `FimRodada adInteger` ↔ `@FimRodada smallint OUTPUT`.
+4. AUD-570 separa explicitamente binder ADO, assinatura SQL e copyback VB6. Conclui que os adapters novos usam o tipo SQL observado, enquanto o copyback converte `FimRodada` a Boolean via `__vbaBoolVar`.
+5. O C# e Python usam `@Cancelar` na chamada SQL e `smallint` para `@FimRodada`, em alinhamento com a assinatura SQL exportada, não com a representação ADO de nível cliente.
 
-## Interpretação segura
-Os nomes registrados pelo binder podem ser nomes locais da coleção ADO, nomes formais da procedure ou aliases usados no wrapper; o inventário disponível não autoriza concluir qual interpretação é correta. Da mesma forma, a diferença adInteger/smallint pode refletir conversão no binder, assinatura SQL ou informação incompleta do snapshot. Não presumir que os parâmetros são equivalentes por posição.
+## Conclusão corrigida
+- A diferença de nome `Fl_Cancelar` versus `@Cancelar` é uma diferença entre o nome ADO do binder e o nome formal SQL, já correlacionada posicionalmente em AUD-365/AUD-570. Não é evidência isolada de defeito nos adapters.
+- A diferença `adInteger` versus `smallint` em `FimRodada` pertence a camadas distintas: metadado ADO legado, tipo formal SQL e conversão VB6 de copyback. Os adapters usam o tipo formal SQL e a conversão Boolean observada.
+- Os testes AUD-640 validam a implementação atual do comando SQL, mas não substituem a evidência independente de AUD-365/AUD-570 nem demonstram execução real no provider.
+- Portanto, esta revisão não recomenda alteração de nomes ou tipos no código. O achado é uma advertência de rastreabilidade e de como interpretar os testes, não um bug novo.
 
-## Ação recomendada
-1. Reexaminar o pseudocódigo e as referências do binder VA `0x0049EF10`, incluindo construção da coleção, nomes, direção, tipo e copyback.
-2. Confrontar com a definição SQL exportada de `dbo.sp_SORTEIO` no snapshot identificado, sem executar a procedure.
-3. Registrar separadamente assinatura formal SQL e metadados ADO observados.
-4. Só então decidir se os adapters devem usar `Fl_Cancelar`, `@Cancelar`, `int` ou `smallint`. Atualizar testes para refletir evidência independente, não para validar a hipótese existente.
-5. Repetir build e testes offline após qualquer correção.
+## Próxima ação
+Manter os contratos em três camadas separados nos testes e documentos. Se houver teste adicional, ele deve afirmar explicitamente se verifica o binder ADO, a assinatura SQL ou o copyback VB6. A validação dinâmica de compatibilidade provider/servidor permanece pendente em ambiente isolado, conforme AUD-570.
 
-## Segurança e limites
-Auditoria estática de arquivos versionados. Nenhuma conexão SQL, execução de procedure, binário legado, DLL, OCX, ActiveX ou Registry foi utilizado. Nenhum código de produção foi alterado nesta etapa.
+## Segurança
+Somente leitura estática de arquivos e relatórios versionados. Nenhuma conexão ou execução SQL, nenhum binário legado/DLL/OCX/ActiveX, nenhuma alteração de Registry. Nenhum código de produção alterado.
