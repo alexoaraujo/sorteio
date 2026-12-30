@@ -35,3 +35,12 @@ O projeto inclui `cSorteioRandomicoState.cls`, um DTO explicitamente parcial com
 - `NBolaAtual As String`: membro de texto atribuído por cópia de string e encaminhado ao fluxo de sorteio.
 
 A classe não pretende reproduzir o formulário original. Não contém timers, controles, consultas, chamadas ADO, vetor de bolas ou método COM. Em particular, o slot `+0x7B4` permanece sem contrato/IID conhecido e não foi implementado. A tipagem dos demais membros do formulário não foi inferida.
+## Controle operacional — evidência AUD-458
+
+A listagem decompilada registra que `cmdCancelar` (VA `004B0420`) chama `Proc_15_18_4B0730`; no caminho confirmado de interrupção, esse procedimento desativa `tmrSorteio` e apresenta confirmação ao usuário. O mesmo procedimento contém chamadas COM de offsets ainda não identificados e caminhos de interrupção/cancelamento que não foram convertidos em contrato VB6.
+
+`cmdPause` (VA `004B2140`) contém duas chamadas `AutoSize` e chamadas de vtable nos offsets `+0x54` e `+0x1C8`; sem IID/typelib e mapeamento dos objetos, não é seguro nomear essas operações como pausa/resumo nem implementar controles equivalentes.
+
+`cmdPlay` (VA `004B2610`) consulta um campo de 16 bits em `[edx+0x36]`, manipula propriedades/estado de programação, mostra confirmações para retomar ou iniciar e alcança `Proc_15_19_4BA3C0`. O significado completo dos campos e slots permanece parcial. `cmdConfRodada` (VA `004B12A0`) abre `frmConfigGeralRodada` modal; não há designer recuperado para reconstruir essa tela.
+
+**Decisão:** não adicionar eventos, controles, estados Pause/Resume, regras de confirmação ou semântica para offsets COM ao shell até recuperar contratos independentes. Nenhuma lógica foi inventada ou copiada da pseudolistagem para a classe DTO.
