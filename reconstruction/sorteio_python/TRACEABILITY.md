@@ -140,3 +140,6 @@ Foram varridos 25 arquivos de código recuperado: 14 contêm os padrões de rót
 
 ## AUD-722 — catálogo consolidado de referências VA
 AUD-722 consolida 98.314 VAs únicos em 20 partes CSV, com tipo, status, ocorrências, fonte e pendências. A cobertura é estática e lexical; não comprova referências binárias indiretas nem semântica de runtime. Nenhuma lógica foi portada ao Python/Qt a partir de endereços isolados. Ver `docs/audits/AUD-722-CATALOGO-CONSOLIDADO-REFERENCIAS-VA-20261230.md`.
+
+## AUD-723 — suplemento de thunks/callsites da agenda
+AUD-723 lista 18 thunks de acesso a campo, 16 callsites e cinco destinos distintos em um módulo VB6 recuperado. São evidências estáticas, sem validação dinâmica de ABI ou dispatch COM. Nenhuma lógica foi portada ao Python/Qt a partir desses endereços; manter as pendências de xref e semântica. Ver `docs/audits/AUD-723-REFERENCIAS-VA-AGENDA-THUNKS-CALLSITES-20261230.md`.
