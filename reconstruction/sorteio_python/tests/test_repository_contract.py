@@ -59,6 +59,25 @@ class RepositoryContractTests(unittest.TestCase):
         cursor.close.assert_called_once_with()
         connection.close.assert_called_once_with()
 
+    def test_execute_failure_still_closes_cursor_and_connection(self):
+        import sys
+        import types
+        from unittest.mock import MagicMock, patch
+
+        cursor = MagicMock()
+        cursor.execute.side_effect = RuntimeError("provider failure")
+        connection = MagicMock()
+        connection.cursor.return_value = cursor
+        fake_pyodbc = types.SimpleNamespace(connect=MagicMock(return_value=connection))
+        repository = SorteioRepository("isolated-test-only")
+
+        with patch.dict(sys.modules, {"pyodbc": fake_pyodbc}):
+            with self.assertRaisesRegex(RuntimeError, "provider failure"):
+                repository.register_ball(10, 25)
+
+        cursor.close.assert_called_once_with()
+        connection.close.assert_called_once_with()
+
     def test_rejects_invalid_ball_before_database_import(self):
         repository = SorteioRepository("not-used-in-unit-tests")
         with self.assertRaises(ValueError):
