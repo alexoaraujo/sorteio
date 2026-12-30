@@ -49,3 +49,6 @@ Evidência primária: `docs/audits/AUD-360-DECODIFICACAO-RAMOS-LIMPEZA-FRAME-4D0
 - `RoundLifecycleRepository.InterruptRoundAsync`: anotado com `Rotinas.Proc_14_9_4AA570`, VA `004AA570`, cujo corpo contém `sp_InterrompeRodada`.
 - `RestartSaleAsync`: explicitamente marcado como sem rotina VB6 correspondente estabelecida até AUD-664.
 - As anotações não resolvem slots COM nem comprovam execução/semântica SQL. Os testes offline existentes verificam apenas o despacho do adapter.
+
+## AUD-666 — reinício de venda
+`RoundLifecycleRepository.RestartSaleAsync` agora registra `Rotinas.Proc_14_10_4AAF50`, VA `004AAF50`, cujo corpo contém `sp_RestartaVendaRodada`. A correlação é nominal/por VA; os slots COM e o contrato efetivo permanecem pendentes.
