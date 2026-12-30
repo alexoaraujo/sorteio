@@ -1,5 +1,6 @@
 Type=Exe
 Form=frmMain.frm
+Class=cSorteioRandomicoState; cSorteioRandomicoState.cls
 Startup="frmMain"
 HelpFile=""
 Title="Sorteio - Reconstrucao VB6"
