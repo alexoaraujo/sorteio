@@ -39,9 +39,11 @@ class RoundLifecycleRepository:
             cursor.execute(f"{{CALL {PROCEDURES[operation]} (?)}}", id_rodada)
             return int(cursor.rowcount)
         finally:
-            if cursor is not None:
-                cursor.close()
-            connection.close()
+            try:
+                if cursor is not None:
+                    cursor.close()
+            finally:
+                connection.close()
 
     def finalize_round(self, id_rodada: int) -> int:
         return self._execute("finalize", id_rodada)
