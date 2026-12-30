@@ -28,7 +28,7 @@ class ParserTests(unittest.TestCase):
         self.assertIn("Proc_00402000", result["procedures"][0]["calls"])
 
     def test_marks_missing_address(self):
-        result = parse_listing("Object: X\\nPrivate Sub Test()\\nEnd Sub\\n")
+        result = parse_listing("Object: X\nPrivate Sub Test()\nEnd Sub\n")
         self.assertEqual(result["statistics"]["procedure_without_address"], 1)
 
 if __name__ == "__main__":
