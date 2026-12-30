@@ -114,3 +114,6 @@ O harness C# testa dispatch lifecycle via seam e `sp_SORTEIO` com `SqlCommand` d
 
 ## AUD-698 — proveniência primária ausente
 O inventário Git não encontrou export SQL nem projeto/designer VB6 original, FRX ou typelibs verificáveis. Binários legados estão versionados, mas não foram carregados/executados e não provam contratos COM/ADO. Os adapters C# permanecem reconstruções com contrato parcialmente documentado, não integração validada. Ver `docs/audits/AUD-698-INVENTARIO-ARTEFATOS-PRIMARIOS-COM-SQL-20261230.md`.
+
+## AUD-700 — evidências VB6/COM/SQL em branches de auditoria
+Em `audit/dbbingo-origem-2004-20261215` há VBP/FRM/FRX recuperados/decompilados, binários OCX, TLBs verificáveis de MS ADORuntime/ADO e metadados de interfaces. Não tratar fontes CLS/CTL reconstruídas como implementação original. O catálogo `dbBingo_Origem_2004` lista 41 procedures e outros módulos, mas os 85 corpos SQL permanecem truncados/não recuperados integralmente. Ver `docs/audits/AUD-700-RECONCILIACAO-ARTEFATOS-EM-OUTRAS-BRANCHES-20261230.md`.
