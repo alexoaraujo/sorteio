@@ -184,3 +184,6 @@ Inventário da árvore Git (586 arquivos) não encontrou projeto/designer VB6 or
 
 ## AUD-700 — artefatos recuperados em outras branches
 A busca além desta branch encontrou, em `audit/dbbingo-origem-2004-20261215` (commit `676640f6769edf5c572ab3751fb934d3bc69eaf7`), `Project.vbp`, FRM/FRX de formulários e binários do executável. O VBP contém metadados `[VB Decompiler]`; classificar os formulários/projeto como recuperados/decompilados, não como fontes autorais originais comprovadas. Há CLS de assinaturas e CTL reconstruídos; OCXs binários estão presentes. Ver `docs/audits/AUD-700-RECONCILIACAO-ARTEFATOS-EM-OUTRAS-BRANCHES-20261230.md`.
+
+## AUD-702 — reconciliação do projeto recuperado e SQL
+O `Project.vbp`, `frmSorteioRandomico.frm/.frx`, `COM/TYPELIBS.md` e `MSDERUN_TYPELIB_1_1033.tlb` têm blobs idênticos entre as branches `audit/dbbingo-origem-2004-20261215` e `work/full-schema-legacy-regressions-20261223`. O schema SQL completo e 41 procedures estão na segunda branch, como cópia de teste `dbBingo`; não presumir que os corpos das procedures sejam byte a byte da origem. As 31 triggers em `triggers_original/` são documentadas como extraídas read-only de `dbBingo_Origem_2004`, com SHA-256. Ver `docs/audits/AUD-702-RECUPERACAO-SCHEMA-PROCEDURES-TRIGGERS-SQL-20261230.md`.
