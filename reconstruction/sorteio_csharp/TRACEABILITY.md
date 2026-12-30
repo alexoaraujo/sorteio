@@ -126,3 +126,6 @@ Os corpos SQL disponíveis definem `Cd_Jogada` fallback para status, `Qt_Jogador
 
 ## AUD-706 — limite do adapter C# frente à semântica SQL
 C# permanece thin adapter: cálculo de sequência, bitmap, contadores, vencedores, prêmios e transição de status permanecem no SQL. Os corpos recuperados não mostram BEGIN TRAN/COMMIT explícitos; R100 reproduz corrida de `BolaNum` duplicado em cópia descartável. Não adicionar locking, transação ou índice único sem decisão de contrato. Ver AUD-706.
+
+## AUD-708 — limites dos adapters lifecycle
+Os wrappers existentes permanecem restritos a `sp_FinalizaRodada`, `sp_InterrompeRodada` e `sp_RestartaVendaRodada`, todos com `@ID_Rodada INT`. A análise dos corpos SQL não autoriza acrescentar métodos para `sp_NovaRodada` ou `sp_PausaRodada`: falta callsite/binder VB6 independente e contrato de parâmetros. Finalização usa `Rodadas.ID_Programacao`, preenchido pela trigger `tr_NovaRodada` por igualdade de data; não inferir seleção de programação em C#. Ver AUD-708.
