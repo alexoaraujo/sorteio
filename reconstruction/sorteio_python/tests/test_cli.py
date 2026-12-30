@@ -34,5 +34,32 @@ class CliOutputTests(unittest.TestCase):
         self.assertIn("Cd_Jogada=10", output.getvalue())
 
 
+class CliWriteGateTests(unittest.TestCase):
+    def test_missing_confirmation_blocks_repository_construction(self):
+        with patch.object(sys, "argv", [
+            "sorteio", "register-ball", "--round", "1", "--ball", "45"
+        ]), patch.dict(os.environ, {
+            "SORTEIO_SQLSERVER_CONNECTION_STRING": "Driver=mock;"
+        }), patch.object(cli, "SorteioRepository") as repository:
+            with self.assertRaises(SystemExit) as raised:
+                cli.main()
+
+        self.assertEqual(raised.exception.code, 2)
+        repository.assert_not_called()
+
+    def test_missing_connection_string_blocks_repository_construction(self):
+        with patch.object(sys, "argv", [
+            "sorteio", "register-ball", "--round", "1", "--ball", "45",
+            "--confirm-write",
+        ]), patch.dict(os.environ, {}, clear=True), patch.object(
+            cli, "SorteioRepository"
+        ) as repository:
+            with self.assertRaises(SystemExit) as raised:
+                cli.main()
+
+        self.assertEqual(raised.exception.code, 2)
+        repository.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
