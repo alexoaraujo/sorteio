@@ -102,3 +102,5 @@ A listagem decompilada contém strings SQL que selecionam dados de ganhadores po
 - `docs/audits/AUD-655-ANALISE-ESTATICA-PROC-15-45-4D64C0-UPDATE-DT-PROX-TURNO-20261230.md`: documenta a montagem textual de `UPDATE Rodada_Config SET Dt_ProxTurno = ...` e o slot COM `+0x40` subsequente, além do ramo de apresentação de próxima programação. Execução SQL, escopo e regra temporal não comprovados.
 
 - `docs/audits/AUD-656-COMPARACAO-PROC-15-29-PROC-15-33-CALCULO-VALORES-UPDATE-RODADAS-20261230.md`: compara dois caminhos de cálculo de valores; ambos montam `UPDATE Rodadas` filtrado por `Id_Rodada`, com conjuntos diferentes de campos e fontes de arrecadação. Slots COM executores, fórmulas completas, regras e transações não comprovados; nenhum SQL executado.
+
+- `docs/audits/AUD-657-DISPATCHER-PROC-15-24-ROTINA-HISTORICA-PROC-15-34-20261230.md`: dispatcher `Proc_15_24_4C1220` seleciona `Proc_15_29_4C4800` quando `var_D8=0`, `Proc_15_33_4CA3A0` quando `var_D8>0`; ramo negativo não chama esses helpers. `Proc_15_34_4CBB30` parece rotina histórica sem call site direto encontrado, com sufixo `_ate_26122001`; semântica dos temporários não resolvida.
