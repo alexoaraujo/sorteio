@@ -2,6 +2,12 @@
 
 The stored procedures remain the sole owners of business rules and DML.
 This module does not reproduce their table updates in application code.
+
+Evidence boundary (AUD-663/AUD-664): VB6 VA 0x004A3EE0 in Rotinas contains
+``sp_FinalizaRodada``; VA 0x004AA570 contains ``sp_InterrompeRodada``.
+Their exact COM dispatch contracts remain unresolved. No VB6 routine has yet
+been correlated to ``sp_RestartaVendaRodada``; its adapter is retained from
+prior independent contract evidence, not inferred from these two VAs.
 """
 from __future__ import annotations
 
