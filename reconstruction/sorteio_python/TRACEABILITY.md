@@ -113,3 +113,7 @@ Sete triggers têm evidência de teste em SQL Server 2008 R2 SP3; o workflow R10
 
 ## AUD-711 — limites da reconstrução de venda e premiação
 A semântica SQL recuperada relaciona venda de cartelas, conversão de prêmio e bônus, mas não há contrato VB6/ADO independente para os parâmetros efetivos de sp_Creditos/sp_BonusCompraConversao, nem callgraph comprovado para os eventos de venda. Os testes históricos downstream cobrem venda normal, arredondamento e saque tipo 4; não cobrem conversão tipo 1, venda antecipada ou entradas multi-row. Não portar cálculo, saldo, tributação ou bônus para Python/C# nem criar adapters até recuperar callsite e binder verificáveis. Ver docs/audits/AUD-711-VENDA-CARTELAS-PREMIACAO-CONVERSAO-20261230.md.
+
+
+## AUD-712 — binder ADO de sp_Creditos (preparação)
+O Form_Load recuperado prepara um comando ADO identificado como sp_Creditos e cria seis parâmetros nomeados na ordem documentada em AUD-712. A evidência não demonstra execução nem valores finais. O adapter Python continua sem operação de venda/conversão; não duplicar regras SQL de crédito ou bônus. Ver AUD-712.
