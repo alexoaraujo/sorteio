@@ -131,3 +131,6 @@ O `DE_CALL_GRAPH.csv` contém 302 arestas: 241 `rel32`, já incluídas no subcon
 ## 5.9 Candidatos de literais/DSX e runtime — AUD-730
 AUD-730 separa 40 DWORDs brutos `raw_dword_not_def_use`, 34 candidatos textuais DSX sem designer call verificado e 21 VAs de assinatura do runtime em domínio de imagem separado. Os candidatos não foram promovidos a xrefs; as assinaturas externas não entram no conjunto de VA de `Sorteio.exe`. Ver `AUD-730-VA-CANDIDATES-AND-RUNTIME-SIGNATURES-20261230.md` e CSV associado.
 
+## 5.10 Callsites ADO com slot físico — AUD-731
+AUD-731 acrescenta 113 callsites ADO distintos (`CreateParameter` 47, `Execute` 40, `Open` 26). Todos foram localizados nos mapas PE A/B como `call FF /2`, com displacement igual ao slot de typelib e dentro do intervalo do procedimento (113/113). O join de parâmetros permanece `typelib_contract_join_not_physical_argument_proof`: ordem/valores físicos, defaults, out parameters e retorno ainda pendentes. Ver `AUD-731-ADO-VTABLE-CALLSITES-20261230.md` e CSV.
+
