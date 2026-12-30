@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 def norm(value: str | None) -> str:
-    return (value or "").strip().upper().removeprefix("0X")
+    return (value or "").strip().upper().removeprefix("0X").zfill(8)
 
 
 def correlate(listing: dict, methodlinks_rows: list[dict]) -> dict:
