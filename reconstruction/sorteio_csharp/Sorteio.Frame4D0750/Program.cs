@@ -110,6 +110,8 @@ if (args.Length == 1 && args[0] == "--self-test")
     catch (IndexOutOfRangeException)
     {
     }
+    if (swapped.DrawCount != 91)
+        throw new InvalidOperationException("A 91ª leitura deve preservar o contador incrementado em 91.");
 
     if (LegacyTimeFormat.FromDateDiffSeconds(0) != "00:00" ||
         LegacyTimeFormat.FromDateDiffSeconds(59) != "00:59" ||
