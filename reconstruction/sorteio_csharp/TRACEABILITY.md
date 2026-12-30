@@ -43,3 +43,9 @@ Evidência primária: `docs/audits/AUD-360-DECODIFICACAO-RAMOS-LIMPEZA-FRAME-4D0
 | Saída Single | estado × 2^-24 | Implementado |
 | Randomize sem argumento | AUD-380: KERNEL32!GetLocalTime → SYSTEMTIME; AUD-376: Single e mistura de bits | Implementado; seed inicial 0x00050000 conforme AUD-378 |
 | Inicialização do estado por contexto/thread | AUD-378/AUD-380: construtor, alocador, membro +0x2C e KERNEL32!TlsGetValue | Seed padrão 0x00050000 confirmada; vetores de estado e Timer aprovados (AUD-379) |
+
+## AUD-664 — evidência lifecycle VB6
+- `RoundLifecycleRepository.FinalizeRoundAsync`: anotado com `Rotinas.Proc_14_2_4A3EE0`, VA `004A3EE0`, cujo corpo contém a string `sp_FinalizaRodada`.
+- `RoundLifecycleRepository.InterruptRoundAsync`: anotado com `Rotinas.Proc_14_9_4AA570`, VA `004AA570`, cujo corpo contém `sp_InterrompeRodada`.
+- `RestartSaleAsync`: explicitamente marcado como sem rotina VB6 correspondente estabelecida até AUD-664.
+- As anotações não resolvem slots COM nem comprovam execução/semântica SQL. Os testes offline existentes verificam apenas o despacho do adapter.
