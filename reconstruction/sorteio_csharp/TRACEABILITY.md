@@ -92,3 +92,7 @@ A análise estática encontrou `ID_Programacao` em operações COM late-bound de
 
 ## AUD-684 — limites dos testes offline e transação do adapter
 A revisão estática confirma que o harness C# testa despacho lifecycle por seam injetado e construção desconectada de `dbo.sp_SORTEIO`; não abre conexão nem executa procedures. O comentário XML de `RoundLifecycleRepository` esclarece que cada chamada abre conexão sem transação cliente explícita, uma decisão do adapter novo e não evidência do limite transacional VB6. Ver `docs/audits/AUD-684-REVISAO-ESTATICA-COBERTURA-TESTES-ADAPTERS-20261230.md`.
+
+
+## AUD-686 — divergência FimRodada ADO/SQL
+O binder VB6 declara `FimRodada/adInteger/OUTPUT`, mas a assinatura SQL documentada declara `@FimRodada smallint OUTPUT`. O adapter C# usa `SqlDbType.SmallInt`, representando a camada SQL; o teste desconectado não comprova compatibilidade com o copyback ADO original. Manter a distinção até validação controlada de provider. Ver `docs/audits/AUD-686-RECONCILIACAO-TIPO-FIMRODADA-ADO-SQL-20261230.md`.
