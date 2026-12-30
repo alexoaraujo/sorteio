@@ -9,7 +9,7 @@ Python 3.10+ e ODBC Driver para SQL Server:
     python -m pip install -e .
     python -m unittest discover -s tests -v
 
-Os testes de contrato, sequência e RNG não conectam ao banco. A recorrência, a mistura do Timer e a seed padrão 0x00050000 estão implementadas. A cadeia construtor → membro +0x2C → accessor TLS foi correlacionada em AUD-378; vetores determinísticos (incluindo Timer controlado após Randomize) estão documentados em AUD-379. AUD-380 identifica GetLocalTime e TlsGetValue na DLL. A contagem de testes foi atualizada em AUD-575: a árvore atual contém 50 métodos `test_*` em oito arquivos; essa é uma contagem estática, não uma execução.
+Os testes de contrato, sequência e RNG não conectam ao banco. A recorrência, a mistura do Timer e a seed padrão 0x00050000 estão implementadas. A cadeia construtor → membro +0x2C → accessor TLS foi correlacionada em AUD-378. AUD-379 documenta dois vetores distintos: seed padrão sem Randomize (vetor-base do estado) e seed padrão seguida de Randomize com Timer fixo 12:00:00.125 (vetor controlado do fluxo de embaralhamento). A rotina legada SortearTodasBolas chama Randomize antes de embaralhar; o vetor sem Randomize não representa essa execução completa. AUD-380 identifica GetLocalTime e TlsGetValue na DLL. A contagem de testes foi atualizada em AUD-575: a árvore atual contém 50 métodos `test_*` em oito arquivos; essa é uma contagem estática, não uma execução.
 
 ## Operação SQL protegida
 
