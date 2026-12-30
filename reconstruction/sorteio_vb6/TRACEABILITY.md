@@ -96,3 +96,5 @@ A listagem decompilada contém strings SQL que selecionam dados de ganhadores po
 - `docs/audits/AUD-652-CORRELACAO-PROC-004AA570-BINDER-SP-INTERROMPERODADA-20261230.md`: correlaciona `Proc_004AA570` ao binder ADO `sp_InterrompeRodada` pelo endereço `0x004AA570`, com parâmetro único `ID_Rodada` (`adInteger`, Input, 4 bytes), conforme inventário e AUD-387/AUD-388. A declaração VB6 nomeada não foi localizada, mas o binder possui evidência cruzada. AUD-646 recebeu aditivo corrigindo essa lacuna.
 
 - `docs/audits/AUD-653-ANALISE-ESTATICA-PROC-15-23-4BF5E0-ATUALIZACAO-VISUAL-20261230.md`: mapa da atualização visual de valores de cartela/linha/bingo/acumulados, bola máxima, intervalo e quantidade de cartelas/jogadores; formatação monetária textual `R$`/`#0.00`; dependências de controle/COM não resolvidas.
+
+- `docs/audits/AUD-654-CORRELACAO-PROC-0049EF10-BINDER-SP-SORTEIO-20261230.md`: correlaciona o call site de `Proc_0049EF10` no frame de sorteio ao binder ADO `sp_SORTEIO` pelo endereço `0x0049EF10`; contrato de três inputs e quatro outputs já testado offline em AUD-640; argumentos concretos/copyback do call site permanecem pendentes. AUD-648 recebeu aditivo.
