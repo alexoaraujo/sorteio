@@ -216,3 +216,6 @@ A string sp_Creditos encontrada em frmSorteioRandomico.frm pertence ao vetor de 
 
 ## AUD-714 — binder ADO sp_Creditos
 O Form_Load (VA 004B4F50) cria comando ADO no campo +0xA8, define CommandType=4 e CommandText=sp_Creditos e adiciona seis parâmetros nomeados (Cd_Jogador, Qt, Valor, ID, Obs, Cd_Usuario). As chamadas CreateParameter e seus VAs estão em AUD-714. O bloco VA 004D7D70 é distinto e contém a string dentro de vetor de descritores. Preparação confirmada; Execute/callsite posterior e valores finais não localizados. AUD-713 foi supersedida. Não adicionar integração funcional até completar o callgraph.
+
+## AUD-715 — compra de cartelas e binder sp_EfetivaCompraCartelas
+`qryBINGO.bas` recuperado contém `Proc_11_7_4A5D70`, binder ADO com cache global +0x40, CommandType 4, CommandText `sp_EfetivaCompraCartelas`, quatro parâmetros Input (Cd_Jogador Long, Qt Integer, Fl_VendaAntecipada Integer, Fl_ProcessandoPreReserva Integer) e Execute em 004A6655/004A6E5E. Dois callsites no formulário: `Proc_15_22_4BE0F0` em 004BE95A e `Proc_15_23_4BF5E0` em 004BF158. Valores de flags observados: primeira chamada -1/-1, segunda 0/-1, na ordem VendaAntecipada/ProcessandoPreReserva. Corpo SQL disponível apenas no snapshot de teste; não foi provada equivalência com origem. Nenhuma implementação funcional foi adicionada. Ver AUD-715.
