@@ -11,7 +11,7 @@ Projeto .NET 8 com:
 
     dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj -- --self-test
 
-O modo --self-test cobre o classificador DWORD, conversões VB6, mapeamento `Fix(i*r)+1`, recorrência LCG, vetor-base e vetor após Randomize/Timer controlado, além da permutação de 90 bolas. Build Release e self-test passaram no staging com 0 avisos/erros. O dispositivo tem runtime .NET 10, sem runtime .NET 8; o self-test foi executado com `DOTNET_ROLL_FORWARD=Major`. O target permanece net8.0.
+O modo --self-test cobre o classificador DWORD, conversões VB6, mapeamento `Fix(i*r)+1`, recorrência LCG, vetor-base e vetor após Randomize/Timer controlado, além da permutação de 90 bolas. AUD-616 registra build Release e self-test aprovados com SDK 8.0.428 e runtime .NET 8.0.34 nativos, 0 avisos/erros e sem `DOTNET_ROLL_FORWARD`. AUD-613 documenta uma validação anterior com .NET 10 e roll-forward; essa ressalva histórica foi superada pela validação nativa.
 
 ## Validação isolada sem banco
 
