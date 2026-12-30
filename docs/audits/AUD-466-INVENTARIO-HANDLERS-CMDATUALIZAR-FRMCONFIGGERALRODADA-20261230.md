@@ -73,4 +73,4 @@ A próxima verificação deve obter bytes e instruções nativas do intervalo `0
 
 ## 7. Readback
 
-Readback e metadados finais serão registrados após a criação do relatório.
+Readback concluído; o conteúdo retornado corresponde ao relatório criado. Blob SHA inicial: `7eb3c4c4851917c207d9882593651fb0ad241903`. Commit SHA inicial: `16e95cd8f7079477babafc833b9253eaa3e33e77`. Contagem de linhas no readback inicial: 77.
