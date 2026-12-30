@@ -82,3 +82,8 @@ O fragmento SQL `Fl_ValorPremioFixo =` foi localizado no binário em `004194E8`,
 A leitura direta do PE32 e das referências UTF-16LE corrige o endereço do literal `Fl_ValorPremioFixo =`: início `00419524`, referência no handler `0047C64D`, CALL `0047C651` (`__vbaStrCat`). O endereço `004194E8` citado em AUD-313/AUD-463 não é o início desse texto. O mapa de strings completo e a errata estão em AUD-464 e no suplemento de AUD-313. A correção identifica o literal e sua referência, mas não identifica a origem do valor dinâmico nem o controle da tela; não adicionar propriedade/campo de domínio com base apenas nessa evidência.
 
 A estrutura associada a `frmConfigGeralRodada` também aponta para o bloco de metadata `0041891C`, compartilhado por pelo menos três registros. Ele contém a string UTF-16LE `Fl_Cancelar` e `VBA6.DLL`, mas não é exclusivo do formulário. A ocorrência de `Fl_Cancelar` no decompilado pertence a outros contextos (`frmDtIniSorteio` e `qryBINGO`); não a atribuir a um controle de `frmConfigGeralRodada`.
+
+
+## Atualização integrada — AUD-627
+
+A revisão AUD-622 confirmou que o VBP, o formulário neutro e a classe DTO correspondem ao escopo mínimo versionado. O projeto continua deliberadamente sem controles, handlers, timers, referências COM ou persistência que não tenham contrato independente. Os três membros do DTO permanecem parciais; não adicionar campos ou eventos com base apenas em nomes do decompilado. A compilação VB6/IDE ainda não foi executada. O próximo avanço do projeto VB6 depende da recuperação do designer/FRX e dos contratos COM originais.
