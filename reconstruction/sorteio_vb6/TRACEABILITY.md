@@ -234,3 +234,6 @@ Foram varridos os 25 arquivos de código recuperado em `decompiler/02_CODIGO_REC
 
 ## AUD-722 — catálogo consolidado de referências VA
 AUD-722 consolida as referências VA catalogadas em AUD-716 a AUD-721: 98.314 endereços únicos e 98.669 associações de tipo. O catálogo completo, em 20 partes CSV, registra VA, tipos, status, ocorrências, fontes e pendências. A cobertura permanece lexical/estática; xrefs PE, referências de dados/operandos, vtables COM, callbacks e dispatch dinâmico seguem pendentes. Ver `docs/audits/AUD-722-CATALOGO-CONSOLIDADO-REFERENCIAS-VA-20261230.md`.
+
+## AUD-723 — thunks e callsites de agenda
+AUD-723 documenta 18 VAs de thunks de acesso a campos, 16 callsites e cinco destinos distintos no módulo `basAgendaLinksRecuperados.bas`. São associações estáticas de layout/controle, não confirmação de dispatch COM nem xrefs binárias. A validação de ABI, layout e instruções permanece pendente. Ver `docs/audits/AUD-723-REFERENCIAS-VA-AGENDA-THUNKS-CALLSITES-20261230.md`.
