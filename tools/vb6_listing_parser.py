@@ -12,12 +12,12 @@ import re
 from pathlib import Path
 from collections import Counter
 
-OBJECT_RE = re.compile(r"^Object:\\s*(.*?)\\s*$", re.I)
-PROC_RE = re.compile(r"^\\s*((?:(?:Public|Private|Friend|Static)\\s+)*(?:Sub|Function|Property\\s+(?:Get|Let|Set))\\s+[^\\r\\n]+)$", re.I)
-LOC_RE = re.compile(r"\\bloc_([0-9A-Fa-f]{6,16})\\s*:")
-CALL_RE = re.compile(r"\\b(?:call\\s+)?([A-Za-z_][\\w.$]*|__vba\\w+|Proc_[0-9A-Fa-f]+)\\s*\\(", re.I)
-VAR_RE = re.compile(r"\\bvar_[0-9A-Fa-f]+\\b", re.I)
-COMMENT_ADDRESS_RE = re.compile(r"'\\s*([0-9A-Fa-f]{6,16})\\s*$")
+OBJECT_RE = re.compile(r"^Object:\s*(.*?)\s*$", re.I)
+PROC_RE = re.compile(r"^\s*((?:(?:Public|Private|Friend|Static)\s+)*(?:Sub|Function|Property\s+(?:Get|Let|Set))\s+[^\r\n]+)$", re.I)
+LOC_RE = re.compile(r"\bloc_([0-9A-Fa-f]{6,16})\s*:")
+CALL_RE = re.compile(r"\b(?:call\s+)?([A-Za-z_][\w.$]*|__vba\w+|Proc_[0-9A-Fa-f]+)\s*\(", re.I)
+VAR_RE = re.compile(r"\bvar_[0-9A-Fa-f]+\b", re.I)
+COMMENT_ADDRESS_RE = re.compile(r"'\s*([0-9A-Fa-f]{6,16})\s*$")
 EMBEDDED_ADDRESS_RE = re.compile(r"Proc_(?:[0-9]+_)*([0-9A-Fa-f]{6,8})$", re.I)
 NON_CALLS = {"if", "while", "for", "select", "with", "sub", "function", "property",
              "call", "set", "let", "new", "exit", "do", "loop", "resume"}
@@ -33,7 +33,7 @@ def parse_listing(text: str) -> dict:
             return
         current_proc["line_end"] = end_line
         current_proc["line_count"] = end_line - current_proc["line_start"] + 1
-        current_proc["body"] = "\\n".join(current_proc.pop("_body"))
+        current_proc["body"] = "\n".join(current_proc.pop("_body"))
         current_proc["labels"] = sorted(set(current_proc.pop("_labels")))
         current_proc["calls"] = dict(Counter(current_proc.pop("_calls")))
         current_proc["temporary_variables"] = sorted(set(current_proc.pop("_vars")))
@@ -93,7 +93,7 @@ def parse_listing(text: str) -> dict:
 
 def write_outputs(result: dict, out: Path):
     out.mkdir(parents=True, exist_ok=True)
-    (out/"listing.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+    (out/"listing.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     with (out/"procedures.csv").open("w", newline="", encoding="utf-8-sig") as f:
         fields=["object","signature","address","address_source","line_start","line_end","line_count","label_count","calls"]
         w=csv.DictWriter(f, fieldnames=fields)
@@ -111,7 +111,7 @@ def write_outputs(result: dict, out: Path):
         "## Objects",""]
     lines += [f"- `{name}`" for name in result["objects"]]
     lines += ["","## Limitations",""] + [f"- {x}" for x in result["limitations"]]
-    (out/"REPORT.md").write_text("\\n".join(lines)+"\\n", encoding="utf-8")
+    (out/"REPORT.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
