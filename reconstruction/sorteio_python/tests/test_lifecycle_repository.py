@@ -53,6 +53,8 @@ class RoundLifecycleContractTests(unittest.TestCase):
             self.assertEqual(repository.interrupt_round(12), 1)
 
         self.assertEqual(fake_pyodbc.connect.call_count, 3)
+        self.assertEqual(cursor.close.call_count, 3)
+        self.assertEqual(connection.close.call_count, 3)
         self.assertEqual(
             [call.args for call in cursor.execute.call_args_list],
             [
