@@ -125,3 +125,6 @@ O Form_Load recuperado prepara comando ADO sp_Creditos e seis parâmetros, mas n
 
 ## AUD-715 — compra de cartelas
 O binder VB6 `sp_EfetivaCompraCartelas` e dois callsites foram localizados; parâmetros e flags estão documentados em AUD-715. Python/Qt permanece sem lógica de venda, débito/crédito ou pré-venda, pois o corpo SQL disponível não foi comprovado contra a origem e os efeitos continuam server-side. Ver AUD-715.
+
+## AUD-716/AUD-717 — referências VA do módulo VB6
+O inventário de `Sorteio.txt` registra 142 entradas VA; `Sorteio.bas` contém 24.110 rótulos `loc_` distintos e 37 tokens `Proc_` distintos, catalogados em AUD-716/AUD-717. A cobertura é lexical e limitada aos arquivos citados, não uma recuperação integral de xrefs binárias/indiretas. Nenhuma lógica de venda, crédito ou conversão foi adicionada ao Python/Qt; manter a separação até que os callgraphs e contratos de origem estejam demonstrados.
