@@ -164,3 +164,6 @@ AUD-729 cataloga 61 chamadas indiretas por receiver+slot, validadas por bytes, s
 
 ## AUD-730 — candidatos de VA e fronteira do runtime
 AUD-730 preserva 40 DWORDs sem def-use, 34 candidatos DSX sem callsite provado e 21 assinaturas do runtime em imagem separada. Nenhuma lógica foi portada ao Python/Qt a partir desses candidatos; VAs externos não são VAs do aplicativo. Ver `docs/audits/AUD-730-VA-CANDIDATES-AND-RUNTIME-SIGNATURES-20261230.md`.
+
+## AUD-731 — callsites ADO com slot físico validado
+AUD-731 registra 113 calls ADO com opcode `FF /2` e slot físico confirmados. A disposição dos argumentos, defaults, out parameters e retorno permanece sem prova física; nenhuma lógica foi portada ao Python/Qt. Ver `docs/audits/AUD-731-ADO-VTABLE-CALLSITES-20261230.md`.
