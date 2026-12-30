@@ -240,3 +240,6 @@ AUD-723 documenta 18 VAs de thunks de acesso a campos, 16 callsites e cinco dest
 
 ## AUD-724 — contextos de binder ADO e lifecycle
 AUD-724 relaciona 32 endereços VA usados em binders ADO, parâmetros, callsites de compra, Execute, retorno VARIANT e procedures de lifecycle. Todos já constam do núcleo VA; o suplemento agrega função específica e pendência por endereço. O Execute de `sp_Creditos` e os parâmetros finais permanecem sem callsite comprovado. Ver `docs/audits/AUD-724-VA-BINDERS-ADO-E-LIFECYCLE-20261230.csv`.
+
+## AUD-725 — xrefs PE REL32 validadas
+AUD-725 cataloga 1.543 arestas REL32 em 142 procedimentos (1.054 `call`, 489 `jmp`). Todas as origens foram encontradas nos mapas PE, os opcodes E8/E9 e os destinos recalculados coincidiram, e todas as origens ficaram dentro dos intervalos declarados. O catálogo binário é parcial: não cobre indiretas/vtables, callbacks, referências de dados nem todo o PE. Ver `docs/audits/AUD-725-XREF-REL32-PE-20261230.md` e `AUD-725-XREF-REL32-PE-1543.csv`.
