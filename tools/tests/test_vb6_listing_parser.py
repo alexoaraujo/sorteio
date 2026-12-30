@@ -28,7 +28,7 @@ class ParserTests(unittest.TestCase):
         self.assertIn("Proc_00402000", result["procedures"][0]["calls"])
 
     def test_embedded_native_address_is_indexed(self):
-        result = parse_listing("Object: X\\nPublic Sub Proc_1_2_4A4860\\nEnd Sub\\n")
+        result = parse_listing("Object: X\nPublic Sub Proc_1_2_4A4860\nEnd Sub\n")
         proc = result["procedures"][0]
         self.assertEqual(proc["address"], "4A4860")
         self.assertEqual(proc["address_source"], "procedure_name")
