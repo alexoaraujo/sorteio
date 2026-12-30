@@ -52,3 +52,11 @@ Este documento liga o shell editável aos artefatos de engenharia reversa. Ele n
 ## Limites de validação
 
 O shell VB6 ainda não foi compilado nem aberto no IDE VB6 nesta etapa. Não executar `Sorteio.exe`; não carregar `MSVBVM60.DLL`, OCX, ActiveX ou typelibs; não alterar Registry; não abrir banco nem executar procedures.
+## Expansão da matriz de rastreabilidade
+
+- `docs/audits/AUD-645-MAPA-EVENTOS-FRMSORTEIORANDOMICO-CONFIGURACAO-E-PROGRAMACAO-20261230.md`: mapa de 11 procedimentos de `frmConfigGeralRodada` e 19 de `frmProgramacao`, com VAs e limites.
+- `docs/audits/AUD-646-FLUXO-CANCELAMENTO-PROC-15-18-4B0730-20261230.md`: análise de `Proc_15_18_4B0730`, seus chamadores, confirmação, desligamento do timer e chamadas COM ainda não resolvidas.
+
+### Achado de cancelamento
+
+`cmdCancelar` e `Form_Unload` alcançam `Proc_15_18_4B0730` por caminhos com argumentos adicionais diferentes. O procedimento contém confirmação opcional, desabilita `tmrSorteio`, prepara a mensagem de rodada interrompida e executa chamadas COM nos offsets `+54`, `+6C`, `+8C`, `+7C` e `+1C8`, além de chamar `Proc_15_46_4D6DA0` e `Proc_004AA570`. Não existe prova suficiente, neste ponto, para mapear essas chamadas a procedures SQL específicas ou reproduzi-las no shell.
