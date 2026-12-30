@@ -1,0 +1,33 @@
+VA;tipo_contexto;status;evidencia;pendente;auditoria
+004A1B6F;Binder nominal sp_NovaRodada;"Contexto estático documentado; runtime pendente";Nome da procedure observado no BAS recuperado;Parâmetros, objeto COM e callsite runtime;AUD-708
+004A45F0;Binder nominal sp_FinalizaRodada;"Contexto estático documentado; runtime pendente";Nome da procedure observado no BAS recuperado;Parâmetros/copyback e callsite;AUD-708
+004AACD8;Binder nominal sp_InterrompeRodada;"Contexto estático documentado; runtime pendente";Nome da procedure observado no BAS recuperado;Parâmetros/copyback e callsite;AUD-708
+004AB6B8;Binder nominal sp_RestartaVendaRodada;"Contexto estático documentado; runtime pendente";Nome da procedure observado no BAS recuperado;Parâmetros/copyback e callsite;AUD-708
+004A3EE0;Símbolo Proc de Rotinas;"Contexto estático documentado; runtime pendente";Rotinas.Proc_14_2_4A3EE0 associado a sp_FinalizaRodada;Parâmetros e dispatch;AUD-708
+004AA570;Símbolo Proc de Rotinas;"Contexto estático documentado; runtime pendente";Rotinas.Proc_14_9_4AA570 associado a sp_InterrompeRodada;Parâmetros e dispatch;AUD-708
+004B4F50;Entrada Form_Load / binder sp_Creditos;"Contexto estático documentado; runtime pendente";Form_Load prepara comando ADO sp_Creditos;Execute/callsite posterior e valores finais dos seis parâmetros;AUD-711/712/714
+004D7D70;Construtor de descritores/propriedades;"Contexto estático documentado; runtime pendente";Proc_15_48_4D7D70, bloco distinto do binder ADO;Semântica do vetor de descritores;AUD-711/712/714
+004BE95A;Callsite VB6 de compra;"Contexto estático documentado; runtime pendente";Proc_15_22_4BE0F0 chama binder sp_EfetivaCompraCartelas;Identidade do evento e semântica completa das flags;AUD-711/715
+004BF158;Callsite VB6 de compra;"Contexto estático documentado; runtime pendente";Proc_15_23_4BF5E0 chama binder sp_EfetivaCompraCartelas;Identidade do evento e semântica completa das flags;AUD-711/715
+004A5D70;Entrada do binder ADO de compra;"Contexto estático documentado; runtime pendente";"Proc_11_7_4A5D70; ordinal diverge no índice Sorteio.txt";Resolver divergência de ordinal/nome;AUD-711/715
+004B5A0E;Setter ADO CommandType;"Contexto estático documentado; runtime pendente";CommandType numérico 4 no binder sp_Creditos;Execute/callsite e ciclo de vida;AUD-712/714
+004B5A67;Setter ADO CommandText;"Contexto estático documentado; runtime pendente";CommandText = sp_Creditos;Execute/callsite e valores finais;AUD-712/714
+004B5B81;CreateParameter Cd_Jogador;"Contexto estático documentado; runtime pendente";"Parâmetro Input; ADO type 3, size 4";Atribuição final e consumo pelo Execute;AUD-712/714
+004B5D0C;CreateParameter Qt;"Contexto estático documentado; runtime pendente";"Parâmetro Input; ADO type 3, size 4";Atribuição final e consumo pelo Execute;AUD-712/714
+004B5E97;CreateParameter Valor;"Contexto estático documentado; runtime pendente";"Parâmetro Input; ADO type 5";Atribuição final e consumo pelo Execute;AUD-712/714
+004B6022;CreateParameter ID;"Contexto estático documentado; runtime pendente";"Parâmetro Input; ADO type 16";Atribuição final e consumo pelo Execute;AUD-712/714
+004B61B3;CreateParameter Obs;"Contexto estático documentado; runtime pendente";"Parâmetro Input; ADO type 200, size 255";Atribuição final e consumo pelo Execute;AUD-712/714
+004B6341;CreateParameter Cd_Usuario;"Contexto estático documentado; runtime pendente";"Parâmetro Input; ADO type 129, size 4";Atribuição final e consumo pelo Execute;AUD-712/714
+004D872F;Referência sp_Creditos em descritor;"Contexto estático documentado; runtime pendente";String sp_Creditos em Proc_15_48_4D7D70;"Papel da string; não classificar como Execute";AUD-712/714
+004B58EC;Início do bloco ADO sp_Creditos;"Contexto estático documentado; runtime pendente";Limite inicial do bloco de preparação;Continuidade até eventual Execute;AUD-714
+004B6407;Fim do bloco ADO sp_Creditos;"Contexto estático documentado; runtime pendente";Limite final observado do bloco de preparação;Xrefs de saída e continuidade;AUD-714
+004B5906;Armazenamento de objeto ADO;"Contexto estático documentado; runtime pendente";Objeto COM armazenado em arg_8 + 0xA8;Leituras/usos posteriores do campo;AUD-714
+004B5AC3;Acesso à coleção Parameters;"Contexto estático documentado; runtime pendente";VA no preparo/anexação de parâmetros;Fechar ciclo de append/atualização;AUD-714
+004A5F69;Setter ADO CommandText;"Contexto estático documentado; runtime pendente";CommandText = sp_EfetivaCompraCartelas;Assinatura SQL da origem 2004;AUD-715
+004A6655;Command.Execute — criação;"Contexto estático documentado; runtime pendente";Execute no caminho de criação do comando;Retorno VARIANT e resultado funcional;AUD-715
+004A6E5E;Command.Execute — reuso;"Contexto estático documentado; runtime pendente";Execute no caminho de reuso do comando;Retorno VARIANT e resultado funcional;AUD-715
+004BE97A;Liberação VARIANT chamador 1;"Contexto estático documentado; runtime pendente";Liberação de var_70 após binder;Consumidor do retorno antes da liberação;AUD-715
+004BE988;Fim da liberação chamador 1;"Contexto estático documentado; runtime pendente";Limite do bloco de liberação de var_70;Efeitos posteriores;AUD-715
+004BF178;Liberação VARIANT chamador 2;"Contexto estático documentado; runtime pendente";Liberação de var_70 após binder;Consumidor do retorno antes da liberação;AUD-715
+004BF186;Fim da liberação chamador 2;"Contexto estático documentado; runtime pendente";Limite do bloco de liberação de var_70;Efeitos posteriores;AUD-715
+004D89D0;Helper genérico no caminho de erro;"Contexto estático documentado; runtime pendente";Recebe texto sp_CompraCartelas no caminho de erro;"Contrato do helper; não prova fallback SQL";AUD-715
