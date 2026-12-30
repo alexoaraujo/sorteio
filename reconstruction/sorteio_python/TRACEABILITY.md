@@ -24,3 +24,6 @@ A validação de entrada Python é uma proteção da nova API, não uma afirmaç
 | Saída Single | estado × 2^-24 | Implementado |
 | Randomize sem argumento | AUD-380: KERNEL32!GetLocalTime → SYSTEMTIME; AUD-376: Single e mistura de bits | Implementado; seed inicial 0x00050000 conforme AUD-378 |
 | Inicialização do estado por contexto/thread | AUD-378/AUD-380: construtor, alocador, membro +0x2C e KERNEL32!TlsGetValue | Seed padrão 0x00050000 confirmada; vetores de estado e Timer aprovados (AUD-379) |
+
+## AUD-664 — evidência lifecycle VB6
+`lifecycle_repository.py` agora documenta que VA `004A3EE0` (`Rotinas.Proc_14_2_4A3EE0`) contém `sp_FinalizaRodada` e VA `004AA570` (`Rotinas.Proc_14_9_4AA570`) contém `sp_InterrompeRodada`. A correspondência para `sp_RestartaVendaRodada` não foi estabelecida. São correlações por VA e string, não prova do contrato COM ou da semântica server-side.
