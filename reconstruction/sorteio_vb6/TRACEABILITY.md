@@ -124,3 +124,5 @@ A listagem decompilada contém strings SQL que selecionam dados de ganhadores po
 - `docs/audits/AUD-665-ATUALIZACAO-FONTES-ADAPTERS-LIFECYCLE-COM-EVIDENCIA-VB6-20261230.md`: os fontes C# e Python receberam comentários/docstrings que registram a correlação `004A3EE0` → `sp_FinalizaRodada` e `004AA570` → `sp_InterrompeRodada`, bem como a ausência de correlação VB6 comprovada para `sp_RestartaVendaRodada`. Nenhum comportamento foi alterado; nenhum build/teste foi executado nesta atualização.
 
 - `docs/audits/AUD-666-RESOLUCAO-SP-RESTARTA-VENDA-VA-004AAF50-E-CORRECAO-AUD664-20261230.md`: resolve `sp_RestartaVendaRodada` em `Rotinas.Proc_14_10_4AAF50`, VA `004AAF50`; o corpo referencia `ID_Rodada`, `qryBINGO` e slots COM ainda desconhecidos. Corrige a lacuna de correlação registrada em AUD-664/AUD-665.
+
+- `docs/audits/AUD-667-CONTRATOS-ADO-LIFECYCLE-ID-RODADA-E-GUARDA-RESTART-20261230.md`: consolida os três binders StoredProc com `ID_Rodada/adInteger/Input/size 4`; o call site de restart é condicional e `arg_C` é uma guarda Int16 signed zero/não-zero, sem semântica de negócio resolvida. Fontes C#/Python anotados sem mudança funcional.
