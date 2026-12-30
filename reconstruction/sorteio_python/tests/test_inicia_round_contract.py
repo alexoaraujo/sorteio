@@ -35,6 +35,7 @@ class IniciaRoundContractTests(unittest.TestCase):
         # Not is a 16-bit bitwise operation, not logical negation.
         self.assertTrue(should_enter_existing_round_path(1, 42, 42))
         self.assertTrue(should_enter_existing_round_path(-32768, 42, 42))
+        self.assertTrue(should_enter_existing_round_path(32767, 42, 42))
 
     def test_sp_nova_rodada_gate(self):
         self.assertTrue(should_call_sp_nova_rodada(0, True))
