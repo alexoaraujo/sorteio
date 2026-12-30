@@ -91,3 +91,6 @@ O adapter converte outputs numéricos por `to_vb6_i2`, booleano por `to_vb6_bool
 
 ## AUD-698 — proveniência primária ausente
 O inventário Git não encontrou export SQL, projeto/designer VB6 original, FRX ou fontes originais de controles/classes. Binários e OCX presentes não foram executados nem usados para inferir contratos. A reconstrução Python permanece condicionada à obtenção de fontes primárias para validar SQL, COM/ADO e comportamento legado. Ver `docs/audits/AUD-698-INVENTARIO-ARTEFATOS-PRIMARIOS-COM-SQL-20261230.md`.
+
+## AUD-700 — fontes adicionais e proveniência
+A busca em outras branches localizou formulários FRM/FRX recuperados, VBP com metadados do VB Decompiler, binários OCX e TLBs estáticos com hashes. Isso amplia a base de evidências, mas não comprova fontes autorais originais nem resolve todos os contratos COM. Export de catálogo `dbBingo_Origem_2004` está incompleto: 85 corpos de módulos SQL precisam de reexportação sem truncamento. `dbBingo_AUDIT` é snapshot distinto. Ver `docs/audits/AUD-700-RECONCILIACAO-ARTEFATOS-EM-OUTRAS-BRANCHES-20261230.md`.
