@@ -172,3 +172,13 @@ AUD-724 mapeia 32 endereços de binders ADO, parâmetros, callsites de compra, E
 
 ## AUD-725 — xrefs PE REL32
 AUD-725 validou estaticamente 1.543 arestas REL32 em 142 procedimentos VB6: 1.054 `call` e 489 `jmp`, com opcode, bytes, destino recalculado e intervalo de procedimento conferidos. O escopo não cobre dispatch COM indireto nem define novos contratos funcionais C#. Nenhuma operação foi portada com base apenas nessas arestas. Ver `docs/audits/AUD-725-XREF-REL32-PE-20261230.md`.
+
+## AUD-726 — MethodLinks PE/COM
+AUD-726 mapeia 122 MethodLinks em dez formulários: 104 destinos nativos correspondem a entradas de procedimento e 18 são thunks de campo. Há 57 divergências de nome e 18 contratos de campo ainda pendentes de ABI/runtime. Nenhuma semântica foi portada ao C# a partir do mapa isolado. Ver `docs/audits/AUD-726-FORM-METHODLINKS-PE-122-20261230.md`.
+
+## AUD-727 — callsites COM por vtable
+AUD-727 cataloga 502 callsites COM indiretos com opcode e intervalo de procedimento confirmados nos mapas PE. IID/assinatura de dois casos e dispatch runtime permanecem pendentes; não representam contratos funcionais suficientes para novos métodos C#. Ver `docs/audits/AUD-727-COM-VTABLE-CALLSITES-20261230.md`.
+
+## AUD-728 — accessors de controles
+AUD-728 cataloga 306 callsites de controles validados nos mapas PE. A identidade final do receiver e a semântica de IID/slot permanecem pendentes; nenhum método C# foi criado apenas a partir desses offsets. Ver `docs/audits/AUD-728-ACCESSOR-CALLSITES-20261230.md`.
+
