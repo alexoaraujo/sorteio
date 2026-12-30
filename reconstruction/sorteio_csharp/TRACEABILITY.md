@@ -141,3 +141,7 @@ A evidência SQL descreve a atribuição de faixa de cartelas, atualização de 
 ## AUD-712/AUD-713 — correção de classificação sp_Creditos
 A referência textual sp_Creditos em frmSorteioRandomico.frm foi reclassificada como literal no vetor de descritores de formulário, não como binder ADO. Nenhum parâmetro efetivo ou Execute foi provado. Não há adapter de crédito/venda/conversão no C#. Ver AUD-713.
 
+
+
+## AUD-714 — binder ADO sp_Creditos
+A evidência VB6 recuperada confirma a preparação ADO de sp_Creditos no Form_Load, com seis parâmetros. Não demonstra Execute, atribuição final ou transação. Não foi adicionado método de crédito/venda/conversão ao C#. AUD-713 supersedida; ver AUD-714.
