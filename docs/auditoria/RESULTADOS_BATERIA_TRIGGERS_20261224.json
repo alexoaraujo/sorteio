@@ -1,0 +1,107 @@
+{
+  "database": "Sorteio_Validation_20261224",
+  "sql_server": "Microsoft SQL Server 2008 R2 SP3 10.50.6220.0",
+  "test_batches": {
+    "batch1": {
+      "passed": 11,
+      "failed": 0,
+      "triggers": [
+        "tr_Chat_Usuarios_Entrada",
+        "tr_Chat_Usuarios_Saida",
+        "tr_EmailAlterado",
+        "tr_Jogador",
+        "tr_JogadorPremioLiquido",
+        "tr_Pagto",
+        "tr_PesqFormaPagto",
+        "tr_SaldoPremiacao",
+        "tr_TransfBradesco",
+        "tr_TransfHSBC",
+        "tr_Transferencia"
+      ]
+    },
+    "batch2": {
+      "passed": 5,
+      "blocked": 1,
+      "triggers": [
+        "tr_BonificaAmigo",
+        "tr_CortesiaIndicacao",
+        "tr_ComissaoAssociado",
+        "tr_BonificaCompra",
+        "tr_PromocaoCredito",
+        "tr_RetornoTecBan"
+      ]
+    },
+    "batch3": {
+      "passed": 1,
+      "triggers": ["tr_JogIndicacao"]
+    },
+    "total_new_behavioral_passes": 17,
+    "schema_blocked": 1
+  },
+  "observations": {
+    "chat_entry": "one INSERT incremented room counter and created one entry message",
+    "chat_exit": "one DELETE decremented room counter and created one exit message",
+    "email_change": "exact old/new email audit row generated",
+    "player_credit_trigger": "ledger insertion remains commented out",
+    "player_net_prize_trigger": "feature disabled by constant zero",
+    "payment_trigger": "confirmed paid transition creates one Pagto row; subsequent status change does not duplicate",
+    "payment_survey": "sets Fl_Pesq=-1",
+    "prize_balance": "credit 20 then debit 5 produces 20->15",
+    "bradesco_and_hsbc": "order 10.00 generated 21 cards with identification 0.01 in synthetic single-row case",
+    "transfer": "order 10.00 at 0.50 generated 20 cards with identification 0.00",
+    "referral": "50-card purchase created 10-card referral item",
+    "referral_courtesy": "credits friend, writes ledger and occurrence 9009",
+    "associate_commission": "100.00 transaction generated 10% commission",
+    "bonus_purchase": "with no active rules, status transition generated no credits",
+    "promotion_credit": "credited 5 cards and set Fl_Creditou=-1",
+    "referral_registration": "new user referral path remains disabled by @PromocaoValida=0",
+    "retorno_tecban": "source trigger cannot compile against all three inspected TransFinan schemas because Dt_Retorno is absent"
+  },
+  "retorno_tecban_schema": {
+    "trigger_source_references": "TransFinan.Dt_Retorno",
+    "column_present_in": [],
+    "column_absent_in": [
+      "dbBingo",
+      "dbBingo_Origem_2004",
+      "Sorteio_Validation_20261224"
+    ],
+    "disposition": "BLOCKED_SCHEMA_MISMATCH; no compatibility column added and no production object changed"
+  },
+  "dbVideoBingo": {
+    "database_online": true,
+    "msdb_backup_history_rows": 0,
+    "offline_backup_found": false,
+    "disposition": "No clone from the live database. External-dependent triggers remain blocked pending a verified backup or explicitly prepared isolated copy."
+  },
+  "cleanup": {
+    "all_test_transactions_rolled_back": true,
+    "all_temporary_triggers_removed": true,
+    "test_database_trigger_count": 0,
+    "active_test_database_requests": 0,
+    "fixture_rows": {
+      "Jogador": 0,
+      "Rodadas": 0,
+      "Cartelas": 0,
+      "CartelasVendidas": 0,
+      "Rodada_Config": 0,
+      "PreVenda": 0,
+      "LogContaPremiacao": 0,
+      "ContaCorrente": 0
+    },
+    "preexisting_databases_modified": false
+  },
+  "matrix": {
+    "total_triggers": 31,
+    "behaviorally_tested": 24,
+    "not_tested_or_blocked": 7,
+    "external_dbVideoBingo": [
+      "tr_AtualizaAssociado",
+      "tr_NovoAssociado",
+      "tr_NovoAssociadoCadAcesso",
+      "tr_VideoBingo",
+      "tr_VideoBingo_NovoJogador",
+      "tr_VideoBingoTransf"
+    ],
+    "blocked_schema": ["tr_RetornoTecBan"]
+  }
+}

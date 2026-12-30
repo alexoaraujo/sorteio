@@ -1,0 +1,34 @@
+Validation date: 2026-12-25
+Host: DESKTOP-C84FVAL
+Workspace: src/draw_engine
+
+Command:
+python -m py_compile draw_engine.py draw_service.py test_draw_engine.py test_draw_service.py test_draw_http.py ticket_projection.py test_ticket_projection.py ticket_repository.py test_ticket_repository.py phase_transition.py test_phase_transition.py prize_allocation.py test_prize_allocation.py award_ledger.py test_award_ledger.py round_lifecycle.py test_round_lifecycle.py
+
+Result: PASS (17 modules).
+
+Command:
+python -m unittest -v test_draw_engine test_draw_service test_draw_http test_ticket_projection test_ticket_repository test_phase_transition test_prize_allocation test_award_ledger test_round_lifecycle
+
+Result:
+Ran 67 tests in 2.584s
+
+OK
+Exit code: 0
+
+Post-suite cleanup verification (Sorteio_Validation_20261224):
+RebuildAwardEntry=0
+RebuildAwardBatch=0
+RebuildTicketProjection=0
+RebuildTicketPosition=0
+RebuildTicket=0
+RebuildDrawAudit=0
+RebuildDrawProjection=0
+RebuildDrawEvent=0
+RebuildDrawSequence=0
+RebuildDrawRound=0
+
+VB6 build processes=0
+Port 8765 listening=False
+
+Scope: this validates the isolated Python modules and existing SQL integration tests. It does not prove production deployment, full legacy phase/winner equivalence, or a clean VB6 client integration.
