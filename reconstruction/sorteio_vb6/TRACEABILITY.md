@@ -222,3 +222,6 @@ O Form_Load (VA 004B4F50) cria comando ADO no campo +0xA8, define CommandType=4 
 
 ## AUD-716/AUD-717 — inventário VA e referências internas
 O índice `Sorteio/decompile/Sorteio.txt` contém 142 declarações `Address:`, todas correspondentes a cabeçalhos no `Sorteio/decompile/Sorteio.bas`. AUD-716 enumera as entradas integralmente e registra divergência de ordinal para VA `004A5D70` entre `Sorteio.txt` e `qryBINGO.bas`. AUD-717 enumera 24.110 rótulos `loc_` distintos (28.592 ocorrências) e 37 alvos `Proc_` distintos (898 ocorrências) no blob decompilado. Esses números são lexicais, não xrefs binárias completas: chamadas indiretas COM, callbacks/runtime e referências de dados podem não estar representados. Não inferir nome original de `UnknownEvent` nem alterar código funcional com base apenas no índice. Ver AUD-716 e AUD-717.
+
+## AUD-718 — cross-reference de símbolos Proc
+O cross-reference lexical de `Sorteio.bas` identificou 120 símbolos `Proc_` distintos, 1.032 ocorrências e 949 linhas de referência fora de declarações. AUD-718 relaciona linhas de declaração e referência; os números não são xrefs binárias e não cobrem chamadas COM indiretas/callbacks. O helper `Proc_004D89D0` tem muitas referências em caminhos de erro; isso não converte os argumentos de texto em execução SQL comprovada. Ver AUD-718.
