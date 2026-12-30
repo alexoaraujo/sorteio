@@ -30,6 +30,12 @@ class RepositoryContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             SorteioRepository(" ")
 
+    def test_rejects_round_id_outside_sql_int_before_database_import(self):
+        repository = SorteioRepository("not-used-in-unit-tests")
+        for invalid in (-(2**31) - 1, 2**31):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                repository.register_ball(invalid, 1)
+
     def test_rejects_invalid_ball_before_database_import(self):
         repository = SorteioRepository("not-used-in-unit-tests")
         with self.assertRaises(ValueError):
