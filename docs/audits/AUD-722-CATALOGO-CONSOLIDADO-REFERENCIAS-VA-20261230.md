@@ -109,3 +109,7 @@ AUD-723 acrescenta a classificação de 18 thunks de acesso a campo, 16 callsite
 
 ## 5.2 Suplemento de binders ADO e lifecycle — AUD-724
 AUD-724 documenta 32 referências VA de binders ADO, parâmetros, callsites de compra, retornos VARIANT e procedures de lifecycle. Todos os 32 endereços já aparecem no núcleo CSV; o suplemento acrescenta o papel contextual específico e as pendências de cada ocorrência. Ver `AUD-724-VA-BINDERS-ADO-E-LIFECYCLE-20261230.csv`.
+
+## 5.3 Xrefs binárias REL32 — AUD-725
+AUD-725 acrescenta 1.543 arestas PE REL32 (1.054 `call`, 489 `jmp`) de 142 procedimentos. Cada origem foi conferida contra bytes E8/E9 nos mapas PE, o deslocamento signed little-endian foi recalculado e o destino conferido; 1.543/1.543 também estão dentro do intervalo de procedimento declarado. São 261 destinos distintos, dos quais 37 coincidem com entradas de procedimento conhecidas. A tabela integral está em `AUD-725-XREF-REL32-PE-1543.csv`. O subconjunto não cobre chamadas indiretas, dados, relocations completas ou callbacks/COM dinâmicos.
+
