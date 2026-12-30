@@ -7,7 +7,7 @@ Evidence boundary (AUD-663/AUD-664): VB6 VA 0x004A3EE0 in Rotinas contains
 ``sp_FinalizaRodada``; VA 0x004AA570 contains ``sp_InterrompeRodada``.
 The restart-sale binder is also correlated: VA 0x004AAF50 is
 ``Rotinas.Proc_14_10_4AAF50`` and contains ``sp_RestartaVendaRodada``.
-All three exact COM dispatch contracts remain unresolved.
+All three ADO inventory entries record ID_Rodada/adInteger/Input/size 4. The restart-sale call site is conditional; arg_C is documented as a signed Int16 zero/nonzero guard, but its business meaning remains unresolved. Exact COM dispatch contracts remain unresolved.
 """
 from __future__ import annotations
 
