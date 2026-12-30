@@ -101,3 +101,7 @@ Delimitador CSV: ponto e vírgula. Campos que contêm delimitadores ou quebras d
 Esta consolidação foi feita por leitura estática dos textos e relatórios versionados. Nenhum `Sorteio.exe`, DLL, OCX ou ActiveX foi executado/carregado. Nenhuma alteração de Registry, acesso a banco ou execução de SQL foi realizada. Nenhum build ou teste dinâmico foi alegado.
 
 **Conclusão:** o catálogo completo de referências VA detectadas nas fontes AUD-716 a AUD-721 está disponível em 20 partes CSV, com status e pendências por VA. A auditoria ainda não comprova a totalidade das referências VA binárias do executável.
+
+## 5.1 Suplemento de agenda — AUD-723
+AUD-723 acrescenta a classificação de 18 thunks de acesso a campo, 16 callsites da agenda e cinco destinos distintos (39 VAs distintos na união dessas três categorias). Esses endereços podem coincidir com VAs já presentes na tabela CSV; AUD-723 preserva a função específica de thunk, callsite ou destino que não era expressa no escopo de AUD-716 a AUD-721. Ver `AUD-723-REFERENCIAS-VA-AGENDA-THUNKS-CALLSITES-20261230.md`.
+
