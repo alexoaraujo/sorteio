@@ -37,3 +37,22 @@ O parser não recupera código-fonte VB6 canônico, declarações de controles, 
 ## Próxima etapa
 
 Executar os testes unitários em ambiente Python isolado; depois executar o parser sobre `Sorteio/decompile/Sorteio_reconstruido_REV32_AQ.bas` e comparar contagens com os inventários existentes. Qualquer divergência deve ser registrada, sem inferir código ausente.
+
+## Execução real sobre REV32_AQ
+
+A ferramenta foi executada em Python 3.14.7 no computador Windows conectado, usando uma cópia temporária do blob versionado `Sorteio/decompile/Sorteio_reconstruido_REV32_AQ.bas` (SHA-1 Git blob `9ce69a0ca503c17f12af5dd7d2d695f462d77e68`; 994.443 caracteres). Resultado:
+
+| Métrica | Resultado |
+|---|---:|
+| Objetos | 18 |
+| Procedimentos | 142 |
+| Labels `loc_...` | 23.906 |
+| Procedimentos sem endereço nativo comentado na assinatura | 83 |
+
+O conjunto dos 18 objetos coincide nominalmente com o inventário descrito na AUD-449. A contagem de 142 procedimentos é a segmentação produzida por este parser para este arquivo específico; não deve ser interpretada como total comprovado de procedimentos do executável. Os 83 sem endereço refletem assinaturas de procedimentos auxiliares cujo nome pode incorporar endereço ou não conter endereço comentado, e não significam ausência de localização nativa.
+
+Os dois testes unitários foram executados novamente após correção do fixture: **2 aprovados, 0 falhas**. O relatório e CSV foram gerados em diretório temporário local; os arquivos-fonte do repositório não foram alterados.
+
+## Próxima etapa técnica
+
+Adicionar um parser secundário para separar endereços incorporados em nomes como `Proc_15_18_4B0730`, criar índices de referência cruzada por objeto/endereço e distinguir tokens de chamada de palavras-chave/constructos. Em seguida, cruzar os resultados com inventários VA, MethodLinks e ADO sem transformar correlação lexical em prova de execução.
