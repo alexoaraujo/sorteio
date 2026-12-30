@@ -100,3 +100,6 @@ Encontrado schema completo da cópia de teste e 41 corpos de procedures em outra
 
 ## AUD-704 — sentinels de outputs cobertos
 Os corpos SQL disponíveis definem fallbacks para outputs e `FimRodada` 0/-1. O teste de contrato foi ampliado para validar `Cd_Jogada`, `Qt_JogadoresParaBater=-1`, `Cartela=''` e `FimRodada=-1`, além do caso 0. Teste não executado nesta revisão. A proveniência dos corpos SQL com a origem ainda é uma pendência. Ver AUD-704.
+
+## AUD-706 — limite do adapter Python frente à semântica SQL
+Python permanece thin adapter e não replica lógica de sorteio/premiação. A procedure conta bolas ativas + 1; cancelamento usa XOR e marca a bola cancelada. R100 reproduz corrida concorrente de sequência na cópia de teste. Não corrigir algoritmo/atomicidade no adapter sem contrato aprovado; proveniência exata da procedure com origem ainda aberta. Ver AUD-706.
