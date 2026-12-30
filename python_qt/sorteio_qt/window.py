@@ -85,6 +85,23 @@ class MainWindow(QMainWindow):
         note.setWordWrap(True)
         layout.addWidget(note)
 
+        return page
+
+    def _validation_tab(self) -> QWidget:
+        page, layout = self._page(
+            "Validação isolada",
+            "Os resultados de testes são registrados nos relatórios AUD "
+            "com a versão de runtime, commit e escopo efetivamente testado. "
+            "A abertura desta janela não executa testes nem acessa SQL.",
+        )
+        note = QLabel(
+            "Python headless: 63 testes aprovados (AUD-628).\n"
+            "Python Qt: 11 testes aprovados; PySide6 6.12.1 (AUD-630).\n"
+            "C#: build Release e self-test .NET 8 aprovados após AUD-627.\n"
+            "VB6: compilação ainda não verificada."
+        )
+        note.setWordWrap(True)
+        layout.addWidget(note)
         runtime = collect_runtime_diagnostics()
         runtime_note = QLabel(
             "Runtime deste processo: "
@@ -98,21 +115,4 @@ class MainWindow(QMainWindow):
             Qt.TextInteractionFlag.TextSelectableByMouse
         )
         layout.addWidget(runtime_note)
-        return page
-
-    def _validation_tab(self) -> QWidget:
-        page, layout = self._page(
-            "Validação isolada",
-            "Os resultados de testes são registrados nos relatórios AUD "
-            "com a versão de runtime, commit e escopo efetivamente testado. "
-            "A abertura desta janela não executa testes nem acessa SQL.",
-        )
-        note = QLabel(
-            "Python headless: 63 testes aprovados (AUD-628).\n"
-            "Python Qt: 10 testes aprovados; PySide6 6.12.1 (AUD-628).\n"
-            "C#: build Release e self-test .NET 8 aprovados após AUD-627.\n"
-            "VB6: compilação ainda não verificada."
-        )
-        note.setWordWrap(True)
-        layout.addWidget(note)
         return page
