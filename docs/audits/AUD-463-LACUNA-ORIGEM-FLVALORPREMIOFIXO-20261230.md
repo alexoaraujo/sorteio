@@ -85,3 +85,8 @@ Readback remoto executado após cada gravação; os três blob SHAs conferem com
 ## 8. Conclusão
 
 AUD-463 confirma uma lacuna específica: o UPDATE contém a atribuição de `Fl_ValorPremioFixo`, mas a listagem decompilada e os artefatos versionados não identificam o controle ou a propriedade que fornece seu valor. O campo permanece documentado no contrato SQL, porém sem reconstrução de UI ou implementação nos adaptadores.
+
+
+## Errata de endereço — Fl_ValorPremioFixo (AUD-464)
+
+Correção do endereço citado na seção 2.1: a string UTF-16LE `Fl_ValorPremioFixo = ` começa em `00419524`, não em `004194E8`. A referência do handler em `0047C64D` aponta para `00419524`; o CALL em `0047C651` corresponde ao helper `__vbaStrCat`. O endereço `004194E8` não contém o início do literal. A origem do valor dinâmico continua não mapeada; nenhuma propriedade ou controle foi inferido.
