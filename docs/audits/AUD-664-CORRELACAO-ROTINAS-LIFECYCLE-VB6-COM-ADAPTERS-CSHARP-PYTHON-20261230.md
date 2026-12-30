@@ -53,3 +53,6 @@ Manter os adapters existentes como wrappers finos, sem mover regras de negócio 
 ## Segurança
 
 Leitura estática de arquivos versionados. Nenhuma conexão de banco, SQL, procedure, executável, DLL, OCX, ActiveX ou Registry foi utilizada. Nenhum build/teste dinâmico foi executado.
+
+## Aditivo — atualização paralela dos fontes (AUD-665)
+Os arquivos `RoundLifecycleRepository.cs` e `lifecycle_repository.py` receberam comentários/docstrings que registram as correspondências por VA e a lacuna de `sp_RestartaVendaRodada`. As implementações executáveis não foram alteradas. As matrizes de rastreabilidade C#, Python e VB6 foram atualizadas. Ver AUD-665. Não houve build/teste nesta etapa.
