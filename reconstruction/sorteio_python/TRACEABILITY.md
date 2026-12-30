@@ -69,3 +69,7 @@ A análise estática registra acessos late-bound a `ID_Programacao` e apresenta�
 
 ## AUD-684 — limites dos testes offline e transação do adapter
 Os testes com mock validam allowlist, chamada ODBC, `autocommit=True`, retorno `rowcount` e fechamento de recursos, mas não comprovam comportamento do driver/servidor nem transação legada. A docstring/comentário de `lifecycle_repository.py` foi esclarecida para identificar `autocommit=True` como decisão do adapter, não fato histórico. Ver `docs/audits/AUD-684-REVISAO-ESTATICA-COBERTURA-TESTES-ADAPTERS-20261230.md`.
+
+
+## AUD-686 — divergência FimRodada ADO/SQL
+O contrato ADO legado registra `FimRodada/adInteger/OUTPUT`; a assinatura SQL documentada usa `smallint OUTPUT`. O adapter Python mantém a variável SQL `smallint` e conversão VB6, mas mocks não provam o copyback ODBC/ADO. Não alterar o inventário do cliente para refletir o tipo SQL. Ver `docs/audits/AUD-686-RECONCILIACAO-TIPO-FIMRODADA-ADO-SQL-20261230.md`.
