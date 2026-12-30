@@ -30,3 +30,6 @@ A validação de entrada Python é uma proteção da nova API, não uma afirmaç
 
 ## AUD-666 — reinício de venda
 O módulo `lifecycle_repository.py` documenta a terceira correlação: VA `004AAF50`, `Rotinas.Proc_14_10_4AAF50`, string `sp_RestartaVendaRodada`. A resolução por VA não valida o dispatcher COM nem o servidor.
+
+## AUD-667 — contrato ADO lifecycle
+`sp_FinalizaRodada`, `sp_InterrompeRodada` e `sp_RestartaVendaRodada` são inventariadas como StoredProc com `ID_Rodada/adInteger/Input/size 4`. O restart é chamado condicionalmente e `arg_C` é uma guarda Int16 signed zero/não-zero; semântica de negócio não estabelecida. Docstring no adapter atualizada, sem alteração funcional.
