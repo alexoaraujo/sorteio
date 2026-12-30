@@ -178,3 +178,6 @@ A inspeção estática dos harnesses C#/Python confirma testes locais de despach
 
 ## AUD-696 — conversão dos outputs de sp_SORTEIO
 Os adapters C#/Python convertem `Cd_Jogada` e `Qt_JogadoresParaBater` para Int16, `FimRodada` para booleano e `Cartela` nula para string vazia. Os testes cobrem valores ordinários e `Cartela` nula, mas não definem comportamento para outputs numéricos NULL, coerção de tipos ou arredondamento do provider. O binder COM/ADO ainda não prova copyback nem resolve a divergência `adInteger`/`smallint`. Não inferir fallback. Ver `docs/audits/AUD-696-REVISAO-CONVERSAO-OUTPUTS-SP-SORTEIO-EDGE-CASES-20261230.md`.
+
+## AUD-698 — proveniência dos artefatos primários
+Inventário da árvore Git (586 arquivos) não encontrou projeto/designer VB6 original, FRX, fontes de controles/classes originais ou arquivos SQL. Apenas shell VB6 reconstruído e transcrições decompiladas. A árvore contém binários/OCX/DLL, mas sua presença não comprova identidade de typelib, contrato COM ou banco; não foram carregados/executados. Ver `docs/audits/AUD-698-INVENTARIO-ARTEFATOS-PRIMARIOS-COM-SQL-20261230.md`.
