@@ -36,8 +36,10 @@ class RoundLifecycleRepository:
 
         import pyodbc
 
-        # No explicit client transaction is introduced. The procedure remains
-        # responsible for its own SQL statements and server-side semantics.
+        # autocommit=True is an adapter implementation choice that avoids
+        # adding an outer client transaction. It does not establish the legacy
+        # VB6 transaction boundary; that still requires the original SQL/COM
+        # execution path and server-side procedure source.
         connection = pyodbc.connect(self._connection_string, autocommit=True)
         cursor = None
         try:
