@@ -108,3 +108,5 @@ A listagem decompilada contém strings SQL que selecionam dados de ganhadores po
 - Aditivo AUD-657: único call site direto encontrado para `Proc_15_24_4C1220` é `Proc_15_23_4BF5E0` (linha 18290), com argumento literal `1`; a associação desse argumento a `var_D8` não foi provada.
 
 - `docs/audits/AUD-658-INSPECAO-ESTATICA-PRELIMINAR-CONTENTOR-VDD-20261230.md`: leitura binária somente do VDD (1.382.096 bytes, assinatura textual inicial `VDD`); identificadas strings ASCII com formulários, controles, eventos e procedimentos, incluindo `frmConfigGeralRodada`, `frmProgramacao` e `frmSorteioRandomico`. Formato binário, registros e descritores ainda não decodificados; strings não provam designers completos.
+
+- `docs/audits/AUD-659-AGRUPAMENTO-STRINGS-VDD-METADADOS-APRESENTACAO-20261230.md`: varredura de strings ASCII/UTF-16LE no VDD identifica padrões `#.##0,00`, `##,##0.00`, `Caption:`, `{F2}` e `{F4}` em regiões próximas aos nomes de formulários/controles; evidência de metadados textuais de apresentação, sem associação comprovada a propriedades/controles específicos.
