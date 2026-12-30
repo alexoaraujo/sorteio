@@ -74,6 +74,19 @@ using (var command = SorteioRepository.CreateCommand(connection, 123456, 255, -1
     var nullCartela = SorteioRepository.ReadResult(command.Parameters);
     if (nullCartela.Cartela != string.Empty)
         throw new InvalidOperationException("DBNull de @Cartela deve mapear para string vazia.");
+
+    command.Parameters["@Cd_Jogada"].Value = 11;
+    command.Parameters["@Qt_JogadoresParaBater"].Value = -1;
+    command.Parameters["@Cartela"].Value = string.Empty;
+    command.Parameters["@FimRodada"].Value = 0;
+    var pendingPrize = SorteioRepository.ReadResult(command.Parameters);
+    if (pendingPrize != new SorteioResult(11, -1, string.Empty, false))
+        throw new InvalidOperationException("Sentinels de saída para rodada ainda em andamento divergiram.");
+
+    command.Parameters["@FimRodada"].Value = -1;
+    var finished = SorteioRepository.ReadResult(command.Parameters);
+    if (!finished.FimRodada)
+        throw new InvalidOperationException("FimRodada=-1 deve mapear para Boolean true.");
 }
 
 static void AssertParameter(SqlCommand command, string name, SqlDbType type, ParameterDirection direction, object? value)
