@@ -255,3 +255,6 @@ AUD-728 cataloga 306 callsites de acesso a controles, todos validados como `call
 
 ## AUD-729 — chamadas indiretas ME/slot
 AUD-729 documenta 61 chamadas `FF /2` por receiver+slot, com bytes exatos, opcode, displacement, intervalo do procedimento e destino MethodLink validados em 61/61. São 61 callsites adicionais em relação a AUD-727/AUD-728. O receiver efetivo e o dispatch runtime continuam pendentes. Ver `docs/audits/AUD-729-ME-SLOT-INDIRECT-CALLS-20261230.md`.
+
+## AUD-730 — candidatos de literais/DSX e assinaturas externas
+AUD-730 registra 40 DWORDs sem def-use, 34 candidatos DSX sem callsite comprovado e 21 assinaturas de runtime em imagem separada. Nenhum DWORD/DSX foi promovido a xref confirmado; os VAs do runtime não são VAs de `Sorteio.exe`. Ver `docs/audits/AUD-730-VA-CANDIDATES-AND-RUNTIME-SIGNATURES-20261230.md`.
