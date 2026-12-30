@@ -55,3 +55,12 @@ Evidência primária: `docs/audits/AUD-360-DECODIFICACAO-RAMOS-LIMPEZA-FRAME-4D0
 
 ## AUD-667 — contrato ADO lifecycle
 Os três binders lifecycle usam `ID_Rodada`, `adInteger`, Input, tamanho 4. O call site de restart em torno de VA `004BBF3B` é condicional; AUD-392 descreve `arg_C` como ponteiro para Int16 signed usado como guarda zero/não-zero, sem semântica de negócio conhecida. Comentários XML no adapter refletem essa evidência sem alterar execução.
+
+
+## AUD-668–AUD-670 — reconciliação com o relatório mestre de 24/12
+- AUD-668 compara as árvores Git das branches `docs/relatorio-mestre-reconstrucao-20261224` e `docs/aud-242-form-descriptor-20261228`; não houve merge, cherry-pick ou cópia em massa.
+- AUD-669 confirma correspondências documentais entre os três adapters lifecycle e os binders VB6 (finalizar `004A3EE0`, interromper `004AA570`, reiniciar venda `004AAF50`), sem provar contratos COM completos ou execução SQL.
+- O plano histórico CANCEL (`sp_CancelaRodada`) não está correlacionado ao callsite VB6 do botão cancelar, que alcança a rotina de interrupção; manter operações separadas.
+- O helper de interrupção histórico não representa o escopo global do UPDATE sem WHERE em `Rodada_Config`; não usar como equivalente integral.
+- AUD-670 registra ausência do export SQL primário citado por AUD-387 na árvore atual. Os efeitos de procedure permanecem documentados por auditoria, mas não foram revalidados diretamente contra o export primário neste snapshot.
+- Nenhum adapter funcional foi alterado nesta reconciliação. Os testes atuais são testes offline de contrato/dispatch e não provam semântica de servidor.
