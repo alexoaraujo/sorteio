@@ -182,3 +182,5 @@ AUD-727 cataloga 502 callsites COM indiretos com opcode e intervalo de procedime
 ## AUD-728 — accessors de controles
 AUD-728 cataloga 306 callsites de controles validados nos mapas PE. A identidade final do receiver e a semântica de IID/slot permanecem pendentes; nenhum método C# foi criado apenas a partir desses offsets. Ver `docs/audits/AUD-728-ACCESSOR-CALLSITES-20261230.md`.
 
+## AUD-729 — chamadas indiretas ME/slot
+AUD-729 identifica 61 chamadas indiretas `FF /2` por receiver+slot, com bytes, slot, intervalo do procedimento e alvo MethodLink validados. A identidade do receiver e a semântica do dispatch runtime permanecem pendentes; não implementar handlers C# apenas por associação estática. Ver `docs/audits/AUD-729-ME-SLOT-INDIRECT-CALLS-20261230.md`.
