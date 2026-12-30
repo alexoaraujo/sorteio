@@ -146,3 +146,6 @@ AUD-723 lista 18 thunks de acesso a campo, 16 callsites e cinco destinos distint
 
 ## AUD-724 — contextos de binder e lifecycle
 AUD-724 relaciona 32 VAs de binders ADO, parâmetros, callsites de compra, Execute, retorno VARIANT e procedures de lifecycle. São evidências estáticas; não autorizam portar semântica não comprovada para Python/Qt. Permanecem pendentes o Execute/callsite de `sp_Creditos`, a validação SQL de origem e as xrefs COM/PE. Ver `docs/audits/AUD-724-VA-BINDERS-ADO-E-LIFECYCLE-20261230.csv`.
+
+## AUD-725 — xrefs PE REL32
+AUD-725 registrou 1.543 arestas REL32 validadas estaticamente em 142 procedimentos (1.054 `call`, 489 `jmp`). A validação confirma bytes/opcodes e destinos recalculados, mas não cobre chamadas COM indiretas, callbacks ou referências de dados. Nenhuma lógica foi portada ao Python/Qt a partir dessas arestas isoladas. Ver `docs/audits/AUD-725-XREF-REL32-PE-20261230.md`.
