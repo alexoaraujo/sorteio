@@ -54,12 +54,12 @@ Assinatura observada: (@Tipo tinyint, @Cd_Jogador int, @Valor money, @Cd_Usuario
 
 ## 6. Reconciliação VB6/ADO e limites
 
-Em Sorteio/decompile/Sorteio.bas, sp_Creditos aparece em Proc_15_48_4D7D70 dentro da preparação de objetos/nomes de parâmetros. O trecho associa o nome do comando a uma estrutura ADO e o converte para interface, mas não demonstra uma chamada executada com valores, direção dos parâmetros, nem callsite de venda. Não foi encontrada referência textual a sp_BonusCompraConversao no BAS. A ocorrência isolada não autoriza adapter nem mapeamento de vtable. Os nomes dos parâmetros SQL não provam a ordem/tipagem efetiva do binder VB6.
+Em frmSorteioRandomico.frm recuperado, Form_Load (VA 004B4F50) prepara um comando ADO sp_Creditos no campo +0xA8, define CommandType=4 e CommandText e cria seis parâmetros nomeados; ver AUD-714 para VAs, tipos numéricos, direções e tamanhos. A ocorrência adicional em Proc_15_48_4D7D70 (VA 004D7D70) é, separadamente, um literal no vetor de descritores/propriedades. A preparação ADO não demonstra Execute, valores finais, callsite de venda nem transação. Não foi encontrada referência textual a sp_BonusCompraConversao no formulário examinado. Os nomes dos parâmetros SQL não provam o callsite efetivo.
 
 ## 7. Plano de validação pendente
 
-1. Obter callsite VB6/FRM e cadeia de execução da venda, distinguindo venda normal e antecipada.
-2. Identificar binder ADO, executor e valores/direções efetivos para sp_Creditos e sp_BonusCompraConversao.
+1. Localizar o callsite de execução que consome o comando sp_Creditos preparado no Form_Load, incluindo atribuições dos seis parâmetros e contexto/evento.
+2. Identificar a cadeia que insere CartelasVendidas e LogContaPremiacao, inclusive a chamada a sp_BonusCompraConversao, executor COM/ADO, transação e valores/direções efetivos.
 3. Validar tr_SacaPremiacao.TipoOperacao=1 em cópia descartável, incluindo cotação, limites, arredondamento e bônus ativo/inativo.
 4. Testar inserções multi-row e limites da faixa circular somente em ambiente de teste isolado, sem tocar na origem.
 5. Só então decidir se algum adapter C#/Python é justificável. Até lá, manter adapters sem operações de venda/conversão e sem lógica de negócio duplicada.
