@@ -10,8 +10,8 @@ Os relatórios AUD-410 a AUD-416 sustentam a seguinte cadeia:
 - `__vbaResume` consulta `TlsGetValue` usando o índice/global `0x6610EE7C`;
 - obtém também o registro de exceção por `FS:[0]`;
 - os helpers de Resume usam esse registro para selecionar destinos e restaurar ESP/EBP;
-- `0x660D8F25` também consulta `TlsGetValue` com `0x6610EE7C`, obtém o ponteiro em `TLS_context+0x78`, preserva o DWORD em `[block+0x1C]), chama o helper ErrorInfo e limpa campos no contexto;
-- `0x660D8351` cria/preenche `IErrorInfo`, consulta `IID_IErrorInfo) e chama `OLEAUT32!SetErrorInfo(0,pErrorInfo)` quando QueryInterface tem sucesso.
+- `0x660D8F25` também consulta `TlsGetValue` com `0x6610EE7C`, obtém o ponteiro em `TLS_context+0x78`, preserva o DWORD em `[block+0x1C]`, chama o helper ErrorInfo e limpa campos no contexto;
+- `0x660D8351` cria/preenche `IErrorInfo`, consulta `IID_IErrorInfo` e chama `OLEAUT32!SetErrorInfo(0,pErrorInfo)` quando QueryInterface tem sucesso.
 
 Isso sustenta que Resume e o helper ErrorInfo compartilham o mesmo seletor TLS e o mesmo domínio de contexto de thread/erro. Ainda não demonstra que o bloco em `TLS_context+0x78` seja a própria tabela de destinos consultada por `__vbaResume(-1/-2)`.
 
