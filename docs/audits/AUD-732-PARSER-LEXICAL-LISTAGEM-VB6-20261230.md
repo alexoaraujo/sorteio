@@ -56,3 +56,23 @@ Os dois testes unitários foram executados novamente após correção do fixture
 ## Próxima etapa técnica
 
 Adicionar um parser secundário para separar endereços incorporados em nomes como `Proc_15_18_4B0730`, criar índices de referência cruzada por objeto/endereço e distinguir tokens de chamada de palavras-chave/constructos. Em seguida, cruzar os resultados com inventários VA, MethodLinks e ADO sem transformar correlação lexical em prova de execução.
+
+## Revisão v2 — endereços incorporados aos nomes dos procedimentos
+
+A primeira execução deixou 83 procedimentos sem endereço porque o VB Decompiler incorpora endereços em nomes como `Proc_15_18_4B0730`, em vez de usar comentário na assinatura. O parser foi corrigido para extrair esses endereços separadamente e registrar a proveniência (`signature_comment` ou `procedure_name`). Também foi criado `address_index` para busca reversa e filtrados tokens que são palavras-chave de fluxo, não chamadas.
+
+Nova execução do mesmo arquivo, mesmo blob de origem:
+
+| Métrica | Resultado v2 |
+|---|---:|
+| Objetos | 18 |
+| Procedimentos | 142 |
+| Labels | 23.906 |
+| Endereços vindos de comentário | 59 |
+| Endereços extraídos do nome do procedimento | 83 |
+| Procedimentos sem endereço lexical | 0 |
+| Endereços nativos únicos no índice | 142 |
+
+A extração dos 83 endereços dos nomes é uma heurística sintática e não comprova que cada valor seja um entrypoint nativo executável; exige correlação independente com o inventário de VA e disassembly. A contagem anterior de 83 sem endereço fica preservada como resultado histórico da v1, não como estado atual.
+
+Testes unitários v2: **3 aprovados, 0 falhas**. A ferramenta foi executada novamente sobre a listagem completa e gerou JSON/CSV/Markdown no diretório temporário local.
