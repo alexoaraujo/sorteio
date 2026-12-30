@@ -5,7 +5,7 @@ from pathlib import Path
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QLabel
 
 from sorteio_qt.runtime_diagnostics import collect_runtime_diagnostics
 from sorteio_qt.window import MainWindow
