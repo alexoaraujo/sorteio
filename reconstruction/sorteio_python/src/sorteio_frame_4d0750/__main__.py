@@ -19,7 +19,7 @@ def main() -> int:
     if not connection_string.strip():
         parser.error("defina SORTEIO_SQLSERVER_CONNECTION_STRING")
     result = SorteioRepository(connection_string).register_ball(args.round, args.ball, args.cancel)
-    print(f"Cd_Jogada={result.cd_jogada}; Qt_JogadoresParaBater={result.qt_jogadores_para_bater}; FimRodada={result.fim_rodada}; Cartela={result.cartela}")
+    print(f"Cd_Jogada={result.cd_jogada}; Qt_JogadoresParaBater={result.qt_jogadores_para_bater}; FimRodada={result.fim_rodada}")
     return 0
 
 if __name__ == "__main__":
