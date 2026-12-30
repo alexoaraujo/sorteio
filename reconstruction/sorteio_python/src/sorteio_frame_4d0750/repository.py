@@ -57,6 +57,8 @@ class SorteioRepository:
             raise ValueError("bola_sorteada deve caber em SQL tinyint")
         if isinstance(cancelar, bool) or not isinstance(cancelar, int):
             raise TypeError("cancelar deve ser int")
+        if not -(2**31) <= cancelar <= 2**31 - 1:
+            raise ValueError("cancelar fora do intervalo SQL INT")
 
         import pyodbc
 
