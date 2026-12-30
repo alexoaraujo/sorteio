@@ -20,7 +20,7 @@ No diretório reconstruction/sorteio_csharp:
     dotnet build Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release
     dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release --no-build -- --self-test
 
-Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente e não forneça --sorteio nem --confirm-write. O ramo --self-test é executado antes do ramo SQL e não instancia os repositórios. O restore/build pode acessar feeds NuGet, mas não deve conectar ao SQL Server. Registre a versão real do runtime; a validação histórica com .NET 10 e roll-forward não equivale a runtime nativo .NET 8.
+Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente e não forneça --sorteio nem --confirm-write. O ramo --self-test é executado antes do ramo SQL e não instancia os repositórios. O restore/build pode acessar feeds NuGet, mas não deve conectar ao SQL Server. Registre a versão real do runtime. A validação nativa .NET 8 de AUD-616 é a evidência de referência para o estado atual do projeto.
 
 ## Integração SQL protegida
 
