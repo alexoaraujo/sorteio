@@ -258,3 +258,6 @@ AUD-729 documenta 61 chamadas `FF /2` por receiver+slot, com bytes exatos, opcod
 
 ## AUD-730 — candidatos de literais/DSX e assinaturas externas
 AUD-730 registra 40 DWORDs sem def-use, 34 candidatos DSX sem callsite comprovado e 21 assinaturas de runtime em imagem separada. Nenhum DWORD/DSX foi promovido a xref confirmado; os VAs do runtime não são VAs de `Sorteio.exe`. Ver `docs/audits/AUD-730-VA-CANDIDATES-AND-RUNTIME-SIGNATURES-20261230.md`.
+
+## AUD-731 — callsites ADO com slot físico
+AUD-731 cataloga 113 calls ADO, todos confirmados como `call FF /2`, slot físico correspondente ao contrato e dentro do intervalo do procedimento. A assinatura de typelib não prova a disposição física dos argumentos nem a semântica do retorno/defaults/out parameters. Ver `docs/audits/AUD-731-ADO-VTABLE-CALLSITES-20261230.md`.
