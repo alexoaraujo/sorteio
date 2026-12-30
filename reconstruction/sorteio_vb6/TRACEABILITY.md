@@ -78,3 +78,9 @@ O bloco de `Proc_15_46_4D6DA0` contém os textos `ProximaProgramacao`, `Próx`, 
 ### Achado de inicialização da rodada
 
 `Proc_15_19_4BA3C0` apresenta um ramo com mensagem explícita de falha de inicialização e, em outro caminho, consulta identificadores como `ID_Rodada`, `Dt_IniRodada`, `Cd_Rodada`, `TipoRodada`, `Vl_Linha` e `Vl_Bingo`. Prepara a apresentação de próxima programação e estado `Aguardando p/início do sorteio`, e habilita `tmrIniSorteio` no caminho observado. A direção das transferências, o schema, as regras de validação e qualquer persistência continuam sem prova independente.
+
+- `docs/audits/AUD-650-ANALISE-ESTATICA-PROC-15-20-4BC830-RANDOMIZE-RND-20261230.md`: evidência de `Randomize`/`Rnd` em helper chamado no caminho de preparação da rodada; parâmetros, domínio, estrutura de destino e equivalência do RNG permanecem não demonstrados.
+
+### Achado RNG auxiliar
+
+`Proc_15_20_4BC830` contém chamada explícita a `Randomize` e `Rnd`, além de laço e operações de indexação. Não se demonstrou que produza a sequência canônica 1..90, que impeça repetição ou que corresponda ao RNG principal. Não alterar implementações C#/Python com base apenas neste helper.
