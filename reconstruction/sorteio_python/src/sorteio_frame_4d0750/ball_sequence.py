@@ -38,7 +38,17 @@ def map_random_single_to_one_based_index(current_index: int, random_value: float
 
 class LegacyBallSequence:
     def __init__(self, balls: list[str]) -> None:
-        self._balls = balls
+        """Recebe uma permutação textual completa e isola-a de mutações externas."""
+        if not isinstance(balls, list):
+            raise TypeError("balls deve ser uma lista de strings")
+        if len(balls) != BALL_COUNT:
+            raise ValueError("balls deve conter exatamente 90 elementos")
+        if any(not isinstance(ball, str) for ball in balls):
+            raise TypeError("todos os elementos de balls devem ser strings")
+        expected = {str(value) for value in range(1, BALL_COUNT + 1)}
+        if set(balls) != expected:
+            raise ValueError("balls deve ser uma permutação textual de '1' a '90'")
+        self._balls = balls.copy()
         self._draw_count = 0
         self._current_ball: str | None = None
 
