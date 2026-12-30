@@ -8,7 +8,7 @@ Projeto .NET 8 independente com classificador parcial do frame VA `0x004D0750`, 
 dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj -- --self-test
 ```
 
-O modo `--self-test` cobre valores 3, 4, 5, casos padrão, conversões VB6, mapeamento Single, recorrência LCG e invariantes do vetor de 90 bolas. Build Release: 0 avisos/erros; self-test aprovado com roll-forward para runtime .NET 10 (target net8.0).
+O modo `--self-test` cobre valores 3, 4, 5, casos padrão, conversões VB6, mapeamento Single, recorrência LCG e invariantes do vetor de 90 bolas. AUD-616 registra build Release com 0 avisos/erros e self-test aprovado em SDK 8.0.428/runtime .NET 8.0.34 nativos, sem roll-forward (target net8.0). AUD-613 documenta a validação anterior com runtime .NET 10 e roll-forward, superada pela execução nativa posterior.
 
 ## Sequência de bolas (AUD-370)
 
