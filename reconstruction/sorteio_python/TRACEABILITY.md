@@ -79,3 +79,6 @@ Os mocks do adapter Python não validam o copyback ADO original, a direção/tip
 
 ## AUD-690 — consulta de programação futura não portada
 A consulta VB6 de até oito programações futuras foi localizada, mas a associação entre resultado, `rsAcompProgramacao`, `ProximaProgramacao` e `ID_ProxProgramacao` não foi demonstrada. O significado do filtro `Situacao <> 2` permanece desconhecido. Não portar seleção de próxima programação por inferência. Ver `docs/audits/AUD-690-CROSSWALK-PROGRAMACAO-FUTURA-PROX-20261230.md`.
+
+## AUD-692 — seleção de programação não portada
+O VB6 consulta `Programacao` por data e expõe `Dt`, `Cd_Rodada` e `ID_Programacao` na grade de seleção; a confirmação é delegada a slot COM desconhecido. Não portar seleção/persistência por inferência. O DELETE por intervalo e o INSERT encontrado em outro procedimento não têm ligação de callgraph demonstrada. Ver `docs/audits/AUD-692-FLUXO-FORM-SELEC-E-PROGRAMACAO-DIARIA-20261230.md`.
