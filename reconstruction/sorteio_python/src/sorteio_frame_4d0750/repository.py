@@ -78,6 +78,8 @@ class SorteioRepository:
                 to_vb6_boolean(row.FimRodada),
             )
         finally:
-            if cursor is not None:
-                cursor.close()
-            connection.close()
+            try:
+                if cursor is not None:
+                    cursor.close()
+            finally:
+                connection.close()
