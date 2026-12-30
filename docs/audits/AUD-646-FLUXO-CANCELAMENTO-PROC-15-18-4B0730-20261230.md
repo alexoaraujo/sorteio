@@ -39,3 +39,7 @@ O shell não deve implementar `CancelarRodada` como rotina funcional ainda. Uma 
 
 ## Segurança
 Leitura estática do pseudocódigo. Nenhum executável legado foi iniciado, nenhuma DLL/OCX/ActiveX carregada, nenhum Registry alterado, nenhuma conexão SQL aberta e nenhuma procedure executada.
+
+## Aditivo de correlação — AUD-652
+
+A chamada `Proc_004AA570` identificada neste fluxo está correlacionada ao binder ADO `sp_InterrompeRodada` pelo endereço `0x004AA570`, conforme `python_qt/ado_inventory.py` e AUD-387/AUD-388. O contrato documentado é um único parâmetro `ID_Rodada`, `adInteger`, Input, tamanho 4; AUD-388 rastreia sua origem no membro `+0x70` do objeto de rodada. A ausência observada anteriormente era apenas de uma declaração VB6 nomeada na listagem, não de evidência do binder. Ver AUD-652 para a correlação e seus limites. Nenhuma procedure foi executada.
