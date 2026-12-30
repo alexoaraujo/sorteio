@@ -159,3 +159,7 @@ Identificado segundo callsite que monta `UPDATE Rodada_Config SET Dt_ProxTurno =
 
 ## AUD-682 — programação e atualização temporal
 A leitura cruzada de `Proc_15_44_4D5EC0`, `Proc_15_46_4D6DA0`, `Proc_15_45_4D64C0` e `tmrHora_Timer` identifica acessos late-bound a `ID_Programacao` e apresentação de `ProximaProgramacao`, além de dois callsites que montam `UPDATE Rodada_Config SET Dt_ProxTurno = ...` e despacham por vtable desconhecida. A lista de propriedades do formulário contém separadamente `ID_ProgramacaoAtual`, `ID_ProxProgramacao`, `Cd_RodadaProgramacao`, `Cd_RodadaProxProgramacao` e `Dt_IniProxSorteio`; não há prova de equivalência entre esses nomes nem com `Rodada_Config.Dt_ProxTurno`. Sem identidade COM, fonte primária de designer ou export dbBingo, não portar regra de seleção/persistência. Ver `docs/audits/AUD-682-ANALISE-CRUZADA-PROGRAMACAO-PROXIMA-PROGRAMACAO-20261230.md`.
+
+
+## AUD-686 — divergência FimRodada ADO/SQL
+O binder VB6 `Proc_11_0_49EF10` mantém `FimRodada` como `adInteger/OUTPUT` (AUD-365), enquanto a assinatura SQL documentada declara `@FimRodada smallint OUTPUT` (AUD-640). Preservar separadas a representação ADO e a assinatura SQL; não corrigir uma camada pela outra sem validação de binding/copyback em SQL Server isolado. Ver `docs/audits/AUD-686-RECONCILIACAO-TIPO-FIMRODADA-ADO-SQL-20261230.md`.
