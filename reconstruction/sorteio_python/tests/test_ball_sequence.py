@@ -42,6 +42,32 @@ class LegacyBallSequenceTests(unittest.TestCase):
         self.assertEqual(sequence.draw_count, 1)
         self.assertEqual(sequence.current_ball, "1")
 
+    def test_constructor_rejects_wrong_vector_length(self):
+        with self.assertRaises(ValueError):
+            LegacyBallSequence([])
+
+    def test_constructor_rejects_non_permutation(self):
+        balls = [str(value) for value in range(1, BALL_COUNT + 1)]
+        balls[-1] = "89"
+        with self.assertRaises(ValueError):
+            LegacyBallSequence(balls)
+
+    def test_constructor_rejects_non_string_elements(self):
+        balls = [str(value) for value in range(1, BALL_COUNT + 1)]
+        balls[0] = 1
+        with self.assertRaises(TypeError):
+            LegacyBallSequence(balls)
+
+    def test_constructor_copies_input_vector(self):
+        balls = [str(value) for value in range(1, BALL_COUNT + 1)]
+        sequence = LegacyBallSequence(balls)
+        balls[0] = "90"
+        self.assertEqual(sequence.next_ball(), "1")
+
+    def test_constructor_rejects_non_list(self):
+        with self.assertRaises(TypeError):
+            LegacyBallSequence(tuple(str(value) for value in range(1, BALL_COUNT + 1)))
+
     def test_rng_mapping_zero_selects_first_slot(self):
         self.assertEqual(map_random_single_to_one_based_index(90, 0.0), 1)
 
