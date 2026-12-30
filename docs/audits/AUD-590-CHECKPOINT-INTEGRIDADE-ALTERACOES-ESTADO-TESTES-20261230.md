@@ -47,7 +47,7 @@ Todos os cinco arquivos foram relidos após os commits e seus blob SHAs foram co
 
 ## Testes pendentes
 
-- Python: executar a suíte completa atual, agora com 51 métodos test_* (50 anteriores + teste de propriedades read-only + teste de Timer já existia e foi reforçado; a contagem deve ser recontada antes de declarar total) em ambiente isolado.
+- Python: executar a suíte completa atual, com 51 métodos test_* em oito arquivos (contagem estática confirmada em AUD-591), em ambiente isolado.
 - C#: executar build Release e --self-test; o teste de Timer foi reforçado.
 - Nenhuma execução foi realizada neste checkpoint.
 - Runtime nativo .NET 8 continua sem validação registrada.
