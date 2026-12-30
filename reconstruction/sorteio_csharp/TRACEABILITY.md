@@ -111,3 +111,6 @@ O harness C# testa dispatch lifecycle via seam e `sp_SORTEIO` com `SqlCommand` d
 
 ## AUD-696 — conversão dos outputs e casos-limite
 `ReadResult` converte dois outputs numéricos por `Convert.ToInt16`, `FimRodada` por `Convert.ToBoolean` e `DBNull Cartela` para vazio. O harness não cobre outputs numéricos `DBNull`, overflow via `ReadResult` nem coerções de tipos do provider. O tipo `SmallInt` de `@FimRodada` permanece não conciliado com o registro ADO `adInteger`; não alterar sem contrato primário. Ver `docs/audits/AUD-696-REVISAO-CONVERSAO-OUTPUTS-SP-SORTEIO-EDGE-CASES-20261230.md`.
+
+## AUD-698 — proveniência primária ausente
+O inventário Git não encontrou export SQL nem projeto/designer VB6 original, FRX ou typelibs verificáveis. Binários legados estão versionados, mas não foram carregados/executados e não provam contratos COM/ADO. Os adapters C# permanecem reconstruções com contrato parcialmente documentado, não integração validada. Ver `docs/audits/AUD-698-INVENTARIO-ARTEFATOS-PRIMARIOS-COM-SQL-20261230.md`.
