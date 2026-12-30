@@ -160,3 +160,6 @@ O módulo de links recuperado lista 49 slots com destino VA e seis chamadas prio
 
 ## AUD-720/AUD-721 — inventário lexical dos módulos VB6
 Foram varridos 25 arquivos em `decompiler/02_CODIGO_RECUPERADO`: 14 apresentaram rótulos `loc_` e/ou alvos `call` nos padrões analisados e 11 não. Os catálogos não são xrefs binárias completas e não autorizam implementação C# por inferência. Ver AUD-720 e AUD-721.
+
+## AUD-722 — catálogo consolidado de referências VA
+AUD-722 registra 98.314 VAs únicos e 98.669 associações de tipo em 20 CSVs, com status e pendências por endereço. O catálogo é evidência estática do legado, não especificação funcional suficiente para implementar novos contratos C#. A validação de xrefs binárias, referências indiretas e semântica COM permanece pendente. Ver `docs/audits/AUD-722-CATALOGO-CONSOLIDADO-REFERENCIAS-VA-20261230.md`.
