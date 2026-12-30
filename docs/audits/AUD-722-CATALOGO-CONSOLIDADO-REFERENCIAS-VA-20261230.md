@@ -89,7 +89,7 @@ Delimitador CSV: ponto e vírgula. Campos que contêm delimitadores ou quebras d
 
 ## 6. Pendências globais
 
-1. Gerar xrefs binárias independentes a partir do PE original, com mapeamento VA↔RVA/image base comprovado.
+1. Ampliar as xrefs binárias independentes além dos subconjuntos já validados: AUD-725 cobre 1.543 arestas REL32 em 142 procedimentos; AUD-727/728/731 cobrem 921 callsites COM/accessor/ADO; AUD-729 cobre 61 chamadas indiretas ME/slot. Ainda falta cobrir todos os bytes/callsites e referências de dados do PE, com mapeamento VA↔RVA/image base comprovado.
 2. Identificar referências de dados, operandos e ponteiros que não aparecem como rótulos `loc_`.
 3. Resolver chamadas indiretas, vtables COM, callbacks e dispatch do runtime sem carregar ou executar os controles legados.
 4. Reconciliar cada slot com typelib/FRM/FRX original e confirmar identidade de classe, interface e assinatura.
@@ -101,7 +101,7 @@ Delimitador CSV: ponto e vírgula. Campos que contêm delimitadores ou quebras d
 
 Esta consolidação foi feita por leitura estática dos textos e relatórios versionados. Nenhum `Sorteio.exe`, DLL, OCX ou ActiveX foi executado/carregado. Nenhuma alteração de Registry, acesso a banco ou execução de SQL foi realizada. Nenhum build ou teste dinâmico foi alegado.
 
-**Conclusão:** o núcleo de 98.314 VAs está disponível em 20 partes CSV; a união com os 18 endereços adicionais de agenda em AUD-723 totaliza 98.332 VAs únicos. AUD-724 acrescenta 32 linhas de contexto de binder/lifecycle para endereços já presentes no núcleo. A auditoria ainda não comprova a totalidade das referências VA binárias do executável.
+**Conclusão:** o núcleo de 98.314 VAs está disponível em 20 partes CSV; a união com os 18 endereços adicionais de agenda em AUD-723 totaliza 98.332 VAs únicos. AUD-724 acrescenta 32 linhas de contexto de binder/lifecycle para endereços já presentes no núcleo. As auditorias AUD-725 a AUD-731 acrescentam xrefs REL32, chamadas COM/vtable, accessors, MethodLinks, ADO e candidatos não confirmados. A cobertura binária avançou substancialmente, mas ainda não comprova a totalidade das referências VA do executável.
 
 ## 5.1 Suplemento de agenda — AUD-723
 AUD-723 acrescenta a classificação de 18 thunks de acesso a campo, 16 callsites da agenda e cinco destinos distintos (39 VAs distintos na união dessas três categorias). Esses endereços podem coincidir com VAs já presentes na tabela CSV; AUD-723 preserva a função específica de thunk, callsite ou destino que não era expressa no escopo de AUD-716 a AUD-721. Ver `AUD-723-REFERENCIAS-VA-AGENDA-THUNKS-CALLSITES-20261230.md`.
