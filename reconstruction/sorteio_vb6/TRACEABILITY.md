@@ -225,3 +225,9 @@ O índice `Sorteio/decompile/Sorteio.txt` contém 142 declarações `Address:`, 
 
 ## AUD-718 — cross-reference de símbolos Proc
 O cross-reference lexical de `Sorteio.bas` identificou 120 símbolos `Proc_` distintos, 1.032 ocorrências e 949 linhas de referência fora de declarações. AUD-718 relaciona linhas de declaração e referência; os números não são xrefs binárias e não cobrem chamadas COM indiretas/callbacks. O helper `Proc_004D89D0` tem muitas referências em caminhos de erro; isso não converte os argumentos de texto em execução SQL comprovada. Ver AUD-718.
+
+## AUD-719 — slots e chamadas prioritárias para VA
+O módulo estático `basMethodLinksRecuperados.bas` lista 49 mapeamentos slot→VA e seis mapeamentos de chamadas prioritárias→destino. Entre eles, slot 0x744→004B4F50, 0x768→004BE0F0 e 0x76C→004BF5E0. Isso associa slots a endereços, mas não prova dispatch COM efetivo em runtime. Ver AUD-719.
+
+## AUD-720/AUD-721 — inventário VA dos módulos recuperados
+Foram varridos os 25 arquivos de código recuperado em `decompiler/02_CODIGO_RECUPERADO`. Quatorze contêm rótulos `loc_` e/ou alvos `call` nos padrões pesquisados; 11 não contêm esses padrões. AUD-720 enumera `frmSorteioRandomico.frm`, `qryBINGO.bas` e `RotinasSQL.bas`; AUD-721 enumera os 11 módulos adicionais com rótulos. A cobertura é lexical, limitada a `loc_XXXXXXXX` e `call XXXXXXXXh`; não inclui xrefs indiretas, dados/ponteiros não rotulados ou relocations do PE.
