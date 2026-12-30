@@ -30,7 +30,7 @@ public sealed class RoundLifecycleRepository
     public Task<int> FinalizeRoundAsync(int idRodada, CancellationToken cancellationToken = default) =>
         execute("dbo.sp_FinalizaRodada", "@ID_Rodada", idRodada, cancellationToken);
 
-    /// <summary>No matching VB6 routine has been established for sp_RestartaVendaRodada; retain this adapter only as an independently documented contract.</summary>
+    /// <summary>VB6 evidence: Rotinas.Proc_14_10_4AAF50 (VA 0x004AAF50) contains the literal procedure name sp_RestartaVendaRodada. COM dispatch details remain unresolved.</summary>
     public Task<int> RestartSaleAsync(int idRodada, CancellationToken cancellationToken = default) =>
         execute("dbo.sp_RestartaVendaRodada", "@ID_Rodada", idRodada, cancellationToken);
 
