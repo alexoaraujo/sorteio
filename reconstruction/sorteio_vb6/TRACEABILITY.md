@@ -196,3 +196,6 @@ A procedure SQL disponível calcula `BolaNum` por contagem de bolas ativas + 1; 
 
 ## AUD-708 — lifecycle SQL e associação de programação
 `sp_NovaRodada` foi localizada no BAS em torno de VA `004A1B6F`; o corpo cria `Rodadas` e atualiza programações vencidas (`Situacao=2`, exceto `4`). A trigger `tr_NovaRodada`, extraída read-only de `dbBingo_Origem_2004` com SHA-256 preservado, zera estado das cartelas e associa `Rodadas.ID_Programacao` por igualdade de `Programacao.Data` com `Dt_IniSorteio`. `sp_FinalizaRodada`, `sp_InterrompeRodada` e `sp_RestartaVendaRodada` têm corpos e aliases VB6 por VA documentados. `sp_PausaRodada` não foi encontrado como string no BAS. Slots COM e parâmetros efetivos de `sp_NovaRodada` permanecem não resolvidos. Ver AUD-708.
+
+## AUD-709 — cobertura das triggers e ambientes
+Sete triggers têm testes comportamentais versionados em scripts separados para SQL Server 2008 R2 SP3: quatro de rodada/cartelas e três downstream de venda/premiação. O schema R100 de SQL Server 2022 não instala triggers. A cobertura de `tr_SacaPremiacao` limita-se a `TipoOperacao=4`; 24 triggers restantes não têm testes comportamentais. O application lock nos testes de `sp_SORTEIO` está no wrapper de teste, não na procedure legado. Ver AUD-709.
