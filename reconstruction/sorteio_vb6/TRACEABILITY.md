@@ -104,3 +104,5 @@ A listagem decompilada contém strings SQL que selecionam dados de ganhadores po
 - `docs/audits/AUD-656-COMPARACAO-PROC-15-29-PROC-15-33-CALCULO-VALORES-UPDATE-RODADAS-20261230.md`: compara dois caminhos de cálculo de valores; ambos montam `UPDATE Rodadas` filtrado por `Id_Rodada`, com conjuntos diferentes de campos e fontes de arrecadação. Slots COM executores, fórmulas completas, regras e transações não comprovados; nenhum SQL executado.
 
 - `docs/audits/AUD-657-DISPATCHER-PROC-15-24-ROTINA-HISTORICA-PROC-15-34-20261230.md`: dispatcher `Proc_15_24_4C1220` seleciona `Proc_15_29_4C4800` quando `var_D8=0`, `Proc_15_33_4CA3A0` quando `var_D8>0`; ramo negativo não chama esses helpers. `Proc_15_34_4CBB30` parece rotina histórica sem call site direto encontrado, com sufixo `_ate_26122001`; semântica dos temporários não resolvida.
+
+- Aditivo AUD-657: único call site direto encontrado para `Proc_15_24_4C1220` é `Proc_15_23_4BF5E0` (linha 18290), com argumento literal `1`; a associação desse argumento a `var_D8` não foi provada.
