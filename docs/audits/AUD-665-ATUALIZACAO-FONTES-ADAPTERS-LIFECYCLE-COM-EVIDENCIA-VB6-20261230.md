@@ -41,3 +41,6 @@ A atualização é documental dentro dos fontes, sem mudança funcional. O próx
 
 ## Errata AUD-666 — terceira rotina lifecycle
 A conclusão inicial de que `sp_RestartaVendaRodada` não tinha correspondência VB6 foi corrigida. A rotina foi localizada em `Rotinas.Proc_14_10_4AAF50`, VA `004AAF50`. Os comentários XML C# e docstring Python foram atualizados para incluir essa terceira correlação. Ver AUD-666. Nenhuma implementação executável foi alterada.
+
+## Aditivo AUD-667 — parâmetros ADO e guarda condicional
+O inventário ADO registra `ID_Rodada/adInteger/Input/size 4` nos três binders lifecycle. O call site VB6 de restart é condicional; `arg_C` é documentado como ponteiro para Int16 signed usado como guarda zero/não-zero, sem semântica de negócio conhecida. Os comentários XML C# e docstring Python foram ampliados para refletir essa evidência. Nenhum comportamento executável foi alterado. Ver AUD-667.
