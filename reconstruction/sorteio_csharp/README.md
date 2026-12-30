@@ -13,6 +13,15 @@ Projeto .NET 8 com:
 
 O modo --self-test cobre o classificador DWORD, conversões VB6, mapeamento `Fix(i*r)+1`, recorrência LCG, vetor-base e vetor após Randomize/Timer controlado, além da permutação de 90 bolas. Build Release e self-test passaram no staging com 0 avisos/erros. O dispositivo tem runtime .NET 10, sem runtime .NET 8; o self-test foi executado com `DOTNET_ROLL_FORWARD=Major`. O target permanece net8.0.
 
+## Validação isolada sem banco
+
+No diretório reconstruction/sorteio_csharp:
+
+    dotnet build Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release
+    dotnet run --project Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release --no-build -- --self-test
+
+Mantenha SORTEIO_SQLSERVER_CONNECTION_STRING ausente e não forneça --sorteio nem --confirm-write. O ramo --self-test é executado antes do ramo SQL e não instancia os repositórios. O restore/build pode acessar feeds NuGet, mas não deve conectar ao SQL Server. Registre a versão real do runtime; a validação histórica com .NET 10 e roll-forward não equivale a runtime nativo .NET 8.
+
 ## Integração SQL protegida
 
 Configure SORTEIO_SQLSERVER_CONNECTION_STRING com uma connection string ADO.NET válida.
