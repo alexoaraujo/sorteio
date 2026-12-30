@@ -92,4 +92,4 @@ O script Java foi criado para tentar extrair disassembly/decompilação do proje
 
 ## 9. Readback
 
-Metadados finais de readback serão registrados após a criação do relatório.
+Readback concluído após a criação; o conteúdo retornado corresponde ao relatório enviado. Blob SHA inicial: `1c19dce0c2776516b67a89e599b0b505abd071d4`. Commit SHA inicial: `f60d7ab454bc1234f5aa727ff052c075e64181a1`. Contagem de linhas no readback inicial: 96.
