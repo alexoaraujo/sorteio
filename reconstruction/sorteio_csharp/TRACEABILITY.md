@@ -187,3 +187,6 @@ AUD-729 identifica 61 chamadas indiretas `FF /2` por receiver+slot, com bytes, s
 
 ## AUD-730 — candidatos de VA e fronteira do runtime
 AUD-730 separa 40 DWORDs brutos sem def-use, 34 candidatos DSX sem designer call confirmado e 21 assinaturas do runtime em imagem externa. Nenhum candidato foi convertido em contrato funcional C#; VAs do runtime não pertencem ao endereço-base de `Sorteio.exe`. Ver `docs/audits/AUD-730-VA-CANDIDATES-AND-RUNTIME-SIGNATURES-20261230.md`.
+
+## AUD-731 — callsites ADO com slot físico validado
+AUD-731 cataloga 113 calls ADO com opcode `FF /2` e slot físico confirmados nos mapas PE. O join typelib não prova os argumentos físicos, defaults, out parameters ou semântica do retorno; nenhum contrato C# foi ampliado só com essa evidência. Ver `docs/audits/AUD-731-ADO-VTABLE-CALLSITES-20261230.md`.
