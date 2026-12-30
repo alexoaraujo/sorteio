@@ -52,3 +52,6 @@ Evidência primária: `docs/audits/AUD-360-DECODIFICACAO-RAMOS-LIMPEZA-FRAME-4D0
 
 ## AUD-666 — reinício de venda
 `RoundLifecycleRepository.RestartSaleAsync` agora registra `Rotinas.Proc_14_10_4AAF50`, VA `004AAF50`, cujo corpo contém `sp_RestartaVendaRodada`. A correlação é nominal/por VA; os slots COM e o contrato efetivo permanecem pendentes.
+
+## AUD-667 — contrato ADO lifecycle
+Os três binders lifecycle usam `ID_Rodada`, `adInteger`, Input, tamanho 4. O call site de restart em torno de VA `004BBF3B` é condicional; AUD-392 descreve `arg_C` como ponteiro para Int16 signed usado como guarda zero/não-zero, sem semântica de negócio conhecida. Comentários XML no adapter refletem essa evidência sem alterar execução.
