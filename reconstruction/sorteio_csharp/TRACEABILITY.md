@@ -88,3 +88,7 @@ Identificado segundo callsite que monta `UPDATE Rodada_Config SET Dt_ProxTurno =
 
 ## AUD-682 — programação e atualização temporal
 A análise estática encontrou `ID_Programacao` em operações COM late-bound dentro de `Proc_15_46_4D6DA0` e apresentação de `ProximaProgramacao`; `tmrHora_Timer` e `Proc_15_45_4D64C0` montam texto de UPDATE para `Rodada_Config.Dt_ProxTurno`, mas ambos usam vtable desconhecida. `ID_ProgramacaoAtual`, `ID_ProxProgramacao`, `Cd_RodadaProgramacao`, `Cd_RodadaProxProgramacao` e `Dt_IniProxSorteio` aparecem como propriedades distintas. Nenhum mapeamento de schema/DTO ou lógica C# foi inferido ou alterado. Ver `docs/audits/AUD-682-ANALISE-CRUZADA-PROGRAMACAO-PROXIMA-PROGRAMACAO-20261230.md`.
+
+
+## AUD-684 — limites dos testes offline e transação do adapter
+A revisão estática confirma que o harness C# testa despacho lifecycle por seam injetado e construção desconectada de `dbo.sp_SORTEIO`; não abre conexão nem executa procedures. O comentário XML de `RoundLifecycleRepository` esclarece que cada chamada abre conexão sem transação cliente explícita, uma decisão do adapter novo e não evidência do limite transacional VB6. Ver `docs/audits/AUD-684-REVISAO-ESTATICA-COBERTURA-TESTES-ADAPTERS-20261230.md`.
