@@ -62,8 +62,11 @@ class SorteioRepository:
 
         # Avoid introducing an outer transaction whose semantics are not
         # evidenced in the legacy client.
-        with pyodbc.connect(self._connection_string, autocommit=True) as connection:
-            row = connection.cursor().execute(
+        connection = pyodbc.connect(self._connection_string, autocommit=True)
+        cursor = None
+        try:
+            cursor = connection.cursor()
+            row = cursor.execute(
                 CALL_SQL, id_rodada, bola_sorteada, cancelar
             ).fetchone()
             if row is None:
@@ -74,3 +77,7 @@ class SorteioRepository:
                 "" if row.Cartela is None else str(row.Cartela),
                 to_vb6_boolean(row.FimRodada),
             )
+        finally:
+            if cursor is not None:
+                cursor.close()
+            connection.close()
