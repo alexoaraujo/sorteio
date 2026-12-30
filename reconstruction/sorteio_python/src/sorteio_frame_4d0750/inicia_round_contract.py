@@ -26,6 +26,10 @@ def should_enter_existing_round_path(arg_c: int, latest_round_id: int, form_roun
         raise TypeError("latest_round_id deve ser int")
     if isinstance(form_round_id, bool) or not isinstance(form_round_id, int):
         raise TypeError("form_round_id deve ser int")
+    if not -(2**31) <= latest_round_id <= 2**31 - 1:
+        raise ValueError("latest_round_id fora do intervalo signed SQL INT")
+    if not -(2**31) <= form_round_id <= 2**31 - 1:
+        raise ValueError("form_round_id fora do intervalo signed SQL INT")
 
     not_arg_c = (~arg_c) & 0xFFFF
     not_arg_c_boolean = not_arg_c != 0
