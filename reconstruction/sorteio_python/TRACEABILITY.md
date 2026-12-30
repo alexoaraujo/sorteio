@@ -161,3 +161,6 @@ AUD-728 registra 306 callsites de acesso a controles validados nos mapas PE. A s
 
 ## AUD-729 — chamadas indiretas ME/slot
 AUD-729 cataloga 61 chamadas indiretas por receiver+slot, validadas por bytes, slot e correlação MethodLink. O receiver efetivo, ABI e semântica runtime não estão provados; nenhuma lógica foi portada ao Python/Qt. Ver `docs/audits/AUD-729-ME-SLOT-INDIRECT-CALLS-20261230.md`.
+
+## AUD-730 — candidatos de VA e fronteira do runtime
+AUD-730 preserva 40 DWORDs sem def-use, 34 candidatos DSX sem callsite provado e 21 assinaturas do runtime em imagem separada. Nenhuma lógica foi portada ao Python/Qt a partir desses candidatos; VAs externos não são VAs do aplicativo. Ver `docs/audits/AUD-730-VA-CANDIDATES-AND-RUNTIME-SIGNATURES-20261230.md`.
