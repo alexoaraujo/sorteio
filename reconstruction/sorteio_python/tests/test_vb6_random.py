@@ -29,7 +29,9 @@ class LegacyVb6RandomTests(unittest.TestCase):
     def test_timer_rounding_to_midnight_is_accepted(self):
         rng = LegacyVb6Random(0x12345678)
         rng.randomize_from_time_of_day(23, 59, 59, 999)
-        self.assertNotEqual(rng.state, 0x12345678)
+        expected = LegacyVb6Random(0x12345678)
+        expected.randomize_from_timer_single(86400.0)
+        self.assertEqual(rng.state, expected.state)
 
     def test_default_seed_randomize_timer_and_shuffle_vector(self):
         rng = LegacyVb6Random()
