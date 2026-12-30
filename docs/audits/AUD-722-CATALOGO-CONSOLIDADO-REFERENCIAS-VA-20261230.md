@@ -134,3 +134,6 @@ AUD-730 separa 40 DWORDs brutos `raw_dword_not_def_use`, 34 candidatos textuais 
 ## 5.10 Callsites ADO com slot físico — AUD-731
 AUD-731 acrescenta 113 callsites ADO distintos (`CreateParameter` 47, `Execute` 40, `Open` 26). Todos foram localizados nos mapas PE A/B como `call FF /2`, com displacement igual ao slot de typelib e dentro do intervalo do procedimento (113/113). O join de parâmetros permanece `typelib_contract_join_not_physical_argument_proof`: ordem/valores físicos, defaults, out parameters e retorno ainda pendentes. Ver `AUD-731-ADO-VTABLE-CALLSITES-20261230.md` e CSV.
 
+## 5.11 Consolidação de chamadas indiretas sem dupla contagem
+As quatro tabelas de callsites indiretos — AUD-727 (502 COM vtable), AUD-728 (306 accessors), AUD-729 (61 ME/slot) e AUD-731 (113 ADO) — foram comparadas por VA de callsite. Não há interseções entre esses conjuntos: **982 callsites indiretos distintos**. Todos foram localizados nos mapas PE como instruções `call`; para AUD-729/AUD-731 também foi conferido o slot físico, e para AUD-729 o alvo MethodLink foi correlacionado 61/61. Essa contagem não inclui as 1.543 arestas REL32 diretas de AUD-725.
+
