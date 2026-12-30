@@ -131,3 +131,9 @@ O inventário de `Sorteio.txt` registra 142 entradas VA; `Sorteio.bas` contém 2
 
 ## AUD-718 — cross-reference lexical Proc
 O texto decompilado contém 120 símbolos `Proc_` distintos, com 1.032 ocorrências e 949 linhas de referência fora de declarações. A lista não constitui xref binária completa nem autoriza portar lógica para Python/Qt. Ver AUD-718.
+
+## AUD-719 — mapeamentos estáticos de slots VA
+O módulo de links recuperado contém 49 associações slot→VA e seis associações de chamadas prioritárias→destino. Elas não provam dispatch COM dinâmico nem contrato funcional para Python/Qt. Ver AUD-719.
+
+## AUD-720/AUD-721 — inventário lexical dos módulos VB6
+Foram varridos 25 arquivos de código recuperado: 14 contêm os padrões de rótulo `loc_` e/ou chamada direta `call` pesquisados; 11 não os contêm. Os catálogos não abrangem chamadas indiretas nem referências de dados sem marcador. Nenhuma lógica de venda/conversão foi adicionada ao Python/Qt. Ver AUD-720 e AUD-721.
