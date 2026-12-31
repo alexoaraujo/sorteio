@@ -110,3 +110,8 @@ Esta auditoria não altera o fato de que `660D8DBC` chama o slot `IDispatch::Inv
 ## Conclusão
 
 AUD-792 confirma a separação essencial entre a chamada intermediária de vtable e a chamada LateId em todos os 15 blocos. O valor `0x2E` dos combos não pode ser usado como prova do DISPID do LateId. O próximo passo é reconstruir a pilha viva e o contrato dos helpers de temporários antes de concluir qualquer semântica.
+
+
+## Aditivo supersedente — AUD-797
+
+AUD-797 superseding addendum: The earlier assignment of immediate 0x2E to the preceding vtable call is corrected. Stack balance shows the two staged values remain on the stack through the vtable call and __vbaObjSet; they become LateId wrapper args 3 and 4. The wrapper forwards arg3 as DISPID to IDispatch::Invoke. Consequently 0x2E identifies _DSSDBCombo.Value, while DISPID 0 identifies ITDBNumber/ITDBDate/ITDBTime.Value. See AUD-797.
