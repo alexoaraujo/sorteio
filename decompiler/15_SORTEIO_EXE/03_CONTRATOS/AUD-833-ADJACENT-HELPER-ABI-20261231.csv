@@ -1,0 +1,4 @@
+helper,ordinal,rva,va,epilogue_offset,epilogue_hex,callee_cleanup_bytes,epilogue_text,iat_va,call_count_in_six_procedures,caller_usage
+__vbaLateIdStAd,291,0x108BE6,0x66108BE6,0x18,C3,0,ret,0x0040124C,4,caller ADD ESP 0x1C observed after call
+__vbaLateIdSt,290,0x108B84,0x66108B84,0x16,C2 18 00,24,ret 0x18,0x0040137C,30,callee removes 24 bytes
+__vbaFreeObj,129,0x0D9A27,0x660D9A27,0x12,5E C3,0,pop esi; ret,0x004013AC,61,ECX receiver and no stack argument cleanup
