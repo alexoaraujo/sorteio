@@ -22,6 +22,7 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-SLTG-VTABLE-RECORDS-20261231.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-MSVBVM60-VTABLE-SUMMARY-20261231.csv'
       - 'tools/tests/test_vb6_runtime_helper_abi_audit.py'
       - 'docs/audits/AUD-827-VB6-RUNTIME-HELPER-ABI-CLEANUP-20261231.md'
       - 'docs/audits/AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.md'
@@ -631,6 +632,25 @@ jobs:
           by_name = {pathlib.Path(item["source"]).name: item for item in report["inputs"]}
           assert by_name["OLEPRO32.DLL.sltg"]["offset_0x38c_matches"] == 0
           print("SLTG ledger matches all 37 decoded OLEPRO32 vtblpos records")
+          PY
+
+      - name: Verify committed MSVBVM60 TypeLib vtable summary
+        run: |
+          set -euo pipefail
+          python - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-MSVBVM60-VTABLE-SUMMARY-20261231.csv" "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtable-audit.json" <<'PY'
+          import csv, json, pathlib, sys
+          row = next(csv.DictReader(pathlib.Path(sys.argv[1]).open(newline="", encoding="utf-8")))
+          report = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
+          item = next(x for x in report["inputs"] if pathlib.Path(x["source"]).name == "MSVBVM60.DLL-MSFT-2.msft")
+          expected = {
+              "typeinfo_count": int(row["typeinfo_count"]),
+              "vtable_offset_records": int(row["vtable_offset_record_count"]),
+              "max_vtable_offset_hex": row["max_vtable_offset_hex"],
+              "offset_0x38c_matches": int(row["offset_0x38c_match_count"]),
+          }
+          actual = {key:item[key] for key in expected}
+          assert actual == expected, (actual, expected)
+          print("MSVBVM60 second TypeLib summary matches", expected)
           PY
 
       - name: Upload parser inventory
