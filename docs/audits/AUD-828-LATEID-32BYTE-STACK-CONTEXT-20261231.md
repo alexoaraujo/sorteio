@@ -60,6 +60,14 @@ Os três procedimentos chamadores executam `mov eax, 0x10` e chamam o thunk `0x0
 
 O thunk `0x0040C690` salta para o IAT `0x0040116C`, resolvido no inventário como `MSVBVM60.DLL!__vbaChkstk` (ordinal 182, VA `0x660F576A`). O pedido observado em EAX é de 16 bytes. Essa alocação/probe é uma hipótese relevante para explicar a diferença entre os ajustes de 16 e 32 bytes, mas ainda não será tratada como causa até que o epílogo de `__vbaChkstk` e o saldo de ESP desde o prólogo sejam verificados.
 
+### 3.2. Epílogo e efeito de pilha de `__vbaChkstk`
+
+O export `__vbaChkstk` foi desmontado a partir de `0x660F576A` (ordinal 182). O epílogo termina em `0x660F57C0` com os bytes `5F 59 C3` (`pop edi; pop ecx; ret`): não há imediato de limpeza de argumentos.
+
+O corpo usa EAX como tamanho solicitado e altera ESP para reservar essa quantidade de bytes; também copia o cabeçalho da pilha para a nova posição e toca/zera a área reservada. Assim, com `EAX=0x10`, o efeito do helper é reservar **16 bytes** e retornar sem remover os argumentos que o caller já havia empilhado. Nos três procedimentos, há três DWORDs empilhados antes do stack probe; eles permanecem no contexto da pilha, deslocados pela alocação. A componente de estado introduzida por essa sequência é, portanto, **12 bytes de argumentos + 16 bytes de área reservada = 28 bytes**, antes de considerar as chamadas seguintes.
+
+Isso torna a hipótese `28 + 4 = 32` aritmeticamente compatível com o ajuste posterior: os cinco PUSH visíveis totalizam 20 bytes, enquanto `__vbaCastObjVar` e `__vbaObjSet` removem 16 bytes pelo callee, deixando saldo visível de 4 bytes. **Ainda não se declara o saldo integral fechado:** é necessário provar que os 28 bytes do stack probe continuam pendentes através do `ADD ESP, 0x10` anterior e que nenhuma outra chamada/intermediário altera esse saldo.
+
 ## 4. Resultado aritmético limitado à janela visível
 
 Para cada uma das três janelas:
