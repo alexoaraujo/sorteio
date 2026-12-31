@@ -156,6 +156,9 @@ jobs:
           grep -Eiq '494460:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           grep -Eiq '494466:.*add.*esp,0x10' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           grep -Eiq '49a50f:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
+          grep -Eiq '493fa1:.*call.*40c690' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
+          grep -Eiq '4943ca:.*call.*40c690' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
+          grep -Eiq '49a482:.*call.*40c690' "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
           grep -Eiq '49a515:.*add.*esp,0x10' "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
 
       - name: Validate AUD-828 extended LateId stack-context ledger
@@ -178,6 +181,9 @@ jobs:
               assert row["post_call_add_esp_bytes"]=="32"
               assert row["following_lateid_call_va"] in {"00494037","00494460","0049A50F"}
               assert row["following_post_call_add_esp_bytes"]=="16"
+              assert row["chkstk_eax_size"]=="0x10" and row["stack_probe_request_bytes"]=="16"
+              assert row["chkstk_thunk_va"]=="0x0040C690" and row["chkstk_iat_va"]=="0x0040116C"
+              assert row["chkstk_export_va"]=="0x660F576A"
           if row["callsite_va"] in {"00494017","00494440"}:
               assert row["caller_procedure"]=="frmProgramacao.frm cmdChecaInconsistencia_UnknownEvent_9"
               assert row["procedure_start_va"]=="00493D60" and row["procedure_end_exclusive_va"]=="00494A40"
