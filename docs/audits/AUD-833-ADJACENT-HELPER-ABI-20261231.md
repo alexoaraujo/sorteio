@@ -57,8 +57,8 @@ O workflow também:
 
 **Status:** três convenções adicionais confirmadas; ABI dos oito helpers verificada estaticamente. A limpeza do destino indireto \`+0x38C\` e a semântica do bloco de quatro DWORDs permanecem pendentes.
 
-## 6. AUD-834 concluída; próxima etapa AUD-835
+## 6. AUD-834 e AUD-835 concluídas; próxima etapa AUD-836
 
-A AUD-834 integrou as oito convenções conhecidas ao rastreador linear e analisou os seis procedimentos de \`frmProgramacao\`: 3.080 registros, 104 probes, 13 chamadas vtable e 567 chamadas sem ABI resolvida. Consulte \`docs/audits/AUD-834-ESP-TRACE-SIX-PROCEDURES-20261231.md\`.
+A AUD-835 construiu CFG direto e propagou estados conservadores nos seis procedimentos, com 408 blocos e 513 arestas. Os efeitos indiretos e SEH não estão completos; a limpeza do destino \`+0x38C\` continua desconhecida. Consulte \`docs/audits/AUD-835-CFG-STACK-DATAFLOW-20261231.md\`.
 
-A AUD-835 deverá construir o CFG, propagar estados ESP por bloco e junção, tratar loops e exceções, e manter simbólicos os efeitos das chamadas indiretas ainda desconhecidas.
+A AUD-836 deverá resolver destinos indiretos, ampliar a ABI dos helpers ainda desconhecidos e reavaliar as junções de ESP.
