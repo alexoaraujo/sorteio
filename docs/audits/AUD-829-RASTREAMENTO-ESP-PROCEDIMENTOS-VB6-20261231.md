@@ -45,6 +45,19 @@ Início em \`0x0049A3F0\`:
 
 O probe de prólogo solicita \`0xD0\` bytes.
 
+### 2.3. Outros quatro procedimentos mapeados em AUD-831
+
+Os quatro procedimentos adicionais também têm prólogo VB6 com \`PUSH EBP; MOV EBP,ESP; SUB ESP,0x18\`, instalação SEH, probe de prólogo por \`__vbaChkstk\` e salvamento de EBX/ESI/EDI:
+
+| Procedimento | Início | EAX do probe de prólogo |
+|---|---:|---:|
+| \`cmdProcessar_UnknownEvent_9\` | \`00494DD0\` | \`0x170\` |
+| \`cmdVisualizar_UnknownEvent_9\` | \`00496850\` | \`0x1C8\` |
+| \`Proc_10_16_49BB10\` | \`0049BB10\` | \`0x2A8\` |
+| \`Proc_10_17_49E0A0\` | \`0049E0A0\` | \`0xC8\` |
+
+Esses probes de prólogo são distintos das reservas temporárias de 16 bytes associadas a chamadas vtable específicas.
+
 ## 3. Três sequências LateId de 32 bytes
 
 Em cada uma das três sequências, o procedimento:
@@ -76,6 +89,9 @@ Os epílogos verificados em AUD-827/AUD-828 permitem aplicar somente estes efeit
 | \`__vbaObjSet\` | \`RET 0x08\` | +8 bytes |
 | \`__vbaCastObjVar\` | \`RET 0x08\` | +8 bytes |
 | \`__vbaLateIdCallLd\` | \`RET\` | 0 bytes |
+| \`__vbaLateIdStAd\` | \`RET\` | 0 bytes |
+| \`__vbaLateIdSt\` | \`RET 0x18\` | +24 bytes |
+| \`__vbaFreeObj\` | \`POP ESI; RET\` | 0 bytes |
 | \`__vbaChkstk\` | \`RET\` simples; ajuste interno via EAX | reserva EAX bytes |
 
 A chamada indireta pela vtable no deslocamento \`0x38C\` não é um dos imports identificados. Seu contrato de chamada e sua limpeza de pilha não podem ser inferidos apenas pelo número de pushes visíveis. Portanto, o efeito de ESP dessa chamada permanece **desconhecido**.
@@ -139,6 +155,22 @@ A execução `53047229729` concluiu com sucesso e gerou o artefato `18363302195`
 
 A execução `53047432827` aprovou a validação do CSV compacto versionado, incluindo os três probes, as três chamadas indiretas em `+0x38C` e a sequência de helpers por callsite. O teste unitário do extrator também passou. Os artefatos detalhados permanecem no pacote Actions por 30 dias.
 
+### 6.3. Rastreamento linear ampliado aos seis procedimentos
+
+A execução [53055310853](https://github.com/alexoaraujo/sorteio/actions/runs/53055310853) terminou com sucesso no commit \`3e1419ff90ef8c5ad3483ae47f99397c9761f501\`; o artefato \`18367695252\` contém os disassemblies e os ledgers completos. O rastreador agora processa os seis intervalos de procedimentos de AUD-831 e aplica os oito contratos de helper já verificados.
+
+| Procedimento | Registros do ledger | Stack probes | Chamadas vtable mapeadas | Chamadas sem ABI resolvida |
+|---|---:|---:|---:|---:|
+| \`cmdChecaInconsistencia_UnknownEvent_9\` | 419 | 11 | 6 | 69 |
+| \`cmdProcessar_UnknownEvent_9\` | 717 | 31 | 2 | 139 |
+| \`cmdVisualizar_UnknownEvent_9\` | 520 | 8 | 1 | 93 |
+| \`grd_UnknownEvent_14\` | 170 | 2 | 1 | 29 |
+| \`Proc_10_16_49BB10\` | 927 | 29 | 1 | 192 |
+| \`Proc_10_17_49E0A0\` | 327 | 23 | 2 | 45 |
+| **Total** | **3.080** | **104** | **13** | **567** |
+
+Os efeitos de \`__vbaLateIdStAd\` (0 bytes), \`__vbaLateIdSt\` (24 bytes) e \`__vbaFreeObj\` (0 bytes) estão incluídos e validados. O acumulado linear de ESP no fim de cada listagem **não é ESP de execução**: os desvios, loops, exceções e junções não são simulados. Os 567 calls sem ABI conhecida continuam explicitamente desconhecidos; as 13 chamadas vtable foram localizadas, mas a limpeza do destino \`+0x38C\` permanece não comprovada.
+
 ### 6.2. Varredura global validada
 
 A execução `53048041919` concluiu com sucesso no commit `0887d8052aaf28805d149f08d97b0a5dc44c944f`. A varredura de `.text` identificou 12 chamadas candidatas em `+0x38C`, incluindo os três alvos AUD-828. A validação confirmou em cada contexto a origem do ponteiro-base em `[EBP+0x8]`. A validação das quatro TypeLibs confirmou 930 membros e nenhum membro com `vtable_offset=0x038C`. Os testes unitários do extrator de contexto e do rastreador ESP passaram; o workflow completo terminou com sucesso.
@@ -148,8 +180,8 @@ A varredura inicial de quatro TypeLibs/930 membros foi ampliada pela AUD-830 par
 ## 7. Pendências objetivas
 
 1. Identificar a interface interna/dinâmica do receptor \`frmProgramacao\` e o contrato/epílogo do slot \`+0x38C\`; a busca ampliada de TypeLibs não o expôs.
-2. Auditar os epílogos dos helpers adjacentes, especialmente `__vbaLateIdStAd`, e as chamadas indiretas nos seis procedimentos.
-3. Construir CFG com propagação de estados ESP por bloco básico, tratando desvios, loops, exceções e junções.
+2. Ampliar a ABI dos helpers ainda não resolvidos entre os 567 calls desconhecidos e validar suas limpezas por export; os oito helpers já conhecidos foram integrados.
+3. Construir CFG com propagação de estados ESP por bloco básico, tratando desvios, loops, exceções e junções; a AUD-834 inicia essa etapa.
 4. Reconciliar o saldo de ESP imediatamente antes e depois de cada \`ADD ESP,0x20\` e dos ajustes subsequentes de 16 bytes.
 5. Só então classificar a região de 16 bytes e os argumentos ocultos como argumentos variádicos, temporários ou outra estrutura.
 
