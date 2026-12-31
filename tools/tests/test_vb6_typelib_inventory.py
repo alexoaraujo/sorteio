@@ -4,7 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from tools.vb6_typelib_inventory import parse_msft, decode_type, extract_msft_resource, member_name_table_offset, parse_var_record
+from tools.vb6_typelib_inventory import parse_msft, decode_type, extract_msft_resource, member_name_table_offset, parse_var_record, UnsupportedTypelibFormat
 
 def build_msft_typeinfo_with_function_and_variable():
     # One TypeInfo, one 24-byte FUNCDESC and one 20-byte VARDESC.
@@ -180,8 +180,25 @@ class TypeLibInventoryTests(unittest.TestCase):
         data[root+0x48:root+0x4c]=(0x1080).to_bytes(4,"little")
         data[root+0x4c:root+0x50]=(4).to_bytes(4,"little")
         data[0x280:0x284]=b"SLTG"
-        with self.assertRaisesRegex(ValueError, "SLTG"):
+        with self.assertRaises(UnsupportedTypelibFormat) as caught:
             extract_msft_resource(bytes(data))
+        self.assertEqual(caught.exception.format_name,"SLTG")
+        self.assertEqual(caught.exception.payload,b"SLTG")
+        self.assertEqual(caught.exception.metadata["file_offset"],0x280)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            pe_path=root/"sltg.ocx"
+            pe_path.write_bytes(data)
+            output=root/"out"
+            script=Path(__file__).resolve().parents[1]/"vb6_typelib_inventory.py"
+            subprocess.run([
+                sys.executable,str(script),"--binary",f"sltg={pe_path}",
+                "--skip-no-typelib","--out",str(output),
+            ],check=True,capture_output=True,text=True)
+            report=json.loads((output/"typelib-inventory.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["sltg_resources"][0]["format"],"SLTG")
+            extracted=Path(report["sltg_resources"][0]["extracted_path"])
+            self.assertEqual(extracted.read_bytes(),b"SLTG")
 
     def test_batch_cli_skips_pe_without_typelib_and_parses_raw_msft_tlb(self):
         with tempfile.TemporaryDirectory() as directory:
