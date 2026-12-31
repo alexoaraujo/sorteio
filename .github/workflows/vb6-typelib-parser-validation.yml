@@ -491,6 +491,8 @@ jobs:
           assert {"ssdw3bo.ocx", "tidate6.ocx", "tinumb6.ocx", "titime6.ocx"} <= parsed_names
           assert len(parsed_by_container) == 16, parsed_by_container.keys()
           unsupported_msft = report.get("unsupported_msft_resources", [])
+          assert len(unsupported_msft) == 1 and unsupported_msft[0]["binary_name"] == "MSVBVM60.DLL"
+          assert unsupported_msft[0]["resource"]["msft_resource_count"] == 2
           unsupported_msft_by_container = {}
           for item in unsupported_msft:
               unsupported_msft_by_container.setdefault(item["binary_name"], []).append(item)
