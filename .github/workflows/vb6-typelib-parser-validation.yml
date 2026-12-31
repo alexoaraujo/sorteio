@@ -63,8 +63,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/pe-export-inventory"
-          python tools/vb6_pe_export_inventory.py Sorteio/MSVBVM60.DLL \\
-            --out "$RUNNER_TEMP/pe-export-inventory/exports.json" \\
+          python tools/vb6_pe_export_inventory.py Sorteio/MSVBVM60.DLL \
+            --out "$RUNNER_TEMP/pe-export-inventory/exports.json" \
             --lookup __vbaFreeObj --lookup __vbaFreeVarList
           python - "$RUNNER_TEMP/pe-export-inventory/exports.json" <<'PY'
           import json, pathlib, sys
