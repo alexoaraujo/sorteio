@@ -80,3 +80,8 @@ A análise do caller demonstra que não se deve usar a sequência de pushes da c
 ## Conclusão
 
 AUD-793 consolida os endereços IAT e mantém a matriz de 15 callsites em estado pendente para membro/DISPID. O maior bloqueio técnico agora é obter a tabela de imports completa e reconstruir o estado real da pilha em cada chamada, em vez de inferir parâmetros a partir de pushes próximos.
+
+
+## Aditivo supersedente — AUD-797
+
+AUD-797 resolution addendum: The member/DISPID pending state is superseded for all 15 callsites. The third argument of __vbaLateIdCallLd is forwarded to IDispatch::Invoke as DISPID. 12 TDB controls use DISPID 0 (Value); the 3 _DSSDBCombo controls use DISPID 0x2E (Value). TypeLib confirms the corresponding members. See AUD-797 and DE_CMDPROCESSAR_LATEID_VALUE_CORRELACAO.csv.
