@@ -7,7 +7,7 @@ callsite_va,form_object,procedure_name,procedure_start_va,next_procedure_start_v
 0049440A,frmProgramacao,cmdChecaInconsistencia_UnknownEvent_9,00493D60,00494A40,[EBP+0x8],EAX,[EBP+0x8],0x38C,6,00494426,yes,004943CA,00494440,00494446,32,target path; vtable cleanup remains unknown
 0049501E,frmProgramacao,cmdProcessar_UnknownEvent_9,00494DD0,00496850,[EBP+0x8],EDX,[EBP+0x8],0x38C,3,00495036,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
 004964CF,frmProgramacao,cmdProcessar_UnknownEvent_9,00494DD0,00496850,[EBP+0x8],EDX,[EBP+0x8],0x38C,3,004964E7,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
-0049714A,frmProgramacao,cmdVisualizar_UnknownEvent_9,00496850,0049A830,[EBP+0x8],ECX,[EBP+0x8],0x38C,3,00497162,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
+0049714A,frmProgramacao,cmdVisualizar_UnknownEvent_9,00496850,004975C0,[EBP+0x8],ECX,[EBP+0x8],0x38C,3,00497162,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
 0049A4B9,frmProgramacao,grd_UnknownEvent_14,0049A3F0,0049A830,[EBP+0x8],ECX,[EBP+0x8],0x38C,6,0049A4D5,yes,0049A482,0049A4EF,0049A4F5,32,target path; vtable cleanup remains unknown
 0049DD40,frmProgramacao,Proc_10_16_49BB10,0049BB10,0049E0A0,[EBP+0x8],EDX,[EBP+0x8],0x38C,3,0049DD58,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
 0049E90B,frmProgramacao,Proc_10_17_49E0A0,0049E0A0,0049EC60,[EBP+0x8],EDX,[EBP+0x8],0x38C,2,,no,,,,,vtable call candidate; no ADD ESP in the next 12 decoded instructions
