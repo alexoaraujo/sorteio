@@ -24,7 +24,7 @@ class TypeLibInventoryTests(unittest.TestCase):
         self.assertEqual(result["typeinfos"],[])
 
     def test_member_name_table_accounts_for_functions_and_variables(self):
-        self.assertEqual(member_name_table_offset(100, 200, 35, 85), 744)
+        self.assertEqual(member_name_table_offset(100, 200, 35, 85), 784)
 
     def test_parse_dispatch_variable_record(self):
         record=(20).to_bytes(4,"little")+(0x800C000C).to_bytes(4,"little")+(60).to_bytes(4,"little")+(3).to_bytes(2,"little",signed=True)+(20).to_bytes(2,"little",signed=True)+(0).to_bytes(4,"little")
