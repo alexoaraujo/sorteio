@@ -14,6 +14,8 @@ on:
       - 'tools/vb6_runtime_helper_abi_audit.py'
       - 'tools/vb6_stack_trace_audit.py'
       - 'tools/vb6_vtable_callsite_audit.py'
+      - 'tools/vb6_sltg_typelib_audit.py'
+      - 'tools/tests/test_vb6_sltg_typelib_audit.py'
       - 'tools/tests/test_vb6_vtable_callsite_audit.py'
       - 'tools/tests/test_vb6_stack_trace_audit.py'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-STACK-PROBE-COM-CALL-CHAIN-20261231.csv'
@@ -71,6 +73,8 @@ jobs:
           python -m py_compile tools/vb6_runtime_helper_abi_audit.py
           python -m py_compile tools/vb6_stack_trace_audit.py
           python -m py_compile tools/vb6_vtable_callsite_audit.py
+          python -m py_compile tools/vb6_sltg_typelib_audit.py
+          python -m py_compile tools/tests/test_vb6_sltg_typelib_audit.py
           python -m py_compile tools/tests/test_vb6_vtable_callsite_audit.py
           python -m py_compile tools/tests/test_vb6_stack_trace_audit.py
           python -m py_compile tools/tests/test_vb6_runtime_helper_abi_audit.py
@@ -92,6 +96,9 @@ jobs:
 
       - name: Run focused vtable callsite context audit tests
         run: python -m unittest tools.tests.test_vb6_vtable_callsite_audit -v
+
+      - name: Run focused SLTG TypeLib audit tests
+        run: python -m unittest tools.tests.test_vb6_sltg_typelib_audit -v
 
       - name: Audit runtime helper export epilogues and all inventoried callsites
         run: |
@@ -459,17 +466,44 @@ jobs:
               writer = csv.DictWriter(stream, fieldnames=fields)
               writer.writeheader()
               writer.writerows(matches)
+          unsupported_sltg = [item for item in skipped if "unsupported SLTG" in item["reason"]]
+          no_msft = [item for item in skipped if item["reason"] == "no MSFT TypeLib resource"]
           (out / "vtable-38c-summary.json").write_text(json.dumps({
               "candidate_binary_count": candidate_count,
               "parsed_msft_typelib_count": len(parsed),
-              "skipped_no_msft_typelib_count": len(skipped),
+              "no_msft_resource_count": len(no_msft),
+              "unsupported_sltg_typelib_count": len(unsupported_sltg),
+              "sltg_resources": report.get("sltg_resources", []),
               "vtable_offset_0x38c_member_count": len(matches),
               "vtable_offset_0x38c_members": matches,
               "parsed_binary_names": sorted(parsed_names),
               "skipped_binaries": skipped,
           }, indent=2) + "\n", encoding="utf-8")
-          print("COM binary candidates:", candidate_count, "MSFT TypeLibs:", len(parsed), "skipped:", len(skipped))
+          print("COM binary candidates:", candidate_count, "MSFT TypeLibs:", len(parsed), "no MSFT:", len(no_msft), "unsupported SLTG:", len(unsupported_sltg))
           print("vtable_offset 0x38C TypeLib members:", len(matches))
+          PY
+
+      - name: Decode extracted SLTG TypeLib resources with winedump (static)
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends wine64-tools
+          command -v winedump-stable
+          dpkg-query -W wine64-tools
+          sltg_dir="$RUNNER_TEMP/typelib-com-scan/sltg-resources"
+          sltg_count=$(find "$sltg_dir" -type f -name '*.sltg' | wc -l)
+          if [ "$sltg_count" -eq 0 ]; then
+            echo "No SLTG resources extracted."
+            exit 0
+          fi
+          python tools/vb6_sltg_typelib_audit.py --winedump winedump-stable --input-dir "$sltg_dir" --out-dir "$RUNNER_TEMP/typelib-com-scan/sltg-dumps"
+          python - "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtable-audit.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert len(report["inputs"]) == 2, report["inputs"]
+          assert all(item["exit_code"] == 0 for item in report["inputs"]), report["inputs"]
+          assert report["total_vtblpos_records"] > 0, report
+          print("SLTG resources decoded:", len(report["inputs"]), "vtblpos records:", report["total_vtblpos_records"], "0x38C matches:", report["total_offset_0x38c_matches"])
           PY
 
       - name: Upload parser inventory
