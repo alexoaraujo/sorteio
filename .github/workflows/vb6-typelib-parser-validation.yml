@@ -480,7 +480,19 @@ jobs:
               "skipped_binaries": skipped,
           }, indent=2) + "\n", encoding="utf-8")
           print("COM binary candidates:", candidate_count, "MSFT TypeLibs:", len(parsed), "no MSFT:", len(no_msft), "unsupported SLTG:", len(unsupported_sltg))
+          manifest = []
+          for item in parsed:
+              manifest.append({"binary_name":item["binary_name"],"path":item["path"],"file_size":item["file_size"],"sha256":item["sha256"],"status":"parsed_msft","reason":"","extracted_sltg_path":""})
+          for item in skipped:
+              manifest.append({"binary_name":item["binary_name"],"path":item["path"],"file_size":item.get("file_size",0),"sha256":item.get("sha256",""),"status":"skipped","reason":item["reason"],"extracted_sltg_path":item.get("extracted_path","")})
+          with (out / "candidate-binary-manifest.csv").open("w", newline="", encoding="utf-8") as stream:
+              writer = csv.DictWriter(stream, fieldnames=["binary_name","path","file_size","sha256","status","reason","extracted_sltg_path"])
+              writer.writeheader()
+              writer.writerows(manifest)
+          assert len(manifest) == candidate_count
+          assert all(len(row["sha256"]) == 64 for row in manifest), manifest
           print("vtable_offset 0x38C TypeLib members:", len(matches))
+          print("candidate hash manifest:", len(manifest), "entries")
           PY
 
       - name: Decode extracted SLTG TypeLib resources with winedump (static)
