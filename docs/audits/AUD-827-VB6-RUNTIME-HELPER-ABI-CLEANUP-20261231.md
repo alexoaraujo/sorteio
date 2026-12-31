@@ -71,17 +71,17 @@ O CSV de contexto contém 73 callsites distintos para os dois exports:
 | Helper | Callsites | Limpeza pelo callee | Limpeza pelo caller | Resultado |
 |---|---:|---:|---:|---|
 | `__vbaVarCat` | 20 | 12 bytes | 0 bytes imediatos observados | Callee-cleanup |
-| `__vbaLateIdCallLd` | 53 | 0 bytes | 16 bytes em 50 chamadas; 32 bytes em 3 | Caller-cleanup |
+| `__vbaLateIdCallLd` | 53 | 0 bytes | ajuste do caller após a chamada: 16 bytes em 50 casos; 32 bytes em 3 | Caller-adjustment observado |
 | **Total** | **73** | — | — | — |
 
-Os três callsites de `__vbaLateIdCallLd` com limpeza de 32 bytes são:
+Os três callsites de `__vbaLateIdCallLd` com ajuste posterior de 32 bytes são:
 - `00494017`;
 - `00494440`;
 - `0049A4EF`.
 
-Os outros 50 callsites desse helper registram `ADD ESP, 0x10`. A planilha integral, com uma linha por callsite, está em [AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv](../../decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv).
+Os outros 50 callsites desse helper registram `ADD ESP, 0x10`. A planilha integral, com uma linha por callsite e distinção entre limpeza pelo callee e ajuste pós-chamada pelo caller, está em [AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv](../../decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv). O detalhamento dos três casos de 32 bytes está em [AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.md](AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.md) e no CSV correspondente.
 
-A quantidade de bytes removidos não é, por si só, uma prova da semântica dos parâmetros formais, dos argumentos ocultos, do tipo Variant, da propriedade do retorno ou do receiver. Os 3 casos de 32 bytes ficam identificados para análise ABI específica, sem inferir oito parâmetros sem evidência adicional.
+O campo `post_call_stack_adjustment_bytes` registra o `ADD ESP` observado imediatamente após a chamada; não presume que todos esses bytes pertençam exclusivamente ao bloco formal de argumentos do helper. A análise ampliada AUD-828 mostrou que os três casos de 32 bytes intercalam chamadas a `__vbaCastObjVar` e `__vbaObjSet`, cujos próprios epílogos limpam 8 bytes cada. Portanto, não inferir oito parâmetros do LateId a partir de `ADD ESP, 0x20`. A semântica dos argumentos, dos valores ocultos, do tipo Variant, da propriedade do retorno ou do receiver continua pendente.
 
 ## 5. Ferramenta e validação automatizada
 
