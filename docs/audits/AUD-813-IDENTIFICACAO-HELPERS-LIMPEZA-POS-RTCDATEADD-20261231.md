@@ -82,3 +82,23 @@ A cadeia de chamadas após `rtcDateAdd` deixa de ter dois slots sem nome no nív
 - Nenhuma credencial reconstruída ou exposta.
 - Nenhum arquivo VB6 original alterado.
 - Nenhum merge realizado.
+
+
+## Addendum — reconciliação com a IAT integral e endereços vinculados (2026-12-31)
+
+A revisão do inventário integral AUD-300 identificou que os dois símbolos já constavam da tabela INT/IAT completa e que o executável contém ponteiros vinculados para a mesma imagem-base do runtime. O blob de `MSVBVM60.DLL` é o mesmo registrado em AUD-804 (`794c35890febf980e4d86402a72bb58d83139110`), portanto os endereços vinculados podem ser registrados como RVAs/VA para esse binário preservado:
+
+| IAT VA | Import | Runtime VA | Export RVA | Ordinal |
+|---|---|---:|---:|---|
+| `0040104C` | `__vbaFreeVarList` | `0x66100073` | `0x100073` | pendente de leitura direta do export table |
+| `004013AC` | `__vbaFreeObj` | `0x66024FD4` | `0x024FD4` | pendente de leitura direta do export table |
+
+A origem imediata dos endereços vinculados é a tabela integral IAT/INT documentada em AUD-300, seções 3 e 5. A identidade dos imports permanece confirmada pelo PE; o vínculo RVA/VA é corroborado pelo mesmo blob exato da DLL. Não atribuir ordinal sem extrair `AddressOfNameOrdinals` do export directory para o binário preservado.
+
+### Atualização do CSV contratual
+
+O CSV `DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv` recebeu duas linhas para os slots `0040104C` e `004013AC`. O campo `runtime_export_ordinal` foi deixado vazio de propósito; runtime VA, blob da DLL, blob/SHA-256 do executável e fonte da evidência foram preenchidos. A confirmação do nome não substitui a desmontagem dos entrypoints nem prova a semântica completa dos parâmetros.
+
+### Limite mantido
+
+A auditoria anterior não deve ser lida como se ordinal e RVA fossem ambos desconhecidos: os RVAs/VA estão agora reconciliados. Permanecem pendentes o ordinal exato e a análise do corpo dos dois exports. Nenhuma inferência de comportamento foi acrescentada.
