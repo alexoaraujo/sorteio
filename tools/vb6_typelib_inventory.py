@@ -108,6 +108,10 @@ def decode_type(raw: int, tdesc: bytes) -> str:
     if vt==27: return f"SAFEARRAY({VT.get(inner,hex(inner))})"
     return f"{VT.get(vt,hex(vt))}; union=0x{union:04X}; inner={inner}"
 
+def member_name_table_offset(mem: int, block_size: int, function_count: int, variable_count: int) -> int:
+    """Offset of the name-offset array after all function and variable MEMBERIDs."""
+    return mem + 4 + block_size + (function_count + variable_count) * 4
+
 def parse_msft(data: bytes) -> dict:
     if len(data)<0x54 or data[:4]!=b"MSFT": raise ValueError("cabeçalho MSFT inválido")
     flags=u32(data,0x14)
@@ -129,7 +133,7 @@ def parse_msft(data: bytes) -> dict:
     for idx,rel in enumerate(offsets):
         if rel+0x60>len(tseg):
             typeinfos.append({"index":idx,"parse_error":"TypeInfo header truncado"}); continue
-        mem=i32(tseg,rel+4); nfunc=u16(tseg,rel+0x18)
+        mem=i32(tseg,rel+4); nfunc=u16(tseg,rel+0x18); nvars=u16(tseg,rel+0x1a)
         guidpos=i32(tseg,rel+0x2c); flags=u32(tseg,rel+0x30)
         nameoff=i32(tseg,rel+0x34); cbvft=u16(tseg,rel+0x4e)
         type_name=read_name(nseg,nameoff)
@@ -159,7 +163,7 @@ def parse_msft(data: bytes) -> dict:
                     "invkind":(fk>>3)&15,"invkind_name":INVKIND.get((fk>>3)&15,"UNKNOWN"),
                     "params":params})
                 p+=length
-            mstart=mem+4+block; nstart=mstart+nfunc*4
+            mstart=mem+4+block; nstart=member_name_table_offset(mem,block,nfunc,nvars)
             for fi,m in enumerate(parsed):
                 if mstart+fi*4+4>len(data) or nstart+fi*4+4>len(data): break
                 memid=u32(data,mstart+fi*4); mnoff=i32(data,nstart+fi*4)
@@ -168,7 +172,8 @@ def parse_msft(data: bytes) -> dict:
                 members.append(m)
         typeinfos.append({"index":idx,"name":type_name,"iid":iid,
             "flags":f"0x{flags:08X}","function_count_declared":nfunc,
-            "function_count_parsed":len(members),"cbSizeVft":cbvft,"members":members})
+            "function_count_parsed":len(members),"variable_count_declared":nvars,
+            "cbSizeVft":cbvft,"members":members})
     return {"format":"MSFT","typeinfo_count":count,"typeinfos":typeinfos}
 
 def main():
