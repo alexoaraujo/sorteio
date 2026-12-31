@@ -65,10 +65,15 @@ class State:
 
 def parse_int(value: str) -> int | None:
     value = value.strip()
-    match = IMM_RE.fullmatch(value)
-    if not match:
+    if value.lower().startswith("0x"):
+        try:
+            return int(value, 16)
+        except ValueError:
+            return None
+    try:
+        return int(value, 10)
+    except ValueError:
         return None
-    return int(match.group(1), 16)
 
 
 def parse_listing(path: str) -> list[Insn]:
@@ -141,22 +146,23 @@ def build_cfg(instructions: list[Insn]) -> tuple[list[dict], dict[int, int]]:
         successors = []
         external_targets = []
         next_addr = next_address[last.address]
+        fallthrough_addr = next_addr if next_addr == last.address + last.size else None
         if last.mnemonic in CONDITIONAL_BRANCHES:
             target = branch_target(last)
             if target in address_to_block:
                 successors.append(address_to_block[target])
             elif target is not None:
                 external_targets.append(f"{target:08X}")
-            if next_addr in address_to_block:
-                successors.append(address_to_block[next_addr])
+            if fallthrough_addr in address_to_block:
+                successors.append(address_to_block[fallthrough_addr])
         elif last.mnemonic in UNCONDITIONAL_BRANCHES:
             target = branch_target(last)
             if target in address_to_block:
                 successors.append(address_to_block[target])
             elif target is not None:
                 external_targets.append(f"{target:08X}")
-        elif last.mnemonic not in TERMINATORS and next_addr in address_to_block:
-            successors.append(address_to_block[next_addr])
+        elif last.mnemonic not in TERMINATORS and fallthrough_addr in address_to_block:
+            successors.append(address_to_block[fallthrough_addr])
         successors = sorted(set(successors))
         block_rows.append({
             "block_id": index,
@@ -348,9 +354,8 @@ def analyze_listing(path: str, iat_map: dict[int, str]) -> tuple[dict, list[dict
             helper_counts[helper] += 1
         if VTABLE_RE.search(insn.operands):
             vtable_calls.append(f"{insn.address:08X}")
-        if not helper and not (branch_target(insn) == CHKSTK_THUNK_VA):
-            if helper is None:
-                unknown_callsites.add(f"{insn.address:08X}")
+        if helper not in KNOWN_CLEANUP and helper != "__vbaChkstk" and branch_target(insn) != CHKSTK_THUNK_VA:
+            unknown_callsites.add(f"{insn.address:08X}")
 
     block_output = []
     csv_rows = []
@@ -445,7 +450,7 @@ def main() -> int:
     report = {
         "format": "vb6-cfg-stack-audit-v1",
         "procedure_count": len(procedures),
-        "known_helper_cleanup_bytes": {name: value[0] for name, value in KNOWN_CLEANUP.items()},
+        "known_helper_cleanup_bytes": {**{name: value[0] for name, value in KNOWN_CLEANUP.items()}, "__vbaChkstk": "EAX-sized"},
         "audited_helper_names": sorted(AUDITED_HELPERS),
         "vtable_callsites_found": sorted(found_vtable),
         "vtable_callsites_missing": missing_vtable,
