@@ -157,3 +157,19 @@ A matriz confirmada foi incorporada aos projetos de reconstrução sem ativar CO
 - Python: `reconstruction/sorteio_python/src/sorteio_frame_4d0750/control_value_contracts.py`, dataclass imutável, lookup por VA e validação da cardinalidade/distribuição dos DISPIDs.
 - Testes Python: `reconstruction/sorteio_python/tests/test_control_value_contracts.py`, cobertura dos 15 VAs, 3 combos com DISPID 0x2E, 12 TDB com DISPID 0 e rejeição de VA desconhecida.
 - Workflow passou a compilar/testar os novos contratos Python e a construir o projeto C# em .NET 8. O resultado desse run de integração precisa ser lido antes de declarar build/test verde.
+
+
+## 10. CI integrada C#/Python e parser — resultado final
+
+Run GitHub Actions `52963329638`, commit `6201f2f157a935259014ba08c53d4e214e90126c`: completed/success, job `parser-tests` success.
+
+- Python control-value contract tests: 4/4 PASS.
+- Build C# .NET 8: `Build succeeded.`
+- PE import parser tests: 2/2 PASS.
+- TypeLib parser focused tests: 10/10 PASS.
+- Suite completa `tools/tests`: 27/27 PASS.
+- PE `Sorteio.exe`: 237 imports, os três IATs validados.
+- OCXs: 4 binários, 223 TypeInfos, 930 funções e 988 variáveis, contagens declaradas/extraídas aprovadas.
+- Artifact ID `18328563057`, 82.715 bytes.
+
+Houve um run intermediário `52963269693` que falhou por um erro no construtor das linhas da dataclass Python (o rótulo de tipo TypeLib estava ocupando o campo `member`). O construtor foi corrigido para preservar `member="Value"`; o run `52963329638` validou Python e C# integralmente.
