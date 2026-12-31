@@ -15,8 +15,9 @@ Consolidar inicialização, incremento e decremento do contador de rodadas do fo
 ### Form_Load — 004975C0
 
 - `0049819D–004981A0`: grava zero em `[arg_8+3Ah]`.
-- Depois obtém um controle pelo slot de formulário +308h e configura o rótulo de contagem durante a inicialização.
-- O documento de reconstrução identifica esse rótulo como `lblQt_Rodada`.
+- `004981B6–004981C1`: obtém o mesmo controle pelo slot de formulário +308h.
+- `004981CD–004981E1`: passa a referência de string `00418F58` ao setter do controle (+54h). O conteúdo textual apontado por essa referência não foi resolvido nesta etapa.
+- O documento de reconstrução identifica esse rótulo como `lblQt_Rodada`; ControlInfo confirma sua existência no formulário.
 
 ### cmdProcessar — 00494DD0
 
