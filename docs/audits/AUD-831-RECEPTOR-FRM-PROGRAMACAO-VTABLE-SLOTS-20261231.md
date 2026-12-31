@@ -63,14 +63,12 @@ Isso torna menos provável que \`+0x38C\` seja um método publicado nas TypeLibs
 - varredura TypeLib MSFT/SLTG e comparação dos offsets;
 - manifesto SHA-256 dos 31 candidatos.
 
-## 5. AUD-832 concluída; próxima etapa AUD-833
+## 5. AUD-832 e AUD-833 concluídas; próxima etapa AUD-834
 
-A AUD-832 classificou os 12 quadros \`+0x38C\` e a chamada adjacente \`+0x37C\`. Foram identificados oito quadros com stack probe e bloco de quatro DWORDs, quatro quadros sem probe, distribuição de pushes de 0/1/2/5 e três caminhos com três pushes pré-probe ligados aos ajustes finais de 32 bytes. Consulte \`docs/audits/AUD-832-VTABLE-CALLER-FRAMES-20261231.md\`.
+A AUD-832 classificou os 12 quadros \`+0x38C\` e a chamada adjacente \`+0x37C\`: oito quadros com stack probe e bloco de quatro DWORDs, quatro sem probe, e três caminhos com pushes pré-probe ligados aos ajustes finais de 32 bytes. Consulte \`docs/audits/AUD-832-VTABLE-CALLER-FRAMES-20261231.md\`.
 
-A AUD-833 deverá:
-1. Auditar os epílogos dos helpers adjacentes usados após as chamadas vtable, incluindo \`__vbaLateIdStAd\`.
-2. Determinar se o destino \`+0x38C\` limpa a reserva de 16 bytes ou deixa a liberação para o epílogo do caller.
-3. Rastrear ESP até os epílogos dos seis procedimentos, sem assumir uma assinatura única para todos os quadros.
-4. Identificar a semântica dos quatro DWORDs e do imediato \`0x8001000D\` somente com evidência.
+A AUD-833 verificou os epílogos de \`__vbaLateIdStAd\` (\`RET\`, 0 bytes), \`__vbaLateIdSt\` (\`RET 0x18\`, 24 bytes) e \`__vbaFreeObj\` (\`RET\`, 0 bytes), além de validar suas frequências nos seis procedimentos. Consulte \`docs/audits/AUD-833-ADJACENT-HELPER-ABI-20261231.md\`.
 
-**Status:** receptor e padrões de caller comprovados; assinatura, semântica do bloco e limpeza do destino vtable permanecem pendentes. AUD-829 continua aberto. Nenhum merge foi realizado.
+A AUD-834 deverá integrar os oito contratos de helper no rastreador ESP, resolver a reserva local de 16 bytes e identificar o contrato/limpeza do destino vtable \`+0x38C\`.
+
+**Status:** receptor e quadros de caller comprovados; assinatura, semântica do bloco e limpeza do destino vtable permanecem pendentes. AUD-829 continua aberto. Nenhum merge foi realizado.
