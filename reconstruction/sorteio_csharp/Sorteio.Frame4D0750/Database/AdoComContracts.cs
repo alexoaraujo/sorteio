@@ -28,10 +28,10 @@ public static class AdoComContracts
             "Open", 0xA0, 0x03FE, "method", 5,
             "ADO_25_RECEPTORES_V2; ADO_25_CALLS_PE_V2; ADO_25_VTABLE_INTEGRAL"),
         new("Recordset15", Guid.Parse("0000050E-0000-0010-8000-00AA006D2EA4"),
-            "Filter", 0xC0, 0x03F5, "property_put", 1,
+            "Filter", 0xC0, 0x0406, "property_put", 1,
             "ADO_25_RECEPTORES_V2; ADO_25_CALLS_PE_V2; ADO_25_VTABLE_INTEGRAL"),
         new("Recordset15", Guid.Parse("0000050E-0000-0010-8000-00AA006D2EA4"),
-            "EOF", 0x50, 0x03FA, "property_get", 0,
+            "EOF", 0x50, 0x03EE, "property_get", 0,
             "ADO_25_RECEPTORES_V2; ADO_25_CALLS_PE_V2; ADO_25_VTABLE_INTEGRAL")
     ];
 
