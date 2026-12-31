@@ -82,6 +82,8 @@ jobs:
           python -m py_compile tools/vb6_stack_trace_audit.py
           python -m py_compile tools/vb6_vtable_callsite_audit.py
           python -m py_compile tools/vb6_sltg_typelib_audit.py
+          python -m py_compile tools/vb6_internal_vtable_call_audit.py
+          python -m py_compile tools/tests/test_vb6_internal_vtable_call_audit.py
           python -m py_compile tools/tests/test_vb6_sltg_typelib_audit.py
           python -m py_compile tools/tests/test_vb6_vtable_callsite_audit.py
           python -m py_compile tools/tests/test_vb6_stack_trace_audit.py
