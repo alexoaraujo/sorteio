@@ -137,9 +137,9 @@ jobs:
       - name: Disassemble complete caller procedures for 32-byte LateId sites (static)
         run: |
           set -euo pipefail
-          objdump -D -Mintel --start-address=0x493D60 --stop-address=0x494A40 Sorteio/Sorteio.exe \\
+          objdump -D -Mintel --start-address=0x493D60 --stop-address=0x494A40 Sorteio/Sorteio.exe \
             > "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
-          objdump -D -Mintel --start-address=0x49A3F0 --stop-address=0x49A830 Sorteio/Sorteio.exe \\
+          objdump -D -Mintel --start-address=0x49A3F0 --stop-address=0x49A830 Sorteio/Sorteio.exe \
             > "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
           grep -Eiq '494017:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           grep -Eiq '494440:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
