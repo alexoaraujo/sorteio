@@ -380,7 +380,7 @@ jobs:
             --binary DataWidgets=Sorteio/ssdw3bo.ocx \
             --out "$RUNNER_TEMP/typelib-inventory"
           python - "$RUNNER_TEMP/typelib-inventory" <<'PY'
-          import json, pathlib, sys
+          import csv, json, pathlib, sys
           out = pathlib.Path(sys.argv[1])
           report = json.loads((out / "typelib-inventory.json").read_text(encoding="utf-8"))
           csv_path = out / "typelib-members.csv"
