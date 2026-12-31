@@ -242,6 +242,7 @@ def main():
     reports=[]
     skipped=[]
     sltg_resources=[]
+    unsupported_msft_resources=[]
     for spec in args.binary:
         if "=" not in spec: ap.error("--binary exige NAME=PATH")
         name,path_text=spec.split("=",1); path=Path(path_text)
@@ -255,9 +256,18 @@ def main():
                 continue
             raise ValueError(f"{name}: recurso MSFT/SLTG TypeLib não encontrado")
         for index,(tlb,resource_path,file_offset,size) in enumerate(msft_resources):
-            parsed=parse_msft(tlb)
             suffix=f"#MSFT-{index+1}" if len(msft_resources)>1 else ""
             meta={**base_meta,"resource_path":resource_path,"file_offset":file_offset,"size":size,"format":"MSFT"}
+            try:
+                parsed=parse_msft(tlb)
+            except ValueError as exc:
+                extracted=args.out/"unsupported-msft-resources"/(name+f"-MSFT-{index+1}.msft")
+                extracted.parent.mkdir(parents=True,exist_ok=True)
+                extracted.write_bytes(tlb)
+                unsupported_msft_resources.append({"binary_name":name,"resource_index":index+1,
+                    "source_path":str(path),"extracted_path":str(extracted),"file_size":len(raw),
+                    "sha256":digest,"resource_size":size,"resource":meta,"error":str(exc)})
+                continue
             reports.append({"binary_name":name+suffix,"container_name":name,"path":str(path),
                 "file_size":len(raw),"sha256":digest,"resource":meta,"typelib":parsed})
         extracted_paths=[]
@@ -299,7 +309,7 @@ def main():
             "resource":{"format":"raw MSFT TypeLib; not embedded in PE"},"typelib":parsed})
     result={"schema":"vb6-static-msft-typelib-inventory-v1",
             "safety":"bytes-only; no module loading, COM activation, registration or execution",
-            "binaries":reports,"skipped_binaries":skipped,"sltg_resources":sltg_resources,"candidate_binary_count":len(args.binary)+len(args.typelib)}
+            "binaries":reports,"skipped_binaries":skipped,"sltg_resources":sltg_resources,"unsupported_msft_resources":unsupported_msft_resources,"candidate_binary_count":len(args.binary)+len(args.typelib)}
     args.out.mkdir(parents=True,exist_ok=True)
     (args.out/"typelib-inventory.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (args.out/"typelib-members.csv").open("w",newline="",encoding="utf-8-sig") as f:
