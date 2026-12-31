@@ -105,3 +105,8 @@ Testes unitários em `tools/tests/test_vb6_runtime_helper_abi_audit.py` cobrem c
 - Nenhuma conclusão foi feita sobre semântica completa dos argumentos, retorno, ownership de BSTR/VARIANT ou comportamento em runtime.
 
 **Decisão AUD-827:** a convenção de limpeza está fechada para os callsites inventariados: `__vbaVarCat` é callee-cleanup de 12 bytes; `__vbaLateIdCallLd` é caller-cleanup, com 16 ou 32 bytes conforme o callsite. A interpretação ABI dos argumentos e a semântica dos helpers continuam parcialmente pendentes.
+
+
+## Extensão de escopo posterior — AUD-833
+
+A auditoria ABI foi ampliada após a conclusão do escopo original AUD-827. O verificador atual cobre oito exports: os cinco helpers inicialmente documentados e, adicionalmente, `__vbaLateIdStAd`, `__vbaLateIdSt` e `__vbaFreeObj`. Os três contratos adicionais e suas frequências nos seis procedimentos estão documentados em [AUD-833](AUD-833-ADJACENT-HELPER-ABI-20261231.md). A extensão não altera os resultados históricos dos 73 callsites da AUD-827.
