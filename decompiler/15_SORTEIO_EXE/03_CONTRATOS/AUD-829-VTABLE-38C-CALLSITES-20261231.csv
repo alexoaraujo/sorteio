@@ -1,13 +1,13 @@
-callsite_va,vtable_base_register,vtable_offset,preceding_12_instruction_push_count,first_following_add_esp_va,is_one_of_three_32byte_lateid_paths,associated_chkstk_probe_va,final_lateid_call_va,final_add_esp_va,final_add_esp_bytes,interpretation
-00493E1A,ECX,0x38C,4,00493E36,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
-00493E50,EAX,0x38C,5,00493E6C,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
-00493EC8,ECX,0x38C,3,00493EE0,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
-00493EFC,EDX,0x38C,3,,no,,,,,vtable call candidate; no ADD ESP in the next 12 decoded instructions
-00493FE1,EAX,0x38C,6,00493FFD,yes,00493FA1,00494017,0049401D,32,target path; vtable cleanup remains unknown
-0049440A,EAX,0x38C,6,00494426,yes,004943CA,00494440,00494446,32,target path; vtable cleanup remains unknown
-0049501E,EDX,0x38C,3,00495036,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
-004964CF,EDX,0x38C,3,004964E7,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
-0049714A,ECX,0x38C,3,00497162,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
-0049A4B9,ECX,0x38C,6,0049A4D5,yes,0049A482,0049A4EF,0049A4F5,32,target path; vtable cleanup remains unknown
-0049DD40,EDX,0x38C,3,0049DD58,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
-0049E90B,EDX,0x38C,2,,no,,,,,vtable call candidate; no ADD ESP in the next 12 decoded instructions
+callsite_va,vtable_base_register,vtable_base_source,vtable_offset,preceding_12_instruction_push_count,first_following_add_esp_va,is_one_of_three_32byte_lateid_paths,associated_chkstk_probe_va,final_lateid_call_va,final_add_esp_va,final_add_esp_bytes,interpretation
+00493E1A,ECX,[EBP+0x8],0x38C,4,00493E36,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
+00493E50,EAX,[EBP+0x8],0x38C,5,00493E6C,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
+00493EC8,ECX,[EBP+0x8],0x38C,3,00493EE0,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
+00493EFC,EDX,[EBP+0x8],0x38C,3,,no,,,,,vtable call candidate; no ADD ESP in the next 12 decoded instructions
+00493FE1,EAX,[EBP+0x8],0x38C,6,00493FFD,yes,00493FA1,00494017,0049401D,32,target path; vtable cleanup remains unknown
+0049440A,EAX,[EBP+0x8],0x38C,6,00494426,yes,004943CA,00494440,00494446,32,target path; vtable cleanup remains unknown
+0049501E,EDX,[EBP+0x8],0x38C,3,00495036,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
+004964CF,EDX,[EBP+0x8],0x38C,3,004964E7,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
+0049714A,ECX,[EBP+0x8],0x38C,3,00497162,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
+0049A4B9,ECX,[EBP+0x8],0x38C,6,0049A4D5,yes,0049A482,0049A4EF,0049A4F5,32,target path; vtable cleanup remains unknown
+0049DD40,EDX,[EBP+0x8],0x38C,3,0049DD58,no,,,,,vtable call candidate; preceding push count is only a 12-instruction window
+0049E90B,EDX,[EBP+0x8],0x38C,2,,no,,,,,vtable call candidate; no ADD ESP in the next 12 decoded instructions
