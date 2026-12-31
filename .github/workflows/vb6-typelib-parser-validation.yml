@@ -21,6 +21,7 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-STACK-PROBE-COM-CALL-CHAIN-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-SLTG-VTABLE-RECORDS-20261231.csv'
       - 'tools/tests/test_vb6_runtime_helper_abi_audit.py'
       - 'docs/audits/AUD-827-VB6-RUNTIME-HELPER-ABI-CLEANUP-20261231.md'
       - 'docs/audits/AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.md'
@@ -540,6 +541,23 @@ jobs:
           assert by_name["gtdate32.ocx.sltg"]["typeinfo_count"] == 39
           assert by_name["gtdate32.ocx.sltg"]["vtblpos_records"] == 0
           print("SLTG resources decoded:", len(report["inputs"]), "vtblpos records:", report["total_vtblpos_records"], "0x38C matches:", report["total_offset_0x38c_matches"])
+          PY
+
+      - name: Verify committed SLTG vtblpos ledger
+        run: |
+          set -euo pipefail
+          python - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-SLTG-VTABLE-RECORDS-20261231.csv" "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtblpos-records.csv" "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtable-audit.json" <<'PY'
+          import csv, json, pathlib, sys
+          committed = list(csv.DictReader(pathlib.Path(sys.argv[1]).open(newline="", encoding="utf-8")))
+          generated = list(csv.DictReader(pathlib.Path(sys.argv[2]).open(newline="", encoding="utf-8")))
+          report = json.loads(pathlib.Path(sys.argv[3]).read_text(encoding="utf-8"))
+          generated = [row for row in generated if pathlib.Path(row["source"]).name == "OLEPRO32.DLL.sltg"]
+          assert len(committed) == 37 and len(generated) == 37
+          left = [(row["winedump_line_number"], row["vtblpos_hex"], row["is_0x38c_match"].lower()) for row in committed]
+          right = [(row["line_number"], row["vtblpos_hex"], str(row["is_0x38c"]).lower()) for row in generated]
+          assert left == right, (left, right)
+          assert report["total_offset_0x38c_matches"] == 0
+          print("SLTG ledger matches all 37 decoded OLEPRO32 vtblpos records")
           PY
 
       - name: Upload parser inventory
