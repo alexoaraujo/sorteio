@@ -69,3 +69,22 @@ A frase de AUD-809 que caracteriza o segundo DWORD como “sem consumidor compro
 ## Salvaguardas
 
 Análise estática apenas. Nenhum executável ou DLL foi carregado/executado. Nenhuma ativação COM, conexão/escrita em banco ou reconstrução de algoritmo de credenciais. Originais preservados; nenhum merge realizado. Nenhuma alteração semântica em C# ou Python.
+
+
+## 6. Resolução adicional dos slots IAT adjacentes (artefato PE)
+
+Foi recuperado o artefato do workflow de inventário PE, run 52968309270, artifact 18331053121, e inspecionado pe-import-inventory/imports.json. O arquivo registra o executável PE32 com image base 0x400000. As entradas pertinentes são:
+
+| IAT VA | IAT RVA | Import MSVBVM60.DLL | Estado |
+|---|---:|---|---|
+| 004010A0 | 0x10A0 | ordinal 661, sem nome no lookup | ordinal confirmado; símbolo pendente |
+| 00401204 | 0x1204 | __vbaVarAnd | nome confirmado |
+| 00401278 | 0x1278 | __vbaDateVar | nome confirmado |
+| 004012D4 | 0x12D4 | __vbaR8Var | nome confirmado |
+| 004012F0 | 0x12F0 | __vbaVarCmpEq | nome confirmado |
+
+Assim, a chamada em 0049634A é __vbaDateVar, não um slot desconhecido. A chamada imediatamente anterior em 00496340 permanece identificada apenas como ordinal 661; não atribuir nome por semelhança de endereço ou assinatura.
+
+A sequência reforça a conclusão física de AUD-810: o DWORD remanescente de [ebp-0xCC] permanece na pilha durante a preparação da chamada 00496340. A identificação do slot seguinte como __vbaDateVar não prova, por si só, como esse helper recebe ou consome os argumentos, porque a limpeza e o fluxo completo após 00496340 ainda precisam ser reconciliados.
+
+Proveniência do artefato: workflow run 52968309270 / artifact 18331053121; inventário PE corresponde ao executável SHA-256 73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3. Nenhum binário foi executado.
