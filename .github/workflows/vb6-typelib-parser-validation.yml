@@ -548,8 +548,8 @@ jobs:
               extracted = ("sltg-resources/" + pathlib.Path(sltg_by_container[container_name][0]["extracted_path"]).name) if container_name in sltg_by_container else ""
               unsupported = unsupported_msft_by_container.get(container_name, [])
               unsupported_path = ("unsupported-msft-resources/" + pathlib.Path(unsupported[0]["extracted_path"]).name) if unsupported else ""
-              status = "parsed_msft_with_unparsed_resource" if unsupported else "parsed_msft"
-              reason = f"{len(unsupported)} additional MSFT-signature resource(s) preserved for winedump" if unsupported else ""
+              status = "parsed_msft_with_winedump_fallback" if unsupported else "parsed_msft"
+              reason = f"{len(unsupported)} additional MSFT-signature resource(s) decoded by winedump fallback" if unsupported else ""
               manifest.append({"binary_name":container_name,"path":item["path"],"file_size":item["file_size"],"sha256":item["sha256"],"status":status,"reason":reason,"extracted_sltg_path":extracted,"extracted_unsupported_msft_path":unsupported_path})
           for item in skipped:
               extracted = ("sltg-resources/" + pathlib.Path(item["extracted_path"]).name) if item.get("extracted_path") else ""
