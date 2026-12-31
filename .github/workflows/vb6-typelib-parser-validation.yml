@@ -297,11 +297,11 @@ jobs:
       - name: Generate AUD-829 static ESP trace ledger (no execution)
         run: |
           set -euo pipefail
-          python tools/vb6_stack_trace_audit.py \\
-            --imports "$RUNNER_TEMP/pe-import-inventory/imports.json" \\
-            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm" \\
-            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm" \\
-            --out-csv "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.csv" \\
+          python tools/vb6_stack_trace_audit.py \
+            --imports "$RUNNER_TEMP/pe-import-inventory/imports.json" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm" \
+            --out-csv "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.csv" \
             --out-json "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.json"
           python - "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.csv" "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.json" <<'PY'
           import csv, json, pathlib, sys
