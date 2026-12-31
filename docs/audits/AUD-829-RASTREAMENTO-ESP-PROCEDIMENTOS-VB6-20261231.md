@@ -167,7 +167,7 @@ A execução [53055641459](https://github.com/alexoaraujo/sorteio/actions/runs/5
 | \`grd_UnknownEvent_14\` | 170 | 2 | 1 | 29 |
 | \`Proc_10_16_49BB10\` | 927 | 29 | 1 | 192 |
 | \`Proc_10_17_49E0A0\` | 327 | 23 | 2 | 45 |
-| **Total** | **3.080** | **104** | **13** | **567** |
+| **Total** | **3.080** | **104** | **13** | **555** |
 
 Os efeitos de \`__vbaLateIdStAd\` (0 bytes), \`__vbaLateIdSt\` (24 bytes) e \`__vbaFreeObj\` (0 bytes) estão incluídos e validados. O acumulado linear de ESP no fim de cada listagem **não é ESP de execução**: os desvios, loops, exceções e junções não são simulados. Os 567 calls sem ABI conhecida continuam explicitamente desconhecidos; as 13 chamadas vtable foram localizadas, mas a limpeza do destino \`+0x38C\` permanece não comprovada.
 
