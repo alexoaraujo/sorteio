@@ -23,6 +23,7 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-STACK-PROBE-COM-CALL-CHAIN-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-832-VTABLE-38C-ARGUMENT-FRAMES-20261231.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-833-ADJACENT-HELPER-ABI-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-SLTG-VTABLE-RECORDS-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-MSVBVM60-VTABLE-SUMMARY-20261231.csv'
@@ -273,6 +274,44 @@ jobs:
           assert by_site["0049440A"]["pre_probe_push_values"] == "0x0;0x15;0x41c588"
           assert by_site["0049A4B9"]["pre_probe_push_values"] == "0x0;0x8;0x41c588"
           print("AUD-832 caller-frame invariants validated")
+          PY
+
+      - name: Verify AUD-833 helper ABI and callsite counts
+        run: |
+          set -euo pipefail
+          python - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-833-ADJACENT-HELPER-ABI-20261231.csv" \
+            "$RUNNER_TEMP/runtime-helper-abi/AUD-827-summary.json" \
+            "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv" \
+            "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-all-vtable-calls.asm" <<'PY'
+          import csv, json, pathlib, re, sys
+          ledger = list(csv.DictReader(pathlib.Path(sys.argv[1]).open(newline="", encoding="utf-8")))
+          audit = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
+          iat_rows = list(csv.DictReader(pathlib.Path(sys.argv[3]).open(newline="", encoding="utf-8-sig")))
+          exports = audit["export_abi_inventory"]
+          lines = pathlib.Path(sys.argv[4]).read_text(encoding="utf-8", errors="replace").splitlines()
+          ranges = [(0x493D60,0x494A40),(0x494DD0,0x496850),(0x496850,0x4975C0),(0x49A3F0,0x49A830),(0x49BB10,0x49E0A0),(0x49E0A0,0x49EC60)]
+          for row in ledger:
+              helper = row["helper"]
+              item = exports[helper]
+              assert int(row["ordinal"]) == item["ordinal"]
+              assert int(row["rva"],16) == item["rva"]
+              assert int(row["va"],16) == item["va"]
+              assert int(row["epilogue_offset"],16) == item["epilogue_offset"]
+              assert row["epilogue_hex"] == item["epilogue_hex"]
+              assert int(row["callee_cleanup_bytes"]) == item["callee_cleanup_bytes"]
+              assert row["epilogue_text"] == item["epilogue"]
+              iat = [x for x in iat_rows if x["iat_va"].upper() == row["iat_va"].replace("0x","").upper()]
+              assert len(iat) == 1 and iat[0]["import_name"] == helper
+              assert int(iat[0]["runtime_export_va"],16) == item["va"]
+              slot = int(row["iat_va"],16)
+              pattern = re.compile(r"call\s+DWORD PTR ds:0x" + format(slot,"x") + r"\b", re.I)
+              count = 0
+              for line in lines:
+                  match = re.match(r"\s*([0-9a-fA-F]+):", line)
+                  if match and any(lo <= int(match.group(1),16) < hi for lo,hi in ranges) and pattern.search(line):
+                      count += 1
+              assert count == int(row["call_count_in_six_procedures"]), (helper,count,row)
+          print("AUD-833 helper epilogues and six-procedure call counts match", {x["helper"]:x["call_count_in_six_procedures"] for x in ledger})
           PY
 
       - name: Verify committed AUD-832 argument-frame ledger
