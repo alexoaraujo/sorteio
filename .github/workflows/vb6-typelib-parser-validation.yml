@@ -79,13 +79,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pe-import-inventory"
           python tools/vb6_pe_import_inventory.py Sorteio/Sorteio.exe \
             --out "$RUNNER_TEMP/pe-import-inventory/imports.json" \
-            --lookup 0x4010FC --lookup 0x4011D4 --lookup 0x40126C
+            --lookup 0x4010FC --lookup 0x4011D4 --lookup 0x40126C --lookup 0x40116C
           python - "$RUNNER_TEMP/pe-import-inventory/imports.json" <<'PY'
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert report["input"]["size"] == 909312
           found={x["iat_va"]:x for x in report["lookup"]}
-          expected={0x4010FC:"__vbaObjSet",0x4011D4:"__vbaLateIdCallLd",0x40126C:"__vbaVarCat"}
+          expected={0x4010FC:"__vbaObjSet",0x4011D4:"__vbaLateIdCallLd",0x40126C:"__vbaVarCat",0x40116C:"__vbaChkstk"}
           assert not report["lookup_missing"], report["lookup_missing"]
           for va,name in expected.items():
               assert found[va]["dll"].upper()=="MSVBVM60.DLL"
