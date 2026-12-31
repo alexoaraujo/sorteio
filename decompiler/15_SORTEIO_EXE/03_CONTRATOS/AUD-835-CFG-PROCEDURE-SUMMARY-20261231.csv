@@ -1,0 +1,7 @@
+procedure_name,listing_file,basic_blocks,edges,join_blocks,loop_backedges,reachable_blocks,unreachable_blocks,stack_conflict_blocks,unknown_callsites,vtable_calls
+cmdChecaInconsistencia_UnknownEvent_9,caller-cmdChecaInconsistencia.asm,50,61,6,1,28,22,26,67,6
+cmdProcessar_UnknownEvent_9,caller-cmdProcessar.asm,84,107,18,0,58,26,55,134,2
+cmdVisualizar_UnknownEvent_9,caller-cmdVisualizar.asm,27,29,1,0,9,18,4,89,1
+grd_UnknownEvent_14,caller-grd-UnknownEvent-14.asm,22,25,1,0,6,16,3,29,1
+Proc_10_16_49BB10,caller-Proc_10_16.asm,205,270,57,3,185,20,182,191,1
+Proc_10_17_49E0A0,caller-Proc_10_17.asm,20,21,0,0,3,17,0,45,2
