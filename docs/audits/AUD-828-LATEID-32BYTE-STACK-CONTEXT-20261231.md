@@ -21,6 +21,8 @@ O inventário de imports do executável identifica os seguintes IATs:
 
 A desmontagem foi realizada sobre `Sorteio/MSVBVM60.DLL` como PE32 x86, sem carregar ou executar a DLL.
 
+O wrapper exportado `__vbaLateIdCallLd` lê os slots `[ebp+08h]`, `[ebp+0Ch]`, `[ebp+10h]` e `[ebp+14h]`, e calcula `lea eax, [ebp+18h]` antes de chamar o helper interno. Isso é compatível com quatro slots fixos seguidos por um vetor/cauda de argumentos na pilha. Portanto, os ajustes de 16 e 32 bytes podem refletir caudas de tamanhos diferentes; essa interpretação ainda não está provada, porque os três casos de 32 bytes também têm estado de pilha pendente proveniente das chamadas anteriores.
+
 ## 3. Procedimentos chamadores e sequências observadas
 
 A associação foi obtida cruzando os endereços com os intervalos `procedure_start_va` / `procedure_end_exclusive_va` já inventariados em `DE_FREEVARLIST_CALLSITES_PROCEDURES.csv` (blob `a54d5efbcd848d8ff5e11018ab7f0db3e2415294`). Os três callsites pertencem a dois procedimentos:
