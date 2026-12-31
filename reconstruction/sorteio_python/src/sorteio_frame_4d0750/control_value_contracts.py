@@ -33,7 +33,9 @@ _CONTROL_VALUE_ROWS = (
     ("00496304","txtIntervalo",0x380,"TDBNumber","ITDBNumber","49CBFCC1-1337-11D2-9BBF-00A024695830",0x00,"FUNCTION/PROPERTYGET"),
 )
 
-CONTROL_VALUE_CONTRACTS = tuple(ControlValueContract(*row) for row in _CONTROL_VALUE_ROWS)
+CONTROL_VALUE_CONTRACTS = tuple(
+    ControlValueContract(*row[:7], "Value", row[7]) for row in _CONTROL_VALUE_ROWS
+)
 _BY_CALLSITE = {item.callsite_va: item for item in CONTROL_VALUE_CONTRACTS}
 
 def get_control_value_contract(callsite_va: str) -> ControlValueContract:
