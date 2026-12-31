@@ -155,10 +155,12 @@ def parse_msft(data: bytes) -> dict:
         members=[]
         if mem>=0 and mem+4<=len(data):
             block=u32(data,mem); p=mem+4; parsed=[]
+            block_end=mem+4+block
+            checked_slice(data,mem,4+block,"bloco de funções/variáveis")
             for fi in range(min(nfunc,4096)):
-                if p+24>len(data): break
+                if p+24>block_end: break
                 info=u32(data,p); length=info&0xffff
-                if length<24 or p+length>len(data): break
+                if length<24 or p+length>block_end: break
                 ret=u32(data,p+4); vto=u16(data,p+12)&0xfffe
                 fk=u32(data,p+16); nargs=u16(data,p+20)
                 if nargs>256: break
@@ -179,9 +181,10 @@ def parse_msft(data: bytes) -> dict:
                 p+=length
             parsed_vars=[]
             for vi in range(min(nvars,4096)):
-                if p+20>len(data): break
+                if p+20>block_end: break
                 try: var_record=parse_var_record(data,p,dseg)
                 except ValueError: break
+                if p+var_record["record_size"]>block_end: break
                 parsed_vars.append(var_record)
                 p+=var_record["record_size"]
             mstart=mem+4+block; nstart=member_name_table_offset(mem,block,nfunc,nvars)
