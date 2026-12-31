@@ -11,6 +11,9 @@ on:
       - 'tools/vb6_pe_import_inventory.py'
       - 'tools/tests/test_vb6_pe_import_inventory.py'
       - 'Sorteio/Sorteio.exe'
+      - 'reconstruction/sorteio_csharp/Sorteio.Frame4D0750/Interop/**'
+      - 'reconstruction/sorteio_python/src/sorteio_frame_4d0750/control_value_contracts.py'
+      - 'reconstruction/sorteio_python/tests/test_control_value_contracts.py'
       - 'tools/tests/test_vb6_typelib_inventory.py'
       - 'tools/tests/**'
       - 'tools/README-vb6-typelib-inventory.md'
@@ -47,6 +50,22 @@ jobs:
 
       - name: Run focused PE import parser tests
         run: python -m unittest tools.tests.test_vb6_pe_import_inventory -v
+
+      - name: Validate Python control-value contracts
+        env:
+          PYTHONPATH: reconstruction/sorteio_python/src
+        run: |
+          python -m py_compile reconstruction/sorteio_python/src/sorteio_frame_4d0750/control_value_contracts.py
+          python -m py_compile reconstruction/sorteio_python/tests/test_control_value_contracts.py
+          python -m unittest discover -s reconstruction/sorteio_python/tests -p 'test_control_value_contracts.py' -v
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build C# reconstruction project
+        run: dotnet build reconstruction/sorteio_csharp/Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release
 
       - name: Run focused TypeLib parser tests
         run: python -m unittest tools.tests.test_vb6_typelib_inventory -v
