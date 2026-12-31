@@ -13,9 +13,9 @@ if (args.Length == 1 && args[0] == "--self-test")
         AdoComContracts.Get("Recordset15", "Open") is not
             { VtableSlot: 0xA0, ArgumentCount: 5 } ||
         AdoComContracts.Get("Recordset15", "Filter") is not
-            { VtableSlot: 0xC0, Invocation: "property_put" } ||
+            { VtableSlot: 0xC0, DispId: 0x0406, Invocation: "property_put" } ||
         AdoComContracts.Get("Recordset15", "EOF") is not
-            { VtableSlot: 0x50, Invocation: "property_get" })
+            { VtableSlot: 0x50, DispId: 0x03EE, Invocation: "property_get" })
         throw new InvalidOperationException("Falha no catálogo estático de membros ADO.");
 
     var cases = new (uint Value, Frame40750Branch Expected)[]
