@@ -50,15 +50,10 @@ O artefato detalhado contém \`AUD-829-ESP-STACK-TRACE-20261231.csv\` e \`AUD-82
 
 ## 5. Validação
 
-A execução [GitHub Actions 53055310853](https://github.com/alexoaraujo/sorteio/actions/runs/53055310853) concluiu com sucesso, validando a análise dos seis procedimentos, os 13 callsites vtable, as oito convenções de helper, os testes Python/.NET, a varredura TypeLib e os hashes dos 31 candidatos. A execução [53055641459](https://github.com/alexoaraujo/sorteio/actions/runs/53055641459) também concluiu com sucesso e validou a igualdade do CSV-resumo versionado com o JSON gerado. O artefato `18367616677` contém os ledgers e disassemblies usados nessa validação.
+A execução [GitHub Actions 53055310853](https://github.com/alexoaraujo/sorteio/actions/runs/53055310853) concluiu com sucesso, validando a análise dos seis procedimentos, os 13 callsites vtable, as oito convenções de helper, os testes Python/.NET, a varredura TypeLib e os hashes dos 31 candidatos. A execução [53055641459](https://github.com/alexoaraujo/sorteio/actions/runs/53055641459) também concluiu com sucesso e validou a igualdade do CSV-resumo versionado com o JSON gerado. O artefato `18367616677` contém os ledgers e disassemblies usados nessa validação. A execução [53056873906](https://github.com/alexoaraujo/sorteio/actions/runs/53056873906) validou também a análise CFG AUD-835 e o resumo por procedimento; artefato `18367177956`.
 
-## 6. Próxima etapa — AUD-835 (CFG e estados de pilha)
+## 6. AUD-835 concluída; próxima etapa AUD-836
 
-1. Construir blocos básicos a partir dos alvos de desvios e fall-throughs.
-2. Construir arestas condicionais, incondicionais, retornos e caminhos de exceção identificáveis.
-3. Propagar estados de pilha por bloco, separando efeitos constantes, efeitos simbólicos de chamadas desconhecidas e estados incompatíveis em junções.
-4. Tratar loops por ponto fixo/widening, sem transformar divergência em um saldo inventado.
-5. Reavaliar os três caminhos de 32 bytes e os 13 callsites vtable com os efeitos conhecidos de oito helpers.
-6. Manter o ABI do destino \`+0x38C\` como desconhecido até obter contrato ou evidência do callee.
+A AUD-835 construiu CFG direto e propagou estados conservadores de ESP nos seis procedimentos: 408 blocos, 513 arestas, 83 junções, 4 backedges, 270 blocos com divergência de estado conhecido e 119 blocos sem alcançabilidade por arestas diretas. A análise não resolve saltos indiretos nem arestas SEH. Consulte \`docs/audits/AUD-835-CFG-STACK-DATAFLOW-20261231.md\`.
 
-**Status:** seis procedimentos e 13 chamadas vtable mapeados; oito contratos de helper integrados; rastreamento linear concluído. A análise CFG e o saldo de ESP por caminho continuam pendentes. Nenhum merge automático foi realizado.
+A AUD-836 deverá resolver destinos indiretos e metadados de vtable, adicionar arestas SEH comprováveis, ampliar a ABI dos 555 callsites ainda desconhecidos e reavaliar as junções com estado divergente. A limpeza de \`+0x38C\` permanece pendente.
