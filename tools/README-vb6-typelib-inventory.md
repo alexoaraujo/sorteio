@@ -16,6 +16,8 @@ Saídas:
 
 `function_count_parsed` e `variable_count_parsed` devem ser comparados com as respectivas contagens declaradas. Diferenças exigem revisão do layout/versão MSFT antes de usar os resultados. Tipos definidos pelo usuário, aliases, parâmetros opcionais e flags são representações estruturais; não equivalem a uma assinatura VB6 confirmada.
 
+Recursos TypeLib em formato SLTG são extraídos sem execução e preservados em `sltg-resources/`. O workflow os decodifica com `winedump-stable` (pacote Ubuntu `wine64-tools`) para registrar TypeInfo, membros e campos `vtblpos`; falhas do decodificador permanecem explícitas no artefato. A saída é evidência estrutural, não prova de identidade de interface em runtime.
+
 ## Testes
 
 ```powershell
