@@ -185,6 +185,9 @@ jobs:
               assert row["chkstk_eax_size"]=="0x10" and row["stack_probe_request_bytes"]=="16"
               assert row["chkstk_thunk_va"]=="0x0040C690" and row["chkstk_iat_va"]=="0x0040116C"
               assert row["chkstk_export_va"]=="0x660F576A"
+              assert row["chkstk_ret_va"]=="0x660F57C0" and row["chkstk_epilogue_hex"]=="5F 59 C3"
+              assert row["chkstk_callee_cleanup_bytes"]=="0"
+              assert row["chkstk_stack_allocation_effect"]=="ESP decreases by EAX; caller arguments remain"
           if row["callsite_va"] in {"00494017","00494440"}:
               assert row["caller_procedure"]=="frmProgramacao.frm cmdChecaInconsistencia_UnknownEvent_9"
               assert row["procedure_start_va"]=="00493D60" and row["procedure_end_exclusive_va"]=="00494A40"
