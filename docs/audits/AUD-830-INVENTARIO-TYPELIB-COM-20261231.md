@@ -33,14 +33,15 @@ Os 16 recursos MSFT aceitos pelo parser local incluem o primeiro recurso de \`MS
 Os dois recursos SLTG identificados são:
 - \`OLEPRO32.DLL\`: 32 TypeInfos e 37 campos \`vtblpos\`; o maior offset decodificado é \`0x60\`, sem correspondência com \`0x38C\`.
 - \`gtdate32.ocx\`: 39 TypeInfos (17 enums, 18 módulos, uma interface, duas dispatch interfaces e uma coclass); o dump não emite registros \`vtblpos\`. Portanto, esse resultado não é tratado como prova de que todos os membros de sua interface estejam descritos em formato vtable.
-- \`MSVBVM60.DLL\`, segundo recurso MSFT: 29 TypeInfos e 238 campos \`VtableOffset\`; o maior offset é \`0x68\`. Nenhum dos campos corresponde a \`0x38C\`.
+
+O fallback MSFT do runtime VB6 foi decodificado separadamente: \`MSVBVM60.DLL\`, segundo recurso, com 29 TypeInfos e 238 campos \`VtableOffset\`; o maior offset é \`0x68\`. Nenhum dos campos corresponde a \`0x38C\`.
 
 ## 3. Artefatos versionados
 
 - \`decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv\`: manifesto dos 31 candidatos, tamanhos, status e SHA-256.
 - \`decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-SLTG-VTABLE-RECORDS-20261231.csv\`: 37 registros \`vtblpos\` extraídos de \`OLEPRO32.DLL\`.
 - \`tools/vb6_typelib_inventory.py\`: suporte a varredura ampla, classificação de recursos sem TypeLib e extração SLTG.
-- \`tools/vb6_sltg_typelib_audit.py\`: decodificação estrutural SLTG com winedump e inventário dos offsets.
+- \`tools/vb6_sltg_typelib_audit.py\`: decodificação estrutural SLTG e fallback MSFT com winedump e inventário dos offsets.
 - Testes em \`tools/tests/test_vb6_typelib_inventory.py\` e \`tools/tests/test_vb6_sltg_typelib_audit.py\`.
 - O artefato Actions \`18366340483\` (run \`53051901712\`) contém os dumps completos, JSONs, CSVs e manifesto SHA-256. A CI comparou os 31 hashes e tamanhos com o manifesto versionado, os 37 registros SLTG com o CSV versionado e o resumo dos 238 offsets MSFT com o CSV versionado; todas as verificações passaram.
 
