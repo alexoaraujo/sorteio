@@ -74,7 +74,7 @@ class RuntimeHelperAbiAuditTests(unittest.TestCase):
         varcat = [row for row in audited if row["helper"] == "__vbaVarCat"]
         lateid = [row for row in audited if row["helper"] == "__vbaLateIdCallLd"]
         self.assertEqual({row["cleanup_owner"] for row in varcat}, {"callee"})
-        self.assertEqual({row["stack_cleanup_bytes"] for row in varcat}, {12})
+        self.assertEqual({row["observed_stack_adjustment_bytes"] for row in varcat}, {12})
         self.assertEqual({row["cleanup_owner"] for row in lateid}, {"caller"})
         self.assertEqual(sum(row["stack_cleanup_bytes"] == 16 for row in lateid), 50)
         self.assertEqual(sum(row["stack_cleanup_bytes"] == 32 for row in lateid), 3)
@@ -107,7 +107,7 @@ class RuntimeHelperAbiAuditTests(unittest.TestCase):
         audited = build_audit_rows(fixture_callsites(), fixture_exports())
         result = summarize(audited, fixture_exports())
         self.assertEqual(result["__vbaVarCat"]["cleanup_owner"], "callee")
-        self.assertEqual(result["__vbaVarCat"]["stack_cleanup_bytes_distribution"], {"12": 20})
+        self.assertEqual(result["__vbaVarCat"]["observed_stack_adjustment_bytes_distribution"], {"12": 20})
         self.assertEqual(result["__vbaLateIdCallLd"]["cleanup_owner"], "caller")
         self.assertEqual(result["__vbaLateIdCallLd"]["stack_cleanup_bytes_distribution"],
                          {"16": 50, "32": 3})
