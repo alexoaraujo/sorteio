@@ -11,8 +11,11 @@ from vb6_internal_vtable_call_audit import audit
 class InternalVtableCallAuditTests(unittest.TestCase):
     def test_probe_block_and_simple_argument_shapes(self):
         disassembly = """\
-00400000: b8 10 00 00 00        mov eax,0x10
-00400005: e8 86 00 00 00        call 0x40c690
+00400000: 6a 00                 push 0x0
+00400002: 6a 15                 push 0x15
+00400004: 68 88 c5 41 00        push 0x41c588
+00400009: b8 10 00 00 00        mov eax,0x10
+0040000e: e8 7d 00 00 00        call 0x40c690
 0040000a: 8b d4                 mov edx,esp
 0040000c: 89 02                 mov DWORD PTR [edx],eax
 0040000e: 89 4a 04              mov DWORD PTR [edx+0x4],ecx
@@ -56,6 +59,8 @@ class InternalVtableCallAuditTests(unittest.TestCase):
         self.assertEqual(result["plus_0x38c_dispid_0x8001000d_count"], 1)
         self.assertTrue(all(row["receiver_loaded_from_ebp8"] for row in result["rows"]))
         self.assertTrue(result["rows"][0]["four_dword_block"])
+        self.assertEqual(result["rows"][0]["pre_probe_push_count"], 3)
+        self.assertEqual(result["rows"][0]["pre_probe_push_values"], "0x0;0x15;0x41c588")
         self.assertEqual(result["rows"][1]["explicit_push_values"], "0x0;0x6b")
 
 
