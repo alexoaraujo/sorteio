@@ -110,10 +110,12 @@ def decode_type(raw: int, tdesc: bytes) -> str:
 
 def parse_msft(data: bytes) -> dict:
     if len(data)<0x54 or data[:4]!=b"MSFT": raise ValueError("cabeçalho MSFT inválido")
+    flags=u32(data,0x14)
     count=u32(data,0x20)
     if count>4096: raise ValueError(f"TypeInfo count implausível: {count}")
     offsets=[u32(checked_slice(data,0x54+i*4,4,"TypeInfo offset"),0) for i in range(count)]
-    segbase=0x54+count*4
+    # HELPDLLFLAG (0x100) inserts one DWORD after the TypeInfo offset table.
+    segbase=0x54+count*4+(4 if flags&0x100 else 0)
     segments=[]
     for i in range(15):
         p=segbase+i*16; checked_slice(data,p,8,"segment descriptor")
