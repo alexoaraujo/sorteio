@@ -139,7 +139,7 @@ def validate_ado_member_contracts() -> None:
     if len(keys) != len(set(keys)):
         raise ValueError("contrato ADO duplicado")
     for item in ADO_MEMBER_CONTRACTS:
-        if not item.iid or item.slot < 0 or item.dispid < 0 or item.argument_count < 0:
+        if not item.iid or item.slot < 0 or item.argument_count < 0:
             raise ValueError(f"contrato ADO inválido: {item.interface}.{item.member}")
         if item.invocation not in {"method", "property_get", "property_put"}:
             raise ValueError(f"invocation inválida: {item.interface}.{item.member}")
