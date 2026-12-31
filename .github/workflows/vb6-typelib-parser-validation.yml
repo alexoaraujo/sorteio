@@ -193,7 +193,7 @@ jobs:
           assert report["candidate_call_count"] == len(rows)
           for row in rows:
               assert "ABI and cleanup not inferred" in row["classification"]
-              assert "DWORD PTR [ebp+0x8]" in row["preceding_12_instructions"].lower()
+              assert "dword ptr [ebp+0x8]" in row["preceding_12_instructions"].lower()
           print("AUD-829 vtable scan:", len(rows), "candidates; three target calls included")
           PY
 
