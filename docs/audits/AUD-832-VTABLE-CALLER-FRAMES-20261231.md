@@ -83,15 +83,8 @@ A semelhança estrutural dos dois slots no mesmo objeto não prova assinatura id
 - Disassembly integral e JSON/CSV gerados: artefato \`AUD832-call-frames\` do GitHub Actions.
 - A validação automatizada exige 12 chamadas \`+0x38C\`, uma \`+0x37C\`, todos os receptores \`[EBP+0x8]\`, os padrões de pushes e a igualdade do CSV gerado com o versionado. [A execução 53053644595](https://github.com/alexoaraujo/sorteio/actions/runs/53053644595) terminou com sucesso: compilação .NET, testes focados e suíte completa de ferramentas, análise estática do disassembly, auditorias TypeLib, comparação dos CSVs AUD-830 e AUD-832 e manifesto SHA-256 dos 31 candidatos.
 
-## 6. AUD-833 concluída; próxima etapa AUD-834
+## 6. AUD-833 e AUD-834 concluídas; próxima etapa AUD-835
 
-A AUD-833 confirmou os epílogos de \`__vbaLateIdStAd\` (\`RET\`, limpeza zero), \`__vbaLateIdSt\` (\`RET 0x18\`, limpeza de 24 bytes) e \`__vbaFreeObj\` (\`RET\`, limpeza zero). O inventário expandido agora valida oito exports. Consulte \`docs/audits/AUD-833-ADJACENT-HELPER-ABI-20261231.md\`.
+A AUD-834 estendeu o rastreamento linear de ESP aos seis procedimentos de \`frmProgramacao\`, cobrindo 3.080 registros, 104 stack probes, 13 chamadas vtable e integrando oito contratos de helper. O acumulado linear permanece explicitamente não equivalente a ESP de execução. Consulte \`docs/audits/AUD-834-ESP-TRACE-SIX-PROCEDURES-20261231.md\`.
 
-A AUD-834 deverá:
-1. Integrar as oito convenções de limpeza no rastreador ESP dos seis procedimentos.
-2. Modelar os 24 bytes removidos por \`__vbaLateIdSt\` e os 0 bytes de \`LateIdStAd\` em cada caminho.
-3. Determinar o saldo residual antes dos epílogos e inferir apenas o intervalo permitido para a limpeza do destino vtable.
-4. Identificar a origem dos seis DWORDs consumidos por \`LateIdSt\` e a semântica dos quatro DWORDs de \`__vbaChkstk\`.
-5. Manter separados os contratos de \`+0x37C\` e \`+0x38C\` até evidência conclusiva.
-
-**Status:** quadros de caller classificados e helpers adjacentes verificados; assinatura e limpeza do destino \`+0x38C\` continuam pendentes. Nenhum merge automático foi realizado.
+A AUD-835 deverá construir CFG por blocos básicos, propagar estados de pilha por aresta, tratar junções e loops, e preservar efeitos simbólicos para chamadas sem ABI comprovada. O destino \`+0x38C\` continua sem contrato/limpeza demonstrados.
