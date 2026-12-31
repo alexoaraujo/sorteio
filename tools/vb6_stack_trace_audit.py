@@ -46,6 +46,7 @@ def parse_listing(path: Path, iat: dict[int, str]) -> tuple[list[dict], dict]:
     cumulative = 0
     unknown_calls = 0
     stack_probe_calls = 0
+    first_stack_probe_eax = None
     last_eax_imm = None
     seen_targets = set()
     seen_vtable_targets = set()
@@ -96,6 +97,8 @@ def parse_listing(path: Path, iat: dict[int, str]) -> tuple[list[dict], dict]:
                 confidence = "known"
             elif helper in {"__vbaChkstk_thunk", "__vbaChkstk"}:
                 stack_probe_calls += 1
+                if first_stack_probe_eax is None:
+                    first_stack_probe_eax = last_eax_imm
                 effect = -last_eax_imm if last_eax_imm is not None else None
                 source = (
                     f"__vbaChkstk allocates EAX={last_eax_imm:#x}"
@@ -151,6 +154,7 @@ def parse_listing(path: Path, iat: dict[int, str]) -> tuple[list[dict], dict]:
         "vtable_callsites_missing_in_this_procedure": sorted(VTABLE_TARGETS - seen_vtable_targets),
         "unresolved_calls_in_listing": unknown_calls,
         "stack_probe_calls": stack_probe_calls,
+        "first_stack_probe_eax": first_stack_probe_eax,
         "linear_known_delta_bytes_at_end_not_runtime_ESP": cumulative,
         "limitations": [
             "Cumulative delta is a linear-order accounting aid, not an execution-path ESP value.",
