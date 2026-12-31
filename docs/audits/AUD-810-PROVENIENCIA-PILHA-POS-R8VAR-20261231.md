@@ -1,0 +1,71 @@
+# AUD-810 — Continuação da proveniência de pilha após R8Var — 2026-12-31
+
+## Objetivo
+
+Continuar a análise estática do callsite 0049632B e localizar o destino imediato do DWORD remanescente após o retorno do wrapper R8Var. Esta auditoria complementa AUD-809; não altera a conclusão de que o dispatcher R8Var lê o primeiro ponteiro e termina com ret 4.
+
+## Evidência primária
+
+Arquivo de desmontagem PE_MAP_A_3.txt, branch audit/dbbingo-origem-2004-20261215, blob SHA-1 9ba3bf684baa6ad6703d36af49556887785a3179. Trecho relevante:
+
+    00496320 lea edx, [ebp-0xCC]
+    00496326 push edx
+    00496327 lea eax, [ebp-0x58]
+    0049632A push eax
+    0049632B call dword ptr [004012D4] ; __vbaR8Var
+    00496331 sub esp, 8
+    00496334 fstp qword ptr [esp]
+    00496337 push 0x0041D2BC
+    0049633C lea ecx, [ebp-0x68]
+    0049633F push ecx
+    00496340 call dword ptr [004010A0]
+    00496346 lea edx, [ebp-0x68]
+    00496349 push edx
+    0049634A call dword ptr [00401278]
+
+## 1. Pilha na chamada R8Var
+
+Imediatamente antes de 0049632B, os dois DWORDs empilhados são, em ordem (do topo para baixo): ponteiro para [ebp-0x58] e ponteiro para [ebp-0xCC]. A entrada 660E431E salta para o dispatcher 660E42C7, que lê [ebp+8] como ponteiro para VARIANT e consulta o VARTYPE. O caminho de retorno observado converge em 660E46A0, cujo epílogo é leave; ret 4.
+
+Portanto, o dispatcher consome o ponteiro para [ebp-0x58]. O ponteiro para [ebp-0xCC] permanece no topo da pilha após o retorno. Isso não significa que seja descartado ou sem uso.
+
+## 2. Destino imediato do DWORD remanescente
+
+Após R8Var, o chamador reserva oito bytes e materializa ST0 com fstp qword ptr [esp]. Em seguida, executa push 0x0041D2BC e push do endereço [ebp-0x68], e chama o slot IAT 004010A0.
+
+Na entrada dessa chamada, a disposição física da pilha é:
+
+- [esp+0] endereço de retorno;
+- [esp+4] ponteiro para [ebp-0x68];
+- [esp+8] constante 0x0041D2BC;
+- [esp+0xC] ponteiro remanescente para [ebp-0xCC].
+
+Logo, o DWORD que ficou após ret 4 é passado fisicamente como terceiro argumento da chamada em 00496340. Essa observação resolve o destino imediato do DWORD, embora o símbolo/contrato do slot 004010A0 e o significado semântico dos argumentos ainda precisem ser confirmados.
+
+A chamada seguinte, 0049634A, empilha o endereço [ebp-0x68] e invoca o slot 00401278. Não atribuir semântica a essa chamada sem a resolução do respectivo IAT e sem rastrear a limpeza de pilha.
+
+## 3. Correção de interpretação de AUD-809
+
+A frase de AUD-809 que caracteriza o segundo DWORD como “sem consumidor comprovado” deve ser refinada: o dispatcher R8Var não o lê e ret 4 não o remove; entretanto, a sequência imediata do chamador demonstra que ele permanece na pilha e ocupa a posição física de terceiro argumento da chamada em 00496340. O contrato lógico desse argumento ainda está pendente.
+
+## 4. Estado
+
+| Questão | Resultado | Estado |
+|---|---|---|
+| Ponteiro consumido por R8Var | [ebp-0x58] | Confirmado |
+| Ponteiro preservado após ret 4 | [ebp-0xCC] | Confirmado |
+| Uso imediato do ponteiro preservado | Terceiro argumento físico de chamada IAT 004010A0 | Confirmado |
+| Símbolo de 004010A0 | Não consta no CSV de IAT resolvidas consultado | Pendente |
+| Significado semântico dos três argumentos de 00496340 | Não inferido | Pendente |
+| Contrato de 00401278 e limpeza subsequente | Pendente | Pendente |
+
+## 5. Próximas ações
+
+1. Recuperar a entrada PE import correspondente ao IAT VA 004010A0 e 00401278 diretamente do inventário binário completo, sem depender apenas do CSV parcial de slots resolvidos.
+2. Inspecionar os wrappers runtime candidatos e comparar quantidade de argumentos, retorno e limpeza de pilha.
+3. Rastrear o estado de ESP até a próxima instrução que o restaura ou reutiliza, incluindo a chamada 0049634A.
+4. Atualizar AUD-809/AUD-810 com os símbolos apenas quando a correspondência PE estiver confirmada.
+
+## Salvaguardas
+
+Análise estática apenas. Nenhum executável ou DLL foi carregado/executado. Nenhuma ativação COM, conexão/escrita em banco ou reconstrução de algoritmo de credenciais. Originais preservados; nenhum merge realizado. Nenhuma alteração semântica em C# ou Python.
