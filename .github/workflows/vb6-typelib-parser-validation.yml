@@ -97,12 +97,12 @@ jobs:
       - name: Decode native runtime helper RET instructions
         run: |
           set -euo pipefail
-          objdump -D -Mintel --start-address=0x660E5E41 --stop-address=0x660E5F2E Sorteio/MSVBVM60.DLL \
+          objdump -D -Mintel --start-address=0x660E5E41 --stop-address=0x660E5F32 Sorteio/MSVBVM60.DLL \
             > "$RUNNER_TEMP/runtime-helper-abi/varcat.asm"
-          objdump -D -Mintel --start-address=0x66108B65 --stop-address=0x66108B90 Sorteio/MSVBVM60.DLL \
+          objdump -D -Mintel --start-address=0x66108B65 --stop-address=0x66108B86 Sorteio/MSVBVM60.DLL \
             > "$RUNNER_TEMP/runtime-helper-abi/lateid.asm"
-          grep -Eiq '660e5f25:.*ret.*0xc' "$RUNNER_TEMP/runtime-helper-abi/varcat.asm"
-          grep -Eiq '66108b7f:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/lateid.asm"
+          grep -Eiq '660e5f2c:.*ret.*0xc' "$RUNNER_TEMP/runtime-helper-abi/varcat.asm"
+          grep -Eiq '66108b83:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/lateid.asm"
 
       - name: Validate original MSVBVM60 export directory as raw bytes only
         run: |
