@@ -8,9 +8,9 @@ from sorteio_frame_4d0750.ado_com_contracts import (
 
 
 class AdoComContractTests(unittest.TestCase):
-    def test_catalog_has_five_static_members(self):
+    def test_catalog_has_eleven_static_members(self):
         validate_ado_member_contracts()
-        self.assertEqual(len(ADO_MEMBER_CONTRACTS), 5)
+        self.assertEqual(len(ADO_MEMBER_CONTRACTS), 11)
 
     def test_connection_execute_contract(self):
         contract = get_ado_member("Connection15", "Execute")
@@ -38,9 +38,26 @@ class AdoComContractTests(unittest.TestCase):
         self.assertEqual(
             (get_ado_member("Recordset15", "EOF").slot,
              get_ado_member("Recordset15", "EOF").dispid,
+             get_ado_member("Recordset15", "EOF").argument_count,
              get_ado_member("Recordset15", "EOF").invocation),
-            (0x50, 0x03EE, "property_get"),
+            (0x50, 0x03EE, 1, "property_get"),
         )
+
+    def test_recordset_write_members_and_collect_overload(self):
+        self.assertEqual(get_ado_member("Recordset15", "RecordCount").slot, 0x68)
+        self.assertEqual(get_ado_member("Recordset15", "AddNew").slot, 0x78)
+        self.assertEqual(
+            get_ado_member("Recordset15", "Collect", slot=0xFC).invocation,
+            "property_get",
+        )
+        self.assertEqual(
+            get_ado_member("Recordset15", "Collect", slot=0x100).invocation,
+            "property_put",
+        )
+        self.assertEqual(get_ado_member("Recordset15", "Update").slot, 0xAC)
+        self.assertEqual(get_ado_member("Recordset15", "Sort").slot, 0xD4)
+        with self.assertRaises(ValueError):
+            get_ado_member("Recordset15", "Collect")
 
     def test_unknown_member_is_not_guessed(self):
         with self.assertRaises(KeyError):
