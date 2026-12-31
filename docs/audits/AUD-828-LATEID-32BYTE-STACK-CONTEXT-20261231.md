@@ -51,6 +51,15 @@ Em cada procedimento, logo após o bloco de 32 bytes há outra sequência para o
 
 Cada janela ampliada contém cinco instruções `PUSH` explícitas (20 bytes) entre o ajuste anterior e o ajuste posterior. As duas chamadas auxiliares anteriores ao LateId possuem epílogos `RET 0x08`, totalizando 16 bytes de limpeza pelo callee; o LateId termina em `RET` simples.
 
+### 3.1. Relação com o stack probe
+
+Os três procedimentos chamadores executam `mov eax, 0x10` e chamam o thunk `0x0040C690` antes da sequência de helpers:
+- `00494017`: stack probe em `00493FA1`;
+- `00494440`: stack probe em `004943CA`;
+- `0049A4EF`: stack probe em `0049A482`.
+
+O thunk `0x0040C690` salta para o IAT `0x0040116C`, resolvido no inventário como `MSVBVM60.DLL!__vbaChkstk` (ordinal 182, VA `0x660F576A`). O pedido observado em EAX é de 16 bytes. Essa alocação/probe é uma hipótese relevante para explicar a diferença entre os ajustes de 16 e 32 bytes, mas ainda não será tratada como causa até que o epílogo de `__vbaChkstk` e o saldo de ESP desde o prólogo sejam verificados.
+
 ## 4. Resultado aritmético limitado à janela visível
 
 Para cada uma das três janelas:
