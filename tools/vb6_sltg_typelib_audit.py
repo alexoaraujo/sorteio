@@ -44,7 +44,16 @@ def main() -> None:
 
         lines = completed.stdout.splitlines()
         matches = []
+        current_typeinfo = None
+        current_function = None
         for index, line in enumerate(lines):
+            typeinfo_header = re.match(r"\s*TypeInfo\s+(\d+)\s*\{", line)
+            if typeinfo_header:
+                current_typeinfo = int(typeinfo_header.group(1))
+                current_function = None
+            function_header = re.match(r"\s*FuncRecord\s+(\d+)\s*\{", line)
+            if function_header:
+                current_function = int(function_header.group(1))
             match = OFFSET_FIELD.search(line)
             if not match:
                 continue
@@ -53,6 +62,8 @@ def main() -> None:
             item = {
                 "source": str(source),
                 "line_number": index + 1,
+                "typeinfo_index": current_typeinfo,
+                "function_index": current_function,
                 "field_name": field_name,
                 "vtblpos_hex": f"0x{value:X}",
                 "is_0x38c": value == 0x38C,
@@ -101,7 +112,7 @@ def main() -> None:
     }
     records = [record for output in outputs for record in output["matches"]]
     with (args.out_dir / "sltg-vtblpos-records.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["source", "line_number", "field_name", "vtblpos_hex", "is_0x38c", "context"])
+        writer = csv.DictWriter(stream, fieldnames=["source", "line_number", "typeinfo_index", "function_index", "field_name", "vtblpos_hex", "is_0x38c", "context"])
         writer.writeheader()
         writer.writerows(records)
     (args.out_dir / "sltg-vtable-audit.json").write_text(
