@@ -67,11 +67,11 @@ A evidência demonstra comparação Variant (não igual / igual), mas os operand
 Nos callsites `00495852`, `00495954`, `00495A56`, `00495B58`, `00495C5A`, `00495D5C`, `00495E5E` e `00495F60`, o padrão após LateId é:
 - mover EAX (pVarResult) para ECX;
 - carregar literal 16 em EAX;
-- chamar rotina interna `0040C690`;
-- copiar quatro DWORDs da origem apontada por ECX para o destino retornado;
-- chamar novamente `0040C690` com 16.
+- chamar `0040C690`;
+- copiar quatro DWORDs da origem apontada por ECX para o endereço retornado em EAX;
+- chamar novamente `0040C690` com tamanho 16.
 
-O tamanho 16 e a cópia de quatro DWORDs são compatíveis com a movimentação de uma estrutura VARIANT de 16 bytes. Entretanto, `0040C690` não está coberta pelos PE maps atuais e sua identidade/contrato não foi recuperada. A classificação permanece parcial; não afirmar que seja `__vbaVarMove` nem que faça conversão.
+A desmontagem direta do executável via GNU objdump mostrou que `0040C690` é um thunk de seis bytes `FF 25 6C 11 40 00`, que salta para a IAT `0040116C`; a Import Directory identifica `0040116C` como `MSVBVM60.DLL!__vbaChkstk`. Portanto, a rotina é uma sondagem/alocação de espaço de pilha, não uma função de cópia/Variant. O código subsequente copia 16 bytes de pVarResult para o espaço temporário recém-alocado. A classificação do primeiro consumidor passa a confirmada como stack probe + cópia de 16 bytes.
 
 ## 6. Conversão para R8 — txtIntervalo
 
