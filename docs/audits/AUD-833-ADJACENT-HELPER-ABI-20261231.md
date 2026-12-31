@@ -47,6 +47,8 @@ Esses fatos tornam inadequado inferir a limpeza de um caminho olhando apenas os 
 
 A auditoria automatizada agora verifica oito exports relevantes: \`__vbaChkstk\`, \`__vbaVarCat\`, \`__vbaLateIdCallLd\`, \`__vbaObjSet\`, \`__vbaCastObjVar\`, \`__vbaLateIdStAd\`, \`__vbaLateIdSt\` e \`__vbaFreeObj\`.
 
+**Validação final:** [GitHub Actions — run 53054783919](https://github.com/alexoaraujo/sorteio/actions/runs/53054783919) concluiu com sucesso no commit `58c8cf5f1ce59f36ffcb49177e93efb789385f25`. O artefato `18366462714` preserva os disassemblies dos três helpers, o resumo ABI e o disassembly integral de `frmProgramacao`.
+
 O workflow também:
 - compara ordinal, RVA, VA, bytes de prólogo/epílogo e limpeza de callee com o inventário de exports;
 - compara os três IAT slots com \`DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv\`;
