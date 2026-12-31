@@ -12,13 +12,19 @@ VTBLPOS = re.compile(r"vtblpos\s*=\s*(?:0x)?([0-9a-fA-F]+)h?\b", re.I)
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--winedump", default="winedump-stable")
-    parser.add_argument("--input", action="append", required=True, type=Path)
+    parser.add_argument("--input", action="append", default=[], type=Path)
+    parser.add_argument("--input-dir", type=Path, help="directory containing extracted .sltg resources")
     parser.add_argument("--out-dir", required=True, type=Path)
     args = parser.parse_args()
+    inputs = list(args.input)
+    if args.input_dir:
+        inputs.extend(sorted(args.input_dir.glob("*.sltg")))
+    if not inputs:
+        parser.error("provide --input or --input-dir with at least one .sltg file")
     args.out_dir.mkdir(parents=True, exist_ok=True)
     outputs = []
     all_matches = []
-    for source in args.input:
+    for source in inputs:
         completed = subprocess.run(
             [args.winedump, "dump", str(source)],
             capture_output=True, text=True, errors="replace", timeout=120,
