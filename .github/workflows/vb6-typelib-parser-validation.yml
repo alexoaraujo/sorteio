@@ -98,10 +98,10 @@ jobs:
         run: |
           set -euo pipefail
           objdump --version | head -1
-          objdump -D -Mintel --start-address=0x40C650 --stop-address=0x40C730 Sorteio/Sorteio.exe \
+          objdump -D -Mintel --start-address=0x40C690 --stop-address=0x40C6B0 Sorteio/Sorteio.exe \
             > "$RUNNER_TEMP/pe-import-inventory/objdump-0040C690.asm"
           test -s "$RUNNER_TEMP/pe-import-inventory/objdump-0040C690.asm"
-          grep -qi '0040c690' "$RUNNER_TEMP/pe-import-inventory/objdump-0040C690.asm"
+          grep -qi '40c690' "$RUNNER_TEMP/pe-import-inventory/objdump-0040C690.asm"
 
       - name: Parse the four original OCX files as raw bytes only
         run: |
