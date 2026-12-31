@@ -87,3 +87,10 @@ Os testes devem verificar apenas comportamentos já sustentados pelo disassembly
 ## Conclusão
 
 AUD-806 fecha a conversão numérica de R8Var no nível estrutural: o helper `660DF605` retorna Double em ST0, lê VT_R8 diretamente com suporte BYREF e converte outros tipos para VT_R8 via rotina auxiliar; o tipo 6 divide seu inteiro de 64 bits por 10.000. A reconstrução semântica de todas as exceções ainda depende de rastrear o helper de conversão e o tratamento de erros.
+
+
+## Aditivo AUD-807 — identificação do conversor OLEAUT32
+
+A desmontagem completa de `660E09CD` mostra que seu caminho geral termina numa chamada indireta por `[0x66001A58]`. O inventário de imports da própria MSVBVM60.DLL identifica IAT RVA `0x1A58` como `OLEAUT32!VariantChangeTypeEx` (IAT VA `0x66001A58`). Portanto, o helper usa VariantChangeTypeEx no caminho de conversão genérica. O número e a interpretação dos argumentos dessa chamada ainda precisam ser reconciliados com a assinatura documentada; esta auditoria não atribui LCID/flags por suposição.
+
+No ramo especial de BSTR, `660E09CD` chama o ponteiro global `[0x6610EE20]`, resolvido na inicialização por GetProcAddress como `OLEAUT32!VarBstrCmp`. O código também usa `VariantClear` pelo IAT `0x660019E0` (RVA `0x19E0`) para limpar temporários. Assim, VarBstrCmp é apenas um ramo especial; a conversão genérica é VariantChangeTypeEx.
