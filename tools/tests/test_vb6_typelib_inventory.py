@@ -151,6 +151,38 @@ class TypeLibInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "recurso MSFT TypeLib não encontrado"):
             extract_msft_resource(bytes(data))
 
+    def test_pe_with_sltg_resource_is_not_misreported_as_no_typelib(self):
+        data=bytearray(0x400)
+        data[:2]=b"MZ"
+        data[0x3c:0x40]=(0x80).to_bytes(4,"little")
+        data[0x80:0x84]=bytes.fromhex("50 45 00 00")
+        data[0x86:0x88]=(1).to_bytes(2,"little")
+        data[0x94:0x96]=(0xE0).to_bytes(2,"little")
+        opt=0x98
+        data[opt:opt+2]=(0x10B).to_bytes(2,"little")
+        data[opt+96+16:opt+96+20]=(0x1000).to_bytes(4,"little")
+        data[opt+96+20:opt+96+24]=(0x100).to_bytes(4,"little")
+        section=opt+0xE0
+        data[section+8:section+12]=(0x200).to_bytes(4,"little")
+        data[section+12:section+16]=(0x1000).to_bytes(4,"little")
+        data[section+16:section+20]=(0x200).to_bytes(4,"little")
+        data[section+20:section+24]=(0x200).to_bytes(4,"little")
+        root=0x200
+        data[root+14:root+16]=(1).to_bytes(2,"little")
+        data[root+16:root+20]=(6).to_bytes(4,"little")
+        data[root+20:root+24]=(0x80000018).to_bytes(4,"little")
+        data[root+0x18+14:root+0x18+16]=(1).to_bytes(2,"little")
+        data[root+0x28:root+0x2c]=(1).to_bytes(4,"little")
+        data[root+0x2c:root+0x30]=(0x80000030).to_bytes(4,"little")
+        data[root+0x30+14:root+0x30+16]=(1).to_bytes(2,"little")
+        data[root+0x40:root+0x44]=(0).to_bytes(4,"little")
+        data[root+0x44:root+0x48]=(0x48).to_bytes(4,"little")
+        data[root+0x48:root+0x4c]=(0x1080).to_bytes(4,"little")
+        data[root+0x4c:root+0x50]=(4).to_bytes(4,"little")
+        data[0x280:0x284]=b"SLTG"
+        with self.assertRaisesRegex(ValueError, "SLTG"):
+            extract_msft_resource(bytes(data))
+
     def test_batch_cli_skips_pe_without_typelib_and_parses_raw_msft_tlb(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
