@@ -120,3 +120,14 @@ Nenhuma mudança semântica foi introduzida. Continuam pendentes:
 ## Conclusão
 
 AUD-805 resolve estaticamente dois destinos que AUD-804 ainda deixava como globais indiretos: `6610EDC4 = OLEAUT32!VarAnd` e `6610EE0C = OLEAUT32!VarCmp`, ambos resolvidos por GetProcAddress após GetModuleHandleA(`oleaut32.dll`). Também recupera a tabela de 18 entradas usada pelo dispatcher `__vbaR8Var` e suas operações x87 imediatas. Permanecem pendentes os contratos semânticos completos; por isso, C# e Python não receberam regras especulativas.
+
+
+## Aditivo de resolução — AUD-806
+
+A constante global referenciada pelos caminhos de conversão Currency foi lida diretamente dos bytes da DLL:
+
+- VA: `0x6610753C` (RVA `0x10753C`).
+- DWORD armazenado: `0x461C4000`.
+- Interpretação IEEE-754 binary32: `10000.0`.
+
+Assim, o caminho de tipo 6 executa `fild qword ptr [edx+8]` seguido de `fdiv dword ptr [0x6610753C]`, isto é, divide o inteiro de 64 bits por 10.000 antes de retornar o valor na FPU. Isso corresponde à escala fixa de Currency (VT_CY); o aditivo AUD-806 registra também o tratamento BYREF e a conversão genérica para VT_R8.
