@@ -55,9 +55,10 @@ Imediatamente antes de 00496340, os argumentos físicos no topo da pilha são:
 |---|---|
 | [esp+4] | endereço de [ebp-0x68] |
 | [esp+8] | constante 0x0041D2BC |
-| [esp+0xC] | ponteiro residual [ebp-0xCC] |
+| [esp+0xC..0x13] | qword Double produzido por fstp [esp] |
+| [esp+0x14] | ponteiro residual [ebp-0xCC] |
 
-A pilha contém também, em posição mais alta, o qword gravado pelo fstp imediatamente anterior. Assim, o ponteiro residual de R8Var é fisicamente o terceiro argumento da chamada ordinal 661. Isto não revela o significado lógico de nenhum dos três argumentos.
+A pilha contém também, em posição mais alta, o qword gravado pelo fstp imediatamente anterior. Assim, o ponteiro residual de R8Var é fisicamente o quarto argumento da chamada ordinal 661. A chamada tem quatro argumentos físicos: destino [ebp-0x68], constante/ponteiro de intervalo 0x0041D2BC, qword Double produzido por fstp e ponteiro de data [ebp-0xCC].
 
 ## 3. Continuação e limpeza
 
@@ -71,13 +72,13 @@ A pilha contém também, em posição mais alta, o qword gravado pelo fstp imedi
 
 A IAT do executável identifica 004010A0 como importação ordinal 661, sem nome no inventário PE disponível (AUD-810). A auditoria AUD-804 confirma que a DLL runtime possui export directory e que outros imports foram correlacionados aos seus nomes/ordinais, mas não resolve este slot específico.
 
-**Status:** ordinal 661 — nome pendente; RVA/export VA pendentes; protótipo pendente; convenção de limpeza pendente; semântica pendente.
+**Status:** rtcDateAdd é candidato fortemente corroborado para ordinal 661 por catálogos públicos e pela forma dos quatro argumentos, mas ainda não confirmado diretamente na export directory da DLL 6.00.9782 do projeto; RVA/export VA e convenção exata de limpeza permanecem pendentes.
 
 Não usar o endereço 0x660D9962 como nome/rotina do slot: AUD-804 identifica esse endereço como o export __vbaVarCmpEq, mas ele não corresponde ao IAT 004010A0.
 
 ## 5. Conclusão
 
-AUD-811 confirma que o ponteiro residual deixado após __vbaR8Var ocupa a terceira posição física de argumento da chamada IAT ordinal 661. O fluxo segue para __vbaDateVar e armazena seu resultado em um qword local. A identidade, ABI e semântica da ordinal 661 permanecem não resolvidas. Nenhuma alteração de código-fonte ou de semântica C#/Python foi feita.
+AUD-811 confirma que o ponteiro residual deixado após __vbaR8Var ocupa a quarta posição física de argumento da chamada IAT ordinal 661. A disposição dos quatro argumentos corresponde fortemente à forma de chamada de rtcDateAdd (resultado, intervalo, Double, data), embora a identidade ainda aguarde validação direta na export directory da DLL 6.00.9782. O fluxo segue para __vbaDateVar e armazena seu resultado em um qword local. Nenhuma alteração de código-fonte ou de semântica C#/Python foi feita.
 
 ## Salvaguardas
 
@@ -88,3 +89,10 @@ AUD-811 confirma que o ponteiro residual deixado após __vbaR8Var ocupa a tercei
 - Nenhuma credencial reconstruída ou exposta.
 - Nenhum arquivo VB6 original alterado.
 - Nenhum merge realizado.
+
+
+## 6. Retificação de pilha e candidato rtcDateAdd
+
+A reserva sub esp,8 / fstp qword ptr [esp] faz parte da lista de argumentos da chamada ordinal 661 e deve ser contada como argumento de 8 bytes. Na entrada do callee: [esp+4] é o destino [ebp-0x68]; [esp+8] é o endereço/constante 0x0041D2BC; [esp+0xC..0x13] é o Double; [esp+0x14] é o ponteiro residual [ebp-0xCC]. Portanto, o residual é o quarto argumento.
+
+A ordem e os tipos físicos são compatíveis com rtcDateAdd: ponteiro de resultado, intervalo, Double, data. Catálogos públicos identificam ordinal 661 como rtcDateAdd e descrevem DateAdd(string, Double, date). Referências: https://docs.rs/visualbasic/latest/src/visualbasic/vb/exports.rs.html ; https://hvoidcode.wordpress.com/2016/02/06/vb-function-description-for-reversing/ ; https://www.dllview.com/detail/25759/msvbvm60dll/ . A hipótese é forte, mas não substitui a leitura direta da export directory da DLL exata do projeto (SHA-256 3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e, versão 6.00.9782).
