@@ -173,3 +173,8 @@ Run GitHub Actions `52963329638`, commit `6201f2f157a935259014ba08c53d4e214e9012
 - Artifact ID `18328563057`, 82.715 bytes.
 
 Houve um run intermediário `52963269693` que falhou por um erro no construtor das linhas da dataclass Python (o rótulo de tipo TypeLib estava ocupando o campo `member`). O construtor foi corrigido para preservar `member="Value"`; o run `52963329638` validou Python e C# integralmente.
+
+
+## Aditivo de DISPPARAMS — AUD-798
+
+O quarto argumento do wrapper LateId é cArgs. A rotina interna cria DISPPARAMS com rgvarg nulo quando cArgs=0, rgdispidNamedArgs=0 e cNamedArgs=0. A pilha dos 15 callsites fornece cArgs=0 em todos. Assim, a identificação Value/DISPID agora está acompanhada da confirmação de que nenhuma das 15 chamadas fornece argumentos posicionais ou nomeados. O mapa completo de Invoke consta na AUD-798.
