@@ -63,12 +63,10 @@ Isso torna menos provável que \`+0x38C\` seja um método publicado nas TypeLibs
 - varredura TypeLib MSFT/SLTG e comparação dos offsets;
 - manifesto SHA-256 dos 31 candidatos.
 
-## 5. AUD-832 e AUD-833 concluídas; próxima etapa AUD-834
+## 5. AUD-832, AUD-833 e AUD-834 concluídas; próxima etapa AUD-835
 
-A AUD-832 classificou os 12 quadros \`+0x38C\` e a chamada adjacente \`+0x37C\`: oito quadros com stack probe e bloco de quatro DWORDs, quatro sem probe, e três caminhos com pushes pré-probe ligados aos ajustes finais de 32 bytes. Consulte \`docs/audits/AUD-832-VTABLE-CALLER-FRAMES-20261231.md\`.
+A AUD-832 classificou os 12 quadros \`+0x38C\` e a chamada adjacente \`+0x37C\`. A AUD-833 confirmou os epílogos de \`__vbaLateIdStAd\`, \`__vbaLateIdSt\` e \`__vbaFreeObj\`. A AUD-834 integrou os helpers e rastreou seis procedimentos completos, sem inferir o ABI das chamadas vtable desconhecidas. Consulte \`docs/audits/AUD-834-ESP-TRACE-SIX-PROCEDURES-20261231.md\`.
 
-A AUD-833 verificou os epílogos de \`__vbaLateIdStAd\` (\`RET\`, 0 bytes), \`__vbaLateIdSt\` (\`RET 0x18\`, 24 bytes) e \`__vbaFreeObj\` (\`RET\`, 0 bytes), além de validar suas frequências nos seis procedimentos. Consulte \`docs/audits/AUD-833-ADJACENT-HELPER-ABI-20261231.md\`.
-
-A AUD-834 deverá integrar os oito contratos de helper no rastreador ESP, resolver a reserva local de 16 bytes e identificar o contrato/limpeza do destino vtable \`+0x38C\`.
+A AUD-835 deverá construir o CFG e propagar estados de ESP por caminho, preservando os efeitos desconhecidos dos destinos indiretos.
 
 **Status:** receptor e quadros de caller comprovados; assinatura, semântica do bloco e limpeza do destino vtable permanecem pendentes. AUD-829 continua aberto. Nenhum merge foi realizado.
