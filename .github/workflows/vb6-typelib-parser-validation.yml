@@ -107,11 +107,11 @@ jobs:
       - name: Capture extended caller frames for 32-byte LateId callsites (static)
         run: |
           set -euo pipefail
-          objdump -D -Mintel --start-address=0x493FE0 --stop-address=0x494050 Sorteio/Sorteio.exe \\
+          objdump -D -Mintel --start-address=0x493FE0 --stop-address=0x494050 Sorteio/Sorteio.exe \
             > "$RUNNER_TEMP/runtime-helper-abi/lateid-00494017.asm"
-          objdump -D -Mintel --start-address=0x494410 --stop-address=0x494480 Sorteio/Sorteio.exe \\
+          objdump -D -Mintel --start-address=0x494410 --stop-address=0x494480 Sorteio/Sorteio.exe \
             > "$RUNNER_TEMP/runtime-helper-abi/lateid-00494440.asm"
-          objdump -D -Mintel --start-address=0x49A4C0 --stop-address=0x49A530 Sorteio/Sorteio.exe \\
+          objdump -D -Mintel --start-address=0x49A4C0 --stop-address=0x49A530 Sorteio/Sorteio.exe \
             > "$RUNNER_TEMP/runtime-helper-abi/lateid-0049A4EF.asm"
           grep -Eiq '494017:.*call' "$RUNNER_TEMP/runtime-helper-abi/lateid-00494017.asm"
           grep -Eiq '49401d:.*add.*esp,0x20' "$RUNNER_TEMP/runtime-helper-abi/lateid-00494017.asm"
