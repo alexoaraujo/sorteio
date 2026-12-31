@@ -14,6 +14,7 @@ on:
       - 'tools/vb6_runtime_helper_abi_audit.py'
       - 'tools/vb6_stack_trace_audit.py'
       - 'tools/tests/test_vb6_stack_trace_audit.py'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-STACK-PROBE-COM-CALL-CHAIN-20261231.csv'
       - 'tools/tests/test_vb6_runtime_helper_abi_audit.py'
       - 'docs/audits/AUD-827-VB6-RUNTIME-HELPER-ABI-CLEANUP-20261231.md'
       - 'docs/audits/AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.md'
@@ -321,6 +322,27 @@ jobs:
               assert by_va[va]["helper_or_iat"] == "__vbaLateIdCallLd"
           assert all(proc["unresolved_calls_in_listing"] > 0 for proc in report["procedures"])
           print("AUD-829 trace generated:", len(rows), "records; three stack probes and three unresolved vtable calls confirmed")
+          PY
+
+      - name: Validate committed AUD-829 call-chain CSV
+        run: |
+          set -euo pipefail
+          python - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-STACK-PROBE-COM-CALL-CHAIN-20261231.csv" <<'PY'
+          import csv, pathlib, sys
+          rows = list(csv.DictReader(pathlib.Path(sys.argv[1]).open(newline="", encoding="utf-8")))
+          assert len(rows) == 3, len(rows)
+          assert {row["target_lateid_call_va"] for row in rows} == {"00494017", "00494440", "0049A4EF"}
+          assert {row["probe_call_va"] for row in rows} == {"00493FA1", "004943CA", "0049A482"}
+          for row in rows:
+              assert row["probe_size_bytes"] == "16"
+              assert row["pre_probe_push_bytes"] == "12"
+              assert row["allocated_slot_bytes"] == "16"
+              assert row["indirect_vtable_offset"] == "0x38C"
+              assert row["indirect_call_cleanup_status"].startswith("UNKNOWN")
+              assert row["post_call_add_esp_bytes"] == "32"
+              assert "__vbaCastObjVar" in row["helper_sequence_before_target_lateid"]
+              assert "__vbaObjSet" in row["helper_sequence_before_target_lateid"]
+          print("AUD-829 committed CSV validated: three target call chains; vtable cleanup explicitly unresolved")
           PY
 
       - name: Parse the four original OCX files as raw bytes only
