@@ -115,6 +115,7 @@ jobs:
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert report["input"]["size"] == 1386496, report["input"]
+          assert report["input"]["sha256"] == "3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e", report["input"]
           assert report["image_base"] == 0x66000000
           assert report["export_directory_rva"] == 0x23000
           found={x["name"]:x for x in report["lookup"]}
@@ -162,6 +163,7 @@ jobs:
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert report["input"]["size"] == 909312
+          assert report["input"]["sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", report["input"]
           found={x["iat_va"]:x for x in report["lookup"]}
           expected={0x4010FC:"__vbaObjSet",0x4011D4:"__vbaLateIdCallLd",0x40126C:"__vbaVarCat",0x40116C:"__vbaChkstk"}
           unresolved={0x401080,0x4012F0,0x401204,0x4012D4}
