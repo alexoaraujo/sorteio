@@ -14,7 +14,12 @@ public sealed record Vb6ControlValueContract(
     int DispId,
     string Member,
     string TypeLibKind,
-    string RuntimeWFlags,\n    int ArgumentCount = 0,\n    bool ArgumentVectorPresent = false,\n    int NamedArgumentCount = 0,\n    bool NamedArgumentVectorPresent = false,\n    string LcidSource = "runtime global field +0x44; fallback 0x409");
+    string RuntimeWFlags,
+    int ArgumentCount = 0,
+    bool ArgumentVectorPresent = false,
+    int NamedArgumentCount = 0,
+    bool NamedArgumentVectorPresent = false,
+    string LcidSource = "runtime global field +0x44; fallback 0x409");
 
 public static class Vb6ControlValueContracts
 {
