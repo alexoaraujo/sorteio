@@ -18,6 +18,7 @@ O inventário de imports do executável identifica os seguintes IATs:
 | `0x004011C4` | `__vbaCastObjVar` | 179 | `0x660D9BF3` | `5E C2 08 00` (`pop esi; ret 0x08`) em `+0x2A`; RET em `0x660D9C1E` | 8 bytes |
 | `0x004010FC` | `__vbaObjSet` | 349 | `0x660D9A69` | `5E C2 08 00` (`pop esi; ret 0x08`) em `+0x13`; RET em `0x660D9A7D` | 8 bytes |
 | `0x004011D4` | `__vbaLateIdCallLd` | 283 | `0x66108B65` | `RET` em `0x66108B83` | 0 bytes |
+| `0x0040116C` | `__vbaChkstk` | 182 | `0x660F576A` | `lea esp,[ecx-0x10]` em `0x660F5792`; `5F 59 C3` (`pop edi; pop ecx; ret`) em `0x660F57C0` | 0 bytes; reserva EAX bytes |
 
 A desmontagem foi realizada sobre `Sorteio/MSVBVM60.DLL` como PE32 x86, sem carregar ou executar a DLL.
 
