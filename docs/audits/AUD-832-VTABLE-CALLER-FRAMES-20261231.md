@@ -81,7 +81,7 @@ A semelhança estrutural dos dois slots no mesmo objeto não prova assinatura id
 - Script: \`tools/vb6_internal_vtable_call_audit.py\`.
 - Teste unitário: \`tools/tests/test_vb6_internal_vtable_call_audit.py\`.
 - Disassembly integral e JSON/CSV gerados: artefato \`AUD832-call-frames\` do GitHub Actions.
-- A validação automatizada exige 12 chamadas \`+0x38C\`, uma \`+0x37C\`, todos os receptores \`[EBP+0x8]\`, os padrões de pushes e a igualdade do CSV gerado com o versionado.
+- A validação automatizada exige 12 chamadas \`+0x38C\`, uma \`+0x37C\`, todos os receptores \`[EBP+0x8]\`, os padrões de pushes e a igualdade do CSV gerado com o versionado. [A execução 53053644595](https://github.com/alexoaraujo/sorteio/actions/runs/53053644595) terminou com sucesso: compilação .NET, testes focados e suíte completa de ferramentas, análise estática do disassembly, auditorias TypeLib, comparação dos CSVs AUD-830 e AUD-832 e manifesto SHA-256 dos 31 candidatos.
 
 ## 6. Próxima etapa — AUD-833
 
