@@ -93,7 +93,8 @@ def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
         if unsupported:
             blob,path,off,size=unsupported[0]
             raise UnsupportedTypelibFormat("SLTG",blob,{"resource_path":path,"file_offset":off,"size":size,
-                "resource_rva":rrva,"resource_directory_size":rsize,"sltg_resource_count":len(unsupported)})
+                "resource_rva":rrva,"resource_directory_size":rsize,"msft_resource_count":len(found),
+                "sltg_resource_count":len(unsupported)})
         raise ValueError("recurso MSFT TypeLib não encontrado")
     if len(found)>1:
         # Deterministic selection; retain ambiguity in metadata.
@@ -101,7 +102,7 @@ def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
     blob,path,off,size=found[0]
     return blob,{"resource_path":path,"file_offset":off,"size":size,
                  "resource_rva":rrva,"resource_directory_size":rsize,
-                 "msft_resource_count":len(found)}
+                 "msft_resource_count":len(found),"sltg_resource_count":len(unsupported)}
 
 def read_name(segment: bytes, off: int):
     if off<0 or off+12>len(segment): return None
