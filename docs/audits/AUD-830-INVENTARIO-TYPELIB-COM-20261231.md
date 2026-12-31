@@ -30,7 +30,7 @@ Os 16 recursos MSFT incluem \`MSVBVM60.DLL\`, \`MSDERUN.DLL\`, \`MSSTDFMT.DLL\`,
 
 Os dois recursos SLTG identificados são:
 - \`OLEPRO32.DLL\`: 32 TypeInfos e 37 campos \`vtblpos\`; todos os offsets decodificados ficam entre \`0x0C\` e \`0x60\`, sem correspondência com \`0x38C\`.
-- \`gtdate32.ocx\`: 39 TypeInfos; o dump identifica duas interfaces dispatch/event e uma coclass, mas não emite registros \`vtblpos\`. Portanto, esse resultado não é tratado como prova de que todos os membros de sua interface estejam descritos em formato vtable.
+- \`gtdate32.ocx\`: 39 TypeInfos (17 enums, 18 módulos, uma interface, duas dispatch interfaces e uma coclass); o dump não emite registros \`vtblpos\`. Portanto, esse resultado não é tratado como prova de que todos os membros de sua interface estejam descritos em formato vtable.
 
 ## 3. Artefatos versionados
 
