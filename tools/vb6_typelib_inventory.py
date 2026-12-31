@@ -27,6 +27,13 @@ def u16(b,o): return struct.unpack_from("<H",b,o)[0]
 def u32(b,o): return struct.unpack_from("<I",b,o)[0]
 def i32(b,o): return struct.unpack_from("<i",b,o)[0]
 
+class UnsupportedTypelibFormat(ValueError):
+    def __init__(self, format_name: str, payload: bytes, metadata: dict):
+        super().__init__(f"recurso TypeLib {format_name} encontrado; formato não suportado")
+        self.format_name = format_name
+        self.payload = payload
+        self.metadata = metadata
+
 def checked_slice(data: bytes, off: int, size: int, what: str) -> bytes:
     if off < 0 or size < 0 or off + size > len(data):
         raise ValueError(f"{what}: intervalo fora do arquivo (off={off}, size={size})")
@@ -83,7 +90,10 @@ def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
                     elif blob.startswith(b"SLTG"): unsupported.append((blob,[name],off,size))
     walk(root)
     if not found:
-        if unsupported: raise ValueError("recurso TypeLib SLTG encontrado; formato não suportado")
+        if unsupported:
+            blob,path,off,size=unsupported[0]
+            raise UnsupportedTypelibFormat("SLTG",blob,{"resource_path":path,"file_offset":off,"size":size,
+                "resource_rva":rrva,"resource_directory_size":rsize,"sltg_resource_count":len(unsupported)})
         raise ValueError("recurso MSFT TypeLib não encontrado")
     if len(found)>1:
         # Deterministic selection; retain ambiguity in metadata.
