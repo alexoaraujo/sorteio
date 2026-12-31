@@ -22,6 +22,7 @@ KNOWN_CLEANUP = {
     "__vbaLateIdStAd": (0, "MSVBVM60 export epilogue plain RET"),
     "__vbaLateIdSt": (24, "MSVBVM60 export epilogue RET 0x18"),
     "__vbaFreeObj": (0, "MSVBVM60 export epilogue plain RET; receiver in ECX"),
+    "__vbaVarCat": (0, "MSVBVM60 export epilogue plain RET"),
 }
 TARGETS = {"00494017", "00494440", "0049A4EF"}
 VTABLE_TARGETS = {
