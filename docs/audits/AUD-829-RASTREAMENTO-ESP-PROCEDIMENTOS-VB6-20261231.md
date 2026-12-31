@@ -80,6 +80,16 @@ Os epílogos verificados em AUD-827/AUD-828 permitem aplicar somente estes efeit
 
 A chamada indireta pela vtable no deslocamento \`0x38C\` não é um dos imports identificados. Seu contrato de chamada e sua limpeza de pilha não podem ser inferidos apenas pelo número de pushes visíveis. Portanto, o efeito de ESP dessa chamada permanece **desconhecido**.
 
+## 4.1. Varredura global da vtable `+0x38C`
+
+A desmontagem estática de toda a seção `.text` encontrou **12 candidatos** de chamada indireta pelo deslocamento `+0x38C`. Os três callsites AUD-828 são parte desse conjunto; os outros nove estão registrados no CSV compacto. Em todos os 12 contextos, o registrador-base da vtable é carregado a partir de `[EBP+0x8]`, consistente com o parâmetro receptor oculto dos procedimentos VB6. Isso identifica a origem do ponteiro usado no despacho, mas não identifica o nome da interface nem a convenção de limpeza.
+
+Os três alvos de 32 bytes apresentam seis instruções PUSH no contexto linear anterior de 12 instruções e possuem o probe de 16 bytes registrado. Os outros candidatos mostram contextos diferentes (2 a 5 PUSH no mesmo recorte) e ajustes posteriores variados ou ausentes no recorte de 12 instruções. Essa contagem é apenas uma janela local, não uma contagem de argumentos formais.
+
+A varredura dos quatro OCX originais encontrou 930 membros TypeLib e **nenhum** com `vtable_offset=0x038C`. Assim, o método não está descrito pelos membros das quatro TypeLibs examinadas. A ausência não prova que a interface não exista: ela pode pertencer ao objeto VB6 receptor ou a uma interface interna não representada nesses OCX.
+
+O inventário completo de candidatos e os contextos de 12 instruções antes/depois foram gerados no artefato CI `18363269583` (workflow `53047588248`). A CI posterior valida a origem comum `[EBP+0x8]` e a ausência do offset nas TypeLibs.
+
 ## 5. Correção da hipótese aritmética anterior
 
 A hipótese anterior \`28 + 4 = 32\` foi retirada como explicação do ajuste final. É verdade que três pushes anteriores ao probe representam 12 bytes e que o probe solicita uma reserva de 16 bytes. Isso identifica 28 bytes de contexto criado nessa sequência, mas **não prova que os 28 bytes permaneçam pendentes até o ADD ESP final**.
