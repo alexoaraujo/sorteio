@@ -1,0 +1,14 @@
+callsite_va,procedure_name,form_object,vtable_offset,vtable_base_register,receiver_push,receiver_parameter,receiver_loaded_from_ebp8,previous_call_va,stack_probe_request_bytes,stack_probe_call_va,pre_probe_push_count,pre_probe_push_values,four_dword_block,four_dword_store_offsets,explicit_push_count,explicit_push_values,contains_0x8001000d
+00493E1A,cmdChecaInconsistencia_UnknownEvent_9,frmProgramacao,0x38C,ecx,493e19: 52 push edx,[EBP+0x8],True,00493DF0,,,0,,False,,2,0x0;0x6b,False
+00493E50,cmdChecaInconsistencia_UnknownEvent_9,frmProgramacao,0x38C,eax,493e4f: 51 push ecx,[EBP+0x8],True,00493E3A,,,0,,False,,2,0x0;0x6c,False
+00493EC8,cmdChecaInconsistencia_UnknownEvent_9,frmProgramacao,0x38C,ecx,493ec7: 52 push edx,[EBP+0x8],True,00493EA0,,,0,,False,,2,0x0;0x67,False
+00493EFC,cmdChecaInconsistencia_UnknownEvent_9,frmProgramacao,0x38C,edx,493efb: 50 push eax,[EBP+0x8],True,00493EE6,,,0,,False,,0,,False
+00493FE1,cmdChecaInconsistencia_UnknownEvent_9,frmProgramacao,0x38C,eax,493fe0: 51 push ecx,[EBP+0x8],True,00493FA1,16,00493FA1,3,0x0;0x15;0x41c588,True,0x0;0x4;0x8;0xC,5,0x1;0x0;0x41c6d8;0x0;0x8,False
+0049440A,cmdChecaInconsistencia_UnknownEvent_9,frmProgramacao,0x38C,eax,494409: 51 push ecx,[EBP+0x8],True,004943CA,16,004943CA,3,0x0;0x15;0x41c588,True,0x0;0x4;0x8;0xC,5,0x1;0x0;0x41c6d8;0x0;0x8,False
+0049501E,cmdProcessar_UnknownEvent_9,frmProgramacao,0x38C,edx,49501d: 50 push eax,[EBP+0x8],True,00494FF3,16,00494FF3,0,,True,0x0;0x4;0x8;0xC,2,0x0;0x9,False
+004964CF,cmdProcessar_UnknownEvent_9,frmProgramacao,0x38C,edx,4964ce: 50 push eax,[EBP+0x8],True,00496498,16,00496498,0,,True,0x0;0x4;0x8;0xC,2,0x0;0x9,False
+0049714A,cmdVisualizar_UnknownEvent_9,frmProgramacao,0x38C,ecx,497149: 52 push edx,[EBP+0x8],True,0049711F,16,0049711F,0,,True,0x0;0x4;0x8;0xC,2,0x0;0x9,False
+0049A4B9,grd_UnknownEvent_14,frmProgramacao,0x38C,ecx,49a4b8: 52 push edx,[EBP+0x8],True,0049A482,16,0049A482,3,0x0;0x8;0x41c588,True,0x0;0x4;0x8;0xC,5,0x1;0x0;0x41c6d8;0x0;0x8,False
+0049DD40,Proc_10_16_49BB10,frmProgramacao,0x38C,edx,49dd3f: 50 push eax,[EBP+0x8],True,0049DD09,16,0049DD09,0,,True,0x0;0x4;0x8;0xC,2,0x0;0x9,False
+0049E8A5,Proc_10_17_49E0A0,frmProgramacao,0x37C,eax,49e8a4: 51 push ecx,[EBP+0x8],True,0049E879,16,0049E879,0,,True,0x0;0x4;0x8;0xC,1,0x8001000d,True
+0049E90B,Proc_10_17_49E0A0,frmProgramacao,0x38C,edx,49e90a: 50 push eax,[EBP+0x8],True,0049E8DF,16,0049E8DF,0,,True,0x0;0x4;0x8;0xC,1,0x8001000d,True
