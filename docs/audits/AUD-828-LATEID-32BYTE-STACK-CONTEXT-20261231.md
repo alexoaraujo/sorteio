@@ -41,11 +41,11 @@ Os três callsites apresentam a mesma estrutura geral:
 4. ocorre a chamada a `__vbaLateIdCallLd`;
 5. imediatamente depois, o caller executa `ADD ESP, 0x20`.
 
-| Callsite LateId | Ajuste anterior | CastObjVar | ObjSet | LateId | Ajuste posterior |
-|---|---|---|---|---|---|
-| `00494017` | `00493FFD` | `00494001` | `0049400C` | `00494017` | `0049401D: ADD ESP,20h` |
-| `00494440` | `00494426` | `0049442A` | `00494435` | `00494440` | `00494446: ADD ESP,20h` |
-| `0049A4EF` | `0049A4D5` | `0049A4D9` | `0049A4E4` | `0049A4EF` | `0049A4F5: ADD ESP,20h` |
+| Callsite LateId (32 bytes) | Procedimento | Ajuste anterior | CastObjVar | ObjSet | LateId | Ajuste posterior | Próximo LateId (16 bytes) |
+|---|---|---|---|---|---|---|---|
+| `00494017` | `cmdChecaInconsistencia` | `00493FFD` | `00494001` | `0049400C` | `00494017` | `0049401D: ADD ESP,20h` | `00494037`, ajuste `0049403D: ADD ESP,10h` |
+| `00494440` | `cmdChecaInconsistencia` | `00494426` | `0049442A` | `00494435` | `00494440` | `00494446: ADD ESP,20h` | `00494460`, ajuste `00494466: ADD ESP,10h` |
+| `0049A4EF` | `grd_UnknownEvent_14` | `0049A4D5` | `0049A4D9` | `0049A4E4` | `0049A4EF` | `0049A4F5: ADD ESP,20h` | `0049A50F`, ajuste `0049A515: ADD ESP,10h` |
 
 Cada janela ampliada contém cinco instruções `PUSH` explícitas (20 bytes) entre o ajuste anterior e o ajuste posterior. As duas chamadas auxiliares anteriores ao LateId possuem epílogos `RET 0x08`, totalizando 16 bytes de limpeza pelo callee; o LateId termina em `RET` simples.
 
