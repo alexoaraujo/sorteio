@@ -1,5 +1,5 @@
 import unittest
-from tools.vb6_typelib_inventory import parse_msft, decode_type, extract_msft_resource, member_name_table_offset
+from tools.vb6_typelib_inventory import parse_msft, decode_type, extract_msft_resource, member_name_table_offset, parse_var_record
 
 class TypeLibInventoryTests(unittest.TestCase):
     def test_rejects_non_msft(self):
@@ -25,6 +25,17 @@ class TypeLibInventoryTests(unittest.TestCase):
 
     def test_member_name_table_accounts_for_functions_and_variables(self):
         self.assertEqual(member_name_table_offset(100, 200, 35, 85), 744)
+
+    def test_parse_dispatch_variable_record(self):
+        record=(20).to_bytes(4,"little")+(0x800C000C).to_bytes(4,"little")+(60).to_bytes(4,"little")+(3).to_bytes(2,"little",signed=True)+(20).to_bytes(2,"little",signed=True)+(0).to_bytes(4,"little")
+        parsed=parse_var_record(record,0,b"")
+        self.assertEqual(parsed["raw_datatype"],"0x800C000C")
+        self.assertEqual(parsed["varkind"],3)
+        self.assertEqual(parsed["record_size"],20)
+
+    def test_parse_variable_record_rejects_truncation(self):
+        with self.assertRaises(ValueError):
+            parse_var_record(bytes(19),0,b"")
 
     def test_decode_intrinsic_vartype(self):
         self.assertEqual(decode_type(0x80000003,b""),"I4")
