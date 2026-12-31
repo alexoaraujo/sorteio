@@ -13,6 +13,16 @@ class TypeLibInventoryTests(unittest.TestCase):
         self.assertEqual(result["typeinfo_count"],0)
         self.assertEqual(result["typeinfos"],[])
 
+    def test_helpdllflag_shifts_segment_directory(self):
+        data=bytearray(0x58+15*16)
+        data[:4]=b"MSFT"
+        data[0x14:0x18]=(0x100).to_bytes(4,"little")
+        # This DWORD is the HELP DLL offset, not segment 0 descriptor.
+        data[0x54:0x58]=(0x7fffffff).to_bytes(4,"little")
+        result=parse_msft(bytes(data))
+        self.assertEqual(result["typeinfo_count"],0)
+        self.assertEqual(result["typeinfos"],[])
+
     def test_decode_intrinsic_vartype(self):
         self.assertEqual(decode_type(0x80000003,b""),"I4")
         self.assertEqual(decode_type(0x80000008,b""),"BSTR")
