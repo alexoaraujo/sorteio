@@ -92,6 +92,25 @@ O inventário completo de candidatos e os contextos de 12 instruções antes/dep
 
 **Escopo ampliado posteriormente:** a contagem de quatro TypeLibs/930 membros acima era a primeira verificação limitada. A AUD-830 examinou 31 candidatos COM do repositório, parseou 16 recursos MSFT, extraiu dois recursos SLTG e comparou 37 campos `vtblpos`; não encontrou `0x038C` nos registros decodificados. O TypeLib SLTG do GTDate32 tem 39 TypeInfos, mas não emite `vtblpos`, mantendo essa ressalva. Consulte [AUD-830](https://github.com/alexoaraujo/sorteio/blob/reconstruction/vb6-source-parser-20261230/docs/audits/AUD-830-INVENTARIO-TYPELIB-COM-20261231.md).
 
+## 4.2. Associação nominal dos 12 callsites
+
+O inventário `Sorteio/decompile/Sorteio.txt` permite mapear os 12 candidatos a procedimentos de `frmProgramacao`. A associação foi validada pela CI usando o endereço inicial de cada procedimento e o início do próximo procedimento:
+
+| Procedimento | Call sites `+0x38C` |
+|---|---|
+| `cmdChecaInconsistencia_UnknownEvent_9` | 6 |
+| `cmdProcessar_UnknownEvent_9` | 2 |
+| `cmdVisualizar_UnknownEvent_9` | 1 |
+| `grd_UnknownEvent_14` | 1 |
+| `Proc_10_16_49BB10` | 1 |
+| `Proc_10_17_49E0A0` | 1 |
+
+Todos os 12 continuam apontando para o parâmetro receptor `[EBP+0x8]`. Assim, o slot `+0x38C` não está distribuído entre vários formulários: os candidatos encontrados na seção `.text` pertencem a `frmProgramacao`.
+
+Há uma correlação adicional importante: AUD-485 registrou uma chamada `+0x37C` em `0049E8A5`, dentro de `Proc_10_17_49E0A0`; o slot `+0x38C` aparece em `0049E90B`, no mesmo procedimento, 0x66 bytes depois. Isso justifica comparar os dois receivers no próximo passo, mas não prova que sejam o mesmo objeto nem que os slots compartilhem ABI.
+
+O CSV [AUD-829 VTABLE 0x38C](https://github.com/alexoaraujo/sorteio/blob/reconstruction/vb6-source-parser-20261230/decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv) agora registra formulário, procedimento, início/fim do intervalo e parâmetro receptor. A CI valida essa associação contra o inventário nominal.
+
 ## 5. Correção da hipótese aritmética anterior
 
 A hipótese anterior \`28 + 4 = 32\` foi retirada como explicação do ajuste final. É verdade que três pushes anteriores ao probe representam 12 bytes e que o probe solicita uma reserva de 16 bytes. Isso identifica 28 bytes de contexto criado nessa sequência, mas **não prova que os 28 bytes permaneçam pendentes até o ADD ESP final**.
