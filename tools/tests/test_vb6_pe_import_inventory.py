@@ -8,17 +8,17 @@ def fixture():
     o=0x98; struct.pack_into("<H",b,o,0x10b); struct.pack_into("<I",b,o+28,0x400000)
     struct.pack_into("<I",b,o+92,16); struct.pack_into("<II",b,o+96+8,0x300,40)
     struct.pack_into("<IIIII",b,0x300,0x340,0,0,0x320,0x360)
-    b[0x320:0x32D]=b"KERNEL32.dll\0"
-    struct.pack_into("<II",b,0x340,0x380,0)
-    struct.pack_into("<II",b,0x360,0x380,0)
-    struct.pack_into("<H",b,0x380,7); b[0x382:0x387]=b"Beep\0"
+    b[0x330:0x33D]=b"KERNEL32.dll\0"
+    struct.pack_into("<II",b,0x350,0x390,0)
+    struct.pack_into("<II",b,0x370,0x390,0)
+    struct.pack_into("<H",b,0x390,7); b[0x392:0x397]=b"Beep\0"
     return bytes(b)
 
 class PEImportTests(unittest.TestCase):
     def test_named_import_maps_to_iat_va(self):
         r=parse_imports(fixture())
         self.assertEqual(r["image_base"],0x400000)
-        self.assertEqual(r["iat"][0]["iat_va"],0x400360)
+        self.assertEqual(r["iat"][0]["iat_va"],0x400370)
         self.assertEqual(r["iat"][0]["dll"],"KERNEL32.dll")
         self.assertEqual(r["iat"][0]["name"],"Beep")
         self.assertEqual(r["iat"][0]["hint"],7)
