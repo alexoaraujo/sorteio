@@ -67,6 +67,8 @@ O export `__vbaChkstk` foi desmontado a partir de `0x660F576A` (ordinal 182). O 
 
 O corpo usa EAX como tamanho solicitado e altera ESP para reservar essa quantidade de bytes; também copia o cabeçalho da pilha para a nova posição e toca/zera a área reservada. Assim, com `EAX=0x10`, o efeito do helper é reservar **16 bytes** e retornar sem remover os argumentos que o caller já havia empilhado. Nos três procedimentos, há três DWORDs empilhados antes do stack probe; eles permanecem no contexto da pilha, deslocados pela alocação. A componente de estado introduzida por essa sequência é, portanto, **12 bytes de argumentos + 16 bytes de área reservada = 28 bytes**, antes de considerar as chamadas seguintes.
 
+A desmontagem de `__vbaChkstk` foi arquivada no artefato CI `18363057083` (workflow `53045202419`). A execução `53045559563` também validou no runner a identidade do export, o epílogo `RET` simples e os bytes `8D 61 F0` da alteração de ESP.
+
 Isso torna a hipótese `28 + 4 = 32` aritmeticamente compatível com o ajuste posterior: os cinco PUSH visíveis totalizam 20 bytes, enquanto `__vbaCastObjVar` e `__vbaObjSet` removem 16 bytes pelo callee, deixando saldo visível de 4 bytes. **Ainda não se declara o saldo integral fechado:** é necessário provar que os 28 bytes do stack probe continuam pendentes através do `ADD ESP, 0x10` anterior e que nenhuma outra chamada/intermediário altera esse saldo.
 
 ## 4. Resultado aritmético limitado à janela visível
