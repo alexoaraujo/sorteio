@@ -71,19 +71,33 @@ A desmontagem de `__vbaChkstk` foi arquivada no artefato CI `18363057083` (workf
 
 A hipótese `28 + 4 = 32` fica **retirada como explicação do ajuste final**. Os três pushes anteriores ao probe (12 bytes) e a reserva de 16 bytes identificam 28 bytes de contexto criado nessa sequência, mas não provam que esse contexto permaneça pendente até o `ADD ESP, 0x20`. A desmontagem integral revelou uma chamada indireta pela vtable em `[reg+0x38C]` antes da cadeia de helpers; seu contrato de limpeza não foi identificado. O saldo local de 4 bytes continua correto apenas para a janela entre o ajuste anterior de 16 bytes e o LateId alvo, não como saldo integral do procedimento. Ver AUD-829 para a análise e a pendência da ABI da chamada indireta.
 
+### 3.3. Reconciliação ampliada das três sequências de 32 bytes (AUD-832)
+
+A análise da região completa de \`frmProgramacao\` relacionou os três callsites de vtable abaixo aos três LateId finais com \`ADD ESP,0x20\`:
+
+| Chamada vtable | Stack probe | LateId final | Ajuste final |
+|---|---|---|---:|
+| \`00493FE1\` | \`00493FA1\` | \`00494017\` | 32 |
+| \`0049440A\` | \`004943CA\` | \`00494440\` | 32 |
+| \`0049A4B9\` | \`0049A482\` | \`0049A4EF\` | 32 |
+
+Em cada sequência, a moldura imediatamente anterior à chamada vtable contém:
+- três pushes antes do probe: 12 bytes;
+- reserva \`__vbaChkstk(EAX=0x10)\`: 16 bytes;
+- cinco pushes explícitos depois do probe: 20 bytes;
+- push do receptor \`[EBP+0x8]\`: 4 bytes.
+
+Após a chamada vtable, a cadeia observada contém dois \`__vbaObjSet\` (\`RET 8\` cada), um \`__vbaCastObjVar\` (\`RET 8\`), dois \`__vbaLateIdCallLd\` (\`RET\` simples), e ajustes do caller de 16 e 32 bytes. Os pushes dos cinco helpers somam 36 bytes; as limpezas dos três helpers com \`RET 8\` somam 24 bytes; os dois ajustes do caller somam 48 bytes. Portanto, os 72 bytes de pushes fora da reserva local são exatamente cobertos por 24+48 bytes de limpeza conhecida.
+
+O saldo algébrico que resta é **a reserva local de 16 bytes menos a limpeza ainda desconhecida do destino vtable \`+0x38C\`**. Se o destino não limpar argumentos, os 16 bytes permanecem como área temporária até o epílogo do procedimento; se limpar 16 bytes, a pilha fica balanceada antes desse epílogo. A evidência do caller, isoladamente, não escolhe entre esses casos.
+
+Assim, o \`ADD ESP,0x20\` não representa oito argumentos do \`__vbaLateIdCallLd\`, nem prova por si só a limpeza do slot \`+0x38C\`. A convenção do destino vtable continua pendente. O CSV AUD-832 registra os três pushes pré-probe, o bloco de quatro DWORDs e os cinco pushes pós-probe por callsite.
+
 ## 4. Resultado aritmético limitado à janela visível
 
-Para cada uma das três janelas:
-- pushes explícitos: 5 × 4 = **20 bytes**;
-- limpeza pelo callee em `__vbaCastObjVar`: **8 bytes**;
-- limpeza pelo callee em `__vbaObjSet`: **8 bytes**;
-- limpeza pelo callee em `__vbaLateIdCallLd`: **0 bytes**;
-- saldo líquido visível antes do ajuste final: **4 bytes**;
-- ajuste do caller após LateId: **32 bytes**.
+Na janela estreita, os cinco pushes visíveis somam 20 bytes; \`__vbaCastObjVar\` e \`__vbaObjSet\` limpam 8 bytes cada; \`__vbaLateIdCallLd\` limpa zero; e o caller executa \`ADD ESP,0x20\`. O saldo aritmético de 4 bytes é correto **apenas para essa janela isolada**. A análise ampliada da seção 3.3 demonstra que há pushes anteriores ao probe, a reserva local de 16 bytes, o push do receptor e chamadas intermediárias adicionais.
 
-O ajuste final de 32 bytes excede em 28 bytes o saldo líquido calculado somente com as instruções visíveis nessa janela. Além disso, `__vbaCastObjVar` executa `RET 0x08`, embora só exista um `PUSH` explícito entre o ajuste anterior e essa chamada. Logo, pelo menos um DWORD já estava pendente na pilha antes do início da janela considerada.
-
-**Conclusão:** os 32 bytes não podem ser interpretados como prova de oito argumentos fornecidos exclusivamente a `__vbaLateIdCallLd`. A instrução de ajuste posterior abrange estado de pilha pré-existente ou argumentos preparados fora da janela. A divisão exata exige rastrear a sequência desde um ponto conhecido de equilíbrio da pilha e considerar todas as chamadas intermediárias.
+**Conclusão revisada:** os 32 bytes não podem ser interpretados como prova de oito argumentos fornecidos exclusivamente a \`__vbaLateIdCallLd\`. A cadeia completa fecha os pushes conhecidos fora da reserva local; permanece desconhecida somente a limpeza que o destino vtable \`+0x38C\` possa aplicar à área de 16 bytes. Não se atribui \`RET n\` ao destino indireto sem seu epílogo ou contrato comprovado.
 
 ## 5. Artefato auditável
 
