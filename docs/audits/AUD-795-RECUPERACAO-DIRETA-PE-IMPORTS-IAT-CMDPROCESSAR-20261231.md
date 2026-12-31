@@ -126,3 +126,16 @@ O ordinal/VA de `__vbaLateIdCallLd` coincide com o mapeamento runtime já estabe
 ## 8. Estado de CI confirmado
 
 Além dos runs listados acima, a revisão do parser e da fixture foi verificada em dois runs verdes consecutivos: `52962428073` e `52962449876`. Ambos completaram com sucesso; a suíte geral reportou 27/27 testes e o inventário de TypeLibs manteve 4 binários, 223 TypeInfos, 930 funções e 988 variáveis. O run `52962449876` também validou as três IATs e 237 imports.
+
+
+## 9. Hash SHA-256 e inventário integral gerado em CI
+
+O artefato do run verde `52962449876` foi baixado e inspecionado:
+
+- Artifact ID: `18329355965`, tamanho ZIP: 82.715 bytes conforme API de artifacts.
+- SHA-256 do ZIP baixado: `ac6e9b399178853da6577c87d65d6bd0c4e6a90f0310cabcaa9cff396bb9c4a3`.
+- Conteúdo `pe-import-inventory/imports.json`: 75.586 bytes; 237 entradas IAT.
+- SHA-256 do binário informado pelo próprio parser: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`.
+- O relatório JSON completo contém os 237 imports e os campos IAT VA/RVA, DLL, nome/ordinal/hint. O CSV `DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv` é o subconjunto de três slots diretamente relevantes aos callsites.
+
+O Git blob SHA-1 e o SHA-256 acima são hashes de naturezas diferentes e foram registrados separadamente.
