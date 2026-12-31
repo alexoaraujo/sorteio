@@ -49,6 +49,31 @@ O primeiro guard em `004B8D7D` desvia para saída se `Me+36h = 0`. O teste de `M
 | `004B979C` | `Proc_15_45_4D64C0` | Chamada local; correlacionar separadamente |
 | `004B97B2` | `Proc_15_36_4CDC20` | Chamada local; correlacionar separadamente |
 
+
+
+### Slots locais correlacionados ao callgraph
+
+O arquivo `DE_CALL_GRAPH.csv` contém seis arestas `me_slot` originadas em `004B8C80`. Os callsites, destinos e deslocamentos são:
+
+| Callsite | Destino | Slot | Bytes | Base | Confiança |
+|---|---|---:|---|---|---|
+| `004B956D` | `004D6DA0` | `+7C8h` | `FF91C8070000` | `anchored_base` | Endereço/slot correlacionados |
+| `004B959A` | `004BA3C0` | `+75Ch` | `FF905C070000` | `anchored_base` | Endereço/slot correlacionados |
+| `004B95BB` | `004BE0F0` | `+768h` | `FF9168070000` | `anchored_base` | Endereço/slot correlacionados |
+| `004B9786` | `004CD2C0` | `+79Ch` | `FF909C070000` | `anchored_base` | Endereço/slot correlacionados |
+| `004B979C` | `004D64C0` | `+7C4h` | `FF90C4070000` | `anchored_base` | Endereço/slot correlacionados |
+| `004B97B2` | `004CDC20` | `+7A0h` | `FF90A0070000` | `anchored_base` | Endereço/slot correlacionados |
+
+A correlação confirma a estrutura de chamada indireta e os destinos do grafo. Não resolve nome de interface, identidade do receptor ou semântica de negócio do slot.
+
+Os quatro outros callsites destacados na listagem também foram verificados no mapa PE B_3:
+- `004B9337`: bytes `FF5154`, chamada por `[ecx+54h]`.
+- `004B94CE`: bytes `FF5140`, chamada por `[ecx+40h]`.
+- `004B98DB`: bytes `FF5054`, chamada por `[eax+54h]`.
+- `004B9A5E`: bytes `FF5254`, chamada por `[edx+54h]`.
+
+Esses quatro sites não aparecem como arestas no CSV `DE_CALL_GRAPH.csv` inspecionado. Permanecem como chamadas indiretas verificadas no mapa, mas sem destino VA resolvido no callgraph. Não os completar por analogia com os seis slots `Me+...`.
+
 ## Contratos que podem ser afirmados
 
 1. O timer desabilita a si próprio no início do procedimento.
