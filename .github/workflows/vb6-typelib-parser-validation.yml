@@ -88,9 +88,9 @@ jobs:
           varcat=report["summary"]["__vbaVarCat"]
           lateid=report["summary"]["__vbaLateIdCallLd"]
           assert varcat["callsites"] == 20 and varcat["cleanup_owner"] == "callee"
-          assert varcat["stack_cleanup_bytes_distribution"] == {"12": 20}
+          assert varcat["observed_stack_adjustment_bytes_distribution"] == {"12": 20}
           assert lateid["callsites"] == 53 and lateid["cleanup_owner"] == "caller"
-          assert lateid["stack_cleanup_bytes_distribution"] == {"16": 50, "32": 3}
+          assert lateid["observed_stack_adjustment_bytes_distribution"] == {"16": 50, "32": 3}
           print("AUD-827 summary validated: 20 callee-cleanup; 53 caller-cleanup")
           PY
 
