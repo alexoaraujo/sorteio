@@ -423,7 +423,8 @@ jobs:
           for file in "${candidates[@]}"; do
             args+=(--binary "$(basename "$file")=$file")
           done
-          python tools/vb6_typelib_inventory.py --skip-no-typelib "${args[@]}" --typelib STDOLE2.TLB=Sorteio/STDOLE2.TLB --out "$RUNNER_TEMP/typelib-com-scan"
+          args+=(--binary "STDOLE2.TLB=Sorteio/STDOLE2.TLB")
+          python tools/vb6_typelib_inventory.py --skip-no-typelib "${args[@]}" --out "$RUNNER_TEMP/typelib-com-scan"
           python - "$RUNNER_TEMP/typelib-com-scan" "$((${#candidates[@]} + 1))" <<'PY'
           import csv, json, pathlib, sys
           out = pathlib.Path(sys.argv[1])
