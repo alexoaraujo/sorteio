@@ -39,7 +39,7 @@ O roadmap registra 50 candidatos baseados em nomes no Workflow49. A fonte histó
 A regra histórica exata é:
 
 ```python
-r"_(?:UnknownEvent_\\d+|Click|Load|Unload|Timer|Change|KeyPress|DblClick)$"
+r"_(?:UnknownEvent_\d+|Click|Load|Unload|Timer|Change|KeyPress|DblClick)$"
 ```
 
 Reaplicada aos 104 registros `native_jmp` do MethodLinks V4, a regra retorna **50/104**, igual ao readback histórico. Distribuição:
