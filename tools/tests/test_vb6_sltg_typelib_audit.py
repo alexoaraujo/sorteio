@@ -1,3 +1,4 @@
+import csv
 import json
 import os
 import subprocess
@@ -33,6 +34,9 @@ class SltgTypelibAuditTests(unittest.TestCase):
             self.assertEqual(report["total_vtblpos_records"], 1)
             self.assertEqual(report["total_offset_0x38c_matches"], 1)
             self.assertEqual(report["offset_0x38c_matches"][0]["vtblpos_hex"], "0x38C")
+            records = list(csv.DictReader((output / "sltg-vtblpos-records.csv").open(newline="", encoding="utf-8")))
+            self.assertEqual(len(records), 1)
+            self.assertEqual(records[0]["vtblpos_hex"], "0x38C")
 
 
 if __name__ == "__main__":
