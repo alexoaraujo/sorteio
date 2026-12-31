@@ -13,9 +13,9 @@ Análise estática dos bytes e instruções já versionados. Nenhum EXE, DLL, OC
 O endereço 004950B0 NÃO é o comparador: nele ocorre a chamada IAT 004011D4 (__vbaLateIdCallLd). A sequência observada é:
 
 - 004950A0–004950A5: preparação e chamada LateIdCallLd.
-- 004950AB–004950AF: empilha EAX e o endereço [ebp-0xA8].
+- 004950AB–004950AF: empilha EAX e o endereço [ebp-0x58].
 - 004950B0: chamada LateIdCallLd; 004950B6 limpa 0x10 bytes.
-- 004950B9–004950C4: empilha EAX, endereço [ebp-0xCC] e endereço [ebp-0x98].
+- 004950B9–004950C4: empilha EAX, endereço [ebp-0xCC] e endereço [ebp-0x68].
 - 004950C5: chamada indireta pelo slot IAT VA 00401080. O PE map textual registra os bytes FF 15 80 10 40 00, mas não contém nome simbólico para esse slot; a associação com __vbaVarCmpNe permanece hipótese a validar contra o import directory/runtime exports.
 
 Portanto, o ponto de chamada do comparador é 004950C5. A ordem física dos três pushes imediatamente anteriores está confirmada. Ainda é necessário recuperar o contrato exato do helper (número e ordem semântica de parâmetros, convenção de retorno, representação de Boolean/Variant e tratamento de Null/Empty) antes de atribuir significado à comparação.
