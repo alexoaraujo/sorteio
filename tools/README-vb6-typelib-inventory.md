@@ -8,7 +8,7 @@ Ferramenta genérica para examinar recursos TYPELIB/MSFT embutidos em PE (OCX/DL
 python tools/vb6_typelib_inventory.py --binary TDBNumber=Sorteio/tinumb6.ocx --binary TDBDate=Sorteio/tidate6.ocx --binary TDBTime=Sorteio/titime6.ocx --binary DataWidgets=Sorteio/ssdw3bo.ocx --out build/typelib-inventory
 ```
 
-Para varrer um conjunto amplo de DLLs/OCXs, use `--skip-no-typelib`: arquivos PE sem recurso MSFT TypeLib são registrados em `skipped_binaries`; erros de leitura ou de parsing de um recurso encontrado continuam fatais. O modo não carrega nem registra módulos.
+Para varrer um conjunto amplo de DLLs/OCXs, use `--skip-no-typelib`: arquivos PE sem recurso MSFT TypeLib são registrados em `skipped_binaries`; erros de leitura ou de parsing de um recurso encontrado continuam fatais. O modo não carrega nem registra módulos. Para uma TypeLib MSFT avulsa (por exemplo, um arquivo `.TLB` sem contêiner PE), use `--typelib NAME=PATH`; formatos avulsos diferentes de MSFT são registrados como ignorados quando `--skip-no-typelib` está ativo.
 
 Saídas:
 - `typelib-inventory.json`: recursos, SHA-256, TypeInfo/IID e membros.
