@@ -69,6 +69,36 @@ class AdoInventoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_command_inventory(altered)
 
+    def test_static_com_ado_member_contracts(self):
+        from python_qt.ado_contracts import (
+            ADO_MEMBER_CONTRACTS,
+            get_ado_member,
+            validate_ado_member_contracts,
+        )
+
+        validate_ado_member_contracts()
+        self.assertEqual(len(ADO_MEMBER_CONTRACTS), 5)
+        self.assertEqual(
+            (get_ado_member("Connection15", "Execute").slot,
+             get_ado_member("Connection15", "Execute").dispid,
+             get_ado_member("Connection15", "Execute").argument_count),
+            (0x40, 0x0006, 4),
+        )
+        self.assertEqual(
+            (get_ado_member("Recordset15", "Source").slot,
+             get_ado_member("Recordset15", "Source").invocation),
+            (0x70, "property_put"),
+        )
+        self.assertEqual(
+            (get_ado_member("Recordset15", "Open").slot,
+             get_ado_member("Recordset15", "Open").argument_count),
+            (0xA0, 5),
+        )
+        self.assertEqual(get_ado_member("Recordset15", "Filter").slot, 0xC0)
+        self.assertEqual(get_ado_member("Recordset15", "EOF").slot, 0x50)
+        with self.assertRaises(KeyError):
+            get_ado_member("Connection15", "Open")
+
 
 if __name__ == "__main__":
     unittest.main()
