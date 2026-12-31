@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Inventário estático e genérico de TypeLib MSFT em arquivos PE.
+
+Lê bytes de PE/OCX/DLL sem carregar o módulo, registrar COM ou executar código.
+Emite JSON com TypeInfo/membros e CSV normalizado. A interpretação de flags,
+tipos complexos e invkind é estrutural e deve ser validada contra a especificação
+MSFT; nenhum binário é instanciado.
+"""
+from __future__ import annotations
+import argparse
+import csv
+import json
+import struct
+import sys
+import uuid
+from pathlib import Path
+
+VT = {0:"EMPTY",1:"NULL",2:"I2",3:"I4",4:"R4",5:"R8",6:"CY",7:"DATE",
+      8:"BSTR",9:"DISPATCH",10:"ERROR",11:"BOOL",12:"VARIANT",13:"UNKNOWN",
+      14:"DECIMAL",24:"VOID",25:"HRESULT",26:"PTR",27:"SAFEARRAY",
+      28:"CARRAY",29:"USERDEFINED",36:"RECORD"}
+INVKIND = {1:"FUNC",2:"PROPERTYGET",4:"PROPERTYPUT",8:"PROPERTYPUTREF"}
+FUNCKIND = {0:"VIRTUAL",1:"PUREVIRTUAL",2:"NONVIRTUAL",3:"STATIC",4:"DISPATCH"}
+PARAM_FLAGS = {1:"IN",2:"OUT",4:"LCID",8:"RETVAL",16:"OPTIONAL",32:"HAS_DEFAULT"}
+
+def u16(b,o): return struct.unpack_from("<H",b,o)[0]
+def u32(b,o): return struct.unpack_from("<I",b,o)[0]
+def i32(b,o): return struct.unpack_from("<i",b,o)[0]
+
+def checked_slice(data: bytes, off: int, size: int, what: str) -> bytes:
+    if off < 0 or size < 0 or off + size > len(data):
+        raise ValueError(f"{what}: intervalo fora do arquivo (off={off}, size={size})")
+    return data[off:off+size]
+
+def rva_to_offset(rva: int, sections: list[dict]) -> int | None:
+    for s in sections:
+        span=max(s["virtual_size"],s["raw_size"])
+        if s["va"] <= rva < s["va"]+span:
+            delta=rva-s["va"]
+            if delta < s["raw_size"]: return s["raw"]+delta
+    return None
+
+def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
+    if len(pe)<0x40 or pe[:2]!=b"MZ": raise ValueError("DOS/PE header ausente")
+    peoff=u32(pe,0x3c)
+    checked_slice(pe,peoff,24,"PE header")
+    if pe[peoff:peoff+4]!=b"PE\0\0": raise ValueError("assinatura PE inválida")
+    nsec=u16(pe,peoff+6); opt_size=u16(pe,peoff+20); opt=peoff+24
+    magic=u16(pe,opt)
+    if magic==0x10b: dd=opt+96
+    elif magic==0x20b: dd=opt+112
+    else: raise ValueError(f"Optional Header desconhecido: 0x{magic:04X}")
+    rrva=u32(pe,dd+16); rsize=u32(pe,dd+20)
+    st=opt+opt_size; sections=[]
+    for i in range(nsec):
+        o=st+i*40; checked_slice(pe,o,40,"section header")
+        sections.append({"virtual_size":u32(pe,o+8),"va":u32(pe,o+12),
+                         "raw_size":u32(pe,o+16),"raw":u32(pe,o+20)})
+    root=rva_to_offset(rrva,sections)
+    if root is None: raise ValueError("Resource directory RVA não mapeável")
+    found=[]; visited=set()
+    def resource_name(raw):
+        if not raw&0x80000000: return raw&0xffff
+        p=root+(raw&0x7fffffff); n=u16(checked_slice(pe,p,2,"resource name"))
+        return checked_slice(pe,p+2,n*2,"resource name").decode("utf-16le","replace")
+    def walk(directory,depth=0):
+        if depth>8 or directory in visited: return
+        visited.add(directory)
+        hdr=checked_slice(pe,directory,16,"resource directory")
+        count=u16(hdr,12)+u16(hdr,14)
+        for i in range(count):
+            e=directory+16+i*8; checked_slice(pe,e,8,"resource entry")
+            name=resource_name(u32(pe,e)); child=u32(pe,e+4)
+            if child&0x80000000:
+                walk(root+(child&0x7fffffff),depth+1)
+            else:
+                de=root+child; checked_slice(pe,de,16,"resource data entry")
+                rva=u32(pe,de); size=u32(pe,de+4); off=rva_to_offset(rva,sections)
+                if off is not None and size:
+                    blob=checked_slice(pe,off,size,"resource payload")
+                    if blob.startswith(b"MSFT"): found.append((blob,[name],off,size))
+    walk(root)
+    if not found: raise ValueError("recurso MSFT TypeLib não encontrado")
+    if len(found)>1:
+        # Deterministic selection; retain ambiguity in metadata.
+        found.sort(key=lambda x:(x[2],x[3]))
+    blob,path,off,size=found[0]
+    return blob,{"resource_path":path,"file_offset":off,"size":size,
+                 "resource_rva":rrva,"resource_directory_size":rsize,
+                 "msft_resource_count":len(found)}
+
+def read_name(segment: bytes, off: int):
+    if off<0 or off+12>len(segment): return None
+    n=u32(segment,off+8)&0xff
+    if off+12+n>len(segment): return None
+    return segment[off+12:off+12+n].decode("cp1252","replace")
+
+def decode_type(raw: int, tdesc: bytes) -> str:
+    if raw&0x80000000:
+        vt=raw&0x0fff
+        return VT.get(vt,f"VARTYPE_0x{vt:04X}")
+    if raw<0 or raw+8>len(tdesc): return f"TDESC_OFFSET_0x{raw:X}"
+    vt=u16(tdesc,raw); union=u16(tdesc,raw+2); inner=u16(tdesc,raw+4)
+    if vt==26:
+        prefix="ByRef " if union&0x4000 or union&0x8000 else ""
+        if union&0x2000: return prefix+f"SAFEARRAY({VT.get(inner,hex(inner))})"
+        return prefix+VT.get(inner,f"VARTYPE_0x{inner:04X}")
+    if vt==27: return f"SAFEARRAY({VT.get(inner,hex(inner))})"
+    return f"{VT.get(vt,hex(vt))}; union=0x{union:04X}; inner={inner}"
+
+def parse_msft(data: bytes) -> dict:
+    if len(data)<0x54 or data[:4]!=b"MSFT": raise ValueError("cabeçalho MSFT inválido")
+    count=u32(data,0x20)
+    if count>4096: raise ValueError(f"TypeInfo count implausível: {count}")
+    offsets=[u32(checked_slice(data,0x54+i*4,4,"TypeInfo offset"),0) for i in range(count)]
+    segbase=0x54+count*4
+    segments=[]
+    for i in range(15):
+        p=segbase+i*16; checked_slice(data,p,8,"segment descriptor")
+        off,size=u32(data,p),u32(data,p+4)
+        checked_slice(data,off,size,f"segmento {i}")
+        segments.append((off,size))
+    def seg(i):
+        off,size=segments[i]; return data[off:off+size]
+    tseg,nseg,gseg,dseg=seg(0),seg(7),seg(5),seg(9)
+    typeinfos=[]
+    for idx,rel in enumerate(offsets):
+        if rel+0x60>len(tseg):
+            typeinfos.append({"index":idx,"parse_error":"TypeInfo header truncado"}); continue
+        mem=i32(tseg,rel+4); nfunc=u16(tseg,rel+0x18)
+        guidpos=i32(tseg,rel+0x2c); flags=u32(tseg,rel+0x30)
+        nameoff=i32(tseg,rel+0x34); cbvft=u16(tseg,rel+0x4e)
+        type_name=read_name(nseg,nameoff)
+        iid=str(uuid.UUID(bytes_le=gseg[guidpos:guidpos+16])) if 0<=guidpos<=len(gseg)-16 else None
+        members=[]
+        if mem>=0 and mem+4<=len(data):
+            block=u32(data,mem); p=mem+4; parsed=[]
+            for fi in range(min(nfunc,4096)):
+                if p+24>len(data): break
+                info=u32(data,p); length=info&0xffff
+                if length<24 or p+length>len(data): break
+                ret=u32(data,p+4); vto=u16(data,p+12)&0xfffe
+                fk=u32(data,p+16); nargs=u16(data,p+20)
+                if nargs>256: break
+                param_start=p+length-nargs*12
+                if param_start<p+24: break
+                params=[]
+                for pi in range(nargs):
+                    q=param_start+pi*12
+                    pt=u32(data,q); pn=i32(data,q+4); pf=u32(data,q+8)
+                    params.append({"name":read_name(nseg,pn),"type":decode_type(pt,dseg),
+                        "raw_type":f"0x{pt:08X}","flags":pf,
+                        "flag_names":[v for bit,v in PARAM_FLAGS.items() if pf&bit]})
+                parsed.append({"return_type":decode_type(ret,dseg),
+                    "vtable_offset":f"0x{vto:04X}","funckind":fk&7,
+                    "funckind_name":FUNCKIND.get(fk&7,"UNKNOWN"),
+                    "invkind":(fk>>3)&15,"invkind_name":INVKIND.get((fk>>3)&15,"UNKNOWN"),
+                    "params":params})
+                p+=length
+            mstart=mem+4+block; nstart=mstart+nfunc*4
+            for fi,m in enumerate(parsed):
+                if mstart+fi*4+4>len(data) or nstart+fi*4+4>len(data): break
+                memid=u32(data,mstart+fi*4); mnoff=i32(data,nstart+fi*4)
+                m.update({"name":read_name(nseg,mnoff),"memberid":memid,
+                          "dispid":f"0x{memid:08X}"})
+                members.append(m)
+        typeinfos.append({"index":idx,"name":type_name,"iid":iid,
+            "flags":f"0x{flags:08X}","function_count_declared":nfunc,
+            "function_count_parsed":len(members),"cbSizeVft":cbvft,"members":members})
+    return {"format":"MSFT","typeinfo_count":count,"typeinfos":typeinfos}
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--binary",action="append",required=True,metavar="NAME=PATH",
+                    help="PE/OCX/DLL a analisar; pode ser repetido")
+    ap.add_argument("--out",type=Path,default=Path("vb6-typelib-report"))
+    args=ap.parse_args()
+    reports=[]
+    for spec in args.binary:
+        if "=" not in spec: ap.error("--binary exige NAME=PATH")
+        name,path_text=spec.split("=",1); path=Path(path_text)
+        raw=path.read_bytes()
+        tlb,meta=extract_msft_resource(raw)
+        parsed=parse_msft(tlb)
+        reports.append({"binary_name":name,"path":str(path),"file_size":len(raw),
+            "sha256":__import__("hashlib").sha256(raw).hexdigest(),
+            "resource":meta,"typelib":parsed})
+    result={"schema":"vb6-static-msft-typelib-inventory-v1",
+            "safety":"bytes-only; no module loading, COM activation, registration or execution",
+            "binaries":reports}
+    args.out.mkdir(parents=True,exist_ok=True)
+    (args.out/"typelib-inventory.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    with (args.out/"typelib-members.csv").open("w",newline="",encoding="utf-8-sig") as f:
+        fields=["binary_name","typeinfo","iid","member","dispid","invkind","invkind_name",
+                "vtable_offset","return_type","parameters","function_count_declared","function_count_parsed"]
+        w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
+        for b in reports:
+            for ti in b["typelib"]["typeinfos"]:
+                for m in ti.get("members",[]):
+                    w.writerow({"binary_name":b["binary_name"],"typeinfo":ti.get("name"),
+                        "iid":ti.get("iid"),"member":m.get("name"),"dispid":m.get("dispid"),
+                        "invkind":m.get("invkind"),"invkind_name":m.get("invkind_name"),
+                        "vtable_offset":m.get("vtable_offset"),"return_type":m.get("return_type"),
+                        "parameters":json.dumps(m.get("params",[]),ensure_ascii=False),
+                        "function_count_declared":ti.get("function_count_declared"),
+                        "function_count_parsed":ti.get("function_count_parsed")})
+    print(json.dumps({"binaries":len(reports),"typeinfos":sum(x["typelib"]["typeinfo_count"] for x in reports),
+        "members":sum(len(t.get("members",[])) for x in reports for t in x["typelib"]["typeinfos"]),
+        "output":str(args.out)},ensure_ascii=False))
+
+if __name__=="__main__": main()
