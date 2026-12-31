@@ -35,9 +35,9 @@ A ligação física entre o retorno do comparador e a chamada seguinte está dem
 
 ## 3. Conversão __vbaR8Var
 - 004962F9: chamada IAT 004011D4 (__vbaLateIdCallLd).
-- 004962FF–00496303: empilha EAX e endereço [ebp-0xA8].
+- 004962FF–00496303: empilha EAX e endereço [ebp-0x58].
 - 00496304: chamada IAT 004011D4 novamente? Bytes FF15 D4 11 40 00 codificam o endereço 004011D4. Portanto 00496304 é outra chamada __vbaLateIdCallLd, não __vbaR8Var.
-- 00496320–0049632A: empilha endereço [ebp-0xCC] e [ebp-0xA8].
+- 00496320–0049632A: empilha endereço [ebp-0xCC] e [ebp-0x58].
 - 0049632B: chamada IAT VA 004012D4.
 - 00496331–00496334: reserva oito bytes e executa fstp qword ptr [esp].
 
