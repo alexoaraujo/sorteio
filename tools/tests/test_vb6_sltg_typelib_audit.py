@@ -17,7 +17,8 @@ class SltgTypelibAuditTests(unittest.TestCase):
                 "#!/bin/sh\n"
                 "echo 'TypeInfo: IExample'\n"
                 "echo 'function: MethodA'\n"
-                "echo 'vtblpos = 038ch'\n",
+                "echo 'vtblpos = 038ch'\n"
+                "echo 'VtableOffset = 0040h'\n",
                 encoding="utf-8",
             )
             fake.chmod(0o755)
@@ -32,8 +33,10 @@ class SltgTypelibAuditTests(unittest.TestCase):
             )
             report = json.loads((output / "sltg-vtable-audit.json").read_text(encoding="utf-8"))
             self.assertEqual(report["total_vtblpos_records"], 1)
+            self.assertEqual(report["total_vtable_offset_records"], 1)
             self.assertEqual(report["total_offset_0x38c_matches"], 1)
             self.assertEqual(report["offset_0x38c_matches"][0]["vtblpos_hex"], "0x38C")
+            self.assertEqual(report["inputs"][0]["max_vtable_offset_hex"], "0x40")
             records = list(csv.DictReader((output / "sltg-vtblpos-records.csv").open(newline="", encoding="utf-8")))
             self.assertEqual(len(records), 1)
             self.assertEqual(records[0]["vtblpos_hex"], "0x38C")
