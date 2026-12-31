@@ -19,6 +19,9 @@ KNOWN_CLEANUP = {
     "__vbaObjSet": (8, "MSVBVM60 export epilogue RET 0x08"),
     "__vbaCastObjVar": (8, "MSVBVM60 export epilogue RET 0x08"),
     "__vbaLateIdCallLd": (0, "MSVBVM60 export epilogue plain RET"),
+    "__vbaLateIdStAd": (0, "MSVBVM60 export epilogue plain RET"),
+    "__vbaLateIdSt": (24, "MSVBVM60 export epilogue RET 0x18"),
+    "__vbaFreeObj": (0, "MSVBVM60 export epilogue plain RET; receiver in ECX"),
 }
 TARGETS = {"00494017", "00494440", "0049A4EF"}
 
