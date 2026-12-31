@@ -552,6 +552,41 @@ jobs:
           print("AUD-834 linear ESP trace generated:", len(rows), "records across six procedures; 13 vtable calls and eight helper ABI effects validated")
           PY
 
+      - name: Generate AUD-835 CFG stack-state ledger (static)
+        run: |
+          set -euo pipefail
+          python tools/vb6_cfg_stack_audit.py \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-cmdProcessar.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-cmdVisualizar.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-Proc_10_16.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-Proc_10_17.asm" \
+            --iat-csv "decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv" \
+            --out-dir "$RUNNER_TEMP/runtime-helper-abi"
+          python - "$RUNNER_TEMP/runtime-helper-abi/AUD-835-CFG-STACK-20261231.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          expected = {"00493E1A","00493E50","00493EC8","00493EFC","00493FE1","0049440A","0049501E","004964CF","0049714A","0049A4B9","0049DD40","0049E8A5","0049E90B"}
+          assert report["procedure_count"] == 6
+          assert set(report["vtable_callsites_found"]) == expected
+          assert report["summary"]["basic_blocks"] > 100
+          assert report["summary"]["edges"] > 100
+          assert report["summary"]["join_blocks"] > 0
+          assert report["summary"]["unknown_callsites"] > 0
+          assert report["known_helper_cleanup_bytes"]["__vbaLateIdSt"] == 24
+          assert report["known_helper_cleanup_bytes"]["__vbaLateIdStAd"] == 0
+          assert report["known_helper_cleanup_bytes"]["__vbaFreeObj"] == 0
+          helper_counts = {}
+          for proc in report["procedures"]:
+              for name, count in proc["known_helper_call_counts"].items():
+                  helper_counts[name] = helper_counts.get(name, 0) + count
+          assert helper_counts.get("__vbaLateIdSt", 0) == 30, helper_counts
+          assert helper_counts.get("__vbaLateIdStAd", 0) == 4, helper_counts
+          assert helper_counts.get("__vbaFreeObj", 0) == 61, helper_counts
+          print("AUD-835 CFG summary:", report["summary"], "helpers:", helper_counts)
+          PY
+
       - name: Verify committed AUD-834 six-procedure ESP summary
         run: |
           set -euo pipefail
