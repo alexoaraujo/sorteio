@@ -1,51 +1,78 @@
-# AUD-802 — Proveniência dos comparadores VARIANT e conversão R8 em cmdProcessar
+# AUD-802 — Comparadores VARIANT, concatenação e conversão R8 em cmdProcessar
 
 Data: 2026-12-31  
 Repositório: alexoaraujo/sorteio  
 Branch: reconstruction/vb6-source-parser-20261230  
-Fonte: audit/dbbingo-origem-2004-20261215 / decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_A_3.txt  
-Função: frmProgramacao.frm cmdProcessar_UnknownEvent_9, início 00494DD0.
+Fonte de desmontagem: audit/dbbingo-origem-2004-20261215 / decompiler/15_SORTEIO_EXE/01_DESMONTAGEM/PE_MAP_A_3.txt  
+Inventário de IAT: decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv
 
-## Escopo
-Análise estática da desmontagem versionada. Nenhum binário ou componente COM foi executado. Esta auditoria registra fluxo de ponteiros e temporários; não atribui semântica de negócio sem evidência suficiente.
+## Escopo e método
+Análise estática dos bytes e instruções já versionados. Nenhum EXE, DLL, OCX ou TypeLib foi executado/carregado; nenhum banco foi acessado. Os endereços de importação foram cruzados com o inventário IAT disponível. Esta auditoria separa endereços de chamada comprovados de interpretação semântica ainda pendente.
 
-## 1. VarCmpNe — 004950B0
-Trecho: 00495065 inicializa [ebp-0xC4] com zero, [ebp-0xCC] com 0x8003, [ebp-0xD4] com zero e [ebp-0xDC] com 0x8002. Em seguida, a chamada LateId em 004950A5 precede os pushes em 004950AB–004950AF e a chamada IAT 004011D4 (__vbaVarCmpNe) em 004950B0. O chamador empilha EAX retornado pela chamada LateId e os endereços [ebp-0xA8] e [ebp-0x44].
+## 1. Comparador __vbaVarCmpNe
+O endereço 004950B0 NÃO é o comparador: nele ocorre a chamada IAT 004011D4 (__vbaLateIdCallLd). A sequência observada é:
 
-Fato confirmado: ponto de chamada, ordem dos pushes e endereços dos temporários. Pendente: interpretação semântica dos operandos, regra de coerção, Null/Empty e significado do resultado. Os VARTYPEs preparados em outros temporários não podem ser atribuídos diretamente aos argumentos sem reconstruir toda a vida útil.
+- 004950A0–004950A5: preparação e chamada LateIdCallLd.
+- 004950AB–004950AF: empilha EAX e o endereço [ebp-0xA8].
+- 004950B0: chamada LateIdCallLd; 004950B6 limpa 0x10 bytes.
+- 004950B9–004950C4: empilha EAX, endereço [ebp-0xCC] e endereço [ebp-0x98].
+- 004950C5: chamada indireta por IAT VA 00401080, identificada na desmontagem como __vbaVarCmpNe.
 
-## 2. VarCmpEq — 00495107
-A chamada IAT 004012F0 (__vbaVarCmpEq) ocorre em 00495107. O fluxo anterior contém chamadas LateId em 004950D9 e 004950EF; o chamador empilha EAX e os endereços [ebp-0xDC] e [ebp-0x78]. EAX é encaminhado à operação seguinte: push em 0049510D e chamada IAT 004012D4 (__vbaVarCat) em 00495115, com endereço [ebp-0x98].
+Portanto, o ponto de chamada do comparador é 004950C5. A ordem física dos três pushes imediatamente anteriores está confirmada. Ainda é necessário recuperar o contrato exato do helper (número e ordem semântica de parâmetros, convenção de retorno, representação de Boolean/Variant e tratamento de Null/Empty) antes de atribuir significado à comparação.
 
-Fato confirmado: encadeamento físico VarCmpEq → VarCat. Pendente: regra de igualdade, coerções, tratamento de Null/Empty e semântica final da concatenação.
+## 2. Comparador __vbaVarCmpEq e cadeia subsequente
+A sequência observada:
 
-## 3. __vbaR8Var — 00496304
-A chamada LateId em 00496304 precede a chamada IAT 004012D4 (__vbaR8Var) em 0049632B. O chamador empilha os endereços [ebp-0xCC] e [ebp-0xA8]. Em 00496331–00496334, o fluxo reserva oito bytes e materializa o valor FPU com fstp qword ptr [esp].
+- 004950D9 e 004950EF: chamadas LateIdCallLd (IAT 004011D4).
+- 004950F8–00495106: empilha EAX, endereço [ebp-0xDC] e endereço [ebp-0x88].
+- 00495107: chamada IAT VA 004012F0, identificada na desmontagem como __vbaVarCmpEq.
+- 0049510D–00495114: empilha EAX e endereço [ebp-0x68].
+- 00495115: chamada IAT VA 00401204? A instrução codificada é FF15 04124000, isto é, ponteiro absoluto 00401204; o inventário atual ainda não contém esse endereço com nome confirmado.
 
-Fato confirmado: ponto de chamada identificado pelo inventário IAT e materialização de um valor de 8 bytes. Pendente: VARTYPE de entrada, regras de coerção/exceção, consumidor final, unidade e significado de negócio de txtIntervalo.
+A ligação física entre o retorno do comparador e a chamada seguinte está demonstrada, mas não se deve rotular a chamada de 00495115 como __vbaVarCat sem confirmar o endereço no inventário IAT correto. O inventário existente confirma __vbaVarCat em 0040126C, não em 00401204.
 
-## 4. Pontos VarCat associados a data/hora
-Os pontos identificados na função são 00494E79 (txtDt_Inicio), 00494EB8 (txtHr_Inicio), 00494F48 (txtDt_Fim) e 00494F87 (txtHr_Fim). Cada chamada é precedida por obtenção LateId e preparação de temporários; existem concatenações subsequentes. Não se conclui que o resultado seja SQL nem se atribui formato sem rastrear todos os operandos e consumidores.
+## 3. Conversão __vbaR8Var
+- 004962F9: chamada IAT 004011D4 (__vbaLateIdCallLd).
+- 004962FF–00496303: empilha EAX e endereço [ebp-0xA8].
+- 00496304: chamada IAT 004011D4 novamente? Bytes FF15 D4 11 40 00 codificam o endereço 004011D4. Portanto 00496304 é outra chamada __vbaLateIdCallLd, não __vbaR8Var.
+- 00496320–0049632A: empilha endereço [ebp-0xCC] e [ebp-0xA8].
+- 0049632B: chamada IAT VA 004012D4.
+- 00496331–00496334: reserva oito bytes e executa fstp qword ptr [esp].
 
-## 5. Matriz de evidência
+O endereço 004012D4 não consta no CSV IAT atual. O ponto 0049632B está confirmado como chamada indireta para esse endereço, mas a identificação nominal como __vbaR8Var permanece provisória até completar o inventário IAT/runtime. A materialização de oito bytes via FSTP é diretamente observável.
+
+## 4. Chamadas LateId e concatenação nas quatro cadeias de data/hora
+Os endereços 00494E79, 00494EB8, 00494F48 e 00494F87 são chamadas LateIdCallLd pela IAT 004011D4, não chamadas VarCat. As chamadas seguintes observadas são:
+
+| Cadeia | Getter LateIdCallLd | Próxima chamada candidata a concatenação |
+|---|---:|---:|
+| Início — primeiro campo | 00494E79 | 00494E8E (IAT 0040126C) |
+| Início — segundo campo | 00494EB8 | 00494EC9 (IAT 0040126C) |
+| Fim — primeiro campo | 00494F48 | 00494F5D (IAT 0040126C) |
+| Fim — segundo campo | 00494F87 | 00494F98 (IAT 0040126C) |
+
+O inventário IAT identifica 0040126C como __vbaVarCat. Os quatro pontos de concatenação acima são, portanto, 00494E8E, 00494EC9, 00494F5D e 00494F98. A associação dos getters aos nomes de controles decorre do mapeamento anterior AUD-800 e deve ser lida como associação de fluxo/UI, não como prova de formato final ou semântica de negócio.
+
+## 5. Matriz corrigida de evidência
 | Item | Estado | Pendente |
 |---|---|---|
-| VarCmpNe em 004950C5 | Chamada e pushes confirmados | ABI semântica e coerções |
-| VarCmpEq em 00495107 | Chamada e pushes confirmados | ABI semântica e coerções |
-| VarCmpEq → VarCat | Encadeamento confirmado | Semântica final |
-| R8Var em 0049632B | Chamada confirmada | VARTYPE, exceções e unidade |
-| Materialização R8 | fstp de 8 bytes confirmado | Consumidor final |
-| Quatro pontos VarCat | Endereços confirmados | Cadeia integral de operandos |
+| LateId em 004950B0 | Confirmado pelo IAT 004011D4 | Semântica do membro acessado |
+| VarCmpNe em 004950C5 | Endereço IAT 00401080 observado; nome conforme desmontagem | Confirmação no inventário runtime e contrato ABI |
+| VarCmpEq em 00495107 | Endereço IAT 004012F0 observado; nome conforme desmontagem | Confirmação no inventário runtime e contrato ABI |
+| Chamada 00495115 | IAT 00401204 observada | Nome do helper ainda não confirmado |
+| LateId em 00496304 | Confirmado pelo IAT 004011D4 | Semântica do membro acessado |
+| Chamada 0049632B | IAT 004012D4 observada | Nome __vbaR8Var ainda não confirmado no CSV atual |
+| FSTP em 00496334 | Materialização de 8 bytes confirmada | Consumidor e significado da unidade |
+| Quatro chamadas VarCat | 00494E8E/00494EC9/00494F5D/00494F98 | Rastrear operandos e consumidores completos |
 
-## 6. Impacto nos modelos Python/C#
-Nenhuma alteração semântica nos modelos Python/C# é autorizada por esta etapa. Comparadores e conversões devem continuar caracterizados como operações ainda não completamente determinadas. Não inventar valores de retorno, coerções, tratamento Null/Empty ou formatos.
+## 6. Impacto em Python/C#
+Nenhuma alteração semântica nos modelos Python/C# é autorizada por esta etapa. Não introduzir regras de comparação, coerções, tratamento Null/Empty, formato de data/hora ou unidade de intervalo sem confirmar a ABI e rastrear consumidores.
 
-## 7. Segurança e validação
-- Somente análise estática de desmontagem versionada.
-- Nenhuma execução de EXE, DLL, OCX ou TypeLib.
-- Nenhum acesso a banco de dados.
-- Nenhuma reconstrução de algoritmo de credenciais.
-- Alteração documental; não equivale a nova execução do GitHub Actions.
+## 7. Próxima investigação
+1. Completar inventário de IAT para 00401080, 004012F0, 00401204 e 004012D4, confrontando nomes importados e exports de MSVBVM60.
+2. Recuperar disassembly estático dos wrappers de comparação e conversão; documentar parâmetros e retorno sem extrapolar casos não demonstrados.
+3. Rastrear todos os operandos das quatro chamadas __vbaVarCat e os destinos posteriores.
+4. Atualizar os contratos apenas após evidência primária suficiente.
 
 ## Conclusão
-AUD-802 confirma pontos de chamada e parte da proveniência física dos temporários em cmdProcessar. ABI semântica dos comparadores, regras de coerção e cadeia completa de concatenação/conversão permanecem pendentes. Não promover inferências a comportamento confirmado no decompiler ou nos modelos de alto nível.
+A revisão corrigiu atribuições de endereços: os quatro endereços 00494E79/EB8/F48/F87 são getters LateId, e os pontos de VarCat subsequentes são 00494E8E/EC9/F5D/F98. Da mesma forma, 004950B0 e 00496304 são chamadas LateId; os candidatos a comparadores/conversão são 004950C5, 00495107 e 0049632B. A nomeação de três IATs ainda não listadas no CSV e a semântica de seus helpers ficam explicitamente pendentes. Não houve nova execução do GitHub Actions por esta alteração documental.
