@@ -36,3 +36,41 @@ Até a execução e leitura do artifact, não registrar os quatro nomes no CSV c
 
 ## Próxima etapa
 Após o workflow concluir, ler o artifact `vb6-typelib-inventory-*`, registrar os nomes efetivamente encontrados, atualizar o CSV IAT com proveniência e só então iniciar a análise ABI dos wrappers identificados. Se o workflow falhar, corrigir a causa e repetir a validação antes de avançar.
+
+## Resultado da execução — confirmado
+
+- Workflow run: `52968309270`, execução 31, conclusão `success`.
+- Job `parser-tests`: sucesso.
+- Artifact: `18331053121`, `vb6-typelib-inventory-52968309270-1`.
+- SHA-256 do ZIP: `d1605b24e74a8079bb95fd611a105a6726a578d718a6c5c9c3a59138af551452`.
+- O JSON de import inventory contém 237 imports, todos de `MSVBVM60.DLL`.
+- Os quatro slots foram encontrados e nomeados:
+
+| IAT VA | Nome importado | Confirmação |
+|---|---|---|
+| 00401080 | `__vbaVarCmpNe` | Confirmado no PE import directory |
+| 004012F0 | `__vbaVarCmpEq` | Confirmado no PE import directory |
+| 00401204 | `__vbaVarAnd` | Confirmado no PE import directory |
+| 004012D4 | `__vbaR8Var` | Confirmado no PE import directory |
+
+O inventário foi inspecionado diretamente do artifact, sem executar/carregar o PE. O CSV `DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv` recebeu quatro linhas com os nomes importados, hash do executável e referência ao run/artifact. Os campos de ordinal/RVA no runtime DLL foram deixados vazios: o import table identifica o nome, mas esta execução não resolveu o ordinal/export VA da DLL de runtime.
+
+### Efeito sobre AUD-802
+
+A auditoria AUD-802 foi atualizada: 004950C5 é agora confirmado como `__vbaVarCmpNe`; 00495107 como `__vbaVarCmpEq`; 00495115 como `__vbaVarAnd`; e 0049632B como `__vbaR8Var`. A confirmação dos nomes importados não determina por si só os contratos completos dos helpers, suas coerções ou regras de Null/Empty. Essa investigação continua estática e separada.
+
+### Validação CI
+
+Todos os passos concluíram com sucesso:
+- compilação sintática dos parsers;
+- testes focados do parser PE;
+- testes de contratos de valores Python;
+- build C# .NET 8;
+- testes focados TypeLib;
+- suíte completa `tools/tests`;
+- leitura dos imports de `Sorteio.exe`;
+- inspeção bytes-only do thunk 0040C690;
+- inventário das quatro OCXs e validação de contagens TypeInfo/funções/variáveis;
+- publicação do artifact.
+
+Não houve acesso a banco, execução de binários, ativação COM ou merge.
