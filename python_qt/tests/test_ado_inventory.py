@@ -77,7 +77,7 @@ class AdoInventoryTests(unittest.TestCase):
         )
 
         validate_ado_member_contracts()
-        self.assertEqual(len(ADO_MEMBER_CONTRACTS), 5)
+        self.assertEqual(len(ADO_MEMBER_CONTRACTS), 11)
         self.assertEqual(
             (get_ado_member("Connection15", "Execute").slot,
              get_ado_member("Connection15", "Execute").dispid,
@@ -101,9 +101,23 @@ class AdoInventoryTests(unittest.TestCase):
         )
         self.assertEqual(
             (get_ado_member("Recordset15", "EOF").slot,
-             get_ado_member("Recordset15", "EOF").dispid),
-            (0x50, 0x03EE),
+             get_ado_member("Recordset15", "EOF").dispid,
+             get_ado_member("Recordset15", "EOF").argument_count),
+            (0x50, 0x03EE, 1),
         )
+        self.assertEqual(get_ado_member("Recordset15", "AddNew").slot, 0x78)
+        self.assertEqual(
+            get_ado_member("Recordset15", "Collect", slot=0xFC).invocation,
+            "property_get",
+        )
+        self.assertEqual(
+            get_ado_member("Recordset15", "Collect", slot=0x100).invocation,
+            "property_put",
+        )
+        self.assertEqual(get_ado_member("Recordset15", "Update").slot, 0xAC)
+        self.assertEqual(get_ado_member("Recordset15", "Sort").slot, 0xD4)
+        with self.assertRaises(ValueError):
+            get_ado_member("Recordset15", "Collect")
         with self.assertRaises(KeyError):
             get_ado_member("Connection15", "Open")
 
