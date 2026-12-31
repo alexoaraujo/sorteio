@@ -20,6 +20,24 @@ except ModuleNotFoundError:  # direct script execution from the tools/ directory
 
 
 EXPECTED_EXPORTS = {
+    "__vbaObjSet": {
+        "ordinal": 349,
+        "rva": 0x0D9A69,
+        "prologue": bytes.fromhex("56 8B 74 24 08"),
+        "epilogue_offset": 0x13,
+        "epilogue": bytes.fromhex("5E C2 08 00"),
+        "callee_cleanup": 8,
+        "epilogue_text": "pop esi; ret 0x08",
+    },
+    "__vbaCastObjVar": {
+        "ordinal": 179,
+        "rva": 0x0D9BF3,
+        "prologue": bytes.fromhex("56 8B 74 24 08 66 8B 06"),
+        "epilogue_offset": 0x2A,
+        "epilogue": bytes.fromhex("5E C2 08 00"),
+        "callee_cleanup": 8,
+        "epilogue_text": "pop esi; ret 0x08",
+    },
     "__vbaVarCat": {
         "ordinal": 452,
         "rva": 0x0E5E41,
