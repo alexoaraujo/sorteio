@@ -1,4 +1,4 @@
-name: VB6 TypeLib parser validation (retry 6)
+name: VB6 TypeLib parser validation
 
 on:
   workflow_dispatch:
@@ -10,6 +10,7 @@ on:
       - 'tools/vb6_typelib_inventory.py'
       - 'tools/tests/test_vb6_typelib_inventory.py'
       - 'tools/tests/**'
+      - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
       - 'Sorteio/tidate6.ocx'
       - 'Sorteio/titime6.ocx'
@@ -63,6 +64,9 @@ jobs:
           assert csv_path.stat().st_size > 0
           for binary in report["binaries"]:
               assert binary["typelib"]["typeinfo_count"] > 0, binary["binary_name"]
+              for typeinfo in binary["typelib"]["typeinfos"]:
+                  assert typeinfo["function_count_parsed"] == typeinfo["function_count_declared"], typeinfo
+                  assert typeinfo["variable_count_parsed"] == typeinfo["variable_count_declared"], typeinfo
           print("validated binaries:", len(report["binaries"]))
           print("TypeInfo totals:", sum(x["typelib"]["typeinfo_count"] for x in report["binaries"]))
           print("function totals:", sum(sum(t.get("function_count_parsed", 0) for t in x["typelib"]["typeinfos"]) for x in report["binaries"]))
