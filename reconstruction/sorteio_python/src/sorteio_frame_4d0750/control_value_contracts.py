@@ -13,7 +13,12 @@ class ControlValueContract:
     dispid: int
     member: str = "Value"
     typelib_kind: str = "FUNCTION/PROPERTYGET"
-    runtime_wflags: int = 0x3\n    argument_count: int = 0\n    argument_vector_present: bool = False\n    named_argument_count: int = 0\n    named_argument_vector_present: bool = False\n    lcid_source: str = "runtime global field +0x44; fallback 0x409"
+    runtime_wflags: int = 0x3
+    argument_count: int = 0
+    argument_vector_present: bool = False
+    named_argument_count: int = 0
+    named_argument_vector_present: bool = False
+    lcid_source: str = "runtime global field +0x44; fallback 0x409"
 
 _CONTROL_VALUE_ROWS = (
     ("00494E79","txtDt_Inicio",0x39C,"TDBDate","ITDBDate","A49CE0E2-C0F9-11D2-B0EA-00A024695830",0x00,"FUNCTION/PROPERTYGET"),
@@ -50,4 +55,6 @@ def validate_control_value_contracts() -> None:
     if sum(item.dispid == 0x2E for item in CONTROL_VALUE_CONTRACTS) != 3:
         raise ValueError("expected exactly three combo DISPID 0x2E callsites")
     if any(item.member != "Value" or item.runtime_wflags != 0x3 for item in CONTROL_VALUE_CONTRACTS):
-        raise ValueError("unexpected member or runtime dispatch flags")\n    if any(item.argument_count != 0 or item.argument_vector_present or item.named_argument_count != 0 or item.named_argument_vector_present for item in CONTROL_VALUE_CONTRACTS):\n        raise ValueError("expected empty DISPPARAMS for all 15 Value calls")
+        raise ValueError("unexpected member or runtime dispatch flags")
+    if any(item.argument_count != 0 or item.argument_vector_present or item.named_argument_count != 0 or item.named_argument_vector_present for item in CONTROL_VALUE_CONTRACTS):
+        raise ValueError("expected empty DISPPARAMS for all 15 Value calls")
