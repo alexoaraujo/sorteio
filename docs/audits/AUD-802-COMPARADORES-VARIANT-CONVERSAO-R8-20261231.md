@@ -23,7 +23,9 @@ Portanto, o ponto de chamada do comparador é 004950C5. A ordem física dos trê
 ## 2. Comparador __vbaVarCmpEq e cadeia subsequente
 A sequência observada:
 
-- 004950D9 e 004950EF: chamadas LateIdCallLd (IAT 004011D4).
+- 004950D9: chamada indireta por vtable do controle (bytes FF 90 5C 03 00 00); não é chamada LateId.
+- 004950E4: chamada IAT 004010FC (__vbaObjSet).
+- 004950EF: chamada IAT 004011D4 (__vbaLateIdCallLd).
 - 004950F8–00495106: empilha EAX, endereço [ebp-0xDC] e endereço [ebp-0x88].
 - 00495107: chamada IAT VA 004012F0, identificada na desmontagem como __vbaVarCmpEq.
 - 0049510D–00495114: empilha EAX e endereço [ebp-0x68].
