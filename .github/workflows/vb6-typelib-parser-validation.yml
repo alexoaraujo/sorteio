@@ -445,6 +445,9 @@ jobs:
           assert len(parsed) + len(skipped) == candidate_count
           parsed_names = {item["binary_name"].lower() for item in parsed}
           assert {"ssdw3bo.ocx", "tidate6.ocx", "tinumb6.ocx", "titime6.ocx"} <= parsed_names
+          assert all(item["resource"]["msft_resource_count"] == 1 and item["resource"]["sltg_resource_count"] == 0 for item in parsed)
+          sltg_resources = report.get("sltg_resources", [])
+          assert len(sltg_resources) == 2 and all(item["resource"]["sltg_resource_count"] == 1 and item["resource"]["msft_resource_count"] == 0 for item in sltg_resources)
           matches = []
           for binary in parsed:
               for typeinfo in binary["typelib"]["typeinfos"]:
