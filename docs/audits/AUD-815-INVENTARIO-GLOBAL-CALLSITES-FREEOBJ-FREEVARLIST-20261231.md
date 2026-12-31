@@ -204,3 +204,38 @@ A limpeza do chamador é diretamente observável. O imediato não deve ser inter
 ### Limites desta verificação
 
 O entorno imediato não substitui a análise de fluxo de controle e de pilha em cada bloco. Em especial, os 51 callsites não foram ainda agrupados por procedimento nem por quantidade semântica de VARIANTs. A conclusão é apenas a regularidade das instruções adjacentes.
+
+
+## Addendum 2 — reconciliação quantitativa da ABI em 51/51 callsites FreeVarList
+
+Foi reexaminado o entorno de cada uma das 51 chamadas, incluindo a instrução `push imm8` imediatamente anterior ao CALL e o `add esp, imm8` imediatamente posterior.
+
+Em todos os 51 casos:
+- A chamada é precedida imediatamente por `push imm8`, interpretado como candidato a contador.
+- Antes desse push imediato existem dois pushes de registradores, cada um precedido por uma instrução LEA que prepara um endereço.
+- A instrução imediatamente posterior ao CALL é `add esp, imm8`.
+- O imediato do ajuste da pilha é exatamente quatro vezes (contador + 1): `cleanup_bytes = 4 * (count + 1)`.
+
+### Distribuição observada
+
+| Contador imediato | Ocorrências | Bytes limpos pelo caller | Relação |
+|---:|---:|---:|---|
+| 2 | 6 | 12 | 4 × (2 + 1) |
+| 3 | 3 | 16 | 4 × (3 + 1) |
+| 4 | 34 | 20 | 4 × (4 + 1) |
+| 7 | 2 | 32 | 4 × (7 + 1) |
+| 9 | 2 | 40 | 4 × (9 + 1) |
+| 15 | 2 | 64 | 4 × (15 + 1) |
+| 16 | 1 | 68 | 4 × (16 + 1) |
+| 18 | 1 | 76 | 4 × (18 + 1) |
+| **Total** | **51** | | |
+
+### Conclusão
+
+A correspondência exata em 51/51 ocorrências entre o literal empilhado e o tamanho recuperado pelo caller confirma quantitativamente a forma física do contrato descrito em AUD-814: um DWORD de contador mais N argumentos DWORD contendo ponteiros para VARIANTs; o export retorna com `ret` simples e o chamador remove os `4*(N+1)` bytes.
+
+A relação não depende de inferir o significado de negócio dos VARIANTs. A sequência integral de cada chamada ainda deve ser examinada para identificar todos os N ponteiros e seus locais, pois apenas dois pares LEA/PUSH imediatamente adjacentes foram incluídos no resumo curto da janela; argumentos adicionais podem ter sido empilhados antes de instruções intermediárias.
+
+### Limite remanescente
+
+A ABI física está confirmada pelo contrato do entrypoint e pela relação 51/51. O inventário ainda não atribui nomes de procedimentos, tipos de campo ou semântica de negócio aos temporários liberados.
