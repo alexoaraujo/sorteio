@@ -276,6 +276,7 @@ def main() -> None:
         },
         "callsite_total": len(rows),
         "summary": summarize(rows, exports),
+        "export_abi_inventory": exports["exports"],
         "limitations": [
             "Stack ownership is derived from the recorded native export epilogues and callsite cleanup observations.",
             "This audit does not infer Variant argument semantics, return-value ownership, or full helper behavior.",
