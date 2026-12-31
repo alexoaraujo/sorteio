@@ -117,6 +117,7 @@ jobs:
           grep -qi '660d9bf3' "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
           grep -Eiq '660d9a7d:.*ret.*0x8' "$RUNNER_TEMP/runtime-helper-abi/vba-objset.asm"
           grep -Eiq '660d9c1e:.*ret.*0x8' "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
+          grep -Eiq '660f57c0:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/vba-chkstk.asm"
 
       - name: Disassemble __vbaChkstk stack-probe helper (static)
         run: |
@@ -199,7 +200,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pe-export-inventory"
           python tools/vb6_pe_export_inventory.py Sorteio/MSVBVM60.DLL \
             --out "$RUNNER_TEMP/pe-export-inventory/exports.json" \
-            --lookup __vbaFreeObj --lookup __vbaFreeVarList --lookup __vbaObjSet --lookup __vbaCastObjVar --lookup __vbaLateIdCallLd --lookup __vbaVarCat
+            --lookup __vbaFreeObj --lookup __vbaFreeVarList --lookup __vbaObjSet --lookup __vbaCastObjVar --lookup __vbaLateIdCallLd --lookup __vbaVarCat --lookup __vbaChkstk
           python - "$RUNNER_TEMP/pe-export-inventory/exports.json" <<'PY'
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
@@ -213,7 +214,8 @@ jobs:
                     "__vbaObjSet":(349,0x0D9A69,0x660D9A69),
                     "__vbaCastObjVar":(179,0x0D9BF3,0x660D9BF3),
                     "__vbaLateIdCallLd":(283,0x108B65,0x66108B65),
-                    "__vbaVarCat":(452,0x0E5E41,0x660E5E41)}
+                    "__vbaVarCat":(452,0x0E5E41,0x660E5E41),
+                    "__vbaChkstk":(182,0x0F576A,0x660F576A)}
           assert not report["lookup_missing"], report["lookup_missing"]
           for name,(ordinal,rva,va) in expected.items():
               item=found[name]
