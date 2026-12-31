@@ -37,8 +37,9 @@ class AdoComContractTests(unittest.TestCase):
         )
         self.assertEqual(
             (get_ado_member("Recordset15", "EOF").slot,
+             get_ado_member("Recordset15", "EOF").dispid,
              get_ado_member("Recordset15", "EOF").invocation),
-            (0x50, "property_get"),
+            (0x50, 0x03EE, "property_get"),
         )
 
     def test_unknown_member_is_not_guessed(self):
