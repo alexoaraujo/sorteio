@@ -122,3 +122,17 @@ A matriz CSV completa foi registrada em `decompiler/15_SORTEIO_EXE/03_CONTRATOS/
 ## Conclusão
 
 AUD-800 identifica consumidores imediatos para os 15 VARIANTs: concatenação para os quatro campos data/hora, comparações Variant para um combo e um campo numérico, cópias de 16 bytes após __vbaChkstk para oito campos e conversão Variant/R8 para intervalo. A interpretação de regras de negócio e a interpretação dos temporários copiados permanecem pendentes.
+
+
+## 9. Confirmação por disassembly integral do thunk e CI
+
+O workflow foi ampliado para executar GNU objdump em bytes-only no intervalo `0040C690..0040C6B0`. O artifact do run verde `52964135522` contém:
+
+```asm
+0040c690: ff 25 6c 11 40 00  jmp DWORD PTR ds:0x40116c
+0040c696: ff 25 1c 12 40 00  jmp DWORD PTR ds:0x40121c
+```
+
+A IAT `0040116C` é `MSVBVM60.DLL!__vbaChkstk`. ZIP do artifact `18328847591`, SHA-256 `c2322e77af7f8d5205352cf19f50f0cdd1c7a62d0db3cedd5bb812b4e80fb1e5`. O primeiro thunk confirma diretamente a identidade do alvo `0040C690`.
+
+Run GitHub Actions `52964135522`: completed/success. Python control-value tests 4/4 PASS; C# .NET 8 Build succeeded; PE tests 2/2 PASS; TypeLib focused 10/10 PASS; suite `tools/tests` 27/27 PASS; 237 imports; 4 OCXs, 223 TypeInfos, 930 funções, 988 variáveis. O primeiro run com o objdump window amplo falhou apenas no filtro de texto do VA; o intervalo foi alinhado no entrypoint e o run seguinte confirmou o thunk e passou.
