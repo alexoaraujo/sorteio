@@ -611,6 +611,7 @@ jobs:
           assert "MSVBVM60.DLL-MSFT-2.msft" in by_name
           assert by_name["MSVBVM60.DLL-MSFT-2.msft"]["typeinfo_count"] == 29
           assert by_name["MSVBVM60.DLL-MSFT-2.msft"]["vtable_offset_records"] == 238
+          assert by_name["MSVBVM60.DLL-MSFT-2.msft"]["max_vtable_offset_hex"] == "0x68"
           print("TypeLib resources decoded:", len(report["inputs"]), "vtblpos records:", report["total_vtblpos_records"], "MSFT vtable offsets:", report["total_vtable_offset_records"], "0x38C matches:", report["total_offset_0x38c_matches"])
           PY
 
