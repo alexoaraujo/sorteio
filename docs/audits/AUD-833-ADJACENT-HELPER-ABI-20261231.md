@@ -57,12 +57,8 @@ O workflow também:
 
 **Status:** três convenções adicionais confirmadas; ABI dos oito helpers verificada estaticamente. A limpeza do destino indireto \`+0x38C\` e a semântica do bloco de quatro DWORDs permanecem pendentes.
 
-## 6. Próxima etapa — AUD-834
+## 6. AUD-834 concluída; próxima etapa AUD-835
 
-1. Integrar as oito convenções de limpeza no rastreador ESP de seis procedimentos.
-2. Modelar os 24 bytes removidos por \`__vbaLateIdSt\` e os 0 bytes de \`LateIdStAd\` em cada caminho.
-3. Determinar o saldo residual antes dos epílogos e inferir apenas o intervalo permitido para a limpeza do destino vtable.
-4. Identificar a origem dos seis DWORDs consumidos por \`LateIdSt\` e a semântica dos quatro DWORDs de \`__vbaChkstk\`.
-5. Manter separados os contratos de \`+0x37C\` e \`+0x38C\` até evidência conclusiva.
+A AUD-834 integrou as oito convenções conhecidas ao rastreador linear e analisou os seis procedimentos de \`frmProgramacao\`: 3.080 registros, 104 probes, 13 chamadas vtable e 567 chamadas sem ABI resolvida. Consulte \`docs/audits/AUD-834-ESP-TRACE-SIX-PROCEDURES-20261231.md\`.
 
-Nenhum merge automático foi realizado; os originais e hashes permanecem preservados.
+A AUD-835 deverá construir o CFG, propagar estados ESP por bloco e junção, tratar loops e exceções, e manter simbólicos os efeitos das chamadas indiretas ainda desconhecidas.
