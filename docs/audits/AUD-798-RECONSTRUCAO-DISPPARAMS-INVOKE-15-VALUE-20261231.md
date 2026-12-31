@@ -162,3 +162,23 @@ Combinando AUD-797 e esta análise:
 ## Conclusão
 
 AUD-798 fecha a estrutura da invocação: os 15 acessos são IDispatch::Invoke para Value, sem argumentos, com DISPPARAMS vazio, wFlags 3, LCID obtido do estado global/fallback, IID_NULL e buffers locais para resultado/EXCEPINFO/puArgErr. O valor retornado e o pós-processamento ainda exigem AUD-799.
+
+
+## 8. Integração dos contratos e CI final
+
+Os modelos C# e Python agora registram explicitamente a estrutura de chamada vazia:
+
+- C#: `Vb6ControlValueContract` inclui `ArgumentCount=0`, `ArgumentVectorPresent=false`, `NamedArgumentCount=0`, `NamedArgumentVectorPresent=false` e a origem do LCID.
+- Python: `ControlValueContract` registra os mesmos campos e `validate_control_value_contracts()` rejeita qualquer divergência.
+- Testes Python incluem a verificação de DISPPARAMS vazio nos 15 contratos.
+
+Run GitHub Actions `52963580046`, commit `2685a3f1efac81856d74c3ff1d4174f6a11ad737`: completed/success, job `parser-tests` success.
+
+- Testes focados PE: 2/2 PASS.
+- Testes Python control-value: 4/4 PASS.
+- Build C# .NET 8: Build succeeded.
+- Testes TypeLib focados: 10/10 PASS.
+- Suite completa `tools/tests`: 27/27 PASS.
+- IAT PE: 237 imports, 3 endereços exigidos resolvidos.
+- TypeLib: 4 OCXs, 223 TypeInfos, 930 funções, 988 variáveis.
+- Artifact ID `18329341297`, 82.715 bytes.
