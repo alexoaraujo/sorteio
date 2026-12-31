@@ -1,0 +1,3 @@
+helper,ordinal,export_va,calls,immediate_add_esp_count,add_esp_bytes_16,add_esp_bytes_32,following_sub_esp_08_count,conclusion
+__vbaLateIdCallLd,283,0x66108B65,53,53,50,3,0,"caller cleanup confirmed at all 53 callsites"
+__vbaVarCat,452,0x660E5E41,20,0,0,0,4,"no immediate ADD ESP observed; callee cleanup not proven"
