@@ -136,3 +136,8 @@ A mesma forma foi conferida nos 15 blocos do PE map. Os dois endereços de local
 ## Conclusão
 
 AUD-796 fecha o elo anterior ao LateId: cada um dos 15 callsites chama um método virtual do controle, atribui o ponteiro retornado a um local via `__vbaObjSet`, e passa o ponteiro resultante ao wrapper `__vbaLateIdCallLd` junto com um segundo local. O comportamento de atribuição/Release está sustentado pelo wrapper e pela rotina interna do runtime; os detalhes finais de Invoke permanecem pendentes.
+
+
+## Aditivo de correlação — AUD-797
+
+A análise da pilha foi continuada até `IDispatch::Invoke`. Os dois valores staged antes da chamada virtual permanecem como argumentos terceiro/quarto do wrapper LateId; o terceiro é encaminhado como DISPID. Com os TypeLibs, os 15 callsites foram identificados como acessos ao membro `Value`: DISPID 0 nos controles TDBNumber/TDBDate/TDBTime e DISPID 0x2E em _DSSDBCombo. A tabela completa consta em AUD-797 e `DE_CMDPROCESSAR_LATEID_VALUE_CORRELACAO.csv`. A interpretação antiga que atribuía 0x2E à chamada virtual fica supersedida.
