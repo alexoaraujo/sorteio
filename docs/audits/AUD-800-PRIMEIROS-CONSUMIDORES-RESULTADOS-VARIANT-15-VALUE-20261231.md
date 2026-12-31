@@ -62,7 +62,7 @@ Nos quatro callsites date/time, o pVarResult é incorporado a uma cadeia de conc
 
 A evidência demonstra comparação Variant (não igual / igual), mas os operandos comparados precisam ser rastreados antes de atribuir significado de validação ou regra de negócio.
 
-## 5. Cópias de 16 bytes — helper interno pendente
+## 5. Cópias de 16 bytes — __vbaChkstk e temporários VARIANT
 
 Nos callsites `00495852`, `00495954`, `00495A56`, `00495B58`, `00495C5A`, `00495D5C`, `00495E5E` e `00495F60`, o padrão após LateId é:
 - mover EAX (pVarResult) para ECX;
@@ -92,21 +92,21 @@ Isto confirma que o valor VARIANT de `txtIntervalo` entra em um helper de conver
 | 00494F87 | txtHr_Fim | __vbaVarCat | Confirmado |
 | 004950B0 | cboTipoRodada | __vbaVarCmpNe | Confirmado |
 | 004950EF | txtVl_Cartela | __vbaVarCmpEq | Confirmado |
-| 00495852 | txtVl_Cartela | helper interno 0040C690 | Parcial |
-| 00495954 | txtVl_Serie | helper interno 0040C690 | Parcial |
-| 00495A56 | txtVl_Linha | helper interno 0040C690 | Parcial |
-| 00495B58 | txtVl_Bingo | helper interno 0040C690 | Parcial |
-| 00495C5A | txtQt_BolaMaxima | helper interno 0040C690 | Parcial |
-| 00495D5C | cboTipoSerie | helper interno 0040C690 | Parcial |
-| 00495E5E | txtQt_CartJogador | helper interno 0040C690 | Parcial |
-| 00495F60 | cboTipoRodada | helper interno 0040C690 | Parcial |
+| 00495852 | txtVl_Cartela | __vbaChkstk + cópia 16 bytes | Confirmado |
+| 00495954 | txtVl_Serie | __vbaChkstk + cópia 16 bytes | Confirmado |
+| 00495A56 | txtVl_Linha | __vbaChkstk + cópia 16 bytes | Confirmado |
+| 00495B58 | txtVl_Bingo | __vbaChkstk + cópia 16 bytes | Confirmado |
+| 00495C5A | txtQt_BolaMaxima | __vbaChkstk + cópia 16 bytes | Confirmado |
+| 00495D5C | cboTipoSerie | __vbaChkstk + cópia 16 bytes | Confirmado |
+| 00495E5E | txtQt_CartJogador | __vbaChkstk + cópia 16 bytes | Confirmado |
+| 00495F60 | cboTipoRodada | __vbaChkstk + cópia 16 bytes | Confirmado |
 | 00496304 | txtIntervalo | __vbaR8Var | Confirmado |
 
 A matriz CSV completa foi registrada em `decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_CMDPROCESSAR_LATEID_RESULT_CONSUMERS.csv`.
 
 ## 8. Próxima etapa — AUD-801
 
-- Recuperar o corpo/contrato de `0040C690` a partir de uma desmontagem integral da seção .text do executável ou de outro artefato com cobertura desse VA.
+- Recuperar o consumidor dos temporários VARIANT após a cópia e determinar as conversões/uso subsequentes.
 - Seguir os operandos da cadeia VarCat e o resultado das comparações.
 - Correlacionar a conversão R8 com os tipos e flags de Value do TypeLib.
 - Não reconstruir regras de negócio com base apenas nos operadores comparativos.
@@ -121,4 +121,4 @@ A matriz CSV completa foi registrada em `decompiler/15_SORTEIO_EXE/03_CONTRATOS/
 
 ## Conclusão
 
-AUD-800 identifica consumidores imediatos para os 15 VARIANTs: concatenação para os quatro campos data/hora, comparações Variant para um combo e um campo numérico, cópias de 16 bytes ainda não identificadas para oito campos e conversão Variant/R8 para intervalo. A interpretação de regras de negócio e a rotina interna `0040C690` permanecem pendentes.
+AUD-800 identifica consumidores imediatos para os 15 VARIANTs: concatenação para os quatro campos data/hora, comparações Variant para um combo e um campo numérico, cópias de 16 bytes após __vbaChkstk para oito campos e conversão Variant/R8 para intervalo. A interpretação de regras de negócio e a interpretação dos temporários copiados permanecem pendentes.
