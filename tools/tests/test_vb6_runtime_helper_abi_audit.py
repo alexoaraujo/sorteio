@@ -76,8 +76,8 @@ class RuntimeHelperAbiAuditTests(unittest.TestCase):
         self.assertEqual({row["cleanup_owner"] for row in varcat}, {"callee"})
         self.assertEqual({row["observed_stack_adjustment_bytes"] for row in varcat}, {12})
         self.assertEqual({row["cleanup_owner"] for row in lateid}, {"caller"})
-        self.assertEqual(sum(row["stack_cleanup_bytes"] == 16 for row in lateid), 50)
-        self.assertEqual(sum(row["stack_cleanup_bytes"] == 32 for row in lateid), 3)
+        self.assertEqual(sum(row["observed_stack_adjustment_bytes"] == 16 for row in lateid), 50)
+        self.assertEqual(sum(row["observed_stack_adjustment_bytes"] == 32 for row in lateid), 3)
 
     def test_rejects_duplicate_callsite(self):
         rows = fixture_callsites()
@@ -109,7 +109,7 @@ class RuntimeHelperAbiAuditTests(unittest.TestCase):
         self.assertEqual(result["__vbaVarCat"]["cleanup_owner"], "callee")
         self.assertEqual(result["__vbaVarCat"]["observed_stack_adjustment_bytes_distribution"], {"12": 20})
         self.assertEqual(result["__vbaLateIdCallLd"]["cleanup_owner"], "caller")
-        self.assertEqual(result["__vbaLateIdCallLd"]["stack_cleanup_bytes_distribution"],
+        self.assertEqual(result["__vbaLateIdCallLd"]["observed_stack_adjustment_bytes_distribution"],
                          {"16": 50, "32": 3})
 
 
