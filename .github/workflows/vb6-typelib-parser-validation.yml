@@ -366,7 +366,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pe-export-inventory"
           python tools/vb6_pe_export_inventory.py Sorteio/MSVBVM60.DLL \
             --out "$RUNNER_TEMP/pe-export-inventory/exports.json" \
-            --lookup __vbaFreeObj --lookup __vbaFreeVarList --lookup __vbaObjSet --lookup __vbaCastObjVar --lookup __vbaLateIdCallLd --lookup __vbaVarCat --lookup __vbaChkstk
+            --lookup __vbaFreeObj --lookup __vbaFreeVarList --lookup __vbaObjSet --lookup __vbaCastObjVar --lookup __vbaLateIdCallLd --lookup __vbaVarCat --lookup __vbaChkstk --lookup __vbaLateIdStAd --lookup __vbaLateIdSt
           python - "$RUNNER_TEMP/pe-export-inventory/exports.json" <<'PY'
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
