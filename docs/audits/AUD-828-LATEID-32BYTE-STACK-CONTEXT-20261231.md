@@ -21,7 +21,15 @@ O inventário de imports do executável identifica os seguintes IATs:
 
 A desmontagem foi realizada sobre `Sorteio/MSVBVM60.DLL` como PE32 x86, sem carregar ou executar a DLL.
 
-## 3. Sequências observadas
+## 3. Procedimentos chamadores e sequências observadas
+
+A associação foi obtida cruzando os endereços com os intervalos `procedure_start_va` / `procedure_end_exclusive_va` já inventariados em `DE_FREEVARLIST_CALLSITES_PROCEDURES.csv` (blob `a54d5efbcd848d8ff5e11018ab7f0db3e2415294`). Os três callsites pertencem a dois procedimentos:
+
+| Callsite | Procedimento | Intervalo estático |
+|---|---|---|
+| `00494017` | `frmProgramacao.frm cmdChecaInconsistencia_UnknownEvent_9` | `00493D60`–`00494A40` |
+| `00494440` | `frmProgramacao.frm cmdChecaInconsistencia_UnknownEvent_9` | `00493D60`–`00494A40` |
+| `0049A4EF` | `frmProgramacao.frm grd_UnknownEvent_14` | `0049A3F0`–`0049A830` |
 
 Os três callsites apresentam a mesma estrutura geral:
 
