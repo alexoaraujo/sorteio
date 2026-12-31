@@ -185,6 +185,8 @@ class TypeLibInventoryTests(unittest.TestCase):
         self.assertEqual(caught.exception.format_name,"SLTG")
         self.assertEqual(caught.exception.payload,b"SLTG")
         self.assertEqual(caught.exception.metadata["file_offset"],0x280)
+        self.assertEqual(caught.exception.metadata["sltg_resource_count"],1)
+        self.assertEqual(caught.exception.metadata["msft_resource_count"],0)
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
             pe_path=root/"sltg.ocx"
