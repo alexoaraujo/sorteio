@@ -162,6 +162,16 @@ jobs:
           grep -Eiq '660f57c0:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/vba-chkstk.asm"
           grep -Eiq '660f5792:.*lea.*esp,\[ecx-0x10\]' "$RUNNER_TEMP/runtime-helper-abi/vba-chkstk.asm"
 
+      - name: Disassemble adjacent LateId/FreeObj helpers for AUD-833 (static)
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel --start-address=0x66108BE6 --stop-address=0x66108CE6 Sorteio/MSVBVM60.DLL > "$RUNNER_TEMP/runtime-helper-abi/vba-lateidstad.asm"
+          objdump -D -Mintel --start-address=0x66108B84 --stop-address=0x66108C84 Sorteio/MSVBVM60.DLL > "$RUNNER_TEMP/runtime-helper-abi/vba-lateidst.asm"
+          objdump -D -Mintel --start-address=0x660D9A27 --stop-address=0x660D9B27 Sorteio/MSVBVM60.DLL > "$RUNNER_TEMP/runtime-helper-abi/vba-freeobj.asm"
+          grep -qi '66108be6' "$RUNNER_TEMP/runtime-helper-abi/vba-lateidstad.asm"
+          grep -qi '66108b84' "$RUNNER_TEMP/runtime-helper-abi/vba-lateidst.asm"
+          grep -qi '660d9a27' "$RUNNER_TEMP/runtime-helper-abi/vba-freeobj.asm"
+
       - name: Capture extended caller frames for 32-byte LateId callsites (static)
         run: |
           set -euo pipefail
