@@ -171,6 +171,10 @@ jobs:
           grep -qi '66108be6' "$RUNNER_TEMP/runtime-helper-abi/vba-lateidstad.asm"
           grep -qi '66108b84' "$RUNNER_TEMP/runtime-helper-abi/vba-lateidst.asm"
           grep -qi '660d9a27' "$RUNNER_TEMP/runtime-helper-abi/vba-freeobj.asm"
+          grep -Eiq '66108bfe:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/vba-lateidstad.asm"
+          grep -Eiq '66108b9a:.*ret.*0x18' "$RUNNER_TEMP/runtime-helper-abi/vba-lateidst.asm"
+          grep -Eiq '660d9a39:.*pop.*esi' "$RUNNER_TEMP/runtime-helper-abi/vba-freeobj.asm"
+          grep -Eiq '660d9a3a:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/vba-freeobj.asm"
 
       - name: Capture extended caller frames for 32-byte LateId callsites (static)
         run: |
@@ -376,6 +380,8 @@ jobs:
                     "__vbaObjSet":(349,0x0D9A69,0x660D9A69),
                     "__vbaCastObjVar":(179,0x0D9BF3,0x660D9BF3),
                     "__vbaLateIdCallLd":(283,0x108B65,0x66108B65),
+                    "__vbaLateIdStAd":(291,0x108BE6,0x66108BE6),
+                    "__vbaLateIdSt":(290,0x108B84,0x66108B84),
                     "__vbaVarCat":(452,0x0E5E41,0x660E5E41),
                     "__vbaChkstk":(182,0x0F576A,0x660F576A)}
           assert not report["lookup_missing"], report["lookup_missing"]
