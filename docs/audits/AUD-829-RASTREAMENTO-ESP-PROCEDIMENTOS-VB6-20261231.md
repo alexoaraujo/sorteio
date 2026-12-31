@@ -157,7 +157,7 @@ A execução `53047432827` aprovou a validação do CSV compacto versionado, inc
 
 ### 6.3. Rastreamento linear ampliado aos seis procedimentos
 
-A execução [53055310853](https://github.com/alexoaraujo/sorteio/actions/runs/53055310853) terminou com sucesso no commit \`3e1419ff90ef8c5ad3483ae47f99397c9761f501\`; o artefato \`18367695252\` contém os disassemblies e os ledgers completos. O rastreador agora processa os seis intervalos de procedimentos de AUD-831 e aplica os oito contratos de helper já verificados.
+A execução [53055641459](https://github.com/alexoaraujo/sorteio/actions/runs/53055641459) terminou com sucesso e validou também o CSV-resumo AUD-834; o artefato `18367616677` contém os disassemblies e ledgers completos.
 
 | Procedimento | Registros do ledger | Stack probes | Chamadas vtable mapeadas | Chamadas sem ABI resolvida |
 |---|---:|---:|---:|---:|
