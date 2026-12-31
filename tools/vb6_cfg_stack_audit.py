@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from vb6_stack_trace_audit import KNOWN_CLEANUP  # noqa: E402
 
-CONT_RE = re.compile(r"^\\s*([0-9a-fA-F]+):\\s+((?:[0-9a-fA-F]{2}\\s*)+)$")
+CONT_RE = re.compile(r"^\s*([0-9a-fA-F]+):\s+((?:[0-9a-fA-F]{2}\s*)+)$")
 INSN_RE = re.compile(
     r"^\s*([0-9a-fA-F]+):\s+((?:[0-9a-fA-F]{2}\s+)+)\s*"
     r"([a-zA-Z][a-zA-Z0-9.]*)\s*(.*?)\s*$"
