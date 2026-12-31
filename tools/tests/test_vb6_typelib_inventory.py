@@ -1,6 +1,69 @@
 import unittest
 from tools.vb6_typelib_inventory import parse_msft, decode_type, extract_msft_resource, member_name_table_offset, parse_var_record
 
+def build_msft_typeinfo_with_function_and_variable():
+    # One TypeInfo, one 24-byte FUNCDESC and one 20-byte VARDESC.
+    data=bytearray(0x800)
+    data[:4]=b"MSFT"
+    data[0x20:0x24]=(1).to_bytes(4,"little")
+    data[0x54:0x58]=(0).to_bytes(4,"little")  # TypeInfo 0 at offset 0 in segment 0.
+
+    segbase=0x58
+    segments=[(0,0)]*15
+    segments[0]=(0x200,0x60)
+    segments[5]=(0x500,16)
+    segments[7]=(0x400,64)
+    segments[9]=(0x520,8)
+    for index,(offset,size) in enumerate(segments):
+        p=segbase+index*16
+        data[p:p+4]=offset.to_bytes(4,"little")
+        data[p+4:p+8]=size.to_bytes(4,"little")
+
+    # TypeInfo header fields consumed by parse_msft.
+    ti=0x200
+    data[ti+4:ti+8]=(0x600).to_bytes(4,"little",signed=True)
+    data[ti+0x18:ti+0x1a]=(1).to_bytes(2,"little")
+    data[ti+0x1a:ti+0x1c]=(1).to_bytes(2,"little")
+    data[ti+0x2c:ti+0x30]=(0).to_bytes(4,"little",signed=True)
+    data[ti+0x30:ti+0x34]=(0).to_bytes(4,"little")
+    data[ti+0x34:ti+0x38]=(0).to_bytes(4,"little",signed=True)
+
+    # Name records: 12-byte header followed by an 8-bit-length name.
+    def put_name(offset, name):
+        raw=name.encode("cp1252")
+        data[0x400+offset+8]=len(raw)
+        data[0x400+offset+12:0x400+offset+12+len(raw)]=raw
+    put_name(0,"ITest")
+    put_name(20,"Value")
+
+    data[0x500:0x510]=bytes.fromhex("c1fc cb49 3713 d211 9bbf 00a024695830".replace(" ",""))
+    data[0x520:0x528]=bytes(8)
+
+    # Function block: length=24; function kind=DISPATCH; invkind=PROPERTYGET.
+    mem=0x600
+    data[mem:mem+4]=(44).to_bytes(4,"little")
+    data[mem+4:mem+8]=(0x80000008).to_bytes(4,"little")  # BSTR return
+    data[mem+4+12:mem+4+14]=(0).to_bytes(2,"little")
+    data[mem+4+16:mem+4+20]=((4<<3)|4).to_bytes(4,"little")
+    data[mem+4+20:mem+4+22]=(0).to_bytes(2,"little")
+    var=mem+4+24
+    data[var:var+4]=(20).to_bytes(4,"little")
+    data[var+4:var+8]=(0x800C000C).to_bytes(4,"little")
+    data[var+8:var+12]=(0).to_bytes(4,"little")
+    data[var+12:var+14]=(3).to_bytes(2,"little",signed=True)
+    data[var+14:var+16]=(20).to_bytes(2,"little",signed=True)
+    data[var+16:var+20]=(0).to_bytes(4,"little",signed=True)
+
+    # MEMBERID array then name-offset array, each ordered function then variable.
+    mstart=mem+4+44
+    data[mstart:mstart+4]=(0x100).to_bytes(4,"little")
+    data[mstart+4:mstart+8]=(0x2E).to_bytes(4,"little")
+    nstart=mstart+8
+    data[nstart:nstart+4]=(0).to_bytes(4,"little",signed=True)
+    data[nstart+4:nstart+8]=(20).to_bytes(4,"little",signed=True)
+    return bytes(data)
+
+
 class TypeLibInventoryTests(unittest.TestCase):
     def test_rejects_non_msft(self):
         with self.assertRaisesRegex(ValueError, "MSFT"):
@@ -22,6 +85,20 @@ class TypeLibInventoryTests(unittest.TestCase):
         result=parse_msft(bytes(data))
         self.assertEqual(result["typeinfo_count"],0)
         self.assertEqual(result["typeinfos"],[])
+
+    def test_parse_typeinfo_with_function_and_variable_member_arrays(self):
+        result=parse_msft(build_msft_typeinfo_with_function_and_variable())
+        ti=result["typeinfos"][0]
+        self.assertEqual(ti["name"],"ITest")
+        self.assertEqual(ti["function_count_declared"],1)
+        self.assertEqual(ti["function_count_parsed"],1)
+        self.assertEqual(ti["variable_count_declared"],1)
+        self.assertEqual(ti["variable_count_parsed"],1)
+        self.assertEqual(ti["members"][0]["name"],"Value")
+        self.assertEqual(ti["members"][0]["dispid"],"0x00000100")
+        self.assertEqual(ti["variables"][0]["name"],"Value")
+        self.assertEqual(ti["variables"][0]["dispid"],"0x0000002E")
+        self.assertEqual(ti["variables"][0]["varkind"],3)
 
     def test_member_name_table_accounts_for_functions_and_variables(self):
         self.assertEqual(member_name_table_offset(100, 200, 35, 85), 784)
