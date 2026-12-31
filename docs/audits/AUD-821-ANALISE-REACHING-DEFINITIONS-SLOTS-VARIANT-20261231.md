@@ -15,6 +15,8 @@ O CSV apresenta cada um dos 253 argumentos, o slot e as definições diretas que
 
 - Procedimentos rotulados analisados: **14**.
 - Call sites: **51**.
+- Blocos básicos construídos: **721**.
+- Alvos relativos de salto reconhecidos: **488**; **4** alvos não coincidiram com um endereço de instrução disponível no dump.
 - Slots/argumentos: **253**.
 - Um store direto alcança: **80**.
 - Múltiplos stores diretos alcançam: **0**.
