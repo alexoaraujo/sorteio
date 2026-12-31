@@ -181,7 +181,7 @@ A varredura inicial de quatro TypeLibs/930 membros foi ampliada pela AUD-830 par
 
 1. Identificar a interface interna/dinâmica do receptor \`frmProgramacao\` e o contrato/epílogo do slot \`+0x38C\`; a busca ampliada de TypeLibs não o expôs.
 2. Ampliar a ABI dos helpers ainda não resolvidos entre os 567 calls desconhecidos e validar suas limpezas por export; os oito helpers já conhecidos foram integrados.
-3. Construir CFG com propagação de estados ESP por bloco básico, tratando desvios, loops, exceções e junções; a AUD-834 inicia essa etapa.
+3. Construir CFG com propagação de estados ESP por bloco básico, tratando desvios, loops, exceções e junções; a AUD-835 inicia essa etapa.
 4. Reconciliar o saldo de ESP imediatamente antes e depois de cada \`ADD ESP,0x20\` e dos ajustes subsequentes de 16 bytes.
 5. Só então classificar a região de 16 bytes e os argumentos ocultos como argumentos variádicos, temporários ou outra estrutura.
 
