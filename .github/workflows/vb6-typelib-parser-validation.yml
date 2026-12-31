@@ -10,6 +10,11 @@ on:
       - 'tools/vb6_typelib_inventory.py'
       - 'tools/vb6_pe_import_inventory.py'
       - 'tools/vb6_pe_export_inventory.py'
+      - 'tools/vb6_runtime_helper_abi_audit.py'
+      - 'tools/tests/test_vb6_runtime_helper_abi_audit.py'
+      - 'docs/audits/AUD-827-VB6-RUNTIME-HELPER-ABI-CLEANUP-20261231.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_HELPER_VARCAT_LATEID_CALLSITE_CONTEXT.csv'
       - 'tools/tests/test_vb6_pe_export_inventory.py'
       - 'Sorteio/MSVBVM60.DLL'
       - 'tools/tests/test_vb6_pe_import_inventory.py'
@@ -49,6 +54,8 @@ jobs:
           python -m py_compile tools/vb6_typelib_inventory.py
           python -m py_compile tools/vb6_pe_import_inventory.py
           python -m py_compile tools/vb6_pe_export_inventory.py
+          python -m py_compile tools/vb6_runtime_helper_abi_audit.py
+          python -m py_compile tools/tests/test_vb6_runtime_helper_abi_audit.py
           python -m py_compile tools/tests/test_vb6_pe_export_inventory.py
           python -m py_compile tools/tests/test_vb6_pe_import_inventory.py
           python -m py_compile tools/tests/test_vb6_typelib_inventory.py
@@ -58,6 +65,43 @@ jobs:
 
       - name: Run focused PE export parser tests
         run: python -m unittest tools.tests.test_vb6_pe_export_inventory -v
+
+      - name: Run focused runtime helper ABI cleanup audit tests
+        run: python -m unittest tools.tests.test_vb6_runtime_helper_abi_audit -v
+
+      - name: Audit runtime helper export epilogues and all inventoried callsites
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/runtime-helper-abi"
+          python tools/vb6_runtime_helper_abi_audit.py \\
+            --binary Sorteio/MSVBVM60.DLL \\
+            --callsites decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_HELPER_VARCAT_LATEID_CALLSITE_CONTEXT.csv \\
+            --out-csv "$RUNNER_TEMP/runtime-helper-abi/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv" \\
+            --out-json "$RUNNER_TEMP/runtime-helper-abi/AUD-827-summary.json"
+          cmp "$RUNNER_TEMP/runtime-helper-abi/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv" \\
+            decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv
+          python - "$RUNNER_TEMP/runtime-helper-abi/AUD-827-summary.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["callsite_total"] == 73
+          varcat=report["summary"]["__vbaVarCat"]
+          lateid=report["summary"]["__vbaLateIdCallLd"]
+          assert varcat["callsites"] == 20 and varcat["cleanup_owner"] == "callee"
+          assert varcat["stack_cleanup_bytes_distribution"] == {"12": 20}
+          assert lateid["callsites"] == 53 and lateid["cleanup_owner"] == "caller"
+          assert lateid["stack_cleanup_bytes_distribution"] == {"16": 50, "32": 3}
+          print("AUD-827 summary validated: 20 callee-cleanup; 53 caller-cleanup")
+          PY
+
+      - name: Decode native runtime helper RET instructions
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel --start-address=0x660E5E41 --stop-address=0x660E5F2E Sorteio/MSVBVM60.DLL \\
+            > "$RUNNER_TEMP/runtime-helper-abi/varcat.asm"
+          objdump -D -Mintel --start-address=0x66108B65 --stop-address=0x66108B90 Sorteio/MSVBVM60.DLL \\
+            > "$RUNNER_TEMP/runtime-helper-abi/lateid.asm"
+          grep -Eiq '660e5f25:.*ret.*0xc' "$RUNNER_TEMP/runtime-helper-abi/varcat.asm"
+          grep -Eiq '66108b7f:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/lateid.asm"
 
       - name: Validate original MSVBVM60 export directory as raw bytes only
         run: |
@@ -176,5 +220,6 @@ jobs:
             ${{ runner.temp }}/typelib-inventory/
             ${{ runner.temp }}/pe-import-inventory/
             ${{ runner.temp }}/pe-export-inventory/
+            ${{ runner.temp }}/runtime-helper-abi/
           if-no-files-found: warn
           retention-days: 30
