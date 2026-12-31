@@ -1,74 +1,74 @@
-helper,callsite_va,export_ordinal,export_va,cleanup_owner,callee_cleanup_bytes,caller_cleanup_bytes,stack_cleanup_bytes,caller_cleanup_instruction,post_call_cleanup_status,evidence
-__vbaVarCat,004915DA,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00491612,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00491683,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,004916C1,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,0049179B,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,004917B0,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,004917C5,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,004917DA,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,0049466C,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00494681,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00494E8E,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00494EC9,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00494F5D,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00494F98,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00495648,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00496AC2,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00496AD7,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00496B19,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,00496B2E,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaVarCat,0049A081,452,0x660E5E41,callee,12,0,12,none-immediate,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
-__vbaLateIdCallLd,004915C5,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00491604,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,0049166B,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,004916B0,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00493E30,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00493E66,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00493F26,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00493FF7,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00494017,283,0x66108B65,caller,0,32,32,"ADD ESP,0x20",immediate_add_esp,callsite context records 32 caller-cleanup bytes
-__vbaLateIdCallLd,00494037,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00494420,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00494440,283,0x66108B65,caller,0,32,32,"ADD ESP,0x20",immediate_add_esp,callsite context records 32 caller-cleanup bytes
-__vbaLateIdCallLd,00494460,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00494E79,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00494EB8,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00494F48,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00494F87,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,004950B0,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,004950EF,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00495852,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00495954,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00495A56,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00495B58,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00495C5A,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00495D5C,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00495E5E,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00495F60,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00496304,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,004968FB,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00496963,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,004969D7,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00496A4B,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00496CDB,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00496D71,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00496E07,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00496E9D,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00496F6E,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00496FDD,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,0049704C,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,004970BB,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00499905,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00499974,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,004999E3,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00499A52,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00499AC1,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00499B30,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00499B9F,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,00499C0E,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,0049A4CF,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,0049A4EF,283,0x66108B65,caller,0,32,32,"ADD ESP,0x20",immediate_add_esp,callsite context records 32 caller-cleanup bytes
-__vbaLateIdCallLd,0049A50F,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,0049A8D2,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
-__vbaLateIdCallLd,0049AA33,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",immediate_add_esp,callsite context records 16 caller-cleanup bytes
+helper,callsite_va,export_ordinal,export_va,cleanup_owner,callee_cleanup_bytes,post_call_stack_adjustment_bytes,observed_stack_adjustment_bytes,post_call_stack_instruction,adjustment_scope,post_call_cleanup_status,evidence
+__vbaVarCat,004915DA,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00491612,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00491683,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,004916C1,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,0049179B,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,004917B0,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,004917C5,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,004917DA,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,0049466C,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00494681,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00494E8E,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00494EC9,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00494F5D,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00494F98,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00495648,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00496AC2,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00496AD7,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00496B19,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,00496B2E,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaVarCat,0049A081,452,0x660E5E41,callee,12,0,12,none-immediate,callee_epilogue,no_immediate_add_esp_observed,export epilogue 8B 45 08 5F 5E 5B C9 C2 0C 00
+__vbaLateIdCallLd,004915C5,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00491604,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,0049166B,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,004916B0,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00493E30,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00493E66,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00493F26,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00493FF7,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00494017,283,0x66108B65,caller,0,32,32,"ADD ESP,0x20",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x20; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00494037,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00494420,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00494440,283,0x66108B65,caller,0,32,32,"ADD ESP,0x20",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x20; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00494460,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00494E79,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00494EB8,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00494F48,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00494F87,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,004950B0,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,004950EF,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00495852,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00495954,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00495A56,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00495B58,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00495C5A,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00495D5C,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00495E5E,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00495F60,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00496304,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,004968FB,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00496963,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,004969D7,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00496A4B,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00496CDB,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00496D71,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00496E07,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00496E9D,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00496F6E,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00496FDD,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,0049704C,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,004970BB,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00499905,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00499974,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,004999E3,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00499A52,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00499AC1,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00499B30,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00499B9F,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,00499C0E,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,0049A4CF,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,0049A4EF,283,0x66108B65,caller,0,32,32,"ADD ESP,0x20",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x20; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,0049A50F,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,0049A8D2,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
+__vbaLateIdCallLd,0049AA33,283,0x66108B65,caller,0,16,16,"ADD ESP,0x10",post_call_caller_adjustment,immediate_add_esp,"immediate post-call ADD ESP,0x10; may include pending stack from preceding helper calls"
