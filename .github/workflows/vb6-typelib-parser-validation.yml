@@ -246,9 +246,17 @@ jobs:
           assert report["plus_0x37c_receiver_ebp8_count"] == 1, report
           assert report["plus_0x38c_stack_probe_count"] == 8, report
           assert report["plus_0x38c_four_dword_block_count"] == 8, report
+          assert report["plus_0x38c_pre_probe_push_distribution"] == {"0":9,"3":3}, report
           assert report["plus_0x38c_argument_push_distribution"] == {"0":1,"1":1,"2":7,"5":3}, report
           assert report["plus_0x38c_dispid_0x8001000d_count"] == 1, report
           assert report["plus_0x37c_dispid_0x8001000d_count"] == 1, report
+          by_site = {row["callsite_va"]: row for row in report["rows"]}
+          for site in ("00493FE1", "0049440A", "0049A4B9"):
+              assert by_site[site]["pre_probe_push_count"] == 3
+              assert by_site[site]["explicit_push_count"] == 5
+          assert by_site["00493FE1"]["pre_probe_push_values"] == "0x0;0x15;0x41c588"
+          assert by_site["0049440A"]["pre_probe_push_values"] == "0x0;0x15;0x41c588"
+          assert by_site["0049A4B9"]["pre_probe_push_values"] == "0x0;0x8;0x41c588"
           print("AUD-832 caller-frame invariants validated")
           PY
 
