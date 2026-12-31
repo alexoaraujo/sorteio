@@ -48,7 +48,7 @@ Os nomes, DISPIDs e invkind são extraídos das tabelas TypeInfo das interfaces 
 
 ## DataWidgets — correção de cVars e propriedades dispatch
 
-O TypeInfo `_DSSDBCombo` foi identificado no blob `ssdw3bo.ocx`, IID `4A4AA698-3E6F-11D2-822F-00104B9E07A1`. A inspeção do cabeçalho revelou `cFuncs=35` e `cVars=85`. O primeiro parser calculava a tabela de offsets de nomes usando somente `cFuncs`, deslocando-a em `85*4=340` bytes. O parser foi corrigido para posicionar os nomes depois de todos os MEMBERIDs de funções e variáveis e agora percorre os registros variáveis de 20 bytes ou mais.
+O TypeInfo `_DSSDBCombo` foi identificado no blob `ssdw3bo.ocx`, IID `4A4AA698-3E6F-11D2-822F-00104B9E07A1`. A inspeção do cabeçalho revelou `cFuncs=35` e `cVars=85`. O primeiro parser calculava a tabela de offsets de nomes usando somente `cFuncs`, deslocando-a em `85*4=340` bytes. O parser foi corrigido para posicionar os nomes depois de todos os MEMBERIDs de funções e variáveis e agora percorre os registros `MSFT_VarRecord` (base de 0x14 bytes, tamanho declarado no campo Info). O layout dos registros foi cruzado com a documentação pública de `msft-typelib` e a estrutura dos segmentos com seu overview: https://docs.rs/msft-typelib/latest/src/msft_typelib/var.rs.html e https://docs.rs/msft-typelib/latest/msft_typelib/.
 
 A reextração independente por bytes confirmou:
 - 35/35 registros de função;
@@ -76,13 +76,14 @@ A matriz de controles e classes permanece conforme AUD-777; nenhuma das 15 chama
 - TypeInfo interfaces True DBInput: **3/3 identificadas por IID**.
 - Membros Value/Text em TDBNumber/Date/Time: **12 registros extraídos e contagens de função coincidentes**.
 - TypeInfo `_DSSDBCombo`: **35/35 funções e 85/85 variáveis percorridas; Value/Text extraídos após correção de cVars**.
+- Testes sintéticos adicionados para HELPDLLFLAG, posicionamento de nomes após cFuncs+cVars e VARDESC mínimo/truncado: **criados, ainda não executados**.
 - Literal `0041961C`: **identificado como máscara BSTR `dd/mm/yyyy`, não nome de membro**.
 - Testes do parser Python e suíte: **pendentes**, não executados.
 - Correlação definitiva dos 15 late-bound callsites: **pendente**.
 
 ## Próxima etapa
 
-1. Criar fixtures sintéticas independentes para TypeInfo, FUNCDESC e VARDESC, incluindo interfaces dispatch e dual.
+1. Expandir fixtures sintéticas independentes para TypeInfo, FUNCDESC e VARDESC, incluindo interfaces dispatch e dual.
 2. Executar os testes Python e a suíte completa quando o ambiente remoto estiver disponível.
 3. Extrair argumentos e BSTR de nome de membro nos 15 callsites a partir dos bytes do executável e do listing, sem supor `Value`.
 4. Atualizar a matriz AUD-777 somente após correlação explícita de cada receptor e chamada.
