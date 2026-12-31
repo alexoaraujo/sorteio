@@ -14,6 +14,8 @@ on:
       - 'tools/vb6_runtime_helper_abi_audit.py'
       - 'tools/tests/test_vb6_runtime_helper_abi_audit.py'
       - 'docs/audits/AUD-827-VB6-RUNTIME-HELPER-ABI-CLEANUP-20261231.md'
+      - 'docs/audits/AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_HELPER_VARCAT_LATEID_CALLSITE_CONTEXT.csv'
       - 'tools/tests/test_vb6_pe_export_inventory.py'
@@ -129,6 +131,27 @@ jobs:
           grep -Eiq '494446:.*add.*esp,0x20' "$RUNNER_TEMP/runtime-helper-abi/lateid-00494440.asm"
           grep -Eiq '49a4ef:.*call' "$RUNNER_TEMP/runtime-helper-abi/lateid-0049A4EF.asm"
           grep -Eiq '49a4f5:.*add.*esp,0x20' "$RUNNER_TEMP/runtime-helper-abi/lateid-0049A4EF.asm"
+
+      - name: Validate AUD-828 extended LateId stack-context ledger
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import csv, pathlib
+          path=pathlib.Path("decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.csv")
+          rows=list(csv.DictReader(path.open(newline="", encoding="utf-8")))
+          assert len(rows)==3, len(rows)
+          assert {r["callsite_va"] for r in rows}=={"00494017","00494440","0049A4EF"}
+          for row in rows:
+              assert row["castobjvar_ret_bytes"]=="8"
+              assert row["objset_ret_bytes"]=="8"
+              assert row["lateid_ret_bytes"]=="0"
+              assert row["explicit_push_count"]=="5"
+              assert row["explicit_push_bytes"]=="20"
+              assert row["known_callee_pop_bytes_before_lateid"]=="16"
+              assert row["visible_net_stack_delta_before_post_call_add"]=="4"
+              assert row["post_call_add_esp_bytes"]=="32"
+          print("AUD-828 validated: three cumulative 32-byte adjustments; not eight LateId args")
+          PY
 
       - name: Validate original MSVBVM60 export directory as raw bytes only
         run: |
