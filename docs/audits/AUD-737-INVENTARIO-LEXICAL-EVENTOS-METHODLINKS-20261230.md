@@ -131,6 +131,18 @@ A ferramenta `tools/vb6_event_candidate_audit.py` foi atualizada para registrar 
 
 O predicado foi copiado literalmente da implementação histórica do Workflow49, não inferido a partir dos resultados. A suíte agora inclui teste para a regra estreita e para a exclusão de sufixos fora do filtro histórico.
 
+## Revalidação local da implementação v3
+
+A ferramenta atualizada foi executada no equipamento Windows autorizado com os mesmos arquivos de entrada usados no inventário:
+- CSV SHA-256: `8aab8044e7470c97028de2e210e80d0db7733cc90ff12faf4f26bb02af9d38f2`.
+- Listing SHA-256: `c2d040a572d7b3c35e356b19449c4f1982ebafd518b342195b27cafd4797d7bb`.
+- Saída: 122 linhas, 104 `native_jmp`, 104 VAs únicas, 104 procedimentos correlacionados.
+- Regra Workflow49: 50 candidatos, com a distribuição por formulário acima.
+- Literais únicos na listagem: 52; placeholders UnknownEvent com literal único: 13.
+- Testes unitários da ferramenta: 4/4 aprovados.
+- Suíte integrada `tools/tests`: 15/15 aprovados.
+- `py_compile`: 12 arquivos Python aprovados.
+
 ## Limites
 
 1. Um registro `native_jmp` é evidência estática de ponteiro/alvo MethodLinks, não confirmação de invocação em runtime.
