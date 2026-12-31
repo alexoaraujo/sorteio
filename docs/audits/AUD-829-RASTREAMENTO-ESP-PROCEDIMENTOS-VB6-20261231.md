@@ -118,6 +118,10 @@ A execução `53047229729` concluiu com sucesso e gerou o artefato `18363302195`
 
 A execução `53047432827` aprovou a validação do CSV compacto versionado, incluindo os três probes, as três chamadas indiretas em `+0x38C` e a sequência de helpers por callsite. O teste unitário do extrator também passou. Os artefatos detalhados permanecem no pacote Actions por 30 dias.
 
+### 6.2. Varredura global validada
+
+A execução `53048041919` concluiu com sucesso no commit `0887d8052aaf28805d149f08d97b0a5dc44c944f`. A varredura de `.text` identificou 12 chamadas candidatas em `+0x38C`, incluindo os três alvos AUD-828. A validação confirmou em cada contexto a origem do ponteiro-base em `[EBP+0x8]`. A validação das quatro TypeLibs confirmou 930 membros e nenhum membro com `vtable_offset=0x038C`. Os testes unitários do extrator de contexto e do rastreador ESP passaram; o workflow completo terminou com sucesso.
+
 ## 7. Pendências objetivas
 
 1. Identificar a interface concreta apontada por \`[reg+0x38C]\` nos três procedimentos e obter seu contrato/epílogo por evidência estática.
