@@ -18,8 +18,8 @@ Expandir a análise de AUD-753/AUD-754 para todos os callsites presentes no call
 |---|---|---|---|---|
 | `frmSelecConfig` `00488BC0` | `00488F42` | `004AE990` | `Select * From Programacao Where Data >= ...` | Leitura potencial |
 | `frmProgramacao.cmdProcessar` `00494DD0` | `004952EC` | `004AE990` | `Data = ...` | Construção de filtro; execução não comprovada |
-| `frmProgramacao.Ab​​re_rsGrid` `0049BB10` | `0049BEA8` | `004AE990` | `Data >= ...` | Leitura potencial |
-| `frmProgramacao.Ab​​re_rsGrid` `0049BB10` | `0049BF25` | `004AE990` | `Data <= ...` | Leitura potencial |
+| `frmProgramacao.Abre_rsGrid` `0049BB10` | `0049BEA8` | `004AE990` | `Data >= ...` | Leitura potencial |
+| `frmProgramacao.Abre_rsGrid` `0049BB10` | `0049BF25` | `004AE990` | `Data <= ...` | Leitura potencial |
 | `frmSorteioRandomico.tmrHora_Timer` `004B7C50` | `004B884A` | `004AE990` | `UPDATE Rodada_Config SET Dt_ProxTurno = ...` | Escrita potencial |
 | `frmSorteioRandomico.Proc_15_22_4BE0F0` | `004BE3BF` | `004AE990` | `Select Cd_Jogador, Qt_Cartela From PreReserva Where Dt_Sorteio = ... Order By Chave` | Leitura potencial |
 | `frmSorteioRandomico.Proc_15_45_4D64C0` | `004D67D1` | `004AE990` | `UPDATE Rodada_Config SET Dt_ProxTurno = ...` | Escrita potencial |
