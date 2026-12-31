@@ -1,0 +1,117 @@
+# AUD-829 — Rastreamento estático de ESP nos procedimentos VB6
+
+**Data:** 2026-12-31  
+**Branch:** \`reconstruction/vb6-source-parser-20261230\`  
+**Referência de comparação:** \`docs/aud-242-form-descriptor-20261228\`  
+**Escopo:** rastrear prólogos, alocações por \`__vbaChkstk\`, chamadas intermediárias e ajustes do caller nos três callsites \`__vbaLateIdCallLd\` que usam \`ADD ESP, 0x20\`.
+
+## 1. Fontes e integridade
+
+A análise usa a desmontagem estática dos procedimentos completos produzida pelo workflow \`53045738851\` (run 87), artefato \`18362444971\`. Foram utilizados também os inventários PE de imports e exports do mesmo artefato.
+
+- \`Sorteio.exe\`: SHA-256 \`73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3\`.
+- \`MSVBVM60.DLL\`: SHA-256 \`3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e\`.
+- Nenhum binário foi executado, carregado ou modificado.
+
+## 2. Prólogues e reservas de frame
+
+### 2.1. \`cmdChecaInconsistencia_UnknownEvent_9\`
+
+Início em \`0x00493D60\`:
+
+- \`00493D60: PUSH EBP\`
+- \`00493D61: MOV EBP, ESP\`
+- \`00493D63: SUB ESP, 0x18\`
+- instalação do registro SEH por meio de \`PUSH 0x0040C696\`, leitura de \`FS:[0]\` e gravação do novo elo;
+- \`00493D79: MOV EAX, 0xFC\`
+- \`00493D7E: CALL 0x0040C690\` (thunk para \`MSVBVM60.DLL!__vbaChkstk\`);
+- salvamento de EBX/ESI/EDI;
+- \`00493D86: MOV [EBP-0x18], ESP\`.
+
+O probe de prólogo solicita \`0xFC\` bytes. A reserva local não deve ser confundida com os probes de 16 bytes das sequências LateId.
+
+### 2.2. \`grd_UnknownEvent_14\`
+
+Início em \`0x0049A3F0\`:
+
+- \`0049A3F0: PUSH EBP\`
+- \`0049A3F1: MOV EBP, ESP\`
+- \`0049A3F3: SUB ESP, 0x18\`
+- instalação do registro SEH;
+- \`0049A409: MOV EAX, 0xD0\`
+- \`0049A40E: CALL 0x0040C690\`;
+- salvamento de EBX/ESI/EDI;
+- \`0049A416: MOV [EBP-0x18], ESP\`.
+
+O probe de prólogo solicita \`0xD0\` bytes.
+
+## 3. Três sequências LateId de 32 bytes
+
+Em cada uma das três sequências, o procedimento:
+
+1. empilha três DWORDs antes do probe (12 bytes);
+2. solicita mais 16 bytes por \`MOV EAX,0x10; CALL 0x0040C690\`;
+3. grava quatro DWORDs na área recém-reservada;
+4. empilha seis DWORDs adicionais;
+5. executa uma chamada indireta pela vtable em deslocamento \`0x38C\`;
+6. passa por \`__vbaObjSet\`, \`__vbaLateIdCallLd\`, \`__vbaCastObjVar\` e outra chamada \`__vbaObjSet\`;
+7. executa a segunda chamada \`__vbaLateIdCallLd\` e então \`ADD ESP,0x20\`.
+
+| LateId alvo | Stack probe | Chamada indireta | Ajuste final |
+|---|---|---|---|
+| \`00494017\` | \`00493FA1\` | \`00493FE1: CALL [EAX+0x38C]\` | \`0049401D: ADD ESP,0x20\` |
+| \`00494440\` | \`004943CA\` | \`0049440A: CALL [EAX+0x38C]\` | \`00494446: ADD ESP,0x20\` |
+| \`0049A4EF\` | \`0049A482\` | \`0049A4B9: CALL [ECX+0x38C]\` | \`0049A4F5: ADD ESP,0x20\` |
+
+Os três probes têm EAX igual a \`0x10\`. O export \`__vbaChkstk\` reserva 16 bytes por \`LEA ESP,[ECX-0x10]\` em \`0x660F5792\` e retorna sem imediato de limpeza em \`0x660F57C0\`. As quatro gravações posteriores confirmam o uso da área de 16 bytes como quatro slots DWORD.
+
+A lista completa dos endereços de pushes, gravações, chamadas e ajustes está em \`AUD-829-STACK-PROBE-COM-CALL-CHAIN-20261231.csv\`.
+
+## 4. Helpers com ABI conhecida
+
+Os epílogos verificados em AUD-827/AUD-828 permitem aplicar somente estes efeitos:
+
+| Helper | Epílogo | Efeito líquido de limpeza |
+|---|---|---:|
+| \`__vbaObjSet\` | \`RET 0x08\` | +8 bytes |
+| \`__vbaCastObjVar\` | \`RET 0x08\` | +8 bytes |
+| \`__vbaLateIdCallLd\` | \`RET\` | 0 bytes |
+| \`__vbaChkstk\` | \`RET\` simples; ajuste interno via EAX | reserva EAX bytes |
+
+A chamada indireta pela vtable no deslocamento \`0x38C\` não é um dos imports identificados. Seu contrato de chamada e sua limpeza de pilha não podem ser inferidos apenas pelo número de pushes visíveis. Portanto, o efeito de ESP dessa chamada permanece **desconhecido**.
+
+## 5. Correção da hipótese aritmética anterior
+
+A hipótese anterior \`28 + 4 = 32\` foi retirada como explicação do ajuste final. É verdade que três pushes anteriores ao probe representam 12 bytes e que o probe solicita uma reserva de 16 bytes. Isso identifica 28 bytes de contexto criado nessa sequência, mas **não prova que os 28 bytes permaneçam pendentes até o ADD ESP final**.
+
+Entre o probe e o ajuste de 32 bytes existe uma chamada indireta pela vtable \`[reg+0x38C]\`, além de chamadas auxiliares e um ajuste anterior de 16 bytes. Sem o ABI/epílogo do método indireto e sem a resolução dos demais efeitos de chamadas no caminho, não é correto transportar aritmeticamente os 28 bytes até o ajuste final.
+
+O cálculo limitado à janela AUD-828 permanece válido apenas como cálculo local: cinco PUSH explícitos (20 bytes), menos 16 bytes limpos pelos dois helpers imediatamente anteriores ao LateId alvo, resultam em saldo local conhecido de 4 bytes. Isso não é o saldo integral do procedimento.
+
+## 6. Ferramenta e artefatos
+
+Foi adicionada \`tools/vb6_stack_trace_audit.py\`, que extrai instruções de pilha e chamadas das listagens objdump e resolve os IATs. A ferramenta:
+- registra PUSH/POP, SUB/ADD ESP, LEA ESP, CALL, RET, LEAVE e desvios;
+- aplica somente os efeitos dos helpers com ABI comprovada;
+- reconhece o efeito de \`__vbaChkstk\` a partir do EAX imediatamente preparado;
+- marca chamadas indiretas e helpers sem contrato comprovado como desconhecidos;
+- rotula o acumulado como contabilidade linear, não como ESP real de execução;
+- não executa o binário nem simula chamadas COM.
+
+Testes: \`tools/tests/test_vb6_stack_trace_audit.py\`.
+
+A CI gera ainda os artefatos detalhados \`AUD-829-ESP-STACK-TRACE-20261231.csv\` e \`AUD-829-ESP-STACK-TRACE-20261231.json\` no pacote do workflow.
+
+## 7. Pendências objetivas
+
+1. Identificar a interface concreta apontada por \`[reg+0x38C]\` nos três procedimentos e obter seu contrato/epílogo por evidência estática.
+2. Determinar a limpeza de pilha das demais chamadas de runtime que ocorrem nos caminhos relevantes.
+3. Construir CFG com propagação de estados ESP por bloco básico, tratando desvios, loops, exceções e junções.
+4. Reconciliar o saldo de ESP imediatamente antes e depois de cada \`ADD ESP,0x20\` e dos ajustes subsequentes de 16 bytes.
+5. Só então classificar a região de 16 bytes e os argumentos ocultos como argumentos variádicos, temporários ou outra estrutura.
+
+**Status AUD-829:** evidência estática dos prólogos, dos três probes de 16 bytes, dos slots preenchidos e das chamadas vtable foi registrada. O saldo integral de ESP continua **aberto** por falta do ABI da chamada indireta e de contratos de outros helpers. Não há conclusão artificial de “reconstrução integral” nesta etapa.
+
+## Segurança
+
+Somente análise estática de arquivos PE, inventários de imports/exports e desmontagem. Sem execução do aplicativo, sem carregamento de DLL, sem invocação COM/ActiveX, sem alteração de registro e sem modificação dos binários originais.
