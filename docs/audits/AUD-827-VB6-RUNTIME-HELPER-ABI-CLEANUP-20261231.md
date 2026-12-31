@@ -10,7 +10,7 @@
 | Artefato | Evidência |
 |---|---|
 | Runtime | `Sorteio/MSVBVM60.DLL`, 1.386.496 bytes |
-| Git blob do runtime | `794c35890febf980e4d86402a72bb58d83139110` |
+| Git blob do runtime | `794c35890febf980e4d86402a72bb58d83139110` |\n| SHA-256 do runtime (calculado no runner) | `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e` |
 | Arquitetura | PE32 / x86 |
 | ImageBase | `0x66000000` |
 | Export directory RVA | `0x23000` |
@@ -29,7 +29,7 @@ Export direto:
 - VA: `0x660E5E41`;
 - início: `55 8B EC 83 EC 20 53 56 57`.
 
-O epílogo encontrado no corpo do export, no deslocamento `+0xE4` (RVA `0x000E5F25`, VA `0x660E5F25`), é:
+O epílogo encontrado no corpo do export começa no deslocamento `+0xE4` (RVA `0x000E5F25`, VA `0x660E5F25`); a instrução `RET 0x0C` fica em `0x660E5F2C`:
 
 ```asm
 8B 45 08       mov eax, [ebp+08h]
@@ -52,7 +52,7 @@ Export direto:
 - VA: `0x66108B65`;
 - início: `55 8B EC FF 75 08 8D 45 18`.
 
-O epílogo do próprio export, no deslocamento `+0x1A` (RVA `0x00108B7F`, VA `0x66108B7F`), é:
+O epílogo do próprio export começa no deslocamento `+0x1A` (RVA `0x00108B7F`, VA `0x66108B7F`); a instrução `RET` fica em `0x66108B83`:
 
 ```asm
 8B 45 08       mov eax, [ebp+08h]
