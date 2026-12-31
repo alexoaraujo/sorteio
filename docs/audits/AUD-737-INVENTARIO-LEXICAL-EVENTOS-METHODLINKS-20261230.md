@@ -29,6 +29,7 @@ Classificar os nomes associados aos registros `native_jmp` em `FORM_METHODLINKS_
 ## Resultado adicional da busca de literais na listagem
 
 - 52/104 procedimentos contêm exatamente um literal distinto com sufixo de evento reconhecido.
+- Entre esses 52, 39 literais são idênticos ao nome MethodLinks e 13 diferem.
 - **13/13** alvos cujo nome MethodLinks contém `_UnknownEvent_` têm exatamente um literal de evento candidato no corpo pseudocódigo.
 - Os 13 placeholders estão distribuídos em `frmConfigGeralRodada` (9), `frmDtIniSorteio` (2) e `frmSelecConfig` (2).
 
