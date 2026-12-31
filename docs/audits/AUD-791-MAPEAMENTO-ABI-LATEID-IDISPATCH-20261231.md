@@ -123,3 +123,20 @@ A cadeia LateId agora tem uma correspondência ABI explícita até os parâmetro
 ## Aditivo de confirmação parcial — AUD-797
 
 A reconstrução da pilha dos 15 callsites confirmou que o terceiro argumento do wrapper `__vbaLateIdCallLd` é o DISPID: o wrapper o encaminha como segundo argumento de `66107922`, e esta rotina empilha `[ebp+0c]` como segundo argumento de `660D8DBC / IDispatch::Invoke`. O literal `3` permanece `wFlags = DISPATCH_METHOD | DISPATCH_PROPERTYGET`. Os DISPIDs dos 15 callsites foram correlacionados com os TypeLibs em AUD-797. A montagem completa de todos os campos de DISPPARAMS e a identidade exata do objeto receptor continuam a ser investigadas; não promover os campos locais a semântica sem rastrear o helper `660E42A2`.
+
+
+## Aditivo de ABI completo — AUD-798
+
+A leitura de `66107922` fechou o mapeamento dos nove argumentos de IDispatch::Invoke:
+
+- this = objeto recebido em `[ebp+08]`;
+- DISPID = `[ebp+0c]`, proveniente do terceiro argumento do wrapper LateId;
+- riid = IID_NULL (`6601AB38`);
+- LCID = retorno de `660E42A2` (campo global `+0x44` ou fallback `0x409`);
+- wFlags = 3;
+- pDispParams = `&[ebp-14]`;
+- pVarResult = `[ebp+1c]`;
+- pExcepInfo = `&[ebp-34]`;
+- puArgErr = `&[ebp-04]`.
+
+DISPPARAMS ocupa 16 bytes. O quarto argumento do wrapper LateId é copiado para cArgs e, se não zero, habilita rgvarg. Nos 15 callsites é zero; portanto cArgs=0, rgvarg=NULL, cNamedArgs=0 e rgdispidNamedArgs=NULL. EXCEPINFO é zero-inicializada em 32 bytes. Ver AUD-798 para a prova por instruções.
