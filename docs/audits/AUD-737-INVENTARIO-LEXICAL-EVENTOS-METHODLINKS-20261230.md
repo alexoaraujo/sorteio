@@ -32,15 +32,23 @@ Classificar os nomes associados aos registros `native_jmp` em `FORM_METHODLINKS_
 - **13/13** alvos cujo nome MethodLinks contém `_UnknownEvent_` têm exatamente um literal de evento candidato no corpo pseudocódigo.
 - Os 13 placeholders estão distribuídos em `frmConfigGeralRodada` (9), `frmDtIniSorteio` (2) e `frmSelecConfig` (2).
 
-Exemplos de pares candidato:
+Tabela completa dos 13 placeholders:
 
-| Nome no MethodLinks | Literal encontrado no corpo |
-|---|---|
-| `cmdCancelar_UnknownEvent_9` | `cmdCancelar_Click` |
-| `cmdOK_UnknownEvent_9` | `cmdOK_Click` |
-| `cboTipoRodada_UnknownEvent_10` | `cboTipoRodada_KeyPress` |
-| `cmdAtualizar_UnknownEvent_9` | `cmdAtualizar_Click` |
-| `txtVl_Bingo_UnknownEvent_11` | `txtVl_Bingo_KeyPress` |
+| Form | VA destino | Nome MethodLinks | Literal candidato |
+|---|---|---|---|
+| `frmDtIniSorteio` | `0047A0D0` | `cmdCancelar_UnknownEvent_9` | `cmdCancelar_Click` |
+| `frmDtIniSorteio` | `0047A420` | `cmdOK_UnknownEvent_9` | `cmdOK_Click` |
+| `frmConfigGeralRodada` | `0047B960` | `cboTipoRodada_UnknownEvent_10` | `cboTipoRodada_KeyPress` |
+| `frmConfigGeralRodada` | `0047BCB0` | `cmdAtualizar_UnknownEvent_9` | `cmdAtualizar_Click` |
+| `frmConfigGeralRodada` | `0047D3E0` | `cmdFechar_UnknownEvent_9` | `cmdFechar_Click` |
+| `frmConfigGeralRodada` | `00480660` | `txtVl_Acumulado_UnknownEvent_11` | `txtVl_Acumulado_KeyPress` |
+| `frmConfigGeralRodada` | `004809A0` | `txtVl_Bingo_UnknownEvent_11` | `txtVl_Bingo_KeyPress` |
+| `frmConfigGeralRodada` | `00480CE0` | `txtVl_Cartela_UnknownEvent_11` | `txtVl_Cartela_KeyPress` |
+| `frmConfigGeralRodada` | `00481000` | `txtVl_Linha_UnknownEvent_11` | `txtVl_Linha_KeyPress` |
+| `frmConfigGeralRodada` | `00481340` | `txtVl_Serie_UnknownEvent_11` | `txtVl_Serie_KeyPress` |
+| `frmConfigGeralRodada` | `00481680` | `txtVl_SuperBingo_UnknownEvent_11` | `txtVl_SuperBingo_KeyPress` |
+| `frmSelecConfig` | `00487CB0` | `cmdCancelar_UnknownEvent_9` | `cmdCancelar_Click` |
+| `frmSelecConfig` | `004880B0` | `cmdConfirmar_UnknownEvent_9` | `cmdConfirmar_Click` |
 
 Os nomes originais não foram alterados. O literal pode ser usado por rotina de roteamento/logging, ou refletir um contrato esperado; isoladamente, não prova que o destino é o handler realmente despachado pelo runtime.
 
