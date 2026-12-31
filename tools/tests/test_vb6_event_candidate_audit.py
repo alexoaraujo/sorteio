@@ -1,0 +1,57 @@
+import csv
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "vb6_event_candidate_audit.py"
+SPEC = importlib.util.spec_from_file_location("vb6_event_candidate_audit", MODULE_PATH)
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class EventCandidateAuditTests(unittest.TestCase):
+    def test_lexical_classes_do_not_claim_dispatch(self):
+        rows = [
+            {"form": "frmA", "index": "0", "slot_candidate": "000006F8",
+             "target_va": "00401000", "manifest_name": "cmdOK_UnknownEvent_9",
+             "kind": "native_jmp", "basis": "anchored_base"},
+            {"form": "frmA", "index": "1", "slot_candidate": "000006FC",
+             "target_va": "00402000", "manifest_name": "cmdOK_Click",
+             "kind": "native_jmp", "basis": "anchored_base"},
+            {"form": "frmA", "index": "2", "slot_candidate": "00000700",
+             "target_va": "00403000", "manifest_name": "CalculaTotal",
+             "kind": "native_jmp", "basis": "candidate_base"},
+            {"form": "frmA", "index": "3", "slot_candidate": "00000704",
+             "target_va": "", "manifest_name": "Prop",
+             "kind": "GetMem2", "basis": "anchored_base"},
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "methodlinks.csv"
+            with path.open("w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+            result = MODULE.audit(path)
+        self.assertEqual(result["rows_total"], 4)
+        self.assertEqual(result["native_jmp_rows"], 3)
+        self.assertEqual(result["unique_native_target_vas"], 3)
+        self.assertEqual(
+            [r["lexical_class"] for r in result["records"]],
+            ["unknown_event_placeholder", "event_like_name",
+             "non_event_or_procedure_name"],
+        )
+        self.assertTrue(any("not proof of event dispatch" in x
+                            for x in result["limitations"]))
+
+    def test_empty_native_set_is_valid(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "empty.csv"
+            path.write_text("form,kind,manifest_name,target_va\n", encoding="utf-8")
+            result = MODULE.audit(path)
+        self.assertEqual(result["native_jmp_rows"], 0)
+        self.assertEqual(result["records"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()
