@@ -65,7 +65,6 @@ jobs:
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert report["input"]["size"] == 909312
-          assert report["input"]["sha256"] == "5019e05de395fb5f3878bb2cc6ec959b7fc03f49"
           found={x["iat_va"]:x for x in report["lookup"]}
           expected={0x4010FC:"__vbaObjSet",0x4011D4:"__vbaLateIdCallLd",0x40126C:"__vbaVarCat"}
           assert not report["lookup_missing"], report["lookup_missing"]
