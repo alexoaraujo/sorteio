@@ -115,6 +115,8 @@ jobs:
             > "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
           grep -qi '660d9a69' "$RUNNER_TEMP/runtime-helper-abi/vba-objset.asm"
           grep -qi '660d9bf3' "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
+          grep -Eiq '660d9a7d:.*ret.*0x8' "$RUNNER_TEMP/runtime-helper-abi/vba-objset.asm"
+          grep -Eiq '660d9c1e:.*ret.*0x8' "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
 
       - name: Capture extended caller frames for 32-byte LateId callsites (static)
         run: |
@@ -159,7 +161,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/pe-export-inventory"
           python tools/vb6_pe_export_inventory.py Sorteio/MSVBVM60.DLL \
             --out "$RUNNER_TEMP/pe-export-inventory/exports.json" \
-            --lookup __vbaFreeObj --lookup __vbaFreeVarList
+            --lookup __vbaFreeObj --lookup __vbaFreeVarList --lookup __vbaObjSet --lookup __vbaCastObjVar --lookup __vbaLateIdCallLd --lookup __vbaVarCat
           python - "$RUNNER_TEMP/pe-export-inventory/exports.json" <<'PY'
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
@@ -169,7 +171,11 @@ jobs:
           assert report["export_directory_rva"] == 0x23000
           found={x["name"]:x for x in report["lookup"]}
           expected={"__vbaFreeObj":(129,0x0D9A27,0x660D9A27),
-                    "__vbaFreeVarList":(245,0x1072A2,0x661072A2)}
+                    "__vbaFreeVarList":(245,0x1072A2,0x661072A2),
+                    "__vbaObjSet":(349,0x0D9A69,0x660D9A69),
+                    "__vbaCastObjVar":(179,0x0D9BF3,0x660D9BF3),
+                    "__vbaLateIdCallLd":(283,0x108B65,0x66108B65),
+                    "__vbaVarCat":(452,0x0E5E41,0x660E5E41)}
           assert not report["lookup_missing"], report["lookup_missing"]
           for name,(ordinal,rva,va) in expected.items():
               item=found[name]
