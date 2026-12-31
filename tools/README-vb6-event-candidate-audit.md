@@ -15,7 +15,7 @@ The analyzer filters `kind=native_jmp` and classifies each `manifest_name` as:
 
 It also reproduces the exact historical Workflow49 name-only candidate predicate:
 ```python
-r"_(?:UnknownEvent_\\d+|Click|Load|Unload|Timer|Change|KeyPress|DblClick)$"
+r"_(?:UnknownEvent_\d+|Click|Load|Unload|Timer|Change|KeyPress|DblClick)$"
 ```
 The result is exposed as `workflow49_name_candidate_count`, `workflow49_name_candidate_forms`, and per-row `workflow49_name_candidate`. For the current MethodLinks V4 input, this reproduces 50/104 records, matching the historical Workflow49 readback. This is only a lexical count, not proof of event binding or runtime dispatch.
 
