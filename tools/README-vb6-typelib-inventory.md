@@ -9,14 +9,15 @@ python tools/vb6_typelib_inventory.py --binary TDBNumber=Sorteio/tinumb6.ocx --b
 ```
 
 Saídas:
-- typelib-inventory.json: recursos, SHA-256, TypeInfo/IID e membros.
-- typelib-members.csv: uma linha por membro, com DISPID, invkind, offset de vtable, retorno e parâmetros.
+- `typelib-inventory.json`: recursos, SHA-256, TypeInfo/IID e membros.
+- `typelib-members.csv`: uma linha por membro, distinguindo `FUNCTION` e `VARIABLE`, com DISPID e metadados estruturais disponíveis.
 
-function_count_parsed deve ser comparado com function_count_declared. Diferenças exigem revisão do layout/versão MSFT antes de usar os resultados. Tipos definidos pelo usuário, aliases, parâmetros opcionais e flags são representações estruturais; não equivalem a uma assinatura VB6 confirmada.
+`function_count_parsed` e `variable_count_parsed` devem ser comparados com as respectivas contagens declaradas. Diferenças exigem revisão do layout/versão MSFT antes de usar os resultados. Tipos definidos pelo usuário, aliases, parâmetros opcionais e flags são representações estruturais; não equivalem a uma assinatura VB6 confirmada.
 
 ## Testes
 
 ```powershell
+python -m py_compile tools/vb6_typelib_inventory.py
 python -m unittest tools.tests.test_vb6_typelib_inventory -v
 python -m unittest discover -s tools/tests -v
 ```
@@ -29,9 +30,27 @@ python -m unittest discover -s tools/tests -v
 - O parser identifica recursos MSFT e lê tabelas TypeInfo/membros; não prova que o controle era usado em runtime.
 - DISPID/invkind extraídos devem ser correlacionados com callsites e interfaces corretas antes de atribuir semântica.
 - Formatos MSFT podem variar; qualquer parse truncado/inconsistente deve ser tratado como pendência, não preenchido por heurística.
+- A validação Linux/bytes-only não substitui teste de compatibilidade COM em Windows.
 
-## Estado experimental (AUD-780/AUD-781)
+## Estado de validação (AUD-780/AUD-781/AUD-786)
 
-A ferramenta passou na validação automatizada GitHub Actions em runner Ubuntu 24.04 / CPython 3.12.16: 10/10 testes focados, 25/25 testes da suíte `tools/tests`, `py_compile` e inventário bytes-only dos quatro OCXs (223 TypeInfos, 930 funções, 988 variáveis). A execução no Windows e a equivalência COM/runtime continuam não validadas. A inspeção independente por bytes localizou recursos MSFT nos três OCX True DBInput e em `ssdw3bo.ocx`. Os TypeInfo `ITDBNumber`, `ITDBDate` e `ITDBTime` tiveram contagens de funções coincidentes e os membros `Value`/`Text` foram extraídos. Para `_DSSDBCombo`, foi identificado `cFuncs=35` e `cVars=85`; o parser agora considera `cVars` ao posicionar os arrays auxiliares e percorre registros `MSFT_VarRecord`. A extração independente confirmou 35/35 funções, 85/85 variáveis e os membros `Text` (DISPID `0xFFFFFDFB`) e `Value` (DISPID `0x2E`). Foi adicionada uma fixture MSFT sintética integrada com uma TypeInfo contendo uma função e uma variável, cobrindo o avanço pelos registros e a associação dos dois arrays auxiliares de MEMBERID/nome. O teste integrado foi adicionado, mas ainda não foi executado; também falta uma fixture integrada com múltiplos membros e variações de tamanho/flags. Contagens coincidentes não garantem por si só que cada nome/DISPID/assinatura esteja correto.
+**Validação automatizada concluída com sucesso** no GitHub Actions, runner Ubuntu 24.04 / CPython 3.12:
+- `py_compile`: PASS.
+- Testes focados `tools.tests.test_vb6_typelib_inventory`: **10/10 PASS**.
+- Suíte completa `tools/tests`: **25/25 PASS**.
+- Inventário bytes-only dos quatro OCXs: **4/4 PASS**.
+- Totais extraídos: **223 TypeInfos, 930 registros de função e 988 registros de variável**.
+- JSON/CSV de saída e upload do artefato: PASS.
 
-Consulte `docs/audits/AUD-780-INVENTARIO-BINARIOS-TYPELIB-ESTADO-VALIDACAO-20261231.md` e `docs/audits/AUD-781-EXTRACAO-TYPELIB-TRUE-DBINPUT-LATEBOUND-20261231.md` para hashes, interfaces e limites. A ferramenta permanece protótipo de análise estática; não instancia COM nem carrega OCX. O CSV agora diferencia `FUNCTION` e `VARIABLE` e o resumo JSON informa os totais de ambos.
+Execução de referência: [GitHub Actions run 52946660860](https://github.com/alexoaraujo/sorteio/actions/runs/52946660860), commit testado `f190cc1ce07c2e96c8510859de09efc8d08b159f`. Artefato: [vb6-typelib-inventory-52946660860-1](https://github.com/alexoaraujo/sorteio/actions/runs/52946660860/artifacts/18321953800), SHA-256 `3a6427b44c738361377a299dd3797fb52066d7e2a19470f1ceed3f71a58ceaeb`.
+
+As correções cobertas pelo ciclo de validação incluem o layout da fixture integrada FUNCDESC/VARDESC, o offset do nome no recurso PE e o tratamento de segmentos MSFT de tamanho zero com offset sentinela. O histórico do Actions contém as tentativas anteriores que falharam antes da correção; o run de referência acima está verde.
+
+A extração independente identificou recursos MSFT nos três OCXs True DBInput e em `ssdw3bo.ocx`. Os TypeInfo `ITDBNumber`, `ITDBDate` e `ITDBTime` tiveram contagens de funções coincidentes. Para `_DSSDBCombo`, foram extraídas 35 funções e 85 variáveis; os membros `Text` (DISPID `0xFFFFFDFB`) e `Value` (DISPID `0x2E`) foram identificados estruturalmente. A fixture sintética integrada cobre uma TypeInfo com uma função e uma variável; ainda é recomendável ampliar a cobertura para múltiplos membros, tamanhos e flags.
+
+**Pendências explícitas:** execução/compatibilidade COM em Windows não validada; equivalência runtime não provada; os 15 callsites LateId de `cmdProcessar` continuam sem propriedade efetivamente confirmada. Contagens coincidentes não garantem, isoladamente, que cada nome/DISPID/assinatura esteja correto.
+
+Consulte:
+- `docs/audits/AUD-780-INVENTARIO-BINARIOS-TYPELIB-ESTADO-VALIDACAO-20261231.md`
+- `docs/audits/AUD-781-EXTRACAO-TYPELIB-TRUE-DBINPUT-LATEBOUND-20261231.md`
+- `docs/audits/AUD-786-VALIDACAO-GITHUB-PARSER-TYPELIB-20261231.md`
