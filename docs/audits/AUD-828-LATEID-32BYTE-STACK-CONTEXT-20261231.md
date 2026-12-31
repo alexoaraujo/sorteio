@@ -65,10 +65,13 @@ O ajuste final de 32 bytes excede em 28 bytes o saldo líquido calculado somente
 
 `AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.csv` registra, por callsite, os endereços dos pushes, as chamadas aos três helpers, os endereços dos epílogos, os bytes limpos por cada callee e o saldo aritmético limitado à janela visível.
 
-## 6. Pendências
+## 6. Desmontagem dos procedimentos completos e pendências
 
-1. Estender a desmontagem para trás até um ponto de equilíbrio conhecido da pilha em cada função chamadora.
-2. Inventariar todas as chamadas intermediárias e suas convenções de limpeza.
+A CI executou `objdump` sobre os intervalos completos dos dois procedimentos chamadores, incluindo seus prólogos e as três chamadas-alvo. Os arquivos `caller-cmdChecaInconsistencia.asm` e `caller-grd-UnknownEvent-14.asm` foram incluídos no artefato do workflow `53044674625` (artefato `18362214385`). A desmontagem confirma as posições dos callsites, mas ainda não equivale a uma simulação completa do ESP.
+
+Pendências:
+1. Rastrear a pilha desde o prólogo de cada procedimento, contabilizando todos os `PUSH`, `POP`, `SUB/ADD ESP`, chamadas diretas e chamadas COM via vtable.
+2. Inventariar as convenções de limpeza de todos os helpers intermediários que participam desses procedimentos.
 3. Confirmar se os slots adicionais lidos por `__vbaLateIdCallLd` representam argumentos variádicos, valores ocultos ou estruturas de temporários.
 4. Não converter o ajuste de 32 bytes em contagem de parâmetros sem evidência de toda a cadeia.
 
