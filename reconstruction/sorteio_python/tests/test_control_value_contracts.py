@@ -15,7 +15,7 @@ class ControlValueContractTests(unittest.TestCase):
     def test_tdb_value_getters_use_zero_dispid(self):
         tdb = [x for x in CONTROL_VALUE_CONTRACTS if x.typelib.startswith("TDB")]
         self.assertEqual(len(tdb), 12)
-        self.assertTrue(all(x.dispid == 0 and x.member == "Value" for x in tdb))
+        self.assertTrue(all(x.dispid == 0 and x.member == "Value" for x in tdb))\n        self.assertTrue(all(x.argument_count == 0 and not x.argument_vector_present for x in CONTROL_VALUE_CONTRACTS))
     def test_unknown_callsite_is_not_guessed(self):
         with self.assertRaises(KeyError):
             get_control_value_contract("00490000")
