@@ -170,3 +170,37 @@ Foram encontradas 51 linhas de chamada:
 ## Salvaguardas
 
 Análise estática apenas. Nenhum binário executado/carregado; nenhuma ativação COM; nenhum acesso ou escrita em banco; nenhum merge automático; nenhum algoritmo de credenciais reconstruído.
+
+
+## Addendum — verificação do entorno imediato dos 117 callsites
+
+A leitura das instruções adjacentes na mesma fonte integral permitiu confirmar dois padrões físicos adicionais, sem inferir semântica dos locais:
+
+### __vbaFreeObj
+
+- Em 66/66 ocorrências, a instrução imediatamente anterior é uma instrução `LEA ECX, ...`.
+- Isso demonstra que cada callsite prepara em ECX um endereço de memória imediatamente antes da chamada.
+- O padrão é consistente com o contrato do entrypoint documentado em AUD-814: o helper recebe em ECX o endereço do slot que contém o ponteiro de objeto.
+- Os destinos locais variam; sua identidade de negócio e o ciclo de vida anterior não são deduzidos apenas desta instrução.
+
+### __vbaFreeVarList
+
+- Em 51/51 ocorrências, a instrução imediatamente posterior é `add esp, imm8` (bytes `83 C4 xx`).
+- Distribuição do imediato de limpeza observado:
+
+| Imediato | Bytes recuperados | Ocorrências |
+|---|---:|---:|
+| `0x0C` | 12 | 6 |
+| `0x10` | 16 | 3 |
+| `0x14` | 20 | 34 |
+| `0x20` | 32 | 2 |
+| `0x28` | 40 | 2 |
+| `0x40` | 64 | 2 |
+| `0x44` | 68 | 1 |
+| `0x4C` | 76 | 1 |
+
+A limpeza do chamador é diretamente observável. O imediato não deve ser interpretado automaticamente como quantidade de ponteiros: podem existir argumentos adicionais na pilha, valores previamente empilhados ou estruturas temporárias. A contagem de itens deve ser determinada pela sequência completa de pushes e pelo frame de cada chamada.
+
+### Limites desta verificação
+
+O entorno imediato não substitui a análise de fluxo de controle e de pilha em cada bloco. Em especial, os 51 callsites não foram ainda agrupados por procedimento nem por quantidade semântica de VARIANTs. A conclusão é apenas a regularidade das instruções adjacentes.
