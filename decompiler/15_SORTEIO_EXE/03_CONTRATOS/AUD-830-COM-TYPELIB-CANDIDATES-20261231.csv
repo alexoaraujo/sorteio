@@ -1,6 +1,6 @@
 binary_name,path,file_size,sha256,status,reason,extracted_sltg_path
 MSDERUN.DLL,Sorteio/MSDERUN.DLL,136192,b49a5bdd1fd88de34d807d68a8e18068ef906844d925d3a486f5bea4a031ee84,parsed_msft,,
-MSSTDFMT.DLL,Sorteio/MSSTDFMT.DLL,119808,3d5c3074fc645da3b68c859a709a5fbefb7df43f458af01da55bfc1456e7fc,parsed_msft,,
+MSSTDFMT.DLL,Sorteio/MSSTDFMT.DLL,119808,3d5c3074fc645da3b68c859a709a5fbefb7df43f458af01ffda55bfc1456e7fc,parsed_msft,,
 MSVBVM60.DLL,Sorteio/MSVBVM60.DLL,1386496,3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e,parsed_msft,,
 SASMTP.dll,Sorteio/SASMTP.dll,188416,2d0f9378ebe8c72f81a25ab523419c140e5f41246eae9958b18a7607eedc9a1b,parsed_msft,,
 SSLstBar.ocx,Sorteio/SSLstBar.ocx,258840,d589fcd290fe4704cc238f693857415a84a36c4ac97b8346f5b8986162f6083d,parsed_msft,,
