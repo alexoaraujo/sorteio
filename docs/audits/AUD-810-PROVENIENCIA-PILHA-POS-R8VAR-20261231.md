@@ -33,14 +33,7 @@ Portanto, o dispatcher consome o ponteiro para [ebp-0x58]. O ponteiro para [ebp-
 
 Após R8Var, o chamador reserva oito bytes e materializa ST0 com fstp qword ptr [esp]. Em seguida, executa push 0x0041D2BC e push do endereço [ebp-0x68], e chama o slot IAT 004010A0.
 
-Na entrada dessa chamada, a disposição física da pilha é:
-
-- [esp+0] endereço de retorno;
-- [esp+4] ponteiro para [ebp-0x68];
-- [esp+8] constante 0x0041D2BC;
-- [esp+0xC] ponteiro remanescente para [ebp-0xCC].
-
-Logo, o DWORD que ficou após ret 4 é passado fisicamente como terceiro argumento da chamada em 00496340. Essa observação resolve o destino imediato do DWORD, embora o símbolo/contrato do slot 004010A0 e o significado semântico dos argumentos ainda precisem ser confirmados.
+Na entrada do callee, a disposição física é: [esp+4] = ponteiro de resultado [ebp-0x68]; [esp+8] = constante 0x0041D2BC; [esp+0xC..0x13] = qword produzido por fstp; [esp+0x14] = ponteiro remanescente [ebp-0xCC]. O qword de 8 bytes não pode ser omitido. Portanto, o ponteiro remanescente é o quarto argumento físico, e não o terceiro. A sequência apresenta quatro argumentos: destino, ponteiro para intervalo, Double e ponteiro para data.
 
 A chamada seguinte, 0049634A, empilha o endereço [ebp-0x68] e invoca o slot 00401278. Não atribuir semântica a essa chamada sem a resolução do respectivo IAT e sem rastrear a limpeza de pilha.
 
@@ -54,7 +47,7 @@ A frase de AUD-809 que caracteriza o segundo DWORD como “sem consumidor compro
 |---|---|---|
 | Ponteiro consumido por R8Var | [ebp-0x58] | Confirmado |
 | Ponteiro preservado após ret 4 | [ebp-0xCC] | Confirmado |
-| Uso imediato do ponteiro preservado | Terceiro argumento físico de chamada IAT 004010A0 | Confirmado |
+| Uso imediato do ponteiro preservado | Quarto argumento físico de chamada IAT 004010A0 | Confirmado |
 | Símbolo de 004010A0 | Não consta no CSV de IAT resolvidas consultado | Pendente |
 | Significado semântico dos três argumentos de 00496340 | Não inferido | Pendente |
 | Contrato de 00401278 e limpeza subsequente | Pendente | Pendente |
@@ -88,3 +81,12 @@ Assim, a chamada em 0049634A é __vbaDateVar, não um slot desconhecido. A chama
 A sequência reforça a conclusão física de AUD-810: o DWORD remanescente de [ebp-0xCC] permanece na pilha durante a preparação da chamada 00496340. A identificação do slot seguinte como __vbaDateVar não prova, por si só, como esse helper recebe ou consome os argumentos, porque a limpeza e o fluxo completo após 00496340 ainda precisam ser reconciliados.
 
 Proveniência do artefato: workflow run 52968309270 / artifact 18331053121; inventário PE corresponde ao executável SHA-256 73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3. Nenhum binário foi executado.
+
+
+## 7. Retificação AUD-811 — qword intermediário e candidato de export
+
+A conferência completa da pilha corrige a descrição anterior: o qword reservado em 00496331 e preenchido por fstp em 00496334 é um argumento de 8 bytes da chamada ordinal 661. Com ele incluído, a chamada tem quatro argumentos físicos: ponteiro de resultado [ebp-0x68], ponteiro/constante 0x0041D2BC, Double qword e ponteiro residual [ebp-0xCC]. O ponteiro residual é o quarto argumento.
+
+Catálogos públicos independentes identificam o ordinal 661 de MSVBVM60.DLL como rtcDateAdd, com forma de chamada DateAdd(string, Double, date) e parâmetro de saída para a data resultante. A correspondência estrutural com o callsite é forte: a constante 0x0041D2BC ocupa a posição de string/intervalo, o qword x87 ocupa a posição Double, o ponteiro residual ocupa a posição date, e [ebp-0x68] é o destino. Referências externas consultadas: https://docs.rs/visualbasic/latest/src/visualbasic/vb/exports.rs.html ; https://hvoidcode.wordpress.com/2016/02/06/vb-function-description-for-reversing/ ; https://www.dllview.com/detail/25759/msvbvm60dll/ .
+
+**Status revisado:** rtcDateAdd é candidato fortemente corroborado para ordinal 661; ainda não marcado como confirmado para a cópia 6.00.9782 do projeto. A prova final requer ler o export table da DLL com SHA-256 3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e. Não transferir silenciosamente RVA/VA de outra compilação.
