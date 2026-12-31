@@ -235,24 +235,29 @@ def main():
     ap.add_argument("--out",type=Path,default=Path("vb6-typelib-report"))
     ap.add_argument("--skip-no-typelib",action="store_true",help="ignora PE sem recurso MSFT TypeLib; erros de parse de recursos encontrados continuam fatais")
     args=ap.parse_args()
+    args.out.mkdir(parents=True,exist_ok=True)
     reports=[]
     skipped=[]
+    sltg_resources=[]
     for spec in args.binary:
         if "=" not in spec: ap.error("--binary exige NAME=PATH")
         name,path_text=spec.split("=",1); path=Path(path_text)
         raw=path.read_bytes()
         try:
             tlb,meta=extract_msft_resource(raw)
+        except UnsupportedTypelibFormat as exc:
+            if not args.skip_no_typelib: raise
+            sltg_path=args.out/"sltg-resources"/(name+".sltg")
+            sltg_path.parent.mkdir(parents=True,exist_ok=True)
+            sltg_path.write_bytes(exc.payload)
+            sltg_resources.append({"binary_name":name,"source_path":str(path),"extracted_path":str(sltg_path),
+                "format":exc.format_name,"resource":exc.metadata})
+            skipped.append({"binary_name":name,"path":str(path),"reason":"unsupported SLTG TypeLib format",
+                "extracted_path":str(sltg_path)})
+            continue
         except ValueError as exc:
-            if args.skip_no_typelib and str(exc) in {
-                "recurso MSFT TypeLib não encontrado",
-                "recurso TypeLib SLTG encontrado; formato não suportado",
-            }:
-                reason = (
-                    "unsupported SLTG TypeLib format"
-                    if "SLTG" in str(exc) else "no MSFT TypeLib resource"
-                )
-                skipped.append({"binary_name":name,"path":str(path),"reason":reason})
+            if args.skip_no_typelib and str(exc) == "recurso MSFT TypeLib não encontrado":
+                skipped.append({"binary_name":name,"path":str(path),"reason":"no MSFT TypeLib resource"})
                 continue
             raise
         parsed=parse_msft(tlb)
@@ -263,6 +268,16 @@ def main():
         if "=" not in spec: ap.error("--typelib exige NAME=PATH")
         name,path_text=spec.split("=",1); path=Path(path_text)
         raw=path.read_bytes()
+        if raw.startswith(b"SLTG"):
+            if not args.skip_no_typelib: raise ValueError(f"{name}: TypeLib avulsa SLTG não suportada")
+            sltg_path=args.out/"sltg-resources"/(name+".sltg")
+            sltg_path.parent.mkdir(parents=True,exist_ok=True)
+            sltg_path.write_bytes(raw)
+            sltg_resources.append({"binary_name":name,"source_path":str(path),"extracted_path":str(sltg_path),
+                "format":"SLTG","resource":{"format":"raw standalone SLTG TypeLib"}})
+            skipped.append({"binary_name":name,"path":str(path),"reason":"unsupported SLTG TypeLib format",
+                "extracted_path":str(sltg_path)})
+            continue
         if not raw.startswith(b"MSFT"):
             if args.skip_no_typelib:
                 skipped.append({"binary_name":name,"path":str(path),"reason":"raw TypeLib is not MSFT format"})
@@ -274,7 +289,7 @@ def main():
             "resource":{"format":"raw MSFT TypeLib; not embedded in PE"},"typelib":parsed})
     result={"schema":"vb6-static-msft-typelib-inventory-v1",
             "safety":"bytes-only; no module loading, COM activation, registration or execution",
-            "binaries":reports,"skipped_binaries":skipped,"candidate_binary_count":len(args.binary)+len(args.typelib)}
+            "binaries":reports,"skipped_binaries":skipped,"sltg_resources":sltg_resources,"candidate_binary_count":len(args.binary)+len(args.typelib)}
     args.out.mkdir(parents=True,exist_ok=True)
     (args.out/"typelib-inventory.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (args.out/"typelib-members.csv").open("w",newline="",encoding="utf-8-sig") as f:
