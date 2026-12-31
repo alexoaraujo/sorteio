@@ -103,3 +103,14 @@ AUD-795 deve obter a tabela de imports do próprio PE Sorteio.exe, por uma fonte
 ## Conclusão
 
 AUD-794 confirma o padrão local de duas chamadas auxiliares consecutivas antes da limpeza agregada de 16 bytes e corrige uma limitação metodológica: `DE_OLEAUT32_IMPORTS.csv` não é a tabela de imports do executável. A identidade dos slots `004010FC` e `0040126C`, assim como o membro/DISPID dos 15 callsites, permanece pendente.
+
+
+## Aditivo de resolução — AUD-795 (2026-12-31)
+
+A pendência de identidade da IAT foi resolvida posteriormente pela leitura direta da Import Directory/FirstThunk do executável `Sorteio/Sorteio.exe` (Git blob SHA `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`):
+
+- `004010FC` = `MSVBVM60.DLL!__vbaObjSet`.
+- `004011D4` = `MSVBVM60.DLL!__vbaLateIdCallLd`.
+- `0040126C` = `MSVBVM60.DLL!__vbaVarCat`.
+
+A sequência de cada callsite passa, portanto, por `__vbaObjSet` imediatamente antes de `__vbaLateIdCallLd`. Isso resolve a identidade do helper, mas não o receptor COM, o DISPID, os argumentos de Invoke nem o membro invocado. Ver AUD-795 e `decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv` para evidência direta.
