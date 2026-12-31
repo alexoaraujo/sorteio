@@ -50,7 +50,7 @@ O artefato detalhado contém \`AUD-829-ESP-STACK-TRACE-20261231.csv\` e \`AUD-82
 
 ## 5. Validação
 
-A execução [GitHub Actions 53055310853](https://github.com/alexoaraujo/sorteio/actions/runs/53055310853) concluiu com sucesso, validando a análise dos seis procedimentos, os 13 callsites vtable, as oito convenções de helper, os testes Python/.NET, a varredura TypeLib e os hashes dos 31 candidatos. A validação do CSV-resumo versionado foi adicionada em execução posterior do mesmo workflow.
+A execução [GitHub Actions 53055310853](https://github.com/alexoaraujo/sorteio/actions/runs/53055310853) concluiu com sucesso, validando a análise dos seis procedimentos, os 13 callsites vtable, as oito convenções de helper, os testes Python/.NET, a varredura TypeLib e os hashes dos 31 candidatos. A execução [53055641459](https://github.com/alexoaraujo/sorteio/actions/runs/53055641459) também concluiu com sucesso e validou a igualdade do CSV-resumo versionado com o JSON gerado. O artefato `18367616677` contém os ledgers e disassemblies usados nessa validação.
 
 ## 6. Próxima etapa — AUD-835 (CFG e estados de pilha)
 
