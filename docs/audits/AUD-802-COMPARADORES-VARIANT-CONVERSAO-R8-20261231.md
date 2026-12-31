@@ -16,7 +16,7 @@ O endereço 004950B0 NÃO é o comparador: nele ocorre a chamada IAT 004011D4 (_
 - 004950AB–004950AF: empilha EAX e o endereço [ebp-0xA8].
 - 004950B0: chamada LateIdCallLd; 004950B6 limpa 0x10 bytes.
 - 004950B9–004950C4: empilha EAX, endereço [ebp-0xCC] e endereço [ebp-0x98].
-- 004950C5: chamada indireta por IAT VA 00401080, identificada na desmontagem como __vbaVarCmpNe.
+- 004950C5: chamada indireta pelo slot IAT VA 00401080. O PE map textual registra os bytes FF 15 80 10 40 00, mas não contém nome simbólico para esse slot; a associação com __vbaVarCmpNe permanece hipótese a validar contra o import directory/runtime exports.
 
 Portanto, o ponto de chamada do comparador é 004950C5. A ordem física dos três pushes imediatamente anteriores está confirmada. Ainda é necessário recuperar o contrato exato do helper (número e ordem semântica de parâmetros, convenção de retorno, representação de Boolean/Variant e tratamento de Null/Empty) antes de atribuir significado à comparação.
 
@@ -27,7 +27,7 @@ A sequência observada:
 - 004950E4: chamada IAT 004010FC (__vbaObjSet).
 - 004950EF: chamada IAT 004011D4 (__vbaLateIdCallLd).
 - 004950F8–00495106: empilha EAX, endereço [ebp-0xDC] e endereço [ebp-0x88].
-- 00495107: chamada IAT VA 004012F0, identificada na desmontagem como __vbaVarCmpEq.
+- 00495107: chamada indireta pelo slot IAT VA 004012F0. O PE map registra os bytes FF 15 F0 12 40 00, sem nome simbólico; a associação com __vbaVarCmpEq permanece hipótese a validar contra o import directory/runtime exports.
 - 0049510D–00495114: empilha EAX e endereço [ebp-0x68].
 - 00495115: chamada IAT VA 00401204? A instrução codificada é FF15 04124000, isto é, ponteiro absoluto 00401204; o inventário atual ainda não contém esse endereço com nome confirmado.
 
@@ -59,8 +59,8 @@ O inventário IAT identifica 0040126C como __vbaVarCat. Os quatro pontos de conc
 | Item | Estado | Pendente |
 |---|---|---|
 | LateId em 004950B0 | Confirmado pelo IAT 004011D4 | Semântica do membro acessado |
-| VarCmpNe em 004950C5 | Endereço IAT 00401080 observado; nome conforme desmontagem | Confirmação no inventário runtime e contrato ABI |
-| VarCmpEq em 00495107 | Endereço IAT 004012F0 observado; nome conforme desmontagem | Confirmação no inventário runtime e contrato ABI |
+| VarCmpNe em 004950C5 | Slot IAT 00401080 observado; nome pendente de confirmação | Confirmação no inventário runtime e contrato ABI |
+| VarCmpEq em 00495107 | Slot IAT 004012F0 observado; nome pendente de confirmação | Confirmação no inventário runtime e contrato ABI |
 | Chamada 00495115 | IAT 00401204 observada | Nome do helper ainda não confirmado |
 | LateId em 00496304 | Confirmado pelo IAT 004011D4 | Semântica do membro acessado |
 | Chamada 0049632B | IAT 004012D4 observada | Nome __vbaR8Var ainda não confirmado no CSV atual |
