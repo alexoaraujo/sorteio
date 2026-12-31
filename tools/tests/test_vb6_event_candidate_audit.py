@@ -44,7 +44,18 @@ class EventCandidateAuditTests(unittest.TestCase):
         self.assertTrue(any("not proof of event dispatch" in x
                             for x in result["limitations"]))
 
-    def test_empty_native_set_is_valid(self):
+    def test_listing_literal_is_candidate_not_dispatch_proof(self):
+  rows=[{"form":"frmA","index":"0","slot_candidate":"000006F8","target_va":"00401000","manifest_name":"cmdOK_UnknownEvent_9","kind":"native_jmp","basis":"anchored_base"}]
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/"m.csv";j=Path(d)/"listing.json"
+   with p.open("w",encoding="utf-8",newline="") as f:
+    w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+   j.write_text('{"procedures":[{"address":"401000","signature":"Private Sub cmdOK_UnknownEvent_9","body":"var_28 = \\"cmdOK_Click\\""}]}',encoding="utf-8")
+   result=MODULE.audit(p,j)
+  self.assertEqual(result["unknown_event_records_with_single_literal_candidate"],1)
+  self.assertEqual(result["records"][0]["body_event_literal_candidate"],"cmdOK_Click")
+  self.assertTrue(any("not proof of a binding" in x for x in result["limitations"]))
+ def test_empty_native_set_is_valid(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "empty.csv"
             path.write_text("form,kind,manifest_name,target_va\n", encoding="utf-8")
