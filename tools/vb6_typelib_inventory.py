@@ -138,7 +138,7 @@ def parse_msft(data: bytes) -> dict:
     for i in range(15):
         p=segbase+i*16; checked_slice(data,p,8,"segment descriptor")
         off,size=u32(data,p),u32(data,p+4)
-        checked_slice(data,off,size,f"segmento {i}")
+        if size: checked_slice(data,off,size,f"segmento {i}")
         segments.append((off,size))
     def seg(i):
         off,size=segments[i]; return data[off:off+size]
