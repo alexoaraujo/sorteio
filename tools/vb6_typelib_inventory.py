@@ -246,28 +246,33 @@ def main():
         if "=" not in spec: ap.error("--binary exige NAME=PATH")
         name,path_text=spec.split("=",1); path=Path(path_text)
         raw=path.read_bytes()
-        try:
-            tlb,meta=extract_msft_resource(raw)
-        except UnsupportedTypelibFormat as exc:
-            if not args.skip_no_typelib: raise
-            sltg_path=args.out/"sltg-resources"/(name+".sltg")
-            sltg_path.parent.mkdir(parents=True,exist_ok=True)
-            sltg_path.write_bytes(exc.payload)
-            digest=__import__("hashlib").sha256(raw).hexdigest()
-            sltg_resources.append({"binary_name":name,"source_path":str(path),"extracted_path":str(sltg_path),
-                "file_size":len(raw),"sha256":digest,"format":exc.format_name,"resource":exc.metadata})
-            skipped.append({"binary_name":name,"path":str(path),"file_size":len(raw),"sha256":digest,
-                "reason":"unsupported SLTG TypeLib format","extracted_path":str(sltg_path)})
-            continue
-        except ValueError as exc:
-            if args.skip_no_typelib and str(exc) == "recurso MSFT TypeLib não encontrado":
-                skipped.append({"binary_name":name,"path":str(path),"file_size":len(raw),"sha256":__import__("hashlib").sha256(raw).hexdigest(),"reason":"no MSFT TypeLib resource"})
+        digest=__import__("hashlib").sha256(raw).hexdigest()
+        msft_resources,sltg_payloads,base_meta=extract_typelib_resources(raw)
+        if not msft_resources and not sltg_payloads:
+            if args.skip_no_typelib:
+                skipped.append({"binary_name":name,"path":str(path),"file_size":len(raw),
+                    "sha256":digest,"reason":"no MSFT/SLTG TypeLib resource"})
                 continue
-            raise
-        parsed=parse_msft(tlb)
-        reports.append({"binary_name":name,"path":str(path),"file_size":len(raw),
-            "sha256":__import__("hashlib").sha256(raw).hexdigest(),
-            "resource":meta,"typelib":parsed})
+            raise ValueError(f"{name}: recurso MSFT/SLTG TypeLib não encontrado")
+        for index,(tlb,resource_path,file_offset,size) in enumerate(msft_resources):
+            parsed=parse_msft(tlb)
+            suffix=f"#MSFT-{index+1}" if len(msft_resources)>1 else ""
+            meta={**base_meta,"resource_path":resource_path,"file_offset":file_offset,"size":size,"format":"MSFT"}
+            reports.append({"binary_name":name+suffix,"container_name":name,"path":str(path),
+                "file_size":len(raw),"sha256":digest,"resource":meta,"typelib":parsed})
+        extracted_paths=[]
+        for index,(payload,resource_path,file_offset,size) in enumerate(sltg_payloads):
+            suffix=f"-{index+1}" if len(sltg_payloads)>1 else ""
+            sltg_path=args.out/"sltg-resources"/(name+suffix+".sltg")
+            sltg_path.parent.mkdir(parents=True,exist_ok=True)
+            sltg_path.write_bytes(payload)
+            extracted_paths.append(str(sltg_path))
+            sltg_resources.append({"binary_name":name,"source_path":str(path),"extracted_path":str(sltg_path),
+                "file_size":len(raw),"sha256":digest,"format":"SLTG",
+                "resource":{**base_meta,"resource_path":resource_path,"file_offset":file_offset,"size":size,"format":"SLTG"}})
+        if not msft_resources and sltg_payloads:
+            skipped.append({"binary_name":name,"path":str(path),"file_size":len(raw),"sha256":digest,
+                "reason":"unsupported SLTG TypeLib format","extracted_path":";".join(extracted_paths)})
     for spec in args.typelib:
         if "=" not in spec: ap.error("--typelib exige NAME=PATH")
         name,path_text=spec.split("=",1); path=Path(path_text)
