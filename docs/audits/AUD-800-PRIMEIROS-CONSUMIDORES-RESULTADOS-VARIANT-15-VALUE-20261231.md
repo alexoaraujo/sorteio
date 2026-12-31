@@ -1,0 +1,124 @@
+# AUD-800 — Primeiros consumidores dos resultados VARIANT dos 15 acessos Value — 2026-12-31
+
+## Objetivo
+
+Seguir o ponteiro pVarResult devolvido por `__vbaLateIdCallLd` e identificar o primeiro consumidor estático de cada resultado Value, sem presumir conversões ou semântica de negócio não demonstradas.
+
+## Fontes
+
+- `PE_MAP_A_3.txt`, blob SHA `9ba3bf684baa6ad6703d36af49556887785a3179`.
+- `Sorteio.exe`, Git blob SHA `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`, SHA-256 `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`.
+- IAT import inventory: `DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv` e artifact `18329341297`.
+- Runtime disassembly: artifact `16752856066`, ZIP SHA-256 `20b4e31829e102b8034219799e8adfb708fb1a37f0cc228cb7c5ae26b636eab2`.
+- Resultado/ABI: AUD-798 e AUD-799.
+
+## 1. Como o retorno chega ao caller
+
+AUD-798/799 confirmam:
+- IDispatch::Invoke escreve o VARIANT em pVarResult, endereço passado como primeiro argumento de `__vbaLateIdCallLd`.
+- O wrapper `66108B65` retorna esse mesmo endereço em EAX.
+- O caller faz `add esp, 0x10` e passa EAX a operações subsequentes.
+- O resultado é, portanto, um ponteiro para VARIANT local, não um escalar já convertido.
+
+## 2. Helpers de consumo identificados na IAT
+
+| IAT | Helper | Comportamento observado |
+|---|---|---|
+| 0040126C | `__vbaVarCat` | concatenação de Variant |
+| 00401080 | `__vbaVarCmpNe` | comparação Variant diferente |
+| 004012F0 | `__vbaVarCmpEq` | comparação Variant igual |
+| 004012D4 | `__vbaR8Var` | helper de conversão Variant/R8 |
+
+As identidades vêm da Import Directory do próprio Sorteio.exe, não de nomes candidatos.
+
+## 3. __vbaVarCat — caminho date/time
+
+Export runtime `__vbaVarCat` em `660E5E41`. O corpo:
+- recebe três ponteiros nos parâmetros de stack;
+- examina VARTYPE dos dois operandos;
+- trata VARTYPE 7 e 11 em caminhos específicos de conversão para BSTR;
+- chama o helper global em `[6610EDC8]` para a operação de concatenação;
+- trata HRESULT negativo por helper de erro;
+- devolve o endereço do destino.
+
+Exemplo no callsite `00494E79`:
+
+```asm
+00494E7F  add esp, 10h
+00494E82  push eax              ; pVarResult
+00494E83  lea ecx, [ebp-CC]     ; operando anterior
+00494E89  push ecx
+00494E8A  lea edx, [ebp-68]     ; destino
+00494E8D  push edx
+00494E8E  call [0040126C]       ; __vbaVarCat
+```
+
+Nos quatro callsites date/time, o pVarResult é incorporado a uma cadeia de concatenação de Variants. Nos blocos subsequentes, o retorno anterior é preservado na pilha como operando para a concatenação seguinte. Isso comprova uma cadeia de concatenação, mas não autoriza rotular o texto final como SQL ou afirmar o seu conteúdo sem rastrear todos os operandos.
+
+## 4. Comparações Variant
+
+- `004950B0` (cboTipoRodada, DISPID 0x2E): primeiro consumidor em `004950C5`, IAT `00401080`, `__vbaVarCmpNe`.
+- `004950EF` (txtVl_Cartela, DISPID 0): primeiro consumidor em `00495107`, IAT `004012F0`, `__vbaVarCmpEq`.
+
+A evidência demonstra comparação Variant (não igual / igual), mas os operandos comparados precisam ser rastreados antes de atribuir significado de validação ou regra de negócio.
+
+## 5. Cópias de 16 bytes — helper interno pendente
+
+Nos callsites `00495852`, `00495954`, `00495A56`, `00495B58`, `00495C5A`, `00495D5C`, `00495E5E` e `00495F60`, o padrão após LateId é:
+- mover EAX (pVarResult) para ECX;
+- carregar literal 16 em EAX;
+- chamar rotina interna `0040C690`;
+- copiar quatro DWORDs da origem apontada por ECX para o destino retornado;
+- chamar novamente `0040C690` com 16.
+
+O tamanho 16 e a cópia de quatro DWORDs são compatíveis com a movimentação de uma estrutura VARIANT de 16 bytes. Entretanto, `0040C690` não está coberta pelos PE maps atuais e sua identidade/contrato não foi recuperada. A classificação permanece parcial; não afirmar que seja `__vbaVarMove` nem que faça conversão.
+
+## 6. Conversão para R8 — txtIntervalo
+
+No callsite `00496304`, imediatamente após o cleanup LateId:
+- o local de pVarResult `[ebp-58]` é empilhado;
+- um local de destino/temporário `[ebp-CC]` é preparado;
+- chama-se IAT `004012D4`, identificada como `__vbaR8Var`.
+
+Isto confirma que o valor VARIANT de `txtIntervalo` entra em um helper de conversão para R8. O valor numérico efetivo e a política de coerção/erro dependem do runtime e não são calculados nesta auditoria.
+
+## 7. Matriz de primeiros consumidores
+
+| Callsite | Controle | Primeiro consumidor | Estado |
+|---|---|---|---|
+| 00494E79 | txtDt_Inicio | __vbaVarCat | Confirmado |
+| 00494EB8 | txtHr_Inicio | __vbaVarCat | Confirmado |
+| 00494F48 | txtDt_Fim | __vbaVarCat | Confirmado |
+| 00494F87 | txtHr_Fim | __vbaVarCat | Confirmado |
+| 004950B0 | cboTipoRodada | __vbaVarCmpNe | Confirmado |
+| 004950EF | txtVl_Cartela | __vbaVarCmpEq | Confirmado |
+| 00495852 | txtVl_Cartela | helper interno 0040C690 | Parcial |
+| 00495954 | txtVl_Serie | helper interno 0040C690 | Parcial |
+| 00495A56 | txtVl_Linha | helper interno 0040C690 | Parcial |
+| 00495B58 | txtVl_Bingo | helper interno 0040C690 | Parcial |
+| 00495C5A | txtQt_BolaMaxima | helper interno 0040C690 | Parcial |
+| 00495D5C | cboTipoSerie | helper interno 0040C690 | Parcial |
+| 00495E5E | txtQt_CartJogador | helper interno 0040C690 | Parcial |
+| 00495F60 | cboTipoRodada | helper interno 0040C690 | Parcial |
+| 00496304 | txtIntervalo | __vbaR8Var | Confirmado |
+
+A matriz CSV completa foi registrada em `decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_CMDPROCESSAR_LATEID_RESULT_CONSUMERS.csv`.
+
+## 8. Próxima etapa — AUD-801
+
+- Recuperar o corpo/contrato de `0040C690` a partir de uma desmontagem integral da seção .text do executável ou de outro artefato com cobertura desse VA.
+- Seguir os operandos da cadeia VarCat e o resultado das comparações.
+- Correlacionar a conversão R8 com os tipos e flags de Value do TypeLib.
+- Não reconstruir regras de negócio com base apenas nos operadores comparativos.
+
+## Salvaguardas
+
+- Apenas bytes e desmontagem estática.
+- Nenhum EXE/DLL/OCX executado ou carregado.
+- Nenhuma conexão ou escrita em banco.
+- Nenhuma credencial reconstruída.
+- Nenhum merge realizado.
+
+## Conclusão
+
+AUD-800 identifica consumidores imediatos para os 15 VARIANTs: concatenação para os quatro campos data/hora, comparações Variant para um combo e um campo numérico, cópias de 16 bytes ainda não identificadas para oito campos e conversão Variant/R8 para intervalo. A interpretação de regras de negócio e a rotina interna `0040C690` permanecem pendentes.
