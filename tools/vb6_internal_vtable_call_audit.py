@@ -71,11 +71,15 @@ def audit(disassembly: str, procedure_csv: str):
 
         probe_request = None
         probe_call = None
+        pre_probe_pushes = []
         if previous_call and "0x40c690" in previous_call["operands"].lower():
             probe_call = previous_call
             for candidate in instructions[max(0, previous_call_index - 4):previous_call_index]:
                 if candidate["mnemonic"] == "mov" and MOV_EAX_10.fullmatch(f'{candidate["mnemonic"]} {candidate["operands"]}'):
                     probe_request = 16
+            earlier_calls = [i for i in range(previous_call_index) if instructions[i]["mnemonic"] == "call"]
+            pre_probe_start = earlier_calls[-1] + 1 if earlier_calls else 0
+            pre_probe_pushes = [x["operands"] for x in instructions[pre_probe_start:previous_call_index] if x["mnemonic"] == "push"]
 
         esp_register = None
         for x in segment:
@@ -110,6 +114,8 @@ def audit(disassembly: str, procedure_csv: str):
             "previous_call_va": f'{previous_call["address"]:08X}' if previous_call else "",
             "stack_probe_request_bytes": probe_request if probe_request is not None else "",
             "stack_probe_call_va": f'{probe_call["address"]:08X}' if probe_call else "",
+            "pre_probe_push_count": len(pre_probe_pushes),
+            "pre_probe_push_values": ";".join(pre_probe_pushes),
             "four_dword_block": store_offsets == {0, 4, 8, 12},
             "four_dword_store_offsets": ";".join(f"0x{x:X}" for x in sorted(store_offsets)),
             "explicit_push_count": len(explicit_pushes),
@@ -131,6 +137,7 @@ def audit(disassembly: str, procedure_csv: str):
         "plus_0x38c_receiver_ebp8_count": sum(x["receiver_loaded_from_ebp8"] for x in plus38c),
         "plus_0x38c_stack_probe_count": sum(bool(x["stack_probe_call_va"]) for x in plus38c),
         "plus_0x38c_four_dword_block_count": sum(x["four_dword_block"] for x in plus38c),
+        "plus_0x38c_pre_probe_push_distribution": dict(sorted(Counter(str(x["pre_probe_push_count"]) for x in plus38c).items())),
         "plus_0x38c_argument_push_distribution": dict(sorted(Counter(str(x["explicit_push_count"]) for x in plus38c).items())),
         "plus_0x38c_dispid_0x8001000d_count": sum(x["contains_0x8001000d"] for x in plus38c),
         "plus_0x37c_dispid_0x8001000d_count": sum(x["contains_0x8001000d"] for x in plus37c),
@@ -158,7 +165,8 @@ def main():
         "callsite_va", "procedure_name", "form_object", "vtable_offset",
         "vtable_base_register", "receiver_push", "receiver_parameter",
         "receiver_loaded_from_ebp8", "previous_call_va", "stack_probe_request_bytes",
-        "stack_probe_call_va", "four_dword_block", "four_dword_store_offsets",
+        "stack_probe_call_va", "pre_probe_push_count", "pre_probe_push_values",
+        "four_dword_block", "four_dword_store_offsets",
         "explicit_push_count", "explicit_push_values", "contains_0x8001000d",
     ]
     with csv_path.open("w", newline="", encoding="utf-8") as stream:
