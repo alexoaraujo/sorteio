@@ -163,6 +163,21 @@ def parse_msft(data: bytes) -> dict:
                     "invkind":(fk>>3)&15,"invkind_name":INVKIND.get((fk>>3)&15,"UNKNOWN"),
                     "params":params})
                 p+=length
+            parsed_vars=[]
+            for vi in range(min(nvars,4096)):
+                if p+20>len(data): break
+                info=u32(data,p); length=info&0xffff
+                if length<20 or p+length>len(data): break
+                datatype=i32(data,p+4); var_flags=u32(data,p+8)
+                varkind=struct.unpack_from("<h",data,p+12)[0]
+                vardesc_size=struct.unpack_from("<h",data,p+14)[0]
+                offs_value=i32(data,p+16)
+                parsed_vars.append({"datatype":decode_type(datatype,dseg),
+                    "raw_datatype":f"0x{datatype & 0xFFFFFFFF:08X}",
+                    "flags":var_flags,"varkind":varkind,
+                    "vardesc_size":vardesc_size,"offs_value":offs_value,
+                    "record_size":length})
+                p+=length
             mstart=mem+4+block; nstart=member_name_table_offset(mem,block,nfunc,nvars)
             for fi,m in enumerate(parsed):
                 if mstart+fi*4+4>len(data) or nstart+fi*4+4>len(data): break
@@ -170,10 +185,22 @@ def parse_msft(data: bytes) -> dict:
                 m.update({"name":read_name(nseg,mnoff),"memberid":memid,
                           "dispid":f"0x{memid:08X}"})
                 members.append(m)
+            variables=[]
+            for vi,var in enumerate(parsed_vars):
+                ix=nfunc+vi
+                if mstart+ix*4+4>len(data) or nstart+ix*4+4>len(data): break
+                memid=u32(data,mstart+ix*4); mnoff=i32(data,nstart+ix*4)
+                var.update({"name":read_name(nseg,mnoff),"memberid":memid,
+                            "dispid":f"0x{memid:08X}"})
+                variables.append(var)
+        else:
+            variables=[]
+            parsed_vars=[]
         typeinfos.append({"index":idx,"name":type_name,"iid":iid,
             "flags":f"0x{flags:08X}","function_count_declared":nfunc,
             "function_count_parsed":len(members),"variable_count_declared":nvars,
-            "cbSizeVft":cbvft,"members":members})
+            "variable_count_parsed":len(variables),
+            "cbSizeVft":cbvft,"members":members,"variables":variables})
     return {"format":"MSFT","typeinfo_count":count,"typeinfos":typeinfos}
 
 def main():
@@ -198,19 +225,31 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     (args.out/"typelib-inventory.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (args.out/"typelib-members.csv").open("w",newline="",encoding="utf-8-sig") as f:
-        fields=["binary_name","typeinfo","iid","member","dispid","invkind","invkind_name",
-                "vtable_offset","return_type","parameters","function_count_declared","function_count_parsed"]
+        fields=["binary_name","typeinfo","iid","record_kind","member","dispid","invkind","invkind_name",
+                "varkind","datatype","var_flags","vtable_offset","return_type","parameters",
+                "function_count_declared","function_count_parsed","variable_count_declared","variable_count_parsed"]
         w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
         for b in reports:
             for ti in b["typelib"]["typeinfos"]:
                 for m in ti.get("members",[]):
                     w.writerow({"binary_name":b["binary_name"],"typeinfo":ti.get("name"),
-                        "iid":ti.get("iid"),"member":m.get("name"),"dispid":m.get("dispid"),
+                        "iid":ti.get("iid"),"record_kind":"FUNCTION","member":m.get("name"),"dispid":m.get("dispid"),
                         "invkind":m.get("invkind"),"invkind_name":m.get("invkind_name"),
                         "vtable_offset":m.get("vtable_offset"),"return_type":m.get("return_type"),
                         "parameters":json.dumps(m.get("params",[]),ensure_ascii=False),
                         "function_count_declared":ti.get("function_count_declared"),
-                        "function_count_parsed":ti.get("function_count_parsed")})
+                        "function_count_parsed":ti.get("function_count_parsed"),
+                        "variable_count_declared":ti.get("variable_count_declared"),
+                        "variable_count_parsed":ti.get("variable_count_parsed")})
+                for var in ti.get("variables",[]):
+                    w.writerow({"binary_name":b["binary_name"],"typeinfo":ti.get("name"),
+                        "iid":ti.get("iid"),"record_kind":"VARIABLE","member":var.get("name"),
+                        "dispid":var.get("dispid"),"varkind":var.get("varkind"),
+                        "datatype":var.get("datatype"),"var_flags":var.get("flags"),
+                        "function_count_declared":ti.get("function_count_declared"),
+                        "function_count_parsed":ti.get("function_count_parsed"),
+                        "variable_count_declared":ti.get("variable_count_declared"),
+                        "variable_count_parsed":ti.get("variable_count_parsed")})
     print(json.dumps({"binaries":len(reports),"typeinfos":sum(x["typelib"]["typeinfo_count"] for x in reports),
         "members":sum(len(t.get("members",[])) for x in reports for t in x["typelib"]["typeinfos"]),
         "output":str(args.out)},ensure_ascii=False))
