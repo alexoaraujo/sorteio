@@ -83,8 +83,8 @@ A semelhança estrutural dos dois slots no mesmo objeto não prova assinatura id
 - Disassembly integral e JSON/CSV gerados: artefato \`AUD832-call-frames\` do GitHub Actions.
 - A validação automatizada exige 12 chamadas \`+0x38C\`, uma \`+0x37C\`, todos os receptores \`[EBP+0x8]\`, os padrões de pushes e a igualdade do CSV gerado com o versionado. [A execução 53053644595](https://github.com/alexoaraujo/sorteio/actions/runs/53053644595) terminou com sucesso: compilação .NET, testes focados e suíte completa de ferramentas, análise estática do disassembly, auditorias TypeLib, comparação dos CSVs AUD-830 e AUD-832 e manifesto SHA-256 dos 31 candidatos.
 
-## 6. AUD-833 e AUD-834 concluídas; próxima etapa AUD-835
+## 6. AUD-833, AUD-834 e AUD-835 concluídas; próxima etapa AUD-836
 
-A AUD-834 estendeu o rastreamento linear de ESP aos seis procedimentos de \`frmProgramacao\`, cobrindo 3.080 registros, 104 stack probes, 13 chamadas vtable e integrando oito contratos de helper. O acumulado linear permanece explicitamente não equivalente a ESP de execução. Consulte \`docs/audits/AUD-834-ESP-TRACE-SIX-PROCEDURES-20261231.md\`.
+A AUD-835 construiu CFG direto nos seis procedimentos: 408 blocos, 513 arestas, 83 junções, 4 backedges e 270 blocos com divergência de estado conhecido. A limpeza de \`+0x38C\`, saltos indiretos e arestas SEH permanecem pendentes. Consulte \`docs/audits/AUD-835-CFG-STACK-DATAFLOW-20261231.md\`.
 
-A AUD-835 deverá construir CFG por blocos básicos, propagar estados de pilha por aresta, tratar junções e loops, e preservar efeitos simbólicos para chamadas sem ABI comprovada. O destino \`+0x38C\` continua sem contrato/limpeza demonstrados.
+A AUD-836 deverá resolver destinos indiretos/vtables, ampliar a ABI dos helpers ainda desconhecidos e reavaliar o saldo de pilha por caminho.
