@@ -102,3 +102,25 @@ O CSV `DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv` recebeu duas linhas para os slots `004
 ### Limite mantido
 
 A auditoria anterior não deve ser lida como se ordinal e RVA fossem ambos desconhecidos: os RVAs/VA estão agora reconciliados. Permanecem pendentes o ordinal exato e a análise do corpo dos dois exports. Nenhuma inferência de comportamento foi acrescentada.
+
+
+## Retificação crítica — endereços runtime anteriormente atribuídos (2026-12-31)
+
+A inspeção do artefato de desmontagem do runtime mostrou que os valores `0x66024FD4` e `0x66100073` não foram demonstrados como entrypoints dos exports `__vbaFreeObj` e `__vbaFreeVarList`. Em particular, os bytes no primeiro endereço aparecem como dados/tabela, e o segundo endereço está no interior de um fluxo de despacho por tabela em `capstone.asm`. Portanto, a associação anterior desses VAs/RVAs aos helpers foi indevida e fica formalmente retirada.
+
+Correções aplicadas ao CSV contratual:
+
+- `004013AC` → `__vbaFreeObj`: nome do import confirmado; ordinal/RVA/VA runtime permanecem vazios e pendentes.
+- `0040104C` → `__vbaFreeVarList`: nome do import confirmado; ordinal/RVA/VA runtime permanecem vazios e pendentes.
+- Os estados foram alterados para `confirmed-import-export-pending`.
+
+A Import Directory prova qual nome cada slot importa. Ela não prova por si só que um valor de ponteiro obtido de outra tabela ou de um dump de desmontagem seja o endereço do export correspondente. A resolução definitiva exige leitura direta da export directory da mesma DLL, incluindo `AddressOfNames`, `AddressOfNameOrdinals` e `AddressOfFunctions`, e verificação de eventual forwarder.
+
+### Evidência da retificação
+
+- Artefato inspecionado: `msvbvm60-runtime-disassembly.zip`, artifact ID `16752856066`.
+- `capstone.asm`: em `0x66024FD4`, os bytes estão apresentados como dados/tabela, não como prólogo de função.
+- `capstone.asm`: `0x66100073` é uma instrução `jmp [eax*4 + 0x660FD530]` no fluxo de despacho, sem prova de que seja o início de export.
+- Artefato de inventário PE AUD-803 confirma a importação nominal, mas não fornece o cruzamento exportário desses dois símbolos.
+
+Nenhuma semântica de liberação, ordinal, RVA ou ABI deve ser inferida a partir dos endereços retirados. O restante da auditoria estrutural dos callsites continua válido.
