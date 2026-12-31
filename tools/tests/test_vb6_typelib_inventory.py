@@ -41,12 +41,14 @@ def build_msft_typeinfo_with_function_and_variable():
 
     # Function block: length=24; function kind=DISPATCH; invkind=PROPERTYGET.
     mem=0x600
-    data[mem:mem+4]=(44).to_bytes(4,"little")
-    data[mem+4:mem+8]=(0x80000008).to_bytes(4,"little")  # BSTR return
-    data[mem+4+12:mem+4+14]=(0).to_bytes(2,"little")
-    data[mem+4+16:mem+4+20]=((4<<3)|4).to_bytes(4,"little")
-    data[mem+4+20:mem+4+22]=(0).to_bytes(2,"little")
-    var=mem+4+24
+    data[mem:mem+4]=(44).to_bytes(4,"little")  # Total function + variable record bytes.
+    fn=mem+4
+    data[fn:fn+4]=(24).to_bytes(4,"little")  # FUNCDESC record length.
+    data[fn+4:fn+8]=(0x80000008).to_bytes(4,"little")  # BSTR return
+    data[fn+12:fn+14]=(0).to_bytes(2,"little")
+    data[fn+16:fn+20]=((4<<3)|4).to_bytes(4,"little")
+    data[fn+20:fn+22]=(0).to_bytes(2,"little")
+    var=fn+24
     data[var:var+4]=(20).to_bytes(4,"little")
     data[var+4:var+8]=(0x800C000C).to_bytes(4,"little")
     data[var+8:var+12]=(0).to_bytes(4,"little")
