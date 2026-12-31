@@ -143,9 +143,11 @@ A execução `53047432827` aprovou a validação do CSV compacto versionado, inc
 
 A execução `53048041919` concluiu com sucesso no commit `0887d8052aaf28805d149f08d97b0a5dc44c944f`. A varredura de `.text` identificou 12 chamadas candidatas em `+0x38C`, incluindo os três alvos AUD-828. A validação confirmou em cada contexto a origem do ponteiro-base em `[EBP+0x8]`. A validação das quatro TypeLibs confirmou 930 membros e nenhum membro com `vtable_offset=0x038C`. Os testes unitários do extrator de contexto e do rastreador ESP passaram; o workflow completo terminou com sucesso.
 
+A varredura inicial de quatro TypeLibs/930 membros foi ampliada pela AUD-830 para 31 candidatos COM: 16 recursos MSFT parseados localmente, um segundo recurso MSFT de `MSVBVM60.DLL` decodificado por fallback, dois SLTG e 275 campos de offset de vtable; nenhum corresponde a `0x38C`. A AUD-831 mapeou os 12 callsites a seis procedimentos de `frmProgramacao` e confirmou a mesma origem receptora `[EBP+0x8]`; em `Proc_10_17_49E0A0`, os slots `+0x37C` e `+0x38C` são chamados no mesmo receptor com forma estrutural semelhante. Consulte [AUD-830](https://github.com/alexoaraujo/sorteio/blob/reconstruction/vb6-source-parser-20261230/docs/audits/AUD-830-INVENTARIO-TYPELIB-COM-20261231.md) e [AUD-831](https://github.com/alexoaraujo/sorteio/blob/reconstruction/vb6-source-parser-20261230/docs/audits/AUD-831-RECEPTOR-FRM-PROGRAMACAO-VTABLE-SLOTS-20261231.md).
+
 ## 7. Pendências objetivas
 
-1. Identificar a interface concreta apontada por \`[reg+0x38C]\` nos três procedimentos e obter seu contrato/epílogo por evidência estática.
+1. Identificar a interface interna/dinâmica do receptor \`frmProgramacao\` e o contrato/epílogo do slot \`+0x38C\`; a busca ampliada de TypeLibs não o expôs.
 2. Determinar a limpeza de pilha das demais chamadas de runtime que ocorrem nos caminhos relevantes.
 3. Construir CFG com propagação de estados ESP por bloco básico, tratando desvios, loops, exceções e junções.
 4. Reconciliar o saldo de ESP imediatamente antes e depois de cada \`ADD ESP,0x20\` e dos ajustes subsequentes de 16 bytes.
