@@ -63,6 +63,8 @@ def main() -> None:
                 all_matches.append(item)
 
         typeinfo_match = TYPEINFO_COUNT.search(completed.stdout)
+        vtable_values = [int(x["vtblpos_hex"], 16) for x in matches if x["field_name"] == "vtableoffset"]
+        sltg_values = [int(x["vtblpos_hex"], 16) for x in matches if x["field_name"] == "vtblpos"]
         typekinds = {}
         for typekind_match in TYPEKIND.finditer(completed.stdout):
             kind = int(typekind_match.group(1), 16)
@@ -76,7 +78,9 @@ def main() -> None:
             "typeinfo_count": int(typeinfo_match.group(1)) if typeinfo_match else None,
             "typekind_counts": typekinds,
             "vtblpos_records": sum(x["field_name"] == "vtblpos" for x in matches),
-            "vtable_offset_records": sum(x["field_name"] == "vtableoffset" for x in matches),
+            "vtable_offset_records": len(vtable_values),
+            "max_vtable_offset_hex": f"0x{max(vtable_values):X}" if vtable_values else None,
+            "max_vtblpos_hex": f"0x{max(sltg_values):X}" if sltg_values else None,
             "offset_0x38c_matches": sum(x["is_0x38c"] for x in matches),
             "matches": matches,
         })
