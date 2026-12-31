@@ -16,7 +16,7 @@ O endereço 004950B0 NÃO é o comparador: nele ocorre a chamada IAT 004011D4 (_
 - 004950AB–004950AF: empilha EAX e o endereço [ebp-0x58].
 - 004950B0: chamada LateIdCallLd; 004950B6 limpa 0x10 bytes.
 - 004950B9–004950C4: empilha EAX, endereço [ebp-0xCC] e endereço [ebp-0x68].
-- 004950C5: chamada indireta pelo slot IAT VA 00401080. O PE map textual registra os bytes FF 15 80 10 40 00, mas não contém nome simbólico para esse slot; a associação com __vbaVarCmpNe permanece hipótese a validar contra o import directory/runtime exports.
+- 004950C5: chamada IAT VA 00401080, resolvida no import directory do PE como MSVBVM60.DLL!__vbaVarCmpNe (AUD-803).
 
 Portanto, o ponto de chamada do comparador é 004950C5. A ordem física dos três pushes imediatamente anteriores está confirmada. Ainda é necessário recuperar o contrato exato do helper (número e ordem semântica de parâmetros, convenção de retorno, representação de Boolean/Variant e tratamento de Null/Empty) antes de atribuir significado à comparação.
 
@@ -27,11 +27,11 @@ A sequência observada:
 - 004950E4: chamada IAT 004010FC (__vbaObjSet).
 - 004950EF: chamada IAT 004011D4 (__vbaLateIdCallLd).
 - 004950F8–00495106: empilha EAX, endereço [ebp-0xDC] e endereço [ebp-0x88].
-- 00495107: chamada indireta pelo slot IAT VA 004012F0. O PE map registra os bytes FF 15 F0 12 40 00, sem nome simbólico; a associação com __vbaVarCmpEq permanece hipótese a validar contra o import directory/runtime exports.
+- 00495107: chamada IAT VA 004012F0, resolvida no import directory do PE como MSVBVM60.DLL!__vbaVarCmpEq (AUD-803).
 - 0049510D–00495114: empilha EAX e endereço [ebp-0x68].
-- 00495115: chamada IAT VA 00401204? A instrução codificada é FF15 04124000, isto é, ponteiro absoluto 00401204; o inventário atual ainda não contém esse endereço com nome confirmado.
+- 00495115: chamada IAT VA 00401204, resolvida no import directory como MSVBVM60.DLL!__vbaVarAnd (AUD-803).
 
-A ligação física entre o retorno do comparador e a chamada seguinte está demonstrada, mas não se deve rotular a chamada de 00495115 como __vbaVarCat sem confirmar o endereço no inventário IAT correto. O inventário existente confirma __vbaVarCat em 0040126C, não em 00401204.
+A ligação física entre o retorno do comparador e a chamada seguinte está demonstrada. A chamada 00495115 é __vbaVarAnd, não __vbaVarCat. O import __vbaVarCat continua confirmado em 0040126C.
 
 ## 3. Conversão __vbaR8Var
 - 004962F9: chamada IAT 004011D4 (__vbaLateIdCallLd).
@@ -41,7 +41,7 @@ A ligação física entre o retorno do comparador e a chamada seguinte está dem
 - 0049632B: chamada IAT VA 004012D4.
 - 00496331–00496334: reserva oito bytes e executa fstp qword ptr [esp].
 
-O endereço 004012D4 não consta no CSV IAT atual. O ponto 0049632B está confirmado como chamada indireta para esse endereço, mas a identificação nominal como __vbaR8Var permanece provisória até completar o inventário IAT/runtime. A materialização de oito bytes via FSTP é diretamente observável.
+O slot 004012D4 foi resolvido no import directory como MSVBVM60.DLL!__vbaR8Var (AUD-803). A materialização de oito bytes via FSTP é diretamente observável.
 
 ## 4. Chamadas LateId e concatenação nas quatro cadeias de data/hora
 Os endereços 00494E79, 00494EB8, 00494F48 e 00494F87 são chamadas LateIdCallLd pela IAT 004011D4, não chamadas VarCat. As chamadas seguintes observadas são:
@@ -59,11 +59,11 @@ O inventário IAT identifica 0040126C como __vbaVarCat. Os quatro pontos de conc
 | Item | Estado | Pendente |
 |---|---|---|
 | LateId em 004950B0 | Confirmado pelo IAT 004011D4 | Semântica do membro acessado |
-| VarCmpNe em 004950C5 | Slot IAT 00401080 observado; nome pendente de confirmação | Confirmação no inventário runtime e contrato ABI |
-| VarCmpEq em 00495107 | Slot IAT 004012F0 observado; nome pendente de confirmação | Confirmação no inventário runtime e contrato ABI |
-| Chamada 00495115 | IAT 00401204 observada | Nome do helper ainda não confirmado |
+| VarCmpNe em 004950C5 | MSVBVM60.DLL!__vbaVarCmpNe confirmado por import directory | Confirmação no inventário runtime e contrato ABI |
+| VarCmpEq em 00495107 | MSVBVM60.DLL!__vbaVarCmpEq confirmado por import directory | Confirmação no inventário runtime e contrato ABI |
+| Chamada 00495115 | MSVBVM60.DLL!__vbaVarAnd confirmado por import directory |
 | LateId em 00496304 | Confirmado pelo IAT 004011D4 | Semântica do membro acessado |
-| Chamada 0049632B | IAT 004012D4 observada | Nome __vbaR8Var ainda não confirmado no CSV atual |
+| Chamada 0049632B | MSVBVM60.DLL!__vbaR8Var confirmado por import directory |
 | FSTP em 00496334 | Materialização de 8 bytes confirmada | Consumidor e significado da unidade |
 | Quatro chamadas VarCat | 00494E8E/00494EC9/00494F5D/00494F98 | Rastrear operandos e consumidores completos |
 
@@ -77,4 +77,4 @@ Nenhuma alteração semântica nos modelos Python/C# é autorizada por esta etap
 4. Atualizar os contratos apenas após evidência primária suficiente.
 
 ## Conclusão
-A revisão corrigiu atribuições de endereços: os quatro endereços 00494E79/EB8/F48/F87 são getters LateId, e os pontos de VarCat subsequentes são 00494E8E/EC9/F5D/F98. Da mesma forma, 004950B0 e 00496304 são chamadas LateId; os candidatos a comparadores/conversão são 004950C5, 00495107 e 0049632B. A nomeação de três IATs ainda não listadas no CSV e a semântica de seus helpers ficam explicitamente pendentes. Não houve nova execução do GitHub Actions por esta alteração documental.
+A revisão corrigiu atribuições de endereços: os quatro endereços 00494E79/EB8/F48/F87 são getters LateId, e os pontos de VarCat subsequentes são 00494E8E/EC9/F5D/F98. Da mesma forma, 004950B0 e 00496304 são chamadas LateId; os candidatos a comparadores/conversão são 004950C5, 00495107 e 0049632B. Os quatro nomes importados foram confirmados em AUD-803; permanecem pendentes os contratos ABI detalhados e a semântica dos helpers. Não houve nova execução do GitHub Actions por esta alteração documental.
