@@ -53,6 +53,20 @@ class CfgStackAuditTests(unittest.TestCase):
         self.assertEqual(summary["unknown_callsite_count"], 0)
         self.assertEqual(summary["known_helper_call_counts"]["__vbaLateIdSt"], 1)
 
+    def test_objdump_continuation_bytes_extend_previous_instruction(self):
+        listing = """\
+00403000: c7 85 64 ff ff ff 00  mov DWORD PTR [ebp-0x9c],0x0
+00403007: 00 00 00
+0040300a: c3                    ret
+"""
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "continuation.asm"
+            path.write_text(listing, encoding="utf-8")
+            instructions = parse_listing(str(path))
+        self.assertEqual(len(instructions), 2)
+        self.assertEqual(instructions[0].size, 10)
+        self.assertEqual(instructions[1].address, 0x0040300A)
+
     def test_cfg_builder_records_vtable_calls(self):
         listing = """\
 00402000: ff 90 8c 03 00 00     call DWORD PTR [eax+0x38c]
