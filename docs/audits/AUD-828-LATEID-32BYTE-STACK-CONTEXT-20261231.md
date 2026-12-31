@@ -47,6 +47,8 @@ Os três callsites apresentam a mesma estrutura geral:
 | `00494440` | `cmdChecaInconsistencia` | `00494426` | `0049442A` | `00494435` | `00494440` | `00494446: ADD ESP,20h` | `00494460`, ajuste `00494466: ADD ESP,10h` |
 | `0049A4EF` | `grd_UnknownEvent_14` | `0049A4D5` | `0049A4D9` | `0049A4E4` | `0049A4EF` | `0049A4F5: ADD ESP,20h` | `0049A50F`, ajuste `0049A515: ADD ESP,10h` |
 
+Em cada procedimento, logo após o bloco de 32 bytes há outra sequência para o mesmo export `__vbaLateIdCallLd`, desta vez seguida por `ADD ESP, 0x10`. Isso reforça que 16/32 são ajustes do caller dependentes da sequência e não uma convenção fixa do export.
+
 Cada janela ampliada contém cinco instruções `PUSH` explícitas (20 bytes) entre o ajuste anterior e o ajuste posterior. As duas chamadas auxiliares anteriores ao LateId possuem epílogos `RET 0x08`, totalizando 16 bytes de limpeza pelo callee; o LateId termina em `RET` simples.
 
 ## 4. Resultado aritmético limitado à janela visível
