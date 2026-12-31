@@ -1,0 +1,80 @@
+name: VB6 TypeLib parser validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - reconstruction/vb6-source-parser-20261230
+    paths:
+      - '.github/workflows/vb6-typelib-parser-validation.yml'
+      - 'tools/vb6_typelib_inventory.py'
+      - 'tools/tests/test_vb6_typelib_inventory.py'
+      - 'tools/tests/**'
+      - 'Sorteio/tinumb6.ocx'
+      - 'Sorteio/tidate6.ocx'
+      - 'Sorteio/titime6.ocx'
+      - 'Sorteio/ssdw3bo.ocx'
+
+permissions:
+  contents: read
+
+jobs:
+  parser-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Compile parser and test modules
+        run: |
+          python -m py_compile tools/vb6_typelib_inventory.py
+          python -m py_compile tools/tests/test_vb6_typelib_inventory.py
+
+      - name: Run focused TypeLib parser tests
+        run: python -m unittest tools.tests.test_vb6_typelib_inventory -v
+
+      - name: Run complete tools test suite
+        run: python -m unittest discover -s tools/tests -v
+
+      - name: Parse the four original OCX files as raw bytes only
+        run: |
+          set -euo pipefail
+          python tools/vb6_typelib_inventory.py \
+            --binary TDBNumber=Sorteio/tinumb6.ocx \
+            --binary TDBDate=Sorteio/tidate6.ocx \
+            --binary TDBTime=Sorteio/titime6.ocx \
+            --binary DataWidgets=Sorteio/ssdw3bo.ocx \
+            --out "$RUNNER_TEMP/typelib-inventory"
+          python - "$RUNNER_TEMP/typelib-inventory" <<'PY'
+          import json, pathlib, sys
+          out = pathlib.Path(sys.argv[1])
+          report = json.loads((out / "typelib-inventory.json").read_text(encoding="utf-8"))
+          csv_path = out / "typelib-members.csv"
+          assert len(report["binaries"]) == 4, len(report["binaries"])
+          assert csv_path.stat().st_size > 0
+          for binary in report["binaries"]:
+              assert binary["typelib"]["typeinfo_count"] > 0, binary["binary_name"]
+          print("validated binaries:", len(report["binaries"]))
+          print("TypeInfo totals:", sum(x["typelib"]["typeinfo_count"] for x in report["binaries"]))
+          print("function totals:", sum(sum(t.get("function_count_parsed", 0) for t in x["typelib"]["typeinfos"]) for x in report["binaries"]))
+          print("variable totals:", sum(sum(t.get("variable_count_parsed", 0) for t in x["typelib"]["typeinfos"]) for x in report["binaries"]))
+          PY
+
+      - name: Upload parser inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vb6-typelib-inventory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/typelib-inventory/
+          if-no-files-found: warn
+          retention-days: 30
