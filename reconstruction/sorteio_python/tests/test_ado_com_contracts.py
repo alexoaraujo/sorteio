@@ -31,8 +31,9 @@ class AdoComContractTests(unittest.TestCase):
         )
         self.assertEqual(
             (get_ado_member("Recordset15", "Filter").slot,
+             get_ado_member("Recordset15", "Filter").dispid,
              get_ado_member("Recordset15", "Filter").invocation),
-            (0xC0, "property_put"),
+            (0xC0, 0x0406, "property_put"),
         )
         self.assertEqual(
             (get_ado_member("Recordset15", "EOF").slot,
