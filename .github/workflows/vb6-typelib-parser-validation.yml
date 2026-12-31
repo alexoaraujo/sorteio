@@ -22,6 +22,7 @@ on:
       - 'tools/tests/test_vb6_stack_trace_audit.py'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-STACK-PROBE-COM-CALL-CHAIN-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-832-VTABLE-38C-ARGUMENT-FRAMES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-SLTG-VTABLE-RECORDS-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-MSVBVM60-VTABLE-SUMMARY-20261231.csv'
@@ -258,6 +259,22 @@ jobs:
           assert by_site["0049440A"]["pre_probe_push_values"] == "0x0;0x15;0x41c588"
           assert by_site["0049A4B9"]["pre_probe_push_values"] == "0x0;0x8;0x41c588"
           print("AUD-832 caller-frame invariants validated")
+          PY
+
+      - name: Verify committed AUD-832 argument-frame ledger
+        run: |
+          set -euo pipefail
+          python - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-832-VTABLE-38C-ARGUMENT-FRAMES-20261231.csv" "$RUNNER_TEMP/runtime-helper-abi/AUD-832-VTABLE-38C-ARGUMENT-FRAMES-20261231.csv" <<'PY'
+          import csv, pathlib, sys
+          def read(path):
+              with pathlib.Path(path).open(newline="", encoding="utf-8") as stream:
+                  rows = list(csv.DictReader(stream))
+              for row in rows:
+                  row["receiver_push"] = " ".join(row["receiver_push"].split())
+              return rows
+          committed, generated = read(sys.argv[1]), read(sys.argv[2])
+          assert committed == generated, (committed, generated)
+          print("Committed AUD-832 ledger matches all 13 disassembled call frames")
           PY
 
       - name: Map vtable 0x38C candidates to VB6 procedures
