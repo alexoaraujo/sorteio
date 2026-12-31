@@ -15,8 +15,8 @@ class SltgTypelibAuditTests(unittest.TestCase):
             fake = root / "winedump-stable"
             fake.write_text(
                 "#!/bin/sh\n"
-                "echo 'TypeInfo: IExample'\n"
-                "echo 'function: MethodA'\n"
+                "echo 'TypeInfo 0 {'\n"
+                "echo 'FuncRecord 0 {'\n"
                 "echo 'vtblpos = 038ch'\n"
                 "echo 'VtableOffset = 0040h'\n",
                 encoding="utf-8",
@@ -40,6 +40,8 @@ class SltgTypelibAuditTests(unittest.TestCase):
             records = list(csv.DictReader((output / "sltg-vtblpos-records.csv").open(newline="", encoding="utf-8")))
             self.assertEqual(len(records), 2)
             self.assertEqual(records[0]["vtblpos_hex"], "0x38C")
+            self.assertEqual(records[0]["typeinfo_index"], "0")
+            self.assertEqual(records[0]["function_index"], "0")
             self.assertEqual(records[1]["field_name"], "vtableoffset")
 
 
