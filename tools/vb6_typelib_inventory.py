@@ -59,7 +59,7 @@ def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
                          "raw_size":u32(pe,o+16),"raw":u32(pe,o+20)})
     root=rva_to_offset(rrva,sections)
     if root is None: raise ValueError("Resource directory RVA não mapeável")
-    found=[]; visited=set()
+    found=[]; unsupported=[]; visited=set()
     def resource_name(raw):
         if not raw&0x80000000: return raw&0xffff
         p=root+(raw&0x7fffffff); n=u16(checked_slice(pe,p,2,"resource name"),0)
@@ -80,8 +80,11 @@ def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
                 if off is not None and size:
                     blob=checked_slice(pe,off,size,"resource payload")
                     if blob.startswith(b"MSFT"): found.append((blob,[name],off,size))
+                    elif blob.startswith(b"SLTG"): unsupported.append((blob,[name],off,size))
     walk(root)
-    if not found: raise ValueError("recurso MSFT TypeLib não encontrado")
+    if not found:
+        if unsupported: raise ValueError("recurso TypeLib SLTG encontrado; formato não suportado")
+        raise ValueError("recurso MSFT TypeLib não encontrado")
     if len(found)>1:
         # Deterministic selection; retain ambiguity in metadata.
         found.sort(key=lambda x:(x[2],x[3]))
@@ -231,8 +234,15 @@ def main():
         try:
             tlb,meta=extract_msft_resource(raw)
         except ValueError as exc:
-            if args.skip_no_typelib and str(exc) == "recurso MSFT TypeLib não encontrado":
-                skipped.append({"binary_name":name,"path":str(path),"reason":"no MSFT TypeLib resource"})
+            if args.skip_no_typelib and str(exc) in {
+                "recurso MSFT TypeLib não encontrado",
+                "recurso TypeLib SLTG encontrado; formato não suportado",
+            }:
+                reason = (
+                    "unsupported SLTG TypeLib format"
+                    if "SLTG" in str(exc) else "no MSFT TypeLib resource"
+                )
+                skipped.append({"binary_name":name,"path":str(path),"reason":reason})
                 continue
             raise
         parsed=parse_msft(tlb)
