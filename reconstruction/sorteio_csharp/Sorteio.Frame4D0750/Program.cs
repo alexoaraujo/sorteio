@@ -5,7 +5,7 @@ using Sorteio.Frame4D0750.Database;
 if (args.Length == 1 && args[0] == "--self-test")
 {
     AdoComContracts.Validate();
-    if (AdoComContracts.Members.Count != 5 ||
+    if (AdoComContracts.Members.Count != 11 ||
         AdoComContracts.Get("Connection15", "Execute") is not
             { VtableSlot: 0x40, DispId: 0x0006, ArgumentCount: 4 } ||
         AdoComContracts.Get("Recordset15", "Source") is not
@@ -15,7 +15,17 @@ if (args.Length == 1 && args[0] == "--self-test")
         AdoComContracts.Get("Recordset15", "Filter") is not
             { VtableSlot: 0xC0, DispId: 0x0406, Invocation: "property_put" } ||
         AdoComContracts.Get("Recordset15", "EOF") is not
-            { VtableSlot: 0x50, DispId: 0x03EE, Invocation: "property_get" })
+            { VtableSlot: 0x50, DispId: 0x03EE, ArgumentCount: 1 } ||
+        AdoComContracts.Get("Recordset15", "AddNew") is not
+            { VtableSlot: 0x78, DispId: 0x03F4, ArgumentCount: 2 } ||
+        AdoComContracts.Get("Recordset15", "Collect", 0xFC, "property_get") is not
+            { DispId: -8, ArgumentCount: 2 } ||
+        AdoComContracts.Get("Recordset15", "Collect", 0x100, "property_put") is not
+            { DispId: -8, ArgumentCount: 2 } ||
+        AdoComContracts.Get("Recordset15", "Update") is not
+            { VtableSlot: 0xAC, DispId: 0x0401, ArgumentCount: 2 } ||
+        AdoComContracts.Get("Recordset15", "Sort") is not
+            { VtableSlot: 0xD4, DispId: 0x0407, Invocation: "property_put" })
         throw new InvalidOperationException("Falha no catálogo estático de membros ADO.");
 
     var cases = new (uint Value, Frame40750Branch Expected)[]
