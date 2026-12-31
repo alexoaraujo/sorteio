@@ -135,5 +135,16 @@ class TypeLibInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "PE"):
             extract_msft_resource(b"not a PE")
 
+    def test_pe_without_resource_directory_is_classified_as_no_msft_typelib(self):
+        data=bytearray(0x200)
+        data[:2]=b"MZ"
+        data[0x3c:0x40]=(0x80).to_bytes(4,"little")
+        data[0x80:0x84]=b"PE\\0\\0"
+        data[0x86:0x88]=(1).to_bytes(2,"little")
+        data[0x94:0x96]=(0xE0).to_bytes(2,"little")
+        data[0x98:0x9A]=(0x10B).to_bytes(2,"little")
+        with self.assertRaisesRegex(ValueError, "recurso MSFT TypeLib não encontrado"):
+            extract_msft_resource(bytes(data))
+
 if __name__=="__main__":
     unittest.main()
