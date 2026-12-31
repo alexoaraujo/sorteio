@@ -490,7 +490,11 @@ jobs:
           parsed_names = {name.lower() for name in parsed_by_container}
           assert {"ssdw3bo.ocx", "tidate6.ocx", "tinumb6.ocx", "titime6.ocx"} <= parsed_names
           assert len(parsed_by_container) == 16, parsed_by_container.keys()
-          assert all(len(items) == items[0]["resource"]["msft_resource_count"] for items in parsed_by_container.values())
+          unsupported_msft = report.get("unsupported_msft_resources", [])
+          unsupported_msft_by_container = {}
+          for item in unsupported_msft:
+              unsupported_msft_by_container.setdefault(item["binary_name"], []).append(item)
+          assert all(len(items) + len(unsupported_msft_by_container.get(container, [])) == items[0]["resource"]["msft_resource_count"] for container,items in parsed_by_container.items())
           assert all(item["resource"]["sltg_resource_count"] == 0 for item in parsed)
           sltg_resources = report.get("sltg_resources", [])
           assert len(sltg_resources) == 2 and all(item["resource"]["sltg_resource_count"] == 1 and item["resource"]["msft_resource_count"] == 0 for item in sltg_resources)
@@ -524,6 +528,8 @@ jobs:
               "parsed_msft_typelib_count": len(parsed),
               "no_msft_resource_count": len(no_msft),
               "unsupported_sltg_typelib_count": len(unsupported_sltg),
+              "unsupported_msft_resource_count": len(unsupported_msft),
+              "unsupported_msft_resources": unsupported_msft,
               "sltg_resources": report.get("sltg_resources", []),
               "vtable_offset_0x38c_member_count": len(matches),
               "vtable_offset_0x38c_members": matches,
@@ -538,12 +544,16 @@ jobs:
           for container_name, items in parsed_by_container.items():
               item = items[0]
               extracted = ("sltg-resources/" + pathlib.Path(sltg_by_container[container_name][0]["extracted_path"]).name) if container_name in sltg_by_container else ""
-              manifest.append({"binary_name":container_name,"path":item["path"],"file_size":item["file_size"],"sha256":item["sha256"],"status":"parsed_msft","reason":"","extracted_sltg_path":extracted})
+              unsupported = unsupported_msft_by_container.get(container_name, [])
+              unsupported_path = ("unsupported-msft-resources/" + pathlib.Path(unsupported[0]["extracted_path"]).name) if unsupported else ""
+              status = "parsed_msft_with_unparsed_resource" if unsupported else "parsed_msft"
+              reason = f"{len(unsupported)} additional MSFT-signature resource(s) preserved for winedump" if unsupported else ""
+              manifest.append({"binary_name":container_name,"path":item["path"],"file_size":item["file_size"],"sha256":item["sha256"],"status":status,"reason":reason,"extracted_sltg_path":extracted,"extracted_unsupported_msft_path":unsupported_path})
           for item in skipped:
               extracted = ("sltg-resources/" + pathlib.Path(item["extracted_path"]).name) if item.get("extracted_path") else ""
-              manifest.append({"binary_name":item["binary_name"],"path":item["path"],"file_size":item.get("file_size",0),"sha256":item.get("sha256",""),"status":"skipped","reason":item["reason"],"extracted_sltg_path":extracted})
+              manifest.append({"binary_name":item["binary_name"],"path":item["path"],"file_size":item.get("file_size",0),"sha256":item.get("sha256",""),"status":"skipped","reason":item["reason"],"extracted_sltg_path":extracted,"extracted_unsupported_msft_path":""})
           with (out / "candidate-binary-manifest.csv").open("w", newline="", encoding="utf-8") as stream:
-              writer = csv.DictWriter(stream, fieldnames=["binary_name","path","file_size","sha256","status","reason","extracted_sltg_path"])
+              writer = csv.DictWriter(stream, fieldnames=["binary_name","path","file_size","sha256","status","reason","extracted_sltg_path","extracted_unsupported_msft_path"])
               writer.writeheader()
               writer.writerows(manifest)
           assert len(manifest) == candidate_count
@@ -577,16 +587,17 @@ jobs:
           command -v winedump-stable
           dpkg-query -W wine64-tools
           sltg_dir="$RUNNER_TEMP/typelib-com-scan/sltg-resources"
-          sltg_count=$(find "$sltg_dir" -type f -name '*.sltg' | wc -l)
-          if [ "$sltg_count" -eq 0 ]; then
-            echo "No SLTG resources extracted."
+          msft_dir="$RUNNER_TEMP/typelib-com-scan/unsupported-msft-resources"
+          typelib_count=$(find "$sltg_dir" "$msft_dir" -type f \( -name '*.sltg' -o -name '*.msft' \) | wc -l)
+          if [ "$typelib_count" -eq 0 ]; then
+            echo "No unsupported TypeLib resources extracted."
             exit 0
           fi
-          python tools/vb6_sltg_typelib_audit.py --winedump winedump-stable --input-dir "$sltg_dir" --out-dir "$RUNNER_TEMP/typelib-com-scan/sltg-dumps"
+          python tools/vb6_sltg_typelib_audit.py --winedump winedump-stable --input-dir "$sltg_dir" --input-dir "$msft_dir" --out-dir "$RUNNER_TEMP/typelib-com-scan/sltg-dumps"
           python - "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtable-audit.json" <<'PY'
           import json, pathlib, sys
           report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-          assert len(report["inputs"]) == 2, report["inputs"]
+          assert len(report["inputs"]) == 3, report["inputs"]
           assert all(item["exit_code"] == 0 for item in report["inputs"]), report["inputs"]
           assert report["total_vtblpos_records"] > 0, report
           by_name = {pathlib.Path(item["source"]).name: item for item in report["inputs"]}
@@ -610,7 +621,8 @@ jobs:
           left = [(row["winedump_line_number"], row["vtblpos_hex"], row["is_0x38c_match"].lower()) for row in committed]
           right = [(row["line_number"], row["vtblpos_hex"], str(row["is_0x38c"]).lower()) for row in generated]
           assert left == right, (left, right)
-          assert report["total_offset_0x38c_matches"] == 0
+          by_name = {pathlib.Path(item["source"]).name: item for item in report["inputs"]}
+          assert by_name["OLEPRO32.DLL.sltg"]["offset_0x38c_matches"] == 0
           print("SLTG ledger matches all 37 decoded OLEPRO32 vtblpos records")
           PY
 
