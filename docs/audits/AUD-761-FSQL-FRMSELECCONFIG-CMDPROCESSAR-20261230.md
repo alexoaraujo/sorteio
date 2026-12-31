@@ -43,7 +43,7 @@ O manifesto ADO identifica:
 | Caminho | Operação ADO estática | Efeito pretendido |
 |---|---|---|
 | `frmSelecConfig` | Recordset.Source + Recordset.Open | Abrir Recordset com SELECT |
-| `frmProgramacao.Ab​​re_rsGrid` | Recordset.Source + Recordset.Open | Abrir Recordset com SELECT por intervalo ou TOP 0 |
+| `frmProgramacao.Abre_rsGrid` | Recordset.Source + Recordset.Open | Abrir Recordset com SELECT por intervalo ou TOP 0 |
 | `frmProgramacao.cmdProcessar` | Recordset.Filter + EOF | Filtrar Recordset já existente e consultar estado EOF |
 | `frmSorteioRandomico` UPDATE | Connection.Execute | Chamada de execução ADO com texto UPDATE |
 
