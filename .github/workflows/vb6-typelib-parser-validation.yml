@@ -193,6 +193,7 @@ jobs:
           assert report["candidate_call_count"] == len(rows)
           for row in rows:
               assert "ABI and cleanup not inferred" in row["classification"]
+              assert "DWORD PTR [ebp+0x8]" in row["preceding_12_instructions"].lower()
           print("AUD-829 vtable scan:", len(rows), "candidates; three target calls included")
           PY
 
@@ -405,6 +406,7 @@ jobs:
           assert {row["callsite_va"] for row in vtable_rows} == expected
           assert sum(row["is_one_of_three_32byte_lateid_paths"] == "yes" for row in vtable_rows) == 3
           assert all(row["vtable_offset"] == "0x38C" for row in vtable_rows)
+          assert all(row["vtable_base_source"] == "[EBP+0x8]" for row in vtable_rows)
           print("vtable 0x38C candidates:", len(vtable_rows), "; no matching parsed OCX TypeLib member")
           PY
 
