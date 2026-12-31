@@ -87,14 +87,14 @@ O campo `post_call_stack_adjustment_bytes` registra o `ADD ESP` observado imedia
 
 Foi adicionada `tools/vb6_runtime_helper_abi_audit.py`. A ferramenta:
 1. lê o PE como bytes, sem carregar a DLL;
-2. confirma arquitetura, ImageBase, ordinal e RVA dos dois exports;
+2. confirma arquitetura, ImageBase, ordinal, RVA e epílogos dos quatro exports relevantes (`__vbaVarCat`, `__vbaLateIdCallLd`, `__vbaObjSet`, `__vbaCastObjVar`);
 3. verifica as assinaturas de bytes do prólogo e do epílogo;
 4. reconcilia os 73 callsites e classifica a limpeza;
 5. gera CSV e JSON auditáveis.
 
 Testes unitários em `tools/tests/test_vb6_runtime_helper_abi_audit.py` cobrem contagens, classificação caller/callee, os dois tamanhos de limpeza e rejeição de dados inconsistentes. O workflow valida também os mnemônicos `RET 0x0C` e `RET` com `objdump`, independentemente das assinaturas de bytes verificadas pelo script.
 
-**Status de execução:** a execução `53043798903` concluiu com sucesso, incluindo compilação C#, suíte completa de testes de `tools`, parser TypeLib, import/export PE, integridade dos dois binários originais e disassembly dos epílogos. Uma execução subsequente para o commit de documentação está em andamento; não há falha pendente na execução concluída.
+**Status de execução:** a execução `53044674625` concluiu com sucesso no commit `2074d4914cb60e361772b0803f15d3579adcdcc7`. Foram aprovados compilação C#, suíte completa de testes de `tools`, parser TypeLib, auditoria de 73 callsites, integridade SHA-256 dos dois binários originais, exports/epílogos dos quatro helpers e desmontagem das três janelas e dos dois procedimentos chamadores.
 
 ## 6. Limites, segurança e decisão
 
