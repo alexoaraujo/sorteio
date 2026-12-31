@@ -19,18 +19,21 @@ Foram varridos todos os arquivos \`*.DLL\` e \`*.OCX\` da pasta \`Sorteio/\`, al
 | Categoria | Quantidade |
 |---|---:|
 | DLL/OCX/contêineres candidatos | 31 |
-| TypeLibs MSFT parseadas | 16 |
-| TypeLibs SLTG extraídas para decodificação | 2 |
-| Sem recurso MSFT/SLTG reconhecido | 13 |
-| Membros MSFT com \`vtable_offset=0x038C\` | 0 |
-| Registros SLTG \`vtblpos\` decodificados | 37 |
-| Registros SLTG com \`vtblpos=0x038C\` | 0 |
+| Recursos MSFT parseados pelo parser local | 16 |
+| Recurso MSFT adicional decodificado por fallback winedump | 1 |
+| Recursos SLTG decodificados por winedump | 2 |
+| Candidatos sem recurso MSFT/SLTG reconhecido | 13 |
+| Campos SLTG \`vtblpos\` decodificados | 37 |
+| Campos MSFT \`VtableOffset\` decodificados | 238 |
+| Total de offsets de vtable comparados | 275 |
+| Correspondências com \`0x038C\` | 0 |
 
-Os 16 recursos MSFT incluem \`MSVBVM60.DLL\`, \`MSDERUN.DLL\`, \`MSSTDFMT.DLL\`, \`SASMTP.dll\`, \`scrrun.dll\`, \`tishare6.dll\`, \`STDOLE2.TLB\` e os OCX originais DataWidgets, True DB e controles auxiliares.
+Os 16 recursos MSFT aceitos pelo parser local incluem o primeiro recurso de \`MSVBVM60.DLL\`, \`MSDERUN.DLL\`, \`MSSTDFMT.DLL\`, \`SASMTP.dll\`, \`scrrun.dll\`, \`tishare6.dll\`, \`STDOLE2.TLB\` e os OCX originais DataWidgets, True DB e controles auxiliares. \`MSVBVM60.DLL\` contém um segundo recurso com assinatura MSFT que o parser local rejeitou por inconsistência no bloco de offsets; o payload foi preservado e o fallback \`winedump-stable\` o decodificou com sucesso: 29 TypeInfos, 238 campos \`VtableOffset\`, máximo \`0x68\`, nenhuma ocorrência \`0x38C\`.
 
 Os dois recursos SLTG identificados são:
-- \`OLEPRO32.DLL\`: 32 TypeInfos e 37 campos \`vtblpos\`; todos os offsets decodificados ficam entre \`0x0C\` e \`0x60\`, sem correspondência com \`0x38C\`.
+- \`OLEPRO32.DLL\`: 32 TypeInfos e 37 campos \`vtblpos\`; o maior offset decodificado é \`0x60\`, sem correspondência com \`0x38C\`.
 - \`gtdate32.ocx\`: 39 TypeInfos (17 enums, 18 módulos, uma interface, duas dispatch interfaces e uma coclass); o dump não emite registros \`vtblpos\`. Portanto, esse resultado não é tratado como prova de que todos os membros de sua interface estejam descritos em formato vtable.
+- \`MSVBVM60.DLL\`, segundo recurso MSFT: 29 TypeInfos e 238 campos \`VtableOffset\`; o maior offset é \`0x68\`. Nenhum dos campos corresponde a \`0x38C\`.
 
 ## 3. Artefatos versionados
 
@@ -39,13 +42,13 @@ Os dois recursos SLTG identificados são:
 - \`tools/vb6_typelib_inventory.py\`: suporte a varredura ampla, classificação de recursos sem TypeLib e extração SLTG.
 - \`tools/vb6_sltg_typelib_audit.py\`: decodificação estrutural SLTG com winedump e inventário dos offsets.
 - Testes em \`tools/tests/test_vb6_typelib_inventory.py\` e \`tools/tests/test_vb6_sltg_typelib_audit.py\`.
-- O artefato Actions \`18363559343\` (run \`53049622005\`) contém os dumps completos, JSONs e CSVs de suporte.
+- O artefato Actions \`18366340483\` (run \`53051901712\`) contém os dumps completos, JSONs, CSVs e manifesto SHA-256. A CI comparou os 31 hashes e tamanhos com o manifesto versionado, os 37 registros SLTG com o CSV versionado e o resumo dos 238 offsets MSFT com o CSV versionado; todas as verificações passaram.
 
-**Validação final:** [GitHub Actions — run 53050092005](https://github.com/alexoaraujo/sorteio/actions/runs/53050092005) terminou com sucesso. O artefato registra 31 candidatos, 16 recursos MSFT, dois SLTG decodificados, 13 sem recurso MSFT/SLTG, 37 registros `vtblpos` e zero correspondências `0x38C`. Os dois decodificadores SLTG terminaram com exit code 0.
+**Validação final:** [GitHub Actions — run 53051901712](https://github.com/alexoaraujo/sorteio/actions/runs/53051901712) terminou com sucesso. O artefato registra 31 candidatos, 16 recursos MSFT parseados localmente, um recurso MSFT adicional decodificado pelo fallback, dois SLTG decodificados, 13 sem recurso, 37 `vtblpos`, 238 `VtableOffset` e zero correspondências `0x38C`. Os três dumps do winedump terminaram com exit code 0.
 
 ## 4. Interpretação
 
-Não foi encontrado método TypeLib com offset de vtable \`0x38C\` nos 16 recursos MSFT, nem entre os 37 campos \`vtblpos\` SLTG efetivamente decodificados. O TypeLib SLTG do GTDate32 não fornece \`vtblpos\` no dump do winedump, por isso não se afirma que todos os seus membros tenham sido comparados.
+Não foi encontrado método TypeLib com offset de vtable \`0x38C\` nos 16 recursos MSFT parseados localmente, no segundo recurso MSFT do \`MSVBVM60.DLL\` decodificado pelo winedump, nem entre os 37 campos \`vtblpos\` do \`OLEPRO32.DLL\`. O \`gtdate32.ocx\` não fornece \`vtblpos\` no dump do winedump, por isso não se afirma que todos os seus membros tenham sido comparados.
 
 Combinado com AUD-829 — em que os 12 candidatos \`[reg+0x38C]\` usam o ponteiro receptor derivado de \`[EBP+0x8]\` — o resultado torna mais provável que o slot pertença a uma interface interna do objeto VB6 receptor, não a um método exposto pelos TypeLibs examinados. Isso permanece hipótese de classificação, não identificação de interface ou ABI.
 
