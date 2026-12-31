@@ -117,7 +117,6 @@ jobs:
           grep -qi '660d9bf3' "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
           grep -Eiq '660d9a7d:.*ret.*0x8' "$RUNNER_TEMP/runtime-helper-abi/vba-objset.asm"
           grep -Eiq '660d9c1e:.*ret.*0x8' "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
-          grep -Eiq '660f57c0:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/vba-chkstk.asm"
 
       - name: Disassemble __vbaChkstk stack-probe helper (static)
         run: |
@@ -125,6 +124,7 @@ jobs:
           objdump -D -Mintel --start-address=0x660F576A --stop-address=0x660F586A Sorteio/MSVBVM60.DLL \
             > "$RUNNER_TEMP/runtime-helper-abi/vba-chkstk.asm"
           grep -qi '660f576a' "$RUNNER_TEMP/runtime-helper-abi/vba-chkstk.asm"
+          grep -Eiq '660f57c0:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/vba-chkstk.asm"
 
       - name: Capture extended caller frames for 32-byte LateId callsites (static)
         run: |
