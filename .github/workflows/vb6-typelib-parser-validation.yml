@@ -17,6 +17,7 @@ on:
       - 'tools/tests/test_vb6_vtable_callsite_audit.py'
       - 'tools/tests/test_vb6_stack_trace_audit.py'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-STACK-PROBE-COM-CALL-CHAIN-20261231.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv'
       - 'tools/tests/test_vb6_runtime_helper_abi_audit.py'
       - 'docs/audits/AUD-827-VB6-RUNTIME-HELPER-ABI-CLEANUP-20261231.md'
       - 'docs/audits/AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.md'
@@ -99,7 +100,7 @@ jobs:
           cmp "$RUNNER_TEMP/runtime-helper-abi/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv" \
             decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv
           python - "$RUNNER_TEMP/runtime-helper-abi/AUD-827-summary.json" <<'PY'
-          import json, pathlib, sys
+          import csv, json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert report["callsite_total"] == 73
           varcat=report["summary"]["__vbaVarCat"]
@@ -394,6 +395,17 @@ jobs:
           print("TypeInfo totals:", sum(x["typelib"]["typeinfo_count"] for x in report["binaries"]))
           print("function totals:", sum(sum(t.get("function_count_parsed", 0) for t in x["typelib"]["typeinfos"]) for x in report["binaries"]))
           print("variable totals:", sum(sum(t.get("variable_count_parsed", 0) for t in x["typelib"]["typeinfos"]) for x in report["binaries"]))
+          # The 0x38C calls are not described by any member in the four parsed OCX type libraries.
+          members = [m for binary in report["binaries"] for ti in binary["typelib"]["typeinfos"] for m in ti.get("members", [])]
+          matching = [m for m in members if int(str(m.get("vtable_offset", "0")), 0) == 0x38C]
+          assert not matching, matching
+          vtable_csv = pathlib.Path("decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv")
+          vtable_rows = list(csv.DictReader(vtable_csv.open(newline="", encoding="utf-8")))
+          expected = {"00493E1A","00493E50","00493EC8","00493EFC","00493FE1","0049440A","0049501E","004964CF","0049714A","0049A4B9","0049DD40","0049E90B"}
+          assert {row["callsite_va"] for row in vtable_rows} == expected
+          assert sum(row["is_one_of_three_32byte_lateid_paths"] == "yes" for row in vtable_rows) == 3
+          assert all(row["vtable_offset"] == "0x38C" for row in vtable_rows)
+          print("vtable 0x38C candidates:", len(vtable_rows), "; no matching parsed OCX TypeLib member")
           PY
 
       - name: Upload parser inventory
