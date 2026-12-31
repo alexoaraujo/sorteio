@@ -1,0 +1,4 @@
+iat_va,iat_rva,dll,import_name,source_path,source_git_blob_sha,evidence_method,audit,status
+004010FC,000010FC,MSVBVM60.DLL,__vbaObjSet,Sorteio/Sorteio.exe,5019e05de395fb5f3878bb2cc6ec959b7fc03f49,PE Import Directory and FirstThunk parsed from raw bytes,AUD-795,confirmed
+004011D4,000011D4,MSVBVM60.DLL,__vbaLateIdCallLd,Sorteio/Sorteio.exe,5019e05de395fb5f3878bb2cc6ec959b7fc03f49,PE Import Directory and FirstThunk parsed from raw bytes,AUD-795,confirmed
+0040126C,0000126C,MSVBVM60.DLL,__vbaVarCat,Sorteio/Sorteio.exe,5019e05de395fb5f3878bb2cc6ec959b7fc03f49,PE Import Directory and FirstThunk parsed from raw bytes,AUD-795,confirmed
