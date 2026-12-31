@@ -73,3 +73,8 @@ O prefixo revela que o wrapper constrói uma chamada interna com vários parâme
 4. Somente depois atribuir nome, DISPID e invkind individualmente.
 
 Nenhuma semântica de membro foi inventada nesta auditoria.
+
+
+## Aditivo supersedente — AUD-797
+
+AUD-797 correction: The two values staged before the virtual call survive as LateId wrapper arguments 3 and 4. The third value is forwarded by 66108B65 to 66107922 and then as the DISPID argument to IDispatch::Invoke. The 0x2E values in combo callsites are therefore LateId DISPIDs, not arguments consumed by the preceding virtual call. See AUD-797 for the stack-balance proof and TypeLib correlation.
