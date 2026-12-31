@@ -63,10 +63,10 @@ Isso torna menos provável que \`+0x38C\` seja um método publicado nas TypeLibs
 - varredura TypeLib MSFT/SLTG e comparação dos offsets;
 - manifesto SHA-256 dos 31 candidatos.
 
-## 5. AUD-832, AUD-833 e AUD-834 concluídas; próxima etapa AUD-835
+## 5. AUD-832 a AUD-835 concluídas; próxima etapa AUD-836
 
-A AUD-832 classificou os 12 quadros \`+0x38C\` e a chamada adjacente \`+0x37C\`. A AUD-833 confirmou os epílogos de \`__vbaLateIdStAd\`, \`__vbaLateIdSt\` e \`__vbaFreeObj\`. A AUD-834 integrou os helpers e rastreou seis procedimentos completos, sem inferir o ABI das chamadas vtable desconhecidas. Consulte \`docs/audits/AUD-834-ESP-TRACE-SIX-PROCEDURES-20261231.md\`.
+As AUD-832/833 classificaram os quadros e epílogos adjacentes; a AUD-834 rastreou os seis procedimentos; a AUD-835 construiu CFG direto com propagação conservadora. Consulte \`docs/audits/AUD-835-CFG-STACK-DATAFLOW-20261231.md\`.
 
-A AUD-835 deverá construir o CFG e propagar estados de ESP por caminho, preservando os efeitos desconhecidos dos destinos indiretos.
+A AUD-836 deverá resolver destinos indiretos e metadados de vtable, completar arestas SEH comprováveis e ampliar a ABI dos helpers ainda desconhecidos.
 
 **Status:** receptor e quadros de caller comprovados; assinatura, semântica do bloco e limpeza do destino vtable permanecem pendentes. AUD-829 continua aberto. Nenhum merge foi realizado.
