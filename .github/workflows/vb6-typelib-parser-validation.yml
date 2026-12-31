@@ -503,6 +503,11 @@ jobs:
           assert len(report["inputs"]) == 2, report["inputs"]
           assert all(item["exit_code"] == 0 for item in report["inputs"]), report["inputs"]
           assert report["total_vtblpos_records"] > 0, report
+          by_name = {pathlib.Path(item["source"]).name: item for item in report["inputs"]}
+          assert by_name["OLEPRO32.DLL.sltg"]["typeinfo_count"] == 32
+          assert by_name["OLEPRO32.DLL.sltg"]["vtblpos_records"] == 37
+          assert by_name["gtdate32.ocx.sltg"]["typeinfo_count"] == 39
+          assert by_name["gtdate32.ocx.sltg"]["vtblpos_records"] == 0
           print("SLTG resources decoded:", len(report["inputs"]), "vtblpos records:", report["total_vtblpos_records"], "0x38C matches:", report["total_offset_0x38c_matches"])
           PY
 
