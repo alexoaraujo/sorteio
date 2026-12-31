@@ -24,6 +24,7 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-832-VTABLE-38C-ARGUMENT-FRAMES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-833-ADJACENT-HELPER-ABI-20261231.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-834-ESP-SIX-PROCEDURE-SUMMARY-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-SLTG-VTABLE-RECORDS-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-MSVBVM60-VTABLE-SUMMARY-20261231.csv'
@@ -542,6 +543,26 @@ jobs:
               helper_rows = [row for row in rows if row["helper_or_iat"] == helper]
               assert helper_rows and all(int(row["esp_delta_bytes"]) == cleanup for row in helper_rows), (helper, helper_rows[:3])
           print("AUD-834 linear ESP trace generated:", len(rows), "records across six procedures; 13 vtable calls and eight helper ABI effects validated")
+          PY
+
+      - name: Verify committed AUD-834 six-procedure ESP summary
+        run: |
+          set -euo pipefail
+          python - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-834-ESP-SIX-PROCEDURE-SUMMARY-20261231.csv" "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.json" <<'PY'
+          import csv, json, pathlib, sys
+          ledger = list(csv.DictReader(pathlib.Path(sys.argv[1]).open(newline="", encoding="utf-8")))
+          report = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
+          procedures = {item["procedure_file"]: item for item in report["procedures"]}
+          assert len(ledger) == 6 and len(procedures) == 6
+          for row in ledger:
+              item = procedures[row["listing_file"]]
+              assert int(row["prologue_probe_eax"],16) == item["first_stack_probe_eax"], (row,item)
+              assert int(row["trace_record_count"]) == item["record_count"]
+              assert int(row["stack_probe_count"]) == item["stack_probe_calls"]
+              assert int(row["vtable_call_count"]) == len(item["vtable_callsites_found"])
+              assert int(row["unresolved_call_count"]) == item["unresolved_calls_in_listing"]
+              assert int(row["target_lateid_call_count"]) == len(item["target_callsites_found"])
+          print("AUD-834 six-procedure summary matches all linear trace JSON records")
           PY
 
       - name: Validate committed AUD-829 call-chain CSV
