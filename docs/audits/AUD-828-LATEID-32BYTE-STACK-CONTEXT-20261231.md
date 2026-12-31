@@ -69,7 +69,7 @@ O corpo usa EAX como tamanho solicitado e altera ESP para reservar essa quantida
 
 A desmontagem de `__vbaChkstk` foi arquivada no artefato CI `18363057083` (workflow `53045202419`). A execução `53045559563` também validou no runner a identidade do export, o epílogo `RET` simples e os bytes `8D 61 F0` da alteração de ESP.
 
-Isso torna a hipótese `28 + 4 = 32` aritmeticamente compatível com o ajuste posterior: os cinco PUSH visíveis totalizam 20 bytes, enquanto `__vbaCastObjVar` e `__vbaObjSet` removem 16 bytes pelo callee, deixando saldo visível de 4 bytes. **Ainda não se declara o saldo integral fechado:** é necessário provar que os 28 bytes do stack probe continuam pendentes através do `ADD ESP, 0x10` anterior e que nenhuma outra chamada/intermediário altera esse saldo.
+A hipótese `28 + 4 = 32` fica **retirada como explicação do ajuste final**. Os três pushes anteriores ao probe (12 bytes) e a reserva de 16 bytes identificam 28 bytes de contexto criado nessa sequência, mas não provam que esse contexto permaneça pendente até o `ADD ESP, 0x20`. A desmontagem integral revelou uma chamada indireta pela vtable em `[reg+0x38C]` antes da cadeia de helpers; seu contrato de limpeza não foi identificado. O saldo local de 4 bytes continua correto apenas para a janela entre o ajuste anterior de 16 bytes e o LateId alvo, não como saldo integral do procedimento. Ver AUD-829 para a análise e a pendência da ABI da chamada indireta.
 
 ## 4. Resultado aritmético limitado à janela visível
 
