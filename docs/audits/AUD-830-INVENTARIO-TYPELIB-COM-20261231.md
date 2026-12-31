@@ -41,6 +41,8 @@ Os dois recursos SLTG identificados são:
 - Testes em \`tools/tests/test_vb6_typelib_inventory.py\` e \`tools/tests/test_vb6_sltg_typelib_audit.py\`.
 - O artefato Actions \`18363559343\` (run \`53049622005\`) contém os dumps completos, JSONs e CSVs de suporte.
 
+**Validação final:** [GitHub Actions — run 53050092005](https://github.com/alexoaraujo/sorteio/actions/runs/53050092005) terminou com sucesso. O artefato registra 31 candidatos, 16 recursos MSFT, dois SLTG decodificados, 13 sem recurso MSFT/SLTG, 37 registros `vtblpos` e zero correspondências `0x38C`. Os dois decodificadores SLTG terminaram com exit code 0.
+
 ## 4. Interpretação
 
 Não foi encontrado método TypeLib com offset de vtable \`0x38C\` nos 16 recursos MSFT, nem entre os 37 campos \`vtblpos\` SLTG efetivamente decodificados. O TypeLib SLTG do GTDate32 não fornece \`vtblpos\` no dump do winedump, por isso não se afirma que todos os seus membros tenham sido comparados.
