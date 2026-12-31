@@ -217,6 +217,8 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--binary",action="append",required=True,metavar="NAME=PATH",
                     help="PE/OCX/DLL a analisar; pode ser repetido")
+    ap.add_argument("--typelib",action="append",default=[],metavar="NAME=PATH",
+                    help="TypeLib MSFT avulsa (não embutida em PE); pode ser repetida")
     ap.add_argument("--out",type=Path,default=Path("vb6-typelib-report"))
     ap.add_argument("--skip-no-typelib",action="store_true",help="ignora PE sem recurso MSFT TypeLib; erros de parse de recursos encontrados continuam fatais")
     args=ap.parse_args()
@@ -237,9 +239,22 @@ def main():
         reports.append({"binary_name":name,"path":str(path),"file_size":len(raw),
             "sha256":__import__("hashlib").sha256(raw).hexdigest(),
             "resource":meta,"typelib":parsed})
+    for spec in args.typelib:
+        if "=" not in spec: ap.error("--typelib exige NAME=PATH")
+        name,path_text=spec.split("=",1); path=Path(path_text)
+        raw=path.read_bytes()
+        if not raw.startswith(b"MSFT"):
+            if args.skip_no_typelib:
+                skipped.append({"binary_name":name,"path":str(path),"reason":"raw TypeLib is not MSFT format"})
+                continue
+            raise ValueError(f"{name}: TypeLib avulsa não está no formato MSFT")
+        parsed=parse_msft(raw)
+        reports.append({"binary_name":name,"path":str(path),"file_size":len(raw),
+            "sha256":__import__("hashlib").sha256(raw).hexdigest(),
+            "resource":{"format":"raw MSFT TypeLib; not embedded in PE"},"typelib":parsed})
     result={"schema":"vb6-static-msft-typelib-inventory-v1",
             "safety":"bytes-only; no module loading, COM activation, registration or execution",
-            "binaries":reports,"skipped_binaries":skipped,"candidate_binary_count":len(args.binary)}
+            "binaries":reports,"skipped_binaries":skipped,"candidate_binary_count":len(args.binary)+len(args.typelib)}
     args.out.mkdir(parents=True,exist_ok=True)
     (args.out/"typelib-inventory.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (args.out/"typelib-members.csv").open("w",newline="",encoding="utf-8-sig") as f:
@@ -268,7 +283,7 @@ def main():
                         "function_count_parsed":ti.get("function_count_parsed"),
                         "variable_count_declared":ti.get("variable_count_declared"),
                         "variable_count_parsed":ti.get("variable_count_parsed")})
-    print(json.dumps({"binaries":len(reports),"skipped_no_msft_typelib":len(skipped),"candidate_binary_count":len(args.binary),
+    print(json.dumps({"binaries":len(reports),"skipped_no_msft_typelib":len(skipped),"candidate_binary_count":len(args.binary)+len(args.typelib),
         "typeinfos":sum(x["typelib"]["typeinfo_count"] for x in reports),
         "functions":sum(len(t.get("members",[])) for x in reports for t in x["typelib"]["typeinfos"]),
         "variables":sum(len(t.get("variables",[])) for x in reports for t in x["typelib"]["typeinfos"]),
