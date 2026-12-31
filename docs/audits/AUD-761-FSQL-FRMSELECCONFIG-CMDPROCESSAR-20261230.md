@@ -33,8 +33,8 @@ No procedimento `cmdProcessar_UnknownEvent_9` (`00494DD0`):
 - `004953CC` lê `Recordset15.EOF` no slot +50h no mesmo fluxo.
 
 O manifesto ADO identifica:
-- `00495356`: IID Recordset15, membro Filter, slot +C0h, invkind PropertyPut, DISPID `000003F5`.
-- `004953CC`: IID Recordset15, membro EOF, slot +50h, propriedade, DISPID `000003FA`.
+- `00495356`: IID Recordset15, membro Filter, slot +C0h, invkind PropertyPut, DISPID `00000406`.
+- `004953CC`: IID Recordset15, membro EOF, slot +50h, propriedade, DISPID `000003EE`.
 
 **Interpretação:** nesse caminho, fSQL produz uma expressão de filtro `Data = {data}` que é atribuída à propriedade Filter de um Recordset existente. Não é uma chamada Connection.Execute e não é uma atribuição Recordset.Source/Open nesse callsite.
 
