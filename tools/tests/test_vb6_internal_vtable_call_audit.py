@@ -12,7 +12,7 @@ class InternalVtableCallAuditTests(unittest.TestCase):
     def test_probe_block_and_simple_argument_shapes(self):
         disassembly = """\
 00400000: b8 10 00 00 00        mov eax,0x10
-00400005: e8 86 00 00 00        call 0x400090
+00400005: e8 86 00 00 00        call 0x40c690
 0040000a: 8b d4                 mov edx,esp
 0040000c: 89 02                 mov DWORD PTR [edx],eax
 0040000e: 89 4a 04              mov DWORD PTR [edx+0x4],ecx
