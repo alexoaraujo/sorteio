@@ -20,6 +20,15 @@ except ModuleNotFoundError:  # direct script execution from the tools/ directory
 
 
 EXPECTED_EXPORTS = {
+    "__vbaChkstk": {
+        "ordinal": 182,
+        "rva": 0x0F576A,
+        "prologue": bytes.fromhex("51 57 50 3D 00 10 00 00"),
+        "epilogue_offset": 0x54,
+        "epilogue": bytes.fromhex("5F 59 C3"),
+        "callee_cleanup": 0,
+        "epilogue_text": "pop edi; pop ecx; ret",
+    },
     "__vbaObjSet": {
         "ordinal": 349,
         "rva": 0x0D9A69,
