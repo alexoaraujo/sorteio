@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-31  
 **Branch de trabalho:** `reconstruction/vb6-source-parser-20261230`  
-**Referência estrutural:** `docs/audits/AUD-242-RECONSTRUCAO-DESCRIPTOR-REGISTRO-FORM-SORTEIORANDOMICO-20261228.md`  
+**Referência estrutural:** branch `docs/aud-242-form-descriptor-20261228`, arquivo `docs/audits/AUD-242-RECONSTRUCAO-DESCRIPTOR-REGISTRO-FORM-SORTEIORANDOMICO-20261228.md`  
 **Escopo:** análise estática dos exports `__vbaVarCat` e `__vbaLateIdCallLd`, seus epílogos e a responsabilidade pela limpeza dos argumentos x86.
 
 ## 1. Integridade e fontes
@@ -10,7 +10,7 @@
 | Artefato | Evidência |
 |---|---|
 | Runtime | `Sorteio/MSVBVM60.DLL`, 1.386.496 bytes |
-| Git blob do runtime | `794c35890febf980e4d86402a72bb58d83139110` |\n| SHA-256 do runtime (calculado no runner) | `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e` |
+| Git blob do runtime | `794c35890febf980e4d86402a72bb58d83139110` |\n| SHA-256 do runtime (calculado no runner) | `3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e` |\n| `Sorteio.exe` — SHA-256 verificado no runner | `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3` |\n| Comparação AUD-242 | SHA-256 de `Sorteio.exe` coincide integralmente com a referência AUD-242 |
 | Arquitetura | PE32 / x86 |
 | ImageBase | `0x66000000` |
 | Export directory RVA | `0x23000` |
@@ -94,7 +94,7 @@ Foi adicionada `tools/vb6_runtime_helper_abi_audit.py`. A ferramenta:
 
 Testes unitários em `tools/tests/test_vb6_runtime_helper_abi_audit.py` cobrem contagens, classificação caller/callee, os dois tamanhos de limpeza e rejeição de dados inconsistentes. O workflow valida também os mnemônicos `RET 0x0C` e `RET` com `objdump`, independentemente das assinaturas de bytes verificadas pelo script.
 
-**Status de execução:** os arquivos e a validação CI foram preparados nesta alteração. O resultado do GitHub Actions só será declarado após a execução real do workflow associado ao commit.
+**Status de execução:** a execução `53043798903` concluiu com sucesso, incluindo compilação C#, suíte completa de testes de `tools`, parser TypeLib, import/export PE, integridade dos dois binários originais e disassembly dos epílogos. Uma execução subsequente para o commit de documentação está em andamento; não há falha pendente na execução concluída.
 
 ## 6. Limites, segurança e decisão
 
