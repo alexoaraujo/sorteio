@@ -46,9 +46,17 @@ A leitura das tabelas de membros nas três interfaces produziu:
 
 Os nomes, DISPIDs e invkind são extraídos das tabelas TypeInfo das interfaces identificadas pelos IIDs acima. Os offsets são offsets de vtable declarados no TypeLib, não offsets de campo de objeto VB6.
 
-## DataWidgets — limite específico
+## DataWidgets — correção de cVars e propriedades dispatch
 
-O TypeInfo `_DSSDBCombo` foi identificado no blob `ssdw3bo.ocx`, IID `4A4AA698-3E6F-11D2-822F-00104B9E07A1`, com 35 funções declaradas e 35 registros percorridos. Entretanto, a extração experimental de nomes de membros dessa interface produziu strings inválidas/desalinhadas. Por isso, nenhum membro ou DISPID de `_DSSDBCombo` é declarado como extraído nesta auditoria. Os candidatos `Value` (DISPID `0x2E`) e `Text` (DISPID `0xFFFFFDFB`) continuam apoiados somente pelo inventário DataWidgets/COM_DISPIDS já citado em AUD-778, sem nova confirmação independente nesta etapa.
+O TypeInfo `_DSSDBCombo` foi identificado no blob `ssdw3bo.ocx`, IID `4A4AA698-3E6F-11D2-822F-00104B9E07A1`. A inspeção do cabeçalho revelou `cFuncs=35` e `cVars=85`. O primeiro parser calculava a tabela de offsets de nomes usando somente `cFuncs`, deslocando-a em `85*4=340` bytes. O parser foi corrigido para posicionar os nomes depois de todos os MEMBERIDs de funções e variáveis e agora percorre os registros variáveis de 20 bytes ou mais.
+
+A reextração independente por bytes confirmou:
+- 35/35 registros de função;
+- 85/85 registros de variável;
+- `Text`: DISPID `0xFFFFFDFB`, VARKIND 3 (`VAR_DISPATCH`), datatype inline `0x80080008`;
+- `Value`: DISPID `0x2E`, VARKIND 3 (`VAR_DISPATCH`), datatype inline `0x800C000C`.
+
+Isso corrobora de forma independente os membros `Value` e `Text` citados em AUD-778. O tipo codificado foi preservado no relatório como VARTYPE bruto; não se infere comportamento de runtime a partir dele.
 
 ## Literal em 0041961C — correção de interpretação
 
@@ -67,16 +75,16 @@ A matriz de controles e classes permanece conforme AUD-777; nenhuma das 15 chama
 - Recursos MSFT PE: **4/4 encontrados**.
 - TypeInfo interfaces True DBInput: **3/3 identificadas por IID**.
 - Membros Value/Text em TDBNumber/Date/Time: **12 registros extraídos e contagens de função coincidentes**.
-- TypeInfo `_DSSDBCombo`: **identificado; nomes de membros pendentes por desalinhamento da extração**.
+- TypeInfo `_DSSDBCombo`: **35/35 funções e 85/85 variáveis percorridas; Value/Text extraídos após correção de cVars**.
 - Literal `0041961C`: **identificado como máscara BSTR `dd/mm/yyyy`, não nome de membro**.
 - Testes do parser Python e suíte: **pendentes**, não executados.
 - Correlação definitiva dos 15 late-bound callsites: **pendente**.
 
 ## Próxima etapa
 
-1. Corrigir o parser para distinguir segmentos/offsets de nomes e FUNCDESC de interfaces dual/dispatch, cobrindo o caso DataWidgets.
-2. Criar fixtures sintéticas independentes para TypeInfo e FUNCDESC, incluindo interfaces dispatch e dual.
+1. Criar fixtures sintéticas independentes para TypeInfo, FUNCDESC e VARDESC, incluindo interfaces dispatch e dual.
+2. Executar os testes Python e a suíte completa quando o ambiente remoto estiver disponível.
 3. Extrair argumentos e BSTR de nome de membro nos 15 callsites a partir dos bytes do executável e do listing, sem supor `Value`.
-4. Reexecutar os testes quando o ambiente remoto estiver disponível e atualizar a matriz AUD-777.
+4. Atualizar a matriz AUD-777 somente após correlação explícita de cada receptor e chamada.
 
 Nenhum binário foi executado ou carregado; nenhum controle COM foi instanciado; nenhum banco foi acessado; nenhum merge foi realizado.
