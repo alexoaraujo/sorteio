@@ -509,7 +509,11 @@ jobs:
           python tools/vb6_stack_trace_audit.py \
             --imports "$RUNNER_TEMP/pe-import-inventory/imports.json" \
             --listing "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-cmdProcessar.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-cmdVisualizar.asm" \
             --listing "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-Proc_10_16.asm" \
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-Proc_10_17.asm" \
             --out-csv "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.csv" \
             --out-json "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.json"
           python - "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.csv" "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.json" <<'PY'
@@ -519,6 +523,9 @@ jobs:
           report = json.loads(json_path.read_text(encoding="utf-8"))
           found = {va for proc in report["procedures"] for va in proc["target_callsites_found"]}
           assert found == {"00494017", "00494440", "0049A4EF"}, found
+          assert len(report["procedures"]) == 6, report["procedures"]
+          found_vtable = {va for proc in report["procedures"] for va in proc["vtable_callsites_found"]}
+          assert found_vtable == {"00493E1A","00493E50","00493EC8","00493EFC","00493FE1","0049440A","0049501E","004964CF","0049714A","0049A4B9","0049DD40","0049E8A5","0049E90B"}, found_vtable
           by_va = {row["va"]: row for row in rows}
           for va in ("00493FA1", "004943CA", "0049A482"):
               assert by_va[va]["helper_or_iat"] == "__vbaChkstk_thunk"
@@ -529,7 +536,10 @@ jobs:
           for va in ("00494017", "00494440", "0049A4EF"):
               assert by_va[va]["helper_or_iat"] == "__vbaLateIdCallLd"
           assert all(proc["unresolved_calls_in_listing"] > 0 for proc in report["procedures"])
-          print("AUD-829 trace generated:", len(rows), "records; three stack probes and three unresolved vtable calls confirmed")
+          for helper, cleanup in {"__vbaLateIdStAd":0,"__vbaLateIdSt":24,"__vbaFreeObj":0}.items():
+              helper_rows = [row for row in rows if row["helper_or_iat"] == helper]
+              assert helper_rows and all(int(row["esp_delta_bytes"]) == cleanup for row in helper_rows), (helper, helper_rows[:3])
+          print("AUD-834 linear ESP trace generated:", len(rows), "records across six procedures; 13 vtable calls and eight helper ABI effects validated")
           PY
 
       - name: Validate committed AUD-829 call-chain CSV
