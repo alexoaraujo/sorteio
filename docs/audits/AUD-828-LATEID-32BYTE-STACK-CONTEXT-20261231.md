@@ -1,0 +1,71 @@
+# AUD-828 — Contexto de pilha dos callsites LateId com ajuste de 32 bytes
+
+**Data:** 2026-12-31  
+**Branch:** `reconstruction/vb6-source-parser-20261230`  
+**Base:** AUD-827 — epílogos de `__vbaVarCat` e `__vbaLateIdCallLd`  
+**Comparação:** branch `docs/aud-242-form-descriptor-20261228`; o SHA-256 do executável atual coincide com o valor registrado em AUD-242.
+
+## 1. Objetivo
+
+Determinar se os três `ADD ESP, 0x20` que aparecem imediatamente após chamadas a `__vbaLateIdCallLd` representam oito argumentos exclusivos desse helper ou se refletem uma sequência de chamadas e valores de pilha pendentes.
+
+## 2. Exports auxiliares identificados
+
+O inventário de imports do executável identifica os seguintes IATs:
+
+| IAT no Sorteio.exe | Helper | Ordinal | Export VA | Epílogo verificado | Limpeza pelo callee |
+|---|---|---:|---:|---|---:|
+| `0x004011C4` | `__vbaCastObjVar` | 179 | `0x660D9BF3` | `RET 0x08` em `0x660D9C1E` | 8 bytes |
+| `0x004010FC` | `__vbaObjSet` | 349 | `0x660D9A69` | `RET 0x08` em `0x660D9A7D` | 8 bytes |
+| `0x004011D4` | `__vbaLateIdCallLd` | 283 | `0x66108B65` | `RET` em `0x66108B83` | 0 bytes |
+
+A desmontagem foi realizada sobre `Sorteio/MSVBVM60.DLL` como PE32 x86, sem carregar ou executar a DLL.
+
+## 3. Sequências observadas
+
+Os três callsites apresentam a mesma estrutura geral:
+
+1. existe um ajuste anterior `ADD ESP, 0x10`;
+2. ocorre uma chamada a `__vbaCastObjVar`;
+3. ocorre uma chamada a `__vbaObjSet`;
+4. ocorre a chamada a `__vbaLateIdCallLd`;
+5. imediatamente depois, o caller executa `ADD ESP, 0x20`.
+
+| Callsite LateId | Ajuste anterior | CastObjVar | ObjSet | LateId | Ajuste posterior |
+|---|---|---|---|---|---|
+| `00494017` | `00493FFD` | `00494001` | `0049400C` | `00494017` | `0049401D: ADD ESP,20h` |
+| `00494440` | `00494426` | `0049442A` | `00494435` | `00494440` | `00494446: ADD ESP,20h` |
+| `0049A4EF` | `0049A4D5` | `0049A4D9` | `0049A4E4` | `0049A4EF` | `0049A4F5: ADD ESP,20h` |
+
+Cada janela ampliada contém cinco instruções `PUSH` explícitas (20 bytes) entre o ajuste anterior e o ajuste posterior. As duas chamadas auxiliares anteriores ao LateId possuem epílogos `RET 0x08`, totalizando 16 bytes de limpeza pelo callee; o LateId termina em `RET` simples.
+
+## 4. Resultado aritmético limitado à janela visível
+
+Para cada uma das três janelas:
+- pushes explícitos: 5 × 4 = **20 bytes**;
+- limpeza pelo callee em `__vbaCastObjVar`: **8 bytes**;
+- limpeza pelo callee em `__vbaObjSet`: **8 bytes**;
+- limpeza pelo callee em `__vbaLateIdCallLd`: **0 bytes**;
+- saldo líquido visível antes do ajuste final: **4 bytes**;
+- ajuste do caller após LateId: **32 bytes**.
+
+O ajuste final de 32 bytes excede em 28 bytes o saldo líquido calculado somente com as instruções visíveis nessa janela. Além disso, `__vbaCastObjVar` executa `RET 0x08`, embora só exista um `PUSH` explícito entre o ajuste anterior e essa chamada. Logo, pelo menos um DWORD já estava pendente na pilha antes do início da janela considerada.
+
+**Conclusão:** os 32 bytes não podem ser interpretados como prova de oito argumentos fornecidos exclusivamente a `__vbaLateIdCallLd`. A instrução de ajuste posterior abrange estado de pilha pré-existente ou argumentos preparados fora da janela. A divisão exata exige rastrear a sequência desde um ponto conhecido de equilíbrio da pilha e considerar todas as chamadas intermediárias.
+
+## 5. Artefato auditável
+
+`AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.csv` registra, por callsite, os endereços dos pushes, as chamadas aos três helpers, os endereços dos epílogos, os bytes limpos por cada callee e o saldo aritmético limitado à janela visível.
+
+## 6. Pendências
+
+1. Estender a desmontagem para trás até um ponto de equilíbrio conhecido da pilha em cada função chamadora.
+2. Inventariar todas as chamadas intermediárias e suas convenções de limpeza.
+3. Confirmar se os slots adicionais lidos por `__vbaLateIdCallLd` representam argumentos variádicos, valores ocultos ou estruturas de temporários.
+4. Não converter o ajuste de 32 bytes em contagem de parâmetros sem evidência de toda a cadeia.
+
+## Segurança e integridade
+
+Somente leitura de bytes PE, tabelas de import/export e desmontagem estática. Nenhuma execução do aplicativo, carregamento de DLL, invocação COM/ActiveX, alteração de registro ou modificação dos binários originais.
+
+**Status AUD-828:** evidência suficiente para rejeitar a interpretação simplista de “oito argumentos do LateId”; saldo completo da pilha dos três chamadores permanece pendente.
