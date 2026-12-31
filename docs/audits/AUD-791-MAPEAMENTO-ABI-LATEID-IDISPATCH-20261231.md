@@ -118,3 +118,8 @@ A rotina inicializa os quatro DWORDs e deriva o primeiro e o terceiro de seus pa
 ## Conclusão
 
 A cadeia LateId agora tem uma correspondência ABI explícita até os parâmetros de `IDispatch::Invoke`. O helper usa `IID_NULL`, obtém o LCID de uma rotina auxiliar e passa `wFlags=3`, combinação METHOD | PROPERTYGET. Isso explica por que o helper, isoladamente, não comprova um getter puro. O DISPID e os argumentos reais ainda precisam ser extraídos de cada callsite de `cmdProcessar`.
+
+
+## Aditivo de confirmação parcial — AUD-797
+
+A reconstrução da pilha dos 15 callsites confirmou que o terceiro argumento do wrapper `__vbaLateIdCallLd` é o DISPID: o wrapper o encaminha como segundo argumento de `66107922`, e esta rotina empilha `[ebp+0c]` como segundo argumento de `660D8DBC / IDispatch::Invoke`. O literal `3` permanece `wFlags = DISPATCH_METHOD | DISPATCH_PROPERTYGET`. Os DISPIDs dos 15 callsites foram correlacionados com os TypeLibs em AUD-797. A montagem completa de todos os campos de DISPPARAMS e a identidade exata do objeto receptor continuam a ser investigadas; não promover os campos locais a semântica sem rastrear o helper `660E42A2`.
