@@ -90,6 +90,8 @@ A varredura dos quatro OCX originais encontrou 930 membros TypeLib e **nenhum** 
 
 O inventário completo de candidatos e os contextos de 12 instruções antes/depois foram gerados no artefato CI `18363269583` (workflow `53047588248`). A CI posterior valida a origem comum `[EBP+0x8]` e a ausência do offset nas TypeLibs.
 
+**Escopo ampliado posteriormente:** a contagem de quatro TypeLibs/930 membros acima era a primeira verificação limitada. A AUD-830 examinou 31 candidatos COM do repositório, parseou 16 recursos MSFT, extraiu dois recursos SLTG e comparou 37 campos `vtblpos`; não encontrou `0x038C` nos registros decodificados. O TypeLib SLTG do GTDate32 tem 39 TypeInfos, mas não emite `vtblpos`, mantendo essa ressalva. Consulte [AUD-830](https://github.com/alexoaraujo/sorteio/blob/reconstruction/vb6-source-parser-20261230/docs/audits/AUD-830-INVENTARIO-TYPELIB-COM-20261231.md).
+
 ## 5. Correção da hipótese aritmética anterior
 
 A hipótese anterior \`28 + 4 = 32\` foi retirada como explicação do ajuste final. É verdade que três pushes anteriores ao probe representam 12 bytes e que o probe solicita uma reserva de 16 bytes. Isso identifica 28 bytes de contexto criado nessa sequência, mas **não prova que os 28 bytes permaneçam pendentes até o ADD ESP final**.
