@@ -40,6 +40,7 @@ O fallback MSFT do runtime VB6 foi decodificado separadamente: \`MSVBVM60.DLL\`,
 
 - \`decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv\`: manifesto dos 31 candidatos, tamanhos, status e SHA-256.
 - \`decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-SLTG-VTABLE-RECORDS-20261231.csv\`: 37 registros \`vtblpos\` extraídos de \`OLEPRO32.DLL\`.
+- \`decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-MSVBVM60-VTABLE-SUMMARY-20261231.csv\`: resumo versionado dos 238 campos \`VtableOffset\` do segundo recurso MSFT de \`MSVBVM60.DLL\`; o detalhamento integral está no CSV do artefato Actions.
 - \`tools/vb6_typelib_inventory.py\`: suporte a varredura ampla, classificação de recursos sem TypeLib e extração SLTG.
 - \`tools/vb6_sltg_typelib_audit.py\`: decodificação estrutural SLTG e fallback MSFT com winedump e inventário dos offsets.
 - Testes em \`tools/tests/test_vb6_typelib_inventory.py\` e \`tools/tests/test_vb6_sltg_typelib_audit.py\`.
