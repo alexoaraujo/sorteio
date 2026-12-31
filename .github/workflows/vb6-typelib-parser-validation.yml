@@ -27,6 +27,7 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-832-VTABLE-38C-ARGUMENT-FRAMES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-833-ADJACENT-HELPER-ABI-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-834-ESP-SIX-PROCEDURE-SUMMARY-20261231.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-835-CFG-PROCEDURE-SUMMARY-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-SLTG-VTABLE-RECORDS-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-MSVBVM60-VTABLE-SUMMARY-20261231.csv'
@@ -585,6 +586,40 @@ jobs:
           assert helper_counts.get("__vbaLateIdStAd", 0) == 4, helper_counts
           assert helper_counts.get("__vbaFreeObj", 0) == 61, helper_counts
           print("AUD-835 CFG summary:", report["summary"], "helpers:", helper_counts)
+          PY
+
+      - name: Verify committed AUD-835 CFG procedure summary
+        run: |
+          set -euo pipefail
+          python - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-835-CFG-PROCEDURE-SUMMARY-20261231.csv" "$RUNNER_TEMP/runtime-helper-abi/AUD-835-CFG-STACK-20261231.json" <<'PY'
+          import csv, json, pathlib, sys
+          ledger = list(csv.DictReader(pathlib.Path(sys.argv[1]).open(newline="", encoding="utf-8")))
+          report = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
+          procedures = {item["procedure_file"]: item for item in report["procedures"]}
+          assert len(ledger) == 6 and len(procedures) == 6
+          columns = {
+              "basic_blocks":"basic_block_count",
+              "edges":"edge_count",
+              "join_blocks":"join_block_count",
+              "loop_backedges":"loop_backedge_count",
+              "reachable_blocks":"reachable_block_count",
+              "unreachable_blocks":"unreachable_block_count",
+              "stack_conflict_blocks":"stack_state_conflict_block_count",
+              "unknown_callsites":"unknown_callsite_count",
+          }
+          for row in ledger:
+              item = procedures[row["listing_file"]]
+              for csv_key, json_key in columns.items():
+                  assert int(row[csv_key]) == item[json_key], (row,json_key,item[json_key])
+              assert int(row["vtable_calls"]) == len(item["vtable_callsites"])
+          totals = report["summary"]
+          assert sum(int(row["basic_blocks"]) for row in ledger) == totals["basic_blocks"]
+          assert sum(int(row["edges"]) for row in ledger) == totals["edges"]
+          assert sum(int(row["join_blocks"]) for row in ledger) == totals["join_blocks"]
+          assert sum(int(row["loop_backedges"]) for row in ledger) == totals["loop_backedges"]
+          assert sum(int(row["stack_conflict_blocks"]) for row in ledger) == totals["stack_state_conflict_blocks"]
+          assert sum(int(row["unknown_callsites"]) for row in ledger) == totals["unknown_callsites"]
+          print("AUD-835 committed CFG summary matches generated block-level JSON")
           PY
 
       - name: Verify committed AUD-834 six-procedure ESP summary
