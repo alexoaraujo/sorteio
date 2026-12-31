@@ -50,7 +50,7 @@ O prefixo mostra que o wrapper monta argumentos e empilha o literal `3` antes de
 O CSV `COM_LATEID_CORRELACAO_V2.csv` classifica:
 
 - Quatro controles True DBInput de data/hora: `ITDBDate.Value` e `ITDBTime.Value`, DISPIDs candidatos `0x0`, com invkind candidatos 2 e 4.
-- Cinco controles numéricos mais um segundo acesso a txtVl_Cartela: `ITDBNumber.Value`, DISPID candidato `0x0`, com invkind candidatos 2 e 4.
+- Oito callsites em controles numéricos (incluindo dois acessos distintos a txtVl_Cartela): `ITDBNumber.Value`, DISPID candidato `0x0`, com invkind candidatos 2 e 4.
 - Três acessos a `SSOleDBCombo`: `_DSSDBCombo.Value`, DISPID candidato `0x2E`.
 - O campo `txtIntervalo`: `ITDBNumber.Value`, DISPID candidato `0x0`.
 
