@@ -7,7 +7,7 @@ def fixture():
     struct.pack_into("<HHIIIHH",b,0x84,0x14c,0,0,0,0,0xE0,0x102)
     o=0x98; struct.pack_into("<H",b,o,0x10b); struct.pack_into("<I",b,o+28,0x400000)
     struct.pack_into("<I",b,o+92,16); struct.pack_into("<II",b,o+96+8,0x300,40)
-    struct.pack_into("<IIIII",b,0x300,0x340,0,0,0x320,0x360)
+    struct.pack_into("<IIIII",b,0x300,0x350,0,0,0x330,0x370)
     b[0x330:0x33D]=b"KERNEL32.dll\0"
     struct.pack_into("<II",b,0x350,0x390,0)
     struct.pack_into("<II",b,0x370,0x390,0)
