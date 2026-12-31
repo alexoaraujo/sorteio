@@ -107,9 +107,9 @@ jobs:
       - name: Disassemble adjacent runtime helpers in 32-byte LateId sequences (static)
         run: |
           set -euo pipefail
-          objdump -D -Mintel --start-address=0x660D9A69 --stop-address=0x660D9B69 Sorteio/MSVBVM60.DLL \\
+          objdump -D -Mintel --start-address=0x660D9A69 --stop-address=0x660D9B69 Sorteio/MSVBVM60.DLL \
             > "$RUNNER_TEMP/runtime-helper-abi/vba-objset.asm"
-          objdump -D -Mintel --start-address=0x660D9BF3 --stop-address=0x660D9CF3 Sorteio/MSVBVM60.DLL \\
+          objdump -D -Mintel --start-address=0x660D9BF3 --stop-address=0x660D9CF3 Sorteio/MSVBVM60.DLL \
             > "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
           grep -qi '660d9a69' "$RUNNER_TEMP/runtime-helper-abi/vba-objset.asm"
           grep -qi '660d9bf3' "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
