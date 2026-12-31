@@ -5,12 +5,12 @@ callsite_va,control,dispid,first_consumer_va,first_consumer_iat_or_target,first_
 00494F87,txtHr_Fim,0x0000,00494F98,0040126C,__vbaVarCat,concatenates pVarResult with prior string/local chain,confirmed
 004950B0,cboTipoRodada,0x002E,004950C5,00401080,__vbaVarCmpNe,variant not-equal comparison,confirmed
 004950EF,txtVl_Cartela,0x0000,00495107,004012F0,__vbaVarCmpEq,variant equality comparison,confirmed
-00495852,txtVl_Cartela,0x0000,00495862,0040C690,internal routine,16-byte local/variant copy pattern; helper identity pending,partial
-00495954,txtVl_Serie,0x0000,00495964,0040C690,internal routine,16-byte local/variant copy pattern; helper identity pending,partial
-00495A56,txtVl_Linha,0x0000,00495A66,0040C690,internal routine,16-byte local/variant copy pattern; helper identity pending,partial
-00495B58,txtVl_Bingo,0x0000,00495B68,0040C690,internal routine,16-byte local/variant copy pattern; helper identity pending,partial
-00495C5A,txtQt_BolaMaxima,0x0000,00495C6A,0040C690,internal routine,16-byte local/variant copy pattern; helper identity pending,partial
-00495D5C,cboTipoSerie,0x002E,00495D6C,0040C690,internal routine,16-byte local/variant copy pattern; helper identity pending,partial
-00495E5E,txtQt_CartJogador,0x0000,00495E6E,0040C690,internal routine,16-byte local/variant copy pattern; helper identity pending,partial
-00495F60,cboTipoRodada,0x002E,00495F70,0040C690,internal routine,16-byte local/variant copy pattern; helper identity pending,partial
+00495852,txtVl_Cartela,0x0000,00495862,0040C690,MSVBVM60.DLL!__vbaChkstk,stack probe then 16-byte VARIANT copy into stack temporary,confirmed
+00495954,txtVl_Serie,0x0000,00495964,0040C690,MSVBVM60.DLL!__vbaChkstk,stack probe then 16-byte VARIANT copy into stack temporary,confirmed
+00495A56,txtVl_Linha,0x0000,00495A66,0040C690,MSVBVM60.DLL!__vbaChkstk,stack probe then 16-byte VARIANT copy into stack temporary,confirmed
+00495B58,txtVl_Bingo,0x0000,00495B68,0040C690,MSVBVM60.DLL!__vbaChkstk,stack probe then 16-byte VARIANT copy into stack temporary,confirmed
+00495C5A,txtQt_BolaMaxima,0x0000,00495C6A,0040C690,MSVBVM60.DLL!__vbaChkstk,stack probe then 16-byte VARIANT copy into stack temporary,confirmed
+00495D5C,cboTipoSerie,0x002E,00495D6C,0040C690,MSVBVM60.DLL!__vbaChkstk,stack probe then 16-byte VARIANT copy into stack temporary,confirmed
+00495E5E,txtQt_CartJogador,0x0000,00495E6E,0040C690,MSVBVM60.DLL!__vbaChkstk,stack probe then 16-byte VARIANT copy into stack temporary,confirmed
+00495F60,cboTipoRodada,0x002E,00495F70,0040C690,MSVBVM60.DLL!__vbaChkstk,stack probe then 16-byte VARIANT copy into stack temporary,confirmed
 00496304,txtIntervalo,0x0000,0049632B,004012D4,__vbaR8Var,Variant-to-R8 conversion,confirmed
