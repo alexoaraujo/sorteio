@@ -38,6 +38,10 @@ on:
       - 'Sorteio/tidate6.ocx'
       - 'Sorteio/titime6.ocx'
       - 'Sorteio/ssdw3bo.ocx'
+      - 'Sorteio/*.DLL'
+      - 'Sorteio/*.dll'
+      - 'Sorteio/*.ocx'
+      - 'Sorteio/*.OCX'
 
 permissions:
   contents: read
@@ -410,6 +414,62 @@ jobs:
           print("vtable 0x38C candidates:", len(vtable_rows), "; no matching parsed OCX TypeLib member")
           PY
 
+      - name: Scan every repository OCX and DLL for MSFT TypeLib metadata
+        run: |
+          set -euo pipefail
+          mapfile -t candidates < <(find Sorteio -maxdepth 1 -type f \( -iname '*.dll' -o -iname '*.ocx' \) | sort)
+          args=()
+          for file in "${candidates[@]}"; do
+            args+=(--binary "$(basename "$file")=$file")
+          done
+          python tools/vb6_typelib_inventory.py --skip-no-typelib "${args[@]}" --out "$RUNNER_TEMP/typelib-com-scan"
+          python - "$RUNNER_TEMP/typelib-com-scan" "${#candidates[@]}" <<'PY'
+          import csv, json, pathlib, sys
+          out = pathlib.Path(sys.argv[1])
+          candidate_count = int(sys.argv[2])
+          report = json.loads((out / "typelib-inventory.json").read_text(encoding="utf-8"))
+          parsed = report["binaries"]
+          skipped = report["skipped_binaries"]
+          assert report["candidate_binary_count"] == candidate_count
+          assert len(parsed) + len(skipped) == candidate_count
+          parsed_names = {item["binary_name"].lower() for item in parsed}
+          assert {"ssdw3bo.ocx", "tidate6.ocx", "tinumb6.ocx", "titime6.ocx"} <= parsed_names
+          matches = []
+          for binary in parsed:
+              for typeinfo in binary["typelib"]["typeinfos"]:
+                  for member in typeinfo.get("members", []):
+                      offset = member.get("vtable_offset")
+                      if offset is not None and int(str(offset), 0) == 0x38C:
+                          matches.append({
+                              "binary_name": binary["binary_name"],
+                              "typeinfo": typeinfo.get("name"),
+                              "iid": typeinfo.get("iid"),
+                              "member": member.get("name"),
+                              "memberid": member.get("memberid"),
+                              "dispid": member.get("dispid"),
+                              "vtable_offset": offset,
+                              "invkind": member.get("invkind_name"),
+                              "return_type": member.get("return_type"),
+                              "params": json.dumps(member.get("params", []), ensure_ascii=False),
+                          })
+          fields = ["binary_name","typeinfo","iid","member","memberid","dispid","vtable_offset","invkind","return_type","params"]
+          with (out / "vtable-38c-members.csv").open("w", newline="", encoding="utf-8") as stream:
+              writer = csv.DictWriter(stream, fieldnames=fields)
+              writer.writeheader()
+              writer.writerows(matches)
+          (out / "vtable-38c-summary.json").write_text(json.dumps({
+              "candidate_binary_count": candidate_count,
+              "parsed_msft_typelib_count": len(parsed),
+              "skipped_no_msft_typelib_count": len(skipped),
+              "vtable_offset_0x38c_member_count": len(matches),
+              "vtable_offset_0x38c_members": matches,
+              "parsed_binary_names": sorted(parsed_names),
+              "skipped_binaries": skipped,
+          }, indent=2) + "\n", encoding="utf-8")
+          print("COM binary candidates:", candidate_count, "MSFT TypeLibs:", len(parsed), "skipped:", len(skipped))
+          print("vtable_offset 0x38C TypeLib members:", len(matches))
+          PY
+
       - name: Upload parser inventory
         if: always()
         uses: actions/upload-artifact@v4
@@ -417,6 +477,7 @@ jobs:
           name: vb6-typelib-inventory-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/typelib-inventory/
+            ${{ runner.temp }}/typelib-com-scan/
             ${{ runner.temp }}/pe-import-inventory/
             ${{ runner.temp }}/pe-export-inventory/
             ${{ runner.temp }}/runtime-helper-abi/
