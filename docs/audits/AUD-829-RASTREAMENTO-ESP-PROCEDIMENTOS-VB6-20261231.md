@@ -102,6 +102,12 @@ Testes: \`tools/tests/test_vb6_stack_trace_audit.py\`.
 
 A CI gera ainda os artefatos detalhados \`AUD-829-ESP-STACK-TRACE-20261231.csv\` e \`AUD-829-ESP-STACK-TRACE-20261231.json\` no pacote do workflow.
 
+### 6.1. Validação CI e contagens do extrator
+
+A execução `53047229729` concluiu com sucesso e gerou o artefato `18363302195`. O CSV detalhado contém **589 registros** (419 do procedimento `cmdChecaInconsistencia` e 170 de `grd_UnknownEvent_14`). O JSON resume 11 probes e 78 chamadas sem ABI resolvida na listagem linear do primeiro procedimento, e 2 probes e 29 chamadas sem ABI resolvida no segundo. Esses números são contagens estáticas de toda a listagem, não contagens de chamadas em um caminho de execução.
+
+A execução `53047432827` aprovou a validação do CSV compacto versionado, incluindo os três probes, as três chamadas indiretas em `+0x38C` e a sequência de helpers por callsite. O teste unitário do extrator também passou. Os artefatos detalhados permanecem no pacote Actions por 30 dias.
+
 ## 7. Pendências objetivas
 
 1. Identificar a interface concreta apontada por \`[reg+0x38C]\` nos três procedimentos e obter seu contrato/epílogo por evidência estática.
