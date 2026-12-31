@@ -1,4 +1,4 @@
-name: VB6 TypeLib parser validation (retry 5)
+name: VB6 TypeLib parser validation (retry 6)
 
 on:
   workflow_dispatch:
