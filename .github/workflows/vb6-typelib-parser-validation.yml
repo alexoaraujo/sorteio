@@ -225,7 +225,7 @@ jobs:
           set -euo pipefail
           objdump -D -Mintel --start-address=0x00493D60 --stop-address=0x0049EC60 Sorteio/Sorteio.exe > "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-all-vtable-calls.asm"
           for address in 493e1a 493e50 493ec8 493efc 493fe1 49440a 49501e 4964cf 49714a 49a4b9 49dd40 49e90b; do
-            grep -Eiq "^\${address}:" "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-all-vtable-calls.asm"
+            grep -Fqi "$address:" "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-all-vtable-calls.asm"
           done
           grep -Eiq 'push[[:space:]]+0x8001000d' "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-all-vtable-calls.asm"
 
