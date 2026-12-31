@@ -41,11 +41,11 @@ def main() -> None:
             match = VTBLPOS.search(line)
             if not match:
                 continue
-            value = int(match.group(1), 16)
+            field_name = match.group(1).lower()\n            value = int(match.group(2), 16)
             item = {
                 "source": str(source),
                 "line_number": index + 1,
-                "vtblpos_hex": f"0x{value:X}",
+                "field_name": field_name,\n                "vtblpos_hex": f"0x{value:X}",
                 "is_0x38c": value == 0x38C,
                 "context": " | ".join(lines[max(0, index - 8):index + 1]),
             }
@@ -72,7 +72,7 @@ def main() -> None:
         "format": "wine-winedump-static-typelib-audit",
         "winedump": args.winedump,
         "inputs": outputs,
-        "total_vtblpos_records": sum(x["vtblpos_records"] for x in outputs),
+        "total_vtblpos_records": sum(x["vtblpos_records"] for x in outputs),\n        "total_vtable_offset_records": sum(x["vtable_offset_records"] for x in outputs),
         "total_offset_0x38c_matches": len(all_matches),
         "offset_0x38c_matches": all_matches,
         "limitations": [
@@ -83,7 +83,7 @@ def main() -> None:
     }
     records = [record for output in outputs for record in output["matches"]]
     with (args.out_dir / "sltg-vtblpos-records.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["source", "line_number", "vtblpos_hex", "is_0x38c", "context"])
+        writer = csv.DictWriter(stream, fieldnames=["source", "line_number", "field_name", "vtblpos_hex", "is_0x38c", "context"])
         writer.writeheader()
         writer.writerows(records)
     (args.out_dir / "sltg-vtable-audit.json").write_text(
@@ -92,7 +92,7 @@ def main() -> None:
     print(json.dumps({
         "inputs": len(outputs),
         "nonzero_exit_codes": sum(x["exit_code"] != 0 for x in outputs),
-        "vtblpos_records": result["total_vtblpos_records"],
+        "vtblpos_records": result["total_vtblpos_records"],\n        "vtable_offset_records": result["total_vtable_offset_records"],
         "offset_0x38c_matches": result["total_offset_0x38c_matches"],
     }, indent=2))
 
