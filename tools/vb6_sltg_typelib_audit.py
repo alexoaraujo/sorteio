@@ -2,6 +2,7 @@
 """Decode extracted SLTG TypeLib resources with Wine's static winedump parser."""
 from __future__ import annotations
 import argparse
+import csv
 import json
 import re
 import subprocess
@@ -51,11 +52,18 @@ def main() -> None:
             matches.append(item)
             if item["is_0x38c"]:
                 all_matches.append(item)
+        typeinfo_match = re.search(r"typeinfo count\s*=\s*(\d+)", completed.stdout, re.I)
+        typekinds = {}
+        for typekind_match in re.finditer(r"typekind\s*=\s*([0-9a-fA-F]+)h?", completed.stdout, re.I):
+            kind = int(typekind_match.group(1), 16)
+            typekinds[str(kind)] = typekinds.get(str(kind), 0) + 1
         outputs.append({
             "source": str(source),
             "exit_code": completed.returncode,
             "stdout_path": str(stdout_path),
             "stderr_path": str(stderr_path),
+            "typeinfo_count": int(typeinfo_match.group(1)) if typeinfo_match else None,
+            "typekind_counts": typekinds,
             "vtblpos_records": len(matches),
             "offset_0x38c_matches": sum(x["is_0x38c"] for x in matches),
             "matches": matches,
@@ -73,6 +81,11 @@ def main() -> None:
             "Nonzero parser exit codes are preserved for review; no heuristic fallback is applied.",
         ],
     }
+    records = [record for output in outputs for record in output["matches"]]
+    with (args.out_dir / "sltg-vtblpos-records.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=["source", "line_number", "vtblpos_hex", "is_0x38c", "context"])
+        writer.writeheader()
+        writer.writerows(records)
     (args.out_dir / "sltg-vtable-audit.json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8"
     )
