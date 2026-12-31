@@ -20,6 +20,7 @@ on:
       - 'tools/tests/test_vb6_stack_trace_audit.py'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-STACK-PROBE-COM-CALL-CHAIN-20261231.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv'
       - 'tools/tests/test_vb6_runtime_helper_abi_audit.py'
       - 'docs/audits/AUD-827-VB6-RUNTIME-HELPER-ABI-CLEANUP-20261231.md'
       - 'docs/audits/AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.md'
@@ -484,7 +485,8 @@ jobs:
           for item in parsed:
               manifest.append({"binary_name":item["binary_name"],"path":item["path"],"file_size":item["file_size"],"sha256":item["sha256"],"status":"parsed_msft","reason":"","extracted_sltg_path":""})
           for item in skipped:
-              manifest.append({"binary_name":item["binary_name"],"path":item["path"],"file_size":item.get("file_size",0),"sha256":item.get("sha256",""),"status":"skipped","reason":item["reason"],"extracted_sltg_path":item.get("extracted_path","")})
+              extracted = ("sltg-resources/" + pathlib.Path(item["extracted_path"]).name) if item.get("extracted_path") else ""
+              manifest.append({"binary_name":item["binary_name"],"path":item["path"],"file_size":item.get("file_size",0),"sha256":item.get("sha256",""),"status":"skipped","reason":item["reason"],"extracted_sltg_path":extracted})
           with (out / "candidate-binary-manifest.csv").open("w", newline="", encoding="utf-8") as stream:
               writer = csv.DictWriter(stream, fieldnames=["binary_name","path","file_size","sha256","status","reason","extracted_sltg_path"])
               writer.writeheader()
@@ -493,6 +495,23 @@ jobs:
           assert all(len(row["sha256"]) == 64 for row in manifest), manifest
           print("vtable_offset 0x38C TypeLib members:", len(matches))
           print("candidate hash manifest:", len(manifest), "entries")
+          PY
+
+      - name: Verify committed COM candidate SHA-256 manifest
+        run: |
+          set -euo pipefail
+          python - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-830-COM-TYPELIB-CANDIDATES-20261231.csv" "$RUNNER_TEMP/typelib-com-scan/candidate-binary-manifest.csv" <<'PY'
+          import csv, pathlib, sys
+          def read(path):
+              return {row["binary_name"].lower(): row for row in csv.DictReader(pathlib.Path(path).open(newline="", encoding="utf-8"))}
+          committed = read(sys.argv[1])
+          generated = read(sys.argv[2])
+          assert committed.keys() == generated.keys(), (committed.keys(), generated.keys())
+          fields = ("path","file_size","sha256","status","reason","extracted_sltg_path")
+          mismatches = {name: {field:(committed[name][field],generated[name][field]) for field in fields if committed[name][field] != generated[name][field]} for name in committed}
+          mismatches = {name: values for name,values in mismatches.items() if values}
+          assert not mismatches, mismatches
+          print("COM candidate SHA-256 manifest matches all", len(committed), "repository binaries")
           PY
 
       - name: Decode extracted SLTG TypeLib resources with winedump (static)
