@@ -79,7 +79,7 @@ Foi acrescentado:
 - `tools/README-vb6-pe-import-inventory.md`: uso, limites e salvaguardas.
 - `.github/workflows/vb6-typelib-parser-validation.yml`: inclui compilação, testes focados, suíte de ferramentas e validação das três IATs do executável em bytes-only.
 
-O workflow foi acionado durante esta alteração. Houve falhas iniciais nos testes da fixture sintética, causadas por uma tabela de descriptors sem terminador nulo e por uma asserção que confundia Git blob SHA-1 com SHA-256. Essas falhas foram corrigidas no código/teste/workflow; o resultado do run da revisão corrigida ainda precisa ser confirmado separadamente. Não declarar CI verde até verificar a conclusão do run mais recente.
+O workflow foi acionado durante esta alteração. Houve falhas iniciais nos testes da fixture sintética, causadas por uma tabela de descriptors sem terminador nulo e por uma asserção que confundia Git blob SHA-1 com SHA-256. As causas foram corrigidas e a revisão posterior passou.Validação GitHub Actions:- Run `52962428073`: completed/success, job `parser-tests` success, artifact `18327643622` (82.715 bytes).- Run `52962449876`: completed/success, job `parser-tests` success, artifact `18329355965` (82.715 bytes).- Testes focados do PE parser: 2/2 PASS.- Suíte completa `tools/tests`: 27/27 PASS.- Executável: 3/3 endereços IAT exigidos resolvidos; total de 237 imports; único descriptor `MSVBVM60.DLL`.- OCXs TypeLib: 4 binários; 223 TypeInfos; 930 funções; 988 variáveis; assertions de contagens declaradas/extraídas aprovadas.- Avisos não bloqueantes de dependências Node (`punycode`, `url.parse`) e migração de Node 20 para 24 nas actions; sem falhas no job final.
 
 ## 6. Próxima etapa — AUD-796
 
