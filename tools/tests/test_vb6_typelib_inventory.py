@@ -88,6 +88,17 @@ class TypeLibInventoryTests(unittest.TestCase):
         self.assertEqual(result["typeinfo_count"],0)
         self.assertEqual(result["typeinfos"],[])
 
+    def test_zero_length_segment_allows_sentinel_offset(self):
+        data=bytearray(0x58+15*16)
+        data[:4]=b"MSFT"
+        data[0x14:0x18]=(0x100).to_bytes(4,"little")
+        segbase=0x58
+        p=segbase+10*16
+        data[p:p+4]=(0xFFFFFFFF).to_bytes(4,"little")
+        data[p+4:p+8]=(0).to_bytes(4,"little")
+        result=parse_msft(bytes(data))
+        self.assertEqual(result["typeinfo_count"],0)
+
     def test_parse_typeinfo_with_function_and_variable_member_arrays(self):
         result=parse_msft(build_msft_typeinfo_with_function_and_variable())
         ti=result["typeinfos"][0]
