@@ -24,6 +24,11 @@ KNOWN_CLEANUP = {
     "__vbaFreeObj": (0, "MSVBVM60 export epilogue plain RET; receiver in ECX"),
 }
 TARGETS = {"00494017", "00494440", "0049A4EF"}
+VTABLE_TARGETS = {
+    "00493E1A", "00493E50", "00493EC8", "00493EFC",
+    "00493FE1", "0049440A", "0049501E", "004964CF",
+    "0049714A", "0049A4B9", "0049DD40", "0049E8A5", "0049E90B",
+}
 
 def parse_imm(text: str) -> int | None:
     match = IMM.search(text.strip())
@@ -43,6 +48,7 @@ def parse_listing(path: Path, iat: dict[int, str]) -> tuple[list[dict], dict]:
     stack_probe_calls = 0
     last_eax_imm = None
     seen_targets = set()
+    seen_vtable_targets = set()
     for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
         match = LINE.match(raw)
         if not match:
@@ -120,6 +126,8 @@ def parse_listing(path: Path, iat: dict[int, str]) -> tuple[list[dict], dict]:
                 cumulative += effect
             if va in TARGETS:
                 seen_targets.add(va)
+            if va in VTABLE_TARGETS and kind == "call":
+                seen_vtable_targets.add(va)
             rows.append({
                 "procedure_file": path.name,
                 "va": va,
@@ -139,6 +147,8 @@ def parse_listing(path: Path, iat: dict[int, str]) -> tuple[list[dict], dict]:
         "record_count": len(rows),
         "target_callsites_found": sorted(seen_targets),
         "target_callsites_missing_in_this_procedure": sorted(TARGETS - seen_targets),
+        "vtable_callsites_found": sorted(seen_vtable_targets),
+        "vtable_callsites_missing_in_this_procedure": sorted(VTABLE_TARGETS - seen_vtable_targets),
         "unresolved_calls_in_listing": unknown_calls,
         "stack_probe_calls": stack_probe_calls,
         "linear_known_delta_bytes_at_end_not_runtime_ESP": cumulative,
@@ -168,6 +178,10 @@ def main() -> None:
     missing = sorted(TARGETS - found)
     if missing:
         raise SystemExit(f"required AUD-828 target callsite missing from all listings: {missing}")
+    found_vtable = {va for summary in summaries for va in summary["vtable_callsites_found"]}
+    missing_vtable = sorted(VTABLE_TARGETS - found_vtable)
+    if missing_vtable:
+        raise SystemExit(f"required AUD-831 vtable callsite missing from all listings: {missing_vtable}")
     args.out_csv.parent.mkdir(parents=True, exist_ok=True)
     with args.out_csv.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(all_rows[0]))
