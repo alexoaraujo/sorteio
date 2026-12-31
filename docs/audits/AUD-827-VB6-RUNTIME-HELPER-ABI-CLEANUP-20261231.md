@@ -94,7 +94,7 @@ Foi adicionada `tools/vb6_runtime_helper_abi_audit.py`. A ferramenta:
 
 Testes unitários em `tools/tests/test_vb6_runtime_helper_abi_audit.py` cobrem contagens, classificação caller/callee, os dois tamanhos de limpeza e rejeição de dados inconsistentes. O workflow valida também os mnemônicos `RET 0x0C` e `RET` com `objdump`, independentemente das assinaturas de bytes verificadas pelo script.
 
-**Status de execução:** a execução `53044674625` concluiu com sucesso no commit `2074d4914cb60e361772b0803f15d3579adcdcc7`. Foram aprovados compilação C#, suíte completa de testes de `tools`, parser TypeLib, auditoria de 73 callsites, integridade SHA-256 dos dois binários originais, exports/epílogos dos cinco helpers e desmontagem das três janelas e dos dois procedimentos chamadores.
+**Status de execução:** a execução `53045559563` concluiu com sucesso no commit `c3684c92b8f5ebbc307a661c53750003521d3f85`. Foram aprovados compilação C#, suíte completa de testes de `tools`, parser TypeLib, auditoria de 73 callsites, integridade SHA-256 dos dois binários originais, exports/epílogos dos cinco helpers (incluindo a alocação EAX-sized de `__vbaChkstk`) e desmontagem das três janelas e dos dois procedimentos chamadores.
 
 ## 6. Limites, segurança e decisão
 
