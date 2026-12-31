@@ -13,6 +13,8 @@ on:
       - 'tools/vb6_pe_export_inventory.py'
       - 'tools/vb6_runtime_helper_abi_audit.py'
       - 'tools/vb6_stack_trace_audit.py'
+      - 'tools/vb6_cfg_stack_audit.py'
+      - 'tools/tests/test_vb6_cfg_stack_audit.py'
       - 'tools/vb6_vtable_callsite_audit.py'
       - 'tools/vb6_sltg_typelib_audit.py'
       - 'tools/vb6_internal_vtable_call_audit.py'
@@ -84,6 +86,8 @@ jobs:
           python -m py_compile tools/vb6_vtable_callsite_audit.py
           python -m py_compile tools/vb6_sltg_typelib_audit.py
           python -m py_compile tools/vb6_internal_vtable_call_audit.py
+          python -m py_compile tools/vb6_cfg_stack_audit.py
+          python -m py_compile tools/tests/test_vb6_cfg_stack_audit.py
           python -m py_compile tools/tests/test_vb6_internal_vtable_call_audit.py
           python -m py_compile tools/tests/test_vb6_sltg_typelib_audit.py
           python -m py_compile tools/tests/test_vb6_vtable_callsite_audit.py
