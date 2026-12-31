@@ -186,3 +186,33 @@ Ramos relevantes confirmados na desmontagem:
 Os três nomes OLEAUT32 foram conferidos no inventário de imports da própria DLL: `VariantClear` em IAT RVA 6624 (`0x19E0`), `SysFreeString` em 6632 (`0x19E8`) e `SafeArrayDestroy` em 6728 (`0x1A48`). Isso confirma a identidade dos alvos IAT sem execução do runtime.
 
 Este mapeamento descreve somente os ramos concretos identificados. Não substitui a especificação completa de `VariantClear`, não cobre todas as combinações de VARTYPE/flags e não atribui um nome de export público ao helper interno `0x660FEA4C`.
+
+
+## 10. Automação reprodutível da resolução de exports
+
+Foi acrescentado ao repositório um parser PE de exports, exclusivamente estático:
+
+- `tools/vb6_pe_export_inventory.py`: lê DOS/COFF/Optional Header, seções, Export Directory, arrays de funções/nomes/ordinais, converte RVA em offset raw, calcula VA e identifica forwarders.
+- `tools/tests/test_vb6_pe_export_inventory.py`: cobre export nomeado direto, ordinal derivado, forwarder, PE inválido e índice ordinal fora dos limites.
+- Workflow atualizado: `.github/workflows/vb6-typelib-parser-validation.yml`, incluindo compilação, testes focados e leitura da DLL original.
+
+A validação automatizada da DLL exige tamanho 1.386.496 bytes, ImageBase `0x66000000`, Export Directory RVA `0x23000` e os pares exatos:
+
+- `__vbaFreeObj`: ordinal 129, RVA `0x0D9A27`, VA `0x660D9A27`, sem forwarder.
+- `__vbaFreeVarList`: ordinal 245, RVA `0x1072A2`, VA `0x661072A2`, sem forwarder.
+
+### GitHub Actions
+
+- Run ID: `53001492901` (run number 34).
+- Commit do workflow executado: `15fb421fd4b18c60db42c9c8d5ca2872eda54c76`.
+- Resultado final: `completed / success`.
+- Parser/test modules: compilação Python concluída.
+- Testes focados PE import: concluídos com sucesso.
+- Testes focados PE export: concluídos com sucesso.
+- Validação da export directory da DLL original: concluída com sucesso.
+- Testes Python de contratos de controle: concluídos com sucesso.
+- Build C# .NET 8: concluído com sucesso.
+- Testes TypeLib focados e suíte completa `tools/tests`: concluídos com sucesso.
+- Parser de imports do executável, desmontagem PE dirigida e inventário dos quatro OCXs: concluídos com sucesso.
+
+A execução é análise de bytes em ambiente GitHub Actions. Não equivale a executar o aplicativo VB6, carregar a DLL, ativar COM ou validar comportamento em runtime.
