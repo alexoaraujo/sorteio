@@ -484,9 +484,14 @@ jobs:
           skipped = report["skipped_binaries"]
           assert report["candidate_binary_count"] == candidate_count
           assert len(parsed) + len(skipped) == candidate_count
-          parsed_names = {item["binary_name"].lower() for item in parsed}
+          parsed_by_container = {}
+          for item in parsed:
+              parsed_by_container.setdefault(item["container_name"], []).append(item)
+          parsed_names = {name.lower() for name in parsed_by_container}
           assert {"ssdw3bo.ocx", "tidate6.ocx", "tinumb6.ocx", "titime6.ocx"} <= parsed_names
-          assert all(item["resource"]["msft_resource_count"] == 1 and item["resource"]["sltg_resource_count"] == 0 for item in parsed)
+          assert len(parsed_by_container) == 16, parsed_by_container.keys()
+          assert all(len(items) == items[0]["resource"]["msft_resource_count"] for items in parsed_by_container.values())
+          assert all(item["resource"]["sltg_resource_count"] == 0 for item in parsed)
           sltg_resources = report.get("sltg_resources", [])
           assert len(sltg_resources) == 2 and all(item["resource"]["sltg_resource_count"] == 1 and item["resource"]["msft_resource_count"] == 0 for item in sltg_resources)
           matches = []
@@ -513,7 +518,7 @@ jobs:
               writer.writeheader()
               writer.writerows(matches)
           unsupported_sltg = [item for item in skipped if "unsupported SLTG" in item["reason"]]
-          no_msft = [item for item in skipped if item["reason"] == "no MSFT TypeLib resource"]
+          no_msft = [item for item in skipped if item["reason"] == "no MSFT/SLTG TypeLib resource"]
           (out / "vtable-38c-summary.json").write_text(json.dumps({
               "candidate_binary_count": candidate_count,
               "parsed_msft_typelib_count": len(parsed),
@@ -527,8 +532,13 @@ jobs:
           }, indent=2) + "\n", encoding="utf-8")
           print("COM binary candidates:", candidate_count, "MSFT TypeLibs:", len(parsed), "no MSFT:", len(no_msft), "unsupported SLTG:", len(unsupported_sltg))
           manifest = []
-          for item in parsed:
-              manifest.append({"binary_name":item["binary_name"],"path":item["path"],"file_size":item["file_size"],"sha256":item["sha256"],"status":"parsed_msft","reason":"","extracted_sltg_path":""})
+          sltg_by_container = {}
+          for item in sltg_resources:
+              sltg_by_container.setdefault(item["binary_name"], []).append(item)
+          for container_name, items in parsed_by_container.items():
+              item = items[0]
+              extracted = ("sltg-resources/" + pathlib.Path(sltg_by_container[container_name][0]["extracted_path"]).name) if container_name in sltg_by_container else ""
+              manifest.append({"binary_name":container_name,"path":item["path"],"file_size":item["file_size"],"sha256":item["sha256"],"status":"parsed_msft","reason":"","extracted_sltg_path":extracted})
           for item in skipped:
               extracted = ("sltg-resources/" + pathlib.Path(item["extracted_path"]).name) if item.get("extracted_path") else ""
               manifest.append({"binary_name":item["binary_name"],"path":item["path"],"file_size":item.get("file_size",0),"sha256":item.get("sha256",""),"status":"skipped","reason":item["reason"],"extracted_sltg_path":extracted})
