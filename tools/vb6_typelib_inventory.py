@@ -108,6 +108,20 @@ def decode_type(raw: int, tdesc: bytes) -> str:
     if vt==27: return f"SAFEARRAY({VT.get(inner,hex(inner))})"
     return f"{VT.get(vt,hex(vt))}; union=0x{union:04X}; inner={inner}"
 
+def parse_var_record(data: bytes, offset: int, tdesc: bytes) -> dict:
+    checked_slice(data,offset,20,"MSFT_VarRecord")
+    info=u32(data,offset); length=info&0xffff
+    if length<20: raise ValueError(f"MSFT_VarRecord com tamanho inválido: {length}")
+    checked_slice(data,offset,length,"MSFT_VarRecord")
+    datatype=i32(data,offset+4); var_flags=u32(data,offset+8)
+    varkind=struct.unpack_from("<h",data,offset+12)[0]
+    vardesc_size=struct.unpack_from("<h",data,offset+14)[0]
+    offs_value=i32(data,offset+16)
+    return {"datatype":decode_type(datatype,tdesc),
+        "raw_datatype":f"0x{datatype & 0xFFFFFFFF:08X}","flags":var_flags,
+        "varkind":varkind,"vardesc_size":vardesc_size,
+        "offs_value":offs_value,"record_size":length}
+
 def member_name_table_offset(mem: int, block_size: int, function_count: int, variable_count: int) -> int:
     """Offset of the name-offset array after all function and variable MEMBERIDs."""
     return mem + 4 + block_size + (function_count + variable_count) * 4
@@ -166,18 +180,10 @@ def parse_msft(data: bytes) -> dict:
             parsed_vars=[]
             for vi in range(min(nvars,4096)):
                 if p+20>len(data): break
-                info=u32(data,p); length=info&0xffff
-                if length<20 or p+length>len(data): break
-                datatype=i32(data,p+4); var_flags=u32(data,p+8)
-                varkind=struct.unpack_from("<h",data,p+12)[0]
-                vardesc_size=struct.unpack_from("<h",data,p+14)[0]
-                offs_value=i32(data,p+16)
-                parsed_vars.append({"datatype":decode_type(datatype,dseg),
-                    "raw_datatype":f"0x{datatype & 0xFFFFFFFF:08X}",
-                    "flags":var_flags,"varkind":varkind,
-                    "vardesc_size":vardesc_size,"offs_value":offs_value,
-                    "record_size":length})
-                p+=length
+                try: var_record=parse_var_record(data,p,dseg)
+                except ValueError: break
+                parsed_vars.append(var_record)
+                p+=var_record["record_size"]
             mstart=mem+4+block; nstart=member_name_table_offset(mem,block,nfunc,nvars)
             for fi,m in enumerate(parsed):
                 if mstart+fi*4+4>len(data) or nstart+fi*4+4>len(data): break
