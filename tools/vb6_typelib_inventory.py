@@ -47,7 +47,7 @@ def rva_to_offset(rva: int, sections: list[dict]) -> int | None:
             if delta < s["raw_size"]: return s["raw"]+delta
     return None
 
-def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
+def extract_typelib_resources(pe: bytes) -> tuple[list, list, dict]:
     if len(pe)<0x40 or pe[:2]!=b"MZ": raise ValueError("DOS/PE header ausente")
     peoff=u32(pe,0x3c)
     checked_slice(pe,peoff,24,"PE header")
@@ -58,7 +58,8 @@ def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
     elif magic==0x20b: dd=opt+112
     else: raise ValueError(f"Optional Header desconhecido: 0x{magic:04X}")
     rrva=u32(pe,dd+16); rsize=u32(pe,dd+20)
-    if rrva == 0 or rsize == 0: raise ValueError("recurso MSFT TypeLib não encontrado")
+    base={"resource_rva":rrva,"resource_directory_size":rsize}
+    if rrva == 0 or rsize == 0: return [],[],base
     st=opt+opt_size; sections=[]
     for i in range(nsec):
         o=st+i*40; checked_slice(pe,o,40,"section header")
@@ -89,20 +90,21 @@ def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
                     if blob.startswith(b"MSFT"): found.append((blob,[name],off,size))
                     elif blob.startswith(b"SLTG"): unsupported.append((blob,[name],off,size))
     walk(root)
+    found.sort(key=lambda x:(x[2],x[3]))
+    unsupported.sort(key=lambda x:(x[2],x[3]))
+    base.update({"msft_resource_count":len(found),"sltg_resource_count":len(unsupported)})
+    return found,unsupported,base
+
+
+def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
+    found,unsupported,base=extract_typelib_resources(pe)
     if not found:
         if unsupported:
             blob,path,off,size=unsupported[0]
-            raise UnsupportedTypelibFormat("SLTG",blob,{"resource_path":path,"file_offset":off,"size":size,
-                "resource_rva":rrva,"resource_directory_size":rsize,"msft_resource_count":len(found),
-                "sltg_resource_count":len(unsupported)})
+            raise UnsupportedTypelibFormat("SLTG",blob,{**base,"resource_path":path,"file_offset":off,"size":size})
         raise ValueError("recurso MSFT TypeLib não encontrado")
-    if len(found)>1:
-        # Deterministic selection; retain ambiguity in metadata.
-        found.sort(key=lambda x:(x[2],x[3]))
     blob,path,off,size=found[0]
-    return blob,{"resource_path":path,"file_offset":off,"size":size,
-                 "resource_rva":rrva,"resource_directory_size":rsize,
-                 "msft_resource_count":len(found),"sltg_resource_count":len(unsupported)}
+    return blob,{**base,"resource_path":path,"file_offset":off,"size":size}
 
 def read_name(segment: bytes, off: int):
     if off<0 or off+12>len(segment): return None
