@@ -32,7 +32,21 @@ class EventCandidateAuditTests(unittest.TestCase):
             [r["lexical_class"] for r in result["records"]],
             ["unknown_event_placeholder", "event_like_name", "non_event_or_procedure_name"],
         )
+        self.assertEqual(result["workflow49_name_candidate_count"], 2)
+        self.assertEqual(result["workflow49_name_candidate_forms"], {"frmA": 2})
         self.assertTrue(any("not proof of event dispatch" in x for x in result["limitations"]))
+
+    def test_workflow49_predicate_is_exact_and_narrow(self):
+        names = [
+            "cmdOK_UnknownEvent_9", "cmdOK_Click", "Form_Load", "Form_Unload",
+            "tmrClock_Timer", "txtValue_Change", "txtValue_KeyPress",
+            "grd_DblClick", "Form_Activate", "grd_HeadClick", "cbo_CloseUp",
+            "txtValue_LostFocus", "Form_Initialize",
+        ]
+        self.assertEqual(
+            [name for name in names if MODULE.WORKFLOW49_EVENT_NAME.search(name)],
+            names[:8],
+        )
 
     def test_listing_literal_is_candidate_not_dispatch_proof(self):
         rows = [{"form": "frmA", "index": "0", "slot_candidate": "000006F8",
@@ -61,6 +75,7 @@ class EventCandidateAuditTests(unittest.TestCase):
             result = MODULE.audit(path)
         self.assertEqual(result["native_jmp_rows"], 0)
         self.assertEqual(result["records"], [])
+        self.assertEqual(result["workflow49_name_candidate_count"], 0)
 
 
 if __name__ == "__main__":
