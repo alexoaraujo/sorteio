@@ -28,6 +28,9 @@ EXPECTED_EXPORTS = {
         "epilogue": bytes.fromhex("5F 59 C3"),
         "callee_cleanup": 0,
         "epilogue_text": "pop edi; pop ecx; ret",
+        "stack_adjust_offset": 0x28,
+        "stack_adjust": bytes.fromhex("8D 61 F0"),
+        "stack_adjust_text": "lea esp, [ecx-0x10] (EAX-sized stack allocation)",
     },
     "__vbaObjSet": {
         "ordinal": 349,
@@ -110,6 +113,10 @@ def inspect_exports(data: bytes) -> dict:
             raise AuditError(f"entry-byte signature mismatch for {name}")
         if data[epilogue:epilogue + len(expected["epilogue"])] != expected["epilogue"]:
             raise AuditError(f"epilogue-byte signature mismatch for {name}")
+        if "stack_adjust_offset" in expected:
+            adjust = start + expected["stack_adjust_offset"]
+            if data[adjust:adjust + len(expected["stack_adjust"])] != expected["stack_adjust"]:
+                raise AuditError(f"stack-adjustment byte signature mismatch for {name}")
         result[name] = {
             "ordinal": item["ordinal"],
             "rva": item["function_rva"],
@@ -119,6 +126,7 @@ def inspect_exports(data: bytes) -> dict:
             "epilogue_hex": expected["epilogue"].hex(" ").upper(),
             "epilogue": expected["epilogue_text"],
             "callee_cleanup_bytes": expected["callee_cleanup"],
+            "stack_adjustment": expected.get("stack_adjust_text"),
         }
     return {
         "binary_size": len(data),
