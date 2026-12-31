@@ -94,8 +94,16 @@ class AdoInventoryTests(unittest.TestCase):
              get_ado_member("Recordset15", "Open").argument_count),
             (0xA0, 5),
         )
-        self.assertEqual(get_ado_member("Recordset15", "Filter").slot, 0xC0)
-        self.assertEqual(get_ado_member("Recordset15", "EOF").slot, 0x50)
+        self.assertEqual(
+            (get_ado_member("Recordset15", "Filter").slot,
+             get_ado_member("Recordset15", "Filter").dispid),
+            (0xC0, 0x0406),
+        )
+        self.assertEqual(
+            (get_ado_member("Recordset15", "EOF").slot,
+             get_ado_member("Recordset15", "EOF").dispid),
+            (0x50, 0x03EE),
+        )
         with self.assertRaises(KeyError):
             get_ado_member("Connection15", "Open")
 
