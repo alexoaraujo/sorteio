@@ -536,7 +536,7 @@ jobs:
               "parsed_binary_names": sorted(parsed_names),
               "skipped_binaries": skipped,
           }, indent=2) + "\n", encoding="utf-8")
-          print("COM binary candidates:", candidate_count, "MSFT TypeLibs:", len(parsed), "no MSFT:", len(no_msft), "unsupported SLTG:", len(unsupported_sltg))
+          print("COM binary candidates:", candidate_count, "parsed MSFT resources:", len(parsed), "unparsed MSFT:", len(unsupported_msft), "no TypeLib resource:", len(no_msft), "unsupported SLTG:", len(unsupported_sltg))
           manifest = []
           sltg_by_container = {}
           for item in sltg_resources:
@@ -605,7 +605,8 @@ jobs:
           assert by_name["OLEPRO32.DLL.sltg"]["vtblpos_records"] == 37
           assert by_name["gtdate32.ocx.sltg"]["typeinfo_count"] == 39
           assert by_name["gtdate32.ocx.sltg"]["vtblpos_records"] == 0
-          print("SLTG resources decoded:", len(report["inputs"]), "vtblpos records:", report["total_vtblpos_records"], "0x38C matches:", report["total_offset_0x38c_matches"])
+          assert "MSVBVM60.DLL-MSFT-2.msft" in by_name
+          print("TypeLib resources decoded:", len(report["inputs"]), "vtblpos records:", report["total_vtblpos_records"], "0x38C matches:", report["total_offset_0x38c_matches"])
           PY
 
       - name: Verify committed SLTG vtblpos ledger
