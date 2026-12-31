@@ -1,5 +1,5 @@
 import unittest
-from tools.vb6_typelib_inventory import parse_msft, decode_type, extract_msft_resource
+from tools.vb6_typelib_inventory import parse_msft, decode_type, extract_msft_resource, member_name_table_offset
 
 class TypeLibInventoryTests(unittest.TestCase):
     def test_rejects_non_msft(self):
@@ -22,6 +22,9 @@ class TypeLibInventoryTests(unittest.TestCase):
         result=parse_msft(bytes(data))
         self.assertEqual(result["typeinfo_count"],0)
         self.assertEqual(result["typeinfos"],[])
+
+    def test_member_name_table_accounts_for_functions_and_variables(self):
+        self.assertEqual(member_name_table_offset(100, 200, 35, 85), 744)
 
     def test_decode_intrinsic_vartype(self):
         self.assertEqual(decode_type(0x80000003,b""),"I4")
