@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 from collections import Counter
@@ -24,7 +25,7 @@ EVENT_SUFFIX = re.compile(
 
 def audit(path: Path) -> dict:
     raw = path.read_bytes()
-    rows = list(csv.DictReader(raw.decode("utf-8-sig").splitlines()))
+    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
     native = [r for r in rows if r.get("kind") == "native_jmp"]
     classified = []
     for row in native:
