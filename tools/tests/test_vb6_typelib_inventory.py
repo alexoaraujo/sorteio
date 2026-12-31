@@ -1,4 +1,9 @@
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 from tools.vb6_typelib_inventory import parse_msft, decode_type, extract_msft_resource, member_name_table_offset, parse_var_record
 
 def build_msft_typeinfo_with_function_and_variable():
@@ -145,6 +150,35 @@ class TypeLibInventoryTests(unittest.TestCase):
         data[0x98:0x9A]=(0x10B).to_bytes(2,"little")
         with self.assertRaisesRegex(ValueError, "recurso MSFT TypeLib não encontrado"):
             extract_msft_resource(bytes(data))
+
+    def test_batch_cli_skips_pe_without_typelib_and_parses_raw_msft_tlb(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            pe=bytearray(0x200)
+            pe[:2]=b"MZ"
+            pe[0x3c:0x40]=(0x80).to_bytes(4,"little")
+            pe[0x80:0x84]=bytes.fromhex("50 45 00 00")
+            pe[0x86:0x88]=(1).to_bytes(2,"little")
+            pe[0x94:0x96]=(0xE0).to_bytes(2,"little")
+            pe[0x98:0x9A]=(0x10B).to_bytes(2,"little")
+            pe_path=root/"no-typelib.dll"
+            pe_path.write_bytes(pe)
+            tlb=bytearray(0x54+15*16)
+            tlb[:4]=b"MSFT"
+            tlb_path=root/"standalone.tlb"
+            tlb_path.write_bytes(tlb)
+            output=root/"out"
+            script=Path(__file__).resolve().parents[1]/"vb6_typelib_inventory.py"
+            subprocess.run([
+                sys.executable,str(script),
+                "--binary",f"no-typelib={pe_path}",
+                "--typelib",f"standalone={tlb_path}",
+                "--skip-no-typelib","--out",str(output),
+            ],check=True,capture_output=True,text=True)
+            report=json.loads((output/"typelib-inventory.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["candidate_binary_count"],2)
+            self.assertEqual([x["binary_name"] for x in report["binaries"]],["standalone"])
+            self.assertEqual([x["binary_name"] for x in report["skipped_binaries"]],["no-typelib"])
 
 if __name__=="__main__":
     unittest.main()
