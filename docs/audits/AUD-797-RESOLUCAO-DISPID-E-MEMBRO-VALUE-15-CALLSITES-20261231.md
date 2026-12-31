@@ -147,3 +147,13 @@ A coincidência com `_DSSDBCombo.Value` (DISPID `0x2E`) e com os três TypeLibs 
 ## Conclusão
 
 A correlação agora é 15/15: os callsites LateId invocam o membro `Value`; os 12 controles TDB usam DISPID 0 e os três combos usam DISPID 0x2E. O nome Value é corroborado pelos TypeLibs originais e o DISPID é passado diretamente ao segundo argumento de `IDispatch::Invoke`. O runtime usa `wFlags=3`, preservado sem simplificação indevida.
+
+
+## 9. Integração nos modelos C# e Python
+
+A matriz confirmada foi incorporada aos projetos de reconstrução sem ativar COM:
+
+- C#: `reconstruction/sorteio_csharp/Sorteio.Frame4D0750/Interop/Vb6ControlValueContracts.cs`, catálogo imutável dos 15 callsites com slot, TypeLib, IID, DISPID, membro e flags runtime.
+- Python: `reconstruction/sorteio_python/src/sorteio_frame_4d0750/control_value_contracts.py`, dataclass imutável, lookup por VA e validação da cardinalidade/distribuição dos DISPIDs.
+- Testes Python: `reconstruction/sorteio_python/tests/test_control_value_contracts.py`, cobertura dos 15 VAs, 3 combos com DISPID 0x2E, 12 TDB com DISPID 0 e rejeição de VA desconhecida.
+- Workflow passou a compilar/testar os novos contratos Python e a construir o projeto C# em .NET 8. O resultado desse run de integração precisa ser lido antes de declarar build/test verde.
