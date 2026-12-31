@@ -61,7 +61,7 @@ def extract_msft_resource(pe: bytes) -> tuple[bytes,dict]:
     found=[]; visited=set()
     def resource_name(raw):
         if not raw&0x80000000: return raw&0xffff
-        p=root+(raw&0x7fffffff); n=u16(checked_slice(pe,p,2,"resource name"))
+        p=root+(raw&0x7fffffff); n=u16(checked_slice(pe,p,2,"resource name"),0)
         return checked_slice(pe,p+2,n*2,"resource name").decode("utf-16le","replace")
     def walk(directory,depth=0):
         if depth>8 or directory in visited: return
