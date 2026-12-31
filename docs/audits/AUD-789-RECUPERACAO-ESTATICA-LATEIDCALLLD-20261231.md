@@ -11,9 +11,9 @@ Avançar AUD-788 por meio da desmontagem histórica da MSVBVM60.DLL, recuperando
 - Run histórico: `49289183316`.
 - Artifact ID: `16752856066`, nome `recovery-MSVBVM60-DLL-disassembly`.
 - Arquivo interno: `capstone.asm`.
-- SHA-256 do arquivo de desmontagem, conforme manifesto histórico: `20b4e31829e102b8034219799e8adfb708fb1a37f0cc228cb7c5ae26b636eab2`.
-- Tamanho do arquivo no manifesto: 12,130,230 bytes.
-- SHA-256 do ZIP obtido nesta análise: `20b4e31829e102b8034219799e8adfb708fb1a37f0cc228cb7c5ae26b636eab2`? **Não**: o hash acima corresponde ao payload `capstone.asm`; o hash do ZIP foi calculado separadamente e deve ser distinguido do hash do payload.
+- SHA-256 do artefato ZIP, conferido localmente e coincidente com o manifesto histórico: `20b4e31829e102b8034219799e8adfb708fb1a37f0cc228cb7c5ae26b636eab2`.
+- Tamanho do artefato no manifesto: 12,130,230 bytes.
+- O ZIP contém `capstone.asm` (12,838,690 bytes) e `objdump.asm` (39,086,952 bytes), além de inventários auxiliares.
 - ZIP baixado do artifact e inspecionado sem executar/carregar qualquer binário. O conteúdo textual foi extraído com leitura de arquivo compactado.
 
 ## 1. Wrapper em 66108B65
@@ -38,7 +38,7 @@ Trecho do disassembly:
 66108B83  C3                 ret
 ```
 
-**Conclusão estrutural:** o wrapper monta cinco argumentos explícitos para a chamada interna, na ordem de pushes observada: parâmetro original em `[ebp+08]`, parâmetro em `[ebp+14]`, endereço local `[ebp+18]`, literal `3`, parâmetro em `[ebp+10]` e parâmetro em `[ebp+0c]`. São seis valores empilhados; não se atribui semântica COM individual a eles nesta etapa. O wrapper retorna o valor de `[ebp+08]` em EAX e executa `ret` sem limpeza explícita de argumentos.
+**Conclusão estrutural:** o wrapper monta seis valores para a chamada interna, na ordem de pushes observada: parâmetro original em `[ebp+08]`, parâmetro em `[ebp+14]`, endereço local `[ebp+18]`, literal `3`, parâmetro em `[ebp+10]` e parâmetro em `[ebp+0c]`. São seis valores empilhados; não se atribui semântica COM individual a eles nesta etapa. O wrapper retorna o valor de `[ebp+08]` em EAX e executa `ret` sem limpeza explícita de argumentos.
 
 ## 2. Rotina interna em 66107922
 
