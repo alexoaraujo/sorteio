@@ -250,14 +250,15 @@ def main():
             sltg_path=args.out/"sltg-resources"/(name+".sltg")
             sltg_path.parent.mkdir(parents=True,exist_ok=True)
             sltg_path.write_bytes(exc.payload)
+            digest=__import__("hashlib").sha256(raw).hexdigest()
             sltg_resources.append({"binary_name":name,"source_path":str(path),"extracted_path":str(sltg_path),
-                "format":exc.format_name,"resource":exc.metadata})
-            skipped.append({"binary_name":name,"path":str(path),"reason":"unsupported SLTG TypeLib format",
-                "extracted_path":str(sltg_path)})
+                "file_size":len(raw),"sha256":digest,"format":exc.format_name,"resource":exc.metadata})
+            skipped.append({"binary_name":name,"path":str(path),"file_size":len(raw),"sha256":digest,
+                "reason":"unsupported SLTG TypeLib format","extracted_path":str(sltg_path)})
             continue
         except ValueError as exc:
             if args.skip_no_typelib and str(exc) == "recurso MSFT TypeLib não encontrado":
-                skipped.append({"binary_name":name,"path":str(path),"reason":"no MSFT TypeLib resource"})
+                skipped.append({"binary_name":name,"path":str(path),"file_size":len(raw),"sha256":__import__("hashlib").sha256(raw).hexdigest(),"reason":"no MSFT TypeLib resource"})
                 continue
             raise
         parsed=parse_msft(tlb)
@@ -273,14 +274,15 @@ def main():
             sltg_path=args.out/"sltg-resources"/(name+".sltg")
             sltg_path.parent.mkdir(parents=True,exist_ok=True)
             sltg_path.write_bytes(raw)
+            digest=__import__("hashlib").sha256(raw).hexdigest()
             sltg_resources.append({"binary_name":name,"source_path":str(path),"extracted_path":str(sltg_path),
-                "format":"SLTG","resource":{"format":"raw standalone SLTG TypeLib"}})
-            skipped.append({"binary_name":name,"path":str(path),"reason":"unsupported SLTG TypeLib format",
-                "extracted_path":str(sltg_path)})
+                "file_size":len(raw),"sha256":digest,"format":"SLTG","resource":{"format":"raw standalone SLTG TypeLib"}})
+            skipped.append({"binary_name":name,"path":str(path),"file_size":len(raw),"sha256":digest,
+                "reason":"unsupported SLTG TypeLib format","extracted_path":str(sltg_path)})
             continue
         if not raw.startswith(b"MSFT"):
             if args.skip_no_typelib:
-                skipped.append({"binary_name":name,"path":str(path),"reason":"raw TypeLib is not MSFT format"})
+                skipped.append({"binary_name":name,"path":str(path),"file_size":len(raw),"sha256":__import__("hashlib").sha256(raw).hexdigest(),"reason":"raw TypeLib is not MSFT format"})
                 continue
             raise ValueError(f"{name}: TypeLib avulsa não está no formato MSFT")
         parsed=parse_msft(raw)
