@@ -251,7 +251,8 @@ def main():
                         "variable_count_declared":ti.get("variable_count_declared"),
                         "variable_count_parsed":ti.get("variable_count_parsed")})
     print(json.dumps({"binaries":len(reports),"typeinfos":sum(x["typelib"]["typeinfo_count"] for x in reports),
-        "members":sum(len(t.get("members",[])) for x in reports for t in x["typelib"]["typeinfos"]),
+        "functions":sum(len(t.get("members",[])) for x in reports for t in x["typelib"]["typeinfos"]),
+        "variables":sum(len(t.get("variables",[])) for x in reports for t in x["typelib"]["typeinfos"]),
         "output":str(args.out)},ensure_ascii=False))
 
 if __name__=="__main__": main()
