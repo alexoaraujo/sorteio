@@ -169,3 +169,20 @@ O alvo chamado pelo loop começa com bytes `56 8B F1 66 8B 0E 66 83 F9 08 ...`: 
 ### Conclusão atualizada
 
 A ABI de lista está agora confirmada no nível físico: `count, ptr1, ptr2, ...`, com ponteiros de VARIANT e limpeza de pilha pelo caller. Isso fecha a interpretação do callsite com dois temporários sem extrapolar o comportamento interno de cada VARTYPE.
+
+
+## 9. Addendum — ramificações observadas no helper de limpeza VARIANT (0x660FEA4C)
+
+O helper chamado por `__vbaFreeVarList` recebe em ECX o endereço do VARIANT. O início observado é `push esi; mov esi,ecx; mov cx,[esi]; cmp cx,8`. Para VARTYPE abaixo de 8, o fluxo simples zera o DWORD inicial da estrutura e retorna. Para tipos iguais ou superiores a 8, segue para `0x6610395E`, que testa flags e despacha por tipo.
+
+Ramos relevantes confirmados na desmontagem:
+
+- Flag BYREF (bit `0x4000`, testada em CH com máscara `0x40`): segue para o caminho de limpeza do descritor sem liberar o recurso apontado. A descrição aqui limita-se ao ramo observado; não presume semântica de todos os casos BYREF compostos.
+- VARTYPE 8 (BSTR): lê o ponteiro em `[esi+8]`, chama OLEAUT32 `SysFreeString` pelo IAT `0x660019E8` (RVA IAT `0x19E8`) e zera o DWORD inicial.
+- VARTYPE 9 (interface): lê o ponteiro em `[esi+8]`, chama o método vtable `+8` (Release) e zera o DWORD inicial.
+- Flag ARRAY (bit `0x2000`, testada em CH com máscara `0x20`): o ramo acessa o SAFEARRAY, ajusta uma flag no descritor e chama OLEAUT32 `SafeArrayDestroy` pelo IAT `0x66001A48` (RVA IAT `0x1A48`), depois zera o DWORD inicial.
+- Outros tipos gerenciados caem no caminho que chama OLEAUT32 `VariantClear` pelo IAT `0x660019E0` (RVA IAT `0x19E0`).
+
+Os três nomes OLEAUT32 foram conferidos no inventário de imports da própria DLL: `VariantClear` em IAT RVA 6624 (`0x19E0`), `SysFreeString` em 6632 (`0x19E8`) e `SafeArrayDestroy` em 6728 (`0x1A48`). Isso confirma a identidade dos alvos IAT sem execução do runtime.
+
+Este mapeamento descreve somente os ramos concretos identificados. Não substitui a especificação completa de `VariantClear`, não cobre todas as combinações de VARTYPE/flags e não atribui um nome de export público ao helper interno `0x660FEA4C`.
