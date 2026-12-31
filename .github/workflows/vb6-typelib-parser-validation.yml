@@ -572,7 +572,7 @@ jobs:
           committed = read(sys.argv[1])
           generated = read(sys.argv[2])
           assert committed.keys() == generated.keys(), (committed.keys(), generated.keys())
-          fields = ("path","file_size","sha256","status","reason","extracted_sltg_path")
+          fields = ("path","file_size","sha256","status","reason","extracted_sltg_path","extracted_unsupported_msft_path")
           mismatches = {name: {field:(committed[name][field],generated[name][field]) for field in fields if committed[name][field] != generated[name][field]} for name in committed}
           mismatches = {name: values for name,values in mismatches.items() if values}
           assert not mismatches, mismatches
