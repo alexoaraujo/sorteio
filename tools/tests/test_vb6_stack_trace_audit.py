@@ -50,6 +50,7 @@ class StackTraceAuditTests(unittest.TestCase):
             self.assertEqual(by_va["00490033"]["esp_delta_bytes"], 24)
             self.assertEqual(by_va["00490039"]["esp_delta_bytes"], 0)
             self.assertEqual(summary["stack_probe_calls"], 1)
+            self.assertEqual(summary["first_stack_probe_eax"], 0x10)
             self.assertEqual(summary["unresolved_calls_in_listing"], 1)
 
 
