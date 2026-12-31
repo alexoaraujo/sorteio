@@ -136,3 +136,16 @@ O workflow foi ampliado para executar GNU objdump em bytes-only no intervalo `00
 A IAT `0040116C` é `MSVBVM60.DLL!__vbaChkstk`. ZIP do artifact `18328847591`, SHA-256 `c2322e77af7f8d5205352cf19f50f0cdd1c7a62d0db3cedd5bb812b4e80fb1e5`. O primeiro thunk confirma diretamente a identidade do alvo `0040C690`.
 
 Run GitHub Actions `52964135522`: completed/success. Python control-value tests 4/4 PASS; C# .NET 8 Build succeeded; PE tests 2/2 PASS; TypeLib focused 10/10 PASS; suite `tools/tests` 27/27 PASS; 237 imports; 4 OCXs, 223 TypeInfos, 930 funções, 988 variáveis. O primeiro run com o objdump window amplo falhou apenas no filtro de texto do VA; o intervalo foi alinhado no entrypoint e o run seguinte confirmou o thunk e passou.
+
+
+## 10. IAT __vbaChkstk e CI integrada final
+
+A IAT `0040116C` foi adicionada ao contrato de imports como `MSVBVM60.DLL!__vbaChkstk`, usada pelo thunk `0040C690`. O workflow agora valida também esse quarto endereço.
+
+Run GitHub Actions `52964262502`, commit `3e2fe4e7201a000db9249fae0549af763fc0134f`: completed/success, job `parser-tests` success.
+- IATs validadas: `004010FC=__vbaObjSet`, `004011D4=__vbaLateIdCallLd`, `0040126C=__vbaVarCat`, `0040116C=__vbaChkstk`.
+- Total imports: 237.
+- Python control-value: 4/4 PASS; PE parser: 2/2 PASS; TypeLib parser: 10/10 PASS; suite `tools/tests`: 27/27 PASS.
+- C# .NET 8: Build succeeded.
+- OCXs: 4 binários, 223 TypeInfos, 930 funções, 988 variáveis.
+- Artifact ID `18328034497`, 83.078 bytes.
