@@ -139,7 +139,7 @@ class TypeLibInventoryTests(unittest.TestCase):
         data=bytearray(0x200)
         data[:2]=b"MZ"
         data[0x3c:0x40]=(0x80).to_bytes(4,"little")
-        data[0x80:0x84]=b"PE\\0\\0"
+        data[0x80:0x84]=bytes.fromhex("50 45 00 00")
         data[0x86:0x88]=(1).to_bytes(2,"little")
         data[0x94:0x96]=(0xE0).to_bytes(2,"little")
         data[0x98:0x9A]=(0x10B).to_bytes(2,"little")
