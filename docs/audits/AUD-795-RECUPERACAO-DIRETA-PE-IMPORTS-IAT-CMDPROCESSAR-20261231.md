@@ -101,3 +101,28 @@ O workflow foi acionado durante esta alteração. Houve falhas iniciais nos test
 ## Conclusão
 
 A identidade de `004010FC` e `0040126C` foi resolvida diretamente na IAT do executável. O helper que precede cada LateId nos 15 callsites é `__vbaObjSet`; o helper de concatenação `__vbaVarCat` também está identificado na IAT, mas não foi associado a esses 15 pontos. Permanecem pendentes o receptor, os argumentos COM e o membro/DISPID individual.
+
+
+## 7. Cruzamento com a export directory do MSVBVM60.DLL
+
+Foi feita uma segunda leitura estática independente do binário `decompiler/sorteio_original/MSVBVM60.DLL`:
+
+- Git blob SHA: `794c35890febf980e4d86402a72bb58d83139110`.
+- Tamanho: 1.386.496 bytes.
+- ImageBase: `0x66000000`.
+- Export Directory RVA: `0x23000`.
+- 1.911 funções na tabela de exports; 635 nomes.
+
+A export directory confirma os nomes e os endereços runtime correspondentes:
+
+| Export | Ordinal | RVA | VA runtime |
+|---|---:|---:|---:|
+| `__vbaObjSet` | 349 | 0x0D9A69 | 0x660D9A69 |
+| `__vbaLateIdCallLd` | 283 | 0x108B65 | 0x66108B65 |
+| `__vbaVarCat` | 452 | 0x0E5E41 | 0x660E5E41 |
+
+O ordinal/VA de `__vbaLateIdCallLd` coincide com o mapeamento runtime já estabelecido em `DE_LATE_HELPERS_RUNTIME.csv`. Os três pares IAT → export foram incorporados em `DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv`. A resolução de export identifica o ponto de entrada, mas não substitui a análise de fluxo/ABI do corpo do helper.
+
+## 8. Estado de CI confirmado
+
+Além dos runs listados acima, a revisão do parser e da fixture foi verificada em dois runs verdes consecutivos: `52962428073` e `52962449876`. Ambos completaram com sucesso; a suíte geral reportou 27/27 testes e o inventário de TypeLibs manteve 4 binários, 223 TypeInfos, 930 funções e 988 variáveis. O run `52962449876` também validou as três IATs e 237 imports.
