@@ -134,6 +134,17 @@ jobs:
           grep -Eiq '49a4ef:.*call' "$RUNNER_TEMP/runtime-helper-abi/lateid-0049A4EF.asm"
           grep -Eiq '49a4f5:.*add.*esp,0x20' "$RUNNER_TEMP/runtime-helper-abi/lateid-0049A4EF.asm"
 
+      - name: Disassemble complete caller procedures for 32-byte LateId sites (static)
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel --start-address=0x493D60 --stop-address=0x494A40 Sorteio/Sorteio.exe \\
+            > "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
+          objdump -D -Mintel --start-address=0x49A3F0 --stop-address=0x49A830 Sorteio/Sorteio.exe \\
+            > "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
+          grep -Eiq '494017:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
+          grep -Eiq '494440:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
+          grep -Eiq '49a4ef:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
+
       - name: Validate AUD-828 extended LateId stack-context ledger
         run: |
           set -euo pipefail
@@ -152,6 +163,12 @@ jobs:
               assert row["known_callee_pop_bytes_before_lateid"]=="16"
               assert row["visible_net_stack_delta_before_post_call_add"]=="4"
               assert row["post_call_add_esp_bytes"]=="32"
+          if row["callsite_va"] in {"00494017","00494440"}:
+              assert row["caller_procedure"]=="frmProgramacao.frm cmdChecaInconsistencia_UnknownEvent_9"
+              assert row["procedure_start_va"]=="00493D60" and row["procedure_end_exclusive_va"]=="00494A40"
+          else:
+              assert row["caller_procedure"]=="frmProgramacao.frm grd_UnknownEvent_14"
+              assert row["procedure_start_va"]=="0049A3F0" and row["procedure_end_exclusive_va"]=="0049A830"
           print("AUD-828 validated: three cumulative 32-byte adjustments; not eight LateId args")
           PY
 
