@@ -20,7 +20,7 @@ A chamada IAT 004012F0 (__vbaVarCmpEq) ocorre em 00495107. O fluxo anterior cont
 Fato confirmado: encadeamento físico VarCmpEq → VarCat. Pendente: regra de igualdade, coerções, tratamento de Null/Empty e semântica final da concatenação.
 
 ## 3. __vbaR8Var — 00496304
-A chamada LateId em 00496304 precede a chamada IAT 004012D4 (__vbaR8Var) em 0049632B. O chamador empilha EAX e o endereço [ebp-0xA8]. Em 00496331–00496334, o fluxo reserva oito bytes e materializa o valor FPU com fstp qword ptr [esp].
+A chamada LateId em 00496304 precede a chamada IAT 004012D4 (__vbaR8Var) em 0049632B. O chamador empilha os endereços [ebp-0xCC] e [ebp-0xA8]. Em 00496331–00496334, o fluxo reserva oito bytes e materializa o valor FPU com fstp qword ptr [esp].
 
 Fato confirmado: ponto de chamada identificado pelo inventário IAT e materialização de um valor de 8 bytes. Pendente: VARTYPE de entrada, regras de coerção/exceção, consumidor final, unidade e significado de negócio de txtIntervalo.
 
