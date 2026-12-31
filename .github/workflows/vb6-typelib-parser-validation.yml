@@ -32,6 +32,7 @@ on:
       - 'Sorteio/MSVBVM60.DLL'
       - 'tools/tests/test_vb6_pe_import_inventory.py'
       - 'Sorteio/Sorteio.exe'
+      - 'Sorteio/decompile/Sorteio.txt'
       - 'reconstruction/sorteio_csharp/Sorteio.Frame4D0750/Interop/**'
       - 'reconstruction/sorteio_python/src/sorteio_frame_4d0750/control_value_contracts.py'
       - 'reconstruction/sorteio_python/tests/test_control_value_contracts.py'
@@ -209,6 +210,39 @@ jobs:
               assert "ABI and cleanup not inferred" in row["classification"]
               assert "dword ptr [ebp+0x8]" in row["preceding_12_instructions"].lower()
           print("AUD-829 vtable scan:", len(rows), "candidates; three target calls included")
+          PY
+
+      - name: Map vtable 0x38C candidates to VB6 procedures
+        run: |
+          set -euo pipefail
+          python - "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-829-VTABLE-38C-CALLSITES-20261231.csv" "Sorteio/decompile/Sorteio.txt" <<'PY'
+          import csv, pathlib, re, sys
+          rows = list(csv.DictReader(pathlib.Path(sys.argv[1]).open(newline="", encoding="utf-8")))
+          objects = {}
+          current = None
+          for line in pathlib.Path(sys.argv[2]).read_text(encoding="utf-8", errors="replace").splitlines():
+              match = re.match(r"Object:\s*(.+)", line)
+              if match:
+                  current = match.group(1).strip()
+                  objects.setdefault(current, [])
+                  continue
+              match = re.match(r"(?:Private|Public)\s+Sub\s+(.+?)\s+Address:\s*([0-9A-Fa-f]+)", line.strip())
+              if match and current:
+                  objects[current].append((int(match.group(2),16),match.group(1).strip()))
+          for row in rows:
+              functions = sorted(objects[row["form_object"]])
+              call = int(row["callsite_va"],16)
+              index = max(i for i,(start,name) in enumerate(functions) if start <= call)
+              start,name = functions[index]
+              next_start = functions[index+1][0] if index+1 < len(functions) else None
+              assert name == row["procedure_name"], (row["callsite_va"],name,row["procedure_name"])
+              assert f"{start:08X}" == row["procedure_start_va"]
+              assert next_start is not None and f"{next_start:08X}" == row["next_procedure_start_va"]
+              assert start <= call < next_start
+              assert row["receiver_parameter"] == "[EBP+0x8]"
+          assert len(rows) == 12
+          assert {row["form_object"] for row in rows} == {"frmProgramacao"}
+          print("Mapped all 12 vtable +0x38C calls to frmProgramacao procedures")
           PY
 
       - name: Validate AUD-828 extended LateId stack-context ledger
