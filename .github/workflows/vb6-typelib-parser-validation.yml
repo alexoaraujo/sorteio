@@ -73,12 +73,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/runtime-helper-abi"
-          python tools/vb6_runtime_helper_abi_audit.py \\
-            --binary Sorteio/MSVBVM60.DLL \\
-            --callsites decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_HELPER_VARCAT_LATEID_CALLSITE_CONTEXT.csv \\
-            --out-csv "$RUNNER_TEMP/runtime-helper-abi/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv" \\
+          python tools/vb6_runtime_helper_abi_audit.py \
+            --binary Sorteio/MSVBVM60.DLL \
+            --callsites decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_HELPER_VARCAT_LATEID_CALLSITE_CONTEXT.csv \
+            --out-csv "$RUNNER_TEMP/runtime-helper-abi/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv" \
             --out-json "$RUNNER_TEMP/runtime-helper-abi/AUD-827-summary.json"
-          cmp "$RUNNER_TEMP/runtime-helper-abi/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv" \\
+          cmp "$RUNNER_TEMP/runtime-helper-abi/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv" \
             decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-827-RUNTIME-HELPER-CALLSITE-CLEANUP-20261231.csv
           python - "$RUNNER_TEMP/runtime-helper-abi/AUD-827-summary.json" <<'PY'
           import json, pathlib, sys
@@ -96,9 +96,9 @@ jobs:
       - name: Decode native runtime helper RET instructions
         run: |
           set -euo pipefail
-          objdump -D -Mintel --start-address=0x660E5E41 --stop-address=0x660E5F2E Sorteio/MSVBVM60.DLL \\
+          objdump -D -Mintel --start-address=0x660E5E41 --stop-address=0x660E5F2E Sorteio/MSVBVM60.DLL \
             > "$RUNNER_TEMP/runtime-helper-abi/varcat.asm"
-          objdump -D -Mintel --start-address=0x66108B65 --stop-address=0x66108B90 Sorteio/MSVBVM60.DLL \\
+          objdump -D -Mintel --start-address=0x66108B65 --stop-address=0x66108B90 Sorteio/MSVBVM60.DLL \
             > "$RUNNER_TEMP/runtime-helper-abi/lateid.asm"
           grep -Eiq '660e5f25:.*ret.*0xc' "$RUNNER_TEMP/runtime-helper-abi/varcat.asm"
           grep -Eiq '66108b7f:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/lateid.asm"
