@@ -29,7 +29,7 @@ class CfgStackAuditTests(unittest.TestCase):
         self.assertEqual(summary["join_block_count"], 1)
         self.assertEqual(summary["unreachable_block_count"], 1)
         self.assertGreaterEqual(summary["stack_state_conflict_block_count"], 1)
-        join = next(x for x in summary["blocks"] if len(x["predecessors"]) > 1)
+        join = next(x for x in summary["blocks"] if x["reachable_predecessor_count"] > 1)
         self.assertTrue(join["state_conflict"])
         self.assertEqual(join["out_known_delta_bytes"], 0)
 
