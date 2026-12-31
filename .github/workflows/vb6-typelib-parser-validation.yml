@@ -200,6 +200,14 @@ jobs:
             > "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           objdump -D -Mintel --start-address=0x49A3F0 --stop-address=0x49A830 Sorteio/Sorteio.exe \
             > "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
+          objdump -D -Mintel --start-address=0x494DD0 --stop-address=0x496850 Sorteio/Sorteio.exe \
+            > "$RUNNER_TEMP/runtime-helper-abi/caller-cmdProcessar.asm"
+          objdump -D -Mintel --start-address=0x496850 --stop-address=0x4975C0 Sorteio/Sorteio.exe \
+            > "$RUNNER_TEMP/runtime-helper-abi/caller-cmdVisualizar.asm"
+          objdump -D -Mintel --start-address=0x49BB10 --stop-address=0x49E0A0 Sorteio/Sorteio.exe \
+            > "$RUNNER_TEMP/runtime-helper-abi/caller-Proc_10_16.asm"
+          objdump -D -Mintel --start-address=0x49E0A0 --stop-address=0x49EC60 Sorteio/Sorteio.exe \
+            > "$RUNNER_TEMP/runtime-helper-abi/caller-Proc_10_17.asm"
           grep -Eiq '494017:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           grep -Eiq '494440:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           grep -Eiq '49a4ef:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
@@ -208,6 +216,12 @@ jobs:
           grep -Eiq '494460:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           grep -Eiq '494466:.*add.*esp,0x10' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           grep -Eiq '49a50f:.*call' "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
+          for address in 493e1a 493e50 493ec8 493efc 493fe1 49440a; do grep -Fqi "$address:" "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"; done
+          for address in 49501e 4964cf; do grep -Fqi "$address:" "$RUNNER_TEMP/runtime-helper-abi/caller-cmdProcessar.asm"; done
+          grep -Fqi '49714a:' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdVisualizar.asm"
+          grep -Fqi '49a4b9:' "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
+          grep -Fqi '49dd40:' "$RUNNER_TEMP/runtime-helper-abi/caller-Proc_10_16.asm"
+          for address in 49e8a5 49e90b; do grep -Fqi "$address:" "$RUNNER_TEMP/runtime-helper-abi/caller-Proc_10_17.asm"; done
           grep -Eiq '493fa1:.*call.*40c690' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           grep -Eiq '4943ca:.*call.*40c690' "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm"
           grep -Eiq '49a482:.*call.*40c690' "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm"
