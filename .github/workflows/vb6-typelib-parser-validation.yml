@@ -109,6 +109,9 @@ jobs:
       - name: Run focused static ESP trace audit tests
         run: python -m unittest tools.tests.test_vb6_stack_trace_audit -v
 
+      - name: Run focused CFG ESP audit tests
+        run: python -m unittest tools.tests.test_vb6_cfg_stack_audit -v
+
       - name: Run focused vtable callsite context audit tests
         run: python -m unittest tools.tests.test_vb6_vtable_callsite_audit -v
 
