@@ -61,7 +61,7 @@ def build_msft_typeinfo_with_function_and_variable():
     data[mstart:mstart+4]=(0x100).to_bytes(4,"little")
     data[mstart+4:mstart+8]=(0x2E).to_bytes(4,"little")
     nstart=mstart+8
-    data[nstart:nstart+4]=(0).to_bytes(4,"little",signed=True)
+    data[nstart:nstart+4]=(20).to_bytes(4,"little",signed=True)
     data[nstart+4:nstart+8]=(20).to_bytes(4,"little",signed=True)
     return bytes(data)
 
