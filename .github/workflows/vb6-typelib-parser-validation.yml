@@ -12,6 +12,8 @@ on:
       - 'tools/vb6_pe_import_inventory.py'
       - 'tools/vb6_pe_export_inventory.py'
       - 'tools/vb6_runtime_helper_abi_audit.py'
+      - 'tools/vb6_stack_trace_audit.py'
+      - 'tools/tests/test_vb6_stack_trace_audit.py'
       - 'tools/tests/test_vb6_runtime_helper_abi_audit.py'
       - 'docs/audits/AUD-827-VB6-RUNTIME-HELPER-ABI-CLEANUP-20261231.md'
       - 'docs/audits/AUD-828-LATEID-32BYTE-STACK-CONTEXT-20261231.md'
@@ -58,6 +60,8 @@ jobs:
           python -m py_compile tools/vb6_pe_import_inventory.py
           python -m py_compile tools/vb6_pe_export_inventory.py
           python -m py_compile tools/vb6_runtime_helper_abi_audit.py
+          python -m py_compile tools/vb6_stack_trace_audit.py
+          python -m py_compile tools/tests/test_vb6_stack_trace_audit.py
           python -m py_compile tools/tests/test_vb6_runtime_helper_abi_audit.py
           python -m py_compile tools/tests/test_vb6_pe_export_inventory.py
           python -m py_compile tools/tests/test_vb6_pe_import_inventory.py
@@ -71,6 +75,9 @@ jobs:
 
       - name: Run focused runtime helper ABI cleanup audit tests
         run: python -m unittest tools.tests.test_vb6_runtime_helper_abi_audit -v
+
+      - name: Run focused static ESP trace audit tests
+        run: python -m unittest tools.tests.test_vb6_stack_trace_audit -v
 
       - name: Audit runtime helper export epilogues and all inventoried callsites
         run: |
@@ -286,6 +293,35 @@ jobs:
             > "$RUNNER_TEMP/pe-import-inventory/objdump-0040C690.asm"
           test -s "$RUNNER_TEMP/pe-import-inventory/objdump-0040C690.asm"
           grep -qi '40c690' "$RUNNER_TEMP/pe-import-inventory/objdump-0040C690.asm"
+
+      - name: Generate AUD-829 static ESP trace ledger (no execution)
+        run: |
+          set -euo pipefail
+          python tools/vb6_stack_trace_audit.py \\
+            --imports "$RUNNER_TEMP/pe-import-inventory/imports.json" \\
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-cmdChecaInconsistencia.asm" \\
+            --listing "$RUNNER_TEMP/runtime-helper-abi/caller-grd-UnknownEvent-14.asm" \\
+            --out-csv "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.csv" \\
+            --out-json "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.json"
+          python - "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.csv" "$RUNNER_TEMP/runtime-helper-abi/AUD-829-ESP-STACK-TRACE-20261231.json" <<'PY'
+          import csv, json, pathlib, sys
+          csv_path, json_path = map(pathlib.Path, sys.argv[1:])
+          rows = list(csv.DictReader(csv_path.open(newline="", encoding="utf-8")))
+          report = json.loads(json_path.read_text(encoding="utf-8"))
+          found = {va for proc in report["procedures"] for va in proc["target_callsites_found"]}
+          assert found == {"00494017", "00494440", "0049A4EF"}, found
+          by_va = {row["va"]: row for row in rows}
+          for va in ("00493FA1", "004943CA", "0049A482"):
+              assert by_va[va]["helper_or_iat"] == "__vbaChkstk_thunk"
+              assert by_va[va]["esp_delta_bytes"] == "-16"
+          for va in ("00493FE1", "0049440A", "0049A4B9"):
+              assert by_va[va]["kind"] == "call" and by_va[va]["effect_confidence"] == "unknown"
+              assert "+0x38c" in by_va[va]["operands"].lower()
+          for va in ("00494017", "00494440", "0049A4EF"):
+              assert by_va[va]["helper_or_iat"] == "__vbaLateIdCallLd"
+          assert all(proc["unresolved_calls_in_listing"] > 0 for proc in report["procedures"])
+          print("AUD-829 trace generated:", len(rows), "records; three stack probes and three unresolved vtable calls confirmed")
+          PY
 
       - name: Parse the four original OCX files as raw bytes only
         run: |
