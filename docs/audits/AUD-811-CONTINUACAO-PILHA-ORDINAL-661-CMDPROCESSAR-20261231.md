@@ -72,7 +72,7 @@ A pilha contém também, em posição mais alta, o qword gravado pelo fstp imedi
 
 A IAT do executável identifica 004010A0 como importação ordinal 661, sem nome no inventário PE disponível (AUD-810). A auditoria AUD-804 confirma que a DLL runtime possui export directory e que outros imports foram correlacionados aos seus nomes/ordinais, mas não resolve este slot específico.
 
-**Status:** rtcDateAdd é candidato fortemente corroborado para ordinal 661 por catálogos públicos e pela forma dos quatro argumentos, mas ainda não confirmado diretamente na export directory da DLL 6.00.9782 do projeto; RVA/export VA e convenção exata de limpeza permanecem pendentes.
+**Status:** confirmado por AUD-812 diretamente na export directory da DLL 6.00.9782 do projeto: ordinal 661 = rtcDateAdd, RVA 0x0D211A, VA 0x660D211A. O entrypoint termina em ret 0x14, removendo 20 bytes de argumentos.
 
 Não usar o endereço 0x660D9962 como nome/rotina do slot: AUD-804 identifica esse endereço como o export __vbaVarCmpEq, mas ele não corresponde ao IAT 004010A0.
 
@@ -96,3 +96,7 @@ AUD-811 confirma que o ponteiro residual deixado após __vbaR8Var ocupa a quarta
 A reserva sub esp,8 / fstp qword ptr [esp] faz parte da lista de argumentos da chamada ordinal 661 e deve ser contada como argumento de 8 bytes. Na entrada do callee: [esp+4] é o destino [ebp-0x68]; [esp+8] é o endereço/constante 0x0041D2BC; [esp+0xC..0x13] é o Double; [esp+0x14] é o ponteiro residual [ebp-0xCC]. Portanto, o residual é o quarto argumento.
 
 A ordem e os tipos físicos são compatíveis com rtcDateAdd: ponteiro de resultado, intervalo, Double, data. Catálogos públicos identificam ordinal 661 como rtcDateAdd e descrevem DateAdd(string, Double, date). Referências: https://docs.rs/visualbasic/latest/src/visualbasic/vb/exports.rs.html ; https://hvoidcode.wordpress.com/2016/02/06/vb-function-description-for-reversing/ ; https://www.dllview.com/detail/25759/msvbvm60dll/ . A hipótese é forte, mas não substitui a leitura direta da export directory da DLL exata do projeto (SHA-256 3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e, versão 6.00.9782).
+
+## 7. Resultado definitivo da resolução
+
+AUD-812 analisou diretamente a export directory da DLL do projeto (SHA-256 3ef32e0152cc3fa07c417e6aadf9ead83a17b5fdee73799044e1bd7564725d6e) e confirmou ordinal 661 = rtcDateAdd, RVA 0x0D211A, VA 0x660D211A. O corpo termina em ret 0x14. O qword Double ocupa [ebp+0x10..0x17] e o ponteiro residual [ebp-0xCC] ocupa [ebp+0x18], confirmando o quarto argumento. A resolução está registrada no CSV IAT contratual. A semântica completa permanece limitada ao que foi demonstrado estaticamente.
