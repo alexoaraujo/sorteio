@@ -14,12 +14,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--winedump", default="winedump-stable")
     parser.add_argument("--input", action="append", default=[], type=Path)
-    parser.add_argument("--input-dir", type=Path, help="directory containing extracted .sltg resources")
+    parser.add_argument("--input-dir", action="append", default=[], type=Path, help="directory containing extracted .sltg/.msft resources; repeatable")
     parser.add_argument("--out-dir", required=True, type=Path)
     args = parser.parse_args()
     inputs = list(args.input)
-    if args.input_dir:
-        inputs.extend(sorted(args.input_dir.glob("*.sltg")))
+    for input_dir in args.input_dir:
+        inputs.extend(sorted([*input_dir.glob("*.sltg"), *input_dir.glob("*.msft")]))
     if not inputs:
         parser.error("provide --input or --input-dir with at least one .sltg file")
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -69,7 +69,7 @@ def main() -> None:
             "matches": matches,
         })
     result = {
-        "format": "wine-winedump-static-sltg-audit",
+        "format": "wine-winedump-static-typelib-audit",
         "winedump": args.winedump,
         "inputs": outputs,
         "total_vtblpos_records": sum(x["vtblpos_records"] for x in outputs),
