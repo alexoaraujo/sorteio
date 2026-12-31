@@ -59,7 +59,7 @@ Foi necessário corrigir o parser de objdump para juntar linhas de continuação
 - JSON detalhado: \`AUD-835-CFG-STACK-20261231.json\` no artefato CI.
 - CSV por bloco: \`AUD-835-CFG-STACK-20261231.csv\` no artefato CI.
 
-A validação compara o resumo CSV versionado com os dados do JSON gerado para cada procedimento e para os totais.
+A validação compara o resumo CSV versionado com os dados do JSON gerado para cada procedimento e para os totais. [GitHub Actions 53056873906](https://github.com/alexoaraujo/sorteio/actions/runs/53056873906) concluiu com sucesso, incluindo os testes CFG, geração do JSON/CSV por bloco e comparação do resumo versionado. Artefato: `18367177956`.
 
 ## 6. Próxima etapa — AUD-836
 
