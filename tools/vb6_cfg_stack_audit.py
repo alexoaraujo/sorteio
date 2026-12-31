@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from vb6_stack_trace_audit import KNOWN_CLEANUP  # noqa: E402
 
+CONT_RE = re.compile(r"^\\s*([0-9a-fA-F]+):\\s+((?:[0-9a-fA-F]{2}\\s*)+)$")
 INSN_RE = re.compile(
     r"^\s*([0-9a-fA-F]+):\s+((?:[0-9a-fA-F]{2}\s+)+)\s*"
     r"([a-zA-Z][a-zA-Z0-9.]*)\s*(.*?)\s*$"
@@ -80,12 +81,19 @@ def parse_listing(path: str) -> list[Insn]:
     result = []
     for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
         match = INSN_RE.match(line)
-        if not match:
+        if match:
+            address = int(match.group(1), 16)
+            byte_text = match.group(2)
+            raw_bytes = bytes.fromhex(byte_text)
+            result.append(Insn(address, len(raw_bytes), match.group(3).lower(), match.group(4).strip(), line.strip()))
             continue
-        address = int(match.group(1), 16)
-        byte_text = match.group(2)
-        raw_bytes = bytes.fromhex(byte_text)
-        result.append(Insn(address, len(raw_bytes), match.group(3).lower(), match.group(4).strip(), line.strip()))
+        continuation = CONT_RE.match(line)
+        if continuation and result:
+            address = int(continuation.group(1), 16)
+            raw_bytes = bytes.fromhex(continuation.group(2))
+            previous = result[-1]
+            if address == previous.address + previous.size:
+                result[-1] = Insn(previous.address, previous.size + len(raw_bytes), previous.mnemonic, previous.operands, previous.raw + " " + line.strip())
     result.sort(key=lambda item: item.address)
     if not result:
         raise ValueError(f"no x86 instructions parsed from {path}")
