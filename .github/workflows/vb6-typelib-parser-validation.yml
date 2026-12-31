@@ -216,8 +216,8 @@ jobs:
         run: |
           set -euo pipefail
           objdump -D -Mintel --start-address=0x0049E0A0 --stop-address=0x0049EC60 Sorteio/Sorteio.exe > "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-Proc_10_17-49E0A0.asm"
-          grep -Eiq '49e8a5:.*call.*\\+0x37c' "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-Proc_10_17-49E0A0.asm"
-          grep -Eiq '49e90b:.*call.*\\+0x38c' "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-Proc_10_17-49E0A0.asm"
+          grep -Eiq '49e8a5:.*call.*[+]0x37c' "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-Proc_10_17-49E0A0.asm"
+          grep -Eiq '49e90b:.*call.*[+]0x38c' "$RUNNER_TEMP/runtime-helper-abi/frmProgramacao-Proc_10_17-49E0A0.asm"
 
       - name: Map vtable 0x38C candidates to VB6 procedures
         run: |
