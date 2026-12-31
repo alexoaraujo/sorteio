@@ -55,13 +55,16 @@ Combinado com AUD-829 — em que os 12 candidatos \`[reg+0x38C]\` usam o ponteir
 
 **Conclusão:** AUD-830 fecha a busca nos TypeLibs MSFT/SLTG encontrados e decodificáveis no repositório. A convenção de limpeza do método \`+0x38C\` continua desconhecida; AUD-829 permanece aberto.
 
-## 5. Próxima etapa — AUD-831
+## 5. Continuação — AUD-831 e próxima etapa AUD-832
 
-1. Investigar a interface interna do receptor VB6 passado em \`[EBP+0x8]\`.
-2. Correlacionar os 12 callsites \`+0x38C\` com os metadados de classe/form e os GUIDs já auditados em AUD-242.
-3. Procurar a definição da interface no runtime VB6 ou em metadados de form não representados nas TypeLibs OCX.
-4. Não inferir \`RET n\` nem saldo de ESP sem epílogo ou contrato comprovado.
-5. Retomar o rastreamento de ESP nos três alvos de 32 bytes somente após identificar a limpeza da chamada indireta.
+A AUD-831 foi executada: os 12 callsites pertencem a \`frmProgramacao\`, todos usam \`[EBP+0x8]\`, e os slots \`+0x37C\` e \`+0x38C\` foram observados no mesmo receptor em \`Proc_10_17_49E0A0\`. Consulte \`docs/audits/AUD-831-RECEPTOR-FRM-PROGRAMACAO-VTABLE-SLOTS-20261231.md\`.
+
+A AUD-832 deverá:
+1. Identificar o significado de \`0x8001000D\` no runtime e nos metadados VB6.
+2. Comparar os quatro DWORDs montados para as chamadas \`+0x37C\` e \`+0x38C\`, sem presumir que sejam \`DISPPARAMS\`.
+3. Investigar a interface interna/dinâmica do objeto \`frmProgramacao\`, pois nenhum dos 275 offsets TypeLib decodificados corresponde a \`0x38C\`.
+4. Determinar a limpeza de pilha do slot \`+0x38C\` por evidência estática.
+5. Reconciliar os saldos de ESP da AUD-828 e da AUD-829 somente após estabelecer os contratos dos destinos indiretos.
 
 ## Integridade
 
