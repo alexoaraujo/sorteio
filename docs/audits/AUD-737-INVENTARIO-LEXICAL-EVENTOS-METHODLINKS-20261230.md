@@ -1,22 +1,23 @@
-# AUD-737 — Inventário lexical de candidatos de evento MethodLinks
+# AUD-737 — Inventário lexical e correlação de literais de evento MethodLinks
 
 **Data:** 2026-12-30  
 **Branch:** `reconstruction/vb6-source-parser-20261230`  
-**Status:** PASS — auditoria lexical estática; despacho de eventos não confirmado.
+**Status:** PASS — correlação estática por VA; nomes de evento continuam candidatos, não dispatch confirmado.
 
 ## Objetivo
 
-Classificar os nomes associados aos registros `native_jmp` em `FORM_METHODLINKS_V4.csv`, preservando separadamente placeholders `UnknownEvent`, nomes com sufixo semelhante a evento e nomes de procedimento. A classificação não converte um nome em prova de evento VB6.
+Classificar os nomes associados aos registros `native_jmp` em `FORM_METHODLINKS_V4.csv` e, adicionalmente, procurar literais de texto com sufixos de evento nos corpos da listagem pseudocódigo. A segunda etapa faz join exclusivamente pela VA normalizada do destino, sem usar nomes para localizar procedimentos.
 
-## Fonte e integridade
+## Fontes e integridade
 
-- Arquivo: `FORM_METHODLINKS_V4.csv`
-- SHA-256 lido no computador remoto: `8aab8044e7470c97028de2e210e80d0db7733cc90ff12faf4f26bb02af9d38f2`
-- Registros totais: 122
+- `FORM_METHODLINKS_V4.csv` SHA-256: `8aab8044e7470c97028de2e210e80d0db7733cc90ff12faf4f26bb02af9d38f2`
+- `listing.json` SHA-256: `c2d040a572d7b3c35e356b19449c4f1982ebafd518b342195b27cafd4797d7bb`
+- Registros totais MethodLinks: 122
 - Registros `native_jmp`: 104
-- VAs de destino distintas: 104
+- Destinos VA distintos: 104
+- Procedimentos da listagem encontrados por VA: 104/104
 
-## Resultado
+## Resultado lexical dos nomes MethodLinks
 
 | Classe lexical | Registros |
 |---|---:|
@@ -25,29 +26,40 @@ Classificar os nomes associados aos registros `native_jmp` em `FORM_METHODLINKS_
 | `non_event_or_procedure_name` | 48 |
 | **Total** | **104** |
 
-Os 13 placeholders `UnknownEvent` estão distribuídos em três forms:
-- `frmConfigGeralRodada`: 9
-- `frmDtIniSorteio`: 2
-- `frmSelecConfig`: 2
+## Resultado adicional da busca de literais na listagem
 
-O inventário de 104 destinos é consistente com o conjunto de 104 destinos MethodLinks correlacionados à listagem e não deve ser confundido com os 122 registros totais (que também incluem acessos GetMem/PutMem).
+- 52/104 procedimentos contêm exatamente um literal distinto com sufixo de evento reconhecido.
+- **13/13** alvos cujo nome MethodLinks contém `_UnknownEvent_` têm exatamente um literal de evento candidato no corpo pseudocódigo.
+- Os 13 placeholders estão distribuídos em `frmConfigGeralRodada` (9), `frmDtIniSorteio` (2) e `frmSelecConfig` (2).
+
+Exemplos de pares candidato:
+
+| Nome no MethodLinks | Literal encontrado no corpo |
+|---|---|
+| `cmdCancelar_UnknownEvent_9` | `cmdCancelar_Click` |
+| `cmdOK_UnknownEvent_9` | `cmdOK_Click` |
+| `cboTipoRodada_UnknownEvent_10` | `cboTipoRodada_KeyPress` |
+| `cmdAtualizar_UnknownEvent_9` | `cmdAtualizar_Click` |
+| `txtVl_Bingo_UnknownEvent_11` | `txtVl_Bingo_KeyPress` |
+
+Os nomes originais não foram alterados. O literal pode ser usado por rotina de roteamento/logging, ou refletir um contrato esperado; isoladamente, não prova que o destino é o handler realmente despachado pelo runtime.
 
 ## Reconciliação pendente
 
-O roadmap histórico registra **50 candidatos de evento baseados em nomes**. A classificação lexical executada aqui produziu 13 placeholders `UnknownEvent`, 43 nomes com sufixos reconhecidos e 48 outros nomes. Não há evidência suficiente para declarar que os 50 históricos equivalem a qualquer subconjunto simples dessas classes. A reconciliação exige a fonte/manifesto exato que gerou o número 50, além do vínculo control-evento para cada alvo.
+O roadmap histórico registra **50 candidatos de evento baseados em nomes**. O inventário lexical atual produziu 13 placeholders, 43 nomes com sufixos reconhecidos e 48 outros nomes; a inspeção dos corpos encontrou 52 procedimentos com um literal candidato. Não há base para declarar equivalência entre o total histórico 50 e qualquer um desses conjuntos. A reconciliação exige a fonte exata do manifesto histórico e prova do vínculo controle-evento.
 
 ## Validação
 
-- Testes unitários: 2/2 aprovados em Python 3.14.7.
+- Testes unitários do AUD-737: 3/3 aprovados em Python 3.14.7.
 - `py_compile`: aprovado para ferramenta e testes.
-- Entrada real: 122 registros, 104 `native_jmp`, 104 VAs distintas.
-- Binários, DLLs, OCXs, typelibs, COM e aplicativo original: não carregados nem executados.
+- Entrada real: 122 registros, 104 destinos `native_jmp`, 104 VAs distintas, 104 procedimentos encontrados.
+- Nenhum binário, DLL, OCX, typelib, COM ou aplicativo original foi carregado ou executado.
 
-## Limitações e próximos passos
+## Próximos passos
 
-1. Confirmar a origem e a fórmula do total histórico de 50 candidatos.
-2. Cruzar cada destino com a evidência de controle/descriptor e a assinatura do procedimento, sem inferir despacho apenas pelo nome.
-3. Exigir evidência de receiver e binding antes de promover qualquer linha a evento confirmado.
-4. Manter os 13 `UnknownEvent` sem renomeação especulativa.
+1. Recuperar o manifesto/fonte que gerou os 50 candidatos históricos.
+2. Cruzar os 13 pares nome/literal com descriptor de controle, índice, tipo de evento e destino nativo.
+3. Examinar os 39 demais procedimentos que têm literal candidato, pois strings podem ser roteamento indireto.
+4. Exigir evidência de receiver/binding/dispatch antes de promover qualquer candidato a evento confirmado.
 
-O resultado é um inventário lexical reproduzível, não uma reconstrução de dispatch VB6.
+O resultado é uma correlação reproduzível de nomes e literais em pseudocódigo, não uma reconstrução de dispatch VB6.
