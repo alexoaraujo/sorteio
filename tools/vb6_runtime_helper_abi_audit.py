@@ -150,16 +150,17 @@ def build_audit_rows(callsites: list[dict], exports: dict) -> list[dict]:
             "export_va": f'0x{exports["exports"][helper]["va"]:08X}',
             "cleanup_owner": "callee" if callee else "caller",
             "callee_cleanup_bytes": callee,
-            "caller_cleanup_bytes": caller,
-            "stack_cleanup_bytes": callee + caller,
-            "caller_cleanup_instruction": (
+            "post_call_stack_adjustment_bytes": caller,
+            "observed_stack_adjustment_bytes": callee + caller,
+            "post_call_stack_instruction": (
                 "none-immediate" if not caller else f"ADD ESP,0x{caller:X}"
             ),
+            "adjustment_scope": "callee_epilogue" if callee else "post_call_caller_adjustment",
             "post_call_cleanup_status": source["post_call_cleanup_status"],
             "evidence": (
                 f'export epilogue {exports["exports"][helper]["epilogue_hex"]}'
                 if callee else
-                f'callsite context records {caller} caller-cleanup bytes'
+                f'immediate post-call ADD ESP,0x{caller:X}; may include pending stack from preceding helper calls'
             ),
         })
     return out
@@ -179,12 +180,12 @@ def summarize(rows: list[dict], exports: dict) -> dict:
         subset = [r for r in rows if r["helper"] == helper]
         by_cleanup = {}
         for row in subset:
-            key = str(row["stack_cleanup_bytes"])
+            key = str(row["observed_stack_adjustment_bytes"])
             by_cleanup[key] = by_cleanup.get(key, 0) + 1
         summary[helper] = {
             "callsites": len(subset),
             "cleanup_owner": subset[0]["cleanup_owner"],
-            "stack_cleanup_bytes_distribution": by_cleanup,
+            "observed_stack_adjustment_bytes_distribution": by_cleanup,
             "export": exports["exports"][helper],
         }
     return summary
@@ -216,6 +217,7 @@ def main() -> None:
         "limitations": [
             "Stack ownership is derived from the recorded native export epilogues and callsite cleanup observations.",
             "This audit does not infer Variant argument semantics, return-value ownership, or full helper behavior.",
+            "A post-call ADD ESP size is not assumed to equal only the formal argument area of the immediately preceding helper; nested helper calls can leave pending stack values.",
             "Raw byte signatures are checked here; CI objdump output independently verifies the decoded RET instructions.",
         ],
     }
