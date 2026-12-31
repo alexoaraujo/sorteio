@@ -104,6 +104,16 @@ jobs:
           grep -Eiq '660e5f2c:.*ret.*0xc' "$RUNNER_TEMP/runtime-helper-abi/varcat.asm"
           grep -Eiq '66108b83:.*ret([[:space:]]|$)' "$RUNNER_TEMP/runtime-helper-abi/lateid.asm"
 
+      - name: Disassemble adjacent runtime helpers in 32-byte LateId sequences (static)
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel --start-address=0x660D9A69 --stop-address=0x660D9B69 Sorteio/MSVBVM60.DLL \\
+            > "$RUNNER_TEMP/runtime-helper-abi/vba-objset.asm"
+          objdump -D -Mintel --start-address=0x660D9BF3 --stop-address=0x660D9CF3 Sorteio/MSVBVM60.DLL \\
+            > "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
+          grep -qi '660d9a69' "$RUNNER_TEMP/runtime-helper-abi/vba-objset.asm"
+          grep -qi '660d9bf3' "$RUNNER_TEMP/runtime-helper-abi/vba-castobjvar.asm"
+
       - name: Capture extended caller frames for 32-byte LateId callsites (static)
         run: |
           set -euo pipefail
