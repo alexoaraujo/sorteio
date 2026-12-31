@@ -37,6 +37,12 @@ def audit(disassembly: str, procedure_csv: str):
     with Path(procedure_csv).open(newline="", encoding="utf-8") as stream:
         for row in csv.DictReader(stream):
             procedures[int(row["callsite_va"], 16)] = row
+    # AUD-485 independently maps this adjacent +0x37C call to Proc_10_17.
+    procedures.setdefault(0x0049E8A5, {
+        "procedure_name": "Proc_10_17_49E0A0",
+        "form_object": "frmProgramacao",
+        "receiver_parameter": "[EBP+0x8]",
+    })
 
     rows = []
     for index, ins in enumerate(instructions):
@@ -121,6 +127,7 @@ def audit(disassembly: str, procedure_csv: str):
         "call_count_by_vtable_offset": dict(by_offset),
         "plus_0x38c_count": len(plus38c),
         "plus_0x37c_count": len(plus37c),
+        "plus_0x37c_receiver_ebp8_count": sum(x["receiver_loaded_from_ebp8"] for x in plus37c),
         "plus_0x38c_receiver_ebp8_count": sum(x["receiver_loaded_from_ebp8"] for x in plus38c),
         "plus_0x38c_stack_probe_count": sum(bool(x["stack_probe_call_va"]) for x in plus38c),
         "plus_0x38c_four_dword_block_count": sum(x["four_dword_block"] for x in plus38c),
