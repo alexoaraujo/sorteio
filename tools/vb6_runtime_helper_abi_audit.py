@@ -13,7 +13,10 @@ import json
 import struct
 from pathlib import Path
 
-from tools.vb6_pe_export_inventory import parse_exports
+try:
+    from tools.vb6_pe_export_inventory import parse_exports
+except ModuleNotFoundError:  # direct script execution from the tools/ directory
+    from vb6_pe_export_inventory import parse_exports
 
 
 EXPECTED_EXPORTS = {
