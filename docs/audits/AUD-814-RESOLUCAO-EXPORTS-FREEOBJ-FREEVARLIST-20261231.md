@@ -120,3 +120,52 @@ O CSV `decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv`
 ## 7. Limites
 
 Esta auditoria resolve identidade, ordinal, RVA e VA dos exports e descreve o fluxo de `__vbaFreeObj`. Não prova comportamento de runtime do programa, não executa a DLL, não valida COM, e não fecha ainda a ABI semântica de `__vbaFreeVarList`. Nenhum código-fonte reconstruído foi alterado com base em hipóteses.
+
+
+## 8. Addendum — ABI de __vbaFreeVarList reconciliada com o callsite
+
+A aparente divergência de offsets decorreu do `push esi` entre a primeira leitura do segundo argumento e a leitura subsequente do contador. Recalculando os offsets após essa instrução, o frame fica coerente e a ABI física pode ser fechada.
+
+### Entry point com offsets anotados
+
+Na entrada, ESP aponta para o endereço de retorno:
+
+- `[ESP+4]`: argumento 1, contador.
+- `[ESP+8]`: argumento 2, ponteiro para a primeira variável VARIANT.
+- `[ESP+0xC]`: argumento 3, ponteiro para a segunda variável VARIANT (e sequência de ponteiros seguintes, se count for maior).
+
+Fluxo:
+
+1. `mov ecx,[esp+8]` captura o primeiro ponteiro VARIANT.
+2. `push esi` preserva ESI.
+3. `lea esi,[esp+0x10]` aponta para o argumento 3 original, isto é, o próximo ponteiro VARIANT.
+4. `call 0x660FEA4C` processa o primeiro VARIANT através do helper interno.
+5. Depois do push de ESI, `[esp+8]` corresponde a `[esp_original+4]`, portanto ao argumento 1 (contador), não ao argumento 2. O código compara esse contador com 1.
+6. Para cada item restante, lê um DWORD em `[esi]`, avança ESI em 4 bytes e chama novamente `0x660FEA4C`. O loop executa count-1 vezes.
+7. Restaura registradores e retorna com `ret` simples; a pilha de argumentos é limpa pelo caller.
+
+Assim, a ABI física é: primeiro argumento = quantidade de ponteiros; segundo argumento = primeiro ponteiro para VARIANT; argumentos seguintes = ponteiros adicionais para VARIANT. O chamador deve empilhar os ponteiros em ordem inversa e, por último, o contador. O helper não remove os argumentos da pilha.
+
+### Confirmação no callsite de CMDProcessar
+
+O chamador executa:
+
+```asm
+0049635C lea eax, [ebp-0x68] ; ponteiro VARIANT #2
+0049635F push eax
+00496360 lea ecx, [ebp-0x58] ; ponteiro VARIANT #1
+00496363 push ecx
+00496364 push 2              ; count
+00496366 call [0040104C]     ; __vbaFreeVarList
+0049636C add esp, 0x0C
+```
+
+Na entrada do helper, a disposição é: argumento 1 = 2; argumento 2 = `&[ebp-0x58]`; argumento 3 = `&[ebp-0x68]`. O helper processa exatamente esses dois ponteiros VARIANT conforme o contador. O `add esp,0x0C` confirma que o caller limpa os três DWORDs, compatível com o `ret` simples do export.
+
+### Helper interno 0x660FEA4C
+
+O alvo chamado pelo loop começa com bytes `56 8B F1 66 8B 0E 66 83 F9 08 ...`: salva ESI, copia ECX para ESI e lê o VARTYPE no início da estrutura apontada. Para tipos abaixo de 8, o fluxo observado zera o DWORD inicial e retorna; tipos a partir de 8 seguem para tratamento adicional em `0x6610395E`. O endereço é usado como helper interno pelo export, mas não foi associado aqui a um nome de export público. A semântica completa de todos os tipos e recursos gerenciados continua fora do escopo deste addendum.
+
+### Conclusão atualizada
+
+A ABI de lista está agora confirmada no nível físico: `count, ptr1, ptr2, ...`, com ponteiros de VARIANT e limpeza de pilha pelo caller. Isso fecha a interpretação do callsite com dois temporários sem extrapolar o comportamento interno de cada VARTYPE.
