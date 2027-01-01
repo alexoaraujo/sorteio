@@ -1,9 +1,9 @@
 # AUD-333 — Origem de StatusRodada em AchaJogoRodadaAtual: reconciliação e limite de evidência
 
-**Data:** 2026-12-29  
-**Repositório:** `alexoaraujo/sorteio`  
-**Branch:** `docs/aud-242-form-descriptor-20261228`  
-**Binário de referência:** `Sorteio/Sorteio.exe`, ref `main`  
+**Data:** 2026-12-29
+**Repositório:** `alexoaraujo/sorteio`
+**Branch:** `docs/aud-242-form-descriptor-20261228`
+**Binário de referência:** `Sorteio/Sorteio.exe`, ref `main`
 **Rotina:** `frmSorteioRandomico.AchaJogoRodadaAtual(pID_Rodada)`, VA `004CE2B0`.
 
 ## 1. Objetivo
@@ -63,3 +63,8 @@ Até que esses elos estejam demonstrados, a conclusão correta permanece **orige
 ## 6. Segurança e integridade
 
 Trabalho de inspeção estática e leitura do repositório. O executável não foi iniciado; nenhum banco de dados foi conectado; nenhum SQL/DML foi executado; não houve alteração de Registro, registro de OCX/ActiveX, build, deployment, merge ou promoção para `main`.
+
+
+### Superseding resolution ? source field identified (AUD-924)
+
+The open item in sections 3 and 5 is partially closed. For the UPDATE call at `004CE92D`, Variant `[EBP-0x68]` is the value returned by `Recordset.Fields.Item("Cd_Jogada").Value` at `004CE8C0`, then converted by `__vbaI2Var` at `004CE90A`. The ADO slots are confirmed by AUD-307. The late-bound Recordset acquisition and the business meaning of `Cd_Jogada` remain unresolved. AUD-924 supersedes the earlier statement that the source field itself was unknown.

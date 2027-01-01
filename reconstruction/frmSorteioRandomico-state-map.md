@@ -144,3 +144,8 @@ When the scheduled time is due (`DateDiff<1`), the timer reads `rsQtJogadorRodad
 ## Shared Recordset object pointer (AUD-923)
 
 Global `[004DC064]` ? reutilizado por `frmConfigGeralRodada.Form_Activate`, `AchaJogoRodadaAtual`, `AtuInfoRodada` e `VerValoresVenda`. A associa??o ao DataEnvironment `rsqryCartelasRodada` ? candidata, n?o confirmada; os m?todos podem reabrir/substituir o conte?do do objeto.
+
+
+### AchaJogoRodadaAtual ? StatusRodada source (AUD-924)
+
+O par?metro `StatusRodada` recebe o valor de `Recordset.Fields.Item("Cd_Jogada").Value`, convertido para I2. `Fl_Interrompida` ? preparado como zero e `ID_Rodada` vem de `pID_Rodada`. O significado de neg?cio de `Cd_Jogada` permanece sem classifica??o.

@@ -1,0 +1,10 @@
+va,interface_or_operation,receiver_or_input,output_or_destination,evidence
+004CE78F,__vbaLateIdCallLd,global [004DC064] -> object var_D8,late-bound member/query unresolved,Recordset object obtained; name not inferred
+004CE7C3,Recordset15.get_Fields,vtable +0x54; IID 0000050E-0000-0010-8000-00AA006D2EA4,var_D8 -> Fields collection var_40/var_E0,AUD-307 interface map
+004CE80D,BSTR literal,Cd_Jogada,VT_BSTR argument for Fields.Item,field name literal
+004CE863,Fields15.get_Item,vtable +0x28; IID 00000506-0000-0010-8000-00AA006D2EA4,Fields collection + Cd_Jogada -> Field var_44,AUD-307 interface map
+004CE8C0,Field20.get_Value,vtable +0x34; IID 0000054C-0000-0010-8000-00AA006D2EA4,Field var_E8 -> Variant [EBP-0x68],AUD-307 interface map
+004CE90A,MSVBVM60.__vbaI2Var,Variant [EBP-0x68],I2 AX -> [EBP-0xCC],StatusRodada source conversion
+004CE8FD,local initialization,[EBP-0xD0]=0,Fl_Interrompida input,native source
+004CE915,explicit argument,pID_Rodada [EBP+0x0C],ID_Rodada input,native source
+004CE92D,Proc_14_8_4A9530,StatusRodada=[EBP-0xCC]; Fl_Interrompida=[EBP-0xD0]; ID_Rodada=pID_Rodada,"UPDATE Rodadas Set StatusRodada=?, Fl_Interrompida=? Where ID_Rodada=?",AUD-325/AUD-331 + native source

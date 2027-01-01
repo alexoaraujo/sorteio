@@ -1,9 +1,9 @@
 # AUD-337 — Preparação da chamada tardia e objeto COM em AchaJogoRodadaAtual
 
-**Data:** 2026-12-29  
-**Repositório:** `alexoaraujo/sorteio`  
-**Branch:** `docs/aud-242-form-descriptor-20261228`  
-**Binário de referência:** `Sorteio/Sorteio.exe`, ref `main`, blob SHA `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`  
+**Data:** 2026-12-29
+**Repositório:** `alexoaraujo/sorteio`
+**Branch:** `docs/aud-242-form-descriptor-20261228`
+**Binário de referência:** `Sorteio/Sorteio.exe`, ref `main`, blob SHA `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`
 **Rotina:** `frmSorteioRandomico.AchaJogoRodadaAtual`, VA `004CE2B0`.
 
 ## 1. Import corrigido e confirmado
@@ -62,3 +62,8 @@ Resolver o descritor VB6 em `00419CBC` por meio da estrutura de metadados/proced
 - Não se afirma que o SELECT de `StatusRodada` seja executado ou alimente o Variant.
 - Não se declara valor numérico, UPDATE executado, sucesso do servidor ou commit.
 - Auditoria estática somente leitura. O executável não foi iniciado; nenhum banco foi conectado; nenhum SQL/DML foi executado; não houve alteração de Registro, registro de OCX/ActiveX, build, deployment, merge ou promoção para `main`.
+
+
+### Resolution addendum ? exact ADO receiver chain at 004CE8C0 (AUD-924)
+
+The call at `004CE8C0` is not a generic unidentified COM member: the receiver `var_E8` is a `Field20` object obtained from `Fields15.get_Item("Cd_Jogada")`; slot `+0x34` is `get_Value` per AUD-307. The Recordset object is the receiver of `get_Fields` at `004CE7C3` (slot `+0x54`). The earlier call at `004CE593` is a different site and remains unresolved. See AUD-924.

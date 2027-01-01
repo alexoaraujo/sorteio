@@ -1,9 +1,9 @@
 # AUD-331 — AchaJogoRodadaAtual: UPDATE textual de StatusRodada e limpeza de Fl_Interrompida
 
-**Data:** 2026-12-28  
-**Repositório:** `alexoaraujo/sorteio`  
-**Branch:** `docs/aud-242-form-descriptor-20261228`  
-**Binário:** `Sorteio/Sorteio.exe`, ref `main`  
+**Data:** 2026-12-28
+**Repositório:** `alexoaraujo/sorteio`
+**Branch:** `docs/aud-242-form-descriptor-20261228`
+**Binário:** `Sorteio/Sorteio.exe`, ref `main`
 **Chamador:** `frmSorteioRandomico.AchaJogoRodadaAtual(pID_Rodada)`, início `004CE2B0`.
 
 ## 1. Chamada ao wrapper Proc_14_8
@@ -70,3 +70,8 @@ A rotina tem papel amplo na verificação/execução de jogos da rodada. A atual
 ## 6. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Nenhum UPDATE foi executado, nenhum banco foi acessado, nenhum DML foi realizado, e não houve alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+### Resolution addendum ? StatusRodada source (AUD-924)
+
+The source of the I2 passed as `StatusRodada` is now resolved: `Recordset15.get_Fields` (`+0x54`) -> `Fields15.get_Item("Cd_Jogada")` (`+0x28`) -> `Field20.get_Value` (`+0x34`) -> Variant `[EBP-0x68]` -> `__vbaI2Var` -> `[EBP-0xCC]`. The ADO interface/slot mappings are in AUD-307; see AUD-924 for the exact callsite chain. The business meaning of `Cd_Jogada` remains unknown.

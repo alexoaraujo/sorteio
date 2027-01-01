@@ -47,3 +47,8 @@ However, the proposed base `004DBFE0` is not independently anchored by the curre
 - `Nova pasta/frmSorteioRandomico.frm` procedures at `004BF5E0`, `004CE2B0`, `004D4E40`.
 - `Nova pasta/frmConfigGeralRodada.frm` `Form_Activate`.
 - AUD-277, AUD-281, AUD-315, AUD-325, AUD-331, AUD-921, AUD-922.
+
+
+### AchaJogoRodadaAtual field read refinement (AUD-924)
+
+Within `AchaJogoRodadaAtual`, the late-bound object obtained from `[004DC064]` supports `Recordset15.get_Fields` at `004CE7C3`; `Fields15.get_Item("Cd_Jogada")` at `004CE863` returns a `Field20` object whose `get_Value` at `004CE8C0` supplies the Variant converted into the UPDATE's `StatusRodada` parameter. This does not resolve the exact late-bound member/query that produced the Recordset or confirm the `rsqryCartelasRodada` candidate.

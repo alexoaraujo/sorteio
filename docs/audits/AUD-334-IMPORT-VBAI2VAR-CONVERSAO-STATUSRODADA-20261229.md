@@ -1,9 +1,9 @@
 # AUD-334 — Identificação do helper IAT na conversão de StatusRodada
 
-**Data:** 2026-12-29  
-**Repositório:** `alexoaraujo/sorteio`  
-**Branch:** `docs/aud-242-form-descriptor-20261228`  
-**Binário de referência:** `Sorteio/Sorteio.exe`, ref `main`  
+**Data:** 2026-12-29
+**Repositório:** `alexoaraujo/sorteio`
+**Branch:** `docs/aud-242-form-descriptor-20261228`
+**Binário de referência:** `Sorteio/Sorteio.exe`, ref `main`
 **Rotina:** `frmSorteioRandomico.AchaJogoRodadaAtual(pID_Rodada)`, VA `004CE2B0`.
 
 ## 1. Achado novo: slot IAT identificado
@@ -53,3 +53,8 @@ Rastrear todas as operações que escrevem no Variant `[EBP-0x68]` dentro de `Ac
 ## 6. Segurança e integridade
 
 Inspeção estática somente leitura do PE e do repositório. O executável não foi iniciado; nenhum banco foi conectado; nenhum SQL/DML foi executado; não houve alteração de Registro, registro de OCX/ActiveX, build, deployment, merge ou promoção para `main`.
+
+
+### Resolution addendum ? Variant input identified (AUD-924)
+
+The Variant consumed by `__vbaI2Var` at `004CE90A` is written by `Field20.get_Value` from `Fields15.get_Item("Cd_Jogada")` at `004CE8C0`. This resolves the source field for the `StatusRodada` conversion, but not the business semantics of the field value. See AUD-924.

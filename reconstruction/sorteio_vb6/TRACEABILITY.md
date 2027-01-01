@@ -453,3 +453,8 @@ O ramo de tempo devido l? `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`).
 ## AUD-923 - global Recordset pointer 004DC064 (2027-01-01)
 
 `docs/audits/AUD-923-GLOBAL-RECORDSET-004DC064-CROSS-FORM-REUSE-20270101.md` / CSV registram o uso do mesmo ponteiro global em `Form_Activate`, `AchaJogoRodadaAtual`, `AtuInfoRodada` e `VerValoresVenda`. `rsqryCartelasRodada` ? apenas associa??o candidata; base de objeto e sem?ntica do descriptor permanecem sem prova.
+
+
+## AUD-924 - StatusRodada source resolved (2027-01-01)
+
+Em `AchaJogoRodadaAtual`, `StatusRodada` do `UPDATE Rodadas` vem de `Recordset.Fields.Item("Cd_Jogada").Value` (`Recordset15.get_Fields +0x54`, `Fields15.get_Item +0x28`, `Field20.get_Value +0x34`), convertido por `__vbaI2Var`. Significado de neg?cio do valor e origem exata do Recordset permanecem pendentes.

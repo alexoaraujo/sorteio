@@ -1,9 +1,9 @@
 # AUD-336 — Xrefs adicionais do Variant em AchaJogoRodadaAtual
 
-**Data:** 2026-12-29  
-**Repositório:** `alexoaraujo/sorteio`  
-**Branch:** `docs/aud-242-form-descriptor-20261228`  
-**Binário:** `Sorteio/Sorteio.exe`, ref `main`, blob SHA `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`  
+**Data:** 2026-12-29
+**Repositório:** `alexoaraujo/sorteio`
+**Branch:** `docs/aud-242-form-descriptor-20261228`
+**Binário:** `Sorteio/Sorteio.exe`, ref `main`, blob SHA `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`
 **Rotina:** `frmSorteioRandomico.AchaJogoRodadaAtual(pID_Rodada)`, VA `004CE2B0` até a próxima entrada do mapa, `AtuInfoRodada` em `004D4E40`.
 
 ## 1. Parsing PE validado
@@ -67,3 +67,8 @@ Desmontar e identificar os objetos/receptores usados nos blocos de `004CE5E0`, `
 - Não se declara que o SELECT seja executado ou alimente o Variant.
 - Não se declara valor numérico, UPDATE executado, sucesso no servidor ou commit.
 - Inspeção estática somente leitura: o executável não foi iniciado; nenhum banco foi conectado; nenhum SQL/DML foi executado; não houve alteração de Registro, registro de OCX/ActiveX, build, deployment, merge ou promoção para `main`.
+
+
+### Resolution addendum ? one vtable +0x34 call identified (AUD-924)
+
+The call instruction at `004CE8C0` (following setup beginning at `004CE8A4`) is `Field20.get_Value`, because its receiver is the Field object returned by `Fields15.get_Item("Cd_Jogada")`. Its output is Variant `[EBP-0x68]`. Other `+0x34` sites, including the earlier call at `004CE593`, retain separate unresolved receiver/member analysis. See AUD-924.

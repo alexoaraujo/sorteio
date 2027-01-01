@@ -1,9 +1,9 @@
 # AUD-332 — Refinamento do argumento StatusRodada em AchaJogoRodadaAtual
 
-**Data:** 2026-12-29  
-**Repositório:** `alexoaraujo/sorteio`  
-**Branch:** `docs/aud-242-form-descriptor-20261228`  
-**Binário:** `Sorteio/Sorteio.exe`, ref `main`  
+**Data:** 2026-12-29
+**Repositório:** `alexoaraujo/sorteio`
+**Branch:** `docs/aud-242-form-descriptor-20261228`
+**Binário:** `Sorteio/Sorteio.exe`, ref `main`
 **Procedimento:** `frmSorteioRandomico.AchaJogoRodadaAtual(pID_Rodada)`, início `004CE2B0`.
 
 ## 1. Argumento passado ao UPDATE
@@ -73,3 +73,8 @@ Portanto, não se atribui ainda um rótulo de negócio ou valor enum a esse argu
 ## 5. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Nenhum UPDATE foi executado, nenhum banco foi acessado, nenhum DML foi realizado, e não houve alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+### Resolution addendum ? input Variant provenance (AUD-924)
+
+The formerly unresolved Variant `[EBP-0x68]` is populated at `004CE8C0` by `Field20.get_Value` on the Field returned by `Fields15.get_Item("Cd_Jogada")`. `__vbaI2Var` then converts that value for the `StatusRodada` parameter. The specific call at `004CE8C0` is resolved; other `+0x34` calls in the procedure are not automatically assigned this identity. See AUD-924.
