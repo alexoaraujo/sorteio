@@ -493,3 +493,8 @@ Correla??es fortes entre DISPIDs e par?metros DSX em `AchaJogoRodadaAtual`: `0x4
 ## AUD-931 - candidato T-SQL cross-branch para sp_SORTEIO (2027-01-01)
 
 Encontrados corpos candidatos de `sp_SORTEIO` e `sp_SORTEIO_Ganhadores` na branch `decompiler`. Os 41 nomes de procedures e as 37 assinaturas parametrizadas coincidem com o cat?logo `dbBingo_Origem_2004`; os par?metros das duas SPs coincidem integralmente. Contudo, os arquivos usam `USE [dbBingo]`, sem proveni?ncia de DBID, enquanto o cat?logo de origem marca os corpos como truncados. `FimRodada=-1` no candidato significa pr?mio detectado sem pr?xima jogada; h? poss?vel conflito entre `Fl_Jogou=-1` gravado no pr?ximo jogo e o filtro DSX `Fl_Jogou=0`. Usar como hip?tese, n?o como corpo original certificado.
+
+
+## AUD-932 - CancelarRodada versus sp_CancelaRodada (2027-01-01)
+
+O m?todo nativo `Proc_15_18_4B0730` (alias `CancelarRodada`) chama `sp_InterrompeRodada(ID_Rodada)`, n?o `sp_CancelaRodada`. O SQL candidato de `sp_InterrompeRodada` marca StatusRodada=255, Fl_Interrompida=-1, Dt_FimRodada, desabilita pr?-venda e marca jogos como jogados exceto Cd_Jogada=255. `sp_CancelaRodada` ? distinto: quatro par?metros, StatusRodada=254 e INSERT em Rodadas_Canceladas. Corpos candidatos v?m da branch `decompiler`; a identidade DB ainda n?o ? certificada.

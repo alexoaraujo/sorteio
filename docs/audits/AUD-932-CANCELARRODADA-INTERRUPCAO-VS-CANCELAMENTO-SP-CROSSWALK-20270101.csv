@@ -1,0 +1,8 @@
+evidence_class,item,signature_or_call,body_effect,finding,qualification
+client call,004B0D9A,Proc_11_12_4AA570,sp_InterrompeRodada,one input ID_Rodada adInteger/VT_I4,native binder explicitly sets CommandText,AUD-918
+candidate SQL,sp_InterrompeRodada,@ID_Rodada int,StatusRodada=255; Fl_Interrompida=-1; Dt_FimRodada=GETDATE(); disable pre-sale; mark Cd_Jogada<>255 played,matches client UI interruption/pre-sale message,candidate branch decompiler; provenance unresolved
+catalog signature,sp_InterrompeRodada,one input @ID_Rodada int,exactly matches ADO binder,signature confirmed in dbBingo_Origem_2004 catalog,catalog PARAMETERS.csv
+candidate SQL,sp_CancelaRodada,@Id_Rodada int; @Dt_Cancelamento datetime; @Cd_Usuario char(4); @Motivo varchar(1024),StatusRodada=254; insert Rodadas_Canceladas,distinct true cancellation/audit-log path,candidate branch decompiler
+catalog signature,sp_CancelaRodada,four input parameters,matches candidate SQL signature,not called by Proc_15_18_4B0730 in available listings,catalog PARAMETERS.csv + scoped search
+terminal sentinel,Cd_Jogada=255,sp_InterrompeRodada leaves sentinel row untouched,qryBuscaJogoRodada filters Fl_Jogou=0,consistent with sentinel row being discoverable after interruption,AUD-926 + candidate SQL
+provenance,dbBingo vs dbBingo_Origem_2004,script database name differs from catalog source,candidate bodies not authoritative original,server semantics remain candidate-only,AUD-931

@@ -65,3 +65,8 @@ The same `UPDATE Programacao SET Situacao = ? WHERE Data = ?` binder is called f
 ### Timer Qt gate refinement (AUD-921)
 
 In `tmrIniSorteio_Timer`, the due-time branch obtains `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`) and compares it with 2. `Qt>=2` takes the `Situacao=3` / `tmrSorteio.Enabled=True` path; `Qt<2` calls `AtuInfoRodada` and then follows the `Fl_Interrompida=-1` / `Situacao=2` path. These timer-event values are distinct from the cancellation caller's `Situacao=6`.
+
+
+### Interruption procedure cross-check (AUD-932)
+
+After `Programacao.Situacao=6` and `ProximaProgramacao`, the caller invokes `sp_InterrompeRodada(ID_Rodada)`. A candidate SQL body on branch `decompiler` sets `StatusRodada=255`, `Fl_Interrompida=-1`, `Dt_FimRodada=GETDATE()`, disables pre-sale, and marks all `Rodada_Jogadas` except sentinel `Cd_Jogada=255` as played. This matches the interruption label and pre-sale message; provenance remains candidate-only. The separate `sp_CancelaRodada` has four parameters and is not called by this client method in the available listings. See AUD-932.

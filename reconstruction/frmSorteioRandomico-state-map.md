@@ -189,3 +189,8 @@ Campos da programa??o: `ID_Programacao -> Me+0x5C`, `Cd_Rodada -> Me+0x64`, `Dt 
 ### SortearBola ? candidate SQL semantics (AUD-931)
 
 A branch `decompiler` cont?m SQL candidato com assinaturas compat?veis para `sp_SORTEIO`/`sp_SORTEIO_Ganhadores`. No candidato, `FimRodada=-1` apenas quando h? pr?mio e n?o h? pr?xima jogada n?o processada. A proveni?ncia `dbBingo` vs `dbBingo_Origem_2004` n?o est? fechada; o payload de origem marca os corpos truncados. H? conflito potencial no uso de `Fl_Jogou`; n?o promover a sem?ntica como original sem nova valida??o.
+
+
+### CancelarRodada ? interruption vs cancellation (AUD-932)
+
+O fluxo cliente chama `sp_InterrompeRodada(ID_Rodada)`, com efeito candidato StatusRodada=255, Fl_Interrompida=-1, data fim, pr?-venda desabilitada e jogos marcados, preservando Cd_Jogada=255. N?o confundir com `sp_CancelaRodada` (StatusRodada=254 + registro em Rodadas_Canceladas), cujo callsite n?o foi encontrado nas listagens dispon?veis.

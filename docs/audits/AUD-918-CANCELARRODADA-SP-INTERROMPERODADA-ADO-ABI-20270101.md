@@ -67,3 +67,8 @@ The call at `004B0D86` is not an unidentified COM slot: the form's MethodLinks `
 ### Programacao status update before interruption (AUD-919)
 
 The call at `004B0D68` is `qryBINGO.Proc_11_4_4A3230`, which executes `UPDATE Programacao SET Situacao = ? WHERE Data = ?` with `Situacao=6` and a Date Variant selected by the caller. It is an `adCmdText` update; `sp_AtualizaSituacaoProgramacao` is only error-context text. See AUD-919 for the parameter ABI.
+
+
+### Candidate SQL body and distinction from sp_CancelaRodada (AUD-932)
+
+The `decompiler` branch has a candidate body for `sp_InterrompeRodada`: set `Rodadas.StatusRodada=255`, `Fl_Interrompida=-1`, `Dt_FimRodada=GETDATE()`, disable `Rodada_Config.Fl_HabilitarPreVenda`, and mark `Rodada_Jogadas` played except `Cd_Jogada=255`. This aligns with the caller's interruption/pre-sale UI, but the `dbBingo` versus `dbBingo_Origem_2004` provenance is unresolved. Do not confuse it with `sp_CancelaRodada`, a distinct four-parameter procedure that sets status 254 and inserts `Rodadas_Canceladas`; no callsite for that procedure was found in the available decompiled listings. See AUD-932.
