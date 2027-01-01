@@ -1,35 +1,67 @@
-# AUD-954 — TypeLib do Microsoft Data Environment e reclassificação dos callsites ADO
+# AUD-954 — TypeLib registrada do DataEnvironment e reclassificação dos callsites ADO
 
 Data: 2027-01-01
 Branch: reconstruction/vb6-source-parser-20261230
 
+> **Correção de proveniência:** a primeira versão deste audit usou uma cópia não registrada de MSDE.DLL (6.00.3005). A consulta somente leitura ao Registro identificou o MSDE.DLL efetivamente registrado (6.01.9782). O TypeLib dessa versão foi extraído e analisado após uma correção no parser. Os arquivos antigos foram renomeados com o prefixo `LEGACY`; a evidência ativa está nos arquivos `REGISTERED`.
+
 ## 1. Resultado executivo
 
-As TypeLibs de MSDE.DLL (designer) e MSDERUN.DLL (runtime) foram extraídas e inventariadas. Isso identifica as interfaces reais do DataEnvironment e permite corrigir a atribuição feita em AUD-942/AUD-943/AUD-944.
+O DataEnvironment deste ambiente tem dois componentes distintos:
 
-**Correção:** os callsites de `sp_NovaRodada` e `sp_AtuInfoRodada_Config` em `qryBINGO.bas` não são lookups na coleção DataEnvironment.Commands nem chamadas ao interface `_DECommand`. São operações sobre objetos ADODB.Command criados pelo próprio código:
+- Designer DSR: CLSID `C0E45035-5775-11D0-B388-00A0C9055D8E`, registrado em MSDE.DLL.
+- Runtime: CLSID `3D5C6BF2-69A3-11D0-B393-00A0C9055D8E`, registrado em MSDERUN.DLL.
 
-- `+0x30`: ADODB.Command.CommandText put.
-- `+0x4C`: ADODB.Command.Parameters getter candidate.
-- `+0x48`: ADODB.Command.CreateParameter candidate.
-- `+0x28`: ADODB.Parameter setter (Value candidate), no objeto Parameter retornado.
+Os TypeLibs dos binários efetivamente registrados foram extraídos. O inventário combinado contém 18 TypeInfos e 107 funções analisadas. A TypeLib registrada do designer inclui uma entrada TypeInfo anônima, sem nome/IID e com ponteiro de bloco de membros nulo, que declara 1 função e 40 variáveis; esses membros permanecem explicitamente não decodificados. As interfaces nomeadas relevantes foram analisadas.
 
-A TypeLib autoritativa do DataEnvironment mostra membros diferentes nesses mesmos offsets. A atribuição anterior a um receiver DataEnvironment estava incorreta.
+A comparação entre o MSDE.DLL registrado (6.01.9782) e a cópia antiga não registrada (6.00.3005) mostra mapas de membros idênticos para `_DECommand`, `_DEConnection`, `_HDataEnvironment`, `Commands`, `Connections`, `Recordsets` e demais TypeInfos nomeadas. Portanto, os offsets de `_DECommand` usados na reclassificação abaixo estão confirmados também na TypeLib ativa.
 
-## 2. Binários e TypeLibs examinados
+**Correção de atribuição:** os callsites de `sp_NovaRodada` e `sp_AtuInfoRodada_Config` em `qryBINGO.bas` são operações sobre objetos ADODB.Command/Parameter criados dinamicamente, não lookups na coleção DataEnvironment.Commands nem chamadas ao interface `_DECommand`.
 
-| Binário | Versão | Tamanho | SHA256 | TypeLib LIBID | Recurso TypeLib |
-|---|---:|---:|---|---|---|
-| MSDE.DLL | 6.00.3005 | 509440 | 2becfa27e398db7a31e7664909f830a387dd4851ed71661cc6973d43768e74cc | C0E45030-5775-11D0-B388-00A0C9055D8E | MSFT, offset 415216, size 15452 |
-| MSDERUN.DLL | 6.00.8804 | 136192 | b49a5bdd1fd88de34d807d68a8e18068ef906844d925d3a486f5bea4a031ee84 | 3D5C6BF0-69A3-11D0-B393-00A0C9055D8E | MSFT, offset 99040, size 4792 |
+## 2. Binários efetivamente registrados
 
-A cópia `Sorteio/MSDERUN.DLL` tem o mesmo tamanho e SHA256 do runtime instalado. Nenhum dos DLLs foi alterado.
+| Papel | Caminho registrado | Versão | Tamanho | SHA256 | TypeLib |
+|---|---|---:|---:|---|---|
+| Designer MSDE | `C:\Program Files (x86)\Common Files\DESIGNER\MSDE.DLL` | 6.01.9782 | 747520 | `358046a498ea0a93df695558df97400eeb4303ba26707d21a4c42824b5a819c2` | MSFT, offset 633084, size 15460, LIBID C0E45030 |
+| Runtime MSDERUN | `D:\Aplicativos\Sorteio_Runtime_20261229\MSDERUN.DLL` | 6.00.8804 | 136192 | `b49a5bdd1fd88de34d807d68a8e18068ef906844d925d3a486f5bea4a031ee84` | MSFT, offset 99040, size 4792, LIBID 3D5C6BF0 |
 
-O parser `tools/vb6_typelib_inventory.py` concluiu a leitura dos dois recursos MSFT: 18 TypeInfos, 107 funções e zero variáveis. Os resultados integrais estão anexados em `AUD-954-MSDATAENV-TYPELIB-INVENTORY-20270101.json` e `AUD-954-MSDATAENV-TYPELIB-MEMBERS-20270101.csv`.
+A cópia `Sorteio\MSDERUN.DLL` tem o mesmo tamanho e SHA256 do runtime registrado.
 
-## 3. Identidade e interfaces DataEnvironment
+### 2.1 Cópia legacy, não registrada
 
-O header de `envJogoBingo.dsr` declara a classe designer CLSID `C0E45035-5775-11D0-B388-00A0C9055D8E`. O VBP referencia o runtime DERuntime/MSDERUN.DLL.
+`C:\Program Files\Common Files\Designer\MSDE.DLL` é uma cópia diferente: versão 6.00.3005, 509440 bytes, SHA256 `2becfa27e398db7a31e7664909f830a387dd4851ed71661cc6973d43768e74cc`, recurso TypeLib MSFT no offset 415216, tamanho 15452. Ela não é o caminho registrado para o CLSID do designer. Seu inventário foi preservado apenas como comparação em:
+
+- `AUD-954-MSDATAENV-LEGACY-TYPELIB-INVENTORY-20270101.json`
+- `AUD-954-MSDATAENV-LEGACY-TYPELIB-MEMBERS-20270101.csv`
+
+### 2.2 Identidade confirmada no Registro
+
+Consultas somente leitura às chaves CLSID e TypeLib confirmaram:
+
+- `C0E45035-5775-11D0-B388-00A0C9055D8E` → Data Environment designer → MSDE.DLL registrado.
+- `3D5C6BF2-69A3-11D0-B393-00A0C9055D8E` → DERuntime Object → MSDERUN.DLL registrado.
+- LIBID `C0E45030-5775-11D0-B388-00A0C9055D8E` → TypeLib de MSDE.DLL.
+- LIBID `3D5C6BF0-69A3-11D0-B393-00A0C9055D8E` → TypeLib de MSDERUN.DLL.
+
+## 3. Inventário TypeLib registrado
+
+O parser `tools/vb6_typelib_inventory.py` foi corrigido para preservar uma entrada TypeInfo anônima com `mem=0`, sem nome/IID e com contagens declaradas não nulas, sem interpretar o cabeçalho MSFT como bloco FUNCDESC/VARDESC. A entrada é registrada como `anonymous_typeinfo_null_member_block`; seus membros permanecem não decodificados.
+
+| Binário | TypeInfos | Funções analisadas | Observação |
+|---|---:|---:|---|
+| MSDE_REGISTERED | 11 | 92 | 10 TypeInfos nomeadas analisadas; 1 entrada anônima declara 1 função/40 variáveis não decodificadas |
+| MSDERUN_REGISTERED | 7 | 15 | TypeInfos runtime analisadas |
+| Total | 18 | 107 | 0 variáveis decodificadas; 40 variáveis declaradas na entrada anônima continuam pendentes |
+
+Inventário ativo:
+
+- `AUD-954-MSDATAENV-REGISTERED-TYPELIB-INVENTORY-20270101.json`
+- `AUD-954-MSDATAENV-REGISTERED-TYPELIB-MEMBERS-20270101.csv`
+- `AUD-954-MSDATAENV-REGISTERED-VS-LEGACY-MEMBER-COMPARISON-20270101.csv` (16 TypeInfos nomeadas; 107 membros; todos os mapas id?nticos).
+
+A suíte do parser passou com 180 testes, incluindo o novo teste para a entrada TypeInfo anônima.
+
+### 3.1 Interfaces e coleções
 
 | Interface | IID | VTable size | Papel |
 |---|---|---:|---|
@@ -41,9 +73,7 @@ O header de `envJogoBingo.dsr` declara a classe designer CLSID `C0E45035-5775-11
 | `Recordsets` | 3D5C6BF5-69A3-11D0-B393-00A0C9055D8E | 40 | coleção de recordsets |
 | `_DataEnvironment` | C0E4503B-5775-11D0-B388-00A0C9055D8E | 24 | interface de dispatch do objeto gerado |
 
-A TypeInfo `_DataEnvironment` tambem esta presente, mas o inventario nao enumerou funcoes nela. As propriedades de dispatch geradas especificamente pelo projeto (incluindo o membro acessado com DISPID 1001 no DSR) nao estao descritas como membros dessa TypeLib generica; o mapeamento desses DISPIDs de projeto continua aberto.
-
-### 3.1 _HDataEnvironment
+### 3.2 _HDataEnvironment
 
 | Offset | Membro | DISPID |
 |---:|---|---:|
@@ -56,7 +86,7 @@ A TypeInfo `_DataEnvironment` tambem esta presente, mas o inventario nao enumero
 
 As coleções `Commands`, `Connections` e `Recordsets` expõem `Count` em +0x1C, `Item` em +0x20 e `_NewEnum` em +0x24.
 
-### 3.2 _DECommand — offsets relevantes
+### 3.3 _DECommand — offsets confirmados na TypeLib registrada
 
 | Offset | Membro | InvKind | Assinatura relevante |
 |---:|---|---|---|
@@ -85,7 +115,7 @@ As coleções `Commands`, `Connections` e `Recordsets` expõem `Count` em +0x1C,
 | +0x74 | CommandTimeout | GET | I4 |
 | +0x78 | CommandTimeout | PUT | I4 |
 
-### 3.3 _DEConnection — offsets relevantes
+### 3.4 _DEConnection — offsets confirmados na TypeLib registrada
 
 | Offset | Membro | InvKind | Assinatura relevante |
 |---:|---|---|---|
@@ -101,51 +131,58 @@ As coleções `Commands`, `Connections` e `Recordsets` expõem `Count` em +0x1C,
 | +0x48 | ConnectionSource | PUT | BSTR |
 | +0x74 | ConnectionString | GET | BSTR |
 
-## 4. Positive control: DSR realmente usa _DEConnection
+## 4. Positive control: DSR usa _DEConnection
 
-Em `envJogoBingo.dsr`, `Proc_1_0_47ACD0` usa DISPID `0x3E9` (1001) em uma chamada late-bound sobre o objeto DataEnvironment para obter a conexão gerada. O objeto é convertido para `_DEConnection`; em `0047AD8A`, o código chama vtable +0x1C. A TypeLib identifica +0x1C como `_DEConnection.Name` getter.
+Em `envJogoBingo.dsr`, `Proc_1_0_47ACD0` usa DISPID `0x3E9` (1001) em uma chamada late-bound sobre o objeto DataEnvironment para obter uma conexão gerada. O objeto é convertido para `_DEConnection`; em `0047AD8A`, o código chama vtable +0x1C. A TypeLib registrada identifica +0x1C como `_DEConnection.Name` getter.
 
-Esse match entre o callsite DSR e a TypeLib valida a identificação de `_DEConnection` e separa o caminho real do DataEnvironment dos objetos ADO criados manualmente em `qryBINGO.bas`.
+Esse match entre o callsite DSR e a TypeLib ativa valida a identificação de `_DEConnection` e separa o caminho real do DataEnvironment dos objetos ADO criados manualmente em `qryBINGO.bas`.
 
 ## 5. Reclassificação dos callsites AUD-942/AUD-943
 
 ### 5.1 sp_NovaRodada — Proc_11_1_4A11E0
 
-- `004A13CD` empilha a string `sp_NovaRodada`; `004A13E1` chama +0x30 no objeto ADODB.Command criado em `004A1263` e armazenado no slot global `004DC140` (+0x08). É CommandText put, não Commands.Item.
-- `004A143C`, slot +0x4C, obtem a colecao Parameters (getter candidate) do mesmo Command.
-- `004A14DB`, slot +0x48, chama CreateParameter (candidate).
-- `004A154D`, slot +0x28 no objeto Parameter retornado, executa um setter de propriedade; Value e candidato, nao nome confirmado nesta auditoria.
-- O procedimento repete a preparação para `Dt_IniSorteio`; o segundo setter de Value está em `004A165D`.
+- O ADO Command é criado em `004A1263` e armazenado no slot global `004DC140` (+0x08), conforme AUD-952.
+- `004A13CD` empilha `sp_NovaRodada`; `004A13E1` chama +0x30 no objeto Command. O slot ADO é compatível com CommandText put.
+- `004A143C`, slot +0x4C, obtém um objeto/coleção Parameters (getter candidate).
+- `004A14DB`, slot +0x48, corresponde a CreateParameter (candidate).
+- `004A154D` chama +0x28 no objeto Parameter retornado e executa um setter de propriedade; Value é candidato, não confirmado pela TypeLib ADO.
+- O segundo setter de Parameter, associado a `Dt_IniSorteio`, está em `004A165D`.
 
 ### 5.2 sp_AtuInfoRodada_Config — Proc_11_6_4A4860
 
-- `004A4A59` empilha `sp_AtuInfoRodada_Config`; `004A4A6D` chama +0x30 no objeto ADODB.Command criado em `004A48E3` e armazenado no slot global `004DC174` (+0x3C). É CommandText put.
-- `004A4AC8`, slot +0x4C, obtem Parameters (getter candidate).
-- `004A4B7D`, slot +0x48, chama CreateParameter (candidate).
-- `004A4BEF`, slot +0x28 no Parameter retornado, executa um setter de propriedade; Value e candidato, nao nome confirmado nesta auditoria.
-- O segundo valor nomeado `Id_Programacao` e atribuido em `004A4D09` pelo setter no objeto Parameter (Value candidate).
+- O ADO Command é criado em `004A48E3` e armazenado no slot global `004DC174` (+0x3C), conforme AUD-952.
+- `004A4A59` empilha `sp_AtuInfoRodada_Config`; `004A4A6D` chama +0x30 no objeto Command (CommandText put).
+- `004A4AC8`, slot +0x4C, obtém Parameters (getter candidate).
+- `004A4B7D`, slot +0x48, corresponde a CreateParameter (candidate).
+- `004A4BEF` chama +0x28 no Parameter retornado e executa um setter de propriedade; Value é candidato, não confirmado pela TypeLib ADO.
+- O segundo setter de Parameter, associado a `Id_Programacao`, está em `004A4D09`.
 
-### 5.3 Por que não é _DECommand
+### 5.3 Por que esses receivers não são _DECommand
 
-A mesma sequência de offsets não pode ser atribuída a `_DECommand`:
+A TypeLib do MSDE.DLL efetivamente registrado confirma:
 
-- +0x30 em `_DECommand` é CacheSize put (I4), mas o callsite observado passa BSTR `sp_NovaRodada`.
-- +0x4C em `_DECommand` é CommandText get (BSTR), mas o callsite observado retorna uma coleção/objeto Parameters.
-- +0x48 em `_DECommand` é ConnectionName put (um BSTR), mas o callsite observado é CreateParameter com múltiplos argumentos e retorno de objeto.
-- +0x28 em `_DECommand` e CommandType put; o callsite observado ocorre em um objeto Parameter retornado e executa um setter de propriedade. Value e candidato, nao confirmado.
+- +0x30 em `_DECommand` é CacheSize put (I4), não o setter BSTR de CommandText observado.
+- +0x4C em `_DECommand` é CommandText get (BSTR), não o getter de coleção/objeto observado.
+- +0x48 em `_DECommand` é ConnectionName put (BSTR), não uma chamada multiargumento que retorna um objeto Parameter.
+- +0x28 em `_DECommand` é CommandType put (enum); o callsite observado ocorre em um objeto Parameter separado e executa um setter de propriedade.
 
-Os tipos de receiver, argumentos, retornos e sequência de chamadas são compatíveis com ADODB.Command/ADODB.Parameter, conforme o crosswalk já documentado em AUD-949/AUD-951/AUD-952, e incompatíveis com a TypeLib do DataEnvironment.
+Os tipos de receiver, argumentos, retornos e sequência de chamadas são compatíveis com objetos ADODB.Command/Parameter e incompatíveis com a interface `_DECommand` ativa.
+
+A TypeLib ADO não foi encontrada nos diretórios pesquisados. Portanto, os nomes `Parameters`, `CreateParameter` e especialmente `Parameter.Value` permanecem candidatos de interface/assinatura, não nomes confirmados por extração direta da TypeLib ADO.
+
+O crosswalk corrigido dos dez callsites e a comparação de assinaturas está em `AUD-954-COM-RECLASSIFICATION-CROSSWALK-20270101.csv`.
 
 ## 6. Correções aos audits anteriores
 
-- **AUD-942:** the strings `sp_NovaRodada` and `sp_AtuInfoRodada_Config` are CommandText values, not DataEnvironment.Commands lookups. AUD-955 extracted all 34 numeric ID pairs and mapped 11 native CommDispId callsites; 23 remain unmatched.
-- **AUD-943:** as chamadas +0x30/+0x4C/+0x48 são operações ADODB.Command; +0x28 é ADODB.Parameter property setter (Value candidate). A descrição anterior como receiver DataEnvironment está supersedida.
-- **AUD-944:** as contagens por endereço e procedimento permanecem válidas como census estrutural do listing. A atribuição agregada dos quatro offsets à vtable DataEnvironment não está demonstrada e está supersedida. Não classificar todas as 198 ocorrências como um único interface sem rastrear cada receiver.
+- **AUD-942:** `sp_NovaRodada` e `sp_AtuInfoRodada_Config` são valores CommandText em objetos ADO dinâmicos, não lookups DataEnvironment.Commands. AUD-955 extraiu 34 pares numéricos e mapeou 11 CommDispIds; 23 permanecem sem callsite.
+- **AUD-943:** +0x30/+0x4C/+0x48 são operações ADODB.Command; +0x28 é um setter no objeto Parameter retornado. O nome Value permanece candidato.
+- **AUD-944:** as contagens de callsites permanecem válidas como census estrutural; a atribuição agregada a uma única vtable DataEnvironment está supersedida.
 
 ## 7. Próximas etapas
 
-1. Completed in AUD-955: extracted 34/34 CommDispId/RsDispId pairs; mapped 11 CommDispIds and 8 positive RsDispIds to native callsites; 23 CommDispIds remain unmatched.
-2. Identificar os membros específicos da interface gerada `_DataEnvironment` do projeto, que não aparecem como funções enumeradas na TypeLib genérica.
-3. Reconciliar as chamadas reais a `_DECommand` com os 34 comandos DSX; não confundir esse caminho com os 15 ADODB.Command dinâmicos de AUD-949/AUD-952.
+1. AUD-955 extraiu 34/34 pares CommDispId/RsDispId; 11 CommDispIds e 8 RsDispIds positivos têm callsites nativos. Os outros 23 comandos permanecem sem CommDispId callsite no corpus.
+2. Investigar os 23 IDs pendentes através de listagens adicionais, P-code e referências de objetos.
+3. Obter a TypeLib ADO para confirmar os nomes de membro restantes, especialmente o setter do objeto Parameter.
+4. Reconciliar os 34 comandos DSX com os binders ADO dinâmicos, sem assumir que comandos de mesmo nome sejam o mesmo objeto/caminho.
 
-Nenhum banco foi conectado ou modificado. Nenhum DLL original foi alterado ou registrado. Somente os resultados textuais/estruturados da TypeLib foram adicionados à documentação.
+Nenhum banco foi conectado ou modificado. Nenhuma classe COM foi ativada, registrada ou executada. As consultas ao Registro foram somente leitura; o parser opera sobre bytes e não carrega módulos.

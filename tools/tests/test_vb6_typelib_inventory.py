@@ -149,6 +149,25 @@ class TypeLibInventoryTests(unittest.TestCase):
         self.assertIsNone(ti["name"])
         self.assertEqual(ti["parse_error"],"library GUID sentinel entry")
 
+    def test_anonymous_typeinfo_with_null_member_block_is_preserved(self):
+        data=bytearray(build_msft_typeinfo_with_function_and_variable())
+        ti=0x200
+        data[ti+4:ti+8]=(0).to_bytes(4,"little",signed=True)
+        data[ti+0x18:ti+0x1a]=(1).to_bytes(2,"little")
+        data[ti+0x1a:ti+0x1c]=(40).to_bytes(2,"little")
+        data[ti+0x2c:ti+0x30]=(-1).to_bytes(4,"little",signed=True)
+        data[ti+0x34:ti+0x38]=(0x7FFFFFFF).to_bytes(4,"little",signed=True)
+        result=parse_msft(bytes(data))
+        entry=result["typeinfos"][0]
+        self.assertEqual(entry["record_kind"],"anonymous_typeinfo_null_member_block")
+        self.assertIsNone(entry["name"])
+        self.assertIsNone(entry["iid"])
+        self.assertEqual(entry["function_count_declared"],1)
+        self.assertEqual(entry["variable_count_declared"],40)
+        self.assertEqual(entry["function_count_parsed"],0)
+        self.assertEqual(entry["variable_count_parsed"],0)
+        self.assertIn("null member-block offset",entry["parse_error"])
+
     def test_implausible_member_counts_are_flagged_without_parsing(self):
         data=bytearray(build_msft_typeinfo_with_function_and_variable())
         data[0x200+0x18:0x200+0x1a]=(0xFFFF).to_bytes(2,"little")

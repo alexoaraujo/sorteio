@@ -180,6 +180,22 @@ def parse_msft(data: bytes) -> dict:
                 "members":[],"variables":[],"record_kind":"library_guid_sentinel",
                 "parse_error":"library GUID sentinel entry"})
             continue
+        # Some registered MSDE builds include an anonymous module/global
+        # TypeInfo entry with no name or GUID and a null member-block pointer.
+        # Its declared counts are non-zero, but offset zero points at the MSFT
+        # file header, not at a FUNCDESC/VARDESC block. Preserve the metadata
+        # and continue parsing the named interfaces rather than dereferencing
+        # the resource header as a member block.
+        if type_name is None and iid is None and mem == 0 and (nfunc or nvars):
+            typeinfos.append({"index":idx,"name":None,"iid":None,
+                "flags":f"0x{flags:08X}","function_count_declared":nfunc,
+                "function_count_parsed":0,"variable_count_declared":nvars,
+                "variable_count_parsed":0,"cbSizeVft":cbvft,
+                "members":[],"variables":[],
+                "record_kind":"anonymous_typeinfo_null_member_block",
+                "member_block_offset":mem,"name_offset":nameoff,"guid_offset":guidpos,
+                "parse_error":"anonymous TypeInfo has no name/IID and null member-block offset; members not decoded"})
+            continue
         if nfunc>4096 or nvars>4096:
             typeinfos.append({"index":idx,"name":type_name,"iid":iid,
                 "flags":f"0x{flags:08X}","function_count_declared":nfunc,
