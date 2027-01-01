@@ -32,7 +32,7 @@ frmSelecConfig,cmdCancelar,Threed.SSCommand,,0,,,NO_MATCH
 frmSelecConfig,cmdConfirmar,Threed.SSCommand,,0,,,NO_MATCH
 frmSelecConfig,grd,TrueOleDBGrid60.TDBGrid,,0,,,NO_MATCH
 frmSelecConfig,pnlFundo,Threed.SSPanel,,0,,,NO_MATCH
-frmSorteioRandomico,Bilhete,Cartela15.ctrlCartela15,0x0000039C,2,004BDD1D|004D3C87,Proc_15_21_4BCDF0|Proc_15_41_4D38A0,YES
+frmSorteioRandomico,Bilhete,Cartela15.ctrlCartela15,,0,,,YES
 frmSorteioRandomico,Painel,Painel.ctrlPainel,0x000003D0,2,004BDD51|004D0BD9,Proc_15_21_4BCDF0|Proc_15_38_4D0750,YES
 frmSorteioRandomico,SSPanel1,Threed.SSPanel,,0,,,NO_MATCH
 frmSorteioRandomico,SSPanel3,Threed.SSPanel,,0,,,NO_MATCH

@@ -1,25 +1,25 @@
-# AUD-892 - Crosswalk dos controles ausentes com os accessor callsites
+# AUD-892 — Crosswalk corrigido após revisão de receiver (2027-01-01)
 
 **Data:** 2027-01-01
 **Branch:** `reconstruction/vb6-source-parser-20261230`
-**Fontes:** AUD-728 (306 accessor callsites) e AUD-891 (62 controles ausentes localmente).
+**Fontes:** AUD-728 (306 accessor callsites), AUD-891 (62 controles ausentes localmente) e correção de receiver AUD-896.
 
-## 1. Resultado consolidado
+## 1. Resultado consolidado corrigido
 
-Dos 62 controles presentes nos candidatos externos e ausentes nos designers locais, **18 possuem evidencia de accessor no AUD-728**, cobrindo **81 callsites**. Os 18 nomes e classes conferem exatamente com `designer_type` no AUD-728. Os outros 44 nao possuem callsite correspondente nesse inventario; isso nao prova que estejam sem uso, especialmente porque paineis e controles de layout podem ser apenas containers.
+Dos 62 controles presentes nos candidatos externos e ausentes nos designers locais, **17 possuem evidência de accessor no AUD-728 após a exclusão de dois falsos positivos**, cobrindo **79 callsites**. Os outros 45 não possuem callsite atribuído após esta correção; isso não prova ausência de uso.
 
-| Formulario | Ausentes localmente | Com accessor | Callsites |
+| Formulário | Ausentes localmente | Com accessor | Callsites |
 |---|---:|---:|---:|
 | `frmConfigGeralRodada` | 16 | 0 | 0 |
 | `frmDtIniSorteio` | 3 | 0 | 0 |
 | `frmProgramacao` | 10 | 8 | 31 |
 | `frmSelecConfig` | 4 | 0 | 0 |
-| `frmSorteioRandomico` | 29 | 10 | 50 |
-| **Total** | **62** | **18** | **81** |
+| `frmSorteioRandomico` | 29 | 9 | 48 |
+| **Total** | **62** | **17** | **79** |
 
 ## 2. Controles com accessor evidence
 
-### frmProgramacao - 31 callsites
+### frmProgramacao — 31 callsites
 
 | Controle | Callsite count |
 |---|---:|
@@ -32,11 +32,10 @@ Dos 62 controles presentes nos candidatos externos e ausentes nos designers loca
 | `cmdVisualizar` | 2 |
 | `grd` | 12 |
 
-### frmSorteioRandomico - 50 callsites
+### frmSorteioRandomico — 48 callsites
 
 | Controle | Callsite count |
 |---|---:|
-| `Bilhete` | 2 |
 | `Painel` | 2 |
 | `cboProgramacao` | 17 |
 | `chkEnviarEmail` | 1 |
@@ -47,17 +46,12 @@ Dos 62 controles presentes nos candidatos externos e ausentes nos designers loca
 | `cmdProgramacao` | 3 |
 | `cmdVerVenda` | 4 |
 
-Os 18 controles sao os seguintes, por formulario:
-
-- `frmProgramacao`: `cboTipoRodada`, `cboTipoSerie`, `cmdApagar`, `cmdAtualizar`, `cmdChecaInconsistencia`, `cmdProcessar`, `cmdVisualizar`, `grd`.
-- `frmSorteioRandomico`: `Bilhete`, `Painel`, `cboProgramacao`, `chkEnviarEmail`, `cmdCancelar`, `cmdDt`, `cmdPause`, `cmdPlay`, `cmdProgramacao`, `cmdVerVenda`.
+O controle `Bilhete` permanece no inventário dos 62 controles, com classe de designer `Cartela15.ctrlCartela15`, mas **não possui callsite de accessor confirmado por esta análise**. Os dois registros anteriormente atribuídos a ele foram reclassificados como falsos positivos de receiver; ver AUD-896.
 
 ## 3. Limites
 
-O AUD-728 prova localizacao estatica de callsites/accessors no PE map e valida os intervalos de procedimento; nao prova dispatch COM em runtime nem resolve sozinho IID/slot/semantica de cada propriedade. Os 44 controles restantes podem ser containers, controles sem accessor nos procedimentos cobertos ou casos ainda nao inventariados. Nao converter ausencia no CSV em prova de ausencia de uso.
+O AUD-728 continua sendo o inventário histórico de 306 instruções/callsites. Esta correção não invalida a existência dos dois opcodes nem seus endereços; corrige somente a atribuição do receiver/controle. Os 45 controles sem accessor atribuído podem ser containers, controles sem accessor nos procedimentos cobertos ou lacunas de cobertura. Não assumir qualquer dessas categorias sem evidência.
 
-O CSV anexo preserva os 62 controles, classes, quantidades de callsites, enderecos de chamada e nomes de procedimentos. Os nomes de procedimentos mantem o estado de evidencias do AUD-728; nao sao renomeados aqui.
+## 4. Próxima etapa
 
-## 4. Proxima etapa
-
-Priorizar a correlacao dos 81 callsites com os 18 controles, extraindo os slots, propriedades e tipos de argumento quando houver evidencia independente em TypeLib/PE. Em paralelo, classificar os 44 sem callsite como containers, controles sem uso demonstrado ou lacunas de cobertura, sem assumir nenhuma dessas categorias por nome apenas.
+Priorizar a correlação dos 79 callsites restantes com controles, slots, propriedades e assinaturas usando evidência independente de PE/TypeLib. Manter a distinção entre receiver `Me` (arg_8 de método de instância) e um controle filho.

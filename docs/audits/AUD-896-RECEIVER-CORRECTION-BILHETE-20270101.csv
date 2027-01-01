@@ -1,0 +1,3 @@
+call_va,procedure_va,procedure_alias,methodlinks_manifest_name,objectinfo_va,receiver_register,receiver_provenance,slot,precall_constants,return_usage,previous_control_attribution,corrected_attribution,status
+004BDD1D,004BCDF0,Proc_15_21_4BCDF0,LimpaTela,004151B0,arg_8,instance receiver of frmSorteioRandomico,+0x39C,0x60030009;0,__vbaObjSet then __vbaLateIdCall,Bilhete (false positive),frmSorteioRandomico instance receiver,RECEIVER_CORRECTED
+004D3C87,004D38A0,Proc_15_41_4D38A0,MostraBilheteMaisAvancado,004151B0,arg_8,instance receiver of frmSorteioRandomico,+0x39C,0x6003000D;3,__vbaObjSet then __vbaLateIdCall,Bilhete (false positive),frmSorteioRandomico instance receiver,RECEIVER_CORRECTED
