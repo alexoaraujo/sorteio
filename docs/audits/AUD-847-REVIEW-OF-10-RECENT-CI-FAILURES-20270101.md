@@ -1,0 +1,25 @@
+# AUD-847 — Revisão das dez falhas recentes do GitHub Actions
+
+## Escopo
+Revisadas as dez execuções com conclusão `failure` mais recentes no momento da auditoria, todas no workflow `VB6 TypeLib parser validation` da branch `reconstruction/vb6-source-parser-20261230`.
+
+| Run | Falha observada | Causa-raiz | Correção aplicada |
+|---:|---|---|---|
+| 236 | AssertionError no gerador AUD-845 | O listing expõe o endereço como `4DA960`, enquanto a validação exigia `004DA960`. | Normalização de VA para oito dígitos hexadecimais no gerador; run 237 passou. |
+| 235 | Teste AUD-845: `0 != 1` | A extração lexical ainda não removia corretamente os prefixos `loc_...` e/ou a preparação do frame do decompilador. | Remoção do rótulo antes de classificar a instrução e descarte conservador do setup `var_*= &H...`; teste focado passou no run 237. |
+| 234 | Teste AUD-845: `0 != 1` | Mesma regressão do parser de corpo do procedimento. | Mesma correção consolidada acima. |
+| 233 | SyntaxError no módulo de teste | O entrypoint do unittest foi gravado com sequência literal `\\n`, gerando sintaxe inválida. | Entry point regravado com newline real. |
+| 232 | SyntaxError no módulo de teste | Mesma falha de serialização do entrypoint. | Correção do arquivo de teste. |
+| 231 | SyntaxError no módulo de teste | Mesma falha de serialização do entrypoint. | Correção do arquivo de teste. |
+| 230 | ImportError/SyntaxError ao carregar teste AUD-845 | O mesmo entrypoint malformado impedia a importação do módulo. | Entry point corrigido; py_compile e testes focados passaram no run 237. |
+| 226 | NameError: `by_start` em AUD-843 | Refatoração da correspondência de blocos deixou referência a índice antigo, removido na estratégia de mapeamento por intervalo VA. | Implementação atual mapeia endereço ao intervalo nativo `[start, end_exclusive)`; teste e validação integral passaram em execução posterior. |
+| 224 | AUD-844 esperava `ERROR_WRAPPER_ONLY_CANDIDATE` | `PropBag.ReadProperty` era indevidamente contado como chamada de negócio não classificada. | Inclusão de `propbag.readproperty` na lista de chamadas de framework. |
+| 223 | Mesmo teste de tier AUD-844 | Mesma classificação incorreta de chamada intrínseca do runtime VB6. | Mesma correção aplicada e validada em execução posterior. |
+
+## Resultado de regressão
+- Run 237: **success**, incluindo suíte integral e validação AUD-845 após normalização de VA.
+- Run 238: falhou na nova etapa AUD-846 devido a escaping excessivo da expressão regular no YAML; foi corrigido no commit `c9d090891428c99d59d4bb6e13376adedaf465f8`.
+- Run 239: executando a validação corrigida no momento desta revisão.
+
+## Observações
+As falhas 223–226 são regressões históricas já resolvidas nas versões seguintes. As falhas 230–236 foram uma sequência de correções incrementais durante a introdução do AUD-845. Nenhuma alteração foi feita na branch `main`.
