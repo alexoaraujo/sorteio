@@ -1,7 +1,7 @@
-﻿# AUD-898 — correlacao entre ControlInfo e slots candidatos de getter
+# AUD-898 — correlacao entre ControlInfo e slots candidatos de getter
 
-**Data:** 2027-01-01  
-**Branch:** `reconstruction/vb6-source-parser-20261230`  
+**Data:** 2027-01-01
+**Branch:** `reconstruction/vb6-source-parser-20261230`
 **Escopo:** testar se os slots usados por chamadas classificadas como `direct_me_control_shape` coincidem com os slots candidatos derivados dos registros ControlInfo dos formularios.
 
 ## Metodo e limite da coluna `getter_slot`
@@ -47,4 +47,3 @@ As duas chamadas `004BDD1D` e `004D3C87` usam `[receiver+0x39C]`; seus flow-shap
 ## Integridade
 
 Somente leitura estatico do PE e dos CSVs de inventario; nenhum OCX foi carregado, nenhum formulario/FRX foi alterado e nenhum arquivo nao rastreado foi adicionado ao Git. A matriz companheira preserva as 61 correspondencias unicas.
-
