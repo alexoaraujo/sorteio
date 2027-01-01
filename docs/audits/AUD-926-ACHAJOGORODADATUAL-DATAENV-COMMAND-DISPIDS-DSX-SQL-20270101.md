@@ -39,3 +39,8 @@ AUD-925's generic labels ?late-bound DISPID 0x583/0x4E1? can now be annotated wi
 - AUD-924 and AUD-925: field provenance and Recordset/field/UI flows.
 
 All work is static. No application execution, DB connection, DML, or COM registration was performed.
+
+
+### Parameter handoff resolution (AUD-928)
+
+The three command-side DISPIDs correlate strongly with DSX parameters: `0x4D6` receives `pID_Rodada` for `qryBuscaJogoRodada` (`ID_Rodada`); `0x4F1` receives `pID_Rodada` plus current `Cd_Jogada` for `qryAtuJogoRodadaAtual` (`pID_Rodada`, `pCd_Jogada`); `0x4DC` receives current `Cd_Jogada` for `qryBuscaCadJogada` (`pCd_Jogada`). Their exact COM member names remain unresolved. See AUD-928.

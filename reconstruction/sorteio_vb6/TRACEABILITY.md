@@ -473,3 +473,8 @@ DISPIDs late-bound `0x583` e `0x4E1` mapeados por AUD-274 para `rsqryBuscaJogoRo
 ## AUD-927 - par?metro ID_Rodada de qryBuscaJogoRodada (2027-01-01)
 
 `AchaJogoRodadaAtual(pID_Rodada)` prepara `arg_C` como Variant I4 e chama DataEnvironment DISPID `0x4D6` imediatamente antes de obter `rsqryBuscaJogoRodada` (`0x583`). DSX confirma que a consulta tem um ?nico par?metro `ID_Rodada`. Correla??o estrutural forte; nome/sem?ntica COM do membro `0x4D6` ainda n?o provados. O handoff de `pCd_Jogada` para `rsqryBuscaCadJogada` continua aberto.
+
+
+## AUD-928 - handoffs de par?metros DataEnvironment (2027-01-01)
+
+Correla??es fortes entre DISPIDs e par?metros DSX em `AchaJogoRodadaAtual`: `0x4D6` recebe `pID_Rodada` para `qryBuscaJogoRodada.ID_Rodada`; `0x4F1` recebe `pID_Rodada` + `Cd_Jogada` para `qryAtuJogoRodadaAtual`; `0x4DC` recebe `Cd_Jogada` para `qryBuscaCadJogada.pCd_Jogada`. Os nomes COM dos tr?s membros ainda n?o foram decodificados. O update est?tico n?o prova sucesso/commit.

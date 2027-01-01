@@ -41,3 +41,8 @@ The second command `rsqryBuscaCadJogada` (`0x4E1`) has DSX parameter `pCd_Jogada
 - `Nova pasta/frmSorteioRandomico.frm`, `AchaJogoRodadaAtual`, `004CE4E5`-`004CE55C`.
 - `Nova pasta/envJogoBingo.dsr/.dsx` (DSX UTF-16LE query/parameter record).
 - AUD-274, AUD-926.
+
+
+### Extended command map (AUD-928)
+
+The same method also calls `0x4F1` with `pID_Rodada` plus current `Cd_Jogada`, strongly matching the two parameters of DSX `qryAtuJogoRodadaAtual`; and `0x4DC` with current `Cd_Jogada`, strongly matching `qryBuscaCadJogada.pCd_Jogada`, followed by recordset accessor `0x4E1`. Exact COM member names remain unresolved. See AUD-928.

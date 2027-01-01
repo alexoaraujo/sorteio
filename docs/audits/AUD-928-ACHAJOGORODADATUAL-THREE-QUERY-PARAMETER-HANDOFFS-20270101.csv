@@ -1,0 +1,4 @@
+call_va,dispid,native_input,argument_shape,dsx_command,dsx_parameters,related_accessor_or_sql,assessment
+004CE535,0x4D6,pID_Rodada,I4 BYREF Variant,qryBuscaJogoRodada,ID_Rodada,0x583 -> rsqryBuscaJogoRodada,strong structural correlation; COM member name unresolved
+004CEBB6,0x4F1,pID_Rodada + current Cd_Jogada,two I4 Variant blocks,qryAtuJogoRodadaAtual,pID_Rodada + pCd_Jogada,UPDATE Fl_Jogou=-1,strong structural correlation; DB execution/commit unproven
+004CF37C,0x4DC,current Cd_Jogada Field.Value,one I4 Variant,qryBuscaCadJogada,pCd_Jogada,0x4E1 -> rsqryBuscaCadJogada,strong structural correlation; COM member name unresolved

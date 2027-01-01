@@ -78,3 +78,8 @@ AUD-924 resolves the `StatusRodada` input source: the `Cd_Jogada` Field.Value re
 ### DataEnvironment command resolution (AUD-926)
 
 The `0x583` command maps to `rsqryBuscaJogoRodada` / DSX `qryBuscaJogoRodada`; SQL returns `ID_Rodada`, `Cd_Jogada`, `Descricao`, `Ordem` from `Rodada_Jogadas LEFT JOIN CadJogada`, filtered by `ID_Rodada` and `Fl_Jogou=0`. The `0x4E1` command maps to `rsqryBuscaCadJogada` / DSX `qryBuscaCadJogada`, SQL `SELECT * FROM CadJogada WHERE Cd_Jogada = ?`. DSX parameter names are `ID_Rodada` and `pCd_Jogada`. The binding of either placeholder at the specific callsites remains unproven. See AUD-926.
+
+
+### Query parameter handoffs (AUD-928)
+
+`pID_Rodada` is passed to command-side DISPID `0x4D6` before `rsqryBuscaJogoRodada`; the current `Cd_Jogada` is passed with `pID_Rodada` to `0x4F1` (DSX `qryAtuJogoRodadaAtual` update), and later a current `Cd_Jogada` I4 is passed to `0x4DC` before the `rsqryBuscaCadJogada` retrieval. These are strong DSX/native argument correlations; COM member names remain unresolved. See AUD-928.

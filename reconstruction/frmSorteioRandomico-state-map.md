@@ -169,3 +169,8 @@ A segunda consulta usa late-bound DISPID `0x4E1`, `Recordset15.get_BOF` (`+0x34`
 ### AchaJogoRodadaAtual ? ID_Rodada parameter handoff (AUD-927)
 
 O argumento `pID_Rodada` ? empacotado como Variant I4 e passado a DISPID `0x4D6` imediatamente antes do acesso `0x583` (`rsqryBuscaJogoRodada`), cuja consulta DSX espera `ID_Rodada`. Correla??o forte, mas o nome COM de `0x4D6` ainda n?o foi confirmado. O par?metro `pCd_Jogada` da consulta `0x4E1` permanece sem handoff provado.
+
+
+### AchaJogoRodadaAtual ? query parameter handoffs (AUD-928)
+
+`pID_Rodada` ? encaminhado por `0x4D6` para `qryBuscaJogoRodada`; `pID_Rodada` + `Cd_Jogada` por `0x4F1` para o UPDATE `qryAtuJogoRodadaAtual`; `Cd_Jogada` por `0x4DC` para `qryBuscaCadJogada`. Correspond?ncia forte com par?metros SQL/DSX; nomes COM e sucesso do UPDATE n?o confirmados.
