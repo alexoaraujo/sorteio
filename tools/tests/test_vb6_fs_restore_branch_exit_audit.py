@@ -8,7 +8,7 @@ class FsRestoreBranchExitTests(unittest.TestCase):
         self.source = """401000: 55 push ebp
 401001: 8b ec mov ebp,esp
 401010: 64 89 0d 00 00 00 00 mov DWORD PTR fs:0x0,ecx
-401018: 75 06 jne 0x401020
+401018: 75 ee jne 0x401008
 40101a: eb 04 jmp 0x401020
 401020: 5d pop ebp
 401021: c2 04 00 ret 0x4
