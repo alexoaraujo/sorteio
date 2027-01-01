@@ -99,3 +99,7 @@ A revisão das sequências completas confirma que os exemplos não se limitam ao
 - Em `Proc_11_6_4A4860`, após o primeiro parâmetro `Data`, há um segundo ciclo: `Parameters` em `004A4C5D` (linha 6764), `CreateParameter` em `004A4D09` (linha 6806, nome `Id_Programacao`) e `Append` em `004A4D7B` (linha 6834). Um terceiro ciclo aparece em `004A4DE9` (linha 6863, getter Parameters), `004A4E97` (linha 6905, `CreateParameter`, nome `Cd_Rodada`) e `004A4F09` (linha 6933, Append).
 
 Os argumentos imediatos de `CreateParameter` também variam entre os ciclos; esta auditoria não converte os valores numéricos em enums ADO sem registrar separadamente a ordem de argumentos e o vínculo completo com os TypeInfo enum correspondentes.
+
+## 7. Addendum — IID direto e execução ADO (AUD-948)
+
+A AUD-948 recuperou os IIDs diretamente do executável e dos argumentos de __vbaHresultCheckObj. O CLSID 00000507 em VA 0041C3C0 identifica a coclass ADODB.Command; o IID 00000508 em 0041C3F0 identifica _Command15. O descritor passado a __vbaNew em 0041C3E0 é usado em 15 VAs distintas. O slot +0x44 em _Command15 é Execute e há 19 VAs distintas de execução. Portanto, a limitação anterior sobre não identificar a chamada final foi superada por evidência IID direta. Ver AUD-948.

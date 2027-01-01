@@ -96,3 +96,7 @@ A forma DSX mostra um placeholder de entrada, enquanto o listing cria três par�
 4. Investigar especificamente as divergências de parâmetros `sp_NovaRodada` e `sp_AtuInfoRodada_Config`; não normalizar metadata por suposição.
 
 Nenhum arquivo fonte externo, binário, formulário, FRX ou banco foi alterado.
+
+## 6. Addendum — identidade do objeto Command (AUD-948)
+
+A AUD-948 demonstra que qryBINGO.bas instancia diretamente a coclass ADODB.Command (CLSID 00000507) e valida a interface _Command15 (IID 00000508). Assim, a divergência de parâmetros entre o listing nativo e envJogoBingo.dsx não prova que os artefatos descrevem a mesma instância Command: o módulo pode construir comandos ADO independentes da definição persistida pelo designer. A ligação entre cada comando dinâmico e cada definição DSX continua sem prova.
