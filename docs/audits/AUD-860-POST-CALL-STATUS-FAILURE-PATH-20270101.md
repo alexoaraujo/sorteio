@@ -17,4 +17,4 @@ O inventário examinou 284.596 instruções e encontrou um callsite para 0x2B8, 
 
 No fall-through foram observados, nesta ordem, PUSH 0x2B8 (004DA9AF), PUSH 0x422B7C (004DA9B4), PUSH ESI (004DA9B9), PUSH EAX (004DA9BA) e CALL DWORD PTR DS:0x4010A8 (004DA9BB). Isto documenta a sequência de valores empilhados antes da chamada de tratamento; não determina a assinatura ou identidade do helper, nem os significados dos valores.
 
-A execução 53087501046 falhou somente na asserção textual da limitação ("not CFG" versus a frase real "not a CFG"). O artefato foi gerado e inspecionado. A asserção foi corrigida na integração seguinte; aprovação CI da versão corrigida permanece pendente.
+A execução 53087501046 falhou em uma asserção textual que não correspondia ao conteúdo real de `limitations`; a validação foi alinhada à frase `not proven`. A execução corrigida 53087791355 concluiu com sucesso (88/88 etapas). O artefato `vb6-typelib-inventory-53087791355-1` (ID 18380379244) foi baixado e inspecionado: confirmou 284.596 instruções, um callsite em 004DA9A3 e a sequência de status/branch/push/call descrita acima. AUD-860 integrada está aprovada.
