@@ -1,28 +1,32 @@
-# AUD-942 - DataEnvironment command-name to native callsite crosswalk (2027-01-01)
+# AUD-942 - Literal DSX command-name strings in native ADO Command setup (2027-01-01)
+
+> Correction (AUD-954): the two literal names below are CommandText values on dynamically created ADODB.Command objects. They are not DataEnvironment.Commands lookups.
 
 ## Scope
 
-Follow-up to AUD-941. The 34 names extracted from envJogoBingo.dsx were searched as literal strings in recovered .bas, .frm and .dsr listings under D:\Ghidra_Loto\Nova pasta. This is a textual cross-reference only; it does not assume every command name must occur as a literal in the native listings.
+The 34 command names extracted from `envJogoBingo.dsx` were searched as literal strings in recovered .bas, .frm and .dsr listings under `D:\Ghidra_Loto\Nova pasta`. This is a textual cross-reference only; a missing literal does not prove a command is unused.
 
 ## Results
 
-- Two of the 34 DataEnvironment command names have literal references in qryBINGO.bas: sp_NovaRodada and sp_AtuInfoRodada_Config.
-- Each name appears twice, but the two appearances have different roles:
-  - sp_NovaRodada: 004A13CD is a command-object accessor pattern in Proc_11_1_4A11E0; 004A1B67 is diagnostic/error-report metadata that passes the command and module names to 004D89D0.
-  - sp_AtuInfoRodada_Config: 004A4A59 is a command-object accessor pattern in Proc_11_6_4A4860; 004A5AB3 is diagnostic/error-report metadata to 004D89D0.
-- The accessor pattern pushes the DSX command name and invokes an indirect vtable call at [eax+0x30]. The returned object is retained in a local variable. This supports association with the DataEnvironment command object, but this audit does not claim that the call itself executes SQL or establish the full parameter/execute chain.
-- The other 32 DSX command names have no exact literal-name match in the scanned recovered .bas/.frm/.dsr text. This is a negative text-search result only, not proof that the commands are unused or dead.
+- Two DSX names have literal matches in `qryBINGO.bas`:
+  - `sp_NovaRodada`: BSTR pushed at `004A13CD`; ADODB.Command slot `+0x30` called at `004A13E1` (CommandText put). The second occurrence at `004A1B67` is diagnostic/error-report metadata passed to `004D89D0`.
+  - `sp_AtuInfoRodada_Config`: BSTR pushed at `004A4A59`; ADODB.Command slot `+0x30` called at `004A4A6D` (CommandText put). The second occurrence at `004A5AB3` is diagnostic/error-report metadata passed to `004D89D0`.
+- These are not calls to the DataEnvironment `Commands.Item` collection. The strings configure dynamically created ADO Command objects, cross-mapped in AUD-949/AUD-952/AUD-954.
+- The other 32 DSX command names have no exact literal-name match in the scanned listings. This is a negative text-search result only, not proof that the commands are unused or dead.
 
-## Evidence table
+## Evidence
 
-See AUD-942-DATAENVIRONMENT-NATIVE-CALLSITE-CROSSWALK-20270101.csv for the four literal references and their distinct classifications.
+See `AUD-942-DATAENVIRONMENT-NATIVE-CALLSITE-CROSSWALK-20270101.csv` for the corrected literal-push / CommandText-setter / diagnostic crosswalk and AUD-954 for the COM interface reclassification.
 
 ## Reconstruction impact and limits
 
-This crosswalk improves static traceability for two DataEnvironment commands but does not close the 23 DSX command pending items from the existing project ledger. A literal name match is not equivalent to a complete runtime call chain. The aliases of Proc_11_1_4A11E0 and Proc_11_6_4A4860 remain decompiler labels; no original VB6 procedure names are asserted.
+- The two literal strings are associated with ADO CommandText setup, not with a DataEnvironment command-object lookup.
+- No SQL body, stored-procedure implementation, database execution, or runtime behavior is certified.
+- Numeric `CommDispId` / `RsDispId` crosswalk for the DSX commands remains open.
+- The 23 pending DSX items remain open.
 
 ## Next actions
 
-1. Trace the returned command objects from 004A13CD and 004A4A59 through parameter binding and execution calls.
-2. Search additional source listings and binary string/reference data for the remaining command names, preserving the distinction between command retrieval, execution, and error reporting.
-3. Keep the eight stored-procedure target bodies unverified until authoritative SQL definitions and provenance are available.
+1. Extract numeric command and recordset DISPIDs from the DSX binary.
+2. Search late-bound DataEnvironment callsites by those numeric DISPIDs, not only by literal command names.
+3. Keep ADO Command objects separate from DataEnvironment `_DECommand` objects in the reconstruction.

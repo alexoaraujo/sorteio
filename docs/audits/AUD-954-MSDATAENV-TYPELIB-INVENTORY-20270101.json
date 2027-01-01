@@ -1,0 +1,2779 @@
+{
+  "schema": "vb6-static-msft-typelib-inventory-v1",
+  "safety": "bytes-only; no module loading, COM activation, registration or execution",
+  "binaries": [
+    {
+      "binary_name": "MSDE",
+      "container_name": "MSDE",
+      "path": "C:\\Program Files\\Common Files\\Designer\\MSDE.DLL",
+      "file_size": 509440,
+      "sha256": "2becfa27e398db7a31e7664909f830a387dd4851ed71661cc6973d43768e74cc",
+      "resource": {
+        "resource_rva": 405504,
+        "resource_directory_size": 88384,
+        "msft_resource_count": 1,
+        "sltg_resource_count": 0,
+        "resource_path": [
+          1033
+        ],
+        "file_offset": 415216,
+        "size": 15452,
+        "format": "MSFT"
+      },
+      "typelib": {
+        "format": "MSFT",
+        "library_guid": "c0e45030-5775-11d0-b388-00a0c9055d8e",
+        "typeinfo_count": 11,
+        "typeinfos": [
+          {
+            "index": 0,
+            "name": null,
+            "iid": null,
+            "flags": "0x00000000",
+            "function_count_declared": 0,
+            "function_count_parsed": 0,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 0,
+            "members": [],
+            "variables": []
+          },
+          {
+            "index": 1,
+            "name": "Connections",
+            "iid": "3d5c6bf4-69a3-11d0-b393-00a0c9055d8e",
+            "flags": "0x00001150",
+            "function_count_declared": 3,
+            "function_count_parsed": 3,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 40,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x001C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "c",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Count",
+                "memberid": 1610743808,
+                "dispid": "0x60020000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0020",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "lpVar",
+                    "type": "ByRef VARIANT",
+                    "raw_type": "0x00000008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "retval",
+                    "type": "ByRef SAFEARRAY(VOID)",
+                    "raw_type": "0x00000020",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Item",
+                "memberid": 0,
+                "dispid": "0x00000000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0024",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "retval",
+                    "type": "ByRef UNKNOWN",
+                    "raw_type": "0x00000028",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "_NewEnum",
+                "memberid": 4294967292,
+                "dispid": "0xFFFFFFFC"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 2,
+            "name": "Recordsets",
+            "iid": "3d5c6bf5-69a3-11d0-b393-00a0c9055d8e",
+            "flags": "0x00001150",
+            "function_count_declared": 3,
+            "function_count_parsed": 3,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 40,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x001C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "c",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Count",
+                "memberid": 1610743808,
+                "dispid": "0x60020000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0020",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "lpVar",
+                    "type": "ByRef VARIANT",
+                    "raw_type": "0x00000008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "retval",
+                    "type": "ByRef SAFEARRAY(0x38)",
+                    "raw_type": "0x00000040",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Item",
+                "memberid": 0,
+                "dispid": "0x00000000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0024",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "retval",
+                    "type": "ByRef UNKNOWN",
+                    "raw_type": "0x00000028",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "_NewEnum",
+                "memberid": 4294967292,
+                "dispid": "0xFFFFFFFC"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 3,
+            "name": "Commands",
+            "iid": "3d5c6bf6-69a3-11d0-b393-00a0c9055d8e",
+            "flags": "0x00001140",
+            "function_count_declared": 3,
+            "function_count_parsed": 3,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 40,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x001C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "c",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Count",
+                "memberid": 1610743808,
+                "dispid": "0x60020000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0020",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "lpVar",
+                    "type": "ByRef VARIANT",
+                    "raw_type": "0x00000008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "retval",
+                    "type": "ByRef SAFEARRAY(0x50)",
+                    "raw_type": "0x00000058",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Item",
+                "memberid": 0,
+                "dispid": "0x00000000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0024",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "retval",
+                    "type": "ByRef UNKNOWN",
+                    "raw_type": "0x00000028",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "_NewEnum",
+                "memberid": 4294967292,
+                "dispid": "0xFFFFFFFC"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 4,
+            "name": "_DECommand",
+            "iid": "c0e45031-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00001150",
+            "function_count_declared": 44,
+            "function_count_parsed": 44,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 204,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x001C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstrName",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Name",
+                "memberid": 2147549184,
+                "dispid": "0x80010000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0020",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "Name",
+                "memberid": 2147549184,
+                "dispid": "0x80010000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0024",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pl",
+                    "type": "ByRef VARTYPE_0x0068",
+                    "raw_type": "0x00000070",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "CommandType",
+                "memberid": 70,
+                "dispid": "0x00000046"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0028",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "USERDEFINED; union=0x0003; inner=49",
+                    "raw_type": "0x00000068",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "CommandType",
+                "memberid": 70,
+                "dispid": "0x00000046"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x002C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pl",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "CacheSize",
+                "memberid": 72,
+                "dispid": "0x00000048"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0030",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "I4",
+                    "raw_type": "0x80030003",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "CacheSize",
+                "memberid": 72,
+                "dispid": "0x00000048"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0034",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pl",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "MaxRecords",
+                "memberid": 73,
+                "dispid": "0x00000049"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0038",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "I4",
+                    "raw_type": "0x80030003",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "MaxRecords",
+                "memberid": 73,
+                "dispid": "0x00000049"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x003C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pl",
+                    "type": "ByRef VARTYPE_0x0078",
+                    "raw_type": "0x00000080",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "LockType",
+                "memberid": 74,
+                "dispid": "0x0000004A"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0040",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "USERDEFINED; union=0x0003; inner=61",
+                    "raw_type": "0x00000078",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "LockType",
+                "memberid": 74,
+                "dispid": "0x0000004A"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0044",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "ConnectionName",
+                "memberid": 75,
+                "dispid": "0x0000004B"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0048",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "ConnectionName",
+                "memberid": 75,
+                "dispid": "0x0000004B"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x004C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "CommandText",
+                "memberid": 71,
+                "dispid": "0x00000047"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0050",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "CommandText",
+                "memberid": 71,
+                "dispid": "0x00000047"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0054",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ct",
+                    "type": "ByRef VARTYPE_0x0088",
+                    "raw_type": "0x00000090",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "CursorType",
+                "memberid": 76,
+                "dispid": "0x0000004C"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0058",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "USERDEFINED; union=0x0003; inner=73",
+                    "raw_type": "0x00000088",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "CursorType",
+                "memberid": 76,
+                "dispid": "0x0000004C"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x005C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "f",
+                    "type": "ByRef BOOL",
+                    "raw_type": "0x00000098",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Prepared",
+                "memberid": 77,
+                "dispid": "0x0000004D"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0060",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BOOL",
+                    "raw_type": "0x800B000B",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "Prepared",
+                "memberid": 77,
+                "dispid": "0x0000004D"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0064",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "CallSyntax",
+                "memberid": 78,
+                "dispid": "0x0000004E"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0068",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "CallSyntax",
+                "memberid": 78,
+                "dispid": "0x0000004E"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x006C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppDEParameters",
+                    "type": "ByRef SAFEARRAY(0xa8)",
+                    "raw_type": "0x000000B0",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DEParameters",
+                "memberid": 79,
+                "dispid": "0x0000004F"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0070",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppDEFields",
+                    "type": "ByRef SAFEARRAY(0xc0)",
+                    "raw_type": "0x000000C8",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DEFields",
+                "memberid": 80,
+                "dispid": "0x00000050"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0074",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "plCommandTimeout",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "CommandTimeout",
+                "memberid": 32,
+                "dispid": "0x00000020"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0078",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "I4",
+                    "raw_type": "0x80030003",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "CommandTimeout",
+                "memberid": 32,
+                "dispid": "0x00000020"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x007C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pcl",
+                    "type": "ByRef VARTYPE_0x00D0",
+                    "raw_type": "0x000000D8",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "CursorLocation",
+                "memberid": 33,
+                "dispid": "0x00000021"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0080",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "USERDEFINED; union=0x0003; inner=109",
+                    "raw_type": "0x000000D0",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "CursorLocation",
+                "memberid": 33,
+                "dispid": "0x00000021"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0084",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "f",
+                    "type": "ByRef BOOL",
+                    "raw_type": "0x00000098",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "RelateToParent",
+                "memberid": 83,
+                "dispid": "0x00000053"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0088",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BOOL",
+                    "raw_type": "0x800B000B",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "RelateToParent",
+                "memberid": 83,
+                "dispid": "0x00000053"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x008C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "ParentCommandName",
+                "memberid": 84,
+                "dispid": "0x00000054"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0090",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "ParentCommandName",
+                "memberid": 84,
+                "dispid": "0x00000054"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0094",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "f",
+                    "type": "ByRef BOOL",
+                    "raw_type": "0x00000098",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "GroupCommand",
+                "memberid": 81,
+                "dispid": "0x00000051"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0098",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BOOL",
+                    "raw_type": "0x800B000B",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "GroupCommand",
+                "memberid": 81,
+                "dispid": "0x00000051"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x009C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "SummaryCommandName",
+                "memberid": 82,
+                "dispid": "0x00000052"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00A0",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "SummaryCommandName",
+                "memberid": 82,
+                "dispid": "0x00000052"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00A4",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "GrandTotalName",
+                "memberid": 89,
+                "dispid": "0x00000059"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00A8",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "GrandTotalName",
+                "memberid": 89,
+                "dispid": "0x00000059"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00AC",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "f",
+                    "type": "ByRef BOOL",
+                    "raw_type": "0x00000098",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "RecordsetReturning",
+                "memberid": 90,
+                "dispid": "0x0000005A"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00B0",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BOOL",
+                    "raw_type": "0x800B000B",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "RecordsetReturning",
+                "memberid": 90,
+                "dispid": "0x0000005A"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00B4",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ShapeText",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "ShapeText",
+                "memberid": 91,
+                "dispid": "0x0000005B"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00B8",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppDEAggregates",
+                    "type": "ByRef SAFEARRAY(0xe8)",
+                    "raw_type": "0x000000F0",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DEAggregates",
+                "memberid": 85,
+                "dispid": "0x00000055"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00BC",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 1,
+                "invkind_name": "FUNC",
+                "params": [],
+                "name": "BeginQueryEdit",
+                "memberid": 126,
+                "dispid": "0x0000007E"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00C0",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 1,
+                "invkind_name": "FUNC",
+                "params": [],
+                "name": "EndQueryEdit",
+                "memberid": 86,
+                "dispid": "0x00000056"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00C4",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppDEGroupingFields",
+                    "type": "ByRef SAFEARRAY(0x100)",
+                    "raw_type": "0x00000108",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DEGroupingFields",
+                "memberid": 87,
+                "dispid": "0x00000057"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x00C8",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppDERelationConditions",
+                    "type": "ByRef SAFEARRAY(0x118)",
+                    "raw_type": "0x00000120",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DERelationConditions",
+                "memberid": 88,
+                "dispid": "0x00000058"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 5,
+            "name": "DDEDataSourceEvents",
+            "iid": "c0e4503a-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00001010",
+            "function_count_declared": 0,
+            "function_count_parsed": 0,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 0,
+            "members": [],
+            "variables": []
+          },
+          {
+            "index": 6,
+            "name": "_DEConnection",
+            "iid": "c0e45036-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00001150",
+            "function_count_declared": 33,
+            "function_count_parsed": 33,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 160,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x001C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstrName",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Name",
+                "memberid": 2147549184,
+                "dispid": "0x80010000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0020",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "Name",
+                "memberid": 2147549184,
+                "dispid": "0x80010000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0024",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "plCommandTimeout",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "CommandTimeout",
+                "memberid": 32,
+                "dispid": "0x00000020"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0028",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "I4",
+                    "raw_type": "0x80030003",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "CommandTimeout",
+                "memberid": 32,
+                "dispid": "0x00000020"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x002C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "plConnectionTimeout",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "ConnectionTimeout",
+                "memberid": 51,
+                "dispid": "0x00000033"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0030",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "I4",
+                    "raw_type": "0x80030003",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "ConnectionTimeout",
+                "memberid": 51,
+                "dispid": "0x00000033"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0034",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pcl",
+                    "type": "ByRef VARTYPE_0x00D0",
+                    "raw_type": "0x000000D8",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "CursorLocation",
+                "memberid": 33,
+                "dispid": "0x00000021"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0038",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "USERDEFINED; union=0x0003; inner=109",
+                    "raw_type": "0x000000D0",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "CursorLocation",
+                "memberid": 33,
+                "dispid": "0x00000021"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x003C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DesignUserName",
+                "memberid": 53,
+                "dispid": "0x00000035"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0040",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "DesignUserName",
+                "memberid": 53,
+                "dispid": "0x00000035"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0044",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "ConnectionSource",
+                "memberid": 54,
+                "dispid": "0x00000036"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0048",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "ConnectionSource",
+                "memberid": 54,
+                "dispid": "0x00000036"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x004C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DesignPassword",
+                "memberid": 55,
+                "dispid": "0x00000037"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0050",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "DesignPassword",
+                "memberid": 55,
+                "dispid": "0x00000037"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0054",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Attributes",
+                "memberid": 56,
+                "dispid": "0x00000038"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0058",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "Attributes",
+                "memberid": 56,
+                "dispid": "0x00000038"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x005C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "psh",
+                    "type": "ByRef VARTYPE_0x0128",
+                    "raw_type": "0x00000130",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DesignPromptBehavior",
+                "memberid": 57,
+                "dispid": "0x00000039"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0060",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "USERDEFINED; union=0x0003; inner=157",
+                    "raw_type": "0x00000128",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "DesignPromptBehavior",
+                "memberid": 57,
+                "dispid": "0x00000039"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0064",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "f",
+                    "type": "ByRef BOOL",
+                    "raw_type": "0x00000098",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DesignSaveAuthentication",
+                "memberid": 58,
+                "dispid": "0x0000003A"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0068",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BOOL",
+                    "raw_type": "0x800B000B",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "DesignSaveAuthentication",
+                "memberid": 58,
+                "dispid": "0x0000003A"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x006C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pscSourceOfData",
+                    "type": "ByRef VARTYPE_0x0138",
+                    "raw_type": "0x00000140",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "SourceOfData",
+                "memberid": 59,
+                "dispid": "0x0000003B"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0070",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "USERDEFINED; union=0x0003; inner=181",
+                    "raw_type": "0x00000148",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "SourceOfData",
+                "memberid": 59,
+                "dispid": "0x0000003B"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0074",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pbstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "ConnectionString",
+                "memberid": 60,
+                "dispid": "0x0000003C"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0078",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "DisplayName",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "DisplayName",
+                "memberid": 61,
+                "dispid": "0x0000003D"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x007C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "DisplayName",
+                "memberid": 61,
+                "dispid": "0x0000003D"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0080",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "f",
+                    "type": "ByRef BOOL",
+                    "raw_type": "0x00000098",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "RunSaveAuthentication",
+                "memberid": 65,
+                "dispid": "0x00000041"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0084",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BOOL",
+                    "raw_type": "0x800B000B",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "RunSaveAuthentication",
+                "memberid": 65,
+                "dispid": "0x00000041"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0088",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "bstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "RunUserName",
+                "memberid": 62,
+                "dispid": "0x0000003E"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x008C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "RunUserName",
+                "memberid": 62,
+                "dispid": "0x0000003E"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0090",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "bstr",
+                    "type": "ByRef BSTR",
+                    "raw_type": "0x00000060",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "RunPassword",
+                "memberid": 63,
+                "dispid": "0x0000003F"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0094",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "RunPassword",
+                "memberid": 63,
+                "dispid": "0x0000003F"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0098",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "pprompt",
+                    "type": "ByRef VARTYPE_0x0128",
+                    "raw_type": "0x00000130",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "RunPromptBehavior",
+                "memberid": 64,
+                "dispid": "0x00000040"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x009C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 4,
+                "invkind_name": "PROPERTYPUT",
+                "params": [
+                  {
+                    "name": null,
+                    "type": "USERDEFINED; union=0x0003; inner=157",
+                    "raw_type": "0x00000128",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "RunPromptBehavior",
+                "memberid": 64,
+                "dispid": "0x00000040"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 7,
+            "name": "DDEConnectionEvents",
+            "iid": "c0e45038-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00001010",
+            "function_count_declared": 0,
+            "function_count_parsed": 0,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 0,
+            "members": [],
+            "variables": []
+          },
+          {
+            "index": 8,
+            "name": "_HDataEnvironment",
+            "iid": "c0e45033-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00000010",
+            "function_count_declared": 6,
+            "function_count_parsed": 6,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 24,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0000",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppRecordsets",
+                    "type": "ByRef SAFEARRAY(0x158)",
+                    "raw_type": "0x00000160",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Recordsets",
+                "memberid": 11,
+                "dispid": "0x0000000B"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0004",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppConnections",
+                    "type": "ByRef SAFEARRAY(0x170)",
+                    "raw_type": "0x00000178",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Connections",
+                "memberid": 10,
+                "dispid": "0x0000000A"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0008",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppCommands",
+                    "type": "ByRef SAFEARRAY(0x188)",
+                    "raw_type": "0x00000190",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Commands",
+                "memberid": 20,
+                "dispid": "0x00000014"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x000C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 1,
+                "invkind_name": "FUNC",
+                "params": [
+                  {
+                    "name": "pbstrPath",
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "pbstrFilename",
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "pvtIStream",
+                    "type": "ByRef VARIANT",
+                    "raw_type": "0x00000008",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Load",
+                "memberid": 12,
+                "dispid": "0x0000000C"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0010",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 1,
+                "invkind_name": "FUNC",
+                "params": [
+                  {
+                    "name": "vtIStream",
+                    "type": "VARIANT",
+                    "raw_type": "0x800C000C",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "Init",
+                "memberid": 13,
+                "dispid": "0x0000000D"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0014",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 1,
+                "invkind_name": "FUNC",
+                "params": [],
+                "name": "AboutBox",
+                "memberid": 4294966744,
+                "dispid": "0xFFFFFDD8"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 9,
+            "name": "_DataEnvironment",
+            "iid": "c0e4503b-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00001000",
+            "function_count_declared": 0,
+            "function_count_parsed": 0,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 24,
+            "members": [],
+            "variables": []
+          },
+          {
+            "index": 10,
+            "name": "DDEDesignerEvents",
+            "iid": "c0e45034-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00001010",
+            "function_count_declared": 0,
+            "function_count_parsed": 0,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 0,
+            "members": [],
+            "variables": []
+          }
+        ]
+      }
+    },
+    {
+      "binary_name": "MSDERUN",
+      "container_name": "MSDERUN",
+      "path": "C:\\Program Files\\Common Files\\Designer\\MSDERUN.DLL",
+      "file_size": 136192,
+      "sha256": "b49a5bdd1fd88de34d807d68a8e18068ef906844d925d3a486f5bea4a031ee84",
+      "resource": {
+        "resource_rva": 110592,
+        "resource_directory_size": 29304,
+        "msft_resource_count": 1,
+        "sltg_resource_count": 0,
+        "resource_path": [
+          1033
+        ],
+        "file_offset": 99040,
+        "size": 4792,
+        "format": "MSFT"
+      },
+      "typelib": {
+        "format": "MSFT",
+        "library_guid": "3d5c6bf0-69a3-11d0-b393-00a0c9055d8e",
+        "typeinfo_count": 7,
+        "typeinfos": [
+          {
+            "index": 0,
+            "name": null,
+            "iid": "3d5c6bf0-69a3-11d0-b393-00a0c9055d8e",
+            "flags": "0xFFFFFFFF",
+            "function_count_declared": 65535,
+            "function_count_parsed": 0,
+            "variable_count_declared": 65535,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 0,
+            "members": [],
+            "variables": [],
+            "record_kind": "library_guid_sentinel",
+            "parse_error": "library GUID sentinel entry"
+          },
+          {
+            "index": 1,
+            "name": "Connections",
+            "iid": "3d5c6bf4-69a3-11d0-b393-00a0c9055d8e",
+            "flags": "0x00001140",
+            "function_count_declared": 3,
+            "function_count_parsed": 3,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 40,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x001C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "c",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Count",
+                "memberid": 1610743808,
+                "dispid": "0x60020000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0020",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "lpVar",
+                    "type": "ByRef VARIANT",
+                    "raw_type": "0x00000008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "retval",
+                    "type": "ByRef SAFEARRAY(VOID)",
+                    "raw_type": "0x00000020",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Item",
+                "memberid": 0,
+                "dispid": "0x00000000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0024",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "retval",
+                    "type": "ByRef UNKNOWN",
+                    "raw_type": "0x00000028",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "_NewEnum",
+                "memberid": 4294967292,
+                "dispid": "0xFFFFFFFC"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 2,
+            "name": "Recordsets",
+            "iid": "3d5c6bf5-69a3-11d0-b393-00a0c9055d8e",
+            "flags": "0x00001140",
+            "function_count_declared": 3,
+            "function_count_parsed": 3,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 40,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x001C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "c",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Count",
+                "memberid": 1610743808,
+                "dispid": "0x60020000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0020",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "lpVar",
+                    "type": "ByRef VARIANT",
+                    "raw_type": "0x00000008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "retval",
+                    "type": "ByRef SAFEARRAY(0x38)",
+                    "raw_type": "0x00000040",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Item",
+                "memberid": 0,
+                "dispid": "0x00000000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0024",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "retval",
+                    "type": "ByRef UNKNOWN",
+                    "raw_type": "0x00000028",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "_NewEnum",
+                "memberid": 4294967292,
+                "dispid": "0xFFFFFFFC"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 3,
+            "name": "Commands",
+            "iid": "3d5c6bf6-69a3-11d0-b393-00a0c9055d8e",
+            "flags": "0x00001140",
+            "function_count_declared": 3,
+            "function_count_parsed": 3,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 40,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x001C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "c",
+                    "type": "ByRef I4",
+                    "raw_type": "0x00000000",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Count",
+                "memberid": 1610743808,
+                "dispid": "0x60020000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0020",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "lpVar",
+                    "type": "ByRef VARIANT",
+                    "raw_type": "0x00000008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "retval",
+                    "type": "ByRef SAFEARRAY(0x50)",
+                    "raw_type": "0x00000058",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Item",
+                "memberid": 0,
+                "dispid": "0x00000000"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0024",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "retval",
+                    "type": "ByRef UNKNOWN",
+                    "raw_type": "0x00000028",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "_NewEnum",
+                "memberid": 4294967292,
+                "dispid": "0xFFFFFFFC"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 4,
+            "name": "_HDataEnvironment",
+            "iid": "c0e45033-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00000010",
+            "function_count_declared": 6,
+            "function_count_parsed": 6,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 24,
+            "members": [
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0000",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppRecordsets",
+                    "type": "ByRef SAFEARRAY(0x68)",
+                    "raw_type": "0x00000070",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Recordsets",
+                "memberid": 11,
+                "dispid": "0x0000000B"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0004",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppConnections",
+                    "type": "ByRef SAFEARRAY(0x80)",
+                    "raw_type": "0x00000088",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Connections",
+                "memberid": 10,
+                "dispid": "0x0000000A"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0008",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 2,
+                "invkind_name": "PROPERTYGET",
+                "params": [
+                  {
+                    "name": "ppCommands",
+                    "type": "ByRef SAFEARRAY(0x98)",
+                    "raw_type": "0x000000A0",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Commands",
+                "memberid": 20,
+                "dispid": "0x00000014"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x000C",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 1,
+                "invkind_name": "FUNC",
+                "params": [
+                  {
+                    "name": "pbstrPath",
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "pbstrFilename",
+                    "type": "BSTR",
+                    "raw_type": "0x80080008",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  },
+                  {
+                    "name": "pvtIStream",
+                    "type": "ByRef VARIANT",
+                    "raw_type": "0x00000008",
+                    "flags": 10,
+                    "flag_names": [
+                      "OUT",
+                      "RETVAL"
+                    ]
+                  }
+                ],
+                "name": "Load",
+                "memberid": 12,
+                "dispid": "0x0000000C"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0010",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 1,
+                "invkind_name": "FUNC",
+                "params": [
+                  {
+                    "name": "vtIStream",
+                    "type": "VARIANT",
+                    "raw_type": "0x800C000C",
+                    "flags": 1,
+                    "flag_names": [
+                      "IN"
+                    ]
+                  }
+                ],
+                "name": "Init",
+                "memberid": 13,
+                "dispid": "0x0000000D"
+              },
+              {
+                "return_type": "HRESULT",
+                "vtable_offset": "0x0014",
+                "funckind": 1,
+                "funckind_name": "PUREVIRTUAL",
+                "invkind": 1,
+                "invkind_name": "FUNC",
+                "params": [],
+                "name": "AboutBox",
+                "memberid": 4294966744,
+                "dispid": "0xFFFFFDD8"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "index": 5,
+            "name": "_DataEnvironment",
+            "iid": "c0e4503b-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00001000",
+            "function_count_declared": 0,
+            "function_count_parsed": 0,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 24,
+            "members": [],
+            "variables": []
+          },
+          {
+            "index": 6,
+            "name": "DDEDesignerEvents",
+            "iid": "c0e45034-5775-11d0-b388-00a0c9055d8e",
+            "flags": "0x00001000",
+            "function_count_declared": 0,
+            "function_count_parsed": 0,
+            "variable_count_declared": 0,
+            "variable_count_parsed": 0,
+            "cbSizeVft": 0,
+            "members": [],
+            "variables": []
+          }
+        ]
+      }
+    }
+  ],
+  "skipped_binaries": [],
+  "sltg_resources": [],
+  "unsupported_msft_resources": [],
+  "candidate_binary_count": 2
+}

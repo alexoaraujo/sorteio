@@ -1,5 +1,3 @@
-record,dsx_command_name,callsite_va,decompiler_procedure,reference_class,observed_instruction_pattern,interpretation_limit
-1,sp_NovaRodada,004A13CD,Proc_11_1_4A11E0,command_accessor,Push command name then indirect call [eax+0x30]; returned value stored in var_BC,Command-object accessor pattern; downstream execution not asserted here
-2,sp_NovaRodada,004A1B67,Proc_11_1_4A11E0,diagnostic_metadata,"Copies sp_NovaRodada and qryBINGO strings, then calls 004D89D0",Error/reporting path; not a second command invocation
-3,sp_AtuInfoRodada_Config,004A4A59,Proc_11_6_4A4860,command_accessor,Push command name then indirect call [eax+0x30]; returned value stored in var_CC,Command-object accessor pattern; downstream execution not asserted here
-4,sp_AtuInfoRodada_Config,004A5AB3,Proc_11_6_4A4860,diagnostic_metadata,"Copies sp_AtuInfoRodada_Config and qryBINGO strings, then calls 004D89D0",Error/reporting path; not a second command invocation
+command_name,procedure,literal_push_va,command_text_setter_va,ado_command_slot,diagnostic_metadata_va,diagnostic_role,classification
+sp_NovaRodada,Proc_11_1_4A11E0,004A13CD,004A13E1,0x30,004A1B67,diagnostic/error-report metadata to 004D89D0,ADODB.Command CommandText put; not DataEnvironment.Commands lookup
+sp_AtuInfoRodada_Config,Proc_11_6_4A4860,004A4A59,004A4A6D,0x30,004A5AB3,diagnostic/error-report metadata to 004D89D0,ADODB.Command CommandText put; not DataEnvironment.Commands lookup

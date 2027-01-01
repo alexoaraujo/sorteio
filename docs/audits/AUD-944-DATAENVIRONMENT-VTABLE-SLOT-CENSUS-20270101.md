@@ -1,4 +1,6 @@
-﻿# AUD-944 - Cross-procedure DataEnvironment vtable-slot census (2027-01-01)
+# AUD-944 - Cross-procedure COM vtable-slot census in qryBINGO.bas (2027-01-01)
+
+> Correction (AUD-954): the distinct-callsite counts remain valid for the supplied listing, but the aggregate attribution to a DataEnvironment vtable is superseded. Representative calls in AUD-943 are ADO Command/Parameter operations. The remaining census is structurally valid but receiver-untyped; do not assign all counts to one interface.
 
 ## Scope and method
 
@@ -13,22 +15,21 @@ A static census was performed over `D:\Ghidra_Loto\Nova pasta\qryBINGO.bas`. Cal
 | `+0x48` | 27 | 15 |
 | `+0x4C` | 68 | 17 |
 
-The 17 procedure labels are `Proc_11_0_49EF10` through `Proc_11_16_4ACC40`, with the observed gaps/overlaps represented in the CSV. The census demonstrates that the four offsets are not isolated to the two callsites discussed in AUD-943: they recur across a broad group of DataEnvironment-related procedures.
+The 17 procedure labels are `Proc_11_0_49EF10` through `Proc_11_16_4ACC40`, with the observed gaps/overlaps represented in the CSV. The census demonstrates that the four offsets recur across a broad group of COM-call procedures. AUD-943/AUD-954 type representative callsites as ADO Command/Parameter; the census does not establish that all remaining calls share those receivers.
 
 ## Important qualification
 
-The repeated use of these offsets supports treating them as a shared structural interface pattern. It does not establish the member names, DISPIDs, argument contracts, or whether a particular call retrieves a command, creates a parameter, appends a parameter, executes a command, or fetches a result. Those semantics remain unresolved until supported by authoritative typelib metadata, interface declarations, or independently verified implementation evidence.
+The counts are structural. They do not establish the receiver interface, member names, DISPIDs, argument contracts, or semantics for every callsite. The four offsets may occur on different COM interfaces and different object types. In particular, do not label all 198 counted calls as DataEnvironment operations or as ADO operations without receiver-by-receiver object-flow evidence.
 
 The counts are deduplicated by instruction address, not by source-line occurrence. They should not be added together to estimate unique procedures or unique commands. The listing contains repeated/overlapping content, so the counts are specific to the current input file and parsing rule.
 
 ## Next steps
 
-1. Decode the DataEnvironment coclass/interface metadata and compare its vtable layout with the observed offsets.
-2. Trace the object types flowing into and out of the four calls in each procedure.
-3. Separate command-name lookup, parameter binding, execution, and result retrieval using argument and return-value evidence.
-4. Keep all inferred member names provisional until a type-compatible interface match is found.
+1. Classify the receiver object for each callsite before assigning interface/member names.
+2. Compare known ADO Command/Parameter sequences with actual DataEnvironment `_DECommand` / `_DEConnection` interfaces from AUD-954.
+3. Separate command lookup, parameter binding, execution, and result retrieval using object identity and argument/return evidence.
 
 ## Evidence
 
 - `D:\Ghidra_Loto\Nova pasta\qryBINGO.bas`, distinct callsite addresses listed in `AUD-944-DATAENVIRONMENT-VTABLE-SLOT-CENSUS-20270101.csv`.
-- AUD-941, AUD-942, AUD-943.
+- AUD-941, AUD-942, AUD-943, AUD-954.

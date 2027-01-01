@@ -555,11 +555,11 @@ A inspe??o est?tica do Project.vbp, envJogoBingo.dsr e envJogoBingo.dsx identifi
 
 ## AUD-942 - cruzamento de nomes DSX com callsites nativos (2027-01-01)
 
-A busca literal dos 34 nomes de comandos DSX nos listings recuperados .bas/.frm/.dsr encontrou refer?ncias a dois nomes em qryBINGO.bas: sp_NovaRodada e sp_AtuInfoRodada_Config. Em cada caso, uma ocorr?ncia ? padr?o de accessor de command object (004A13CD em Proc_11_1_4A11E0; 004A4A59 em Proc_11_6_4A4860), com nome empilhado antes de chamada indireta [eax+0x30]. A segunda ocorr?ncia de cada nome (004A1B67 e 004A5AB3) pertence ao caminho de metadados de diagn?stico/erro que passa os nomes do comando e do m?dulo a 004D89D0; n?o ? contada como segunda execu??o do comando. Os outros 32 nomes n?o tiveram correspond?ncia literal nos listings pesquisados, o que n?o prova que estejam sem uso. O crosswalk est? em docs/audits/AUD-942-DATAENVIRONMENT-NATIVE-CALLSITE-CROSSWALK-20270101.csv. N?o se declara execu??o SQL completa nem se fecha a pend?ncia DSX. Ver AUD-942.
+A busca literal encontrou duas strings em qryBINGO.bas: sp_NovaRodada e sp_AtuInfoRodada_Config. Correcao AUD-954: ambas sao valores CommandText em objetos ADODB.Command, nao lookups DataEnvironment.Commands. Os outros 32 nomes nao tiveram match literal, mas isso nao prova ausencia de uso; o cruzamento numerico por CommDispId continua aberto. Ver AUD-942/AUD-954.
 
 ## AUD-943 - DataEnvironment command-object setup (2027-01-01)
 
-`docs/audits/AUD-943-DATAENVIRONMENT-COMMAND-OBJECT-SETUP-20270101.md` / CSV aprofundam os callsites literais de `sp_NovaRodada` (`004A13E1`) e `sp_AtuInfoRodada_Config` (`004A4A6D`). Em ambos os procedimentos, a evidência estática mostra uma sequência de chamadas aos slots vtable `+0x30`, `+0x4C`, `+0x48` e `+0x28`, com preparação de valores nomeados como `Cd_Rodada`, `Dt_IniSorteio`, `Data` e `Id_Programacao`. Os offsets permanecem rótulos estruturais: os nomes originais dos membros COM, a semântica exata da chamada `+0x28` e a chamada final de execução ainda não foram identificados. Não há certificação de SQL executado ou de comportamento runtime. Os 23 itens DSX pendentes permanecem abertos. Documentação estática; nenhum binário, formulário ou banco foi alterado.
+`docs/audits/AUD-943-DATAENVIRONMENT-COMMAND-OBJECT-SETUP-20270101.md` registra os callsites 004A13E1/004A4A6D (+0x30), +0x4C, +0x48 e +0x28. Correcao AUD-954: sao operacoes ADODB.Command/Parameter, nao receiver DataEnvironment. +0x30 CommandText put; +0x4C Parameters getter; +0x48 CreateParameter candidato; +0x28 setter no Parameter retornado (Value candidato, nao confirmado).
 
 ## AUD-944 - DataEnvironment vtable-slot census (2027-01-01)
 
@@ -606,3 +606,7 @@ O listing Sorteio.bas associa os 15 CommandText setters de AUD-949 a 15 slots na
 ## AUD-953 - fluxo raw do selector 0x8001000D (2027-01-01)
 
 As listagens raw confirmam o fluxo selector -> accessor do formulario -> __vbaObjSet -> __vbaLateIdSt em dois exemplos: frmProgramacao.txtDataInicio (push 0049E132, accessor 0049E140/+0x34C, ObjSet 0049E14B, LateIdSt 0049E152) e frmSorteioRandomico.cboProgramacao (push 004BBFA0, accessor 004BBFAE/+0x3A0, ObjSet 004BBFB9, LateIdSt 004BBFC0). Ambos usam VT_BOOL. O selector e consumido pelo accessor e nao aparece como DISPID direto para __vbaLateIdSt. Enabled continua candidato forte, nao confirmado, pois a traducao interna para DISPID -514 e a implementacao do wrapper nao foram recuperadas. Ver AUD-912, AUD-940 e AUD-953.
+
+## AUD-954 - TypeLib DataEnvironment e reclassificacao ADO (2027-01-01)
+
+MSDE.DLL (LIBID C0E45030-5775-11D0-B388-00A0C9055D8E) e MSDERUN.DLL (LIBID 3D5C6BF0-69A3-11D0-B393-00A0C9055D8E) foram inventariados: 18 TypeInfos e 107 funcoes. O DSR usa classe CLSID C0E45035; interfaces incluem _HDataEnvironment, _DECommand, _DEConnection e colecoes Commands/Connections/Recordsets. O DSR confirma _DEConnection.Name em +0x1C. A TypeLib _DECommand tem CacheSize put em +0x30, CommandText get em +0x4C, ConnectionName put em +0x48 e CommandType put em +0x28; isso nao corresponde aos callsites AUD-943, que sao objetos ADODB.Command/Parameter criados dinamicamente. AUD-942/AUD-943/AUD-944 foram corrigidos/supersedidos quanto a atribuicao DataEnvironment. Os 23 comandos DSX continuam pendentes de cruzamento numerico por CommDispId. Ver AUD-954 e os anexos JSON/CSV.

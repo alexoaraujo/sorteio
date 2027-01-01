@@ -1,43 +1,48 @@
-﻿# AUD-943 - Static trace of DataEnvironment command-object setup (2027-01-01)
+# AUD-943 - Static trace of ADO Command/Parameter setup in two DSX-related procedures (2027-01-01)
+
+> Correction (AUD-954): the callsites in this audit are ADODB.Command/Parameter operations, not calls on a DataEnvironment receiver. The original structural addresses remain valid.
 
 ## Scope
 
-Follow-up to AUD-942. This audit traces the first native operations after the two literal DataEnvironment command-name lookups in `qryBINGO.bas`. It is limited to statically visible object references, vtable offsets, argument preparation, and local-variable flow. It does not assign undocumented COM member names or claim that a SQL command is executed at any particular callsite.
+Follow-up to AUD-942. This audit traces object creation, CommandText setup, Parameters access and parameter-object setters in two procedures. The DataEnvironment `_DECommand` interface is ruled out by the TypeLib signature comparison in AUD-954. The ADO TypeLib itself was not found in the standard directories searched, so member names beyond the CommandText setter remain structural candidates.
 
 ## Findings
 
 ### `sp_NovaRodada` — `Proc_11_1_4A11E0`
 
-- `004A13CD` pushes the literal `sp_NovaRodada` and calls the DataEnvironment receiver's vtable slot `+0x30` at `004A13E1`.
-- The HRESULT is checked; the subsequent path calls the same receiver at `+0x4C` (`004A143C`) with the address of local `var_30`, then copies that local into `var_C4`.
-- The code prepares a four-DWORD argument block and calls the same DataEnvironment receiver at `+0x48` (`004A14DB`) after pushing the literal `Cd_Rodada` and three numeric arguments (`3`, `1`, `0` in the observed push order).
-- The returned local object is transferred through `__vbaObjSet` at `004A1537`; the resulting object is passed to vtable slot `+0x28` on the object previously held in `var_C4` (`004A154D`).
-- The procedure later repeats the `+0x4C` / `+0x48` / `+0x28` structural pattern for `Dt_IniSorteio` (beginning at `004A15A8` and `004A165D`).
+- A new ADO Command object is created at `004A1263` and stored in global slot `004DC140` (+0x08), as mapped in AUD-952.
+- `004A13CD` pushes the BSTR `sp_NovaRodada`; `004A13E1` calls slot `+0x30` on that Command object. This is the CommandText put operation.
+- `004A143C` calls slot `+0x4C` on the same Command object and returns an object into local `var_30), later copied to `var_C4`. This matches a Parameters getter candidate.
+- `004A14DB` calls slot `+0x48` with the named value `Cd_Rodada` and numeric arguments. The object return and argument pattern match a CreateParameter candidate.
+- The returned object is transferred through `__vbaObjSet` at `004A1537`; `004A154D` calls slot `+0x28` on that returned Parameter object. This is a property setter; `Value` is a candidate member name, not confirmed by an ADO TypeLib in this audit.
+- The procedure repeats the parameter-binding structure for `Dt_IniSorteio`; the second Parameter-object setter is at `004A165D`.
 
 ### `sp_AtuInfoRodada_Config` — `Proc_11_6_4A4860`
 
-- `004A4A59` pushes the literal `sp_AtuInfoRodada_Config` and calls the DataEnvironment receiver's vtable slot `+0x30` at `004A4A6D`.
-- The code calls the same receiver at `+0x4C` (`004A4AC8`) with `var_40` as an output location; the resulting object is copied to `var_D4`.
-- It prepares a four-DWORD argument block and calls the DataEnvironment receiver at `+0x48` (`004A4B7D`) with the literal `Data` and numeric arguments (`7`, `3`, `0` in the observed push order).
-- The returned object is transferred through `__vbaObjSet` at `004A4BD9` and passed to vtable slot `+0x28` on the object held in `var_D4` (`004A4BEF`).
-- The same procedure repeats the structural pattern for `Id_Programacao` beginning at `004A4C4A` / `004A4D09`.
+- A new ADO Command object is created at `004A48E3` and stored in global slot `004DC174` (+0x3C), as mapped in AUD-952.
+- `004A4A59` pushes the BSTR `sp_AtuInfoRodada_Config`; `004A4A6D` calls slot `+0x30` on that Command object (CommandText put).
+- `004A4AC8` calls slot `+0x4C` and returns an object into local `var_40), later copied to `var_D4` (Parameters getter candidate).
+- `004A4B7D` calls slot `+0x48` with the named value `Data` and numeric arguments (CreateParameter candidate).
+- The returned object is transferred through `__vbaObjSet` at `004A4BD9`; `004A4BEF` calls slot `+0x28` on the returned Parameter object (property setter; Value candidate).
+- The second named value `Id_Programacao` is assigned through a Parameter-object setter at `004A4D09`.
 
 ## Interpretation and limits
 
-The new evidence extends AUD-942 beyond command-name lookup: both procedures retrieve a named command object, obtain another object through a `+0x4C` call, prepare named DataEnvironment values through `+0x48`, and pass returned objects into a `+0x28` call on a previously retained object. The repeated pattern is consistent with staged DataEnvironment command/parameter setup.
-
-The available evidence does **not** identify the original COM member names for vtable offsets `+0x30`, `+0x4C`, `+0x48`, or `+0x28`. It also does not establish whether `+0x28` adds, binds, or otherwise associates a parameter, nor does it identify the eventual command-execution call. These offsets must remain structural labels until an authoritative interface definition or independently decoded vtable implementation is available.
-
-No SQL body, stored-procedure implementation, database execution, or runtime behavior is certified by this audit. The other 32 DSX names and the existing 23 pending items remain open.
+- The observed receiver flow and argument/return shapes match dynamically created ADO Command and Parameter objects.
+- The DataEnvironment `_DECommand` interface is not the receiver: its +0x30 is CacheSize put, +0x4C is CommandText get, +0x48 is ConnectionName put, and +0x28 is CommandType put. Those signatures do not match the observed BSTR CommandText assignment, object-returning Parameters access, multi-argument parameter creation, and setter on a separate Parameter object. See AUD-954.
+- +0x30 is identified as CommandText put. +0x4C Parameters getter and +0x48 CreateParameter are strong candidates. +0x28 is a setter on the returned Parameter object; Value remains a candidate, not TypeLib-confirmed.
+- This audit does not establish the final Execute call or certify SQL execution. Related Execute callsites and command definitions are covered by AUD-949/AUD-951.
+- The remaining DSX command names and the 23 pending DSX items remain open.
 
 ## Evidence sources
 
-- `D:\Ghidra_Loto\Nova pasta\qryBINGO.bas`, `Proc_11_1_4A11E0`, addresses `004A13CD`–`004A154D` and `004A15A8`–`004A165D`.
-- `D:\Ghidra_Loto\Nova pasta\qryBINGO.bas`, `Proc_11_6_4A4860`, addresses `004A4A59`–`004A4BEF` and `004A4C4A`–`004A4D09`.
-- AUD-941 and AUD-942 DataEnvironment inventory/crosswalk.
+- `D:\Ghidra_Loto\Nova pasta\qryBINGO.bas`, `Proc_11_1_4A11E0`, addresses `004A1263`–`004A165D`.
+- `D:\Ghidra_Loto\Nova pasta\qryBINGO.bas`, `Proc_11_6_4A4860`, addresses `004A48E3`–`004A4D09`.
+- AUD-949/AUD-952 for ADO Command creation and global slots.
+- AUD-954 and its TypeLib inventory for the DataEnvironment interface comparison.
 
 ## Next actions
 
-1. Continue tracing both procedures after the parameter-object calls to identify later command execution or result retrieval, without assigning names to vtable offsets prematurely.
-2. Compare the repeated patterns across the remaining `qryBINGO.bas` procedures and DSX command inventory.
-3. Seek authoritative ADO/DataEnvironment interface metadata for the vtable offsets and preserve all unresolved classifications.
+1. Continue tracing the Execute/result path without treating the parameter setter as execution.
+2. Search DSX commands by numeric `CommDispId` / `RsDispId`.
+3. Obtain the ADO TypeLib to confirm the remaining ADO member names, especially the Parameter property setter.
