@@ -42,6 +42,21 @@ Nao promover o nome `VB6._Form` nem qualquer outro nome de interface para o IID 
 
 O CSV anexo fornece o crosswalk por callsite e os marcadores de validacao. AUD-727 permanece inalterado porque sua selecao de grupos continua correta; AUD-894 documenta a extensao cross-scope.
 
+
+## 4.1. Proveniencia do receiver do terceiro callsite
+
+A analise do fluxo local em `Rotinas.Proc_14_13_4ACC40` refinou a origem de `[EBP-0xC0]`:
+
+- `004AD973`: testa se o global `[0x004DC0FC]` esta nulo.
+- `004AD97C`/`004AD981`: em caso nulo, empilha o endereco global `0x004DC0FC` e o descritor `0x004151B0`.
+- `004AD986`: chama a IAT `0x0040129C`, identificada pelo import table como `MSVBVM60.__vbaNew2`.
+- `004AD9A2`/`004AD9A8`/`004AD9AA`: carrega o ponteiro do objeto armazenado em `[0x004DC0FC]` para `[EBP-0xC0]`.
+- `004ADA39`: usa esse receiver global/local para a chamada indireta no slot `+0x2B0`.
+
+Portanto, o terceiro receiver nao e simplesmente o parametro `this`: e um objeto global VB6 em `0x004DC0FC`, inicializado condicionalmente por `__vbaNew2` com descritor em `0x004151B0`. O nome/classe representado pelo descritor e a identidade COM exata continuam sem resolucao; nao inferir que seja `frmSorteioRandomico` ou qualquer controle especifico.
+
+A verificacao foi feita por leitura estatica dos bytes do PE e da tabela de imports. O runtime VB6 nao foi carregado nem executado.
+
 ## 5. Proxima etapa
 
 Rastrear a origem de `[EBP-0xC0]` em `Rotinas.Proc_14_13`, identificar o objeto e a interface efetiva, e comparar a estrutura de vtable dos tres slots com os metadados do runtime VB6. Manter a semantica como `UNRESOLVED` ate obter uma correspondencia independente de IID/TypeInfo/ABI.
