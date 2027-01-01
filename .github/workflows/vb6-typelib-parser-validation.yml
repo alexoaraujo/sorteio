@@ -829,6 +829,7 @@ jobs:
           assert report["vtable_slot_index_if_4byte_entries"] == 174
           assert report["hresult_shape"]["test_eax_eax_observed"]
           assert report["hresult_shape"]["nonnegative_branch_observed"]
+          assert report["procedure_return_instruction"] and "ret 0x4" in report["procedure_return_instruction"]
           assert report["resolution_status"] == "NATIVE_INDIRECT_VTABLE_SLOT_CONFIRMED_MEMBER_NAME_AND_INTERFACE_UNRESOLVED"
           print("AUD-848 native callsite:", report["instruction"])
           PY
