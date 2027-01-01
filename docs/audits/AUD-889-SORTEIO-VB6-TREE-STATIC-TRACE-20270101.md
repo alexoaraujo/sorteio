@@ -159,3 +159,18 @@ Declara nove formulários, dez entradas ActiveX e startup `Form1`. Três caminho
 Declara somente `frmMain.frm` e `cSorteioRandomicoState.cls`, com startup `frmMain` e sem referências COM/OCX. É o único dos três que está deliberadamente isolado e coerente como shell mínimo; não representa o aplicativo legado funcional.
 
 **Decisão:** manter os três projetos separados. Não substituir `SorteioReconstrucao.vbp` pelo `Project1.vbp` nem pelo `Project.vbp` externo. Uma futura reconstrução compilável deve ter um VBP novo e versionado, com entrypoint, módulos e referências validados individualmente.
+## 14. Métricas de cobertura da árvore local
+
+Tomando os cinco candidatos externos completos de `Nova pasta` como referência estrutural, os arquivos locais representam:
+- 49/89 cabeçalhos de procedimento = 55,06%;
+- 29.388/65.245 linhas de instrução = 45,04%;
+- 104/166 blocos `Begin` de designer = 62,65%.
+
+Em `frmSorteioRandomico` isoladamente:
+- 9/49 procedimentos = 18,37%;
+- 5.141/40.998 linhas de instrução = 12,54%;
+- 43/72 blocos `Begin` = 59,72%.
+
+As 35.857 linhas de instrução ausentes pertencem aos 40 procedimentos não presentes no arquivo local de `frmSorteioRandomico`. As 62 entradas de designer ausentes distribuem-se pelos cinco formulários, conforme seção 11.
+
+Essas razões medem cobertura dos artefatos decompilados/designer comparados, não porcentagem de código-fonte VB6 original recuperado, compilabilidade, cobertura do executável inteiro ou equivalência funcional. Todas as linhas de instrução presentes localmente foram validadas byte a byte contra o PE; isso não compensa procedimentos/designer ausentes.
