@@ -1,0 +1,51 @@
+procedure,command_name,call_va,slot,receiver_iid,receiver_interface,member_name,invkind,stage,parameter_name,ado_type,direction,size,initial_variant_type,copyback_va,notes
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A132C,+0x28,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,ActiveConnection,PROPERTYPUT,SETUP,,,,,,,Connection object assigned
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A1385,+0x50,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,CommandType,PROPERTYPUT,SETUP,,,,,,,Numeric value 4; consistent with adCmdStoredProc
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A13E1,+0x30,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,CommandText,PROPERTYPUT,SETUP,,,,,,,BSTR literal sp_NovaRodada
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A143C,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,SETUP,,,,,,,
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A14DB,+0x48,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,CreateParameter,FUNC,PARAM_CREATE,Cd_Rodada,3,1,0,VT_ERROR/DISP_E_PARAMNOTFOUND,,Value optional argument Missing
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A154D,+0x28,{00000513-0000-0010-8000-00AA006D2EA4},_DynaCollection,Append,FUNC,PARAM_APPEND,Cd_Rodada,,,,,,Appends Parameter object returned by CreateParameter
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A15BB,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,SETUP,,,,,,,
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A165D,+0x48,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,CreateParameter,FUNC,PARAM_CREATE,Dt_IniSorteio,135,1,0,VT_ERROR/DISP_E_PARAMNOTFOUND,,Value optional argument Missing
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A16CF,+0x28,{00000513-0000-0010-8000-00AA006D2EA4},_DynaCollection,Append,FUNC,PARAM_APPEND,Dt_IniSorteio,,,,,,Appends Parameter object returned by CreateParameter
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A1770,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,VALUE_ASSIGN,,,,,,,
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A1804,+0x30,{0000050D-0000-0010-8000-00AA006D2EA4},Parameters_Deprecated,Item,PROPERTYGET,VALUE_ASSIGN,Cd_Rodada,,,,,,
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A18A3,+0x2C,{0000050C-0000-0010-8000-00AA006D2EA4},_Parameter_Deprecated,Value,PROPERTYPUT,VALUE_ASSIGN,Cd_Rodada,,,,,,
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A1911,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,VALUE_ASSIGN,,,,,,,
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A19A5,+0x30,{0000050D-0000-0010-8000-00AA006D2EA4},Parameters_Deprecated,Item,PROPERTYGET,VALUE_ASSIGN,Dt_IniSorteio,,,,,,
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A1A4B,+0x2C,{0000050C-0000-0010-8000-00AA006D2EA4},_Parameter_Deprecated,Value,PROPERTYPUT,VALUE_ASSIGN,Dt_IniSorteio,,,,,,
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A1AE8,+0x44,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Execute,FUNC,EXECUTE,,,,,,,One Command.Execute call
+Proc_11_1_4A11E0,sp_NovaRodada,0x004A1CCC,+0x44,{A4C466B8-499F-101B-BB78-00AA00383CBB},_ErrObject,UNRESOLVED,UNRESOLVED,ERROR_HANDLING,,,,,,,IID confirms VB Err object; member name not confirmed
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A49B8,+0x28,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,ActiveConnection,PROPERTYPUT,SETUP,,,,,,,Connection object assigned
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4A11,+0x50,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,CommandType,PROPERTYPUT,SETUP,,,,,,,Numeric value 4; consistent with adCmdStoredProc
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4A6D,+0x30,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,CommandText,PROPERTYPUT,SETUP,,,,,,,BSTR literal sp_AtuInfoRodada_Config
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4AC8,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,SETUP,,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4B7D,+0x48,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,CreateParameter,FUNC,PARAM_CREATE,Data,7,3,0,VT_DATE,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4BEF,+0x28,{00000513-0000-0010-8000-00AA006D2EA4},_DynaCollection,Append,FUNC,PARAM_APPEND,Data,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4C5D,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,SETUP,,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4D09,+0x48,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,CreateParameter,FUNC,PARAM_CREATE,Id_Programacao,3,3,4,VT_I4,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4D7B,+0x28,{00000513-0000-0010-8000-00AA006D2EA4},_DynaCollection,Append,FUNC,PARAM_APPEND,Id_Programacao,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4DE9,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,SETUP,,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4E97,+0x48,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,CreateParameter,FUNC,PARAM_CREATE,Cd_Rodada,3,3,4,VT_I2,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4F09,+0x28,{00000513-0000-0010-8000-00AA006D2EA4},_DynaCollection,Append,FUNC,PARAM_APPEND,Cd_Rodada,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A4FA6,+0x44,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Execute,FUNC,EXECUTE_INITIAL,,,,,,,First Command.Execute call
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A5056,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,VALUE_ASSIGN,,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A50F6,+0x30,{0000050D-0000-0010-8000-00AA006D2EA4},Parameters_Deprecated,Item,PROPERTYGET,VALUE_ASSIGN,Data,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A519C,+0x2C,{0000050C-0000-0010-8000-00AA006D2EA4},_Parameter_Deprecated,Value,PROPERTYPUT,VALUE_ASSIGN,Data,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A520A,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,VALUE_ASSIGN,,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A52AA,+0x30,{0000050D-0000-0010-8000-00AA006D2EA4},Parameters_Deprecated,Item,PROPERTYGET,VALUE_ASSIGN,Id_Programacao,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A5347,+0x2C,{0000050C-0000-0010-8000-00AA006D2EA4},_Parameter_Deprecated,Value,PROPERTYPUT,VALUE_ASSIGN,Id_Programacao,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A53B5,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,VALUE_ASSIGN,,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A5455,+0x30,{0000050D-0000-0010-8000-00AA006D2EA4},Parameters_Deprecated,Item,PROPERTYGET,VALUE_ASSIGN,Cd_Rodada,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A54F4,+0x2C,{0000050C-0000-0010-8000-00AA006D2EA4},_Parameter_Deprecated,Value,PROPERTYPUT,VALUE_ASSIGN,Cd_Rodada,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A5591,+0x44,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Execute,FUNC,EXECUTE_FINAL,,,,,,,Second Command.Execute call
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A5624,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,COPYBACK,,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A56C7,+0x30,{0000050D-0000-0010-8000-00AA006D2EA4},Parameters_Deprecated,Item,PROPERTYGET,COPYBACK,Data,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A5724,+0x28,{0000050C-0000-0010-8000-00AA006D2EA4},_Parameter_Deprecated,Value,PROPERTYGET,COPYBACK,Data,,,,,0x004A5772,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A57AF,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,COPYBACK,,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A5851,+0x30,{0000050D-0000-0010-8000-00AA006D2EA4},Parameters_Deprecated,Item,PROPERTYGET,COPYBACK,Id_Programacao,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A58AE,+0x28,{0000050C-0000-0010-8000-00AA006D2EA4},_Parameter_Deprecated,Value,PROPERTYGET,COPYBACK,Id_Programacao,,,,,0x004A58FC,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A593A,+0x4C,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,Parameters,PROPERTYGET,COPYBACK,,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A59DD,+0x30,{0000050D-0000-0010-8000-00AA006D2EA4},Parameters_Deprecated,Item,PROPERTYGET,COPYBACK,Cd_Rodada,,,,,,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A5A3A,+0x28,{0000050C-0000-0010-8000-00AA006D2EA4},_Parameter_Deprecated,Value,PROPERTYGET,COPYBACK,Cd_Rodada,,,,,0x004A5A88,
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,0x004A5C1E,+0x44,{A4C466B8-499F-101B-BB78-00AA00383CBB},_ErrObject,UNRESOLVED,UNRESOLVED,ERROR_HANDLING,,,,,,,IID confirms VB Err object; member name not confirmed

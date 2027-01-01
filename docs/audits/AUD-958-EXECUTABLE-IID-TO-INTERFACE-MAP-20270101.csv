@@ -1,0 +1,6 @@
+binary_va,iid,interface_name,type_library,evidence,role
+0x0041C3F0,{00000508-0000-0010-8000-00AA006D2EA4},Command15_Deprecated,ADODB 6.1,GUID bytes at PE VA; passed to __vbaHresultCheckObj,Command object interface
+0x0041C510,{00000513-0000-0010-8000-00AA006D2EA4},_DynaCollection,ADODB 6.1,GUID bytes at PE VA; passed to __vbaHresultCheckObj,Parameters collection Append/Delete interface
+0x0041C520,{0000050D-0000-0010-8000-00AA006D2EA4},Parameters_Deprecated,ADODB 6.1,GUID bytes at PE VA; passed to __vbaHresultCheckObj,Parameters collection Item interface
+0x0041C530,{0000050C-0000-0010-8000-00AA006D2EA4},_Parameter_Deprecated,ADODB 6.1,GUID bytes at PE VA; passed to __vbaHresultCheckObj,Parameter Value get/put interface
+0x004188D4,{A4C466B8-499F-101B-BB78-00AA00383CBB},_ErrObject,VBA type library (registration unavailable),GUID bytes at PE VA; interface registry default name,VB runtime error object; +0x44 calls are not ADO Execute

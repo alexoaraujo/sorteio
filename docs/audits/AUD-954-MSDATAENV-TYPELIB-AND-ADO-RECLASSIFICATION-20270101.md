@@ -186,3 +186,15 @@ O crosswalk corrigido dos dez callsites e a comparação de assinaturas está em
 4. Reconciliar os 34 comandos DSX com os binders ADO dinâmicos, sem assumir que comandos de mesmo nome sejam o mesmo objeto/caminho.
 
 Nenhum banco foi conectado ou modificado. Nenhuma classe COM foi ativada, registrada ou executada. As consultas ao Registro foram somente leitura; o parser opera sobre bytes e não carrega módulos.
+
+## 8. Supersession by AUD-958 - ADO TypeLib found and receiver semantics corrected
+
+A afirmacao acima de que a TypeLib ADO nao foi encontrada e supersedida. A TypeLib ADO 6.1 foi localizada no registro (`HKCR\TypeLib\{B691E011-1797-432E-907A-4D8C69339129}\6.1`) e extraida do recurso MSFT de `msado15.dll`. Ela contem as interfaces ADO legadas referenciadas pelo executavel. O arquivo `msado25.tlb` legado esta registrado sob LIBID `{00000205-0000-0010-8000-00AA006D2EA4}` versao 2.5, mas o formato bruto nao foi decodificado pelo parser atual; nao e a fonte da tabela de slots em AUD-958.
+
+A classificacao anterior de `+0x28` como setter de `Parameter.Value` estava errada. O slot e receiver-dependent: `Command15_Deprecated.ActiveConnection PUT`, `_DynaCollection.Append` ou `_Parameter_Deprecated.Value GET`. O setter de `Parameter.Value` e `+0x2C`. `Command15_Deprecated.Execute` e `+0x44`; dois outros `+0x44` callsites nos procedimentos auditados usam `_ErrObject`, nao ADO.
+
+A TypeLib 6.1 preserva os IIDs legados (`00000508`, `00000513`, `0000050D`, `0000050C`) e confirma os nomes/assinaturas dos membros usados. Isso nao prova que a instalacao original de 2004 utilizava ADO 6.1. Ver `AUD-958-ADODB-61-TYPELIB-AND-NATIVE-SLOT-RECONCILIATION-20270101.md` e os quatro artefatos CSV/JSON associados.
+
+### Crosswalk original de dez callsites e extensao receiver-aware
+
+O CSV AUD-954 mantem os dez callsites do recorte original, agora com os quatro registros de `Append`/`CreateParameter` corrigidos por IID e slot. A reconciliacao ampliada e corrigida por IID/receptor esta em `AUD-958-NATIVE-ADO-CALLSITE-RECONCILIATION-20270101.csv`, com 50 callsites dos fluxos `sp_NovaRodada` e `sp_AtuInfoRodada_Config`. Nao atribuir semantica global a um slot sem identificar o IID do objeto receptor.

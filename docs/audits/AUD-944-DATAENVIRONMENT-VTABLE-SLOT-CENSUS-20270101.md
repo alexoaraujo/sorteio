@@ -33,3 +33,9 @@ The counts are deduplicated by instruction address, not by source-line occurrenc
 
 - `D:\Ghidra_Loto\Nova pasta\qryBINGO.bas`, distinct callsite addresses listed in `AUD-944-DATAENVIRONMENT-VTABLE-SLOT-CENSUS-20270101.csv`.
 - AUD-941, AUD-942, AUD-943, AUD-954.
+
+## Receiver-aware ADO interpretation (AUD-958)
+
+A TypeLib ADO 6.1 e os IIDs passados a `__vbaHresultCheckObj` demonstram que os offsets deste census nao possuem semantica global. Exemplos confirmados: `Command15_Deprecated +0x28` = `ActiveConnection PUT`; `_DynaCollection +0x28` = `Append`; `_Parameter_Deprecated +0x28` = `Value GET`; `Command15_Deprecated +0x44` = `Execute`; `_ErrObject +0x44` e um metodo do runtime VB, nao ADO. `+0x30` pode ser `CommandText PUT` ou `Parameters.Item GET`, conforme o receptor.
+
+Assim, os totais estruturais de AUD-944 permanecem validos, mas nao devem ser convertidos em contagens de metodos ADO/DataEnvironment sem identificar o IID e a identidade do objeto em cada callsite. A reconciliacao completa esta em AUD-958.
