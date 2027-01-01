@@ -96,6 +96,6 @@ Durable generated inventories:
 - `docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.csv`
 - `docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.json`
 
-The CI workflow regenerates both inventories from the restored SLTG payload and byte-compares them with the committed evidence. Five focused unit tests cover counts, member names/DISPIDs, event contracts, selected property types, dispatch vtable markers and payload integrity.
+The CI workflow regenerates both inventories from the restored SLTG payload and compares CSV rows and JSON structure with committed evidence, ignoring platform line-ending differences. Five focused unit tests cover counts, member names/DISPIDs, event contracts, selected property types, dispatch vtable markers and payload integrity.
 
 References for the binary structure interpretation: Wine 11.0 `dlls/oleaut32/typelib.c` (SLTG function/variable/type parsing), `dlls/oleaut32/typelib.h` and `tools/widl/write_sltg.c`.

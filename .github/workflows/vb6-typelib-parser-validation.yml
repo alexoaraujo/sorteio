@@ -1333,8 +1333,17 @@ jobs:
           print("TypeLib resources decoded:", len(report["inputs"]), "vtblpos records:", report["total_vtblpos_records"], "MSFT vtable offsets:", report["total_vtable_offset_records"], "0x38C matches:", report["total_offset_0x38c_matches"])
           PY
           python tools/vb6_gtmask32_sltg_members.py --input "$sltg_dir/gtmask32.ocx.sltg" --out-dir "$RUNNER_TEMP/typelib-com-scan/gtmask32-members"
-          cmp "$RUNNER_TEMP/typelib-com-scan/gtmask32-members/gtmask32-member-inventory.csv" "docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.csv"
-          cmp "$RUNNER_TEMP/typelib-com-scan/gtmask32-members/gtmask32-member-inventory.json" "docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.json"
+          python - "$RUNNER_TEMP/typelib-com-scan/gtmask32-members" "docs/audits/gtmask32-member-inventory" <<'PY'
+          import csv, json, pathlib, sys
+          generated, committed = map(pathlib.Path, sys.argv[1:3])
+          generated_rows = list(csv.reader((generated / "gtmask32-member-inventory.csv").open(newline="", encoding="utf-8")))
+          committed_rows = list(csv.reader((committed / "gtmask32-member-inventory.csv").open(newline="", encoding="utf-8")))
+          assert generated_rows == committed_rows, "GTMask32 CSV member inventory differs"
+          generated_json = json.loads((generated / "gtmask32-member-inventory.json").read_text(encoding="utf-8"))
+          committed_json = json.loads((committed / "gtmask32-member-inventory.json").read_text(encoding="utf-8"))
+          assert generated_json == committed_json, "GTMask32 JSON member inventory differs"
+          print("GTMask32 committed member inventory matches generated CSV rows and JSON structure")
+          PY
           python - "$RUNNER_TEMP/typelib-com-scan/gtmask32-members/gtmask32-member-inventory.json" <<'PY'
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
