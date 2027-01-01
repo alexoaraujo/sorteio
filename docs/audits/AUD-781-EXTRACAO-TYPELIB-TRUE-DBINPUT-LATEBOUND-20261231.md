@@ -89,3 +89,8 @@ A matriz de controles e classes permanece conforme AUD-777; nenhuma das 15 chama
 4. Atualizar a matriz AUD-777 somente após correlação explícita de cada receptor e chamada.
 
 Nenhum binário foi executado ou carregado; nenhum controle COM foi instanciado; nenhum banco foi acessado; nenhum merge foi realizado.
+
+
+### Correction - tracked SSDW3BO artifact size (2027-01-01)
+
+The tracked `Sorteio/ssdw3bo.ocx` file was reverified at 898,096 bytes, SHA-256 `252848027D55415F24BACD84954F920DCFC4423D229824A9777AF460AFB4AADE`, Git blob `bd35688410c699c0b4c45def08c893efc27fcb65`. `git cat-file -s` for that exact blob returns 898,096. The 913,066-byte figure in the historical table above is incorrect for this tracked blob and is superseded by 898,096. See AUD-906.

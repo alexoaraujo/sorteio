@@ -1,0 +1,14 @@
+call_va_or_artifact,procedure_or_typeinfo,receiver_or_identity,dispid_or_interface,confirmed_member_or_data,type_or_arguments,evidence_status
+binary,Sorteio/ssdw3bo.ocx,n/a,n/a,898096 bytes; SHA256 252848027D55415F24BACD84954F920DCFC4423D229824A9777AF460AFB4AADE; Git blob bd35688410c699c0b4c45def08c893efc27fcb65,tracked binary identity,Get-FileHash + git hash-object + git cat-file -s
+typelib,DataWidgets,LIBID 4A4AA691-3E6F-11D2-822F-00104B9E07A1,version 3.0,92 TypeInfos; 266 functions; 653 variables,embedded MSFT TypeLib,static typelib_inventory output
+_DSSDBCombo,SSOleDBCombo,IID 4A4AA698-3E6F-11D2-822F-00104B9E07A1,CLSID 4A4AA69A-3E6F-11D2-822F-00104B9E07A1,35 functions/85 variables; all parsed,coclass default interface,TypeLib + AUD874
+004D6ED7,Proc_15_46_4D6DA0,cboProgramacao ID42 getter +0x3A0,DISPID 0x3F1 / LateIdStAd 004D6EE9,DataSourceList,ByRef SAFEARRAY(0x190); VARDESC varkind3 flags0,TypeLib member + PE callsite + ControlInfo
+004D6FF1,Proc_15_46_4D6DA0,cboProgramacao ID42 getter +0x3A0,DISPID 0x09 / LateIdSt 004D7003,Bookmark,VARIANT; VARDESC varkind3 flags0,TypeLib member + PE callsite + ControlInfo
+004D7164,Proc_15_46_4D6DA0,cboProgramacao ID42 getter +0x3A0,DISPID 0x2E / LateIdSt 004D7176,Value,VARIANT; VARDESC varkind3 flags60,TypeLib member + PE callsite + ControlInfo
+004D74B8,Proc_15_46_4D6DA0,cboProgramacao ID42 getter +0x3A0,DISPID 0xFFFFFDFB / LateIdCallLd 004D74CE,Text,BSTR; VARDESC varkind3 flags12,TypeLib member + PE callsite + ControlInfo
+004D7741,Proc_15_46_4D6DA0,cboProgramacao ID42 getter +0x3A0,DISPID 0x2E / LateIdSt 004D7753,Value,fallback assigns zero,TypeLib member + PE callsite + ControlInfo
+004D74F3,Proc_15_46_4D6DA0,combo Text BSTR,__vbaDateStr at 004D74EA,parse selected text to Date,store eight-byte Date to Me+0x44,direct conversion + store
+004D7482,Proc_15_46_4D6DA0,Recordset field ID_Programacao,__vbaI4Var,I4 conversion,store to Me+0x60,field-name string + conversion + store
+004D7301,Proc_15_46_4D6DA0,Recordset field Cd_Rodada,__vbaI2Var,I2 conversion,store to Me+0x66,field-name string + conversion + store
+004D7664,Proc_15_46_4D6DA0,lblProxSorteio ID9 getter +0x31C,VB6._Label +0x54,put_Caption,Pr?x dd/mm - hh:mm:ss,ControlInfo + Label IID/slot + literals
+004B0D86,Proc_15_18_4B0730,form receiver,+0x7C8 -> 004D6DA0,ProximaProgramacao alias candidate,called from confirmed interruption path,MethodLinks target + native call

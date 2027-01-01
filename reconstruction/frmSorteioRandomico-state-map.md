@@ -49,3 +49,8 @@ If `chkEnviarEmail` is nonzero, the routine executes the prepared `INSERT INTO R
 ## CancelarRodada / interruption UI (AUD-905)
 
 `cmdCancelar_UnknownEvent_9` calls `Proc_15_18_4B0730` (`+0x724` -> `004B0730`) with additional arguments `10,1`; `Form_Unload` is a distinct caller with argument `11`. On the affirmative MsgBox path, the routine disables `tmrSorteio`, updates `lblRodada` using resolved `VB6._Label` members (`Caption`, `ForeColor`, `Height`, `Top`, `Refresh`), calls `ProximaProgramacao` candidate `004D6DA0`, and invokes the `sp_InterrompeRodada(ID_Rodada)` binder `004AA570`. The UI ?Cancelar? path therefore maps to interruption, not `sp_CancelaRodada`. Five `Threed.SSCommand` controls receive DISPID `0x8001000D` Boolean puts; the property name remains unresolved. See `docs/audits/AUD-905-CANCELARRODADA-LABEL-TIMER-CONTROL-SLOT-CROSSWALK-20270101.md`.
+
+
+## ProximaProgramacao / cboProgramacao TypeLib crosswalk (AUD-906)
+
+`cboProgramacao` is ControlInfo ID 42 (`SSDataWidgets_B_OLEDB.SSOleDBCombo`, getter candidate `+0x3A0`). The tracked `ssdw3bo.ocx` TypeLib confirms `_DSSDBCombo` IID `4A4AA698-3E6F-11D2-822F-00104B9E07A1` and DISPIDs/types: `DataSourceList` `0x3F1` (`ByRef SAFEARRAY(0x190)`), `Bookmark` `0x09` (`VARIANT`), `Value` `0x2E` (`VARIANT`), `Text` `0xFFFFFDFB` (`BSTR`). In `Proc_15_46_4D6DA0`, the code sets DataSourceList, sets Bookmark from the ADO recordset, sets Value from `ID_Programacao`, reads Text and parses it to Date at `Me+0x44`; `lblProxSorteio` then displays `Pr?x dd/mm - hh:mm:ss`. The fallback branch resets Value to zero and resets the date/ID fields. Receiver correlation is static ControlInfo + PE accessor evidence, not runtime pointer capture. See AUD-906.

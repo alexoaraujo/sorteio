@@ -353,3 +353,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-905 - CancelarRodada Label/Timer/SSCommand crosswalk (2027-01-01)
 
 `docs/audits/AUD-905-CANCELARRODADA-LABEL-TIMER-CONTROL-SLOT-CROSSWALK-20270101.md` / CSV resolve os membros `_Label` usados por `Proc_15_18_4B0730` no controle `lblRodada` e o setter `tmrSorteio.Enabled=False`. O caminho confirmado chama `sp_InterrompeRodada` via `004AA570` (AUD-652), n?o `sp_CancelaRodada`; `ProximaProgramacao` ? chamado por slot `+0x7C8`/target `004D6DA0`. Os DISPID `0x8001000D` dos cinco `Threed.SSCommand` permanecem sem nome de propriedade.
+
+
+## AUD-906 - ProximaProgramacao / SSOleDBCombo TypeLib crosswalk (2027-01-01)
+
+`docs/audits/AUD-906-PROXIMAPROGRAMACAO-SSOLEDBCOMBO-DISPID-TYPELIB-CROSSWALK-20270101.md` / CSV confirmam no `_DSSDBCombo` os DISPIDs `DataSourceList` `0x3F1`, `Bookmark` `0x09`, `Value` `0x2E` e `Text` `0xFFFFFDFB`, e correlacionam-nos aos callsites de `Proc_15_46_4D6DA0`. O texto do combo ? convertido para Date e armazenado em `Me+0x44`; `lblProxSorteio` exibe `Pr?x dd/mm - hh:mm:ss`. A corre??o de tamanho do OCX tamb?m foi registrada em AUD-781.
