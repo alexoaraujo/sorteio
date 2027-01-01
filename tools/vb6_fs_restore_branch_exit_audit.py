@@ -22,10 +22,11 @@ def parse(source: str):
 
 def audit(source: str, start: int, end: int, restore_va: int | None = None):
     rows = [row for row in parse(source) if start <= row["va"] < end]
-    fs_restores = [row for row in rows if row["mnemonic"] == "mov" and
-                   row["operands"].startswith("dword ptr fs:0x0,")]
-    if restore_va is None and fs_restores:
-        restore_va = fs_restores[-1]["va"]
+    fs_zero_writes = [row for row in rows if row["mnemonic"] == "mov" and
+                      row["operands"].startswith("dword ptr fs:0x0,")]
+    if restore_va is None and fs_zero_writes:
+        restore_va = fs_zero_writes[-1]["va"]
+    restore_instruction_found = any(row["va"] == restore_va for row in fs_zero_writes)
     events = []
     for row in rows:
         mnemonic = row["mnemonic"]
