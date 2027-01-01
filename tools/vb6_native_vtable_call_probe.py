@@ -31,7 +31,7 @@ def build(text,target_va):
     following=instructions[idx+1:idx+8]
     test=next((x for x in following if x["mnemonic"]=="test" and x["operands"].replace(" ","").lower()=="eax,eax"),None)
     hresult_branch=next((x for x in following if x["mnemonic"] in {"jge","jns"}),None)
-    ret=next((x for x in following if x["mnemonic"]=="ret"),None)
+    ret=next((x for x in instructions[idx+1:] if x["mnemonic"]=="ret"),None)
     return {"format":"vb6-aud-848-native-vtable-call-probe-v1","target_va":f"{call['address']:08X}",
         "instruction":call["raw"],"receiver_register":receiver,"vtable_byte_offset":f"0x{offset:X}",
         "vtable_slot_index_if_4byte_entries":offset//4 if offset%4==0 else None,
