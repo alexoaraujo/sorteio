@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse,csv,json,re
 from pathlib import Path
 CALL_RE=re.compile(r"\b(?:call\s+)?([A-Za-z_][\w.$]*|__vba\w+|Proc_[0-9A-Fa-f]+)\s*\(",re.I)
-FRAMEWORK={"err","exit","proc_004d89d0","__vbaonerror","__vbarethrow","__vbafreeobj"}
+FRAMEWORK={"err","exit","proc_004d89d0","__vbaonerror","__vbarethrow","__vbafreeobj","propbag.readproperty"}
 def build(listing,profiles):
     by_address={((p.get("procedure_start_va") or "").upper().replace("0X","").zfill(8)):p for p in profiles}
     rows=[]
