@@ -1457,6 +1457,12 @@
     "msvbvm60_rev32_bd": "decompiler/33_ALTERACONFIG/REV32_BD_READBACK_2026-12-18.md",
     "msvbvm60_rev32_be": "decompiler/33_ALTERACONFIG/REV32_BE_READBACK_2026-12-18.md",
     "msvbvm60_rev32_bf": "decompiler/33_ALTERACONFIG/REV32_BF_READBACK_2026-12-18.md",
-    "msvbvm60_rev32_bg": "decompiler/33_ALTERACONFIG/REV32_BG_READBACK_2026-12-18.md"
+    "msvbvm60_rev32_bg": "decompiler/33_ALTERACONFIG/REV32_BG_READBACK_2026-12-18.md",
+    "branch_reconciliation": "docs/audits/AUD-883-BRANCH-RECONCILIATION-20270101.md",
+    "parser_context_argument_provenance": "docs/audits/AUD-884-MSVBVM60-PARSER-CONTEXT-ARGUMENT-PROVENANCE-20270101.md",
+    "startup_descriptor_clsid_case6": "docs/audits/AUD-885-MSVBVM60-STARTUP-DESCRIPTOR-CLSID-CASE6-20270101.md",
+    "type6_consumer_com_activation": "docs/audits/AUD-886-MSVBVM60-TYPE6-CONSUMER-COM-ACTIVATION-20270101.md",
+    "audit_checkpoints_as_of": "2027-01-01",
+    "audit_source_commit": "d76a30385e3562519a6d1dc0434bb1144ba33941"
   }
 }
