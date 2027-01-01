@@ -16,6 +16,7 @@ class NativeVtableProbeTests(unittest.TestCase):
         self.assertEqual(report["vtable_byte_offset"],"0x2B8")
         self.assertEqual(report["vtable_slot_index_if_4byte_entries"],174)
         self.assertEqual(report["receiver_register"],"edx")
+        self.assertEqual(report["procedure_return_instruction"],"004da9e4: c2 04 00                ret 0x4")
         self.assertTrue(report["hresult_shape"]["test_eax_eax_observed"])
         self.assertTrue(report["hresult_shape"]["nonnegative_branch_observed"])
         self.assertEqual(report["resolution_status"],"NATIVE_INDIRECT_VTABLE_SLOT_CONFIRMED_MEMBER_NAME_AND_INTERFACE_UNRESOLVED")
