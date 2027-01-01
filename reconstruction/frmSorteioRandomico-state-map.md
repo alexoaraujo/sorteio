@@ -99,3 +99,8 @@ Form slot `+0x7C0` targets `Proc_15_44_4D5EC0` (alias candidate `ProxSorteio`). 
 ## Cartela -> Bilhete dataflow (AUD-916)
 
 `sp_SORTEIO` output `Cartela` (BSTR/adVarChar(255)) flows to `SortearBola.var_24`, then through form slot `+0x7B4` to `Proc_15_41_4D38A0` (alias candidate `MostraBilheteMaisAvancado`). That method parses the BSTR into a 15-element SAFEARRAY(BSTR) plus I2/BSTR values and calls `Bilhete.NumerosCartela` (DISPID `0x6003000D`) via getter candidate `+0x39C`. See AUD-916; receiver identity remains structural, not runtime pointer proof.
+
+
+## SortearBola presentation and end-of-round branch (AUD-917)
+
+`Cd_Jogada` (var_30) -> `DescJogada` helper -> `lblStatus.Caption` and `lblQtArmado.Caption`; `Qt_JogadoresParaBater` (var_28) appears in the latter message when positive. `FimRodada` (var_2C) selects the transition: zero sets `tmrSorteio.Enabled=True`; nonzero calls `Proc_15_40_4D1D50` via slot `+0x7B0`. The latter disables the timer and runs the `sp_FinalizaRodada` client binder. See AUD-917.

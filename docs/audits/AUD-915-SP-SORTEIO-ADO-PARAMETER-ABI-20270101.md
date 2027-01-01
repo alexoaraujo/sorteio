@@ -89,3 +89,8 @@ AUD-305 mapped static SQL fragments and the `SortearBola` method string in the s
 - `Nova pasta/qryBINGO.bas` `Proc_11_0_49EF10`, `0049EF10`-`004A115B`.
 - `Sorteio/Sorteio.exe` and `Sorteio_strings.txt`.
 - AUD-305, AUD-315, AUD-726, AUD-907, AUD-910, AUD-911.
+
+
+### Downstream output consumers (AUD-917)
+
+AUD-917 maps `Cd_Jogada` / `Qt_JogadoresParaBater` to `lblStatus` / `lblQtArmado` and resolves the `FimRodada` branch: zero re-enables `tmrSorteio`; nonzero calls `Proc_15_40_4D1D50` through slot `+0x7B0`. `Cartela` is traced separately in AUD-916.

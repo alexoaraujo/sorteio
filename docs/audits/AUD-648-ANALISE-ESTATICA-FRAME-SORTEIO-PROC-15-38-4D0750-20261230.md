@@ -60,3 +60,10 @@ Somente leitura estática da listagem. Nenhum binário/DLL/OCX/ActiveX/typelib c
 ## Aditivo de correlação ADO — AUD-654
 
 A chamada `Proc_0049EF10` na linha 22384 está correlacionada pelo endereço `0x0049EF10` ao binder ADO `sp_SORTEIO`, conforme `python_qt/ado_inventory.py` e AUD-654. O contrato conhecido contém três entradas (`@Id_Rodada`, `@BolaSorteada`, `@Cancelar`) e quatro saídas (`@Cd_Jogada`, `@Qt_JogadoresParaBater`, `@Cartela`, `@FimRodada`), detalhadas e testadas de forma desconectada em AUD-640. Os valores concretos e o copyback do call site do frame ainda não estão resolvidos. Nenhuma procedure foi executada.
+
+
+### Refinamento dos outputs de sp_SORTEIO e ramo FimRodada (AUD-917)
+
+AUD-917 identifica `var_30` como `Cd_Jogada`, `var_28` como `Qt_JogadoresParaBater`, `var_24` como `Cartela` e `var_2C` como `FimRodada`, seguindo o contrato ADO de AUD-915. `Cd_Jogada` passa por `basRotinasBingo.Proc_5_1_486EA0` (alias `DescJogada`) e alimenta `lblStatus.Caption` e `lblQtArmado.Caption`; este ?ltimo inclui `" para bater o pr?mio "` e o contador quando positivo. `Cartela` segue para `Bilhete.NumerosCartela` (AUD-916).
+
+O teste de `var_2C` em `004D1745`-`004D174B` resolve o ramo antes descrito genericamente: zero chama `VB6._Timer.put_Enabled(True)` em `tmrSorteio` (`004D1789`); n?o zero chama o slot `+0x7B0` em `004D17E5`, destino `004D1D50` / `Proc_15_40_4D1D50` (alias candidato `FinalizarRodada`). O alvo de finaliza??o desativa o timer em `004D1EE7`. Ver AUD-917 para VAs, controles e ressalvas.

@@ -408,3 +408,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-916 - SortearBola Cartela-to-Bilhete dataflow (2027-01-01)
 
 `docs/audits/AUD-916-SORTEARBOLA-CARTELA-TO-CARTELA15-DATAFLOW-20270101.md` / CSV conectam a sa?da `sp_SORTEIO.Cartela` a `SortearBola.var_24`, ao slot `+0x7B4` / `Proc_15_41_4D38A0` e ? chamada `Bilhete.NumerosCartela` (`0x6003000D`). A identidade de Bilhete continua estrutural; o alias MostraBilheteMaisAvancado permanece candidato.
+
+
+## AUD-917 - SortearBola output presentation / FimRodada (2027-01-01)
+
+`docs/audits/AUD-917-SORTEARBOLA-OUTPUT-PRESENTATION-FIMRODADA-20270101.md` / CSV mapeiam `Cd_Jogada` e `Qt_JogadoresParaBater` aos labels, e o ramo `FimRodada`: zero reativa `tmrSorteio`; n?o zero chama `Proc_15_40_4D1D50` (`FinalizarRodada`, alias candidato), que desativa o timer e usa o binder `sp_FinalizaRodada` (AUD-914).

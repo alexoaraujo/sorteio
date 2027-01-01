@@ -1,0 +1,10 @@
+va,procedure,operation,value_or_member,recovered_contract,evidence
+004D1426 / 004D1446,SortearBola,helper + Caption setter,var_30 -> DescJogada -> lblStatus,Control getter +0x334 (ID15); Label.put_Caption +0x54,native source + AUD-898/AUD-900
+00486EA0,basRotinasBingo.Proc_5_1_486EA0,DescJogada alias,I2 input -> BSTR,3 Quina; 4 Loto; 5 Cancel.; 6 Em Venda; 7 Encerrada; 8 Proces. Pr?-Venda,native source + error context
+004D152A / 004D1628,SortearBola,uppercase/concat/Caption,var_30 + var_28,"lblQtArmado (getter +0x310, ID6); append "" para bater o pr?mio "" + count if count>0, else empty BSTR",native source + AUD-898/AUD-900
+004D14CF / 004D16EE,SortearBola,vtable call +0x1C8,lblStatus / lblQtArmado,member intentionally unnamed,native source
+004D1745-004D174B,SortearBola,test var_2C,FimRodada output,zero -> timer branch; nonzero -> FinalizarRodada branch,native source + AUD-915
+004D1789,SortearBola,Timer vtable +0x5C,"tmrSorteio (getter +0x30C, ID5)",put_Enabled(-1) => True; IID VB6._Timer,native call + AUD-727/AUD-898
+004D17E5,SortearBola,form slot +0x7B0,target 004D1D50,Proc_15_40_4D1D50; alias FinalizarRodada candidate,native call + AUD-726
+004D1EE7,FinalizarRodada,Timer vtable +0x5C,tmrSorteio,put_Enabled(False) in finalization routine,AUD-727/AUD-904
+004D17F7 / 004D1805,SortearBola,error-context strings,SortearBola / frmSorteioRandomico,supports alias; not original source proof,native BSTR references
