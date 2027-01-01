@@ -83,16 +83,17 @@ def read_function_chain(data: bytes, spec: dict[str, int]) -> list[dict[str, Any
                 param_name = read_name(data, name_word)
                 type_inline = bool(name_word & 1)
                 type_info = read_type(data, pblk, type_word, inline=type_inline)
-                direction_bits = type_word & 0xC000 if type_inline else struct.unpack_from("<H", data, pblk + type_word)[0] & 0xC000
+                raw_param_type = type_word if type_inline else struct.unpack_from("<H", data, pblk + type_word)[0]
+                direction_bits = raw_param_type & 0xC000
                 if direction_bits == 0xC000:
-                    direction = "none"
+                    parameter_flags = "PARAMFLAG_NONE"
                 elif direction_bits == 0x8000:
-                    direction = "inout"
+                    parameter_flags = "PARAMFLAG_FIN|PARAMFLAG_FOUT"
                 elif direction_bits == 0x4000:
-                    direction = "out"
+                    parameter_flags = "PARAMFLAG_FOUT"
                 else:
-                    direction = "in"
-                args.append({"name": param_name, "type": type_info, "direction": direction})
+                    parameter_flags = "PARAMFLAG_FIN"
+                args.append({"name": param_name, "type": type_info, "parameter_flags": parameter_flags, "lcid": bool(raw_param_type & 0x2000), "retval": bool(raw_param_type & 0x0080)})
         return_type = read_type(data, pblk, rettype, inline=bool(retnextopt & 0x80))
         rows.append({
             "name": name,

@@ -75,7 +75,7 @@ The parser recovered and validates:
 
 - 14 dispatch methods: `AutoCorrectAdd`, `AutoCorrectRead`, `AutoCorrectDelete`, `AutoCorrectUpdate`, `AutoCorrectWrite`, `DoAutoCorrect`, `DoEllipsesClick`, `Undo`, `Copy`, `Paste`, `Cut`, `Delete`, `Validate`, `AboutBox`.
 - 23 events: `Click`, `DblClick`, `Error`, `KeyDown`, `KeyPress`, `KeyUp`, `MouseDown`, `MouseMove`, `MouseUp`, `BeforeLostFocus`, `Change`, `AutoCorrection`, `AfterUpdate`, `EllipsesClick`, `ToolTipBegin`, `ToolTipEnd`, `SmartEntryUpdate`, `StatusBarUpdate`, `InvalidChar`, `DataError`, `DataRead`, `BeforeUpdate`, `OnValidate`.
-- 83 dispatch properties, with names, DISPIDs, basic VARTYPEs, pointer markers and unresolved user-defined type-reference indexes.
+- 83 dispatch properties, with names, DISPIDs, basic VARTYPEs, pointer markers and user-defined type-reference indexes. The DataSource property reference index 5 resolves through the dispatch href table to local TypeInfo 16, IRowCursor (IID 9F6AA700-D188-11CD-AD48-00AA003C9CB6); other user-defined references remain unresolved.
 - Every method/event record has raw `vtblpos=0xffff`, consistent with dispatch members; these records do not provide direct native vtable offsets.
 
 Important property/event correlation:
@@ -85,7 +85,7 @@ Important property/event correlation:
 - `_DMask.Text`: DISPID -517, BSTR.
 - `_DMask.MaxLength`: DISPID 31, I2.
 - `_DMask.DataField`: DISPID 32, BSTR.
-- `_DMask.DataSource`: DISPID 1, user-defined pointer type.
+- `_DMask.DataSource`: DISPID 1, pointer to user-defined local TypeInfo 16 `IRowCursor` (href-table reference index 5).
 - `_DMask.DataChanged`: DISPID 33, BOOL.
 - `_DMask.BeforeUpdate`: event DISPID 13, parameters `NewValue` and `Cancel`.
 - `_DMask.OnValidate`: event DISPID 14, parameters `Text` and `Valid`.
@@ -96,6 +96,6 @@ Durable generated inventories:
 - `docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.csv`
 - `docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.json`
 
-The CI workflow regenerates both inventories from the restored SLTG payload and compares CSV rows and JSON structure with committed evidence, ignoring platform line-ending differences. Five focused unit tests cover counts, member names/DISPIDs, event contracts, selected property types, dispatch vtable markers and payload integrity.
+The CI workflow regenerates both inventories from the restored SLTG payload and compares CSV rows and JSON structure with committed evidence, ignoring platform line-ending differences. Five focused unit tests cover counts, member names/DISPIDs, event contracts, selected property types including the `DataSource` to `IRowCursor` reference, dispatch vtable markers, raw parameter flags and payload integrity. `PARAMFLAG_NONE` is retained as a raw COM flag; it is not reinterpreted as an IN/OUT direction.
 
 References for the binary structure interpretation: Wine 11.0 `dlls/oleaut32/typelib.c` (SLTG function/variable/type parsing), `dlls/oleaut32/typelib.h` and `tools/widl/write_sltg.c`.

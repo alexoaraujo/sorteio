@@ -41,6 +41,7 @@ The observed INSERT columns match the schema and omit `Chave`, consistent with t
 
 - Designer declares `GTMaskText.GTMaskText txtCodigo` and `GTMaskText.GTMaskText txtDescricao`, plus `cboTipoOcor` (`SSOleDBCombo`).
 - `cmdOK_Click` at VA `00638040` prepares late-bound assignments to `Cd_Ocor`, `descricao` and `TipoOcor` on a data object. No direct SQL INSERT/UPDATE/DELETE appears in this form; final persistence is delegated and unproven.
+- The GTMask32 TypeLib inventory maps `txtDescricao_Change` to `_DMaskEvents.Change` (DISPID 2). The control exposes `DataSource` as a pointer to `IRowCursor` and `DataField` as BSTR, but no actual `DataSource`/`DataField` binding assignment was recovered from this designer; form-level data binding remains unproven.
 - `Form_Load` builds `SELECT * FROM CadOcor WHERE Cd_Ocor = '...'` from a form field.
 - It also builds `SELECT Max(Cd_Ocor) as UltCodigo FROM CadOcor WHERE Cd_Ocor < '9'`. This is a character comparison against a one-character threshold; its ordering/numbering semantics depend on the stored code format and SQL collation.
 - DDL for `CadOcor`: `Cd_Ocor char(4) NOT NULL`, `Descricao varchar(50) NOT NULL`, `TipoOcor tinyint NOT NULL`. No primary-key constraint is shown in the inspected table block.

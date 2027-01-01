@@ -39,6 +39,8 @@ class GTMask32SltgMemberInventoryTests(unittest.TestCase):
         self.assertEqual(events["Change"]["parameter_count"], 0)
         self.assertEqual(events["BeforeUpdate"]["dispid"], 13)
         self.assertEqual([p["name"] for p in events["BeforeUpdate"]["parameters"]], ["NewValue", "Cancel"])
+        self.assertEqual(events["BeforeUpdate"]["parameters"][0]["parameter_flags"], "PARAMFLAG_NONE")
+        self.assertTrue(events["BeforeUpdate"]["parameters"][0]["type"]["pointer"])
         self.assertEqual(events["OnValidate"]["dispid"], 14)
         self.assertTrue(all(item["vtable_position_raw"] == 0xFFFF for item in events.values()))
 
@@ -51,6 +53,9 @@ class GTMask32SltgMemberInventoryTests(unittest.TestCase):
         self.assertEqual(properties["MaxLength"]["dispid"], 31)
         self.assertEqual(properties["MaxLength"]["type"]["vartype"], "I2")
         self.assertEqual(properties["DataField"]["dispid"], 32)
+        self.assertEqual(properties["DataSource"]["type"]["vartype"], "USERDEFINED")
+        self.assertTrue(properties["DataSource"]["type"]["pointer"])
+        self.assertEqual(properties["DataSource"]["type"]["ref_index"], 5)
 
     def test_payload_integrity_is_enforced(self):
         with self.assertRaises(ValueError):
