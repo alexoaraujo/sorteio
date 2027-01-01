@@ -46,7 +46,7 @@ Dos 62 controles presentes nos candidatos externos e ausentes nos designers loca
 | `cmdProgramacao` | 3 |
 | `cmdVerVenda` | 4 |
 
-O controle `Bilhete` permanece no invent?rio dos 62 controles, com classe de designer `Cartela15.ctrlCartela15`, mas **n?o possui callsite de accessor confirmado por esta an?lise**. Os calls `004BDD1D` e `004D3C87` usam como receiver direto o argumento de inst?ncia do procedimento; o objeto retornado pelo slot `+0x39C` ? ent?o usado em late binding e ainda pode ser um controle filho. Como a identidade desse objeto n?o foi resolvida, os dois calls ficam fora da contagem confirmada e n?o s?o atribu?dos a `Bilhete`. Ver AUD-896.
+O controle `Bilhete` permanece no invent?rio dos 62 controles, com classe de designer `Cartela15.ctrlCartela15`, mas **n?o possui callsite de accessor confirmado por esta an?lise**. Os calls `004BDD1D` e `004D3C87` usam como receiver direto o argumento de inst?ncia do procedimento; o objeto retornado pelo slot `+0x39C` ? ent?o usado em late binding e ainda pode ser um controle filho. Os argumentos constantes `0x60030009` e `0x6003000D` coincidem exatamente com os DISPIDs TypeLib `_ctrlCartela15.Inicializa` e `_ctrlCartela15.NumerosCartela`, respectivamente. Isso torna os objetos retornados fortes candidatos a `ctrlCartela15`, possivelmente o controle `Bilhete` do designer, mas n?o prova a identidade do objeto retornado. Os dois calls ficam fora da contagem confirmada at? que essa identidade seja resolvida. Ver AUD-896.
 
 ## 3. Limites
 
