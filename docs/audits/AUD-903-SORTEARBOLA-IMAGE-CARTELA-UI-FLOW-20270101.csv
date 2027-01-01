@@ -23,10 +23,10 @@ call_va,procedure,receiver_or_control,slot_or_target,member_or_helper,arguments_
 004D14A9,Proc_15_38_4D0750,lblStatus candidate (+334),form getter +0x334,get Label object,ControlInfo ID 15,ControlInfo candidate
 004D14CF,Proc_15_38_4D0750,lblStatus object,+0x1C8,VB6._Label.Refresh,no explicit arguments,IID/slot + VB6.OLB member order
 004D152A,Proc_15_38_4D0750,Cd_Jogada output,00486EA0,DescJogada,uppercased result used in second status caption,routine evidence
-004D1550,Proc_15_38_4D0750,unknown Label candidate (+310),form getter +0x310,get Label object,ControlInfo ID 6; designer name unresolved,ControlInfo candidate + IID/slot
-004D1628,Proc_15_38_4D0750,unknown Label object (+310),+0x54,VB6._Label.put_Caption,conditional concatenation of Qt_JogadoresParaBater and uppercased DescJogada,IID/slot and data flow
-004D16C8,Proc_15_38_4D0750,unknown Label candidate (+310),form getter +0x310,get Label object,ControlInfo ID 6,ControlInfo candidate
-004D16EE,Proc_15_38_4D0750,unknown Label object (+310),+0x1C8,VB6._Label.Refresh,no explicit arguments,IID/slot + VB6.OLB member order
+004D1550,Proc_15_38_4D0750,lblQtArmado (+310),form getter +0x310,get Label object,ControlInfo ID 6; designer name lblQtArmado,ControlInfo ID 6 + VB6._Label IID/slot
+004D1628,Proc_15_38_4D0750,lblQtArmado (+310),+0x54,VB6._Label.put_Caption,conditional concatenation of Qt_JogadoresParaBater and uppercased DescJogada,ControlInfo ID 6 + VB6._Label IID/slot
+004D16C8,Proc_15_38_4D0750,lblQtArmado (+310),form getter +0x310,get Label object,ControlInfo ID 6,ControlInfo ID 6 + VB6._Label IID/slot
+004D16EE,Proc_15_38_4D0750,lblQtArmado (+310),+0x1C8,VB6._Label.Refresh,no explicit arguments,ControlInfo ID 6 + VB6._Label IID/slot
 004D174B,Proc_15_38_4D0750,FimRodada output,conditional branch,end-of-round decision,nonzero -> form +0x7B0; zero -> re-enable tmrSorteio,direct native branch
 004D1761,Proc_15_38_4D0750,tmrSorteio candidate (+30C),form getter +0x30C,get Timer object,ControlInfo candidate,ControlInfo candidate
 004D1789,Proc_15_38_4D0750,tmrSorteio object,+0x5C,Timer Enabled setter,True / -1,native callsite; TypeLib/Timer mapping

@@ -1,0 +1,51 @@
+call_va,procedure,receiver_or_control,slot_or_target,member_or_helper,arguments_or_state,evidence_status
+004B21B5,cmdPause_Click target 004B2140,form arg_8 field +0x6C,field write,Fl_Pausa,WORD = 0xFFFF (-1 / True),direct native store; same form field read in FinalizarRodada
+004B2213,cmdPause_Click target 004B2140,cmdPause control (+0x3B0),DISPID 0x8001000D,late-bound property put,Boolean False; property name unresolved,direct callsite + ControlInfo/MethodLinks context
+004B227A,cmdPause_Click target 004B2140,cmdPlay control (+0x3B4),DISPID 0x8001000D,late-bound property put,Boolean True; property name unresolved,direct callsite + ControlInfo/MethodLinks context
+004B22C4,cmdPause_Click target 004B2140,lblProxSorteio control (+0x31C),+0x54,VB6._Label.put_Caption,"""Pr?x""",direct literal + IID/slot
+004B2344,cmdPause_Click target 004B2140,lblProxSorteio control (+0x31C),+0x1C8,VB6._Label.Refresh,no arguments,VB6.OLB IID/slot
+004D17E5,Proc_15_38_4D0750,frmSorteioRandomico form receiver,+0x7B0 -> 004D1D50,Proc_15_40_4D1D50 (alias candidate FinalizarRodada),dispatch when FimRodada != 0,MethodLinks target + direct branch
+004D1DB4,Proc_15_40_4D1D50,lblAviso (ID 3),form getter +0x304,get VB.Label,ControlInfo ID 3,ControlInfo + native call
+004D1DDF,Proc_15_40_4D1D50,lblAviso object,+0x54,VB6._Label.put_Caption,"""Rodada Finalizada !!!""",IID/slot + literal
+004D1E39,Proc_15_40_4D1D50,lblAviso (ID 3),form getter +0x304,get VB.Label,ControlInfo ID 3,ControlInfo + native call
+004D1E5F,Proc_15_40_4D1D50,lblAviso object,+0x1C8,VB6._Label.Refresh,no arguments,VB6.OLB IID/slot
+004D1EBF,Proc_15_40_4D1D50,tmrSorteio (ID 5),form getter +0x30C,get VB.Timer,ControlInfo ID 5,ControlInfo + native call
+004D1EE7,Proc_15_40_4D1D50,tmrSorteio object,+0x5C,VB.Timer Enabled setter,False / 0,Timer IID/slot
+004D1F3F,Proc_15_40_4D1D50,Me+0x70,004A3EE0,sp_FinalizaRodada binder,ID_Rodada adInteger Input; CommandType=4,binder body + direct callsite
+004D2005,Proc_15_40_4D1D50,Recordset15 var_160,+0x2C,ActiveConnection setter,global Connection 004DC0A8,ADO IID/slot + data flow
+004D205E,Proc_15_40_4D1D50,Recordset15 var_160,+0xF0,CursorLocation setter,3 (adUseClient),ADO IID/slot + immediate
+004D20BD,Proc_15_40_4D1D50,Recordset15 var_160,+0x4C,CursorType setter,1,ADO IID/slot + immediate
+004D2116,Proc_15_40_4D1D50,Recordset15 var_160,+0x5C,LockType setter,4,ADO IID/slot + immediate
+004D21E2,Proc_15_40_4D1D50,Recordset15 var_160,+0x70,Source setter,winner SELECT with ID_Rodada,ADO IID/slot + SQL string
+004D22E4,Proc_15_40_4D1D50,Recordset15 var_160,+0xA0,Open,5 arguments; optional values,ADO IID/slot
+004D2372,Proc_15_40_4D1D50,Recordset15 var_160,+0x2C,ActiveConnection,second call; exact dataflow not asserted,ADO IID/slot
+004D23D9,Proc_15_40_4D1D50,Recordset15 var_160,+0x50,EOF,loop termination test,ADO IID/slot
+004D2443,Proc_15_40_4D1D50,Recordset15 var_160,+0x54,Fields,Fields collection,ADO IID/slot
+004D24E3,Proc_15_40_4D1D50,Fields15 object,+0x28,Item,field-name lookup,ADO IID/slot
+004D263F,Proc_15_40_4D1D50,Recordset15 var_160,+0x54,Fields,second field lookup,ADO IID/slot
+004D26DF,Proc_15_40_4D1D50,Fields15 object,+0x28,Item,second field-name lookup,ADO IID/slot
+004D273C,Proc_15_40_4D1D50,Field20 object,+0x34,Value,reads winner field value,ADO IID/slot
+004D284F,Proc_15_40_4D1D50,Connection15 object,+0x40,Execute,UPDATE Jogador.Premios for current Cd_Jogador,ADO IID/slot + SQL data flow
+004D28C5,Proc_15_40_4D1D50,Recordset15 var_160,+0x90,MoveNext,advance winner row,ADO IID/slot
+004D2927,Proc_15_40_4D1D50,Recordset15 var_160,+0x80,Close,close winner recordset,ADO IID/slot
+004D29AB,Proc_15_40_4D1D50,chkEnviarEmail (ID 45),form getter +0x3AC,get Threed.SSCheck,ControlInfo ID 45,ControlInfo + native call
+004D29C1,Proc_15_40_4D1D50,chkEnviarEmail object,DISPID 0x2F,late-bound Value candidate,nonzero gates email queue,late-bound callsite; name remains candidate
+004D2A21,Proc_15_40_4D1D50,Command15 Me+0xB4,+0x4C,Parameters,email queue command,ADO IID/slot
+004D2AC4,Proc_15_40_4D1D50,Parameters object,+0x30,Item,"""ID_Rodada""",ADO IID/slot + string literal
+004D2B62,Proc_15_40_4D1D50,_Parameter object,+0x2C,Value setter,Me+0x70 ID_Rodada,ADO IID/slot + data flow
+004D2C0B,Proc_15_40_4D1D50,Command15 Me+0xB4,+0x44,Execute,INSERT INTO Rodada_EmailGanhador (ID_Rodada) VALUES(?),ADO IID/slot + Form_Load command text
+004D2CA4,Proc_15_40_4D1D50,ID_Rodada / ByRef outputs,00487650,RodadaEmPausa helper,"returns pause flag, UsuPausa, Dt_Pausa",helper body + direct call
+004D2CC4,Proc_15_40_4D1D50,form receiver,+0x730 -> 004B2140,Proc_15_* (alias candidate cmdPause_Click),called when RodadaEmPausa=True; target writes Fl_Pausa=-1 at 004B21B5 and toggles pause/play controls,MethodLinks target + branch
+004D2D23,Proc_15_40_4D1D50,lblQtArmado (ID 6),form getter +0x310,get VB.Label,read current Caption,ControlInfo + native call
+004D3032,Proc_15_40_4D1D50,pause message builder,string literal,Pausa das Rodadas efetuada por:,prefix for user/time/date message,direct literal
+004D330D,Proc_15_40_4D1D50,lblQtArmado object,+0x54,VB6._Label.put_Caption,pause user/time/date message,IID/slot + data flow
+004D338D,Proc_15_40_4D1D50,lblQtArmado object,+0x1C8,VB6._Label.Refresh,no arguments,VB6.OLB IID/slot
+004D33E7,Proc_15_40_4D1D50,form field Me+0x6C,field read +0x6C,Fl_Pausa,zero -> server-time/schedule branch; nonzero -> cmdCancelar property put,same field written as 0xFFFF by cmdPause_Click at 004B21B5
+004D33FA,Proc_15_40_4D1D50,server time,004A1DE0,Dt_Servidor helper,date/time comparison,helper identity + direct call
+004D3444,Proc_15_40_4D1D50,server time,004A1DE0,Dt_Servidor helper,refresh server time,helper identity + direct call
+004D345F,Proc_15_40_4D1D50,form receiver,+0x7C4 -> 004D64C0,Proc_15_* (alias candidate VerHorarioSorteio),update/verify scheduled time,MethodLinks target
+004D348C,Proc_15_40_4D1D50,form receiver,+0x75C -> 004BA3C0,Proc_15_* (alias candidate IniciaRodada),ByRef output var_13C is tested,MethodLinks target + native branch
+004D34B1,Proc_15_40_4D1D50,tmrIniSorteio (ID 4),form getter +0x308,get VB.Timer,conditional on IniciaRodada output,ControlInfo + native call
+004D34D9,Proc_15_40_4D1D50,tmrIniSorteio object,+0x5C,VB.Timer Enabled setter,True / -1,Timer IID/slot
+004D357D,Proc_15_40_4D1D50,cmdCancelar (ID 50),form getter +0x3C0,get Threed.SSCommand,ControlInfo ID 50,ControlInfo + native call
+004D358F,Proc_15_40_4D1D50,cmdCancelar object,DISPID 0x8001000D,late-bound property put,Fl_Pausa!=0 branch; Boolean False; property name unresolved,late-bound callsite

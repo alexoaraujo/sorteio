@@ -37,3 +37,10 @@ Os adaptadores podem documentar que `+0x7B4` encaminha `Cartela` para `Proc_15_4
 ## Seguranca da auditoria
 
 A analise e estatica. O executavel original nao foi executado, OCX/ActiveX nao foi registrado ou carregado, e nenhum banco foi conectado ou alterado.
+
+
+## FinalizarRodada / FimRodada - static evidence update (AUD-904)
+
+When `FimRodada` is nonzero, `SortearBola` dispatches form slot `+0x7B0` to native target `Proc_15_40_4D1D50` (MethodLinks alias candidate `FinalizarRodada`). The routine displays `Rodada Finalizada !!!`, refreshes `lblAviso`, disables `tmrSorteio`, invokes the `sp_FinalizaRodada(ID_Rodada)` ADO binder, then reads winner rows and updates `Jogador.Premios` through `Connection15.Execute`. The inline winner SELECT has no explicit `Fl_Cancelada` predicate; the server-side T-SQL body and transaction/idempotence are not established by this client trace.
+
+If `chkEnviarEmail` is nonzero, the routine executes the prepared `INSERT INTO Rodada_EmailGanhador (ID_Rodada) VALUES(?)` command. This is a queue insertion, not proof of SMTP delivery. It also calls `RodadaEmPausa` (`00487650`); when paused, it invokes form slot `+0x730` (target `004B2140`, alias candidate `cmdPause_Click`) and updates `lblQtArmado` with the pause user/time/date. The schedule branch uses `Dt_Servidor`, form slot `+0x7C4` (target `VerHorarioSorteio`) and `+0x75C` (target `IniciaRodada`); a nonzero output enables `tmrIniSorteio`. `Fl_Pausa` at `Me+0x6C` is confirmed by the `cmdPause_Click` handler store at `004B21B5`; the `cmdCancelar` late-bound put at DISPID `0x8001000D` remains unnamed. See `docs/audits/AUD-904-FINALIZARRODADA-ADO-PAUSE-SCHEDULE-FLOW-20270101.md`.
