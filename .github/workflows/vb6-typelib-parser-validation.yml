@@ -1173,7 +1173,7 @@ jobs:
             --offset 0x2b8 \
             --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.csv" \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.json"
-          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.json" <<'PY'
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.json" <<PY
           import json, pathlib, sys
           report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert report["target_offset"] == "0x2B8", report
@@ -1182,6 +1182,7 @@ jobs:
           assert all(row["vtable_byte_offset"] == "0x2B8" for row in report["candidate_calls"])
           assert all("member identity unresolved" in row["classification"] for row in report["candidate_calls"])
           print("AUD-850 native 0x2B8 callsites:", report["candidate_call_count"])
+          PY
 
       - name: Generate AUD-851 native callsite to decompiler procedure correlation
         run: |
@@ -1191,7 +1192,6 @@ jobs:
             --inventory "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.json" \
             --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-851-VTABLE-0X2B8-PROCEDURE-CORRELATION.csv" \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-851-VTABLE-0X2B8-PROCEDURE-CORRELATION.json"
-          PY
 
       - name: Generate AUD-849 TypeLib vtable offset corpus search
         run: |
