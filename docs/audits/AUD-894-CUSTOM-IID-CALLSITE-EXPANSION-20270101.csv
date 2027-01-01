@@ -1,0 +1,4 @@
+source_group,module,procedure,entry_va,call_va,receiver,slot,opcode_hex,guid_pointer_va,error_check_va,scope_note,iid,method,pe_opcode_match,guid_pointer_match,hresult_check_match
+FORM_FLOW,frmSorteioRandomico.frm,Form_Load,004B4F50,004B5002,[EBP+0x08] / this,0x50,FF5150,004196DC,004B5016,Incluido em AUD-727,0104BAD2-9AB4-4207-9093-899F473E8B02,UNRESOLVED,YES,YES,YES
+FORM_FLOW,frmSorteioRandomico.frm,Form_Load,004B4F50,004B5412,[EBP+0x08] / this,0x54,FF5154,004196DC,004B5426,Incluido em AUD-727,0104BAD2-9AB4-4207-9093-899F473E8B02,UNRESOLVED,YES,YES,YES
+CROSS_SCOPE,Rotinas,Proc_14_13_4ACC40,004ACC40,004ADA39,[EBP-0xC0] / local COM object,0x2B0,FF90B0020000,004196DC,004ADA50,Fora do escopo dos grupos FORM_FLOW/TIMERS_ADO de AUD-727,0104BAD2-9AB4-4207-9093-899F473E8B02,UNRESOLVED,YES,YES,YES
