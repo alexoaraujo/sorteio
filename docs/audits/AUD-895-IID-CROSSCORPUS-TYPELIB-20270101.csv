@@ -1,0 +1,7 @@
+check,scope,observed_result,evidence,interpretation,status
+custom_iid,17 parsed TypeLib records / 682 TypeInfos,0 identity matches,typelib-inventory.json,Public TypeLib corpus does not identify IID,UNRESOLVED
+shared_metadata_guid,17 parsed TypeLib records / 682 TypeInfos,0 GUID matches,typelib-inventory.json,GUID is not exposed in scanned TypeLib identities,UNRESOLVED
+slot_0x50,5522 normalized member rows,multiple unrelated matches,typelib-members.csv,Offset is non-discriminating without IID and receiver,UNRESOLVED
+slot_0x54,5522 normalized member rows,multiple unrelated matches,typelib-members.csv,Offset is non-discriminating without IID and receiver,UNRESOLVED
+slot_0x2B0,5522 normalized member rows,0 declared member matches,typelib-members.csv,No public declared member found in scanned corpus,UNRESOLVED
+slot_0x7B4_ctrlCartela15,ctrlCartela15.ocx,_ctrlCartela15.CorTitulo PROPERTYPUT; IID 0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E,typelib-inventory.json; AUD-381; AUD-894,Numeric offset coincidence does not identify AUD-381 receiver,NOT_MAPPED
