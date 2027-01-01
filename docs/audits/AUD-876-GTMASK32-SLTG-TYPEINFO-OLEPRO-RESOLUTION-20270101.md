@@ -71,10 +71,10 @@ The matching olepro32 SLTG payload has 32 TypeInfos. Relevant imported TypeInfo 
 | 1 | OLE_XPOS_PIXELS | 6 | `66504302-BE0F-101A-8BBB-00AA00300CAB` |
 | 2 | OLE_YPOS_PIXELS | 6 | `66504303-BE0F-101A-8BBB-00AA00300CAB` |
 | 13 | OLE_HANDLE | 6 | `66504313-BE0F-101A-8BBB-00AA00300CAB` |
-| 26 | IFontDisp | 6 | dispatch type |
-| 30 | IPictureDisp | 6 | dispatch type |
+| 26 | IFontDisp | 6 | alias TypeInfo (TYPEKIND_ALIAS) |
+| 30 | IPictureDisp | 6 | alias TypeInfo (TYPEKIND_ALIAS) |
 
-The olepro32 library identity, TypeInfo indices and names were read from the extracted SLTG payload itself, not inferred from property names.
+The olepro32 library identity, TypeInfo indices, names and TYPEKIND values were read from the extracted SLTG payload itself, not inferred from property names. IFontDisp and IPictureDisp are TYPEKIND_ALIAS entries; their alias target descriptors are not decoded in this audit.
 
 ## Resolved _DMask property types
 
