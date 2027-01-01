@@ -13,8 +13,8 @@ Transformar a listagem decompilada REV32_AQ em um inventário repetível por obj
 A entrada é `Sorteio/decompile/Sorteio_reconstruido_REV32_AQ.bas`. A pipeline usa `tools/vb6_listing_parser.py` para extrair objetos, assinaturas, endereços, origem do endereço e limites em linhas; depois `tools/vb6_object_event_inventory.py` classifica prefixos de objetos e rótulos de procedimentos.
 
 O baseline reproduzido pelo parser é de 18 objetos e 142 procedimentos: 23.906 labels, 59 endereços obtidos de comentários de assinatura e 83 obtidos de nomes gerados pelo decompilador. Os grupos relevantes incluem:
-- `frmSorteioRandomico`: 47 procedimentos;
-- `frmConfigGeralRodada`: 11 procedimentos;
+- `frmSorteioRandomico`: 49 procedimentos;
+- `frmConfigGeralRodada`: 12 procedimentos;
 - `frmProgramacao`: 19 procedimentos.
 
 ## 3. Política de classificação
