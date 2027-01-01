@@ -57,3 +57,12 @@ The analysis now confirms 19 empty Caption assignments, five additional `_Label`
 - PE `Sorteio.exe`: calls at `004BD4EB`, `004BD570`, `004BD5F5`, `004BD702`, `004BD784`, `004BCF18`; GUID data at `00421028`, `00421038`, `00418AE4`; empty BSTR at `00418F58`.
 - `D:\Ghidra_Loto\Nova pasta\frmSorteioRandomico.frm`, full listing for `Proc_15_21_4BCDF0`.
 - `AUD-898-OBJECTINFO-CONTROL-GETTER-SLOT-CORRELATION-20270101.md`, `AUD-899-LIMPA-TELA-CONTROL-SLOT-MAPPING-20270101.md`, `AUD-896-RECEIVER-CORRECTION-BILHETE-20270101.md`.
+
+
+## 2A. Source picture array used by SortearBola
+
+The global object at `004DC16C` is instantiated in `frmSorteioRandomico.Form_Load` by `__vbaNew2` at `004B7299`, using ObjectInfo descriptor `0040CF40`. The MethodLinks inventory identifies ObjectInfo `0040CF40` as form `frmImgBola`. The same global object is reused by `Proc_15_38_4D0750` at `004D09F2`/`004D09F9`.
+
+The external designer `D:\Ghidra_Loto\Nova pasta\frmImgBola.frm` contains one form and 90 `VB.Image imgBola` controls, with unique indices 1..90 and 90 distinct FRX picture offsets. The matching FRX is 211,078 bytes, SHA-256 `DB3F9A6E5128421AD0945A3A71B48ADF2072DA2A871040DCEFB84B6A6ED8B400`. The repository's `reconstruction/gerencial/frmImgBola.frm` also has 90 image controls and uses a byte-identical FRX, but its FRM is SHA-256 `195BF73C11DEC5AD746520BBA2704A15DA85921534766A4C2A5CD0929A440026` (25,992 bytes), different from the `Nova pasta` FRM. Both FRX files are byte-identical. Neither copy was overwritten or merged.
+
+In `SortearBola`, the code obtains a candidate `imgBola` array object from the `frmImgBola` form through slot `+0x2FC`, calls slot `+0x40` with the numeric current-ball value, casts the returned object to `IPictureDisp`, and assigns it to `imgBolaSorteada.Picture` through `_Image.putref_Picture` (`+0x5C`). The collection/item IID pointer `00418AE4` is a null GUID, so the exact interface/member name for `+0x40` remains unresolved; the designer array, 1..90 indices, call argument, cast, and destination setter jointly identify the picture-selection path with high structural confidence.

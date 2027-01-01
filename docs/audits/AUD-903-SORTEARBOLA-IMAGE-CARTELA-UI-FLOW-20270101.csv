@@ -1,0 +1,33 @@
+call_va,procedure,receiver_or_control,slot_or_target,member_or_helper,arguments_or_state,evidence_status
+004D07B4,Proc_15_38_4D0750,tmrSorteio candidate (+30C),form getter +0x30C,get Timer object,Me receiver,ControlInfo candidate; native getter
+004D07DC,Proc_15_38_4D0750,tmrSorteio object,+0x5C,Timer Enabled setter,False / 0,native callsite; TypeLib/Timer mapping
+004D0830,Proc_15_38_4D0750,Me field +0x9C,field +0x9C,WORD counter increment,counter++; >=91 enters bounds-error path,direct native data flow
+004D08C0,Proc_15_38_4D0750,Me field +0x90[counter],004ADD10,StrZero,width=2; result copied to Me+0xA0,helper identity corroborated by routine inventory
+004D090D,Proc_15_38_4D0750,lblOrdemBola candidate (+324),form getter +0x324,get Label object,ControlInfo ID 11,ControlInfo candidate + IID/slot
+004D0967,Proc_15_38_4D0750,lblOrdemBola object,+0x54,VB6._Label.put_Caption,"CStr(counter) + ""ª bola sorteada""",ControlInfo candidate + IID/slot
+004D0A2D,Proc_15_38_4D0750,frmImgBola global (004DC16C),form getter +0x2FC,get imgBola array object,ObjectInfo 0040CF40 maps to frmImgBola,ObjectInfo + designer array
+004D0A68,Proc_15_38_4D0750,frmImgBola.imgBola candidate,+0x40,indexed item / default getter,index = numeric NBolaAtual; result cast to IPictureDisp,designer array + call flow; +40 IID unresolved
+004D0AD3,Proc_15_38_4D0750,imgBolaSorteada candidate (+328),+0x5C,VB6._Image.putref_Picture,IPictureDisp from frmImgBola.imgBola(index),TypeLib IID/slot
+004D0BD9,Proc_15_38_4D0750,Painel candidate (+3D0),form getter +0x3D0,get Painel object,ControlInfo ID 54,ControlInfo candidate
+004D0BEB,Proc_15_38_4D0750,Painel object,DISPID 0x60030005,ctrlPainel.Bola,current ball Integer; True Boolean,TypeLib exact member/signature
+004D0C07,Proc_15_38_4D0750,Me field +0x9C,branch compare to 4,recent-ball window branch,"<=4 append; >4 shift items 1<-2, 2<-3, 3<-4, 4<-current",direct native branch
+004D0C25,Proc_15_38_4D0750,lblBolasRecentes candidate (+330),form getter +0x330,get Label-array object,ControlInfo ID 14,ControlInfo candidate
+004D0C5A,Proc_15_38_4D0750,lblBolasRecentes array,+0x40,indexed item getter,index = current draw count for first four,native call; collection IID null
+004D0CBD,Proc_15_38_4D0750,lblBolasRecentes item,+0x54,VB6._Label.put_Caption,NBolaAtual BSTR,IID/slot and data flow
+004D13CF,Proc_15_38_4D0750,ADO binder,0049EF10,sp_SORTEIO,7 ByRef arguments; Cartela output var_24,AUD-365/AUD-366 existing ADO evidence
+004D13E8,Proc_15_38_4D0750,form arg_8,+0x7B4 -> 004D38A0,Proc_15_41_4D38A0 (alias candidate MostraBilheteMaisAvancado),Cartela output BSTR var_24,MethodLink target + target body; IID/ABI unproven
+004D3C87,Proc_15_41_4D38A0,Bilhete candidate getter (+39C),DISPID 0x6003000D,ctrlCartela15.NumerosCartela,"ByRef SAFEARRAY(BSTR), I2, optional ByRef BSTR",TypeLib exact member; returned object identity strongly correlated
+004D140B,Proc_15_38_4D0750,lblStatus candidate (+334),form getter +0x334,get Label object,ControlInfo ID 15,ControlInfo candidate
+004D1426,Proc_15_38_4D0750,Cd_Jogada output,00486EA0,DescJogada,Cd_Jogada -> BSTR status,routine evidence
+004D1446,Proc_15_38_4D0750,lblStatus object,+0x54,VB6._Label.put_Caption,DescJogada result,IID/slot and data flow
+004D14A9,Proc_15_38_4D0750,lblStatus candidate (+334),form getter +0x334,get Label object,ControlInfo ID 15,ControlInfo candidate
+004D14CF,Proc_15_38_4D0750,lblStatus object,+0x1C8,VB6._Label.Refresh,no explicit arguments,IID/slot + VB6.OLB member order
+004D152A,Proc_15_38_4D0750,Cd_Jogada output,00486EA0,DescJogada,uppercased result used in second status caption,routine evidence
+004D1550,Proc_15_38_4D0750,unknown Label candidate (+310),form getter +0x310,get Label object,ControlInfo ID 6; designer name unresolved,ControlInfo candidate + IID/slot
+004D1628,Proc_15_38_4D0750,unknown Label object (+310),+0x54,VB6._Label.put_Caption,conditional concatenation of Qt_JogadoresParaBater and uppercased DescJogada,IID/slot and data flow
+004D16C8,Proc_15_38_4D0750,unknown Label candidate (+310),form getter +0x310,get Label object,ControlInfo ID 6,ControlInfo candidate
+004D16EE,Proc_15_38_4D0750,unknown Label object (+310),+0x1C8,VB6._Label.Refresh,no explicit arguments,IID/slot + VB6.OLB member order
+004D174B,Proc_15_38_4D0750,FimRodada output,conditional branch,end-of-round decision,nonzero -> form +0x7B0; zero -> re-enable tmrSorteio,direct native branch
+004D1761,Proc_15_38_4D0750,tmrSorteio candidate (+30C),form getter +0x30C,get Timer object,ControlInfo candidate,ControlInfo candidate
+004D1789,Proc_15_38_4D0750,tmrSorteio object,+0x5C,Timer Enabled setter,True / -1,native callsite; TypeLib/Timer mapping
+004D17E5,Proc_15_38_4D0750,form arg_8,+0x7B0 -> Proc_15_40_4D1D50,FinalizarRodada alias candidate,called when FimRodada is nonzero,MethodLink target + direct branch

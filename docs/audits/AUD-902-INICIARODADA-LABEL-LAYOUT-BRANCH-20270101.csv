@@ -1,0 +1,6 @@
+call_va,procedure,control_candidate,receiver_getter_slot,member_slot,member,raw_argument,branch_condition
+004BBC7D,Proc_15_19_4BA3C0,lblTipoRodada,0x394,0x50,get_Caption,BSTR return,always; length checked at 004BBCC2
+004BBD32,Proc_15_19_4BA3C0,lblTipoRodada,0x394,0x7C,put_Top,0,Len(Caption) > 20
+004BBDB7,Proc_15_19_4BA3C0,lblTipoRodada,0x394,0x8C,put_Height,0x43C80000 (Single 400.0),Len(Caption) > 20
+004BBE47,Proc_15_19_4BA3C0,lblTipoRodada,0x394,0x7C,put_Top,0x42D20000 (Single 105.0),Len(Caption) <= 20
+004BBECC,Proc_15_19_4BA3C0,lblTipoRodada,0x394,0x8C,put_Height,0x43430000 (Single 195.0),Len(Caption) <= 20

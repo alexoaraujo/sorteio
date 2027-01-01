@@ -34,7 +34,7 @@ O projeto inclui `cSorteioRandomicoState.cls`, um DTO explicitamente parcial com
 - `QtBolaSorteada As Integer`: contador de 16 bits no estado reconstruído.
 - `NBolaAtual As String`: membro de texto atribuído por cópia de string e encaminhado ao fluxo de sorteio.
 
-A classe não pretende reproduzir o formulário original. Não contém timers, controles, consultas, chamadas ADO, vetor de bolas ou método COM. Em particular, o slot `+0x7B4` permanece sem contrato/IID conhecido e não foi implementado. A tipagem dos demais membros do formulário não foi inferida.
+A classe não pretende reproduzir o formulário original. Não contém timers, controles, consultas, chamadas ADO, vetor de bolas ou método COM. O slot de formulário `+0x7B4` tem alvo MethodLinks mapeado para `Proc_15_41_4D38A0`, cujo corpo encaminha a saída `Cartela` para `NumerosCartela` no getter candidato `+0x39C` (fortemente correlacionado a `Bilhete`); IID/ABI, identidade do ponteiro em runtime e nome original permanecem sem prova. A classe shell continua sem implementar esse fluxo.
 ## Controle operacional — evidência AUD-458
 
 A listagem decompilada registra que `cmdCancelar` (VA `004B0420`) chama `Proc_15_18_4B0730`; no caminho confirmado de interrupção, esse procedimento desativa `tmrSorteio` e apresenta confirmação ao usuário. O mesmo procedimento contém chamadas COM de offsets ainda não identificados e caminhos de interrupção/cancelamento que não foram convertidos em contrato VB6.

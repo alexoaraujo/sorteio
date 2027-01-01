@@ -22,7 +22,7 @@ Este documento centraliza somente os membros de instancia cujo nome foi correlac
 - `QtBolaSorteada` e incrementado por leitura-modificacao-escrita de 16 bits em `004D082D–004D0844`. O valor atualizado e usado como indice em `[objeto+0x90]` (`004D085B–004D089E`); o resultado e copiado para `NBolaAtual` (`004D08C0–004D08E5`).
 - `QtBolaSorteada` e explicitamente zerado em `004BC247`. A comparação com `0x5A` atribuída a `004B9E9D` em AUD-382 está em conflito com a listagem `Sorteio.bas`, cujo bloco `tmrSorteio_Timer` nesse endereço contém a verificação de `WindowState`; não usar essa comparação como evidência até reconciliar a fonte (AUD-455). Outros ramos verificam limites `4` e `14` (`004D0C07`, `004D429B`, `004D473B`). Esses limites sao observacoes de fluxo, nao regras gerais de negocio.
 - O membro `+0xA0` foi identificado pela rotina de metadados: string `NBolaAtual`, ordinal `0x29`, endereco `[ebx+0xA0]`. Os metadados adjacentes registram `QtBolaSorteada` no ordinal `0x28` e `qryAtu_DtHrSorteio` no ordinal `0x2A`.
-- O slot COM `+0x7B4` permanece sem identificacao de IID, membro ou semantica. No frame `004D0750`, o callsite `004D13DB–004D13E8` passa o endereço do local `var_24` (output `Cartela` do binder ADO imediatamente anterior) ao método desconhecido do próprio objeto `arg_8`; `rtcDoEvents` ocorre em `004D13F5`. Isso comprova a proveniência do argumento, não a semântica do método. Ver AUD-381.
+- O slot de formulário `+0x7B4` continua sem IID/ABI COM independente, mas o alvo MethodLinks está mapeado para `Proc_15_41_4D38A0` (alias candidato `MostraBilheteMaisAvancado`). O callsite `004D13E8` passa a saída ADO `Cartela` (`var_24`); o corpo de destino analisa o BSTR e chama `NumerosCartela` (DISPID `0x6003000D`) no getter candidato `+0x39C`, fortemente correlacionado a `Bilhete`. Ver AUD-903; identidade do ponteiro retornado e nome original do método não foram provados dinamicamente.
 - Este mapa nao define tabelas, colunas, constraints ou regras de negocio adicionais.
 
 ## Fluxo temporal observado
@@ -32,7 +32,7 @@ Este documento centraliza somente os membros de instancia cujo nome foi correlac
 
 ## Uso nos projetos C# e Python
 
-Os adaptadores recebem o valor ja resolvido como `bola_sorteada` / `bolaSorteada`. A camada de UI/reconstrução do estado do formulario pode mapear `NBolaAtual` para esse argumento, mas nao deve simular o metodo COM desconhecido em `+0x7B4`. A chamada SQL continua encapsulada em `dbo.sp_SORTEIO`; nao duplicar suas regras de negocio nos adaptadores.
+Os adaptadores podem documentar que `+0x7B4` encaminha `Cartela` para `Proc_15_41_4D38A0` e que o destino popula `Bilhete` via `NumerosCartela`, mantendo a ressalva de IID/ABI e identidade do ponteiro; não sintetizar interface COM ou nome original sem evidência.
 
 ## Seguranca da auditoria
 

@@ -1,11 +1,11 @@
 call_va,procedure,control,slot,iid,correct_member,previous_table_member,argument_evidence
-004B6ADC,Form_Load,,0x6C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_ForeColor,put_Left,slot/IID; argument not re-extracted
-004B6BE6,Form_Load,,0x6C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_ForeColor,put_Left,slot/IID; argument not re-extracted
-004BBD32,Proc_15_19_4BA3C0,,0x7C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Top,put_Width,slot/IID; argument not re-extracted
-004BBE47,Proc_15_19_4BA3C0,,0x7C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Top,put_Width,slot/IID; argument not re-extracted
-004BBDB7,Proc_15_19_4BA3C0,,0x8C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Height,put_Enabled,slot/IID; argument not re-extracted
-004BBECC,Proc_15_19_4BA3C0,,0x8C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Height,put_Enabled,slot/IID; argument not re-extracted
-004B6C68,Form_Load,,0xEC,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Alignment,put_DragMode,slot/IID; argument not re-extracted
+004B6ADC,Form_Load,lblRodada,0x6C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_ForeColor,put_Left,0x80 (OLE_COLOR/raw DWORD)
+004B6BE6,Form_Load,lblAviso,0x6C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_ForeColor,put_Left,0x80 (OLE_COLOR/raw DWORD)
+004BBD32,Proc_15_19_4BA3C0,lblTipoRodada,0x7C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Top,put_Width,0
+004BBE47,Proc_15_19_4BA3C0,lblTipoRodada,0x7C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Top,put_Width,0x42D20000 (Single 105.0)
+004BBDB7,Proc_15_19_4BA3C0,lblTipoRodada,0x8C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Height,put_Enabled,0x43C80000 (Single 400.0)
+004BBECC,Proc_15_19_4BA3C0,lblTipoRodada,0x8C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Height,put_Enabled,0x43430000 (Single 195.0)
+004B6C68,Form_Load,lblAviso,0xEC,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Alignment,put_DragMode,0
 004BD4EB,Proc_15_21_4BCDF0,lblRodada,0x6C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_ForeColor,ForeColor.put,0
 004BD570,Proc_15_21_4BCDF0,lblRodada,0x7C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Top,Top.put,0x42F00000 (Single 120.0)
 004BD5F5,Proc_15_21_4BCDF0,lblRodada,0x8C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Height,Height.put,0x437F0000 (Single 255.0)
