@@ -834,25 +834,6 @@ jobs:
           print("AUD-848 native callsite:", report["instruction"])
           PY
 
-      - name: Generate AUD-849 TypeLib vtable offset corpus search
-        run: |
-          set -euo pipefail
-          python tools/vb6_typelib_vtable_offset_search.py \
-            --input "$RUNNER_TEMP/typelib-inventory/typelib-members.csv" \
-            --input "$RUNNER_TEMP/typelib-com-scan/typelib-members.csv" \
-            --input "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtblpos-records.csv" \
-            --target-offset 0x2B8 \
-            --out "$RUNNER_TEMP/vb6-native-source-evidence/AUD-849-TYPELIB-VTABLE-OFFSET-SEARCH.json"
-          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-849-TYPELIB-VTABLE-OFFSET-SEARCH.json" <<'PY'
-          import json, pathlib, sys
-          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-          assert report["target_offset"] == "0x2B8"
-          assert report["total_rows_examined"] == 7344, report
-          assert report["matching_row_count"] == 0, report
-          assert report["conclusion"] == "NO_MATCH_IN_SCANNED_TYPELIB_CORPUS"
-          print("AUD-849 corpus rows:",report["total_rows_examined"],"matches:",report["matching_row_count"])
-          PY
-
       - name: Cross-check AUD-840 pseudocode against AUD-835 native CFG
         run: |
           set -euo pipefail
@@ -1168,6 +1149,25 @@ jobs:
           actual = {key:item[key] for key in expected}
           assert actual == expected, (actual, expected)
           print("MSVBVM60 second TypeLib summary matches", expected)
+          PY
+
+      - name: Generate AUD-849 TypeLib vtable offset corpus search
+        run: |
+          set -euo pipefail
+          python tools/vb6_typelib_vtable_offset_search.py \
+            --input "$RUNNER_TEMP/typelib-inventory/typelib-members.csv" \
+            --input "$RUNNER_TEMP/typelib-com-scan/typelib-members.csv" \
+            --input "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtblpos-records.csv" \
+            --target-offset 0x2B8 \
+            --out "$RUNNER_TEMP/vb6-native-source-evidence/AUD-849-TYPELIB-VTABLE-OFFSET-SEARCH.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-849-TYPELIB-VTABLE-OFFSET-SEARCH.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["target_offset"] == "0x2B8"
+          assert report["total_rows_examined"] == 7344, report
+          assert report["matching_row_count"] == 0, report
+          assert report["conclusion"] == "NO_MATCH_IN_SCANNED_TYPELIB_CORPUS"
+          print("AUD-849 corpus rows:",report["total_rows_examined"],"matches:",report["matching_row_count"])
           PY
 
       - name: Upload parser inventory
