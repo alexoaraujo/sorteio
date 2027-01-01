@@ -1123,5 +1123,6 @@ jobs:
             ${{ runner.temp }}/vb6-object-control-event-map/
             ${{ runner.temp }}/vb6-cross-layer-validation/
             ${{ runner.temp }}/vb6-source-reconstruction-readiness/
+            ${{ runner.temp }}/vb6-source-candidates/
           if-no-files-found: warn
           retention-days: 30
