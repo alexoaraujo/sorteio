@@ -27,9 +27,9 @@ A correlação é sintática e limitada à janela de disassembly. Não identific
 
 ## Resultado nativo — execução integrada
 
-- Workflow run: 53093988171 (completed/success).
-- Commit validado: a13e8a318c8fc66eae8dde385a0289e06174ba81.
-- Artefato: 18382919592.
+- Workflow run: 53094417010 (completed/success).
+- Commit validado: 1fa6ee75311b5d75d61b816a1c31e31f7027dc1e.
+- Artefato: 18384275353.
 - Inventário: 56 instruções; setup e restauração correlacionados.
 - Setup observado:
   - 004DA96B: `mov eax,fs:0x0`
@@ -62,3 +62,13 @@ A execução GitHub Actions `53094142980` terminou com `completed/success`. O ar
 - O artefato foi inspecionado diretamente; a sequência de setup/restauração e as duas instruções intermediárias foram conferidas no JSON.
 
 A correlação permanece limitada à ordem e aos operandos observados. Ela não prova que o slot EBP-0x14 contém semanticamente o antigo valor de FS:0, não identifica o handler e não substitui análise de fluxo de controle ou execução dinâmica.
+
+## Validação cruzada dos projetos
+
+Na mesma execução integrada 53094417010, também foram concluídas com sucesso:
+- Compilação do projeto C# .NET 8.
+- Teste de contrato C# de despacho do ciclo de vida.
+- Testes completos do projeto Python de reconstrução.
+- Teste focado AUD-864 e geração nativa do relatório JSON.
+
+No computador remoto, o clone de trabalho foi sincronizado para o commit 1fa6ee75311b5d75d61b816a1c31e31f7027dc1e. A suíte local `tools/tests` passou com 142 testes no Python 3.14.7; a suíte Python de reconstrução passou com 73 testes, e o build/teste C# também passou.
