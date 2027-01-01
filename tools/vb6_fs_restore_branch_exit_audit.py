@@ -73,7 +73,7 @@ def main():
         raise SystemExit("end must be greater than start")
     report = audit(sys.stdin.read(), args.start, args.end, args.restore_va)
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
-    args.out_json.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    args.out_json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: report[key] for key in ("status", "instruction_count", "restore_va", "event_count")}, indent=2))
     if not report["instruction_count"]:
         raise SystemExit("AUD-865 found no instructions in requested range")
