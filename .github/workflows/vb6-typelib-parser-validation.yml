@@ -1482,8 +1482,8 @@ jobs:
       - name: Generate AUD-866 bounded CFG for FS restore before RET
         run: |
           set -euo pipefail
-          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_fs_restore_cfg_audit.py \\
-            --start 0x4DA960 --end 0x4DA9F0 --restore-va 0x4DA9D9 \\
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_fs_restore_cfg_audit.py \
+            --start 0x4DA960 --end 0x4DA9F0 --restore-va 0x4DA9D9 \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-866-FS-RESTORE-CFG.json"
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-866-FS-RESTORE-CFG.json" <<'PY'
           import json, pathlib, sys
