@@ -41,3 +41,24 @@ A correlação é sintática e limitada à janela de disassembly. Não identific
   - 004DA9D9: `mov DWORD PTR fs:0x0,ecx`
 
 O relatório confirmou `setup_sequence_found=true`, `restore_sequence_found=true` e `complete_correlated_sequence=true`. Isso sustenta uma sequência de salvamento/instalação/restauração do valor de FS:0 no trecho analisado, sem identificar o valor constante empilhado como handler nem inferir semântica de runtime.
+
+## Resultado nativo — execução integrada
+
+A execução GitHub Actions `53094142980` terminou com `completed/success`. O artefato `18382728377` foi baixado e inspecionado; o arquivo `AUD-864-FS-CHAIN-SEQUENCE.json` confirmou:
+
+- Estado: `BOUNDED_FS_CHAIN_SEQUENCE_AUDIT_COMPLETED`.
+- Intervalo: `0x4DA960–0x4DA9F0` (fim exclusivo), 56 instruções.
+- Setup correlacionado: `004DA96B mov eax,fs:0x0`, `004DA971 push eax`, `004DA972 mov DWORD PTR fs:0x0,esp`.
+- Restauração correlacionada: `004DA9D4 mov ecx,DWORD PTR [ebp-0x14]` e `004DA9D9 mov DWORD PTR fs:0x0,ecx`.
+- Entre a leitura do slot e a escrita em FS:0 foram observados `pop edi` e `pop esi`; o registrador ECX não é destino dessas instruções.
+- `setup_sequence_found`, `restore_sequence_found` e `complete_correlated_sequence`: todos `true`.
+
+## Validação
+
+- Os seis testes focados de AUD-864 passaram.
+- Build Release C# e harness de contratos C# passaram no mesmo workflow.
+- A suíte completa Python passou: 73 testes.
+- A suíte geral `tools/tests` também passou: 142 testes.
+- O artefato foi inspecionado diretamente; a sequência de setup/restauração e as duas instruções intermediárias foram conferidas no JSON.
+
+A correlação permanece limitada à ordem e aos operandos observados. Ela não prova que o slot EBP-0x14 contém semanticamente o antigo valor de FS:0, não identifica o handler e não substitui análise de fluxo de controle ou execução dinâmica.
