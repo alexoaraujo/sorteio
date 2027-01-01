@@ -26,7 +26,7 @@ A associacao do terceiro callsite a `Rotinas.Proc_14_13_4ACC40` e consistente co
 ## 3. O que permanece desconhecido
 
 - Nome da interface e semantica dos slots `0x50`, `0x54` e `0x2B0`.
-- Identidade concreta e origem do objeto local `[EBP-0xC0]` no terceiro callsite.
+- Identidade exata da interface `0104BAD2...` e contrato dos slots. A classe do objeto global foi correlacionada com `Cartela15.ctrlCartela15` (AUD-243).
 - ABI, contrato de limpeza de pilha e significado dos retornos.
 - Relacao do IID customizado com a interface VB6 `_Form` cujo GUID separado aparece adjacente na tabela de GUIDs. Proximidade fisica de GUIDs nao prova heranca, agregacao ou identidade.
 
@@ -53,10 +53,30 @@ A analise do fluxo local em `Rotinas.Proc_14_13_4ACC40` refinou a origem de `[EB
 - `004AD9A2`/`004AD9A8`/`004AD9AA`: carrega o ponteiro do objeto armazenado em `[0x004DC0FC]` para `[EBP-0xC0]`.
 - `004ADA39`: usa esse receiver global/local para a chamada indireta no slot `+0x2B0`.
 
-Portanto, o terceiro receiver nao e simplesmente o parametro `this`: e um objeto global VB6 em `0x004DC0FC`, inicializado condicionalmente por `__vbaNew2` com descritor em `0x004151B0`. O nome/classe representado pelo descritor e a identidade COM exata continuam sem resolucao; nao inferir que seja `frmSorteioRandomico` ou qualquer controle especifico.
+Portanto, o terceiro receiver nao e simplesmente o parametro `this`: e um objeto global VB6 em `0x004DC0FC`, inicializado condicionalmente por `__vbaNew2` com descritor em `0x004151B0`. A classe do objeto global foi identificada independentemente como `Cartela15.ctrlCartela15` em AUD-243 (mesmo global `0x004DC0FC` e descritor `0x004151B0`). A identidade da interface usada na chamada continua sem resolucao; nao inferir que o IID `0104BAD2...` seja o IID publico do controle.
 
 A verificacao foi feita por leitura estatica dos bytes do PE e da tabela de imports. O runtime VB6 nao foi carregado nem executado.
 
+
+## 4.2. Correlacao do objeto Cartela15 com sua TypeLib
+
+AUD-243 ja identifica o par global/descriptor `0x004DC0FC` / `0x004151B0` como instancia `Cartela15.ctrlCartela15`. A identidade do binario foi revalidada: `Sorteio/ctrlCartela15.ocx`, 77.824 bytes, SHA-256 `f6e8dc45b880101344aa4453bf03a7c8373ca3d73eafd17914efc7f730ff1fdd`.
+
+O parser MSFT existente `tools/vb6_typelib_inventory.py` foi executado estaticamente sobre esse OCX. Resultado: 1 recurso MSFT, 3 TypeInfos, 20 funcoes declaradas/parseadas, zero variaveis. Identidades extraidas:
+
+| Papel | Nome TypeInfo | GUID |
+|---|---|---|
+| LIBID | biblioteca Cartela15 | `50867B00-BB69-11D0-A8FF-00A0C9110059` |
+| IID de interface | `_ctrlCartela15` | `0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E` |
+| CLSID de coclass | `ctrlCartela15` | `A727D19C-D32F-49BD-B7AB-F66430D7DAFA` |
+| IID de eventos | `__ctrlCartela15` | `E4049465-83C2-45B3-B5D5-6C440FDBBD6A` |
+
+Nenhuma dessas quatro identidades coincide com o IID `0104BAD2-9AB4-4207-9093-899F473E8B02` usado nos tres `__vbaHresultCheckObj`. A busca pelos 16 bytes do IID encontrou duas ocorrencias no `Sorteio.exe` e nenhuma no binario `ctrlCartela15.ocx`; nas pastas de binarios examinadas, nao houve ocorrencia adicional em OCX/DLL/TLB.
+
+A TypeLib de `_ctrlCartela15` declara 20 membros, com offsets publicos de `0x07A4` a `0x07F0`. Nenhum dos offsets `0x50`, `0x54` ou `0x2B0` aparece como membro declarado nessa lista. Isso nao exclui slots herdados, interfaces privadas ou contratos internos do runtime, mas impede atribuir esses tres calls a um dos 20 membros publicos sem evidencias adicionais.
+
+**Conclusao controlada:** o receiver do terceiro callsite e a instancia global `Cartela15.ctrlCartela15`, mas o IID usado para o HRESULT-check nao e a LIBID, o IID publico, o CLSID nem o IID de eventos expostos pela TypeLib extraida. O padrao compartilhado com `Form_Load` sugere uma interface interna/auxiliar comum a objetos VB6/ActiveX, mas essa classificacao permanece hipotese, nao nome de interface confirmado.
+
 ## 5. Proxima etapa
 
-Rastrear a origem de `[EBP-0xC0]` em `Rotinas.Proc_14_13`, identificar o objeto e a interface efetiva, e comparar a estrutura de vtable dos tres slots com os metadados do runtime VB6. Manter a semantica como `UNRESOLVED` ate obter uma correspondencia independente de IID/TypeInfo/ABI.
+Com a classe `Cartela15.ctrlCartela15` identificada, rastrear a origem do IID `0104BAD2...` e determinar se e interface privada do controle, interface auxiliar do runtime VB6 ou interface de agregacao/host. Comparar os slots com o binario OCX e com os metadados do runtime VB6. Manter a semantica como `UNRESOLVED` ate obter uma correspondencia independente de IID/TypeInfo/ABI.
