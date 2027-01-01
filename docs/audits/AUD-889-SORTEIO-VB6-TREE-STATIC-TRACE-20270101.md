@@ -67,7 +67,7 @@ O projeto externo `D:\Ghidra_Loto\Nova pasta\Project.vbp` é distinto de `Projec
 **Não confirmado:** qual dos dois candidatos externos é a versão exata do designer do executável analisado; semântica dos 29 controles adicionais; validade funcional dos FRX; compatibilidade das referências OCX; compilabilidade de qualquer projeto completo.
 
 Próximas ações:
-1. Concluir o diff propriedade a propriedade dos dois designers e a leitura estrutural dos 29 offsets FRX; os corpos de codigo ja foram validados byte a byte contra o PE.
+1. Concluir o diff propriedade a propriedade dos dois designers e decodificar o conteudo interno dos 29 blobs FRX; a segmentacao externa ja foi validada.
 2. Mapear os 72 controles para referencias de acesso no binario e metadados VDD; os 49 procedimentos ja possuem validacao de bytes contra o executavel.
 3. Reconciliar `Project.vbp`, `Project1.vbp` e `SorteioReconstrucao.vbp` sem fundir projetos distintos nem carregar OCX.
 4. Só depois criar um arquivo reconstruído versionado separado, mantendo o artefato decompilado e o designer recuperado como evidências distintas.
@@ -89,3 +89,22 @@ Isso valida, para todas as linhas de instrução presentes nesse formulário, a 
 O candidato em `02_CODIGO_RECUPERADO` contém os mesmos 40.998 endereços e, após remover a coluna de bytes e comentários laterais, a mesma instrução normalizada em todos os endereços (40.998/40.998). Ele é uma representação textual normalizada; o candidato de `Nova pasta` preserva também os bytes de máquina. Os dois têm a mesma lista de 49 procedimentos, os mesmos 72 blocos de controles e as mesmas 29 referências FRX; o FRX tem SHA-256 idêntico.
 
 **Limite:** a validação PE comprova o disassembly/código de máquina, não prova sozinha que todos os valores do designer, captions, offsets de designer ou payloads FRX sejam os originais da mesma compilação. Os dois designers diferem em comentários `Offset` e em codificação de algumas strings; o candidato `Nova pasta` preserva os offsets e bytes, enquanto `02_CODIGO_RECUPERADO` apresenta strings portuguesas legíveis, sem esses comentários. Preservar ambos como evidência, sem fundir ou sobrescrever o arquivo local.
+## 9. Estrutura interna do FRX do formulário
+
+O designer completo referencia 29 offsets distintos em `frmSorteioRandomico.frx`; todos são propriedades `OleObjectBlob`. A inspeção binária do arquivo de 14.949 bytes identificou, em cada offset referenciado:
+- assinatura de quatro bytes `4C 42 09 00`;
+- DWORD little-endian no offset `+4), interpretado como tamanho do payload;
+- limite do registro calculado como `offset + 24 + payload_size).
+
+Para os 29 registros, o limite calculado coincide exatamente com o próximo offset referenciado; no último registro, coincide com o EOF `0x3A65` (14.949). Resultado: 29/29 cabeçalhos válidos, 29/29 limites contíguos, sem lacunas, sobreposições ou offsets inválidos. O FRX dos dois candidatos tem o mesmo SHA-256.
+
+Isso valida a segmentação externa dos 29 blobs e sua cobertura integral do arquivo. Ainda não decodifica o conteúdo interno dos OLE blobs nem identifica seus CLSIDs, interfaces ou recursos visuais; não assumir que o payload seja imagem ou controle específico sem análise adicional.
+## 10. Crosswalk com AUD-728 — controles e accessors
+
+A tabela `docs/audits/AUD-728-ACCESSOR-CALLSITES-306.csv` contém 193 registros para `frmSorteioRandomico): 192 com evidência de receiver `arg8_pattern` e um `offset_only_candidate`. Os 193 callsites estão validados como instruções `call` dentro dos intervalos de procedimento, conforme AUD-728.
+
+Esses registros apontam para 34 nomes distintos de controle e nove tipos de designer. Todos os 34 nomes e seus tipos coincidem exatamente com controles/tipos do designer completo `Nova pasta` (34/34). No designer local, apenas 24/34 estão presentes; faltam exatamente dez candidatos accessor: `Bilhete`, `Painel`, `cboProgramacao`, `chkEnviarEmail`, `cmdCancelar`, `cmdDt`, `cmdPause`, `cmdPlay`, `cmdProgramacao` e `cmdVerVenda`.
+
+O designer completo tem 68 nomes únicos de controles filhos; o local tem 39. A diferença é de 29 nomes únicos, dos quais dez são referenciados na matriz AUD-728 e 19 ainda não aparecem como `control_candidate` nesses 193 accessors. Os 19 restantes incluem containers, painéis e labels; não inferir que sejam inúteis ou não usados. `cmdConfRodada` e `cmdProgramaDia` também estão no designer completo e ausentes no local, mas não aparecem como candidatos nessa matriz de accessors.
+
+Essa correlação independente reforça a incompletude do designer local e a compatibilidade nominal/tipológica do candidato completo com a matriz PE. O limite de AUD-728 permanece: `arg8_pattern` é evidência de receiver, não prova final de IID, slot ou semântica COM; o registro `offset_only_candidate` exige confirmação adicional.
