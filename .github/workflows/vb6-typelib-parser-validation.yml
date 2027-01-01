@@ -1322,6 +1322,16 @@ jobs:
           ):
               assert token in gtmask_dump, token
           print("GTMask32 identity validated: LIBID AE34E620; IRowCursor 9F6AA700; dispatch AE34E621; events AE34E622; coclass AE34E623")
+          assert by_name["OLEPRO32.DLL.sltg"]["typeinfo_count"] == 32
+          assert by_name["OLEPRO32.DLL.sltg"]["vtblpos_records"] == 37
+          assert by_name["gtdate32.ocx.sltg"]["typeinfo_count"] == 39
+          assert by_name["gtdate32.ocx.sltg"]["vtblpos_records"] == 0
+          assert "MSVBVM60.DLL-MSFT-2.msft" in by_name
+          assert by_name["MSVBVM60.DLL-MSFT-2.msft"]["typeinfo_count"] == 29
+          assert by_name["MSVBVM60.DLL-MSFT-2.msft"]["vtable_offset_records"] == 238
+          assert by_name["MSVBVM60.DLL-MSFT-2.msft"]["max_vtable_offset_hex"] == "0x68"
+          print("TypeLib resources decoded:", len(report["inputs"]), "vtblpos records:", report["total_vtblpos_records"], "MSFT vtable offsets:", report["total_vtable_offset_records"], "0x38C matches:", report["total_offset_0x38c_matches"])
+          PY
           python tools/vb6_gtmask32_sltg_members.py --input "$sltg_dir/gtmask32.ocx.sltg" --out-dir "$RUNNER_TEMP/typelib-com-scan/gtmask32-members"
           cmp "$RUNNER_TEMP/typelib-com-scan/gtmask32-members/gtmask32-member-inventory.csv" "docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.csv"
           cmp "$RUNNER_TEMP/typelib-com-scan/gtmask32-members/gtmask32-member-inventory.json" "docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.json"
@@ -1336,16 +1346,6 @@ jobs:
           assert next(x for x in dispatch["properties"] if x["name"] == "InputMask")["dispid"] == 2
           assert next(x for x in dispatch["properties"] if x["name"] == "Text")["dispid"] == -517
           print("GTMask32 member inventory validated: 14 methods, 23 events, 83 properties; Change DISPID 2")
-          PY
-          assert by_name["OLEPRO32.DLL.sltg"]["typeinfo_count"] == 32
-          assert by_name["OLEPRO32.DLL.sltg"]["vtblpos_records"] == 37
-          assert by_name["gtdate32.ocx.sltg"]["typeinfo_count"] == 39
-          assert by_name["gtdate32.ocx.sltg"]["vtblpos_records"] == 0
-          assert "MSVBVM60.DLL-MSFT-2.msft" in by_name
-          assert by_name["MSVBVM60.DLL-MSFT-2.msft"]["typeinfo_count"] == 29
-          assert by_name["MSVBVM60.DLL-MSFT-2.msft"]["vtable_offset_records"] == 238
-          assert by_name["MSVBVM60.DLL-MSFT-2.msft"]["max_vtable_offset_hex"] == "0x68"
-          print("TypeLib resources decoded:", len(report["inputs"]), "vtblpos records:", report["total_vtblpos_records"], "MSFT vtable offsets:", report["total_vtable_offset_records"], "0x38C matches:", report["total_offset_0x38c_matches"])
           PY
 
       - name: Verify committed SLTG vtblpos ledger
