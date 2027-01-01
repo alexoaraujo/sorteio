@@ -37,4 +37,4 @@ Após a primeira revisão, a implementação das etapas nativas introduziu novas
 | #235 e #234 | Parser AUD-845 ainda incluía prefixos de rótulo/setup de frame. | Remoção dos rótulos e filtragem do setup de frame; run #237 passou. |
 | #233 e #232 | Entry point do teste com newline literal inválido. | Entry point corrigido; run #237 passou. |
 
-A execução #247 foi iniciada com as correções de ordem de execução e whitespace; os testes focados AUD-848/AUD-849 e a suíte completa já passaram. A conclusão integral do job ainda dependia das etapas finais de TypeLib/SLTG e upload de artefatos quando este aditivo foi escrito.
+A execução #247 concluiu com **success** após as correções. A suíte completa, AUD-846, AUD-848 e AUD-849 passaram; os inventários TypeLib/SLTG foram gerados e os artefatos foram enviados. O AUD-849 examinou 7.344 registros em três arquivos e não encontrou correspondência para o slot 0x2B8. O resultado permanece limitado ao corpus examinado e não prova inexistência de interfaces externas.
