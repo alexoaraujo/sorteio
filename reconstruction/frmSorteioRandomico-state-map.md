@@ -54,3 +54,8 @@ If `chkEnviarEmail` is nonzero, the routine executes the prepared `INSERT INTO R
 ## ProximaProgramacao / cboProgramacao TypeLib crosswalk (AUD-906)
 
 `cboProgramacao` is ControlInfo ID 42 (`SSDataWidgets_B_OLEDB.SSOleDBCombo`, getter candidate `+0x3A0`). The tracked `ssdw3bo.ocx` TypeLib confirms `_DSSDBCombo` IID `4A4AA698-3E6F-11D2-822F-00104B9E07A1` and DISPIDs/types: `DataSourceList` `0x3F1` (`ByRef SAFEARRAY(0x190)`), `Bookmark` `0x09` (`VARIANT`), `Value` `0x2E` (`VARIANT`), `Text` `0xFFFFFDFB` (`BSTR`). In `Proc_15_46_4D6DA0`, the code sets DataSourceList, sets Bookmark from the ADO recordset, sets Value from `ID_Programacao`, reads Text and parses it to Date at `Me+0x44`; `lblProxSorteio` then displays `Pr?x dd/mm - hh:mm:ss`. The fallback branch resets Value to zero and resets the date/ID fields. Receiver correlation is static ControlInfo + PE accessor evidence, not runtime pointer capture. See AUD-906.
+
+
+## SSOleDBCombo late-bound property map across forms (AUD-907)
+
+Across `frmProgramacao` and `frmSorteioRandomico`, 27 late-bound call records correlate to `SSOleDBCombo`; 24 DISPIDs now match `_DSSDBCombo` TypeLib VARDESCs: `DataSourceList` (`0x3F1`, `ByRef SAFEARRAY(0x190)`), `Bookmark` (`0x09`, VARIANT), `Value` (`0x2E`, VARIANT), `Text` (`0xFFFFFDFB`, BSTR), and `DroppedDown` (`0x0F`, BOOL). Three `0x8001000D` calls remain unresolved. Control correlations are `cboTipoRodada` ID29/+36C, `cboTipoSerie` ID30/+370 and `cboProgramacao` ID42/+3A0. See AUD-907.

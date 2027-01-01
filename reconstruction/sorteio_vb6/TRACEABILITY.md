@@ -358,3 +358,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-906 - ProximaProgramacao / SSOleDBCombo TypeLib crosswalk (2027-01-01)
 
 `docs/audits/AUD-906-PROXIMAPROGRAMACAO-SSOLEDBCOMBO-DISPID-TYPELIB-CROSSWALK-20270101.md` / CSV confirmam no `_DSSDBCombo` os DISPIDs `DataSourceList` `0x3F1`, `Bookmark` `0x09`, `Value` `0x2E` e `Text` `0xFFFFFDFB`, e correlacionam-nos aos callsites de `Proc_15_46_4D6DA0`. O texto do combo ? convertido para Date e armazenado em `Me+0x44`; `lblProxSorteio` exibe `Pr?x dd/mm - hh:mm:ss`. A corre??o de tamanho do OCX tamb?m foi registrada em AUD-781.
+
+
+## AUD-907 - SSOleDBCombo late-bound DISPID crosswalk (2027-01-01)
+
+`docs/audits/AUD-907-SSOLEDBCOMBO-LATEBOUND-DISPID-CROSSWALK-ALL-FORMS-20270101.md` / CSV cruzam 27 chamadas tardias com a TypeLib `_DSSDBCombo`: 24 membros confirmados (`DataSourceList`, `Bookmark`, `Value`, `Text`, `DroppedDown`) e tr?s DISPIDs `0x8001000D` ainda sem nome. O crosswalk cobre `cboTipoRodada`, `cboTipoSerie` e `cboProgramacao`; a associa??o do receiver permanece est?tica, n?o runtime.
