@@ -56,6 +56,11 @@ on:
       - 'reconstruction/sorteio_python/tests/test_control_value_contracts.py'
       - 'tools/tests/test_vb6_typelib_inventory.py'
       - 'tools/tests/**'
+      - 'tools/vb6_procedure_dossier.py'
+      - 'tools/vb6_procedure_decomposition.py'
+      - 'tools/vb6_statement_evidence.py'
+      - 'tools/vb6_object_control_event_map.py'
+      - 'tools/vb6_pseudocode_native_cfg_crosscheck.py'
       - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
       - 'Sorteio/tidate6.ocx'
@@ -89,6 +94,11 @@ jobs:
       - name: Compile parser and test modules
         run: |
           python -m py_compile tools/vb6_typelib_inventory.py
+          python -m py_compile tools/vb6_procedure_dossier.py
+          python -m py_compile tools/vb6_procedure_decomposition.py
+          python -m py_compile tools/vb6_statement_evidence.py
+          python -m py_compile tools/vb6_object_control_event_map.py
+          python -m py_compile tools/vb6_pseudocode_native_cfg_crosscheck.py
           python -m py_compile tools/vb6_pe_import_inventory.py
           python -m py_compile tools/vb6_pe_export_inventory.py
           python -m py_compile tools/vb6_runtime_helper_abi_audit.py
