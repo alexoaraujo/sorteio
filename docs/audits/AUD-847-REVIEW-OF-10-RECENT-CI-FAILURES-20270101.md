@@ -23,3 +23,18 @@ Revisadas as dez execuções com conclusão `failure` mais recentes no momento d
 
 ## Observações
 As falhas 223–226 são regressões históricas já resolvidas nas versões seguintes. As falhas 230–236 foram uma sequência de correções incrementais durante a introdução do AUD-845. Nenhuma alteração foi feita na branch `main`.
+
+## Aditivo — falhas posteriores durante a integração AUD-846/AUD-849
+
+Após a primeira revisão, a implementação das etapas nativas introduziu novas falhas transitórias. Considerando agora as dez falhas mais recentes (runs #246, #245, #244, #243, #238, #236, #235, #234, #233 e #232), os cinco primeiros grupos foram:
+
+| Runs | Causa | Correção |
+|---:|---|---|
+| #246 e #245 | O retorno nativo estava presente como `ret    0x4`, mas a asserção exigia um único espaço. | A validação normaliza whitespace antes de conferir `ret 0x4`; o parser também registra o epílogo fora da janela imediata após a chamada. |
+| #244 e #243 | AUD-849 foi posicionado antes da geração dos CSVs TypeLib em `$RUNNER_TEMP`. | Etapa movida para depois da geração e validação dos inventários TypeLib/SLTG. |
+| #238 | Regex do validador AUD-846 foi emitida com barras invertidas duplicadas. | Regex corrigida; run #239 passou com a disassembly nativa anexada. |
+| #236 | Formato de VA inconsistente no assertion do AUD-845. | Normalização de oito dígitos; run #237 passou. |
+| #235 e #234 | Parser AUD-845 ainda incluía prefixos de rótulo/setup de frame. | Remoção dos rótulos e filtragem do setup de frame; run #237 passou. |
+| #233 e #232 | Entry point do teste com newline literal inválido. | Entry point corrigido; run #237 passou. |
+
+A execução #247 foi iniciada com as correções de ordem de execução e whitespace; os testes focados AUD-848/AUD-849 e a suíte completa já passaram. A conclusão integral do job ainda dependia das etapas finais de TypeLib/SLTG e upload de artefatos quando este aditivo foi escrito.
