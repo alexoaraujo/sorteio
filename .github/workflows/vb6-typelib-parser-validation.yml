@@ -1296,7 +1296,7 @@ jobs:
       - name: Generate AUD-856 cross-register low-bit provenance inventory
         run: |
           set -euo pipefail
-          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_tag_bit_cross_register_audit.py \\
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_tag_bit_cross_register_audit.py \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-856-CROSS-REGISTER-TAG-BIT-PROVENANCE.json"
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-856-CROSS-REGISTER-TAG-BIT-PROVENANCE.json" <<'PY'
           import json, pathlib, sys
