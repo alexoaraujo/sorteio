@@ -9,8 +9,8 @@ from __future__ import annotations
 import argparse, csv, json, re
 from pathlib import Path
 
-OBJECT = re.compile(r"^Object:\\s*(.+?)\\s*$")
-PROC = re.compile(r"^(?:Private|Public)\\s+(.+?)\\s+Address:\\s*([0-9A-Fa-f]{6,8})\\s*$", re.I)
+OBJECT = re.compile(r"^Object:\s*(.+?)\s*$")
+PROC = re.compile(r"^(?:Private|Public)\s+(.+?)\s+Address:\s*([0-9A-Fa-f]{6,8})\s*$", re.I)
 
 def parse_procedures(text: str):
     current_object = ""
@@ -88,6 +88,6 @@ def main():
     with a.out_csv.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(report["callsites"])
     a.out_json.parent.mkdir(parents=True,exist_ok=True)
-    a.out_json.write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+    a.out_json.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:report[k] for k in ("target_offset","procedure_entry_count","callsite_count","assigned_count","status_counts")},indent=2))
 if __name__=="__main__": main()
