@@ -101,6 +101,7 @@ on:
       - 'docs/audits/AUD-869-APEX-TYPELIB-RODADA-CONFIG-20270101.md'
       - 'docs/audits/AUD-870-RECONCILIACAO-PROJETOS-VB6-LOCAIS-20270101.md'
       - 'docs/audits/AUD-871-CORRECAO-PARSER-MSFT-LIBID-20270101.md'
+      - 'docs/audits/AUD-849-TYPELIB-VTABLE-OFFSET-SEARCH-20270101.md'
       - 'tools/vb6_ebp_frame_epilogue_audit.py'
       - 'tools/tests/test_vb6_ebp_frame_epilogue_audit.py'
       - 'docs/audits/AUD-862-EBP-FRAME-EPILOGUE-INVENTORY-20270101.md'
@@ -1658,7 +1659,7 @@ jobs:
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert report["target_offset"] == "0x2B8"
-          assert report["total_rows_examined"] == 7344, report
+          assert report["total_rows_examined"] == 7715, report
           assert report["matching_row_count"] == 0, report
           assert report["conclusion"] == "NO_MATCH_IN_SCANNED_TYPELIB_CORPUS"
           print("AUD-849 corpus rows:",report["total_rows_examined"],"matches:",report["matching_row_count"])
