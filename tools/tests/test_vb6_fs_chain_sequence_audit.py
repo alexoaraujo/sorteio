@@ -33,8 +33,8 @@ class FsChainSequenceTests(unittest.TestCase):
 
     def test_rejects_restore_after_register_overwrite(self):
         source = self.source.replace(
-            "401023: 5f pop edi\\n",
-            "401023: 8b c1 mov eax,ecx\\n401024: 5f pop edi\\n"
+            "401023: 5f pop edi\n",
+            "401023: 8b c1 mov eax,ecx\n401024: 5f pop edi\n"
         )
         report = audit(source, 0x401000, 0x401040)
         self.assertTrue(report["setup_sequence_found"])
