@@ -289,3 +289,7 @@ Os dois candidatos externos de `frmSorteioRandomico` possuem blocos de designer 
 ## AUD-892 - Crosswalk controles ausentes e accessors (2027-01-01)
 
 `docs/audits/AUD-892-MISSING-CONTROLS-ACCESSOR-CROSSWALK-20270101.md` e CSV correlacionam os 62 controles ausentes localmente com AUD-728. Dezoito controles (8 de `frmProgramacao`, 10 de `frmSorteioRandomico`) possuem 81 accessor callsites com classe correspondente; os outros 44 nao tem callsite correspondente nesse inventario, o que nao prova ausencia de uso. Os 81 callsites sao evidencias estaticas; dispatch COM/runtime e semantica completa ainda nao foram provados. Os 18 controles tambem foram ancorados em um unico offset de campo do formulario cada; `Bilhete=+0x39C` e `Painel=+0x3D0` coincidem com os getters internos documentados. Esses offsets nao sao slots de vtable COM.
+
+## AUD-893 - Reconciliacao dos calls indiretos ME (2027-01-01)
+
+`docs/audits/AUD-893-ME-METHODLINK-RECONCILIATION-20270101.md` e CSV reconciliam 61/61 chamadas indiretas ME com exatamente um `native_jmp` MethodLink por formulario e alvo VA. Os 61 slots coincidem com `slot_candidate`; os cinco marcadores de validacao do AUD-729 estao `SIM` em todas as linhas. O conjunto cobre 30 pares formulario/alvo e 34 pares formulario/procedimento chamador. Isto e evidencia estatica, nao prova de receiver efetivo, ABI completa, dispatch runtime ou nome VB6 original para aliases divergentes.
