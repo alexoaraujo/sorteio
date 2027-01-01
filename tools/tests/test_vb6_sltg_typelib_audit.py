@@ -12,16 +12,27 @@ class SltgTypelibAuditTests(unittest.TestCase):
     def test_extracts_vtblpos_38c_from_winedump_output(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            fake = root / "winedump-stable"
-            fake.write_text(
-                "#!/bin/sh\n"
-                "echo 'TypeInfo 0 {'\n"
-                "echo 'FuncRecord 0 {'\n"
-                "echo 'vtblpos = 038ch'\n"
-                "echo 'VtableOffset = 0040h'\n",
-                encoding="utf-8",
-            )
-            fake.chmod(0o755)
+            if os.name == "nt":
+                fake = root / "winedump-stable.cmd"
+                fake.write_text(
+                    "@echo off\r\n"
+                    "echo TypeInfo 0 {\r\n"
+                    "echo FuncRecord 0 {\r\n"
+                    "echo vtblpos = 038ch\r\n"
+                    "echo VtableOffset = 0040h\r\n",
+                    encoding="utf-8",
+                )
+            else:
+                fake = root / "winedump-stable"
+                fake.write_text(
+                    "#!/bin/sh\n"
+                    "echo 'TypeInfo 0 {'\n"
+                    "echo 'FuncRecord 0 {'\n"
+                    "echo 'vtblpos = 038ch'\n"
+                    "echo 'VtableOffset = 0040h'\n",
+                    encoding="utf-8",
+                )
+                fake.chmod(0o755)
             source = root / "sample.sltg"
             source.write_bytes(b"SLTG")
             output = root / "out"
