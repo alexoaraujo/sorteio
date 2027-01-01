@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, json, re
 from pathlib import Path
 
-LINE = re.compile(r"^\\s*([0-9a-fA-F]+):\\s+(?:(?:[0-9a-fA-F]{2}\\s+)+)([a-zA-Z][\\w.]*)\\s*(.*?)\\s*$")
+LINE = re.compile(r"^\s*([0-9a-fA-F]+):\s+(?:(?:[0-9a-fA-F]{2}\s+)+)([a-zA-Z][\w.]*)\s*(.*?)\s*$")
 REG = r"(?:eax|ebx|ecx|edx|esi|edi|ebp|esp)"
 
 def parse(text):
@@ -18,7 +18,7 @@ def parse(text):
 def audit(text, provenance_window=8, normalize_window=8, call_window=8):
     rows=parse(text); found=[]
     for i,row in enumerate(rows):
-        cap=re.fullmatch(rf"({REG}),\\s*0x1",row["operands"])
+        cap=re.fullmatch(rf"({REG}),\s*0x1",row["operands"])
         if row["mnemonic"]!="and" or not cap: continue
         capture_reg=cap.group(1)
         sources=[]
@@ -26,7 +26,7 @@ def audit(text, provenance_window=8, normalize_window=8, call_window=8):
         # capture. This is a local provenance hint, not whole-function data-flow.
         for j in range(max(0,i-provenance_window),i):
             x=rows[j]
-            mv=re.fullmatch(rf"({REG}),\\s*({REG})",x["operands"]) if x["mnemonic"]=="mov" else None
+            mv=re.fullmatch(rf"({REG}),\s*({REG})",x["operands"]) if x["mnemonic"]=="mov" else None
             if mv and mv.group(1)==capture_reg:
                 sources.append({"register":mv.group(2),"copy_va":f"{x['va']:08X}","copy_instruction":x["raw"]})
         targets=[{"register":capture_reg,"kind":"same_register"}]+[
@@ -35,7 +35,7 @@ def audit(text, provenance_window=8, normalize_window=8, call_window=8):
         norm=None; norm_i=None; matched=None
         for j in range(i+1,min(len(rows),i+normalize_window+1)):
             x=rows[j]
-            nm=re.fullmatch(rf"({REG}),\\s*0x(?:fffffffe|fe)",x["operands"]) if x["mnemonic"]=="and" else None
+            nm=re.fullmatch(rf"({REG}),\s*0x(?:fffffffe|fe)",x["operands"]) if x["mnemonic"]=="and" else None
             if nm:
                 for target in targets:
                     if nm.group(1)==target["register"]:
@@ -66,7 +66,7 @@ def main():
     a=ap.parse_args(); import sys
     source=a.disassembly.read_text(encoding="utf-8",errors="replace") if a.disassembly else sys.stdin.read()
     report=audit(source,a.provenance_window,a.normalize_window,a.call_window)
-    a.out_json.parent.mkdir(parents=True,exist_ok=True); a.out_json.write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+    a.out_json.parent.mkdir(parents=True,exist_ok=True); a.out_json.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:report[k] for k in ("status","instruction_count","candidate_count","candidate_with_nearby_call_count")},indent=2))
     if not report["instruction_count"]: raise SystemExit("AUD-856 received no decoded instructions")
 if __name__=="__main__": main()
