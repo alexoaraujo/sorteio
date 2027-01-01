@@ -38,6 +38,8 @@ def classify_object(name: str) -> str:
 
 def classify_procedure(signature: str) -> str:
     name = (signature or "").split(" Address:", 1)[0].strip()
+    name = re.sub(r"^(?:(?:Public|Private|Friend|Static)\s+)*(?:Sub|Function|Property\s+(?:Get|Let|Set))\s+", "", name, flags=re.IGNORECASE)
+    name = re.sub(r"\s*\(.*$", "", name).strip()
     if "_UnknownEvent_" in name:
         return "unknown_event_placeholder"
     if EVENT_SUFFIX.search(name):
