@@ -30,7 +30,7 @@ class CrossRegisterTagBitTests(unittest.TestCase):
 
     def test_rejects_copy_outside_lookback(self):
         text="""  401000: 89 f0 mov eax,esi
-"""+"".join(f"  {0x401003+n:06x}: 90 nop\\n" for n in range(9))+"""  401020: 83 e0 01 and eax,0x1
+"""+"".join(f"  {0x401003+n:06x}: 90 nop\n" for n in range(9))+"""  401020: 83 e0 01 and eax,0x1
   401023: 83 e6 fe and esi,0xfffffffe
 """
         self.assertEqual(audit(text,provenance_window=4)["candidate_count"],0)
