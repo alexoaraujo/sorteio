@@ -43,3 +43,8 @@ Leitura estática do pseudocódigo. Nenhum executável legado foi iniciado, nenh
 ## Aditivo de correlação — AUD-652
 
 A chamada `Proc_004AA570` identificada neste fluxo está correlacionada ao binder ADO `sp_InterrompeRodada` pelo endereço `0x004AA570`, conforme `python_qt/ado_inventory.py` e AUD-387/AUD-388. O contrato documentado é um único parâmetro `ID_Rodada`, `adInteger`, Input, tamanho 4; AUD-388 rastreia sua origem no membro `+0x70` do objeto de rodada. A ausência observada anteriormente era apenas de uma declaração VB6 nomeada na listagem, não de evidência do binder. Ver AUD-652 para a correlação e seus limites. Nenhuma procedure foi executada.
+
+
+### Revalida??o direta do binder sp_InterrompeRodada (AUD-918)
+
+AUD-918 reproduz a correla??o diretamente no checkout atual: `Proc_15_18_4B0730` soma `0x70` ao receiver e passa `Me+0x70` ao alvo `004AA570` em `004B0D93`-`004B0D9A`. O alvo ? `qryBINGO.Proc_11_12_4AA570`, com `CommandText="sp_InterrompeRodada"` e um par?metro `ID_Rodada` (`adInteger`, Input, size 4, `VT_I4`). A rotina usa caches globais `[004DC138+0x6C]` (Command) e `[004DC0A8]` (Connection). AUD-918 tamb?m registra que `tmrSorteio` ? desativado em `004B08E6` via `VB6._Timer.put_Enabled`. Ver AUD-918 para os callsites e limites; o T-SQL n?o foi recuperado nem executado.

@@ -1,0 +1,13 @@
+va,procedure,operation,parameter_or_object,recovered_contract,evidence
+004B0D93-004B0D9A,Proc_15_18_4B0730,push Me+0x70; call 004AA570,sole arg_8,ID_Rodada pointer by reference,native caller instructions
+004AA570,qryBINGO.Proc_11_12_4AA570,procedure entry,one explicit argument,reads DWORD [arg_8],native callee
+004AA5D2-004AA610,Proc_11_12_4AA570,Command cache,[004DC138+0x6C],ADODB.Command descriptor 0041C3E0,native instructions
+004AA643-004AA672,Proc_11_12_4AA570,Connection cache,[004DC0A8],descriptor 00419654; assigned ActiveConnection,native instructions
+004AA715 / 004AA75D,Proc_11_12_4AA570,CommandType / CommandText,4 / sp_InterrompeRodada,adCmdStoredProc,native instructions
+004AA85D,Proc_11_12_4AA570,CreateParameter,ID_Rodada; type=3; direction=1; size=4; VT_I4,adInteger / adParamInput,native instructions
+004AA8DE,Proc_11_12_4AA570,Parameters.Append,collection vtable +0x28,append ID_Rodada parameter,native instructions
+004AA94A / 004AAC51,Proc_11_12_4AA570,Command execution,first-use slot +0x40; cached slot +0x44,execute paths; preserve slot difference,native instructions
+004B08E6,Proc_15_18_4B0730,Timer vtable +0x5C,tmrSorteio getter +0x30C,put_Enabled(False),native call + AUD-727/AUD-898
+004B0D68 / 004B0D86,Proc_15_18_4B0730,call 004A3230 / form slot +0x7C8,date helper / unresolved member,retain unresolved semantics,native instructions
+004B0DA9-004B0DC9,Proc_15_18_4B0730,field writes,Me+0x34=-1; Me+0x36=0; Me+0x38=0,raw values only; no field names assigned,native instructions
+004B1038 / 004B1046,Proc_15_18_4B0730,error-context BSTRs,CancelarRodada / frmSorteioRandomico,supports aliases; not source-name proof,native BSTR references

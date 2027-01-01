@@ -1,0 +1,59 @@
+# AUD-918 - CancelarRodada to sp_InterrompeRodada ADO contract
+
+Date: 2027-01-01
+Caller: `frmSorteioRandomico.Proc_15_18_4B0730` (alias candidate `CancelarRodada`).
+Binder: `qryBINGO.Proc_11_12_4AA570`.
+
+## 1. Callsite and argument
+
+On the interruption path, after the dialog/state preparation and the call to `004A3230`, `Proc_15_18_4B0730` executes:
+
+- `004B0D93`: loads the form receiver (`arg_8`).
+- `004B0D96`: adds `0x70`.
+- `004B0D99`: pushes the address `Me+0x70`.
+- `004B0D9A`: calls `004AA570`.
+
+The target is `qryBINGO.Proc_11_12_4AA570`, whose sole explicit argument is `arg_8`. The binder reads the DWORD at `[arg_8]`; therefore this call supplies the form's 32-bit `ID_Rodada` field by reference. No second explicit argument is pushed.
+
+## 2. ADO binder
+
+The target sets `CommandType=4` (`adCmdStoredProc`) at `004AA715` (Command vtable `+0x50`) and `CommandText="sp_InterrompeRodada"` at `004AA75D` (Command vtable `+0x30`). It obtains `Parameters` at `004AA7CC` (vtable `+0x4C`).
+
+The first-use path creates an `ADODB.Command` using descriptor `0041C3E0` and caches it at `[004DC138+0x6C]`. The Connection object is cached at `[004DC0A8]`, created with descriptor `00419654` when absent, and assigned to the Command's `ActiveConnection` through slot `+0x28`.
+
+The sole parameter is created at `004AA85D`:
+
+| Field | Value |
+|---|---|
+| Name | `ID_Rodada` |
+| ADO DataTypeEnum | `3` (`adInteger`) |
+| Direction | `1` (`adParamInput`) |
+| Size | `4` |
+| Value Variant | `VT_I4` |
+| Value source | DWORD `[arg_8]`, caller `Me+0x70` |
+
+The Parameter is appended to the Parameters collection at `004AA8DE` (collection vtable `+0x28`). On the cached path, the binder reuses the cached Command and its parameter, updates the `ID_Rodada` value from `[arg_8]`, and executes again. The first-use and cached execution callsites are `004AA94A` (vtable `+0x40`) and `004AAC51` (vtable `+0x44`); the differing interface slots are preserved as observed rather than normalized.
+
+## 3. Surrounding cancellation sequence
+
+The direct source sequence in `Proc_15_18_4B0730` establishes:
+
+- The confirmation text is `"Confirma Interrup??o da rodada ?"` with title `"Sorteio Rand?mico"`; the dialog call is at `004B086C`.
+- The interruption branch disables `tmrSorteio` at `004B08E6`; ControlInfo getter candidate `+0x30C` is ID 5 `tmrSorteio`, and AUD-727 maps `VB6._Timer` IID `33AD4F29-6699-11CF-B70C-00AA0060D393`, slot `+0x5C`, to `put_Enabled`.
+- The procedure then prepares the interruption message (`"Rodada N? "`, `" - Interrompida !!!"`, `"A Pr?-Venda foi desabilidata."`) and performs the COM/UI setters documented in AUD-646.
+- Before the ADO call, it calls `004A3230` at `004B0D68` and form slot `+0x7C8` at `004B0D86`; their contracts remain unresolved.
+- After the binder returns, it writes `0xFFFF` to `[Me+0x34]` and zero to `[Me+0x36]` and `[Me+0x38]`, then performs further late-bound writes through getter candidates `+0x3C0`, `+0x3B8`, `+0x3B4`, `+0x3B0`, and `+0x3C8`. Do not assign names/semantics to these fields or members without independent evidence.
+
+The error-context BSTRs `"CancelarRodada"` (`004B1038`) and `"frmSorteioRandomico"` (`004B1046`) strongly support the MethodLinks alias but do not prove the original VB6 source name.
+
+## 4. Reconciliation and limits
+
+AUD-646 already contained an addendum attributing `004AA570` to `sp_InterrompeRodada`. The referenced AUD-652/AUD-388 documents are not present under `docs/audits` in this checkout; AUD-918 independently re-establishes the core correlation from the current source listing and records the exact caller stack and ADO parameter ABI.
+
+Confirmed client contract: `sp_InterrompeRodada` with one input `ID_Rodada` (`adInteger`, size 4, `VT_I4` from `Me+0x70`). The server-side T-SQL body, transaction semantics and database effects are not recovered. No database call was executed.
+
+## Sources
+
+- `Nova pasta/frmSorteioRandomico.frm` at `004B086C`-`004B0DA9`.
+- `Nova pasta/qryBINGO.bas` `Proc_11_12_4AA570`, `004AA570`-`004AAEC6`.
+- AUD-458, AUD-646, AUD-727, AUD-898, AUD-315.

@@ -413,3 +413,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-917 - SortearBola output presentation / FimRodada (2027-01-01)
 
 `docs/audits/AUD-917-SORTEARBOLA-OUTPUT-PRESENTATION-FIMRODADA-20270101.md` / CSV mapeiam `Cd_Jogada` e `Qt_JogadoresParaBater` aos labels, e o ramo `FimRodada`: zero reativa `tmrSorteio`; n?o zero chama `Proc_15_40_4D1D50` (`FinalizarRodada`, alias candidato), que desativa o timer e usa o binder `sp_FinalizaRodada` (AUD-914).
+
+
+## AUD-918 - CancelarRodada / sp_InterrompeRodada (2027-01-01)
+
+`docs/audits/AUD-918-CANCELARRODADA-SP-INTERROMPERODADA-ADO-ABI-20270101.md` / CSV revalidam o binder diretamente: `Proc_15_18_4B0730` passa `Me+0x70` ao `qryBINGO.Proc_11_12_4AA570`; `sp_InterrompeRodada` recebe `ID_Rodada` adInteger/Input/size 4/VT_I4. O timer ? desativado no ramo de interrup??o. T-SQL e demais membros COM permanecem n?o resolvidos.

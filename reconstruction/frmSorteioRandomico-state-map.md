@@ -104,3 +104,8 @@ Form slot `+0x7C0` targets `Proc_15_44_4D5EC0` (alias candidate `ProxSorteio`). 
 ## SortearBola presentation and end-of-round branch (AUD-917)
 
 `Cd_Jogada` (var_30) -> `DescJogada` helper -> `lblStatus.Caption` and `lblQtArmado.Caption`; `Qt_JogadoresParaBater` (var_28) appears in the latter message when positive. `FimRodada` (var_2C) selects the transition: zero sets `tmrSorteio.Enabled=True`; nonzero calls `Proc_15_40_4D1D50` via slot `+0x7B0`. The latter disables the timer and runs the `sp_FinalizaRodada` client binder. See AUD-917.
+
+
+## CancelarRodada / sp_InterrompeRodada (AUD-918)
+
+No ramo de interrup??o, `Proc_15_18_4B0730` passa `Me+0x70` ao binder `qryBINGO.Proc_11_12_4AA570` (`sp_InterrompeRodada`). O comando tem um par?metro `ID_Rodada` adInteger/Input/size 4/VT_I4. O timer `tmrSorteio` ? desativado via `VB6._Timer.put_Enabled` antes do binder. Os efeitos SQL e os slots COM adicionais permanecem em aberto.

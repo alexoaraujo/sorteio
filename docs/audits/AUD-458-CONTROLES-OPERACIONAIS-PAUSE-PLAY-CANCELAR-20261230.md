@@ -1,6 +1,6 @@
 # AUD-458 — Controles operacionais Pause/Play/Cancelar
 
-Data: 2026-12-30  
+Data: 2026-12-30
 Branch: `docs/aud-242-form-descriptor-20261228`
 
 ## Fonte e evidência
@@ -37,3 +37,8 @@ Os três readbacks foram feitos após os commits:
 ## Segurança e validação
 
 Somente leitura estática de arquivos versionados e atualização documental por GitHub na branch de auditoria. Nenhum executável legado, OCX/ActiveX, DLL de runtime ou banco foi carregado/acessado. Nenhuma compilação ou teste foi executado nesta rodada. `main` não foi alterada e nenhum merge foi realizado.
+
+
+### Cancelar - ADO contract refinement (AUD-918)
+
+No ramo de interrup??o, `Proc_15_18_4B0730` chama `qryBINGO.Proc_11_12_4AA570` (`sp_InterrompeRodada`) em `004B0D9A`, passando `Me+0x70` como ?nico argumento. O binder usa `ID_Rodada` adInteger/Input/size 4. `tmrSorteio.Enabled` ? desativado antes, em `004B08E6`. N?o foi recuperado o corpo SQL nem os efeitos transacionais; veja AUD-918.

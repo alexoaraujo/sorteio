@@ -130,3 +130,8 @@ Análise estática somente leitura. `Sorteio.exe` não foi executado. Nenhuma st
 ### Parameter ABI supplement - sp_FinalizaRodada (AUD-914)
 
 For VA `004A3EE0` (`sp_FinalizaRodada`), AUD-914 resolves the `ID_Rodada` parameter omitted from this inventory's type/direction columns: `adInteger` (DataTypeEnum 3), `adParamInput` (direction 1), size 4, value supplied as `VT_I4` from the caller's DWORD at `Me+0x70`. The binder caches the `ADODB.Command` at `[004DC138+0x38]`, reuses its `ID_Rodada` parameter on subsequent calls, and executes through Command vtable `+0x44`. The decompiled source calls this VA `Proc_11_5_4A3EE0`; this inventory's `Proc_14_2` label is a numbering difference. See `AUD-914-SP-FINALIZARRODADA-ADO-PARAMETER-ABI-20270101.md`.
+
+
+### Parameter ABI supplement - sp_InterrompeRodada (AUD-918)
+
+VA `004AA570` (`qryBINGO.Proc_11_12_4AA570`) configura `sp_InterrompeRodada` com um ?nico par?metro `ID_Rodada`: ADO `adInteger` (3), `adParamInput` (1), size 4, valor `VT_I4` lido do DWORD em `[arg_8]`. O chamador `Proc_15_18_4B0730` passa `Me+0x70` em `004B0D9A`. Ver AUD-918 para o command cache, connection cache e execu??o.
