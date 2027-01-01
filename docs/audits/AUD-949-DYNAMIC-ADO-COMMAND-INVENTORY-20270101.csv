@@ -1,0 +1,16 @@
+command_id,procedure,command_type,command_type_value,command_type_va,command_type_source_line,command_text_va,command_text_source_line,command_text_or_name,parameter_count,parameter_names,dsx_reference,dsx_match
+CMD-01,Proc_11_0_49EF10,stored_procedure,4,0049F0B0,101,0049F10C,122,sp_SORTEIO,7,ID_Rodada;BolaSorteada;Fl_Cancelar;Cd_Jogada;Qt_JogadoresParaBater;Cartela;FimRodada,,
+CMD-02,Proc_11_1_4A11E0,stored_procedure,4,004A1385,2338,004A13E1,2359,sp_NovaRodada,2,Cd_Rodada;Dt_IniSorteio,sp_NovaRodada,exact_name
+CMD-03,Proc_11_2_4A1DE0,text,1,004A2788,3625,004A27FB,3652,"Select Rodadas_Pausadas.*, Usuarios.Apelido as UsuPausa From Rodadas_Pausadas left join Usuarios on Usuarios.Cd_Usuario = Rodadas_Pausadas.Cd_UsuPausa Where ID_Rodada = ?",1,ID_Rodada,,no_match
+CMD-04,Proc_11_4_4A3230,text,1,004A33D5,5185,004A3431,5206,UPDATE Programacao SET Situacao = ? WHERE Data = ?,2,Situacao;Data,,no_match
+CMD-05,Proc_11_5_4A3EE0,stored_procedure,4,004A4085,6005,004A40E1,6026,sp_FinalizaRodada,1,ID_Rodada,,no_match
+CMD-06,Proc_11_6_4A4860,stored_procedure,4,004A4A11,6620,004A4A6D,6641,sp_AtuInfoRodada_Config,3,Data;Id_Programacao;Cd_Rodada,sp_AtuInfoRodada_Config,signature_mismatch
+CMD-07,Proc_11_7_4A5D70,stored_procedure,4,004A5F21,7950,004A5F7D,7971,sp_EfetivaCompraCartelas,4,Cd_Jogador;Qt;Fl_VendaAntecipada;Fl_ProcessandoPreReserva,,no_match
+CMD-08,Proc_11_8_4A7190,text,1,004A7341,9227,004A744D,9295,"Select Top 8 ID_Programacao, Convert(varchar(10), Data, 103) +   + Convert(varchar(5), Data, 114) as Dt, TpRodada.Descricao As TipoRodada, Cd_Rodada, Vl_Linha, Vl_Bingo, Fl_HabilitarPreVenda, Fl_HabilitarVendaAntecipada, Situacao, StProgramacao.Descricao as DescSituacao From Programacao Prog left join DescTipoRodada TpRodada on TpRodada.Cd_TipoRodada = TipoRodada left join DescSituacaoProgramacao StProgramacao on StProgramacao.Cd_SituacaoProgramacao = Situacao Where Data > getDate() and Situacao <> 2 Order BY Data",0,,,no_match
+CMD-09,Proc_11_8_4A7190,text,1,004A7D4E,9865,004A7DAA,9886,"Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt",1,ID_Rodada,qryVerStatusRodada,partial
+CMD-10,Proc_11_10_4A8C20,text,1,004A8DC5,11919,004A8E38,11946,Select Count(Distinct Cd_Jogador) as Qt From Cartelas Where Not Cd_Jogador is Null,0,,qryCartelasRodada,partial
+CMD-11,Proc_11_10_4A8C20,text,1,004A96D5,12496,004A9731,12517,"Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?",3,StatusRodada;Fl_Interrompida;ID_Rodada,qryAtuStatusRodada,exact_sql
+CMD-12,Proc_11_12_4AA570,stored_procedure,4,004AA715,14576,004AA771,14597,sp_InterrompeRodada,1,ID_Rodada,,no_match
+CMD-13,Proc_11_13_4AAF50,stored_procedure,4,004AB0F5,15212,004AB151,15233,sp_RestartaVendaRodada,1,ID_Rodada,,no_match
+CMD-14,Proc_11_14_4AB930,stored_procedure,4,004ABAD5,15848,004ABB31,15869,sp_AtuTempoRodada,1,ID_Rodada,,no_match
+CMD-15,Proc_11_15_4AC310,text,1,004AC4B5,16484,004AC53F,16517,"Select Top 1 ID_Rodada, Cd_Rodada, Dt_IniRodada, TipoRodada, StatusRodada, Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda From Rodadas Order By ID_Rodada Desc",0,,qryNRodadaAtual,partial
