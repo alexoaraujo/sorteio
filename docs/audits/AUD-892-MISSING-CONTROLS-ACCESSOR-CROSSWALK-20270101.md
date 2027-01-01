@@ -46,7 +46,7 @@ Dos 62 controles presentes nos candidatos externos e ausentes nos designers loca
 | `cmdProgramacao` | 3 |
 | `cmdVerVenda` | 4 |
 
-O controle `Bilhete` permanece no inventário dos 62 controles, com classe de designer `Cartela15.ctrlCartela15`, mas **não possui callsite de accessor confirmado por esta análise**. Os dois registros anteriormente atribuídos a ele foram reclassificados como falsos positivos de receiver; ver AUD-896.
+O controle `Bilhete` permanece no invent?rio dos 62 controles, com classe de designer `Cartela15.ctrlCartela15`, mas **n?o possui callsite de accessor confirmado por esta an?lise**. Os calls `004BDD1D` e `004D3C87` usam como receiver direto o argumento de inst?ncia do procedimento; o objeto retornado pelo slot `+0x39C` ? ent?o usado em late binding e ainda pode ser um controle filho. Como a identidade desse objeto n?o foi resolvida, os dois calls ficam fora da contagem confirmada e n?o s?o atribu?dos a `Bilhete`. Ver AUD-896.
 
 ## 3. Limites
 
