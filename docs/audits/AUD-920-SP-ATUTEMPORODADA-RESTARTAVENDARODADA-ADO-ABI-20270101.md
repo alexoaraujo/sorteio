@@ -46,3 +46,13 @@ These are static client-side ADO contracts only. No server-side T-SQL, transacti
 - `Nova pasta/frmSorteioRandomico.frm` at `004B9ADD`-`004B9AE4` and `004BBF23`-`004BBF50`.
 - `Nova pasta/qryBINGO.bas` `Proc_11_14_4AB930` and `Proc_11_13_4AAF50`.
 - AUD-315, AUD-458, AUD-726, AUD-906.
+
+
+### tmrIniSorteio_Timer control-flow context (AUD-921)
+
+AUD-921 maps the caller's timer event: countdown from global Date `[004DC284]` to `Me+0x44`, missed-schedule SQL update to `Rodadas.Fl_Interrompida`, Programacao status updates, `ProximaProgramacao`, `tmrSorteio` enable, and the `sp_AtuTempoRodada` call at `004B9AE4`. The binder contract itself remains as specified above.
+
+
+### Timer Qt gate refinement (AUD-921)
+
+In `tmrIniSorteio_Timer`, the due-time branch obtains `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`) and compares it with 2. `Qt>=2` takes the `Situacao=3` / `tmrSorteio.Enabled=True` path; `Qt<2` calls `AtuInfoRodada` and then follows the `Fl_Interrompida=-1` / `Situacao=2` path. These timer-event values are distinct from the cancellation caller's `Situacao=6`.

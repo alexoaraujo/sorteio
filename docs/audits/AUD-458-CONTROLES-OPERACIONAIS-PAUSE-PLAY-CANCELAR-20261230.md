@@ -52,3 +52,13 @@ Before `sp_InterrompeRodada`, the cancellation routine executes `UPDATE Programa
 ### Timer / restart ADO binders (AUD-920)
 
 `tmrIniSorteio_Timer` calls `sp_AtuTempoRodada` with `ID_Rodada` from `Me+0x70`. `IniciaRodada` conditionally calls `sp_RestartaVendaRodada` with the same input when `arg_C != 0`, then refreshes `ProximaProgramacao`. Both binders use one `adInteger`/Input/size-4 parameter; their server-side bodies remain unknown. See AUD-920.
+
+
+### tmrIniSorteio_Timer schedule transitions (AUD-921)
+
+The timer event computes seconds from global Date `[004DC284]` to `Me+0x44`. Its `<1` branch displays `"O sorteio previsto para ... n?o foi realizado."`, sets `Rodadas.Fl_Interrompida=-1`, updates Programacao status 2, and calls `ProximaProgramacao`. The other branch displays `"Rodada N? ... p/o in?cio do sorteio"`, updates Programacao status 3, enables `tmrSorteio`, and calls `sp_AtuTempoRodada`. Status values 2/3 are raw; their business meaning is unverified. See AUD-921.
+
+
+### tmrIniSorteio_Timer Qt gate correction (AUD-921)
+
+When `DateDiff < 1`, the event reads `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`) and compares it with 2. `Qt>=2` skips `AtuInfoRodada`, sets `Programacao.Situacao=3`, and enables `tmrSorteio`; `Qt<2` calls `AtuInfoRodada`, displays the not-realized message, sets `Rodadas.Fl_Interrompida=-1` and `Programacao.Situacao=2`, then refreshes `ProximaProgramacao`. The separate `DateDiff>=1` branch displays the countdown and calls `sp_AtuTempoRodada`. See AUD-921.

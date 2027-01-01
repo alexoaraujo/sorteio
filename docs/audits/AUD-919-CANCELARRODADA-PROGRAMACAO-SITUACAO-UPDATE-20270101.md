@@ -55,3 +55,13 @@ The selected Date is a Variant-derived value from form fields; this audit does n
 - `Nova pasta/frmSorteioRandomico.frm` at `004B0D19`-`004B0D68`.
 - `Nova pasta/qryBINGO.bas` `Proc_11_4_4A3230`, `004A3230`-`004A3EC3`.
 - AUD-315, AUD-646, AUD-906, AUD-918.
+
+
+### Additional timer-event callers (AUD-921)
+
+The same `UPDATE Programacao SET Situacao = ? WHERE Data = ?` binder is called from `tmrIniSorteio_Timer` with raw status values 2 (`Data=var_38`) and 3 (`Data=Me+0x4C`). These are distinct from the cancellation caller's status 6. No business enum meanings are assigned. See AUD-921.
+
+
+### Timer Qt gate refinement (AUD-921)
+
+In `tmrIniSorteio_Timer`, the due-time branch obtains `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`) and compares it with 2. `Qt>=2` takes the `Situacao=3` / `tmrSorteio.Enabled=True` path; `Qt<2` calls `AtuInfoRodada` and then follows the `Fl_Interrompida=-1` / `Situacao=2` path. These timer-event values are distinct from the cancellation caller's `Situacao=6`.

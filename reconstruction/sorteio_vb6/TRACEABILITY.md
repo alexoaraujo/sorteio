@@ -433,3 +433,13 @@ No fluxo de `CancelarRodada`, slot `+0x7C8` em `004B0D86` aponta para `Proc_15_4
 ## AUD-920 - sp_AtuTempoRodada / sp_RestartaVendaRodada (2027-01-01)
 
 `docs/audits/AUD-920-SP-ATUTEMPORODADA-RESTARTAVENDARODADA-ADO-ABI-20270101.md` / CSV mapeiam os dois binders a `ID_Rodada` adInteger/Input/size 4/VT_I4: timer event -> `sp_AtuTempoRodada`; `IniciaRodada` condicional (`arg_C != 0`) -> `sp_RestartaVendaRodada`, seguido por `ProximaProgramacao`. T-SQL e efeitos de servidor permanecem desconhecidos.
+
+
+## AUD-921 - tmrIniSorteio_Timer schedule transitions (2027-01-01)
+
+`docs/audits/AUD-921-TMRINISORTEIO-TIMER-COUNTDOWN-SCHEDULE-STATE-20270101.md` / CSV mapeiam o countdown, ramo de sorteio n?o realizado (`Rodadas.Fl_Interrompida=-1`, `Programacao.Situacao=2`, `ProximaProgramacao`) e ramo de contagem regressiva (`Situacao=3`, `tmrSorteio.Enabled=True`, `sp_AtuTempoRodada`). Sem?ntica de 2/3 permanece aberta.
+
+
+### AUD-921 Qt gate refinement
+
+O ramo de tempo devido l? `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`). `Qt>=2` -> `Situacao=3` e `tmrSorteio.Enabled=True`; `Qt<2` -> `AtuInfoRodada`, mensagem de n?o realizado, `Fl_Interrompida=-1`, `Situacao=2` e `ProximaProgramacao`. `DateDiff>=1` -> countdown + `sp_AtuTempoRodada`.

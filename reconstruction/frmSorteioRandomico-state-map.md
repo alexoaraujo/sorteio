@@ -124,3 +124,13 @@ Before `ProximaProgramacao` and `sp_InterrompeRodada`, `CancelarRodada` executes
 ## Timer / restart stored procedures (AUD-920)
 
 `tmrIniSorteio_Timer` calls `sp_AtuTempoRodada(ID_Rodada)`; `IniciaRodada` conditionally calls `sp_RestartaVendaRodada(ID_Rodada)` when `arg_C != 0`, then calls `ProximaProgramacao`. Both ADO binders use `ID_Rodada` adInteger/Input/size 4/VT_I4 from `Me+0x70`. Server-side effects remain unknown.
+
+
+## tmrIniSorteio_Timer schedule state machine (AUD-921)
+
+`tmrIniSorteio_Timer` compares seconds from global Date `[004DC284]` to `Me+0x44`. The `<1` path marks `Rodadas.Fl_Interrompida=-1`, updates `Programacao.Situacao=2`, and refreshes `ProximaProgramacao`; the other path displays the upcoming round, sets `Programacao.Situacao=3`, enables `tmrSorteio`, and calls `sp_AtuTempoRodada(ID_Rodada)`. Numeric status meanings remain unknown.
+
+
+### tmrIniSorteio_Timer Qt gate (AUD-921)
+
+When the scheduled time is due (`DateDiff<1`), the timer reads `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`). `Qt>=2` -> `Programacao.Situacao=3`, `tmrSorteio.Enabled=True`; `Qt<2` -> call `AtuInfoRodada`, show not-realized message, set `Rodadas.Fl_Interrompida=-1` and `Programacao.Situacao=2`, refresh `ProximaProgramacao`. When `DateDiff>=1`, it shows the countdown and calls `sp_AtuTempoRodada`.

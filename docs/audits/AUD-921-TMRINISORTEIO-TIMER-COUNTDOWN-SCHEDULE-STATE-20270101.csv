@@ -1,0 +1,20 @@
+va,procedure,operation,value_or_member,recovered_contract,evidence
+004B8CFB-004B8D23,tmrIniSorteio_Timer,Timer entry,getter +0x308; put_Enabled(0),disable event timer; Timer IID/slot +0x5C,native source + AUD-727
+004B8D74-004B8D7F,tmrIniSorteio_Timer,guard,[Me+0x36],zero -> early exit; semantic name unknown,native source
+004B8D8B-004B8DD0,tmrIniSorteio_Timer,DateDiff seconds,global [004DC284] to Me+0x44,remaining-seconds calculation -> var_2C,native source
+004B8F64-004B8FA8,tmrIniSorteio_Timer,compare DateDiff < 1,conditional branch,true -> due-time path; false -> 004B9946 countdown path,native source
+004B8FAE-004B9035,tmrIniSorteio_Timer,date rollover,Me+0x44 -> Me+0x4C; add 30 seconds,due-time path,native source
+004B9040,tmrIniSorteio_Timer,query player count,Proc_14_7_4A8C20 / rsQtJogadorRodada,SELECT Count(Distinct Cd_Jogador) as Qt From Cartelas Where Not Cd_Jogador is Null,native source + AUD-315
+004B9153-004B91FC,tmrIniSorteio_Timer,read Qt and compare <2,"Fields.Item(""Qt"").Value",Qt>=2 -> branch 004B95C6; Qt<2 -> AtuInfoRodada path,native source
+004B9212-004B923C,tmrIniSorteio_Timer,AtuInfoRodada call,form slot +0x714 -> target 004D4E40,only Qt<2; HRESULT check is error handling,native source + AUD-726
+004B9264-004B9337,tmrIniSorteio_Timer,lblQtArmado.Caption,O sorteio previsto para ... n?o foi realizado.,getter +0x310 ID6; Label.put_Caption +0x54; Qt<2 path,native source + AUD-898/AUD-900
+004B93E0,tmrIniSorteio_Timer,Timer re-enable,getter +0x308; put_Enabled(-1),Qt<2 interruption path,native source + AUD-727
+004B948F-004B94CE,tmrIniSorteio_Timer,inline SQL + Connection.Execute,UPDATE Rodadas SET Fl_Interrompida=-1 WHERE ID_Rodada={Me+0x70},Qt<2 path; SQL concatenation; Connection vtable +0x40,native source
+004B9540-004B9558,tmrIniSorteio_Timer,Programacao update,Situacao=2; Data=var_38,Qt<2 path; Proc_11_4_4A3230,native source + AUD-919
+004B956D,tmrIniSorteio_Timer,form slot +0x7C8,target 004D6DA0,Qt<2 path; ProximaProgramacao alias candidate,native source + AUD-726/AUD-906
+004B959A / 004B95BB,tmrIniSorteio_Timer,form slots +0x75C / +0x768,conditional second call,Qt<2 path; contracts unresolved,native source
+004B95C6-004B97F0,tmrIniSorteio_Timer,Qt>=2 branch,Programacao.Situacao=3; tmrSorteio.Enabled=True,AtuInfoRodada is skipped,native source + AUD-919/AUD-727
+004B984A-004B9A5E,tmrIniSorteio_Timer,lblRodada.Caption,Rodada N? {Me+0x74} - {time} p/o in?cio do sorteio,Qt>=2 path; getter +0x390 ID38; Label.put_Caption +0x54,native source + AUD-899/AUD-900
+004B9946-004B9A5E,tmrIniSorteio_Timer,countdown label,Rodada N? {Me+0x74} - {time} p/o in?cio do sorteio,DateDiff>=1 path; getter +0x390; Label.put_Caption +0x54,native source + AUD-899/AUD-900
+004B9AE4,tmrIniSorteio_Timer,ADO binder call,sp_AtuTempoRodada; ID_Rodada=Me+0x70,DateDiff>=1 path; Proc_11_14_4AB930,native source + AUD-920
+004B9B21,tmrIniSorteio_Timer,Timer exit,getter +0x308; put_Enabled(-1),DateDiff>=1 path re-enables event timer,native source + AUD-727
