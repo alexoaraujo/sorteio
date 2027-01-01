@@ -24,3 +24,20 @@ Para a restauração, correlaciona:
 
 ## Limitações
 A correlação é sintática e limitada à janela de disassembly. Não identifica o valor constante empilhado como handler, não nomeia estrutura ou rotina, não prova semântica de exceção em runtime e não faz análise completa de fluxo de controle, aliases ou caminhos.
+
+## Resultado nativo — execução integrada
+
+- Workflow run: 53093988171 (completed/success).
+- Commit validado: a13e8a318c8fc66eae8dde385a0289e06174ba81.
+- Artefato: 18382919592.
+- Inventário: 56 instruções; setup e restauração correlacionados.
+- Setup observado:
+  - 004DA96B: `mov eax,fs:0x0`
+  - 004DA971: `push eax`
+  - 004DA972: `mov DWORD PTR fs:0x0,esp`
+- Restauração observada:
+  - 004DA9D4: `mov ecx,DWORD PTR [ebp-0x14]`
+  - 004DA9D7 e 004DA9D8: `pop edi`, `pop esi` (preservam ECX).
+  - 004DA9D9: `mov DWORD PTR fs:0x0,ecx`
+
+O relatório confirmou `setup_sequence_found=true`, `restore_sequence_found=true` e `complete_correlated_sequence=true`. Isso sustenta uma sequência de salvamento/instalação/restauração do valor de FS:0 no trecho analisado, sem identificar o valor constante empilhado como handler nem inferir semântica de runtime.
