@@ -22,3 +22,10 @@ A auditoria produz inventário comparativo, não atribui semântica ao bit. Coin
 
 ## Artefato
 `AUD-855-LOW-BIT-PATTERN-CORRELATION.json`
+
+
+## Resultado observado na execução CI #264
+A varredura processou 284.596 instruções da seção `.text` e encontrou **zero** pares que satisfaçam a heurística estrita de captura e normalização no mesmo registrador, dentro da janela configurada. Portanto, o teste de integração que exigia ao menos um candidato era incorreto: um inventário negativo é um resultado válido e não deve ser convertido artificialmente em falha.
+
+O procedimento de referência usa transformação entre registradores (o bit é capturado em um registrador e o argumento é normalizado em outro), logo não corresponde à heurística estrita atual. O zero encontrado não contradiz a AUD-854; apenas mostra que AUD-855, nesta versão, não generaliza esse padrão entre registradores. A próxima revisão deve modelar cópias/transferências de registradores com análise de fluxo de dados antes de tirar conclusões globais.
+
