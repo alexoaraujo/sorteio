@@ -62,3 +62,8 @@ The timer event computes seconds from global Date `[004DC284]` to `Me+0x44`. Its
 ### tmrIniSorteio_Timer Qt gate correction (AUD-921)
 
 When `DateDiff < 1`, the event reads `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`) and compares it with 2. `Qt>=2` skips `AtuInfoRodada`, sets `Programacao.Situacao=3`, and enables `tmrSorteio`; `Qt<2` calls `AtuInfoRodada`, displays the not-realized message, sets `Rodadas.Fl_Interrompida=-1` and `Programacao.Situacao=2`, then refreshes `ProximaProgramacao`. The separate `DateDiff>=1` branch displays the countdown and calls `sp_AtuTempoRodada`. See AUD-921.
+
+
+### AtuInfoRodada / VerValoresVenda UI data flow (AUD-922)
+
+On the timer's `Qt<2` branch, `AtuInfoRodada` loads round ID/code/type from the Recordset into form offsets `+0x70/+0x74/+0x78`, updates `lblRodada` and `lblTipoRodada`, and invokes `VerValoresVenda` (target `004BF5E0`, alias candidate). The renderer maps `Vl_Cartela`, `Vl_Linha`, `Vl_Bingo`, `Vl_Acumulado`, `Vl_SuperBingo`, `Qt_BolaMaxima`, `CartelaInicial`, `CartelaFinal`, `QtCartelas`, and `QtJogadores` to their labels. Monetary values use `R$ ` / `#0.00`. See AUD-922.

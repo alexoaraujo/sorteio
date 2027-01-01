@@ -98,3 +98,8 @@ Numeric `Situacao` values 2 and 3 are raw values only; their business meanings a
 - `Nova pasta/frmSorteioRandomico.frm` `tmrIniSorteio_Timer`, `004B8CFB`-`004B9B6B`.
 - `Nova pasta/qryBINGO.bas` `Proc_14_7_4A8C20`.
 - AUD-315, AUD-325, AUD-727, AUD-726, AUD-899, AUD-906, AUD-919, AUD-920.
+
+
+### AtuInfoRodada body refinement (AUD-922)
+
+The `AtuInfoRodada` call on the `Qt<2` path reads `ID_Rodada`, `Cd_Rodada`, and `TipoRodada` into form offsets `+0x70/+0x74/+0x78`, updates `lblRodada` and `lblTipoRodada`, and invokes slot `+0x76C` to target `004BF5E0` (`VerValoresVenda` alias candidate). That renderer maps ten Recordset fields to the monetary/count labels. See AUD-922.

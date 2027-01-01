@@ -1,0 +1,21 @@
+va,procedure,operation,value_or_format,recovered_mapping,evidence
+004D50E2-004D51xx,AtuInfoRodada,"Fields.Item(""ID_Rodada"").Value",I4 -> Me+0x70,form round ID field,native source
+004D5266-004D53xx,AtuInfoRodada,"Fields.Item(""Cd_Rodada"").Value",I4 -> Me+0x74,displayed round code/number,native source
+004D53EB-004D54EC,AtuInfoRodada,"Fields.Item(""TipoRodada"").Value",I4 -> Me+0x78,passed to helper 004872C0,native source
+004D556F-004D562C,AtuInfoRodada,"Fields.Item(""Vl_Linha"").Value",Variant local var_30,no explicit transfer to VerValoresVenda proven,native source
+004D569F-004D575C,AtuInfoRodada,"Fields.Item(""Vl_Bingo"").Value",Variant local var_40,no explicit transfer to VerValoresVenda proven,native source
+004D5791-004D5822,AtuInfoRodada,lblRodada.Caption,"""Rodada N? "" + CStr(Me+0x74)",getter +0x390; Label.put_Caption +0x54,native source + AUD-899/AUD-900
+004D58B6-004D58D6,AtuInfoRodada,lblTipoRodada.Caption,helper 004872C0(Me+0x78),getter +0x394; Label.put_Caption +0x54,native source + AUD-899/AUD-900
+004D59B0-004D5BDA,AtuInfoRodada,Caption length / layout,BSTR length >20; slots +0x7C/+0x8C,raw values only; no layout intent inferred,native source + AUD-900
+004D5C12,AtuInfoRodada,form slot +0x76C,target 004BF5E0,VerValoresVenda alias candidate,native source + AUD-726
+004C0F9E-004C0FAC,VerValoresVenda,error-context strings,VerValoresVenda / frmSorteioRandomico,supports method alias; not name-match proof,native BSTR refs
+004BF94D-004BFA95,VerValoresVenda,Vl_Cartela -> lblVl_Cartela,R$ + #0.00,getter +0x340 / ID18,native source + AUD-899
+004BFB71-004BFCB9,VerValoresVenda,Vl_Linha -> lblVl_Linha,R$ + #0.00,getter +0x348 / ID20,native source + AUD-899
+004BFD95-004BFEDD,VerValoresVenda,Vl_Bingo -> lblVl_Bingo,R$ + #0.00,getter +0x350 / ID22,native source + AUD-899
+004BFFB9-004C0101,VerValoresVenda,Vl_Acumulado -> lblVl_Acumulado,R$ + #0.00,getter +0x368 / ID28,native source + AUD-899
+004C01DD-004C0325,VerValoresVenda,Vl_SuperBingo -> lblVl_SuperBingo,R$ + #0.00,getter +0x360 / ID26,native source + AUD-899
+004C0421-004C052E,VerValoresVenda,Qt_BolaMaxima -> lblQt_BolaMaxima,__vbaStrVarMove; no currency prefix,getter +0x358 / ID24,native source + AUD-899
+004C0878-004C097E,VerValoresVenda,CartelaInicial -> lblCartelaIni,helper 004ADD10 formatting,getter +0x37C / ID33,native source + AUD-899
+004C0A52-004C0B58,VerValoresVenda,CartelaFinal -> lblCartelaFim,helper 004ADD10 formatting,getter +0x380 / ID34,native source + AUD-899
+004C0C2C-004C0D32,VerValoresVenda,QtCartelas -> lblQtCartelas,helper 004ADD10 formatting,getter +0x384 / ID35,native source + AUD-899
+004C0E06-004C0F0C,VerValoresVenda,QtJogadores -> lblQtJogador,helper 004ADD10 formatting,getter +0x36C / ID29,native source + AUD-899

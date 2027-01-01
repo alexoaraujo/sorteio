@@ -443,3 +443,8 @@ No fluxo de `CancelarRodada`, slot `+0x7C8` em `004B0D86` aponta para `Proc_15_4
 ### AUD-921 Qt gate refinement
 
 O ramo de tempo devido l? `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`). `Qt>=2` -> `Situacao=3` e `tmrSorteio.Enabled=True`; `Qt<2` -> `AtuInfoRodada`, mensagem de n?o realizado, `Fl_Interrompida=-1`, `Situacao=2` e `ProximaProgramacao`. `DateDiff>=1` -> countdown + `sp_AtuTempoRodada`.
+
+
+## AUD-922 - AtuInfoRodada / VerValoresVenda (2027-01-01)
+
+`docs/audits/AUD-922-ATUINFO-VERVALORESVENDA-RECORDSET-UI-MAP-20270101.md` / CSV registram o mapeamento de `ID_Rodada`, `Cd_Rodada`, `TipoRodada` e dez campos de venda/contagem para labels do formul?rio, incluindo formata??o monet?ria `R$ ` / `#0.00`. `VerValoresVenda` permanece alias candidato por diverg?ncia no MethodLinks, apoiado pelos BSTRs de contexto.

@@ -134,3 +134,8 @@ Before `ProximaProgramacao` and `sp_InterrompeRodada`, `CancelarRodada` executes
 ### tmrIniSorteio_Timer Qt gate (AUD-921)
 
 When the scheduled time is due (`DateDiff<1`), the timer reads `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`). `Qt>=2` -> `Programacao.Situacao=3`, `tmrSorteio.Enabled=True`; `Qt<2` -> call `AtuInfoRodada`, show not-realized message, set `Rodadas.Fl_Interrompida=-1` and `Programacao.Situacao=2`, refresh `ProximaProgramacao`. When `DateDiff>=1`, it shows the countdown and calls `sp_AtuTempoRodada`.
+
+
+## AtuInfoRodada / VerValoresVenda (AUD-922)
+
+`AtuInfoRodada` loads `ID_Rodada`, `Cd_Rodada`, and `TipoRodada` into `Me+0x70/+0x74/+0x78`, updates `lblRodada`/`lblTipoRodada`, and calls the `VerValoresVenda` target. The renderer maps five monetary fields and five count/range fields to the corresponding labels; monetary formatting uses `R$ ` and `#0.00`.
