@@ -87,3 +87,11 @@ No runtime behavior, SQL execution, database persistence or ActiveX compatibilit
 5. frmOcorrencias reads occurrence rows and left-joins CadOcor to display DescOcor, filtering by Cd_Jogador and sorting newest date first.
 
 This is a source/schema-supported reconstruction of the data path. It does not prove that the generic COM calls executed, that any write was committed, or that the two list forms invoke the creation forms in the presumed order.
+
+## Control-level mapping from GTMask32 TypeLib
+
+- frmNovaOcorPadrao.cmdOK_Click reads txtCodigo.Text (DISPID -517) and assigns the result to the data object's Cd_Ocor property.
+- It obtains txtDescricao through form accessor +0x314 and assigns a value from that control to descricao; the exact default-property coercion remains unresolved.
+- It obtains cboTipoOcor through form accessor +0x30C, reads DISPID 0x2E, and assigns that value to TipoOcor. The SSOleDBCombo member name is not yet known.
+- The data object is called at vtable offset +0xAC after the field assignments; this is a persistence candidate, not a proven Save/Update method.
+- txtDescricao_Change reads the GTMaskText Text property, checks for a non-empty BSTR, and late-sets a Boolean-like property on the object returned by form accessor +0x318. The target remains unresolved.

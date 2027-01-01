@@ -99,3 +99,14 @@ Durable generated inventories:
 The CI workflow regenerates both inventories from the restored SLTG payload and compares CSV rows and JSON structure with committed evidence, ignoring platform line-ending differences. Five focused unit tests cover counts, member names/DISPIDs, event contracts, selected property types including the `DataSource` to `IRowCursor` reference, dispatch vtable markers, raw parameter flags and payload integrity. `PARAMFLAG_NONE` is retained as a raw COM flag; it is not reinterpreted as an IN/OUT direction.
 
 References for the binary structure interpretation: Wine 11.0 `dlls/oleaut32/typelib.c` (SLTG function/variable/type parsing), `dlls/oleaut32/typelib.h` and `tools/widl/write_sltg.c`.
+
+## Source-to-TypeLib member correlation in frmNovaOcorPadrao
+
+- In txtDescricao_UnknownEvent_13 (VA 0063A370), the form object accessor at +0x314 is called with DISPID -517. The returned control object is then passed to __vbaLateIdCallLd and its BSTR length is tested by __vbaLenBstr. TypeLib maps DISPID -517 to _DMask.Text.
+- The literal txtDescricao_Change in the same handler maps to _DMaskEvents.Change, DISPID 2, no parameters.
+- The +0x314 and +0x318 calls are methods on the VB6 form object used to retrieve control objects; they are not GTMaskText vtable slots. All GTMask dispatch/event function records have raw vtblpos 0xffff.
+- In cmdOK_Click (VA 00638040), the form accessor at +0x310 is used with DISPID -517 to read txtCodigo.Text; the resulting value is assigned to the data object's Cd_Ocor property through a late-bound property setter at +0x100.
+- The form accessor at +0x314 retrieves the txtDescricao control object; the data object's descricao property is then assigned through the same late-bound setter. The exact coercion/default-property sequence is not fully decoded, although the same control's Text property is explicitly read and cleared elsewhere in this handler.
+- The accessor at +0x30C retrieves cboTipoOcor; DISPID 0x2E (46) is read and assigned to the data object's TipoOcor property. The SSOleDBCombo TypeLib has not yet been reconciled, so the semantic name of DISPID 46 remains unresolved.
+- After these assignments, the data object receives an indirect call at vtable offset +0xAC with HRESULT checking. Its method name and persistence semantics remain unknown. The handler later clears txtCodigo.Text and txtDescricao.Text using DISPID -517.
+- The txtDescricao_Change handler also calls form accessor +0x318 and late-sets a Boolean-like value on the returned object. The target control/property is not identified; do not assume it is cmdOK.Enabled.
