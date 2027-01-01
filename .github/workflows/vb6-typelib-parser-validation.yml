@@ -1,4 +1,4 @@
-﻿name: VB6 TypeLib parser validation
+name: VB6 TypeLib parser validation
 # AUD-827/AUD-865: runtime helper ABI, stack cleanup, and bounded FS restore branch/exit regression gates.
 
 on:
@@ -1689,4 +1689,3 @@ jobs:
             ${{ runner.temp }}/vb6-native-source-evidence/
           if-no-files-found: warn
           retention-days: 30
-
