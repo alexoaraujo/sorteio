@@ -55,7 +55,7 @@ def correlate(listing_text: str, inventory: dict):
             "object_name":p["object_name"] if p and status=="ASSIGNED_BY_LISTING_ENTRY_INTERVAL" else "",
             "procedure_name":p["procedure_name"] if p and status=="ASSIGNED_BY_LISTING_ENTRY_INTERVAL" else "",
             "procedure_start_va":p["start_va_hex"] if p else "",
-            "next_procedure_start_va":p["next_start_va"] and f"{p['next_start_va']:08X}" or "",
+            "next_procedure_start_va":(p["next_start_va"] and f"{p['next_start_va']:08X}") if p else "",
             "listing_line":p["listing_line"] if p else "",
             "correlation_status":status,
             "identity_caveat":"Address-interval association only; does not identify the vtable interface or member."
