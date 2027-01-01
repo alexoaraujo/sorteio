@@ -347,12 +347,12 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 
 ## AUD-904 - FinalizarRodada ADO, pause, and next-round scheduling (2027-01-01)
 
-`docs/audits/AUD-904-FINALIZARRODADA-ADO-PAUSE-SCHEDULE-FLOW-20270101.md` / CSV document the `FimRodada` dispatch (`+0x7B0` -> `Proc_15_40_4D1D50`), final-state UI, `sp_FinalizaRodada(ID_Rodada)` binder, `Recordset15` winner query, per-winner `Jogador.Premios` update, optional `Rodada_EmailGanhador` queue, pause lookup/message, and conditional `Dt_Servidor` -> `VerHorarioSorteio` -> `IniciaRodada` path. The body of the server-side procedure, SMTP delivery, transaction/idempotence, `cmdCancelar` DISPID `0x8001000D` remains unresolved; `Me+0x6C` is identified as `Fl_Pausa` by the `cmdPause_Click` handler store at `004B21B5`. `lblQtArmado` (+310, ControlInfo ID 6) is now also named in AUD-903.
+`docs/audits/AUD-904-FINALIZARRODADA-ADO-PAUSE-SCHEDULE-FLOW-20270101.md` / CSV document the `FimRodada` dispatch (`+0x7B0` -> `Proc_15_40_4D1D50`), final-state UI, `sp_FinalizaRodada(ID_Rodada)` binder, `Recordset15` winner query, per-winner `Jogador.Premios` update, optional `Rodada_EmailGanhador` queue, pause lookup/message, and conditional `Dt_Servidor` -> `VerHorarioSorteio` -> `IniciaRodada` path. The body of the server-side procedure, SMTP delivery, transaction/idempotence, `cmdCancelar` form-accessor selector `0x8001000D` remains unresolved; `Me+0x6C` is identified as `Fl_Pausa` by the `cmdPause_Click` handler store at `004B21B5`. `lblQtArmado` (+310, ControlInfo ID 6) is now also named in AUD-903.
 
 
 ## AUD-905 - CancelarRodada Label/Timer/SSCommand crosswalk (2027-01-01)
 
-`docs/audits/AUD-905-CANCELARRODADA-LABEL-TIMER-CONTROL-SLOT-CROSSWALK-20270101.md` / CSV resolve os membros `_Label` usados por `Proc_15_18_4B0730` no controle `lblRodada` e o setter `tmrSorteio.Enabled=False`. O caminho confirmado chama `sp_InterrompeRodada` via `004AA570` (AUD-652), n?o `sp_CancelaRodada`; `ProximaProgramacao` ? chamado por slot `+0x7C8`/target `004D6DA0`. Os DISPID `0x8001000D` dos cinco `Threed.SSCommand` permanecem sem nome de propriedade.
+`docs/audits/AUD-905-CANCELARRODADA-LABEL-TIMER-CONTROL-SLOT-CROSSWALK-20270101.md` / CSV resolve os membros `_Label` usados por `Proc_15_18_4B0730` no controle `lblRodada` e o setter `tmrSorteio.Enabled=False`. O caminho confirmado chama `sp_InterrompeRodada` via `004AA570` (AUD-652), n?o `sp_CancelaRodada`; `ProximaProgramacao` ? chamado por slot `+0x7C8`/target `004D6DA0`. Os form-accessor selector `0x8001000D` dos cinco `Threed.SSCommand` permanecem sem nome de propriedade.
 
 
 ## AUD-906 - ProximaProgramacao / SSOleDBCombo TypeLib crosswalk (2027-01-01)
@@ -362,7 +362,7 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 
 ## AUD-907 - SSOleDBCombo late-bound DISPID crosswalk (2027-01-01)
 
-`docs/audits/AUD-907-SSOLEDBCOMBO-LATEBOUND-DISPID-CROSSWALK-ALL-FORMS-20270101.md` / CSV cruzam 27 chamadas tardias com a TypeLib `_DSSDBCombo`: 24 membros confirmados (`DataSourceList`, `Bookmark`, `Value`, `Text`, `DroppedDown`) e tr?s DISPIDs `0x8001000D` ainda sem nome. O crosswalk cobre `cboTipoRodada`, `cboTipoSerie` e `cboProgramacao`; a associa??o do receiver permanece est?tica, n?o runtime.
+`docs/audits/AUD-907-SSOLEDBCOMBO-LATEBOUND-form-accessor selector-CROSSWALK-ALL-FORMS-20270101.md` / CSV cruzam 27 chamadas tardias com a TypeLib `_DSSDBCombo`: 24 membros confirmados (`DataSourceList`, `Bookmark`, `Value`, `Text`, `DroppedDown`) e tr?s seletores de accessor `0x8001000D` ainda sem propriedade identificada. O crosswalk cobre `cboTipoRodada`, `cboTipoSerie` e `cboProgramacao`; a associa??o do receiver permanece est?tica, n?o runtime.
 
 
 ## AUD-908 - Cartela15 MethodLinks/COM offset disambiguation (2027-01-01)
@@ -383,3 +383,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-911 - Cartela15 TypeLib callsite coverage (2027-01-01)
 
 `docs/audits/AUD-911-CARTELA15-TYPELIB-MEMBER-CALLSITE-COVERAGE-20270101.md` / CSV cruzam os 20 membros da TypeLib `_ctrlCartela15` com os callsites encontrados: somente `Inicializa` (`004BDD1D`, argc 0; seis opcionais omitidos) e `NumerosCartela` (`004D3C87`, argc 3) t?m chamadas diretas no corpus de forms/m?dulos examinado. `TrocaCores`, `Sorteado` e propriedades de cor n?o t?m callsite literal nesse corpus. DISPIDs `0x68030000..02` aparecem em `Painel`, com interface distinta.
+
+
+## AUD-912 - 0x8001000D form-accessor selector (2027-01-01)
+
+`docs/audits/AUD-912-8001000D-FORM-ACCESSOR-SELECTOR-CLASSIFICATION-20270101.md` / CSV corrigem a interpreta??o do imediato `0x8001000D`: ele ? passado ao accessor do formul?rio antes de `__vbaObjSet`/`__vbaLateIdSt`, n?o um form-accessor selector direto da propriedade tardia. S?o 54 ocorr?ncias em seis tipos de controle; nenhum TypeLib examinado cont?m membro com esse ID. O nome da propriedade continua sem resolu??o. AUD-904, AUD-905 e AUD-907 foram corrigidas.

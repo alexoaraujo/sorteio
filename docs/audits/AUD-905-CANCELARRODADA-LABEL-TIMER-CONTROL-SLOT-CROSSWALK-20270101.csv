@@ -1,4 +1,4 @@
-call_va,procedure_or_caller,receiver_or_control,slot_or_target,member_or_helper,arguments_or_state,evidence_status
+﻿call_va,procedure_or_caller,receiver_or_control,slot_or_target,member_or_helper,arguments_or_state,evidence_status
 004B0420,cmdCancelar_UnknownEvent_9,form receiver,+0x724 -> 004B0730,Proc_15_18_4B0730,"extra arguments 10, 1",native callsite; event name remains work label
 004B078F,Proc_15_18_4B0730,arg_C,rtcIsMissing,optional Variant check,missing path prepares Boolean True,native helper call
 004B086C,Proc_15_18_4B0730,VB runtime,rtcMsgBox,confirmation dialog,title Sorteio Rand?mico; text Confirma Interrup??o da rodada ?,literal strings + native call
@@ -22,13 +22,13 @@ call_va,procedure_or_caller,receiver_or_control,slot_or_target,member_or_helper,
 004B0DB9,Proc_15_18_4B0730,form field +0x36,raw field write,unnamed field,WORD 0,raw native store; no semantic name
 004B0DC9,Proc_15_18_4B0730,form field +0x38,raw field write,unnamed field,WORD 0,raw native store; no semantic name
 004B0E27,Proc_15_18_4B0730,cmdCancelar (ID 50),form getter +0x3C0,get Threed.SSCommand,ControlInfo ID 50,ControlInfo + native call
-004B0E39,Proc_15_18_4B0730,cmdCancelar object,DISPID 0x8001000D,__vbaLateIdSt,Boolean False; property name unresolved,direct late-bound call
+004B0E39,Proc_15_18_4B0730,cmdCancelar object,accessor selector 0x8001000D,__vbaLateIdSt,Boolean False; property name unresolved,direct late-bound call
 004B0EA0,Proc_15_18_4B0730,cmdVerVenda (ID 48),form getter +0x3B8,get Threed.SSCommand,ControlInfo ID 48,ControlInfo + native call
-004B0EB2,Proc_15_18_4B0730,cmdVerVenda object,DISPID 0x8001000D,__vbaLateIdSt,Boolean False; property name unresolved,direct late-bound call
+004B0EB2,Proc_15_18_4B0730,cmdVerVenda object,accessor selector 0x8001000D,__vbaLateIdSt,Boolean False; property name unresolved,direct late-bound call
 004B0F19,Proc_15_18_4B0730,cmdPlay (ID 47),form getter +0x3B4,get Threed.SSCommand,ControlInfo ID 47,ControlInfo + native call
-004B0F2B,Proc_15_18_4B0730,cmdPlay object,DISPID 0x8001000D,__vbaLateIdSt,Boolean True; property name unresolved,direct late-bound call
+004B0F2B,Proc_15_18_4B0730,cmdPlay object,accessor selector 0x8001000D,__vbaLateIdSt,Boolean True; property name unresolved,direct late-bound call
 004B0F92,Proc_15_18_4B0730,cmdPause (ID 46),form getter +0x3B0,get Threed.SSCommand,ControlInfo ID 46,ControlInfo + native call
-004B0FA4,Proc_15_18_4B0730,cmdPause object,DISPID 0x8001000D,__vbaLateIdSt,Boolean False; property name unresolved,direct late-bound call
+004B0FA4,Proc_15_18_4B0730,cmdPause object,accessor selector 0x8001000D,__vbaLateIdSt,Boolean False; property name unresolved,direct late-bound call
 004B100B,Proc_15_18_4B0730,cmdProgramacao (ID 52),form getter +0x3C8,get Threed.SSCommand,ControlInfo ID 52,ControlInfo + native call
-004B101D,Proc_15_18_4B0730,cmdProgramacao object,DISPID 0x8001000D,__vbaLateIdSt,Boolean True; property name unresolved,direct late-bound call
+004B101D,Proc_15_18_4B0730,cmdProgramacao object,accessor selector 0x8001000D,__vbaLateIdSt,Boolean True; property name unresolved,direct late-bound call
 004B6F90,Form_Unload,form receiver,+0x724 -> 004B0730,Proc_15_18_4B0730,additional argument 11; path distinct from button caller,native callsite; do not infer same interaction

@@ -40,7 +40,7 @@ The client path therefore reaches `sp_InterrompeRodada`, not `sp_CancelaRodada`.
 
 ## 4. Command controls: known receivers, unknown dispatch member
 
-The procedure obtains five `Threed.SSCommand` controls and calls `__vbaLateIdSt` with DISPID `0x8001000D`. Their ControlInfo identities and raw Boolean values are:
+The procedure obtains five `Threed.SSCommand` controls and passes selector `0x8001000D` to each form accessor, then calls `__vbaLateIdSt` on the returned wrapper. Their ControlInfo identities and raw Boolean values are:
 
 | VA getter | Control / ID | Getter candidate | LateIdSt VA | Raw Boolean |
 |---|---|---:|---|---|
@@ -50,7 +50,7 @@ The procedure obtains five `Threed.SSCommand` controls and calls `__vbaLateIdSt`
 | `004B0F92` | `cmdPause` / 46 | `+0x3B0` | `004B0FA4` | False |
 | `004B100B` | `cmdProgramacao` / 52 | `+0x3C8` | `004B101D` | True |
 
-The dispatch property name is unresolved for all five controls. Do not rename DISPID `0x8001000D` to `Enabled`, `Visible`, or another property without an exact TypeLib/IID mapping. The Boolean values are recorded as raw arguments only.
+The dispatch property name is unresolved for all five controls. Do not assign a property name to selector `0x8001000D` (such as `Enabled` or `Visible`) without an exact TypeLib/IID mapping. The Boolean values are recorded as raw arguments only.
 
 ## 5. Corrected interpretation and limits
 

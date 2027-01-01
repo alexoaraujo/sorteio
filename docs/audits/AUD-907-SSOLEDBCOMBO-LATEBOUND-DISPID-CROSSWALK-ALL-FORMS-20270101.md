@@ -6,7 +6,7 @@ Default dispatch interface: `_DSSDBCombo`, IID `4A4AA698-3E6F-11D2-822F-00104B9E
 
 ## 1. Result
 
-The static `COM_LATEID_CORRELACAO_V2.csv` inventory contains **27** rows associated with `SSDataWidgets_B_OLEDB.SSOleDBCombo` / `_DSSDBCombo` across `frmProgramacao` and `frmSorteioRandomico`. Comparing each pushed DISPID against the current tracked OCX's parsed `_DSSDBCombo` VARDESC inventory resolves **24 of 27** property names and types. The remaining **3** rows use `DISPID 0x8001000D`, which has no matching `_DSSDBCombo` VARDESC and remains unresolved.
+The static `COM_LATEID_CORRELACAO_V2.csv` inventory contains **27** rows associated with `SSDataWidgets_B_OLEDB.SSOleDBCombo` / `_DSSDBCombo` across `frmProgramacao` and `frmSorteioRandomico`. Comparing each pushed member selector against the current tracked OCX's parsed `_DSSDBCombo` VARDESC inventory resolves **24 of 27** property names and types. The remaining **3** rows use form-accessor selector `0x8001000D`. It is passed before the accessor call, not as a standalone DISPID to `__vbaLateIdSt`; no matching `_DSSDBCombo` TypeLib member exists, and the exact property remains unresolved (AUD-912).
 
 Counts by TypeLib member:
 
@@ -14,7 +14,7 @@ Counts by TypeLib member:
 - `DataSourceList`: 3
 - `DroppedDown`: 2
 - `Text`: 5
-- `UNRESOLVED_0x8001000D`: 3
+- `UNRESOLVED_SELECTOR_0x8001000D`: 3
 - `Value`: 11
 
 Counts by form:
@@ -51,15 +51,15 @@ The crosswalk uses the ControlInfo name/type, the computed getter-slot candidate
 
 The confirmed `DroppedDown` calls are `00490C5E` (`cboTipoRodada`) and `004B017E` (`cboProgramacao`). The `Value` calls in `frmProgramacao` are mapped to the `VARIANT` property; the `DataSourceList`, `Bookmark`, `Value` and `Text` calls in `frmSorteioRandomico` are likewise mapped to their exact TypeLib members.
 
-## 5. Unresolved DISPID 0x8001000D
+## 5. Unresolved form-accessor selector 0x8001000D
 
-Three rows remain outside the `_DSSDBCombo` VARDESC map:
+Three selector uses remain unmatched to the `_DSSDBCombo` TypeLib:
 
 - `frmProgramacao.Proc_10_17_49E0A0`, `cboTipoSerie` (accessor `0049E50F`).
 - `frmProgramacao.Proc_10_17_49E0A0`, `cboTipoRodada` (accessor `0049E5DB`).
 - `frmSorteioRandomico.Proc_15_19_4BA3C0`, `cboProgramacao` (accessor `004BBFAE`).
 
-Do not infer `Enabled`, `Visible`, or another member from the Boolean payload. `0x8001000D` may be an inherited/control-extender dispatch route or another interface; this audit does not identify it.
+Do not infer `Enabled`, `Visible`, or another member from the Boolean payload. The selector may belong to a shared extender/accessor route, but this is not proven. Its use is analyzed across 54 calls in AUD-912; this audit does not identify the property name.
 
 ## 6. Reproducibility and limits
 

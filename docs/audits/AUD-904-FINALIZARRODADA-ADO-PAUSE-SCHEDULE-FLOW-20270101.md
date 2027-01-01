@@ -55,13 +55,13 @@ When the value is nonzero, the procedure reuses the form's prepared ADO Command 
 
 At `004D2CA4`, the procedure calls helper `00487650` (`RodadaEmPausa`) with `ID_Rodada` and ByRef outputs. The helper calls cached binder `rsPausa` at `004A25E0`, checks `Recordset15.EOF`, and reads `UsuPausa` and `Dt_Pausa` through the ADO Fields/Field interfaces. It returns false when no pause row exists; otherwise it returns true and supplies the user and date/time.
 
-When paused, the procedure calls form slot `+0x730` at `004D2CC4`, whose MethodLinks target is `004B2140` (alias candidate `cmdPause_Click`). The target handler writes `0xFFFF` to `Me+0x6C` (`Fl_Pausa`) at `004B21B5`, sets the `cmdPause` control false and `cmdPlay` true through DISPID `0x8001000D`, and sets `lblProxSorteio.Caption` to `Pr?x` before refreshing it. The dispatch property name remains unresolved. It then updates `lblQtArmado` (ControlInfo ID 6, `VB.Label`, getter `+0x310`) with a message beginning `Pausa das Rodadas efetuada por: `, followed by the pause user and formatted time/date (`hh:mm` and `dd/mm`). The final Caption setter is at `004D330D` (`_Label.put_Caption`, `+0x54`); `VB6._Label.Refresh` follows at `004D338D` (`+0x1C8`). The same `lblQtArmado` is the label identified in AUD-903 as the recipient of the `Qt_JogadoresParaBater`/`DescJogada` status during `SortearBola`.
+When paused, the procedure calls form slot `+0x730` at `004D2CC4`, whose MethodLinks target is `004B2140` (alias candidate `cmdPause_Click`). The target handler writes `0xFFFF` to `Me+0x6C` (`Fl_Pausa`) at `004B21B5`, sets the `cmdPause` control false and `cmdPlay` true through form-accessor selector `0x8001000D`, then `__vbaLateIdSt` on the returned wrapper, and sets `lblProxSorteio.Caption` to `Pr?x` before refreshing it. The dispatch property name remains unresolved. It then updates `lblQtArmado` (ControlInfo ID 6, `VB.Label`, getter `+0x310`) with a message beginning `Pausa das Rodadas efetuada por: `, followed by the pause user and formatted time/date (`hh:mm` and `dd/mm`). The final Caption setter is at `004D330D` (`_Label.put_Caption`, `+0x54`); `VB6._Label.Refresh` follows at `004D338D` (`+0x1C8`). The same `lblQtArmado` is the label identified in AUD-903 as the recipient of the `Qt_JogadoresParaBater`/`DescJogada` status during `SortearBola`.
 
 ## 5. Next-round scheduling
 
 The scheduling branch reads `Me+0x6C` (`Fl_Pausa`, identified by the handler store at `004B21B5`). When `Fl_Pausa` is zero, it calls `Dt_Servidor` helper `004A1DE0` (observed at `004D33FA` and `004D3444`) and compares the server time with the form date/time field `Me+0x44`. If the server time has passed the stored schedule, it updates `Me+0x44`, dispatches form slot `+0x7C4` at `004D345F` (MethodLinks target `004D64C0`, alias candidate `VerHorarioSorteio`), then dispatches slot `+0x75C` at `004D348C` (target `004BA3C0`, alias candidate `IniciaRodada`). If the output word at local `var_13C` is nonzero, the procedure obtains `tmrIniSorteio` (ControlInfo ID 4, getter `+0x308`) and sets Timer `Enabled=True` (`+0x5C`, `004D34D9`). This is a conditional next-round/start-timer path, not proof that every finalization immediately starts a new round.
 
-On the alternate `Fl_Pausa != 0` branch, the procedure obtains `cmdCancelar` (ControlInfo ID 50, `Threed.SSCommand`, getter `+0x3C0`) and performs a late-bound property put with DISPID `0x8001000D` and Boolean false (`004D358F`). The property name remains unresolved; it must not be labeled `Enabled` without a TypeLib/IID proof.
+On the alternate `Fl_Pausa != 0` branch, the procedure obtains `cmdCancelar` (ControlInfo ID 50, `Threed.SSCommand`, getter `+0x3C0`) and performs a late-bound property put with form-accessor selector `0x8001000D` and Boolean false (`004D358F`). The property name remains unresolved; it must not be labeled `Enabled` without a TypeLib/IID proof.
 
 ## 6. Confirmed ControlInfo mapping
 
@@ -82,7 +82,7 @@ The getter offsets are ControlInfo-derived candidates using `0x2F8 + 4*control_i
 - The `sp_FinalizaRodada` binder contract is identified; the original server-side T-SQL body, transaction boundaries, and idempotence are not established by this client flow.
 - The inline winner query has no explicit `Fl_Cancelada` filter. Do not infer how cancelled rounds are excluded elsewhere.
 - The email checkbox branch queues the round ID; no SMTP `Send` call is proven in this procedure.
-- `cmdCancelar` DISPID `0x8001000D` remains unnamed. `Fl_Pausa` is identified by the `cmdPause_Click` handler store at `004B21B5`.
+- `cmdCancelar` form-accessor selector `0x8001000D` remains unresolved. `Fl_Pausa` is identified by the `cmdPause_Click` handler store at `004B21B5`.
 - This is static x86/TypeLib reconstruction, not dynamic runtime equivalence or original VB6 source recovery. No original FRM/FRX or source module was created or modified.
 
 ## Sources

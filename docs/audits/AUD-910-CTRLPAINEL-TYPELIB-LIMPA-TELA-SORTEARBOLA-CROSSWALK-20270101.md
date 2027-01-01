@@ -76,3 +76,8 @@ The tracked `Sorteio/ctrlPainel.txt` points to an older `I:\hd antigo\...\ctrlPa
 - `Sorteio/ctrlPainel.ocx`, `tools/vb6_typelib_inventory.py`, `Sorteio/ctrlPainel.txt` (legacy reference only).
 - `Nova pasta/frmSorteioRandomico.frm`, VAs `004BDD51`, `004BDDA9`, `004BDDF3`, `004BDE3D`, `004BDE58`, `004D0BD9`, `004D0BEB`.
 - AUD-899, AUD-903, AUD-896, AUD-908, AUD-909.
+
+
+### Member-selector call protocol
+
+Call protocol note: each TypeLib member ID is pushed as a selector to the form accessor (`+0x3D0`) before `__vbaObjSet`; the subsequent late-id helper operates on the returned wrapper. The TypeLib match identifies the member; it does not mean the selector is passed directly to `__vbaLateIdSt`.

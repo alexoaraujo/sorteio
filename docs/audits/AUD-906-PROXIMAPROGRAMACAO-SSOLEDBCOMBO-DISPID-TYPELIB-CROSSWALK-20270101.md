@@ -71,3 +71,8 @@ AUD-781 records 913,066 bytes for Git blob `bd35688410c699c0b4c45def08c893efc27f
 - `Sorteio/ssdw3bo.ocx`, `tools/vb6_typelib_inventory.py`, `OBJECTINFO_CONTROLES_COMPLETO.csv`, `COM_LATEID_CORRELACAO_V2.csv`, `AUD-728-ACCESSOR-CALLSITES-306.csv`.
 - `D:\Ghidra_Loto\Nova pasta\frmSorteioRandomico.frm`, `Proc_15_46_4D6DA0`.
 - AUD-478, AUD-480, AUD-481, AUD-482, AUD-778, AUD-781, AUD-874 and AUD-728.
+
+
+### Member-selector call protocol
+
+The numeric member ID is pushed as a selector to the form accessor slot before `__vbaObjSet`; the late-id helper then operates on the returned property wrapper. It is not a standalone DISPID argument pushed directly to the helper.

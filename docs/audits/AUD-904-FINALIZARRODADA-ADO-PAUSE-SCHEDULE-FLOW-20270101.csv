@@ -1,7 +1,7 @@
-call_va,procedure,receiver_or_control,slot_or_target,member_or_helper,arguments_or_state,evidence_status
+﻿call_va,procedure,receiver_or_control,slot_or_target,member_or_helper,arguments_or_state,evidence_status
 004B21B5,cmdPause_Click target 004B2140,form arg_8 field +0x6C,field write,Fl_Pausa,WORD = 0xFFFF (-1 / True),direct native store; same form field read in FinalizarRodada
-004B2213,cmdPause_Click target 004B2140,cmdPause control (+0x3B0),DISPID 0x8001000D,late-bound property put,Boolean False; property name unresolved,direct callsite + ControlInfo/MethodLinks context
-004B227A,cmdPause_Click target 004B2140,cmdPlay control (+0x3B4),DISPID 0x8001000D,late-bound property put,Boolean True; property name unresolved,direct callsite + ControlInfo/MethodLinks context
+004B2213,cmdPause_Click target 004B2140,cmdPause control (+0x3B0),accessor selector 0x8001000D,late-bound property put,Boolean False; property name unresolved,direct callsite + ControlInfo/MethodLinks context
+004B227A,cmdPause_Click target 004B2140,cmdPlay control (+0x3B4),accessor selector 0x8001000D,late-bound property put,Boolean True; property name unresolved,direct callsite + ControlInfo/MethodLinks context
 004B22C4,cmdPause_Click target 004B2140,lblProxSorteio control (+0x31C),+0x54,VB6._Label.put_Caption,"""Pr?x""",direct literal + IID/slot
 004B2344,cmdPause_Click target 004B2140,lblProxSorteio control (+0x31C),+0x1C8,VB6._Label.Refresh,no arguments,VB6.OLB IID/slot
 004D17E5,Proc_15_38_4D0750,frmSorteioRandomico form receiver,+0x7B0 -> 004D1D50,Proc_15_40_4D1D50 (alias candidate FinalizarRodada),dispatch when FimRodada != 0,MethodLinks target + direct branch
@@ -48,4 +48,4 @@ call_va,procedure,receiver_or_control,slot_or_target,member_or_helper,arguments_
 004D34B1,Proc_15_40_4D1D50,tmrIniSorteio (ID 4),form getter +0x308,get VB.Timer,conditional on IniciaRodada output,ControlInfo + native call
 004D34D9,Proc_15_40_4D1D50,tmrIniSorteio object,+0x5C,VB.Timer Enabled setter,True / -1,Timer IID/slot
 004D357D,Proc_15_40_4D1D50,cmdCancelar (ID 50),form getter +0x3C0,get Threed.SSCommand,ControlInfo ID 50,ControlInfo + native call
-004D358F,Proc_15_40_4D1D50,cmdCancelar object,DISPID 0x8001000D,late-bound property put,Fl_Pausa!=0 branch; Boolean False; property name unresolved,late-bound callsite
+004D358F,Proc_15_40_4D1D50,cmdCancelar object,accessor selector 0x8001000D,late-bound property put,Fl_Pausa!=0 branch; Boolean False; property name unresolved,late-bound callsite

@@ -71,3 +71,8 @@ The vtable offset `+0x7A4` is independently used by the form MethodLinks entry (
 
 - `Sorteio/ctrlCartela15.ocx`, `tools/vb6_typelib_inventory.py`, all decompiled `Nova pasta/*.frm` and `*.bas` listings.
 - AUD-896, AUD-898, AUD-903, AUD-908, AUD-909, AUD-910.
+
+
+### Member-selector call protocol
+
+Call protocol note: the member selector is pushed before the form getter candidate `+0x39C`; the getter returns the object/wrapper later consumed by `__vbaLateIdCall`. The selector matches the TypeLib member ID but is not pushed as a standalone argument directly to the late-id helper.
