@@ -81,6 +81,9 @@ on:
       - 'tools/vb6_tagged_value_call_argument_audit.py'
       - 'tools/tests/test_vb6_tagged_value_call_argument_audit.py'
       - 'docs/audits/AUD-858-TAGGED-VALUE-CALL-ARGUMENT-20270101.md'
+      - 'tools/vb6_post_call_status_failure_audit.py'
+      - 'tools/tests/test_vb6_post_call_status_failure_audit.py'
+      - 'docs/audits/AUD-860-POST-CALL-STATUS-FAILURE-PATH-20270101.md'
       - 'tools/vb6_vtable_call_stack_frame_audit.py'
       - 'tools/tests/test_vb6_vtable_call_stack_frame_audit.py'
       - 'docs/audits/AUD-859-VTABLE-CALL-STACK-FRAME-CONTEXT-20270101.md'
@@ -142,6 +145,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_tag_bit_def_use_audit.py
           python -m py_compile tools/vb6_tagged_value_call_argument_audit.py
           python -m py_compile tools/tests/test_vb6_tagged_value_call_argument_audit.py
+          python -m py_compile tools/vb6_post_call_status_failure_audit.py
+          python -m py_compile tools/tests/test_vb6_post_call_status_failure_audit.py
           python -m py_compile tools/vb6_vtable_call_stack_frame_audit.py
           python -m py_compile tools/tests/test_vb6_vtable_call_stack_frame_audit.py
           python -m py_compile tools/tests/test_vb6_tag_bit_pattern_correlation.py
@@ -204,6 +209,9 @@ jobs:
 
       - name: Run focused AUD-858 tagged value call argument tests
         run: python -m unittest tools.tests.test_vb6_tagged_value_call_argument_audit -v
+
+      - name: Run focused AUD-860 post-call status failure-path tests
+        run: python -m unittest tools.tests.test_vb6_post_call_status_failure_audit -v
 
       - name: Run focused AUD-859 vtable call stack/frame context tests
         run: python -m unittest tools.tests.test_vb6_vtable_call_stack_frame_audit -v
@@ -1360,6 +1368,21 @@ jobs:
           assert report["candidate_count"] >= 0, report
           assert "not proof" in " ".join(report["limitations"]) or "does not reveal" in " ".join(report["limitations"])
           print("AUD-858 tagged-value candidates:", report["candidate_count"], "explicit push/call pairs:", report["explicit_push_call_pair_count"])
+          PY
+
+      - name: Generate AUD-860 post-call status and failure-path evidence
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_post_call_status_failure_audit.py \
+            --slot 0x2B8 --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-860-POST-CALL-STATUS-FAILURE-PATH.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-860-POST-CALL-STATUS-FAILURE-PATH.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "POST_CALL_STATUS_FAILURE_PATH_AUDIT_COMPLETED", report
+          assert report["instruction_count"] > 0, report
+          assert report["callsite_count"] >= 0, report
+          assert "not CFG" in " ".join(report["limitations"])
+          print("AUD-860 slot:", report["target_slot"], "callsites:", report["callsite_count"])
           PY
 
       - name: Generate AUD-859 bounded vtable call stack/frame context
