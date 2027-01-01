@@ -47,7 +47,7 @@ The update is executed through `Connection15.Execute` (IID `00000515-0000-0010-8
 
 ## 3. Optional email queue (not an SMTP send)
 
-The procedure obtains `chkEnviarEmail` (ControlInfo ID 45, `Threed.SSCheck`, candidate getter `+0x3AC`) and late-binds DISPID `0x2F` at `004D29C1`. This is a `Value` candidate based on the SSCheck interface evidence; the dispatch name is not independently certified at this callsite.
+The procedure obtains `chkEnviarEmail` (ControlInfo ID 45, `Threed.SSCheck`, getter candidate `+0x3AC`) and late-binds DISPID `0x2F` at `004D29C1`. AUD-930 parses the tracked `ssa3d30.ocx` TypeLib and identifies `ISSCheck.Value` at DISPID `0x2F` (IID `065E6FE0-1BF9-11D2-BAE8-00104B9E0792`). The call result is converted to I4 and normalized to zero/nonzero before the email-queue branch. This is strong static receiver/member correlation; runtime pointer identity is not proven. The property type is enum-like/user-defined; the TypeLib has `ssCBUnchecked`, `ssCBChecked`, and `ssCBGrayed`, but numeric assignments remain unresolved.
 
 When the value is nonzero, the procedure reuses the form's prepared ADO Command at `Me+0xB4`. Its command text is initialized in `Form_Load` as `INSERT INTO Rodada_EmailGanhador (ID_Rodada) VALUES(?)`. The procedure obtains `Parameters` (`Command15 +0x4C`, `004D2A21`), selects `Parameters.Item("ID_Rodada")` (`Parameters +0x30`, `004D2AC4`), assigns the round ID through `_Parameter.Value` (`+0x2C`, `004D2B62`) and executes `Command15.Execute` (`+0x44`, `004D2C0B`). This is an enqueue of `ID_Rodada` in `Rodada_EmailGanhador`; this procedure does not establish that an SMTP message is sent. Although the winner SELECT includes email-related columns, the recovered loop's prize-update path does not prove their use by a mail sender. The email service/worker remains outside this audit.
 
@@ -90,3 +90,8 @@ The getter offsets are ControlInfo-derived candidates using `0x2F8 + 4*control_i
 - `D:\Ghidra_Loto\Nova pasta\frmSorteioRandomico.frm`, `Proc_15_40_4D1D50` (entry `004D1D50`) and caller `Proc_15_38_4D0750` (`004D17E5`).
 - `COM_VTABLE_SLOTS.md`, `ADO_25_CALLS_PE_V2.csv`, `BINDERS_CORPOS_E_ERROS.md`, `OBJECTINFO_CONTROLES_COMPLETO.csv`, `REVISAO_CONTROLINFO_COMPLETO.md`, `REVISAO_AGENDA_CONSULTAS.md`, `REVISAO_DE_CALL_GRAPH.md`, `INICIA_FINALIZA_RODADA.md`, `basFinalizaRodadaClienteRecuperado.bas`.
 - `AUD-726-FORM-METHODLINKS-VA-122.csv`, `AUD-902-INICIARODADA-LABEL-LAYOUT-BRANCH-20270101.md`, and `AUD-903-SORTEARBOLA-IMAGE-CARTELA-UI-FLOW-20270101.md`.
+
+
+### SSCheck TypeLib refinement (AUD-930)
+
+The provisional DISPID `0x2F` Value label is now resolved against the tracked `ssa3d30.ocx` TypeLib: `ISSCheck.Value` (getter `+0x160`, setter `+0x164`). The callsite converts the result to I4 and tests nonzero before queuing `ID_Rodada`. The TypeLib exposes unchecked/checked/grayed symbolic states, but the numeric enum values are not recovered; do not assume how the grayed state is treated. `cmdCancelar` selector `0x8001000D` remains unresolved and is not equated to `ISSBase.Enabled`.

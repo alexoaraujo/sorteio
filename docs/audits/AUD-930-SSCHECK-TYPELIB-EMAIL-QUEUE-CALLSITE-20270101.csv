@@ -1,0 +1,9 @@
+evidence_type,va_or_name,typeinfo_or_control,iid_or_discriminator,member_or_effect,assessment
+binary,Sorteio/ssa3d30.ocx,345544,455461CA3F246C07F8B7F8C1E56719E7B21F5FF0D30710D857F1E2DA7E733845,LIBID 065E6FD1-1BF9-11D2-BAE8-00104B9E0792,static MSFT TypeLib parse; 58 TypeInfos / 348 functions / 261 variables
+TypeInfo,ISSCheck,49,IID 065E6FE0-1BF9-11D2-BAE8-00104B9E0792,Value DISPID 0x2F,PROPERTYGET +0x160; PROPERTYPUT +0x164; user-defined/opaque type descriptor
+TypeInfo,SSCheck,52,IID 065E6FE3-1BF9-11D2-BAE8-00104B9E0792,coclass entry,TypeLib type name matches ControlInfo Threed.SSCheck
+enum constants,Constants_CheckBoxValue,21,no IID,ssCBUnchecked; ssCBChecked; ssCBGrayed,numeric values and exact HREFTYPE link not resolved by parser
+callsite,004D29AB,form getter +0x3AC,ControlInfo ID45 chkEnviarEmail / Threed.SSCheck,receiver object var_60,ControlInfo + native call
+callsite,004D29A0-004D29C1,DISPID 0x2F,ISSCheck.Value,late-bound getter; result Variant -> I4 -> nonzero test,native call + TypeLib
+callsite,004D29FB,branch on normalized I4,nonzero -> ADO INSERT queue,Rodada_EmailGanhador(ID_Rodada),AUD-904 + native flow
+caution,004D358F,selector 0x8001000D,cmdCancelar / Threed.SSCommand,not mapped to ISSBase.Enabled,ISSBase.Enabled DISPID is 0xFFFFFDFE; keep selector unresolved

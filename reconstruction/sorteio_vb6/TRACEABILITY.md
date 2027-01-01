@@ -483,3 +483,8 @@ Correla??es fortes entre DISPIDs e par?metros DSX em `AchaJogoRodadaAtual`: `0x4
 ## AUD-929 - IniciaRodada / sp_NovaRodada (2027-01-01)
 
 `IniciaRodada` l? `ID_Programacao`, `Cd_Rodada` e `Dt` do objeto em `Me+0x68`, armazenando-os em `Me+0x5C`, `Me+0x64` e `Me+0x44`. Chama `sp_NovaRodada` com `Cd_Rodada` e `Dt_IniSorteio`, consulta `rsInfoRodadaAtual`/?ltima `Rodadas`, e atualiza `Me+0x70` (`ID_Rodada`), `Me+0x3C` (`Dt_IniRodada`), `Me+0x74` (`Cd_Rodada`) e `Me+0x78` (`TipoRodada`). Se `arg_C` I2 ? n?o zero, chama `sp_RestartaVendaRodada`; depois atualiza `Programacao.Situacao=1` para `Data=Me+0x44`. AUD-929 registra as ressalvas de par?metros/commit e UI.
+
+
+## AUD-930 - chkEnviarEmail TypeLib (2027-01-01)
+
+`chkEnviarEmail` (ControlInfo ID45 / `Threed.SSCheck`) getter `+0x3AC` e DISPID `0x2F` no callsite `004D29C1` correspondem a `ISSCheck.Value` na TypeLib est?tica de `ssa3d30.ocx` (IID `065E6FE0-1BF9-11D2-BAE8-00104B9E0792`). O resultado ? convertido para I4 e testado como zero/n?o-zero antes de enfileirar `ID_Rodada` em `Rodada_EmailGanhador`. O enum tem s?mbolos unchecked/checked/grayed, mas valores num?ricos n?o foram recuperados. `cmdCancelar` selector `0x8001000D` permanece n?o resolvido.

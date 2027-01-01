@@ -179,3 +179,8 @@ O argumento `pID_Rodada` ? empacotado como Variant I4 e passado a DISPID `0x4D6`
 ### IniciaRodada ? schedule/new-round state (AUD-929)
 
 Campos da programa??o: `ID_Programacao -> Me+0x5C`, `Cd_Rodada -> Me+0x64`, `Dt -> Me+0x44`. `sp_NovaRodada` recebe `Cd_Rodada` e `Dt_IniSorteio`; `rsInfoRodadaAtual` fornece `ID_Rodada -> Me+0x70`, `Dt_IniRodada -> Me+0x3C`, `Cd_Rodada -> Me+0x74`, `TipoRodada -> Me+0x78`, al?m de `Vl_Linha`/`Vl_Bingo` em Variants locais. Condicionalmente `sp_RestartaVendaRodada(ID_Rodada)` e `UPDATE Programacao SET Situacao=1 WHERE Data=Dt`.
+
+
+### FinalizarRodada ? chkEnviarEmail (AUD-930)
+
+`chkEnviarEmail.Value` est? mapeado por TypeLib a `ISSCheck.Value` DISPID `0x2F`; o resultado ? convertido para I4 e qualquer valor n?o-zero habilita o INSERT de `ID_Rodada` em `Rodada_EmailGanhador`. Estados simb?licos unchecked/checked/grayed existem; valores num?ricos e comportamento espec?fico do grayed permanecem sem prova.
