@@ -6,14 +6,14 @@ Fontes: Sorteio.exe, qryBINGO.bas, AUD-946, AUD-948 e inventário DSX AUD-941.
 
 ## 1. Resultado
 
-O listing qryBINGO.bas contem 15 callsites explicitos de criacao/configuracao via __vbaNew, CommandType e CommandText, com 27 parametros mapeados. CMD-01/sp_SORTEIO e armazenado no slot global 004DC138; var_D0 e var_D4 sao aliases do mesmo objeto em caminhos alternativos, nao objetos adicionais. AUD-951 documenta o crosswalk.
+O listing qryBINGO.bas contem 15 callsites explicitos de criacao/configuracao via __vbaNew, CommandType e CommandText, com 27 parametros mapeados. CMD-01/sp_SORTEIO usa o slot global 004DC138 com teste de Nothing para inicializacao/reutilizacao; var_D0 e var_D4 sao aliases de caminhos mutuamente exclusivos. AUD-951 documenta o cache.
 
 - 8 comandos com CommandType = 4 (adCmdStoredProc).
 - 7 comandos com CommandType = 1 (adCmdText).
 - 27 parametros ADO: 7 em CMD-01, 2 em CMD-02, 1 em CMD-03, 2 em CMD-04, 1 em CMD-05, 3 em CMD-06, 4 em CMD-07, 1 em CMD-09, 3 em CMD-11 e 1 em cada CMD-12, CMD-13 e CMD-14.
 - 19 callsites Command.Execute confirmados por IID em AUD-948. Consultas também usam ADO Recordset.Open; não presumir que todo CommandText setter é seguido por Execute.
 
-As 15 definicoes explicitas sao identificadas pelos CommandType/CommandText setters e pelo census de parametros. O alias global de CMD-01 nao aumenta a contagem de objetos.
+As 15 definicoes explicitas sao identificadas pelos CommandType/CommandText setters e pelo census de parametros. O cache global de CMD-01 nao cria um segundo objeto.
 
 ## 2. Inventario das 15 definicoes explicitas de comando
 
@@ -96,13 +96,13 @@ O filtro Situacao <> 2 é literal construído por __vbaStrI4; não é parâmetro
       StatusRodada, Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda
     From Rodadas Order By ID_Rodada Desc
 
-### 2.3 Alias global do CMD-01 em Proc_11_0
+### 2.3 Cache global do CMD-01 em Proc_11_0
 
-AUD-951 confirmou que o objeto CMD-01 e armazenado no slot global 004DC138 em 0049EFAB; var_D0 recebe esse mesmo slot em 0049EFD1 e var_D4 o recarrega em 0049FD14. O CommandText sp_SORTEIO foi configurado em 0049F10C antes dos dois caminhos.
+AUD-951 identificou um teste de Nothing sobre o slot global 004DC138 em 0049EF75. O decompilador expressa a condicao como __vbaObjIs(004DC138, Nothing) = 0, com desvio para 0049FD0D. O caminho de resultado zero reutiliza o objeto armazenado; o caminho alternativo cria um novo ADODB.Command em 0049EF8D, grava-o no slot em 0049EFAB e configura CommandText=sp_SORTEIO em 0049F10C.
 
-Os Execute em 0049FC95 e 004A08EB sao caminhos alternativos: o JMP 0049FD08 salta para 004A095E e evita o segundo caminho quando o primeiro e tomado. Ambos usam o mesmo objeto e o mesmo contrato de sete parametros; nao ha um segundo objeto global adicional.
+No caminho de inicializacao, var_D0 recebe o objeto e executa em 0049FC95. No caminho de reutilizacao, var_D4 recarrega o slot em 0049FD14 e executa em 004A08EB. O JMP 0049FD08 leva o caminho de inicializacao a 004A095E, portanto os dois Execute sao alternativas, nao execucoes sequenciais nem objetos distintos.
 
-O slot 004DC140 (+0x08) e atribuido a CMD-02/sp_NovaRodada em 004A127F, confirmando que 004DC138 e base de slots globais de objetos. Apenas os slots +0x00 e +0x08 estao cross-mapeados nesta auditoria.
+O slot 004DC140 (+0x08) e atribuido a CMD-02/sp_NovaRodada em 004A127F, confirmando a base de slots globais. Apenas +0x00 e +0x08 estao cross-mapeados nesta auditoria.
 
 ## 3. Parâmetros por comando
 

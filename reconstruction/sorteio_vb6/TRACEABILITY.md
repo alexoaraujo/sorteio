@@ -587,7 +587,7 @@ A análise de Sorteio.exe identificou o CLSID ADODB.Command 00000507 em VA 0041C
 
 ## AUD-949 - inventário dos comandos ADO dinâmicos e reconciliação DSX (2027-01-01)
 
-Foram mapeadas 15 configuracoes explicitas de CommandText em qryBINGO.bas (8 stored procedures, 7 SQL textuais, 27 parametros). CMD-01/sp_SORTEIO e armazenado no slot global 004DC138; var_D0 e var_D4 sao aliases do mesmo objeto em caminhos alternativos, nao objetos adicionais. Ver AUD-949 e AUD-951.
+Foram mapeadas 15 configuracoes explicitas de CommandText em qryBINGO.bas (8 stored procedures, 7 SQL textuais, 27 parametros). CMD-01/sp_SORTEIO usa slot global 004DC138 com teste de Nothing para inicializacao/reutilizacao; var_D0 e var_D4 sao aliases em caminhos mutuamente exclusivos. Ver AUD-949 e AUD-951.
 
 
 ## AUD-950 - crosswalk das assinaturas ADO com SQL candidates (2027-01-01)
@@ -596,5 +596,5 @@ A branch origin/decompiler contém oito scripts SQL candidatos correspondentes a
 
 ## AUD-951 - caminho ADO alternativo de sp_SORTEIO e ganhadores candidate (2027-01-01)
 
-Proc_11_0 tem dois callsites Execute em caminhos alternativos sobre o mesmo objeto: __vbaNew em 0049EF8D, armazenamento em 004DC138 em 0049EFAB, alias var_D0 em 0049EFD1 e alias var_D4 recarregado em 0049FD14. CommandText sp_SORTEIO foi configurado em 0049F10C; 0049FC95 e 004A08EB sao os dois caminhos Execute, separados pelo JMP 0049FD08 para 004A095E. Nao e um segundo objeto. Ver AUD-951.
+Proc_11_0 testa o slot global 004DC138 contra Nothing em 0049EF75; o resultado zero desvia para reutilizacao em 0049FD0D. O outro caminho cria Command em 0049EF8D, grava no slot em 0049EFAB, configura sp_SORTEIO em 0049F10C e executa em 0049FC95. O caminho de reutilizacao carrega o slot para var_D4 em 0049FD14 e executa em 004A08EB. O JMP 0049FD08 torna os caminhos alternativos, nao sequenciais. Ver AUD-951.
 O SQL candidate sp_SORTEIO_Ganhadores marca a proxima jogada Fl_Jogou=-1 apos transicao de vitoria; o binder cliente qryAtuJogoRodadaAtual marca a Cd_Jogada fornecida. As atualizacoes podem ser complementares. A suspeita AUD-938 permanece aberta, nao confirmada como defeito. Ver AUD-951.
