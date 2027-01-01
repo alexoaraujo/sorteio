@@ -140,3 +140,8 @@ VA `004AA570` (`qryBINGO.Proc_11_12_4AA570`) configura `sp_InterrompeRodada` com
 ### Parameter ABI supplement - Programacao status SQL update (AUD-919)
 
 VA `004A3230` (`qryBINGO.Proc_11_4_4A3230`; `Proc_14_1` in this inventory) is `adCmdText`, not a stored procedure. It binds `Situacao` as `adTinyInt` (16), Input, size 0, `VT_I2`; and `Data` as `adDate` (7), Input, size 0, `VT_DATE`. In `CancelarRodada`, the caller supplies `Situacao=6` and a Date Variant selected from form fields. The error-context string `sp_AtualizaSituacaoProgramacao` is not the executed CommandText. See AUD-919.
+
+
+### Parameter ABI supplement - sp_AtuTempoRodada / sp_RestartaVendaRodada (AUD-920)
+
+Both stored-procedure binders accept one `ID_Rodada` input parameter: `adInteger` (3), `adParamInput` (1), size 4, `VT_I4` from the caller's `Me+0x70`. `sp_AtuTempoRodada` is bound at `004AB930` and called by `tmrIniSorteio_Timer` at `004B9AE4`; `sp_RestartaVendaRodada` is bound at `004AAF50` and called by `Proc_15_19_4BA3C0` at `004BBF3B` only when `arg_C != 0`. See AUD-920 for distinct command-cache fields and execution sites.

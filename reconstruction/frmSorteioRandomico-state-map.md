@@ -119,3 +119,8 @@ Before `sp_InterrompeRodada`, `Proc_15_18_4B0730` calls form slot `+0x7C8` at `0
 ## CancelarRodada Programacao status update (AUD-919)
 
 Before `ProximaProgramacao` and `sp_InterrompeRodada`, `CancelarRodada` executes `UPDATE Programacao SET Situacao = ? WHERE Data = ?` with `Situacao=6` (`adTinyInt`, Input) and a Date selected from form fields (`adDate`, Input). `sp_AtualizaSituacaoProgramacao` is error-context text, not CommandText. Meaning of status 6 remains unknown.
+
+
+## Timer / restart stored procedures (AUD-920)
+
+`tmrIniSorteio_Timer` calls `sp_AtuTempoRodada(ID_Rodada)`; `IniciaRodada` conditionally calls `sp_RestartaVendaRodada(ID_Rodada)` when `arg_C != 0`, then calls `ProximaProgramacao`. Both ADO binders use `ID_Rodada` adInteger/Input/size 4/VT_I4 from `Me+0x70`. Server-side effects remain unknown.

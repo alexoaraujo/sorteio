@@ -47,3 +47,8 @@ No ramo de interrup??o, `Proc_15_18_4B0730` chama `qryBINGO.Proc_11_12_4AA570` (
 ### Cancelar - Programacao status update (AUD-919)
 
 Before `sp_InterrompeRodada`, the cancellation routine executes `UPDATE Programacao SET Situacao = ? WHERE Data = ?` with `Situacao=6` and the selected Date. This is `adCmdText`; `sp_AtualizaSituacaoProgramacao` is error-context text only. The meaning of status 6 remains unverified. See AUD-919.
+
+
+### Timer / restart ADO binders (AUD-920)
+
+`tmrIniSorteio_Timer` calls `sp_AtuTempoRodada` with `ID_Rodada` from `Me+0x70`. `IniciaRodada` conditionally calls `sp_RestartaVendaRodada` with the same input when `arg_C != 0`, then refreshes `ProximaProgramacao`. Both binders use one `adInteger`/Input/size-4 parameter; their server-side bodies remain unknown. See AUD-920.

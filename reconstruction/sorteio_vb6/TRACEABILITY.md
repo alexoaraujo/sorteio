@@ -428,3 +428,8 @@ No fluxo de `CancelarRodada`, slot `+0x7C8` em `004B0D86` aponta para `Proc_15_4
 ## AUD-919 - CancelarRodada Programacao update (2027-01-01)
 
 `docs/audits/AUD-919-CANCELARRODADA-PROGRAMACAO-SITUACAO-UPDATE-20270101.md` / CSV documentam `UPDATE Programacao SET Situacao = ? WHERE Data = ?` antes de `ProximaProgramacao` e `sp_InterrompeRodada`: `Situacao=6` (`adTinyInt`) e Date (`adDate`). ? SQL textual; o nome `sp_AtualizaSituacaoProgramacao` aparece apenas no contexto de erro. Sem?ntica do status 6 n?o comprovada.
+
+
+## AUD-920 - sp_AtuTempoRodada / sp_RestartaVendaRodada (2027-01-01)
+
+`docs/audits/AUD-920-SP-ATUTEMPORODADA-RESTARTAVENDARODADA-ADO-ABI-20270101.md` / CSV mapeiam os dois binders a `ID_Rodada` adInteger/Input/size 4/VT_I4: timer event -> `sp_AtuTempoRodada`; `IniciaRodada` condicional (`arg_C != 0`) -> `sp_RestartaVendaRodada`, seguido por `ProximaProgramacao`. T-SQL e efeitos de servidor permanecem desconhecidos.

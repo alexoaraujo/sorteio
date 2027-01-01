@@ -1,0 +1,14 @@
+va,procedure,operation,argument_or_object,recovered_contract,evidence
+004B9ADD-004B9AE4,tmrIniSorteio_Timer,push Me+0x70; call 004AB930,arg_8=&Me+0x70,ID_Rodada input,native caller instructions
+004AB930,qryBINGO.Proc_11_14_4AB930,binder entry,sp_AtuTempoRodada,one input ID_Rodada,native source
+004AB98B-004AB9CF,Proc_11_14,Command cache,[004DC138+0x74],ADODB.Command descriptor 0041C3E0,native source
+004ABAC4 / 004ABB1D,Proc_11_14,CommandType / CommandText,4 / sp_AtuTempoRodada,adCmdStoredProc,native source
+004ABC12-004ABC2C,Proc_11_14,CreateParameter ID_Rodada,type=3; direction=1; size=4; VT_I4,adInteger / adParamInput,native source
+004ABD0A / 004ABD94,Proc_11_14,Execute paths,command vtable +0x40 / +0x44,first-use / cached,native source
+004BBF23-004BBF3B,Proc_15_19_4BA3C0,if arg_C != 0; push Me+0x70; call 004AAF50,ID_Rodada input,conditional sp_RestartaVendaRodada invocation,native caller instructions
+004AAF50,qryBINGO.Proc_11_13_4AAF50,binder entry,sp_RestartaVendaRodada,one input ID_Rodada,native source
+004AAFAD-004AAFEF,Proc_11_13,Command cache,[004DC138+0x70],ADODB.Command descriptor 0041C3E0,native source
+004AB0E4 / 004AB13D,Proc_11_13,CommandType / CommandText,4 / sp_RestartaVendaRodada,adCmdStoredProc,native source
+004AB232-004AB24C,Proc_11_13,CreateParameter ID_Rodada,type=3; direction=1; size=4; VT_I4,adInteger / adParamInput,native source
+004AB32A / 004AB3B4,Proc_11_13,Execute paths,command vtable +0x40 / +0x44,first-use / cached,native source
+004BBF50,Proc_15_19_4BA3C0,form slot +0x7C8,target 004D6DA0,ProximaProgramacao alias candidate,native call + AUD-726/AUD-906
