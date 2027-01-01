@@ -69,3 +69,8 @@ Windows defines numeric value `0x8001000D` as `RPC_E_SERVER_CANTMARSHAL_DATA`. I
 ## Follow-up - expanded TypeLib search (AUD-939, 2027-01-01)
 
 A bytes-only scan of nine successfully parsed MSFT TypeLibs from the bundled ActiveX set (421 TypeInfos, 1,778 functions and 2,127 variables) found no exact member DISPID `0x8001000D`. `ISSBase.Enabled` and `_DSSDBCombo.Enabled` are `0xFFFFFDFE` (-514), while `_DSSDBCombo.Text` is `0xFFFFFDFB` (-517), so neither should be conflated with the selector. `gtdate32.ocx` SLTG was subsequently decoded successfully by `winedump-stable` in CI run `53202241212` (39 TypeInfos); neither its decoded `memid` records nor the raw SLTG payload contain `0x8001000D`. The selector remains an internal form-accessor argument with no proven property name. See AUD-939 for hashes and artifact provenance.
+
+
+## Follow-up - strongest semantic candidate (AUD-940, 2027-01-01)
+
+AUD-940 joins all 54 selector callsites to native Variant construction: 36 `VT_BOOL` and 18 `VT_BYREF|VT_BOOL`, each followed by `__vbaLateIdSt`. All six designer control families expose `Enabled`; the directly mapped component interfaces share DISPID `0xFFFFFDFE` (-514), and Sheridan3D `ISSBase.Enabled` uses the same ID. This makes `Enabled` the strongest semantic candidate for the property set through the wrapper, but not a confirmed mapping because `0x8001000D` remains a form-accessor selector and the selector-to-member translation is not decoded. Keep unresolved status; see AUD-940.

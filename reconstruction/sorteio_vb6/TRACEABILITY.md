@@ -538,3 +538,8 @@ Busca bytes-only em 9 TypeLibs MSFT (421 TypeInfos, 1.778 fun??es, 2.127 vari?ve
 ### AUD-939 - fechamento da lacuna SLTG gtdate32 (CI run 53202241212)
 
 A TypeLib SLTG de `gtdate32.ocx` foi decodificada com `winedump-stable` no workflow `VB6 TypeLib parser validation`, conclus?o `success`: 39 TypeInfos, exit code 0, stderr vazio. Os 89 registros textuais `memid` n?o cont?m `0x8001000D`; a busca no payload pelos bytes DWORD little-endian `0D 00 01 80` tamb?m retornou zero ocorr?ncias. O recurso extra?do e o dump completo est?o no artifact `18425783060` (SHA-256 `debcd9de4ac67d77684638cef83ed2691b98e9c38f88a017b0e7fcf598e12b18`). A pend?ncia SLTG da primeira vers?o da AUD-939 foi encerrada para esta verifica??o; a sem?ntica interna do form-accessor selector continua n?o identificada.
+
+
+## AUD-940 - candidato sem?ntico Enabled para 0x8001000D (2027-01-01)
+
+Os 54 callsites do selector foram associados ao tipo Variant usado por `__vbaLateIdSt`: 36 `VT_BOOL` (0x000B) e 18 `VT_BYREF|VT_BOOL` (0x400B). As seis fam?lias de controles (SSCommand, SSOleDBCombo, TDBDate, TDBTime, TDBNumber e TDBGrid) exp?em `Enabled`; as interfaces mapeadas usam DISPID `0xFFFFFDFE` (-514), inclusive `ISSBase.Enabled`. O procedimento `Proc_10_17_49E0A0` (alias candidato `Habilitar`) aplica o mesmo argumento Boolean a 22 controles, com quatro invers?es `NOT arg_C` e 18 usos ByRef. `Enabled` passa a ser o candidato sem?ntico mais forte, mas n?o confirmado: `0x8001000D` continua sendo argumento do form accessor, e a tradu??o interna para o DISPID -514 n?o foi demonstrada. Ver AUD-940; manter o selector e o estado n?o resolvido nos ledgers.
