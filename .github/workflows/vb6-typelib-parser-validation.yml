@@ -81,6 +81,9 @@ on:
       - 'tools/vb6_tagged_value_call_argument_audit.py'
       - 'tools/tests/test_vb6_tagged_value_call_argument_audit.py'
       - 'docs/audits/AUD-858-TAGGED-VALUE-CALL-ARGUMENT-20270101.md'
+      - 'tools/vb6_status_branch_continuation_audit.py'
+      - 'tools/tests/test_vb6_status_branch_continuation_audit.py'
+      - 'docs/audits/AUD-861-STATUS-BRANCH-CONTINUATION-CORRELATION-20270101.md'
       - 'tools/vb6_post_call_status_failure_audit.py'
       - 'tools/tests/test_vb6_post_call_status_failure_audit.py'
       - 'docs/audits/AUD-860-POST-CALL-STATUS-FAILURE-PATH-20270101.md'
@@ -145,6 +148,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_tag_bit_def_use_audit.py
           python -m py_compile tools/vb6_tagged_value_call_argument_audit.py
           python -m py_compile tools/tests/test_vb6_tagged_value_call_argument_audit.py
+          python -m py_compile tools/vb6_status_branch_continuation_audit.py
+          python -m py_compile tools/tests/test_vb6_status_branch_continuation_audit.py
           python -m py_compile tools/vb6_post_call_status_failure_audit.py
           python -m py_compile tools/tests/test_vb6_post_call_status_failure_audit.py
           python -m py_compile tools/vb6_vtable_call_stack_frame_audit.py
@@ -209,6 +214,9 @@ jobs:
 
       - name: Run focused AUD-858 tagged value call argument tests
         run: python -m unittest tools.tests.test_vb6_tagged_value_call_argument_audit -v
+
+      - name: Run focused AUD-861 status branch continuation correlation tests
+        run: python -m unittest tools.tests.test_vb6_status_branch_continuation_audit -v
 
       - name: Run focused AUD-860 post-call status failure-path tests
         run: python -m unittest tools.tests.test_vb6_post_call_status_failure_audit -v
@@ -1368,6 +1376,21 @@ jobs:
           assert report["candidate_count"] >= 0, report
           assert "not proof" in " ".join(report["limitations"]) or "does not reveal" in " ".join(report["limitations"])
           print("AUD-858 tagged-value candidates:", report["candidate_count"], "explicit push/call pairs:", report["explicit_push_call_pair_count"])
+          PY
+
+      - name: Generate AUD-861 status branch continuation call correlation
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_status_branch_continuation_audit.py \
+            --slot 0x2B8 --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-861-STATUS-BRANCH-CONTINUATION-CORRELATION.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-861-STATUS-BRANCH-CONTINUATION-CORRELATION.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "STATUS_BRANCH_CONTINUATION_CORRELATION_COMPLETED", report
+          assert report["instruction_count"] > 0, report
+          assert report["source_callsite_count"] >= 0, report
+          assert "do not establish" in " ".join(report["limitations"])
+          print("AUD-861 source calls:", report["source_callsite_count"])
           PY
 
       - name: Generate AUD-860 post-call status and failure-path evidence
