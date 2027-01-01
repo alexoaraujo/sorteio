@@ -1,0 +1,16 @@
+va,procedure,operation_or_selector,member_or_data,recovered_contract,evidence
+004D5EC0,frmSorteioRandomico,MethodLinks slot +0x7C0,Proc_15_44_4D5EC0,alias ProxSorteio; name_match_status DIVERGENTE,MethodLinks + native entry + error context
+004BAB C7,IniciaRodada,call form slot +0x7C0,ByRef I2 output var_12C,arg_C==0 only; zero -> 004BC561; nonzero -> continue,native branch sequence
+004D5F47,ProxSorteio,call 004A4860,sp_AtuInfoRodada_Config,date/time and program configuration inputs,AUD-315 + native call
+004D5F9A,ProxSorteio,call 004A7190,future Programacao query,result stored at Me+0x68,AUD-315 + native call
+004D601D,ProxSorteio,selector 0x3F1 via getter candidate +0x3A0,cboProgramacao.DataSourceList,recordset assigned to combo,AUD-906/AUD-907 TypeLib + native call
+004D605B,ProxSorteio,Recordset vtable +0x38,get_Bookmark,bookmark from result recordset,native vtable call
+004D60CA,ProxSorteio,selector 0x09 via getter candidate +0x3A0,cboProgramacao.Bookmark,assign recordset bookmark,AUD-906/AUD-907 TypeLib + native call
+004D614B,ProxSorteio,selector 0x2E via getter candidate +0x3A0,cboProgramacao.Value,assign Me+0x5C,AUD-906/AUD-907 TypeLib + native call
+004D6191 / 004D61DC,ProxSorteio,rtcTrimVar / __vbaVarCmpEq,"Trim(Me+0x44) == ""Empty""",rtcImmediateIf + __vbaBoolVar produce Boolean,native operations + string at 00418F60
+004D64A0-004D64A7,ProxSorteio,write [arg_C],16-bit Boolean output,var_24 copied to caller output pointer,native instructions
+004BABF2,IniciaRodada,call 004A11E0,qryBINGO.Proc_11_1_4A11E0,"args: Me+0x64 (Cd_Rodada I2), Me+0x44 (Dt_IniSorteio DATE)",caller stack + callee ABI
+004A13CD / 004A1385,Proc_11_1_4A11E0,CommandText / CommandType,sp_NovaRodada / adCmdStoredProc=4,ADO Command object,native code + ADO constants
+004A14C7 / 004A184E,Proc_11_1_4A11E0,CreateParameter / Value,"Cd_Rodada: adInteger=3, input, value VT_I2 from arg_8",Parameter append and value assignment,native code
+004A1649 / 004A19EF,Proc_11_1_4A11E0,CreateParameter / Value,"Dt_IniSorteio: adDBTimeStamp=0x87, input, value VT_DATE from arg_C",Parameter append and value assignment,native code
+004A1AE8,Proc_11_1_4A11E0,Command.Execute,options literal -1; optional args VT_ERROR 0x80020004,execute call observed; DB not executed,native code

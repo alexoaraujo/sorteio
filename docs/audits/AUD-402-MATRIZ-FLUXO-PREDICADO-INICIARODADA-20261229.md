@@ -1,7 +1,7 @@
 # AUD-402 — Matriz de fluxo e limites do predicado de IniciaRodada
 
-Data: 2026-12-29  
-Branch: docs/aud-242-form-descriptor-20261228  
+Data: 2026-12-29
+Branch: docs/aud-242-form-descriptor-20261228
 Base: leitura cruzada dos artefatos estáticos da branch `decompiler`; sem execução do legado.
 
 ## Evidência reconciliada
@@ -39,3 +39,8 @@ Para os dois caminhos comprovados em `cmdPlay_Click`, o valor -1 é usado ao con
 A reconciliação separa três conceitos que não devem ser colapsados na implementação: o predicado `var_148`, a decisão de chamar `sp_NovaRodada` e o valor WORD copiado para `arg_10`. O contrato atual C#/Python representa apenas esses pontos observados; não é uma implementação integral de `IniciaRodada`.
 
 Nenhum EXE/DLL/OCX foi executado ou carregado. Nenhuma conexão SQL, procedure ou DML foi realizada. `main` não foi alterada; não houve merge ou promoção.
+
+
+### Superseding resolution of slot +0x7C0 (AUD-913)
+
+The previously unknown slot `+0x7C0` is mapped by AUD-726 to target `004D5EC0` (`Proc_15_44_4D5EC0`, alias candidate `ProxSorteio`). The target writes a 16-bit Boolean through its ByRef output; the Boolean is produced by comparing `Trim(Me+0x44)` with the literal `"Empty"`. In `IniciaRodada`, `arg_C==0` gates this call; zero output exits to `004BC561`, while nonzero output reaches `qryBINGO.Proc_11_1_4A11E0` (`sp_NovaRodada`). AUD-913 documents the ADO parameter contract: `Cd_Rodada` (adInteger, value VT_I2 from `Me+0x64`) and `Dt_IniSorteio` (adDBTimeStamp, value VT_DATE from `Me+0x44`). The database procedure body remains unrecovered.

@@ -388,3 +388,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-912 - 0x8001000D form-accessor selector (2027-01-01)
 
 `docs/audits/AUD-912-8001000D-FORM-ACCESSOR-SELECTOR-CLASSIFICATION-20270101.md` / CSV corrigem a interpreta??o do imediato `0x8001000D`: ele ? passado ao accessor do formul?rio antes de `__vbaObjSet`/`__vbaLateIdSt`, n?o um form-accessor selector direto da propriedade tardia. S?o 54 ocorr?ncias em seis tipos de controle; nenhum TypeLib examinado cont?m membro com esse ID. O nome da propriedade continua sem resolu??o. AUD-904, AUD-905 e AUD-907 foram corrigidas.
+
+
+## AUD-913 - ProxSorteio / sp_NovaRodada gate (2027-01-01)
+
+`docs/audits/AUD-913-PROXSORTEIO-SP-NOVARODADA-GATE-20270101.md` / CSV resolvem o slot `+0x7C0` de `IniciaRodada`: alvo `004D5EC0`, alias candidato `ProxSorteio`, retorno I2 Boolean por ByRef, verdadeiro quando `Trim(Me+0x44)` compara igual a `Empty`. `arg_C==0` e retorno n?o zero conduzem ao binder `qryBINGO.Proc_11_1_4A11E0`, que monta `sp_NovaRodada` com `Cd_Rodada` (adInteger/VT_I2 de `Me+0x64`) e `Dt_IniSorteio` (adDBTimeStamp/VT_DATE de `Me+0x44`). O corpo SQL n?o foi recuperado nem executado.

@@ -80,3 +80,8 @@ Nenhuma alteração de código VB6/C#/Python é segura com base somente neste bl
 ## Segurança
 
 Nenhum executável/DLL/OCX/ActiveX/typelib carregado; nenhum Registry alterado; nenhum banco consultado; nenhum SQL/procedure executado; nenhum build VB6 alegado.
+
+
+### Slot +0x7C0 and sp_NovaRodada refinement (AUD-913)
+
+AUD-913 resolves the dependency formerly treated as an unknown contract: `frmSorteioRandomico` slot `+0x7C0` targets `Proc_15_44_4D5EC0` (MethodLinks alias candidate `ProxSorteio`). It refreshes `cboProgramacao` from the future-program query, sets `DataSourceList`, `Bookmark` and `Value`, then returns a Boolean derived from `Trim(Me+0x44) == "Empty"`. When `arg_C==0` and this result is nonzero, `IniciaRodada` calls `qryBINGO.Proc_11_1_4A11E0`, which builds and executes ADO stored procedure `sp_NovaRodada` with input parameters `Cd_Rodada` (adInteger / VT_I2 from `Me+0x64`) and `Dt_IniSorteio` (adDBTimeStamp / VT_DATE from `Me+0x44`). See AUD-913 for VAs, stack order and limits.
