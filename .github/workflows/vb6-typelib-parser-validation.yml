@@ -419,8 +419,8 @@ jobs:
           python tools/vb6_object_event_inventory.py \
             "$RUNNER_TEMP/vb6-listing/listing.json" \
             --out-dir "$RUNNER_TEMP/vb6-object-inventory"
-          python - "$RUNNER_TEMP/vb6-listing/listing.json" "$RUNNER_TEMP/vb6-object-inventory/object-event-inventory.json" <<'PY'
-          import json, pathlib, sys
+          python - "$RUNNER_TEMP/vb6-listing/listing.json" "$RUNNER_TEMP/vb6-object-inventory/object-event-inventory.json" "$RUNNER_TEMP/vb6-object-inventory/object-event-inventory.csv" <<'PY'
+          import csv, json, pathlib, sys
           listing = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           report = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
           assert listing["statistics"]["object_count"] == 18, listing["statistics"]
@@ -431,7 +431,9 @@ jobs:
           assert counts["frmProgramacao"] == 19, counts
           assert report["procedure_count"] == 142, report
           assert report["unknown_event_placeholder_count"] > 0, report
-          assert all(row["dispatch_status"] == "NOT_PROVEN_STATIC_LABEL_ONLY" for row in report.get("rows", [])) if "rows" in report else True
+          rows = list(csv.DictReader(pathlib.Path(sys.argv[3]).open(newline="", encoding="utf-8-sig")))
+          assert len(rows) == 142, len(rows)
+          assert all(row["dispatch_status"] == "NOT_PROVEN_STATIC_LABEL_ONLY" for row in rows)
           print("Static object/event inventory:", report["object_count"], "objects;", report["procedure_count"], "procedures")
           print("UnknownEvent placeholders:", report["unknown_event_placeholder_count"], "— retained as unresolved labels")
           PY
