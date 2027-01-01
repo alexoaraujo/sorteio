@@ -1,0 +1,7 @@
+scope,procedure_or_record,va_or_locator,field_names_or_structure,conclusion
+frmConfigGeralRodada,Form_Activate,0047D83B;0047D97B,Vl_Cartela;Vl_Serie;TipoRodada;Vl_Linha;Vl_Bingo;Vl_Acumulado;Vl_SuperBingo;Qt_BolaMaxima;Qt_CartJogador;TipoSerie;Fl_HabilitarPreVenda;Dt_ProxTurno,consumer; exact query projection not established
+frmSorteioRandomico,AchaJogoRodadaAtual,004CE320;004CEB19,Cd_Jogada;Descricao,consumer; status update flow AUD-331/AUD-325
+frmSorteioRandomico,AtuInfoRodada,004D4EA7;004D4EF6;004D5036,ID_Rodada;Cd_Rodada;TipoRodada;Vl_Linha;Vl_Bingo,consumer; UI field map AUD-922
+frmSorteioRandomico,VerValoresVenda,004BF651;004BF7A4;004C05B5;004C06F5,Vl_Cartela;Vl_Linha;Vl_Bingo;Vl_Acumulado;Vl_SuperBingo;Qt_BolaMaxima;CartelaInicial;CartelaFinal;QtCartelas;QtJogadores,consumer; label map AUD-922
+global,lazy initialization,multiple sites,__vbaNew2 descriptor 0040EDDC,descriptor/class semantics unresolved; AUD-277
+DataEnvironment,rsqryCartelasRodada candidate,record 0040F178; +0x0C=0x84,hypothetical base 004DBFE0 -> absolute slot 004DC064,candidate only; base not anchored; AUD-281

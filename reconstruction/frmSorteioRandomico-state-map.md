@@ -139,3 +139,8 @@ When the scheduled time is due (`DateDiff<1`), the timer reads `rsQtJogadorRodad
 ## AtuInfoRodada / VerValoresVenda (AUD-922)
 
 `AtuInfoRodada` loads `ID_Rodada`, `Cd_Rodada`, and `TipoRodada` into `Me+0x70/+0x74/+0x78`, updates `lblRodada`/`lblTipoRodada`, and calls the `VerValoresVenda` target. The renderer maps five monetary fields and five count/range fields to the corresponding labels; monetary formatting uses `R$ ` and `#0.00`.
+
+
+## Shared Recordset object pointer (AUD-923)
+
+Global `[004DC064]` ? reutilizado por `frmConfigGeralRodada.Form_Activate`, `AchaJogoRodadaAtual`, `AtuInfoRodada` e `VerValoresVenda`. A associa??o ao DataEnvironment `rsqryCartelasRodada` ? candidata, n?o confirmada; os m?todos podem reabrir/substituir o conte?do do objeto.

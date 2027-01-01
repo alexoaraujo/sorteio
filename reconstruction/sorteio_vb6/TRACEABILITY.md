@@ -448,3 +448,8 @@ O ramo de tempo devido l? `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`).
 ## AUD-922 - AtuInfoRodada / VerValoresVenda (2027-01-01)
 
 `docs/audits/AUD-922-ATUINFO-VERVALORESVENDA-RECORDSET-UI-MAP-20270101.md` / CSV registram o mapeamento de `ID_Rodada`, `Cd_Rodada`, `TipoRodada` e dez campos de venda/contagem para labels do formul?rio, incluindo formata??o monet?ria `R$ ` / `#0.00`. `VerValoresVenda` permanece alias candidato por diverg?ncia no MethodLinks, apoiado pelos BSTRs de contexto.
+
+
+## AUD-923 - global Recordset pointer 004DC064 (2027-01-01)
+
+`docs/audits/AUD-923-GLOBAL-RECORDSET-004DC064-CROSS-FORM-REUSE-20270101.md` / CSV registram o uso do mesmo ponteiro global em `Form_Activate`, `AchaJogoRodadaAtual`, `AtuInfoRodada` e `VerValoresVenda`. `rsqryCartelasRodada` ? apenas associa??o candidata; base de objeto e sem?ntica do descriptor permanecem sem prova.

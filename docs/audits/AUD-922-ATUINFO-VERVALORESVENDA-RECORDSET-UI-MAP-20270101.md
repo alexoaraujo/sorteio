@@ -61,3 +61,8 @@ AUD-921 establishes that `tmrIniSorteio_Timer` calls `AtuInfoRodada` through slo
 - `Nova pasta/frmSorteioRandomico.frm` `AtuInfoRodada` `004D4E40`-`004D5E26`.
 - `Nova pasta/frmSorteioRandomico.frm` `Proc_15_23_4BF5E0` `004BF5E0`-`004C1201`.
 - AUD-726, AUD-899, AUD-900, AUD-921.
+
+
+### Shared object pointer qualification (AUD-923)
+
+The Recordset pointer `[004DC064]` used here is also consumed by `frmConfigGeralRodada.Form_Activate` and `AchaJogoRodadaAtual`. Its association with DataEnvironment member `rsqryCartelasRodada` remains a candidate only; see AUD-923.
