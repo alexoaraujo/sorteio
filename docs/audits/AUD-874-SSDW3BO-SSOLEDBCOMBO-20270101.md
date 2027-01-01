@@ -36,7 +36,7 @@ Scope: static PE/TypeLib inventory and VB6 source cross-reference. No OCX activa
 - In `cmdOK_Click` (VA `00638040`), the form accessor at `+0x30C` retrieves this combo; DISPID `0x2E` is read and the resulting VARIANT is assigned to the data object's `TipoOcor` property. The TypeLib now resolves this member to `SSOleDBCombo.Value`.
 - `frmNovaOcor.frm` declares `cboOcorrencia` using the same coclass.
 - The reconstructed procedure labels `cboOcorrencia_UnknownEvent_C`, `cboOcorrencia_UnknownEvent_D` and `cboOcorrencia_UnknownEvent_10` contain the event literals `cboOcorrencia_CloseUp`, `cboOcorrencia_Change` and `cboOcorrencia_KeyPress`. These map to the TypeLib events and DISPIDs above. The generated UnknownEvent labels are not asserted to be original procedure names.
-- The exact selected-value property read for `cboOcorrencia` in `frmNovaOcor.cmdConfirmar_Click` is not yet resolved; the control's Value contract is available, but do not infer its use without a matching callsite.
+- In `frmNovaOcor.cmdConfirmar_Click`, form accessor `+0x328` and DISPID `-517` read `cboOcorrencia.Text` (BSTR), and that text is concatenated into the `Cd_Ocor` position of the `Ocorrencias` INSERT. No DISPID 46 `Value` read was identified in that handler; the `Value` property is not assumed to be used there.
 
 ## Validation and limits
 
