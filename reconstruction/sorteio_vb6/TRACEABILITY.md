@@ -512,4 +512,9 @@ O binder cliente tem um par?metro `ID_Rodada` (AUD-914), igual ? assinatura do c
 
 ## AUD-935 - cboProgramacao TypeLib/callsites (2027-01-01)
 
-`cboProgramacao` (ControlInfo ID42, getter `+0x3A0`) tem 17 callsites em sete procedimentos. TypeLib `ssdw3bo.ocx` confirma `_DSSDBCombo`: `DataSourceList` DISPID `0x3F1`, `Bookmark` `0x09`, `Value` `0x2E`, `DroppedDown` `0x0F`. Cinco chamadas DISPID `-5` n?o foram mapeadas para `Text` (DISPID `-517`), e `0x8001000D` permanece seletor de form accessor. `pnlTela` ID40/+0x398 n?o tem getter callsite no listing completo (AUD-934).
+`cboProgramacao` (ControlInfo ID42, getter `+0x3A0`) tem 17 callsites em sete procedimentos. TypeLib `ssdw3bo.ocx` confirma `_DSSDBCombo`: `DataSourceList` DISPID `0x3F1`, `Bookmark` `0x09`, `Value` `0x2E`, `DroppedDown` `0x0F`. Cinco chamadas em `004B3CA5`, `004B3D48`, `004B179B`, `004B1849` e `004D74B8` usam `Text` (DISPID `0xFFFFFDFB` / -517), conforme AUD-907 e AUD-906; a leitura `-5` da primeira vers?o da AUD-935 foi erro de transcri??o, corrigido pela AUD-936. O seletor `0x8001000D` em `004BBFAE` permanece seletor de form accessor sem membro identificado. `pnlTela` ID40/+0x398 n?o tem getter callsite no listing completo (AUD-934).
+
+
+## AUD-936 - corrigir seletores Text de cboProgramacao (2027-01-01)
+
+AUD-907 registra os cinco callsites `004B3CA5`, `004B3D48`, `004B179B`, `004B1849` e `004D74B8` com DISPID `0xFFFFFDFB` (-517), membro `Text`, retorno BSTR e TypeLib confirmada; AUD-906 detalha `004D74B8`. A primeira vers?o da AUD-935 transcreveu incorretamente o valor como -5. AUD-935 CSV/MD e state map foram corrigidos. `0x8001000D` em `004BBFAE` permanece seletor de form accessor sem membro identificado. Documenta??o apenas; nenhum bin?rio ou fonte VB6 alterado.

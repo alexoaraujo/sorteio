@@ -203,4 +203,9 @@ O candidato `sp_FinalizaRodada(ID_Rodada)` marca todos os jogos exceto `Cd_Jogad
 
 ### cboProgramacao ? COM members (AUD-935)
 
-O getter derivado `+0x3A0` ? usado 17 vezes. Membros identificados: `DataSourceList` (DISPID 0x3F1), `Bookmark` (0x09), `Value` (0x2E), `DroppedDown` (0x0F). Permanecem n?o resolvidos cinco acessos DISPID -5 e o selector 0x8001000D; n?o equiparar -5 a `Text` (DISPID -517).
+O getter derivado `+0x3A0` ? usado 17 vezes. Membros identificados: `DataSourceList` (DISPID 0x3F1), `Bookmark` (0x09), `Value` (0x2E), `DroppedDown` (0x0F). Os cinco acessos em `004B3CA5`, `004B3D48`, `004B179B`, `004B1849` e `004D74B8` s?o getters `Text` (DISPID `0xFFFFFDFB` / -517), confirmados por AUD-907/AUD-906; a leitura `-5` na primeira vers?o da AUD-935 foi erro de transcri??o, corrigido pela AUD-936. O selector `0x8001000D` em `004BBFAE` permanece sem membro identificado.
+
+
+### cboProgramacao Text selectors - AUD-936
+
+Corre??o documental: os cinco callsites previamente descritos como DISPID -5 s?o `Text` (DISPID `0xFFFFFDFB` / -517), conforme AUD-907 e AUD-906. O seletor `0x8001000D` de `004BBFAE` continua sem membro COM identificado.

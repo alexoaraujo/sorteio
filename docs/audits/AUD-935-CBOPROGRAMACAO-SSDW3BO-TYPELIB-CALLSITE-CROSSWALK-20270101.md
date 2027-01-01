@@ -51,13 +51,13 @@ The `_DSSDBCombo` TypeInfo contains these relevant properties:
 | `Bookmark` | `0x09` | VARIANT | `004AFD91` (`__vbaLateIdCallLd`); `004D60CA`, `004D6FF1` (`__vbaLateIdSt`) | strong member match |
 | `Value` | `0x2E` | VARIANT | `004B3C6D`, `004D614B`, `004D7164`, `004D7741`; `__vbaLateIdSt` | strong member match |
 | `DroppedDown` | `0x0F` | BOOL | `004B017E`; `__vbaLateIdSt` | strong member match |
-| `Text` | `0xFFFFFDFB` (-517) | BSTR | no native call with this exact DISPID found in this census | TypeLib member only; not mapped to `-5` |
+| `Text` | `0xFFFFFDFB` (-517) | BSTR | `004B3CA5`, `004B3D48`, `004B179B`, `004B1849`, `004D74B8` | TypeLib-confirmed getter; see AUD-907/AUD-906/AUD-936 |
 
 `DataSourceList`, `Bookmark`, `Value`, and `DroppedDown` are member-level matches because the native code pushes the exact TypeLib DISPID after obtaining the `cboProgramacao` object, and invokes the corresponding late-ID get/set helper.
 
 ## 4. Unresolved selectors
 
-- `DISPID 0xFFFFFFFB` (-5) appears at `004B3CA5`, `004B3D48`, `004B179B`, `004B1849`, and `004D74B8` before `__vbaLateIdCallLd`. No named `_DSSDBCombo` member with that DISPID was found in the parsed TypeInfo. Do **not** equate it to `Text`: the TypeLib's `Text` property is DISPID `0xFFFFFDFB` (-517), not -5. The -5 operation remains unresolved (possibly a special/default dispatch operation, but not proven).
+- `DISPID 0xFFFFFDFB` (-517) appears at `004B3CA5`, `004B3D48`, `004B179B`, `004B1849`, and `004D74B8` before `__vbaLateIdCallLd`. AUD-907 records all five selectors as `FFFFFDFB`, TypeLib member `Text`, type `BSTR`, `varkind=3`, `var_flags=12`; AUD-906 independently details `004D74B8`. These five callsites are therefore TypeLib-confirmed `Text` getters, subject to the static receiver correlation (ControlInfo ID42 / getter candidate `+0x3A0`), not runtime pointer capture. The earlier `-5` reading in the AUD-935 draft/CSV was a transcription error and is superseded by AUD-907/AUD-906.
 - Selector `0x8001000D` at `004BBFAE` is the form-accessor selector class described in AUD-912, not a confirmed `_DSSDBCombo` DISPID. Do not label it `Enabled`, `Text`, or another property without further evidence.
 
 ## 5. Relationship to existing audits
@@ -69,7 +69,7 @@ The `_DSSDBCombo` TypeInfo contains these relevant properties:
 ## 6. Limits
 
 - The TypeLib contract and native DISPIDs are statically correlated; no runtime object pointer identity is claimed.
-- The five `DISPID -5` calls and selector `0x8001000D` remain unresolved.
+- The five `Text` getters are resolved by AUD-907/AUD-906. Selector `0x8001000D` at `004BBFAE` remains an unresolved form-accessor selector; it is not assigned a `_DSSDBCombo` member.
 - No attempt was made to load the OCX, inspect the live control, execute the application, or query a database.
 - No VB6 source or binary was modified.
 
