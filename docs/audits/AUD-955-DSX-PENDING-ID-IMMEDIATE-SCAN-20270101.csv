@@ -1,0 +1,35 @@
+command_name,id_kind,dispid,decoded_immediate_hit_count,hit_va,hit_instruction,classification,near_lateid_helper,scan_scope
+sp_NovaRodada,CommDispId,0x3f3,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+sp_BolaSorteada,CommDispId,0x3f9,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryVerBolaSorteada,CommDispId,0x42b,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryVerBolaSorteada,RsDispId,0x433,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryBuscaConfigRodada,CommDispId,0x45a,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryBuscaConfigRodada,RsDispId,0x517,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryAtuConfigRodadRES,CommDispId,0x46d,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryAtuStatusRodada,CommDispId,0x46f,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryVerStatusRodada,CommDispId,0x478,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryVerStatusRodada,RsDispId,0x47d,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryCadConfigGeralPreVenda,CommDispId,0x4a8,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryCadConfigGeralPreVenda,RsDispId,0x53b,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryBuscaVlConfigRodadaGeral,CommDispId,0x4c0,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryBuscaVlConfigRodadaGeral,RsDispId,0x4c9,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryCadTipoJogada,CommDispId,0x4ca,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryCadTipoJogada,RsDispId,0x4cc,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryCadJogoRodadaAtual,CommDispId,0x4cd,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryCadJogoRodadaAtual,RsDispId,0x4d5,1,0x00450E5E,ljmp 0x4d5:0xac3420b8,FALSE_POSITIVE_LJMP_SELECTOR,false,Sorteio.exe .text; all decoded immediate operands
+qryInserirGanhadorRodada,CommDispId,0x4e4,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryAtuConfigGeralPreVenda,CommDispId,0x4e6,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryAtuConfigGeralRodada,CommDispId,0x4e8,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+sp_ProvaveisCartelas_OLD,CommDispId,0x4f7,1,0x00433FF9,retf 0x4f7,FALSE_POSITIVE_RETF_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+sp_ProvaveisCartelas_OLD,RsDispId,0x58e,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qrySeleJogadorPreVenda,CommDispId,0x509,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qrySeleJogadorPreVenda,RsDispId,0x512,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+sp_VenderCartelasPreVenda,CommDispId,0x510,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryExcluirJogadorPreVenda,CommDispId,0x513,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryAchaVlArrecRodada,CommDispId,0x528,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryAchaVlArrecRodada,RsDispId,0x52d,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qrySeleTodasCartelas,CommDispId,0x535,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qrySeleTodasCartelas,RsDispId,0x537,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+qryAtuConfigRodada,CommDispId,0x556,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+sp_Chat,CommDispId,0x560,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands
+sp_AtuInfoRodada_Config,CommDispId,0x57a,0,,,NO_DECODED_IMMEDIATE_OPERAND,false,Sorteio.exe .text; all decoded immediate operands

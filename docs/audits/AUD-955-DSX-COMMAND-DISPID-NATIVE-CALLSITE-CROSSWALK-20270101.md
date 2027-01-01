@@ -141,3 +141,12 @@ O arquivo `Sorteio.exe` (PE32/i386, ImageBase `00400000`, 909.312 bytes, SHA256 
 O scan procurou `push imm32` com os 34 CommDispIds e 19 RsDispIds positivos, seguido em at? 15 instru??es de chamada ao helper IAT `00401044` (`__vbaLateIdCall`) ou `004011D4` (`__vbaLateIdCallLd`). Resultado: **32 matches** ? 11 CommDispId e 21 RsDispId ? e todos coincidem exatamente com os VAs do crosswalk de listagens. Nenhum callsite adicional foi encontrado no `.text` para os 23 comandos sem CommDispId no AUD-955.
 
 O CSV `AUD-955-DSX-EXECUTABLE-BINARY-CALLSITE-VALIDATION-20270101.csv` registra os 32 matches. Limite: o scan valida esse padr?o de chamada e a se??o execut?vel; n?o exclui dispatch indireto, IDs materializados por outras instru??es, wrappers alternativos ou c?digo ausente da imagem analisada. Portanto, ?sem callsite? significa sem ocorr?ncia do padr?o pesquisado, n?o prova de comando inutilizado.
+
+### 9.1 Busca de operandos imediatos dos IDs pendentes
+
+Os 34 IDs sem callsite late-bound (23 CommDispIds e 11 RsDispIds) tamb?m foram pesquisados como qualquer operando imediato decodificado na se??o `.text`. Houve somente duas ocorr?ncias, ambas falsas correspond?ncias de controle de fluxo e sem helper late-bound pr?ximo:
+
+- `sp_ProvaveisCartelas_OLD` / CommDispId `0x4F7` em `00433FF9`: operando de `retf 0x4f7`.
+- `qryCadJogoRodadaAtual` / RsDispId `0x4D5` em `00450E5E`: seletor de `ljmp 0x4d5:0xac3420b8`.
+
+Os outros 32 IDs n?o apareceram como operandos imediatos decodificados. O arquivo `AUD-955-DSX-PENDING-ID-IMMEDIATE-SCAN-20270101.csv` cont?m uma linha por ID pendente e classifica as duas falsas correspond?ncias. Esse resultado continua limitado ? decodifica??o linear da se??o `.text`; n?o cobre IDs carregados indiretamente, tabelas, wrappers ou instru??es fora do padr?o decodificado.
