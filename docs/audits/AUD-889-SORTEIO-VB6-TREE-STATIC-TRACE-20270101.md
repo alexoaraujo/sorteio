@@ -138,3 +138,24 @@ O inventário FRX também diverge entre variantes: local/external refs são 48/2
 AUD-728 registra 113 callsites para `frmProgramacao`, todos com evidência `arg8_pattern`, apontando para 25 nomes distintos de controles. Os 25/25 nomes e tipos correspondem exatamente ao designer externo `Nova pasta`; apenas 17/25 aparecem no designer local. Os oito candidatos ausentes localmente são `cboTipoRodada`, `cboTipoSerie`, `cmdApagar`, `cmdAtualizar`, `cmdChecaInconsistencia`, `cmdProcessar`, `cmdVisualizar` e `grd`.
 
 Com o resultado da seção 10 para `frmSorteioRandomico`, os dois formulários cobertos por AUD-728 confirmam independentemente 59/59 correspondências de nome/tipo entre a matriz de accessors e os designers externos completos; 18 controles candidatos da matriz estão ausentes nos designers locais (8 em Programacao e 10 em SorteioRandomico). A evidência de receiver continua sendo a classificação AUD-728, não uma prova final de IID/semântica COM.
+## 13. Integridade dos três arquivos VBP
+
+### Projeto externo `D:\Ghidra_Loto\Nova pasta\Project.vbp`
+
+O VBP declara 18 entradas (forms, módulos e designer); todas os arquivos referenciados existem na pasta. Entretanto:
+- `Startup="Sub Main"`, mas não foi encontrada declaração `Sub Main` nos arquivos `.bas`, `.frm` ou `.cls` presentes na pasta;
+- `basCONST.bas`, `basSORTEIO.bas` e `Rotinas.bas` têm zero bytes;
+- as oito entradas `Object=` de OCX usam CLSID zerado `{00000000-0000-0000-0000-000000000000}`;
+- `envJogoBingo.dsr` existe (47.865 bytes) e `envJogoBingo.dsx` também existe (15.356 bytes), mas seus contratos/runtime não foram carregados nem validados.
+
+Portanto, apesar de os caminhos de arquivo estarem presentes, esse VBP não está demonstrado como projeto compilável/acionável. A ausência de `Sub Main` e os módulos vazios são lacunas concretas da recuperação/exportação; não inventar entrypoint ou conteúdo de módulo.
+
+### Projeto local não rastreado `reconstruction/sorteio_vb6/Project1.vbp`
+
+Declara nove formulários, dez entradas ActiveX e startup `Form1`. Três caminhos relativos para `frmFundo.frm`, `frmImgBola.frm` e `frmSenhaMes.frm` não resolvem a partir do repositório. Cópias com esses nomes existem em `reconstruction/gerencial/`, mas os SHA-256 diferem das versões referenciadas em `Nova pasta`; não redirecionar sem reconciliação. O `Form1.frm` associado possui seis controles ActiveX e 15 referências FRX, portanto não é o shell neutro sem dependências.
+
+### Projeto rastreado `SorteioReconstrucao.vbp`
+
+Declara somente `frmMain.frm` e `cSorteioRandomicoState.cls`, com startup `frmMain` e sem referências COM/OCX. É o único dos três que está deliberadamente isolado e coerente como shell mínimo; não representa o aplicativo legado funcional.
+
+**Decisão:** manter os três projetos separados. Não substituir `SorteioReconstrucao.vbp` pelo `Project1.vbp` nem pelo `Project.vbp` externo. Uma futura reconstrução compilável deve ter um VBP novo e versionado, com entrypoint, módulos e referências validados individualmente.
