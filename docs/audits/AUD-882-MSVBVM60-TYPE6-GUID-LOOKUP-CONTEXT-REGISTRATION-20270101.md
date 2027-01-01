@@ -1,7 +1,7 @@
 # AUD-882 — MSDERUN/MSVBVM60 descriptor lookup-to-context insertion chain
 
-Date: 2027-01-01  
-Repository branch: `reconstruction/vb6-source-parser-20261230`  
+Date: 2027-01-01
+Repository branch: `reconstruction/vb6-source-parser-20261230`
 Scope: static disassembly of the bundled x86 runtime in the original Sorteio distribution. No runtime execution or source reconstruction is claimed.
 
 ## 1. Binary custody and module identity
