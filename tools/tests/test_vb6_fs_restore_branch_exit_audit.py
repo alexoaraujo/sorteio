@@ -27,11 +27,19 @@ class FsRestoreBranchExitTests(unittest.TestCase):
 
     def test_detects_restore_automatically(self):
         report = audit(self.source, 0x401000, 0x401030)
+        self.assertEqual(report["fs_zero_write_count"], 1)
         self.assertEqual(report["restore_instruction_count"], 1)
+        self.assertTrue(report["restore_instruction_found"])
 
     def test_explicit_restore_address_overrides_detection(self):
         report = audit(self.source, 0x401000, 0x401030, 0x401018)
         self.assertEqual(report["restore_va"], "0x00401018")
+
+    def test_wrong_explicit_restore_address_is_not_reported_as_found(self):
+        report = audit(self.source, 0x401000, 0x401030, 0x401018)
+        self.assertFalse(report["restore_instruction_found"])
+        self.assertEqual(report["restore_instruction_count"], 0)
+        self.assertEqual(report["fs_zero_write_count"], 1)
 
     def test_no_restore_keeps_branch_relation_unknown(self):
         source = self.source.replace("mov DWORD PTR fs:0x0,ecx", "mov eax,ecx")
