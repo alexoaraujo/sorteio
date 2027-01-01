@@ -24,4 +24,15 @@ O fluxo é compatível com um argumento de pilha que fornece o endereço-base de
 - `AUD-852-VTABLE-RECEIVER-PROVENANCE.json`
 
 ## Validação
-A execução GitHub Actions é registrada após a primeira execução integral bem-sucedida.
+## Resultado validado — execução GitHub Actions #258
+
+A execução integral do workflow terminou com `success`:
+https://github.com/alexoaraujo/sorteio/actions/runs/53070009602
+
+- Os oito checks de instrução foram aprovados.
+- A cadeia de registradores foi confirmada: `[EBP+0x8] -> ESI -> [ESI] -> EDX -> [EDX+0x2B8]`.
+- `push esi`, o bloco pós-chamada e `ret 0x4` foram confirmados no disassembly AUD-846.
+- Os cinco testes unitários de AUD-852 passaram; a suíte integral e a geração dos artefatos também passaram.
+- O JSON AUD-852 foi localizado e inspecionado no artefato `vb6-typelib-inventory-53070009602-1` (artifact ID `18372668233`).
+
+A validação confirma a sequência de instruções e a proveniência observável dos registradores. Não resolve a identidade da interface nem o nome do membro chamado.
