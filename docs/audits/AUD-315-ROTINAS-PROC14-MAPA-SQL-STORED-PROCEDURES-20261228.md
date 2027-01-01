@@ -135,3 +135,8 @@ For VA `004A3EE0` (`sp_FinalizaRodada`), AUD-914 resolves the `ID_Rodada` parame
 ### Parameter ABI supplement - sp_InterrompeRodada (AUD-918)
 
 VA `004AA570` (`qryBINGO.Proc_11_12_4AA570`) configura `sp_InterrompeRodada` com um ?nico par?metro `ID_Rodada`: ADO `adInteger` (3), `adParamInput` (1), size 4, valor `VT_I4` lido do DWORD em `[arg_8]`. O chamador `Proc_15_18_4B0730` passa `Me+0x70` em `004B0D9A`. Ver AUD-918 para o command cache, connection cache e execu??o.
+
+
+### Parameter ABI supplement - Programacao status SQL update (AUD-919)
+
+VA `004A3230` (`qryBINGO.Proc_11_4_4A3230`; `Proc_14_1` in this inventory) is `adCmdText`, not a stored procedure. It binds `Situacao` as `adTinyInt` (16), Input, size 0, `VT_I2`; and `Data` as `adDate` (7), Input, size 0, `VT_DATE`. In `CancelarRodada`, the caller supplies `Situacao=6` and a Date Variant selected from form fields. The error-context string `sp_AtualizaSituacaoProgramacao` is not the executed CommandText. See AUD-919.

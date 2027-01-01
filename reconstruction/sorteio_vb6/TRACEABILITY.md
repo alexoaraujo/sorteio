@@ -423,3 +423,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ### AUD-918 callsite refinement - ProximaProgramacao
 
 No fluxo de `CancelarRodada`, slot `+0x7C8` em `004B0D86` aponta para `Proc_15_46_4D6DA0` / alias candidato `ProximaProgramacao` (AUD-906), imediatamente antes de `sp_InterrompeRodada` em `004B0D9A`. `004A3230` continua sem classifica??o.
+
+
+## AUD-919 - CancelarRodada Programacao update (2027-01-01)
+
+`docs/audits/AUD-919-CANCELARRODADA-PROGRAMACAO-SITUACAO-UPDATE-20270101.md` / CSV documentam `UPDATE Programacao SET Situacao = ? WHERE Data = ?` antes de `ProximaProgramacao` e `sp_InterrompeRodada`: `Situacao=6` (`adTinyInt`) e Date (`adDate`). ? SQL textual; o nome `sp_AtualizaSituacaoProgramacao` aparece apenas no contexto de erro. Sem?ntica do status 6 n?o comprovada.

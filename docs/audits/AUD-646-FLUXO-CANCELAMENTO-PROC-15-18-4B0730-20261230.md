@@ -53,3 +53,8 @@ AUD-918 reproduz a correla??o diretamente no checkout atual: `Proc_15_18_4B0730`
 ### Revalida??o do slot ProximaProgramacao (AUD-918)
 
 O slot `+0x7C8` usado em `004B0D86` ? mapeado por AUD-726 para `004D6DA0` (`Proc_15_46_4D6DA0`, alias candidato `ProximaProgramacao`). AUD-906 documenta as atualiza??es de `cboProgramacao` e `lblProxSorteio` realizadas pelo alvo. A chamada ocorre antes do binder `sp_InterrompeRodada` em `004B0D9A`; o helper `004A3230` em `004B0D68` permanece sem nome/contrato confirmado.
+
+
+### Programacao status update before interruption (AUD-919)
+
+The call at `004B0D68` is the SQL-text binder `004A3230`: `UPDATE Programacao SET Situacao = ? WHERE Data = ?`. `CancelarRodada` passes `Situacao=6` and a Date selected from form fields, then calls `ProximaProgramacao` via slot `+0x7C8`, then `sp_InterrompeRodada` with `Me+0x70`. The status enum meaning remains unknown. See AUD-919.

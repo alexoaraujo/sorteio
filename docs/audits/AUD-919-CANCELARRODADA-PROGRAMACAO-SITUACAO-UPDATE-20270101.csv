@@ -1,0 +1,10 @@
+va,procedure,operation,argument_or_value,recovered_contract,evidence
+004B0D38-004B0D43,Proc_15_18_4B0730,set status value,var_D4=6 (I2),Situacao input value,native caller instructions
+004B0D19-004B0D4E,Proc_15_18_4B0730,select/convert Date,form offsets +0x44/+0x4C/+0x38 -> var_E0,"Variant selected by rtcImmediateIf, converted to Date",native caller instructions
+004B0D60-004B0D68,Proc_15_18_4B0730,push Date/status; call 004A3230,arg_8=&var_E0; arg_C=&var_D4,Data first callee arg; Situacao second,native caller stack
+004A3230,qryBINGO.Proc_11_4_4A3230,binder entry,same VA as AUD-315 Proc_14_1,numbering drift; VA is stable identity,native source + AUD-315
+004A33D5 / 004A341D,Proc_11_4,CommandType / CommandText,1 / UPDATE Programacao SET Situacao = ? WHERE Data = ?,"adCmdText, not stored procedure",native source
+004A352E,Proc_11_4,CreateParameter Situacao,type=16; direction=1; size=0; VT_I2,adTinyInt / adParamInput / value 6,native source
+004A36B4,Proc_11_4,CreateParameter Data,type=7; direction=1; size=0; VT_DATE,adDate / adParamInput / selected Date,native source
+004A37C3 / 004A3BEA,Proc_11_4,Command execution,first-use and cached paths,execute SQL update,native source
+004A3C69 / 004A3C77,Proc_11_4,error context,sp_AtualizaSituacaoProgramacao / qryBINGO,not CommandText,native source

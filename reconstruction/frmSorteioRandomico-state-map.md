@@ -114,3 +114,8 @@ No ramo de interrup??o, `Proc_15_18_4B0730` passa `Me+0x70` ao binder `qryBINGO.
 ### CancelarRodada next-program refresh
 
 Before `sp_InterrompeRodada`, `Proc_15_18_4B0730` calls form slot `+0x7C8` at `004B0D86`, target `Proc_15_46_4D6DA0` (alias candidate `ProximaProgramacao`). AUD-906 maps its `cboProgramacao` and `lblProxSorteio` effects. The preceding helper `004A3230` remains unclassified. See AUD-918.
+
+
+## CancelarRodada Programacao status update (AUD-919)
+
+Before `ProximaProgramacao` and `sp_InterrompeRodada`, `CancelarRodada` executes `UPDATE Programacao SET Situacao = ? WHERE Data = ?` with `Situacao=6` (`adTinyInt`, Input) and a Date selected from form fields (`adDate`, Input). `sp_AtualizaSituacaoProgramacao` is error-context text, not CommandText. Meaning of status 6 remains unknown.
