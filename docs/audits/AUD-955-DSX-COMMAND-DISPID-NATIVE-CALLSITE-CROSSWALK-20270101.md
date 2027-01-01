@@ -133,3 +133,11 @@ Nenhuma conexão de banco foi aberta, nenhum comando SQL foi executado e nenhum 
 ## 8. Confirma??o entre branches
 
 A branch `decompiler` (commit `b1dcefca3f9e28227c91d5b49edd0e5bcad50248`) cont?m `envJogoBingo.dsx` com Git blob SHA `cb29b8f2043ce0500117d80394c4c1df02243f5a`, id?ntico ao `git hash-object` do DSX local. O crosswalk hist?rico `DSX_COMANDOS_XREF_CANDIDATOS.csv` confirma os primeiros offsets UTF-16LE de nome em **34/34 comandos**. A valida??o hist?rica dos par?metros informa 79 registros, 79 offsets ?nicos e zero diverg?ncias de releitura, sem valida??o runtime/provider. Detalhes e diverg?ncias de binder est?o em AUD-956.
+
+## 9. Valida??o no execut?vel
+
+O arquivo `Sorteio.exe` (PE32/i386, ImageBase `00400000`, 909.312 bytes, SHA256 `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`) foi analisado diretamente. A se??o execut?vel `.text` come?a em VA `00401000`, tem 897.024 bytes; o disassembler x86-32 (Capstone, skipdata) decodificou 313.023 instru??es.
+
+O scan procurou `push imm32` com os 34 CommDispIds e 19 RsDispIds positivos, seguido em at? 15 instru??es de chamada ao helper IAT `00401044` (`__vbaLateIdCall`) ou `004011D4` (`__vbaLateIdCallLd`). Resultado: **32 matches** ? 11 CommDispId e 21 RsDispId ? e todos coincidem exatamente com os VAs do crosswalk de listagens. Nenhum callsite adicional foi encontrado no `.text` para os 23 comandos sem CommDispId no AUD-955.
+
+O CSV `AUD-955-DSX-EXECUTABLE-BINARY-CALLSITE-VALIDATION-20270101.csv` registra os 32 matches. Limite: o scan valida esse padr?o de chamada e a se??o execut?vel; n?o exclui dispatch indireto, IDs materializados por outras instru??es, wrappers alternativos ou c?digo ausente da imagem analisada. Portanto, ?sem callsite? significa sem ocorr?ncia do padr?o pesquisado, n?o prova de comando inutilizado.

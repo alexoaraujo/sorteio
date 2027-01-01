@@ -613,7 +613,7 @@ Registry confirms designer CLSID C0E45035 -> MSDE.DLL 6.01.9782 at C:\Program Fi
 
 ## AUD-955 - DSX CommDispId/RsDispId e callsites nativos (2027-01-01)
 
-O binario envJogoBingo.dsx fornece 34 pares CommDispId/RsDispId; 11 CommDispIds e 8 RsDispIds positivos tem callsites nativos, 23 comandos permanecem sem callsite. AUD-956 confirma o blob DSX byte a byte com a branch decompiler e os 34 offsets de nomes (34/34); a branch tambem fornece 79 registros de parametros com 79 offsets unicos e zero divergencias de releitura, sem validacao runtime/provider. Ver AUD-955 e AUD-956.
+O binario envJogoBingo.dsx fornece 34 pares CommDispId/RsDispId; 11 CommDispIds e 8 RsDispIds positivos tem callsites nativos, 23 comandos permanecem sem callsite. AUD-956 confirma o blob DSX byte a byte com a branch decompiler e os 34 offsets de nomes (34/34); a branch tambem fornece 79 registros de parametros com 79 offsets unicos e zero divergencias de releitura, sem validacao runtime/provider. Ver AUD-955 e AUD-956. A valida??o direta de Sorteio.exe confirmou os mesmos 32 callsites (11 Comm + 21 Rs) no padr?o push-immediate + helper late-bound, sem matches adicionais.
 
 ## AUD-954 parser/provenance correction (2027-01-01)
 
