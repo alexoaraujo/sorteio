@@ -100,4 +100,4 @@ This is a source/schema-supported reconstruction of the data path. It does not p
 
 - The TypeLib for ssdw3bo.ocx resolves cboTipoOcor's DISPID 0x2E read in cmdOK_Click to _DSSDBCombo.Value (VARIANT), which is assigned to the data object's TipoOcor property.
 - frmNovaOcor contains reconstructed handlers whose string literals are cboOcorrencia_CloseUp, cboOcorrencia_Change and cboOcorrencia_KeyPress. They map to _DSSDBComboEvents.CloseUp (DISPID 2), Change (DISPID 3) and KeyPress (DISPID -603, KeyAscii ByRef I2).
-- The actual selected-value property read for cboOcorrencia in cmdConfirmar_Click remains unresolved. The TypeLib contract exists, but no matching DISPID 46 callsite was confirmed in that handler.
+- In cmdConfirmar_Click, the form accessor at +0x328 and DISPID -517 read cboOcorrencia.Text (BSTR); that text is concatenated into the Cd_Ocor value position of the Ocorrencias INSERT. No DISPID 46 Value read was identified in that handler. The cboOcorrencia_Change handler also reads Text and checks for a four-character value before updating a separate Descricao property through an unresolved object.
