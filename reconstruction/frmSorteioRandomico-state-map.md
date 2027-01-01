@@ -184,3 +184,8 @@ Campos da programa??o: `ID_Programacao -> Me+0x5C`, `Cd_Rodada -> Me+0x64`, `Dt 
 ### FinalizarRodada ? chkEnviarEmail (AUD-930)
 
 `chkEnviarEmail.Value` est? mapeado por TypeLib a `ISSCheck.Value` DISPID `0x2F`; o resultado ? convertido para I4 e qualquer valor n?o-zero habilita o INSERT de `ID_Rodada` em `Rodada_EmailGanhador`. Estados simb?licos unchecked/checked/grayed existem; valores num?ricos e comportamento espec?fico do grayed permanecem sem prova.
+
+
+### SortearBola ? candidate SQL semantics (AUD-931)
+
+A branch `decompiler` cont?m SQL candidato com assinaturas compat?veis para `sp_SORTEIO`/`sp_SORTEIO_Ganhadores`. No candidato, `FimRodada=-1` apenas quando h? pr?mio e n?o h? pr?xima jogada n?o processada. A proveni?ncia `dbBingo` vs `dbBingo_Origem_2004` n?o est? fechada; o payload de origem marca os corpos truncados. H? conflito potencial no uso de `Fl_Jogou`; n?o promover a sem?ntica como original sem nova valida??o.

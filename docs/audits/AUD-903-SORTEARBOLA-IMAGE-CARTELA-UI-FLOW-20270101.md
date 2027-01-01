@@ -72,3 +72,8 @@ The two calls at `004D14CF` and `004D16EE` use slot `+0x1C8` on Label objects an
 ### Panel TypeLib crosswalk (AUD-910)
 
 The `ctrlPainel.ocx` TypeLib confirms `Bola` (`0x60030005`) and `ZeraPainel` (`0x60030006`) on `_ctrlPainel` IID `2490DFF7-10CB-4411-8094-7A394BAE4669`; the three color setters in `LimpaTela` are `CorSorteada`, `CorUltimaSorteada` and `CorNaoSorteada`. These DISPIDs belong to `Painel.ctrlPainel`, not `Cartela15.ctrlCartela15`; see AUD-910 for the full crosswalk and the numeric-offset warning.
+
+
+### Server-side candidate cross-check (AUD-931)
+
+The client binder/output flow is unchanged. A candidate T-SQL implementation of `sp_SORTEIO` and `sp_SORTEIO_Ganhadores` was found on branch `decompiler`; its procedure names and parameter signatures strongly match the `dbBingo_Origem_2004` catalog, but the source database identity differs (`dbBingo` vs `dbBingo_Origem_2004`) and the origin catalog payload marks the bodies truncated. Candidate semantics for `FimRodada` are documented in AUD-931 and are not counted as authoritative original body recovery.

@@ -1,0 +1,10 @@
+evidence_class,item,count_or_value,source_or_details,finding,qualification
+source branch,decompiler,b1dcefca3f9e28227c91d5b49edd0e5bcad50248,candidate SQL files; uploaded 2026-12-22,USE dbBingo; Script Date 2026-12-16,source identity unverified
+source branch,audit/dbbingo-origem-2004-20261215,676640f6769edf5c572ab3751fb934d3bc69eaf7,DBID 8 dbBingo_Origem_2004; SQL Server 2008 R2 SP3,sp_SORTEIO object 5390 and sp_SORTEIO_Ganhadores 5355; both payload truncated,authoritative catalog signatures; bodies unavailable in export
+crosswalk,procedure names,41/41,candidate schema vs catalog,exact name set,strong structural match
+crosswalk,parameter signatures,37/37,parameterized procedures,exact after integer=int and text length=16 normalization,strong structural match
+crosswalk,sp_SORTEIO,7/7,@Id_Rodada; @BolaSorteada; @Cancelar; @Cd_Jogada; @Qt_JogadoresParaBater; @Cartela; @FimRodada,names/types/length/directions match,candidate body not original-certified
+crosswalk,sp_SORTEIO_Ganhadores,6/6,@ID_Rodada; @BolaNum; @Cd_Jogada; @Qt_JogadoresParaBater; @Cartela; @FimRodada,names/types/length/directions match,candidate body not original-certified
+candidate behavior,FimRodada,0 / -1,0 by default; -1 only after prize and no next unplayed Cd_Jogada <> 255,compatible with native Boolean branch,candidate SQL semantics only
+candidate conflict,Fl_Jogou,DSX WHERE Fl_Jogou=0 vs candidate UPDATE Fl_Jogou=-1,candidate marks selected next Cd_Jogada as -1,next row may no longer satisfy qryBuscaJogoRodada,possible version drift/logic defect; unresolved
+coverage,triggers,0 in candidate schema vs 31 in origin catalog,candidate schema incomplete,do not treat full database export,confirmed count difference

@@ -488,3 +488,8 @@ Correla??es fortes entre DISPIDs e par?metros DSX em `AchaJogoRodadaAtual`: `0x4
 ## AUD-930 - chkEnviarEmail TypeLib (2027-01-01)
 
 `chkEnviarEmail` (ControlInfo ID45 / `Threed.SSCheck`) getter `+0x3AC` e DISPID `0x2F` no callsite `004D29C1` correspondem a `ISSCheck.Value` na TypeLib est?tica de `ssa3d30.ocx` (IID `065E6FE0-1BF9-11D2-BAE8-00104B9E0792`). O resultado ? convertido para I4 e testado como zero/n?o-zero antes de enfileirar `ID_Rodada` em `Rodada_EmailGanhador`. O enum tem s?mbolos unchecked/checked/grayed, mas valores num?ricos n?o foram recuperados. `cmdCancelar` selector `0x8001000D` permanece n?o resolvido.
+
+
+## AUD-931 - candidato T-SQL cross-branch para sp_SORTEIO (2027-01-01)
+
+Encontrados corpos candidatos de `sp_SORTEIO` e `sp_SORTEIO_Ganhadores` na branch `decompiler`. Os 41 nomes de procedures e as 37 assinaturas parametrizadas coincidem com o cat?logo `dbBingo_Origem_2004`; os par?metros das duas SPs coincidem integralmente. Contudo, os arquivos usam `USE [dbBingo]`, sem proveni?ncia de DBID, enquanto o cat?logo de origem marca os corpos como truncados. `FimRodada=-1` no candidato significa pr?mio detectado sem pr?xima jogada; h? poss?vel conflito entre `Fl_Jogou=-1` gravado no pr?ximo jogo e o filtro DSX `Fl_Jogou=0`. Usar como hip?tese, n?o como corpo original certificado.

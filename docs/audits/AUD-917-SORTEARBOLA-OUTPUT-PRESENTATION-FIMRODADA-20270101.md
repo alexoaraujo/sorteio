@@ -64,3 +64,8 @@ This closes the client-side call chain from the stored-procedure Boolean output 
 - `Nova pasta/frmSorteioRandomico.frm` at `004D13CF`-`004D17E5`.
 - `Nova pasta/basRotinasBingo.bas` `Proc_5_1_486EA0`, `00486EA0`-`0048729D`.
 - AUD-726, AUD-727, AUD-898, AUD-915, AUD-916, AUD-904, AUD-914.
+
+
+### Candidate SQL semantics and provenance (AUD-931)
+
+A SQL candidate for `sp_SORTEIO`/`sp_SORTEIO_Ganhadores` exists on branch `decompiler`; its 7/7 and 6/6 parameter signatures match the `dbBingo_Origem_2004` catalog, and all 41 procedure names/37 parameterized signatures match after type-alias normalization. The original catalog payload still marks both bodies truncated, and the candidate script says `USE [dbBingo]` rather than the catalog name `dbBingo_Origem_2004`; therefore the body is not promoted to authoritative original SQL. In that candidate, `FimRodada=-1` only when a prize is detected and no next unplayed game exists. The candidate also has a potential conflict: it sets `Fl_Jogou=-1` on the selected next game, while `qryBuscaJogoRodada` filters `Fl_Jogou=0`. See AUD-931.
