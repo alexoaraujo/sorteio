@@ -1455,7 +1455,7 @@ jobs:
         run: |
           set -euo pipefail
           objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_fs_restore_branch_exit_audit.py \
-            --start 0x4DA960 --end 0x4DA9F0 --restore-va 0x4DA9D9 \\
+            --start 0x4DA960 --end 0x4DA9F0 --restore-va 0x4DA9D9 \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-865-FS-RESTORE-BRANCH-EXIT-INVENTORY.json"
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-865-FS-RESTORE-BRANCH-EXIT-INVENTORY.json" <<'PY'
           import json, pathlib, sys
