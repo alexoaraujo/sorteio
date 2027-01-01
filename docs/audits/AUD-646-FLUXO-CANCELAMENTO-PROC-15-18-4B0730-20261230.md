@@ -48,3 +48,8 @@ A chamada `Proc_004AA570` identificada neste fluxo está correlacionada ao binde
 ### Revalida??o direta do binder sp_InterrompeRodada (AUD-918)
 
 AUD-918 reproduz a correla??o diretamente no checkout atual: `Proc_15_18_4B0730` soma `0x70` ao receiver e passa `Me+0x70` ao alvo `004AA570` em `004B0D93`-`004B0D9A`. O alvo ? `qryBINGO.Proc_11_12_4AA570`, com `CommandText="sp_InterrompeRodada"` e um par?metro `ID_Rodada` (`adInteger`, Input, size 4, `VT_I4`). A rotina usa caches globais `[004DC138+0x6C]` (Command) e `[004DC0A8]` (Connection). AUD-918 tamb?m registra que `tmrSorteio` ? desativado em `004B08E6` via `VB6._Timer.put_Enabled`. Ver AUD-918 para os callsites e limites; o T-SQL n?o foi recuperado nem executado.
+
+
+### Revalida??o do slot ProximaProgramacao (AUD-918)
+
+O slot `+0x7C8` usado em `004B0D86` ? mapeado por AUD-726 para `004D6DA0` (`Proc_15_46_4D6DA0`, alias candidato `ProximaProgramacao`). AUD-906 documenta as atualiza??es de `cboProgramacao` e `lblProxSorteio` realizadas pelo alvo. A chamada ocorre antes do binder `sp_InterrompeRodada` em `004B0D9A`; o helper `004A3230` em `004B0D68` permanece sem nome/contrato confirmado.

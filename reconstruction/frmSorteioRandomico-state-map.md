@@ -109,3 +109,8 @@ Form slot `+0x7C0` targets `Proc_15_44_4D5EC0` (alias candidate `ProxSorteio`). 
 ## CancelarRodada / sp_InterrompeRodada (AUD-918)
 
 No ramo de interrup??o, `Proc_15_18_4B0730` passa `Me+0x70` ao binder `qryBINGO.Proc_11_12_4AA570` (`sp_InterrompeRodada`). O comando tem um par?metro `ID_Rodada` adInteger/Input/size 4/VT_I4. O timer `tmrSorteio` ? desativado via `VB6._Timer.put_Enabled` antes do binder. Os efeitos SQL e os slots COM adicionais permanecem em aberto.
+
+
+### CancelarRodada next-program refresh
+
+Before `sp_InterrompeRodada`, `Proc_15_18_4B0730` calls form slot `+0x7C8` at `004B0D86`, target `Proc_15_46_4D6DA0` (alias candidate `ProximaProgramacao`). AUD-906 maps its `cboProgramacao` and `lblProxSorteio` effects. The preceding helper `004A3230` remains unclassified. See AUD-918.

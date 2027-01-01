@@ -41,7 +41,7 @@ The direct source sequence in `Proc_15_18_4B0730` establishes:
 - The confirmation text is `"Confirma Interrup??o da rodada ?"` with title `"Sorteio Rand?mico"`; the dialog call is at `004B086C`.
 - The interruption branch disables `tmrSorteio` at `004B08E6`; ControlInfo getter candidate `+0x30C` is ID 5 `tmrSorteio`, and AUD-727 maps `VB6._Timer` IID `33AD4F29-6699-11CF-B70C-00AA0060D393`, slot `+0x5C`, to `put_Enabled`.
 - The procedure then prepares the interruption message (`"Rodada N? "`, `" - Interrompida !!!"`, `"A Pr?-Venda foi desabilidata."`) and performs the COM/UI setters documented in AUD-646.
-- Before the ADO call, it calls `004A3230` at `004B0D68` and form slot `+0x7C8` at `004B0D86`; their contracts remain unresolved.
+- Before the ADO call, it calls helper `004A3230` at `004B0D68` after preparing a Date/I2 pair; that helper remains unnamed. At `004B0D86`, it calls form slot `+0x7C8`; AUD-726 maps this slot to target `004D6DA0` (`Proc_15_46_4D6DA0`, MethodLinks alias candidate `ProximaProgramacao`, `target_entry_match=SIM`, `name_match_status=DIVERGENTE`). AUD-906 documents that target's `cboProgramacao` DataSourceList/Bookmark/Value updates, Text-to-date parse into `Me+0x44`, and `lblProxSorteio` update. The caller pushes the form pointer as an explicit argument to the slot; the semantic role of that extra stack argument is not separately assigned here.
 - After the binder returns, it writes `0xFFFF` to `[Me+0x34]` and zero to `[Me+0x36]` and `[Me+0x38]`, then performs further late-bound writes through getter candidates `+0x3C0`, `+0x3B8`, `+0x3B4`, `+0x3B0`, and `+0x3C8`. Do not assign names/semantics to these fields or members without independent evidence.
 
 The error-context BSTRs `"CancelarRodada"` (`004B1038`) and `"frmSorteioRandomico"` (`004B1046`) strongly support the MethodLinks alias but do not prove the original VB6 source name.
@@ -57,3 +57,8 @@ Confirmed client contract: `sp_InterrompeRodada` with one input `ID_Rodada` (`ad
 - `Nova pasta/frmSorteioRandomico.frm` at `004B086C`-`004B0DA9`.
 - `Nova pasta/qryBINGO.bas` `Proc_11_12_4AA570`, `004AA570`-`004AAEC6`.
 - AUD-458, AUD-646, AUD-727, AUD-898, AUD-315.
+
+
+### ProximaProgramacao callsite refinement
+
+The call at `004B0D86` is not an unidentified COM slot: the form's MethodLinks `+0x7C8` resolves to native target `004D6DA0`, `Proc_15_46_4D6DA0`, alias candidate `ProximaProgramacao`. AUD-906 documents the target's combo and next-program label effects. It is invoked immediately before the `sp_InterrompeRodada` binder call at `004B0D9A`; the preceding `004A3230` helper remains unclassified.

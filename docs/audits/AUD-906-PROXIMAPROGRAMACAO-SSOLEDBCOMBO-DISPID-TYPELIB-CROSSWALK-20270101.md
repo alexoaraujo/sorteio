@@ -76,3 +76,8 @@ AUD-781 records 913,066 bytes for Git blob `bd35688410c699c0b4c45def08c893efc27f
 ### Member-selector call protocol
 
 The numeric member ID is pushed as a selector to the form accessor slot before `__vbaObjSet`; the late-id helper then operates on the returned property wrapper. It is not a standalone DISPID argument pushed directly to the helper.
+
+
+### Caller from CancelarRodada (AUD-918)
+
+`Proc_15_18_4B0730` invokes this procedure through form slot `+0x7C8` at `004B0D86`; AUD-726 maps the slot to target `004D6DA0` with `target_entry_match=SIM`. The call precedes the `sp_InterrompeRodada` binder at `004B0D9A`. The alias `ProximaProgramacao` remains a candidate because MethodLinks `name_match_status` is divergent.

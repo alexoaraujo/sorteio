@@ -418,3 +418,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-918 - CancelarRodada / sp_InterrompeRodada (2027-01-01)
 
 `docs/audits/AUD-918-CANCELARRODADA-SP-INTERROMPERODADA-ADO-ABI-20270101.md` / CSV revalidam o binder diretamente: `Proc_15_18_4B0730` passa `Me+0x70` ao `qryBINGO.Proc_11_12_4AA570`; `sp_InterrompeRodada` recebe `ID_Rodada` adInteger/Input/size 4/VT_I4. O timer ? desativado no ramo de interrup??o. T-SQL e demais membros COM permanecem n?o resolvidos.
+
+
+### AUD-918 callsite refinement - ProximaProgramacao
+
+No fluxo de `CancelarRodada`, slot `+0x7C8` em `004B0D86` aponta para `Proc_15_46_4D6DA0` / alias candidato `ProximaProgramacao` (AUD-906), imediatamente antes de `sp_InterrompeRodada` em `004B0D9A`. `004A3230` continua sem classifica??o.

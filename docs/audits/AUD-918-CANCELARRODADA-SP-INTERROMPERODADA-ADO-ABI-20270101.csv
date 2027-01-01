@@ -8,6 +8,6 @@ va,procedure,operation,parameter_or_object,recovered_contract,evidence
 004AA8DE,Proc_11_12_4AA570,Parameters.Append,collection vtable +0x28,append ID_Rodada parameter,native instructions
 004AA94A / 004AAC51,Proc_11_12_4AA570,Command execution,first-use slot +0x40; cached slot +0x44,execute paths; preserve slot difference,native instructions
 004B08E6,Proc_15_18_4B0730,Timer vtable +0x5C,tmrSorteio getter +0x30C,put_Enabled(False),native call + AUD-727/AUD-898
-004B0D68 / 004B0D86,Proc_15_18_4B0730,call 004A3230 / form slot +0x7C8,date helper / unresolved member,retain unresolved semantics,native instructions
+004B0D68 / 004B0D86,Proc_15_18_4B0730,call helper 004A3230 / form slot +0x7C8,date helper / target 004D6DA0,004A3230 remains unnamed; +0x7C8 -> Proc_15_46_4D6DA0 (ProximaProgramacao alias candidate),native caller + AUD-726 + AUD-906
 004B0DA9-004B0DC9,Proc_15_18_4B0730,field writes,Me+0x34=-1; Me+0x36=0; Me+0x38=0,raw values only; no field names assigned,native instructions
 004B1038 / 004B1046,Proc_15_18_4B0730,error-context BSTRs,CancelarRodada / frmSorteioRandomico,supports aliases; not source-name proof,native BSTR references
