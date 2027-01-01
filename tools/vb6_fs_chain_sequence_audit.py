@@ -47,11 +47,26 @@ def audit(source: str, start: int, end: int, slot: int = -0x14):
             displacement = int(ref.group(3), 0) * (1 if ref.group(2) == "+" else -1)
             if displacement != slot or i + 1 >= len(rows):
                 continue
-            write = FS_WRITE.match(rows[i + 1]["operands"]) if rows[i + 1]["mnemonic"] == "mov" else None
-            if write and write.group(1) == ref.group(1):
-                restore = {"load": row["raw"], "restore": rows[i + 1]["raw"],
-                           "load_va": f"0x{row['va']:08X}", "restore_va": f"0x{rows[i+1]['va']:08X}",
-                           "restored_register": ref.group(1), "ebp_slot": slot}
+            reg = ref.group(1)
+            # Allow intervening register-preserving epilogue instructions (e.g. POP EDI/ESI),
+            # but reject any explicit write to the loaded register before FS:0 is restored.
+            for j in range(i + 1, min(i + 9, len(rows))):
+                candidate = rows[j]
+                write = FS_WRITE.match(candidate["operands"]) if candidate["mnemonic"] == "mov" else None
+                if write and write.group(1) == reg:
+                    restore = {"load": row["raw"], "restore": candidate["raw"],
+                               "load_va": f"0x{row['va']:08X}", "restore_va": f"0x{candidate['va']:08X}",
+                               "restored_register": reg, "ebp_slot": slot,
+                               "intervening_instructions": [item["raw"] for item in rows[i + 1:j]]}
+                    break
+                destination = candidate["operands"].split(",", 1)[0].strip()
+                writes_register = candidate["mnemonic"] in {
+                    "mov", "pop", "lea", "xor", "and", "or", "add", "sub",
+                    "inc", "dec", "imul", "not", "neg", "shl", "shr", "sar"
+                }
+                if writes_register and destination == reg:
+                    break
+            if restore:
                 break
     return {
         "format": "AUD-864-bounded-fs-zero-save-install-restore-v1",
