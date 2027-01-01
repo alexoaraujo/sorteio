@@ -62,6 +62,7 @@ on:
       - 'tools/vb6_object_control_event_map.py'
       - 'tools/vb6_pseudocode_native_cfg_crosscheck.py'
       - 'tools/vb6_source_reconstruction_readiness.py'
+      - 'tools/vb6_procedure_reconstruction_candidates.py'
       - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
       - 'Sorteio/tidate6.ocx'
@@ -101,6 +102,8 @@ jobs:
           python -m py_compile tools/vb6_object_control_event_map.py
           python -m py_compile tools/vb6_pseudocode_native_cfg_crosscheck.py
           python -m py_compile tools/vb6_source_reconstruction_readiness.py
+          python -m py_compile tools/vb6_procedure_reconstruction_candidates.py
+          python -m py_compile tools/tests/test_vb6_procedure_reconstruction_candidates.py
           python -m py_compile tools/vb6_pe_import_inventory.py
           python -m py_compile tools/vb6_pe_export_inventory.py
           python -m py_compile tools/vb6_runtime_helper_abi_audit.py
@@ -118,6 +121,9 @@ jobs:
           python -m py_compile tools/tests/test_vb6_pe_export_inventory.py
           python -m py_compile tools/tests/test_vb6_pe_import_inventory.py
           python -m py_compile tools/tests/test_vb6_typelib_inventory.py
+
+      - name: Run focused AUD-845 conservative VB6 source candidate tests
+        run: python -m unittest tools.tests.test_vb6_procedure_reconstruction_candidates -v
 
       - name: Run focused PE import parser tests
         run: python -m unittest tools.tests.test_vb6_pe_import_inventory -v
@@ -761,6 +767,24 @@ jobs:
           assert report["priority_profile_count"] == 6, report
           assert all(row["compilable_source_status"] == "NOT_ASSESSED" for row in report["rows"])
           print("AUD-844 source triage:", report["tier_counts"])
+          PY
+
+      - name: Generate AUD-845 conservative VB6 source reconstruction candidates
+        run: |
+          set -euo pipefail
+          python tools/vb6_procedure_reconstruction_candidates.py \
+            --listing-json "$RUNNER_TEMP/vb6-listing/listing.json" \
+            --out-dir "$RUNNER_TEMP/vb6-source-candidates"
+          python - "$RUNNER_TEMP/vb6-source-candidates/AUD-845-CONSERVATIVE-SOURCE-CANDIDATES.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["procedure_count"] == 142, report
+          assert report["candidate_count"] == 1, report
+          candidate=report["candidates"][0]
+          assert (candidate["object"],candidate["signature"],candidate["procedure_address"]) == ("frmVBGuard","Private Sub cmdImprimir_Click()","004DA960"), candidate
+          assert candidate["confidence"] == "MEDIUM"
+          assert candidate["status"] == "CANDIDATE_INTRINSIC_CALL_NOT_NATIVE_SEMANTICS_PROVEN"
+          print("AUD-845 candidate:", candidate["object"], candidate["signature"], candidate["procedure_address"])
           PY
 
       - name: Cross-check AUD-840 pseudocode against AUD-835 native CFG
