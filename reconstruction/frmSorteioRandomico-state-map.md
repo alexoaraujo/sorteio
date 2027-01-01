@@ -194,3 +194,8 @@ A branch `decompiler` cont?m SQL candidato com assinaturas compat?veis para `sp_
 ### CancelarRodada ? interruption vs cancellation (AUD-932)
 
 O fluxo cliente chama `sp_InterrompeRodada(ID_Rodada)`, com efeito candidato StatusRodada=255, Fl_Interrompida=-1, data fim, pr?-venda desabilitada e jogos marcados, preservando Cd_Jogada=255. N?o confundir com `sp_CancelaRodada` (StatusRodada=254 + registro em Rodadas_Canceladas), cujo callsite n?o foi encontrado nas listagens dispon?veis.
+
+
+### FinalizarRodada ? candidate server effect (AUD-933)
+
+O candidato `sp_FinalizaRodada(ID_Rodada)` marca todos os jogos exceto `Cd_Jogada=255` como jogados, grava `Dt_FimRodada` e define `Programacao.Situacao=4` (coment?rio SQL: efetuada). ? uma hip?tese fortemente compat?vel com o binder, n?o corpo original certificado.

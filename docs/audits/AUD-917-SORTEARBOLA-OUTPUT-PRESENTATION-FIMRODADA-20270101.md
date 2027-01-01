@@ -69,3 +69,8 @@ This closes the client-side call chain from the stored-procedure Boolean output 
 ### Candidate SQL semantics and provenance (AUD-931)
 
 A SQL candidate for `sp_SORTEIO`/`sp_SORTEIO_Ganhadores` exists on branch `decompiler`; its 7/7 and 6/6 parameter signatures match the `dbBingo_Origem_2004` catalog, and all 41 procedure names/37 parameterized signatures match after type-alias normalization. The original catalog payload still marks both bodies truncated, and the candidate script says `USE [dbBingo]` rather than the catalog name `dbBingo_Origem_2004`; therefore the body is not promoted to authoritative original SQL. In that candidate, `FimRodada=-1` only when a prize is detected and no next unplayed game exists. The candidate also has a potential conflict: it sets `Fl_Jogou=-1` on the selected next game, while `qryBuscaJogoRodada` filters `Fl_Jogou=0`. See AUD-931.
+
+
+### Candidate finalization SQL semantics (AUD-933)
+
+When the `FimRodada` output is nonzero, the client calls `FinalizarRodada`; its one-parameter binder is `sp_FinalizaRodada`. A candidate SQL body on branch `decompiler` marks the round's `Rodada_Jogadas` played except sentinel `Cd_Jogada=255`, sets `Rodadas.Dt_FimRodada`, and marks the related `Programacao.Situacao=4` (comment: completed). The candidate is not certified as the exact `dbBingo_Origem_2004` body. See AUD-933.

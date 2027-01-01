@@ -498,3 +498,8 @@ Encontrados corpos candidatos de `sp_SORTEIO` e `sp_SORTEIO_Ganhadores` na branc
 ## AUD-932 - CancelarRodada versus sp_CancelaRodada (2027-01-01)
 
 O m?todo nativo `Proc_15_18_4B0730` (alias `CancelarRodada`) chama `sp_InterrompeRodada(ID_Rodada)`, n?o `sp_CancelaRodada`. O SQL candidato de `sp_InterrompeRodada` marca StatusRodada=255, Fl_Interrompida=-1, Dt_FimRodada, desabilita pr?-venda e marca jogos como jogados exceto Cd_Jogada=255. `sp_CancelaRodada` ? distinto: quatro par?metros, StatusRodada=254 e INSERT em Rodadas_Canceladas. Corpos candidatos v?m da branch `decompiler`; a identidade DB ainda n?o ? certificada.
+
+
+## AUD-933 - candidato T-SQL sp_FinalizaRodada (2027-01-01)
+
+O binder cliente tem um par?metro `ID_Rodada` (AUD-914), igual ? assinatura do cat?logo. O corpo candidato da branch `decompiler` marca `Rodada_Jogadas.Fl_Jogou=-1` exceto `Cd_Jogada=255`, define `Rodadas.Dt_FimRodada=GETDATE()` e `Programacao.Situacao=4` (coment?rio: programa??o efetuada). O corpo no cat?logo de origem est? truncado e o arquivo usa `dbBingo`, n?o comprovadamente `dbBingo_Origem_2004`; sem?ntica permanece candidata.

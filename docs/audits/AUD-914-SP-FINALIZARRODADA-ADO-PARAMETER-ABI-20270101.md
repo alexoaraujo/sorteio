@@ -56,3 +56,8 @@ Not recovered: server-side T-SQL body, transaction semantics, triggers, idempote
 - `Nova pasta/frmSorteioRandomico.frm` at `004D1F3F`.
 - `Nova pasta/qryBINGO.bas` at `004A3EE0`-`004A4841`.
 - AUD-315, AUD-904, `basFinalizaRodadaRecuperado.bas` (derived adapter only; not treated as primary evidence).
+
+
+### Candidate SQL body cross-check (AUD-933)
+
+The candidate SQL body for `sp_FinalizaRodada` has the same sole input `@ID_Rodada int` as this binder and the origin catalog parameter inventory. It marks all game rows except `Cd_Jogada=255` played, sets `Dt_FimRodada`, and updates related `Programacao.Situacao=4`. Source identity is not certified; see AUD-933.

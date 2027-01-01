@@ -95,3 +95,8 @@ The getter offsets are ControlInfo-derived candidates using `0x2F8 + 4*control_i
 ### SSCheck TypeLib refinement (AUD-930)
 
 The provisional DISPID `0x2F` Value label is now resolved against the tracked `ssa3d30.ocx` TypeLib: `ISSCheck.Value` (getter `+0x160`, setter `+0x164`). The callsite converts the result to I4 and tests nonzero before queuing `ID_Rodada`. The TypeLib exposes unchecked/checked/grayed symbolic states, but the numeric enum values are not recovered; do not assume how the grayed state is treated. `cmdCancelar` selector `0x8001000D` remains unresolved and is not equated to `ISSBase.Enabled`.
+
+
+### Candidate server SQL body (AUD-933)
+
+A candidate `sp_FinalizaRodada` body exists on branch `decompiler`. It matches the one-input `@ID_Rodada int` catalog signature and client ABI, and performs: mark `Rodada_Jogadas` played except `Cd_Jogada=255`, set `Rodadas.Dt_FimRodada=GETDATE()`, and set the related `Programacao.Situacao=4` (candidate comment: schedule completed). The origin catalog body remains truncated and the candidate script uses `dbBingo`, not proven identical to `dbBingo_Origem_2004`; see AUD-933.

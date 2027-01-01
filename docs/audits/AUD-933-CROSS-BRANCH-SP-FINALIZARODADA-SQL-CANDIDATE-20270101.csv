@@ -1,0 +1,8 @@
+evidence_class,source,ref_or_call,item,finding,qualification
+candidate SQL,decompiler,b1dcefca3f9e28227c91d5b49edd0e5bcad50248,dbo.sp_FinalizaRodada.StoredProcedure.sql,1306 bytes; SHA256 5daaa5a788c406a9a20e138575b31c53be159f49e6ca8177640759af0574588e,USE dbBingo; provenance unresolved
+catalog,dbBingo_Origem_2004,676640f6769edf5c572ab3751fb934d3bc69eaf7,object_id 462 / sp_FinalizaRodada,one input @ID_Rodada int,body payload truncated/unverifiable
+client ABI,004D1F3F -> 004A3EE0,AUD-914,ID_Rodada,"one adInteger input, size 4, VT_I4 from Me+0x70",exact parameter contract match
+candidate effect,sp_FinalizaRodada,SQL body,Rodada_Jogadas.Fl_Jogou=-1,all rows except Cd_Jogada=255,candidate semantics only
+candidate effect,sp_FinalizaRodada,SQL body,Rodadas.Dt_FimRodada=GETDATE(),round end timestamp,candidate semantics only
+candidate effect,sp_FinalizaRodada,SQL body,Programacao.Situacao=4,comment says schedule marked completed,candidate semantics only
+distinction,sp_FinalizaRodada vs sp_InterrompeRodada/sp_CancelaRodada,AUD-932,no StatusRodada update; no Rodadas_Canceladas insert,finalization body is distinct,candidate semantics only
