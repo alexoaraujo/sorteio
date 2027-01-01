@@ -4,6 +4,17 @@ from __future__ import annotations
 import argparse, json
 from pathlib import Path
 
+def normalize_va(value):
+    if isinstance(value, int):
+        return f"0x{value:08X}"
+    if isinstance(value, str):
+        raw=value.strip().lower()
+        try:
+            return f"0x{int(raw, 16):08X}"
+        except ValueError:
+            return raw
+    return str(value)
+
 def audit(frame: dict, fs: dict, stack: dict) -> dict:
     reports={"frame":frame,"fs_restore":fs,"stack":stack}
     required={
@@ -21,9 +32,9 @@ def audit(frame: dict, fs: dict, stack: dict) -> dict:
     counts=[reports[n].get("instruction_count") for n in ("frame","fs_restore","stack")]
     if len(set(counts)) != 1:
         errors.append({"check":"instruction_count_alignment","counts":counts})
-    frame_returns={x.get("va"):x for x in frame.get("returns",[])}
-    fs_returns={x.get("va"):x for x in fs.get("returns",[])}
-    stack_returns={x.get("va"):x for x in stack.get("returns",[])}
+    frame_returns={normalize_va(x.get("va")):x for x in frame.get("returns",[])}
+    fs_returns={normalize_va(x.get("va")):x for x in fs.get("returns",[])}
+    stack_returns={normalize_va(x.get("va")):x for x in stack.get("returns",[])}
     if not frame_returns or not fs_returns or not stack_returns:
         errors.append({"check":"return_presence","counts":[len(frame_returns),len(fs_returns),len(stack_returns)]})
     return_sets=[set(frame_returns),set(fs_returns),set(stack_returns)]
