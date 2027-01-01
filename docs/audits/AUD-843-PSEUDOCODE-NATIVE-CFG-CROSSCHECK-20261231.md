@@ -11,9 +11,13 @@ Correlacionar os labels loc_ e as arestas lexicais de AUD-840 com os endereços 
 ## Método
 
 - A associação de cada procedimento usa listing_file do perfil AUD-837.
-- Cada label de pseudocódigo é comparado por VA com o start dos blocos nativos.
+- Cada label de pseudocódigo é associado ao bloco nativo cujo intervalo [start, end_exclusive) contém o VA.
 - Somente arestas explícitas GoTo/conditional-taken são comparadas com os sucessores nativos. Arestas sequenciais/fallthrough não são comparadas porque o decompilador pode dividir pseudocódigo dentro de um mesmo bloco nativo.
 - Correspondências por intervalo, labels sem bloco nativo, arestas explícitas divergentes e fallthroughs não comparados são contabilizados separadamente.
+
+## Resultado observado no CI
+
+Na execução #228, os seis procedimentos produziram 1.421 labels; todos os 1.421 foram associados a intervalos de blocos nativos. Das 1.510 arestas lexicais, 242 eram desvios explícitos (GoTo/conditional-taken) e todas as 242 foram confirmadas como sucessores no CFG nativo. Resultado: zero arestas explícitas sem mapeamento e zero divergentes. As 1.268 arestas sequenciais/fallthrough foram deliberadamente excluídas da comparação.
 
 ## Interpretação
 
