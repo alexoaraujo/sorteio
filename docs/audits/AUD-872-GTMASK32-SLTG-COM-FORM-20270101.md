@@ -66,3 +66,36 @@ GitHub Actions run 347, commit `5d597eb8a822d637d1e030dc7ff744a2f7de0fa8`, compl
 - The workflow now validates the GTMask32 LIBID, IRowCursor IID, dispatch IID, event IID, coclass CLSID, TypeLib version/LCID, TypeInfo counts and member-count fields.
 - Still open: decode individual SLTG member records to associate member names, DISPIDs, invocation kinds, signatures, parameter types and vtable offsets. Do not assign native offsets `+0x314` or `+0x318` to `_DMask` without proving receiver identity.
 - Keep all local untracked files intact; no OCX activation/registration, binary execution or SQL execution.
+
+## Member-level SLTG extraction
+
+A targeted, hash-pinned parser was added at `tools/vb6_gtmask32_sltg_members.py`. It follows the SLTG function, variable, parameter and type-descriptor layouts documented by Wine's `SLTG_DoFuncs`, `SLTG_DoVars` and `SLTG_DoElem` implementation and the corresponding `SLTG_Function`/`SLTG_Variable` structures. This is intentionally scoped to the exact GTMask32 payload SHA-256 above; it is not represented as a general-purpose SLTG parser.
+
+The parser recovered and validates:
+
+- 14 dispatch methods: `AutoCorrectAdd`, `AutoCorrectRead`, `AutoCorrectDelete`, `AutoCorrectUpdate`, `AutoCorrectWrite`, `DoAutoCorrect`, `DoEllipsesClick`, `Undo`, `Copy`, `Paste`, `Cut`, `Delete`, `Validate`, `AboutBox`.
+- 23 events: `Click`, `DblClick`, `Error`, `KeyDown`, `KeyPress`, `KeyUp`, `MouseDown`, `MouseMove`, `MouseUp`, `BeforeLostFocus`, `Change`, `AutoCorrection`, `AfterUpdate`, `EllipsesClick`, `ToolTipBegin`, `ToolTipEnd`, `SmartEntryUpdate`, `StatusBarUpdate`, `InvalidChar`, `DataError`, `DataRead`, `BeforeUpdate`, `OnValidate`.
+- 83 dispatch properties, with names, DISPIDs, basic VARTYPEs, pointer markers and unresolved user-defined type-reference indexes.
+- Every method/event record has raw `vtblpos=0xffff`, consistent with dispatch members; these records do not provide direct native vtable offsets.
+
+Important property/event correlation:
+
+- `_DMask.InputMask`: DISPID 2, BSTR.
+- `_DMask.Change`: event DISPID 2, no parameters.
+- `_DMask.Text`: DISPID -517, BSTR.
+- `_DMask.MaxLength`: DISPID 31, I2.
+- `_DMask.DataField`: DISPID 32, BSTR.
+- `_DMask.DataSource`: DISPID 1, user-defined pointer type.
+- `_DMask.DataChanged`: DISPID 33, BOOL.
+- `_DMask.BeforeUpdate`: event DISPID 13, parameters `NewValue` and `Cancel`.
+- `_DMask.OnValidate`: event DISPID 14, parameters `Text` and `Valid`.
+
+The literal `txtDescricao_Change` in the reconstructed form handler now correlates with the TypeLib event `_DMaskEvents.Change` (DISPID 2). The identical numeric DISPID on `InputMask` belongs to the separate dispatch interface and is not a collision.
+
+Durable generated inventories:
+- `docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.csv`
+- `docs/audits/gtmask32-member-inventory/gtmask32-member-inventory.json`
+
+The CI workflow regenerates both inventories from the restored SLTG payload and byte-compares them with the committed evidence. Five focused unit tests cover counts, member names/DISPIDs, event contracts, selected property types, dispatch vtable markers and payload integrity.
+
+References for the binary structure interpretation: Wine 11.0 `dlls/oleaut32/typelib.c` (SLTG function/variable/type parsing), `dlls/oleaut32/typelib.h` and `tools/widl/write_sltg.c`.

@@ -1,0 +1,2213 @@
+{
+  "source_size": 18868,
+  "source_sha256": "129623e099225137f0faa6aa47b5ec7468de6e9f886ec73b1479a1454d8110d5",
+  "name_table_offset": 12520,
+  "interfaces": [
+    {
+      "name": "_DMask",
+      "iid": "AE34E621-D33A-11CF-907D-444553540000",
+      "kind": "dispatch",
+      "functions": [
+        {
+          "name": "AutoCorrectAdd",
+          "dispid": 77,
+          "invoke_kind": 1,
+          "parameter_count": 3,
+          "parameters": [
+            {
+              "name": "IncorrectWord",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "CorrectWord",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "MatchCase",
+              "type": {
+                "raw": 49163,
+                "vartype": "BOOL",
+                "pointer": false
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5069
+        },
+        {
+          "name": "AutoCorrectRead",
+          "dispid": 78,
+          "invoke_kind": 1,
+          "parameter_count": 1,
+          "parameters": [
+            {
+              "name": "AutoCorrectFileName",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5103
+        },
+        {
+          "name": "AutoCorrectDelete",
+          "dispid": 79,
+          "invoke_kind": 1,
+          "parameter_count": 1,
+          "parameters": [
+            {
+              "name": "KeyWord",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5129
+        },
+        {
+          "name": "AutoCorrectUpdate",
+          "dispid": 80,
+          "invoke_kind": 1,
+          "parameter_count": 4,
+          "parameters": [
+            {
+              "name": "KeyWord",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "IncorrectWord",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "CorrectWord",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "MatchCase",
+              "type": {
+                "raw": 49163,
+                "vartype": "BOOL",
+                "pointer": false
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5155
+        },
+        {
+          "name": "AutoCorrectWrite",
+          "dispid": 81,
+          "invoke_kind": 1,
+          "parameter_count": 1,
+          "parameters": [
+            {
+              "name": "AutoCorrectFileName",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5193
+        },
+        {
+          "name": "DoAutoCorrect",
+          "dispid": 82,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5219
+        },
+        {
+          "name": "DoEllipsesClick",
+          "dispid": 83,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5241
+        },
+        {
+          "name": "Undo",
+          "dispid": 84,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5263
+        },
+        {
+          "name": "Copy",
+          "dispid": 85,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5285
+        },
+        {
+          "name": "Paste",
+          "dispid": 86,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5307
+        },
+        {
+          "name": "Cut",
+          "dispid": 87,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5329
+        },
+        {
+          "name": "Delete",
+          "dispid": 88,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5351
+        },
+        {
+          "name": "Validate",
+          "dispid": 89,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 1
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5373
+        },
+        {
+          "name": "AboutBox",
+          "dispid": -552,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 5399
+        }
+      ],
+      "properties": [
+        {
+          "name": "BackColor",
+          "dispid": -501,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5421
+        },
+        {
+          "name": "Enabled",
+          "dispid": -514,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5445
+        },
+        {
+          "name": "Font",
+          "dispid": -512,
+          "type": {
+            "raw": 3613,
+            "vartype": "USERDEFINED",
+            "pointer": true,
+            "ref_index": 3
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5465
+        },
+        {
+          "name": "ForeColor",
+          "dispid": -513,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5489
+        },
+        {
+          "name": "hWnd",
+          "dispid": -515,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 4
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5513
+        },
+        {
+          "name": "Text",
+          "dispid": -517,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5535
+        },
+        {
+          "name": "_Text",
+          "dispid": 0,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5553
+        },
+        {
+          "name": "DataSource",
+          "dispid": 1,
+          "type": {
+            "raw": 3613,
+            "vartype": "USERDEFINED",
+            "pointer": true,
+            "ref_index": 5
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5571
+        },
+        {
+          "name": "InputMask",
+          "dispid": 2,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5595
+        },
+        {
+          "name": "PlaceHolderChar",
+          "dispid": 3,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5613
+        },
+        {
+          "name": "PasswordChar",
+          "dispid": 4,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5631
+        },
+        {
+          "name": "Format",
+          "dispid": 5,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5649
+        },
+        {
+          "name": "AutoCorrect",
+          "dispid": 6,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5667
+        },
+        {
+          "name": "Locked",
+          "dispid": 7,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5687
+        },
+        {
+          "name": "ReadOnlyForeColor",
+          "dispid": 8,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5705
+        },
+        {
+          "name": "ReadOnlyBackColor",
+          "dispid": 9,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5727
+        },
+        {
+          "name": "MaskErrorForeColor",
+          "dispid": 10,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5751
+        },
+        {
+          "name": "MaskErrorBackColor",
+          "dispid": 11,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5773
+        },
+        {
+          "name": "FocusForeColor",
+          "dispid": 12,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5795
+        },
+        {
+          "name": "FocusBackColor",
+          "dispid": 13,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5819
+        },
+        {
+          "name": "SelForeColor",
+          "dispid": 14,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5841
+        },
+        {
+          "name": "SelBackColor",
+          "dispid": 15,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5863
+        },
+        {
+          "name": "Alignment",
+          "dispid": 16,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 6
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5885
+        },
+        {
+          "name": "AllowNull",
+          "dispid": 17,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5907
+        },
+        {
+          "name": "NullBackColor",
+          "dispid": 18,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5925
+        },
+        {
+          "name": "NullForeColor",
+          "dispid": 19,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5947
+        },
+        {
+          "name": "NullFont",
+          "dispid": 20,
+          "type": {
+            "raw": 3613,
+            "vartype": "USERDEFINED",
+            "pointer": true,
+            "ref_index": 3
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 5969
+        },
+        {
+          "name": "NullText",
+          "dispid": 21,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 5991
+        },
+        {
+          "name": "AutoCorrectCase",
+          "dispid": 22,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6009
+        },
+        {
+          "name": "AutoCorrectCustomFile",
+          "dispid": 23,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6027
+        },
+        {
+          "name": "InsertMode",
+          "dispid": 24,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6045
+        },
+        {
+          "name": "CaretPictureOvertype",
+          "dispid": 25,
+          "type": {
+            "raw": 3613,
+            "vartype": "USERDEFINED",
+            "pointer": true,
+            "ref_index": 7
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6063
+        },
+        {
+          "name": "AllowInsertModeChange",
+          "dispid": 26,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6085
+        },
+        {
+          "name": "CaretStyleOvertype",
+          "dispid": 27,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 8
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6103
+        },
+        {
+          "name": "IsEmpty",
+          "dispid": 28,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6125
+        },
+        {
+          "name": "AutoSelect",
+          "dispid": 29,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6143
+        },
+        {
+          "name": "AutoTab",
+          "dispid": 30,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6161
+        },
+        {
+          "name": "MaxLength",
+          "dispid": 31,
+          "type": {
+            "raw": 2,
+            "vartype": "I2",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6179
+        },
+        {
+          "name": "DataField",
+          "dispid": 32,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6199
+        },
+        {
+          "name": "DataChanged",
+          "dispid": 33,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6217
+        },
+        {
+          "name": "StoreWithLiterals",
+          "dispid": 34,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6235
+        },
+        {
+          "name": "DisplayAlignment",
+          "dispid": 35,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 9
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6253
+        },
+        {
+          "name": "EllipsesButton",
+          "dispid": 36,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6275
+        },
+        {
+          "name": "EllipsesButtonWidth",
+          "dispid": 37,
+          "type": {
+            "raw": 2,
+            "vartype": "I2",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6295
+        },
+        {
+          "name": "EllipsesButtonPic",
+          "dispid": 38,
+          "type": {
+            "raw": 3613,
+            "vartype": "USERDEFINED",
+            "pointer": true,
+            "ref_index": 7
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6313
+        },
+        {
+          "name": "MousePointer",
+          "dispid": 39,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 10
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6335
+        },
+        {
+          "name": "MouseIcon",
+          "dispid": 40,
+          "type": {
+            "raw": 3613,
+            "vartype": "USERDEFINED",
+            "pointer": true,
+            "ref_index": 7
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6359
+        },
+        {
+          "name": "BorderStyle",
+          "dispid": 41,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 11
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6381
+        },
+        {
+          "name": "TabOnEnter",
+          "dispid": 42,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6403
+        },
+        {
+          "name": "FormatText",
+          "dispid": 43,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6423
+        },
+        {
+          "name": "HideSelection",
+          "dispid": 44,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6441
+        },
+        {
+          "name": "ToolTips",
+          "dispid": 45,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6459
+        },
+        {
+          "name": "ToolTipBackColor",
+          "dispid": 46,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6477
+        },
+        {
+          "name": "ToolTipForeColor",
+          "dispid": 47,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 2
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6499
+        },
+        {
+          "name": "ToolTipDelay",
+          "dispid": 48,
+          "type": {
+            "raw": 3,
+            "vartype": "I4",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6523
+        },
+        {
+          "name": "ToolTipFont",
+          "dispid": 49,
+          "type": {
+            "raw": 3613,
+            "vartype": "USERDEFINED",
+            "pointer": true,
+            "ref_index": 3
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6541
+        },
+        {
+          "name": "ToolTipTimeout",
+          "dispid": 50,
+          "type": {
+            "raw": 3,
+            "vartype": "I4",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6563
+        },
+        {
+          "name": "ToolTipTextEx",
+          "dispid": 51,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6583
+        },
+        {
+          "name": "InputText",
+          "dispid": 52,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6601
+        },
+        {
+          "name": "TagVariant",
+          "dispid": 53,
+          "type": {
+            "raw": 12,
+            "vartype": "VARIANT",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6619
+        },
+        {
+          "name": "UndoText",
+          "dispid": 54,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6637
+        },
+        {
+          "name": "PasswordMode",
+          "dispid": 55,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6655
+        },
+        {
+          "name": "SelStart",
+          "dispid": 56,
+          "type": {
+            "raw": 2,
+            "vartype": "I2",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6673
+        },
+        {
+          "name": "SelLength",
+          "dispid": 57,
+          "type": {
+            "raw": 2,
+            "vartype": "I2",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6691
+        },
+        {
+          "name": "SelText",
+          "dispid": 58,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6711
+        },
+        {
+          "name": "ShowPlaceHolder",
+          "dispid": 59,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6729
+        },
+        {
+          "name": "RightToLeft",
+          "dispid": 60,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6747
+        },
+        {
+          "name": "ClipLiterals",
+          "dispid": 61,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6765
+        },
+        {
+          "name": "SmartEntry",
+          "dispid": 62,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6783
+        },
+        {
+          "name": "AllowEscape",
+          "dispid": 63,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6801
+        },
+        {
+          "name": "StatusBarControl",
+          "dispid": 64,
+          "type": {
+            "raw": 9,
+            "vartype": "DISPATCH",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6819
+        },
+        {
+          "name": "StatusBarControlName",
+          "dispid": 65,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6839
+        },
+        {
+          "name": "StatusBarPropName",
+          "dispid": 66,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6857
+        },
+        {
+          "name": "StatusBarRestoreText",
+          "dispid": 67,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6875
+        },
+        {
+          "name": "StatusBarText",
+          "dispid": 68,
+          "type": {
+            "raw": 8,
+            "vartype": "BSTR",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6893
+        },
+        {
+          "name": "Appearance",
+          "dispid": 69,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 12
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6911
+        },
+        {
+          "name": "MaskError",
+          "dispid": 70,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6935
+        },
+        {
+          "name": "EllipsesButtonEnabled",
+          "dispid": 71,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6953
+        },
+        {
+          "name": "EllipsesButtonPicDisabled",
+          "dispid": 72,
+          "type": {
+            "raw": 3613,
+            "vartype": "USERDEFINED",
+            "pointer": true,
+            "ref_index": 7
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 6971
+        },
+        {
+          "name": "KeepFocusOnError",
+          "dispid": 73,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 6993
+        },
+        {
+          "name": "CaretStyle",
+          "dispid": 74,
+          "type": {
+            "raw": 29,
+            "vartype": "USERDEFINED",
+            "pointer": false,
+            "ref_index": 8
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 7011
+        },
+        {
+          "name": "CaretPicture",
+          "dispid": 75,
+          "type": {
+            "raw": 3613,
+            "vartype": "USERDEFINED",
+            "pointer": true,
+            "ref_index": 7
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 64,
+          "record_offset": 7035
+        },
+        {
+          "name": "MaskErrorBeep",
+          "dispid": 76,
+          "type": {
+            "raw": 11,
+            "vartype": "BOOL",
+            "pointer": false
+          },
+          "readonly": false,
+          "byte_offset": 0,
+          "flags": 66,
+          "record_offset": 7057
+        }
+      ]
+    },
+    {
+      "name": "_DMaskEvents",
+      "iid": "AE34E622-D33A-11CF-907D-444553540000",
+      "kind": "dispinterface-events",
+      "functions": [
+        {
+          "name": "Click",
+          "dispid": -600,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7626
+        },
+        {
+          "name": "DblClick",
+          "dispid": -601,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7648
+        },
+        {
+          "name": "Error",
+          "dispid": -608,
+          "invoke_kind": 1,
+          "parameter_count": 7,
+          "parameters": [
+            {
+              "name": "Number",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Description",
+              "type": {
+                "raw": 52744,
+                "vartype": "BSTR",
+                "pointer": true
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Scode",
+              "type": {
+                "raw": 49155,
+                "vartype": "I4",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Source",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "HelpFile",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "HelpContext",
+              "type": {
+                "raw": 49155,
+                "vartype": "I4",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "CancelDisplay",
+              "type": {
+                "raw": 52747,
+                "vartype": "BOOL",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7670
+        },
+        {
+          "name": "KeyDown",
+          "dispid": -602,
+          "invoke_kind": 1,
+          "parameter_count": 2,
+          "parameters": [
+            {
+              "name": "KeyCode",
+              "type": {
+                "raw": 52738,
+                "vartype": "I2",
+                "pointer": true
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Shift",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7720
+        },
+        {
+          "name": "KeyPress",
+          "dispid": -603,
+          "invoke_kind": 1,
+          "parameter_count": 1,
+          "parameters": [
+            {
+              "name": "KeyAscii",
+              "type": {
+                "raw": 52738,
+                "vartype": "I2",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7750
+        },
+        {
+          "name": "KeyUp",
+          "dispid": -604,
+          "invoke_kind": 1,
+          "parameter_count": 2,
+          "parameters": [
+            {
+              "name": "KeyCode",
+              "type": {
+                "raw": 52738,
+                "vartype": "I2",
+                "pointer": true
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Shift",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7776
+        },
+        {
+          "name": "MouseDown",
+          "dispid": -605,
+          "invoke_kind": 1,
+          "parameter_count": 4,
+          "parameters": [
+            {
+              "name": "Button",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Shift",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "x",
+              "type": {
+                "raw": 49181,
+                "vartype": "USERDEFINED",
+                "pointer": false,
+                "ref_index": 1
+              },
+              "direction": "none"
+            },
+            {
+              "name": "y",
+              "type": {
+                "raw": 49181,
+                "vartype": "USERDEFINED",
+                "pointer": false,
+                "ref_index": 2
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7806
+        },
+        {
+          "name": "MouseMove",
+          "dispid": -606,
+          "invoke_kind": 1,
+          "parameter_count": 4,
+          "parameters": [
+            {
+              "name": "Button",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Shift",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "x",
+              "type": {
+                "raw": 49181,
+                "vartype": "USERDEFINED",
+                "pointer": false,
+                "ref_index": 1
+              },
+              "direction": "none"
+            },
+            {
+              "name": "y",
+              "type": {
+                "raw": 49181,
+                "vartype": "USERDEFINED",
+                "pointer": false,
+                "ref_index": 2
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7852
+        },
+        {
+          "name": "MouseUp",
+          "dispid": -607,
+          "invoke_kind": 1,
+          "parameter_count": 4,
+          "parameters": [
+            {
+              "name": "Button",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Shift",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "x",
+              "type": {
+                "raw": 49181,
+                "vartype": "USERDEFINED",
+                "pointer": false,
+                "ref_index": 1
+              },
+              "direction": "none"
+            },
+            {
+              "name": "y",
+              "type": {
+                "raw": 49181,
+                "vartype": "USERDEFINED",
+                "pointer": false,
+                "ref_index": 2
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7900
+        },
+        {
+          "name": "BeforeLostFocus",
+          "dispid": 1,
+          "invoke_kind": 1,
+          "parameter_count": 1,
+          "parameters": [
+            {
+              "name": "Cancel",
+              "type": {
+                "raw": 52747,
+                "vartype": "BOOL",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7948
+        },
+        {
+          "name": "Change",
+          "dispid": 2,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7974
+        },
+        {
+          "name": "AutoCorrection",
+          "dispid": 3,
+          "invoke_kind": 1,
+          "parameter_count": 3,
+          "parameters": [
+            {
+              "name": "OldWord",
+              "type": {
+                "raw": 52744,
+                "vartype": "BSTR",
+                "pointer": true
+              },
+              "direction": "none"
+            },
+            {
+              "name": "NewWord",
+              "type": {
+                "raw": 52744,
+                "vartype": "BSTR",
+                "pointer": true
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Cancel",
+              "type": {
+                "raw": 52747,
+                "vartype": "BOOL",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 7996
+        },
+        {
+          "name": "AfterUpdate",
+          "dispid": 4,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8032
+        },
+        {
+          "name": "EllipsesClick",
+          "dispid": 5,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8054
+        },
+        {
+          "name": "ToolTipBegin",
+          "dispid": 6,
+          "invoke_kind": 1,
+          "parameter_count": 1,
+          "parameters": [
+            {
+              "name": "Cancel",
+              "type": {
+                "raw": 52747,
+                "vartype": "BOOL",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8076
+        },
+        {
+          "name": "ToolTipEnd",
+          "dispid": 7,
+          "invoke_kind": 1,
+          "parameter_count": 0,
+          "parameters": [],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8102
+        },
+        {
+          "name": "SmartEntryUpdate",
+          "dispid": 8,
+          "invoke_kind": 1,
+          "parameter_count": 3,
+          "parameters": [
+            {
+              "name": "Found",
+              "type": {
+                "raw": 49163,
+                "vartype": "BOOL",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "NewText",
+              "type": {
+                "raw": 52744,
+                "vartype": "BSTR",
+                "pointer": true
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Cancel",
+              "type": {
+                "raw": 52747,
+                "vartype": "BOOL",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8124
+        },
+        {
+          "name": "StatusBarUpdate",
+          "dispid": 9,
+          "invoke_kind": 1,
+          "parameter_count": 3,
+          "parameters": [
+            {
+              "name": "Restore",
+              "type": {
+                "raw": 49163,
+                "vartype": "BOOL",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "DisplayText",
+              "type": {
+                "raw": 52744,
+                "vartype": "BSTR",
+                "pointer": true
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Cancel",
+              "type": {
+                "raw": 52747,
+                "vartype": "BOOL",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8160
+        },
+        {
+          "name": "InvalidChar",
+          "dispid": 10,
+          "invoke_kind": 1,
+          "parameter_count": 2,
+          "parameters": [
+            {
+              "name": "Char",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Position",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8194
+        },
+        {
+          "name": "DataError",
+          "dispid": 11,
+          "invoke_kind": 1,
+          "parameter_count": 2,
+          "parameters": [
+            {
+              "name": "ErrorType",
+              "type": {
+                "raw": 49154,
+                "vartype": "I2",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "ErrorText",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8224
+        },
+        {
+          "name": "DataRead",
+          "dispid": 12,
+          "invoke_kind": 1,
+          "parameter_count": 2,
+          "parameters": [
+            {
+              "name": "NewValue",
+              "type": {
+                "raw": 52748,
+                "vartype": "VARIANT",
+                "pointer": true
+              },
+              "direction": "none"
+            },
+            {
+              "name": "DataChanged",
+              "type": {
+                "raw": 52747,
+                "vartype": "BOOL",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8254
+        },
+        {
+          "name": "BeforeUpdate",
+          "dispid": 13,
+          "invoke_kind": 1,
+          "parameter_count": 2,
+          "parameters": [
+            {
+              "name": "NewValue",
+              "type": {
+                "raw": 52748,
+                "vartype": "VARIANT",
+                "pointer": true
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Cancel",
+              "type": {
+                "raw": 52747,
+                "vartype": "BOOL",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8284
+        },
+        {
+          "name": "OnValidate",
+          "dispid": 14,
+          "invoke_kind": 1,
+          "parameter_count": 2,
+          "parameters": [
+            {
+              "name": "Text",
+              "type": {
+                "raw": 49160,
+                "vartype": "BSTR",
+                "pointer": false
+              },
+              "direction": "none"
+            },
+            {
+              "name": "Valid",
+              "type": {
+                "raw": 52747,
+                "vartype": "BOOL",
+                "pointer": true
+              },
+              "direction": "none"
+            }
+          ],
+          "return_type": {
+            "raw": 24,
+            "vartype": "VOID",
+            "pointer": false
+          },
+          "vtable_position_raw": 65535,
+          "magic": 203,
+          "record_offset": 8316
+        }
+      ],
+      "properties": []
+    }
+  ]
+}
