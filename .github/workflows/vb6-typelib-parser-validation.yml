@@ -1,4 +1,4 @@
-name: VB6 TypeLib parser validation
+﻿name: VB6 TypeLib parser validation
 # AUD-827/AUD-865: runtime helper ABI, stack cleanup, and bounded FS restore branch/exit regression gates.
 
 on:
@@ -101,6 +101,7 @@ on:
       - 'docs/audits/AUD-869-APEX-TYPELIB-RODADA-CONFIG-20270101.md'
       - 'docs/audits/AUD-870-RECONCILIACAO-PROJETOS-VB6-LOCAIS-20270101.md'
       - 'docs/audits/AUD-871-CORRECAO-PARSER-MSFT-LIBID-20270101.md'
+      - 'docs/audits/AUD-872-GTMASK32-SLTG-COM-FORM-20270101.md'
       - 'docs/audits/AUD-849-TYPELIB-VTABLE-OFFSET-SEARCH-20270101.md'
       - 'tools/vb6_ebp_frame_epilogue_audit.py'
       - 'tools/tests/test_vb6_ebp_frame_epilogue_audit.py'
@@ -1688,3 +1689,4 @@ jobs:
             ${{ runner.temp }}/vb6-native-source-evidence/
           if-no-files-found: warn
           retention-days: 30
+
