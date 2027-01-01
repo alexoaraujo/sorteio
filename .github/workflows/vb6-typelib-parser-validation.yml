@@ -66,6 +66,8 @@ on:
       - 'tools/vb6_vtable_offset_callsite_inventory.py'
       - 'tools/vb6_vtable_callsite_procedure_correlation.py'
       - 'tools/tests/test_vb6_vtable_callsite_procedure_correlation.py'
+      - 'tools/vb6_vtable_receiver_provenance.py'
+      - 'tools/tests/test_vb6_vtable_receiver_provenance.py'
       - 'Sorteio/decompile/Sorteio.txt'
       - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
@@ -111,6 +113,8 @@ jobs:
           python -m py_compile tools/vb6_typelib_vtable_offset_search.py
           python -m py_compile tools/vb6_vtable_offset_callsite_inventory.py
           python -m py_compile tools/vb6_vtable_callsite_procedure_correlation.py
+          python -m py_compile tools/vb6_vtable_receiver_provenance.py
+          python -m py_compile tools/tests/test_vb6_vtable_receiver_provenance.py
           python -m py_compile tools/tests/test_vb6_vtable_callsite_procedure_correlation.py
           python -m py_compile tools/tests/test_vb6_vtable_offset_callsite_inventory.py
           python -m py_compile tools/tests/test_vb6_typelib_vtable_offset_search.py
@@ -148,6 +152,9 @@ jobs:
 
       - name: Run focused AUD-851 vtable callsite procedure correlation tests
         run: python -m unittest tools.tests.test_vb6_vtable_callsite_procedure_correlation -v
+
+      - name: Run focused AUD-852 native receiver provenance tests
+        run: python -m unittest tools.tests.test_vb6_vtable_receiver_provenance -v
 
       - name: Run focused PE import parser tests
         run: python -m unittest tools.tests.test_vb6_pe_import_inventory -v
@@ -1192,6 +1199,23 @@ jobs:
             --inventory "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.json" \
             --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-851-VTABLE-0X2B8-PROCEDURE-CORRELATION.csv" \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-851-VTABLE-0X2B8-PROCEDURE-CORRELATION.json"
+
+      - name: Generate AUD-852 native receiver register and stack provenance
+        run: |
+          set -euo pipefail
+          python tools/vb6_vtable_receiver_provenance.py \
+            --disassembly "$RUNNER_TEMP/vb6-native-source-evidence/AUD-846-CMDIMPRIMIR-NATIVE-DISASSEMBLY.asm" \
+            --target-va 004DA9A3 \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-852-VTABLE-RECEIVER-PROVENANCE.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-852-VTABLE-RECEIVER-PROVENANCE.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "PROVEN_INSTRUCTION_CHAIN", report
+          assert all(report["checks"].values()), report["checks"]
+          assert report["register_chain"] == ["[EBP+0x8] -> ESI", "[ESI] -> EDX", "[EDX+0x2B8] -> indirect call"]
+          assert "does not establish COM/interface identity" in " ".join(report["limitations"])
+          print("AUD-852 receiver provenance validated:", report["register_chain"])
+          PY
 
       - name: Generate AUD-849 TypeLib vtable offset corpus search
         run: |
