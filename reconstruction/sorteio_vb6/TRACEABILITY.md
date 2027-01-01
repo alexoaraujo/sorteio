@@ -602,3 +602,7 @@ O SQL candidate sp_SORTEIO_Ganhadores marca a proxima jogada Fl_Jogou=-1 apos tr
 ## AUD-952 - mapa dos slots globais de ADODB.Command (2027-01-01)
 
 O listing Sorteio.bas associa os 15 CommandText setters de AUD-949 a 15 slots na base global 004DC138: +0x00, +0x08, +0x2C, +0x34, +0x38, +0x3C, +0x40, +0x50, +0x58, +0x60, +0x68, +0x6C, +0x70, +0x74 e +0x78. CMD-01/sp_SORTEIO ocupa +0x00; CMD-02/sp_NovaRodada ocupa +0x08. Guards __vbaObjIs contra Nothing no mesmo slot foram confirmados para CMD-01, CMD-02, CMD-04, CMD-05, CMD-06, CMD-07, CMD-11, CMD-12, CMD-13 e CMD-14. Para CMD-03, CMD-08, CMD-09, CMD-10 e CMD-15 os guards observados usam slots adjacentes distintos. Ver AUD-952.
+
+## AUD-953 - fluxo raw do selector 0x8001000D (2027-01-01)
+
+As listagens raw confirmam o fluxo selector -> accessor do formulario -> __vbaObjSet -> __vbaLateIdSt em dois exemplos: frmProgramacao.txtDataInicio (push 0049E132, accessor 0049E140/+0x34C, ObjSet 0049E14B, LateIdSt 0049E152) e frmSorteioRandomico.cboProgramacao (push 004BBFA0, accessor 004BBFAE/+0x3A0, ObjSet 004BBFB9, LateIdSt 004BBFC0). Ambos usam VT_BOOL. O selector e consumido pelo accessor e nao aparece como DISPID direto para __vbaLateIdSt. Enabled continua candidato forte, nao confirmado, pois a traducao interna para DISPID -514 e a implementacao do wrapper nao foram recuperadas. Ver AUD-912, AUD-940 e AUD-953.

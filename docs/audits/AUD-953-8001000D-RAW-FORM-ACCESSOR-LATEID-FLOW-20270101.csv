@@ -1,0 +1,3 @@
+form,procedure,control,designer_type,interface,selector_push_va,selector,accessor_slot,accessor_call_va,objset_call_va,lateid_helper,lateid_call_va,variant_type,boolean_source,conclusion
+frmProgramacao,Proc_10_17_49E0A0,txtDataInicio,TDBDate6Ctl.TDBDate,ITDBDate,0049E132,0x8001000D,0x34C,0049E140,0049E14B,__vbaLateIdSt,0049E152,VT_BOOL (0x000B),NOT arg_C,selector consumed by form accessor; returned object stored then late-set; Enabled remains unconfirmed
+frmSorteioRandomico,Proc_15_19_4BA3C0,cboProgramacao,SSDataWidgets_B_OLEDB.SSOleDBCombo,_DSSDBCombo,004BBFA0,0x8001000D,0x3A0,004BBFAE,004BBFB9,__vbaLateIdSt,004BBFC0,VT_BOOL (0x000B),Boolean by value,selector consumed by form accessor; returned object stored then late-set; Enabled remains unconfirmed
