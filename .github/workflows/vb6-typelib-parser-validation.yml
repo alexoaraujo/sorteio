@@ -103,6 +103,8 @@ jobs:
           python -m py_compile tools/vb6_pseudocode_native_cfg_crosscheck.py
           python -m py_compile tools/vb6_source_reconstruction_readiness.py
           python -m py_compile tools/vb6_procedure_reconstruction_candidates.py
+          python -m py_compile tools/vb6_native_vtable_call_probe.py
+          python -m py_compile tools/tests/test_vb6_native_vtable_call_probe.py
           python -m py_compile tools/tests/test_vb6_procedure_reconstruction_candidates.py
           python -m py_compile tools/vb6_pe_import_inventory.py
           python -m py_compile tools/vb6_pe_export_inventory.py
@@ -124,6 +126,9 @@ jobs:
 
       - name: Run focused AUD-845 conservative VB6 source candidate tests
         run: python -m unittest tools.tests.test_vb6_procedure_reconstruction_candidates -v
+
+      - name: Run focused AUD-848 native vtable call probe tests
+        run: python -m unittest tools.tests.test_vb6_native_vtable_call_probe -v
 
       - name: Run focused PE import parser tests
         run: python -m unittest tools.tests.test_vb6_pe_import_inventory -v
@@ -802,6 +807,25 @@ jobs:
           decoded=[line for line in text.splitlines() if re.match(r"^\s*[0-9a-fA-F]+:\s+[0-9a-fA-F]{2}",line)]
           assert decoded, "objdump produced no decoded instruction bytes"
           print("AUD-846 native bytes decoded:",len(decoded),"first VA:",addresses[0])
+          PY
+
+      - name: Generate AUD-848 native vtable callsite probe
+        run: |
+          set -euo pipefail
+          python tools/vb6_native_vtable_call_probe.py \
+            --disassembly "$RUNNER_TEMP/vb6-native-source-evidence/AUD-846-CMDIMPRIMIR-NATIVE-DISASSEMBLY.asm" \
+            --target-va 004DA9A3 \
+            --out-dir "$RUNNER_TEMP/vb6-native-source-evidence"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-848-NATIVE-VTABLE-CALL-PROBE.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["target_va"] == "004DA9A3"
+          assert report["vtable_byte_offset"] == "0x2B8"
+          assert report["vtable_slot_index_if_4byte_entries"] == 174
+          assert report["hresult_shape"]["test_eax_eax_observed"]
+          assert report["hresult_shape"]["nonnegative_branch_observed"]
+          assert report["resolution_status"] == "NATIVE_INDIRECT_VTABLE_SLOT_CONFIRMED_MEMBER_NAME_AND_INTERFACE_UNRESOLVED"
+          print("AUD-848 native callsite:", report["instruction"])
           PY
 
       - name: Cross-check AUD-840 pseudocode against AUD-835 native CFG
