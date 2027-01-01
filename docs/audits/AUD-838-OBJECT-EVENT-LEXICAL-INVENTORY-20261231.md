@@ -12,7 +12,7 @@ Transformar a listagem decompilada REV32_AQ em um inventário repetível por obj
 
 A entrada é `Sorteio/decompile/Sorteio_reconstruido_REV32_AQ.bas`. A pipeline usa `tools/vb6_listing_parser.py` para extrair objetos, assinaturas, endereços, origem do endereço e limites em linhas; depois `tools/vb6_object_event_inventory.py` classifica prefixos de objetos e rótulos de procedimentos.
 
-O baseline documentado para essa listagem é de 18 objetos e 142 procedimentos. Os grupos relevantes incluem:
+O baseline reproduzido pelo parser é de 18 objetos e 142 procedimentos: 23.906 labels, 59 endereços obtidos de comentários de assinatura e 83 obtidos de nomes gerados pelo decompilador. Os grupos relevantes incluem:
 - `frmSorteioRandomico`: 47 procedimentos;
 - `frmConfigGeralRodada`: 11 procedimentos;
 - `frmProgramacao`: 19 procedimentos.
@@ -28,13 +28,17 @@ O baseline documentado para essa listagem é de 18 objetos e 142 procedimentos. 
 
 A classificação não cria controles, declarações `WithEvents`, connection points, assinaturas de interfaces, propriedades ou designers.
 
-## 4. Integração com evidências anteriores
+## 4. Reconciliação das contagens históricas
+
+A contagem automatizada sobre REV32_AQ é 49 para frmSorteioRandomico e 12 para frmConfigGeralRodada. Isso inclui procedimentos públicos auxiliares que não são handlers de eventos: AchaJogoRodadaAtual e AtuInfoRodada em frmSorteioRandomico, e Proc_2_10/Proc_2_11 em frmConfigGeralRodada. Os números 47/11 usados em resumos anteriores não devem ser usados como total de procedimentos do parser. AUD-644 tem escopo de eventos/timers e AUD-645 contém 12 linhas na tabela de configuração, embora seu texto introdutório diga 11; o novo inventário preserva a contagem integral reproduzível de REV32_AQ e registra a diferença sem reescrever o histórico.
+
+## 5. Integração com evidências anteriores
 
 AUD-645 já inventariou os 11 procedimentos de `frmConfigGeralRodada` e 19 de `frmProgramacao`; AUD-644 documenta os handlers e timers de `frmSorteioRandomico`. AUD-737 correlacionou lexicalmente 104 alvos MethodLinks e reproduziu o filtro histórico de 50 candidatos. AUD-742 corroborou estaticamente os 13 rótulos `UnknownEvent` em exports FRM específicos, mas manteve dispatch runtime não confirmado.
 
 AUD-837 acrescentou perfis de contrato para seis procedimentos críticos de `frmProgramacao`. AUD-838 conecta esses trabalhos a um inventário automatizado comum, sem misturar nomes lexicais com prova de evento.
 
-## 5. Automação e artefatos
+## 6. Automação e artefatos
 
 - Parser: `tools/vb6_listing_parser.py`.
 - Classificador: `tools/vb6_object_event_inventory.py`.
@@ -44,7 +48,7 @@ AUD-837 acrescentou perfis de contrato para seis procedimentos críticos de `frm
 
 A validação confere os 18 objetos, 142 procedimentos e as contagens dos três formulários citados.
 
-## 6. Lacunas remanescentes
+## 7. Lacunas remanescentes
 
 1. O repositório não contém o projeto VB6 original com os designers FRM/FRX completos.
 2. Os controles e suas propriedades não podem ser recuperados integralmente apenas pelos nomes dos handlers.
