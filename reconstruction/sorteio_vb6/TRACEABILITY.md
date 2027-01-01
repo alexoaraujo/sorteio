@@ -398,3 +398,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-914 - sp_FinalizaRodada parameter ABI (2027-01-01)
 
 `docs/audits/AUD-914-SP-FINALIZARRODADA-ADO-PARAMETER-ABI-20270101.md` / CSV completam o contrato cliente: chamada `004D1F3F` passa apenas `Me+0x70`; binder VA `004A3EE0` configura `sp_FinalizaRodada` com `ID_Rodada` input `adInteger` (3), size 4, valor `VT_I4`. O Command e o par?metro s?o reutilizados via caches globais. T-SQL, transa??o e efeitos de servidor permanecem n?o recuperados.
+
+
+## AUD-915 - sp_SORTEIO ADO contract (2027-01-01)
+
+`docs/audits/AUD-915-SP-SORTEIO-ADO-PARAMETER-ABI-20270101.md` / CSV documentam a chamada de `Proc_15_38_4D0750` para `qryBINGO.Proc_11_0_49EF10` (`sp_SORTEIO`) com tr?s par?metros ADO de entrada e quatro de sa?da. Os quatro resultados s?o extra?dos da cole??o `Parameters`, n?o de campos de Recordset no binder. O corpo T-SQL e os efeitos no banco permanecem n?o recuperados.

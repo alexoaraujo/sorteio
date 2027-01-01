@@ -1,0 +1,17 @@
+va,procedure,operation,parameter_or_object,recovered_contract,evidence
+004D13CF,Proc_15_38_4D0750,call 0049EF10,7 args,"ID_Rodada, BolaSorteada, Fl_Cancelar, Cd_Jogada, Qt_JogadoresParaBater, Cartela, FimRodada",native stack setup
+0049EF10,qryBINGO.Proc_11_0_49EF10,entry,ADO command binder,CommandText sp_SORTEIO,native source
+0049EF6B-0049EFB4,Proc_11_0,global Command cache,[004DC138],create ADODB.Command descriptor 0041C3E0 if null,native source
+0049EFDE-0049F00D,Proc_11_0,global Connection cache,[004DC0A8],create descriptor 00419654 if null,native source
+0049F09F / 0049F0F8,Proc_11_0,CommandType / CommandText,4 / sp_SORTEIO,adCmdStoredProc,native source
+0049F1ED-0049F207,Proc_11_0,CreateParameter ID_Rodada,type=3; direction=1; size=0; VT_I4,adInteger / adParamInput,native source
+0049F36D-0049F387,Proc_11_0,CreateParameter BolaSorteada,type=17; direction=1; size=0; VT_UI1,adUnsignedTinyInt / adParamInput,native source
+0049F4EF-0049F509,Proc_11_0,CreateParameter Fl_Cancelar,type=3; direction=1; size=0; VT_BOOL,adInteger / adParamInput,native source
+0049F67D-0049F697,Proc_11_0,CreateParameter Cd_Jogada,type=3; direction=2; size=0; VT_I2,adInteger / adParamOutput,native source
+0049F7FF-0049F819,Proc_11_0,CreateParameter Qt_JogadoresParaBater,type=3; direction=2; size=0; VT_I2,adInteger / adParamOutput,native source
+0049F97F-0049F99F,Proc_11_0,CreateParameter Cartela,type=200; direction=2; size=255; VT_BSTR,adVarChar / adParamOutput,native source
+0049FB07-0049FB21,Proc_11_0,CreateParameter FimRodada,type=3; direction=2; size=0; VT_BOOL,adInteger / adParamOutput,native source
+0049FC0B,Proc_11_0,Command execution,command vtable +0x40; options literal -1,returned object released; no recordset fields read,native source
+0049FFC0 / 004A015F,Proc_11_0,copy-back input values,BolaSorteada / Fl_Cancelar,ADO directions remain Input,native source
+004A0ABA / 004A0C36,Proc_11_0,output values,Cd_Jogada / Qt_JogadoresParaBater,I2 outputs,native source
+004A0DB6 / 004A0F31,Proc_11_0,output values,Cartela / FimRodada,BSTR and Boolean outputs,native source

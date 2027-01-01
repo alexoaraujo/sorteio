@@ -1,10 +1,10 @@
 # AUD-305 — SQL estático de sorteio, jogadas e premiação em frmSorteioRandomico
 
-**Data:** 2026-12-28  
-**Repositório:** `alexoaraujo/sorteio`  
-**Branch:** `docs/aud-242-form-descriptor-20261228`  
-**Binário:** `Sorteio/Sorteio.exe`, ref `main`  
-**Git blob:** `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`  
+**Data:** 2026-12-28
+**Repositório:** `alexoaraujo/sorteio`
+**Branch:** `docs/aud-242-form-descriptor-20261228`
+**Binário:** `Sorteio/Sorteio.exe`, ref `main`
+**Git blob:** `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`
 **Inventário:** `Sorteio/decompile/Sorteio.txt`, blob `eeb2d5dda63c9fad5c6292e595de07ac8e269f5c`
 
 ## 1. Escopo
@@ -113,3 +113,8 @@ A análise de vtables ADO identificou:
 - `Proc_15_40`: Recordset ADO para a consulta de ganhadores, seguido de `Connection15.Execute` e `Command15.Execute`; a coleção `Parameters` é acessada, um parâmetro é removido e `_Parameter.put_Value` é chamado antes da execução do Command. O texto SQL relacionado atualiza `Jogador.Premios`.
 
 Isso comprova a presença de chamadas de execução ADO no código estático. Não comprova execução real, sucesso, commit ou persistência no banco.
+
+
+## Addendum - ADO contract for sp_SORTEIO (AUD-915)
+
+AUD-915 supplements the `SortearBola` reference in this audit. `Proc_15_38_4D0750` calls `qryBINGO.Proc_11_0_49EF10` at `004D13CF`; the binder configures `sp_SORTEIO` as `adCmdStoredProc` and defines seven parameters: three inputs (`ID_Rodada`, `BolaSorteada`, `Fl_Cancelar`) and four outputs (`Cd_Jogada`, `Qt_JogadoresParaBater`, `Cartela`, `FimRodada`). The four results are read from `Parameters.Item(...).Value`; the binder releases the Execute-returned object without reading Recordset fields. See `AUD-915-SP-SORTEIO-ADO-PARAMETER-ABI-20270101.md` for types, directions, sizes and ByRef caller mapping. The server-side procedure body remains unknown.

@@ -89,3 +89,8 @@ Form slot `+0x7C0` targets `Proc_15_44_4D5EC0` (alias candidate `ProxSorteio`). 
 ## sp_FinalizaRodada parameter ABI (AUD-914)
 
 `Proc_15_40_4D1D50` passes only `Me+0x70` to binder VA `004A3EE0`. The binder (`qryBINGO.Proc_11_5_4A3EE0`, called `Proc_14_2` in AUD-315) uses cached `ADODB.Command` / `ADODB.Connection` objects and `sp_FinalizaRodada` with one input parameter `ID_Rodada`: adInteger (3), size 4, value VT_I4 from `[arg_8]`. It reuses the cached parameter on subsequent calls. Server-side T-SQL remains unknown.
+
+
+## sp_SORTEIO parameter contract (AUD-915)
+
+`Proc_15_38_4D0750` calls `qryBINGO.Proc_11_0_49EF10` at `004D13CF` with seven arguments. `sp_SORTEIO` uses three ADO inputs (`ID_Rodada` adInteger/VT_I4 from `Me+0x70`; `BolaSorteada` adUnsignedTinyInt/VT_UI1 from `var_EC`, sourced from `Me+0xA0`; `Fl_Cancelar` adInteger/VT_BOOL from `var_F0`) and four outputs (`Cd_Jogada` adInteger/I2, `Qt_JogadoresParaBater` adInteger/I2, `Cartela` adVarChar(255)/BSTR, `FimRodada` adInteger/Boolean). The binder reads outputs from Parameters values; it does not consume Recordset fields. See AUD-915 for full call/parameter VAs and limits.
