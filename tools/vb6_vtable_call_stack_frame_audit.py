@@ -23,7 +23,7 @@ def audit(source, slot=0x2b8, before=12, after=8):
         pushes=[{"va":f"{x['va']:08X}","instruction":x["raw"],"operand":x["operands"]} for x in prior if x["mnemonic"]=="push"]
         frame_stores=[{"va":f"{x['va']:08X}","instruction":x["raw"]} for x in prior if x["mnemonic"]=="mov" and FRAME_STORE.search(x["operands"].split(",",1)[0])]
         receiver=slot_match.group(1).upper()
-        receiver_loads=[{"va":f"{x['va']:08X}","instruction":x["raw"]} for x in prior if x["mnemonic"]=="mov" and re.search(rf"\b{receiver.lower()}\s*,\s*\[",x["operands"])]
+        receiver_loads=[{"va":f"{x['va']:08X}","instruction":x["raw"]} for x in prior if x["mnemonic"]=="mov" and re.search(rf"\b{receiver.lower()}\s*,.*\[",x["operands"])]
         following=rows[i+1:hi]
         return_tests=[{"va":f"{x['va']:08X}","instruction":x["raw"]} for x in following if x["mnemonic"] in {"test","cmp","or","and"} and re.match(r"eax\b",x["operands"])]
         contexts.append({"call_va":f"{row['va']:08X}","call_instruction":row["raw"],"slot_offset":f"0x{slot:X}","receiver_register":receiver,"window_start_va":f"{rows[lo]['va']:08X}","window_end_va":f"{rows[hi-1]['va']:08X}","preceding_pushes":pushes,"frame_pointer_stores":frame_stores,"receiver_dereferences":receiver_loads,"post_call_eax_tests":return_tests,"context_instructions":[x["raw"] for x in rows[lo:hi]]})
