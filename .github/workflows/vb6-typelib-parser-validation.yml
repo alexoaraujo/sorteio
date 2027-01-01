@@ -438,6 +438,23 @@ jobs:
           print("UnknownEvent placeholders:", report["unknown_event_placeholder_count"], "— retained as unresolved labels")
           PY
 
+      - name: Generate traceable AUD-839 procedure dossiers
+        run: |
+          set -euo pipefail
+          python tools/vb6_procedure_dossier.py \
+            --listing-json "$RUNNER_TEMP/vb6-listing/listing.json" \
+            --profiles-csv "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-837-SIX-PROCEDURE-CONTRACT-PROFILES-20261231.csv" \
+            --out-dir "$RUNNER_TEMP/vb6-procedure-dossiers"
+          python - "$RUNNER_TEMP/vb6-procedure-dossiers/AUD-839-PROCEDURE-DOSSIER-INDEX.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["procedure_count"] == 6, report
+          assert len(report["dossiers"]) == 6, report
+          assert all(row["reconstruction_status"] == "DECOMPILER_PSEUDOCODE_PRESERVED_NOT_CANONICAL_VB6" for row in report["dossiers"])
+          assert all(row["listing_address_source"] in {"signature_comment","procedure_name"} for row in report["dossiers"])
+          print("AUD-839 generated six traceable pseudocode dossiers; no canonical VB6 claim")
+          PY
+
       - name: Map vtable 0x38C candidates to VB6 procedures
         run: |
           set -euo pipefail
@@ -985,5 +1002,6 @@ jobs:
             ${{ runner.temp }}/runtime-helper-abi/
             ${{ runner.temp }}/vb6-listing/
             ${{ runner.temp }}/vb6-object-inventory/
+            ${{ runner.temp }}/vb6-procedure-dossiers/
           if-no-files-found: warn
           retention-days: 30
