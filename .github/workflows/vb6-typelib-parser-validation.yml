@@ -1381,7 +1381,7 @@ jobs:
           assert report["status"] == "POST_CALL_STATUS_FAILURE_PATH_AUDIT_COMPLETED", report
           assert report["instruction_count"] > 0, report
           assert report["callsite_count"] >= 0, report
-          assert "not CFG" in " ".join(report["limitations"])
+          assert "not a CFG" in " ".join(report["limitations"])
           print("AUD-860 slot:", report["target_slot"], "callsites:", report["callsite_count"])
           PY
 
