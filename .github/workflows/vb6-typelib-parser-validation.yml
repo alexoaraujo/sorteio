@@ -95,6 +95,9 @@ on:
       - 'tools/vb6_esp_ebp_stack_path_audit.py'
       - 'tools/tests/test_vb6_esp_ebp_stack_path_audit.py'
       - 'docs/audits/AUD-867-ESP-EBP-STACK-PATH-20270101.md'
+      - 'tools/vb6_native_frame_stack_cross_audit.py'
+      - 'tools/tests/test_vb6_native_frame_stack_cross_audit.py'
+      - 'docs/audits/AUD-868-NATIVE-FRAME-STACK-CROSS-AUDIT-20270101.md'
       - 'tools/vb6_ebp_frame_epilogue_audit.py'
       - 'tools/tests/test_vb6_ebp_frame_epilogue_audit.py'
       - 'docs/audits/AUD-862-EBP-FRAME-EPILOGUE-INVENTORY-20270101.md'
@@ -175,6 +178,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_fs_restore_cfg_audit.py
           python -m py_compile tools/vb6_esp_ebp_stack_path_audit.py
           python -m py_compile tools/tests/test_vb6_esp_ebp_stack_path_audit.py
+          python -m py_compile tools/vb6_native_frame_stack_cross_audit.py
+          python -m py_compile tools/tests/test_vb6_native_frame_stack_cross_audit.py
           python -m py_compile tools/vb6_ebp_frame_epilogue_audit.py
           python -m py_compile tools/tests/test_vb6_ebp_frame_epilogue_audit.py
           python -m py_compile tools/vb6_status_branch_continuation_audit.py
@@ -258,6 +263,9 @@ jobs:
 
       - name: Run focused AUD-867 ESP/EBP stack path tests
         run: python -m unittest tools.tests.test_vb6_esp_ebp_stack_path_audit -v
+
+      - name: Run focused AUD-868 native frame/stack cross-audit tests
+        run: python -m unittest tools.tests.test_vb6_native_frame_stack_cross_audit -v
 
       - name: Run focused AUD-862 EBP frame epilogue tests
         run: python -m unittest tools.tests.test_vb6_ebp_frame_epilogue_audit -v
@@ -1535,6 +1543,27 @@ jobs:
           assert report["returns"], report
           assert "no source-level" in " ".join(report["limitations"])
           print("AUD-862 frame references:", len(report["frame_pointer_references"]), "returns:", len(report["returns"]))
+          PY
+
+      - name: Generate AUD-868 cross-audit correlation of EBP, FS:0, and ESP evidence
+        run: |
+          set -euo pipefail
+          python tools/vb6_native_frame_stack_cross_audit.py \
+            --frame-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-862-EBP-FRAME-EPILOGUE-INVENTORY.json" \
+            --fs-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-866-FS-RESTORE-CFG.json" \
+            --stack-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-867-ESP-EBP-STACK-PATH.json" \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-868-NATIVE-FRAME-STACK-CROSS-AUDIT.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-868-NATIVE-FRAME-STACK-CROSS-AUDIT.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "CROSS_AUDIT_CORRELATION_COMPLETED", report
+          assert report["instruction_count"] == 56, report
+          assert report["reachable_return_count"] == 1, report
+          assert report["ebp_plus_8_reference_observed"], report
+          assert report["fs_restore_unresolved_edges"] == 0, report
+          assert report["stack_unresolved_edges"] == 0, report
+          assert report["error_count"] == 0, report
+          print("AUD-868 cross-audit:", report["reachable_return_count"], "returns; cleanup correlations:", report["return_cleanup_correlations"])
           PY
 
       - name: Generate AUD-861 status branch continuation call correlation
