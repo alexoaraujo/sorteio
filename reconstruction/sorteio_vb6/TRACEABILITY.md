@@ -478,3 +478,8 @@ DISPIDs late-bound `0x583` e `0x4E1` mapeados por AUD-274 para `rsqryBuscaJogoRo
 ## AUD-928 - handoffs de par?metros DataEnvironment (2027-01-01)
 
 Correla??es fortes entre DISPIDs e par?metros DSX em `AchaJogoRodadaAtual`: `0x4D6` recebe `pID_Rodada` para `qryBuscaJogoRodada.ID_Rodada`; `0x4F1` recebe `pID_Rodada` + `Cd_Jogada` para `qryAtuJogoRodadaAtual`; `0x4DC` recebe `Cd_Jogada` para `qryBuscaCadJogada.pCd_Jogada`. Os nomes COM dos tr?s membros ainda n?o foram decodificados. O update est?tico n?o prova sucesso/commit.
+
+
+## AUD-929 - IniciaRodada / sp_NovaRodada (2027-01-01)
+
+`IniciaRodada` l? `ID_Programacao`, `Cd_Rodada` e `Dt` do objeto em `Me+0x68`, armazenando-os em `Me+0x5C`, `Me+0x64` e `Me+0x44`. Chama `sp_NovaRodada` com `Cd_Rodada` e `Dt_IniSorteio`, consulta `rsInfoRodadaAtual`/?ltima `Rodadas`, e atualiza `Me+0x70` (`ID_Rodada`), `Me+0x3C` (`Dt_IniRodada`), `Me+0x74` (`Cd_Rodada`) e `Me+0x78` (`TipoRodada`). Se `arg_C` I2 ? n?o zero, chama `sp_RestartaVendaRodada`; depois atualiza `Programacao.Situacao=1` para `Data=Me+0x44`. AUD-929 registra as ressalvas de par?metros/commit e UI.

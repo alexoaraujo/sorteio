@@ -174,3 +174,8 @@ O argumento `pID_Rodada` ? empacotado como Variant I4 e passado a DISPID `0x4D6`
 ### AchaJogoRodadaAtual ? query parameter handoffs (AUD-928)
 
 `pID_Rodada` ? encaminhado por `0x4D6` para `qryBuscaJogoRodada`; `pID_Rodada` + `Cd_Jogada` por `0x4F1` para o UPDATE `qryAtuJogoRodadaAtual`; `Cd_Jogada` por `0x4DC` para `qryBuscaCadJogada`. Correspond?ncia forte com par?metros SQL/DSX; nomes COM e sucesso do UPDATE n?o confirmados.
+
+
+### IniciaRodada ? schedule/new-round state (AUD-929)
+
+Campos da programa??o: `ID_Programacao -> Me+0x5C`, `Cd_Rodada -> Me+0x64`, `Dt -> Me+0x44`. `sp_NovaRodada` recebe `Cd_Rodada` e `Dt_IniSorteio`; `rsInfoRodadaAtual` fornece `ID_Rodada -> Me+0x70`, `Dt_IniRodada -> Me+0x3C`, `Cd_Rodada -> Me+0x74`, `TipoRodada -> Me+0x78`, al?m de `Vl_Linha`/`Vl_Bingo` em Variants locais. Condicionalmente `sp_RestartaVendaRodada(ID_Rodada)` e `UPDATE Programacao SET Situacao=1 WHERE Data=Dt`.

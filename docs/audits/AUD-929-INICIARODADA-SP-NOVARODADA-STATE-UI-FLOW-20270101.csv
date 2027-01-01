@@ -1,0 +1,19 @@
+va_range,source_or_effect,conversion_or_inputs,destination_or_action,qualification
+004BA5A9-004BA6AA,ID_Programacao,Field.Value -> I4,Me+0x5C,schedule source object Me+0x68
+004BA72D-004BA82E,Cd_Rodada,Field.Value -> I2,Me+0x64,schedule source object Me+0x68
+004BA8B2-004BA9B3,Dt,Field.Value -> DATE,Me+0x44; copy Me+0x4C,schedule source object Me+0x68
+004BABEA-004BABF2,sp_NovaRodada call,caller passes Me+0x44 and Me+0x64,Proc_11_1_4A11E0,callee binds Cd_Rodada=Me+0x64; Dt_IniSorteio=Me+0x44
+004BAC0E,latest round helper,Proc_11_15_4AC310 returns object,rsInfoRodadaAtual; SELECT TOP 1 Rodadas ORDER BY ID_Rodada DESC,helper also does additional config/franchise work
+004BB36C-004BB376,ID_Rodada,Field.Value -> I4,Me+0x70,latest round recordset
+004BB4F0-004BB4FD,Dt_IniRodada,Field.Value -> DATE,Me+0x3C,latest round recordset
+004BB674-004BB681,Cd_Rodada,Field.Value -> I2,Me+0x74,latest round recordset
+004BB7F9-004BB806,TipoRodada,Field.Value -> I4,Me+0x78,latest round recordset
+004BB920-004BB946,Vl_Linha,Field.Value -> Variant,local var_34,subsequent semantic use not asserted
+004BBA50-004BBA76,Vl_Bingo,Field.Value -> Variant,local var_44,subsequent semantic use not asserted
+004BBF23-004BBF3B,arg_C nonzero,I2 gate,calls sp_RestartaVendaRodada with Me+0x70,flag meaning unresolved
+004BC34C-004BC36C,Programacao.Situacao,I2=1; Date=Me+0x44,UPDATE Programacao SET Situacao=? WHERE Data=?,execution success/commit unproven
+004BA43B-004BA44F,lblRodada Caption,literal Aguarde... Inicializando rodada,getter +0x390; put_Caption +0x54,AUD-899/AUD-900
+004BBBAC-004BBB3C,lblRodada Caption,Rodada N? + Me+0x74 formatted,getter +0x390; put_Caption +0x54,AUD-899/AUD-900
+004BBBC9-004BBBF0,lblTipoRodada Caption,Proc_5_2_4872C0(Me+0x78),getter +0x394; put_Caption +0x54,AUD-899/AUD-900
+004BC2C3-004BC2EE,lblAviso Caption,Venda de Bilhetes Iniciada !!!,getter +0x304; put_Caption +0x54,AUD-899/AUD-900
+004BBFDF-004BC128,control +0x31C Caption,Pr?x dd/mm - hh:mm:ss,control ID9 candidate; name unresolved,native source
