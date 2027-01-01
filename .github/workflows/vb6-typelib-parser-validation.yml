@@ -787,6 +787,23 @@ jobs:
           print("AUD-845 candidate:", candidate["object"], candidate["signature"], candidate["procedure_address"])
           PY
 
+      - name: AUD-846 native disassembly evidence for cmdImprimir_Click
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/vb6-native-source-evidence"
+          objdump -D -Mintel --start-address=0x004DA960 --stop-address=0x004DA9F0 Sorteio/Sorteio.exe \
+            > "$RUNNER_TEMP/vb6-native-source-evidence/AUD-846-CMDIMPRIMIR-NATIVE-DISASSEMBLY.asm"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-846-CMDIMPRIMIR-NATIVE-DISASSEMBLY.asm" <<'PY'
+          import pathlib, re, sys
+          path=pathlib.Path(sys.argv[1])
+          text=path.read_text(encoding="utf-8", errors="replace")
+          addresses=re.findall(r"^\\s*([0-9a-fA-F]+):",text,re.M)
+          assert any(int(value,16)==0x004DA960 for value in addresses), text[:5000]
+          decoded=[line for line in text.splitlines() if re.match(r"^\\s*[0-9a-fA-F]+:\\s+[0-9a-fA-F]{2}",line)]
+          assert decoded, "objdump produced no decoded instruction bytes"
+          print("AUD-846 native bytes decoded:",len(decoded),"first VA:",addresses[0])
+          PY
+
       - name: Cross-check AUD-840 pseudocode against AUD-835 native CFG
         run: |
           set -euo pipefail
@@ -1124,5 +1141,6 @@ jobs:
             ${{ runner.temp }}/vb6-cross-layer-validation/
             ${{ runner.temp }}/vb6-source-reconstruction-readiness/
             ${{ runner.temp }}/vb6-source-candidates/
+            ${{ runner.temp }}/vb6-native-source-evidence/
           if-no-files-found: warn
           retention-days: 30
