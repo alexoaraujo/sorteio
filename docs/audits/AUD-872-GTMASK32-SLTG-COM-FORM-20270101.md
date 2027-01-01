@@ -63,3 +63,8 @@ Próximo passo: decodificar o payload SLTG com `winedump-stable` no ambiente Lin
 - `txtCodigo` não tem handler textual explícito neste arquivo; isso não significa ausência de validação ou leitura via designer/objeto de dados.
 
 O relatório é um artefato de trabalho fora do repositório, ainda não publicado, porque a decodificação SLTG e a identificação dos contratos COM permanecem pendentes.
+
+
+## Entrada reproduz?vel para decodifica??o CI
+
+O payload SLTG extra?do foi preservado como Base64 ASCII em `decompiler/15_SORTEIO_EXE/03_CONTRATOS/GTMask32-SLTG-RESOURCE-20270101.b64`. O workflow restaura os bytes, valida assinatura, tamanho e SHA-256 e inclui `gtmask32.ocx.sltg` na decodifica??o `winedump-stable`. O arquivo Base64 ? uma c?pia derivada do recurso TypeLib, n?o uma substitui??o do OCX original.

@@ -102,6 +102,7 @@ on:
       - 'docs/audits/AUD-870-RECONCILIACAO-PROJETOS-VB6-LOCAIS-20270101.md'
       - 'docs/audits/AUD-871-CORRECAO-PARSER-MSFT-LIBID-20270101.md'
       - 'docs/audits/AUD-872-GTMASK32-SLTG-COM-FORM-20270101.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/GTMask32-SLTG-RESOURCE-20270101.b64'
       - 'docs/audits/AUD-849-TYPELIB-VTABLE-OFFSET-SEARCH-20270101.md'
       - 'tools/vb6_ebp_frame_epilogue_audit.py'
       - 'tools/tests/test_vb6_ebp_frame_epilogue_audit.py'
@@ -1264,7 +1265,17 @@ jobs:
           dpkg-query -W wine64-tools
           sltg_dir="$RUNNER_TEMP/typelib-com-scan/sltg-resources"
           msft_dir="$RUNNER_TEMP/typelib-com-scan/msft-validation-resources"
-          mkdir -p "$msft_dir"
+          mkdir -p "$sltg_dir" "$msft_dir"
+          python - "$sltg_dir" <<'PY'
+          import base64, hashlib, pathlib, sys
+          encoded = pathlib.Path("decompiler/15_SORTEIO_EXE/03_CONTRATOS/GTMask32-SLTG-RESOURCE-20270101.b64").read_text(encoding="ascii").strip()
+          payload = base64.b64decode(encoded, validate=True)
+          assert payload.startswith(b"SLTG") and len(payload) == 18868
+          assert hashlib.sha256(payload).hexdigest() == "129623e099225137f0faa6aa47b5ec7468de6e9f886ec73b1479a1454d8110d5"
+          target = pathlib.Path(sys.argv[1]) / "gtmask32.ocx.sltg"
+          target.write_bytes(payload)
+          print("Restored GTMask32 SLTG resource:", len(payload), "bytes; SHA-256:", hashlib.sha256(payload).hexdigest())
+          PY
           python - "$msft_dir" <<'PY'
           import pathlib, sys
           from tools.vb6_typelib_inventory import extract_typelib_resources
@@ -1286,11 +1297,13 @@ jobs:
           python - "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtable-audit.json" <<'PY'
           import json, pathlib, sys
           report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-          assert len(report["inputs"]) == 3, report["inputs"]
+          assert len(report["inputs"]) == 4, report["inputs"]
           assert all(item["exit_code"] == 0 for item in report["inputs"]), report["inputs"]
           assert report["total_vtblpos_records"] > 0, report
           assert report["total_vtable_offset_records"] == 238, report
           by_name = {pathlib.Path(item["source"]).name: item for item in report["inputs"]}
+          assert by_name["gtmask32.ocx.sltg"]["typeinfo_count"] and by_name["gtmask32.ocx.sltg"]["typeinfo_count"] > 0
+          print("GTMask32 SLTG decoded:", by_name["gtmask32.ocx.sltg"]["typeinfo_count"], "TypeInfos;", by_name["gtmask32.ocx.sltg"]["vtblpos_records"], "vtblpos records")
           assert by_name["OLEPRO32.DLL.sltg"]["typeinfo_count"] == 32
           assert by_name["OLEPRO32.DLL.sltg"]["vtblpos_records"] == 37
           assert by_name["gtdate32.ocx.sltg"]["typeinfo_count"] == 39
