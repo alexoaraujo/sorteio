@@ -11,3 +11,10 @@ O disassembly AUD-859 mostrou call em 004DA9A3, TEST EAX,EAX em 004DA9A9, FNCLEX
 
 ## Limitações
 Não é CFG nem prova de alcançabilidade. EAX não é rotulado como HRESULT nem associado a API específica. Pushes não determinam assinatura, ordem formal de parâmetros ou identidade do helper.
+
+## Resultado observado no binário (execução 53087501046)
+O inventário examinou 284.596 instruções e encontrou um callsite para 0x2B8, em 004DA9A3. Após a chamada, observou TEST EAX,EAX em 004DA9A9, FNCLEX em 004DA9AB e JGE 0x4DA9C1 em 004DA9AD. Como FNCLEX preserva EFLAGS, o JGE usa as flags de TEST: o desvio ocorre quando EAX é não negativo; o fall-through corresponde ao resultado negativo.
+
+No fall-through foram observados, nesta ordem, PUSH 0x2B8 (004DA9AF), PUSH 0x422B7C (004DA9B4), PUSH ESI (004DA9B9), PUSH EAX (004DA9BA) e CALL DWORD PTR DS:0x4010A8 (004DA9BB). Isto documenta a sequência de valores empilhados antes da chamada de tratamento; não determina a assinatura ou identidade do helper, nem os significados dos valores.
+
+A execução 53087501046 falhou somente na asserção textual da limitação ("not CFG" versus a frase real "not a CFG"). O artefato foi gerado e inspecionado. A asserção foi corrigida na integração seguinte; aprovação CI da versão corrigida permanece pendente.
