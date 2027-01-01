@@ -58,11 +58,11 @@ A assinatura do candidate é coerente em aridade com o binder: três entradas e 
 
 O candidate declara três parâmetros OUTPUT: Dt, ID_Programacao e Cd_RodadaProgramacao. O binder nativo cria três parâmetros InputOutput: Data, Id_Programacao e Cd_Rodada. A ordem e os tipos são compatíveis; os nomes variam em Dt/Data e Cd_RodadaProgramacao/Cd_Rodada.
 
-Isso explica a assinatura nativa melhor do que o texto DSX, que registra retorno + apenas um argumento explícito. Ainda assim, como o SQL candidate não é certificado, não se deve substituir a assinatura DSX por esta sem evidência do banco original.
+Isso explica a assinatura nativa melhor do que o texto DSX, que registra retorno + um placeholder explicito, enquanto os metadados serializados do DSX listam Data, Id_Programacao e Cd_Rodada. A divergencia pode estar na serializacao/associacao dos parametros ou na versao do comando. Como o SQL candidate nao e certificado, nao se deve substituir a assinatura DSX por esta sem evidencia do banco original.
 
 ### 3.3 sp_NovaRodada
 
-O candidate declara Cd_Rodada integer e Dt_IniSorteio datetime, compatíveis com adInteger e adDBTimeStamp do binder. O DSX também lista dois argumentos, mas sua sintaxe inclui um placeholder de retorno (? = CALL). O binder nativo tem dois CreateParameter callsites explícitos; a representação do retorno no fluxo ADO continua a ser reconciliada.
+O candidate declara Cd_Rodada integer e Dt_IniSorteio datetime, compativeis com adInteger e adDBTimeStamp do binder. O DSX tambem tem retorno + dois placeholders, mas os rotulos serializados sao RETURN_VALUE, Dt_IniRodada e Dt_IniSorteio; o binder nativo e o SQL candidate usam Cd_Rodada e Dt_IniSorteio. A representacao do retorno no fluxo ADO continua a ser reconciliada.
 
 ## 4. Indícios dos corpos SQL candidatos
 
@@ -91,8 +91,8 @@ O writer de BolasRodada permanece CANDIDATE_ONLY até localizar backup/script de
 
 ## 5. Efeito sobre DSX e reconstrução
 
-1. A assinatura nativa de sp_AtuInfoRodada_Config (3 InputOutput) coincide com o SQL candidate, mas não com o DSX (1 argumento explícito + retorno).
-2. sp_NovaRodada coincide em dois argumentos entre ADO e SQL candidate; o DSX também tem dois argumentos e um placeholder de retorno.
+1. A assinatura nativa de sp_AtuInfoRodada_Config (3 InputOutput) coincide com o SQL candidate; o texto DSX tem retorno + 1 placeholder, mas a metadata serializada lista tres nomes, exigindo decodificacao.
+2. sp_NovaRodada coincide em dois argumentos entre ADO e SQL candidate; o DSX tambem tem dois placeholders e um retorno, mas o primeiro rotulo serializado e Dt_IniRodada, enquanto ADO/candidate usam Cd_Rodada.
 3. Seis stored procedures dinâmicas adicionais têm SQL candidate na branch decompiler, mas não têm nomes correspondentes entre os oito stored procedures DSX.
 4. O SQL candidate sp_SORTEIO fornece uma hipótese explícita para INSERT em BolasRodada; ainda não fecha a prova de origem.
 5. As 23 pendências DSX continuam abertas. A reconciliação dos comandos dinâmicos não substitui a validação de cada definição do designer.

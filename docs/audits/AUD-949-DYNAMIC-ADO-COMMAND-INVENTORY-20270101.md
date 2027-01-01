@@ -10,7 +10,7 @@ O módulo qryBINGO.bas cria 15 objetos ADODB.Command distintos, configura 15 Com
 
 - 8 comandos com CommandType = 4 (adCmdStoredProc).
 - 7 comandos com CommandType = 1 (adCmdText).
-- 27 parâmetros ADO: 7 em sp_SORTEIO, 2 em sp_NovaRodada, 1 em cada de 4 outros comandos, 3 em sp_AtuInfoRodada_Config, 4 em sp_EfetivaCompraCartelas e 3 no UPDATE de Rodadas, além dos demais parâmetros listados abaixo.
+- 27 parametros ADO: 7 em CMD-01, 2 em CMD-02, 1 em CMD-03, 2 em CMD-04, 1 em CMD-05, 3 em CMD-06, 4 em CMD-07, 1 em CMD-09, 3 em CMD-11 e 1 em cada CMD-12, CMD-13 e CMD-14.
 - 19 callsites Command.Execute confirmados por IID em AUD-948. Consultas também usam ADO Recordset.Open; não presumir que todo CommandText setter é seguido por Execute.
 
 Os 15 comandos são identificados por seus CommandType/CommandText setters e pelos parâmetros do census AUD-946.
@@ -140,8 +140,8 @@ O inventário DSX AUD-941 contém 34 comandos: 26 queries e 8 stored procedures.
 
 | Dynamic ADO | DSX | Resultado |
 |---|---|---|
-| sp_NovaRodada | sp_NovaRodada | Nome exato; 2 parâmetros ADO input, DSX declara retorno + 2 argumentos |
-| sp_AtuInfoRodada_Config | sp_AtuInfoRodada_Config | Nome exato, mas dinâmica usa 3 parâmetros InputOutput; DSX declara retorno + 1 argumento |
+| sp_NovaRodada | sp_NovaRodada | Nome exato; ADO/candidate usam Cd_Rodada e Dt_IniSorteio; DSX tem retorno + 2 placeholders, mas os rotulos serializados sao Dt_IniRodada e Dt_IniSorteio |
+| sp_AtuInfoRodada_Config | sp_AtuInfoRodada_Config | Nome exato; texto DSX tem retorno + 1 placeholder, mas metadados serializados listam Data, Id_Programacao e Cd_Rodada; associacao pendente |
 | sp_SORTEIO | — | Sem nome correspondente no DSX |
 | sp_FinalizaRodada | — | Sem nome correspondente no DSX |
 | sp_EfetivaCompraCartelas | — | Sem nome correspondente no DSX |
@@ -151,7 +151,7 @@ O inventário DSX AUD-941 contém 34 comandos: 26 queries e 8 stored procedures.
 
 Somente 2 dos 8 nomes coincidem. Os seis stored procedures DSX sem nome correspondente nesta lista dinâmica são sp_BolaSorteada, sp_IniciarVenda, sp_ProvaveisCartelas_OLD, sp_VenderCartelasPreVenda, sp_Chat e sp_AtuConfigRodadaEmVenda.
 
-O caso sp_AtuInfoRodada_Config é uma divergência material de assinatura: 3 parâmetros InputOutput no código nativo versus 1 argumento explícito no texto DSX, além do retorno indicado pela sintaxe DSX. Não declarar equivalência de assinatura.
+O caso sp_AtuInfoRodada_Config e uma divergencia material: o texto DSX contem retorno + 1 placeholder, enquanto os metadados serializados exibem Data, Id_Programacao e Cd_Rodada; o binder nativo cria tres parametros InputOutput. Nao declarar equivalencia ate decodificar a associacao dos tres registros aos placeholders.
 
 ### 4.2 Queries
 
