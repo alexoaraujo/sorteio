@@ -293,3 +293,7 @@ Os dois candidatos externos de `frmSorteioRandomico` possuem blocos de designer 
 ## AUD-893 - Reconciliacao dos calls indiretos ME (2027-01-01)
 
 `docs/audits/AUD-893-ME-METHODLINK-RECONCILIATION-20270101.md` e CSV reconciliam 61/61 chamadas indiretas ME com exatamente um `native_jmp` MethodLink por formulario e alvo VA. Os 61 slots coincidem com `slot_candidate`; os cinco marcadores de validacao do AUD-729 estao `SIM` em todas as linhas. O conjunto cobre 30 pares formulario/alvo e 34 pares formulario/procedimento chamador. Isto e evidencia estatica, nao prova de receiver efetivo, ABI completa, dispatch runtime ou nome VB6 original para aliases divergentes.
+
+## AUD-894 - Expansao cross-scope do IID customizado (2027-01-01)
+
+`docs/audits/AUD-894-CUSTOM-IID-CALLSITE-EXPANSION-20270101.md` amplia o rastreamento do IID `0104BAD2-9AB4-4207-9093-899F473E8B02`: alem dos dois calls de `frmSorteioRandomico.Form_Load` em AUD-727, foi confirmado um terceiro call em `Rotinas.Proc_14_13_4ACC40`, VA `004ADA39`, slot `+0x2B0`. Esse terceiro call esta fora dos grupos de escopo declarados pelo AUD-727, portanto a auditoria original permanece intacta. Os tres opcodes e caminhos de `__vbaHresultCheckObj` foram validados contra os bytes do PE. IID, nome da interface, identidade do objeto local e semantica dos slots continuam nao resolvidos.
