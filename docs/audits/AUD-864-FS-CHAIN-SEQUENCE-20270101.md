@@ -1,0 +1,26 @@
+# AUD-864 — Correlação limitada de salvamento, instalação e restauração de FS:0
+
+## Objetivo
+Correlacionar, no intervalo 0x4DA960–0x4DA9F0, a leitura de FS:0, o salvamento do valor anterior na pilha, a instalação de ESP em FS:0 e a restauração posterior a partir do slot EBP-0x14.
+
+## Evidência nativa de referência
+AUD-863 encontrou quatro eventos:
+- 004DA96B: `mov eax,fs:0x0`
+- 004DA972: `mov DWORD PTR fs:0x0,esp`
+- 004DA9D4: `mov ecx,DWORD PTR [ebp-0x14]`
+- 004DA9D9: `mov DWORD PTR fs:0x0,ecx`
+
+A listagem nativa mostra `push eax` imediatamente após a leitura de FS:0. Entre o carregamento de ECX a partir de [EBP-0x14] e a escrita de ECX em FS:0 ocorrem `pop edi` e `pop esi`; esses passos não alteram ECX.
+
+## Método
+O scanner exige a sequência contígua de setup:
+1. `mov reg,fs:0`
+2. `push reg`
+3. `mov DWORD PTR fs:0,esp`
+
+Para a restauração, correlaciona:
+1. `mov reg,DWORD PTR [ebp-0x14]`
+2. Uma escrita posterior de FS:0 a partir do mesmo registrador, permitindo instruções intermediárias preservadoras e rejeitando uma sobrescrita explícita do registrador.
+
+## Limitações
+A correlação é sintática e limitada à janela de disassembly. Não identifica o valor constante empilhado como handler, não nomeia estrutura ou rotina, não prova semântica de exceção em runtime e não faz análise completa de fluxo de controle, aliases ou caminhos.
