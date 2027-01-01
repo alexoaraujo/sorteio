@@ -67,9 +67,25 @@ O projeto externo `D:\Ghidra_Loto\Nova pasta\Project.vbp` é distinto de `Projec
 **Não confirmado:** qual dos dois candidatos externos é a versão exata do designer do executável analisado; semântica dos 29 controles adicionais; validade funcional dos FRX; compatibilidade das referências OCX; compilabilidade de qualquer projeto completo.
 
 Próximas ações:
-1. Comparar os dois candidatos completos de `frmSorteioRandomico` por propriedades de designer, procedimentos e FRX, preservando os hashes originais.
-2. Mapear cada um dos 49 procedimentos e os 72 controles ao objeto/endereços do binário e aos registros de formulário; verificar se o candidato pertence à mesma build.
+1. Concluir o diff propriedade a propriedade dos dois designers e a leitura estrutural dos 29 offsets FRX; os corpos de codigo ja foram validados byte a byte contra o PE.
+2. Mapear os 72 controles para referencias de acesso no binario e metadados VDD; os 49 procedimentos ja possuem validacao de bytes contra o executavel.
 3. Reconciliar `Project.vbp`, `Project1.vbp` e `SorteioReconstrucao.vbp` sem fundir projetos distintos nem carregar OCX.
 4. Só depois criar um arquivo reconstruído versionado separado, mantendo o artefato decompilado e o designer recuperado como evidências distintas.
 
 Nenhum arquivo recuperado não rastreado foi modificado ou staged nesta auditoria. Nenhum teste de compilação foi executado.
+## 8. Validação byte a byte contra Sorteio.exe
+
+Foi localizado o executável-alvo em cinco cópias independentes. Todas têm 909.312 bytes e o mesmo SHA-256: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`. A imagem é PE32/i386 com ImageBase `0x00400000`.
+
+O candidato `D:\Ghidra_Loto\Nova pasta\frmSorteioRandomico.frm` contém 40.998 linhas de instrução com endereço VA e coluna de bytes de máquina. Cada VA foi convertido em RVA/offset no PE e comparado com os bytes do executável:
+- linhas de instrução analisadas: 40.998;
+- endereços mapeados no PE: 40.998;
+- sequências de bytes idênticas: 40.998;
+- divergências: 0;
+- endereços fora do mapeamento: 0.
+
+Isso valida, para todas as linhas de instrução presentes nesse formulário, a correspondência byte a byte entre o disassembly do candidato e o `Sorteio.exe` identificado pelo hash acima. É uma prova forte de que os corpos de procedimentos do candidato representam o código de máquina desse executável, não apenas uma listagem nominal semelhante.
+
+O candidato em `02_CODIGO_RECUPERADO` contém os mesmos 40.998 endereços e, após remover a coluna de bytes e comentários laterais, a mesma instrução normalizada em todos os endereços (40.998/40.998). Ele é uma representação textual normalizada; o candidato de `Nova pasta` preserva também os bytes de máquina. Os dois têm a mesma lista de 49 procedimentos, os mesmos 72 blocos de controles e as mesmas 29 referências FRX; o FRX tem SHA-256 idêntico.
+
+**Limite:** a validação PE comprova o disassembly/código de máquina, não prova sozinha que todos os valores do designer, captions, offsets de designer ou payloads FRX sejam os originais da mesma compilação. Os dois designers diferem em comentários `Offset` e em codificação de algumas strings; o candidato `Nova pasta` preserva os offsets e bytes, enquanto `02_CODIGO_RECUPERADO` apresenta strings portuguesas legíveis, sem esses comentários. Preservar ambos como evidência, sem fundir ou sobrescrever o arquivo local.
