@@ -92,6 +92,12 @@ This is a source/schema-supported reconstruction of the data path. It does not p
 
 - frmNovaOcorPadrao.cmdOK_Click reads txtCodigo.Text (DISPID -517) and assigns the result to the data object's Cd_Ocor property.
 - It obtains txtDescricao through form accessor +0x314 and assigns a value from that control to descricao; the exact default-property coercion remains unresolved.
-- It obtains cboTipoOcor through form accessor +0x30C, reads DISPID 0x2E, and assigns that value to TipoOcor. The SSOleDBCombo member name is not yet known.
+- It obtains cboTipoOcor through form accessor +0x30C, reads DISPID 0x2E, and assigns that value to TipoOcor. The SSDW3BO TypeLib resolves DISPID 0x2E to SSOleDBCombo.Value (VARIANT).
 - The data object is called at vtable offset +0xAC after the field assignments; this is a persistence candidate, not a proven Save/Update method.
 - txtDescricao_Change reads the GTMaskText Text property, checks for a non-empty BSTR, and late-sets a Boolean-like property on the object returned by form accessor +0x318. The target remains unresolved.
+
+## SSDW3BO combo event cross-reference
+
+- The TypeLib for ssdw3bo.ocx resolves cboTipoOcor's DISPID 0x2E read in cmdOK_Click to _DSSDBCombo.Value (VARIANT), which is assigned to the data object's TipoOcor property.
+- frmNovaOcor contains reconstructed handlers whose string literals are cboOcorrencia_CloseUp, cboOcorrencia_Change and cboOcorrencia_KeyPress. They map to _DSSDBComboEvents.CloseUp (DISPID 2), Change (DISPID 3) and KeyPress (DISPID -603, KeyAscii ByRef I2).
+- The actual selected-value property read for cboOcorrencia in cmdConfirmar_Click remains unresolved. The TypeLib contract exists, but no matching DISPID 46 callsite was confirmed in that handler.

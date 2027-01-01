@@ -104,6 +104,7 @@ on:
       - 'docs/audits/AUD-871-CORRECAO-PARSER-MSFT-LIBID-20270101.md'
       - 'docs/audits/AUD-872-GTMASK32-SLTG-COM-FORM-20270101.md'
       - 'docs/audits/AUD-873-VB6-OCORRENCIAS-FORM-FLOW-20270101.md'
+      - 'docs/audits/AUD-874-SSDW3BO-SSOLEDBCOMBO-20270101.md'
       - 'docs/audits/gtmask32-member-inventory/**'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/GTMask32-SLTG-RESOURCE-20270101.b64'
       - 'docs/audits/AUD-849-TYPELIB-VTABLE-OFFSET-SEARCH-20270101.md'
@@ -125,6 +126,7 @@ on:
       - 'Sorteio/tinumb6.ocx'
       - 'Sorteio/tidate6.ocx'
       - 'Sorteio/titime6.ocx'
+      - 'Sorteio/ssdw3bo.ocx'
       - 'Sorteio/ssdw3bo.ocx'
       - 'Sorteio/*.DLL'
       - 'Sorteio/*.dll'
@@ -1149,6 +1151,26 @@ jobs:
           assert len(parsed_by_container) + len(skipped) == candidate_count
           parsed_names = {name.lower() for name in parsed_by_container}
           assert {"ssdw3bo.ocx", "tidate6.ocx", "tinumb6.ocx", "titime6.ocx"} <= parsed_names
+          ssdw = next(item for item in parsed if item["container_name"].lower() == "ssdw3bo.ocx")
+          assert ssdw["typelib"]["library_guid"] == "4a4aa691-3e6f-11d2-822f-00104b9e07a1"
+          ssdw_types = ssdw["typelib"]["typeinfos"]
+          combo = next(item for item in ssdw_types if item["name"] == "_DSSDBCombo")
+          combo_events = next(item for item in ssdw_types if item["name"] == "_DSSDBComboEvents")
+          combo_class = next(item for item in ssdw_types if item["name"] == "SSOleDBCombo")
+          assert combo["iid"] == "4a4aa698-3e6f-11d2-822f-00104b9e07a1"
+          assert combo_events["iid"] == "4a4aa699-3e6f-11d2-822f-00104b9e07a1"
+          assert combo_class["iid"] == "4a4aa69a-3e6f-11d2-822f-00104b9e07a1"
+          value = next(item for item in combo["variables"] if item["name"] == "Value")
+          text_prop = next(item for item in combo["variables"] if item["name"] == "Text")
+          assert value["dispid"] == "0x0000002E" and value["datatype"] == "VARIANT"
+          assert text_prop["dispid"] == "0xFFFFFDFB" and text_prop["datatype"] == "BSTR"
+          event_members = {item["name"]: item for item in combo_events["members"]}
+          assert event_members["CloseUp"]["dispid"] == "0x00000002"
+          assert event_members["Change"]["dispid"] == "0x00000003"
+          assert event_members["KeyPress"]["dispid"] == "0xFFFFFDA5"
+          assert event_members["KeyPress"]["params"][0]["name"] == "KeyAscii"
+          assert event_members["KeyPress"]["params"][0]["type"] == "ByRef I2"
+          print("SSDW3BO SSOleDBCombo validated: Value DISPID 46; CloseUp/Change/KeyPress event contracts")
           assert len(parsed_by_container) == 16, parsed_by_container.keys()
           unsupported_msft = report.get("unsupported_msft_resources", [])
           assert unsupported_msft == [], unsupported_msft
