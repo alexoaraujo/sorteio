@@ -12,6 +12,6 @@ class FrameEpilogueTests(unittest.TestCase):
  def test_excludes_instructions_outside_range(self):
   s="400fff: 56 push esi\n401000: 90 nop\n401010: c2 04 00 ret 0x4\n"
   self.assertEqual(audit(s,0x401000,0x401010)["instruction_count"],1)
- def test_rejects_empty_range_by_caller_contract(self):
-  with self.assertRaises(AssertionError): self.assertGreater(0x401000,0x401000)
+ def test_empty_range_has_no_instructions(self):
+  self.assertEqual(audit("401000: 90 nop",0x401000,0x401000)["instruction_count"],0)
 if __name__=="__main__":unittest.main()
