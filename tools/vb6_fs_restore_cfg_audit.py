@@ -55,7 +55,8 @@ def audit(source: str, start: int, end: int, restore_va: int):
             match = TARGET.search(row["operands"])
             target = int(match.group(1), 16) if match else None
             if target is None:
-                unresolved.append({"source": f"0x{va:08X}", "reason": "branch_target_not_directly_decoded",
+                reason = "indirect_jump_unresolved" if mnemonic in UNCONDITIONAL else "branch_target_not_directly_decoded"
+                unresolved.append({"source": f"0x{va:08X}", "reason": reason,
                                    "instruction": row["raw"]})
             elif target in by_va:
                 successors.append(target)
