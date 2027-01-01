@@ -1,0 +1,3 @@
+﻿call_va,procedure_va,methodlink_alias,direct_receiver,late_dispid,typelib_member,designer_control,designer_type,classification
+004BDD1D,004BCDF0,LimpaTela,frmSorteioRandomico.Me,0x60030009,_ctrlCartela15.Inicializa,Bilhete,Cartela15.ctrlCartela15,strong_indirect_return_candidate
+004D3C87,004D38A0,MostraBilheteMaisAvancado,frmSorteioRandomico.Me,0x6003000D,_ctrlCartela15.NumerosCartela,Bilhete,Cartela15.ctrlCartela15,strong_indirect_return_candidate
