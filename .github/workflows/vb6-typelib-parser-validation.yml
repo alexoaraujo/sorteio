@@ -89,6 +89,9 @@ on:
       - 'tools/vb6_fs_restore_branch_exit_audit.py'
       - 'tools/tests/test_vb6_fs_restore_branch_exit_audit.py'
       - 'docs/audits/AUD-865-FS-RESTORE-BRANCH-EXIT-INVENTORY-20270101.md'
+      - 'tools/vb6_fs_restore_cfg_audit.py'
+      - 'tools/tests/test_vb6_fs_restore_cfg_audit.py'
+      - 'docs/audits/AUD-866-FS-RESTORE-CFG-20270101.md'
       - 'tools/vb6_ebp_frame_epilogue_audit.py'
       - 'tools/tests/test_vb6_ebp_frame_epilogue_audit.py'
       - 'docs/audits/AUD-862-EBP-FRAME-EPILOGUE-INVENTORY-20270101.md'
@@ -165,6 +168,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_fs_chain_sequence_audit.py
           python -m py_compile tools/vb6_fs_restore_branch_exit_audit.py
           python -m py_compile tools/tests/test_vb6_fs_restore_branch_exit_audit.py
+          python -m py_compile tools/vb6_fs_restore_cfg_audit.py
+          python -m py_compile tools/tests/test_vb6_fs_restore_cfg_audit.py
           python -m py_compile tools/vb6_ebp_frame_epilogue_audit.py
           python -m py_compile tools/tests/test_vb6_ebp_frame_epilogue_audit.py
           python -m py_compile tools/vb6_status_branch_continuation_audit.py
@@ -242,6 +247,9 @@ jobs:
 
       - name: Run focused AUD-865 FS restore branch and exit inventory tests
         run: python -m unittest tools.tests.test_vb6_fs_restore_branch_exit_audit -v
+
+      - name: Run focused AUD-866 FS restore control-flow graph tests
+        run: python -m unittest tools.tests.test_vb6_fs_restore_cfg_audit -v
 
       - name: Run focused AUD-862 EBP frame epilogue tests
         run: python -m unittest tools.tests.test_vb6_ebp_frame_epilogue_audit -v
@@ -1469,6 +1477,24 @@ jobs:
           assert report["event_count"] >= 1, report
           assert "does not build a control-flow graph" in " ".join(report["limitations"])
           print("AUD-865 branch/exit events:", report["event_count"])
+          PY
+
+      - name: Generate AUD-866 bounded CFG for FS restore before RET
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_fs_restore_cfg_audit.py \\
+            --start 0x4DA960 --end 0x4DA9F0 --restore-va 0x4DA9D9 \\
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-866-FS-RESTORE-CFG.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-866-FS-RESTORE-CFG.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "BOUNDED_FS_RESTORE_CFG_AUDIT_COMPLETED", report
+          assert report["instruction_count"] == 56, report
+          assert report["restore_instruction_found"], report
+          assert report["reachable_return_count"] >= 1, report
+          print("AUD-866 reachable returns:", report["reachable_return_count"],
+                "before restore:", report["returns_before_restore_count"],
+                "unresolved edges:", report["unresolved_edge_count"])
           PY
 
       - name: Generate AUD-862 EBP frame and epilogue inventory
