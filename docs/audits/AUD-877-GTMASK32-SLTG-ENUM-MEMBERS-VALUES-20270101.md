@@ -135,7 +135,7 @@ Used by `_DMask.MousePointer` through dispatch href reference 10. The non-sequen
 
 ## Reconstruction impact
 
-- Seven local enum TypeInfos were decoded, with 49 enum members in total.
+- Eight local enum TypeInfos were decoded, with 49 enum members in total.
 - The names and numeric values now ground the property contracts for Alignment, DisplayAlignment, CaretStyle, MousePointer, BorderStyle and Appearance.
 - `CalCaptionAlignmentConstants` was decoded as an additional local enum.
 - `ErrorTypeConstants` retains the exact ET0..ET11 names. Their meanings require evidence from control implementation, form code, or documentation and are deliberately left undescribed.
