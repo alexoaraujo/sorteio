@@ -51,9 +51,8 @@ on:
       - 'tools/tests/test_vb6_pe_import_inventory.py'
       - 'Sorteio/Sorteio.exe'
       - 'Sorteio/decompile/Sorteio.txt'
-      - 'reconstruction/sorteio_csharp/Sorteio.Frame4D0750/Interop/**'
-      - 'reconstruction/sorteio_python/src/sorteio_frame_4d0750/control_value_contracts.py'
-      - 'reconstruction/sorteio_python/tests/test_control_value_contracts.py'
+      - 'reconstruction/sorteio_csharp/**'
+      - 'reconstruction/sorteio_python/**'
       - 'tools/tests/test_vb6_typelib_inventory.py'
       - 'tools/tests/**'
       - 'tools/vb6_procedure_dossier.py'
@@ -751,6 +750,14 @@ jobs:
 
       - name: Build C# reconstruction project
         run: dotnet build reconstruction/sorteio_csharp/Sorteio.Frame4D0750/Sorteio.Frame4D0750.csproj --configuration Release
+
+      - name: Run C# reconstruction contract tests
+        run: dotnet run --project reconstruction/sorteio_csharp/Sorteio.Frame4D0750.Tests/Sorteio.Frame4D0750.Tests.csproj --configuration Release
+
+      - name: Run complete Python reconstruction test suite
+        env:
+          PYTHONPATH: reconstruction/sorteio_python/src
+        run: python -m unittest discover -s reconstruction/sorteio_python/tests -v
 
       - name: Run focused TypeLib parser tests
         run: python -m unittest tools.tests.test_vb6_typelib_inventory -v
