@@ -35,7 +35,7 @@ def build(pseudocode,native,profiles):
         edge_rows=[]
         for block in p["decomposition"]["blocks"]:
             if not block["label"]: continue
-            src=norm(block["label"]); src_block=by_start.get(src)
+            src=norm(block["label"]); src_block=native_block_for(src,native_blocks)
             for target_index,kind in zip(block["successors"],block["edge_kinds"]):
                 target_label=p["decomposition"]["blocks"][target_index]["label"]
                 dst=norm(target_label) if target_label else None
