@@ -1,0 +1,18 @@
+callsite_va,native_procedure,selector,typelib_member,typelib_type,runtime_helper,assessment
+004B3C04,cmdProgramacao_UnknownEvent_9,0x3F1,DataSourceList,ByRef SAFEARRAY,__vbaLateIdStAd,strong TypeLib/member match
+004B3C6D,cmdProgramacao_UnknownEvent_9,0x2E,Value,VARIANT,__vbaLateIdSt,strong TypeLib/member match
+004B3CA5,cmdProgramacao_UnknownEvent_9,-5,unresolved,not mapped,__vbaLateIdCallLd,not Text: TypeLib Text DISPID is -517
+004B3D48,cmdProgramacao_UnknownEvent_9,-5,unresolved,not mapped,__vbaLateIdCallLd,not Text: TypeLib Text DISPID is -517
+004AFD91,cboProgramacao_UnknownEvent_C,0x09,Bookmark,VARIANT,__vbaLateIdCallLd,strong TypeLib/member match
+004B017E,cboProgramacao_UnknownEvent_10,0x0F,DroppedDown,BOOL,__vbaLateIdSt,strong TypeLib/member match
+004B179B,cmdDt_UnknownEvent_9,-5,unresolved,not mapped,__vbaLateIdCallLd,not Text: TypeLib Text DISPID is -517
+004B1849,cmdDt_UnknownEvent_9,-5,unresolved,not mapped,__vbaLateIdCallLd,not Text: TypeLib Text DISPID is -517
+004BBFAE,Proc_15_19_4BA3C0,0x8001000D,form accessor selector,not a TypeLib DISPID,__vbaLateIdSt,AUD-912; member unresolved
+004D601D,Proc_15_44_4D5EC0,0x3F1,DataSourceList,ByRef SAFEARRAY,__vbaLateIdStAd,AUD-913
+004D60CA,Proc_15_44_4D5EC0,0x09,Bookmark,VARIANT,__vbaLateIdSt,AUD-913
+004D614B,Proc_15_44_4D5EC0,0x2E,Value,VARIANT,__vbaLateIdSt,AUD-913
+004D6ED7,Proc_15_46_4D6DA0,0x3F1,DataSourceList,ByRef SAFEARRAY,__vbaLateIdStAd,strong TypeLib/member match
+004D6FF1,Proc_15_46_4D6DA0,0x09,Bookmark,VARIANT,__vbaLateIdSt,strong TypeLib/member match
+004D7164,Proc_15_46_4D6DA0,0x2E,Value,VARIANT,__vbaLateIdSt,strong TypeLib/member match
+004D74B8,Proc_15_46_4D6DA0,-5,unresolved,not mapped,__vbaLateIdCallLd,not Text: TypeLib Text DISPID is -517
+004D7741,Proc_15_46_4D6DA0,0x2E,Value,VARIANT,__vbaLateIdSt,strong TypeLib/member match

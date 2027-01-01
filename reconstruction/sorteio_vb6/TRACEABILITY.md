@@ -503,3 +503,13 @@ O m?todo nativo `Proc_15_18_4B0730` (alias `CancelarRodada`) chama `sp_Interromp
 ## AUD-933 - candidato T-SQL sp_FinalizaRodada (2027-01-01)
 
 O binder cliente tem um par?metro `ID_Rodada` (AUD-914), igual ? assinatura do cat?logo. O corpo candidato da branch `decompiler` marca `Rodada_Jogadas.Fl_Jogou=-1` exceto `Cd_Jogada=255`, define `Rodadas.Dt_FimRodada=GETDATE()` e `Programacao.Situacao=4` (coment?rio: programa??o efetuada). O corpo no cat?logo de origem est? truncado e o arquivo usa `dbBingo`, n?o comprovadamente `dbBingo_Origem_2004`; sem?ntica permanece candidata.
+
+
+## AUD-934 - ControlInfo sem getter callsite (2027-01-01)
+
+`pnlTela` (ID40 / getter derivado `+0x398`) e `cboProgramacao` (ID42 / `+0x3A0`) n?o t?m ocorr?ncias desses acessors no listing completo de `frmSorteioRandomico`. Permanecem apenas no invent?rio ControlInfo/designer; n?o inferir membros nem declarar n?o-uso runtime.
+
+
+## AUD-935 - cboProgramacao TypeLib/callsites (2027-01-01)
+
+`cboProgramacao` (ControlInfo ID42, getter `+0x3A0`) tem 17 callsites em sete procedimentos. TypeLib `ssdw3bo.ocx` confirma `_DSSDBCombo`: `DataSourceList` DISPID `0x3F1`, `Bookmark` `0x09`, `Value` `0x2E`, `DroppedDown` `0x0F`. Cinco chamadas DISPID `-5` n?o foram mapeadas para `Text` (DISPID `-517`), e `0x8001000D` permanece seletor de form accessor. `pnlTela` ID40/+0x398 n?o tem getter callsite no listing completo (AUD-934).

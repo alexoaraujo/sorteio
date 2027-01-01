@@ -199,3 +199,8 @@ O fluxo cliente chama `sp_InterrompeRodada(ID_Rodada)`, com efeito candidato Sta
 ### FinalizarRodada ? candidate server effect (AUD-933)
 
 O candidato `sp_FinalizaRodada(ID_Rodada)` marca todos os jogos exceto `Cd_Jogada=255` como jogados, grava `Dt_FimRodada` e define `Programacao.Situacao=4` (coment?rio SQL: efetuada). ? uma hip?tese fortemente compat?vel com o binder, n?o corpo original certificado.
+
+
+### cboProgramacao ? COM members (AUD-935)
+
+O getter derivado `+0x3A0` ? usado 17 vezes. Membros identificados: `DataSourceList` (DISPID 0x3F1), `Bookmark` (0x09), `Value` (0x2E), `DroppedDown` (0x0F). Permanecem n?o resolvidos cinco acessos DISPID -5 e o selector 0x8001000D; n?o equiparar -5 a `Text` (DISPID -517).

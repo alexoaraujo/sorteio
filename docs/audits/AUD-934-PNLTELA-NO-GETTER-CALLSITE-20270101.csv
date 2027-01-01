@@ -1,0 +1,2 @@
+control_name,control_id,derived_getter_slot,designer_type,literal_occurrences_in_form_listing,assessment
+pnlTela,40,0x398,Threed.SSPanel,0,ControlInfo-only; no getter callsite in full frmSorteioRandomico listing

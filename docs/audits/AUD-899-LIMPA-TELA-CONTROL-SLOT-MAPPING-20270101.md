@@ -46,3 +46,13 @@ This is a partial static reconstruction, not a full translation of the procedure
 ### Painel TypeLib member resolution (AUD-910)
 
 The three color setters in `LimpaTela` are `CorSorteada` (raw VT_I4 `0x00FFFFFF`), `CorUltimaSorteada` (raw VT_I4 `0x00FFFFFF`) and `CorNaoSorteada` (raw VT_I4 `0x00C0C0C0`), followed by `ZeraPainel`. See AUD-910 for the exact `_ctrlPainel` IID, DISPIDs, signatures and call VAs.
+
+
+### Whole-form getter census (AUD-934)
+
+`pnlTela` (ID40, derived getter `+0x398`) and `cboProgramacao` (ID42, derived getter `+0x3A0`) have zero occurrences of those getter-slot immediates in the entire external `frmSorteioRandomico.frm` listing, not merely inside `LimpaTela`. Their entries remain ControlInfo/designer inventory only; no member call is reconstructed. This does not prove runtime non-use through event/design-time plumbing or external helpers. See AUD-934.
+
+
+### Whole-form getter census refinement (AUD-934/AUD-935)
+
+`pnlTela` (ID40, derived getter `+0x398`) has zero occurrences in the entire external `frmSorteioRandomico.frm` listing (AUD-934). In contrast, `cboProgramacao` (ID42, derived getter `+0x3A0`) occurs 17 times across seven procedure bodies; AUD-935 maps `DataSourceList`, `Bookmark`, `Value`, and `DroppedDown` through the `ssdw3bo.ocx` TypeLib. The five DISPID `-5` calls and selector `0x8001000D` remain unresolved.

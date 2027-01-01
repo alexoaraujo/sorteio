@@ -67,3 +67,8 @@ The `sp_NovaRodada` call uses `Me+0x64` as the source of the 16-bit `Cd_Rodada` 
 
 - `Nova pasta/frmSorteioRandomico.frm`, `Nova pasta/qryBINGO.bas`, `Sorteio/Sorteio.exe`, `Sorteio_strings.txt`.
 - AUD-315, AUD-396, AUD-402, AUD-649, AUD-726, AUD-906, AUD-907, AUD-912.
+
+
+### Whole-form cboProgramacao member census (AUD-935)
+
+The three `cboProgramacao` member selectors mapped here are also used in other native procedures. AUD-935 enumerates all 17 `+0x3A0` getter callsites: `DataSourceList` DISPID `0x3F1`, `Bookmark` `0x09`, `Value` `0x2E`, and `DroppedDown` `0x0F` are matched to `_DSSDBCombo` TypeLib. The remaining five `DISPID -5` calls are not equated to TypeLib `Text` (which is `-517`), and `0x8001000D` remains a form-accessor selector.
