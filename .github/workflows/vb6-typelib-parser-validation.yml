@@ -1463,6 +1463,9 @@ jobs:
           assert report["status"] == "BOUNDED_FS_RESTORE_BRANCH_EXIT_INVENTORY_COMPLETED", report
           assert report["instruction_count"] > 0, report
           assert report["restore_va"] == "0x004DA9D9", report
+          assert report["restore_instruction_found"], report
+          assert report["restore_instruction_count"] == 1, report
+          assert report["fs_zero_write_count"] == 2, report
           assert report["event_count"] >= 1, report
           assert "does not build a control-flow graph" in " ".join(report["limitations"])
           print("AUD-865 branch/exit events:", report["event_count"])
