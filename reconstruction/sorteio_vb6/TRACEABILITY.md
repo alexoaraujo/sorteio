@@ -458,3 +458,8 @@ O ramo de tempo devido l? `rsQtJogadorRodada.Qt` (`Count(Distinct Cd_Jogador)`).
 ## AUD-924 - StatusRodada source resolved (2027-01-01)
 
 Em `AchaJogoRodadaAtual`, `StatusRodada` do `UPDATE Rodadas` vem de `Recordset.Fields.Item("Cd_Jogada").Value` (`Recordset15.get_Fields +0x54`, `Fields15.get_Item +0x28`, `Field20.get_Value +0x34`), convertido por `__vbaI2Var`. Significado de neg?cio do valor e origem exata do Recordset permanecem pendentes.
+
+
+## AUD-925 - AchaJogoRodadaAtual field/UI flow (2027-01-01)
+
+`Cd_Jogada` ? lido por `Field20.get_Value`, alimenta `StatusRodada`, ? comparado com `255` e armazenado em `Me+0x7C`. `Descricao` passa por coer??o Variant/dispatch e `Left(10)` antes de `lblStatus.Caption`. A rotina combina `Recordset15.get_BOF` e `get_EOF`; identidade dos objetos e significado dos DISPIDs tardios permanecem abertos.

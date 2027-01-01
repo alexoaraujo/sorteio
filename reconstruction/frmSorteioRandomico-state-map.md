@@ -149,3 +149,13 @@ Global `[004DC064]` ? reutilizado por `frmConfigGeralRodada.Form_Activate`, `Ach
 ### AchaJogoRodadaAtual ? StatusRodada source (AUD-924)
 
 O par?metro `StatusRodada` recebe o valor de `Recordset.Fields.Item("Cd_Jogada").Value`, convertido para I2. `Fl_Interrompida` ? preparado como zero e `ID_Rodada` vem de `pID_Rodada`. O significado de neg?cio de `Cd_Jogada` permanece sem classifica??o.
+
+
+### AchaJogoRodadaAtual extended flow (AUD-925)
+
+A rotina l? `Cd_Jogada` e `Descricao` do Recordset. `Cd_Jogada` alimenta `StatusRodada`, ? comparado a `255` e gravado em `Me+0x7C`; `Descricao` ? truncada a 10 caracteres para `lblStatus.Caption`. `BOF`/`EOF` s?o testados em refer?ncias obtidas via DISPID `0x583`; a identidade do objeto subjacente n?o foi provada.
+
+
+### AchaJogoRodadaAtual ? second Recordset gate (AUD-925 refinement)
+
+A segunda consulta usa late-bound DISPID `0x4E1`, `Recordset15.get_BOF` (`+0x34`) e `get_EOF` (`+0x50`), calculando `NOT(BOF AND EOF)`. O caminho vazio define `lblStatus="Sem Jogo"`; o caminho n?o vazio define `lblQtArmado` com BSTR em `00418F58`. Ambos alcan?am o retorno Variant True; o significado para o chamador permanece pendente.

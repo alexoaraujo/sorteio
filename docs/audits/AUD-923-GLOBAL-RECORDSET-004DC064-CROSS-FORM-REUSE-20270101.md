@@ -52,3 +52,8 @@ However, the proposed base `004DBFE0` is not independently anchored by the curre
 ### AchaJogoRodadaAtual field read refinement (AUD-924)
 
 Within `AchaJogoRodadaAtual`, the late-bound object obtained from `[004DC064]` supports `Recordset15.get_Fields` at `004CE7C3`; `Fields15.get_Item("Cd_Jogada")` at `004CE863` returns a `Field20` object whose `get_Value` at `004CE8C0` supplies the Variant converted into the UPDATE's `StatusRodada` parameter. This does not resolve the exact late-bound member/query that produced the Recordset or confirm the `rsqryCartelasRodada` candidate.
+
+
+### AchaJogoRodadaAtual extended field use (AUD-925)
+
+`AchaJogoRodadaAtual` reads `Cd_Jogada` and `Descricao` through the Recordset's Fields collection; `Cd_Jogada` is also stored in `Me+0x7C`, while `Descricao` is truncated to ten characters for `lblStatus.Caption`. The two Recordset references used for BOF/EOF checks come from repeated late-bound member `0x583`; pointer identity is not proven. See AUD-925.

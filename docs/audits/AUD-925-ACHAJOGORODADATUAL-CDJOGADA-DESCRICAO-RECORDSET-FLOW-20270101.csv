@@ -1,0 +1,17 @@
+va,operation,receiver_or_source,output_or_effect,conclusion,evidence
+004CE593,Recordset15.get_BOF,vtable +0x34,var_D8 -> var_CC,first BOF result; paired with EOF result below,AUD-307 + native source
+004CE622,Recordset15.get_EOF,vtable +0x50,second DISPID 0x583 object -> var_D0,BOF AND EOF nonzero -> warning path; object identity unproven,AUD-307 + native source
+004CE671-004CE76C,BOF/EOF gate,AND of var_CC and var_D0,Beep twice; MsgBox; Variant False,"empty-recordset-consistent gate, conditional on same object",native source
+004CE8C0,Cd_Jogada Field20.get_Value,"Fields15.Item(""Cd_Jogada"") -> Field20",Variant -> I2 -> StatusRodada,AUD-924 exact parameter source,AUD-307/AUD-924
+004CEABE-004CEBB6,Cd_Jogada Field20.get_Value,"Fields15.Item(""Cd_Jogada"") -> Field20",Variant -> I4; late-bound DISPID 0x4F1 with constant 3,member semantics unresolved,AUD-307 + native source
+004CED38-004CEDD8,Cd_Jogada Field20.get_Value,"Fields15.Item(""Cd_Jogada"") -> Field20",Variant compared with I2 255,true -> Beep twice + INICIAR RODADA warning + False return,AUD-307 + native source
+004CF2EB-004CF37C,Cd_Jogada Field20.get_Value,"Fields15.Item(""Cd_Jogada"") -> Field20",Variant -> I4; late-bound DISPID 0x4DC,member semantics unresolved,AUD-307 + native source
+004CF505-004CF553,Cd_Jogada Field20.get_Value,"Fields15.Item(""Cd_Jogada"") -> Field20",Variant -> I4 -> Me+0x7C,form field stores Cd_Jogada in this method,AUD-307 + native source
+004CEEEA-004CEF99,Descricao Fields15.get_Item,"Fields15.Item(""Descricao"") -> VT_DISPATCH Variant",rtcLeftCharVar(10) -> BSTR -> lblStatus.Caption,runtime coercion; explicit Field.get_Value not seen,AUD-307 + native source
+004CF7E4-004CF893,Descricao Fields15.get_Item,"Fields15.Item(""Descricao"") -> VT_DISPATCH Variant",rtcLeftCharVar(10) -> BSTR -> lblStatus.Caption,same display pattern in alternate path,AUD-307 + native source
+004CF946,lblQtArmado.Caption,getter +0x310 / ID6,BSTR VA 00418F58,literal text unresolved,AUD-899/AUD-900
+004CF9D0,lblStatus.Caption,getter +0x334 / ID15,"""Sem Jogo""",explicit label text,AUD-899/AUD-900
+004CFA37 / 004CFA5C,Variant return,hidden arg_10,VARIANT_BOOL -1 / 0,caller meaning unresolved,native source
+004CF5D5,Recordset15.get_BOF,Recordset from late-bound DISPID 0x4E1,var_CC,second BOF/EOF gate; object identity with EOF reference unproven,AUD-307 + native source
+004CF61B;004CF664,Recordset15.get_EOF,second Recordset reference from late-bound DISPID 0x4E1; vtable +0x50,var_D0,paired with BOF result,AUD-307 + native source
+004CF6A5-004CF6EC,NOT(BOF AND EOF),var_CC and var_D0,"empty -> lblStatus=""Sem Jogo""; nonempty -> lblQtArmado BSTR 00418F58",second gate selects UI path; both visible paths return Variant True,native source + AUD-899/AUD-900

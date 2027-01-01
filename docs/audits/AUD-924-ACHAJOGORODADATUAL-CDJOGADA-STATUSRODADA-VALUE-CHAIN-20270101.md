@@ -54,3 +54,8 @@ Thus the code copies the current Recordset's `Cd_Jogada` field value into the `R
 
 - `Nova pasta/frmSorteioRandomico.frm` `AchaJogoRodadaAtual`, `004CE78F`-`004CE92D`.
 - AUD-307 (ADO interfaces and vtable offsets), AUD-315, AUD-325, AUD-331, AUD-332, AUD-333, AUD-334, AUD-336, AUD-337, AUD-341, AUD-923.
+
+
+### Extended Cd_Jogada and UI flow (AUD-925)
+
+The same field is read repeatedly: `Cd_Jogada` is compared with I2 `255`, converted for two unresolved late-bound calls, and stored as `[Me+0x7C]`. `Descricao` is converted through a dispatch-valued Variant and `rtcLeftCharVar(10)` into `lblStatus.Caption`. See AUD-925.
