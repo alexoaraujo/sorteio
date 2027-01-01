@@ -12,8 +12,8 @@ import re
 import sys
 from pathlib import Path
 
-LINE = re.compile(r"^\\s*([0-9a-fA-F]+):\\s+((?:[0-9a-fA-F]{2}\\s+)+)([A-Za-z][\\w.]*)\\s*(.*?)\\s*$")
-CALL = re.compile(r"^\\s*(?:DWORD PTR )?\\[\\s*(e(?:ax|bx|cx|dx|si|di|bp|sp))\\s*\\+\\s*(0x[0-9a-f]+|[0-9]+)\\s*\\]\\s*$", re.I)
+LINE = re.compile(r"^\s*([0-9a-fA-F]+):\s+((?:[0-9a-fA-F]{2}\s+)+)([A-Za-z][\w.]*)\s*(.*?)\s*$")
+CALL = re.compile(r"^\s*(?:DWORD PTR )?\[\s*(e(?:ax|bx|cx|dx|si|di|bp|sp))\s*\+\s*(0x[0-9a-f]+|[0-9]+)\s*\]\s*$", re.I)
 
 def parse(text: str):
     rows=[]
@@ -58,6 +58,6 @@ def main():
     with a.out_csv.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(report["candidate_calls"])
     a.out_json.parent.mkdir(parents=True,exist_ok=True)
-    a.out_json.write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+    a.out_json.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:report[k] for k in ("target_offset","decoded_instruction_count","candidate_call_count","candidate_calls")},indent=2))
 if __name__=="__main__": main()
