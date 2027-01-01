@@ -105,6 +105,8 @@ jobs:
           python -m py_compile tools/vb6_procedure_reconstruction_candidates.py
           python -m py_compile tools/vb6_native_vtable_call_probe.py
           python -m py_compile tools/vb6_typelib_vtable_offset_search.py
+          python -m py_compile tools/vb6_vtable_offset_callsite_inventory.py
+          python -m py_compile tools/tests/test_vb6_vtable_offset_callsite_inventory.py
           python -m py_compile tools/tests/test_vb6_typelib_vtable_offset_search.py
           python -m py_compile tools/tests/test_vb6_native_vtable_call_probe.py
           python -m py_compile tools/tests/test_vb6_procedure_reconstruction_candidates.py
@@ -134,6 +136,9 @@ jobs:
 
       - name: Run focused AUD-849 TypeLib vtable offset search tests
         run: python -m unittest tools.tests.test_vb6_typelib_vtable_offset_search -v
+
+      - name: Run focused AUD-850 native vtable offset callsite inventory tests
+        run: python -m unittest tools.tests.test_vb6_vtable_offset_callsite_inventory -v
 
       - name: Run focused PE import parser tests
         run: python -m unittest tools.tests.test_vb6_pe_import_inventory -v
@@ -1149,6 +1154,25 @@ jobs:
           actual = {key:item[key] for key in expected}
           assert actual == expected, (actual, expected)
           print("MSVBVM60 second TypeLib summary matches", expected)
+          PY
+
+      - name: Generate AUD-850 global native vtable offset 0x2B8 callsite inventory
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/vb6-native-source-evidence"
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_vtable_offset_callsite_inventory.py \
+            --offset 0x2b8 \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.csv" \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["target_offset"] == "0x2B8", report
+          assert report["candidate_call_count"] > 0, report
+          assert "004DA9A3" in {row["call_va"] for row in report["candidate_calls"]}, report
+          assert all(row["vtable_byte_offset"] == "0x2B8" for row in report["candidate_calls"])
+          assert all("member identity unresolved" in row["classification"] for row in report["candidate_calls"])
+          print("AUD-850 native 0x2B8 callsites:", report["candidate_call_count"])
           PY
 
       - name: Generate AUD-849 TypeLib vtable offset corpus search
