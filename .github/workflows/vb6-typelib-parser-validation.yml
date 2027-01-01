@@ -64,6 +64,9 @@ on:
       - 'tools/vb6_source_reconstruction_readiness.py'
       - 'tools/vb6_procedure_reconstruction_candidates.py'
       - 'tools/vb6_vtable_offset_callsite_inventory.py'
+      - 'tools/vb6_vtable_callsite_procedure_correlation.py'
+      - 'tools/tests/test_vb6_vtable_callsite_procedure_correlation.py'
+      - 'Sorteio/decompile/Sorteio.txt'
       - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
       - 'Sorteio/tidate6.ocx'
@@ -107,6 +110,8 @@ jobs:
           python -m py_compile tools/vb6_native_vtable_call_probe.py
           python -m py_compile tools/vb6_typelib_vtable_offset_search.py
           python -m py_compile tools/vb6_vtable_offset_callsite_inventory.py
+          python -m py_compile tools/vb6_vtable_callsite_procedure_correlation.py
+          python -m py_compile tools/tests/test_vb6_vtable_callsite_procedure_correlation.py
           python -m py_compile tools/tests/test_vb6_vtable_offset_callsite_inventory.py
           python -m py_compile tools/tests/test_vb6_typelib_vtable_offset_search.py
           python -m py_compile tools/tests/test_vb6_native_vtable_call_probe.py
@@ -140,6 +145,9 @@ jobs:
 
       - name: Run focused AUD-850 native vtable offset callsite inventory tests
         run: python -m unittest tools.tests.test_vb6_vtable_offset_callsite_inventory -v
+
+      - name: Run focused AUD-851 vtable callsite procedure correlation tests
+        run: python -m unittest tools.tests.test_vb6_vtable_callsite_procedure_correlation -v
 
       - name: Run focused PE import parser tests
         run: python -m unittest tools.tests.test_vb6_pe_import_inventory -v
@@ -1174,6 +1182,15 @@ jobs:
           assert all(row["vtable_byte_offset"] == "0x2B8" for row in report["candidate_calls"])
           assert all("member identity unresolved" in row["classification"] for row in report["candidate_calls"])
           print("AUD-850 native 0x2B8 callsites:", report["candidate_call_count"])
+
+      - name: Generate AUD-851 native callsite to decompiler procedure correlation
+        run: |
+          set -euo pipefail
+          python tools/vb6_vtable_callsite_procedure_correlation.py \
+            --listing Sorteio/decompile/Sorteio.txt \
+            --inventory "$RUNNER_TEMP/vb6-native-source-evidence/AUD-850-VTABLE-0X2B8-CALLSITES.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-851-VTABLE-0X2B8-PROCEDURE-CORRELATION.csv" \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-851-VTABLE-0X2B8-PROCEDURE-CORRELATION.json"
           PY
 
       - name: Generate AUD-849 TypeLib vtable offset corpus search
