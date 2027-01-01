@@ -52,7 +52,9 @@ def audit(source: str, start: int, end: int, restore_va: int | None = None):
         "instruction_count": len(rows),
         "range": {"start": f"0x{start:X}", "end_exclusive": f"0x{end:X}"},
         "restore_va": None if restore_va is None else f"0x{restore_va:08X}",
-        "restore_instruction_count": len(fs_restores),
+        "fs_zero_write_count": len(fs_zero_writes),
+        "restore_instruction_count": 1 if restore_instruction_found else 0,
+        "restore_instruction_found": restore_instruction_found,
         "event_count": len(events),
         "events": events,
         "limitations": [
