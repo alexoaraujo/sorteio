@@ -59,3 +59,8 @@ If `chkEnviarEmail` is nonzero, the routine executes the prepared `INSERT INTO R
 ## SSOleDBCombo late-bound property map across forms (AUD-907)
 
 Across `frmProgramacao` and `frmSorteioRandomico`, 27 late-bound call records correlate to `SSOleDBCombo`; 24 DISPIDs now match `_DSSDBCombo` TypeLib VARDESCs: `DataSourceList` (`0x3F1`, `ByRef SAFEARRAY(0x190)`), `Bookmark` (`0x09`, VARIANT), `Value` (`0x2E`, VARIANT), `Text` (`0xFFFFFDFB`, BSTR), and `DroppedDown` (`0x0F`, BOOL). Three `0x8001000D` calls remain unresolved. Control correlations are `cboTipoRodada` ID29/+36C, `cboTipoSerie` ID30/+370 and `cboProgramacao` ID42/+3A0. See AUD-907.
+
+
+## Cartela15 / MethodLinks +0x7A4 disambiguation (AUD-908)
+
+Do not conflate the form MethodLinks slot `+0x7A4` (target `004CFD50`, `Proc_15_37_4CFD50`, alias candidate `VerRodadaJogoValido`) with `_ctrlCartela15.Inicializa` TypeLib vtable offset `+0x7A4` (DISPID `0x60030009`). The other `_ctrlCartela15` method `NumerosCartela` is vtable `+0x7AC` / DISPID `0x6003000D`. The actual late-bound calls are `004BDD1D` and `004D3C87`, using the form getter candidate `+0x39C`; its returned object is strongly correlated with `Bilhete` (ControlInfo ID41), but not runtime-proven. The custom IID `0104BAD2...` is a separate interface. See AUD-908.

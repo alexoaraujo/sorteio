@@ -1,0 +1,9 @@
+evidence_va_or_item,receiver_context,offset_or_dispid,target_or_member,signature_or_result,qualification,source
+AUD-726 / slot +0x7A4,frmSorteioRandomico candidate MethodLinks table,+0x7A4,target 004CFD50 / Proc_15_37_4CFD50,native_jmp; alias VerRodadaJogoValido candidate; name_match_status DIVERGENTE,"MethodLinks link VA 00415DA4, thunk 00417C7E"
+AUD-728 / accessor inventory,frmSorteioRandomico 306 accessor rows,+0x7A4,no matching form getter/accessor row,no callsite attributed to form getter slot +0x7A4 in this crosswalk,does not prove absence of all indirect callers
+ctrlCartela15.ocx TypeLib,_ctrlCartela15 IID 0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E,vtable +0x7A4 / DISPID 0x60030009,Inicializa,FUNC; six optional ByRef VARIANT parameters,TypeLib member; not form MethodLinks
+ctrlCartela15.ocx TypeLib,_ctrlCartela15 IID 0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E,vtable +0x7AC / DISPID 0x6003000D,NumerosCartela,"FUNC; ByRef SAFEARRAY(BSTR), I2, optional ByRef BSTR",TypeLib member
+004BDD1D,Proc_15_21_4BCDF0,form receiver arg_8 -> getter +0x39C,DISPID 0x60030009,late-bound _ctrlCartela15.Inicializa,"object returned by getter; strong Bilhete candidate, not runtime proof",AUD-896 + AUD-898
+004D3C87,Proc_15_41_4D38A0,form receiver arg_8 -> getter +0x39C,DISPID 0x6003000D,late-bound _ctrlCartela15.NumerosCartela,"object returned by getter; strong Bilhete candidate, not runtime proof",AUD-896 + AUD-898
+ControlInfo ID 41,frmSorteioRandomico control Bilhete,getter slot candidate +0x39C,Cartela15.ctrlCartela15,strong structural match to returned object,slot computed from ControlInfo formula; no pointer capture,AUD-898
+004196DC / custom IID,0104BAD2-9AB4-4207-9093-899F473E8B02,Form_Load slots +0x50/+0x54; Rotinas +0x2B0,not _ctrlCartela15 IID,separate custom interface,IID differs from 0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E,AUD-894

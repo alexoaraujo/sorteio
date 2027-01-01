@@ -363,3 +363,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-907 - SSOleDBCombo late-bound DISPID crosswalk (2027-01-01)
 
 `docs/audits/AUD-907-SSOLEDBCOMBO-LATEBOUND-DISPID-CROSSWALK-ALL-FORMS-20270101.md` / CSV cruzam 27 chamadas tardias com a TypeLib `_DSSDBCombo`: 24 membros confirmados (`DataSourceList`, `Bookmark`, `Value`, `Text`, `DroppedDown`) e tr?s DISPIDs `0x8001000D` ainda sem nome. O crosswalk cobre `cboTipoRodada`, `cboTipoSerie` e `cboProgramacao`; a associa??o do receiver permanece est?tica, n?o runtime.
+
+
+## AUD-908 - Cartela15 MethodLinks/COM offset disambiguation (2027-01-01)
+
+`docs/audits/AUD-908-CARTELA15-FORM-METHODLINK-COM-VTABLE-OFFSET-DISAMBIGUATION-20270101.md` / CSV separam o MethodLinks `+0x7A4` (target `004CFD50`) do vtable `_ctrlCartela15.Inicializa` `+0x7A4` (DISPID `0x60030009`). Os dois dispatch calls Cartela15 observados usam DISPIDs `0x60030009` e `0x6003000D` nos VAs `004BDD1D` e `004D3C87`; o getter `+0x39C` retorna objeto fortemente correlacionado a `Bilhete`, mas sem prova de ponteiro runtime. O IID custom `0104BAD2...` permanece separado.
