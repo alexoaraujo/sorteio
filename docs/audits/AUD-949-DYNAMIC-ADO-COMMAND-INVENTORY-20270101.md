@@ -102,7 +102,7 @@ AUD-951 identificou um teste de Nothing sobre o slot global 004DC138 em 0049EF75
 
 No caminho de inicializacao, var_D0 recebe o objeto e executa em 0049FC95. No caminho de reutilizacao, var_D4 recarrega o slot em 0049FD14 e executa em 004A08EB. O JMP 0049FD08 leva o caminho de inicializacao a 004A095E, portanto os dois Execute sao alternativas, nao execucoes sequenciais nem objetos distintos.
 
-O slot 004DC140 (+0x08) e atribuido a CMD-02/sp_NovaRodada em 004A127F, confirmando a base de slots globais. Apenas +0x00 e +0x08 estao cross-mapeados nesta auditoria.
+O slot 004DC140 (+0x08) e atribuido a CMD-02/sp_NovaRodada em 004A127F, confirmando a base de slots globais. AUD-952 mapeia os 15 slots associados as definicoes explicitas.
 
 ## 3. Parâmetros por comando
 
