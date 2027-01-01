@@ -72,3 +72,10 @@ The candidate SQL was previously found under `USE [dbBingo]`, while the catalog 
 ## Validation and scope
 
 The DSX structural parser completed successfully with 34 command records and 79 parameter records. This audit is documentation-only. No SQL was executed; no database, executable, OCX, VB6 source, DSX, or untracked form/FRX file was changed.
+
+
+## Addendum AUD-951 — transição candidata de Fl_Jogou
+
+O SQL candidate sp_SORTEIO_Ganhadores seleciona a próxima jogada não marcada (Fl_Jogou = 0, Cd_Jogada <> 255), atualiza Rodadas.StatusRodada e marca a jogada selecionada como Fl_Jogou = -1. Esse update ocorre no ramo de transição após vitória (Linha/Bingo). O binder cliente qryAtuJogoRodadaAtual também marca Fl_Jogou = -1 para o ID_Rodada/Cd_Jogada fornecidos.
+
+As duas atualizações podem ser complementares: uma marca a jogada informada pelo cliente e a outra avança/consome a próxima jogada após uma vitória. Sem o SQL implantado e sem a ordem de execução confirmada, não é possível concluir que ambas atingem a mesma linha nem que exista defeito. A hipótese de conflito permanece ABERTA, mas NÃO CONFIRMADA. Ver AUD-951.

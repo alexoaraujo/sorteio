@@ -587,9 +587,14 @@ A análise de Sorteio.exe identificou o CLSID ADODB.Command 00000507 em VA 0041C
 
 ## AUD-949 - inventário dos comandos ADO dinâmicos e reconciliação DSX (2027-01-01)
 
-Foram reconstruidos estaticamente 15 objetos ADODB.Command em qryBINGO.bas: 8 stored procedures e 7 SQL textuais, com 27 parametros. No crosswalk DSX, 2/8 nomes de stored procedures coincidem; CMD-11 corresponde exatamente a qryAtuStatusRodada; tres queries tem correspondencia parcial e tres nao tem equivalente evidente. Para sp_AtuInfoRodada_Config, o texto DSX contem retorno + 1 placeholder, mas os metadados serializados listam tres nomes; o binder nativo usa tres InputOutput. As 23 pendencias DSX permanecem abertas. Ver AUD-949. Suite local: 179 testes aprovados.
+Foram mapeadas 15 configuracoes explicitas de CommandText em qryBINGO.bas (8 stored procedures, 7 SQL textuais, 27 parametros), mas isso nao fecha o total de objetos Command: Proc_11_0 tambem usa var_D4 obtido da referencia global 004DC138 em caminho alternativo, com os mesmos sete parametros e CommandText nao identificado. Ver AUD-949 e AUD-951.
 
 
 ## AUD-950 - crosswalk das assinaturas ADO com SQL candidates (2027-01-01)
 
 A branch origin/decompiler contém oito scripts SQL candidatos correspondentes aos oito stored procedures dinâmicos do binder ADO. A comparação encontrou cinco assinaturas essencialmente exatas, duas compatíveis por ordinal/conversão e uma parcial (sp_SORTEIO: @Cancelar vs Fl_Cancelar e smallint vs adInteger para FimRodada). sp_AtuInfoRodada_Config candidato declara três OUTPUT, compatíveis com os três InputOutput nativos; o texto DSX tem retorno + um placeholder, mas os metadados serializados listam três nomes, exigindo decodificação. sp_SORTEIO candidate inclui INSERT INTO BolasRodada, mas os scripts foram adicionados em um único commit de upload e o catálogo SQL Server da cópia MDF/LDF reportou zero módulos; portanto todos permanecem CANDIDATE_ONLY, não SQL original certificado. Nenhum script foi copiado/mesclado da branch decompiler. Ver docs/audits/AUD-950-ADO-SQL-CANDIDATE-SIGNATURE-CROSSWALK-20270101.md/.csv.
+
+## AUD-951 - caminho ADO alternativo de sp_SORTEIO e ganhadores candidate (2027-01-01)
+
+Proc_11_0 tem dois callsites Execute em caminhos alternativos: 0049FC95 executa var_D0, Command local com CommandText sp_SORTEIO; o JMP 0049FD08 salta para 004A095E. O caminho alternativo obtem var_D4 da referencia global 004DC138 (0049FD14) e executa em 004A08EB; usa os mesmos sete parametros, mas o CommandText nao e identificado. O objeto global nao corresponde diretamente ao DSX sp_BolaSorteada (3 argumentos) nem ao SQL candidate sp_SORTEIO_Ganhadores (6 parametros). O SQL candidate sp_SORTEIO tem 7 parametros e chama sp_SORTEIO_Ganhadores; seus corpos permanecem CANDIDATE_ONLY devido a proveniencia fraca e ao catalogo MDF/LDF com zero modulos.
+O SQL candidate sp_SORTEIO_Ganhadores marca a proxima jogada Fl_Jogou=-1 apos transicao de vitoria; o binder cliente qryAtuJogoRodadaAtual marca a Cd_Jogada fornecida. As atualizacoes podem ser complementares. A suspeita AUD-938 permanece aberta, nao confirmada como defeito. Ver AUD-951.

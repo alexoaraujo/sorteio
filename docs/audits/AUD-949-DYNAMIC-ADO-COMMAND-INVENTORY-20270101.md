@@ -6,16 +6,16 @@ Fontes: Sorteio.exe, qryBINGO.bas, AUD-946, AUD-948 e inventário DSX AUD-941.
 
 ## 1. Resultado
 
-O módulo qryBINGO.bas cria 15 objetos ADODB.Command distintos, configura 15 CommandText e 15 CommandType, e define 27 parâmetros. A classificação é:
+O listing qryBINGO.bas contem 15 callsites explicitos de criacao/configuracao via __vbaNew, CommandType e CommandText, com 27 parametros mapeados. Isso nao fecha a contagem total de objetos Command usados: Proc_11_0 tambem usa um Command global em caminho alternativo, sem CommandText setter local. AUD-951 documenta esse caso.
 
 - 8 comandos com CommandType = 4 (adCmdStoredProc).
 - 7 comandos com CommandType = 1 (adCmdText).
 - 27 parametros ADO: 7 em CMD-01, 2 em CMD-02, 1 em CMD-03, 2 em CMD-04, 1 em CMD-05, 3 em CMD-06, 4 em CMD-07, 1 em CMD-09, 3 em CMD-11 e 1 em cada CMD-12, CMD-13 e CMD-14.
 - 19 callsites Command.Execute confirmados por IID em AUD-948. Consultas também usam ADO Recordset.Open; não presumir que todo CommandText setter é seguido por Execute.
 
-Os 15 comandos são identificados por seus CommandType/CommandText setters e pelos parâmetros do census AUD-946.
+As 15 definicoes explicitas sao identificadas pelos CommandType/CommandText setters e pelo census de parametros; nao representam uma contagem fechada de todos os objetos Command referenciados no modulo.
 
-## 2. Inventário dos 15 comandos
+## 2. Inventario das 15 definicoes explicitas de comando
 
 | ID | Procedure | Tipo | CommandType VA | CommandText VA | Parâmetros |
 |---|---|---|---|---|---:|
@@ -95,6 +95,16 @@ O filtro Situacao <> 2 é literal construído por __vbaStrI4; não é parâmetro
     Select Top 1 ID_Rodada, Cd_Rodada, Dt_IniRodada, TipoRodada,
       StatusRodada, Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda
     From Rodadas Order By ID_Rodada Desc
+
+### 2.3 Limite da contagem: Command global em Proc_11_0
+
+AUD-951 identificou dois callsites Execute em caminhos alternativos de Proc_11_0:
+- 0049FC95 executa var_D0, criado/configurado localmente com CommandText sp_SORTEIO e sete parametros.
+- 0049FD08 salta para 004A095E, evitando o caminho alternativo.
+- No caminho alternativo, 0049FD14 obtem var_D4 da referencia global 004DC138; 004A08EB executa esse objeto.
+- var_D4 usa os mesmos sete nomes de parametros, mas seu CommandText nao e configurado neste procedimento.
+
+Assim, 15 e o numero de configuracoes explicitas de CommandText, nao o total demonstrado de objetos Command. A identidade do objeto global permanece aberta; nao o equiparar automaticamente a sp_BolaSorteada do DSX ou sp_SORTEIO_Ganhadores do SQL candidate.
 
 ## 3. Parâmetros por comando
 

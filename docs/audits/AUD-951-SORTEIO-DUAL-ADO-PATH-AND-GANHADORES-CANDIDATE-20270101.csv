@@ -1,0 +1,9 @@
+evidence_type,source,procedure,source_line,va,receiver_or_pointer,interface,command_or_object,parameter_names,notes
+dynamic_execute,qryBINGO.bas,Proc_11_0_49EF10,873,0049FC95,var_D0,_Command15,sp_SORTEIO,ID_Rodada;BolaSorteada;Fl_Cancelar;Cd_Jogada;Qt_JogadoresParaBater;Cartela;FimRodada,Direct branch; local __vbaNew at 0049EF8D; CommandType 4 at 0049F0B0; CommandText at 0049F10C
+alternate_branch_jump,qryBINGO.bas,Proc_11_0_49EF10,902,0049FD08,,,,,Unconditional JMP to merge 004A095E skips alternate path below
+global_object_load,qryBINGO.bas,Proc_11_0_49EF10,904,0049FD14,004DC138,global COM reference,,,__vbaObjSetAddref assigns global object to var_D4; CommandText not set in this procedure
+global_execute,qryBINGO.bas,Proc_11_0_49EF10,1639,004A08EB,var_D4,_Command15,unknown,ID_Rodada;BolaSorteada;Fl_Cancelar;Cd_Jogada;Qt_JogadoresParaBater;Cartela;FimRodada,Alternative branch; same seven parameter names as CMD-01; merge at 004A095E
+dsx_command,envJogoBingo.dsx,DataEnvironment,0,,,DataEnvironment Command,sp_BolaSorteada,RETURN_VALUE;Id_Rodada;@BolaSorteada;Cancelar,"Command text {? = CALL dbo.sp_BolaSorteada( ?, ?, ?) }; not a seven-parameter match"
+sql_candidate_parent,origin/decompiler,sp_SORTEIO,0,,,SQL procedure,sp_SORTEIO,@Id_Rodada;@BolaSorteada;@Cancelar;@Cd_Jogada OUTPUT;@Qt_JogadoresParaBater OUTPUT;@Cartela OUTPUT;@FimRodada OUTPUT,7 params; blob af78b61a4615bdac3428502ca7d1c13f6d5cc490
+sql_candidate_child,origin/decompiler,sp_SORTEIO_Ganhadores,0,,,SQL procedure,sp_SORTEIO_Ganhadores,@ID_Rodada;@BolaNum;@Cd_Jogada OUTPUT;@Qt_JogadoresParaBater OUTPUT;@Cartela OUTPUT;@FimRodada OUTPUT,6 params; blob b6dab9661aa2141b6ab7c4e8f392bbde166bb8e8
+fl_jogou_candidate,origin/decompiler,sp_SORTEIO_Ganhadores,0,,,SQL UPDATE,Rodada_Jogadas,ID_Rodada;Cd_Jogada,Candidate marks selected next unplayed game Fl_Jogou=-1 after winner transition; not authoritative
