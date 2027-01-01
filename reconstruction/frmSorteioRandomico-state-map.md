@@ -159,3 +159,8 @@ A rotina l? `Cd_Jogada` e `Descricao` do Recordset. `Cd_Jogada` alimenta `Status
 ### AchaJogoRodadaAtual ? second Recordset gate (AUD-925 refinement)
 
 A segunda consulta usa late-bound DISPID `0x4E1`, `Recordset15.get_BOF` (`+0x34`) e `get_EOF` (`+0x50`), calculando `NOT(BOF AND EOF)`. O caminho vazio define `lblStatus="Sem Jogo"`; o caminho n?o vazio define `lblQtArmado` com BSTR em `00418F58`. Ambos alcan?am o retorno Variant True; o significado para o chamador permanece pendente.
+
+
+### AchaJogoRodadaAtual ? DataEnvironment commands (AUD-926)
+
+`0x583` = `rsqryBuscaJogoRodada` (consulta `Rodada_Jogadas` + `CadJogada`, par?metro `ID_Rodada`); `0x4E1` = `rsqryBuscaCadJogada` (consulta `CadJogada`, par?metro `pCd_Jogada`). O mapeamento command/SQL est? confirmado por AUD-274 + DSX; a origem efetivamente ligada a cada par?metro ainda n?o foi provada.

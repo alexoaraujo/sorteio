@@ -1,0 +1,5 @@
+dispid,descriptor_va,dataenvironment_name,dsx_command,sql_summary,parameter_name,procedure_use,binding_status,evidence
+0x583,0040EEA8,rsqryBuscaJogoRodada,qryBuscaJogoRodada,Rodada_Jogadas LEFT JOIN CadJogada; filter ID_Rodada=? and Fl_Jogou=0; order by Ordem,ID_Rodada,AchaJogoRodadaAtual: calls 0x583; Fields Cd_Jogada and Descricao read,parameter binding at these calls not proven,AUD-274 + DSR/DSX + AUD-924/925
+0x4E1,0040EEF8,rsqryBuscaCadJogada,qryBuscaCadJogada,SELECT * FROM CadJogada WHERE Cd_Jogada = ?,pCd_Jogada,AchaJogoRodadaAtual: calls 0x4E1; Recordset BOF/EOF,parameter binding at these calls not proven,AUD-274 + DSR/DSX + AUD-925
+0x4F1,not identified,not identified,not identified,not identified,not identified,call at 004CEBB6 with two arguments,receiver/member/argument roles unresolved,native source
+0x4DC,not identified,not identified,not identified,not identified,not identified,call at 004CF37C with one argument,receiver/member/argument roles unresolved,native source

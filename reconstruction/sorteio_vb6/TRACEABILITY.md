@@ -463,3 +463,8 @@ Em `AchaJogoRodadaAtual`, `StatusRodada` do `UPDATE Rodadas` vem de `Recordset.F
 ## AUD-925 - AchaJogoRodadaAtual field/UI flow (2027-01-01)
 
 `Cd_Jogada` ? lido por `Field20.get_Value`, alimenta `StatusRodada`, ? comparado com `255` e armazenado em `Me+0x7C`. `Descricao` passa por coer??o Variant/dispatch e `Left(10)` antes de `lblStatus.Caption`. A rotina combina `Recordset15.get_BOF` e `get_EOF`; identidade dos objetos e significado dos DISPIDs tardios permanecem abertos.
+
+
+## AUD-926 - AchaJogoRodadaAtual DataEnvironment command map (2027-01-01)
+
+DISPIDs late-bound `0x583` e `0x4E1` mapeados por AUD-274 para `rsqryBuscaJogoRodada` e `rsqryBuscaCadJogada`. DSX confirma SQL/param names (`ID_Rodada` e `pCd_Jogada`). A identidade dos comandos est? resolvida; a liga??o dos par?metros aos valores da rotina continua pendente.

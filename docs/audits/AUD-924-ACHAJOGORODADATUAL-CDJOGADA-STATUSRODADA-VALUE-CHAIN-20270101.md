@@ -59,3 +59,8 @@ Thus the code copies the current Recordset's `Cd_Jogada` field value into the `R
 ### Extended Cd_Jogada and UI flow (AUD-925)
 
 The same field is read repeatedly: `Cd_Jogada` is compared with I2 `255`, converted for two unresolved late-bound calls, and stored as `[Me+0x7C]`. `Descricao` is converted through a dispatch-valued Variant and `rtcLeftCharVar(10)` into `lblStatus.Caption`. See AUD-925.
+
+
+### DataEnvironment command identity (AUD-926)
+
+The source Recordset's command is identified as `rsqryBuscaJogoRodada` (`0x583`), whose DSX SQL includes `Cd_Jogada` and `Descricao`. Its `ID_Rodada` parameter binding at the callsite is not yet proven. The separate `rsqryBuscaCadJogada` (`0x4E1`) command uses parameter `pCd_Jogada`, but AUD-926 explicitly leaves the binding of the current `Cd_Jogada` value to that parameter open.

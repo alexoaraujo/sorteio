@@ -73,3 +73,8 @@ AUD-924 resolves the `StatusRodada` input source: the `Cd_Jogada` Field.Value re
 
 - `Nova pasta/frmSorteioRandomico.frm` `AchaJogoRodadaAtual`, `004CE2B0`-`004CFD50`.
 - AUD-307, AUD-315, AUD-331, AUD-333, AUD-923, AUD-924, AUD-899, AUD-900.
+
+
+### DataEnvironment command resolution (AUD-926)
+
+The `0x583` command maps to `rsqryBuscaJogoRodada` / DSX `qryBuscaJogoRodada`; SQL returns `ID_Rodada`, `Cd_Jogada`, `Descricao`, `Ordem` from `Rodada_Jogadas LEFT JOIN CadJogada`, filtered by `ID_Rodada` and `Fl_Jogou=0`. The `0x4E1` command maps to `rsqryBuscaCadJogada` / DSX `qryBuscaCadJogada`, SQL `SELECT * FROM CadJogada WHERE Cd_Jogada = ?`. DSX parameter names are `ID_Rodada` and `pCd_Jogada`. The binding of either placeholder at the specific callsites remains unproven. See AUD-926.
