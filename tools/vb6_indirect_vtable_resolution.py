@@ -11,7 +11,7 @@ import csv
 import json
 from pathlib import Path
 
-EXPECTED_SLOTS = {"0x37C": 1, "0x38C": 12}
+EXPECTED_SLOTS = {"0X37C": 1, "0X38C": 12}
 FIELDS = [
     "callsite_va", "procedure_name", "form_object", "vtable_offset",
     "receiver_parameter", "receiver_loaded_from_ebp8",
