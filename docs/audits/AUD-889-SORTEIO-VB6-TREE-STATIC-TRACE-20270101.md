@@ -33,9 +33,11 @@ As referências FRX dos arquivos locais que as possuem estão dentro dos limites
 
 ## 4. Lacuna crítica de frmSorteioRandomico
 
-O bloco de `frmSorteioRandomico` em `Sorteio.bas` contém 49 declarações de procedimentos. O arquivo local contém apenas 9: `cmdProgramacao`, `cmdProgramaDia`, os quatro timers, os dois eventos de `cboProgramacao` e `Form_Load). Faltam 40 declarações, incluindo `Form_Unload`, `cmdCancelar`, `cmdVerVenda`, `cmdPause`, `cmdDt`, `cmdPlay`, `cmdConfRodada`, `AchaJogoRodadaAtual`, `AtuInfoRodada` e `Proc_15_18` a `Proc_15_48`.
+O bloco de `frmSorteioRandomico` em `Sorteio.bas` contém 49 declarações de procedimentos. O arquivo local contém apenas 9: `cmdProgramacao`, `cmdProgramaDia`, os quatro timers, os dois eventos de `cboProgramacao` e `Form_Load`. Faltam 40 declarações, incluindo `Form_Unload`, `cmdCancelar`, `cmdVerVenda`, `cmdPause`, `cmdDt`, `cmdPlay`, `cmdConfRodada`, `AchaJogoRodadaAtual`, `AtuInfoRodada` e `Proc_15_18` a `Proc_15_48`.
 
 Também há divergência de designer: o arquivo local tem 43 blocos `Begin` (formulário incluído), não referencia FRX e não possui `frmSorteioRandomico.frx`. O candidato completo em `D:\Ghidra_Loto\Nova pasta\frmSorteioRandomico.frm` tem 72 blocos `Begin`, 49 procedimentos, 29 referências a `frmSorteioRandomico.frx` e inclui os controles ausentes (entre eles `cmdPause`, `cmdPlay`, `cmdCancelar`, `cmdConfRodada`, `cmdVerVenda`, `cmdDt`, `cmdProgramacao` e `cmdProgramaDia`). Portanto, a diferença não é apenas código: o designer local também está incompleto em relação a esse candidato.
+
+O corpo local de `Form_Load` tambem esta truncado: contem 661 de 2.022 instrucoes e termina em `004B59F5`. A instrucao seguinte (`004B59FB`) e o alvo `004B59FD` do branch em `004B59D8` nao aparecem no arquivo local. Os outros oito procedimentos presentes localmente tem todos os seus instruction rows no candidato completo; as 1.361 instrucoes omitidas dentro dos procedimentos comuns pertencem somente ao final de `Form_Load`.
 
 ## 5. Candidatos externos e proveniência
 
@@ -48,12 +50,12 @@ Os dois candidatos externos têm a mesma lista ordenada de 49 nomes de procedime
 ## 6. Outros formulários e diferenças entre projetos
 
 - `frmConfigGeralRodada.frm`: 12 procedimentos locais correspondem às 12 declarações do objeto na listagem (10 cabeçalhos com comentário VA e dois helpers identificados pelo nome/VA).
-- `frmProgramacao.frm`: 19 procedimentos locais correspondem às 19 declarações da listagem (16 cabeçalhos com comentário VA e três helpers). Treze nomes de evento no arquivo local são mais específicos (`Click`, `KeyPress), enquanto a listagem usa `UnknownEvent`; os VAs coincidem, mas o sufixo de evento deve continuar classificado como reconstruído até validação independente.
-- `frmDtIniSorteio.frm`: quatro procedimentos, incluindo helper adicional `Proc_0_3_47ABD0); três declarações da listagem têm comentários VA.
-- `frmSelecConfig.frm`: cinco procedimentos, incluindo dois helpers `Proc_6_3` e `Proc_6_4); três declarações da listagem têm comentários VA.
+- `frmProgramacao.frm`: 19 procedimentos locais correspondem às 19 declarações da listagem (16 cabeçalhos com comentário VA e três helpers). Treze nomes de evento no arquivo local são mais específicos (`Click`, `KeyPress`), enquanto a listagem usa `UnknownEvent`; os VAs coincidem, mas o sufixo de evento deve continuar classificado como reconstruído até validação independente.
+- `frmDtIniSorteio.frm`: quatro procedimentos, incluindo helper adicional `Proc_0_3_47ABD0`; três declarações da listagem têm comentários VA.
+- `frmSelecConfig.frm`: cinco procedimentos, incluindo dois helpers `Proc_6_3` e `Proc_6_4`; três declarações da listagem têm comentários VA.
 - A cópia `reconstruction/gerencial/frmProgramacao.frm` é outro objeto/build: 26 procedimentos com VAs na faixa `73xxxx–74xxxx`, enquanto o formulário de Sorteio usa VAs `49xxxx`. Não substituir por igualdade de nome.
 
-`Project1.vbp` (não rastreado) aponta para `Form1.frm), lista dez entradas `Object=` ActiveX e referencia três formulários em `..\..\Ghidra_Loto\Nova pasta\`. A resolução relativa a partir do repositório não encontra esses caminhos. Existem arquivos com os mesmos nomes em `reconstruction/gerencial/`, mas seus hashes diferem dos arquivos correspondentes de `Nova pasta`:
+`Project1.vbp` (não rastreado) aponta para `Form1.frm`, lista dez entradas `Object=` ActiveX e referencia três formulários em `..\..\Ghidra_Loto\Nova pasta\`. A resolução relativa a partir do repositório não encontra esses caminhos. Existem arquivos com os mesmos nomes em `reconstruction/gerencial/`, mas seus hashes diferem dos arquivos correspondentes de `Nova pasta`:
 - `frmFundo.frm`: Nova pasta `cb6377d2...`; gerencial `2df78155...`.
 - `frmImgBola.frm`: Nova pasta `3f5e7247...`; gerencial `195bf73c...`.
 - `frmSenhaMes.frm`: Nova pasta `b03bf0b4...`; gerencial `c16f50fc...`.
@@ -142,13 +144,14 @@ Com o resultado da seção 10 para `frmSorteioRandomico`, os dois formulários c
 
 ### Projeto externo `D:\Ghidra_Loto\Nova pasta\Project.vbp`
 
-O VBP declara 18 entradas (forms, módulos e designer); todas os arquivos referenciados existem na pasta. Entretanto:
+O VBP declara 18 entradas (forms, módulos e designer); todos os arquivos referenciados existem na pasta. Entretanto:
 - `Startup="Sub Main"`, mas não foi encontrada declaração `Sub Main` nos arquivos `.bas`, `.frm` ou `.cls` presentes na pasta;
 - `basCONST.bas`, `basSORTEIO.bas` e `Rotinas.bas` têm zero bytes;
 - as oito entradas `Object=` de OCX usam CLSID zerado `{00000000-0000-0000-0000-000000000000}`;
 - `envJogoBingo.dsr` existe (47.865 bytes) e `envJogoBingo.dsx` também existe (15.356 bytes), mas seus contratos/runtime não foram carregados nem validados.
 
 Portanto, apesar de os caminhos de arquivo estarem presentes, esse VBP não está demonstrado como projeto compilável/acionável. A ausência de `Sub Main` e os módulos vazios são lacunas concretas da recuperação/exportação; não inventar entrypoint ou conteúdo de módulo.
+
 
 ### Projeto local não rastreado `reconstruction/sorteio_vb6/Project1.vbp`
 
@@ -158,19 +161,23 @@ Declara nove formulários, dez entradas ActiveX e startup `Form1`. Três caminho
 
 Declara somente `frmMain.frm` e `cSorteioRandomicoState.cls`, com startup `frmMain` e sem referências COM/OCX. É o único dos três que está deliberadamente isolado e coerente como shell mínimo; não representa o aplicativo legado funcional.
 
-**Decisão:** manter os três projetos separados. Não substituir `SorteioReconstrucao.vbp` pelo `Project1.vbp` nem pelo `Project.vbp` externo. Uma futura reconstrução compilável deve ter um VBP novo e versionado, com entrypoint, módulos e referências validados individualmente.
-## 14. Métricas de cobertura da árvore local
+**Decisão:** manter os três projetos separados. Não substituir `SorteioReconstrucao.vbp` pelo `Project1.vbp` nem pelo `Project.vbp` externo. Uma futura reconstrução compilável deve ter um VBP novo e versionado, com entrypoint, módulos e referências validados individualmente.## 14. Metricas de cobertura da arvore local
 
-Tomando os cinco candidatos externos completos de `Nova pasta` como referência estrutural, os arquivos locais representam:
-- 49/89 cabeçalhos de procedimento = 55,06%;
-- 29.388/65.245 linhas de instrução = 45,04%;
+Tomando os cinco candidatos externos completos de `Nova pasta` como referencia estrutural, os arquivos locais representam:
+- 49/89 cabecalhos de procedimento = 55,06%;
+- 48/89 corpos de procedimento completos = 53,93%; um corpo (`Form_Load`) esta parcial;
+- 29.388/65.245 linhas de instrucao = 45,04%;
 - 104/166 blocos `Begin` de designer = 62,65%.
 
 Em `frmSorteioRandomico` isoladamente:
-- 9/49 procedimentos = 18,37%;
-- 5.141/40.998 linhas de instrução = 12,54%;
+- 9/49 cabecalhos = 18,37%; oito corpos estao completos (8/49 = 16,33%) e `Form_Load` esta parcial;
+- 5.141/40.998 linhas de instrucao = 12,54%;
 - 43/72 blocos `Begin` = 59,72%.
 
-As 35.857 linhas de instrução ausentes pertencem aos 40 procedimentos não presentes no arquivo local de `frmSorteioRandomico`. As 62 entradas de designer ausentes distribuem-se pelos cinco formulários, conforme seção 11.
+As 35.857 linhas de instrucao ausentes dividem-se em 34.496 linhas dos 40 procedimentos ausentes e 1.361 linhas omitidas no final do `Form_Load` parcial. As 62 entradas de designer ausentes distribuem-se pelos cinco formularios, conforme secao 11.
 
-Essas razões medem cobertura dos artefatos decompilados/designer comparados, não porcentagem de código-fonte VB6 original recuperado, compilabilidade, cobertura do executável inteiro ou equivalência funcional. Todas as linhas de instrução presentes localmente foram validadas byte a byte contra o PE; isso não compensa procedimentos/designer ausentes.
+Essas razoes medem cobertura dos artefatos decompilados/designer comparados, nao porcentagem de codigo-fonte VB6 original recuperado, compilabilidade, cobertura do executavel inteiro ou equivalencia funcional. Todas as linhas de instrucao presentes localmente foram validadas byte a byte contra o PE; isso nao compensa procedimentos/designer ausentes.
+
+## 15. Matriz por procedimento de frmSorteioRandomico
+
+O CSV `docs/audits/AUD-889-FRMSORTEIORANDOMICO-PROCEDURE-COVERAGE.csv` registra os 49 procedimentos do candidato completo, VA de entrada, quantidade de instrucoes no candidato/local, instrucoes ausentes, primeiro/ultimo VA ausente e status. Resultado: oito procedimentos completos, um parcial (`Form_Load`) e 40 ausentes. Total: 40.998 instrucoes no candidato, 5.141 no arquivo local e 35.857 ausentes; todas as 5.141 sequencias de bytes locais coincidem com o candidato/PE, sem extras nem divergencias. O CSV permite retomar a reconstrucao por procedimento sem recalcular a cobertura.
