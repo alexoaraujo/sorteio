@@ -34,7 +34,7 @@ def decompose_body(body,source_line_start):
             current["lines"].append(raw.strip()); current["source_line_end"]=line_no
     if current is not None: blocks.append(current)
     label_index={b["label"]:i for i,b in enumerate(blocks) if b["label"]}
-    output=[]; unresolved=[]
+    output=[]; unresolved=[]; unresolved_resumes=[]
     for i,b in enumerate(blocks):
         lines=[x for x in b["lines"] if x]; joined="\n".join(lines)
         conditional=unconditional=None
@@ -43,6 +43,7 @@ def decompose_body(body,source_line_start):
             if m: conditional=m.group(1).upper()
             elif unconditional is None and (m:=TARGET_RE.search(line)): unconditional=m.group(1).upper()
         terminal=any(TERM_RE.match(x) for x in lines); resume=any(RESUME_RE.match(x) for x in lines)
+        if resume: unresolved_resumes.append(i)
         target=conditional or unconditional; successors=[]; kinds=[]
         if target:
             if target in label_index:
@@ -50,7 +51,7 @@ def decompose_body(body,source_line_start):
             else: unresolved.append({"block_index":i,"target_label":target})
         if conditional and i+1<len(blocks):
             successors.append(i+1); kinds.append("conditional_fallthrough")
-        elif not conditional and not unconditional and not terminal and i+1<len(blocks):
+        elif not conditional and not unconditional and not terminal and not resume and i+1<len(blocks):
             successors.append(i+1); kinds.append("sequential")
         calls=[m.group(1) for m in CALL_RE.finditer(joined) if m.group(1).lower() not in NON_CALLS]
         assignments=[m.group(1) for x in lines if (m:=ASSIGN_RE.match(x))]
@@ -61,7 +62,7 @@ def decompose_body(body,source_line_start):
             "call_tokens":calls,"assignment_targets":assignments,"temporary_variables":sorted(set(VAR_RE.findall(joined))),
             "has_on_error_statement":any(ON_ERROR_RE.search(x) for x in lines)})
     return {"block_count":len(output),"edge_count":sum(len(x["successors"]) for x in output),
-        "blocks":output,"unresolved_branch_targets":unresolved,
+        "blocks":output,"unresolved_branch_targets":unresolved,"unresolved_resume_blocks":unresolved_resumes,
         "limitations":["Lexical blocks are not the native-instruction CFG.","Conditions and statements are preserved; business meaning is not inferred.",
         "Resume and On Error semantics are not expanded into exception-flow edges.","Calls and assignments are lexical observations, not proven runtime effects."]}
 
