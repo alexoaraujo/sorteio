@@ -1,4 +1,4 @@
-# AUD-951 — Duplo caminho ADO de sp_SORTEIO, comando global e cadeia candidata de ganhadores
+# AUD-951 — Duplo caminho de execução do Command sp_SORTEIO e cadeia candidata de ganhadores
 
 Data: 2027-01-01
 Branch de trabalho: reconstruction/vb6-source-parser-20261230
@@ -6,52 +6,66 @@ Branch SQL consultada: origin/decompiler, HEAD b1dcefca3f9e28227c91d5b49edd0e5bc
 
 ## 1. Resultado principal
 
-Proc_11_0_49EF10 contém dois callsites Command.Execute (+0x44) em caminhos alternativos:
+Proc_11_0_49EF10 contém dois callsites Command.Execute (+0x44) em caminhos alternativos, mas ambos usam o mesmo objeto ADODB.Command:
 
-- 0049FC95 / linha 873 executa var_D0, um ADODB.Command criado/configurado localmente com CommandText sp_SORTEIO e sete parâmetros.
-- 004A08EB / linha 1639 executa var_D4, um Command obtido de uma referência global 004DC138, também com sete parâmetros de mesmos nomes.
-- Após o primeiro Execute, o código faz JMP em 0049FD08 para 004A095E, saltando sobre o segundo caminho. Portanto os dois Execute não são duas execuções sequenciais; são caminhos alternativos que convergem.
+- O objeto é criado por __vbaNew em 0049EF8D e armazenado no slot global 004DC138 em 0049EFAB (Set 5095736 = var_2C; 5095736 decimal = 004DC138).
+- var_D0 recebe uma referência ao slot global em 0049EFD1.
+- CommandType=4 e CommandText=sp_SORTEIO são configurados em 0049F0B0 e 0049F10C.
+- O primeiro Execute ocorre em 0049FC95 através de var_D0.
+- O caminho alternativo volta a carregar o mesmo slot 004DC138 para var_D4 em 0049FD14 e executa em 004A08EB.
+- O salto incondicional em 0049FD08 para 004A095E evita o segundo caminho quando o primeiro é tomado.
 
-O CommandText do objeto global var_D4 não é configurado neste procedimento. Sua identidade e seu CommandText continuam sem resolução. O inventário AUD-949 contém 15 configurações explícitas de CommandText, não uma contagem fechada de todos os objetos Command usados pelo módulo.
+Portanto, var_D0 e var_D4 são aliases do mesmo objeto CMD-01/sp_SORTEIO. Os dois callsites são caminhos alternativos, não duas execuções sequenciais nem dois objetos distintos. O motivo/condição que escolhe o caminho permanece pendente.
 
-## 2. Caminho A — Command criado localmente
+## 2. Slot global e aliases
 
-- __vbaNew descriptor callsite: 0049EF8D.
+O listing Sorteio.bas confirma o armazenamento por slots globais:
+
+| Slot | VA de atribuição | Procedimento | Objeto |
+|---|---|---|---|
+| 004DC138 (+0x00) | 0049EFAB | Proc_11_0_49EF10 | CMD-01, sp_SORTEIO |
+| 004DC140 (+0x08) | 004A127F | Proc_11_1_4A11E0 | CMD-02, sp_NovaRodada |
+
+A segunda atribuição demonstra que 004DC138 funciona como base de slots de objetos; apenas +0x00 e +0x08 foram mapeados aqui. Não extrapolar os demais offsets sem crosswalk individual.
+
+## 3. Caminho A — alias local var_D0
+
+- __vbaNew: 0049EF8D.
+- Armazenamento global: 0049EFAB, slot 004DC138.
+- Alias local: 0049EFD1, var_D0 = 004DC138.
 - CommandType setter: 0049F0B0, valor 4 (adCmdStoredProc).
 - CommandText setter: 0049F10C, texto sp_SORTEIO.
 - Execute: 0049FC95, receiver var_D0, IID _Command15.
-- Contrato: ID_Rodada, BolaSorteada, Fl_Cancelar, Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada.
+- Parâmetros: ID_Rodada, BolaSorteada, Fl_Cancelar, Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada.
 
-Este caminho corresponde à definição explícita CMD-01 de AUD-949.
-
-## 3. Caminho B — Command global
+## 4. Caminho B — alias global var_D4
 
 - O caminho alternativo começa em 0049FD0D.
-- Em 0049FD14, o código lê a referência global 004DC138 e atribui o objeto a var_D4 por __vbaObjSetAddref.
+- Em 0049FD14, o código carrega novamente o slot global 004DC138 para var_D4.
 - Execute: 004A08EB, receiver var_D4, IID _Command15.
-- O código usa a coleção Parameters e os sete nomes ID_Rodada, BolaSorteada, Fl_Cancelar, Cd_Jogada, Qt_JogadoresParaBater, Cartela e FimRodada.
-- Não há CommandText setter local para var_D4 neste procedimento.
-- A execução retorna ao fluxo comum em 004A095E.
+- O caminho usa os mesmos sete nomes de parâmetros do CMD-01.
+- Não há novo CommandText setter porque var_D4 aponta para o mesmo objeto já configurado como sp_SORTEIO.
+- Os caminhos convergem em 004A095E.
 
-A semelhança de sete parâmetros com CMD-01 é forte, mas não identifica o CommandText do objeto global. Não o nomear como sp_SORTEIO, sp_BolaSorteada ou sp_SORTEIO_Ganhadores sem evidência adicional.
+A identidade e o CommandText do objeto global estão resolvidos: var_D4 é o mesmo CMD-01/sp_SORTEIO, não um comando independente do DataEnvironment.
 
-## 4. Comparação com DSX e SQL candidates
+## 5. Comparação com DSX e SQL candidates
 
-### 4.1 DSX sp_BolaSorteada
+### 5.1 DSX sp_BolaSorteada
 
 O comando persistido no DSX tem texto:
 
     {? = CALL dbo.sp_BolaSorteada( ?, ?, ?) }
 
-Os metadados serializados associados listam RETURN_VALUE, Id_Rodada, @BolaSorteada e Cancelar: um retorno e três argumentos explícitos. Isso não corresponde ao contrato de sete parâmetros do objeto global var_D4. A semelhança dos três parâmetros de entrada não basta para identificá-los como o mesmo comando.
+Os metadados serializados listam RETURN_VALUE, Id_Rodada, @BolaSorteada e Cancelar: um retorno e três argumentos. Isso não corresponde ao contrato de sete parâmetros de CMD-01. A semelhança dos três parâmetros de entrada não basta para identificar sp_BolaSorteada como sp_SORTEIO.
 
-### 4.2 SQL candidate sp_SORTEIO
+### 5.2 SQL candidate sp_SORTEIO
 
-O script candidato em origin/decompiler declara sete parâmetros: três entradas e quatro saídas. A aridade coincide com CMD-01 e com o contrato de var_D4. Permanecem as diferenças observadas em AUD-950: @Cancelar versus Fl_Cancelar e @FimRodada smallint OUTPUT versus adInteger.
+O script candidato em origin/decompiler declara sete parâmetros: três entradas e quatro saídas. A aridade coincide com CMD-01. Permanecem as diferenças observadas em AUD-950: @Cancelar versus Fl_Cancelar e @FimRodada smallint OUTPUT versus adInteger.
 
 O corpo candidato insere em BolasRodada no caminho normal, atualiza Cartelas, trata cancelamento por Fl_Cancelada e chama sp_SORTEIO_Ganhadores passando ID_Rodada, BolaSorteada e os quatro parâmetros de saída.
 
-### 4.3 SQL candidate sp_SORTEIO_Ganhadores
+### 5.3 SQL candidate sp_SORTEIO_Ganhadores
 
 O script candidato declara seis parâmetros:
 
@@ -62,9 +76,9 @@ O script candidato declara seis parâmetros:
 - @Cartela varchar(255) OUTPUT
 - @FimRodada smallint OUTPUT
 
-Os quatro outputs correspondem aos quatro outputs do binder ADO de sp_SORTEIO. Os dois inputs do child são ID_Rodada e BolaNum; o parent usa Fl_Cancelar localmente e não o passa ao child. A assinatura de seis parâmetros não corresponde ao contrato de sete parâmetros do objeto global var_D4.
+Os quatro outputs correspondem aos quatro outputs do binder ADO de sp_SORTEIO. Os dois inputs do child são ID_Rodada e BolaNum; o parent usa Fl_Cancelar localmente e não o passa ao child. A assinatura de seis parâmetros não corresponde ao contrato de sete parâmetros do CMD-01.
 
-## 5. Lógica candidata e Fl_Jogou
+## 6. Lógica candidata e Fl_Jogou
 
 O corpo candidato de sp_SORTEIO_Ganhadores:
 
@@ -76,7 +90,7 @@ O corpo candidato de sp_SORTEIO_Ganhadores:
 
 O binder cliente qryAtuJogoRodadaAtual também atualiza Fl_Jogou = -1 para o ID_Rodada/Cd_Jogada fornecidos. As duas atualizações podem representar transições complementares: o binder marca a jogada indicada pelo cliente, enquanto o SQL candidate marca a próxima após uma vitória. A ordem exata e a identidade do SQL implantado não foram provadas. A suspeita de conflito de AUD-938 não deve ser tratada como defeito confirmado.
 
-## 6. Proveniência e confiança
+## 7. Proveniência e confiança
 
 Os scripts sp_SORTEIO e sp_SORTEIO_Ganhadores estão em origin/decompiler e foram adicionados no commit fe0a47cb6f5e20c94b329853c5ade76a1d67080e (Add files via upload). Seus blobs são:
 
@@ -85,13 +99,12 @@ Os scripts sp_SORTEIO e sp_SORTEIO_Ganhadores estão em origin/decompiler e fora
 
 O catálogo da cópia MDF/LDF auditada reportou zero módulos. Assim, os dois corpos permanecem SQL_CANDIDATE_ONLY, apesar da compatibilidade estrutural com o binder nativo.
 
-## 7. Pendências
+## 8. Pendências
 
-1. Identificar a origem de 004DC138 e o CommandText associado ao objeto var_D4.
-2. Determinar se o objeto global é uma instância compartilhada, um Command do DataEnvironment ou outro wrapper.
-3. Reconciliar a assinatura DSX sp_BolaSorteada (3 argumentos) com o contrato nativo de sete parâmetros.
-4. Obter fonte SQL implantada/backup autoritativo para validar sp_SORTEIO e sp_SORTEIO_Ganhadores.
-5. Confirmar a conversão de FimRodada smallint SQL para adInteger ADO.
-6. Resolver a ordem entre o binder qryAtuJogoRodadaAtual e a transição candidata de sp_SORTEIO_Ganhadores.
+1. Determinar a condição que seleciona o caminho direto ou alternativo de Execute.
+2. Reconciliar a assinatura DSX sp_BolaSorteada (3 argumentos) com o contrato nativo sp_SORTEIO (7 parâmetros).
+3. Obter fonte SQL implantada/backup autoritativo para validar sp_SORTEIO e sp_SORTEIO_Ganhadores.
+4. Confirmar a conversão de FimRodada smallint SQL para adInteger ADO.
+5. Resolver a ordem entre o binder qryAtuJogoRodadaAtual e a transição candidata de sp_SORTEIO_Ganhadores.
 
 Nenhum banco foi conectado ou modificado. Nenhum binário, DSR, DSX, formulário ou FRX foi alterado.
