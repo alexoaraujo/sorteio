@@ -56,3 +56,34 @@ The observed INSERT columns match the schema and omit `Chave`, consistent with t
 5. Keep all local untracked `.frm`/`.frx` variants intact until a controlled candidate copy is prepared.
 
 No runtime behavior, SQL execution, database persistence or ActiveX compatibility is claimed.
+
+## Related list forms and end-to-end occurrence data path
+
+### frmCadOcor
+
+- File: reconstruction/gerencial/frmCadOcor.frm; 103,025 bytes; SHA-256 397424F379CF72B4603F43DEBCFB942C5F9C43BBAF61E4CA6006672F8A5F4E4D.
+- Resource: frmCadOcor.frx; 18,091 bytes; SHA-256 A98EE1D923F41CA4A369A4CD0F58F054A6A40515A5764C55B089B3F39F11C65F.
+- 3,003 lines, 6/6 Begin/End pairs, 7 procedures.
+- Procedure Proc_2_5 (VA 0061A570) builds SELECT * FROM CadOcor ORDER BY Cd_Ocor and assigns the resulting string through an indirect COM property call at vtable offset +0x70, with HRESULT checking.
+- cmdNovo_Click and cmdAtualizar_Click exist, but the helper call carrying the procedure and form names does not by itself prove which form or database operation is invoked. No direct INSERT/UPDATE/DELETE statement was identified in the inspected frmCadOcor paths.
+
+### frmOcorrencias
+
+- File: reconstruction/gerencial/frmOcorrencias.frm; 104,344 bytes; SHA-256 D1C6BBAB9F43993794B75E0F69D1E02426866069B72ECE8CBC4F075DCB84D976.
+- Resource: frmOcorrencias.frx; 17,167 bytes; SHA-256 81428D02162F336AD0F04D642617CF27495893776FFBBAFE27B7F8A1F8A4D548.
+- 3,054 lines, 6/6 Begin/End pairs, 6 procedures.
+- Proc_15_4 (the listing query path) constructs:
+  SELECT Ocorrencias.*, CadOcor.Descricao AS DescOcor FROM Ocorrencias LEFT JOIN CadOcor ON CadOcor.Cd_Ocor = Ocorrencias.Cd_Ocor WHERE Cd_Jogador = [form field +0x34] ORDER BY Dt_Ocor DESC.
+- The value at form offset +0x34 is marshalled as a numeric Variant in the inspected sequence and concatenated into the Cd_Jogador predicate. The high-level control/property identity is not recovered. The query is assigned through indirect COM calls at offsets +0x70 and +0x74, with HRESULT checks; those members are not named.
+- cmdApagar_Click compares the field at +0x34 with global [007EC0E0]; on inequality it copies the global value into the form field, then performs unresolved object calls at +0x710 and +0x300 and invokes a generic helper. No literal SQL DELETE was found in this handler. The button caption/name alone does not prove the database deletion semantics.
+- cmdNovo_Click invokes helper 007E8800 with the strings cmdNovo_Click and frmOcorrencias; this is not sufficient evidence that the helper launches frmNovaOcor. The exact form-navigation contract remains unresolved.
+
+### Consolidated static data path
+
+1. CadOcor stores occurrence definitions (Cd_Ocor, Descricao, TipoOcor).
+2. frmCadOcor reads the definitions ordered by Cd_Ocor.
+3. frmNovaOcorPadrao prepares late-bound assignments to the definition fields; final persistence is delegated and unresolved.
+4. frmNovaOcor constructs an INSERT into Ocorrencias using player, date/time, occurrence code, user and description fields.
+5. frmOcorrencias reads occurrence rows and left-joins CadOcor to display DescOcor, filtering by Cd_Jogador and sorting newest date first.
+
+This is a source/schema-supported reconstruction of the data path. It does not prove that the generic COM calls executed, that any write was committed, or that the two list forms invoke the creation forms in the presumed order.
