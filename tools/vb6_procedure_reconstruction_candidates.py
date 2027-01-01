@@ -14,7 +14,7 @@ def build(listing):
             if not s: continue
             import re
             s=re.sub(r"^loc_[0-9A-Fa-f]+:\s*", "", s)
-            if not s or s.startswith("Dim ") or s.startswith("GoTo ") or s.startswith("Exit Sub") or s.startswith("End Sub"):
+            if not s or s.startswith("Dim ") or s.startswith("GoTo ") or s.startswith("Exit Sub") or s.startswith("End Sub") or (s.startswith("var_") and " = &H" in s):
                 continue
             if s.startswith("'"): continue
             executable.append(s)
