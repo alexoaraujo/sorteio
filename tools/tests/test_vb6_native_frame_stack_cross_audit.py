@@ -2,7 +2,7 @@ import unittest
 from tools.vb6_native_frame_stack_cross_audit import audit
 
 def fixtures():
-    frame={"status":"EBP_FRAME_EPILOGUE_INVENTORY_COMPLETED","range":{"start":"0x4DA960","end_exclusive":"0x4DA9F0"},"instruction_count":56,"frame_pointer_references":[{"offset":8}],"returns":[{"va":"0x004DA9E4","cleanup_bytes":4}]}
+    frame={"status":"EBP_FRAME_EPILOGUE_INVENTORY_COMPLETED","range":{"start":"0x4DA960","end_exclusive":"0x4DA9F0"},"instruction_count":56,"frame_pointer_references":[{"offset":8}],"returns":[{"va":"004DA9E4","cleanup_bytes":4}]}
     fs={"status":"BOUNDED_FS_RESTORE_CFG_AUDIT_COMPLETED","range":dict(frame["range"]),"instruction_count":56,"returns":[{"va":"0x004DA9E4","restored_before_return":True}],"unresolved_edge_count":0,"all_reachable_returns_restore":True}
     stack={"status":"BOUNDED_ESP_EBP_STACK_AUDIT_COMPLETED","range":dict(frame["range"]),"instruction_count":56,"returns":[{"va":"0x004DA9E4","cleanup_immediate":4,"esp_delta_before_ret":0}],"unresolved_count":0,"stack_paths_fully_resolved":True}
     return frame,fs,stack
