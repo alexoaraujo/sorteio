@@ -109,6 +109,11 @@ on:
       - 'docs/audits/AUD-938-FLJOGOU-DSX-CLIENT-VS-SP-CANDIDATE-20270101.csv'
       - 'docs/audits/AUD-939-TYPELIB-EXPANDED-8001000D-EXCLUSION-20270101.md'
       - 'docs/audits/AUD-939-TYPELIB-EXPANDED-8001000D-EXCLUSION-20270101.csv'
+      - 'docs/audits/AUD-940-8001000D-ENABLED-SEMANTIC-CANDIDATE-20270101.md'
+      - 'docs/audits/AUD-940-8001000D-ENABLED-SEMANTIC-CANDIDATE-20270101.csv'
+      - 'docs/audits/AUD-912-8001000D-FORM-ACCESSOR-SELECTOR-CLASSIFICATION-20270101.md'
+      - 'tools/vb6_form_accessor_selector_audit.py'
+      - 'tools/tests/test_vb6_form_accessor_selector_audit.py'
       - 'docs/audits/gtmask32-member-inventory/**'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/GTMask32-SLTG-RESOURCE-20270101.b64'
       - 'docs/audits/AUD-849-TYPELIB-VTABLE-OFFSET-SEARCH-20270101.md'
@@ -1746,6 +1751,15 @@ jobs:
           assert report["conclusion"] == "NO_MATCH_IN_SCANNED_TYPELIB_CORPUS"
           print("AUD-849 corpus rows:",report["total_rows_examined"],"matches:",report["matching_row_count"])
           PY
+
+      - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
+        run: |
+          set -euo pipefail
+          python tools/vb6_form_accessor_selector_audit.py \
+            --selector-csv docs/audits/AUD-940-8001000D-ENABLED-SEMANTIC-CANDIDATE-20270101.csv \
+            --typelib-members "$RUNNER_TEMP/typelib-inventory/typelib-members.csv" \
+            --typelib-members "$RUNNER_TEMP/typelib-com-scan/typelib-members.csv" \
+            --out "$RUNNER_TEMP/vb6-native-source-evidence/AUD-940-ENABLED-SEMANTIC-CANDIDATE.json"
 
       - name: Upload parser inventory
         if: always()
