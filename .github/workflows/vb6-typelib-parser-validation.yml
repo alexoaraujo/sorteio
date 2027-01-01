@@ -1,5 +1,5 @@
 name: VB6 TypeLib parser validation
-# AUD-827: static runtime helper ABI and stack-cleanup regression gate.
+# AUD-827/AUD-865: runtime helper ABI, stack cleanup, and bounded FS restore branch/exit regression gates.
 
 on:
   workflow_dispatch:
