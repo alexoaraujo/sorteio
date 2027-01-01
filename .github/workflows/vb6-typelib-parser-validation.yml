@@ -1294,7 +1294,7 @@ jobs:
             exit 0
           fi
           python tools/vb6_sltg_typelib_audit.py --winedump winedump-stable --input-dir "$sltg_dir" --input-dir "$msft_dir" --out-dir "$RUNNER_TEMP/typelib-com-scan/sltg-dumps"
-          python - "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtable-audit.json" <<'PY'
+          python - "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/sltg-vtable-audit.json" "$RUNNER_TEMP/typelib-com-scan/sltg-dumps/gtmask32.ocx.sltg.winedump.txt" <<'PY'
           import json, pathlib, sys
           report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert len(report["inputs"]) == 4, report["inputs"]
@@ -1304,6 +1304,21 @@ jobs:
           by_name = {pathlib.Path(item["source"]).name: item for item in report["inputs"]}
           assert by_name["gtmask32.ocx.sltg"]["typeinfo_count"] and by_name["gtmask32.ocx.sltg"]["typeinfo_count"] > 0
           print("GTMask32 SLTG decoded:", by_name["gtmask32.ocx.sltg"]["typeinfo_count"], "TypeInfos;", by_name["gtmask32.ocx.sltg"]["vtblpos_records"], "vtblpos records")
+          assert by_name["gtmask32.ocx.sltg"]["vtblpos_records"] == 0
+          gtmask_dump = pathlib.Path(sys.argv[2]).read_text(encoding="utf-8", errors="replace")
+          for token in (
+              "version = 1.0", "lcid = 0409h", "syskind = 0001h",
+              "uuid = {ae34e620-d33a-11cf-907d-444553540000}",
+              "uuid = {9f6aa700-d188-11cd-ad48-00aa003c9cb6}",
+              "uuid = {ae34e621-d33a-11cf-907d-444553540000}",
+              "uuid = {ae34e622-d33a-11cf-907d-444553540000}",
+              "uuid = {ae34e623-d33a-11cf-907d-444553540000}",
+              "cFuncs = 000eh", "cVars = 0053h", "cFuncs = 0017h",
+              "Dispatch interface for GreenTree Masked Text Control",
+              "Event interface for GreenTree Masked Text Control",
+          ):
+              assert token in gtmask_dump, token
+          print("GTMask32 identity validated: LIBID AE34E620; IRowCursor 9F6AA700; dispatch AE34E621; events AE34E622; coclass AE34E623")
           assert by_name["OLEPRO32.DLL.sltg"]["typeinfo_count"] == 32
           assert by_name["OLEPRO32.DLL.sltg"]["vtblpos_records"] == 37
           assert by_name["gtdate32.ocx.sltg"]["typeinfo_count"] == 39

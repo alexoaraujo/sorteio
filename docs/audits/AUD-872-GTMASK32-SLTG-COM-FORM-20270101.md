@@ -1,70 +1,68 @@
-﻿# AUD-872 — Extração estática GTMask32 e reconciliação COM do Gerencial
+# AUD-872 - GTMask32 SLTG static extraction and COM reconciliation
 
-Data: 2027-01-01
-Projeto: Sorteio Decompiler — jogo de bingo online
-Escopo: análise estática de bytes, projetos VB6 e designers; sem carregar/registrar OCX e sem executar binários.
+Date: 2027-01-01
+Project: Sorteio Decompiler (online bingo game)
+Scope: static inspection of PE resources, VB6 project/designer metadata and TypeLib dumps. No OCX registration, COM activation, executable launch or database execution.
 
-## Estado Git antes da auditoria
+## Git baseline and preservation
 
-- Repositório: `alexoaraujo/sorteio`
-- Branch: `reconstruction/vb6-source-parser-20261230`
-- HEAD local e remoto: `d97916e561fb56d8f8b5572473fac36a2bb84348`
-- Alterações rastreadas: nenhuma.
-- Arquivos não rastreados preservados: 215 (203 em `reconstruction/gerencial`, 12 em `reconstruction/sorteio_vb6`).
-- Workflow `VB6 TypeLib parser validation`, run 343: completed/success no commit consultado.
+- Repository: `alexoaraujo/sorteio`
+- Working branch: `reconstruction/vb6-source-parser-20261230`
+- Initial local/remote HEAD before this audit: `d97916e561fb56d8f8b5572473fac36a2bb84348`
+- Initial tracked modifications: none.
+- Original untracked source/resource files preserved: 215 (203 under `reconstruction/gerencial`, 12 under `reconstruction/sorteio_vb6`). Test-generated Python cache files were also left untouched.
+- No changes to `main`.
 
-## gtmask32.ocx — evidência binária
+## Original GTMask32 binary and extracted SLTG
 
-- Origem: `D:\PROJETO-AUDITORIA\original\Loto\Gerencial\Gerencial\gtmask32.ocx`
-- Tamanho: 152.544 bytes.
+- Original path: `D:\PROJETO-AUDITORIA\original\Loto\Gerencial\Gerencial\gtmask32.ocx`
+- Size: 152,544 bytes.
 - SHA-256: `3A902DDA2BBF6103B4164A4E17F3490662CDA60DE103FD660BABE38A23D0A79D`.
-- Inventário PE estático: 0 recurso MSFT, 1 recurso SLTG, caminho de recurso `1033`, RVA `126976`, offset de arquivo `119576`, tamanho `18868`.
-- Payload extraído: `D:\GTMASK32_SLTG_AUDIT_20270101\sltg-resources\gtmask32.sltg`.
-- SHA-256 do payload: `129623E099225137F0FAA6AA47B5EC7468DE6E9F886EC73B1479A1454D8110D5`.
-- Assinatura: `SLTG`.
-- Strings ASCII incluem `GreenTree Masked Text Control`, `DATAMASK.HLP`, `GTMaskText` e nomes candidatos de propriedades/eventos. Strings isoladas não estabelecem IID, DISPID, assinatura, tipo de parâmetro ou offset de vtable.
+- Static PE inventory: zero MSFT resources and one SLTG resource, resource path `1033`, RVA `126976`, file offset `119576`, size `18868`.
+- Extracted payload SHA-256: `129623E099225137F0FAA6AA47B5EC7468DE6E9F886EC73B1479A1454D8110D5`.
+- Reproducible ASCII Base64 fixture: `decompiler/15_SORTEIO_EXE/03_CONTRATOS/GTMask32-SLTG-RESOURCE-20270101.b64`.
 
-## Uso comprovado no projeto VB6
+## SLTG TypeLib identity recovered by winedump-stable
 
-- `reconstruction/gerencial/Project.vbp` declara `gtmask32.ocx` com CLSID nulo (`00000000-0000-0000-0000-000000000000`) e versão vazia.
-- `reconstruction/gerencial/frmNovaOcorPadrao.frm` declara dois controles `GTMaskText.GTMaskText`: `txtCodigo` e `txtDescricao`, com blobs no `.frx`.
-- O procedimento reconstruído `txtDescricao_UnknownEvent_13` inicia em VA `0063A370`; a listagem contém o literal `txtDescricao_Change`. O rótulo `UnknownEvent_13` é gerado e não prova o nome/contrato original do evento.
-- O handler acessa o receptor de evento por chamadas indiretas nos offsets `+0x314` e `+0x318`, e usa helpers late-bound. Sem TypeLib decodificada e sem prova de identidade do receptor, esses offsets não podem ser nomeados.
-- `txtCodigo` aparece no designer, mas não foi encontrada referência textual adicional no arquivo `.frm` durante esta busca; isso não exclui acessos indiretos por índices/estrutura de formulário.
+GitHub Actions run 347, commit `5d597eb8a822d637d1e030dc7ff744a2f7de0fa8`, completed successfully with 106/106 steps. `winedump-stable` 9.0 decoded the extracted payload statically.
 
-## Reconciliação ActiveReports Viewer
+- Library name: `GreenTree Masked Text Control`.
+- LIBID: `AE34E620-D33A-11CF-907D-444553540000`.
+- TypeLib version: `1.0`; LCID `0x0409`; `syskind=1` (32-bit Windows).
+- 20 TypeInfos.
+- TypeInfo 16: `IRowCursor`, IID `9F6AA700-D188-11CD-AD48-00AA003C9CB6`.
+- TypeInfo 17: dispatch interface `_DMask` (the dump's name-table entry contains two escaped prefix bytes), IID `AE34E621-D33A-11CF-907D-444553540000`; 14 functions and 83 variables declared.
+- TypeInfo 18: event interface `_DMaskEvents`, IID `AE34E622-D33A-11CF-907D-444553540000`; 23 functions/events declared.
+- TypeInfo 19: coclass `GTMaskText`, CLSID `AE34E623-D33A-11CF-907D-444553540000`.
+- Name table includes `Text`, `InputMask`, `DataSource`, `DataField`, `Change`, `BeforeUpdate`, `AfterUpdate`, `OnValidate`, `DataError`, `KeyDown`, `KeyPress`, `KeyUp`, `MouseDown`, `MouseMove`, `MouseUp`, `Click` and `DblClick`.
+- The winedump audit reports zero explicit `vtblpos` records for this SLTG payload. Identity and TypeInfo inventory are recovered; individual member-to-DISPID/signature/vtable-offset mapping remains open.
+- SHA-256 of the archived winedump text: `371DEEBA117317746A5E71C29EAA471AE252F2AD4DB57E0044E8E50F90BF4FDC` (4,451 lines).
 
-- `arviewer.ocx` foi analisado separadamente e sua TypeLib MSFT foi decodificada pelo parser existente.
-- LIBID: `698e14d0-8b82-11d1-8b57-00a0c98cd92b`.
-- 40 TypeInfos, 254 funções e 66 variáveis no relatório produzido.
-- `frmViewer.frm` declara `DDActiveReportsViewerCtl.ARViewer arv`, consistente com a família ActiveReports Viewer.
-- O `Object=` do designer e a referência no VBP continuam com GUID nulo; o LIBID não deve ser copiado para esse campo sem identificar o CLSID/coclass correto.
-- Na amostra `OpArqSalvar_Click`, os offsets `+0x1C` e `+0x44` são chamados em objetos obtidos por `rtcErrObj`; não há base para atribuí-los à interface `IARViewer`.
+## VB6 project and designer reconciliation
 
-## Validação
+- `reconstruction/gerencial/Project.vbp` and `frmNovaOcorPadrao.frm` contain a null GUID and blank version for `gtmask32.ocx`.
+- In the VB6 `Object=` reference, the GUID is the TypeLib LIBID, not the coclass CLSID. The evidence-based candidate replacement is LIBID `AE34E620-D33A-11CF-907D-444553540000`, version `1.0`.
+- The coclass CLSID `AE34E623-D33A-11CF-907D-444553540000` must not be substituted for the LIBID in the `Object=` reference.
+- No local `.vbp` or `.frm` source was modified. The candidate correction is documented only; apply it later in a separate controlled variant after designer/resource reconciliation.
 
-- `tools.tests.test_vb6_sltg_typelib_audit` e `tools.tests.test_vb6_typelib_inventory`: 17 testes aprovados.
-- A extração de SLTG foi realizada somente por leitura de bytes PE.
-- `winedump-stable`/`winedump` não estão disponíveis no Windows remoto e não há distribuição WSL instalada. A etapa de decodificação estrutural integral da SLTG permanece pendente.
-- O workflow GitHub instala `wine64-tools` e já possui etapa estática com `winedump-stable`; falta fornecer o payload GTMask32 como entrada de auditoria para obter o dump independente.
+## Confirmed use in VB6 forms
 
-## Conclusão e bloqueios
+- `frmNovaOcorPadrao.frm` declares `GTMaskText.GTMaskText txtCodigo` and `GTMaskText.GTMaskText txtDescricao`.
+- `txtDescricao_UnknownEvent_13`, VA `0063A370`, contains the literal `txtDescricao_Change`; `UnknownEvent_13` remains a generated label, not a recovered original procedure name/signature.
+- The handler tests a string length and performs a late-bound Boolean-like assignment (`-1`/`0`). The target member is not identified.
+- `cmdOK_Click`, VA `00638040`, prepares late-bound assignments to `Cd_Ocor`, `descricao` and `TipoOcor`. It does not contain a direct SQL INSERT/UPDATE/DELETE; persistence appears delegated, but the data object's COM contract and final persistence are not proven.
+- `txtCodigo` is present in the designer without an explicit textual handler in this form; indirect access is not excluded.
 
-A existência e o uso de `GTMaskText.GTMaskText` em `frmNovaOcorPadrao` estão comprovados. O recurso SLTG foi extraído e hasheado. Ainda não foram recuperados de forma verificável o LIBID, CLSID/coclass, IIDs, nomes/assinaturas de membros, offsets de vtable ou os contratos completos dos eventos de `gtmask32.ocx`.
+## Separate ActiveReports reconciliation
 
-Próximo passo: decodificar o payload SLTG com `winedump-stable` no ambiente Linux do workflow, arquivar stdout/stderr e extrair o inventário de TypeInfos/membros; depois cruzar IID + offset com os receptores e callsites de `frmNovaOcorPadrao`. Não inferir métodos a partir de strings ou offsets isolados.
+- `arviewer.ocx` is a separate dependency; its TypeLib LIBID is `698E14D0-8B82-11D1-8B57-00A0C98CD92B`.
+- `frmViewer.frm` declares `DDActiveReportsViewerCtl.ARViewer arv`.
+- Calls at `+0x1C` and `+0x44` in the inspected `OpArqSalvar_Click` sample are made on objects obtained through `rtcErrObj`; they are not assigned to `IARViewer`.
 
-## Complemento — fluxo estático de frmNovaOcorPadrao
+## Validation and remaining work
 
-- Designer: dois controles GTMaskText (`txtCodigo`, `txtDescricao`), um `SSOleDBCombo` (`cboTipoOcor`) e botões `cmdOK`/`cmdCancelar`.
-- O handler de alteração da descrição (`txtDescricao_UnknownEvent_13`, VA `0063A370`) obtém uma string, testa o comprimento e, nos dois ramos, efetua uma atribuição late-bound de valor booleano (representações `-1` e `0`) a um objeto obtido do receptor do evento. O nome do membro/propriedade de destino não foi resolvido; não atribuir sem TypeLib e identidade do receptor.
-- `cmdOK_Click` (VA `00638040`) contém um ramo condicionado por um campo interno em `arg_8+0x38` e inicializa/recupera um objeto em `arg_8+0x3C`. A rotina prepara atribuições late-bound para os membros nomeados `Cd_Ocor`, `descricao` e `TipoOcor`, com checagem HRESULT em chamadas COM subsequentes. A sequência sugere transferência de valores do formulário para um objeto de dados; não prova a gravação final nem identifica o objeto sem o mapeamento do receptor.
-- Não foi encontrada instrução SQL literal `INSERT`, `UPDATE` ou `DELETE` no escopo textual desta forma. A persistência pode estar encapsulada no objeto delegado; isso permanece hipótese até mapear a interface e seguir o fluxo completo.
-- `txtCodigo` não tem handler textual explícito neste arquivo; isso não significa ausência de validação ou leitura via designer/objeto de dados.
-
-O relatório é um artefato de trabalho fora do repositório, ainda não publicado, porque a decodificação SLTG e a identificação dos contratos COM permanecem pendentes.
-
-
-## Entrada reproduz?vel para decodifica??o CI
-
-O payload SLTG extra?do foi preservado como Base64 ASCII em `decompiler/15_SORTEIO_EXE/03_CONTRATOS/GTMask32-SLTG-RESOURCE-20270101.b64`. O workflow restaura os bytes, valida assinatura, tamanho e SHA-256 e inclui `gtmask32.ocx.sltg` na decodifica??o `winedump-stable`. O arquivo Base64 ? uma c?pia derivada do recurso TypeLib, n?o uma substitui??o do OCX original.
+- Local focused tests: 17/17 passed (`test_vb6_sltg_typelib_audit` and `test_vb6_typelib_inventory`).
+- GitHub Actions run 347: 106/106 passed, including SLTG decode, OLEPRO SLTG ledger and independent MSVBVM60 TypeLib cross-check.
+- The workflow now validates the GTMask32 LIBID, IRowCursor IID, dispatch IID, event IID, coclass CLSID, TypeLib version/LCID, TypeInfo counts and member-count fields.
+- Still open: decode individual SLTG member records to associate member names, DISPIDs, invocation kinds, signatures, parameter types and vtable offsets. Do not assign native offsets `+0x314` or `+0x318` to `_DMask` without proving receiver identity.
+- Keep all local untracked files intact; no OCX activation/registration, binary execution or SQL execution.
