@@ -46,4 +46,4 @@ Isto reforca o crosswalk funcional ja documentado em AUD-924/925/927/928: a cons
 
 `AUD-957-DATAENV-CALLSITE-PROCEDURE-MAP-20270101.csv` contem os 32 callsites com arquivo, VA, linha do listing, header chamador e nome DSX.
 
-Proxima prioridade: aprofundar o fluxo de recordset e argumentos dentro de `AchaJogoRodadaAtual`, depois seguir os cinco procedimentos chamadores restantes e cruzar seus argumentos com os parametros DSX. Para os binders dinamicos `sp_NovaRodada` e `sp_AtuInfoRodada_Config`, usar o mapa receiver-aware AUD-958; nao reutilizar a semantica de slots por offset sem IID.
+AUD-959 aprofundou `AchaJogoRodadaAtual`, identificando os argumentos dos tres comandos DSX e mapeando as interfaces Recordset/Fields/Field. Proxima prioridade: resolver o IID auxiliar `{33AD4ED9-6699-11CF-B70C-00AA0060D393}` e os slots `arg_8+0x310/+0x334`, depois rastrear o chamador `AtuInfoRodada`. Para os binders dinamicos `sp_NovaRodada` e `sp_AtuInfoRodada_Config`, usar o mapa receiver-aware AUD-958; nao reutilizar a semantica de slots por offset sem IID.
