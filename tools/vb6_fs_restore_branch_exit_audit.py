@@ -7,8 +7,8 @@ import re
 import sys
 from pathlib import Path
 
-LINE = re.compile(r"^\\s*([0-9a-fA-F]+):\\s+(?:(?:[0-9a-fA-F]{2}\\s+)+)([a-zA-Z][\\w.]*)\\s*(.*?)\\s*$")
-TARGET = re.compile(r"(?:short\\s+)?(?:0x)?([0-9a-fA-F]+)\\s*$", re.I)
+LINE = re.compile(r"^\s*([0-9a-fA-F]+):\s+(?:(?:[0-9a-fA-F]{2}\s+)+)([a-zA-Z][\w.]*)\s*(.*?)\s*$")
+TARGET = re.compile(r"(?:short\s+)?(?:0x)?([0-9a-fA-F]+)\s*$", re.I)
 BRANCHES = {"jmp", "ja", "jae", "jb", "jbe", "jc", "jcxz", "je", "jecxz", "jg", "jge", "jl", "jle", "jna", "jnae", "jnb", "jnbe", "jnc", "jne", "jng", "jnge", "jnl", "jnle", "jno", "jnp", "jns", "jnz", "jo", "jp", "jpe", "jpo", "js", "jz"}
 
 def parse(source: str):
