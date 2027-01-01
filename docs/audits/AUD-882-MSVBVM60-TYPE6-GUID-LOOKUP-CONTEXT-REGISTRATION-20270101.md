@@ -105,3 +105,17 @@ No objectives 6/7 or DSX command were promoted by this audit. The 23-command pen
 ## 5. Follow-up
 
 Next bounded proof should start at the caller/initializer that supplies the wrapper to `6606DF91`, trace the actual write and provenance of wrapper `+0x10`, then trace the four DWORDs at parser-frame `+0x30` back to the original resource bytes. Keep bundled-runtime addresses separate from the system MSVBVM60 image. Only promote a receiver after the original process/object identity is established.
+
+
+## 6. Additional provenance closure: context pointer `[EBX+0x10]`
+
+A follow-up readback traced the context field one level farther upstream:
+
+- The factory at `6606DAF0` dispatches on its second argument. The selector-7 arm at `6606DB21` allocates a `0x34`-byte wrapper and calls `6606DD7E` with the factory's first argument.
+- `6606DD7E` forwards that first argument to `6606DF64`.
+- `6606DF64` executes `mov [ESI+0x10], EAX`, where EAX is the forwarded constructor argument. Therefore wrapper `+0x10` is not an arbitrary uninitialized field: it is the first argument supplied to the selector-7 factory.
+- The selector-7 wrapper installs vtable `0x66029B40`; the pointer cell at `0x66029B40+0x30` is `0x6606DF91`. The object field `+0x24=7` is set by the factory after construction.
+- The method `6606DF91` separately dispatches its input record using `([EBP+0x28] & 0x0F)`; index 6 selects `6606E054`. Thus **factory object selector 7** and **method record selector 6** are different values and must not be conflated.
+- In the caller at `6601F8E6–6601F8EC`, the arguments are pushed in reverse order: the factory receives the caller's `[EBP+0x0C]` as its first argument (the value ultimately copied into wrapper `+0x10`) and `[EBP+0x08]` as its second argument (the selector).
+
+This closes the local field provenance from the selector-7 factory argument into the context used by the type-6 lookup/registration path. It still does **not** identify the caller's `[EBP+0x0C]` as the original Sorteio DataEnvironment instance or prove that the original application reaches this branch. The next trace point is the caller-side definition and origin of that argument before `6601F8E6`.
