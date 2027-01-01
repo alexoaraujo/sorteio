@@ -39,3 +39,7 @@ Resolver o getter `+0x39C` ou seu mecanismo de dispatch no runtime VB6 e demonst
 - `D:\Ghidra_Loto\_analysis_sql_serialization_20261223\decompiler\02_CODIGO_RECUPERADO\COM\ctrlCartela15.typelib.md`.
 - `docs/audits/AUD-891-DESIGNER-RECONCILIATION-20270101.md`.
 - `docs/audits/AUD-896-RECEIVER-CORRECTION-BILHETE-20270101.md`.
+
+### Atualizacao pela AUD-898 — indice ControlInfo
+
+A AUD-898 acrescenta uma correlacao estrutural: o registro ControlInfo de `Bilhete` em `004156E0` tem `control_id=41`, `raw_0c=00030029`, e o gerador do inventario calcula o slot candidato `0x2F8 + 4*41 = 0x39C`. As duas chamadas que usam `[Me+0x39C]` correspondem unicamente a esse registro. O gerador deixa explicito que o slot e candidato calculado e que o receiver real do getter nao foi provado; portanto, a conclusao agora e forte identificacao estrutural por indice de controle, nao prova absoluta do ponteiro em runtime. Ver `AUD-898-OBJECTINFO-CONTROL-GETTER-SLOT-CORRELATION-20270101.md` e CSV.
