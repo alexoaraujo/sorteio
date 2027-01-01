@@ -1,0 +1,35 @@
+record,data_environment_name,kind,command_text_or_call
+1,sp_NovaRodada,stored_procedure,"dbo.sp_NovaRodada{? = CALL dbo.sp_NovaRodada( ?, ?) }"
+2,sp_BolaSorteada,stored_procedure,"dbo.sp_BolaSorteada{? = CALL dbo.sp_BolaSorteada( ?, ?, ?) }"
+3,qryNRodadaAtual,query,"Select Top 1 ID_Rodada, Cd_Rodada, TipoRodada, StatusRodada, Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda  From Rodadas Order By ID_Rodada Desc"
+4,qryVerBolaSorteada,query,Select BolaSorteada From BolasRodada Where  ID_Rodada = ? and BolaSorteada = ? and Fl_Cancelada = 0
+5,qryCartelasRodada,query,"Select Min(Cd_Cartela) as CartelaInicial, Max(Cd_Cartela) as CartelaFinal,Count(*) as QtCartelas,  Count(Distinct Cd_Jogador) as QtJogadores From Cartelas Where Cd_Jogador is not null "
+6,qryJogadoresBaterLinha,query,Select Count (Distinct Cd_Jogador) as QtJogadoresLinha From Cartelas Where Qt_Bolaslinha1 = 4 or Qt_Bolaslinha2 = 4 or Qt_Bolaslinha3 = 4
+7,qryJogadoresBaterBingo,query,Select Count (Distinct Cd_Jogador) QtJogadoresBingo From Cartelas Where (Qt_Bolaslinha1 + Qt_Bolaslinha2 + Qt_Bolaslinha3) = 14
+8,sp_IniciarVenda,stored_procedure,dbo.sp_IniciaVenda{ CALL dbo.sp_IniciaVenda }
+9,qryBuscaConfigRodada,query,Select * From Rodadas Where ID_Rodada = ? 
+10,qryAtuConfigRodadRES,query,"Update Rodadas Set Vl_Cartela = ?, Vl_Serie = ?, Vl_Linha = ?, Vl_Bingo = ?, Vl_Acumulado = ?, Vl_SuperBingo = ?, Qt_BolaMaxima = ? , TipoSerie = ? , Qt_CartJogador = ?  Where ID_Rodada = ? "
+11,qryAtuStatusRodada,query,"Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?"
+12,qryVerStatusRodada,query,Select StatusRodada From Rodadas Where ID_Rodada = ?
+13,qryCadConfigGeralPreVenda,query,Select * From PreVenda_Config    
+14,qryCadConfigGeralRodada,query,Select * From Rodada_Config
+15,qryBuscaVlConfigRodadaGeral,query,Select * From Rodada_Config
+16,qryCadTipoJogada,query,Select * From CadJogada
+17,qryCadJogoRodadaAtual,query,Select * From Rodada_Jogadas Where ID_Rodada = ?
+18,qryBuscaJogoRodada,query,"Select Rodada_Jogadas.ID_Rodada,Rodada_Jogadas.Cd_Jogada,CadJogada.Descricao,Rodada_Jogadas.Ordem From Rodada_Jogadas left Join CadJogada ON Rodada_Jogadas.Cd_Jogada = CadJogada.Cd_Jogada Where Rodada_Jogadas.ID_Rodada = ?  and Rodada_Jogadas.Fl_Jogou = 0 Order By Rodada_Jogadas.Ordem"
+19,qryBuscaCadJogada,query,Select * From CadJogada Where Cd_Jogada = ?
+20,qryInserirGanhadorRodada,query,"Insert Into GanhadoresRodada (ID_Rodada, Cd_Jogada, Cd_Jogador, Cd_Cartela) VALUES (?,?,?,?)"
+21,qryAtuConfigGeralPreVenda,query,"Update PreVenda_Config  Set Vl_Cartela = ?, Vl_Serie = ?, Vl_Linha = ?, Vl_Bingo = ?, Vl_Acumulado = ?, Vl_SuperBingo = ?, Qt_BolaMaxima = ? , TipoSerie = ? ,Qt_CartJogador = ?"
+22,qryAtuConfigGeralRodada,query,"Update Rodada_Config  Set Vl_Cartela = ?, Vl_Serie = ?, Vl_Linha = ?, Vl_Bingo = ?, Vl_Acumulado = ?, Vl_SuperBingo = ?, Qt_BolaMaxima = ? , TipoSerie = ? , Qt_CartJogador = ?, Fl_ValorPremioFixo = ?, TipoRodada = ?"
+23,qryAtuJogoRodadaAtual,query,Update Rodada_Jogadas Set Fl_Jogou = -1 Where ID_Rodada = ? and Cd_Jogada = ?
+24,sp_ProvaveisCartelas_OLD,stored_procedure,"dbo.sp_Provaveis{? = CALL dbo.sp_Provaveis( ?, ?) }"
+25,qrySeleJogadorPreVenda,query,"Select Cd_Jogador, Qt_Cartela From PreVenda Where Cd_Prevenda = 0"
+26,sp_VenderCartelasPreVenda,stored_procedure,"dbo.sp_CompraCartelas{? = CALL dbo.sp_CompraCartelas( ?, ?) }"
+27,qryExcluirJogadorPreVenda,query,Delete From PreVenda Where Cd_PreVenda = 0
+28,qryAchaVlArrecRodada,query,Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada From Rodadas Where Id_Rodada = ?
+29,qryBuscaValoresRodada,query,"Select Qt_BolaMaxima, Vl_Cartela, Vl_Linha, Vl_Bingo, Vl_Acumulado, Vl_SuperBingo, TipoSerie From Rodadas Where Id_Rodada = ?"
+30,qrySeleTodasCartelas,query,Select * From Cartelas
+31,qryAtuConfigRodada,query,"Update Rodadas Set Vl_Cartela = ?, Vl_Serie = ?, Vl_Linha = ?, Vl_Bingo = ?, Vl_Acumulado = ?, Vl_SuperBingo = ?, Qt_BolaMaxima = ? , TipoSerie = ? , Qt_CartJogador = ?, Fl_ValorPremioFixo = ?, TipoRodada = ?, Dt_IniSorteio = ?  Where ID_Rodada = ?"
+32,sp_Chat,stored_procedure,dbo.sp_Chat{? = CALL dbo.sp_Chat( ?) }
+33,sp_AtuInfoRodada_Config,stored_procedure,dbo.sp_AtuInfoRodada_Config{? = CALL dbo.sp_AtuInfoRodada_Config( ?) }
+34,sp_AtuConfigRodadaEmVenda,stored_procedure,dbo.sp_AtuConfigRodadaEmVenda{? = CALL dbo.sp_AtuConfigRodadaEmVenda }
