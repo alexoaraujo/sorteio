@@ -543,3 +543,8 @@ A TypeLib SLTG de `gtdate32.ocx` foi decodificada com `winedump-stable` no workf
 ## AUD-940 - candidato sem?ntico Enabled para 0x8001000D (2027-01-01)
 
 Os 54 callsites do selector foram associados ao tipo Variant usado por `__vbaLateIdSt`: 36 `VT_BOOL` (0x000B) e 18 `VT_BYREF|VT_BOOL` (0x400B). As seis fam?lias de controles (SSCommand, SSOleDBCombo, TDBDate, TDBTime, TDBNumber e TDBGrid) exp?em `Enabled`; as interfaces mapeadas usam DISPID `0xFFFFFDFE` (-514), inclusive `ISSBase.Enabled`. O procedimento `Proc_10_17_49E0A0` (alias candidato `Habilitar`) aplica o mesmo argumento Boolean a 22 controles, com quatro invers?es `NOT arg_C` e 18 usos ByRef. `Enabled` passa a ser o candidato sem?ntico mais forte, mas n?o confirmado: `0x8001000D` continua sendo argumento do form accessor, e a tradu??o interna para o DISPID -514 n?o foi demonstrada. Ver AUD-940; manter o selector e o estado n?o resolvido nos ledgers.
+
+
+### AUD-940 - valida??o automatizada e CI (2027-01-01)
+
+O novo validador `tools/vb6_form_accessor_selector_audit.py` foi integrado ao workflow; 3 testes focados e a su?te completa `tools/tests` (179 testes) passaram. GitHub Actions run `53203160683` (run #361) concluiu `success`; o passo AUD-940 confirmou 54 callsites, 36 `VT_BOOL`, 18 `VT_BYREF|VT_BOOL` e seis interfaces `Enabled`, sobre 1.918 + 5.522 linhas de invent?rio TypeLib. Artefato `18426362597` preserva o relat?rio JSON. O resultado permanece `Enabled` como candidato forte, n?o confirmado.

@@ -56,3 +56,17 @@ Update the interpretation of `0x8001000D` from an undifferentiated unknown to **
 - AUD-912 54-row selector inventory and native listings `frmProgramacao.frm`, `frmSorteioRandomico.frm`.
 - `AUD-728-ACCESSOR-CALLSITES-306.csv` and `AUD-726-FORM-METHODLINKS-VA-122.csv` (`0049E0A0`, alias candidate `Habilitar`).
 - Bytes-only TypeLib inventory in `build/typelib-selector-8001000d/typelib-members.csv` and `typelib-inventory.json`; the corresponding binary hashes are recorded in AUD-939.
+
+
+## Automated validation and CI result
+
+The evidence is now guarded by `tools/vb6_form_accessor_selector_audit.py` and `tools/tests/test_vb6_form_accessor_selector_audit.py`. The validator checks the 54 selector rows, the 36/18 Boolean Variant split, the six designer-type counts, absence of `0x8001000D` as a direct TypeLib DISPID, and the six `Enabled` TypeLib mappings.
+
+- Focused regression tests: 3 passed.
+- Complete `tools/tests` suite: **179 passed**, 0 failures.
+- GitHub Actions workflow `VB6 TypeLib parser validation`: run **53203160683** / run number **361**, conclusion **success**.
+- The workflow's AUD-940 validation step passed and reported 54 selector calls, 36 `VT_BOOL`, 18 `VT_BYREF|VT_BOOL`, and six `Enabled` interfaces.
+- The same run's TypeLib corpus comprised 1,918 rows from the focused inventory plus 5,522 rows from the broader COM scan.
+- Reproducibility artifact: `vb6-typelib-inventory-53203160683-1.zip`, artifact ID `18426362597`, SHA-256 `3bdcc8c2cdb0707c7fa7e16a475ad04de35004859138f42c294d35ca42905501`. It contains `vb6-native-source-evidence/AUD-940-ENABLED-SEMANTIC-CANDIDATE.json` with the machine-readable result.
+
+The successful validator preserves the correct conclusion `ENABLED_STRONG_CANDIDATE_NOT_CONFIRMED`; CI validates the evidence corpus and does not upgrade the semantic hypothesis to a confirmed source-level member mapping.
