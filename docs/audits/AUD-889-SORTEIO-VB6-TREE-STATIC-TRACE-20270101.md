@@ -181,3 +181,12 @@ Essas razoes medem cobertura dos artefatos decompilados/designer comparados, nao
 ## 15. Matriz por procedimento de frmSorteioRandomico
 
 O CSV `docs/audits/AUD-889-FRMSORTEIORANDOMICO-PROCEDURE-COVERAGE.csv` registra os 49 procedimentos do candidato completo, VA de entrada, quantidade de instrucoes no candidato/local, instrucoes ausentes, primeiro/ultimo VA ausente e status. Resultado: oito procedimentos completos, um parcial (`Form_Load`) e 40 ausentes. Total: 40.998 instrucoes no candidato, 5.141 no arquivo local e 35.857 ausentes; todas as 5.141 sequencias de bytes locais coincidem com o candidato/PE, sem extras nem divergencias. O CSV permite retomar a reconstrucao por procedimento sem recalcular a cobertura.
+## 16. Crosswalk com AUD-726 e AUD-728 por procedimento
+
+A tabela `AUD-726-FORM-METHODLINKS-VA-122.csv` contém 55 entradas para `frmSorteioRandomico`: 49 `native_jmp` e seis thunks de campo (três `GetMem2` e três `PutMem2`). Os 49 `target_va` nativos coincidem, um a um, com as 49 entradas de procedimento do candidato completo; todos têm `target_entry_match=SIM` e `basis=anchored_base`.
+
+A correspondência de nome é diferente da correspondência de VA: nove linhas têm `name_match_status=EXATO` e 40 têm `DIVERGENTE`. Os nomes `manifest_name` divergentes (por exemplo, `CancelarRodada`, `IniciaRodada`, `LimpaTela`, `SortearBola`, `FinalizarRodada`, `CalcValoresPadraoComIR`) são aliases/candidatos de MethodLinks associados a entradas de procedimento confirmadas por VA, mas não devem substituir os nomes `Proc_15_*` ou `UnknownEvent_*` sem validação adicional. A matriz CSV foi ampliada com `methodlink_manifest_name`, status de nome, base, validação de entrada e accessors por procedimento.
+
+AUD-728 acrescenta 193 callsites de accessor em `frmSorteioRandomico), distribuídos por 27 procedimentos. O CSV atualizado contém a contagem e os nomes/tipos candidatos de controles por procedimento. Entre os procedimentos ausentes com mais referências estão `Proc_15_21_4BCDF0` (manifest candidate `LimpaTela`, 27 accessors), `Proc_15_19_4BA3C0` (`IniciaRodada`, 25), `Proc_15_38_4D0750` (`SortearBola`, 18), `Proc_15_40_4D1D50` (`FinalizarRodada`, 14) e `Proc_15_18_4B0730` (`CancelarRodada`, 11). Esses candidatos oferecem uma ordem de prioridade para rastreamento, não uma renomeação aprovada.
+
+A correspondência de VA é forte e completa; a correspondência de nome permanece explicitamente divergente em 40/49. Os seis thunks de campo não são procedimentos e permanecem fora da matriz de corpos.
