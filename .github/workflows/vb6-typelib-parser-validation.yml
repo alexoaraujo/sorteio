@@ -99,6 +99,7 @@ on:
       - 'tools/tests/test_vb6_native_frame_stack_cross_audit.py'
       - 'docs/audits/AUD-868-NATIVE-FRAME-STACK-CROSS-AUDIT-20270101.md'
       - 'docs/audits/AUD-869-APEX-TYPELIB-RODADA-CONFIG-20270101.md'
+      - 'docs/audits/AUD-870-RECONCILIACAO-PROJETOS-VB6-LOCAIS-20270101.md'
       - 'tools/vb6_ebp_frame_epilogue_audit.py'
       - 'tools/tests/test_vb6_ebp_frame_epilogue_audit.py'
       - 'docs/audits/AUD-862-EBP-FRAME-EPILOGUE-INVENTORY-20270101.md'
