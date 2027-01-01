@@ -61,6 +61,7 @@ on:
       - 'tools/vb6_statement_evidence.py'
       - 'tools/vb6_object_control_event_map.py'
       - 'tools/vb6_pseudocode_native_cfg_crosscheck.py'
+      - 'tools/vb6_source_reconstruction_readiness.py'
       - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
       - 'Sorteio/tidate6.ocx'
@@ -99,6 +100,7 @@ jobs:
           python -m py_compile tools/vb6_statement_evidence.py
           python -m py_compile tools/vb6_object_control_event_map.py
           python -m py_compile tools/vb6_pseudocode_native_cfg_crosscheck.py
+          python -m py_compile tools/vb6_source_reconstruction_readiness.py
           python -m py_compile tools/vb6_pe_import_inventory.py
           python -m py_compile tools/vb6_pe_export_inventory.py
           python -m py_compile tools/vb6_runtime_helper_abi_audit.py
@@ -745,6 +747,22 @@ jobs:
           print("AUD-835 CFG summary:", report["summary"], "helpers:", helper_counts)
           PY
 
+      - name: Generate AUD-844 VB6 source reconstruction readiness triage
+        run: |
+          set -euo pipefail
+          python tools/vb6_source_reconstruction_readiness.py \
+            --listing-json "$RUNNER_TEMP/vb6-listing/listing.json" \
+            --profiles-csv "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-837-SIX-PROCEDURE-CONTRACT-PROFILES-20261231.csv" \
+            --out-dir "$RUNNER_TEMP/vb6-source-reconstruction-readiness"
+          python - "$RUNNER_TEMP/vb6-source-reconstruction-readiness/AUD-844-SOURCE-RECONSTRUCTION-READINESS.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["procedure_count"] == 142, report
+          assert report["priority_profile_count"] == 6, report
+          assert all(row["compilable_source_status"] == "NOT_ASSESSED" for row in report["rows"])
+          print("AUD-844 source triage:", report["tier_counts"])
+          PY
+
       - name: Cross-check AUD-840 pseudocode against AUD-835 native CFG
         run: |
           set -euo pipefail
@@ -1080,5 +1098,6 @@ jobs:
             ${{ runner.temp }}/vb6-statement-evidence/
             ${{ runner.temp }}/vb6-object-control-event-map/
             ${{ runner.temp }}/vb6-cross-layer-validation/
+            ${{ runner.temp }}/vb6-source-reconstruction-readiness/
           if-no-files-found: warn
           retention-days: 30
