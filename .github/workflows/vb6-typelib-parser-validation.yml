@@ -455,6 +455,22 @@ jobs:
           print("AUD-839 generated six traceable pseudocode dossiers; no canonical VB6 claim")
           PY
 
+      - name: Generate AUD-840 structural pseudocode decomposition
+        run: |
+          set -euo pipefail
+          python tools/vb6_procedure_decomposition.py \
+            --listing-json "$RUNNER_TEMP/vb6-listing/listing.json" \
+            --profiles-csv "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-837-SIX-PROCEDURE-CONTRACT-PROFILES-20261231.csv" \
+            --out-dir "$RUNNER_TEMP/vb6-procedure-decomposition"
+          python - "$RUNNER_TEMP/vb6-procedure-decomposition/AUD-840-PROCEDURE-STRUCTURAL-DECOMPOSITION.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["procedure_count"] == 6, report
+          assert all(row["procedure_block_count"] > 0 for row in report["rows"])
+          assert all(row["reconstruction_status"] == "STRUCTURAL_PSEUDOCODE_DECOMPOSITION_NOT_CANONICAL_VB6" for row in report["rows"])
+          print("AUD-840 decomposed", sum(row["procedure_block_count"] for row in report["rows"]), "lexical blocks across six procedures")
+          PY
+
       - name: Map vtable 0x38C candidates to VB6 procedures
         run: |
           set -euo pipefail
@@ -1003,5 +1019,6 @@ jobs:
             ${{ runner.temp }}/vb6-listing/
             ${{ runner.temp }}/vb6-object-inventory/
             ${{ runner.temp }}/vb6-procedure-dossiers/
+            ${{ runner.temp }}/vb6-procedure-decomposition/
           if-no-files-found: warn
           retention-days: 30
