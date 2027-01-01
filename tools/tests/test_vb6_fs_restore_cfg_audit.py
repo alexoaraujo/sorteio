@@ -23,8 +23,9 @@ class FsRestoreCfgTests(unittest.TestCase):
         source = """401000: 85 c0 test eax,eax
 401002: 75 06 jne 0x40100a
 401004: 64 89 0d 00 00 00 00 mov DWORD PTR fs:0x0,ecx
-40100b: c3 ret
 40100a: c3 ret
+40100b: 90 nop
+40100c: c3 ret
 """
         report = audit(source, 0x401000, 0x401020, 0x401004)
         self.assertFalse(report["all_reachable_returns_restore"])
