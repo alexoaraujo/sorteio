@@ -71,7 +71,7 @@ def build(pseudocode,native,profiles):
             "native_edges_confirmed":sum(x["native_edge_confirmed_count"] for x in results),
             "native_edges_unmapped":sum(x["native_edge_unmapped_count"] for x in results),
             "native_edges_divergent":sum(x["native_edge_divergent_count"] for x in results)},
-        "procedures":results,"policy":["Address equality and CFG successor membership are static corroboration only.",
+        "procedures":results,"policy":["Address-to-native-block interval mapping and CFG successor membership are static corroboration only.",
         "UNMAPPED_LABEL and NO_MATCHING_NATIVE_EDGE are retained as discrepancies, not repaired.",
         "Pseudocode labels and native basic blocks are different abstractions; no semantic equivalence is claimed."]}
 
