@@ -12,8 +12,8 @@ Correlacionar os labels loc_ e as arestas lexicais de AUD-840 com os endereços 
 
 - A associação de cada procedimento usa listing_file do perfil AUD-837.
 - Cada label de pseudocódigo é comparado por VA com o start dos blocos nativos.
-- Cada aresta lexical é comparada com a lista de sucessores do bloco nativo correspondente.
-- Correspondências, labels sem bloco nativo e arestas divergentes são contabilizados separadamente.
+- Somente arestas explícitas GoTo/conditional-taken são comparadas com os sucessores nativos. Arestas sequenciais/fallthrough não são comparadas porque o decompilador pode dividir pseudocódigo dentro de um mesmo bloco nativo.
+- Correspondências por intervalo, labels sem bloco nativo, arestas explícitas divergentes e fallthroughs não comparados são contabilizados separadamente.
 
 ## Interpretação
 
