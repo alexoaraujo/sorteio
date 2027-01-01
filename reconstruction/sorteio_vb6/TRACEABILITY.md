@@ -533,3 +533,8 @@ A DSX serializada cont?m `qryBuscaJogoRodada` (`0x4D6`/recordset `0x583`) com `F
 ## AUD-939 - amplia??o da busca TypeLib para 0x8001000D (2027-01-01)
 
 Busca bytes-only em 9 TypeLibs MSFT (421 TypeInfos, 1.778 fun??es, 2.127 vari?veis) n?o encontrou DISPID exato `0x8001000D`. `ISSBase.Enabled` e `_DSSDBCombo.Enabled` s?o `0xFFFFFDFE` (-514); `_DSSDBCombo.Text` ? `0xFFFFFDFB` (-517). `gtdate32.ocx` cont?m TypeLib SLTG ainda n?o decodificada e foi preservada como pend?ncia. O selector continua sem propriedade nomeada; ver AUD-939.
+
+
+### AUD-939 - fechamento da lacuna SLTG gtdate32 (CI run 53202241212)
+
+A TypeLib SLTG de `gtdate32.ocx` foi decodificada com `winedump-stable` no workflow `VB6 TypeLib parser validation`, conclus?o `success`: 39 TypeInfos, exit code 0, stderr vazio. Os 89 registros textuais `memid` n?o cont?m `0x8001000D`; a busca no payload pelos bytes DWORD little-endian `0D 00 01 80` tamb?m retornou zero ocorr?ncias. O recurso extra?do e o dump completo est?o no artifact `18425783060` (SHA-256 `debcd9de4ac67d77684638cef83ed2691b98e9c38f88a017b0e7fcf598e12b18`). A pend?ncia SLTG da primeira vers?o da AUD-939 foi encerrada para esta verifica??o; a sem?ntica interna do form-accessor selector continua n?o identificada.

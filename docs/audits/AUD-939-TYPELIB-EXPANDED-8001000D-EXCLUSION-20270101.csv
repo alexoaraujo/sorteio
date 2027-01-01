@@ -8,4 +8,4 @@ tidate6.ocx,50,916d58eb77db1b587431fb49f92b97311ddf8b73a3ccd3ea7ae91ea002ce7ecd,
 tinumb6.ocx,40,1ffff220dc8924e2c79de70cda16fed222ed9bdfc4318707c13e50172960e69d,MSFT parsed
 titime6.ocx,41,fc028bab1beb7ec67146b54fafb8ebec3d23c4df8fd5f858e9ec3ae5d8ffdf5e,MSFT parsed
 todg6.ocx,93,0e98d7aa3e01e3a8fe4958a656d49b0e267417510972f690e898aab192909cf9,MSFT parsed
-gtdate32.ocx,,0fed8a9377507bfc429fe0d2f781df3293f16d5097fb3d1b33306522b3439560,SLTG unsupported; resource preserved
+gtdate32.ocx,,0fed8a9377507bfc429fe0d2f781df3293f16d5097fb3d1b33306522b3439560,SLTG decoded by winedump-stable in CI run 53202241212; 39 TypeInfos; no 0x8001000D bytes/memid
