@@ -20,3 +20,20 @@ O último procedimento listado não possui limite superior derivável do listing
 - O intervalo é uma heurística estrutural baseada em endereços consecutivos, não um CFG completo.
 - Decodificação linear de .text pode incluir dados embutidos.
 - Nenhuma identidade de método/interface é inferida.
+
+
+## Resultado validado — execução GitHub Actions #255
+
+A execução integral do workflow terminou com `success`:
+https://github.com/alexoaraujo/sorteio/actions/runs/53069544073
+
+- Instruções decodificadas no segmento `.text`: 284.596.
+- Callsites nativos encontrados com deslocamento `0x2B8`: 1.
+- Callsite: `004DA9A3`, operando `call DWORD PTR [edx+0x2b8]`.
+- Procedimentos no listing: 142.
+- Associação por intervalo: `004DA960` até `004DA9F0`, objeto `frmVBGuard`, rótulo `Sub cmdImprimir_Click()`.
+- Associações válidas: 1 de 1; associações ambíguas ou sem procedimento anterior: 0.
+
+A associação do endereço `004DA9A3` ao intervalo de `cmdImprimir_Click` é consistente com o listing e com a faixa nativa analisada. Isso fortalece a localização da chamada dentro do procedimento, mas **não comprova que o membro chamado seja PrintForm**. O nome da interface, membro, assinatura e contrato continuam não resolvidos.
+
+O inventário e a correlação foram inspecionados nos artefatos publicados pela execução #255. O resultado não extrapola o segmento `.text` e o listing disponíveis no commit validado.
