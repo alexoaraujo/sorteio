@@ -48,7 +48,8 @@ class SltgTypelibAuditTests(unittest.TestCase):
             self.assertEqual(report["total_offset_0x38c_matches"], 1)
             self.assertEqual(report["offset_0x38c_matches"][0]["vtblpos_hex"], "0x38C")
             self.assertEqual(report["inputs"][0]["max_vtable_offset_hex"], "0x40")
-            records = list(csv.DictReader((output / "sltg-vtblpos-records.csv").open(newline="", encoding="utf-8")))
+            with (output / "sltg-vtblpos-records.csv").open(newline="", encoding="utf-8") as stream:
+                records = list(csv.DictReader(stream))
             self.assertEqual(len(records), 2)
             self.assertEqual(records[0]["vtblpos_hex"], "0x38C")
             self.assertEqual(records[0]["typeinfo_index"], "0")
