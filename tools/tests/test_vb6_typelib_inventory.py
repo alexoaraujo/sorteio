@@ -135,6 +135,20 @@ class TypeLibInventoryTests(unittest.TestCase):
         self.assertEqual(ti["members"],[])
         self.assertEqual(ti["variables"],[])
 
+    def test_library_guid_sentinel_is_classified_separately(self):
+        data=bytearray(build_msft_typeinfo_with_function_and_variable())
+        data[0x200+0x18:0x200+0x1a]=(0xFFFF).to_bytes(2,"little")
+        data[0x200+0x1a:0x200+0x1c]=(0xFFFF).to_bytes(2,"little")
+        data[0x200+0x2c:0x200+0x30]=(0).to_bytes(4,"little",signed=True)
+        data[0x200+0x30:0x200+0x34]=(0xFFFFFFFF).to_bytes(4,"little")
+        data[0x200+0x34:0x200+0x38]=(-1).to_bytes(4,"little",signed=True)
+        result=parse_msft(bytes(data))
+        ti=result["typeinfos"][0]
+        self.assertEqual(ti["record_kind"],"library_guid_sentinel")
+        self.assertEqual(ti["iid"],result["library_guid"])
+        self.assertIsNone(ti["name"])
+        self.assertEqual(ti["parse_error"],"library GUID sentinel entry")
+
     def test_implausible_member_counts_are_flagged_without_parsing(self):
         data=bytearray(build_msft_typeinfo_with_function_and_variable())
         data[0x200+0x18:0x200+0x1a]=(0xFFFF).to_bytes(2,"little")

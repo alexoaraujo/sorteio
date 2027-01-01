@@ -1146,16 +1146,21 @@ jobs:
           assert len(parsed_by_container) == 16, parsed_by_container.keys()
           unsupported_msft = report.get("unsupported_msft_resources", [])
           assert unsupported_msft == [], unsupported_msft
+          sentinel_expectations = {
+              "MSDERUN.DLL": "3d5c6bf0-69a3-11d0-b393-00a0c9055d8e",
+              "MSVBVM60.DLL#MSFT-1": "ea544a21-c82d-11d1-a3e4-00a0c90aea82",
+              "scrrun.dll": "420b2830-e718-11cf-893d-00a0c9054228",
+          }
+          for binary_name, libid in sentinel_expectations.items():
+              item = next(x for x in parsed if x["binary_name"] == binary_name)
+              assert item["typelib"]["library_guid"] == libid
+              sentinels = [x for x in item["typelib"]["typeinfos"] if x.get("record_kind") == "library_guid_sentinel"]
+              assert len(sentinels) == 1 and sentinels[0]["iid"] == libid, sentinels
+              assert sentinels[0]["function_count_declared"] == 65535 and sentinels[0]["variable_count_declared"] == 65535
+              assert all(x["function_count_declared"] == x["function_count_parsed"] and x["variable_count_declared"] == x["variable_count_parsed"] for x in item["typelib"]["typeinfos"] if x.get("record_kind") != "library_guid_sentinel")
           msvbvm_resources = [item for item in parsed if item["container_name"] == "MSVBVM60.DLL"]
           assert len(msvbvm_resources) == 2, [item["binary_name"] for item in msvbvm_resources]
-          msvbvm_legacy = next(item for item in msvbvm_resources if item["binary_name"].endswith("#MSFT-1"))
           msvbvm_runtime = next(item for item in msvbvm_resources if item["binary_name"].endswith("#MSFT-2"))
-          legacy_errors = [item for item in msvbvm_legacy["typelib"]["typeinfos"] if item.get("parse_error")]
-          assert msvbvm_legacy["typelib"]["library_guid"] == "ea544a21-c82d-11d1-a3e4-00a0c90aea82"
-          assert len(legacy_errors) == 1 and legacy_errors[0]["index"] == 0, legacy_errors
-          assert legacy_errors[0]["function_count_declared"] == 65535
-          assert legacy_errors[0]["variable_count_declared"] == 65535
-          assert all(item["function_count_declared"] == item["function_count_parsed"] and item["variable_count_declared"] == item["variable_count_parsed"] for item in msvbvm_legacy["typelib"]["typeinfos"] if not item.get("parse_error"))
           runtime_typeinfos = msvbvm_runtime["typelib"]["typeinfos"]
           assert msvbvm_runtime["typelib"]["library_guid"] == "000204ef-0000-0000-c000-000000000046"
           assert len(runtime_typeinfos) == 29
@@ -1248,7 +1253,7 @@ jobs:
           print("COM candidate SHA-256 manifest matches all", len(committed), "repository binaries")
           PY
 
-      - name: Decode extracted SLTG TypeLib resources with winedump (static)
+      - name: Decode SLTG and cross-check parsed MSFT TypeLib resources with winedump (static)
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -1256,7 +1261,20 @@ jobs:
           command -v winedump-stable
           dpkg-query -W wine64-tools
           sltg_dir="$RUNNER_TEMP/typelib-com-scan/sltg-resources"
-          msft_dir="$RUNNER_TEMP/typelib-com-scan/unsupported-msft-resources"
+          msft_dir="$RUNNER_TEMP/typelib-com-scan/msft-validation-resources"
+          mkdir -p "$msft_dir"
+          python - "$msft_dir" <<'PY'
+          import pathlib, sys
+          from tools.vb6_typelib_inventory import extract_typelib_resources
+          raw = pathlib.Path("Sorteio/MSVBVM60.DLL").read_bytes()
+          msft_resources, _, _ = extract_typelib_resources(raw)
+          assert len(msft_resources) == 2
+          payload, resource_path, file_offset, size = msft_resources[1]
+          assert payload.startswith(b"MSFT") and size == len(payload)
+          target = pathlib.Path(sys.argv[1]) / "MSVBVM60.DLL-MSFT-2.msft"
+          target.write_bytes(payload)
+          print("Extracted parser-supported MSVBVM60 MSFT resource for independent winedump cross-check:", len(payload), "bytes")
+          PY
           typelib_count=$(find "$sltg_dir" "$msft_dir" -type f \( -name '*.sltg' -o -name '*.msft' \) | wc -l)
           if [ "$typelib_count" -eq 0 ]; then
             echo "No unsupported TypeLib resources extracted."

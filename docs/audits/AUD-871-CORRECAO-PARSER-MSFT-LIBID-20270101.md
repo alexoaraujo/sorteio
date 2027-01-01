@@ -13,8 +13,8 @@ A mesma função agora retorna `library_guid`, extraído da primeira entrada da 
 
 ## 3. Testes
 `python -B -m unittest tools.tests.test_vb6_typelib_inventory -v`:
-- 15 testes executados.
-- 15 aprovados.
+- 16 testes executados.
+- 16 aprovados.
 - Inclui regressão para TypeInfo vazio com ponteiro sentinela e validação de LIBID separado do IID.
 
 ## 4. TypeLibs MSFT recuperadas
@@ -53,15 +53,19 @@ A coincidência LIBID/VBP resolve a identidade da TypeLib; não significa que o 
 
 ## 6. Varredura de todos os binarios do repositorio
 
-A varredura do workflow GitHub, reproduzida localmente nos 31 candidatos PE/OCX/DLL passou a encontrar 17 recursos MSFT em 16 containers, 15 binarios sem recurso TypeLib e dois recursos SLTG. Nenhum recurso MSFT permaneceu em `unsupported_msft_resources`. A segunda TypeLib de `MSVBVM60.DLL` foi agora decodificada: LIBID `000204EF-0000-0000-C000-000000000046`, 29 TypeInfos, 243 funcoes e 128 variaveis, sem divergencias de contagem.
+A varredura do workflow GitHub, reproduzida localmente nos 31 candidatos PE/OCX/DLL, encontrou 17 recursos MSFT em 16 containers, 15 candidatos sem recurso TypeLib e dois recursos SLTG. Nenhum recurso MSFT permaneceu em `unsupported_msft_resources`.
 
-A primeira TypeLib de `MSVBVM60.DLL` (LIBID `EA544A21-C82D-11D1-A3E4-00A0C90AEA82`) contem um TypeInfo inicial com contagens declaradas `65535/65535`, claramente implausiveis. O parser agora preserva esse TypeInfo com `parse_error` explicito, em vez de o tratar como uma estrutura normal. Os outros 95 TypeInfos dessa biblioteca permanecem parseados; nao se afirma recuperacao integral dessa TypeLib. O workflow valida explicitamente este estado: segundo recurso integral, primeiro recurso com um unico TypeInfo invalido, sem recursos MSFT ignorados.
+Tres bibliotecas contem uma entrada sentinela na tabela de TypeInfos: `MSDERUN.DLL` (LIBID `3D5C6BF0-69A3-11D0-B393-00A0C9055D8E`, 7 entradas), `MSVBVM60.DLL#MSFT-1` (LIBID `EA544A21-C82D-11D1-A3E4-00A0C90AEA82`, 96 entradas) e `scrrun.dll` (LIBID `420B2830-E718-11CF-893D-00A0C9054228`, 32 entradas). Em cada caso, a primeira entrada nao tem nome, seu IID e igual ao LIBID, flags `0xFFFFFFFF` e contagens declaradas `65535/65535`. O parser agora a classifica como `record_kind=library_guid_sentinel` com `parse_error` explicito, sem tentar decodificar membros. As outras entradas dessas bibliotecas apresentam contagens declaradas/parseadas coincidentes: 6, 95 e 31 TypeInfos, respectivamente.
+
+A segunda TypeLib de `MSVBVM60.DLL` (LIBID `000204EF-0000-0000-C000-000000000046`) e parseada integralmente: 29 TypeInfos, 243 funcoes e 128 variaveis, sem divergencias. O workflow extrai esse recurso MSFT ja parseado para uma pasta de validacao separada e mantem a verificacao independente com `winedump`; os dois recursos SLTG continuam a ser decodificados pelo mesmo fluxo. O manifesto AUD-830 foi atualizado de `parsed_msft_with_winedump_fallback` para `parsed_msft`, pois o parser agora le os dois recursos diretamente; `winedump` permanece como cross-check, nao fallback.
+
+O total agregado de 682 entradas TypeInfo inclui as tres entradas sentinela e nao deve ser interpretado como 682 interfaces/coclasses validas. A cobertura efetiva e 17 recursos MSFT decodificados, com tres sentinelas explicitamente classificadas e nenhum recurso MSFT ignorado.
 
 ## 7. Integridade e reprodutibilidade
 Saidas locais, nao versionadas:
 - `D:\VALIDACAO_TYPLIB_GERENCIAL_FINAL_20270101\typelib-inventory.json` - SHA-256 `9f38a690384abdb59fa45c4a7375c387293f5e4fba457a6bd8269d62b5eeb876`.
 - `D:\VALIDACAO_TYPLIB_GERENCIAL_FINAL_20270101\typelib-members.csv` - SHA-256 `771968b609e9af7fa02f46fefaed7571fd659265a9ec2ea9f85ac27c2deeb4fa`.
-- `D:\VALIDACAO_TYPLIB_REPO_SCAN_FINAL_20270101\typelib-inventory.json` - SHA-256 `159f46492c458a77915e27a0f24773406df5675da59dcdbff3be879ddd127126`.
+- `D:\VALIDACAO_TYPLIB_REPO_SCAN_FINAL_20270101\typelib-inventory.json` - SHA-256 `329efbb68a79cb9f25c449a0b41c2727c49306ca9434e855e0dbd624f5cba090`.
 - `D:\VALIDACAO_TYPLIB_REPO_SCAN_FINAL_20270101\typelib-members.csv` - SHA-256 `050c559df45ac59cdb64927be7d84d16ab054babc6999eb09edca190b0f1453c`.
 
-Nenhum dos seis binarios Gerencial foi adicionado ao Git. Nenhuma alteracao foi feita em `Project.vbp`; a auditoria registra LIBIDs recuperados e mantem a revisao do VBP como etapa separada. `gtmask32` continua pendente.
+Nenhum dos seis binarios Gerencial foi adicionado ao Git. Nenhuma alteracao foi feita em `Project.vbp`; a auditoria registra LIBIDs recuperados e mantem a revisao do VBP como etapa separada. `gtmask32` continua pendente. O manifesto AUD-830 foi reconciliado com o estado `parsed_msft`; o recurso MSVBVM60-2 segue validado independentemente por `winedump`.
