@@ -523,3 +523,8 @@ AUD-907 registra os cinco callsites `004B3CA5`, `004B3D48`, `004B179B`, `004B184
 ## AUD-937 - cboProgramacao.Text como data/hora (2027-01-01)
 
 O fluxo nativo confirma usos dos cinco getters `Text` identificados em AUD-936: `004B3CA5` faz Trim e valida texto n?o vazio; `004B3D48`, `004B179B`, `004B1849` e `004D74B8` passam o BSTR a `__vbaDateStr`, comparando ou armazenando o resultado em `Me+0x44`. O detalhe de `004D74B8` j? consta na AUD-906. Interpreta??o como data/hora selecionada ? sustentada pela convers?o e pelo campo de estado; sem teste de parsing regional ou captura de ponteiro COM.
+
+
+## AUD-938 - reconcilia??o Fl_Jogou cliente/DSX versus SP candidato (2027-01-01)
+
+A DSX serializada cont?m `qryBuscaJogoRodada` (`0x4D6`/recordset `0x583`) com `Fl_Jogou=0` e `qryAtuJogoRodadaAtual` (`0x4F1`) que grava `Fl_Jogou=-1` para ID_Rodada/Cd_Jogada; o callsite nativo `004CEBB6` passa esses dois valores. O SQL candidato `sp_SORTEIO_Ganhadores` na branch `decompiler` tamb?m marca `-1` a pr?xima jogada selecionada. Se pareado com este cliente, pode antecipar a marca??o e fazer a consulta subsequente filtrar essa linha. A discrep?ncia permanece condicional: `USE [dbBingo]` e proveni?ncia da branch n?o certificam identidade com `dbBingo_Origem_2004`; sem corpo original implantado e pareamento de vers?es n?o h? bug confirmado. Nenhum SQL executado.

@@ -214,3 +214,8 @@ Corre??o documental: os cinco callsites previamente descritos como DISPID -5 s?o
 ### cboProgramacao.Text date/time consumption (AUD-937)
 
 Os cinco getters `Text` (AUD-936) t?m usos de data/hora: `004B3CA5` faz Trim + teste de texto n?o vazio; `004B3D48` converte o texto com `__vbaDateStr` e grava `Me+0x44`; `004B179B` converte e compara com `Me+0x44`; `004B1849` converte e atualiza `Me+0x44`; `004D74B8` faz a mesma convers?o no fluxo de pr?xima programa??o (AUD-906). A associa??o do receiver a `cboProgramacao` ? est?tica, sem captura de ponteiro COM em runtime.
+
+
+### Fl_Jogou: transi??o cliente versus SQL candidato (AUD-938)
+
+A DSX serializada define `qryBuscaJogoRodada` com filtro `Fl_Jogou=0` e `qryAtuJogoRodadaAtual` com update `Fl_Jogou=-1` para `(ID_Rodada, Cd_Jogada)`. O fluxo nativo em `004CE2B0` prepara esses argumentos e chama `0x4F1` em `004CEBB6`. O corpo candidato de `sp_SORTEIO_Ganhadores` na branch `decompiler` tamb?m marca como `-1` a pr?xima jogada escolhida ap?s atualizar `Rodadas.StatusRodada`. Se o corpo candidato for a vers?o pareada com esse cliente/DSX, a jogada pode ser filtrada na consulta subsequente. ? conflito de compatibilidade condicional, n?o bug original confirmado: proveni?ncia do SQL e pareamento de vers?es permanecem sem comprova??o. Ver AUD-938.

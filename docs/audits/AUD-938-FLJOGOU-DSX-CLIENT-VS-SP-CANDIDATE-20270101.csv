@@ -1,0 +1,6 @@
+evidence,source,address_or_id,operation,result,confidence
+DSX query,envJogoBingo.dsx / DSX_COMANDOS_COMPLETO.csv,0x4D6 / 0x583,SELECT ... Fl_Jogou=0 ORDER BY Ordem,filters already-played rows,serialized designer contract
+DSX update,envJogoBingo.dsx / DSX_COMANDOS_COMPLETO.csv,0x4F1,UPDATE ... SET Fl_Jogou=-1 WHERE ID_Rodada=? AND Cd_Jogada=?,client-side current-row transition,serialized designer contract + native call
+Native call,frmSorteioRandomico.frm,004CEBB6,two I4 Variants: pID_Rodada and current Cd_Jogada,calls command 0x4F1,static argument flow
+SQL candidate,decompiler branch SQL,sp_SORTEIO_Ganhadores,"select next Fl_Jogou=0 row, update Rodadas.StatusRodada, then set selected Fl_Jogou=-1",candidate server-side early transition,candidate only; provenance unresolved
+Compatibility assessment,combined,DSX + native + candidate SQL,candidate server transition can make next row invisible to DSX query,"potential conflict, not confirmed runtime bug",conditional static inference
