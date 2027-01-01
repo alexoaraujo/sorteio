@@ -19,6 +19,7 @@ on:
       - 'tools/vb6_sltg_typelib_audit.py'
       - 'tools/vb6_internal_vtable_call_audit.py'
       - 'tools/tests/test_vb6_internal_vtable_call_audit.py'
+      - 'Sorteio/decompile/Sorteio_reconstruido_REV32_AQ.bas'
       - 'tools/vb6_indirect_vtable_resolution.py'
       - 'tools/tests/test_vb6_indirect_vtable_resolution.py'
       - 'tools/vb6_procedure_contract_profiles.py'
@@ -408,6 +409,31 @@ jobs:
           assert report["unresolved_callsite_count"] == 555, report
           assert report["parameter_signatures_recovered"] == 0, report
           print("AUD-837 profiles validated: six procedures; parameter signatures remain explicitly unrecovered")
+          PY
+
+      - name: Generate static VB6 object and event-label inventory
+        run: |
+          set -euo pipefail
+          python tools/vb6_listing_parser.py Sorteio/decompile/Sorteio_reconstruido_REV32_AQ.bas \
+            --out "$RUNNER_TEMP/vb6-listing"
+          python tools/vb6_object_event_inventory.py \
+            "$RUNNER_TEMP/vb6-listing/listing.json" \
+            --out-dir "$RUNNER_TEMP/vb6-object-inventory"
+          python - "$RUNNER_TEMP/vb6-listing/listing.json" "$RUNNER_TEMP/vb6-object-inventory/object-event-inventory.json" <<'PY'
+          import json, pathlib, sys
+          listing = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          report = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
+          assert listing["statistics"]["object_count"] == 18, listing["statistics"]
+          assert listing["statistics"]["procedure_count"] == 142, listing["statistics"]
+          counts = report["procedure_counts_by_object"]
+          assert counts["frmSorteioRandomico"] == 47, counts
+          assert counts["frmConfigGeralRodada"] == 11, counts
+          assert counts["frmProgramacao"] == 19, counts
+          assert report["procedure_count"] == 142, report
+          assert report["unknown_event_placeholder_count"] > 0, report
+          assert all(row["dispatch_status"] == "NOT_PROVEN_STATIC_LABEL_ONLY" for row in report.get("rows", [])) if "rows" in report else True
+          print("Static object/event inventory:", report["object_count"], "objects;", report["procedure_count"], "procedures")
+          print("UnknownEvent placeholders:", report["unknown_event_placeholder_count"], "— retained as unresolved labels")
           PY
 
       - name: Map vtable 0x38C candidates to VB6 procedures
@@ -955,5 +981,7 @@ jobs:
             ${{ runner.temp }}/pe-import-inventory/
             ${{ runner.temp }}/pe-export-inventory/
             ${{ runner.temp }}/runtime-helper-abi/
+            ${{ runner.temp }}/vb6-listing/
+            ${{ runner.temp }}/vb6-object-inventory/
           if-no-files-found: warn
           retention-days: 30
