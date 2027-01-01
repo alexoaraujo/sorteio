@@ -70,3 +70,19 @@ Não fechar a questão de identidade do contexto nem marcar objetivos 6/7 como c
 2. Rastrear a escrita de `[ESI+0x18]` na rota `660CBC35`, além da origem de EDI em `660CE556` e ESI em `660E37C9`.
 3. Seguir a publicação e aquisição do holder `0x6610E460+8` até provar (ou refutar) a identidade do objeto.
 4. Comparar a origem do CLSID lido por `6606E3BC` com o GUID `3D5C6BF2-69A3-11D0-B393-00A0C9055D8E` do descritor, byte a byte e por fluxo de dados.
+
+## 7. Caller direto identificado de `66007BDA`
+
+A busca de chamadas E8 relativas na DLL encontrou um caller direto em `66007ABC`, dentro de `66007A6B`. O caller executa:
+- zera o DWORD apontado pelo terceiro argumento da própria `66007A6B` (`66007A70–66007A7C`);
+- chama `66007B1F` para tentar obter um contexto existente e guarda o retorno em `[EBP-8]`;
+- se não houver contexto, passa `ESI` (arg1), `[EBP+0x0C]` (arg2) e `&[EBP-8]` (arg3) a `66007BDA` (`66007AB4–66007ABC`);
+- ao retornar com sucesso, publica o contexto em `*[EBP+0x10]` (`66007B0E–66007B14`).
+
+Pela passagem de argumentos em `66007BDA`, o terceiro argumento original é encaminhado a `66007C30`; o construtor grava esse valor em `context+0x1C` (`66007CC1–66007CD8`). Portanto, nesta rota de criação, `context+0x1C` é o endereço do slot local `[EBP-8]` do caller `66007A6B`, usado como variável de saída do próprio contexto. Isso é evidência mais específica que a descrição genérica da seção 5, mas não prova que esse slot seja igual aos valores passados como quarto argumento nos callers de `660CA95C`. A busca de chamadas E8 diretas encontrou este caller; chamadas indiretas ou wrappers adicionais não foram excluídos.
+
+## 8. Próximas verificações
+
+1. Rastrear a escrita de `[ESI+0x18]` na rota `660CBC35`, além da origem de EDI em `660CE556` e ESI em `660E37C9`; comparar cada valor com o slot local de saída usado em `66007A6B`.
+2. Seguir a publicação e aquisição do holder `0x6610E460+8` até provar (ou refutar) a identidade do objeto.
+3. Comparar a origem do CLSID lido por `6606E3BC` com o GUID `3D5C6BF2-69A3-11D0-B393-00A0C9055D8E` do descritor, byte a byte e por fluxo de dados.
