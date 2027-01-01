@@ -160,6 +160,9 @@ def parse_msft(data: bytes) -> dict:
     def seg(i):
         off,size=segments[i]; return data[off:off+size]
     tseg,nseg,gseg,dseg=seg(0),seg(7),seg(5),seg(9)
+    # The first GUID-table entry is the library GUID (LIBID); subsequent
+    # entries are referenced by TypeInfo GUID offsets.
+    library_guid=str(uuid.UUID(bytes_le=gseg[:16])) if len(gseg)>=16 else None
     typeinfos=[]
     for idx,rel in enumerate(offsets):
         if rel+0x60>len(tseg):
@@ -170,7 +173,10 @@ def parse_msft(data: bytes) -> dict:
         type_name=read_name(nseg,nameoff)
         iid=str(uuid.UUID(bytes_le=gseg[guidpos:guidpos+16])) if 0<=guidpos<=len(gseg)-16 else None
         members=[]
-        if mem>=0 and mem+4<=len(data):
+        # TypeInfos without functions/variables may carry a sentinel or stale
+        # member-block pointer. Do not dereference it when the declared counts
+        # are both zero (seen in valid MSFT resources such as RichTx32).
+        if (nfunc or nvars) and mem>=0 and mem+4<=len(data):
             block=u32(data,mem); p=mem+4; parsed=[]
             block_end=mem+4+block
             checked_slice(data,mem,4+block,"bloco de funções/variáveis")
@@ -227,7 +233,8 @@ def parse_msft(data: bytes) -> dict:
             "function_count_parsed":len(members),"variable_count_declared":nvars,
             "variable_count_parsed":len(variables),
             "cbSizeVft":cbvft,"members":members,"variables":variables})
-    return {"format":"MSFT","typeinfo_count":count,"typeinfos":typeinfos}
+    return {"format":"MSFT","library_guid":library_guid,
+            "typeinfo_count":count,"typeinfos":typeinfos}
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)

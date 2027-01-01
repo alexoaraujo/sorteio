@@ -16,7 +16,7 @@ def build_msft_typeinfo_with_function_and_variable():
     segbase=0x58
     segments=[(0,0)]*15
     segments[0]=(0x200,0x60)
-    segments[5]=(0x500,16)
+    segments[5]=(0x500,32)
     segments[7]=(0x400,64)
     segments[9]=(0x520,8)
     for index,(offset,size) in enumerate(segments):
@@ -29,7 +29,7 @@ def build_msft_typeinfo_with_function_and_variable():
     data[ti+4:ti+8]=(0x600).to_bytes(4,"little",signed=True)
     data[ti+0x18:ti+0x1a]=(1).to_bytes(2,"little")
     data[ti+0x1a:ti+0x1c]=(1).to_bytes(2,"little")
-    data[ti+0x2c:ti+0x30]=(0).to_bytes(4,"little",signed=True)
+    data[ti+0x2c:ti+0x30]=(16).to_bytes(4,"little",signed=True)
     data[ti+0x30:ti+0x34]=(0).to_bytes(4,"little")
     data[ti+0x34:ti+0x38]=(0).to_bytes(4,"little",signed=True)
 
@@ -41,7 +41,8 @@ def build_msft_typeinfo_with_function_and_variable():
     put_name(0,"ITest")
     put_name(20,"Value")
 
-    data[0x500:0x510]=bytes.fromhex("c1fc cb49 3713 d211 9bbf 00a024695830".replace(" ",""))
+    data[0x500:0x510]=bytes.fromhex("c0fc cb49 3713 d211 9bbf 00a024695830".replace(" ",""))
+    data[0x510:0x520]=bytes.fromhex("c1fc cb49 3713 d211 9bbf 00a024695830".replace(" ",""))
     data[0x520:0x528]=bytes(8)
 
     # Function block: length=24; function kind=DISPATCH; invkind=PROPERTYGET.
@@ -107,6 +108,8 @@ class TypeLibInventoryTests(unittest.TestCase):
     def test_parse_typeinfo_with_function_and_variable_member_arrays(self):
         result=parse_msft(build_msft_typeinfo_with_function_and_variable())
         ti=result["typeinfos"][0]
+        self.assertEqual(result["library_guid"],"49cbfcc0-1337-11d2-9bbf-00a024695830")
+        self.assertEqual(ti["iid"],"49cbfcc1-1337-11d2-9bbf-00a024695830")
         self.assertEqual(ti["name"],"ITest")
         self.assertEqual(ti["function_count_declared"],1)
         self.assertEqual(ti["function_count_parsed"],1)
@@ -117,6 +120,20 @@ class TypeLibInventoryTests(unittest.TestCase):
         self.assertEqual(ti["variables"][0]["name"],"Value")
         self.assertEqual(ti["variables"][0]["dispid"],"0x0000002E")
         self.assertEqual(ti["variables"][0]["varkind"],3)
+
+    def test_empty_typeinfo_does_not_dereference_sentinel_member_block(self):
+        data=bytearray(build_msft_typeinfo_with_function_and_variable())
+        data[0x200+0x18:0x200+0x1a]=(0).to_bytes(2,"little")
+        data[0x200+0x1a:0x200+0x1c]=(0).to_bytes(2,"little")
+        data[0x600:0x604]=(0xFFFFFFFF).to_bytes(4,"little")
+        result=parse_msft(bytes(data))
+        ti=result["typeinfos"][0]
+        self.assertEqual(ti["function_count_declared"],0)
+        self.assertEqual(ti["function_count_parsed"],0)
+        self.assertEqual(ti["variable_count_declared"],0)
+        self.assertEqual(ti["variable_count_parsed"],0)
+        self.assertEqual(ti["members"],[])
+        self.assertEqual(ti["variables"],[])
 
     def test_member_name_table_accounts_for_functions_and_variables(self):
         self.assertEqual(member_name_table_offset(100, 200, 35, 85), 784)

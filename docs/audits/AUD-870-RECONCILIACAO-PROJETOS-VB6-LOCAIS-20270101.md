@@ -1,4 +1,4 @@
-﻿# AUD-870 — Reconciliação dos projetos VB6 locais e dependências — 2027-01-01
+# AUD-870 — Reconciliação dos projetos VB6 locais e dependências — 2027-01-01
 
 ## Objetivo e segurança
 Registrar a diferença entre a branch GitHub e os arquivos VB6 existentes somente no Desktop Commander, avaliar a integridade estrutural dos projetos locais e resolver estaticamente as dependências ActiveX encontradas. Nenhum binário foi executado/carregado/registrado; nenhum projeto foi aberto no IDE; nenhum arquivo-fonte local foi sobrescrito; nenhuma conexão de banco foi aberta.
@@ -84,3 +84,8 @@ A partir da pasta local do projeto, esses caminhos resolvem para `C:\Projetos\So
 
 ## Integridade
 Nenhum arquivo-fonte local, `.frx`, `.dsr`, `.dsx`, OCX ou DLL foi sobrescrito. Nenhum binário foi carregado, registrado ou executado. A branch `reconstruction/vb6-source-parser-20261230` e `main` não foram reescritas ou misturadas nesta auditoria.
+
+
+## Errata posterior ? parser MSFT e LIBIDs (AUD-871)
+
+A valida??o inicial de `RICHTX32.OCX` exp?s que TypeInfos sem fun??es/vari?veis podem conter ponteiro sentinela para o bloco de membros. O parser foi corrigido para n?o dereferenciar esse ponteiro quando as contagens declaradas s?o zero. A extra??o agora conclui com 27 TypeInfos, 143 fun??es e 83 vari?veis, sem diverg?ncias. O parser tamb?m exp?e `library_guid` a partir da primeira entrada da tabela GUID. Ver AUD-871 para o teste, os hashes e a reconcilia??o dos LIBIDs de `arviewer.ocx`, `ActRpt.dll` e `RICHTX32.OCX`.
