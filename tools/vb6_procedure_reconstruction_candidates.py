@@ -11,7 +11,10 @@ def build(listing):
         executable=[]
         for raw in body.splitlines():
             s=raw.strip()
-            if not s or s.startswith("Dim ") or s.startswith("loc_") or s.startswith("GoTo ") or s.startswith("Exit Sub") or s.startswith("End Sub"):
+            if not s: continue
+            import re
+            s=re.sub(r"^loc_[0-9A-Fa-f]+:\\s*", "", s)
+            if not s or s.startswith("Dim ") or s.startswith("GoTo ") or s.startswith("Exit Sub") or s.startswith("End Sub"):
                 continue
             if s.startswith("'"): continue
             executable.append(s)
