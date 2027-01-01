@@ -209,3 +209,8 @@ O getter derivado `+0x3A0` ? usado 17 vezes. Membros identificados: `DataSourceL
 ### cboProgramacao Text selectors - AUD-936
 
 Corre??o documental: os cinco callsites previamente descritos como DISPID -5 s?o `Text` (DISPID `0xFFFFFDFB` / -517), conforme AUD-907 e AUD-906. O seletor `0x8001000D` de `004BBFAE` continua sem membro COM identificado.
+
+
+### cboProgramacao.Text date/time consumption (AUD-937)
+
+Os cinco getters `Text` (AUD-936) t?m usos de data/hora: `004B3CA5` faz Trim + teste de texto n?o vazio; `004B3D48` converte o texto com `__vbaDateStr` e grava `Me+0x44`; `004B179B` converte e compara com `Me+0x44`; `004B1849` converte e atualiza `Me+0x44`; `004D74B8` faz a mesma convers?o no fluxo de pr?xima programa??o (AUD-906). A associa??o do receiver a `cboProgramacao` ? est?tica, sem captura de ponteiro COM em runtime.

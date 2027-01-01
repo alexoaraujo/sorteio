@@ -518,3 +518,8 @@ O binder cliente tem um par?metro `ID_Rodada` (AUD-914), igual ? assinatura do c
 ## AUD-936 - corrigir seletores Text de cboProgramacao (2027-01-01)
 
 AUD-907 registra os cinco callsites `004B3CA5`, `004B3D48`, `004B179B`, `004B1849` e `004D74B8` com DISPID `0xFFFFFDFB` (-517), membro `Text`, retorno BSTR e TypeLib confirmada; AUD-906 detalha `004D74B8`. A primeira vers?o da AUD-935 transcreveu incorretamente o valor como -5. AUD-935 CSV/MD e state map foram corrigidos. `0x8001000D` em `004BBFAE` permanece seletor de form accessor sem membro identificado. Documenta??o apenas; nenhum bin?rio ou fonte VB6 alterado.
+
+
+## AUD-937 - cboProgramacao.Text como data/hora (2027-01-01)
+
+O fluxo nativo confirma usos dos cinco getters `Text` identificados em AUD-936: `004B3CA5` faz Trim e valida texto n?o vazio; `004B3D48`, `004B179B`, `004B1849` e `004D74B8` passam o BSTR a `__vbaDateStr`, comparando ou armazenando o resultado em `Me+0x44`. O detalhe de `004D74B8` j? consta na AUD-906. Interpreta??o como data/hora selecionada ? sustentada pela convers?o e pelo campo de estado; sem teste de parsing regional ou captura de ponteiro COM.

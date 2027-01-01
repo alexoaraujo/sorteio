@@ -1,0 +1,6 @@
+callsite_va,native_procedure,typelib_member,dispid,result_type,downstream_operation,static_interpretation,evidence
+004B3CA5,cmdProgramacao_UnknownEvent_9,Text,0xFFFFFDFB,BSTR,rtcTrimVar; __vbaVarTstNe vs empty BSTR,non-empty guard before date parse,AUD-907/AUD-936 + frm listing
+004B3D48,cmdProgramacao_UnknownEvent_9,Text,0xFFFFFDFB,BSTR,__vbaDateStr; store Me+0x44,selected schedule date/time update,AUD-907/AUD-936 + frm listing
+004B179B,cmdDt_UnknownEvent_9,Text,0xFFFFFDFB,BSTR,__vbaDateStr; compare with Me+0x44,selected date/time change detection,AUD-907/AUD-936 + frm listing
+004B1849,cmdDt_UnknownEvent_9,Text,0xFFFFFDFB,BSTR,__vbaDateStr; store Me+0x44,selected date/time update,AUD-907/AUD-936 + frm listing
+004D74B8,Proc_15_46_4D6DA0,Text,0xFFFFFDFB,BSTR,__vbaDateStr; store Me+0x44,next-program date/time parse,AUD-906/AUD-907/AUD-936
