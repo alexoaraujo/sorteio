@@ -261,3 +261,7 @@ AUD-730 registra 40 DWORDs sem def-use, 34 candidatos DSX sem callsite comprovad
 
 ## AUD-731 — callsites ADO com slot físico
 AUD-731 cataloga 113 calls ADO, todos confirmados como `call FF /2`, slot físico correspondente ao contrato e dentro do intervalo do procedimento. A assinatura de typelib não prova a disposição física dos argumentos nem a semântica do retorno/defaults/out parameters. Ver `docs/audits/AUD-731-ADO-VTABLE-CALLSITES-20261230.md`.
+
+## AUD-889 - static audit of reconstruction/sorteio_vb6
+
+Static inspection on 2027-01-01 found a gap between the tracked minimal shell and the recovered, untracked forms. The local `frmSorteioRandomico.frm` has 9 procedures and 43 `Begin` blocks; two external candidates have 49 procedures, 72 `Begin` blocks, and an associated FRX. Their 49 procedure names match the `Sorteio.bas` object. No recovered file was copied or staged. `.frm` files containing `loc_*` labels and opcode bytes remain disassembly artifacts, not compilable VB6 source. `Project1.vbp` has unresolved external paths and must not be conflated with the minimal `SorteioReconstrucao.vbp` or external `Project.vbp`. See `docs/audits/AUD-889-SORTEIO-VB6-TREE-STATIC-TRACE-20270101.md` for hashes, inventory, and next steps.

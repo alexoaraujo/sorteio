@@ -1463,8 +1463,9 @@
     "startup_descriptor_clsid_case6": "docs/audits/AUD-885-MSVBVM60-STARTUP-DESCRIPTOR-CLSID-CASE6-20270101.md",
     "type6_consumer_com_activation": "docs/audits/AUD-886-MSVBVM60-TYPE6-CONSUMER-COM-ACTIVATION-20270101.md",
     "audit_checkpoints_as_of": "2027-01-01",
-    "audit_source_commit": "634419b6f57e37d15ce8f2bc050116111439e03b",
+    "audit_source_commit": "d88b3065addb8d56e52623bc4650e11614ee229d",
     "type6_producer_consumer_context_correlation": "docs/audits/AUD-887-MSVBVM60-TYPE6-PRODUCER-CONSUMER-CONTEXT-CORRELATION-20270101.md",
-    "type6_request_context_key_provenance": "docs/audits/AUD-888-MSVBVM60-REQUEST-CONTEXT-KEY-PROVENANCE-20270101.md"
+    "type6_request_context_key_provenance": "docs/audits/AUD-888-MSVBVM60-REQUEST-CONTEXT-KEY-PROVENANCE-20270101.md",
+    "sorteio_vb6_tree_static_trace": "docs/audits/AUD-889-SORTEIO-VB6-TREE-STATIC-TRACE-20270101.md"
   }
 }

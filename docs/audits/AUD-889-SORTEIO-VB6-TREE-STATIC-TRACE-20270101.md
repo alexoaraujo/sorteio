@@ -1,0 +1,75 @@
+# AUD-889 — Rastreamento estático de reconstruction/sorteio_vb6
+Date: 2027-01-01
+Branch: `reconstruction/vb6-source-parser-20261230`
+Baseline HEAD: `d88b3065addb8d56e52623bc4650e11614ee229d`
+
+## 1. Escopo e método
+
+Inspeção estática da árvore `reconstruction/sorteio_vb6/`, dos arquivos-fonte decompilados versionados e de candidatos locais em `D:\Ghidra_Loto`. Foram levantados tamanhos, SHA-256, declarações de procedimentos, endereços VA, controles `Begin`, referências a FRX e caminhos do VBP. Nenhum IDE VB6, ActiveX/OCX, DLL ou executável foi carregado; nenhum binário foi executado.
+
+Fonte principal: `Sorteio/decompile/Sorteio.bas`, 976.972 bytes, SHA-256 `8f6bc205b6d02dc3fc08b7c4c94d8c929619da1794e6e32469ca6dee3fa72b7f`. O blob Git documentado no TRACEABILITY é `633dd994a7db6d281533b3d517be53262a5ba8e3`.
+
+## 2. Estado Git da árvore-alvo
+
+No baseline, apenas estes seis arquivos da pasta estavam rastreados: `OBJECT_INVENTORY.md`, `README.md`, `SorteioReconstrucao.vbp`, `TRACEABILITY.md`, `cSorteioRandomicoState.cls) e `frmMain.frm`. Os arquivos `Form1.frm/.frx`, `Project1.vbp/.vbw`, os quatro formulários recuperados e seus FRX associados, além de `frmSorteioRandomico.frm`, estavam não rastreados. Nenhum desses artefatos não rastreados foi alterado, movido, removido ou adicionado ao stage nesta auditoria.
+
+`SorteioReconstrucao.vbp` é o projeto mínimo deliberado: startup `frmMain`, classe DTO parcial e nenhuma referência COM/OCX. Não confundir com `Project1.vbp`, que é outro artefato, não rastreado e dependente de ActiveX.
+
+## 3. Cobertura dos formulários locais
+
+| Formulário | Procedimentos no arquivo | Controles (sem Form) | Labels loc_ | Linhas asm | FRX refs |
+|---|---:|---:|---:|---:|---:|
+| `Form1.frm` | 1 | 6 | 0 | 0 | 15 |
+| `frmConfigGeralRodada.frm` | 12 | 20 | 6.598 | 5.224 | 48 |
+| `frmDtIniSorteio.frm` | 4 | 2 | 837 | 652 | 8 |
+| `frmProgramacao.frm` | 19 | 34 | 14.982 | 12.245 | 67 |
+| `frmSelecConfig.frm` | 5 | 1 | 1.830 | 1.460 | 0 |
+| `frmSorteioRandomico.frm` | 9 | 42 | 5.141 | 4.133 | 0 |
+| `frmMain.frm` | 0 | 0 | 0 | 0 | 0 |
+
+Os cinco formulários com labels `loc_*` contêm listagem de baixo nível (labels, registradores e bytes/opcodes) dentro de arquivos com extensão `.frm`. Eles não são fonte VB6 compilável por simples inclusão no VBP. A presença de designer e de nomes de controles não transforma os blocos de disassembly em procedimentos VB6 válidos.
+
+As referências FRX dos arquivos locais que as possuem estão dentro dos limites de tamanho dos respectivos arquivos: `Form1.frx` 19.514 bytes; `frmConfigGeralRodada.frx` 3.052; `frmDtIniSorteio.frx` 780; `frmProgramacao.frx` 5.108. Isso valida apenas os offsets lexicais e limites, não o tipo/semântica dos payloads.
+
+## 4. Lacuna crítica de frmSorteioRandomico
+
+O bloco de `frmSorteioRandomico` em `Sorteio.bas` contém 49 declarações de procedimentos. O arquivo local contém apenas 9: `cmdProgramacao`, `cmdProgramaDia`, os quatro timers, os dois eventos de `cboProgramacao` e `Form_Load). Faltam 40 declarações, incluindo `Form_Unload`, `cmdCancelar`, `cmdVerVenda`, `cmdPause`, `cmdDt`, `cmdPlay`, `cmdConfRodada`, `AchaJogoRodadaAtual`, `AtuInfoRodada` e `Proc_15_18` a `Proc_15_48`.
+
+Também há divergência de designer: o arquivo local tem 43 blocos `Begin` (formulário incluído), não referencia FRX e não possui `frmSorteioRandomico.frx`. O candidato completo em `D:\Ghidra_Loto\Nova pasta\frmSorteioRandomico.frm` tem 72 blocos `Begin`, 49 procedimentos, 29 referências a `frmSorteioRandomico.frx` e inclui os controles ausentes (entre eles `cmdPause`, `cmdPlay`, `cmdCancelar`, `cmdConfRodada`, `cmdVerVenda`, `cmdDt`, `cmdProgramacao` e `cmdProgramaDia`). Portanto, a diferença não é apenas código: o designer local também está incompleto em relação a esse candidato.
+
+## 5. Candidatos externos e proveniência
+
+Foram encontrados dois candidatos externos com cobertura completa de 49 procedimentos e 72 blocos `Begin`:
+- `D:\Ghidra_Loto\Nova pasta\frmSorteioRandomico.frm`: 2.348.666 bytes, SHA-256 `5fb0bfc4b3b8c3f9922cda27bce5f36c3bda3efa913dd837e31081497a6d9169`; FRX associado 14.949 bytes, SHA-256 `5fbe2ea18aff813ec24045970e10d1a621479fcd2ad5fd5ea593e4944226c239`.
+- `D:\Ghidra_Loto\_analysis_sql_serialization_20261223\decompiler\02_CODIGO_RECUPERADO\frmSorteioRandomico.frm`: 1.440.238 bytes, SHA-256 `a22c07dfdff1aa4adedf433912efe8e05ffcd9dee904cfcca42a31f8b8546038`; o FRX associado possui o mesmo SHA-256 e tamanho de 14.949 bytes.
+
+Os dois candidatos externos têm a mesma lista ordenada de 49 nomes de procedimentos e os mesmos 72 nomes de controles, mas os blocos de designer não são byte-idênticos. As 29 referências FRX do candidato `Nova pasta` apontam para offsets dentro do arquivo FRX. Os cabeçalhos dos 49 procedimentos correspondem, em nome e ordem, às 49 declarações do objeto em `Sorteio.bas`. Isso confirma maior cobertura nominal/estrutural, não equivalência integral do designer, versão ou semântica do código. Não selecionar um candidato canônico nem substituir o arquivo local sem diff por propriedade, payload FRX e correlação de VA com o PE.
+
+## 6. Outros formulários e diferenças entre projetos
+
+- `frmConfigGeralRodada.frm`: 12 procedimentos locais correspondem às 12 declarações do objeto na listagem (10 cabeçalhos com comentário VA e dois helpers identificados pelo nome/VA).
+- `frmProgramacao.frm`: 19 procedimentos locais correspondem às 19 declarações da listagem (16 cabeçalhos com comentário VA e três helpers). Treze nomes de evento no arquivo local são mais específicos (`Click`, `KeyPress), enquanto a listagem usa `UnknownEvent`; os VAs coincidem, mas o sufixo de evento deve continuar classificado como reconstruído até validação independente.
+- `frmDtIniSorteio.frm`: quatro procedimentos, incluindo helper adicional `Proc_0_3_47ABD0); três declarações da listagem têm comentários VA.
+- `frmSelecConfig.frm`: cinco procedimentos, incluindo dois helpers `Proc_6_3` e `Proc_6_4); três declarações da listagem têm comentários VA.
+- A cópia `reconstruction/gerencial/frmProgramacao.frm` é outro objeto/build: 26 procedimentos com VAs na faixa `73xxxx–74xxxx`, enquanto o formulário de Sorteio usa VAs `49xxxx`. Não substituir por igualdade de nome.
+
+`Project1.vbp` (não rastreado) aponta para `Form1.frm), lista dez entradas `Object=` ActiveX e referencia três formulários em `..\..\Ghidra_Loto\Nova pasta\`. A resolução relativa a partir do repositório não encontra esses caminhos. Existem arquivos com os mesmos nomes em `reconstruction/gerencial/`, mas seus hashes diferem dos arquivos correspondentes de `Nova pasta`:
+- `frmFundo.frm`: Nova pasta `cb6377d2...`; gerencial `2df78155...`.
+- `frmImgBola.frm`: Nova pasta `3f5e7247...`; gerencial `195bf73c...`.
+- `frmSenhaMes.frm`: Nova pasta `b03bf0b4...`; gerencial `c16f50fc...`.
+
+O projeto externo `D:\Ghidra_Loto\Nova pasta\Project.vbp` é distinto de `Project1.vbp`: chama-se `Sorteio`, usa `Startup="Sub Main"`, inclui `Designer=envJogoBingo.dsr` e módulos/forms adicionais. Não corrigir caminhos de `Project1.vbp` apontando para cópias de `gerencial` sem reconciliação de hashes, interfaces e projeto de origem.
+
+## 7. Conclusões e ações seguras
+
+**Confirmado:** a árvore local mistura um shell mínimo versionado com artefatos de formulário não rastreados; os arquivos `.frm` recuperados contêm disassembly/pseudocódigo não compilável; `frmSorteioRandomico.frm` local tem cobertura 9/49 e designer 43/72 em relação ao candidato externo mais completo; o VBP não rastreado tem referências externas não resolvidas.
+
+**Não confirmado:** qual dos dois candidatos externos é a versão exata do designer do executável analisado; semântica dos 29 controles adicionais; validade funcional dos FRX; compatibilidade das referências OCX; compilabilidade de qualquer projeto completo.
+
+Próximas ações:
+1. Comparar os dois candidatos completos de `frmSorteioRandomico` por propriedades de designer, procedimentos e FRX, preservando os hashes originais.
+2. Mapear cada um dos 49 procedimentos e os 72 controles ao objeto/endereços do binário e aos registros de formulário; verificar se o candidato pertence à mesma build.
+3. Reconciliar `Project.vbp`, `Project1.vbp` e `SorteioReconstrucao.vbp` sem fundir projetos distintos nem carregar OCX.
+4. Só depois criar um arquivo reconstruído versionado separado, mantendo o artefato decompilado e o designer recuperado como evidências distintas.
+
+Nenhum arquivo recuperado não rastreado foi modificado ou staged nesta auditoria. Nenhum teste de compilação foi executado.
