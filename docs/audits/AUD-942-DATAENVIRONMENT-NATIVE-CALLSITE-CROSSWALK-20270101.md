@@ -22,11 +22,11 @@ See `AUD-942-DATAENVIRONMENT-NATIVE-CALLSITE-CROSSWALK-20270101.csv` for the cor
 
 - The two literal strings are associated with ADO CommandText setup, not with a DataEnvironment command-object lookup.
 - No SQL body, stored-procedure implementation, database execution, or runtime behavior is certified.
-- Numeric `CommDispId` / `RsDispId` crosswalk for the DSX commands remains open.
+- AUD-955 extracted all 34 CommDispId/RsDispId pairs and found 11 native CommDispId matches; 23 commands remain without a CommDispId callsite in the scanned listings.
 - The 23 pending DSX items remain open.
 
 ## Next actions
 
-1. Extract numeric command and recordset DISPIDs from the DSX binary.
+1. Continue the numeric callsite mapping using the IDs extracted in AUD-955; investigate the 23 unmatched commands.
 2. Search late-bound DataEnvironment callsites by those numeric DISPIDs, not only by literal command names.
 3. Keep ADO Command objects separate from DataEnvironment `_DECommand` objects in the reconstruction.

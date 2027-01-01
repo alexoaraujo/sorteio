@@ -138,13 +138,13 @@ Os tipos de receiver, argumentos, retornos e sequência de chamadas são compat�
 
 ## 6. Correções aos audits anteriores
 
-- **AUD-942:** as strings `sp_NovaRodada` e `sp_AtuInfoRodada_Config` são valores de CommandText; não são lookups na coleção DataEnvironment.Commands. A busca literal negativa dos outros 32 nomes continua válida apenas como busca textual. O crosswalk por CommDispId numérico continua pendente.
+- **AUD-942:** the strings `sp_NovaRodada` and `sp_AtuInfoRodada_Config` are CommandText values, not DataEnvironment.Commands lookups. AUD-955 extracted all 34 numeric ID pairs and mapped 11 native CommDispId callsites; 23 remain unmatched.
 - **AUD-943:** as chamadas +0x30/+0x4C/+0x48 são operações ADODB.Command; +0x28 é ADODB.Parameter property setter (Value candidate). A descrição anterior como receiver DataEnvironment está supersedida.
 - **AUD-944:** as contagens por endereço e procedimento permanecem válidas como census estrutural do listing. A atribuição agregada dos quatro offsets à vtable DataEnvironment não está demonstrada e está supersedida. Não classificar todas as 198 ocorrências como um único interface sem rastrear cada receiver.
 
 ## 7. Próximas etapas
 
-1. Extrair os `CommDispId` e `RsDispId` dos 34 comandos DSX e procurar os DISPIDs numéricos nos callsites late-bound, em vez de depender apenas de strings literais.
+1. Completed in AUD-955: extracted 34/34 CommDispId/RsDispId pairs; mapped 11 CommDispIds and 8 positive RsDispIds to native callsites; 23 CommDispIds remain unmatched.
 2. Identificar os membros específicos da interface gerada `_DataEnvironment` do projeto, que não aparecem como funções enumeradas na TypeLib genérica.
 3. Reconciliar as chamadas reais a `_DECommand` com os 34 comandos DSX; não confundir esse caminho com os 15 ADODB.Command dinâmicos de AUD-949/AUD-952.
 

@@ -1,5 +1,8 @@
 # AUD-941 - DataEnvironment DSX inventory and startup reconstruction gaps (2027-01-01)
 
+> Supplement (AUD-955): all 34 CommDispId/RsDispId pairs were extracted from the DSX binary; 11/34 command DISPIDs and 8/19 positive Recordset DISPIDs have native callsites. The other 23 command DISPIDs remain unmatched in the scanned listings. See AUD-955.
+
+
 ## Scope and method
 
 Static inspection only of the external VB6 decompiler listings under D:\Ghidra_Loto\Nova pasta. No executable, COM component, database, or DataEnvironment was loaded or run. The binary envJogoBingo.dsx was decoded as UTF-16LE text fragments; command records were extracted from its embedded printable strings and cross-checked against envJogoBingo.dsr and Project.vbp.
@@ -33,7 +36,7 @@ Static inspection only of the external VB6 decompiler listings under D:\Ghidra_L
 - The 34 command definitions are static evidence only; none is promoted to an authoritative server-side stored procedure body.
 
 ## Next actions
-
+1. Continue mapping the 23 DSX commands without CommDispId callsites, using the numeric inventory and native matches in AUD-955.
 1. Trace references to envJogoBingo and its command objects from the form/module disassemblies, recording each runtime callsite and argument binding.
 2. Search remaining binary/source evidence for the actual Sub Main body and module contents; do not infer it from startup metadata.
 3. Obtain authoritative SQL Server definitions and provenance for the eight stored-procedure targets before reconciling Fl_Jogou semantics.
