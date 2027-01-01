@@ -22,4 +22,5 @@ class CandidateTests(unittest.TestCase):
            "body":"loc_1: call Me.PrintForm(edi, Me, ebx)\nEnd Sub"}
         self.assertEqual(build({"procedures":[p]})["candidate_count"],0)
 
-if __name__ == '__main__':\n    unittest.main()
+if __name__ == '__main__':
+    unittest.main()
