@@ -78,3 +78,21 @@ O CLSID aninhado em `[candidate+4]+0x84` ainda não foi comparado byte-a-byte co
 ## 7. Estado do projeto
 
 Esta auditoria não promove callsites DSX, não recupera corpo VB6 e não altera os objetivos 6/7. Os números do roadmap permanecem 34 comandos inventariados e 23 pendentes. O próximo alvo de prova é o caminho que publica/resolve o objeto de contexto no holder global `0x6610E460+8`, e a origem da chave `request+0x14`.
+
+
+## 8. Refinamento da chave do contexto
+
+A ABI da criação de contexto permite identificar o campo de chave:
+- `66007BDA` encaminha o terceiro argumento recebido para `66007C30`;
+- após salvar os registradores, `66007C30` lê esse terceiro argumento em `[ESP+0x18]` e grava o valor em `context+0x1C` (`66007CC1–66007CD8`);
+- o mesmo construtor grava o header em `context+0x10` e devolve o ponteiro de contexto pelo primeiro argumento (out-parameter);
+- o consumidor `66068D85` passa `request+0x14` para `66007907`;
+- `66007907` compara esse valor com `[candidate+0x1C]` e retorna o candidato correspondente.
+
+Portanto, o campo comparado no resolver é precisamente o offset usado pelo construtor como chave do contexto. O valor de request+0x14 é usado como chave de resolução, mas sua origem no caller `660CAA50` ainda precisa ser rastreada até a mesma chave fornecida a `66007BDA`.
+
+## 9. Entrada de dispatch do consumidor
+
+A tabela de ponteiros em `0x6610EC78–0x6610ECA8` contém `0x66068D85` em `0x6610ECA4`. Há também um caller E8 em `0x660CAA50`. Assim, o método possui ao menos um caminho de chamada direta e uma referência em tabela de dispatch; o chamador constrói um request local em `[EBP-0x44]` e o passa por endereço.
+
+Isso delimita o próximo ponto: rastrear a escrita de `request+0x14` no construtor/serializador desse request, e a publicação do objeto de contexto no holder global consultado por `66007907`. A correspondência de offset +1C já está provada, a identidade de instância ainda não.
