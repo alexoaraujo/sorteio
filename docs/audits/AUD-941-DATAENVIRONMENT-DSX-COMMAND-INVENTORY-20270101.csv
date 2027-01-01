@@ -1,4 +1,4 @@
-record,data_environment_name,kind,command_text_or_call
+﻿record,data_environment_name,kind,command_text_or_call
 1,sp_NovaRodada,stored_procedure,"dbo.sp_NovaRodada{? = CALL dbo.sp_NovaRodada( ?, ?) }"
 2,sp_BolaSorteada,stored_procedure,"dbo.sp_BolaSorteada{? = CALL dbo.sp_BolaSorteada( ?, ?, ?) }"
 3,qryNRodadaAtual,query,"Select Top 1 ID_Rodada, Cd_Rodada, TipoRodada, StatusRodada, Vl_Linha, Vl_Bingo, Tempo_Ini_Rodada, Tempo_Fim_Venda  From Rodadas Order By ID_Rodada Desc"
@@ -7,11 +7,11 @@ record,data_environment_name,kind,command_text_or_call
 6,qryJogadoresBaterLinha,query,Select Count (Distinct Cd_Jogador) as QtJogadoresLinha From Cartelas Where Qt_Bolaslinha1 = 4 or Qt_Bolaslinha2 = 4 or Qt_Bolaslinha3 = 4
 7,qryJogadoresBaterBingo,query,Select Count (Distinct Cd_Jogador) QtJogadoresBingo From Cartelas Where (Qt_Bolaslinha1 + Qt_Bolaslinha2 + Qt_Bolaslinha3) = 14
 8,sp_IniciarVenda,stored_procedure,dbo.sp_IniciaVenda{ CALL dbo.sp_IniciaVenda }
-9,qryBuscaConfigRodada,query,Select * From Rodadas Where ID_Rodada = ? 
+9,qryBuscaConfigRodada,query,Select * From Rodadas Where ID_Rodada = ?
 10,qryAtuConfigRodadRES,query,"Update Rodadas Set Vl_Cartela = ?, Vl_Serie = ?, Vl_Linha = ?, Vl_Bingo = ?, Vl_Acumulado = ?, Vl_SuperBingo = ?, Qt_BolaMaxima = ? , TipoSerie = ? , Qt_CartJogador = ?  Where ID_Rodada = ? "
 11,qryAtuStatusRodada,query,"Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?"
 12,qryVerStatusRodada,query,Select StatusRodada From Rodadas Where ID_Rodada = ?
-13,qryCadConfigGeralPreVenda,query,Select * From PreVenda_Config    
+13,qryCadConfigGeralPreVenda,query,Select * From PreVenda_Config
 14,qryCadConfigGeralRodada,query,Select * From Rodada_Config
 15,qryBuscaVlConfigRodadaGeral,query,Select * From Rodada_Config
 16,qryCadTipoJogada,query,Select * From CadJogada
