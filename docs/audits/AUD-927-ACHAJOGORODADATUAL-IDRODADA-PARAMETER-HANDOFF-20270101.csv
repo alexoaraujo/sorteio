@@ -1,0 +1,8 @@
+va_or_source,operation,input_or_contract,result_or_assessment,evidence
+004CE4E5,arg_C -> var_90,pID_Rodada,I4 Variant payload prepared,native source
+004CE527-004CE535,DataEnvironment DISPID 0x4D6,one I4 Variant from pID_Rodada,late-bound call; exact member name unresolved,native source
+004CE545-004CE55C,DataEnvironment DISPID 0x583,rsqryBuscaJogoRodada,command/recordset retrieval after 0x4D6,AUD-274 + native source
+DSX qryBuscaJogoRodada,SQL parameter ID_Rodada,WHERE Rodada_Jogadas.ID_Rodada = ?,single named parameter contract,DSX UTF-16LE
+004CEBB6,DataEnvironment DISPID 0x4F1,two Variant args: Cd_Jogada I4 and constant 3,member and relation to query params unresolved,native source
+004CF37C,DataEnvironment DISPID 0x4DC,one I4 Variant derived from Cd_Jogada,member and relation to query params unresolved,native source
+DSX qryBuscaCadJogada,SQL parameter pCd_Jogada,WHERE Cd_Jogada = ?,binding not proven,DSX UTF-16LE

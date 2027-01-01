@@ -22,12 +22,9 @@ The command-name/ID correspondence comes from AUD-274's decoded records; the SQL
 
 ## 3. Parameter binding caveat
 
-The specific late-bound call sequences that fetch the two command/recordset objects do not, at the visible `__vbaLateIdCallLd` callsite, show a straightforward explicit argument corresponding to the SQL placeholder. This audit therefore identifies the command and its SQL parameter contract, but does **not** claim that `pID_Rodada` or the current `Cd_Jogada` has been proven to populate the corresponding command parameter. The `0x4F1` and `0x4DC` late-bound operations in the same procedure, as well as any prior command-parameter state, still require receiver/argument analysis before being assigned that role.
+The command retrieval calls themselves do not show a direct SQL placeholder argument. Further native flow analysis (AUD-927) found that the sole explicit argument `pID_Rodada` is passed as an I4 Variant to DataEnvironment DISPID `0x4D6` immediately before retrieving command `0x583`. This is a strong structural correlation to `qryBuscaJogoRodada`'s sole DSX parameter `ID_Rodada`, although the exact COM member name for `0x4D6` remains unresolved.
 
-In particular:
-- `0x583` is the query command whose SQL expects `ID_Rodada`; the exact runtime binding of that parameter remains open.
-- `0x4E1` is the query command whose SQL expects `pCd_Jogada`; the exact runtime binding of that parameter remains open.
-- Do not infer that a previously cached parameter value is the current procedure argument without tracing the setter/call sequence.
+The second command `0x4E1` expects `pCd_Jogada`; its binding remains open. DISPID `0x4F1` (two Variants, including `Cd_Jogada` and constant 3) and `0x4DC` (one I4 derived from `Cd_Jogada`) are not assigned to this parameter without proof. See AUD-927.
 
 ## 4. Corrections and scope
 

@@ -468,3 +468,8 @@ Em `AchaJogoRodadaAtual`, `StatusRodada` do `UPDATE Rodadas` vem de `Recordset.F
 ## AUD-926 - AchaJogoRodadaAtual DataEnvironment command map (2027-01-01)
 
 DISPIDs late-bound `0x583` e `0x4E1` mapeados por AUD-274 para `rsqryBuscaJogoRodada` e `rsqryBuscaCadJogada`. DSX confirma SQL/param names (`ID_Rodada` e `pCd_Jogada`). A identidade dos comandos est? resolvida; a liga??o dos par?metros aos valores da rotina continua pendente.
+
+
+## AUD-927 - par?metro ID_Rodada de qryBuscaJogoRodada (2027-01-01)
+
+`AchaJogoRodadaAtual(pID_Rodada)` prepara `arg_C` como Variant I4 e chama DataEnvironment DISPID `0x4D6` imediatamente antes de obter `rsqryBuscaJogoRodada` (`0x583`). DSX confirma que a consulta tem um ?nico par?metro `ID_Rodada`. Correla??o estrutural forte; nome/sem?ntica COM do membro `0x4D6` ainda n?o provados. O handoff de `pCd_Jogada` para `rsqryBuscaCadJogada` continua aberto.

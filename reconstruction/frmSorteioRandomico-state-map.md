@@ -164,3 +164,8 @@ A segunda consulta usa late-bound DISPID `0x4E1`, `Recordset15.get_BOF` (`+0x34`
 ### AchaJogoRodadaAtual ? DataEnvironment commands (AUD-926)
 
 `0x583` = `rsqryBuscaJogoRodada` (consulta `Rodada_Jogadas` + `CadJogada`, par?metro `ID_Rodada`); `0x4E1` = `rsqryBuscaCadJogada` (consulta `CadJogada`, par?metro `pCd_Jogada`). O mapeamento command/SQL est? confirmado por AUD-274 + DSX; a origem efetivamente ligada a cada par?metro ainda n?o foi provada.
+
+
+### AchaJogoRodadaAtual ? ID_Rodada parameter handoff (AUD-927)
+
+O argumento `pID_Rodada` ? empacotado como Variant I4 e passado a DISPID `0x4D6` imediatamente antes do acesso `0x583` (`rsqryBuscaJogoRodada`), cuja consulta DSX espera `ID_Rodada`. Correla??o forte, mas o nome COM de `0x4D6` ainda n?o foi confirmado. O par?metro `pCd_Jogada` da consulta `0x4E1` permanece sem handoff provado.
