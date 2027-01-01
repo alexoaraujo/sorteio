@@ -84,3 +84,8 @@ The current decompiled form/module scan finds two direct `_ctrlCartela15` calls:
 ## ProxSorteio and sp_NovaRodada gate (AUD-913)
 
 Form slot `+0x7C0` targets `Proc_15_44_4D5EC0` (alias candidate `ProxSorteio`). It refreshes the future-program query and `cboProgramacao` (`DataSourceList`, `Bookmark`, `Value`), then returns nonzero exactly when `Trim(Me+0x44)` equals literal `Empty`. `IniciaRodada` invokes it only when `arg_C==0`; nonzero output gates `qryBINGO.Proc_11_1_4A11E0` (`sp_NovaRodada`). That binder passes `Cd_Rodada` from `Me+0x64` as VT_I2/adInteger and `Dt_IniSorteio` from `Me+0x44` as VT_DATE/adDBTimeStamp. Do not conflate `Me+0x64` with `Me+0x66`, which is used separately in the ProxSorteio/configuration path.
+
+
+## sp_FinalizaRodada parameter ABI (AUD-914)
+
+`Proc_15_40_4D1D50` passes only `Me+0x70` to binder VA `004A3EE0`. The binder (`qryBINGO.Proc_11_5_4A3EE0`, called `Proc_14_2` in AUD-315) uses cached `ADODB.Command` / `ADODB.Connection` objects and `sp_FinalizaRodada` with one input parameter `ID_Rodada`: adInteger (3), size 4, value VT_I4 from `[arg_8]`. It reuses the cached parameter on subsequent calls. Server-side T-SQL remains unknown.

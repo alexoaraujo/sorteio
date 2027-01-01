@@ -13,7 +13,7 @@ At entry, the procedure obtains `lblAviso` (ControlInfo ID 3, candidate getter `
 
 ## 2. Stored-procedure binder and winner recordset
 
-At `004D1F3F`, the procedure calls binder `004A3EE0` with `Me+0x70` (`ID_Rodada`). The binder configures an ADO Command with `CommandText="sp_FinalizaRodada"`, `CommandType=4` (`adCmdStoredProc`) and one Input parameter `ID_Rodada` (`adInteger`). The binder's `Execute` paths are `004A42EB` and `004A4569`. The server-side T-SQL body is not established by this client audit.
+At `004D1F3F`, the procedure pushes only `Me+0x70` (`ID_Rodada`) and calls binder `004A3EE0`; the callee receives that pointer as `arg_8` and reads a DWORD (`VT_I4`). The source export labels the target `Proc_11_5_4A3EE0`; AUD-315 labels the same VA `Proc_14_2` (numbering drift, not a second target). The binder reuses Command cache `[004DC138+0x38]` and Connection cache `[004DC0A8]`, configures `CommandText="sp_FinalizaRodada"` / `CommandType=4` (`adCmdStoredProc`), and creates one `ID_Rodada` input parameter (`adInteger`, size 4, `VT_I4` from `Me+0x70`). On later calls it updates `Parameters.Item("ID_Rodada").Value` rather than recreating the parameter. Execute paths are `004A42EB` and `004A4569`. See AUD-914 for the full ADO ABI. The server-side T-SQL body is not established by this client audit.
 
 The client then creates an `ADODB.Recordset` object (`Recordset15` IID `0000050E-0000-0010-8000-00AA006D2EA4`; class descriptor `0041A6EC`). If global Connection object `004DC0A8` is null, it is created using descriptor `00419654`. The Recordset's `ActiveConnection` is set to that connection. TypeLib-anchored calls configure:
 

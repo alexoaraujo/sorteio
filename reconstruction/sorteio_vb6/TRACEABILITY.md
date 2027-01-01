@@ -393,3 +393,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-913 - ProxSorteio / sp_NovaRodada gate (2027-01-01)
 
 `docs/audits/AUD-913-PROXSORTEIO-SP-NOVARODADA-GATE-20270101.md` / CSV resolvem o slot `+0x7C0` de `IniciaRodada`: alvo `004D5EC0`, alias candidato `ProxSorteio`, retorno I2 Boolean por ByRef, verdadeiro quando `Trim(Me+0x44)` compara igual a `Empty`. `arg_C==0` e retorno n?o zero conduzem ao binder `qryBINGO.Proc_11_1_4A11E0`, que monta `sp_NovaRodada` com `Cd_Rodada` (adInteger/VT_I2 de `Me+0x64`) e `Dt_IniSorteio` (adDBTimeStamp/VT_DATE de `Me+0x44`). O corpo SQL n?o foi recuperado nem executado.
+
+
+## AUD-914 - sp_FinalizaRodada parameter ABI (2027-01-01)
+
+`docs/audits/AUD-914-SP-FINALIZARRODADA-ADO-PARAMETER-ABI-20270101.md` / CSV completam o contrato cliente: chamada `004D1F3F` passa apenas `Me+0x70`; binder VA `004A3EE0` configura `sp_FinalizaRodada` com `ID_Rodada` input `adInteger` (3), size 4, valor `VT_I4`. O Command e o par?metro s?o reutilizados via caches globais. T-SQL, transa??o e efeitos de servidor permanecem n?o recuperados.

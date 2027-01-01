@@ -1,10 +1,10 @@
 # AUD-315 — Mapa SQL e stored procedures em Rotinas.Proc_14_0–Proc_14_12
 
-**Data:** 2026-12-28  
-**Repositório:** `alexoaraujo/sorteio`  
-**Branch:** `docs/aud-242-form-descriptor-20261228`  
-**Binário:** `Sorteio/Sorteio.exe`, ref `main`  
-**Git blob:** `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`  
+**Data:** 2026-12-28
+**Repositório:** `alexoaraujo/sorteio`
+**Branch:** `docs/aud-242-form-descriptor-20261228`
+**Binário:** `Sorteio/Sorteio.exe`, ref `main`
+**Git blob:** `5019e05de395fb5f3878bb2cc6ec959b7fc03f49`
 **Escopo:** rotinas `Rotinas.Proc_14_0` a `Rotinas.Proc_14_12`.
 
 ## 1. Resumo
@@ -125,3 +125,8 @@ A propriedade `CommandType` esclarece a forma de execução:
 ## 7. Segurança e integridade
 
 Análise estática somente leitura. `Sorteio.exe` não foi executado. Nenhuma stored procedure foi chamada, nenhum banco foi acessado, nenhum DML foi realizado, e não houve alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção para `main`.
+
+
+### Parameter ABI supplement - sp_FinalizaRodada (AUD-914)
+
+For VA `004A3EE0` (`sp_FinalizaRodada`), AUD-914 resolves the `ID_Rodada` parameter omitted from this inventory's type/direction columns: `adInteger` (DataTypeEnum 3), `adParamInput` (direction 1), size 4, value supplied as `VT_I4` from the caller's DWORD at `Me+0x70`. The binder caches the `ADODB.Command` at `[004DC138+0x38]`, reuses its `ID_Rodada` parameter on subsequent calls, and executes through Command vtable `+0x44`. The decompiled source calls this VA `Proc_11_5_4A3EE0`; this inventory's `Proc_14_2` label is a numbering difference. See `AUD-914-SP-FINALIZARRODADA-ADO-PARAMETER-ABI-20270101.md`.
