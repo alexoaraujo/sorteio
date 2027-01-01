@@ -41,7 +41,7 @@ O header de `envJogoBingo.dsr` declara a classe designer CLSID `C0E45035-5775-11
 | `Recordsets` | 3D5C6BF5-69A3-11D0-B393-00A0C9055D8E | 40 | coleção de recordsets |
 | `_DataEnvironment` | C0E4503B-5775-11D0-B388-00A0C9055D8E | 24 | interface de dispatch do objeto gerado |
 
-A TypeInfo `_DataEnvironment` tamb?m est? presente, mas o invent?rio n?o enumerou fun??es nela. As propriedades de dispatch geradas especificamente pelo projeto (incluindo o membro acessado com DISPID 1001 no DSR) n?o est?o descritas como membros dessa TypeLib gen?rica; o mapeamento desses DISPIDs de projeto continua aberto.
+A TypeInfo `_DataEnvironment` tambem esta presente, mas o inventario nao enumerou funcoes nela. As propriedades de dispatch geradas especificamente pelo projeto (incluindo o membro acessado com DISPID 1001 no DSR) nao estao descritas como membros dessa TypeLib generica; o mapeamento desses DISPIDs de projeto continua aberto.
 
 ### 3.1 _HDataEnvironment
 
