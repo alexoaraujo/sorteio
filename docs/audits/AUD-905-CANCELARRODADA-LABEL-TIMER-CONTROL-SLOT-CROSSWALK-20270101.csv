@@ -1,0 +1,34 @@
+call_va,procedure_or_caller,receiver_or_control,slot_or_target,member_or_helper,arguments_or_state,evidence_status
+004B0420,cmdCancelar_UnknownEvent_9,form receiver,+0x724 -> 004B0730,Proc_15_18_4B0730,"extra arguments 10, 1",native callsite; event name remains work label
+004B078F,Proc_15_18_4B0730,arg_C,rtcIsMissing,optional Variant check,missing path prepares Boolean True,native helper call
+004B086C,Proc_15_18_4B0730,VB runtime,rtcMsgBox,confirmation dialog,title Sorteio Rand?mico; text Confirma Interrup??o da rodada ?,literal strings + native call
+004B0874,Proc_15_18_4B0730,MsgBox result,compare,affirmative branch,value 6 continues; other value branches to 004B102C,native branch
+004B08BE,Proc_15_18_4B0730,tmrSorteio (ID 5),form getter +0x30C,get VB.Timer,ControlInfo ID 5,ControlInfo + native call
+004B08E6,Proc_15_18_4B0730,tmrSorteio object,+0x5C,Timer Enabled setter,False / 0,Timer IID/slot
+004B0940,Proc_15_18_4B0730,lblRodada (ID 38),form getter +0x390,get VB.Label,ControlInfo ID 38,ControlInfo + native call
+004B0A43,Proc_15_18_4B0730,lblRodada object,+0x54,VB6._Label.put_Caption,Rodada N? + Me+0x74 (I2) + Interrompida + vbCrLf + Pr?-Venda text,Label IID/slot + literals
+004B0AC5,Proc_15_18_4B0730,lblRodada (ID 38),form getter +0x390,get VB.Label,ControlInfo ID 38,ControlInfo + native call
+004B0AF0,Proc_15_18_4B0730,lblRodada object,+0x6C,VB6._Label.put_ForeColor,raw 0x80,AUD-901 TypeLib IID/slot
+004B0B4A,Proc_15_18_4B0730,lblRodada (ID 38),form getter +0x390,get VB.Label,ControlInfo ID 38,ControlInfo + native call
+004B0B75,Proc_15_18_4B0730,lblRodada object,+0x8C,VB6._Label.put_Height,raw Single 410.0 (0x43CD0000),AUD-901 TypeLib IID/slot
+004B0BD5,Proc_15_18_4B0730,lblRodada (ID 38),form getter +0x390,get VB.Label,ControlInfo ID 38,ControlInfo + native call
+004B0C00,Proc_15_18_4B0730,lblRodada object,+0x7C,VB6._Label.put_Top,raw Single 10.0 (0x41200000),AUD-901 TypeLib IID/slot
+004B0C5A,Proc_15_18_4B0730,lblRodada (ID 38),form getter +0x390,get VB.Label,ControlInfo ID 38,ControlInfo + native call
+004B0C80,Proc_15_18_4B0730,lblRodada object,+0x1C8,VB6._Label.Refresh,no arguments,VB6.OLB IID/slot
+004B0D68,Proc_15_18_4B0730,form state +0x44,004A3230,unresolved helper,Word 5 + address based on Me+0x44,native call; contract unresolved
+004B0D86,Proc_15_18_4B0730,form receiver,+0x7C8 -> 004D6DA0,Proc_15_* (alias candidate ProximaProgramacao),called on confirmed interruption path,MethodLinks target
+004B0D9A,Proc_15_18_4B0730,Me+0x70,004AA570,sp_InterrompeRodada binder,ID_Rodada adInteger/Input/4,AUD-652 binder correlation
+004B0DA9,Proc_15_18_4B0730,form field +0x34,raw field write,unnamed field,WORD 0xFFFF,raw native store; no semantic name
+004B0DB9,Proc_15_18_4B0730,form field +0x36,raw field write,unnamed field,WORD 0,raw native store; no semantic name
+004B0DC9,Proc_15_18_4B0730,form field +0x38,raw field write,unnamed field,WORD 0,raw native store; no semantic name
+004B0E27,Proc_15_18_4B0730,cmdCancelar (ID 50),form getter +0x3C0,get Threed.SSCommand,ControlInfo ID 50,ControlInfo + native call
+004B0E39,Proc_15_18_4B0730,cmdCancelar object,DISPID 0x8001000D,__vbaLateIdSt,Boolean False; property name unresolved,direct late-bound call
+004B0EA0,Proc_15_18_4B0730,cmdVerVenda (ID 48),form getter +0x3B8,get Threed.SSCommand,ControlInfo ID 48,ControlInfo + native call
+004B0EB2,Proc_15_18_4B0730,cmdVerVenda object,DISPID 0x8001000D,__vbaLateIdSt,Boolean False; property name unresolved,direct late-bound call
+004B0F19,Proc_15_18_4B0730,cmdPlay (ID 47),form getter +0x3B4,get Threed.SSCommand,ControlInfo ID 47,ControlInfo + native call
+004B0F2B,Proc_15_18_4B0730,cmdPlay object,DISPID 0x8001000D,__vbaLateIdSt,Boolean True; property name unresolved,direct late-bound call
+004B0F92,Proc_15_18_4B0730,cmdPause (ID 46),form getter +0x3B0,get Threed.SSCommand,ControlInfo ID 46,ControlInfo + native call
+004B0FA4,Proc_15_18_4B0730,cmdPause object,DISPID 0x8001000D,__vbaLateIdSt,Boolean False; property name unresolved,direct late-bound call
+004B100B,Proc_15_18_4B0730,cmdProgramacao (ID 52),form getter +0x3C8,get Threed.SSCommand,ControlInfo ID 52,ControlInfo + native call
+004B101D,Proc_15_18_4B0730,cmdProgramacao object,DISPID 0x8001000D,__vbaLateIdSt,Boolean True; property name unresolved,direct late-bound call
+004B6F90,Form_Unload,form receiver,+0x724 -> 004B0730,Proc_15_18_4B0730,additional argument 11; path distinct from button caller,native callsite; do not infer same interaction

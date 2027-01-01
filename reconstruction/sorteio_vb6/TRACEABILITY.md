@@ -348,3 +348,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-904 - FinalizarRodada ADO, pause, and next-round scheduling (2027-01-01)
 
 `docs/audits/AUD-904-FINALIZARRODADA-ADO-PAUSE-SCHEDULE-FLOW-20270101.md` / CSV document the `FimRodada` dispatch (`+0x7B0` -> `Proc_15_40_4D1D50`), final-state UI, `sp_FinalizaRodada(ID_Rodada)` binder, `Recordset15` winner query, per-winner `Jogador.Premios` update, optional `Rodada_EmailGanhador` queue, pause lookup/message, and conditional `Dt_Servidor` -> `VerHorarioSorteio` -> `IniciaRodada` path. The body of the server-side procedure, SMTP delivery, transaction/idempotence, `cmdCancelar` DISPID `0x8001000D` remains unresolved; `Me+0x6C` is identified as `Fl_Pausa` by the `cmdPause_Click` handler store at `004B21B5`. `lblQtArmado` (+310, ControlInfo ID 6) is now also named in AUD-903.
+
+
+## AUD-905 - CancelarRodada Label/Timer/SSCommand crosswalk (2027-01-01)
+
+`docs/audits/AUD-905-CANCELARRODADA-LABEL-TIMER-CONTROL-SLOT-CROSSWALK-20270101.md` / CSV resolve os membros `_Label` usados por `Proc_15_18_4B0730` no controle `lblRodada` e o setter `tmrSorteio.Enabled=False`. O caminho confirmado chama `sp_InterrompeRodada` via `004AA570` (AUD-652), n?o `sp_CancelaRodada`; `ProximaProgramacao` ? chamado por slot `+0x7C8`/target `004D6DA0`. Os DISPID `0x8001000D` dos cinco `Threed.SSCommand` permanecem sem nome de propriedade.
