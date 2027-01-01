@@ -129,3 +129,7 @@ O total de oito RsDispIds mapeados corresponde a oito comandos; os callsites rep
 4. Manter `Sub Main`, os módulos de zero bytes e os oito destinos stored procedure sem implementação autoritativa como pendências independentes.
 
 Nenhuma conexão de banco foi aberta, nenhum comando SQL foi executado e nenhum DLL/OCX foi registrado.
+
+## 8. Confirma??o entre branches
+
+A branch `decompiler` (commit `b1dcefca3f9e28227c91d5b49edd0e5bcad50248`) cont?m `envJogoBingo.dsx` com Git blob SHA `cb29b8f2043ce0500117d80394c4c1df02243f5a`, id?ntico ao `git hash-object` do DSX local. O crosswalk hist?rico `DSX_COMANDOS_XREF_CANDIDATOS.csv` confirma os primeiros offsets UTF-16LE de nome em **34/34 comandos**. A valida??o hist?rica dos par?metros informa 79 registros, 79 offsets ?nicos e zero diverg?ncias de releitura, sem valida??o runtime/provider. Detalhes e diverg?ncias de binder est?o em AUD-956.

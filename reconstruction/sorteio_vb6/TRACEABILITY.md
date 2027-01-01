@@ -613,8 +613,12 @@ Registry confirms designer CLSID C0E45035 -> MSDE.DLL 6.01.9782 at C:\Program Fi
 
 ## AUD-955 - DSX CommDispId/RsDispId e callsites nativos (2027-01-01)
 
-O binario envJogoBingo.dsx fornece 34 pares de DWORDs little-endian imediatamente antes dos nomes UTF-16LE: CommDispId em name_offset-8 e RsDispId em name_offset-4. Os pares foram extraidos em 34/34 registros. A busca em 23 arquivos de listagem identificou 11/34 CommDispIds em __vbaLateIdCall e 8/19 RsDispIds positivos em __vbaLateIdCallLd; 23 comandos continuam sem callsite CommDispId no corpus. Matches confirmados incluem qryBuscaJogoRodada (0x4D6/0x583), qryBuscaCadJogada (0x4DC/0x4E1) e qryAtuJogoRodadaAtual (0x4F1/-1). Ver docs/audits/AUD-955-DSX-COMMAND-DISPID-NATIVE-CALLSITE-CROSSWALK-20270101.md/.csv.
+O binario envJogoBingo.dsx fornece 34 pares CommDispId/RsDispId; 11 CommDispIds e 8 RsDispIds positivos tem callsites nativos, 23 comandos permanecem sem callsite. AUD-956 confirma o blob DSX byte a byte com a branch decompiler e os 34 offsets de nomes (34/34); a branch tambem fornece 79 registros de parametros com 79 offsets unicos e zero divergencias de releitura, sem validacao runtime/provider. Ver AUD-955 e AUD-956.
 
 ## AUD-954 parser/provenance correction (2027-01-01)
 
 The initial MSDE TypeLib inventory used an unregistered 6.00.3005 copy. The active registered designer is MSDE.DLL 6.01.9782; its MSFT TypeLib has one anonymous TypeInfo with a null member-block pointer. `tools/vb6_typelib_inventory.py` now records that entry without dereferencing the MSFT header and successfully parses the 10 named interfaces. Registered and legacy named member maps compare identical. Registered runtime is MSDERUN.DLL 6.00.8804 and matches the project copy. The registered CLSIDs are C0E45035 (designer) and 3D5C6BF2 (runtime).
+
+## AUD-956 - reconciliacao entre branches DSX/ADO (2027-01-01)
+
+A branch `decompiler` commit b1dcefca3f9e28227c91d5b49edd0e5bcad50248 contem o mesmo DSX binario que o arquivo local (Git blob cb29b8f2043ce0500117d80394c4c1df02243f5a); 34/34 offsets iniciais de nomes conferem. A branch fornece 79 registros de parametros em 22 grupos, 79 offsets unicos e zero divergencias de releitura, mas sem validacao runtime/provider. O binder ADO candidate possui 16 ramos VA (12 com arrays de parametros, quatro sem) e diverge do DSX em sp_NovaRodada, sp_AtuInfoRodada_Config, sp_VenderCartelasPreVenda e qryVerStatusRodada; qryAtuStatusRodada tem SQL correspondente, mas tipos candidatos divergentes. O DSR tem instrucoes equivalentes apos normalizacao, mas nao e byte-identico. Ver docs/audits/AUD-956-CROSS-BRANCH-DSX-PARAMETER-AND-ADO-BINDER-RECONCILIATION-20270101.md e os artefatos AUD-956 associados.
