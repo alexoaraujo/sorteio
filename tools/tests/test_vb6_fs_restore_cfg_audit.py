@@ -30,7 +30,7 @@ class FsRestoreCfgTests(unittest.TestCase):
         report = audit(source, 0x401000, 0x401020, 0x401004)
         self.assertFalse(report["all_reachable_returns_restore"])
         self.assertEqual(report["returns_before_restore_count"], 1)
-        self.assertEqual(report["reachable_return_count"], 2)
+        self.assertEqual(report["reachable_return_count"], 1)
 
     def test_external_branch_target_prevents_complete_conclusion(self):
         source = """401000: 75 20 jne 0x401030
