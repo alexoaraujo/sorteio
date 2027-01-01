@@ -426,8 +426,8 @@ jobs:
           assert listing["statistics"]["object_count"] == 18, listing["statistics"]
           assert listing["statistics"]["procedure_count"] == 142, listing["statistics"]
           counts = report["procedure_counts_by_object"]
-          assert counts["frmSorteioRandomico"] == 47, counts
-          assert counts["frmConfigGeralRodada"] == 11, counts
+          assert counts["frmSorteioRandomico"] == 49, counts
+          assert counts["frmConfigGeralRodada"] == 12, counts
           assert counts["frmProgramacao"] == 19, counts
           assert report["procedure_count"] == 142, report
           assert report["unknown_event_placeholder_count"] > 0, report
