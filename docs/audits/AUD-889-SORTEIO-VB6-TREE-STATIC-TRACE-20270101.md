@@ -108,3 +108,33 @@ Esses registros apontam para 34 nomes distintos de controle e nove tipos de desi
 O designer completo tem 68 nomes únicos de controles filhos; o local tem 39. A diferença é de 29 nomes únicos, dos quais dez são referenciados na matriz AUD-728 e 19 ainda não aparecem como `control_candidate` nesses 193 accessors. Os 19 restantes incluem containers, painéis e labels; não inferir que sejam inúteis ou não usados. `cmdConfRodada` e `cmdProgramaDia` também estão no designer completo e ausentes no local, mas não aparecem como candidatos nessa matriz de accessors.
 
 Essa correlação independente reforça a incompletude do designer local e a compatibilidade nominal/tipológica do candidato completo com a matriz PE. O limite de AUD-728 permanece: `arg8_pattern` é evidência de receiver, não prova final de IID, slot ou semântica COM; o registro `offset_only_candidate` exige confirmação adicional.
+## 11. Validação ampliada dos cinco formulários e lacunas de designer
+
+A mesma comparação de bytes foi executada para os cinco formulários completos da pasta `D:\Ghidra_Loto\Nova pasta`, sempre contra o mesmo `Sorteio.exe` PE32:
+| Formulário externo | Linhas de instrução com bytes | Bytes iguais ao PE | Procedimentos | Blocos Begin |
+|---|---:|---:|---:|---:|
+| `frmConfigGeralRodada` | 6.598 | 6.598 | 12 | 37 |
+| `frmDtIniSorteio` | 837 | 837 | 4 | 6 |
+| `frmProgramacao` | 14.982 | 14.982 | 19 | 45 |
+| `frmSelecConfig` | 1.830 | 1.830 | 5 | 6 |
+| `frmSorteioRandomico` | 40.998 | 40.998 | 49 | 72 |
+| **Total** | **65.245** | **65.245** | **89** | **166** |
+
+Os cinco arquivos locais têm 29.388/29.388 linhas de instrução com bytes iguais ao mesmo PE, 49 procedimentos no total e 104 blocos `Begin`. Assim, os corpos de disassembly presentes nos arquivos locais são exatos para os bytes que contêm, mas a coleção externa preserva mais 40 procedimentos (todos em `frmSorteioRandomico`) e mais 62 blocos de designer distribuídos pelos cinco formulários.
+
+Diferenças de nomes de controles entre designer externo e local:
+- `frmConfigGeralRodada`: 16 entradas ausentes localmente — `SSPanel1`, `SSPanel2`, `cboTipoRodada`, `cboTipoSerie`, `chkHabilitarPreVenda`, `cmdAtualizar`, `cmdFechar`, e os painéis `pnlQtBolaMaxima`, `pnlQt_CartJogador`, `pnlTipoSerie`, `pnlVlAcumulado`, `pnlVlBingo`, `pnlVlCartela`, `pnlVlLinha`, `pnlVlSerie`, `pnlVlSuperBingo`.
+- `frmDtIniSorteio`: três ausentes — `cmdCancelar`, `cmdOk`, `pnlFundo`.
+- `frmProgramacao`: dez ausentes — `SSPanel1`, `cboTipoRodada`, `cboTipoSerie`, `cmdApagar`, `cmdAtualizar`, `cmdChecaInconsistencia`, `cmdFechar`, `cmdProcessar`, `cmdVisualizar`, `grd`.
+- `frmSelecConfig`: quatro ausentes — `cmdCancelar`, `cmdConfirmar`, `grd`, `pnlFundo`.
+- `frmSorteioRandomico`: 29 ausentes, listados na seção 5.
+
+A lacuna é verificável diretamente em vários casos: os arquivos locais contêm handlers para `cmdAtualizar`/`cmdFechar` em `frmConfigGeralRodada`, `cmdOK`/`cmdCancelar` em `frmDtIniSorteio), `cmdApagar`/`cmdProcessar`/`cmdAtualizar`/`cmdFechar` em `frmProgramacao) e `cmdConfirmar`/`cmdCancelar` em `frmSelecConfig`, mas os controles correspondentes não aparecem no designer local. Eles aparecem nos candidatos completos externos.
+
+O inventário FRX também diverge entre variantes: local/external refs são 48/26 (`frmConfigGeralRodada`), 8/5 (`frmDtIniSorteio`), 67/25 (`frmProgramacao`), 0/4 (`frmSelecConfig`) e 0/29 (`frmSorteioRandomico`). Os arquivos FRX externos têm hashes próprios e tamanhos distintos dos locais. Não interpretar contagem maior de referências como maior completude; as variantes usam serializações/propriedades diferentes. Apenas o FRX externo de `frmSorteioRandomico` teve seu framing integral validado na seção 9.
+
+## 12. Confirmação adicional por AUD-728 para frmProgramacao
+
+AUD-728 registra 113 callsites para `frmProgramacao`, todos com evidência `arg8_pattern`, apontando para 25 nomes distintos de controles. Os 25/25 nomes e tipos correspondem exatamente ao designer externo `Nova pasta`; apenas 17/25 aparecem no designer local. Os oito candidatos ausentes localmente são `cboTipoRodada`, `cboTipoSerie`, `cmdApagar`, `cmdAtualizar`, `cmdChecaInconsistencia`, `cmdProcessar`, `cmdVisualizar` e `grd`.
+
+Com o resultado da seção 10 para `frmSorteioRandomico`, os dois formulários cobertos por AUD-728 confirmam independentemente 59/59 correspondências de nome/tipo entre a matriz de accessors e os designers externos completos; 18 controles candidatos da matriz estão ausentes nos designers locais (8 em Programacao e 10 em SorteioRandomico). A evidência de receiver continua sendo a classificação AUD-728, não uma prova final de IID/semântica COM.
