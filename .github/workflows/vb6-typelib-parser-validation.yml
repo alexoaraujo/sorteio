@@ -83,6 +83,9 @@ on:
       - 'tools/vb6_fs_frame_chain_audit.py'
       - 'tools/tests/test_vb6_fs_frame_chain_audit.py'
       - 'docs/audits/AUD-863-FS-FRAME-CHAIN-REFERENCES-20270101.md'
+      - 'tools/vb6_fs_chain_sequence_audit.py'
+      - 'tools/tests/test_vb6_fs_chain_sequence_audit.py'
+      - 'docs/audits/AUD-864-BOUNDED-FS-CHAIN-SEQUENCE-20270101.md'
       - 'tools/vb6_ebp_frame_epilogue_audit.py'
       - 'tools/tests/test_vb6_ebp_frame_epilogue_audit.py'
       - 'docs/audits/AUD-862-EBP-FRAME-EPILOGUE-INVENTORY-20270101.md'
@@ -155,6 +158,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_tagged_value_call_argument_audit.py
           python -m py_compile tools/vb6_fs_frame_chain_audit.py
           python -m py_compile tools/tests/test_vb6_fs_frame_chain_audit.py
+          python -m py_compile tools/vb6_fs_chain_sequence_audit.py
+          python -m py_compile tools/tests/test_vb6_fs_chain_sequence_audit.py
           python -m py_compile tools/vb6_ebp_frame_epilogue_audit.py
           python -m py_compile tools/tests/test_vb6_ebp_frame_epilogue_audit.py
           python -m py_compile tools/vb6_status_branch_continuation_audit.py
@@ -226,6 +231,9 @@ jobs:
 
       - name: Run focused AUD-863 FS frame chain reference tests
         run: python -m unittest tools.tests.test_vb6_fs_frame_chain_audit -v
+
+      - name: Run focused AUD-864 bounded FS chain sequence tests
+        run: python -m unittest tools.tests.test_vb6_fs_chain_sequence_audit -v
 
       - name: Run focused AUD-862 EBP frame epilogue tests
         run: python -m unittest tools.tests.test_vb6_ebp_frame_epilogue_audit -v
@@ -1415,6 +1423,22 @@ jobs:
           assert report["event_count"] >= 0, report
           assert "not a full SEH-chain reconstruction" in " ".join(report["limitations"])
           print("AUD-863 FS/frame events:", report["event_count"])
+          PY
+
+      - name: Generate AUD-864 bounded FS chain save/install/restore correlation
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_fs_chain_sequence_audit.py \
+            --start 0x4DA960 --end 0x4DA9F0 --slot=-0x14 \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-864-BOUNDED-FS-CHAIN-SEQUENCE.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-864-BOUNDED-FS-CHAIN-SEQUENCE.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "BOUNDED_FS_CHAIN_SEQUENCE_AUDIT_COMPLETED", report
+          assert report["instruction_count"] > 0, report
+          assert report["complete_correlated_sequence"], report
+          assert "does not identify" in " ".join(report["limitations"])
+          print("AUD-864 complete correlated FS chain:", report["complete_correlated_sequence"])
           PY
 
       - name: Generate AUD-862 EBP frame and epilogue inventory
