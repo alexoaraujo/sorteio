@@ -60,3 +60,7 @@ Não foi criado nem alterado um `LimpaTela` em VB6 como se fosse fonte original.
 - `15_SORTEIO_EXE/02_CODIGO/SORTEIO/REVISAO_EVENTOS_VISUAIS_BINDERS.md`, seção `004BCDF0`.
 - `15_SORTEIO_EXE/02_CODIGO/SORTEIO/PROCEDIMENTOS_RECONSTRUCAO.md`, seção `004BCDF0`.
 - `AUD-898-OBJECTINFO-CONTROL-GETTER-SLOT-CORRELATION-20270101.md`.
+
+### Complemento AUD-900 — semantica dos membros Label
+
+O slot `+0x54` usado pelos 15 setters de Caption vazio corresponde a `VB6._Label.put_Caption` (IID `33AD4ED9-6699-11CF-B70C-00AA0060D393`). Cinco chamadas adicionais previamente rotuladas por nome de propriedade em `LIMPA_TELA_EXTRA.csv` foram corrigidas por IID+slot: `+0x6C=put_Left`, `+0x7C=put_Width`, `+0x8C=put_Enabled` e `+0xEC=put_DragMode`. Ver `AUD-900-LIMPA-TELA-LABEL-IID-SLOT-SEMANTICS-20270101.md` e CSV; não usar os antigos rótulos ForeColor/Top/Height/Alignment.
