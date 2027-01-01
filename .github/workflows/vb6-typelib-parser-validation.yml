@@ -92,6 +92,9 @@ on:
       - 'tools/vb6_fs_restore_cfg_audit.py'
       - 'tools/tests/test_vb6_fs_restore_cfg_audit.py'
       - 'docs/audits/AUD-866-FS-RESTORE-CFG-20270101.md'
+      - 'tools/vb6_esp_ebp_stack_path_audit.py'
+      - 'tools/tests/test_vb6_esp_ebp_stack_path_audit.py'
+      - 'docs/audits/AUD-867-ESP-EBP-STACK-PATH-20270101.md'
       - 'tools/vb6_ebp_frame_epilogue_audit.py'
       - 'tools/tests/test_vb6_ebp_frame_epilogue_audit.py'
       - 'docs/audits/AUD-862-EBP-FRAME-EPILOGUE-INVENTORY-20270101.md'
@@ -170,6 +173,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_fs_restore_branch_exit_audit.py
           python -m py_compile tools/vb6_fs_restore_cfg_audit.py
           python -m py_compile tools/tests/test_vb6_fs_restore_cfg_audit.py
+          python -m py_compile tools/vb6_esp_ebp_stack_path_audit.py
+          python -m py_compile tools/tests/test_vb6_esp_ebp_stack_path_audit.py
           python -m py_compile tools/vb6_ebp_frame_epilogue_audit.py
           python -m py_compile tools/tests/test_vb6_ebp_frame_epilogue_audit.py
           python -m py_compile tools/vb6_status_branch_continuation_audit.py
@@ -250,6 +255,9 @@ jobs:
 
       - name: Run focused AUD-866 FS restore control-flow graph tests
         run: python -m unittest tools.tests.test_vb6_fs_restore_cfg_audit -v
+
+      - name: Run focused AUD-867 ESP/EBP stack path tests
+        run: python -m unittest tools.tests.test_vb6_esp_ebp_stack_path_audit -v
 
       - name: Run focused AUD-862 EBP frame epilogue tests
         run: python -m unittest tools.tests.test_vb6_ebp_frame_epilogue_audit -v
@@ -1495,6 +1503,22 @@ jobs:
           print("AUD-866 reachable returns:", report["reachable_return_count"],
                 "before restore:", report["returns_before_restore_count"],
                 "unresolved edges:", report["unresolved_edge_count"])
+          PY
+
+      - name: Generate AUD-867 bounded ESP/EBP stack path inventory
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_esp_ebp_stack_path_audit.py \
+            --start 0x4DA960 --end 0x4DA9F0 \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-867-ESP-EBP-STACK-PATH.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-867-ESP-EBP-STACK-PATH.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "BOUNDED_ESP_EBP_STACK_AUDIT_COMPLETED", report
+          assert report["instruction_count"] == 56, report
+          assert report["reachable_return_count"] >= 1, report
+          print("AUD-867 return stack deltas:", report["return_stack_deltas"],
+                "unresolved:", report["unresolved_count"])
           PY
 
       - name: Generate AUD-862 EBP frame and epilogue inventory
