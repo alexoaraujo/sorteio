@@ -471,6 +471,21 @@ jobs:
           print("AUD-840 decomposed", sum(row["procedure_block_count"] for row in report["rows"]), "lexical blocks across six procedures")
           PY
 
+      - name: Generate AUD-841 VB6 statement evidence map
+        run: |
+          set -euo pipefail
+          python tools/vb6_statement_evidence.py \
+            --input-json "$RUNNER_TEMP/vb6-procedure-decomposition/AUD-840-PROCEDURE-STRUCTURAL-DECOMPOSITION.json" \
+            --out-dir "$RUNNER_TEMP/vb6-statement-evidence"
+          python - "$RUNNER_TEMP/vb6-statement-evidence/AUD-841-VB6-STATEMENT-EVIDENCE-MAP.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["procedure_count"] == 6, report
+          assert report["statement_count"] > 0, report
+          assert all(p["status"] == "EVIDENCE_CLASSIFICATION_NOT_EXECUTABLE_VB6" for p in report["procedures"])
+          print("AUD-841 classified", report["statement_count"], "observed statements without synthesizing source")
+          PY
+
       - name: Map vtable 0x38C candidates to VB6 procedures
         run: |
           set -euo pipefail
@@ -1020,5 +1035,6 @@ jobs:
             ${{ runner.temp }}/vb6-object-inventory/
             ${{ runner.temp }}/vb6-procedure-dossiers/
             ${{ runner.temp }}/vb6-procedure-decomposition/
+            ${{ runner.temp }}/vb6-statement-evidence/
           if-no-files-found: warn
           retention-days: 30
