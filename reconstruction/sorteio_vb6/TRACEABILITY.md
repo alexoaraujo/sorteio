@@ -285,3 +285,7 @@ Foram decodificadas dez propriedades de `Bilhete` (extents e oito cores) e duas 
 `docs/audits/AUD-891-DESIGNER-RECONCILIATION-20270101.md` e `AUD-891-DESIGNER-MISSING-CONTROLS-20270101.csv` documentam a comparacao dos cinco formularios. Os candidatos externos somam 166 blocos `Begin`, contra 104 nos arquivos locais; 62 controles estao ausentes localmente e nenhum controle local e exclusivo. Os nomes/classes dos controles locais correspondem a subconjuntos dos candidatos externos.
 
 Os dois candidatos externos de `frmSorteioRandomico` possuem blocos de designer de 970 linhas identicos apos retirar comentarios `Offset: HEX` e espacos finais; ambos contem os mesmos 72 controles, 756 atribuicoes de propriedade e FRX de 14.949 bytes com SHA-256 `5fbe2ea18aff813ec24045970e10d1a621479fcd2ad5fd5ea593e4944226c239`. A igualdade entre candidatos externos nao prova que sejam intercambiaveis com o designer local. Variantes permanecem separadas; nenhuma FRM/FRX foi importada ou sobrescrita.
+
+## AUD-892 - Crosswalk controles ausentes e accessors (2027-01-01)
+
+`docs/audits/AUD-892-MISSING-CONTROLS-ACCESSOR-CROSSWALK-20270101.md` e CSV correlacionam os 62 controles ausentes localmente com AUD-728. Dezoito controles (8 de `frmProgramacao`, 10 de `frmSorteioRandomico`) possuem 81 accessor callsites com classe correspondente; os outros 44 nao tem callsite correspondente nesse inventario, o que nao prova ausencia de uso. Os 81 callsites sao evidencias estaticas; dispatch COM/runtime e semantica completa ainda nao foram provados.
