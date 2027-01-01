@@ -85,7 +85,6 @@ A partir da pasta local do projeto, esses caminhos resolvem para `C:\Projetos\So
 ## Integridade
 Nenhum arquivo-fonte local, `.frx`, `.dsr`, `.dsx`, OCX ou DLL foi sobrescrito. Nenhum binário foi carregado, registrado ou executado. A branch `reconstruction/vb6-source-parser-20261230` e `main` não foram reescritas ou misturadas nesta auditoria.
 
+## Errata posterior - parser MSFT e LIBIDs (AUD-871)
 
-## Errata posterior ? parser MSFT e LIBIDs (AUD-871)
-
-A valida??o inicial de `RICHTX32.OCX` exp?s que TypeInfos sem fun??es/vari?veis podem conter ponteiro sentinela para o bloco de membros. O parser foi corrigido para n?o dereferenciar esse ponteiro quando as contagens declaradas s?o zero. A extra??o agora conclui com 27 TypeInfos, 143 fun??es e 83 vari?veis, sem diverg?ncias. O parser tamb?m exp?e `library_guid` a partir da primeira entrada da tabela GUID. Ver AUD-871 para o teste, os hashes e a reconcilia??o dos LIBIDs de `arviewer.ocx`, `ActRpt.dll` e `RICHTX32.OCX`.
+A validacao inicial de RICHTX32.OCX mostrou que TypeInfos sem funcoes/variaveis podem conter ponteiro sentinela para o bloco de membros. O parser foi corrigido para nao dereferenciar esse ponteiro quando as contagens declaradas sao zero. A extracao agora conclui com 27 TypeInfos, 143 funcoes e 83 variaveis, sem divergencias. O parser tambem expoe `library_guid` a partir da primeira entrada da tabela GUID. Ver AUD-871 para os testes, hashes e reconciliacao dos LIBIDs de arviewer.ocx, ActRpt.dll e RICHTX32.OCX.
