@@ -502,22 +502,6 @@ jobs:
           print("AUD-842 mapped", report["procedure_count"], "procedures across", report["object_count"], "objects")
           PY
 
-      - name: Cross-check AUD-840 pseudocode against AUD-835 native CFG
-        run: |
-          set -euo pipefail
-          python tools/vb6_pseudocode_native_cfg_crosscheck.py \
-            --pseudocode-json "$RUNNER_TEMP/vb6-procedure-decomposition/AUD-840-PROCEDURE-STRUCTURAL-DECOMPOSITION.json" \
-            --native-cfg-json "$RUNNER_TEMP/runtime-helper-abi/AUD-835-CFG-STACK-20261231.json" \
-            --profiles-csv "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-837-SIX-PROCEDURE-CONTRACT-PROFILES-20261231.csv" \
-            --out-dir "$RUNNER_TEMP/vb6-cross-layer-validation"
-          python - "$RUNNER_TEMP/vb6-cross-layer-validation/AUD-843-PSEUDOCODE-NATIVE-CFG-CROSSCHECK.json" <<'PY'
-          import json, pathlib, sys
-          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-          assert report["procedure_count"] == 6, report
-          assert report["summary"]["pseudocode_labels"] > 0, report
-          print("AUD-843 cross-layer comparison:", report["summary"])
-          PY
-
       - name: Map vtable 0x38C candidates to VB6 procedures
         run: |
           set -euo pipefail
@@ -749,6 +733,22 @@ jobs:
           assert helper_counts.get("__vbaLateIdStAd", 0) == 4, helper_counts
           assert helper_counts.get("__vbaFreeObj", 0) == 61, helper_counts
           print("AUD-835 CFG summary:", report["summary"], "helpers:", helper_counts)
+          PY
+
+      - name: Cross-check AUD-840 pseudocode against AUD-835 native CFG
+        run: |
+          set -euo pipefail
+          python tools/vb6_pseudocode_native_cfg_crosscheck.py \
+            --pseudocode-json "$RUNNER_TEMP/vb6-procedure-decomposition/AUD-840-PROCEDURE-STRUCTURAL-DECOMPOSITION.json" \
+            --native-cfg-json "$RUNNER_TEMP/runtime-helper-abi/AUD-835-CFG-STACK-20261231.json" \
+            --profiles-csv "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-837-SIX-PROCEDURE-CONTRACT-PROFILES-20261231.csv" \
+            --out-dir "$RUNNER_TEMP/vb6-cross-layer-validation"
+          python - "$RUNNER_TEMP/vb6-cross-layer-validation/AUD-843-PSEUDOCODE-NATIVE-CFG-CROSSCHECK.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["procedure_count"] == 6, report
+          assert report["summary"]["pseudocode_labels"] > 0, report
+          print("AUD-843 cross-layer comparison:", report["summary"])
           PY
 
       - name: Verify committed AUD-835 CFG procedure summary
