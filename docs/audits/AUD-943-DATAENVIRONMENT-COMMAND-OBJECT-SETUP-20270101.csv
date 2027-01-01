@@ -1,0 +1,3 @@
+﻿procedure,command,command_lookup_call,receiver_vtable_slot,object_output_call,object_output_slot,named_value_call,named_value_slot,first_parameter_object_call,parameter_object_slot,secondary_named_value
+Proc_11_1_4A11E0,sp_NovaRodada,004A13E1,0x30,004A143C,0x4C,004A14DB,0x48,004A154D,0x28,Dt_IniSorteio at 004A165D
+Proc_11_6_4A4860,sp_AtuInfoRodada_Config,004A4A6D,0x30,004A4AC8,0x4C,004A4B7D,0x48,004A4BEF,0x28,Id_Programacao at 004A4D09
