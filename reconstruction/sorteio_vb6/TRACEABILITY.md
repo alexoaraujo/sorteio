@@ -601,4 +601,4 @@ O SQL candidate sp_SORTEIO_Ganhadores marca a proxima jogada Fl_Jogou=-1 apos tr
 
 ## AUD-952 - mapa dos slots globais de ADODB.Command (2027-01-01)
 
-O listing Sorteio.bas associa os 15 CommandText setters de AUD-949 a 15 slots na base global 004DC138: +0x00, +0x08, +0x2C, +0x34, +0x38, +0x3C, +0x40, +0x50, +0x58, +0x60, +0x68, +0x6C, +0x70, +0x74 e +0x78. CMD-01/sp_SORTEIO ocupa +0x00; CMD-02/sp_NovaRodada ocupa +0x08. O teste explicito de Nothing/cache foi confirmado apenas para CMD-01; nao extrapolar para os outros 14. Os slots +0x30, +0x54 e +0x64 nao foram classificados como Command. Ver AUD-952.
+O listing Sorteio.bas associa os 15 CommandText setters de AUD-949 a 15 slots na base global 004DC138: +0x00, +0x08, +0x2C, +0x34, +0x38, +0x3C, +0x40, +0x50, +0x58, +0x60, +0x68, +0x6C, +0x70, +0x74 e +0x78. CMD-01/sp_SORTEIO ocupa +0x00; CMD-02/sp_NovaRodada ocupa +0x08. Guards __vbaObjIs contra Nothing no mesmo slot foram confirmados para CMD-01, CMD-02, CMD-04, CMD-05, CMD-06, CMD-07, CMD-11, CMD-12, CMD-13 e CMD-14. Para CMD-03, CMD-08, CMD-09, CMD-10 e CMD-15 os guards observados usam slots adjacentes distintos. Ver AUD-952.
