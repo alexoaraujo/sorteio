@@ -379,6 +379,29 @@ jobs:
           print("AUD-836 validated: 13 caller-side slots; target/interface/ABI remain explicitly unresolved")
           PY
 
+      - name: Generate and verify AUD-837 six-procedure contract profiles
+        run: |
+          set -euo pipefail
+          python tools/vb6_procedure_contract_profiles.py \
+            --esp-summary "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-834-ESP-SIX-PROCEDURE-SUMMARY-20261231.csv" \
+            --cfg-summary "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-835-CFG-PROCEDURE-SUMMARY-20261231.csv" \
+            --vtable-frames "$RUNNER_TEMP/runtime-helper-abi/AUD-832-VTABLE-38C-ARGUMENT-FRAMES-20261231.csv" \
+            --expected-csv "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-837-SIX-PROCEDURE-CONTRACT-PROFILES-20261231.csv" \
+            --out-dir "$RUNNER_TEMP/runtime-helper-abi"
+          python - "$RUNNER_TEMP/runtime-helper-abi/AUD-837-SIX-PROCEDURE-CONTRACT-PROFILES-20261231.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["procedure_count"] == 6, report
+          assert report["trace_record_count"] == 3080, report
+          assert report["stack_probe_count"] == 104, report
+          assert report["basic_block_count"] == 408, report
+          assert report["direct_edge_count"] == 513, report
+          assert report["indirect_vtable_call_count"] == 13, report
+          assert report["unresolved_callsite_count"] == 555, report
+          assert report["parameter_signatures_recovered"] == 0, report
+          print("AUD-837 profiles validated: six procedures; parameter signatures remain explicitly unrecovered")
+          PY
+
       - name: Map vtable 0x38C candidates to VB6 procedures
         run: |
           set -euo pipefail
