@@ -1,0 +1,9 @@
+source,procedure,line,va,receiver,offset,typelib,interface,iid,member,confidence,notes
+envJogoBingo.dsr,Proc_1_0_47ACD0,39,0047AD22,arg_8,0x04,MSDERUN,_HDataEnvironment,c0e45033-5775-11d0-b388-00a0c9055d8e,Connections,confirmed_typelib_offset,"DataEnvironment root property getter"
+envJogoBingo.dsr,Proc_1_0_47ACD0,67,0047AD8A,var_BC,0x1C,MSADO20,_ADO,00000534-0000-0010-8000-00aa006d2ea4,Properties,contextual_match,"Connection object properties collection getter"
+envJogoBingo.dsr,Proc_1_0_47ACD0,103,0047AE1E,var_C4,0x28,MSADO20,Properties,00000504-0000-0010-8000-00aa006d2ea4,Item,contextual_match,"Property index argument prepared before call"
+envJogoBingo.dsr,Proc_1_0_47ACD0,138,0047AEBC,var_CC,0x20,MSADO20,Property,00000503-0000-0010-8000-00aa006d2ea4,Value,contextual_match,"Property value put on returned property object"
+envJogoBingo.dsr,Proc_1_0_47ACD0,587,0047B5A6,var_C4,0x50,MSADO20,_Connection15,00000515-0000-0010-8000-00aa006d2ea4,Open,strong_contextual_match,"Four arguments align with ConnectionString, UserID, Password, Options"
+envJogoBingo.dsr,Proc_1_0_47ACD0,705,0047B787,var_C4,0x44,VB runtime Err object,unresolved,unresolved,unresolved,unresolved,"Receiver reassigned from rtcErrObj; do not map to ADO BeginTrans"
+envJogoBingo.dsr,Proc_1_0_47ACD0,782,0047B875,arg_8,0x08,MSDERUN,_HDataEnvironment,c0e45033-5775-11d0-b388-00a0c9055d8e,Commands,confirmed_typelib_offset,"DataEnvironment root property getter"
+MSDERUN.DLL,TypeLib,,,,,MSDERUN,library,3d5c6bf0-69a3-11d0-b393-00a0c9055d8e,Microsoft Data Environment 1.0 SP4,static_typelib,"7 TypeInfos; 15 functions; SHA256 b49a5bdd1fd88de34d807d68a8e18068ef906844d925d3a486f5bea4a031ee84"
