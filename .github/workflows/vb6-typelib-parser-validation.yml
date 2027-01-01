@@ -68,6 +68,8 @@ on:
       - 'tools/tests/test_vb6_vtable_callsite_procedure_correlation.py'
       - 'tools/vb6_vtable_receiver_provenance.py'
       - 'tools/tests/test_vb6_vtable_receiver_provenance.py'
+      - 'tools/vb6_vtable_tagged_argument_audit.py'
+      - 'tools/tests/test_vb6_vtable_tagged_argument_audit.py'
       - 'Sorteio/decompile/Sorteio.txt'
       - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
@@ -115,6 +117,8 @@ jobs:
           python -m py_compile tools/vb6_vtable_callsite_procedure_correlation.py
           python -m py_compile tools/vb6_vtable_receiver_provenance.py
           python -m py_compile tools/tests/test_vb6_vtable_receiver_provenance.py
+          python -m py_compile tools/vb6_vtable_tagged_argument_audit.py
+          python -m py_compile tools/tests/test_vb6_vtable_tagged_argument_audit.py
           python -m py_compile tools/tests/test_vb6_vtable_callsite_procedure_correlation.py
           python -m py_compile tools/tests/test_vb6_vtable_offset_callsite_inventory.py
           python -m py_compile tools/tests/test_vb6_typelib_vtable_offset_search.py
@@ -155,6 +159,9 @@ jobs:
 
       - name: Run focused AUD-852 native receiver provenance tests
         run: python -m unittest tools.tests.test_vb6_vtable_receiver_provenance -v
+
+      - name: Run focused AUD-853 tagged argument and adjacent vtable tests
+        run: python -m unittest tools.tests.test_vb6_vtable_tagged_argument_audit -v
 
       - name: Run focused PE import parser tests
         run: python -m unittest tools.tests.test_vb6_pe_import_inventory -v
@@ -1215,6 +1222,22 @@ jobs:
           assert report["register_chain"] == ["[EBP+0x8] -> ESI", "[ESI] -> EDX", "[EDX+0x2B8] -> indirect call"]
           assert "does not establish COM/interface identity" in " ".join(report["limitations"])
           print("AUD-852 receiver provenance validated:", report["register_chain"])
+          PY
+
+      - name: Generate AUD-853 tagged argument normalization and adjacent vtable audit
+        run: |
+          set -euo pipefail
+          python tools/vb6_vtable_tagged_argument_audit.py \
+            --disassembly "$RUNNER_TEMP/vb6-native-source-evidence/AUD-846-CMDIMPRIMIR-NATIVE-DISASSEMBLY.asm" \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-853-TAGGED-ARGUMENT-AND-ADJACENT-VTABLE-CALLS.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-853-TAGGED-ARGUMENT-AND-ADJACENT-VTABLE-CALLS.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "INSTRUCTION_SEQUENCE_CONFIRMED", report
+          assert all(report["checks"].values()), report["checks"]
+          assert [row["vtable_offset"] for row in report["adjacent_indirect_calls"]] == ["0x4", "0x2B8", "0x8"]
+          assert "semantic meaning" in report["argument_transform"]["meaning"]
+          print("AUD-853 validated tagged argument and adjacent slots")
           PY
 
       - name: Generate AUD-849 TypeLib vtable offset corpus search
