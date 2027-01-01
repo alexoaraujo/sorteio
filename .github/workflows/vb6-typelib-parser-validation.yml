@@ -76,6 +76,9 @@ on:
       - 'tools/tests/test_vb6_tag_bit_pattern_correlation.py'
       - 'tools/vb6_tag_bit_cross_register_audit.py'
       - 'tools/tests/test_vb6_tag_bit_cross_register_audit.py'
+      - 'tools/vb6_tag_bit_def_use_audit.py'
+      - 'tools/tests/test_vb6_tag_bit_def_use_audit.py'
+      - 'docs/audits/AUD-857-BOUNDED-REGISTER-DEF-USE-20270101.md'
       - 'Sorteio/decompile/Sorteio.txt'
       - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
@@ -129,6 +132,8 @@ jobs:
           python -m py_compile tools/vb6_tag_bit_pattern_correlation.py
           python -m py_compile tools/vb6_tag_bit_cross_register_audit.py
           python -m py_compile tools/tests/test_vb6_tag_bit_cross_register_audit.py
+          python -m py_compile tools/vb6_tag_bit_def_use_audit.py
+          python -m py_compile tools/tests/test_vb6_tag_bit_def_use_audit.py
           python -m py_compile tools/tests/test_vb6_tag_bit_pattern_correlation.py
           python -m py_compile tools/tests/test_vb6_vtable_tagged_argument_audit.py
           python -m py_compile tools/tests/test_vb6_vtable_callsite_procedure_correlation.py
@@ -183,6 +188,9 @@ jobs:
 
       - name: Run focused AUD-856 cross-register tag-bit provenance tests
         run: python -m unittest tools.tests.test_vb6_tag_bit_cross_register_audit -v
+
+      - name: Run focused AUD-857 bounded register def-use tests
+        run: python -m unittest tools.tests.test_vb6_tag_bit_def_use_audit -v
 
       - name: Run focused PE import parser tests
         run: python -m unittest tools.tests.test_vb6_pe_import_inventory -v
@@ -1306,6 +1314,21 @@ jobs:
           assert report["candidate_count"] >= 0, report
           assert "does not establish" in " ".join(report["limitations"])
           print("AUD-856 cross-register candidates:", report["candidate_count"], "with nearby calls:", report["candidate_with_nearby_call_count"])
+          PY
+
+      - name: Generate AUD-857 bounded register def-use inventory
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_tag_bit_def_use_audit.py \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-857-BOUNDED-REGISTER-DEF-USE.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-857-BOUNDED-REGISTER-DEF-USE.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "BOUNDED_REGISTER_DEF_USE_INVENTORY_COMPLETED", report
+          assert report["instruction_count"] > 0, report
+          assert report["candidate_count"] >= 0, report
+          assert "does not prove" in " ".join(report["limitations"])
+          print("AUD-857 candidates:", report["candidate_count"], "rejected:", report["rejected_count"])
           PY
 
       - name: Generate AUD-849 TypeLib vtable offset corpus search
