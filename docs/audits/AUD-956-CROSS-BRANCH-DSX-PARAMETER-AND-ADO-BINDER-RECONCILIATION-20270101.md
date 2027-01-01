@@ -116,6 +116,15 @@ Esses endereços ficam um byte depois dos VAs das instruções de push identific
 
 Isso concorda com AUD-955: os CommDispIds DSX `0x3F3` e `0x57A` não têm callsite numérico encontrado no corpus, embora os mesmos nomes sejam usados como CommandText em objetos ADO dinâmicos.
 
+### 6.1 Busca por referencias aos VAs dos nomes PE
+
+Foram pesquisados os 47 VAs unicos de `pe_name_utf16_va_candidates` das 34 entradas em 23 arquivos de listagem. Apenas **dois nomes de comando** tiveram referencias de codigo, quatro referencias no total:
+
+- `sp_NovaRodada`: `qryBINGO.bas:004A13CD` (push de `0041D988h`) e `004A1B67` (mov de `0041D988h`).
+- `sp_AtuInfoRodada_Config`: `qryBINGO.bas:004A4A59` (push de `0041DFA0h`) e `004A5AB3` (mov de `0041DFA0h`).
+
+Nenhum dos outros 32 nomes apresentou referencia de codigo ao VA da string no corpus pesquisado. Esses quatro usos coincidem com os setters CommandText dinamicos de AUD-943/AUD-954; nao sao evidencia de chamada DataEnvironment.Commands. Ausencia de referencia direta a string nao prova que o comando DSX seja inutilizado, pois o acesso pode ser indireto ou estar em codigo/listings ausentes. Os resultados por comando estao nas colunas `pe_name_code_reference_count` e `pe_name_code_references` do CSV AUD-956.
+
 ## 7. Impacto na reconstrução
 
 - O inventário de nomes/offsets DSX está validado entre branches: 34/34.
