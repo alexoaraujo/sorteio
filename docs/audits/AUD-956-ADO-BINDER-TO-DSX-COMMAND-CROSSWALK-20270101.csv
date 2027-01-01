@@ -1,0 +1,17 @@
+binder_proc_va,binder_context,binder_text,parameter_array_call_count,has_parameter_array,matching_dsx_command_names,match_basis
+0x0049EF10,sp_SORTEIO,sp_SORTEIO,7,True,,NONE
+0x004A11E0,sp_NovaRodada,sp_NovaRodada,2,True,sp_NovaRodada,EXACT_CONTEXT_NAME
+0x004A1DE0,Dt_Servidor,Select getDate() as Dt_Atual,0,False,,NONE
+0x004A25E0,rsPausa,"Select Rodadas_Pausadas.*, Usuarios.Apelido as UsuPausa From Rodadas_Pausadas left join Usuarios on ",1,True,,NONE
+0x004A3230,sp_AtualizaSituacaoProgramacao,UPDATE Programacao SET Situacao = ? WHERE Data = ?,2,True,,NONE
+0x004A3EE0,sp_FinalizaRodada,sp_FinalizaRodada,1,True,,NONE
+0x004A4860,sp_AtuInfoRodada_Config,sp_AtuInfoRodada_Config,3,True,sp_AtuInfoRodada_Config,EXACT_CONTEXT_NAME
+0x004A5D70,sp_CompraCartelas,sp_EfetivaCompraCartelas,4,True,sp_VenderCartelasPreVenda,DSX_STORED_PROC_NAME_MATCH_CONTEXT
+0x004A7190,rsAcompProgramacao,"Select Top 8 ID_Programacao, Convert(varchar(10), Data, 103) + ' ' + Convert(varchar(5), Data, 114) ",0,False,,NONE
+0x004A7BA0,VerStatusRodada,"Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt ",1,True,qryVerStatusRodada,DSX_SQL_TEXT_SUBSTRING
+0x004A8C20,rsQtJogadorRodada,Select Count(Distinct Cd_Jogador) as Qt From Cartelas Where Not Cd_Jogador is Null,0,False,,NONE
+0x004A9530,sp_AtuStatusRodada,"Update Rodadas Set StatusRodada = ?, Fl_Interrompida = ? Where ID_Rodada = ?",3,True,qryAtuStatusRodada,DSX_SQL_TEXT_EXACT
+0x004AA570,sp_InterrompeRodada,sp_InterrompeRodada,1,True,,NONE
+0x004AAF50,sp_RestartaVendaRodada,sp_RestartaVendaRodada,1,True,,NONE
+0x004AB930,sp_AtuTempoRodada,sp_AtuTempoRodada,1,True,,NONE
+0x004AC310,rsInfoRodadaAtual,"Select Top 1 ID_Rodada, Cd_Rodada, Dt_IniRodada, TipoRodada,  StatusRodada, Vl_Linha, Vl_Bingo, Temp",0,False,,NONE

@@ -99,6 +99,18 @@ O JSON de validação apresenta `placeholder_total = 79`, valor igual ao número
 | `qryVerStatusRodada` | Consulta de StatusRodada por ID_Rodada; um parâmetro | Consulta retorna StatusRodada e `getDate() as Dt`; um parâmetro ID_Rodada | Mesmo input, formato de resultado diferente |
 | `qryAtuStatusRodada` | UPDATE de StatusRodada, Fl_Interrompida e ID_Rodada | UPDATE com a mesma estrutura SQL e três parâmetros | Texto SQL coincide; tipos ADO candidatos diferem e precisam ser reconciliados |
 
+### 5.1 Census dos 16 ramos do binder
+
+O cruzamento de todos os 16 VAs do arquivo candidate com os 34 nomes/textos DSX encontrou cinco rela??es diretas por nome ou texto e 11 ramos sem correspond?ncia direta:
+
+- `004A11E0` `sp_NovaRodada`: nome de contexto igual ao comando DSX.
+- `004A4860` `sp_AtuInfoRodada_Config`: nome de contexto igual ao comando DSX.
+- `004A5D70` `sp_CompraCartelas`: o contexto aparece como nome de stored procedure no texto DSX de `sp_VenderCartelasPreVenda`, mas o texto do binder usa `sp_EfetivaCompraCartelas`; n?o ? equival?ncia de procedimento.
+- `004A7BA0` `VerStatusRodada`: SQL do binder cont?m a consulta DSX `qryVerStatusRodada` como subexpress?o, acrescentando `getDate() as Dt`.
+- `004A9530` `sp_AtuStatusRodada`: SQL do binder coincide exatamente com o texto DSX `qryAtuStatusRodada`, embora os nomes de contexto sejam diferentes.
+
+Os outros 11 ramos n?o t?m correspond?ncia direta de nome, procedure ou texto SQL no conjunto de 34 comandos. Isso n?o prova que sejam de outro aplicativo; apenas que o mapeamento para este DataEnvironment n?o est? demonstrado. O CSV completo ? `AUD-956-ADO-BINDER-TO-DSX-COMMAND-CROSSWALK-20270101.csv`.
+
 Outros pontos:
 
 - `sp_AtuConfigRodadaEmVenda` tem um registro `RETURN_VALUE` no inventário de parâmetros, mas zero placeholders e nenhum ramo correspondente no binder candidate. Permanece pendente.
