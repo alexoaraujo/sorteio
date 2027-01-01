@@ -1,0 +1,26 @@
+va,receiver_or_source,slot_or_operation,member_or_action,arguments_or_result,evidence
+004CFDC1,Recordset creation,descriptor 0041A6EC,ADODB.Recordset,__vbaNew; object assigned to local,native class descriptor
+004CFE09,Connection creation,global 004DC0A8 / descriptor 00419654,ADODB.Connection,create only if global pointer null,native global + class descriptor
+004CFE7B,Recordset var_E4,+0x2C,ActiveConnection.put,global connection 004DC0A8,ADO TypeLib slot
+004CFED4,Recordset var_E4,+0xF0,CursorLocation.put,raw 3,ADO TypeLib slot + immediate
+004CFF33,Recordset var_E4,+0x4C,CursorType.put,raw 1,ADO TypeLib slot + immediate
+004CFF8C,Recordset var_E4,+0x5C,LockType.put,raw 4,ADO TypeLib slot + immediate
+004D0012,Recordset var_E4,+0x70,Source.put,Select StatusRodada From Rodadas Where ID_Rodada = <arg_C>,PE literal + __vbaStrI4 concat
+004D0108,Recordset var_E4,+0xA0,Open,optional arguments represented by VT_ERROR,ADO TypeLib slot
+004D01FA,Recordset var_E4,+0x54,Fields.get,Fields collection,ADO TypeLib slot
+004D029A,Fields collection,+0x28,Item,literal StatusRodada,ADO TypeLib slot + literal
+004D02F7,Field object,+0x34,Value.get,VARIANT result,ADO TypeLib slot
+004D0338,Field.Value result,__vbaI4Var,I4 conversion,integer StatusRodada,native conversion
+004D0345,containing form arg_8,field +0x7C,store StatusRodada,I4 value,native store
+004D036E,containing form arg_8,field +0x7C >= 10,validity lower bound,cmp immediate 0x0A,native comparison
+004D0377,containing form arg_8,field +0x7C <= 11,validity upper bound,cmp immediate 0x0B,native comparison
+004D0388,VB runtime,rtcBeep,invalid-status feedback,first beep,native runtime call
+004D0395,VB runtime,rtcBeep,invalid-status feedback,second beep,native runtime call
+004D041C,VB runtime,rtcMsgBox,invalid-status feedback,title INFORMAR BOLA SORTEADA; message Rodada n?o Iniciada ou Terminada !!!; style 0x40,PE literals + native call
+004D0447,local var_28,raw field value,set False,0x0000,native store
+004D0475,local var_98/var_90,Variant type 0x0B,VT_BOOL output,var_90 = 0xFFFF or 0,native Variant construction
+004D0714,caller arg_10,16-byte Variant buffer,write output Variant,copy var_38 to caller,native store
+004D049A,error context,literal string,VerRodadaJogoValido,semantic alias evidence,PE string
+004D04A8,error context,literal string,frmSorteioRandomico,form context,PE string
+004D04BA,error context,004D89D0,common error logger,logs method/form context,native call
+004D072E,procedure return,EAX=0,HRESULT-like success,retn 0x0C at 004D0740,native epilogue

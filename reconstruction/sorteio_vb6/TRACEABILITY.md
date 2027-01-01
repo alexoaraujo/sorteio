@@ -368,3 +368,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-908 - Cartela15 MethodLinks/COM offset disambiguation (2027-01-01)
 
 `docs/audits/AUD-908-CARTELA15-FORM-METHODLINK-COM-VTABLE-OFFSET-DISAMBIGUATION-20270101.md` / CSV separam o MethodLinks `+0x7A4` (target `004CFD50`) do vtable `_ctrlCartela15.Inicializa` `+0x7A4` (DISPID `0x60030009`). Os dois dispatch calls Cartela15 observados usam DISPIDs `0x60030009` e `0x6003000D` nos VAs `004BDD1D` e `004D3C87`; o getter `+0x39C` retorna objeto fortemente correlacionado a `Bilhete`, mas sem prova de ponteiro runtime. O IID custom `0104BAD2...` permanece separado.
+
+
+## AUD-909 - VerRodadaJogoValido / StatusRodada ADO flow (2027-01-01)
+
+`docs/audits/AUD-909-VERRODADAJOGOVALIDO-STATUSRODADA-ADO-BOOLEAN-FLOW-20270101.md` / CSV documentam `Proc_15_37_4CFD50`: consulta `Rodadas.StatusRodada` por `ID_Rodada`, grava `Me+0x7C` e devolve Variant Boolean True somente para status 10 ou 11; fora desse intervalo, beep duplo e MsgBox de rodada n?o iniciada/terminada. Confirma que o MethodLinks `+0x7A4` ? ADO/status e n?o `_ctrlCartela15`.

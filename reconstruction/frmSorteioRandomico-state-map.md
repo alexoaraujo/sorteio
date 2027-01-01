@@ -64,3 +64,8 @@ Across `frmProgramacao` and `frmSorteioRandomico`, 27 late-bound call records co
 ## Cartela15 / MethodLinks +0x7A4 disambiguation (AUD-908)
 
 Do not conflate the form MethodLinks slot `+0x7A4` (target `004CFD50`, `Proc_15_37_4CFD50`, alias candidate `VerRodadaJogoValido`) with `_ctrlCartela15.Inicializa` TypeLib vtable offset `+0x7A4` (DISPID `0x60030009`). The other `_ctrlCartela15` method `NumerosCartela` is vtable `+0x7AC` / DISPID `0x6003000D`. The actual late-bound calls are `004BDD1D` and `004D3C87`, using the form getter candidate `+0x39C`; its returned object is strongly correlated with `Bilhete` (ControlInfo ID41), but not runtime-proven. The custom IID `0104BAD2...` is a separate interface. See AUD-908.
+
+
+## StatusRodada validator (AUD-909)
+
+`Proc_15_37_4CFD50` (form MethodLinks slot `+0x7A4`, alias candidate `VerRodadaJogoValido`) queries `Rodadas.StatusRodada` by `ID_Rodada`, stores the integer in `Me+0x7C`, and returns a Boolean Variant true for values 10 or 11; other values trigger two beeps and `Rodada n?o Iniciada ou Terminada !!!`. This is an ADO status check, not a Cartela15 COM call. See AUD-909.

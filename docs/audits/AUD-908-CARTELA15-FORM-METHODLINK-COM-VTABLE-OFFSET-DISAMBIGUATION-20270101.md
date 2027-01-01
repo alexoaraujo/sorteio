@@ -45,3 +45,8 @@ AUD-894 records two custom-IID calls in `frmSorteioRandomico.Form_Load` at slots
 
 - AUD-726, AUD-728, AUD-892, AUD-894, AUD-896, AUD-898.
 - `ctrlCartela15.ocx` TypeLib inventory and `frmSorteioRandomico.frm` native listing.
+
+
+### Follow-up: target body confirmed as ADO status validation (AUD-909)
+
+AUD-909 analyzes `Proc_15_37_4CFD50` itself: it queries `Rodadas.StatusRodada` by `ID_Rodada`, stores the status in `Me+0x7C`, returns a Boolean Variant true only for status values 10 or 11, and displays an invalid-round warning otherwise. Its COM calls are ADODB Recordset/Connection calls; it does not invoke `_ctrlCartela15`. This independently confirms that the form MethodLinks target `004CFD50` is unrelated to the `_ctrlCartela15` vtable slot `+0x7A4`.
