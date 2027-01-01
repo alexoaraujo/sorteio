@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, json, re
 from pathlib import Path
 
-LINE = re.compile(r"^\\s*([0-9a-fA-F]+):\\s+(?:(?:[0-9a-fA-F]{2}\\s+)+)([a-zA-Z][\\w.]*)\\s*(.*?)\\s*$")
+LINE = re.compile(r"^\s*([0-9a-fA-F]+):\s+(?:(?:[0-9a-fA-F]{2}\s+)+)([a-zA-Z][\w.]*)\s*(.*?)\s*$")
 
 def parse_disassembly(text: str):
     rows=[]
@@ -57,7 +57,7 @@ def main():
     a=ap.parse_args()
     report=trace(a.disassembly.read_text(encoding="utf-8",errors="replace"),a.target_va)
     a.out_json.parent.mkdir(parents=True,exist_ok=True)
-    a.out_json.write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+    a.out_json.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"target_va":report["target_va"],"status":report["status"],"checks":report["checks"]},indent=2))
     if report["status"]!="PROVEN_INSTRUCTION_CHAIN": raise SystemExit("AUD-852 evidence chain incomplete")
 if __name__=="__main__": main()
