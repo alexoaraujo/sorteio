@@ -1,7 +1,7 @@
-﻿# AUD-897 — correlacao do retorno `+0x39C` com o controle Bilhete
+# AUD-897 — correlacao do retorno `+0x39C` com o controle Bilhete
 
-**Data:** 2027-01-01  
-**Branch:** `reconstruction/vb6-source-parser-20261230`  
+**Data:** 2027-01-01
+**Branch:** `reconstruction/vb6-source-parser-20261230`
 **Escopo:** reavaliar a identidade do objeto retornado pelos dois calls `+0x39C` de `frmSorteioRandomico`, cruzando o designer externo, o inventario late-bound e a TypeLib `ctrlCartela15.ocx`. Esta auditoria nao altera FRM/FRX nem promove os calls a accessors diretos confirmados.
 
 ## Evidencias convergentes
@@ -39,4 +39,3 @@ Resolver o getter `+0x39C` ou seu mecanismo de dispatch no runtime VB6 e demonst
 - `D:\Ghidra_Loto\_analysis_sql_serialization_20261223\decompiler\02_CODIGO_RECUPERADO\COM\ctrlCartela15.typelib.md`.
 - `docs/audits/AUD-891-DESIGNER-RECONCILIATION-20270101.md`.
 - `docs/audits/AUD-896-RECEIVER-CORRECTION-BILHETE-20270101.md`.
-
