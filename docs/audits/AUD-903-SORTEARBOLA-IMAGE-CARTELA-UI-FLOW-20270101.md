@@ -24,7 +24,7 @@ The `+0x40` collection/item IID pointer `00418AE4` contains a null GUID. The exa
 
 ## 3. Panel and recent-ball display
 
-The candidate `Painel` getter is `+0x3D0` (ControlInfo ID 54). At `004D0BEB`, the procedure late-binds DISPID `0x60030005`, which the `ctrlPainel.ocx` TypeLib identifies as `Bola(ByRef Integer, ByRef Boolean)`. The arguments are the numeric current ball and `True` (`VT_BOOL=-1`). This is independent TypeLib confirmation of the panel call.
+The candidate `Painel` getter is `+0x3D0` (ControlInfo ID 54). At `004D0BEB`, the procedure late-binds DISPID `0x60030005`, which the `ctrlPainel.ocx` TypeLib identifies as `Bola(p_NumBola: ByRef I2, p_Fl_Sorteada: ByRef BOOL)`. The first argument is the 16-bit result of `__vbaI2Str` applied to `Me+0xA0`; the second is `True` (`VT_BOOL=-1`). The exact `_ctrlPainel` IID and signature are recorded in AUD-910. This is independent TypeLib confirmation of the panel call.
 
 The candidate `lblBolasRecentes` getter is `+0x330` (ControlInfo ID 14). The branch at `004D0C07` checks the draw counter against 4:
 
@@ -67,3 +67,8 @@ Finally, the returned `FimRodada` flag controls the branch at `004D174B`: when n
 ## 6. `_Label.Refresh` slot resolution
 
 The two calls at `004D14CF` and `004D16EE` use slot `+0x1C8` on Label objects and are resolved as `VB6._Label.Refresh` by the official `VB6.OLB` member order. The TypeLib declares `OLEDrag` immediately before `Refresh`, followed by `ZOrder` and `Move`; counting the inherited and preceding `_Label` members places `Refresh` at `+0x1C8`. The TypeLib helpstring describes a complete repaint. The call on `lblQtArmado` (`+0x310`, ControlInfo ID 6) is therefore not an unknown method; the remaining limitation is the exact Caption concatenation order.
+
+
+### Panel TypeLib crosswalk (AUD-910)
+
+The `ctrlPainel.ocx` TypeLib confirms `Bola` (`0x60030005`) and `ZeraPainel` (`0x60030006`) on `_ctrlPainel` IID `2490DFF7-10CB-4411-8094-7A394BAE4669`; the three color setters in `LimpaTela` are `CorSorteada`, `CorUltimaSorteada` and `CorNaoSorteada`. These DISPIDs belong to `Painel.ctrlPainel`, not `Cartela15.ctrlCartela15`; see AUD-910 for the full crosswalk and the numeric-offset warning.

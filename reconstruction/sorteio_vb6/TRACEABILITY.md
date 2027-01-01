@@ -373,3 +373,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-909 - VerRodadaJogoValido / StatusRodada ADO flow (2027-01-01)
 
 `docs/audits/AUD-909-VERRODADAJOGOVALIDO-STATUSRODADA-ADO-BOOLEAN-FLOW-20270101.md` / CSV documentam `Proc_15_37_4CFD50`: consulta `Rodadas.StatusRodada` por `ID_Rodada`, grava `Me+0x7C` e devolve Variant Boolean True somente para status 10 ou 11; fora desse intervalo, beep duplo e MsgBox de rodada n?o iniciada/terminada. Confirma que o MethodLinks `+0x7A4` ? ADO/status e n?o `_ctrlCartela15`.
+
+
+## AUD-910 - ctrlPainel TypeLib crosswalk (2027-01-01)
+
+`docs/audits/AUD-910-CTRLPAINEL-TYPELIB-LIMPA-TELA-SORTEARBOLA-CROSSWALK-20270101.md` / CSV confirmam `_ctrlPainel`: `CorSorteada`, `CorUltimaSorteada`, `CorNaoSorteada`, `Bola` e `ZeraPainel`. Os callsites de `LimpaTela` e `SortearBola` ficam associados a `Painel` (ID54, `+0x3D0`), n?o a `Bilhete`/Cartela15. O relat?rio tamb?m registra o LIBID compartilhado, IIDs distintos e a colis?o num?rica de offsets.

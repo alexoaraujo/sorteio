@@ -19,4 +19,4 @@ slot,control_name,control_id,designer_type,operation_evidence,slot_basis
 00000398,pnlTela,40,Threed.SSPanel,present in ControlInfo; getter slot not referenced in LimpaTela,0x2F8 + 4*control_id (candidate)
 000003A0,cboProgramacao,42,SSDataWidgets_B_OLEDB.SSOleDBCombo,present in ControlInfo; getter slot not referenced in LimpaTela,0x2F8 + 4*control_id (candidate)
 000003AC,chkEnviarEmail,45,Threed.SSCheck,present in ControlInfo; getter slot not referenced in LimpaTela,0x2F8 + 4*control_id (candidate)
-000003D0,Painel,54,Painel.ctrlPainel,three color setters and ZeraPainel correlated to TypeLib,0x2F8 + 4*control_id (candidate)
+000003D0,Painel,54,Painel.ctrlPainel,"CorSorteada (DISPID 0x68030002; VT_I4 0x00FFFFFF), CorUltimaSorteada (0x68030001; VT_I4 0x00FFFFFF), CorNaoSorteada (0x68030000; VT_I4 0x00C0C0C0), ZeraPainel (0x60030006); AUD-910",0x2F8 + 4*control_id (candidate)

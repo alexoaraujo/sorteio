@@ -1,0 +1,12 @@
+va_or_item,procedure_or_context,dispid_or_slot,member_or_identity,signature_or_arguments,evidence
+OCX identity,Sorteio/ctrlPainel.ocx,LIBID 50867B00-BB69-11D0-A8FF-00A0C9110059,_ctrlPainel IID 2490DFF7-10CB-4411-8094-7A394BAE4669,"61,440 bytes; SHA256 44CD65083AB9F51E94C3445163DC9477369128655A9666C40D7C556043109A1B; Git blob c4171d9e50eb3aa4cfe016d1a478ea44be3b24a4",3 TypeInfos / 5 functions / 0 vars,static TypeLib parser
+004BDD51,LimpaTela,form getter +0x3D0,Painel ID54 / Painel.ctrlPainel,get object into local var_C8,ControlInfo + PE call
+004BDDA9,LimpaTela,DISPID 0x68030002,CorSorteada PROPERTYPUT,one ByRef VARIANT; VT_I4=3; value 0x00FFFFFF,TypeLib + PE call
+004BDDF3,LimpaTela,DISPID 0x68030001,CorUltimaSorteada PROPERTYPUT,one ByRef VARIANT; VT_I4=3; value 0x00FFFFFF,TypeLib + PE call
+004BDE3D,LimpaTela,DISPID 0x68030000,CorNaoSorteada PROPERTYPUT,one ByRef VARIANT; VT_I4=3; value 0x00C0C0C0,TypeLib + PE call
+004BDE58,LimpaTela,DISPID 0x60030006,ZeraPainel FUNC,zero parameters,TypeLib + PE call
+004D0BD9,SortearBola,form getter +0x3D0,Painel ID54 / Painel.ctrlPainel,get object,ControlInfo + PE call
+004D0BEB,SortearBola,DISPID 0x60030005,Bola FUNC,p_NumBola ByRef I2 from Me+0xA0 conversion; p_Fl_Sorteada ByRef BOOL True,TypeLib signature + PE argument preparation
+TypeLib offset collision,Form MethodLinks,+0x7A4 -> 004CFD50,Proc_15_37_4CFD50,ADO StatusRodada validator,AUD-726/AUD-909
+TypeLib offset collision,_ctrlCartela15,vtable +0x7A4 / DISPID 0x60030009,Inicializa,Cartela15 interface only,AUD-896
+TypeLib offset collision,_ctrlPainel,vtable +0x7A4 / DISPID 0x68030002,CorSorteada,Painel interface only,AUD-910

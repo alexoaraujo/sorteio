@@ -18,7 +18,7 @@ The native procedure contains 15 direct Caption-empty setters on Label controls.
 | `+0x328` | `imgBolaSorteada` | 12 | `VB.Image` | `_Image.putref_Picture` (+5C) receives typed `Nothing`; see AUD-901 |
 | `+0x330` | `lblBolasRecentes` | 14 | `VB.Label` | `Item(index)` (+40), indices 1..4; each returned Label gets empty Caption (+54) |
 | `+0x39C` | `Bilhete` | 41 | `Cartela15.ctrlCartela15` | Late-bound `Inicializa` candidate; strong structural correlation, but returned pointer identity is not proven (AUD-896/AUD-898) |
-| `+0x3D0` | `Painel` | 54 | `Painel.ctrlPainel` | Three color setters and `ZeraPainel`, correlated to its TypeLib |
+| `+0x3D0` | `Painel` | 54 | `Painel.ctrlPainel` | `CorSorteada` (`0x68030002`), `CorUltimaSorteada` (`0x68030001`), `CorNaoSorteada` (`0x68030000`) and `ZeraPainel` (`0x60030006`); exact members and raw colors in AUD-910 |
 
 The ControlInfo inventory also contains `pnlTela` (+398), `cboProgramacao` (+3A0), and `chkEnviarEmail` (+3AC). These three controls are **not referenced by getter calls in the native body of LimpaTela**; their presence in the form inventory must not be described as evidence of use by this procedure.
 
@@ -41,3 +41,8 @@ This is a partial static reconstruction, not a full translation of the procedure
 - `Nova pasta/frmSorteioRandomico.frm`, procedure VA `004BCDF0`.
 - `OBJECTINFO_CONTROLES_COMPLETO.csv`, `DE_LATE_CALL_FLOW_SHAPES.csv`, and `44_P0_TLS_CALLERS/controls.py`.
 - `AUD-896-RECEIVER-CORRECTION-BILHETE-20270101.md`, `AUD-898-OBJECTINFO-CONTROL-GETTER-SLOT-CORRELATION-20270101.md`, `AUD-901-LIMPA-TELA-TYPELIB-CORRECTION-20270101.md`.
+
+
+### Painel TypeLib member resolution (AUD-910)
+
+The three color setters in `LimpaTela` are `CorSorteada` (raw VT_I4 `0x00FFFFFF`), `CorUltimaSorteada` (raw VT_I4 `0x00FFFFFF`) and `CorNaoSorteada` (raw VT_I4 `0x00C0C0C0`), followed by `ZeraPainel`. See AUD-910 for the exact `_ctrlPainel` IID, DISPIDs, signatures and call VAs.

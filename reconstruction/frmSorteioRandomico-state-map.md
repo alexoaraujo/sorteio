@@ -69,3 +69,8 @@ Do not conflate the form MethodLinks slot `+0x7A4` (target `004CFD50`, `Proc_15_
 ## StatusRodada validator (AUD-909)
 
 `Proc_15_37_4CFD50` (form MethodLinks slot `+0x7A4`, alias candidate `VerRodadaJogoValido`) queries `Rodadas.StatusRodada` by `ID_Rodada`, stores the integer in `Me+0x7C`, and returns a Boolean Variant true for values 10 or 11; other values trigger two beeps and `Rodada n?o Iniciada ou Terminada !!!`. This is an ADO status check, not a Cartela15 COM call. See AUD-909.
+
+
+## Painel control semantics (AUD-910)
+
+`Painel` is ControlInfo ID54, getter candidate `+0x3D0`, designer `Painel.ctrlPainel`, `_ctrlPainel` IID `2490DFF7-10CB-4411-8094-7A394BAE4669`. `LimpaTela` sets `CorSorteada=0x00FFFFFF`, `CorUltimaSorteada=0x00FFFFFF`, `CorNaoSorteada=0x00C0C0C0` (each passed as VT_I4 inside a ByRef VARIANT) and calls `ZeraPainel`. `SortearBola` calls `Bola` with a ByRef I2 derived from `Me+0xA0` and ByRef BOOL True. These are `Painel` members, not Cartela15 members. See AUD-910.

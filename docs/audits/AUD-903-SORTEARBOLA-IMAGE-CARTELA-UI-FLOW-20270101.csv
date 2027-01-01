@@ -9,7 +9,7 @@ call_va,procedure,receiver_or_control,slot_or_target,member_or_helper,arguments_
 004D0A68,Proc_15_38_4D0750,frmImgBola.imgBola candidate,+0x40,indexed item / default getter,index = numeric NBolaAtual; result cast to IPictureDisp,designer array + call flow; +40 IID unresolved
 004D0AD3,Proc_15_38_4D0750,imgBolaSorteada candidate (+328),+0x5C,VB6._Image.putref_Picture,IPictureDisp from frmImgBola.imgBola(index),TypeLib IID/slot
 004D0BD9,Proc_15_38_4D0750,Painel candidate (+3D0),form getter +0x3D0,get Painel object,ControlInfo ID 54,ControlInfo candidate
-004D0BEB,Proc_15_38_4D0750,Painel object,DISPID 0x60030005,ctrlPainel.Bola,current ball Integer; True Boolean,TypeLib exact member/signature
+004D0BEB,Proc_15_38_4D0750,Painel object,DISPID 0x60030005,ctrlPainel.Bola,p_NumBola ByRef I2 from Me+0xA0 via __vbaI2Str; p_Fl_Sorteada ByRef BOOL True (VT_BOOL=-1),TypeLib exact member/signature
 004D0C07,Proc_15_38_4D0750,Me field +0x9C,branch compare to 4,recent-ball window branch,"<=4 append; >4 shift items 1<-2, 2<-3, 3<-4, 4<-current",direct native branch
 004D0C25,Proc_15_38_4D0750,lblBolasRecentes candidate (+330),form getter +0x330,get Label-array object,ControlInfo ID 14,ControlInfo candidate
 004D0C5A,Proc_15_38_4D0750,lblBolasRecentes array,+0x40,indexed item getter,index = current draw count for first four,native call; collection IID null
