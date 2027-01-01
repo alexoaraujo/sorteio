@@ -94,3 +94,8 @@ Form slot `+0x7C0` targets `Proc_15_44_4D5EC0` (alias candidate `ProxSorteio`). 
 ## sp_SORTEIO parameter contract (AUD-915)
 
 `Proc_15_38_4D0750` calls `qryBINGO.Proc_11_0_49EF10` at `004D13CF` with seven arguments. `sp_SORTEIO` uses three ADO inputs (`ID_Rodada` adInteger/VT_I4 from `Me+0x70`; `BolaSorteada` adUnsignedTinyInt/VT_UI1 from `var_EC`, sourced from `Me+0xA0`; `Fl_Cancelar` adInteger/VT_BOOL from `var_F0`) and four outputs (`Cd_Jogada` adInteger/I2, `Qt_JogadoresParaBater` adInteger/I2, `Cartela` adVarChar(255)/BSTR, `FimRodada` adInteger/Boolean). The binder reads outputs from Parameters values; it does not consume Recordset fields. See AUD-915 for full call/parameter VAs and limits.
+
+
+## Cartela -> Bilhete dataflow (AUD-916)
+
+`sp_SORTEIO` output `Cartela` (BSTR/adVarChar(255)) flows to `SortearBola.var_24`, then through form slot `+0x7B4` to `Proc_15_41_4D38A0` (alias candidate `MostraBilheteMaisAvancado`). That method parses the BSTR into a 15-element SAFEARRAY(BSTR) plus I2/BSTR values and calls `Bilhete.NumerosCartela` (DISPID `0x6003000D`) via getter candidate `+0x39C`. See AUD-916; receiver identity remains structural, not runtime pointer proof.

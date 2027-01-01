@@ -1,0 +1,10 @@
+va,procedure_or_interface,operation,value_or_member,recovered_contract,evidence
+004A0DB6,qryBINGO.Proc_11_0_49EF10,"Parameters.Item(""Cartela"").Value",arg_1C BSTR,adVarChar(255) output copied as BSTR,AUD-915 + native source
+004D13CF,frmSorteioRandomico.Proc_15_38_4D0750,call 0049EF10,arg_1C = &var_24,var_24 receives Cartela output,native caller stack + AUD-915
+004D13E8,SortearBola,call form slot +0x7B4,receiver arg_8; argument &var_24,passes Cartela BSTR to next method,native callsite
++0x7B4,frmSorteioRandomico MethodLinks,slot -> target 004D38A0,Proc_15_41_4D38A0,alias candidate MostraBilheteMaisAvancado; entry match SIM,AUD-726 + error context
+004D38A0,Proc_15_41_4D38A0,procedure input,arg_C BSTR,receives Cartela output,native prologue + caller ABI
+004D38EF,Proc_15_41_4D38A0,__vbaAryConstruct2,SAFEARRAY(BSTR),"15-element array construction, per AUD-911",native code + AUD-911
+004D3C87,Proc_15_41_4D38A0,LateIdCall DISPID 0x6003000D,getter candidate +0x39C / Bilhete,NumerosCartela; explicit count 3,native call + AUD-898/AUD-911
+TypeLib,_ctrlCartela15,NumerosCartela signature,"SAFEARRAY(BSTR), I2, optional ByRef BSTR",IID 0D7A3EF8-674C-48E1-92BC-B3656FEFDD0E; offset 0x07AC,AUD-911 TypeLib inventory
+004D3CCA / 004D3CD8,Proc_15_41_4D38A0,error context strings,MostraBilheteMaisAvancado / frmSorteioRandomico,corroborates alias; not original source proof,native BSTR references

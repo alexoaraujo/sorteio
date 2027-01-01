@@ -76,3 +76,8 @@ The vtable offset `+0x7A4` is independently used by the form MethodLinks entry (
 ### Member-selector call protocol
 
 Call protocol note: the member selector is pushed before the form getter candidate `+0x39C`; the getter returns the object/wrapper later consumed by `__vbaLateIdCall`. The selector matches the TypeLib member ID but is not pushed as a standalone argument directly to the late-id helper.
+
+
+### Upstream Cartela BSTR dataflow (AUD-916)
+
+AUD-916 closes the upstream caller gap for the `NumerosCartela` call: `sp_SORTEIO` output parameter `Cartela` (`adVarChar(255)`) is copied to `SortearBola.var_24`, passed through form slot `+0x7B4` at `004D13E8` to `Proc_15_41_4D38A0`, and parsed into the SAFEARRAY/I2/BSTR arguments used by `Bilhete.NumerosCartela` at `004D3C87`. The slot target is confirmed by AUD-726; the alias `MostraBilheteMaisAvancado` is corroborated by the method's error-context string but remains a candidate. See `AUD-916-SORTEARBOLA-CARTELA-TO-CARTELA15-DATAFLOW-20270101.md`.
