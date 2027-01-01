@@ -486,6 +486,22 @@ jobs:
           print("AUD-841 classified", report["statement_count"], "observed statements without synthesizing source")
           PY
 
+      - name: Generate AUD-842 object control event and dependency map
+        run: |
+          set -euo pipefail
+          python tools/vb6_object_control_event_map.py \
+            --listing-json "$RUNNER_TEMP/vb6-listing/listing.json" \
+            --out-dir "$RUNNER_TEMP/vb6-object-control-event-map"
+          python - "$RUNNER_TEMP/vb6-object-control-event-map/AUD-842-OBJECT-CONTROL-EVENT-MAP.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["object_count"] == 18, report
+          assert report["procedure_count"] == 142, report
+          assert all(obj["class_identity_status"] == "UNRESOLVED_WITHOUT_DESIGNER_OR_TYPELIB" for obj in report["objects"])
+          assert all(p["dispatch_status"] == "NOT_PROVEN_STATIC_LABEL_ONLY" for obj in report["objects"] for p in obj["procedure_rows"])
+          print("AUD-842 mapped", report["procedure_count"], "procedures across", report["object_count"], "objects")
+          PY
+
       - name: Map vtable 0x38C candidates to VB6 procedures
         run: |
           set -euo pipefail
@@ -1036,5 +1052,6 @@ jobs:
             ${{ runner.temp }}/vb6-procedure-dossiers/
             ${{ runner.temp }}/vb6-procedure-decomposition/
             ${{ runner.temp }}/vb6-statement-evidence/
+            ${{ runner.temp }}/vb6-object-control-event-map/
           if-no-files-found: warn
           retention-days: 30
