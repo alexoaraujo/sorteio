@@ -1,6 +1,6 @@
-﻿"call_va","control","old_aux_label","slot","iid","resolved_member","argument","decision"
-"004BD4EB","lblRodada","ForeColor.put","0x6C","33AD4ED9-6699-11CF-B70C-00AA0060D393","VB6._Label.put_Left","0","old member label contradicted by IID+slot map"
-"004BD570","lblRodada","Top.put","0x7C","33AD4ED9-6699-11CF-B70C-00AA0060D393","VB6._Label.put_Width","0x42F00000","old member label contradicted by IID+slot map"
-"004BD5F5","lblRodada","Height.put","0x8C","33AD4ED9-6699-11CF-B70C-00AA0060D393","VB6._Label.put_Enabled","0x437F0000","old member label contradicted by IID+slot map"
-"004BD702","lblAviso","ForeColor.put","0x6C","33AD4ED9-6699-11CF-B70C-00AA0060D393","VB6._Label.put_Left","0","old member label contradicted by IID+slot map"
-"004BD784","lblAviso","Alignment.put","0xEC","33AD4ED9-6699-11CF-B70C-00AA0060D393","VB6._Label.put_DragMode","2","old member label contradicted by IID+slot map"
+call_va,control,previous_label,slot,iid,resolved_member,argument,decision
+004BD4EB,lblRodada,ForeColor.put,0x6C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_ForeColor,0,confirmed by VB6.OLB interface order
+004BD570,lblRodada,Top.put,0x7C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Top,0x42F00000,confirmed by VB6.OLB interface order
+004BD5F5,lblRodada,Height.put,0x8C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Height,0x437F0000,confirmed by VB6.OLB interface order
+004BD702,lblAviso,ForeColor.put,0x6C,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_ForeColor,0,confirmed by VB6.OLB interface order
+004BD784,lblAviso,Alignment.put,0xEC,33AD4ED9-6699-11CF-B70C-00AA0060D393,VB6._Label.put_Alignment,2,confirmed by VB6.OLB interface order
