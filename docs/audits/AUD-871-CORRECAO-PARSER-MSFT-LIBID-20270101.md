@@ -1,4 +1,4 @@
-﻿# AUD-871 — Correção do parser MSFT TypeLib e recuperação de LIBIDs — 2027-01-01
+# AUD-871 — Correção do parser MSFT TypeLib e recuperação de LIBIDs — 2027-01-01
 
 ## Objetivo e segurança
 Corrigir uma rejeição indevida de TypeInfos válidos sem funções/variáveis e expor o LIBID da TypeLib MSFT. Validar o parser com fixtures sintéticas e OCXs/DLLs preservadas. Análise bytes-only: nenhum módulo foi carregado, registrado ou executado; nenhum VBP foi alterado; nenhum binário foi copiado para o repositório.
@@ -13,8 +13,8 @@ A mesma função agora retorna `library_guid`, extraído da primeira entrada da 
 
 ## 3. Testes
 `python -B -m unittest tools.tests.test_vb6_typelib_inventory -v`:
-- 14 testes executados.
-- 14 aprovados.
+- 15 testes executados.
+- 15 aprovados.
 - Inclui regressão para TypeInfo vazio com ponteiro sentinela e validação de LIBID separado do IID.
 
 ## 4. TypeLibs MSFT recuperadas
@@ -51,11 +51,17 @@ A coincidência LIBID/VBP resolve a identidade da TypeLib; não significa que o 
 ### GTMask
 `gtmask32.ocx` continua pendente: recurso TypeLib SLTG; VBP sem GUID/versão. Nenhum GUID foi inferido a partir de strings soltas.
 
-## 6. Integridade e reprodutibilidade
-Saídas locais, não versionadas:
-- `D:\VALIDACAO_TYPLIB_GERENCIAL_FINAL_20270101\typelib-inventory.json` — SHA-256 `9f38a690384abdb59fa45c4a7375c387293f5e4fba457a6bd8269d62b5eeB876`.
-- `D:\VALIDACAO_TYPLIB_GERENCIAL_FINAL_20270101\typelib-members.csv` — SHA-256 `771968b609e9af7fa02f46fefaed7571fd659265a9ec2ea9f85ac27c2deeb4fa`.
-- `D:\VALIDACAO_TYPLIB_RICHTX32_FIX_20270101\typelib-inventory.json` — SHA-256 `d185f69d7a728df3893c8435f144918f84c582e0e6fde098b35f04291e336614`.
-- `D:\VALIDACAO_TYPLIB_RICHTX32_FIX_20270101\typelib-members.csv` — SHA-256 `27d71abd4c270d1fad92ef171a5eca7dfedb86ab23f44abe60a159935a679b8b`.
+## 6. Varredura de todos os binarios do repositorio
 
-Nenhum dos seis binários foi adicionado ao Git. Nenhuma alteração foi feita em `Project.vbp`; a auditoria registra LIBIDs recuperados e mantém a revisão do VBP como etapa separada. `gtmask32` continua pendente.
+A varredura do workflow GitHub, reproduzida localmente nos 31 candidatos PE/OCX/DLL passou a encontrar 17 recursos MSFT em 16 containers, 15 binarios sem recurso TypeLib e dois recursos SLTG. Nenhum recurso MSFT permaneceu em `unsupported_msft_resources`. A segunda TypeLib de `MSVBVM60.DLL` foi agora decodificada: LIBID `000204EF-0000-0000-C000-000000000046`, 29 TypeInfos, 243 funcoes e 128 variaveis, sem divergencias de contagem.
+
+A primeira TypeLib de `MSVBVM60.DLL` (LIBID `EA544A21-C82D-11D1-A3E4-00A0C90AEA82`) contem um TypeInfo inicial com contagens declaradas `65535/65535`, claramente implausiveis. O parser agora preserva esse TypeInfo com `parse_error` explicito, em vez de o tratar como uma estrutura normal. Os outros 95 TypeInfos dessa biblioteca permanecem parseados; nao se afirma recuperacao integral dessa TypeLib. O workflow valida explicitamente este estado: segundo recurso integral, primeiro recurso com um unico TypeInfo invalido, sem recursos MSFT ignorados.
+
+## 7. Integridade e reprodutibilidade
+Saidas locais, nao versionadas:
+- `D:\VALIDACAO_TYPLIB_GERENCIAL_FINAL_20270101\typelib-inventory.json` - SHA-256 `9f38a690384abdb59fa45c4a7375c387293f5e4fba457a6bd8269d62b5eeb876`.
+- `D:\VALIDACAO_TYPLIB_GERENCIAL_FINAL_20270101\typelib-members.csv` - SHA-256 `771968b609e9af7fa02f46fefaed7571fd659265a9ec2ea9f85ac27c2deeb4fa`.
+- `D:\VALIDACAO_TYPLIB_REPO_SCAN_FINAL_20270101\typelib-inventory.json` - SHA-256 `159f46492c458a77915e27a0f24773406df5675da59dcdbff3be879ddd127126`.
+- `D:\VALIDACAO_TYPLIB_REPO_SCAN_FINAL_20270101\typelib-members.csv` - SHA-256 `050c559df45ac59cdb64927be7d84d16ab054babc6999eb09edca190b0f1453c`.
+
+Nenhum dos seis binarios Gerencial foi adicionado ao Git. Nenhuma alteracao foi feita em `Project.vbp`; a auditoria registra LIBIDs recuperados e mantem a revisao do VBP como etapa separada. `gtmask32` continua pendente.

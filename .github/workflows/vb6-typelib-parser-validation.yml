@@ -1145,8 +1145,21 @@ jobs:
           assert {"ssdw3bo.ocx", "tidate6.ocx", "tinumb6.ocx", "titime6.ocx"} <= parsed_names
           assert len(parsed_by_container) == 16, parsed_by_container.keys()
           unsupported_msft = report.get("unsupported_msft_resources", [])
-          assert len(unsupported_msft) == 1 and unsupported_msft[0]["binary_name"] == "MSVBVM60.DLL"
-          assert unsupported_msft[0]["resource"]["msft_resource_count"] == 2
+          assert unsupported_msft == [], unsupported_msft
+          msvbvm_resources = [item for item in parsed if item["container_name"] == "MSVBVM60.DLL"]
+          assert len(msvbvm_resources) == 2, [item["binary_name"] for item in msvbvm_resources]
+          msvbvm_legacy = next(item for item in msvbvm_resources if item["binary_name"].endswith("#MSFT-1"))
+          msvbvm_runtime = next(item for item in msvbvm_resources if item["binary_name"].endswith("#MSFT-2"))
+          legacy_errors = [item for item in msvbvm_legacy["typelib"]["typeinfos"] if item.get("parse_error")]
+          assert msvbvm_legacy["typelib"]["library_guid"] == "ea544a21-c82d-11d1-a3e4-00a0c90aea82"
+          assert len(legacy_errors) == 1 and legacy_errors[0]["index"] == 0, legacy_errors
+          assert legacy_errors[0]["function_count_declared"] == 65535
+          assert legacy_errors[0]["variable_count_declared"] == 65535
+          assert all(item["function_count_declared"] == item["function_count_parsed"] and item["variable_count_declared"] == item["variable_count_parsed"] for item in msvbvm_legacy["typelib"]["typeinfos"] if not item.get("parse_error"))
+          runtime_typeinfos = msvbvm_runtime["typelib"]["typeinfos"]
+          assert msvbvm_runtime["typelib"]["library_guid"] == "000204ef-0000-0000-c000-000000000046"
+          assert len(runtime_typeinfos) == 29
+          assert all(not item.get("parse_error") and item["function_count_declared"] == item["function_count_parsed"] and item["variable_count_declared"] == item["variable_count_parsed"] for item in runtime_typeinfos)
           unsupported_msft_by_container = {}
           for item in unsupported_msft:
               unsupported_msft_by_container.setdefault(item["binary_name"], []).append(item)

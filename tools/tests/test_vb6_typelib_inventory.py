@@ -135,6 +135,18 @@ class TypeLibInventoryTests(unittest.TestCase):
         self.assertEqual(ti["members"],[])
         self.assertEqual(ti["variables"],[])
 
+    def test_implausible_member_counts_are_flagged_without_parsing(self):
+        data=bytearray(build_msft_typeinfo_with_function_and_variable())
+        data[0x200+0x18:0x200+0x1a]=(0xFFFF).to_bytes(2,"little")
+        data[0x200+0x1a:0x200+0x1c]=(0xFFFF).to_bytes(2,"little")
+        result=parse_msft(bytes(data))
+        ti=result["typeinfos"][0]
+        self.assertEqual(ti["parse_error"],"implausible function/variable count")
+        self.assertEqual(ti["function_count_declared"],0xFFFF)
+        self.assertEqual(ti["variable_count_declared"],0xFFFF)
+        self.assertEqual(ti["members"],[])
+        self.assertEqual(ti["variables"],[])
+
     def test_member_name_table_accounts_for_functions_and_variables(self):
         self.assertEqual(member_name_table_offset(100, 200, 35, 85), 784)
 

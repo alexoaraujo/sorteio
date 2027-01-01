@@ -172,6 +172,14 @@ def parse_msft(data: bytes) -> dict:
         nameoff=i32(tseg,rel+0x34); cbvft=u16(tseg,rel+0x4e)
         type_name=read_name(nseg,nameoff)
         iid=str(uuid.UUID(bytes_le=gseg[guidpos:guidpos+16])) if 0<=guidpos<=len(gseg)-16 else None
+        if nfunc>4096 or nvars>4096:
+            typeinfos.append({"index":idx,"name":type_name,"iid":iid,
+                "flags":f"0x{flags:08X}","function_count_declared":nfunc,
+                "function_count_parsed":0,"variable_count_declared":nvars,
+                "variable_count_parsed":0,"cbSizeVft":cbvft,
+                "members":[],"variables":[],
+                "parse_error":"implausible function/variable count"})
+            continue
         members=[]
         # TypeInfos without functions/variables may carry a sentinel or stale
         # member-block pointer. Do not dereference it when the declared counts
