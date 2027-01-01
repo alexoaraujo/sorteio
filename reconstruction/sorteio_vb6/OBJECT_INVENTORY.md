@@ -37,8 +37,8 @@ As revisões documentais preservam os 18 cabeçalhos `Object:` e 142 declaraçõ
 
 ## Cobertura concreta nos blocos decompilados
 
-- `frmSorteioRandomico`: 10.730 linhas e 47 cabeçalhos de procedimentos. Inclui handlers para `cmdPlay`, `cmdPause`, `cmdCancelar`, `cmdConfRodada`, quatro timers nomeados e rotinas auxiliares `Proc_15_18` a `Proc_15_48`.
-- `frmConfigGeralRodada`: 1.447 linhas e 11 cabeçalhos, incluindo `Form_Activate`, `cmdAtualizar`, `cmdFechar` e handlers de campos de configuração.
+- `frmSorteioRandomico`: 10.730 linhas e 49 cabeçalhos de procedimentos, incluindo `AchaJogoRodadaAtual` e `AtuInfoRodada`. Inclui handlers para `cmdPlay`, `cmdPause`, `cmdCancelar`, `cmdConfRodada`, quatro timers nomeados e rotinas auxiliares `Proc_15_18` a `Proc_15_48`.
+- `frmConfigGeralRodada`: 1.447 linhas e 12 cabeçalhos, incluindo os auxiliares `Proc_2_10` e `Proc_2_11`, incluindo `Form_Activate`, `cmdAtualizar`, `cmdFechar` e handlers de campos de configuração.
 - `frmProgramacao`: 3.309 linhas e 19 cabeçalhos, incluindo processamento, atualização, checagem de inconsistências e eventos da grade.
 - `qryBINGO`: inclui o binder decompilado `Proc_11_0_49EF10`.
 
