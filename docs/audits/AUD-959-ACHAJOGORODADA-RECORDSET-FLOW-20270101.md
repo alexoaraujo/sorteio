@@ -40,12 +40,13 @@ Depois de `qryBuscaJogoRodada`, o codigo le `BOF` (`004CE593`) e `EOF` (`004CE62
 | mesmo | `Recordset15_Deprecated` | `+0x54` | `Fields PROPERTYGET` | 7 callsites |
 | `{00000506-0000-0010-8000-00AA006D2EA4}` | `Fields15_Deprecated` | `+0x28` | `Item PROPERTYGET` | 7 callsites |
 | `{0000054C-0000-0010-8000-00AA006D2EA4}` | `Field20_Deprecated` | `+0x34` | `Value PROPERTYGET` | 5 callsites |
+| `{33AD4ED9-6699-11CF-B70C-00AA0060D393}` | `VB6._Label` | `+0x54` | `Caption PROPERTYPUT` | 4 callsites |
 
 O mesmo offset `+0x34` tem significados diferentes: `Recordset.BOF` em `Recordset15_Deprecated` e `Field.Value GET` em `Field20_Deprecated`. O IID passado ao `__vbaHresultCheckObj` e indispensavel para classificar o membro.
 
 ### Campos acessados
 
-O listing prepara os nomes de campo `Cd_Jogada` e `Descricao` para chamadas `Fields.Item`. Ha sete chamadas `Fields15_Deprecated.Item` no procedimento. Cinco delas seguem para `Field20_Deprecated.Value GET`, com conversao para inteiro e uso de `Cd_Jogada`. As duas leituras de `Descricao` seguem por chamadas adicionais em interfaces nao resolvidas; nao atribuir a essas chamadas a semantica `Field.Value` sem prova.
+O listing prepara os nomes de campo `Cd_Jogada` e `Descricao` para chamadas `Fields.Item`. Ha sete chamadas `Fields15_Deprecated.Item` no procedimento. Cinco delas seguem para `Field20_Deprecated.Value GET`, com conversao para inteiro e uso de `Cd_Jogada`. As duas leituras de `Descricao` terminam em chamadas `VB6._Label.Caption PROPERTYPUT` (`+0x54`), confirmadas pelo crosswalk AUD-727 e pela semantica de slots AUD-900/AUD-901. O caminho intermediario de extracao/transferencia do BSTR e o controle Label especifico ainda nao foram identificados; nao atribuir a essas chamadas a semantica `Field.Value`.
 
 ## 5. Fluxo funcional recuperavel
 
@@ -61,13 +62,13 @@ O procedimento retorna um Boolean Variant: ha um caminho que prepara `VT_BOOL=Tr
 
 A ordem confirma que `qryAtuJogoRodadaAtual` e chamado depois da leitura de `Cd_Jogada` em `qryBuscaJogoRodada` e antes da consulta de cadastro `qryBuscaCadJogada`. Isso descreve a ordem estaticamente observada, sem inferir transacao, commit ou resultado de banco.
 
-## 6. Call sites ainda nao resolvidos
+## 6. Chamadas auxiliares resolvidas e ainda abertas
 
 O CSV de 39 chamadas de vtable classifica:
 
 - 27 chamadas com correspondencia direta na TypeLib ADO 6.1: 15 `Recordset15_Deprecated`, 7 `Fields15_Deprecated`, 5 `Field20_Deprecated`.
 - 2 chamadas com IID `_ErrObject` (`{A4C466B8-499F-101B-BB78-00AA00383CBB}`), slots `+0x1C` e `+0x44`; os nomes dos membros nao foram confirmados.
-- 4 chamadas `+0x54` com IID `{33AD4ED9-6699-11CF-B70C-00AA0060D393}`, sem TypeInfo ADO correspondente e sem registro `HKCR\Interface` no host.
+- 4 chamadas `+0x54` com IID `{33AD4ED9-6699-11CF-B70C-00AA0060D393}` resolvidas como `VB6._Label.Caption PROPERTYPUT` pelo crosswalk AUD-727 e AUD-900/AUD-901.
 - 4 chamadas em `+0x310`/`+0x334` sem `__vbaHresultCheckObj` proximo; receptor/membro ainda nao resolvidos.
 - 2 slots `+0x04`/`+0x08` sem verificacao HRESULT, compativeis com AddRef/Release de `IUnknown`, mas mantidos como candidatos.
 
@@ -77,4 +78,4 @@ Nao nomear as interfaces auxiliares nem os slots `+0x310/+0x334` sem typelib, II
 
 `AUD-959-ACHAJOGORODADA-ADO-RECORDSET-CALLS-20270101.csv` lista os 39 callsites de vtable, o IID receptor, o membro TypeLib quando resolvido, a linha do listing e o status de resolucao.
 
-Proxima prioridade: identificar a interface `{33AD4ED9-6699-11CF-B70C-00AA0060D393}` e os slots auxiliares do objeto `arg_8`; em paralelo, rastrear o chamador `AtuInfoRodada` para determinar como o Boolean retornado controla a atualizacao visual. Nao houve execucao do aplicativo ou do banco.
+Proxima prioridade: identificar os slots auxiliares `arg_8+0x310/+0x334` e o controle Label especifico atualizado; em paralelo, rastrear o chamador `AtuInfoRodada` para determinar como o Boolean retornado controla a atualizacao visual. Nao houve execucao do aplicativo ou do banco.
