@@ -1,0 +1,9 @@
+procedure,native_ado_signature,candidate_sql_signature,match_status,notes,origin_decompiler_blob
+sp_SORTEIO,3 Input + 4 Output,@Id_Rodada int; @BolaSorteada tinyint; @Cancelar int; @Cd_Jogada int OUTPUT; @Qt_JogadoresParaBater int OUTPUT; @Cartela varchar(255) OUTPUT; @FimRodada smallint OUTPUT,partial,@Cancelar vs Fl_Cancelar; smallint vs adInteger for FimRodada,af78b61a4615bdac3428502ca7d1c13f6d5cc490
+sp_NovaRodada,2 Input: Cd_Rodada adInteger; Dt_IniSorteio adDBTimeStamp,@Cd_Rodada integer; @Dt_IniSorteio datetime,compatible,Same names/order; datetime compatible with adDBTimeStamp,94ff1f71e923c0c228625235be6024d680927270
+sp_FinalizaRodada,1 Input: ID_Rodada adInteger,@ID_Rodada int,exact,Same name/order/type family,1530ac03c614f0c69a0d90f904af35d07233edce
+sp_AtuInfoRodada_Config,3 InputOutput: Data adDate; Id_Programacao adInteger; Cd_Rodada adInteger,@Dt smalldatetime OUTPUT; @ID_Programacao int OUTPUT; @Cd_RodadaProgramacao int OUTPUT,compatible_by_ordinal,Three outputs; ADO InputOutput; names differ at Data/Dt and Cd_Rodada/Cd_RodadaProgramacao,6a6f6cc67ecf42a4c542d14aec63f03f56a35e6c
+sp_EfetivaCompraCartelas,4 Input adInteger,@Cd_Jogador int; @Qt int; @Fl_VendaAntecipada int; @Fl_ProcessandoPreReserva int,exact,Same four names/order/type family,da9d4703a4b16f5716cbe314e368163ac54376a1
+sp_InterrompeRodada,1 Input: ID_Rodada adInteger,@ID_Rodada int,exact,Same name/order/type family,59a13c04019f6b64aae30b073be731d9b5217324
+sp_RestartaVendaRodada,1 Input: ID_Rodada adInteger,@ID_Rodada int,exact,Same name/order/type family,59c5fb2f56b22e29193696878ac8c81b7c440c37
+sp_AtuTempoRodada,1 Input: ID_Rodada adInteger,@ID_Rodada int,exact,Same name/order/type family,8078055f5f6d7e368a72d5f5f5b7f77d8fd12e05
