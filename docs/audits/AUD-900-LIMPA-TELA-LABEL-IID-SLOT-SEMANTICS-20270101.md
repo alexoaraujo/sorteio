@@ -1,7 +1,7 @@
 # AUD-900 — correção semântica dos slots COM de Labels em `LimpaTela`
 
-**Data:** 2027-01-01  
-**Alvo:** `frmSorteioRandomico.Proc_15_21_4BCDF0`  
+**Data:** 2027-01-01
+**Alvo:** `frmSorteioRandomico.Proc_15_21_4BCDF0`
 **Escopo:** reconciliar cinco chamadas que `LIMPA_TELA_EXTRA.csv` rotulou por nome de propriedade com a IID e os offsets de vtable observados.
 
 ## Evidência do contrato
