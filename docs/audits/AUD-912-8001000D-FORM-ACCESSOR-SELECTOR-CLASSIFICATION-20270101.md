@@ -64,3 +64,8 @@ Windows defines numeric value `0x8001000D` as `RPC_E_SERVER_CANTMARSHAL_DATA`. I
 - `COM_LATEID_CORRELACAO_V2.csv`, `frmSorteioRandomico.frm`, `frmProgramacao.frm`.
 - TypeLib inventories for `ssdw3bo.ocx`, `ctrlPainel.ocx`, `ctrlCartela15.ocx`, and bundled `msvbvm60.dll`.
 - AUD-832, AUD-879, AUD-904, AUD-905, AUD-907.
+
+
+## Follow-up - expanded TypeLib search (AUD-939, 2027-01-01)
+
+A bytes-only scan of nine successfully parsed MSFT TypeLibs from the bundled ActiveX set (421 TypeInfos, 1,778 functions and 2,127 variables) found no exact member DISPID `0x8001000D`. `ISSBase.Enabled` and `_DSSDBCombo.Enabled` are `0xFFFFFDFE` (-514), while `_DSSDBCombo.Text` is `0xFFFFFDFB` (-517), so neither should be conflated with the selector. `gtdate32.ocx` was skipped because its SLTG TypeLib remains unsupported; the extracted resource was preserved for later decoding. The selector remains an internal form-accessor argument with no proven property name. See AUD-939 for hashes and reproducible command.
