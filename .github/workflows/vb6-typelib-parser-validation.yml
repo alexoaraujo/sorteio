@@ -1398,7 +1398,7 @@ jobs:
         run: |
           set -euo pipefail
           objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_fs_frame_chain_audit.py \
-            --start 0x4DA960 --end 0x4DA9F0 --slot -0x14 \
+            --start 0x4DA960 --end 0x4DA9F0 --slot=-0x14 \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-863-FS-FRAME-CHAIN-REFERENCES.json"
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-863-FS-FRAME-CHAIN-REFERENCES.json" <<'PY'
           import json, pathlib, sys
