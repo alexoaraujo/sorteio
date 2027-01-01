@@ -1,0 +1,35 @@
+command_name,comm_dispid,comm_callsite_count,comm_callsites,rs_dispid,rs_callsite_count,rs_callsites,dsx_parameter_record_count,dsx_parameter_names,pe_name_code_reference_count,pe_name_code_references,binder_case_count,binder_proc_vas,binder_contexts,binder_match_basis,coverage_classification
+sp_NovaRodada,0x3f3,0,,-1,0,,3,RETURN_VALUE ; Dt_IniRodada ; Dt_IniSorteio,2,"qryBINGO.bas:2354:loc_004A13CD: 6888D94100            push 0041D988h ; ""sp_NovaRodada"" ; qryBINGO.bas:2833:loc_004A1B67: BA88D94100            mov edx, 0041D988h ; ""sp_NovaRodada""",1,0x004A11E0,sp_NovaRodada,EXACT_CONTEXT_NAME,DYNAMIC_ADO_COMMANDTEXT_LITERAL
+sp_BolaSorteada,0x3f9,0,,-1,0,,4,RETURN_VALUE ; Id_Rodada ; @BolaSorteada ; Cancelar,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryNRodadaAtual,0x3fe,1,frmSorteioRandomico.frm:004D5067@12982,0x596,1,frmSorteioRandomico.frm:004D4F2C@12912,0,,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+qryVerBolaSorteada,0x42b,0,,0x433,0,,2,Param1 ; Param2,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryCartelasRodada,0x434,1,frmSorteioRandomico.frm:004C0726@20856,0x4ff,1,frmSorteioRandomico.frm:004C05EB@20786,0,,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+qryJogadoresBaterLinha,0x448,1,frmSorteioRandomico.frm:004D4421@38728,0x500,1,frmSorteioRandomico.frm:004D42E6@38658,0,,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+qryJogadoresBaterBingo,0x44e,1,frmSorteioRandomico.frm:004D48C1@39009,0x501,1,frmSorteioRandomico.frm:004D4786@38939,0,,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+sp_IniciarVenda,0x458,1,frmSorteioRandomico.frm:004BC29C@16518,-1,0,,0,,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+qryBuscaConfigRodada,0x45a,0,,0x517,0,,1,Param1,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryAtuConfigRodadRES,0x46d,0,,-1,0,,10,Param1 ; Param2 ; Param3 ; Param4 ; Param5 ; Param6 ; Param7 ; Param8 ; Param9 ; Param10,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryAtuStatusRodada,0x46f,0,,-1,0,,3,StatusRodada ; Fl_Interrompida ; ID_Rodada,0,,1,0x004A9530,sp_AtuStatusRodada,DSX_SQL_TEXT_EXACT,ADO_BINDER_RELATION_NO_COMM_CALLSITE
+qryVerStatusRodada,0x478,0,,0x47d,0,,1,pID_Rodada,0,,1,0x004A7BA0,VerStatusRodada,DSX_SQL_TEXT_SUBSTRING,ADO_BINDER_RELATION_NO_COMM_CALLSITE
+qryCadConfigGeralPreVenda,0x4a8,0,,0x53b,0,,0,,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryCadConfigGeralRodada,0x4ac,1,frmConfigGeralRodada.frm:0047D9AC@578,0x558,1,frmConfigGeralRodada.frm:0047D871@508,0,,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+qryBuscaVlConfigRodadaGeral,0x4c0,0,,0x4c9,0,,0,,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryCadTipoJogada,0x4ca,0,,0x4cc,0,,0,,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryCadJogoRodadaAtual,0x4cd,0,,0x4d5,0,,1,pID_Rodada,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryBuscaJogoRodada,0x4d6,1,frmSorteioRandomico.frm:004CE529@11303,0x583,10,frmSorteioRandomico.frm:004CE373@11200;frmSorteioRandomico.frm:004CE445@11250;frmSorteioRandomico.frm:004CE54C@11311;frmSorteioRandomico.frm:004CE5DB@11348;frmSorteioRandomico.frm:004CE77F@11447;frmSorteioRandomico.frm:004CE97D@11575;frmSorteioRandomico.frm:004CEBF7@11730;frmSorteioRandomico.frm:004CEE06@11858;frmSorteioRandomico.frm:004CF1AA@12092;frmSorteioRandomico.frm:004CF3C4@12227,1,ID_Rodada,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+qryBuscaCadJogada,0x4dc,1,frmSorteioRandomico.frm:004CF377@12203,0x4e1,5,frmSorteioRandomico.frm:004CF031@12002;frmSorteioRandomico.frm:004CF103@12052;frmSorteioRandomico.frm:004CF58E@12345;frmSorteioRandomico.frm:004CF61D@12382;frmSorteioRandomico.frm:004CF700@12441,1,pCd_Jogada,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+qryInserirGanhadorRodada,0x4e4,0,,-1,0,,4,Param1 ; Param2 ; Param3 ; Param4,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryAtuConfigGeralPreVenda,0x4e6,0,,-1,0,,9,Param1 ; Param2 ; Param3 ; Param4 ; Param5 ; Param6 ; Param7 ; Param8 ; Param9,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryAtuConfigGeralRodada,0x4e8,0,,-1,0,,11,Vl_Cartela ; Vl_Serie ; Vl_Linha ; Vl_Bingo ; Vl_Acumulado ; Vl_SuperBingo ; Qt_BolaMaxima ; TipoSerie ; Qt_CartJogador ; Fl_ValorPremioFixo ; TipoRodada,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryAtuJogoRodadaAtual,0x4f1,1,frmSorteioRandomico.frm:004CEBA8@11705,-1,0,,2,pID_Rodada ; pCd_Jogada,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+sp_ProvaveisCartelas_OLD,0x4f7,0,,0x58e,0,,3,RETURN_VALUE ; StatusRodada ; Cd_Jogador,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qrySeleJogadorPreVenda,0x509,0,,0x512,0,,0,,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+sp_VenderCartelasPreVenda,0x510,0,,-1,0,,3,RETURN_VALUE ; Cd_Jogador ; Qt,0,,1,0x004A5D70,sp_CompraCartelas,DSX_STORED_PROC_NAME_MATCH_CONTEXT,ADO_BINDER_RELATION_NO_COMM_CALLSITE
+qryExcluirJogadorPreVenda,0x513,0,,-1,0,,0,,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryAchaVlArrecRodada,0x528,0,,0x52d,0,,1,pId_Rodada,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryBuscaValoresRodada,0x52f,1,frmSorteioRandomico.frm:004BF7FB@19875,0x534,1,frmSorteioRandomico.frm:004BF687@19790,1,pId_Rodada,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND
+qrySeleTodasCartelas,0x535,0,,0x537,0,,0,,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+qryAtuConfigRodada,0x556,0,,-1,0,,13,Vl_Cartela ; Vl_Serie ; Vl_Linha ; Vl_Bingo ; Vl_Acumulado ; Vl_SuperBingo ; Qt_BolaMaxima ; TipoSerie ; Qt_CartJogador ; Fl_ValorPremioFixo ; TipoRodada ; Dt_IniSorteio ; ID_Rodada,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+sp_Chat,0x560,0,,-1,0,,2,RETURN_VALUE ; Cd_Sala,0,,0,,,,NO_DIRECT_REFERENCE_FOUND_IN_SCANNED_CORPUS
+sp_AtuInfoRodada_Config,0x57a,0,,-1,0,,2,RETURN_VALUE ; Dt,2,"qryBINGO.bas:6636:loc_004A4A59: 68A0DF4100            push 0041DFA0h ; ""sp_AtuInfoRodada_Config"" ; qryBINGO.bas:7658:loc_004A5AB3: BAA0DF4100            mov edx, 0041DFA0h ; ""sp_AtuInfoRodada_Config""",1,0x004A4860,sp_AtuInfoRodada_Config,EXACT_CONTEXT_NAME,DYNAMIC_ADO_COMMANDTEXT_LITERAL
+sp_AtuConfigRodadaEmVenda,0x581,1,frmSorteioRandomico.frm:004D4ED8@12895,-1,0,,1,RETURN_VALUE,0,,0,,,,DATAENV_COMM_CALLSITE_FOUND

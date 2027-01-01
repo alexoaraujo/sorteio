@@ -141,6 +141,9 @@ Nenhum dos outros 32 nomes apresentou referencia de codigo ao VA da string no co
 
 - O inventário de nomes/offsets DSX está validado entre branches: 34/34.
 - Os IDs CommDispId/RsDispId estão extraídos em AUD-955: 34/34 pares; 11 CommDispIds têm callsites nativos e 23 permanecem sem callsite no corpus.
+- A validacao direta de `Sorteio.exe` encontrou os mesmos 32 callsites (11 Comm + 21 Rs) do AUD-955, sem matches adicionais no padrao `push imm32` + helper late-bound; ver CSV de validacao binaria AUD-955.
+- A busca de operandos imediatos para os 34 IDs pendentes encontrou apenas dois falsos positivos de fluxo de controle (`retf 0x4F7` e `ljmp 0x4D5:...`), sem helper late-bound; os outros 32 IDs nao aparecem como operandos imediatos decodificados. Ver `AUD-955-DSX-PENDING-ID-IMMEDIATE-SCAN-20270101.csv`.
+- A matriz de cobertura de 34 comandos classifica 11 com callsite Comm DataEnvironment (oito tambem tem Rs e tres sao Comm-only), dois como referencias de CommandText ADO dinamico, tres com relacao ao binder ADO sem CommDispId e 18 sem referencia direta no corpus pesquisado. Os 18 nao devem ser rotulados como inutilizados. Ver `AUD-956-DSX-COMMAND-COVERAGE-MATRIX-20270101.csv`.
 - Os registros de parâmetros DSX estão validados quanto à releitura de bytes e offsets: 79/79; os tipos/direções permanecem candidatos.
 - A equivalência de nomes não prova equivalência de assinatura entre DataEnvironment DSX e ADO dinâmico.
 - Os comandos `sp_NovaRodada`, `sp_AtuInfoRodada_Config` e `sp_VenderCartelasPreVenda` precisam ser tratados como contratos distintos ou divergentes até evidência adicional.
