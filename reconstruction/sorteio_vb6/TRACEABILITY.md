@@ -378,3 +378,8 @@ O metodo `Painel.Bola` e confirmado por DISPID `0x60030005` e TypeLib (`Integer`
 ## AUD-910 - ctrlPainel TypeLib crosswalk (2027-01-01)
 
 `docs/audits/AUD-910-CTRLPAINEL-TYPELIB-LIMPA-TELA-SORTEARBOLA-CROSSWALK-20270101.md` / CSV confirmam `_ctrlPainel`: `CorSorteada`, `CorUltimaSorteada`, `CorNaoSorteada`, `Bola` e `ZeraPainel`. Os callsites de `LimpaTela` e `SortearBola` ficam associados a `Painel` (ID54, `+0x3D0`), n?o a `Bilhete`/Cartela15. O relat?rio tamb?m registra o LIBID compartilhado, IIDs distintos e a colis?o num?rica de offsets.
+
+
+## AUD-911 - Cartela15 TypeLib callsite coverage (2027-01-01)
+
+`docs/audits/AUD-911-CARTELA15-TYPELIB-MEMBER-CALLSITE-COVERAGE-20270101.md` / CSV cruzam os 20 membros da TypeLib `_ctrlCartela15` com os callsites encontrados: somente `Inicializa` (`004BDD1D`, argc 0; seis opcionais omitidos) e `NumerosCartela` (`004D3C87`, argc 3) t?m chamadas diretas no corpus de forms/m?dulos examinado. `TrocaCores`, `Sorteado` e propriedades de cor n?o t?m callsite literal nesse corpus. DISPIDs `0x68030000..02` aparecem em `Painel`, com interface distinta.

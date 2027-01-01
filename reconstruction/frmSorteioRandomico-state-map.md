@@ -74,3 +74,8 @@ Do not conflate the form MethodLinks slot `+0x7A4` (target `004CFD50`, `Proc_15_
 ## Painel control semantics (AUD-910)
 
 `Painel` is ControlInfo ID54, getter candidate `+0x3D0`, designer `Painel.ctrlPainel`, `_ctrlPainel` IID `2490DFF7-10CB-4411-8094-7A394BAE4669`. `LimpaTela` sets `CorSorteada=0x00FFFFFF`, `CorUltimaSorteada=0x00FFFFFF`, `CorNaoSorteada=0x00C0C0C0` (each passed as VT_I4 inside a ByRef VARIANT) and calls `ZeraPainel`. `SortearBola` calls `Bola` with a ByRef I2 derived from `Me+0xA0` and ByRef BOOL True. These are `Painel` members, not Cartela15 members. See AUD-910.
+
+
+## Cartela15 TypeLib callsite coverage (AUD-911)
+
+The current decompiled form/module scan finds two direct `_ctrlCartela15` calls: `Inicializa` at `004BDD1D` with zero explicit arguments (all six TypeLib parameters optional and omitted), and `NumerosCartela` at `004D3C87` with three arguments. No direct calls were found for `TrocaCores`, `Sorteado`, or the eight color properties. The same DISPIDs `0x68030000..02` occur on the separate `Painel` receiver, not Bilhete. See AUD-911.

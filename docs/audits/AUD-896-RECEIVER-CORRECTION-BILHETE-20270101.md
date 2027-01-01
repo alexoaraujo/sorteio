@@ -66,3 +66,8 @@ The cross-corpus TypeLib inventory contains no declared member at `+0x39C`. Howe
 ## 6. Reproducibility and safety
 
 The exact call bytes are present in `Sorteio.exe` at file offsets `0x0BDD1D` and `0x0D3C87`, respectively: `FF 91 9C 03 00 00` and `FF 92 9C 03 00 00`. The disassembly rows, MethodLinks entries, prior descriptor identity caveats, and corrected AUD-892 CSV were cross-checked. No executable or COM object was run, loaded, registered, or instantiated.
+
+
+### Call-argument-count clarification (AUD-911)
+
+The TypeLib signature of `_ctrlCartela15.Inicializa` declares six optional `ByRef VARIANT` parameters, but the actual callsite `004BDD1D` pushes explicit argument count `0` before DISPID `0x60030009`. All six optional parameters are omitted at this callsite; do not describe this invocation as passing six color arguments. The `NumerosCartela` call at `004D3C87` pushes explicit argument count `3`, matching its three TypeLib parameters. See AUD-911.
