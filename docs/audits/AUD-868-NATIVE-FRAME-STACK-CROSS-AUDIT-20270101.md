@@ -19,4 +19,11 @@ Correlacionar, sem redecodificar ou executar o binário, os resultados estático
 Sete testes sintéticos cobrem sucesso, divergência de faixa, divergência de RET, divergência de cleanup, delta ESP não nulo, edges unresolved e ausência da referência EBP+8.
 
 ## Execução integrada
-Resultados serão preenchidos após a execução do workflow e inspeção do JSON produzido.
+
+Workflow GitHub Actions `53101041401`: `completed/success`, 106/106 etapas, commit `86a08afc03767f19c032553a9ba05a047dc41d48`, artefato `18385972580`.
+
+O JSON `AUD-868-NATIVE-FRAME-STACK-CROSS-AUDIT.json` foi inspecionado diretamente no artefato. Resultado: `CROSS_AUDIT_CORRELATION_COMPLETED`, 56 instruções, um RET alcançável em `0x004DA9E4`, cleanup de 4 bytes coincidente entre AUD-862 e AUD-867, ESP pré-RET igual a zero, referência EBP+8 presente, zero arestas não resolvidas em AUD-866/AUD-867 e zero erros.
+
+A primeira tentativa de integração (run `53100795737`) falhou devido à representação diferente do VA nos relatórios de entrada (com e sem prefixo `0x`). A normalização hexadecimal foi adicionada e coberta por teste; a execução final passou. O teste sintético agora inclui deliberadamente formatos mistos para impedir regressão.
+
+A conclusão é estritamente estática e limitada às hipóteses listadas acima; não prova execução dinâmica nem semântica SEH em runtime.
