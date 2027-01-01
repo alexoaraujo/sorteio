@@ -25,6 +25,16 @@ O tier é ordenação de inspeção, não confiança semântica. Nenhum tier dec
 - Saídas: JSON, CSV e Markdown AUD-844.
 - CI valida 142 procedimentos, seis perfis prioritários e o status NOT_ASSESSED de compilabilidade.
 
+## Resultado observado no CI
+
+A execução #225 classificou os 142 procedimentos:
+- COM_DISPATCH_UNRESOLVED: 79.
+- LOWER_COM_DEPENDENCY_MANUAL_REVIEW: 60.
+- RUNTIME_HELPER_REVIEW: 3.
+- Perfis prioritários AUD-837 cobertos: 6.
+
+Nenhum procedimento foi declarado compilável. Os 60 do tier de menor dependência COM são apenas candidatos à revisão manual, não uma aprovação automática para inclusão no VBP.
+
 ## Política de segurança de reconstrução
 
 Não gerar declarações de parâmetros, tipos, interfaces, controles ou chamadas substitutas a partir de nomes isolados. Procedimentos com COM/DispID não resolvidos permanecem bloqueados para conversão executável. Wrappers de erro devem ser separados da lógica de negócio antes de reconstruir qualquer método.
