@@ -1,0 +1,5 @@
+record,dsx_command_name,callsite_va,decompiler_procedure,reference_class,observed_instruction_pattern,interpretation_limit
+1,sp_NovaRodada,004A13CD,Proc_11_1_4A11E0,command_accessor,Push command name then indirect call [eax+0x30]; returned value stored in var_BC,Command-object accessor pattern; downstream execution not asserted here
+2,sp_NovaRodada,004A1B67,Proc_11_1_4A11E0,diagnostic_metadata,"Copies sp_NovaRodada and qryBINGO strings, then calls 004D89D0",Error/reporting path; not a second command invocation
+3,sp_AtuInfoRodada_Config,004A4A59,Proc_11_6_4A4860,command_accessor,Push command name then indirect call [eax+0x30]; returned value stored in var_CC,Command-object accessor pattern; downstream execution not asserted here
+4,sp_AtuInfoRodada_Config,004A5AB3,Proc_11_6_4A4860,diagnostic_metadata,"Copies sp_AtuInfoRodada_Config and qryBINGO strings, then calls 004D89D0",Error/reporting path; not a second command invocation
