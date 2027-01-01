@@ -560,3 +560,7 @@ A busca literal dos 34 nomes de comandos DSX nos listings recuperados .bas/.frm/
 ## AUD-943 - DataEnvironment command-object setup (2027-01-01)
 
 `docs/audits/AUD-943-DATAENVIRONMENT-COMMAND-OBJECT-SETUP-20270101.md` / CSV aprofundam os callsites literais de `sp_NovaRodada` (`004A13E1`) e `sp_AtuInfoRodada_Config` (`004A4A6D`). Em ambos os procedimentos, a evidência estática mostra uma sequência de chamadas aos slots vtable `+0x30`, `+0x4C`, `+0x48` e `+0x28`, com preparação de valores nomeados como `Cd_Rodada`, `Dt_IniSorteio`, `Data` e `Id_Programacao`. Os offsets permanecem rótulos estruturais: os nomes originais dos membros COM, a semântica exata da chamada `+0x28` e a chamada final de execução ainda não foram identificados. Não há certificação de SQL executado ou de comportamento runtime. Os 23 itens DSX pendentes permanecem abertos. Documentação estática; nenhum binário, formulário ou banco foi alterado.
+
+## AUD-944 - DataEnvironment vtable-slot census (2027-01-01)
+
+Census estático de `qryBINGO.bas`, deduplicado por endereço `loc_`: `+0x28` 54 callsites em 17 procedures; `+0x30` 49 em 16; `+0x48` 27 em 15; `+0x4C` 68 em 17. Os offsets aparecem em um grupo amplo de procedures e não apenas nos dois exemplos de AUD-943. A contagem depende do listing e da deduplicação por endereço; o arquivo contém trechos repetidos/sobrepostos. Não atribuir nomes de métodos nem semântica de execução sem interface/implementação autoritativa. Ver `docs/audits/AUD-944-DATAENVIRONMENT-VTABLE-SLOT-CENSUS-20270101.md` e CSV.
