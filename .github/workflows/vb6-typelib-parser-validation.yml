@@ -63,6 +63,7 @@ on:
       - 'tools/vb6_pseudocode_native_cfg_crosscheck.py'
       - 'tools/vb6_source_reconstruction_readiness.py'
       - 'tools/vb6_procedure_reconstruction_candidates.py'
+      - 'tools/vb6_vtable_offset_callsite_inventory.py'
       - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
       - 'Sorteio/tidate6.ocx'
