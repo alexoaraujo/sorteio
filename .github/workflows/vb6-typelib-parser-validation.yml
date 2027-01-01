@@ -72,6 +72,8 @@ on:
       - 'tools/tests/test_vb6_vtable_tagged_argument_audit.py'
       - 'tools/vb6_tag_bit_lifecycle_audit.py'
       - 'tools/tests/test_vb6_tag_bit_lifecycle_audit.py'
+      - 'tools/vb6_tag_bit_pattern_correlation.py'
+      - 'tools/tests/test_vb6_tag_bit_pattern_correlation.py'
       - 'Sorteio/decompile/Sorteio.txt'
       - 'tools/README-vb6-typelib-inventory.md'
       - 'Sorteio/tinumb6.ocx'
@@ -122,6 +124,8 @@ jobs:
           python -m py_compile tools/vb6_vtable_tagged_argument_audit.py
           python -m py_compile tools/vb6_tag_bit_lifecycle_audit.py
           python -m py_compile tools/tests/test_vb6_tag_bit_lifecycle_audit.py
+          python -m py_compile tools/vb6_tag_bit_pattern_correlation.py
+          python -m py_compile tools/tests/test_vb6_tag_bit_pattern_correlation.py
           python -m py_compile tools/tests/test_vb6_vtable_tagged_argument_audit.py
           python -m py_compile tools/tests/test_vb6_vtable_callsite_procedure_correlation.py
           python -m py_compile tools/tests/test_vb6_vtable_offset_callsite_inventory.py
@@ -169,6 +173,9 @@ jobs:
 
       - name: Run focused AUD-854 tagged-bit lifecycle tests
         run: python -m unittest tools.tests.test_vb6_tag_bit_lifecycle_audit -v
+
+      - name: Run focused AUD-855 low-bit pattern correlation tests
+        run: python -m unittest tools.tests.test_vb6_tag_bit_pattern_correlation -v
 
       - name: Run focused PE import parser tests
         run: python -m unittest tools.tests.test_vb6_pe_import_inventory -v
@@ -1260,6 +1267,22 @@ jobs:
           assert all(report["checks"].values()), report["checks"]
           assert report["flag_lifecycle"]["semantic_interpretation"] == "unknown"
           print("AUD-854 validated flag cleanup and branch convergence")
+          PY
+
+      - name: Generate AUD-855 global low-bit extraction/normalization correlation
+        run: |
+          set -euo pipefail
+          objdump -D -Mintel -j .text Sorteio/Sorteio.exe | python tools/vb6_tag_bit_pattern_correlation.py \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-855-LOW-BIT-PATTERN-CORRELATION.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-855-LOW-BIT-PATTERN-CORRELATION.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "PATTERN_INVENTORY_COMPLETED", report
+          assert report["instruction_count"] > 0, report
+          assert report["candidate_count"] >= 1, report
+          assert "does not establish" in report["interpretation"]
+          assert "004DA98E" == report["target_procedure_reference"]["capture_va"]
+          print("AUD-855 candidates:", report["candidate_count"], "with nearby calls:", report["candidate_with_nearby_call_count"])
           PY
 
       - name: Generate AUD-849 TypeLib vtable offset corpus search
