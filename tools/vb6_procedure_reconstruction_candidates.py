@@ -4,6 +4,10 @@ from __future__ import annotations
 import argparse, json
 from pathlib import Path
 
+def normalize_address(value):
+    raw=(value or "").strip().upper().removeprefix("0X")
+    return raw.zfill(8) if raw else ""
+
 def build(listing):
     rows=[]
     for p in listing.get("procedures", []):
@@ -26,7 +30,7 @@ def build(listing):
                 continue
             rows.append({
                 "object":p.get("object",""),"signature":sig,
-                "procedure_address":p.get("address",""),
+                "procedure_address":normalize_address(p.get("address","")),
                 "listing_line_start":p.get("line_start"),
                 "evidence_statement":executable[0],
                 "candidate_source":"Private Sub cmdImprimir_Click()\n    Me.PrintForm\nEnd Sub",
