@@ -16,6 +16,8 @@ ASM = """004CFDC1: 68 EC A6 41 00           push 0x41a6ec
 004CFE74: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]
 004CFE7A: 52                       push edx
 004CFE7B: FF 51 2C                 call dword ptr [ecx + 0x2c]
+004D00F9: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]
+004D00FF: 8B 02                    mov eax, dword ptr [edx]
 004D0101: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]
 004D0107: 51                       push ecx
 004D0108: FF 50 A0                 call dword ptr [eax + 0xa0]
