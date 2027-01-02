@@ -104,14 +104,14 @@ def audit(binary_path,source_text,procedure_index_text,ado_xref_text,iat_text,co
     strcon_load=next((x for x in ins if x.address==0x004ACD65),None)
     if not strcon_load or strcon_load.mnemonic!="mov" or "0x4dc0ac" not in strcon_load.op_str.lower():
         raise ValueError("native ConnectionString source load at 004ACD65 not verified")
-    off=pe.get_offset_from_rva(0x0047B5AE-pe.OPTIONAL_HEADER.ImageBase)
-    env_ins=list(md.disasm(raw[off:off+8],0x0047B5AE))
-    env_call=next((x for x in env_ins if x.address==0x0047B5AE),None)
+    off=pe.get_offset_from_rva(0x0047B5A6-pe.OPTIONAL_HEADER.ImageBase)
+    env_ins=list(md.disasm(raw[off:off+8],0x0047B5A6))
+    env_call=next((x for x in env_ins if x.address==0x0047B5A6),None)
     if not env_call or env_call.mnemonic!="call" or "0x50" not in env_call.op_str.lower():
         raise ValueError("DataEnvironment Connection.Open opcode not verified")
-    off=pe.get_offset_from_rva(0x004ACDE2-pe.OPTIONAL_HEADER.ImageBase)
-    global_ins=list(md.disasm(raw[off:off+8],0x004ACDE2))
-    global_call=next((x for x in global_ins if x.address==0x004ACDE2),None)
+    off=pe.get_offset_from_rva(0x004ACDE3-pe.OPTIONAL_HEADER.ImageBase)
+    global_ins=list(md.disasm(raw[off:off+8],0x004ACDE3))
+    global_call=next((x for x in global_ins if x.address==0x004ACDE3),None)
     if not global_call or global_call.mnemonic!="call" or "0x50" not in global_call.op_str.lower():
         raise ValueError("global Connection.Open opcode not verified")
 
@@ -132,14 +132,14 @@ def audit(binary_path,source_text,procedure_index_text,ado_xref_text,iat_text,co
         "native_slots":{f"{n}.{k}":v for (n,k),v in expected.items()},"raw_oVft_normalization":"native byte offset = FUNCDESC.oVft / 2"},
       "global_open_sequence":{"procedure":"Proc_14_13_4ACC40","provider_set":{"label_va":"004ACD17","slot":"0x84","bstr_va":"0041DEB0","value":provider},
         "connection_string_set":{"label_va":"004ACD7B","slot":"0x24","global_bstr_pointer_slot":CONNECTION_STRING_SLOT,"native_load_va":"004ACD65"},
-        "open":{"label_va":"004ACDE3","opcode_va":"004ACDE2","slot":"0x50","interface_iid_va":"00418F44","interface_iid":str(iid).upper()},
+        "open":{"label_va":"004ACDE3","opcode_va":"004ACDE3","slot":"0x50","interface_iid_va":"00418F44","interface_iid":str(iid).upper()},
         "state_get":{"label_va":"004ACE41","slot":"0x88"},"helper":"Proc_5_0_485DD0"},
       "connection_settings":{"settings_section":"Conexao","keys":settings_keys,
         "connection_string_global_slot":CONNECTION_STRING_SLOT,
         "template":"driver={SQL SERVER};server=<server>;UID=<user>;PWD=<redacted>;database=<database>",
         "credential_handling":{"source":"VB6 GetSetting/SaveSetting","transform_procedure":"Proc_14_15_4AE070",
           "transform_classification":"reversible XOR/hex string obfuscation","credential_values_decoded":False,"credential_values_in_report":False}},
-      "dataenvironment_connection":{"procedure":"Proc_1_0_47ACD0","open_callsite_label_va":"0047B5A6","actual_opcode_va":"0047B5AE",
+      "dataenvironment_connection":{"procedure":"Proc_1_0_47ACD0","open_callsite_label_va":"0047B5A6","actual_opcode_va":"0047B5A6",
         "receiver":"DataEnvironment-owned local connection object (frame slot -0x1CC)","global_slot_004DC0A8_used":False,
         "property_bag_fields":["Data Source","Initial Catalog","User ID","Password"],
         "interpretation":"Separate DataEnvironment connection path; do not conflate with the shared global Connection at 004DC0A8."},
