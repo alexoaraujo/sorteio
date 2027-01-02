@@ -1810,7 +1810,7 @@ jobs:
           python tools/vb6_native_proc_defuse_audit.py \
             --binary Sorteio/Sorteio.exe \
             --start-va 004CFD50 \
-            --end-va 004D06B0 \
+            --end-va 004D0743 \
             --ado-xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-941-ADO-XREF-PROC-15-37-4CFD50.csv \
             --iat-csv decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-942-PROC-15-37-RECEIVER-DEFUSE.json" \
@@ -1828,6 +1828,9 @@ jobs:
           assert report["constructor_chain"]["constructor_import"] == "__vbaNew", report
           assert report["constructor_chain"]["returned_eax_to_temporary"]["temporary_store_import"] == "__vbaObjSet", report
           assert report["constructor_chain"]["temporary_to_object_local"]["object_store_import"] == "__vbaObjSetAddref", report
+          assert report["object_cleanup"]["status"] == "OBJECT_AND_TEMPORARY_CLEANUP_CONFIRMED", report
+          assert report["object_cleanup"]["cleanup_import"] == "__vbaFreeObj", report
+          assert report["procedure_end_va"] == "004D0740", report
           assert report["binary_provenance"]["binary_sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", report
           print("AUD-942: 12 native calls; 8 receivers and this arguments trace to constructed [EBP-0xE4] object; Recordset15.Open confirmed at 004D0108")
           PY
