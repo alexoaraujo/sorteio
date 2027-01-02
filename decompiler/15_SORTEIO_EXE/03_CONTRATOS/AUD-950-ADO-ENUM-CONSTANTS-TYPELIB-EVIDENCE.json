@@ -1,0 +1,150 @@
+{
+  "format": "AUD-950-ado-enum-constants-typeinfo-evidence-v1",
+  "source_binary": {
+    "path": "C:\\Program Files (x86)\\Common Files\\System\\ado\\msado15.dll",
+    "size_bytes": 1090560,
+    "sha256": "057843d205760d3cb4d2fce367647c3a850ccbf882cb33ecdcbcee5db9e95b62",
+    "machine": "0x014C",
+    "extraction": "pythoncom.LoadTypeLib + ITypeInfo.GetVarDesc on the x86 TypeLib file; no registration, COM object activation or application execution."
+  },
+  "typelib": {
+    "name": "Microsoft ActiveX Data Objects 6.1 Library",
+    "guid": "B691E011-1797-432E-907A-4D8C69339129",
+    "major": 6,
+    "minor": 1,
+    "lcid": 0,
+    "syskind": "SYS_WIN32"
+  },
+  "enum_typeinfos": [
+    {
+      "name": "CursorTypeEnum",
+      "iid": "0000051B-0000-0010-8000-00AA006D2EA4",
+      "constants": [
+        {
+          "name": "adOpenUnspecified",
+          "value": -1,
+          "flags": 64
+        },
+        {
+          "name": "adOpenForwardOnly",
+          "value": 0,
+          "flags": 0
+        },
+        {
+          "name": "adOpenKeyset",
+          "value": 1,
+          "flags": 0
+        },
+        {
+          "name": "adOpenDynamic",
+          "value": 2,
+          "flags": 0
+        },
+        {
+          "name": "adOpenStatic",
+          "value": 3,
+          "flags": 0
+        }
+      ]
+    },
+    {
+      "name": "LockTypeEnum",
+      "iid": "0000051D-0000-0010-8000-00AA006D2EA4",
+      "constants": [
+        {
+          "name": "adLockUnspecified",
+          "value": -1,
+          "flags": 64
+        },
+        {
+          "name": "adLockReadOnly",
+          "value": 1,
+          "flags": 0
+        },
+        {
+          "name": "adLockPessimistic",
+          "value": 2,
+          "flags": 0
+        },
+        {
+          "name": "adLockOptimistic",
+          "value": 3,
+          "flags": 0
+        },
+        {
+          "name": "adLockBatchOptimistic",
+          "value": 4,
+          "flags": 0
+        }
+      ]
+    },
+    {
+      "name": "CursorLocationEnum",
+      "iid": "0000052F-0000-0010-8000-00AA006D2EA4",
+      "constants": [
+        {
+          "name": "adUseNone",
+          "value": 1,
+          "flags": 64
+        },
+        {
+          "name": "adUseServer",
+          "value": 2,
+          "flags": 0
+        },
+        {
+          "name": "adUseClient",
+          "value": 3,
+          "flags": 0
+        },
+        {
+          "name": "adUseClientBatch",
+          "value": 3,
+          "flags": 64
+        }
+      ]
+    },
+    {
+      "name": "CommandTypeEnum",
+      "iid": "0000052E-0000-0010-8000-00AA006D2EA4",
+      "constants": [
+        {
+          "name": "adCmdUnspecified",
+          "value": -1,
+          "flags": 64
+        },
+        {
+          "name": "adCmdUnknown",
+          "value": 8,
+          "flags": 0
+        },
+        {
+          "name": "adCmdText",
+          "value": 1,
+          "flags": 0
+        },
+        {
+          "name": "adCmdTable",
+          "value": 2,
+          "flags": 0
+        },
+        {
+          "name": "adCmdStoredProc",
+          "value": 4,
+          "flags": 0
+        },
+        {
+          "name": "adCmdFile",
+          "value": 256,
+          "flags": 0
+        },
+        {
+          "name": "adCmdTableDirect",
+          "value": 512,
+          "flags": 0
+        }
+      ]
+    }
+  ],
+  "flag_interpretation": "wVarFlags=64 is VARFLAG_FRESTRICTED. In particular adUseClientBatch shares value 3 with adUseClient but is restricted; the native integer 3 alone cannot distinguish the names. adUseClient is the visible canonical constant."
+}
