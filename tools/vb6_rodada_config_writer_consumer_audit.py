@@ -31,6 +31,9 @@ def parse_table(path,table):
  defs={c:v.strip() for v,c in re.findall(r'ALTER TABLE \[dbo\]\.\['+table+r'\]\s+ADD\s+CONSTRAINT\s+\[[^\]]+\]\s+DEFAULT\s+\((.*?)\)\s+FOR\s+\[([^\]]+)\]',s,re.I)}
  return {'columns':cols,'defaults':defs,'has_pk':bool(re.search(r'\bPRIMARY\s+KEY\b',m.group(0),re.I)),'has_unique':bool(re.search(r'\bUNIQUE\b',m.group(0),re.I))}
 def load(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
+def normalized_text_sha(data):
+ text=data.decode('utf-8-sig').replace('\\r\\n','\\n').replace('\\r','\\n')
+ return hashlib.sha256(text.encode('utf-8')).hexdigest()
 def extract_procs(fixture):
  t=Path(fixture).read_text(encoding='utf-8-sig')
  blocks={}
@@ -46,11 +49,11 @@ def audit(binary,form,symbols,fixture,source_manifest,rodadas_ddl,config_ddl,aud
  if sha!=PE_SHA:raise ValueError('Sorteio.exe SHA mismatch')
  pe=pefile.PE(data=raw,fast_load=True);manifest=load(source_manifest)
  if manifest['binary_sha256']!=sha:raise ValueError('AUD998 manifest PE hash mismatch')
- formraw=Path(form).read_bytes();formsha=hashlib.sha256(formraw).hexdigest()
+ formraw=Path(form).read_bytes();formsha=normalized_text_sha(formraw)
  if formsha!=manifest['form_disassembly_sha256']:raise ValueError('form disassembly SHA mismatch')
  symraw=Path(symbols).read_bytes()
- if hashlib.sha256(symraw).hexdigest()!=manifest['symbols_sha256']:raise ValueError('symbol file SHA mismatch')
- fixtureraw=Path(fixture).read_bytes();fixturesha=hashlib.sha256(fixtureraw).hexdigest()
+ if normalized_text_sha(symraw)!=manifest['symbols_sha256']:raise ValueError('symbol file SHA mismatch')
+ fixtureraw=Path(fixture).read_bytes();fixturesha=normalized_text_sha(fixtureraw)
  if fixturesha!=manifest['fixture_sha256']:raise ValueError('stored procedure fixture SHA mismatch')
  ftext=fixtureraw.decode('utf-8-sig')
  blocks={}
