@@ -1,0 +1,213 @@
+{
+  "format": "AUD-996-ado-recordset-source-open-member-reference-v1",
+  "source_binary": {
+    "path": "C:\\Program Files (x86)\\Common Files\\System\\ado\\msado15.dll",
+    "sha256": "057843d205760d3cb4d2fce367647c3a850ccbf882cb33ecdcbcee5db9e95b62",
+    "file_size": 1090560,
+    "extraction": "tools/vb6_typelib_inventory.py; static MSFT TypeLib extraction; no COM activation"
+  },
+  "typeinfos": [
+    {
+      "typeinfo_name": "Recordset15_Deprecated",
+      "iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "members": [
+        {
+          "name": "Source",
+          "vtable_offset": "0x0070",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            {
+              "name": null,
+              "type": "BSTR",
+              "raw_type": "0x80080008",
+              "flags": 1,
+              "flag_names": [
+                "IN"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Source",
+          "vtable_offset": "0x0074",
+          "invkind": "PROPERTYGET",
+          "parameters": [
+            {
+              "name": "pvSource",
+              "type": "ByRef VARIANT",
+              "raw_type": "0x00000020",
+              "flags": 10,
+              "flag_names": [
+                "OUT",
+                "RETVAL"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Open",
+          "vtable_offset": "0x00A0",
+          "invkind": "FUNC",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "VARIANT",
+              "raw_type": "0x800C000C",
+              "flags": 17,
+              "flag_names": [
+                "IN",
+                "OPTIONAL"
+              ]
+            },
+            {
+              "name": "ActiveConnection",
+              "type": "VARIANT",
+              "raw_type": "0x800C000C",
+              "flags": 17,
+              "flag_names": [
+                "IN",
+                "OPTIONAL"
+              ]
+            },
+            {
+              "name": "CursorType",
+              "type": "USERDEFINED; union=0x0003; inner=0",
+              "raw_type": "0x00000098",
+              "flags": 49,
+              "flag_names": [
+                "IN",
+                "OPTIONAL",
+                "HAS_DEFAULT"
+              ]
+            },
+            {
+              "name": "LockType",
+              "type": "USERDEFINED; union=0x0003; inner=200",
+              "raw_type": "0x000000F0",
+              "flags": 49,
+              "flag_names": [
+                "IN",
+                "OPTIONAL",
+                "HAS_DEFAULT"
+              ]
+            },
+            {
+              "name": "Options",
+              "type": "I4",
+              "raw_type": "0x80030003",
+              "flags": 49,
+              "flag_names": [
+                "IN",
+                "OPTIONAL",
+                "HAS_DEFAULT"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "typeinfo_name": "Recordset15",
+      "iid": "0000150e-0000-0010-8000-00aa006d2ea4",
+      "members": [
+        {
+          "name": "Source",
+          "vtable_offset": "0x0070",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            {
+              "name": null,
+              "type": "BSTR",
+              "raw_type": "0x80080008",
+              "flags": 1,
+              "flag_names": [
+                "IN"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Source",
+          "vtable_offset": "0x0074",
+          "invkind": "PROPERTYGET",
+          "parameters": [
+            {
+              "name": "pvSource",
+              "type": "ByRef VARIANT",
+              "raw_type": "0x00000020",
+              "flags": 10,
+              "flag_names": [
+                "OUT",
+                "RETVAL"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Open",
+          "vtable_offset": "0x00A0",
+          "invkind": "FUNC",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "VARIANT",
+              "raw_type": "0x800C000C",
+              "flags": 17,
+              "flag_names": [
+                "IN",
+                "OPTIONAL"
+              ]
+            },
+            {
+              "name": "ActiveConnection",
+              "type": "VARIANT",
+              "raw_type": "0x800C000C",
+              "flags": 17,
+              "flag_names": [
+                "IN",
+                "OPTIONAL"
+              ]
+            },
+            {
+              "name": "CursorType",
+              "type": "USERDEFINED; union=0x0003; inner=0",
+              "raw_type": "0x00000098",
+              "flags": 49,
+              "flag_names": [
+                "IN",
+                "OPTIONAL",
+                "HAS_DEFAULT"
+              ]
+            },
+            {
+              "name": "LockType",
+              "type": "USERDEFINED; union=0x0003; inner=200",
+              "raw_type": "0x000000F0",
+              "flags": 49,
+              "flag_names": [
+                "IN",
+                "OPTIONAL",
+                "HAS_DEFAULT"
+              ]
+            },
+            {
+              "name": "Options",
+              "type": "I4",
+              "raw_type": "0x80030003",
+              "flags": 49,
+              "flag_names": [
+                "IN",
+                "OPTIONAL",
+                "HAS_DEFAULT"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "class_descriptor_interface_iid": "00000556-0000-0010-8000-00aa006d2ea4",
+  "limitations": [
+    "The class descriptor points to _Recordset IID 00000556; the member maps below are Recordset15 and Recordset15_Deprecated TypeInfo views with matching Source/Open offsets. This fixture corroborates method offsets, not a full proof of interface inheritance or the runtime QueryInterface path."
+  ]
+}

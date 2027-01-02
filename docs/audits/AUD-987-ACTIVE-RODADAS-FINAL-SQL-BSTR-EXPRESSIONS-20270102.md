@@ -13,8 +13,8 @@ A reconstrucao e simbolica: representa os operandos e a ordem de concatenacao, n
 
 ## 2. Notacao e serializacao
 
-- B = Rodadas.Vl_ArrecRodada no caminho padrao.
-- A = Rodadas.Vl_Acumulado atual.
+- B = alias calculado Qt_Cartelas * Vl_Cartela em Rodadas, exposto como Vl_ArrecRodada.
+- A = Rodada_Config.Vl_Acumulado (subconsulta escalar no caminho padrao).
 - G = subconsulta SELECT Qt_Cartelas * Vl_Cartela FROM Rodadas WHERE ID_Rodada = Me+0x70, exposta como Vl_ArrecRodada no caminho garantido.
 - AL, LI, BI = Rodada_Config.Vl_Acumulado, Vl_Linha e Vl_Bingo atuais.
 - Cada valor Currency e serializado por __vbaStrCy(expr) e depois normalizado por rtcReplace(",", ".") antes de ser concatenado ao SQL.
@@ -24,8 +24,8 @@ A reconstrucao e simbolica: representa os operandos e a ordem de concatenacao, n
 ## 3. Caminho padrao - Proc_15_29_4C4800
 
 Contexto: CalcValoresPadraoSemIR.
-Base: B = Rodadas.Vl_ArrecRodada.
-Estado: A = Rodadas.Vl_Acumulado.
+Base: B = Qt_Cartelas * Vl_Cartela calculado em Rodadas e exposto como Vl_ArrecRodada.
+Estado: A = Rodada_Config.Vl_Acumulado, lido por subconsulta escalar.
 
 ~~~text
 UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(0.20*(0.65*B)), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(0.79*(0.65*B)), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(A+0.01*(0.65*B)), ',', '.'), Vl_IR = rtcReplace(__vbaStrCy(0), ',', '.'), Vl_Meta = rtcReplace(__vbaStrCy(0.10*(0.35*B)), ',', '.'), Vl_Clube = rtcReplace(__vbaStrCy(0.07*(0.35*B)), ',', '.'), Vl_ReceitaBruta = rtcReplace(__vbaStrCy(B), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)
@@ -61,6 +61,7 @@ UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(MAX(LI,0.20*(0.65*G))), ',',
 3. AUD-957 liga Me+0x70 a __vbaStrI4; AUD-960 supersede a classificacao semantica anterior e confirma ID_Rodada.
 4. AUD-956 identifica __vbaStrCat como produtor final e o store no BSTR global 004DC094.
 5. AUD-955 liga esse BSTR global ao argumento CommandText de Connection15.Execute.
+6. AUD-996 recupera os BSTRs de origem do Recordset e corrige a proveniencia de B/A: B e derivado de Qt_Cartelas*Vl_Cartela em Rodadas; A vem de Rodada_Config.
 
 ## 6. Limites
 

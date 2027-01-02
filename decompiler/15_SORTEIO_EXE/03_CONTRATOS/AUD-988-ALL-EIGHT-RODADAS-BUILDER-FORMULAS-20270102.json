@@ -19,8 +19,8 @@
       "direct_named_callers": [],
       "direct_named_callsite_count": 0,
       "kind": "standard",
-      "base_definition": "B = Rodadas.Vl_ArrecRodada",
-      "state_definition": "A = Rodadas.Vl_Acumulado",
+      "base_definition": "B = computed alias Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada from Rodadas",
+      "state_definition": "A = Rodada_Config.Vl_Acumulado via scalar subquery",
       "field_read_order": [
         "Vl_ArrecRodada",
         "Vl_Acumulado"
@@ -215,8 +215,8 @@
       "direct_named_callers": [],
       "direct_named_callsite_count": 0,
       "kind": "standard",
-      "base_definition": "B = Rodadas.Vl_ArrecRodada",
-      "state_definition": "A = Rodadas.Vl_Acumulado",
+      "base_definition": "B = computed alias Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada from Rodadas",
+      "state_definition": "A = Rodada_Config.Vl_Acumulado via scalar subquery",
       "field_read_order": [
         "Vl_ArrecRodada",
         "Vl_Acumulado"
@@ -424,8 +424,8 @@
       ],
       "direct_named_callsite_count": 2,
       "kind": "standard",
-      "base_definition": "B = Rodadas.Vl_ArrecRodada",
-      "state_definition": "A = Rodadas.Vl_Acumulado",
+      "base_definition": "B = computed alias Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada from Rodadas",
+      "state_definition": "A = Rodada_Config.Vl_Acumulado via scalar subquery",
       "field_read_order": [
         "Vl_ArrecRodada",
         "Vl_Acumulado"
@@ -631,8 +631,8 @@
       "direct_named_callers": [],
       "direct_named_callsite_count": 0,
       "kind": "standard",
-      "base_definition": "B = Rodadas.Vl_ArrecRodada",
-      "state_definition": "A = Rodadas.Vl_Acumulado",
+      "base_definition": "B = computed alias Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada from Rodadas",
+      "state_definition": "A = Rodada_Config.Vl_Acumulado via scalar subquery",
       "field_read_order": [
         "Vl_ArrecRodada",
         "Vl_Acumulado"

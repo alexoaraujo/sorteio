@@ -22,7 +22,7 @@ METHODS={
   'cyadd_out':S(0x88,0x8c),'cyadd_in':S(0x40,0x44,0x88,0x8c),'clamp':False,'pool':.525,
   'formulas':{'Vl_Linha':'0.20*(0.525*B)','Vl_Bingo':'0.75*(0.525*B)','Vl_Acumulado':'A+0.05*(0.525*B)','Vl_IR':'0.225*B','Vl_Meta':'0.10*B','Vl_Clube':'0.07*B','Vl_ReceitaBruta':'0.08*B'},
   'ratios':{'Vl_Linha':.105,'Vl_Bingo':.39375,'Vl_Acumulado_increment':.02625,'Vl_IR':.225,'Vl_Meta':.1,'Vl_Clube':.07,'Vl_ReceitaBruta':.08},
-  'base':'B = Rodadas.Vl_ArrecRodada','state':'A = Rodadas.Vl_Acumulado'
+  'base':'B = computed alias Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada from Rodadas','state':'A = Rodada_Config.Vl_Acumulado via scalar subquery'
  },
  'Proc_15_28_4C31C0':{
   'index':32,'context':'CalcValoresPadraoComIR','kind':'standard','reads':STD_READS,
@@ -31,7 +31,7 @@ METHODS={
   'cyadd_out':S(0x88,0x8c),'cyadd_in':S(0x40,0x44,0x88,0x8c),'clamp':False,'pool':.5,
   'formulas':{'Vl_Linha':'0.22*(0.50*B)','Vl_Bingo':'0.77*(0.50*B)','Vl_Acumulado':'A+0.01*(0.50*B)','Vl_IR':'0.15*B','Vl_Meta':'0.10*(0.35*B)','Vl_Clube':'0.07*(0.35*B)','Vl_ReceitaBruta':'B'},
   'ratios':{'Vl_Linha':.11,'Vl_Bingo':.385,'Vl_Acumulado_increment':.005,'Vl_IR':.15,'Vl_Meta':.035,'Vl_Clube':.0245,'Vl_ReceitaBruta':1.0},
-  'base':'B = Rodadas.Vl_ArrecRodada','state':'A = Rodadas.Vl_Acumulado'
+  'base':'B = computed alias Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada from Rodadas','state':'A = Rodada_Config.Vl_Acumulado via scalar subquery'
  },
  'Proc_15_29_4C4800':{
   'index':33,'context':'CalcValoresPadraoSemIR','kind':'standard','reads':STD_READS,
@@ -40,7 +40,7 @@ METHODS={
   'cyadd_out':S(0x88,0x8c),'cyadd_in':S(0x40,0x44,0x88,0x8c),'clamp':False,'pool':.65,
   'formulas':{'Vl_Linha':'0.20*(0.65*B)','Vl_Bingo':'0.79*(0.65*B)','Vl_Acumulado':'A+0.01*(0.65*B)','Vl_IR':'0','Vl_Meta':'0.10*(0.35*B)','Vl_Clube':'0.07*(0.35*B)','Vl_ReceitaBruta':'B'},
   'ratios':{'Vl_Linha':.13,'Vl_Bingo':.5135,'Vl_Acumulado_increment':.0065,'Vl_IR':0.0,'Vl_Meta':.035,'Vl_Clube':.0245,'Vl_ReceitaBruta':1.0},
-  'base':'B = Rodadas.Vl_ArrecRodada','state':'A = Rodadas.Vl_Acumulado'
+  'base':'B = computed alias Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada from Rodadas','state':'A = Rodada_Config.Vl_Acumulado via scalar subquery'
  },
  'Proc_15_30_4C5E40':{
   'index':34,'context':'CalcValoresPadraoSemIR_ate_26122001','kind':'standard','reads':STD_READS,
@@ -49,7 +49,7 @@ METHODS={
   'cyadd_out':S(0x88,0x8c),'cyadd_in':S(0x40,0x44,0x88,0x8c),'clamp':False,'pool':.65,
   'formulas':{'Vl_Linha':'0.20*(0.65*B)','Vl_Bingo':'0.75*(0.65*B)','Vl_Acumulado':'A+0.05*(0.65*B)','Vl_IR':'0','Vl_Meta':'0','Vl_Clube':'0','Vl_ReceitaBruta':'0.35*B'},
   'ratios':{'Vl_Linha':.13,'Vl_Bingo':.4875,'Vl_Acumulado_increment':.0325,'Vl_IR':0.0,'Vl_Meta':0.0,'Vl_Clube':0.0,'Vl_ReceitaBruta':.35},
-  'base':'B = Rodadas.Vl_ArrecRodada','state':'A = Rodadas.Vl_Acumulado'
+  'base':'B = computed alias Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada from Rodadas','state':'A = Rodada_Config.Vl_Acumulado via scalar subquery'
  },
  'Proc_15_31_4C7480':{
   'index':35,'context':'CalcValoresPremioGarantido','kind':'guaranteed','reads':GUA_READS,

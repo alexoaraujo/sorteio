@@ -230,6 +230,17 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-REFERENCE-20270102.sql'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-CROSSWALK-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-CROSSWALK-20270102.csv'
+      - 'tools/vb6_rodadas_source_query_provenance_audit.py'
+      - 'tools/tests/test_vb6_rodadas_source_query_provenance_audit.py'
+      - 'docs/audits/AUD-996-RODADAS-RECORDSET-SOURCE-QUERY-PROVENANCE-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-RODADA-CONFIG-DDL-REFERENCE-20270102.sql'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-ADO-RECORDSET-SOURCE-OPEN-TYPELIB-REFERENCE-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-RODADAS-RECORDSET-SOURCE-QUERY-PROVENANCE-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-RODADAS-RECORDSET-SOURCE-QUERY-PROVENANCE-20270102.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-943-RECORDSET-CLASS-DESCRIPTOR-TYPELIB-EVIDENCE.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.json'
+      - 'Sorteio/decompile/Sorteio.txt'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2600,6 +2611,9 @@ jobs:
           assert r["counts"] == {"symbolic_sql_expressions":2,"currency_values_serialized":10,"execute_calls_reconciled":2,"global_bstr_final_stores":2,"confirmed_id_rodada_fields":2}, r
           assert r["global_bstr_slot"] == "0x004DC094", r
           assert all("__vbaStrI4(Me+0x70)" in x["symbolic_bstr_sql"] for x in r["methods"]), r
+          standard=next(x for x in r["methods"] if x["procedure"] == "Proc_15_29_4C4800")
+          assert "Qt_Cartelas * Vl_Cartela" in standard["base_definition"], standard
+          assert "Rodada_Config.Vl_Acumulado" in standard["state_definition"], standard
           print("AUD-987: final symbolic SQL BSTR expression trees reconciled.")
           PY
 
@@ -2624,6 +2638,9 @@ jobs:
           r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert r["status"] == "ALL_EIGHT_RODADAS_BUILDER_FORMULAS_RECONCILED", r
           assert r["counts"] == {"registered_builders":8,"native_fmul_coefficients":56,"currency_accumulators":8,"guaranteed_path_floor_pairs":8,"direct_named_callers":4,"method_table_slots":8,"currency_bstr_conversions":40}, r
+          standard=next(x for x in r["formula_variants"] if x["procedure"] == "Proc_15_29_4C4800")
+          assert "Qt_Cartelas * Vl_Cartela" in standard["base_definition"], standard
+          assert "Rodada_Config.Vl_Acumulado" in standard["state_definition"], standard
           print("AUD-988: all eight Rodadas builder formula variants verified.")
           PY
 
@@ -2758,6 +2775,36 @@ jobs:
           assert r["counts"] == {"builders":8,"sql_field_assignments":40,"seven_field_builders":4,"three_field_builders":4,"money_not_null_fields":3,"money_nullable_fields":4,"dynamic_id_pk_matches":8}, r
           assert r["table"]["primary_key"] == "ID_Rodada" and r["table"]["primary_key_identity"], r
           print("AUD-995: eight SQL builders reconciled to dbo.Rodadas DDL.")
+          PY
+
+      - name: Run AUD-996 Rodadas Recordset source-query provenance tests
+        run: python -m unittest tools.tests.test_vb6_rodadas_source_query_provenance_audit -v
+
+      - name: Generate and verify AUD-996 Rodadas Recordset source-query provenance
+        run: |
+          set -euo pipefail
+          python tools/vb6_rodadas_source_query_provenance_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --method-table decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.json \
+            --symbols Sorteio/decompile/Sorteio.txt \
+            --formulas "$RUNNER_TEMP/vb6-native-source-evidence/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS.json" \
+            --rodadas-ddl decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-REFERENCE-20270102.sql \
+            --config-ddl decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-RODADA-CONFIG-DDL-REFERENCE-20270102.sql \
+            --typelib decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-ADO-RECORDSET-SOURCE-OPEN-TYPELIB-REFERENCE-20270102.json \
+            --aud943 decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-943-RECORDSET-CLASS-DESCRIPTOR-TYPELIB-EVIDENCE.json \
+            --manifest reconstruction/dbBingo-schema-manifest.json \
+            --field70 decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.json \
+            --id-serialization decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-996-RODADAS-RECORDSET-SOURCE-QUERY-PROVENANCE.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-996-RODADAS-RECORDSET-SOURCE-QUERY-PROVENANCE.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-996-RODADAS-RECORDSET-SOURCE-QUERY-PROVENANCE.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "EIGHT_RODADAS_SOURCE_QUERIES_AND_INPUT_PROVENANCE_RECONCILED", r
+          assert r["counts"] == {"builders":8,"standard_builders":4,"guaranteed_builders":4,"bstr_literals":6,"source_property_put_calls":20,"source_property_get_calls":12,"recordset_open_calls":8,"formula_input_symbols":4}, r
+          assert "Rodada_Config.Vl_Acumulado" in r["field_origin_conclusions"]["A"], r
+          assert "not a physical column" in r["field_origin_conclusions"]["B"], r
+          print("AUD-996: all eight Recordset source queries and input origins reconciled.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

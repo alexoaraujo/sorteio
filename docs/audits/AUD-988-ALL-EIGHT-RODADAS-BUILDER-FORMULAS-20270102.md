@@ -13,7 +13,7 @@ Somente Proc_15_29 e Proc_15_33 tem chamadas diretas nomeadas no dispatcher Proc
 
 ## 2. Formula matrix
 
-Os coeficientes e razoes abaixo sao anteriores a conversao para Currency. B = Rodadas.Vl_ArrecRodada; A = Rodadas.Vl_Acumulado. Para os quatro caminhos garantidos, G = subconsulta Qt_Cartelas * Vl_Cartela de Rodadas, e AL/LI/BI sao os valores atuais de Rodada_Config.Vl_Acumulado/Vl_Linha/Vl_Bingo.
+Os coeficientes e razoes abaixo sao anteriores a conversao para Currency. B = Qt_Cartelas * Vl_Cartela calculado em Rodadas e exposto pelo alias Vl_ArrecRodada; A = Rodada_Config.Vl_Acumulado. Para os quatro caminhos garantidos, G = subconsulta Qt_Cartelas * Vl_Cartela de Rodadas, e AL/LI/BI sao os valores atuais de Rodada_Config.Vl_Acumulado/Vl_Linha/Vl_Bingo.
 
 | Procedimento | Tipo | Pool | Vl_Bingo candidato/base | Vl_Linha candidato/base | Incremento Vl_Acumulado/base | Vl_IR/base | Vl_Meta/base | Vl_Clube/base | Vl_ReceitaBruta/base | Piso |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -60,7 +60,7 @@ A coluna Vl_Bingo/Vl_Linha nos caminhos garantidos e o candidato antes do piso: 
 - Proc_15_33: Vl_Bingo = max(BI, 0.79*(0.65*G)); Vl_Linha = max(LI, 0.20*(0.65*G)); Vl_Acumulado = AL + 0.01*(0.65*G).
 - Proc_15_34: Vl_Bingo = max(BI, 0.75*(0.65*G)); Vl_Linha = max(LI, 0.20*(0.65*G)); Vl_Acumulado = AL + 0.05*(0.65*G).
 
-Os quatro caminhos garantidos leem os quatro campos Vl_ArrecRodada, Vl_Acumulado, Vl_Linha e Vl_Bingo. A consulta deriva Vl_ArrecRodada de Qt_Cartelas * Vl_Cartela em Rodadas e l? os valores atuais em Rodada_Config. As comparacoes nativas usam pares Currency de 64 bits; quando o candidato e menor que o atual, o codigo copia o valor atual para o candidato antes da serializacao.
+Os quatro caminhos garantidos leem os quatro campos Vl_ArrecRodada, Vl_Acumulado, Vl_Linha e Vl_Bingo. A consulta garantida seleciona Vl_Linha, Vl_Bingo e Vl_Acumulado da linha externa de Rodada_Config e calcula Vl_ArrecRodada por subconsulta Qt_Cartelas * Vl_Cartela em Rodadas. No caminho padrao, a mesma base e calculada diretamente em Rodadas e Vl_Acumulado vem de uma subconsulta escalar em Rodada_Config. Ver AUD-996 para os BSTRs e os callsites Source/Open. As comparacoes nativas usam pares Currency de 64 bits; quando o candidato e menor que o atual, o codigo copia o valor atual para o candidato antes da serializacao.
 
 ## 4. Evidencia nativa reproduzivel
 
@@ -77,6 +77,8 @@ Os quatro caminhos garantidos leem os quatro campos Vl_ArrecRodada, Vl_Acumulado
 Alguns FMUL produzem pares Currency que nao correspondem diretamente a campos do UPDATE: por exemplo 0.18 e 0.07 em Proc_15_31, e 0.35/0 em Proc_15_32..Proc_15_34. AUD-988 preserva esses nos intermediarios no JSON, mas nao lhes atribui semantica de negocio sem uma cadeia de uso adicional. Os pools (0.525, 0.50 ou 0.65) e os incrementos de acumulado tambem aparecem como nos intermediarios, com seus usos nativos mapeados.
 
 ## 6. Interpretacao e limites
+
+A origem de B/A foi corrigida por AUD-996: Vl_ArrecRodada nao e coluna fisica; e alias calculado. A nao vem de Rodadas.Vl_Acumulado, mas de Rodada_Config.Vl_Acumulado. A coluna fisica Rodadas.Vl_Acumulado existe, porem nao alimenta estas oito formulas.
 
 - As formulas descrevem os oito builders estaticos; registro na tabela de ponteiros nao prova que os seis sem chamadas diretas nomeadas sejam executados.
 - Os nomes OLD e ate_26122001 sao mantidos como labels de contexto recuperados; nao se infere uma data de implantacao apenas pelo nome.

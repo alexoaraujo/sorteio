@@ -14,8 +14,8 @@
     {
       "procedure": "Proc_15_29_4C4800",
       "context_label": "CalcValoresPadraoSemIR",
-      "base_definition": "B = Rodadas.Vl_ArrecRodada",
-      "state_definition": "A = Rodadas.Vl_Acumulado",
+      "base_definition": "B = computed alias (Qt_Cartelas * Vl_Cartela) as Vl_ArrecRodada from Rodadas",
+      "state_definition": "A = Rodada_Config.Vl_Acumulado via scalar subquery",
       "assignment_fields": [
         "Vl_Linha",
         "Vl_Bingo",

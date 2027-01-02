@@ -216,3 +216,7 @@ Os oito nomes simbolicos CalcValores... aparecem em blocos de tratamento de erro
 ## AUD-995 - DDL dbBingo e SQL dos oito builders (2027-01-02)
 
 AUD-995 cruza 40 atribuicoes dos oito UPDATEs com o snapshot schema-only dbBingo: 3 campos money NOT NULL com default 0, 4 campos money nullable sem default declarado, ID_Rodada int IDENTITY como PK clustered e TipoRodada tinyint NOT NULL default 0. Snapshot schema-only; nao representa garantia sobre o banco em producao. Nenhum SQL foi executado.
+
+## AUD-996 - consultas Recordset e origem dos operandos (2027-01-02)
+
+AUD-996 decodifica seis BSTRs SQL e reconcilia oito Recordsets: quatro builders padrao e quatro garantidos. B/G = Qt_Cartelas * Vl_Cartela em Rodadas, alias Vl_ArrecRodada; A/AL = Rodada_Config.Vl_Acumulado; LI/BI = Rodada_Config.Vl_Linha/Vl_Bingo. Corrige a atribuicao anterior a Rodadas.Vl_Acumulado. A DDL permite NULL e nao impõe linha unica em Rodada_Config; cardinalidade e conversao Null permanecem riscos. Nenhum SQL foi executado.

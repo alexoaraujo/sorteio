@@ -16,8 +16,8 @@ METHODS={
    'Vl_Clube':'0.07*(0.35*B)',
    'Vl_ReceitaBruta':'B'
   },
-  'base':'B = Rodadas.Vl_ArrecRodada',
-  'state':'A = Rodadas.Vl_Acumulado'
+  'base':'B = computed alias (Qt_Cartelas * Vl_Cartela) as Vl_ArrecRodada from Rodadas',
+  'state':'A = Rodada_Config.Vl_Acumulado via scalar subquery'
  },
  'Proc_15_33_4CA3A0':{
   'aud985_formulas':{'Vl_Linha':'max(current Rodada_Config.Vl_Linha, 0.20 * (0.65 * derived base))','Vl_Bingo':'max(current Rodada_Config.Vl_Bingo, 0.79 * (0.65 * derived base))','Vl_Acumulado':'current Rodada_Config.Vl_Acumulado + 0.01 * (0.65 * derived base)'},

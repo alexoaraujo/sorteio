@@ -53,7 +53,11 @@ Os quatro builders padrao escrevem sete campos; os quatro builders de premio gar
 
 Para os quatro campos nullable sem DEFAULT declarado, o DDL nao fornece valor de fallback. Ainda assim, os oito comandos reconstruidos atribuem explicitamente os campos aplicaveis; o default do banco nao substitui os operandos dos builders.
 
-## 5. Campos de controle relacionados
+## 5. Distincao entre coluna fisica e alias de consulta
+
+A coluna fisica Rodadas.Vl_Acumulado existe e e money NOT NULL, mas nao e o operando A/AL dos builders. AUD-996 demonstra que Vl_ArrecRodada e alias calculado de Qt_Cartelas * Vl_Cartela em Rodadas, enquanto Vl_Acumulado, Vl_Linha e Vl_Bingo de entrada vem de Rodada_Config. A existencia da coluna Rodadas.Vl_Acumulado nao deve ser confundida com a origem da formula.
+
+## 6. Campos de controle relacionados
 
 | Campo | Tipo DDL | Nulavel | Default |
 |---|---|---:|---:|
@@ -63,7 +67,7 @@ Para os quatro campos nullable sem DEFAULT declarado, o DDL nao fornece valor de
 
 A coluna TipoRodada suporta os valores observados no dispatch nativo (2, 3 e 4), mas o tipo tinyint por si so nao declara um dominio enumerado nem CHECK constraint. Os ramos do dispatcher permanecem evidencia do executavel (AUD-989), nao uma restricao de schema.
 
-## 6. Contagens verificadas
+## 7. Contagens verificadas
 
 - 38 colunas no extrato de dbo.Rodadas.
 - 22 constraints DEFAULT da tabela.
@@ -74,7 +78,7 @@ A coluna TipoRodada suporta os valores observados no dispatch nativo (2, 3 e 4),
 - 4 campos money nullable sem default declarado.
 - 8/8 identificadores dinamicos reconciliados com a PK ID_Rodada.
 
-## 7. Limites
+## 8. Limites
 
 1. O manifesto descreve um snapshot schema-only dbBingo de 2026-12-24; nao prova que o banco atualmente em producao tenha exatamente o mesmo schema.
 2. O arquivo de esquema original foi mantido fora deste repositorio; o commit contem apenas o extrato de dbo.Rodadas, seus 22 defaults e o tipo TP_FLAG, com hashes de origem fixados.
@@ -82,7 +86,7 @@ A coluna TipoRodada suporta os valores observados no dispatch nativo (2, 3 e 4),
 4. Nao foi inferido dominio permitido para TipoRodada alem do tipo tinyint.
 5. Nenhuma conexao de banco foi aberta, nenhum dado foi lido e nenhum SQL foi executado.
 
-## 8. Artefatos
+## 9. Artefatos
 
 - Fixture: decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-REFERENCE-20270102.sql.
 - Script: tools/vb6_rodadas_ddl_sql_crosswalk_audit.py.

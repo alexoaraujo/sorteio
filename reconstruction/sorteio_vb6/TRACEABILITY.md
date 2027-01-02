@@ -845,3 +845,7 @@ AUD-994 correlaciona os oito literais CalcValores... com uma chamada nativa por 
 ## AUD-995 - contrato DDL de dbo.Rodadas (2027-01-02)
 
 AUD-995 reconcilia os oito SQLs simbolicos com o DDL dbBingo: 40 atribuicoes money, ID_Rodada int IDENTITY/PK, TipoRodada tinyint default 0 e TP_FLAG base smallint. Fonte original SHA-256 coincide com o manifesto dbBingo. O snapshot nao e prova do schema live e nao houve conexao/execucao SQL.
+
+## AUD-996 - proveniencia das consultas Recordset (2027-01-02)
+
+AUD-996 fecha os BSTRs e os callsites Source/Open dos oito builders. Vl_ArrecRodada e alias calculado de Qt_Cartelas*Vl_Cartela em Rodadas; os acumulados e pisos vem de Rodada_Config. A coluna fisica Rodadas.Vl_Acumulado nao e a origem de A/AL. O schema nao garante linha unica nem valores nao-NULL na configuracao.

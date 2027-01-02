@@ -1,0 +1,521 @@
+{
+  "format": "AUD-996-rodadas-recordset-source-query-provenance-v1",
+  "status": "EIGHT_RODADAS_SOURCE_QUERIES_AND_INPUT_PROVENANCE_RECONCILED",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "ado_typelib_sha256": "057843d205760d3cb4d2fce367647c3a850ccbf882cb33ecdcbcee5db9e95b62",
+  "ado_interface_member_map": {
+    "typeinfos": [
+      {
+        "name": "Recordset15_Deprecated",
+        "iid": "0000050e-0000-0010-8000-00aa006d2ea4"
+      },
+      {
+        "name": "Recordset15",
+        "iid": "0000150e-0000-0010-8000-00aa006d2ea4"
+      }
+    ],
+    "Source_PROPERTYPUT": "0x0070",
+    "Source_PROPERTYGET": "0x0074",
+    "Open": "0x00A0",
+    "class_descriptor_interface_iid": "00000556-0000-0010-8000-00aa006d2ea4",
+    "identity_note": "Method offsets are concordant in both Recordset15 TypeInfo views; descriptor IID is _Recordset. Full runtime QueryInterface/inheritance route remains unproven."
+  },
+  "bstr_literals": {
+    "standard_prefix": {
+      "va": "0x004213A0",
+      "text": "Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado "
+    },
+    "standard_suffix": {
+      "va": "0x00421480",
+      "text": "From Rodadas Where ID_Rodada = "
+    },
+    "guaranteed_prefix": {
+      "va": "0x004216AC",
+      "text": "Select Vl_Linha, Vl_Bingo, Vl_Acumulado, "
+    },
+    "guaranteed_subquery_prefix": {
+      "va": "0x00421708",
+      "text": "(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada = "
+    },
+    "guaranteed_alias_suffix": {
+      "va": "0x00421790",
+      "text": ") as Vl_ArrecRodada "
+    },
+    "guaranteed_tail": {
+      "va": "0x004217C0",
+      "text": "From Rodada_Config "
+    }
+  },
+  "source_query_families": {
+    "standard": "Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)",
+    "guaranteed": "Select Vl_Linha, Vl_Bingo, Vl_Acumulado, (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)) as Vl_ArrecRodada From Rodada_Config "
+  },
+  "ddl_crosswalk": {
+    "Rodadas": {
+      "column_count": 38,
+      "primary_key": "ID_Rodada",
+      "ID_Rodada": {
+        "type": "int",
+        "size": null,
+        "nullable": false,
+        "identity": true
+      },
+      "Qt_Cartelas": {
+        "type": "int",
+        "size": null,
+        "nullable": false,
+        "identity": false
+      },
+      "Vl_Cartela": {
+        "type": "money",
+        "size": null,
+        "nullable": false,
+        "identity": false
+      },
+      "Vl_Acumulado": {
+        "type": "money",
+        "size": null,
+        "nullable": false,
+        "identity": false
+      }
+    },
+    "Rodada_Config": {
+      "column_count": 14,
+      "primary_key_present": null,
+      "unique_constraint_present": false,
+      "default_count": 3,
+      "Vl_Acumulado": {
+        "type": "money",
+        "size": null,
+        "nullable": true,
+        "identity": false
+      },
+      "Vl_Linha": {
+        "type": "money",
+        "size": null,
+        "nullable": true,
+        "identity": false
+      },
+      "Vl_Bingo": {
+        "type": "money",
+        "size": null,
+        "nullable": true,
+        "identity": false
+      }
+    }
+  },
+  "counts": {
+    "builders": 8,
+    "standard_builders": 4,
+    "guaranteed_builders": 4,
+    "bstr_literals": 6,
+    "source_property_put_calls": 20,
+    "source_property_get_calls": 12,
+    "recordset_open_calls": 8,
+    "formula_input_symbols": 4
+  },
+  "methods": [
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "family": "standard",
+      "procedure_range": {
+        "start": "0x004C1B80",
+        "end_exclusive": "0x004C31C0"
+      },
+      "bstr_references": {
+        "0x004213A0": [
+          "0x004C1DEF"
+        ],
+        "0x00421480": [
+          "0x004C1EA7"
+        ]
+      },
+      "source_vtable_calls": {
+        "Source_PROPERTYPUT": [
+          "0x004C1E02",
+          "0x004C1F19"
+        ],
+        "Source_PROPERTYGET": [
+          "0x004C1E60"
+        ],
+        "Open": [
+          "0x004C2028"
+        ]
+      },
+      "source_vtable_call_counts": {
+        "Source_PROPERTYPUT": 2,
+        "Source_PROPERTYGET": 1,
+        "Open": 1
+      },
+      "recordset_field_read_order": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado"
+      ],
+      "formula_inputs": {
+        "B": "Rodadas.Qt_Cartelas * Rodadas.Vl_Cartela (computed alias Vl_ArrecRodada)",
+        "A": "Rodada_Config.Vl_Acumulado (scalar subquery)"
+      },
+      "source_query_template": "Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "family": "standard",
+      "procedure_range": {
+        "start": "0x004C31C0",
+        "end_exclusive": "0x004C4800"
+      },
+      "bstr_references": {
+        "0x004213A0": [
+          "0x004C342F"
+        ],
+        "0x00421480": [
+          "0x004C34E7"
+        ]
+      },
+      "source_vtable_calls": {
+        "Source_PROPERTYPUT": [
+          "0x004C3442",
+          "0x004C3559"
+        ],
+        "Source_PROPERTYGET": [
+          "0x004C34A0"
+        ],
+        "Open": [
+          "0x004C3668"
+        ]
+      },
+      "source_vtable_call_counts": {
+        "Source_PROPERTYPUT": 2,
+        "Source_PROPERTYGET": 1,
+        "Open": 1
+      },
+      "recordset_field_read_order": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado"
+      ],
+      "formula_inputs": {
+        "B": "Rodadas.Qt_Cartelas * Rodadas.Vl_Cartela (computed alias Vl_ArrecRodada)",
+        "A": "Rodada_Config.Vl_Acumulado (scalar subquery)"
+      },
+      "source_query_template": "Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "family": "standard",
+      "procedure_range": {
+        "start": "0x004C4800",
+        "end_exclusive": "0x004C5E40"
+      },
+      "bstr_references": {
+        "0x004213A0": [
+          "0x004C4A6F"
+        ],
+        "0x00421480": [
+          "0x004C4B27"
+        ]
+      },
+      "source_vtable_calls": {
+        "Source_PROPERTYPUT": [
+          "0x004C4A82",
+          "0x004C4B99"
+        ],
+        "Source_PROPERTYGET": [
+          "0x004C4AE0"
+        ],
+        "Open": [
+          "0x004C4CA8"
+        ]
+      },
+      "source_vtable_call_counts": {
+        "Source_PROPERTYPUT": 2,
+        "Source_PROPERTYGET": 1,
+        "Open": 1
+      },
+      "recordset_field_read_order": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado"
+      ],
+      "formula_inputs": {
+        "B": "Rodadas.Qt_Cartelas * Rodadas.Vl_Cartela (computed alias Vl_ArrecRodada)",
+        "A": "Rodada_Config.Vl_Acumulado (scalar subquery)"
+      },
+      "source_query_template": "Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "family": "standard",
+      "procedure_range": {
+        "start": "0x004C5E40",
+        "end_exclusive": "0x004C7480"
+      },
+      "bstr_references": {
+        "0x004213A0": [
+          "0x004C60AF"
+        ],
+        "0x00421480": [
+          "0x004C6167"
+        ]
+      },
+      "source_vtable_calls": {
+        "Source_PROPERTYPUT": [
+          "0x004C60C2",
+          "0x004C61D9"
+        ],
+        "Source_PROPERTYGET": [
+          "0x004C6120"
+        ],
+        "Open": [
+          "0x004C62E8"
+        ]
+      },
+      "source_vtable_call_counts": {
+        "Source_PROPERTYPUT": 2,
+        "Source_PROPERTYGET": 1,
+        "Open": 1
+      },
+      "recordset_field_read_order": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado"
+      ],
+      "formula_inputs": {
+        "B": "Rodadas.Qt_Cartelas * Rodadas.Vl_Cartela (computed alias Vl_ArrecRodada)",
+        "A": "Rodada_Config.Vl_Acumulado (scalar subquery)"
+      },
+      "source_query_template": "Select Qt_Cartelas * Vl_Cartela as Vl_ArrecRodada, (Select Vl_Acumulado From Rodada_Config) as Vl_Acumulado From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)"
+    },
+    {
+      "procedure": "Proc_15_31_4C7480",
+      "family": "guaranteed",
+      "procedure_range": {
+        "start": "0x004C7480",
+        "end_exclusive": "0x004C8C10"
+      },
+      "bstr_references": {
+        "0x004216AC": [
+          "0x004C76EF"
+        ],
+        "0x00421708": [
+          "0x004C77A7"
+        ],
+        "0x00421790": [
+          "0x004C77D1"
+        ],
+        "0x004217C0": [
+          "0x004C791A"
+        ]
+      },
+      "source_vtable_calls": {
+        "Source_PROPERTYPUT": [
+          "0x004C7702",
+          "0x004C7842",
+          "0x004C7961"
+        ],
+        "Source_PROPERTYGET": [
+          "0x004C7760",
+          "0x004C78D3"
+        ],
+        "Open": [
+          "0x004C7A69"
+        ]
+      },
+      "source_vtable_call_counts": {
+        "Source_PROPERTYPUT": 3,
+        "Source_PROPERTYGET": 2,
+        "Open": 1
+      },
+      "recordset_field_read_order": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "Vl_Linha",
+        "Vl_Bingo"
+      ],
+      "formula_inputs": {
+        "G": "Rodadas.Qt_Cartelas * Rodadas.Vl_Cartela (scalar subquery alias Vl_ArrecRodada)",
+        "AL": "Rodada_Config.Vl_Acumulado",
+        "LI": "Rodada_Config.Vl_Linha",
+        "BI": "Rodada_Config.Vl_Bingo"
+      },
+      "source_query_template": "Select Vl_Linha, Vl_Bingo, Vl_Acumulado, (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)) as Vl_ArrecRodada From Rodada_Config "
+    },
+    {
+      "procedure": "Proc_15_32_4C8C10",
+      "family": "guaranteed",
+      "procedure_range": {
+        "start": "0x004C8C10",
+        "end_exclusive": "0x004CA3A0"
+      },
+      "bstr_references": {
+        "0x004216AC": [
+          "0x004C8E7F"
+        ],
+        "0x00421708": [
+          "0x004C8F37"
+        ],
+        "0x00421790": [
+          "0x004C8F61"
+        ],
+        "0x004217C0": [
+          "0x004C90AA"
+        ]
+      },
+      "source_vtable_calls": {
+        "Source_PROPERTYPUT": [
+          "0x004C8E92",
+          "0x004C8FD2",
+          "0x004C90F1"
+        ],
+        "Source_PROPERTYGET": [
+          "0x004C8EF0",
+          "0x004C9063"
+        ],
+        "Open": [
+          "0x004C91F9"
+        ]
+      },
+      "source_vtable_call_counts": {
+        "Source_PROPERTYPUT": 3,
+        "Source_PROPERTYGET": 2,
+        "Open": 1
+      },
+      "recordset_field_read_order": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "Vl_Linha",
+        "Vl_Bingo"
+      ],
+      "formula_inputs": {
+        "G": "Rodadas.Qt_Cartelas * Rodadas.Vl_Cartela (scalar subquery alias Vl_ArrecRodada)",
+        "AL": "Rodada_Config.Vl_Acumulado",
+        "LI": "Rodada_Config.Vl_Linha",
+        "BI": "Rodada_Config.Vl_Bingo"
+      },
+      "source_query_template": "Select Vl_Linha, Vl_Bingo, Vl_Acumulado, (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)) as Vl_ArrecRodada From Rodada_Config "
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "family": "guaranteed",
+      "procedure_range": {
+        "start": "0x004CA3A0",
+        "end_exclusive": "0x004CBB30"
+      },
+      "bstr_references": {
+        "0x004216AC": [
+          "0x004CA60F"
+        ],
+        "0x00421708": [
+          "0x004CA6C7"
+        ],
+        "0x00421790": [
+          "0x004CA6F1"
+        ],
+        "0x004217C0": [
+          "0x004CA83A"
+        ]
+      },
+      "source_vtable_calls": {
+        "Source_PROPERTYPUT": [
+          "0x004CA622",
+          "0x004CA762",
+          "0x004CA881"
+        ],
+        "Source_PROPERTYGET": [
+          "0x004CA680",
+          "0x004CA7F3"
+        ],
+        "Open": [
+          "0x004CA989"
+        ]
+      },
+      "source_vtable_call_counts": {
+        "Source_PROPERTYPUT": 3,
+        "Source_PROPERTYGET": 2,
+        "Open": 1
+      },
+      "recordset_field_read_order": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "Vl_Linha",
+        "Vl_Bingo"
+      ],
+      "formula_inputs": {
+        "G": "Rodadas.Qt_Cartelas * Rodadas.Vl_Cartela (scalar subquery alias Vl_ArrecRodada)",
+        "AL": "Rodada_Config.Vl_Acumulado",
+        "LI": "Rodada_Config.Vl_Linha",
+        "BI": "Rodada_Config.Vl_Bingo"
+      },
+      "source_query_template": "Select Vl_Linha, Vl_Bingo, Vl_Acumulado, (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)) as Vl_ArrecRodada From Rodada_Config "
+    },
+    {
+      "procedure": "Proc_15_34_4CBB30",
+      "family": "guaranteed",
+      "procedure_range": {
+        "start": "0x004CBB30",
+        "end_exclusive": "0x004CD2C0"
+      },
+      "bstr_references": {
+        "0x004216AC": [
+          "0x004CBD9F"
+        ],
+        "0x00421708": [
+          "0x004CBE57"
+        ],
+        "0x00421790": [
+          "0x004CBE81"
+        ],
+        "0x004217C0": [
+          "0x004CBFCA"
+        ]
+      },
+      "source_vtable_calls": {
+        "Source_PROPERTYPUT": [
+          "0x004CBDB2",
+          "0x004CBEF2",
+          "0x004CC011"
+        ],
+        "Source_PROPERTYGET": [
+          "0x004CBE10",
+          "0x004CBF83"
+        ],
+        "Open": [
+          "0x004CC119"
+        ]
+      },
+      "source_vtable_call_counts": {
+        "Source_PROPERTYPUT": 3,
+        "Source_PROPERTYGET": 2,
+        "Open": 1
+      },
+      "recordset_field_read_order": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "Vl_Linha",
+        "Vl_Bingo"
+      ],
+      "formula_inputs": {
+        "G": "Rodadas.Qt_Cartelas * Rodadas.Vl_Cartela (scalar subquery alias Vl_ArrecRodada)",
+        "AL": "Rodada_Config.Vl_Acumulado",
+        "LI": "Rodada_Config.Vl_Linha",
+        "BI": "Rodada_Config.Vl_Bingo"
+      },
+      "source_query_template": "Select Vl_Linha, Vl_Bingo, Vl_Acumulado, (Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada = __vbaStrI4(Me+0x70)) as Vl_ArrecRodada From Rodada_Config "
+    }
+  ],
+  "field_origin_conclusions": {
+    "B": "computed alias Qt_Cartelas * Vl_Cartela from dbo.Rodadas; Vl_ArrecRodada is not a physical column.",
+    "A": "dbo.Rodada_Config.Vl_Acumulado; not dbo.Rodadas.Vl_Acumulado.",
+    "LI": "dbo.Rodada_Config.Vl_Linha.",
+    "BI": "dbo.Rodada_Config.Vl_Bingo."
+  },
+  "runtime_risks": [
+    "Rodada_Config.Vl_Acumulado, Vl_Linha and Vl_Bingo are nullable and have no DEFAULT in the snapshot DDL; runtime handling of NULL during Currency conversion is not established.",
+    "The standard query uses a scalar subquery SELECT Vl_Acumulado FROM Rodada_Config without WHERE/TOP/aggregate. Zero rows yields NULL; multiple rows cause a SQL Server scalar-subquery cardinality error.",
+    "The guaranteed query uses FROM Rodada_Config without a WHERE clause and the table DDL has no PK/UNIQUE constraint. A one-row configuration invariant is not enforced by this DDL extract.",
+    "The physical dbo.Rodadas.Vl_Acumulado column is money NOT NULL with default 0, but it is not the source of A in these eight builders."
+  ],
+  "limitations": [
+    "The schema is the read-only dbBingo snapshot dated 2026-12-24; it is not proof of the live production database schema.",
+    "The SQL is reconstructed from static BSTR literals and native Recordset Source/Open callsites; no runtime values or database rows are available.",
+    "The Recordset TypeInfo member offsets are corroborated, but the descriptor IID is _Recordset; the exact QueryInterface/inheritance route is not proven here.",
+    "No SQL was executed and no database was connected."
+  ]
+}

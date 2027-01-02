@@ -54,7 +54,11 @@ UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(MAX(LI,0.20*(0.65*G))), ',',
 
 As seis expressoes restantes estao completas no JSON/CSV gerados, com a mesma forma de serializacao e seus coeficientes especificos de AUD-988.
 
-## 5. Cadeia de prova
+## 5. Origem dos operandos das formulas
+
+AUD-996 recupera as consultas Recordset dos oito builders. B/G nao sao colunas fisicas: sao o alias Vl_ArrecRodada calculado por Qt_Cartelas * Vl_Cartela em Rodadas. A/AL vem de Rodada_Config.Vl_Acumulado; LI e BI vem de Rodada_Config.Vl_Linha e Vl_Bingo. A coluna fisica Rodadas.Vl_Acumulado nao alimenta estes operandos.
+
+## 6. Cadeia de prova
 
 1. AUD-984: dois formatos de UPDATE, ordem dos campos, literais, 40 conversoes Currency e 40 rtcReplace.
 2. AUD-988: 56 FMUL, oito CyAdd, formulas e slots Currency dos oito builders.
@@ -63,7 +67,7 @@ As seis expressoes restantes estao completas no JSON/CSV gerados, com a mesma fo
 5. AUD-989: TipoRodada=2 seleciona Proc_15_29; TipoRodada=3/4 seleciona Proc_15_33.
 6. AUD-990: somente esses dois metodos tem chamadas indiretas observadas nos offsets previstos; os seis restantes nao tem referencias nesses slots na secao .text.
 
-## 6. Limites
+## 7. Limites
 
 - As oito strings sao simbolicas. Nenhum valor monetario, ID_Rodada ou resultado de consulta de runtime foi substituido.
 - MAX nos caminhos garantidos e notacao para o piso executado em VB6 antes de __vbaStrCy; nao e uma funcao SQL emitida.
@@ -71,7 +75,7 @@ As seis expressoes restantes estao completas no JSON/CSV gerados, com a mesma fo
 - Os seis metodos sem chamada direta continuam registrados; a ausencia de referencias nos offsets previstos nao prova inalcancabilidade.
 - Nenhum SQL foi executado e nenhum banco foi conectado.
 
-## 7. Artefatos
+## 8. Artefatos
 
 - Script: tools/vb6_all_rodadas_symbolic_sql_audit.py.
 - Teste: tools/tests/test_vb6_all_rodadas_symbolic_sql_audit.py.
