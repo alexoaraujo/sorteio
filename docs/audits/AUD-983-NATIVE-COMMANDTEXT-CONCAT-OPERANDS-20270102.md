@@ -1,9 +1,9 @@
 # AUD-983 ? reconstru??o nativa dos operandos de concatena??o CommandText
 
-Data: 2027-01-02  
-Branch: `reconstruction/vb6-source-parser-20261230`  
-Bin?rio: `Sorteio/Sorteio.exe`  
-SHA-256 PE: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`  
+Data: 2027-01-02
+Branch: `reconstruction/vb6-source-parser-20261230`
+Binary: `Sorteio/Sorteio.exe`
+SHA-256 PE: `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`
 Entradas: AUD-955 JSON, AUD-956 JSON, AUD-957 JSON e `DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv`.
 
 ## 1. Resultado
