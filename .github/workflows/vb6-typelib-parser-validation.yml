@@ -185,6 +185,11 @@ on:
       - 'docs/audits/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.csv'
+      - 'tools/vb6_active_rodadas_sql_expression_audit.py'
+      - 'tools/tests/test_vb6_active_rodadas_sql_expression_audit.py'
+      - 'docs/audits/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2531,6 +2536,31 @@ jobs:
           assert r["counts"] == {"builders_registered":8,"contiguous_vtable_slots":8,"dispatch_jmp_entries_verified":8,"adjustor_prefixes_bypassed_by_table_pointer":8,"direct_named_callers_in_decompiled_bas":4}, r
           assert r["vtable_base"] == "0x00415D00" and r["vtable_entries_before_null"] == 53, r
           print("AUD-986: all eight Rodadas builders registered in the frmSorteioRandomico vtable.")
+          PY
+
+      - name: Run AUD-987 active Rodadas SQL BSTR expression tests
+        run: python -m unittest tools.tests.test_vb6_active_rodadas_sql_expression_audit -v
+
+      - name: Generate and verify AUD-987 active Rodadas SQL BSTR expressions
+        run: |
+          set -euo pipefail
+          python tools/vb6_active_rodadas_sql_expression_audit.py \
+            --templates decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.json \
+            --formulas decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS-20270102.json \
+            --field70 decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.json \
+            --id decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json \
+            --execute decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json \
+            --global-writer decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "ACTIVE_RODADAS_FINAL_SQL_BSTR_EXPRESSIONS_RECONCILED", r
+          assert r["counts"] == {"symbolic_sql_expressions":2,"currency_values_serialized":10,"execute_calls_reconciled":2,"global_bstr_final_stores":2,"confirmed_id_rodada_fields":2}, r
+          assert r["global_bstr_slot"] == "0x004DC094", r
+          assert all("__vbaStrI4(Me+0x70)" in x["symbolic_bstr_sql"] for x in r["methods"]), r
+          print("AUD-987: final symbolic SQL BSTR expression trees reconciled.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

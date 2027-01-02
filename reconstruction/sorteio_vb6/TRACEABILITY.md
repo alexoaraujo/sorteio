@@ -808,3 +808,7 @@ AUD-985 liga os coeficientes IEEE-754 e os slots Currency aos dois helpers diret
 ## AUD-986 - tabela de ponteiros dos builders Rodadas (2027-01-02)
 
 Os oito builders Proc_15_27..Proc_15_34 estao registrados em slots consecutivos 31..38 da tabela de ponteiros de metodo (vtable-like) 00415D00 associada a frmSorteioRandomico. Os ponteiros da tabela apontam para os JMP stubs em 00417BEF..00417C4A e para os corpos 004C1B80..004CBB30. Os prefixos SUB [ESP+4],0xFFFF anteriores nao pertencem ao entrypoint apontado. Registro virtual nao prova invocacao runtime.
+
+## AUD-987 - SQL BSTR dos helpers ativos (2027-01-02)
+
+AUD-987 reconcilia templates, formulas Currency, ID_Rodada em Me+0x70, __vbaStrI4, __vbaStrCy/rtcReplace, stores finais e Connection15.Execute para Proc_15_29 e Proc_15_33. O resultado e uma expressao simbolica de concatenacao, sem valores de runtime e sem executar SQL.

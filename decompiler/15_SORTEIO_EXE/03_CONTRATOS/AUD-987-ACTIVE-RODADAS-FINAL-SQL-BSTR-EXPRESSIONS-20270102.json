@@ -1,0 +1,69 @@
+{
+  "format": "AUD-987-active-rodadas-final-sql-bstr-expression-v1",
+  "status": "ACTIVE_RODADAS_FINAL_SQL_BSTR_EXPRESSIONS_RECONCILED",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "counts": {
+    "symbolic_sql_expressions": 2,
+    "currency_values_serialized": 10,
+    "execute_calls_reconciled": 2,
+    "global_bstr_final_stores": 2,
+    "confirmed_id_rodada_fields": 2
+  },
+  "global_bstr_slot": "0x004DC094",
+  "methods": [
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "context_label": "CalcValoresPadraoSemIR",
+      "base_definition": "B = Rodadas.Vl_ArrecRodada",
+      "state_definition": "A = Rodadas.Vl_Acumulado",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado",
+        "Vl_IR",
+        "Vl_Meta",
+        "Vl_Clube",
+        "Vl_ReceitaBruta"
+      ],
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(0.20*(0.65*B)), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(0.79*(0.65*B)), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(A+0.01*(0.65*B)), ',', '.'), Vl_IR = rtcReplace(__vbaStrCy(0), ',', '.'), Vl_Meta = rtcReplace(__vbaStrCy(0.10*(0.35*B)), ',', '.'), Vl_Clube = rtcReplace(__vbaStrCy(0.07*(0.35*B)), ',', '.'), Vl_ReceitaBruta = rtcReplace(__vbaStrCy(B), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_serialization": "__vbaStrCy(expression) followed by rtcReplace(\",\", \".\")",
+      "id_serialization": "__vbaStrI4(Me+0x70)",
+      "id_semantic_name": "ID_Rodada",
+      "global_bstr_slot": "0x004DC094",
+      "final_global_store_va": "0x004C5A40",
+      "connection_execute_call_va": "0x004C5AE9",
+      "execute_interface": "Connection15_Deprecated",
+      "execute_iid": "00000515-0000-0010-8000-00AA006D2EA4",
+      "execute_slot": "0x40",
+      "strcat_count": 22
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "context_label": "CalcValoresPremioGarantidoSemIR",
+      "base_definition": "G = (SELECT Qt_Cartelas * Vl_Cartela FROM Rodadas WHERE ID_Rodada = Me+0x70)",
+      "state_definition": "AL/LI/BI = Rodada_Config.Vl_Acumulado/Vl_Linha/Vl_Bingo",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado"
+      ],
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(MAX(LI,0.20*(0.65*G))), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(MAX(BI,0.79*(0.65*G))), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(AL+0.01*(0.65*G)), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_serialization": "__vbaStrCy(expression) followed by rtcReplace(\",\", \".\")",
+      "id_serialization": "__vbaStrI4(Me+0x70)",
+      "id_semantic_name": "ID_Rodada",
+      "global_bstr_slot": "0x004DC094",
+      "final_global_store_va": "0x004CB731",
+      "connection_execute_call_va": "0x004CB7DA",
+      "execute_interface": "Connection15_Deprecated",
+      "execute_iid": "00000515-0000-0010-8000-00AA006D2EA4",
+      "execute_slot": "0x40",
+      "strcat_count": 10
+    }
+  ],
+  "limitations": [
+    "These are symbolic BSTR expression trees, not literal runtime SQL strings; currency values and rounding depend on runtime data and VB6 Currency conversion.",
+    "MAX operations in the guaranteed-prize path occur in VB6 before string serialization; MAX is explanatory notation and is not emitted as a SQL function.",
+    "The ID_Rodada semantic name is confirmed by AUD960; the native source value is the Long at Me+0x70 converted by __vbaStrI4.",
+    "No SQL was executed and no database was connected."
+  ]
+}

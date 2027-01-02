@@ -179,3 +179,7 @@ Proc_15_29 (CalcValoresPadraoSemIR) e Proc_15_33 (CalcValoresPremioGarantidoSemI
 ## AUD-986 - registro na tabela de ponteiros de metodo (2027-01-02)
 
 Os oito builders Proc_15_27..Proc_15_34 ocupam os slots 31..38 da tabela de ponteiros de metodo (vtable-like) associada a frmSorteioRandomico em 00415D00. Cada entrada aponta para um stub JMP que leva ao corpo nativo correspondente; o prefixo SUB [ESP+4],0xFFFF imediatamente anterior nao e executado pelo ponteiro da tabela. Portanto, os seis sem chamada direta nomeada no BAS nao devem ser tratados como codigo morto. Ver AUD-986.
+
+## AUD-987 - expressao final do BSTR SQL (2027-01-02)
+
+As formulas dos dois helpers ativos foram ligadas aos templates SQL e a serializacao BSTR. Os campos Currency passam por __vbaStrCy e rtcReplace(",", "."); o ID_Rodada vem de __vbaStrI4(Me+0x70). O BSTR final e armazenado em 004DC094 e consumido por Connection15.Execute. Os artefatos mostram expressoes simbolicas, nao SQL literal com valores de runtime. Ver AUD-987.
