@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import argparse,csv,hashlib,json,struct
 from pathlib import Path
 import pefile
@@ -46,7 +46,7 @@ def audit(binary,commandtext_path,templates_path):
    raise ValueError(f'{proc}: vtable JMP target mismatch')
   if temp_by[proc].get('owner_form')!='frmSorteioRandomico':raise ValueError(proc+': owner form mismatch')
   rows.append({'procedure':proc,'owner_form':temp_by[proc]['owner_form'],'vtable_index':index,'vtable_entry_va':f'0x{entry_va:08X}','vtable_pointer':f'0x{entry_ptr:08X}','prefix_va':f'0x{prefix.address:08X}','prefix_instruction':prefix.mnemonic+' '+prefix.op_str,'dispatch_entry_va':f'0x{entry.address:08X}','dispatch_instruction':entry.mnemonic+' '+entry.op_str,'procedure_target_va':f'0x{target:08X}','direct_named_callers':temp_by[proc].get('direct_named_callers',[])})
- return {'format':'AUD-986-rodadas-vtable-registration-v1','status':'ALL_EIGHT_RODADAS_BUILDERS_REGISTERED_IN_FRMSORTEIORANDOMICO_VTABLE','binary_sha256':sha,'vtable_base':f'0x{VTABLE_BASE:08X}','vtable_entries_before_null':VTABLE_ENTRY_COUNT,'counts':{'builders_registered':8,'contiguous_vtable_slots':8,'dispatch_jmp_entries_verified':8,'adjustor_prefixes_bypassed_by_table_pointer':8,'direct_named_callers_in_decompiled_bas':4},'methods':rows,'interpretation':'The vtable entries point to the JMP instruction at each stub, not to the preceding SUB [ESP+4],0xFFFF prefix. Thus these vtable dispatch pointers enter at the JMP and bypass that preceding adjustment instruction. All eight procedures are registered in the frmSorteioRandomico vtable; registration proves dispatch-table membership, not that every method is invoked at runtime. The absence of a direct named BAS call for six methods does not imply dead code.'}
+ return {'format':'AUD-986-rodadas-vtable-registration-v1','status':'ALL_EIGHT_RODADAS_BUILDERS_REGISTERED_IN_METHOD_POINTER_TABLE','binary_sha256':sha,'vtable_base':f'0x{VTABLE_BASE:08X}','vtable_entries_before_null':VTABLE_ENTRY_COUNT,'counts':{'builders_registered':8,'contiguous_vtable_slots':8,'dispatch_jmp_entries_verified':8,'adjustor_prefixes_bypassed_by_table_pointer':8,'direct_named_callers_in_decompiled_bas':4},'methods':rows,'interpretation':'The method-pointer table (vtable-like) entries point to the JMP instruction at each stub, not to the preceding SUB [ESP+4],0xFFFF prefix. Thus these dispatch pointers enter at the JMP and bypass that preceding adjustment instruction. All eight procedures are registered in the method-pointer table associated with frmSorteioRandomico; registration proves dispatch-table membership, not that every method is invoked at runtime. The absence of a direct named BAS call for six methods does not imply dead code.'}
 def main():
  p=argparse.ArgumentParser()
  for n in ('binary','commandtext','templates','out-json','out-csv'):p.add_argument('--'+n,type=Path,required=True)

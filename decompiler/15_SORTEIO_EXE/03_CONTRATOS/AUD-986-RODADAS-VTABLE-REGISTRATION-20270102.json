@@ -1,6 +1,6 @@
 {
   "format": "AUD-986-rodadas-vtable-registration-v1",
-  "status": "ALL_EIGHT_RODADAS_BUILDERS_REGISTERED_IN_FRMSORTEIORANDOMICO_VTABLE",
+  "status": "ALL_EIGHT_RODADAS_BUILDERS_REGISTERED_IN_METHOD_POINTER_TABLE",
   "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
   "vtable_base": "0x00415D00",
   "vtable_entries_before_null": 53,
@@ -121,5 +121,5 @@
       "direct_named_callers": []
     }
   ],
-  "interpretation": "The vtable entries point to the JMP instruction at each stub, not to the preceding SUB [ESP+4],0xFFFF prefix. Thus these vtable dispatch pointers enter at the JMP and bypass that preceding adjustment instruction. All eight procedures are registered in the frmSorteioRandomico vtable; registration proves dispatch-table membership, not that every method is invoked at runtime. The absence of a direct named BAS call for six methods does not imply dead code."
+  "interpretation": "The method-pointer table (vtable-like) entries point to the JMP instruction at each stub, not to the preceding SUB [ESP+4],0xFFFF prefix. Thus these dispatch pointers enter at the JMP and bypass that preceding adjustment instruction. All eight procedures are registered in the method-pointer table associated with frmSorteioRandomico; registration proves dispatch-table membership, not that every method is invoked at runtime. The absence of a direct named BAS call for six methods does not imply dead code."
 }

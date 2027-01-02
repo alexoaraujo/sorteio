@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 from tools.vb6_rodadas_vtable_registration_audit import METHODS,VTABLE_BASE,VTABLE_ENTRY_COUNT
 class RodadasVtableRegistrationTests(unittest.TestCase):
  def test_eight_consecutive_vtable_slots(self):

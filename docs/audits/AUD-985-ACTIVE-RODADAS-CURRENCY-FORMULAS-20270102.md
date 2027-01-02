@@ -8,7 +8,7 @@ Entradas: AUD-955, AUD-984, AUD-960, AUD-657 e Sorteio/decompile/Sorteio.bas.
 
 ## 1. Escopo e conclusao
 
-AUD-984 recuperou duas familias de UPDATE Rodadas e os oito builders nativos. AUD-657/AUD-984 mostram que apenas Proc_15_29 e Proc_15_33 possuem chamadas diretas nomeadas no dispatcher Proc_15_24 (duas referencias para cada helper). Esta auditoria limita a recuperacao das formulas a esses dois caminhos ativos nomeados; nao generaliza para os outros seis builders. AUD-986 confirma que os outros seis tambem estao registrados na vtable, mas nao demonstra que sejam invocados em runtime; por isso suas formulas continuam fora do escopo desta prova.
+AUD-984 recuperou duas familias de UPDATE Rodadas e os oito builders nativos. AUD-657/AUD-984 mostram que apenas Proc_15_29 e Proc_15_33 possuem chamadas diretas nomeadas no dispatcher Proc_15_24 (duas referencias para cada helper). Esta auditoria limita a recuperacao das formulas a esses dois caminhos ativos nomeados; nao generaliza para os outros seis builders. AUD-986 confirma que os outros seis tambem estao registrados na tabela de ponteiros de metodo (vtable-like), mas nao demonstra que sejam invocados em runtime; por isso suas formulas continuam fora do escopo desta prova.
 
 Foram confirmadas 14 operacoes FMUL com coeficientes IEEE-754, dois acumuladores Currency via __vbaCyAdd e duas sequencias de piso/minimo no caminho de premio garantido.
 

@@ -176,6 +176,6 @@ AUD-984 call graph: only Proc_15_29 and Proc_15_33 have direct named calls in So
 
 Proc_15_29 (CalcValoresPadraoSemIR) e Proc_15_33 (CalcValoresPremioGarantidoSemIR), os dois helpers nomeados pelo dispatcher, tiveram seus coeficientes Currency recuperados. O caminho padrao usa Vl_ArrecRodada como base, define Vl_IR=0, calcula Meta/Clube a partir do pool 35%, e Bingo/Linha/Acumulado a partir do pool 65%. O caminho garantido usa Qt_Cartelas*Vl_Cartela como base e aplica pisos aos valores atuais de Vl_Bingo e Vl_Linha; o acumulado recebe o incremento de 1% do pool 65%. Consulte AUD-985.
 
-## AUD-986 - registro na vtable (2027-01-02)
+## AUD-986 - registro na tabela de ponteiros de metodo (2027-01-02)
 
-Os oito builders Proc_15_27..Proc_15_34 ocupam os slots 31..38 da vtable de frmSorteioRandomico em 00415D00. Cada entrada aponta para um stub JMP que leva ao corpo nativo correspondente; o prefixo SUB [ESP+4],0xFFFF imediatamente anterior nao e executado pelo ponteiro da tabela. Portanto, os seis sem chamada direta nomeada no BAS nao devem ser tratados como codigo morto. Ver AUD-986.
+Os oito builders Proc_15_27..Proc_15_34 ocupam os slots 31..38 da tabela de ponteiros de metodo (vtable-like) associada a frmSorteioRandomico em 00415D00. Cada entrada aponta para um stub JMP que leva ao corpo nativo correspondente; o prefixo SUB [ESP+4],0xFFFF imediatamente anterior nao e executado pelo ponteiro da tabela. Portanto, os seis sem chamada direta nomeada no BAS nao devem ser tratados como codigo morto. Ver AUD-986.

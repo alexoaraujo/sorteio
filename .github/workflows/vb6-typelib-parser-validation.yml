@@ -2527,7 +2527,7 @@ jobs:
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-986-RODADAS-VTABLE-REGISTRATION.json" <<'PY'
           import json, pathlib, sys
           r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-          assert r["status"] == "ALL_EIGHT_RODADAS_BUILDERS_REGISTERED_IN_FRMSORTEIORANDOMICO_VTABLE", r
+          assert r["status"] == "ALL_EIGHT_RODADAS_BUILDERS_REGISTERED_IN_METHOD_POINTER_TABLE", r
           assert r["counts"] == {"builders_registered":8,"contiguous_vtable_slots":8,"dispatch_jmp_entries_verified":8,"adjustor_prefixes_bypassed_by_table_pointer":8,"direct_named_callers_in_decompiled_bas":4}, r
           assert r["vtable_base"] == "0x00415D00" and r["vtable_entries_before_null"] == 53, r
           print("AUD-986: all eight Rodadas builders registered in the frmSorteioRandomico vtable.")

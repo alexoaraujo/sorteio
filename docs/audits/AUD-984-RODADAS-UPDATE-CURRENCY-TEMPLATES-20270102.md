@@ -126,7 +126,7 @@ A busca literal por cada nome de procedimento em Sorteio/decompile/Sorteio.bas e
 | Proc_15_33 | 18763, 18766 | Proc_15_24_4C1220 |
 | Proc_15_34 | nenhuma | nenhum chamador nomeado encontrado |
 
-AUD-657 ja documentava que Proc_15_24 seleciona Proc_15_29 ou Proc_15_33 em ramos distintos e que Proc_15_34 nao tem chamador direto demonstrado. A busca ampliada nesta auditoria nao encontrou referencias nomeadas para os outros cinco builders. Isso nao prova que estejam mortos ou nunca sejam chamados por dispatch indireto, COM, reflexao ou codigo externo. AUD-986 confirma posteriormente que todos os oito builders estao registrados nos slots 31 a 38 da vtable de frmSorteioRandomico. Portanto, os oito builders nativos permanecem no inventario, mas apenas Proc_15_29 e Proc_15_33 tem chamadas diretas nomeadas confirmadas no BAS examinado.
+AUD-657 ja documentava que Proc_15_24 seleciona Proc_15_29 ou Proc_15_33 em ramos distintos e que Proc_15_34 nao tem chamador direto demonstrado. A busca ampliada nesta auditoria nao encontrou referencias nomeadas para os outros cinco builders. Isso nao prova que estejam mortos ou nunca sejam chamados por dispatch indireto, COM, reflexao ou codigo externo. AUD-986 confirma posteriormente que todos os oito builders estao registrados nos slots 31 a 38 da tabela de ponteiros de metodo (vtable-like) associada a frmSorteioRandomico. Portanto, os oito builders nativos permanecem no inventario, mas apenas Proc_15_29 e Proc_15_33 tem chamadas diretas nomeadas confirmadas no BAS examinado.
 
 ## 9. Limites
 
