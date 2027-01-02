@@ -788,3 +788,7 @@ Os scripts versionados `dbo.sp_BolaSorteada`, `dbo.sp_Provaveis` e `dbo.sp_Chat`
 ## AUD-982 — GanhadoresRodada: vizinhança server-side, não chamada DSX (2027-01-02)
 
 O comando DSX `qryInserirGanhadorRodada` (`0x4E4`) continua sem callsite/binder manual comprovado. Um caminho manual diferente chama `sp_SORTEIO` no binder `0049EF10` a partir de `Proc_15_38_4D0750` (`004D13CF`). O snapshot SQL local candidato `schema_Procedures_dbBingo.sql` contém `sp_SORTEIO` chamando `sp_SORTEIO_Ganhadores`; esta última possui três INSERTs em `GanhadoresRodada`, cada um com cinco colunas incluindo `Vl_Premio` e valores selecionados de `Cartelas`. É uma explicação server-side plausível para o fluxo de ganhadores, não equivalência com o DSX de quatro placeholders. O arquivo local não é rastreado e sua cadeia de custódia/versão implantada não está provada. Nenhum SQL foi executado. Ver AUD-982.
+
+## AUD-983 — operandos nativos de concatenação CommandText (2027-01-02)
+
+O novo audit decodifica dez literais BSTR e valida os `__vbaStrCat` de todos os dez Execute builders: oito anexos de `Where Id_Rodada = ` seguido do `__vbaStrI4(Me+0x70)` e dois templates completos em Proc_15_35. Os templates recuperados são `INSERT INTO Rodada_Jogadas ... SELECT ...` com o ID_Rodada repetido e `UPDATE Rodada_Config ... WHERE Rodadas.ID_Rodada = <ID_Rodada>`. Os oito UPDATEs anteriores ainda têm prefixos/valores financeiros dinâmicos não integralmente reconstruídos. O script, teste, JSON/CSV e gate do workflow estão em AUD-983.

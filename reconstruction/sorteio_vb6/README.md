@@ -159,3 +159,7 @@ AUD-963 (2027-01-02) closes the earlier AUD-962 identity gap: descriptor 0041A6E
 ## AUD-981/AUD-982 — comandos DSX e fluxo server-side de ganhadores (2027-01-02)
 
 Os três scripts SQL candidatos da branch histórica `decompiler` têm assinaturas compatíveis com três comandos DSX, mas não possuem proveniência suficiente para serem tratados como corpos implantados. Para `qryInserirGanhadorRodada`, o DSX continua sem callsite direto. Um fluxo cliente distinto chama `sp_SORTEIO`, cujo corpo no snapshot SQL local candidato chama `sp_SORTEIO_Ganhadores`; esta procedure grava `GanhadoresRodada` por SELECT de Cartelas em três ramos e inclui `Vl_Premio`. A relação é server-side/semântica, não identidade de contrato nem prova de execução do DSX. Consulte AUD-981 e AUD-982 em `docs/audits/`.
+
+## AUD-983 — operandos SQL nativos (2027-01-02)
+
+A concatenação CommandText dos dez builders ligados a `Connection.Execute` foi cruzada com os bytes do PE e os IATs VB6. Oito procedimentos acrescentam o sufixo `Where Id_Rodada = <ID_Rodada>`; `Proc_15_35` tem dois templates recuperados integralmente: um `INSERT INTO Rodada_Jogadas ... SELECT` e um `UPDATE Rodada_Config ... WHERE Rodadas.ID_Rodada = ...`. Os valores runtime não são conhecidos e os prefixos financeiros dos outros oito UPDATEs permanecem parciais. Consulte AUD-983 e os artefatos JSON/CSV.

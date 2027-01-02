@@ -165,6 +165,11 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.csv'
+      - 'tools/vb6_commandtext_concat_operand_audit.py'
+      - 'tools/tests/test_vb6_commandtext_concat_operand_audit.py'
+      - 'docs/audits/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2418,6 +2423,32 @@ jobs:
           assert r["counts"]["unique_execute_builder_methods"] == 9, r
           assert r["field_mapping"]["name"] == "ID_Rodada", r
           print("AUD-960: shared method table confirms ID_Rodada at Me+0x70 for all 10 Execute callsites.")
+          PY
+
+      - name: Run AUD-983 native CommandText concat operand tests
+        run: python -m unittest tools.tests.test_vb6_commandtext_concat_operand_audit -v
+
+      - name: Generate and verify AUD-983 native CommandText concat operands
+        run: |
+          set -euo pipefail
+          python tools/vb6_commandtext_concat_operand_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --iat decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --commandtext decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json \
+            --writer decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json \
+            --field decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "ALL_10_EXECUTE_CALLS_HAVE_CONCAT_OPERAND_PROOFS", r
+          assert r["counts"] == {"execute_calls":10,"update_rodadas_suffix_builders":8,"complete_sql_templates":2,"static_bstr_literals":10}, r
+          by_kind={x["kind"]:x for x in r["calls"] if x["kind"] != "UPDATE_RODADAS_SUFFIX"}
+          assert "INSERT INTO Rodada_Jogadas" in by_kind["INSERT_RODADA_JOGADAS_TEMPLATE"]["expression_template"], by_kind
+          assert "UPDATE Rodada_Config" in by_kind["UPDATE_RODADA_CONFIG_TEMPLATE"]["expression_template"], by_kind
+          assert r["binary_sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", r
+          print("AUD-983: 10 concat chains verified; 8 ID_Rodada suffixes and 2 complete SQL templates reconstructed.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

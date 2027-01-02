@@ -1,0 +1,11 @@
+﻿call_va,procedure,kind,dynamic_field_offset,dynamic_field_semantic,expression_template,final_global_store_va
+0x004C2E63,Proc_15_27_4C1B80,UPDATE_RODADAS_SUFFIX,0x70,ID_Rodada (AUD-960),,
+0x004C44A9,Proc_15_28_4C31C0,UPDATE_RODADAS_SUFFIX,0x70,ID_Rodada (AUD-960),,
+0x004C5AE9,Proc_15_29_4C4800,UPDATE_RODADAS_SUFFIX,0x70,ID_Rodada (AUD-960),,
+0x004C7123,Proc_15_30_4C5E40,UPDATE_RODADAS_SUFFIX,0x70,ID_Rodada (AUD-960),,
+0x004C88BA,Proc_15_31_4C7480,UPDATE_RODADAS_SUFFIX,0x70,ID_Rodada (AUD-960),,
+0x004CA04A,Proc_15_32_4C8C10,UPDATE_RODADAS_SUFFIX,0x70,ID_Rodada (AUD-960),,
+0x004CB7DA,Proc_15_33_4CA3A0,UPDATE_RODADAS_SUFFIX,0x70,ID_Rodada (AUD-960),,
+0x004CCF6A,Proc_15_34_4CBB30,UPDATE_RODADAS_SUFFIX,0x70,ID_Rodada (AUD-960),,
+0x004CD6B6,Proc_15_35_4CD2C0,INSERT_RODADA_JOGADAS_TEMPLATE,0x70,ID_Rodada (AUD-960),"INSERT INTO Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem) SELECT <ID_Rodada>, Cd_Jogada, Ordem From Rodada_Jogadas Where ID_Rodada = 0 and Not Cd_Jogada in (Select Cd_Jogada From Rodada_Jogadas Where ID_Rodada = <ID_Rodada>)",
+0x004CD858,Proc_15_35_4CD2C0,UPDATE_RODADA_CONFIG_TEMPLATE,0x70,ID_Rodada (AUD-960),"UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado FROM Rodada_Config, Rodadas WHERE Rodadas.ID_Rodada = <ID_Rodada>",

@@ -1,0 +1,358 @@
+{
+  "format": "AUD-983-native-commandtext-concat-operands-v1",
+  "status": "ALL_10_EXECUTE_CALLS_HAVE_CONCAT_OPERAND_PROOFS",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "counts": {
+    "execute_calls": 10,
+    "update_rodadas_suffix_builders": 8,
+    "complete_sql_templates": 2,
+    "static_bstr_literals": 10
+  },
+  "static_bstr_literals": {
+    "0x00421590": "Where Id_Rodada = ",
+    "0x00421AA8": "Where ID_Rodada = 0 and Not Cd_Jogada in (Select Cd_Jogada From Rodada_Jogadas Where ID_Rodada = ",
+    "0x0041A7EC": ")",
+    "0x00421940": "INSERT INTO Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem) ",
+    "0x004219B8": "SELECT ",
+    "0x004219CC": ", Cd_Jogada, Ordem ",
+    "0x004219F8": "From Rodada_Jogadas ",
+    "0x00421B70": "UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado ",
+    "0x00421C0C": "FROM Rodada_Config, Rodadas ",
+    "0x00421C4C": "WHERE Rodadas.ID_Rodada = "
+  },
+  "calls": [
+    {
+      "call_va": "0x004C2E63",
+      "procedure": "Proc_15_27_4C1B80",
+      "kind": "UPDATE_RODADAS_SUFFIX",
+      "suffix_call_va": "0x004C2D7C",
+      "suffix_literal_va": "0x00421590",
+      "suffix_literal": "Where Id_Rodada = ",
+      "dynamic_concat_call_va": "0x004C2DAD",
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "prefix": "previous global BSTR content; not fully reconstructed by this audit",
+      "suffix_proof": {
+        "call_va": "0x004C2D7C",
+        "literal_va": "0x00421590",
+        "left_push": "ecx",
+        "right_push": "0x421590",
+        "left_is_global_bstr": true
+      },
+      "final_global_store": {
+        "store_call_va": "0x004C2DBA",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    },
+    {
+      "call_va": "0x004C44A9",
+      "procedure": "Proc_15_28_4C31C0",
+      "kind": "UPDATE_RODADAS_SUFFIX",
+      "suffix_call_va": "0x004C43C2",
+      "suffix_literal_va": "0x00421590",
+      "suffix_literal": "Where Id_Rodada = ",
+      "dynamic_concat_call_va": "0x004C43F3",
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "prefix": "previous global BSTR content; not fully reconstructed by this audit",
+      "suffix_proof": {
+        "call_va": "0x004C43C2",
+        "literal_va": "0x00421590",
+        "left_push": "ecx",
+        "right_push": "0x421590",
+        "left_is_global_bstr": true
+      },
+      "final_global_store": {
+        "store_call_va": "0x004C4400",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    },
+    {
+      "call_va": "0x004C5AE9",
+      "procedure": "Proc_15_29_4C4800",
+      "kind": "UPDATE_RODADAS_SUFFIX",
+      "suffix_call_va": "0x004C5A02",
+      "suffix_literal_va": "0x00421590",
+      "suffix_literal": "Where Id_Rodada = ",
+      "dynamic_concat_call_va": "0x004C5A33",
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "prefix": "previous global BSTR content; not fully reconstructed by this audit",
+      "suffix_proof": {
+        "call_va": "0x004C5A02",
+        "literal_va": "0x00421590",
+        "left_push": "ecx",
+        "right_push": "0x421590",
+        "left_is_global_bstr": true
+      },
+      "final_global_store": {
+        "store_call_va": "0x004C5A40",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    },
+    {
+      "call_va": "0x004C7123",
+      "procedure": "Proc_15_30_4C5E40",
+      "kind": "UPDATE_RODADAS_SUFFIX",
+      "suffix_call_va": "0x004C703C",
+      "suffix_literal_va": "0x00421590",
+      "suffix_literal": "Where Id_Rodada = ",
+      "dynamic_concat_call_va": "0x004C706D",
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "prefix": "previous global BSTR content; not fully reconstructed by this audit",
+      "suffix_proof": {
+        "call_va": "0x004C703C",
+        "literal_va": "0x00421590",
+        "left_push": "ecx",
+        "right_push": "0x421590",
+        "left_is_global_bstr": true
+      },
+      "final_global_store": {
+        "store_call_va": "0x004C707A",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    },
+    {
+      "call_va": "0x004C88BA",
+      "procedure": "Proc_15_31_4C7480",
+      "kind": "UPDATE_RODADAS_SUFFIX",
+      "suffix_call_va": "0x004C87D3",
+      "suffix_literal_va": "0x00421590",
+      "suffix_literal": "Where Id_Rodada = ",
+      "dynamic_concat_call_va": "0x004C8804",
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "prefix": "previous global BSTR content; not fully reconstructed by this audit",
+      "suffix_proof": {
+        "call_va": "0x004C87D3",
+        "literal_va": "0x00421590",
+        "left_push": "ecx",
+        "right_push": "0x421590",
+        "left_is_global_bstr": true
+      },
+      "final_global_store": {
+        "store_call_va": "0x004C8811",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    },
+    {
+      "call_va": "0x004CA04A",
+      "procedure": "Proc_15_32_4C8C10",
+      "kind": "UPDATE_RODADAS_SUFFIX",
+      "suffix_call_va": "0x004C9F63",
+      "suffix_literal_va": "0x00421590",
+      "suffix_literal": "Where Id_Rodada = ",
+      "dynamic_concat_call_va": "0x004C9F94",
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "prefix": "previous global BSTR content; not fully reconstructed by this audit",
+      "suffix_proof": {
+        "call_va": "0x004C9F63",
+        "literal_va": "0x00421590",
+        "left_push": "ecx",
+        "right_push": "0x421590",
+        "left_is_global_bstr": true
+      },
+      "final_global_store": {
+        "store_call_va": "0x004C9FA1",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    },
+    {
+      "call_va": "0x004CB7DA",
+      "procedure": "Proc_15_33_4CA3A0",
+      "kind": "UPDATE_RODADAS_SUFFIX",
+      "suffix_call_va": "0x004CB6F3",
+      "suffix_literal_va": "0x00421590",
+      "suffix_literal": "Where Id_Rodada = ",
+      "dynamic_concat_call_va": "0x004CB724",
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "prefix": "previous global BSTR content; not fully reconstructed by this audit",
+      "suffix_proof": {
+        "call_va": "0x004CB6F3",
+        "literal_va": "0x00421590",
+        "left_push": "ecx",
+        "right_push": "0x421590",
+        "left_is_global_bstr": true
+      },
+      "final_global_store": {
+        "store_call_va": "0x004CB731",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    },
+    {
+      "call_va": "0x004CCF6A",
+      "procedure": "Proc_15_34_4CBB30",
+      "kind": "UPDATE_RODADAS_SUFFIX",
+      "suffix_call_va": "0x004CCE83",
+      "suffix_literal_va": "0x00421590",
+      "suffix_literal": "Where Id_Rodada = ",
+      "dynamic_concat_call_va": "0x004CCEB4",
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "prefix": "previous global BSTR content; not fully reconstructed by this audit",
+      "suffix_proof": {
+        "call_va": "0x004CCE83",
+        "literal_va": "0x00421590",
+        "left_push": "ecx",
+        "right_push": "0x421590",
+        "left_is_global_bstr": true
+      },
+      "final_global_store": {
+        "store_call_va": "0x004CCEC1",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    },
+    {
+      "call_va": "0x004CD6B6",
+      "procedure": "Proc_15_35_4CD2C0",
+      "kind": "INSERT_RODADA_JOGADAS_TEMPLATE",
+      "seed": {
+        "call_va": "0x004CD513",
+        "literal_va": "0x00421940",
+        "destination": "0x004DC094"
+      },
+      "literal_operands": [
+        {
+          "va": "0x00421940",
+          "text": "INSERT INTO Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem) "
+        },
+        {
+          "va": "0x004219B8",
+          "text": "SELECT "
+        },
+        {
+          "va": "0x004219CC",
+          "text": ", Cd_Jogada, Ordem "
+        },
+        {
+          "va": "0x004219F8",
+          "text": "From Rodada_Jogadas "
+        },
+        {
+          "va": "0x00421AA8",
+          "text": "Where ID_Rodada = 0 and Not Cd_Jogada in (Select Cd_Jogada From Rodada_Jogadas Where ID_Rodada = "
+        },
+        {
+          "va": "0x0041A7EC",
+          "text": ")"
+        }
+      ],
+      "dynamic_concat_calls": [
+        "0x004CD5FA"
+      ],
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "expression_template": "INSERT INTO Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem) SELECT <ID_Rodada>, Cd_Jogada, Ordem From Rodada_Jogadas Where ID_Rodada = 0 and Not Cd_Jogada in (Select Cd_Jogada From Rodada_Jogadas Where ID_Rodada = <ID_Rodada>)",
+      "concat_proofs": [
+        {
+          "call_va": "0x004CD52B",
+          "literal_va": "0x004219B8",
+          "left_push": "eax",
+          "right_push": "0x4219b8",
+          "left_is_global_bstr": false
+        },
+        {
+          "call_va": "0x004CD56D",
+          "literal_va": "0x004219CC",
+          "left_push": "eax",
+          "right_push": "0x4219cc",
+          "left_is_global_bstr": false
+        },
+        {
+          "call_va": "0x004CD5A9",
+          "literal_va": "0x004219F8",
+          "left_push": "eax",
+          "right_push": "0x4219f8",
+          "left_is_global_bstr": false
+        },
+        {
+          "call_va": "0x004CD5CF",
+          "literal_va": "0x00421AA8",
+          "left_push": "ecx",
+          "right_push": "0x421aa8",
+          "left_is_global_bstr": true
+        },
+        {
+          "call_va": "0x004CD611",
+          "literal_va": "0x0041A7EC",
+          "left_push": "eax",
+          "right_push": "0x41a7ec",
+          "left_is_global_bstr": false
+        }
+      ],
+      "final_global_store": {
+        "store_call_va": "0x004CD61E",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    },
+    {
+      "call_va": "0x004CD858",
+      "procedure": "Proc_15_35_4CD2C0",
+      "kind": "UPDATE_RODADA_CONFIG_TEMPLATE",
+      "seed": {
+        "call_va": "0x004CD74D",
+        "literal_va": "0x00421B70",
+        "destination": "0x004DC094"
+      },
+      "literal_operands": [
+        {
+          "va": "0x00421B70",
+          "text": "UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado "
+        },
+        {
+          "va": "0x00421C0C",
+          "text": "FROM Rodada_Config, Rodadas "
+        },
+        {
+          "va": "0x00421C4C",
+          "text": "WHERE Rodadas.ID_Rodada = "
+        }
+      ],
+      "dynamic_concat_calls": [
+        "0x004CD7B7"
+      ],
+      "dynamic_field_offset": "0x70",
+      "dynamic_field_semantic": "ID_Rodada (AUD-960)",
+      "expression_template": "UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado FROM Rodada_Config, Rodadas WHERE Rodadas.ID_Rodada = <ID_Rodada>",
+      "concat_proofs": [
+        {
+          "call_va": "0x004CD766",
+          "literal_va": "0x00421C0C",
+          "left_push": "ecx",
+          "right_push": "0x421c0c",
+          "left_is_global_bstr": true
+        },
+        {
+          "call_va": "0x004CD78C",
+          "literal_va": "0x00421C4C",
+          "left_push": "edx",
+          "right_push": "0x421c4c",
+          "left_is_global_bstr": true
+        }
+      ],
+      "final_global_store": {
+        "store_call_va": "0x004CD7C4",
+        "helper": "__vbaStrMove",
+        "destination": "0x004DC094"
+      }
+    }
+  ],
+  "limitations": [
+    "The eight UPDATE Rodadas builders append a proven ID_Rodada suffix to a prior global BSTR; this audit does not claim the entire preceding assignment list is fully reconstructed.",
+    "The two Proc_15_35 SQL templates are statically reconstructed with dynamic ID_Rodada placeholders; runtime values and database effects are unknown.",
+    "AUD-960 supplies the independent semantic identity of Me+0x70 as ID_Rodada.",
+    "No SQL, COM, or database was executed."
+  ]
+}
