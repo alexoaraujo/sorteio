@@ -36,6 +36,8 @@ class ProcAuditTests(unittest.TestCase):
         self.assertEqual(r["shared_descriptor_usage"]["reference_count"],2)
         self.assertEqual(r["shared_descriptor_usage"]["procedure_count"],1)
         self.assertEqual(r["shared_descriptor_usage"]["exact_ado_callsite_matches"],1)
+        self.assertEqual(r["shared_descriptor_usage"]["descriptor"],"0x0041A6EC")
+        self.assertEqual(r["other_class_descriptor_usage"],{})
 
     def test_rejects_slot_mismatch(self):
         bad=XREF.replace("000000A0","00000044")
