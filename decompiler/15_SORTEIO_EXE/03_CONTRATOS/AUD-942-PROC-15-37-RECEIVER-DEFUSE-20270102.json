@@ -1,0 +1,602 @@
+{
+  "format": "AUD-942-native-proc-receiver-defuse-v1",
+  "status": "NATIVE_RECEIVER_FRAME_SLOT_CHAIN_COMPLETED",
+  "procedure": "Proc_15_37_4CFD50",
+  "procedure_start_va": "004CFD50",
+  "procedure_end_va": "004D06B0",
+  "instruction_count": 559,
+  "indirect_vtable_call_count": 12,
+  "constructor_chain": {
+    "status": "CONSTRUCTOR_AND_STORE_CHAIN_CONFIRMED",
+    "descriptor": "0x0041A6EC",
+    "descriptor_push_va": "004CFDC1",
+    "constructor_call_va": "004CFDC6",
+    "constructor_iat": "0x004011EC",
+    "constructor_import": "__vbaNew",
+    "returned_eax_to_temporary": {
+      "push_eax_va": "004CFDCC",
+      "temporary_frame_slot": "-0x24",
+      "temporary_store_helper_va": "004CFDD1",
+      "temporary_store_iat": "0x004010FC",
+      "temporary_store_import": "__vbaObjSet"
+    },
+    "temporary_to_object_local": {
+      "source_load_va": "004CFDDE",
+      "destination_address_va": "004CFDE2",
+      "object_frame_slot": "-0xE4",
+      "object_store_helper_va": "004CFDE9",
+      "object_store_iat": "0x00401108",
+      "object_store_import": "__vbaObjSetAddref"
+    },
+    "instruction_checks": {
+      "004CFDC1": true,
+      "004CFDC6": true,
+      "004CFDCC": true,
+      "004CFDCD": true,
+      "004CFDD1": true,
+      "004CFDDE": true,
+      "004CFDE1": true,
+      "004CFDE2": true,
+      "004CFDE8": true,
+      "004CFDE9": true
+    },
+    "interpretation": "The class descriptor is pushed immediately before the IAT call resolved as __vbaNew. EAX is stored through __vbaObjSet into a temporary, then that object reference is passed to __vbaObjSetAddref with the destination address [EBP-0xE4]. The same frame slot is subsequently loaded as the receiver and pushed as the this argument for the grouped indirect calls."
+  },
+  "receiver_frame_slot_distribution": {
+    "-0xe4": 8,
+    "-0xd4": 1,
+    "-0xdc": 1,
+    "-0xd0": 1,
+    "-0xd8": 1
+  },
+  "constructed_object_receiver_call_count": 8,
+  "constructed_object_recordset_open_call_count": 1,
+  "constructed_object_calls": [
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004CFE7B",
+      "call_instruction": "004CFE7B: FF 51 2C                 call dword ptr [ecx + 0x2c]",
+      "receiver_register": "ECX",
+      "vtable_byte_offset": "0x2c",
+      "this_argument_register": "EDX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004CFE74",
+        "definition": "004CFE74: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004CFE72",
+        "receiver_pointer_load": "004CFE72: 8B 08                    mov ecx, dword ptr [eax]",
+        "pointer_register": "eax",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004CFE6C",
+          "definition": "004CFE6C: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004CFED4",
+      "call_instruction": "004CFED4: FF 90 F0 00 00 00        call dword ptr [eax + 0xf0]",
+      "receiver_register": "EAX",
+      "vtable_byte_offset": "0xf0",
+      "this_argument_register": "ECX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004CFECD",
+        "definition": "004CFECD: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004CFECB",
+        "receiver_pointer_load": "004CFECB: 8B 02                    mov eax, dword ptr [edx]",
+        "pointer_register": "edx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004CFEC5",
+          "definition": "004CFEC5: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004CFF33",
+      "call_instruction": "004CFF33: FF 52 4C                 call dword ptr [edx + 0x4c]",
+      "receiver_register": "EDX",
+      "vtable_byte_offset": "0x4c",
+      "this_argument_register": "EAX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004CFF2C",
+        "definition": "004CFF2C: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004CFF2A",
+        "receiver_pointer_load": "004CFF2A: 8B 11                    mov edx, dword ptr [ecx]",
+        "pointer_register": "ecx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004CFF24",
+          "definition": "004CFF24: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004CFF8C",
+      "call_instruction": "004CFF8C: FF 51 5C                 call dword ptr [ecx + 0x5c]",
+      "receiver_register": "ECX",
+      "vtable_byte_offset": "0x5c",
+      "this_argument_register": "EDX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004CFF85",
+        "definition": "004CFF85: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004CFF83",
+        "receiver_pointer_load": "004CFF83: 8B 08                    mov ecx, dword ptr [eax]",
+        "pointer_register": "eax",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004CFF7D",
+          "definition": "004CFF7D: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D0012",
+      "call_instruction": "004D0012: FF 52 70                 call dword ptr [edx + 0x70]",
+      "receiver_register": "EDX",
+      "vtable_byte_offset": "0x70",
+      "this_argument_register": "EAX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004D000B",
+        "definition": "004D000B: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D0009",
+        "receiver_pointer_load": "004D0009: 8B 11                    mov edx, dword ptr [ecx]",
+        "pointer_register": "ecx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004D0003",
+          "definition": "004D0003: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D0108",
+      "call_instruction": "004D0108: FF 90 A0 00 00 00        call dword ptr [eax + 0xa0]",
+      "receiver_register": "EAX",
+      "vtable_byte_offset": "0xa0",
+      "this_argument_register": "ECX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004D0101",
+        "definition": "004D0101: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D00FF",
+        "receiver_pointer_load": "004D00FF: 8B 02                    mov eax, dword ptr [edx]",
+        "pointer_register": "edx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004D00F9",
+          "definition": "004D00F9: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true,
+      "ado_interface": "Recordset15",
+      "ado_member": "Open",
+      "ado_xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D0196",
+      "call_instruction": "004D0196: FF 52 2C                 call dword ptr [edx + 0x2c]",
+      "receiver_register": "EDX",
+      "vtable_byte_offset": "0x2c",
+      "this_argument_register": "EAX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004D018F",
+        "definition": "004D018F: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D018D",
+        "receiver_pointer_load": "004D018D: 8B 11                    mov edx, dword ptr [ecx]",
+        "pointer_register": "ecx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004D0187",
+          "definition": "004D0187: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D01FA",
+      "call_instruction": "004D01FA: FF 52 54                 call dword ptr [edx + 0x54]",
+      "receiver_register": "EDX",
+      "vtable_byte_offset": "0x54",
+      "this_argument_register": "EAX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004D01F3",
+        "definition": "004D01F3: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D01F1",
+        "receiver_pointer_load": "004D01F1: 8B 11                    mov edx, dword ptr [ecx]",
+        "pointer_register": "ecx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004D01EB",
+          "definition": "004D01EB: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    }
+  ],
+  "all_indirect_calls": [
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004CFE7B",
+      "call_instruction": "004CFE7B: FF 51 2C                 call dword ptr [ecx + 0x2c]",
+      "receiver_register": "ECX",
+      "vtable_byte_offset": "0x2c",
+      "this_argument_register": "EDX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004CFE74",
+        "definition": "004CFE74: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004CFE72",
+        "receiver_pointer_load": "004CFE72: 8B 08                    mov ecx, dword ptr [eax]",
+        "pointer_register": "eax",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004CFE6C",
+          "definition": "004CFE6C: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004CFED4",
+      "call_instruction": "004CFED4: FF 90 F0 00 00 00        call dword ptr [eax + 0xf0]",
+      "receiver_register": "EAX",
+      "vtable_byte_offset": "0xf0",
+      "this_argument_register": "ECX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004CFECD",
+        "definition": "004CFECD: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004CFECB",
+        "receiver_pointer_load": "004CFECB: 8B 02                    mov eax, dword ptr [edx]",
+        "pointer_register": "edx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004CFEC5",
+          "definition": "004CFEC5: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004CFF33",
+      "call_instruction": "004CFF33: FF 52 4C                 call dword ptr [edx + 0x4c]",
+      "receiver_register": "EDX",
+      "vtable_byte_offset": "0x4c",
+      "this_argument_register": "EAX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004CFF2C",
+        "definition": "004CFF2C: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004CFF2A",
+        "receiver_pointer_load": "004CFF2A: 8B 11                    mov edx, dword ptr [ecx]",
+        "pointer_register": "ecx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004CFF24",
+          "definition": "004CFF24: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004CFF8C",
+      "call_instruction": "004CFF8C: FF 51 5C                 call dword ptr [ecx + 0x5c]",
+      "receiver_register": "ECX",
+      "vtable_byte_offset": "0x5c",
+      "this_argument_register": "EDX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004CFF85",
+        "definition": "004CFF85: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004CFF83",
+        "receiver_pointer_load": "004CFF83: 8B 08                    mov ecx, dword ptr [eax]",
+        "pointer_register": "eax",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004CFF7D",
+          "definition": "004CFF7D: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D0012",
+      "call_instruction": "004D0012: FF 52 70                 call dword ptr [edx + 0x70]",
+      "receiver_register": "EDX",
+      "vtable_byte_offset": "0x70",
+      "this_argument_register": "EAX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004D000B",
+        "definition": "004D000B: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D0009",
+        "receiver_pointer_load": "004D0009: 8B 11                    mov edx, dword ptr [ecx]",
+        "pointer_register": "ecx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004D0003",
+          "definition": "004D0003: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D0108",
+      "call_instruction": "004D0108: FF 90 A0 00 00 00        call dword ptr [eax + 0xa0]",
+      "receiver_register": "EAX",
+      "vtable_byte_offset": "0xa0",
+      "this_argument_register": "ECX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004D0101",
+        "definition": "004D0101: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D00FF",
+        "receiver_pointer_load": "004D00FF: 8B 02                    mov eax, dword ptr [edx]",
+        "pointer_register": "edx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004D00F9",
+          "definition": "004D00F9: 8B 95 1C FF FF FF        mov edx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true,
+      "ado_interface": "Recordset15",
+      "ado_member": "Open",
+      "ado_xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D0196",
+      "call_instruction": "004D0196: FF 52 2C                 call dword ptr [edx + 0x2c]",
+      "receiver_register": "EDX",
+      "vtable_byte_offset": "0x2c",
+      "this_argument_register": "EAX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004D018F",
+        "definition": "004D018F: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D018D",
+        "receiver_pointer_load": "004D018D: 8B 11                    mov edx, dword ptr [ecx]",
+        "pointer_register": "ecx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004D0187",
+          "definition": "004D0187: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D01FA",
+      "call_instruction": "004D01FA: FF 52 54                 call dword ptr [edx + 0x54]",
+      "receiver_register": "EDX",
+      "vtable_byte_offset": "0x54",
+      "this_argument_register": "EAX",
+      "this_argument_frame_slot": "-0xe4",
+      "this_argument_definition": {
+        "slot": "-0xe4",
+        "definition_va": "004D01F3",
+        "definition": "004D01F3: 8B 85 1C FF FF FF        mov eax, dword ptr [ebp - 0xe4]"
+      },
+      "receiver_frame_slot": "-0xe4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D01F1",
+        "receiver_pointer_load": "004D01F1: 8B 11                    mov edx, dword ptr [ecx]",
+        "pointer_register": "ecx",
+        "frame": {
+          "slot": "-0xe4",
+          "definition_va": "004D01EB",
+          "definition": "004D01EB: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D029A",
+      "call_instruction": "004D029A: FF 50 28                 call dword ptr [eax + 0x28]",
+      "receiver_register": "EAX",
+      "vtable_byte_offset": "0x28",
+      "this_argument_register": "ECX",
+      "this_argument_frame_slot": "-0xd4",
+      "this_argument_definition": {
+        "slot": "-0xd4",
+        "definition_va": "004D0293",
+        "definition": "004D0293: 8B 8D 2C FF FF FF        mov ecx, dword ptr [ebp - 0xd4]"
+      },
+      "receiver_frame_slot": "-0xd4",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D0291",
+        "receiver_pointer_load": "004D0291: 8B 02                    mov eax, dword ptr [edx]",
+        "pointer_register": "edx",
+        "frame": {
+          "slot": "-0xd4",
+          "definition_va": "004D028B",
+          "definition": "004D028B: 8B 95 2C FF FF FF        mov edx, dword ptr [ebp - 0xd4]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D02F7",
+      "call_instruction": "004D02F7: FF 51 34                 call dword ptr [ecx + 0x34]",
+      "receiver_register": "ECX",
+      "vtable_byte_offset": "0x34",
+      "this_argument_register": "EDX",
+      "this_argument_frame_slot": "-0xdc",
+      "this_argument_definition": {
+        "slot": "-0xdc",
+        "definition_va": "004D02F0",
+        "definition": "004D02F0: 8B 95 24 FF FF FF        mov edx, dword ptr [ebp - 0xdc]"
+      },
+      "receiver_frame_slot": "-0xdc",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D02EE",
+        "receiver_pointer_load": "004D02EE: 8B 08                    mov ecx, dword ptr [eax]",
+        "pointer_register": "eax",
+        "frame": {
+          "slot": "-0xdc",
+          "definition_va": "004D02E8",
+          "definition": "004D02E8: 8B 85 24 FF FF FF        mov eax, dword ptr [ebp - 0xdc]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D059B",
+      "call_instruction": "004D059B: FF 51 1C                 call dword ptr [ecx + 0x1c]",
+      "receiver_register": "ECX",
+      "vtable_byte_offset": "0x1c",
+      "this_argument_register": "EDX",
+      "this_argument_frame_slot": "-0xd0",
+      "this_argument_definition": {
+        "slot": "-0xd0",
+        "definition_va": "004D0594",
+        "definition": "004D0594: 8B 95 30 FF FF FF        mov edx, dword ptr [ebp - 0xd0]"
+      },
+      "receiver_frame_slot": "-0xd0",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D0592",
+        "receiver_pointer_load": "004D0592: 8B 08                    mov ecx, dword ptr [eax]",
+        "pointer_register": "eax",
+        "frame": {
+          "slot": "-0xd0",
+          "definition_va": "004D058C",
+          "definition": "004D058C: 8B 85 30 FF FF FF        mov eax, dword ptr [ebp - 0xd0]"
+        }
+      },
+      "same_frame_object": true
+    },
+    {
+      "status": "FRAME_SLOT_CHAIN_RESOLVED",
+      "call_va": "004D0605",
+      "call_instruction": "004D0605: FF 52 44                 call dword ptr [edx + 0x44]",
+      "receiver_register": "EDX",
+      "vtable_byte_offset": "0x44",
+      "this_argument_register": "EAX",
+      "this_argument_frame_slot": "-0xd8",
+      "this_argument_definition": {
+        "slot": "-0xd8",
+        "definition_va": "004D05FE",
+        "definition": "004D05FE: 8B 85 28 FF FF FF        mov eax, dword ptr [ebp - 0xd8]"
+      },
+      "receiver_frame_slot": "-0xd8",
+      "receiver_pointer_load": {
+        "receiver_pointer_load_va": "004D05FC",
+        "receiver_pointer_load": "004D05FC: 8B 11                    mov edx, dword ptr [ecx]",
+        "pointer_register": "ecx",
+        "frame": {
+          "slot": "-0xd8",
+          "definition_va": "004D05F6",
+          "definition": "004D05F6: 8B 8D 28 FF FF FF        mov ecx, dword ptr [ebp - 0xd8]"
+        }
+      },
+      "same_frame_object": true
+    }
+  ],
+  "conclusion": "Eight of the twelve indirect vtable calls use the object reference stored at [EBP-0xE4], whose constructor path receives class descriptor 0x0041A6EC. The exact ADO xref identifies call 004D0108, slot 0xA0, as Recordset15.Open, and native def-use independently shows that call's receiver and pushed this argument both originate from [EBP-0xE4]. This proves that the object constructed through this descriptor is the receiver of the catalogued Recordset15.Open call. It strongly supports an ADODB.Recordset coclass identity, while the exact descriptor-to-CLSID/coclass mapping remains unresolved.",
+  "limitations": [
+    "The audit is bounded to the linear instruction window and explicit EBP-relative loads; it does not perform full path-sensitive CFG or memory-alias analysis.",
+    "The ADO interface/member label comes from the independently catalogued exact callsite/slot join; the native call alone establishes only a vtable offset.",
+    "The eight receiver calls share the same stack-local object reference; they may invoke different interfaces or tear-off pointers returned/stored in that local only if intervening object mutation occurs (not modeled here).",
+    "No runtime COM activation, QueryInterface trace, or live object inspection was performed."
+  ],
+  "binary_provenance": {
+    "binary": "Sorteio\\Sorteio.exe",
+    "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "imagebase": "0x400000",
+    "machine": "I386",
+    "start_va": "0x004CFD50",
+    "end_va": "0x004D06B0",
+    "instruction_count": 559
+  }
+}
+
+[executed on device: DESKTOP-C84FVAL (6ffd29ab-e874-4d0b-8244-fbbb20839e13)]
