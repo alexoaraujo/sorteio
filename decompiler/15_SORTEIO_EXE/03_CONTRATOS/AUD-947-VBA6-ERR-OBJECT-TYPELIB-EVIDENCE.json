@@ -1,0 +1,331 @@
+{
+  "format": "AUD-947-vba6-err-object-typelib-evidence-v1",
+  "typelib": {
+    "name": "Visual Basic for Applications",
+    "library_guid": "000204ef-0000-0000-c000-000000000046",
+    "version": "6.0",
+    "lcid": 1033,
+    "path": "D:\\Program Files (x86)\\Microsoft Visual Studio\\VB98\\vba6.dll",
+    "file_size": 1696528,
+    "sha256": "a5253ed1dfd8a1affd26fa5eaddf0c6c1c93d9faf5155b23f308ea7d349d2a34",
+    "extraction": "Static MSFT TypeLib extraction with tools/vb6_typelib_inventory.py; no module loading, COM activation, or code execution."
+  },
+  "interface": {
+    "typeinfo_index": 26,
+    "name": "_ErrObject",
+    "iid": "a4c466b8-499f-101b-bb78-00aa00383cbb",
+    "flags": "0x00001150",
+    "function_count_declared": 13,
+    "function_count_parsed": 13,
+    "cbSizeVft": 80,
+    "members": [
+      {
+        "name": "Number",
+        "vtable_offset": "0x001C",
+        "invkind": "PROPERTYGET",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": "pi4",
+            "type": "ByRef I4",
+            "flags": [
+              "OUT",
+              "RETVAL"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Number",
+        "vtable_offset": "0x0020",
+        "invkind": "PROPERTYPUT",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": null,
+            "type": "I4",
+            "flags": [
+              "IN"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Source",
+        "vtable_offset": "0x0024",
+        "invkind": "PROPERTYGET",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": "pbstr",
+            "type": "ByRef BSTR",
+            "flags": [
+              "OUT",
+              "RETVAL"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Source",
+        "vtable_offset": "0x0028",
+        "invkind": "PROPERTYPUT",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": null,
+            "type": "BSTR",
+            "flags": [
+              "IN"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Description",
+        "vtable_offset": "0x002C",
+        "invkind": "PROPERTYGET",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": "pbstr",
+            "type": "ByRef BSTR",
+            "flags": [
+              "OUT",
+              "RETVAL"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Description",
+        "vtable_offset": "0x0030",
+        "invkind": "PROPERTYPUT",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": null,
+            "type": "BSTR",
+            "flags": [
+              "IN"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "HelpFile",
+        "vtable_offset": "0x0034",
+        "invkind": "PROPERTYGET",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": "pbstr",
+            "type": "ByRef BSTR",
+            "flags": [
+              "OUT",
+              "RETVAL"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "HelpFile",
+        "vtable_offset": "0x0038",
+        "invkind": "PROPERTYPUT",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": null,
+            "type": "BSTR",
+            "flags": [
+              "IN"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "HelpContext",
+        "vtable_offset": "0x003C",
+        "invkind": "PROPERTYGET",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": "pi4",
+            "type": "ByRef I4",
+            "flags": [
+              "OUT",
+              "RETVAL"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "HelpContext",
+        "vtable_offset": "0x0040",
+        "invkind": "PROPERTYPUT",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": null,
+            "type": "I4",
+            "flags": [
+              "IN"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Raise",
+        "vtable_offset": "0x0044",
+        "invkind": "FUNC",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": "Number",
+            "type": "I4",
+            "flags": [
+              "IN"
+            ]
+          },
+          {
+            "name": "Source",
+            "type": "ByRef VARIANT",
+            "flags": [
+              "IN",
+              "OPTIONAL"
+            ]
+          },
+          {
+            "name": "Description",
+            "type": "ByRef VARIANT",
+            "flags": [
+              "IN",
+              "OPTIONAL"
+            ]
+          },
+          {
+            "name": "HelpFile",
+            "type": "ByRef VARIANT",
+            "flags": [
+              "IN",
+              "OPTIONAL"
+            ]
+          },
+          {
+            "name": "HelpContext",
+            "type": "ByRef VARIANT",
+            "flags": [
+              "IN",
+              "OPTIONAL"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Clear",
+        "vtable_offset": "0x0048",
+        "invkind": "FUNC",
+        "return_type": "VOID",
+        "parameters": []
+      },
+      {
+        "name": "LastDllError",
+        "vtable_offset": "0x004C",
+        "invkind": "PROPERTYGET",
+        "return_type": "HRESULT",
+        "parameters": [
+          {
+            "name": "pi4",
+            "type": "ByRef I4",
+            "flags": [
+              "OUT",
+              "RETVAL"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coclass": {
+    "typeinfo_index": 27,
+    "name": "ErrObject",
+    "iid": "a4c46654-499f-101b-bb78-00aa00383cbb",
+    "flags": "0x00000002",
+    "function_count": 0
+  },
+  "registry": {
+    "interface_key": "HKCR\\Interface\\{A4C466B8-499F-101B-BB78-00AA00383CBB}",
+    "default_value": "_ErrObject",
+    "typelib_guid": "{000204EF-0000-0000-C000-000000000046}",
+    "typelib_version": "6.0",
+    "typelib_path": "D:\\Program Files (x86)\\Microsoft Visual Studio\\VB98\\vba6.dll",
+    "views": [
+      "default",
+      "32-bit",
+      "64-bit"
+    ]
+  },
+  "executable": {
+    "path": "Sorteio/Sorteio.exe",
+    "sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "err_iid_va": "0x004188D4",
+    "err_iid": "a4c466b8-499f-101b-bb78-00aa00383cbb"
+  },
+  "iat_imports": {
+    "0x004012DC": "rtcErrObj",
+    "0x004010FC": "__vbaObjSetAddref",
+    "0x004010A8": "__vbaHresultCheckObj"
+  },
+  "native_call_observations": [
+    {
+      "va": "0x004D059B",
+      "member": "Number",
+      "slot": "0x001C",
+      "out_argument": "[EBP-0xCC]",
+      "receiver_local": "[EBP-0xD0]"
+    },
+    {
+      "va": "0x004D0605",
+      "member": "Raise",
+      "slot": "0x0044",
+      "number_argument": "[EBP-0xCC]",
+      "optional_arguments": [
+        "Source=Missing",
+        "Description=Missing",
+        "HelpFile=Missing",
+        "HelpContext=Missing"
+      ],
+      "receiver_local": "[EBP-0xD8]"
+    }
+  ],
+  "missing_variant_slots": [
+    {
+      "type_slot": "[EBP-0x88]",
+      "scode_slot": "[EBP-0x80]",
+      "vt": 10,
+      "scode": "0x80020004",
+      "parameter": "Source"
+    },
+    {
+      "type_slot": "[EBP-0x78]",
+      "scode_slot": "[EBP-0x70]",
+      "vt": 10,
+      "scode": "0x80020004",
+      "parameter": "Description"
+    },
+    {
+      "type_slot": "[EBP-0x68]",
+      "scode_slot": "[EBP-0x60]",
+      "vt": 10,
+      "scode": "0x80020004",
+      "parameter": "HelpFile"
+    },
+    {
+      "type_slot": "[EBP-0x58]",
+      "scode_slot": "[EBP-0x50]",
+      "vt": 10,
+      "scode": "0x80020004",
+      "parameter": "HelpContext"
+    }
+  ]
+}
