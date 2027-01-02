@@ -1,0 +1,2 @@
+﻿handler,entry_va,sql_start_va,sql_global_va,execute_va,receiver,connection_global,descriptor_va,clsid,interface_iid,method_slot,command_text_shape,dsx_relation
+cmdAtualizar_UnknownEvent_9,0047BCB0,0047BE66,004DC094,0047CC08,var_14C,004DC0A8,00419654,00000514-0000-0010-8000-00AA006D2EA4,00000515-0000-0010-8000-00AA006D2EA4,+0x40,UPDATE Rodada_Config; 13 assignments; no WHERE,11_of_11_DSX_columns_plus_2_manual_fields

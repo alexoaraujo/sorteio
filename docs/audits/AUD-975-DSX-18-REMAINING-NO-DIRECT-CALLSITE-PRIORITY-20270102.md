@@ -48,3 +48,7 @@ A matriz é uma priorização estática. `raw_immediate_push_hits=0` cobre apena
 ### Superseded count note — AUD-976/AUD-977
 
 A matriz desta auditoria é um snapshot anterior. AUD-976 recuperou execução manual Connection.Execute do SQL de qryExcluirJogadorPreVenda; a contagem atual é 17 comandos sem relação de execução corroborada, conforme AUD-977.
+
+### Final supersession note — AUD-979
+
+AUD-978 also correlated qryAtuConfigGeralRodada (0x4E8) with the cmdAtualizar manual UPDATE. The current count is 16 commands without a corroborated manual execution relation, as recorded in AUD-979. This AUD-975 file remains a historical snapshot.

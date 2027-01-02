@@ -705,3 +705,11 @@ ProcessaPreReserva (004BE3DE) executa o SQL Delete From PreVenda Where Cd_PreVen
 ## AUD-977 — contagem atual dos pendentes DSX (2027-01-02)
 
 AUD-976 move `qryExcluirJogadorPreVenda` para `manual_connection_execute_exact_sql_match`: ProcessaPreReserva executa o mesmo DELETE por Connection15.Execute em 004BF26A. Assim, a matriz AUD-975 de 18 sem relação fica supersedida: restam 17 sem relação de execução corroborada (10 P1 descriptor metadata, 7 P3 sem descriptor; 12 com parâmetros, 5 sem; 9 SELECT, 4 UPDATE, 1 INSERT, 3 SP). Seis comandos pendentes têm correlações manuais de forças diferentes; nenhuma equivale automaticamente a invocação direta de Command designer. Ver AUD-976/AUD-977.
+
+## AUD-978 — qryAtuConfigGeralRodada e cmdAtualizar (2027-01-02)
+
+O handler cmdAtualizar_UnknownEvent_9 (0047BCB0) monta UPDATE Rodada_Config e executa Connection15.Execute +0x40 em 0047CC08. As 11 colunas/ordinais do DSX qryAtuConfigGeralRodada (0x4E8) coincidem com as primeiras 11 atribuições; o SQL manual acrescenta Fl_HabilitarPreVenda e Dt_ProxTurno. O receiver var_14C vem do global 004DC0A8, descriptor 00419654, CLSID ADODB.Connection. Classificação: manual_connection_execute_column_superset_match, sem CommDispId callsite confirmado. AUD-977 fica supersedida por AUD-979 (16 restantes sem relação). Ver AUD-978.
+
+## AUD-979 — contagem atualizada dos pendentes DSX (2027-01-02)
+
+AUD-978 move qryAtuConfigGeralRodada (0x4E8) para manual_connection_execute_column_superset_match: cmdAtualizar (0047BCB0) executa UPDATE Rodada_Config por Connection15.Execute em 0047CC08; 11 colunas/ordem DSX coincidem e o SQL manual acrescenta Fl_HabilitarPreVenda e Dt_ProxTurno. A matriz AUD-977 fica supersedida: restam 16 sem relação manual corroborada (10 P1 descriptor metadata, 6 P3 sem descriptor; 11 com parâmetros, 5 sem; 9 SELECT, 3 UPDATE, 1 INSERT, 3 SP). Sete relações manuais/candidatas foram documentadas, nenhuma equivale automaticamente a invocação designer. Ver AUD-978/AUD-979.

@@ -1,0 +1,14 @@
+﻿ordinal,dsx_command,comm_dispid,dsx_parameter,dsx_type,dsx_raw_size,manual_sql_column,manual_getter_va,objectinfo_slot,control_id,control_name,relation,notes
+1,qryAtuConfigGeralRodada,0x4E8,Vl_Cartela,6,8,Vl_Cartela,0047BE47,0x32C,13,txtVl_Cartela,EXACT_COLUMN_AND_ORDER,manual Connection.Execute
+2,qryAtuConfigGeralRodada,0x4E8,Vl_Serie,6,8,Vl_Serie,0047BF03,0x334,15,txtVl_Serie,EXACT_COLUMN_AND_ORDER,manual Connection.Execute
+3,qryAtuConfigGeralRodada,0x4E8,Vl_Linha,6,8,Vl_Linha,0047BFDC,0x33C,17,txtVl_Linha,EXACT_COLUMN_AND_ORDER,manual Connection.Execute
+4,qryAtuConfigGeralRodada,0x4E8,Vl_Bingo,6,8,Vl_Bingo,0047C0B5,0x344,19,txtVl_Bingo,EXACT_COLUMN_AND_ORDER,manual Connection.Execute
+5,qryAtuConfigGeralRodada,0x4E8,Vl_Acumulado,6,8,Vl_Acumulado,0047C18E,0x34C,21,txtVl_Acumulado,EXACT_COLUMN_AND_ORDER,manual Connection.Execute
+6,qryAtuConfigGeralRodada,0x4E8,Vl_SuperBingo,6,8,Vl_SuperBingo,0047C267,0x354,23,txtVl_SuperBingo,EXACT_COLUMN_AND_ORDER,manual Connection.Execute
+7,qryAtuConfigGeralRodada,0x4E8,Qt_BolaMaxima,2,2,Qt_BolaMaxima,0047C35D,0x35C,25,txtQt_BolaMaxima,EXACT_COLUMN_AND_ORDER,manual Connection.Execute
+8,qryAtuConfigGeralRodada,0x4E8,TipoSerie,17,1,TipoSerie,0047C481,0x364,27,cboTipoSerie,EXACT_COLUMN_AND_ORDER,manual Connection.Execute
+9,qryAtuConfigGeralRodada,0x4E8,Qt_CartJogador,3,4,Qt_CartJogador,0047C59F,0x374,31,txtQt_CartJogador,EXACT_COLUMN_AND_ORDER,manual Connection.Execute
+10,qryAtuConfigGeralRodada,0x4E8,Fl_ValorPremioFixo,2,2,Fl_ValorPremioFixo,0047C627,0x37C,33,cboTipoRodada,LATEBOUND_MEMBER_UNRESOLVED,compare/rtcImmediateIf; see AUD-971
+11,qryAtuConfigGeralRodada,0x4E8,TipoRodada,17,1,TipoRodada,0047C7BB,0x37C,33,cboTipoRodada,LATEBOUND_MEMBER_UNRESOLVED,same control; immediate 0x2E not proven DISPID
+12,MANUAL_ONLY,,Fl_HabilitarPreVenda,,,Fl_HabilitarPreVenda,0047C861,0x380,34,chkHabilitarPreVenda,MANUAL_SQL_EXTRA,immediate 0x2F member unresolved
+13,MANUAL_ONLY,,Dt_ProxTurno,,,Dt_ProxTurno,0047C901|0047C98A|0047C9B6,0x388|0x384,36|35,txtDt_ProxTurno|txtHr_ProxTurno,MANUAL_SQL_EXTRA,date/time controls

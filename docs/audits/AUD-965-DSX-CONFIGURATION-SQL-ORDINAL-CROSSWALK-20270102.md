@@ -42,3 +42,7 @@ The recovered `frmConfigGeralRodada` listing contains field reads/assignments fo
 ## Limitations
 
 No DSX/DSR/PE source bytes were changed. No database, SQL, COM, provider, or executable was activated. No command was promoted to confirmed runtime use. The SQL strings are static embedded client metadata; no SQL execution or database schema validation was performed. `ParamN` labels remain opaque. Candidate type/direction/size metadata is not a confirmed runtime signature. Absence of a direct callsite in the scanned corpus does not prove dead code.
+
+### Addendum AUD-978 — qryAtuConfigGeralRodada manual path
+
+O handler cmdAtualizar_UnknownEvent_9 (0047BCB0) constrói UPDATE Rodada_Config e executa por ADODB.Connection.Execute em 0047CC08. As 11 colunas/ordinais do DSX qryAtuConfigGeralRodada (0x4E8) coincidem exatamente com as primeiras 11 atribuições do SQL manual; este acrescenta Fl_HabilitarPreVenda e Dt_ProxTurno. A correlação é manual_connection_execute_column_superset_match, não chamada direta do Command designer. Ver AUD-978.

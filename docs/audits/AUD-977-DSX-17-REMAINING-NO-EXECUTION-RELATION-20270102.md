@@ -48,3 +48,7 @@ Os nove SELECTs restantes incluem `qryVerBolaSorteada`, `qryBuscaConfigRodada`, 
 ## 5. Limitações
 
 A ausência de callsite designer ou de push imediato não prova código morto. As seis relações recuperadas têm forças distintas; somente AUD-976 é correspondência literal de SQL executado por Connection.Execute. Os corpos T-SQL não foram recuperados. Nenhum banco, provider, COM ou aplicação foi executado; nenhum SQL/DML foi executado.
+
+### Superseded count note — AUD-978/AUD-979
+
+AUD-978 correlated qryAtuConfigGeralRodada (0x4E8) with cmdAtualizar_UnknownEvent_9: 11/11 DSX columns/ordinals match the first 11 fields of a manual Connection.Execute UPDATE, with two additional columns. The current remaining count is 16, per AUD-979.
