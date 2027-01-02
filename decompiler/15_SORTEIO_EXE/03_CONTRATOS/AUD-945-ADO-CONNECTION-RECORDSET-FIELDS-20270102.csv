@@ -1,0 +1,13 @@
+step,call_va,member_kind,reconstructed_effect
+Connection,004CFE09,__vbaNew2,global ADODB.Connection at 004DC0A8
+Recordset.ActiveConnection,004CFE7B,PROPERTYPUT,global ADODB.Connection
+Recordset.CursorLocation,004CFED4,PROPERTYPUT,3 = adUseClient
+Recordset.CursorType,004CFF33,PROPERTYPUT,1 = adOpenKeyset
+Recordset.LockType,004CFF8C,PROPERTYPUT,4 = adLockBatchOptimistic
+Recordset.Source,004D0012,PROPERTYPUT,SELECT StatusRodada ... = CStr(arg_C)
+Recordset.Open,004D0108,FUNC,all five optional arguments omitted
+Recordset.ActiveConnection,004D0196,PROPERTYPUT,Nothing / VT_DISPATCH null
+Recordset.Fields,004D01FA,PROPERTYGET,returns Fields collection
+Fields.Item,004D029A,PROPERTYGET,BSTR index StatusRodada
+Field.Value,004D02F7,PROPERTYGET,VARIANT result
+CLng(Field.Value),004D033C,__vbaI4Var,stores to Me+0x7C
