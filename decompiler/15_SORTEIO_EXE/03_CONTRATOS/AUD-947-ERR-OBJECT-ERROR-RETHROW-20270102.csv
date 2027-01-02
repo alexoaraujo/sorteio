@@ -1,0 +1,3 @@
+va,interface,member,slot,native_arguments,meaning
+004D059B,_ErrObject,Number,0x1C,out I4* -> [EBP-0xCC],read current Err.Number
+004D0605,_ErrObject,Raise,0x44,Number=[EBP-0xCC]; Source/Description/HelpFile/HelpContext=Missing,re-raise current numeric error
