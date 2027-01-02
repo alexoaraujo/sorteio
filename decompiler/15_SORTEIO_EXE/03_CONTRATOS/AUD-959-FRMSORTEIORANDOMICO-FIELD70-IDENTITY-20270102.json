@@ -1,0 +1,447 @@
+{
+  "format": "AUD-959-frmsorteiorandomico-me-field70-identity-v1",
+  "status": "THUNK_TABLE_MEMBERSHIP_CONFIRMED_FIELD_IDENTITY_REMAINS_CANDIDATE",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "known_form_context": "frmSorteioRandomico",
+  "thunk_table": {
+    "start_va": "0x00417AA2",
+    "entry_count": 49,
+    "entry_stride_bytes": 13,
+    "entries": [
+      {
+        "thunk_start_va": "0x00417AA2",
+        "jmp_va": "0x00417AAA",
+        "target_va": "0x004AFC20",
+        "this_adjustment": "dword ptr [esp + 4], 0x167"
+      },
+      {
+        "thunk_start_va": "0x00417AAF",
+        "jmp_va": "0x00417AB7",
+        "target_va": "0x004B00D0",
+        "this_adjustment": "dword ptr [esp + 4], 0x167"
+      },
+      {
+        "thunk_start_va": "0x00417ABC",
+        "jmp_va": "0x00417AC4",
+        "target_va": "0x004B0420",
+        "this_adjustment": "dword ptr [esp + 4], 0x187"
+      },
+      {
+        "thunk_start_va": "0x00417AC9",
+        "jmp_va": "0x00417AD1",
+        "target_va": "0x004B0730",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417AD6",
+        "jmp_va": "0x00417ADE",
+        "target_va": "0x004B12A0",
+        "this_adjustment": "dword ptr [esp + 4], 0x1b7"
+      },
+      {
+        "thunk_start_va": "0x00417AE3",
+        "jmp_va": "0x00417AEB",
+        "target_va": "0x004B1690",
+        "this_adjustment": "dword ptr [esp + 4], 0x1a3"
+      },
+      {
+        "thunk_start_va": "0x00417AF0",
+        "jmp_va": "0x00417AF8",
+        "target_va": "0x004B2140",
+        "this_adjustment": "dword ptr [esp + 4], 0x19b"
+      },
+      {
+        "thunk_start_va": "0x00417AFD",
+        "jmp_va": "0x00417B05",
+        "target_va": "0x004B2610",
+        "this_adjustment": "dword ptr [esp + 4], 0x1a7"
+      },
+      {
+        "thunk_start_va": "0x00417B0A",
+        "jmp_va": "0x00417B12",
+        "target_va": "0x004B3B00",
+        "this_adjustment": "dword ptr [esp + 4], 0xcb"
+      },
+      {
+        "thunk_start_va": "0x00417B17",
+        "jmp_va": "0x00417B1F",
+        "target_va": "0x004B46B0",
+        "this_adjustment": "dword ptr [esp + 4], 0xcf"
+      },
+      {
+        "thunk_start_va": "0x00417B24",
+        "jmp_va": "0x00417B2C",
+        "target_va": "0x004B4AA0",
+        "this_adjustment": "dword ptr [esp + 4], 0x18f"
+      },
+      {
+        "thunk_start_va": "0x00417B31",
+        "jmp_va": "0x00417B39",
+        "target_va": "0x004B4F50",
+        "this_adjustment": "dword ptr [esp + 4], 0x17f"
+      },
+      {
+        "thunk_start_va": "0x00417B3E",
+        "jmp_va": "0x00417B46",
+        "target_va": "0x004B6F90",
+        "this_adjustment": "dword ptr [esp + 4], 0x17f"
+      },
+      {
+        "thunk_start_va": "0x00417B4B",
+        "jmp_va": "0x00417B53",
+        "target_va": "0x004B7730",
+        "this_adjustment": "dword ptr [esp + 4], 0xeb"
+      },
+      {
+        "thunk_start_va": "0x00417B58",
+        "jmp_va": "0x00417B60",
+        "target_va": "0x004B7C50",
+        "this_adjustment": "dword ptr [esp + 4], 0xe3"
+      },
+      {
+        "thunk_start_va": "0x00417B65",
+        "jmp_va": "0x00417B6D",
+        "target_va": "0x004B8C80",
+        "this_adjustment": "dword ptr [esp + 4], 0xff"
+      },
+      {
+        "thunk_start_va": "0x00417B72",
+        "jmp_va": "0x00417B7A",
+        "target_va": "0x004B9E10",
+        "this_adjustment": "dword ptr [esp + 4], 0xf7"
+      },
+      {
+        "thunk_start_va": "0x00417B7F",
+        "jmp_va": "0x00417B87",
+        "target_va": "0x004BA3C0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417B8C",
+        "jmp_va": "0x00417B94",
+        "target_va": "0x004BC830",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417B99",
+        "jmp_va": "0x00417BA1",
+        "target_va": "0x004BCDF0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417BA6",
+        "jmp_va": "0x00417BAE",
+        "target_va": "0x004BE0F0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417BB3",
+        "jmp_va": "0x00417BBB",
+        "target_va": "0x004BF5E0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417BC0",
+        "jmp_va": "0x00417BC8",
+        "target_va": "0x004C1220",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417BCD",
+        "jmp_va": "0x00417BD5",
+        "target_va": "0x004C1600",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417BDA",
+        "jmp_va": "0x00417BE2",
+        "target_va": "0x004C18C0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417BE7",
+        "jmp_va": "0x00417BEF",
+        "target_va": "0x004C1B80",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417BF4",
+        "jmp_va": "0x00417BFC",
+        "target_va": "0x004C31C0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C01",
+        "jmp_va": "0x00417C09",
+        "target_va": "0x004C4800",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C0E",
+        "jmp_va": "0x00417C16",
+        "target_va": "0x004C5E40",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C1B",
+        "jmp_va": "0x00417C23",
+        "target_va": "0x004C7480",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C28",
+        "jmp_va": "0x00417C30",
+        "target_va": "0x004C8C10",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C35",
+        "jmp_va": "0x00417C3D",
+        "target_va": "0x004CA3A0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C42",
+        "jmp_va": "0x00417C4A",
+        "target_va": "0x004CBB30",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C4F",
+        "jmp_va": "0x00417C57",
+        "target_va": "0x004CD2C0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C5C",
+        "jmp_va": "0x00417C64",
+        "target_va": "0x004CDC20",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C69",
+        "jmp_va": "0x00417C71",
+        "target_va": "0x004CE2B0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C76",
+        "jmp_va": "0x00417C7E",
+        "target_va": "0x004CFD50",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C83",
+        "jmp_va": "0x00417C8B",
+        "target_va": "0x004D0750",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C90",
+        "jmp_va": "0x00417C98",
+        "target_va": "0x004D1A90",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417C9D",
+        "jmp_va": "0x00417CA5",
+        "target_va": "0x004D1D50",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417CAA",
+        "jmp_va": "0x00417CB2",
+        "target_va": "0x004D38A0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417CB7",
+        "jmp_va": "0x00417CBF",
+        "target_va": "0x004D3F70",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417CC4",
+        "jmp_va": "0x00417CCC",
+        "target_va": "0x004D4230",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417CD1",
+        "jmp_va": "0x00417CD9",
+        "target_va": "0x004D4E40",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417CDE",
+        "jmp_va": "0x00417CE6",
+        "target_va": "0x004D5EC0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417CEB",
+        "jmp_va": "0x00417CF3",
+        "target_va": "0x004D64C0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417CF8",
+        "jmp_va": "0x00417D00",
+        "target_va": "0x004D6DA0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417D05",
+        "jmp_va": "0x00417D0D",
+        "target_va": "0x004D7AB0",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      },
+      {
+        "thunk_start_va": "0x00417D12",
+        "jmp_va": "0x00417D1A",
+        "target_va": "0x004D7D70",
+        "this_adjustment": "dword ptr [esp + 4], 0xffff"
+      }
+    ]
+  },
+  "method_identity_proof": {
+    "required_method_count": 9,
+    "known_form_anchor": "0x004B8C80",
+    "all_required_methods_present": true
+  },
+  "known_form_method_anchors": [
+    {
+      "method": "tmrIniSorteio_Timer",
+      "target_va": "0x004B8C80",
+      "thunk_va": "0x00417B65",
+      "this_adjustment": "dword ptr [esp + 4], 0xff",
+      "evidence": "Me+0x70 is appended after UPDATE Rodadas SET Fl_Interrompida = -1 WHERE ID_Rodada ="
+    },
+    {
+      "method": "cmdProgramacao_UnknownEvent_9",
+      "target_va": "0x004B3B00",
+      "thunk_va": "0x00417B0A",
+      "this_adjustment": "dword ptr [esp + 4], 0xcb",
+      "evidence": "Me+0x70 is loaded in a procedure that also sets an ADO parameter name to ID_Rodada"
+    }
+  ],
+  "field_mapping": {
+    "offset": "0x70",
+    "name_candidate": "ID_Rodada",
+    "status": "CANDIDATE_ONLY",
+    "basis": "Two known frmSorteioRandomico methods use Me+0x70 in ID_Rodada-related SQL/ADO context. However their this-adjustments differ from the nine Execute-builder methods; the shared thunk-table membership does not prove identical adjusted Me bases. Do not promote the member name to confirmed for the nine builders until the object/subobject layout is resolved."
+  },
+  "adjustment_comparison": {
+    "execute_builder_adjustments": [
+      "dword ptr [esp + 4], 0xffff"
+    ],
+    "known_form_anchor_adjustments": [
+      "dword ptr [esp + 4], 0xcb",
+      "dword ptr [esp + 4], 0xff"
+    ],
+    "same_adjustment_as_form_anchor": false
+  },
+  "counts": {
+    "execute_calls": 10,
+    "unique_execute_builder_methods": 9,
+    "same_thunk_table_methods": 9,
+    "known_form_anchor_methods": 2
+  },
+  "calls": [
+    {
+      "execute_call_va": "0x004C2E63",
+      "procedure": "Proc_15_27_4C1B80",
+      "method_entry_target_va": "0x004C1B80",
+      "shared_thunk_va": "0x00417BE7",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004C44A9",
+      "procedure": "Proc_15_28_4C31C0",
+      "method_entry_target_va": "0x004C31C0",
+      "shared_thunk_va": "0x00417BF4",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004C5AE9",
+      "procedure": "Proc_15_29_4C4800",
+      "method_entry_target_va": "0x004C4800",
+      "shared_thunk_va": "0x00417C01",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004C7123",
+      "procedure": "Proc_15_30_4C5E40",
+      "method_entry_target_va": "0x004C5E40",
+      "shared_thunk_va": "0x00417C0E",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004C88BA",
+      "procedure": "Proc_15_31_4C7480",
+      "method_entry_target_va": "0x004C7480",
+      "shared_thunk_va": "0x00417C1B",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CA04A",
+      "procedure": "Proc_15_32_4C8C10",
+      "method_entry_target_va": "0x004C8C10",
+      "shared_thunk_va": "0x00417C28",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CB7DA",
+      "procedure": "Proc_15_33_4CA3A0",
+      "method_entry_target_va": "0x004CA3A0",
+      "shared_thunk_va": "0x00417C35",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CCF6A",
+      "procedure": "Proc_15_34_4CBB30",
+      "method_entry_target_va": "0x004CBB30",
+      "shared_thunk_va": "0x00417C42",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CD6B6",
+      "procedure": "Proc_15_35_4CD2C0",
+      "method_entry_target_va": "0x004CD2C0",
+      "shared_thunk_va": "0x00417C4F",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CD858",
+      "procedure": "Proc_15_35_4CD2C0",
+      "method_entry_target_va": "0x004CD2C0",
+      "shared_thunk_va": "0x00417C4F",
+      "this_adjustment": "dword ptr [esp + 4], 0xffff",
+      "field_offset": "0x70",
+      "semantic_field_name_candidate": "ID_Rodada"
+    }
+  ],
+  "limitations": [
+    "The shared thunk-table association is static native evidence, but different this-adjustments may indicate different interface subobjects or object bases.",
+    "The ID_Rodada field mapping remains a semantic candidate; the original VB6 field declaration and adjusted object layout are not yet recovered.",
+    "No runtime instance pointer or live VB6 activation was observed."
+  ]
+}

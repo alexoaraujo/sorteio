@@ -130,18 +130,22 @@ on:
       - 'tools/vb6_global_bstr_commandtext_writer_audit.py'
       - 'tools/vb6_me_field70_commandtext_audit.py'
       - 'tools/vb6_variant_concat_commandtext_audit.py'
+      - 'tools/vb6_frmsorteiorandomico_field70_identity_audit.py'
+      - 'reconstruction/sorteio_vb6/frmSorteioRandomico.frm'
       - 'tools/tests/test_vb6_connection15_execute_sql_fragment_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_argument_proof_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_commandtext_defuse_audit.py'
       - 'tools/tests/test_vb6_global_bstr_commandtext_writer_audit.py'
       - 'tools/tests/test_vb6_me_field70_commandtext_audit.py'
       - 'tools/tests/test_vb6_variant_concat_commandtext_audit.py'
+      - 'tools/tests/test_vb6_frmsorteiorandomico_field70_identity_audit.py'
       - 'docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md'
       - 'docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md'
       - 'docs/audits/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.md'
       - 'docs/audits/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.md'
       - 'docs/audits/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.md'
       - 'docs/audits/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.md'
+      - 'docs/audits/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.json'
@@ -149,11 +153,13 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2357,6 +2363,31 @@ jobs:
           assert r["chain"]["variant_to_bstr_helper"] == "__vbaStrVarMove", r
           assert r["chain"]["global_bstr_slot"] == "0x004DC094", r
           print("AUD-958: two Variant concatenations feed the 0047CC08 global CommandText BSTR.")
+          PY
+
+      - name: Run AUD-959 form thunk and field identity tests
+        run: python -m unittest tools.tests.test_vb6_frmsorteiorandomico_field70_identity_audit -v
+
+      - name: Generate and verify AUD-959 shared thunk field-identity boundary
+        run: |
+          set -euo pipefail
+          python tools/vb6_frmsorteiorandomico_field70_identity_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --form reconstruction/sorteio_vb6/frmSorteioRandomico.frm \
+            --field70 decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json \
+            --xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.csv \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "THUNK_TABLE_MEMBERSHIP_CONFIRMED_FIELD_IDENTITY_REMAINS_CANDIDATE", r
+          assert r["thunk_table"]["entry_count"] == 49, r
+          assert r["counts"]["unique_execute_builder_methods"] == 9, r
+          assert r["counts"]["known_form_anchor_methods"] == 2, r
+          assert r["field_mapping"]["status"] == "CANDIDATE_ONLY", r
+          assert r["adjustment_comparison"]["same_adjustment_as_form_anchor"] is False, r
+          print("AUD-959: shared thunk membership confirmed; field name remains candidate due this-adjustment mismatch.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
