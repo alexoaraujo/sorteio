@@ -9,7 +9,7 @@ Entrada: AUD-986 e AUD-984.
 
 A varredura de toda a secao PE .text nao encontrou nenhuma instrucao E8 rel32 cujo destino seja o adjustor prefix, o dispatch entry ou o corpo de qualquer um dos oito builders Rodadas. Resultado: zero referencias diretas para os oito procedimentos.
 
-Isso e coerente com os dois caminhos ativos identificados em AUD-989: Proc_15_29 e Proc_15_33 sao chamados por dispatch indireto de vtable (AUD-990), nao por call rel32. Os seis outros builders nao possuem caller nomeado na listagem BAS, nao apresentam referencia nos offsets indiretos previstos (AUD-990) e nao receberam referencia call rel32 para os seus entrypoints nesta varredura.
+Isso e coerente com os dois caminhos ativos identificados em AUD-989: Proc_15_29 e Proc_15_33 sao chamados por dispatch indireto de vtable (AUD-990), nao por call rel32. Os seis outros builders nao possuem caller nomeado na listagem BAS e nao receberam referencia call rel32 para os seus entrypoints nesta varredura. Seus offsets de dispatch indireto permanecem desconhecidos apos a correcao AUD-990; portanto, nao foram excluidos do caminho de chamada indireta.
 
 ## 2. Escopo exato
 
@@ -37,7 +37,7 @@ Cada candidato e redecodificado com Capstone. O scan e restrito a .text e a cham
 
 - AUD-984 identifica callers nomeados no BAS somente para Proc_15_29 e Proc_15_33.
 - AUD-989 mostra que Proc_15_24 escolhe esses dois helpers por TipoRodada.
-- AUD-990 encontra duas chamadas indiretas para cada um desses dois helpers nos offsets 0x784 e 0x794.
+- AUD-990 encontra duas chamadas indiretas para cada um desses dois helpers nos offsets observados 0x784 e 0x794. Os slots dos outros seis metodos nao foram mapeados.
 - AUD-992 nao encontra call rel32 para nenhum dos oito corpos, prefixos ou dispatch entries.
 
 A conclusao e que os callsites estaticos conhecidos para os dois builders selecionados sao dispatch indireto. Para os outros seis, a combinacao de ausencia de caller nomeado, ausencia nos slots indiretos previstos e ausencia de call rel32 e evidencia de que nao ha chamada estatica identificada no executavel examinado.

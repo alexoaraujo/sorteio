@@ -832,3 +832,8 @@ AUD-991 fecha oito strings simbolicas UPDATE Rodadas, quatro com sete campos e q
 ## AUD-992 - ausencia de call rel32 aos builders (2027-01-02)
 
 AUD-992 nao encontrou E8 rel32 para prefixos, dispatch entries ou corpos dos oito builders. Isso reforca que os dois caminhos conhecidos sao dispatch indireto; nao prova inalcancabilidade dos outros seis, pois outros mecanismos de chamada nao estao excluidos.
+
+
+## Correcao AUD-990 (2027-01-02)
+
+A relacao aritmetica entre indices da tabela AUD-986 e offsets 0x784/0x794 de Proc_15_24 nao e um crosswalk valido. Somente os dois offsets observados estao ancorados; os outros seis slots sao desconhecidos. Nao classificar os seis builders como sem referencias ou inalcancaveis. Ver a versao corrigida de AUD-990 e a qualificacao em AUD-992.

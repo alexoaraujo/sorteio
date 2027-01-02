@@ -2653,10 +2653,11 @@ jobs:
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-990-RODADAS-BUILDER-VTABLE-SLOT-SCAN.json" <<'PY'
           import json, pathlib, sys
           r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-          assert r["status"] == "EIGHT_BUILDER_SLOT_REFERENCE_SCAN_COMPLETE", r
-          assert r["counts"] == {"registered_builders":8,"native_indirect_call_refs":4,"native_indirect_jump_refs":0,"builders_with_native_indirect_call_refs":2,"builders_without_native_indirect_call_refs":6}, r
-          assert [x["procedure"] for x in r["methods"] if x["native_indirect_call_count"]] == ["Proc_15_29_4C4800","Proc_15_33_4CA3A0"], r
-          print("AUD-990: eight builder slot references scanned.")
+          assert r["status"] == "TWO_OBSERVED_DISPATCH_SLOTS_RECONCILED_SIX_UNMAPPED", r
+          assert r["counts"] == {"registered_builders":8,"observed_dispatch_slots":2,"native_indirect_call_refs_at_observed_slots":4,"native_indirect_jump_refs_at_observed_slots":0,"builders_with_observed_dispatch_calls":2,"builders_with_unmapped_dispatch_slots":6}, r
+          assert [x["procedure"] for x in r["methods"] if x["dispatch_slot_status"] == "OBSERVED_ANCHORED"] == ["Proc_15_29_4C4800","Proc_15_33_4CA3A0"], r
+          assert all(x["dispatch_slot_status"] == "NOT_MAPPED_BY_EVIDENCE" and x["native_indirect_call_count"] is None for x in r["methods"] if x["dispatch_slot_status"] != "OBSERVED_ANCHORED"), r
+          print("AUD-990: two anchored dispatch slots scanned; six slots remain unmapped.")
           PY
 
       - name: Run AUD-991 all eight Rodadas symbolic SQL tests

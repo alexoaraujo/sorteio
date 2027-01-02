@@ -1,43 +1,46 @@
 {
-  "format": "AUD-990-rodadas-builder-vtable-slot-reference-scan-v1",
-  "status": "EIGHT_BUILDER_SLOT_REFERENCE_SCAN_COMPLETE",
+  "format": "AUD-990-rodadas-builder-vtable-slot-scan-corrected-v2",
+  "status": "TWO_OBSERVED_DISPATCH_SLOTS_RECONCILED_SIX_UNMAPPED",
   "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
   "text_section": {
     "va": "0x00401000",
     "raw_size": 897024
   },
-  "offset_mapping": {
-    "formula": "0x700 + 4 * method_table_index",
-    "base": "0x700",
-    "anchors": [
-      {
-        "method_table_index": 33,
-        "observed_vtable_byte_offset": "0x784"
-      },
-      {
-        "method_table_index": 37,
-        "observed_vtable_byte_offset": "0x794"
-      }
-    ],
-    "confidence": "inferred from two independently observed call offsets; predicted offsets for other six are not independently anchored"
+  "method_table": {
+    "va": "0x00415D00",
+    "entries": 53,
+    "meaning": "separate public method-pointer table; its indices do not imply offsets in the runtime object vtable used by Proc_15_24"
   },
+  "observed_dispatch_slots": [
+    {
+      "method_table_index": 33,
+      "procedure": "Proc_15_29_4C4800",
+      "object_vtable_byte_offset": "0x784"
+    },
+    {
+      "method_table_index": 37,
+      "procedure": "Proc_15_33_4CA3A0",
+      "object_vtable_byte_offset": "0x794"
+    }
+  ],
   "counts": {
     "registered_builders": 8,
-    "native_indirect_call_refs": 4,
-    "native_indirect_jump_refs": 0,
-    "builders_with_native_indirect_call_refs": 2,
-    "builders_without_native_indirect_call_refs": 6
+    "observed_dispatch_slots": 2,
+    "native_indirect_call_refs_at_observed_slots": 4,
+    "native_indirect_jump_refs_at_observed_slots": 0,
+    "builders_with_observed_dispatch_calls": 2,
+    "builders_with_unmapped_dispatch_slots": 6
   },
   "methods": [
     {
       "procedure": "Proc_15_27_4C1B80",
       "method_table_index": 31,
       "method_table_entry_va": "0x00415D7C",
-      "predicted_internal_vtable_byte_offset": "0x77C",
-      "offset_mapping": "inferred base 0x700 + 4*method_table_index; anchored by indices 33 and 37",
+      "observed_internal_dispatch_offset": null,
+      "dispatch_slot_status": "NOT_MAPPED_BY_EVIDENCE",
       "native_indirect_refs": [],
-      "native_indirect_call_count": 0,
-      "native_indirect_jump_count": 0,
+      "native_indirect_call_count": null,
+      "native_indirect_jump_count": null,
       "direct_named_callers": [],
       "named_callsite_line_count": 0
     },
@@ -45,11 +48,11 @@
       "procedure": "Proc_15_28_4C31C0",
       "method_table_index": 32,
       "method_table_entry_va": "0x00415D80",
-      "predicted_internal_vtable_byte_offset": "0x780",
-      "offset_mapping": "inferred base 0x700 + 4*method_table_index; anchored by indices 33 and 37",
+      "observed_internal_dispatch_offset": null,
+      "dispatch_slot_status": "NOT_MAPPED_BY_EVIDENCE",
       "native_indirect_refs": [],
-      "native_indirect_call_count": 0,
-      "native_indirect_jump_count": 0,
+      "native_indirect_call_count": null,
+      "native_indirect_jump_count": null,
       "direct_named_callers": [],
       "named_callsite_line_count": 0
     },
@@ -57,8 +60,8 @@
       "procedure": "Proc_15_29_4C4800",
       "method_table_index": 33,
       "method_table_entry_va": "0x00415D84",
-      "predicted_internal_vtable_byte_offset": "0x784",
-      "offset_mapping": "inferred base 0x700 + 4*method_table_index; anchored by indices 33 and 37",
+      "observed_internal_dispatch_offset": "0x784",
+      "dispatch_slot_status": "OBSERVED_ANCHORED",
       "native_indirect_refs": [
         {
           "va": "0x004C130A",
@@ -84,11 +87,11 @@
       "procedure": "Proc_15_30_4C5E40",
       "method_table_index": 34,
       "method_table_entry_va": "0x00415D88",
-      "predicted_internal_vtable_byte_offset": "0x788",
-      "offset_mapping": "inferred base 0x700 + 4*method_table_index; anchored by indices 33 and 37",
+      "observed_internal_dispatch_offset": null,
+      "dispatch_slot_status": "NOT_MAPPED_BY_EVIDENCE",
       "native_indirect_refs": [],
-      "native_indirect_call_count": 0,
-      "native_indirect_jump_count": 0,
+      "native_indirect_call_count": null,
+      "native_indirect_jump_count": null,
       "direct_named_callers": [],
       "named_callsite_line_count": 0
     },
@@ -96,11 +99,11 @@
       "procedure": "Proc_15_31_4C7480",
       "method_table_index": 35,
       "method_table_entry_va": "0x00415D8C",
-      "predicted_internal_vtable_byte_offset": "0x78C",
-      "offset_mapping": "inferred base 0x700 + 4*method_table_index; anchored by indices 33 and 37",
+      "observed_internal_dispatch_offset": null,
+      "dispatch_slot_status": "NOT_MAPPED_BY_EVIDENCE",
       "native_indirect_refs": [],
-      "native_indirect_call_count": 0,
-      "native_indirect_jump_count": 0,
+      "native_indirect_call_count": null,
+      "native_indirect_jump_count": null,
       "direct_named_callers": [],
       "named_callsite_line_count": 0
     },
@@ -108,11 +111,11 @@
       "procedure": "Proc_15_32_4C8C10",
       "method_table_index": 36,
       "method_table_entry_va": "0x00415D90",
-      "predicted_internal_vtable_byte_offset": "0x790",
-      "offset_mapping": "inferred base 0x700 + 4*method_table_index; anchored by indices 33 and 37",
+      "observed_internal_dispatch_offset": null,
+      "dispatch_slot_status": "NOT_MAPPED_BY_EVIDENCE",
       "native_indirect_refs": [],
-      "native_indirect_call_count": 0,
-      "native_indirect_jump_count": 0,
+      "native_indirect_call_count": null,
+      "native_indirect_jump_count": null,
       "direct_named_callers": [],
       "named_callsite_line_count": 0
     },
@@ -120,8 +123,8 @@
       "procedure": "Proc_15_33_4CA3A0",
       "method_table_index": 37,
       "method_table_entry_va": "0x00415D94",
-      "predicted_internal_vtable_byte_offset": "0x794",
-      "offset_mapping": "inferred base 0x700 + 4*method_table_index; anchored by indices 33 and 37",
+      "observed_internal_dispatch_offset": "0x794",
+      "dispatch_slot_status": "OBSERVED_ANCHORED",
       "native_indirect_refs": [
         {
           "va": "0x004C136F",
@@ -147,19 +150,20 @@
       "procedure": "Proc_15_34_4CBB30",
       "method_table_index": 38,
       "method_table_entry_va": "0x00415D98",
-      "predicted_internal_vtable_byte_offset": "0x798",
-      "offset_mapping": "inferred base 0x700 + 4*method_table_index; anchored by indices 33 and 37",
+      "observed_internal_dispatch_offset": null,
+      "dispatch_slot_status": "NOT_MAPPED_BY_EVIDENCE",
       "native_indirect_refs": [],
-      "native_indirect_call_count": 0,
-      "native_indirect_jump_count": 0,
+      "native_indirect_call_count": null,
+      "native_indirect_jump_count": null,
       "direct_named_callers": [],
       "named_callsite_line_count": 0
     }
   ],
   "limitations": [
-    "The predicted offsets for the six uncalled methods depend on the inferred linear mapping anchored by the two observed calls at indices 33 and 37.",
-    "Absence of an indirect call instruction at a predicted slot is not proof of runtime unreachability; dynamic dispatch, aliases or other call mechanisms may exist.",
-    "Direct named BAS caller inventory is used as a separate corroborating layer.",
+    "Only the two object-vtable byte offsets explicitly observed in Proc_15_24 are scanned and anchored: 0x784 for method index 33 and 0x794 for method index 37.",
+    "AUD-986 method-pointer table indices 31..38 belong to a separate table at 0x00415D00. The numerical coincidence of indices 33/37 with offsets 0x784/0x794 is not a valid mapping for the other six methods.",
+    "The six remaining methods have unknown object-vtable offsets and are not classified as having zero references.",
+    "The two observed offsets have two indirect callsites each, all owned by Proc_15_24.",
     "No application code or database was executed."
   ]
 }

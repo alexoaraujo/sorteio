@@ -203,3 +203,8 @@ As oito expressoes SQL simbolicas foram cruzadas entre os templates nativos AUD-
 ## AUD-992 - chamadas diretas aos builders Rodadas (2027-01-02)
 
 A varredura E8 rel32 nao encontrou chamadas diretas aos oito prefixos, dispatch entries ou corpos dos builders. Os dois metodos selecionados pelo Proc_15_24 sao chamados indiretamente via vtable (AUD-989/AUD-990). A ausencia de E8 nao exclui outros mecanismos dinamicos. Ver AUD-992.
+
+
+## Correcao AUD-990 (2027-01-02)
+
+A relacao aritmetica entre indices da tabela AUD-986 e offsets 0x784/0x794 de Proc_15_24 nao e um crosswalk valido. Somente os dois offsets observados estao ancorados; os outros seis slots sao desconhecidos. Nao classificar os seis builders como sem referencias ou inalcancaveis. Ver a versao corrigida de AUD-990 e a qualificacao em AUD-992.

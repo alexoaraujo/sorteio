@@ -1,9 +1,9 @@
-﻿procedure,method_table_index,method_table_entry_va,predicted_internal_vtable_byte_offset,native_indirect_call_count,native_indirect_jump_count,direct_named_callers,named_callsite_line_count,native_indirect_refs
-Proc_15_27_4C1B80,31,0x00415D7C,0x77C,0,0,,0,[]
-Proc_15_28_4C31C0,32,0x00415D80,0x780,0,0,,0,[]
-Proc_15_29_4C4800,33,0x00415D84,0x784,2,0,Proc_15_24_4C1220,2,"[{""kind"": ""call"", ""operand"": ""dword ptr [edx + 0x784]"", ""owner_procedure"": ""Proc_15_24_4C1220"", ""va"": ""0x004C130A""}, {""kind"": ""call"", ""operand"": ""dword ptr [edx + 0x784]"", ""owner_procedure"": ""Proc_15_24_4C1220"", ""va"": ""0x004C1322""}]"
-Proc_15_30_4C5E40,34,0x00415D88,0x788,0,0,,0,[]
-Proc_15_31_4C7480,35,0x00415D8C,0x78C,0,0,,0,[]
-Proc_15_32_4C8C10,36,0x00415D90,0x790,0,0,,0,[]
-Proc_15_33_4CA3A0,37,0x00415D94,0x794,2,0,Proc_15_24_4C1220,2,"[{""kind"": ""call"", ""operand"": ""dword ptr [eax + 0x794]"", ""owner_procedure"": ""Proc_15_24_4C1220"", ""va"": ""0x004C136F""}, {""kind"": ""call"", ""operand"": ""dword ptr [eax + 0x794]"", ""owner_procedure"": ""Proc_15_24_4C1220"", ""va"": ""0x004C1387""}]"
-Proc_15_34_4CBB30,38,0x00415D98,0x798,0,0,,0,[]
+﻿procedure,method_table_index,method_table_entry_va,observed_internal_dispatch_offset,dispatch_slot_status,native_indirect_call_count,native_indirect_jump_count,direct_named_callers,named_callsite_line_count,native_indirect_refs
+Proc_15_27_4C1B80,31,0x00415D7C,,NOT_MAPPED_BY_EVIDENCE,,,,0,[]
+Proc_15_28_4C31C0,32,0x00415D80,,NOT_MAPPED_BY_EVIDENCE,,,,0,[]
+Proc_15_29_4C4800,33,0x00415D84,0x784,OBSERVED_ANCHORED,2,0,Proc_15_24_4C1220,2,"[{""kind"": ""call"", ""operand"": ""dword ptr [edx + 0x784]"", ""owner_procedure"": ""Proc_15_24_4C1220"", ""va"": ""0x004C130A""}, {""kind"": ""call"", ""operand"": ""dword ptr [edx + 0x784]"", ""owner_procedure"": ""Proc_15_24_4C1220"", ""va"": ""0x004C1322""}]"
+Proc_15_30_4C5E40,34,0x00415D88,,NOT_MAPPED_BY_EVIDENCE,,,,0,[]
+Proc_15_31_4C7480,35,0x00415D8C,,NOT_MAPPED_BY_EVIDENCE,,,,0,[]
+Proc_15_32_4C8C10,36,0x00415D90,,NOT_MAPPED_BY_EVIDENCE,,,,0,[]
+Proc_15_33_4CA3A0,37,0x00415D94,0x794,OBSERVED_ANCHORED,2,0,Proc_15_24_4C1220,2,"[{""kind"": ""call"", ""operand"": ""dword ptr [eax + 0x794]"", ""owner_procedure"": ""Proc_15_24_4C1220"", ""va"": ""0x004C136F""}, {""kind"": ""call"", ""operand"": ""dword ptr [eax + 0x794]"", ""owner_procedure"": ""Proc_15_24_4C1220"", ""va"": ""0x004C1387""}]"
+Proc_15_34_4CBB30,38,0x00415D98,,NOT_MAPPED_BY_EVIDENCE,,,,0,[]
