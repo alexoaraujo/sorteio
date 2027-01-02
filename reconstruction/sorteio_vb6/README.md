@@ -187,3 +187,7 @@ As formulas dos dois helpers ativos foram ligadas aos templates SQL e a serializ
 ## AUD-988 - formulas dos oito builders Rodadas (2027-01-02)
 
 A prova foi estendida aos oito builders registrados na tabela de ponteiros de metodo: 56 coeficientes FMUL, 40 conversoes Currency->BSTR, oito acumuladores Currency e pisos de Vl_Bingo/Vl_Linha nos quatro caminhos garantidos. Somente Proc_15_29 e Proc_15_33 possuem chamadas diretas nomeadas no dispatcher BAS. Consulte AUD-988 para a matriz completa das variantes e os limites da prova.
+
+## AUD-989 - selecao do builder por TipoRodada (2027-01-02)
+
+O campo TipoRodada em Me+0x78 seleciona o builder financeiro: valor 2 usa CalcValoresPadraoSemIR; valores 3 e 4 usam CalcValoresPremioGarantidoSemIR. O helper de rotulos confirma 0=Teste, 1=Especial, 2=Padrao, 3=Premio Garantido e 4=Especial (Premio Garantido). A listagem BAS perdeu os immediates 2/4; para o dispatch, usar o PE nativo. Ver AUD-989.

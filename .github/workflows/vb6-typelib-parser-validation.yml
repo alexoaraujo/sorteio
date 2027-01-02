@@ -195,6 +195,12 @@ on:
       - 'docs/audits/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS-20270102.csv'
+      - 'tools/vb6_tiporodada_dispatch_audit.py'
+      - 'tools/tests/test_vb6_tiporodada_dispatch_audit.py'
+      - 'docs/audits/AUD-989-TIPORODADA-FORMULA-DISPATCH-20270102.md'
+      - 'reconstruction/frmSorteioRandomico-state-map.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-989-TIPORODADA-FORMULA-DISPATCH-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-989-TIPORODADA-FORMULA-DISPATCH-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2590,6 +2596,29 @@ jobs:
           assert r["status"] == "ALL_EIGHT_RODADAS_BUILDER_FORMULAS_RECONCILED", r
           assert r["counts"] == {"registered_builders":8,"native_fmul_coefficients":56,"currency_accumulators":8,"guaranteed_path_floor_pairs":8,"direct_named_callers":4,"method_table_slots":8,"currency_bstr_conversions":40}, r
           print("AUD-988: all eight Rodadas builder formula variants verified.")
+          PY
+
+      - name: Run AUD-989 TipoRodada dispatch tests
+        run: python -m unittest tools.tests.test_vb6_tiporodada_dispatch_audit -v
+
+      - name: Generate and verify AUD-989 TipoRodada formula dispatch
+        run: |
+          set -euo pipefail
+          python tools/vb6_tiporodada_dispatch_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --source Sorteio/decompile/Sorteio.bas \
+            --method-table decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.json \
+            --templates decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-989-TIPORODADA-FORMULA-DISPATCH.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-989-TIPORODADA-FORMULA-DISPATCH.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-989-TIPORODADA-FORMULA-DISPATCH.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "TIPORODADA_DISPATCH_TO_TWO_FORMULA_BUILDERS_CONFIRMED", r
+          assert [x["label"] for x in r["selector"]["numeric_labels"]] == ["Teste","Especial","Padr?o","Pr?mio Garantido","Especial (Pr?mio Garantido)"], r
+          assert r["method_table_crosswalk"][0]["method_pointer_table_index"] == 33, r
+          assert r["method_table_crosswalk"][1]["method_pointer_table_index"] == 37, r
+          print("AUD-989: TipoRodada dispatch and numeric labels verified.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

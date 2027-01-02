@@ -1,0 +1,137 @@
+{
+  "format": "AUD-989-tiporodada-formula-dispatch-v1",
+  "status": "TIPORODADA_DISPATCH_TO_TWO_FORMULA_BUILDERS_CONFIRMED",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "selector": {
+    "member": "TipoRodada",
+    "form_offset": "0x78",
+    "field_identity_source": "AUD-929",
+    "numeric_labels": [
+      {
+        "value": 0,
+        "table_entry_va": "0x0048763A",
+        "target_va": "0x0048734E",
+        "string_va": "0x0041BF38",
+        "label": "Teste"
+      },
+      {
+        "value": 1,
+        "table_entry_va": "0x0048763E",
+        "target_va": "0x00487365",
+        "string_va": "0x0041BF48",
+        "label": "Especial"
+      },
+      {
+        "value": 2,
+        "table_entry_va": "0x00487642",
+        "target_va": "0x0048737C",
+        "string_va": "0x0041BF60",
+        "label": "Padr\u00e3o"
+      },
+      {
+        "value": 3,
+        "table_entry_va": "0x00487646",
+        "target_va": "0x00487393",
+        "string_va": "0x0041BF74",
+        "label": "Pr\u00eamio Garantido"
+      },
+      {
+        "value": 4,
+        "table_entry_va": "0x0048764A",
+        "target_va": "0x004873AA",
+        "string_va": "0x0041BF9C",
+        "label": "Especial (Pr\u00eamio Garantido)"
+      }
+    ]
+  },
+  "dispatch_rules": [
+    {
+      "condition": "TipoRodada == 2",
+      "label": "Padr\u00e3o",
+      "procedure": "Proc_15_29_4C4800",
+      "formula_family": "CalcValoresPadraoSemIR",
+      "vtable_byte_offset": "0x784",
+      "callsite_vas": [
+        "0x004C130A",
+        "0x004C1322"
+      ]
+    },
+    {
+      "condition": "3 <= TipoRodada <= 4",
+      "labels": [
+        "Pr\u00eamio Garantido",
+        "Especial (Pr\u00eamio Garantido)"
+      ],
+      "procedure": "Proc_15_33_4CA3A0",
+      "formula_family": "CalcValoresPremioGarantidoSemIR",
+      "vtable_byte_offset": "0x794",
+      "callsite_vas": [
+        "0x004C136F",
+        "0x004C1387"
+      ]
+    },
+    {
+      "condition": "TipoRodada < 2 OR TipoRodada > 4",
+      "result": "no formula builder call in Proc_15_24"
+    }
+  ],
+  "native_branch_checks": [
+    {
+      "va": "0x004C1293",
+      "instruction": "cmp [ebp-0xF4], 2"
+    },
+    {
+      "va": "0x004C129A",
+      "instruction": "je 0x004C12C6"
+    },
+    {
+      "va": "0x004C129C",
+      "instruction": "cmp [ebp-0xF4], 2"
+    },
+    {
+      "va": "0x004C12A3",
+      "instruction": "jle 0x004C138D"
+    },
+    {
+      "va": "0x004C12A9",
+      "instruction": "cmp [ebp-0xF4], 4"
+    },
+    {
+      "va": "0x004C12B0",
+      "instruction": "jle 0x004C132A"
+    }
+  ],
+  "method_table_crosswalk": [
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "method_pointer_table_index": 33,
+      "method_pointer_table_entry_va": "0x00415D84",
+      "proc15_24_internal_vtable_byte_offset": "0x784",
+      "direct_named_callsite_count": 2
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "method_pointer_table_index": 37,
+      "method_pointer_table_entry_va": "0x00415D94",
+      "proc15_24_internal_vtable_byte_offset": "0x794",
+      "direct_named_callsite_count": 2
+    }
+  ],
+  "decompiler_mismatch": {
+    "proc15_24_source_conditions": [
+      "loc_004C129A: If var_D8 = 0 Then GoTo loc_004C12C6",
+      "loc_004C12A3: If var_D8 <= 0 Then GoTo loc_004C138D",
+      "loc_004C12B0: If var_D8 <= 0 Then GoTo loc_004C132A"
+    ],
+    "proc5_2_source_guard": "If Me > 0 Then GoTo loc_004873BF",
+    "native_proc5_2_guard": "cmp [ebp-0xE8], 4; ja 0x004873BF",
+    "assessment": "The decompiled BAS loses the native immediates 2/4 in Proc_15_24 and 4 in Proc_5_2. Use native comparisons for numeric dispatch semantics."
+  },
+  "notes": [
+    "Proc_15_24 has two callsites per selected formula helper because a secondary 0x8003 test selects between duplicate calls to the same vtable byte offset; it does not select a different formula builder.",
+    "The internal vtable byte offsets 0x784/0x794 are distinct from the separate AUD-986 method-pointer-table indices 33/37. The crosswalk is by procedure identity, not arithmetic equivalence.",
+    "TipoRodada is distinct from StatusRodada: Me+0x78 is TipoRodada (AUD-929), while Me+0x7C is StatusRodada (AUD-946).",
+    "The six other formula builders remain registered in the method-pointer table, but this dispatcher has direct calls only to Proc_15_29 and Proc_15_33.",
+    "No SQL was executed and no database was connected."
+  ]
+}

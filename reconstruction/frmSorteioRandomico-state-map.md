@@ -7,6 +7,8 @@ Este documento centraliza somente os membros de instancia cujo nome foi correlac
 | `+0x60` | `Id_Programacao` | Estado de programacao da rodada | AUD-328 / AUD-330 |
 | `+0x66` | `Cd_Rodada` | Codigo da rodada | AUD-330 |
 | `+0x70` | `ID_Rodada` | Endereco passado ao binder `sp_SORTEIO` como entrada `@Id_Rodada` | AUD-328 / AUD-365 |
+| +0x78 | TipoRodada | Codigo carregado por AtuInfoRodada, exibido em lblTipoRodada e usado para selecionar os builders financeiros (2 = Padrao; 3/4 = Premio Garantido) | AUD-929 / AUD-989 |
+| +0x7C | StatusRodada | Estado/status da rodada armazenado pelo validator e consultado no fluxo de validacao | AUD-909 / AUD-946 |
 | `+0x84` | `matBolasSorteadas` | Membro identificado nos metadados; rotina `SortearTodasBolas` inicializa e embaralha 90 entradas textuais, usando ponteiro de dados em `+0x90`; descriptor/runtime ainda não totalmente tipado | AUD-369 / AUD-370; metadados `004D8585–004D85EB`, inicialização `004BC88B–004BC93E`, embaralhamento `004BC945–004BCB74` |
 | `+0x9C` | `QtBolaSorteada` | Contador de 16 bits incrementado no frame de sorteio; usado para indexar o vetor cujo ponteiro de dados é lido em `+0x90`; zerado em `004BC247` | AUD-369; string nominal no índice `0x26` e descritor de endereço `+0x9C` no índice `0x27` (`004D85F4–004D864B`), incremento/índice `004D082D–004D08A4` |
 | `+0xA0` | `NBolaAtual` | Membro atualizado por `__vbaStrCopy` com o valor obtido da coleção; seu conteúdo é encaminhado ao fluxo visual e convertido no binder para `@BolaSorteada` | AUD-368 / AUD-369; string nominal no índice `0x28` e descritor de endereço `+0xA0` no índice `0x29` (`004D8654–004D86AB`), atribuição `004D08DC–004D08E5`, binder `004D138C–004D13A4` |
@@ -17,6 +19,7 @@ Este documento centraliza somente os membros de instancia cujo nome foi correlac
 
 ## Distincoes importantes
 
+- TipoRodada (+0x78) e StatusRodada (+0x7C) sao membros distintos: o primeiro seleciona o algoritmo de calculo; o segundo representa o estado/resultado da rodada. Nao os trate como sinonimos. AUD-989 confirma o dispatch financeiro por TipoRodada.
 - `NBolaAtual` e o nome do membro de estado VB6; `BolaSorteada` e o nome do parametro ADO/SQL. A relacao observada e de origem do valor, nao identidade de nomes. O valor em `NBolaAtual` e copiado por `__vbaStrCopy`; nao o modele como um campo numerico nativo sem preservar a conversao observada.
 - O binder transforma o conteudo de `NBolaAtual` antes de armazenar o byte em `var_EC`; preserve a sequencia exata de conversoes do callsite e valide seus casos de borda antes de simplificar o tipo na reconstrução.
 - `QtBolaSorteada` e incrementado por leitura-modificacao-escrita de 16 bits em `004D082D–004D0844`. O valor atualizado e usado como indice em `[objeto+0x90]` (`004D085B–004D089E`); o resultado e copiado para `NBolaAtual` (`004D08C0–004D08E5`).

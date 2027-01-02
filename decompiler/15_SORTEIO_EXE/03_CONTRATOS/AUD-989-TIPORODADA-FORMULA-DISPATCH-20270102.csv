@@ -1,0 +1,3 @@
+﻿tipo_rodada_condition,labels,procedure,formula_family,vtable_byte_offset,callsite_vas,method_pointer_table_index
+TipoRodada == 2,Padrão,Proc_15_29_4C4800,CalcValoresPadraoSemIR,0x784,0x004C130A;0x004C1322,33
+3 <= TipoRodada <= 4,Prêmio Garantido;Especial (Prêmio Garantido),Proc_15_33_4CA3A0,CalcValoresPremioGarantidoSemIR,0x794,0x004C136F;0x004C1387,37

@@ -816,3 +816,7 @@ AUD-987 reconcilia templates, formulas Currency, ID_Rodada em Me+0x70, __vbaStrI
 ## AUD-988 - matriz completa dos builders Rodadas (2027-01-02)
 
 AUD-988 mapeia 56 FMUL, 40 conversoes Currency->BSTR, oito CyAdd e oito conjuntos de slots para os oito builders. Os quatro caminhos garantidos aplicam pisos a Vl_Bingo e Vl_Linha; os quatro padrao leem Vl_ArrecRodada/Vl_Acumulado. Todos estao registrados na tabela de ponteiros, mas apenas Proc_15_29 e Proc_15_33 tem chamadas diretas nomeadas identificadas.
+
+## AUD-989 - TipoRodada e dispatch financeiro (2027-01-02)
+
+AUD-989 confirma TipoRodada em Me+0x78, o mapeamento numerico 0..4 e a selecao em Proc_15_24: 2 -> Proc_15_29; 3/4 -> Proc_15_33. A listagem BAS diverge dos immediates nativos e nao deve determinar esses limites. Me+0x7C continua StatusRodada, membro distinto.
