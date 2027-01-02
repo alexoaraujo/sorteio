@@ -40,7 +40,7 @@ def audit(caller:dict,target:dict,aud945:dict,strings:dict,binary_sha256:str)->d
       "messagebox_uses_information_flag":has(target,"004D0416","push 0x40") and has(target,"004D041C","call dword ptr [0x4010f4]"),
       "message_text_matches_binary":strings.get("message")=="Rodada não Iniciada ou Terminada !!!",
       "message_title_matches_binary":strings.get("title")=="INFORMAR BOLA SORTEADA",
-      "return_variant_uses_vt_bool":has(target,"004D0475","[ebp - 0x98], 0xb") and has(target,"004D0488","call dword ptr [0x401028]"),
+      "return_variant_uses_vt_bool":has(target,"004D046A","[ebp - 0x28]") and has(target,"004D0475","[ebp - 0x98], 0xb") and has(target,"004D0488","call dword ptr [0x401028]"),
       "return_variant_copied_to_caller":has(target,"004D0714","[ebp + 0x10]") and has(target,"004D072B","[eax + 0xc], edx"),
       "return_is_hresult_zero_and_ret_0c":has(target,"004D072E","xor eax, eax") and has(target,"004D0740","ret 0xc"),
       "aud945_ado_chain_is_confirmed":aud945.get("status")=="ADO_QUERY_AND_FIELD_CHAIN_CONFIRMED"
