@@ -780,3 +780,11 @@ AUD-959 (2027-01-02): A 49-entry native method-thunk table includes the nine Exe
 AUD-960 (2027-01-02): The 53-entry native method-pointer table at 00415D00 contains all nine Execute-builder methods and two known frmSorteioRandomico methods. The known methods tie Me+0x70 to ID_Rodada; the builder methods are direct-JMP entries in the same table. The field is now confirmed as ID_Rodada for these builders. See docs/audits/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.md.
 
 AUD-963 (2027-01-02) closes the earlier AUD-962 identity gap: descriptor 0041A6EC resolves to CLSID 00000535-0000-0010-8000-00AA006D2EA4 / ADODB.Recordset, with active IID 0000050E-0000-0010-8000-00AA006D2EA4 (Recordset15). The constructed instance at frame slot -0xE4 is the receiver for Recordset15.Open at 004D0108. The 12 native calls in Proc_15_37 are receiver-aware classified: 8 Recordset15, 1 Fields15, 1 Field20, and 2 _ErrObject. See docs/audits/AUD-963-PROC-15-37-RECORDSET-DEFUSE-DSX-RECONCILIATION-20270102.md.
+
+## AUD-981 — candidatos SQL da branch `decompiler` (2027-01-02)
+
+Os scripts versionados `dbo.sp_BolaSorteada`, `dbo.sp_Provaveis` e `dbo.sp_Chat` foram cruzados com os targets/assinaturas DSX. As entradas são compatíveis em 3/3, 2/2 e 1/1, respectivamente; `sp_ProvaveisCartelas_OLD` aponta explicitamente para `dbo.sp_Provaveis`. Os arquivos foram adicionados por upload na branch histórica `decompiler`; a proveniência do export/servidor não foi demonstrada. Correspondência de assinatura não prova execução nem corpo implantado. Ver AUD-981.
+
+## AUD-982 — GanhadoresRodada: vizinhança server-side, não chamada DSX (2027-01-02)
+
+O comando DSX `qryInserirGanhadorRodada` (`0x4E4`) continua sem callsite/binder manual comprovado. Um caminho manual diferente chama `sp_SORTEIO` no binder `0049EF10` a partir de `Proc_15_38_4D0750` (`004D13CF`). O snapshot SQL local candidato `schema_Procedures_dbBingo.sql` contém `sp_SORTEIO` chamando `sp_SORTEIO_Ganhadores`; esta última possui três INSERTs em `GanhadoresRodada`, cada um com cinco colunas incluindo `Vl_Premio` e valores selecionados de `Cartelas`. É uma explicação server-side plausível para o fluxo de ganhadores, não equivalência com o DSX de quatro placeholders. O arquivo local não é rastreado e sua cadeia de custódia/versão implantada não está provada. Nenhum SQL foi executado. Ver AUD-982.
