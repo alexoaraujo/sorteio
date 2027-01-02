@@ -1,0 +1,137 @@
+{
+  "format": "AUD-943-msado15-recordset-typelib-evidence-v1",
+  "source_binary": {
+    "path": "C:\\Program Files (x86)\\Common Files\\System\\ado\\msado15.dll",
+    "size": 1090560,
+    "sha256": "057843d205760d3cb4d2fce367647c3a850ccbf882cb33ecdcbcee5db9e95b62",
+    "machine": "0x014C",
+    "imagebase": "0x10000000",
+    "extraction": "Static MSFT TypeLib extraction with tools/vb6_typelib_inventory.py; no module loading or COM activation.",
+    "inventory_totals": {
+      "typeinfos": 120,
+      "functions": 586,
+      "variables": 422
+    }
+  },
+  "registry_observation": {
+    "key": "HKCR\\CLSID\\{00000535-0000-0010-8000-00AA006D2EA4}",
+    "default_value": "ADODB.Recordset",
+    "ProgID": "ADODB.Recordset.6.0",
+    "VersionIndependentProgID": "ADODB.Recordset",
+    "views": [
+      "default",
+      "32-bit",
+      "64-bit"
+    ],
+    "method": "Read-only winreg query on the connected Windows workstation."
+  },
+  "typeinfos": [
+    {
+      "index": 92,
+      "name": "Recordset",
+      "iid": "00000535-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x00000006",
+      "function_count_declared": 0,
+      "function_count_parsed": 0,
+      "cbSizeVft": 0,
+      "role": "CLSID target; corroborated by HKCR registry mapping"
+    },
+    {
+      "index": 100,
+      "name": "_Recordset_Deprecated",
+      "iid": "00000556-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x000011D0",
+      "function_count_declared": 1,
+      "function_count_parsed": 1,
+      "cbSizeVft": 340,
+      "role": "interface IID referenced by descriptor"
+    },
+    {
+      "index": 103,
+      "name": "Recordset15_Deprecated",
+      "iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x000011D0",
+      "function_count_declared": 60,
+      "function_count_parsed": 60,
+      "cbSizeVft": 272,
+      "role": "interface used by the exact Recordset15 callsite contract",
+      "members": [
+        {
+          "name": "Open",
+          "vtable_offset": "0x00A0",
+          "return_type": "HRESULT",
+          "invkind": "FUNC",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "VARIANT",
+              "flags": [
+                "IN",
+                "OPTIONAL"
+              ]
+            },
+            {
+              "name": "ActiveConnection",
+              "type": "VARIANT",
+              "flags": [
+                "IN",
+                "OPTIONAL"
+              ]
+            },
+            {
+              "name": "CursorType",
+              "type": "enum",
+              "flags": [
+                "IN",
+                "OPTIONAL",
+                "HAS_DEFAULT"
+              ]
+            },
+            {
+              "name": "LockType",
+              "type": "enum",
+              "flags": [
+                "IN",
+                "OPTIONAL",
+                "HAS_DEFAULT"
+              ]
+            },
+            {
+              "name": "Options",
+              "type": "I4",
+              "flags": [
+                "IN",
+                "OPTIONAL",
+                "HAS_DEFAULT"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "descriptor_observation": {
+    "va": "0x0041A6EC",
+    "executable_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "pointer_fields": [
+      {
+        "field_offset": "0x04",
+        "pointer_va": "0x0041A6DC",
+        "target_guid": "00000535-0000-0010-8000-00aa006d2ea4",
+        "role": "Recordset CLSID"
+      },
+      {
+        "field_offset": "0x08",
+        "pointer_va": "0x00419CBC",
+        "target_guid": "00000556-0000-0010-8000-00aa006d2ea4",
+        "role": "_Recordset interface IID"
+      },
+      {
+        "field_offset": "0x0C",
+        "pointer_va": "0x0041A1D0",
+        "target_guid": null,
+        "role": "opaque pointer; not classified"
+      }
+    ]
+  }
+}
