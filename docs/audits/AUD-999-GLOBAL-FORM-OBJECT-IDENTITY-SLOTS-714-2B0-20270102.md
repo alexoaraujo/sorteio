@@ -50,7 +50,7 @@ Assim, a identidade semantica de `+0x714` como `AtuInfoRodada` e forte para o re
 
 ## 4. Slot +0x2B0: Show
 
-Em `Rotinas.Proc_14_13_4ACC40`, a chamada `004ADA39` usa o mesmo receiver derivado de `[004DC0FC]`, apos quatro VARIANTs preparados como `VT_ERROR / DISP_E_PARAMNOTFOUND` nos locais de argumentos opcionais. O pseudocodigo decompilado em `Sorteio/decompile/Sorteio.bas` representa a chamada como:
+Em `Rotinas.Proc_14_13_4ACC40`, a chamada `004ADA39` usa o mesmo receiver derivado de `[004DC0FC]`, apos dois VARIANTs preparados como `VT_ERROR / DISP_E_PARAMNOTFOUND` (quatro DWORDs no total, dois descritores VARIANT) nos locais dos dois argumentos opcionais. O pseudocodigo decompilado em `Sorteio/decompile/Sorteio.bas` representa a chamada como:
 
 `frmSorteioRandomico.Show 4299900, 12`
 
@@ -101,3 +101,4 @@ Esta auditoria nao altera as conclusoes AUD-990/AUD-992 sobre os seis builders s
 Evidencia obtida por leitura estatica do PE e dos listings decompilados versionados. Nenhum executavel, OCX, DLL ou objeto COM foi carregado ou executado. Nenhum banco foi conectado e nenhum SQL foi executado. Nenhum arquivo original de fonte VB6, binario ou artefato nao rastreado foi alterado.
 
 Fontes primarias: `reconstruction/sorteio_vb6/frmConfigGeralRodada.frm` (0047CF35-0047CFB0), `Sorteio/decompile/Sorteio.bas` (004AD973-004ADA39), `reconstruction/sorteio_vb6/frmSorteioRandomico.frm` (004B9212), AUD-243, AUD-257/AUD-258/AUD-259, AUD-894/AUD-895, AUD-921 e AUD-922.
+
