@@ -167,3 +167,5 @@ A concatenação CommandText dos dez builders ligados a `Connection.Execute` foi
 ## AUD-984 — UPDATE Rodadas (2027-01-02)
 
 A análise nativa distinguiu duas famílias de SQL: quatro construtores atualizam sete campos financeiros e quatro atualizam três. Foram confirmadas 40 conversões Currency e 40 normalizações rtcReplace(",", "."). Os nomes e a ordem dos campos e o sufixo ID_Rodada foram recuperados; as expressões de origem dos valores monetários ainda precisam de def-use adicional. Consulte AUD-984 e os artefatos JSON/CSV.
+
+AUD-984 context labels: Proc_15_27..30 use CalcValoresPadraoOLD/ComIR/SemIR/SemIR_ate_26122001; Proc_15_31..34 use CalcValoresPremioGarantido/ComIR/SemIR/SemIR_ate_26122001. These are lexical error-context strings, not independent proof of the calculation formulas.

@@ -796,3 +796,5 @@ O novo audit decodifica dez literais BSTR e valida os `__vbaStrCat` de todos os 
 ## AUD-984 — dois templates UPDATE Rodadas (2027-01-02)
 
 Os oito builders Proc_15_27..Proc_15_34 foram separados por prova nativa em quatro UPDATEs de sete campos (Vl_Linha, Vl_Bingo, Vl_Acumulado, Vl_IR, Vl_Meta, Vl_Clube, Vl_ReceitaBruta) e quatro UPDATEs de três campos (Vl_Linha, Vl_Bingo, Vl_Acumulado). Os 40 valores passam por __vbaStrCy e rtcReplace com literais de vírgula/ponto; os pares Currency EBP-relativos são registrados, mas suas origens de negócio permanecem abertas. Todos terminam com ID_Rodada via Me+0x70. Ver AUD-984.
+
+AUD-984 addendum: a leitura dos blocos de procedimento recupera os oito rótulos lexicais CalcValoresPadraoOLD/ComIR/SemIR e CalcValoresPremioGarantido/ComIR/SemIR, todos em frmSorteioRandomico. AUD-656 já correlacionava Proc_15_29 e Proc_15_33 com ramos distintos de Proc_15_24. Esses nomes são contexto lexical, não prova isolada de fórmula ou regra de negócio.

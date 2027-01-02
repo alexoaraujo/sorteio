@@ -2442,6 +2442,7 @@ jobs:
             --commandtext decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json \
             --writer decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json \
             --field decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json \
+            --source Sorteio/decompile/Sorteio.bas \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS.json" \
             --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS.csv"
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS.json" <<'PY'
@@ -2474,7 +2475,7 @@ jobs:
           import json, pathlib, sys
           r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert r["status"] == "ALL_8_RODADAS_UPDATE_TEMPLATES_RECONCILED", r
-          assert r["counts"] == {"execute_calls":8,"seven_field_updates":4,"three_field_updates":4,"currency_conversions":40,"rtc_replace_calls":40,"sql_template_variants":2}, r
+          assert r["counts"] == {"execute_calls":8,"seven_field_updates":4,"three_field_updates":4,"currency_conversions":40,"rtc_replace_calls":40,"sql_template_variants":2,"context_labels_verified":8}, r
           assert all(x["dynamic_id_field"] == "ID_Rodada" and x["dynamic_id_offset"] == "0x70" for x in r["calls"]), r
           print("AUD-984: eight Rodadas UPDATE builders reconciled into two templates; 40 currency conversions verified.")
           PY
