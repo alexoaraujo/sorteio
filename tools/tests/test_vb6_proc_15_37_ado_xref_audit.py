@@ -33,6 +33,9 @@ class ProcAuditTests(unittest.TestCase):
         self.assertEqual(r["ado_matches"][0]["interface"],"Recordset15")
         self.assertEqual(r["object_identity_assessment"]["candidate"],"ADODB.Recordset")
         self.assertEqual(r["object_identity_assessment"]["confidence"],"strong_candidate_not_confirmed")
+        self.assertEqual(r["shared_descriptor_usage"]["reference_count"],2)
+        self.assertEqual(r["shared_descriptor_usage"]["procedure_count"],1)
+        self.assertEqual(r["shared_descriptor_usage"]["exact_ado_callsite_matches"],1)
 
     def test_rejects_slot_mismatch(self):
         bad=XREF.replace("000000A0","00000044")
