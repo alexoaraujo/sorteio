@@ -115,6 +115,11 @@ on:
       - 'tools/vb6_proc_15_37_ado_xref_audit.py'
       - 'tools/vb6_native_proc_defuse_audit.py'
       - 'tools/vb6_class_descriptor_typelib_audit.py'
+      - 'tools/vb6_recordset_receiver_method_map.py'
+      - 'tools/tests/test_vb6_recordset_receiver_method_map.py'
+      - 'docs/audits/AUD-944-RECORDSET15-METHOD-MAP-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-944-RECORDSET15-METHOD-MAP-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-944-RECORDSET15-METHOD-MAP-20270102.csv'
       - 'tools/tests/test_vb6_class_descriptor_typelib_audit.py'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-943-RECORDSET-CLASS-DESCRIPTOR-TYPELIB-EVIDENCE.json'
       - 'docs/audits/AUD-943-RECORDSET-CLASS-DESCRIPTOR-TYPELIB-20270102.md'
@@ -193,6 +198,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_native_proc_defuse_audit.py
           python -m py_compile tools/vb6_class_descriptor_typelib_audit.py
           python -m py_compile tools/tests/test_vb6_class_descriptor_typelib_audit.py
+          python -m py_compile tools/vb6_recordset_receiver_method_map.py
+          python -m py_compile tools/tests/test_vb6_recordset_receiver_method_map.py
           python -m py_compile tools/vb6_procedure_dossier.py
           python -m py_compile tools/vb6_procedure_decomposition.py
           python -m py_compile tools/vb6_statement_evidence.py
@@ -1866,6 +1873,30 @@ jobs:
           assert report["native_object_chain"]["recordset_open_receiver_frame_slot"] == "-0xe4", report
           assert all(report["checks"].values()), report
           print("AUD-943: 0041A6EC resolves to CLSID ADODB.Recordset; same constructed object is native Recordset15.Open receiver.")
+          PY
+
+      - name: Run focused AUD-944 Recordset15 receiver method-map tests
+        run: python -m unittest tools.tests.test_vb6_recordset_receiver_method_map -v
+
+      - name: Map all eight AUD-944 Recordset15 calls on the constructed object
+        run: |
+          set -euo pipefail
+          python tools/vb6_recordset_receiver_method_map.py \
+            --native-defuse "$RUNNER_TEMP/vb6-native-source-evidence/AUD-942-PROC-15-37-RECEIVER-DEFUSE.json" \
+            --typelib-evidence decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-943-RECORDSET-CLASS-DESCRIPTOR-TYPELIB-EVIDENCE.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-944-RECORDSET15-METHOD-MAP.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-944-RECORDSET15-METHOD-MAP.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-944-RECORDSET15-METHOD-MAP.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "RECORDSET15_METHOD_MAP_COMPLETED", report
+          assert report["constructed_object_call_count"] == 8, report
+          assert report["mapped_call_count"] == 8, report
+          assert report["exact_ado_callsite_xref_count"] == 1, report
+          assert report["method_counts"] == {"ActiveConnection": 2, "CursorLocation": 1, "CursorType": 1, "LockType": 1, "Source": 1, "Open": 1, "Fields": 1}, report
+          assert report["calls_in_execution_order"][5]["call_va"] == "004D0108", report
+          assert report["calls_in_execution_order"][5]["member"] == "Open", report
+          print("AUD-944: eight native receivers mapped to Recordset15 TypeLib members; one exact VA join for Open.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
