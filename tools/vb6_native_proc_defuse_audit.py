@@ -128,6 +128,31 @@ def constructor_chain(rows: list[dict], iat_text: str="") -> dict:
             "instruction_checks":checks,
             "interpretation":"The class descriptor is pushed immediately before the IAT call resolved as __vbaNew. EAX is stored through __vbaObjSet into a temporary, then that object reference is passed to __vbaObjSetAddref with the destination address [EBP-0xE4]. The same frame slot is subsequently loaded as the receiver and pushed as the this argument for the grouped indirect calls."}
 
+def cleanup_chain(rows: list[dict], iat_text: str="") -> dict:
+    by={r["va"]:r for r in rows}
+    expected={
+      0x004D06FE:("lea","ecx, [ebp - 0xe4]"),
+      0x004D0704:("call","dword ptr [0x4013ac]"),
+      0x004D070A:("lea","ecx, [ebp - 0x24]"),
+      0x004D070D:("call","dword ptr [0x4013ac]"),
+    }
+    checks={}
+    for va,(mn,op) in expected.items():
+        row=by.get(va)
+        norm=lambda x:re.sub(r"\\s+","",x.lower())
+        checks[f"{va:08X}"]=bool(row and row["mnemonic"]==mn and norm(row["operands"])==norm(op))
+    freeobj="__vbaFreeObj (IAT evidence)"
+    for r in csv.DictReader(iat_text.splitlines()) if iat_text else []:
+        if (r.get("iat_va") or "").strip().upper()=="004013AC":
+            freeobj=(r.get("import_name") or freeobj).strip()
+    return {"status":"OBJECT_AND_TEMPORARY_CLEANUP_CONFIRMED" if all(checks.values()) else "CLEANUP_CHAIN_INCOMPLETE",
+            "object_frame_slot":"-0xE4","object_cleanup_va":"004D06FE",
+            "object_cleanup_call_va":"004D0704","cleanup_iat":"0x004013AC",
+            "cleanup_import":freeobj,"temporary_frame_slot":"-0x24",
+            "temporary_cleanup_va":"004D070A","temporary_cleanup_call_va":"004D070D",
+            "instruction_checks":checks,
+            "interpretation":"The error/cleanup epilogue explicitly passes the address of [EBP-0xE4] and then [EBP-0x24] to MSVBVM60!__vbaFreeObj, releasing the constructed object local and its temporary reference."}
+
 def audit(disassembly: str, ado_xref_text: str="", iat_text: str="") -> dict:
     rows=parse_disassembly(disassembly)
     calls=[]
@@ -141,6 +166,7 @@ def audit(disassembly: str, ado_xref_text: str="", iat_text: str="") -> dict:
             c.update({"ado_interface":x.get("interface"),"ado_member":x.get("member"),
                       "ado_xref_status":x.get("status")})
     constructor=constructor_chain(rows,iat_text)
+    cleanup=cleanup_chain(rows,iat_text)
     byslot={}
     for c in calls:
         key=c["receiver_frame_slot"] or "unresolved"
@@ -148,12 +174,13 @@ def audit(disassembly: str, ado_xref_text: str="", iat_text: str="") -> dict:
     target=[c for c in calls if c["receiver_frame_slot"]=="-0xe4"]
     target_recordset=[c for c in target if c.get("ado_interface")=="Recordset15" and c.get("ado_member")=="Open"]
     complete=(len(calls)==12 and all(c["status"]=="FRAME_SLOT_CHAIN_RESOLVED" for c in calls)
-              and constructor["status"]=="CONSTRUCTOR_AND_STORE_CHAIN_CONFIRMED")
+              and constructor["status"]=="CONSTRUCTOR_AND_STORE_CHAIN_CONFIRMED"
+              and cleanup["status"]=="OBJECT_AND_TEMPORARY_CLEANUP_CONFIRMED")
     return {"format":"AUD-942-native-proc-receiver-defuse-v1",
       "status":"NATIVE_RECEIVER_FRAME_SLOT_CHAIN_COMPLETED" if complete else "INCOMPLETE_NATIVE_RECEIVER_CHAIN",
-      "procedure":"Proc_15_37_4CFD50","procedure_start_va":"004CFD50","procedure_end_va":"004D06B0",
+      "procedure":"Proc_15_37_4CFD50","procedure_start_va":"004CFD50","procedure_end_va":"004D0740","disassembly_end_va":"004D0743",
       "instruction_count":len(rows),"indirect_vtable_call_count":len(calls),
-      "constructor_chain":constructor,"receiver_frame_slot_distribution":byslot,
+      "constructor_chain":constructor,"object_cleanup":cleanup,"receiver_frame_slot_distribution":byslot,
       "constructed_object_receiver_call_count":len(target),
       "constructed_object_recordset_open_call_count":len(target_recordset),
       "constructed_object_calls":[c for c in calls if c["receiver_frame_slot"]=="-0xe4"],
@@ -165,7 +192,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--binary",type=Path,required=True)
     ap.add_argument("--start-va",default="004CFD50")
-    ap.add_argument("--end-va",default="004D06B0")
+    ap.add_argument("--end-va",default="004D0743")
     ap.add_argument("--ado-xref",type=Path,required=True)
     ap.add_argument("--iat-csv",type=Path,required=True)
     ap.add_argument("--out-json",type=Path,required=True)
@@ -189,7 +216,7 @@ def main():
         for c in report["all_indirect_calls"]: w.writerow({k:c.get(k) for k in fields})
     print(json.dumps({k:report[k] for k in ("status","indirect_vtable_call_count",
       "receiver_frame_slot_distribution","constructed_object_receiver_call_count",
-      "constructed_object_recordset_open_call_count","constructor_chain")},indent=2))
+      "constructed_object_recordset_open_call_count","constructor_chain","object_cleanup")},indent=2))
     if report["status"]!="NATIVE_RECEIVER_FRAME_SLOT_CHAIN_COMPLETED":
         raise SystemExit("AUD-942 native receiver def-use incomplete")
 if __name__=="__main__": main()
