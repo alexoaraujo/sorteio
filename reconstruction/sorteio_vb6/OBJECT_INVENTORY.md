@@ -86,3 +86,16 @@ All twelve indirect calls in Proc_15_37_4CFD50 have an interface/method mapping.
 ## ADO enum argument validation - AUD-950
 
 The x86 ADO 6.1 TypeLib confirms adOpenKeyset=1, adLockBatchOptimistic=4, adOpenUnspecified=-1, adLockUnspecified=-1 and adCmdUnspecified=-1. CursorLocation=3 matches adUseClient; the same value is also assigned to restricted adUseClientBatch, so the numeric value does not uniquely prove the source-level constant name.
+
+
+## Shared ADODB.Connection global - AUD-951
+
+- Global object slot: 004DC0A8.
+- VB6 class descriptor: 00419654 (ADODB.Connection).
+- Lazy construction: 60 native sequences across 38 indexed procedures via MSVBVM60!__vbaNew2.
+- Connection15 IID: 00000515-0000-0010-8000-00AA006D2EA4.
+- Provider put at 004ACD17 (slot 0x84): SQLOLEDB.
+- ConnectionString put at 004ACD7B (slot 0x24): global StrConexao pointer at 004DC0AC.
+- Open at 004ACDE3 (slot 0x50); State get at 004ACE41 (slot 0x88).
+- Settings keys: User, Password, Nm_Server, Nm_Database and StrConexao. Credential values are not decoded; the transformation helper is classified as reversible XOR/hex obfuscation.
+- The DataEnvironment connection at 0047B5A6 is a separate receiver and is not the global object.

@@ -1,0 +1,559 @@
+{
+  "format": "AUD-951-global-ado-connection-lifecycle-v1",
+  "status": "GLOBAL_ADODB_CONNECTION_LIFECYCLE_MAPPED",
+  "global_connection": {
+    "global_slot": "0x004DC0A8",
+    "class_descriptor": "0x00419654",
+    "class_name": "ADODB.Connection",
+    "constructor_iat": "0x0040129C",
+    "constructor_import": "__vbaNew2",
+    "lazy_constructor_sequence_count": 60,
+    "indexed_procedure_count": 38,
+    "procedures": [
+      "Private Sub Form_Load()",
+      "Private Sub cmdAtualizar_UnknownEvent_9",
+      "Private Sub tmrHora_Timer()",
+      "Private Sub tmrIniSorteio_Timer()",
+      "Public Sub Proc_10_16_49BB10",
+      "Public Sub Proc_11_0_49EF10",
+      "Public Sub Proc_12_0_4A11E0",
+      "Public Sub Proc_13_0_4A1DE0",
+      "Public Sub Proc_14_0_4A25E0",
+      "Public Sub Proc_14_10_4AAF50",
+      "Public Sub Proc_14_11_4AB930",
+      "Public Sub Proc_14_12_4AC310",
+      "Public Sub Proc_14_13_4ACC40",
+      "Public Sub Proc_14_1_4A3230",
+      "Public Sub Proc_14_2_4A3EE0",
+      "Public Sub Proc_14_3_4A4860",
+      "Public Sub Proc_14_4_4A5D70",
+      "Public Sub Proc_14_5_4A7190",
+      "Public Sub Proc_14_6_4A7BA0",
+      "Public Sub Proc_14_7_4A8C20",
+      "Public Sub Proc_14_8_4A9530",
+      "Public Sub Proc_14_9_4AA570",
+      "Public Sub Proc_15_22_4BE0F0",
+      "Public Sub Proc_15_27_4C1B80",
+      "Public Sub Proc_15_28_4C31C0",
+      "Public Sub Proc_15_29_4C4800",
+      "Public Sub Proc_15_30_4C5E40",
+      "Public Sub Proc_15_31_4C7480",
+      "Public Sub Proc_15_32_4C8C10",
+      "Public Sub Proc_15_33_4CA3A0",
+      "Public Sub Proc_15_34_4CBB30",
+      "Public Sub Proc_15_35_4CD2C0",
+      "Public Sub Proc_15_37_4CFD50",
+      "Public Sub Proc_15_40_4D1D50",
+      "Public Sub Proc_15_45_4D64C0",
+      "Public Sub Proc_3_2_483880",
+      "Public Sub Proc_6_3_488BC0",
+      "Public Sub Proc_8_0_489B40"
+    ],
+    "constructor_sites": [
+      {
+        "site_va": "0x0047CB9D",
+        "procedure": "Private Sub cmdAtualizar_UnknownEvent_9",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004839D7",
+        "procedure": "Public Sub Proc_3_2_483880",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x00488C73",
+        "procedure": "Public Sub Proc_6_3_488BC0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x00489C62",
+        "procedure": "Public Sub Proc_8_0_489B40",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004916E9",
+        "procedure": "Private Sub cmdAtualizar_UnknownEvent_9",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x0049836D",
+        "procedure": "Private Sub Form_Load()",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x0049BBCA",
+        "procedure": "Public Sub Proc_10_16_49BB10",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x0049EFE7",
+        "procedure": "Public Sub Proc_11_0_49EF10",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A12BC",
+        "procedure": "Public Sub Proc_12_0_4A11E0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A1EBC",
+        "procedure": "Public Sub Proc_13_0_4A1DE0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A26BC",
+        "procedure": "Public Sub Proc_14_0_4A25E0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A2A3B",
+        "procedure": "Public Sub Proc_14_0_4A25E0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A330C",
+        "procedure": "Public Sub Proc_14_1_4A3230",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A3FBC",
+        "procedure": "Public Sub Proc_14_2_4A3EE0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A493C",
+        "procedure": "Public Sub Proc_14_3_4A4860",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A5E4C",
+        "procedure": "Public Sub Proc_14_4_4A5D70",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A726C",
+        "procedure": "Public Sub Proc_14_5_4A7190",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A758D",
+        "procedure": "Public Sub Proc_14_5_4A7190",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A7C7C",
+        "procedure": "Public Sub Proc_14_6_4A7BA0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A8047",
+        "procedure": "Public Sub Proc_14_6_4A7BA0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A8CFC",
+        "procedure": "Public Sub Proc_14_7_4A8C20",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A8F55",
+        "procedure": "Public Sub Proc_14_7_4A8C20",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004A960C",
+        "procedure": "Public Sub Proc_14_8_4A9530",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004AA64C",
+        "procedure": "Public Sub Proc_14_9_4AA570",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004AB02C",
+        "procedure": "Public Sub Proc_14_10_4AAF50",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004ABA0C",
+        "procedure": "Public Sub Proc_14_11_4AB930",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004AC3EC",
+        "procedure": "Public Sub Proc_14_12_4AC310",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004AC667",
+        "procedure": "Public Sub Proc_14_12_4AC310",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004ACCB4",
+        "procedure": "Public Sub Proc_14_13_4ACC40",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004ACFB5",
+        "procedure": "Public Sub Proc_14_13_4ACC40",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004B5579",
+        "procedure": "Private Sub Form_Load()",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004B594A",
+        "procedure": "Private Sub Form_Load()",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004B64DA",
+        "procedure": "Private Sub Form_Load()",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004B879E",
+        "procedure": "Private Sub tmrHora_Timer()",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004B943A",
+        "procedure": "Private Sub tmrIniSorteio_Timer()",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004BE189",
+        "procedure": "Public Sub Proc_15_22_4BE0F0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004BEA60",
+        "procedure": "Public Sub Proc_15_22_4BE0F0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004BF201",
+        "procedure": "Public Sub Proc_15_22_4BE0F0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C1C19",
+        "procedure": "Public Sub Proc_15_27_4C1B80",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C2DE9",
+        "procedure": "Public Sub Proc_15_27_4C1B80",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C3259",
+        "procedure": "Public Sub Proc_15_28_4C31C0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C442F",
+        "procedure": "Public Sub Proc_15_28_4C31C0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C4899",
+        "procedure": "Public Sub Proc_15_29_4C4800",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C5A6F",
+        "procedure": "Public Sub Proc_15_29_4C4800",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C5ED9",
+        "procedure": "Public Sub Proc_15_30_4C5E40",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C70A9",
+        "procedure": "Public Sub Proc_15_30_4C5E40",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C7519",
+        "procedure": "Public Sub Proc_15_31_4C7480",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C8840",
+        "procedure": "Public Sub Proc_15_31_4C7480",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C8CA9",
+        "procedure": "Public Sub Proc_15_32_4C8C10",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004C9FD0",
+        "procedure": "Public Sub Proc_15_32_4C8C10",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004CA439",
+        "procedure": "Public Sub Proc_15_33_4CA3A0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004CB760",
+        "procedure": "Public Sub Proc_15_33_4CA3A0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004CBBC9",
+        "procedure": "Public Sub Proc_15_34_4CBB30",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004CCEF0",
+        "procedure": "Public Sub Proc_15_34_4CBB30",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004CD64B",
+        "procedure": "Public Sub Proc_15_35_4CD2C0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004CD7ED",
+        "procedure": "Public Sub Proc_15_35_4CD2C0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004CFDFF",
+        "procedure": "Public Sub Proc_15_37_4CFD50",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004D1F89",
+        "procedure": "Public Sub Proc_15_40_4D1D50",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004D27E7",
+        "procedure": "Public Sub Proc_15_40_4D1D50",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      },
+      {
+        "site_va": "0x004D6725",
+        "procedure": "Public Sub Proc_15_45_4D64C0",
+        "global_slot": "0x004DC0A8",
+        "class_descriptor": "0x00419654",
+        "constructor_import_iat": "0x0040129C"
+      }
+    ]
+  },
+  "connection15_typelib": {
+    "interface": "Connection15_Deprecated",
+    "iid": "00000515-0000-0010-8000-00AA006D2EA4",
+    "native_slots": {
+      "ConnectionString.PROPERTYPUT": "0x24",
+      "Provider.PROPERTYPUT": "0x84",
+      "Open.FUNC": "0x50",
+      "State.PROPERTYGET": "0x88"
+    },
+    "raw_oVft_normalization": "native byte offset = FUNCDESC.oVft / 2"
+  },
+  "global_open_sequence": {
+    "procedure": "Proc_14_13_4ACC40",
+    "provider_set": {
+      "label_va": "004ACD17",
+      "slot": "0x84",
+      "bstr_va": "0041DEB0",
+      "value": "SQLOLEDB"
+    },
+    "connection_string_set": {
+      "label_va": "004ACD7B",
+      "slot": "0x24",
+      "global_bstr_pointer_slot": "0x004DC0AC",
+      "native_load_va": "004ACD65"
+    },
+    "open": {
+      "label_va": "004ACDE3",
+      "opcode_va": "004ACDE3",
+      "slot": "0x50",
+      "interface_iid_va": "00418F44",
+      "interface_iid": "00000515-0000-0010-8000-00AA006D2EA4"
+    },
+    "state_get": {
+      "label_va": "004ACE41",
+      "slot": "0x88"
+    },
+    "helper": "Proc_5_0_485DD0"
+  },
+  "connection_settings": {
+    "settings_section": "Conexao",
+    "keys": [
+      "User",
+      "Password",
+      "Nm_Server",
+      "Nm_Database",
+      "StrConexao"
+    ],
+    "connection_string_global_slot": "0x004DC0AC",
+    "template": "driver={SQL SERVER};server=<server>;UID=<user>;PWD=<redacted>;database=<database>",
+    "credential_handling": {
+      "source": "VB6 GetSetting/SaveSetting",
+      "transform_procedure": "Proc_14_15_4AE070",
+      "transform_classification": "reversible XOR/hex string obfuscation",
+      "credential_values_decoded": false,
+      "credential_values_in_report": false
+    }
+  },
+  "dataenvironment_connection": {
+    "procedure": "Proc_1_0_47ACD0",
+    "open_callsite_label_va": "0047B5A6",
+    "actual_opcode_va": "0047B5A6",
+    "receiver": "DataEnvironment-owned local connection object (frame slot -0x1CC)",
+    "global_slot_004DC0A8_used": false,
+    "property_bag_fields": [
+      "Data Source",
+      "Initial Catalog",
+      "User ID",
+      "Password"
+    ],
+    "interpretation": "Separate DataEnvironment connection path; do not conflate with the shared global Connection at 004DC0A8."
+  },
+  "counts": {
+    "global_lazy_constructor_sequences": 60,
+    "indexed_procedures": 38,
+    "connection15_open_catalog_rows": 2
+  },
+  "limitations": [
+    "Credential values and any live registry settings were not read or decoded; the report intentionally redacts UID/PWD.",
+    "The provider and connection-string template are recovered statically; no database connection was attempted.",
+    "The literal combination Provider=SQLOLEDB and driver={SQL SERVER} is what the binary sets/builds; runtime compatibility was not tested.",
+    "The Connection.Open call at 004ACDE3 passes three empty BSTR arguments; exact native placement of the optional Options=-1 argument remains a separate ABI detail.",
+    "Procedure mapping for the 60 constructor patterns uses the nearest preceding procedure-index Address entry.",
+    "The DataEnvironment-owned Connection.Open at 0047B5A6 is distinct from the shared global Connection object."
+  ]
+}

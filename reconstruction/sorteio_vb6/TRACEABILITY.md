@@ -761,3 +761,8 @@ The complete native vtable inventory is 12/12 classified. Eight calls map to Rec
 ## AUD-950 - ADO enum argument validation (2027-01-02)
 
 The x86 msado15.dll TypeLib 6.1 constants were extracted with pythoncom.LoadTypeLib and ITypeInfo.GetVarDesc. Native values confirm CursorLocation=3, CursorType=1, LockType=4, and Recordset.Open enum arguments -1/-1/-1. These map to adUseClient, adOpenKeyset, adLockBatchOptimistic, adOpenUnspecified, adLockUnspecified and adCmdUnspecified. adUseClientBatch also equals 3 but is marked VARFLAG_FRESTRICTED; the native value alone cannot distinguish the source token. AUD-950 reconciles all 12 argument forms and produces the integrated semantic source overlay.
+
+
+## AUD-951 - shared global ADO connection lifecycle (2027-01-02)
+
+The PE contains 60 exact lazy-constructor sequences for global slot 004DC0A8, mapped to 38 procedures by the nearest preceding procedure-index address. IAT 0040129C resolves to __vbaNew2; descriptor 00419654 is ADODB.Connection. Connection15 IID 00000515 confirms Provider put (0x84), ConnectionString put (0x24), Open (0x50) and State get (0x88). Provider BSTR is SQLOLEDB; ConnectionString loads the global StrConexao pointer at 004DC0AC. The settings helper uses GetSetting/SaveSetting and a reversible XOR/hex transform for credential values; no values were decoded or recorded. The DataEnvironment-owned Connection.Open at 0047B5A6 is a separate connection path. See AUD-951.

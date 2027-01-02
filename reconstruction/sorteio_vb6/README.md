@@ -125,3 +125,8 @@ All 12 indirect calls in Proc_15_37_4CFD50 are classified by receiver provenance
 ## AUD-950 ADO enum argument validation (2027-01-02)
 
 The x86 ADO 6.1 TypeLib confirms CursorType=1 as adOpenKeyset, LockType=4 as adLockBatchOptimistic, and the three Open enum sentinels of -1 as adOpenUnspecified/adLockUnspecified/adCmdUnspecified. CursorLocation=3 matches the visible adUseClient constant; adUseClientBatch shares value 3 but is restricted in the TypeLib, so the native integer alone does not uniquely identify the source token. AUD-950 reconciles argument forms for all 12 callsites and generates the integrated semantic VB6 overlay.
+
+
+## AUD-951 shared ADO Connection lifecycle (2027-01-02)
+
+The executable contains 60 lazy-construction sequences for the shared ADODB.Connection global at 004DC0A8, across 38 indexed procedures. Its class descriptor is 00419654 and the constructor import is MSVBVM60!__vbaNew2. Proc_14_13_4ACC40 sets Provider=SQLOLEDB, assigns the settings-derived StrConexao at 004DC0AC, opens the connection and checks State. Credentials are read from VB6 settings and passed through a reversible XOR/hex transform; no credential values were decoded or included. A separate DataEnvironment connection path is tracked independently. See docs/audits/AUD-951-GLOBAL-ADO-CONNECTION-LIFECYCLE-20270102.md.
