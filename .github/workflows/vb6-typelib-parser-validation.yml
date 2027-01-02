@@ -116,6 +116,12 @@ on:
       - 'tools/vb6_native_proc_defuse_audit.py'
       - 'tools/vb6_class_descriptor_typelib_audit.py'
       - 'tools/vb6_recordset_receiver_method_map.py'
+      - 'tools/vb6_ado_connection_recordset_fields_audit.py'
+      - 'tools/tests/test_vb6_ado_connection_recordset_fields_audit.py'
+      - 'docs/audits/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-945-ADO-CONNECTION-FIELDS-TYPELIB-EVIDENCE.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS-20270102.csv'
       - 'tools/tests/test_vb6_recordset_receiver_method_map.py'
       - 'docs/audits/AUD-944-RECORDSET15-METHOD-MAP-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-944-RECORDSET15-METHOD-MAP-20270102.json'
@@ -200,6 +206,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_class_descriptor_typelib_audit.py
           python -m py_compile tools/vb6_recordset_receiver_method_map.py
           python -m py_compile tools/tests/test_vb6_recordset_receiver_method_map.py
+          python -m py_compile tools/vb6_ado_connection_recordset_fields_audit.py
+          python -m py_compile tools/tests/test_vb6_ado_connection_recordset_fields_audit.py
           python -m py_compile tools/vb6_procedure_dossier.py
           python -m py_compile tools/vb6_procedure_decomposition.py
           python -m py_compile tools/vb6_statement_evidence.py
@@ -1897,6 +1905,35 @@ jobs:
           assert report["calls_in_execution_order"][5]["call_va"] == "004D0108", report
           assert report["calls_in_execution_order"][5]["member"] == "Open", report
           print("AUD-944: eight native receivers mapped to Recordset15 TypeLib members; one exact VA join for Open.")
+          PY
+
+      - name: Run focused AUD-945 ADO query and field chain tests
+        run: python -m unittest tools.tests.test_vb6_ado_connection_recordset_fields_audit -v
+
+      - name: Generate AUD-945 Connection to Recordset StatusRodada data path
+        run: |
+          set -euo pipefail
+          python tools/vb6_ado_connection_recordset_fields_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --native-asm "$RUNNER_TEMP/vb6-native-source-evidence/AUD-942-PROC-15-37-NATIVE-DISASSEMBLY.asm" \
+            --typelib-evidence decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-945-ADO-CONNECTION-FIELDS-TYPELIB-EVIDENCE.json \
+            --recordset-method-map "$RUNNER_TEMP/vb6-native-source-evidence/AUD-944-RECORDSET15-METHOD-MAP.json" \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "ADO_QUERY_AND_FIELD_CHAIN_CONFIRMED", report
+          assert report["connection"]["progid"] == "ADODB.Connection", report
+          assert report["recordset"]["progid"] == "ADODB.Recordset", report
+          assert report["recordset"]["configuration"]["CursorLocation"]["constant"] == "adUseClient", report
+          assert report["recordset"]["configuration"]["CursorType"]["constant"] == "adOpenKeyset", report
+          assert report["recordset"]["configuration"]["LockType"]["constant"] == "adLockBatchOptimistic", report
+          assert report["recordset_disconnect"]["pdispVal"] == 0, report
+          assert report["field_read"]["fields_item"]["index"] == "StatusRodada", report
+          assert report["field_read"]["conversion"]["destination"] == "Me+0x7C", report
+          assert all(report["checks"].values()), report
+          print("AUD-945: ADODB.Connection -> ADODB.Recordset -> Fields.Item('StatusRodada').Value -> CLng -> Me+0x7C confirmed.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
