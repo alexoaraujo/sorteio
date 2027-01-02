@@ -39,17 +39,12 @@ O código compara `Me.StatusRodada` com 10 e 11:
 - Portanto, os únicos valores aceitos são **10 e 11**.
 - Valores abaixo de 10 ou acima de 11 geram dois Beeps e uma MsgBox.
 
-<box border radius="lg" padding={3} gap={2}>
-  **Mensagem nativa**
+**Mensagem nativa**
 
-  **Título:** INFORMAR BOLA SORTEADA
-
-  **Texto:** Rodada não Iniciada ou Terminada !!!
-
-  **Ícone:** `0x40` — vbInformation
-
-  **Retorno:** False para status inválido; True permanece no caminho válido.
-</box>
+- **Título:** INFORMAR BOLA SORTEADA
+- **Texto:** Rodada não Iniciada ou Terminada !!!
+- **Ícone:** `0x40` — vbInformation
+- **Retorno:** False para status inválido; True permanece no caminho válido.
 
 O Boolean começa em `-1` (True) em `004CFDB4`; o caminho inválido o altera para zero em `004D0447`. O retorno é embalado como `VT_BOOL` e copiado para o buffer VARIANT do caller.
 
