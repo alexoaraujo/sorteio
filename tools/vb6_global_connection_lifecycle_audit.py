@@ -70,7 +70,7 @@ def audit(binary_path,source_text,procedure_index_text,ado_xref_text,iat_text,co
     if not all(x.lower() in transform.lower() for x in ("xor","hex","asc","chr")):raise ValueError("credential transform is not corroborated as XOR/hex")
     labels={"provider_set":("004ACD17","84"),"connection_string_set":("004ACD7B","24"),"open":("004ACDE3","50"),"state_get":("004ACE41","88")}
     for key,(va,slot) in labels.items():
-        if not re.search(r"loc_"+va+r":\s*Unknown_VTable_Call\[[^\]]*\+"+slot+r"h",global_open,re.I):
+        if not re.search(r"loc_"+va+r":\s*Unknown_VTable_Call\[[^\]]*\+0*"+slot+r"h",global_open,re.I):
             raise ValueError(f"Connection15 {key} label/slot not found")
     if "Set var_D4 = &H4DC0A8" not in global_open:raise ValueError("global connection receiver slot missing")
     if "Proc_00485DD0(var_D4, var_D4, eax)" not in global_open:raise ValueError("connection string helper call missing")
