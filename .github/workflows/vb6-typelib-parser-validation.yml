@@ -128,22 +128,27 @@ on:
       - 'tools/vb6_connection15_execute_argument_proof_audit.py'
       - 'tools/vb6_connection15_execute_commandtext_defuse_audit.py'
       - 'tools/vb6_global_bstr_commandtext_writer_audit.py'
+      - 'tools/vb6_me_field70_commandtext_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_sql_fragment_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_argument_proof_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_commandtext_defuse_audit.py'
       - 'tools/tests/test_vb6_global_bstr_commandtext_writer_audit.py'
+      - 'tools/tests/test_vb6_me_field70_commandtext_audit.py'
       - 'docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md'
       - 'docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md'
       - 'docs/audits/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.md'
       - 'docs/audits/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.md'
+      - 'docs/audits/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2296,6 +2301,31 @@ jobs:
           assert r["counts"]["producer_helpers"] == {"__vbaStrVarMove": 1, "__vbaStrCat": 10}, r
           assert r["binary_sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", r
           print("AUD-956: 11/11 global BSTR final writers confirmed; 10 __vbaStrCat and 1 __vbaStrVarMove.")
+          PY
+
+      - name: Run AUD-957 Me+0x70 CommandText def-use tests
+        run: python -m unittest tools.tests.test_vb6_me_field70_commandtext_audit -v
+
+      - name: Generate and verify AUD-957 Me+0x70 SQL operand chain
+        run: |
+          set -euo pipefail
+          python tools/vb6_me_field70_commandtext_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --iat decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --writer decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json \
+            --xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.csv \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-957-ME-FIELD70-COMMANDTEXT.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-957-ME-FIELD70-COMMANDTEXT.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-957-ME-FIELD70-COMMANDTEXT.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "ALL_10_STRCAT_COMMANDTEXT_CHAINS_USE_ME_PLUS_0X70", r
+          assert r["counts"]["strcat_backed_calls"] == 10, r
+          assert r["counts"]["me_plus_0x70_loads"] == 10, r
+          assert r["counts"]["__vbaStrI4_conversions"] == 10, r
+          assert r["counts"]["converted_bstrs_consumed_by_strcat"] == 10, r
+          assert r["binary_sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", r
+          print("AUD-957: 10/10 SQL builders convert Me+0x70 to BSTR and consume it in StrCat.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

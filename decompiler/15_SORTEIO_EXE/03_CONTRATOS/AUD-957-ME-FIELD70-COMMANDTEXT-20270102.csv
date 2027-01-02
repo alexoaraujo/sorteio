@@ -1,0 +1,11 @@
+﻿call_va,procedure,me_pointer_load_va,field_load_va,field_load,integer_to_bstr_helper_va,converted_bstr_move_va,converted_bstr_local_destination,concat_consuming_converted_bstr_va,final_builder_call_va,semantic_candidate
+0x004C2E63,Proc_15_27_4C1B80,0x004C2D91,0x004C2D94,"mov eax, dword ptr [edx + 0x70]",0x004C2D98,0x004C2DA6,"ecx, [ebp - 0xbc]",0x004C2DAD,0x004C2DAD,ID_Rodada
+0x004C44A9,Proc_15_28_4C31C0,0x004C43D7,0x004C43DA,"mov eax, dword ptr [edx + 0x70]",0x004C43DE,0x004C43EC,"ecx, [ebp - 0xbc]",0x004C43F3,0x004C43F3,ID_Rodada
+0x004C5AE9,Proc_15_29_4C4800,0x004C5A17,0x004C5A1A,"mov eax, dword ptr [edx + 0x70]",0x004C5A1E,0x004C5A2C,"ecx, [ebp - 0xbc]",0x004C5A33,0x004C5A33,ID_Rodada
+0x004C7123,Proc_15_30_4C5E40,0x004C7051,0x004C7054,"mov eax, dword ptr [edx + 0x70]",0x004C7058,0x004C7066,"ecx, [ebp - 0xbc]",0x004C706D,0x004C706D,ID_Rodada
+0x004C88BA,Proc_15_31_4C7480,0x004C87E8,0x004C87EB,"mov eax, dword ptr [edx + 0x70]",0x004C87EF,0x004C87FD,"ecx, [ebp - 0xac]",0x004C8804,0x004C8804,ID_Rodada
+0x004CA04A,Proc_15_32_4C8C10,0x004C9F78,0x004C9F7B,"mov eax, dword ptr [edx + 0x70]",0x004C9F7F,0x004C9F8D,"ecx, [ebp - 0xac]",0x004C9F94,0x004C9F94,ID_Rodada
+0x004CB7DA,Proc_15_33_4CA3A0,0x004CB708,0x004CB70B,"mov eax, dword ptr [edx + 0x70]",0x004CB70F,0x004CB71D,"ecx, [ebp - 0xac]",0x004CB724,0x004CB724,ID_Rodada
+0x004CCF6A,Proc_15_34_4CBB30,0x004CCE98,0x004CCE9B,"mov eax, dword ptr [edx + 0x70]",0x004CCE9F,0x004CCEAD,"ecx, [ebp - 0xac]",0x004CCEB4,0x004CCEB4,ID_Rodada
+0x004CD6B6,Proc_15_35_4CD2C0,0x004CD5E1,0x004CD5E4,"mov eax, dword ptr [edx + 0x70]",0x004CD5E8,0x004CD5F3,"ecx, [ebp - 0x28]",0x004CD5FA,0x004CD611,ID_Rodada
+0x004CD858,Proc_15_35_4CD2C0,0x004CD79E,0x004CD7A1,"mov ecx, dword ptr [eax + 0x70]",0x004CD7A5,0x004CD7B0,"ecx, [ebp - 0x28]",0x004CD7B7,0x004CD7B7,ID_Rodada
