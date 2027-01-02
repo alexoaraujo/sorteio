@@ -11,7 +11,13 @@ class RodadaConfigWriterConsumerTests(unittest.TestCase):
   self.assertEqual(len(self.r['ui_writer']['field_order']),13)
   self.assertEqual(len(self.r['ui_writer']['currency_fields']),6)
   self.assertFalse(self.r['ui_writer']['where_clause_present'])
-  self.assertEqual(self.r['ui_writer']['wrapper']['vtable_byte_offset'],'0x714')
+  self.assertEqual(self.r['ui_writer']['connection_execute']['execute_callsite_va'],'0x0047CC08')
+  self.assertEqual(self.r['ui_writer']['connection_execute']['vtable_byte_offset'],'0x40')
+  self.assertEqual(self.r['ui_writer']['connection_execute']['command_text_push_va'],'0x0047CBF8')
+  self.assertEqual(self.r['ui_writer']['post_execute_form_refresh']['callsite_va'],'0x0047CF81')
+  self.assertEqual(self.r['ui_writer']['post_execute_form_refresh']['method'],'AtuInfoRodada')
+  self.assertEqual(self.r['ui_writer']['command_text_final_writer']['callsite_va'],'0x0047CB21')
+  self.assertEqual(self.r['ui_writer']['command_text_final_writer']['helper'],'__vbaStrMove')
  def test_scheduled_program_updates_floor_values_but_not_accumulator(self):
   x=self.r['stored_procedure_writers']['sp_AtuInfoRodada_Config']
   self.assertIn('Vl_Linha',x['updates'])

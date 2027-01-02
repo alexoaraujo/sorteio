@@ -145,3 +145,7 @@ O ciclo ? compat?vel com um acumulado global persistido em Rodada_Config e propa
 A observacao na secao 2 que deixava sem identidade o objeto global `004DC0FC` / descriptor `004151B0` foi supersedida por AUD-999. O cruzamento do callsite `0047CF81` (slot `+0x714`, `AtuInfoRodada`) com `004ADA39` (slot `+0x2B0`, `Show`) identifica com alta confianca o objeto global como a instancia de `frmSorteioRandomico`. A atribuicao anterior a `Cartela15.ctrlCartela15` em AUD-243/AUD-894 e rebaixada como nao sustentada para esse global; a identidade do controle filho Bilhete e uma questao separada.
 
 O call a `AtuInfoRodada` apos a montagem do UPDATE SQL-like nao e `Connection.Execute` e nao recebe o BSTR como argumento explicito. Portanto, ele comprova o refresh da instancia de formulario, nao a execucao/persistencia do UPDATE.
+
+## Errata de execucao SQL e refresh do formulario (AUD-1000)
+
+A consulta SQL do handler `cmdAtualizar_UnknownEvent_9` nao e executada pelo objeto global `004DC0FC` no slot `+0x714`. AUD-955/AUD-956 e AUD-1000 demonstram que o BSTR final e escrito no global `004DC094` por `__vbaStrMove` em `0047CB21`, usando o valor produzido por `__vbaStrVarMove` em `0047CB14` e passado a `ADODB.Connection.Execute` no callsite `0047CC08`, receiver global `004DC0A8`, slot `+0x40`. A chamada `0047CF81` no objeto global `004DC0FC` e o refresh `AtuInfoRodada` da instancia `frmSorteioRandomico`, posterior ao Execute. O UPDATE nao tem WHERE e afeta todas as linhas existentes; nao cria a linha singleton.

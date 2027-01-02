@@ -2873,8 +2873,12 @@ jobs:
           assert r["counts"] == {"ui_update_fields":13,"ui_currency_fields":6,"ui_rtcReplace_calls":6,"stored_procedure_modules":7,"config_writer_paths":4,"config_consumer_paths":5,"procedure_fixture_insert_statements":0}, r
           assert r["singleton_model"]["ddl_primary_key"] is False and r["singleton_model"]["ddl_unique_constraint"] is False, r
           assert r["ui_writer"]["where_clause_present"] is False, r
+          assert r["ui_writer"]["connection_execute"]["execute_callsite_va"] == "0x0047CC08", r
+          assert r["ui_writer"]["connection_execute"]["vtable_byte_offset"] == "0x40", r
+          assert r["ui_writer"]["command_text_final_writer"]["helper"] == "__vbaStrMove", r
+          assert r["ui_writer"]["post_execute_form_refresh"]["method"] == "AtuInfoRodada", r
           assert r["consumers"]["sp_AtuConfigRodadaEmVenda"]["writes_Vl_Acumulado_to_existing_round"] is False, r
-          print("AUD-998: Rodada_Config writers, consumers and singleton assumptions verified.")
+          print("AUD-998: Rodada_Config UPDATE Execute, post-Execute form refresh, writers, consumers and singleton assumptions verified.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

@@ -86,12 +86,28 @@
     "symbolic_update_template": "UPDATE Rodada_Config SET Vl_Cartela = <Currency>, Vl_Serie = <Currency>, Vl_Linha = <Currency>, Vl_Bingo = <Currency>, Vl_Acumulado = <Currency>, Vl_SuperBingo = <Currency>, Qt_BolaMaxima = <Scalar>, TipoSerie = <Scalar>, Qt_CartJogador = <Scalar>, Fl_ValorPremioFixo = <Scalar>, TipoRodada = <Scalar>, Fl_HabilitarPreVenda = <Scalar>, Dt_ProxTurno = <NULL | DateTime>",
     "where_clause_present": false,
     "command_text_global": "0x004DC094",
-    "wrapper": {
+    "command_text_final_writer": {
+      "callsite_va": "0x0047CB21",
+      "helper": "__vbaStrMove"
+    },
+    "connection_execute": {
+      "object_global": "0x004DC0A8",
+      "class_descriptor": "0x00419654",
+      "creation_callsite_va": "0x0047CBA7",
+      "execute_callsite_va": "0x0047CC08",
+      "vtable_byte_offset": "0x40",
+      "command_text_push_va": "0x0047CBF8",
+      "options": -1,
+      "records_affected": "VT_ERROR / DISP_E_PARAMNOTFOUND",
+      "retval_local": "EBP-0x34"
+    },
+    "post_execute_form_refresh": {
       "object_global": "0x004DC0FC",
       "class_descriptor": "0x004151B0",
       "callsite_va": "0x0047CF81",
       "vtable_byte_offset": "0x714",
-      "resolution": "opaque custom object method; not identified as ADO Connection15.Execute"
+      "method": "AtuInfoRodada",
+      "effect": "refresh frmSorteioRandomico state and labels; not SQL execution"
     }
   },
   "stored_procedure_writers": {
@@ -182,7 +198,8 @@
     "procedure_fixture_insert_statements": 0
   },
   "limitations": [
-    "The form SQL is assembled from native BSTR fragments and passed to a custom object method at vtable offset 0x714; that wrapper implementation is not resolved here.",
+    "The CommandText operands are dynamically assembled; this audit verifies the final global BSTR writer and native Execute call, but does not capture runtime BSTR bytes or execute the SQL.",
+    "The +0x714 call is a post-Execute form refresh (AtuInfoRodada), not the SQL execution site.",
     "The SQL module snapshot is dated 2026-12-24; it is a captured database source artifact, not proof that a live database currently has identical definitions.",
     "The initial singleton row creation/seed was not located. No INSERT INTO Rodada_Config appears in the selected module fixture; external scripts or manual initialization may exist.",
     "The no-WHERE updates and unfiltered SELECTs imply a singleton assumption but do not prove the current table row count.",

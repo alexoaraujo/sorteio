@@ -101,3 +101,7 @@ Esta auditoria nao altera as conclusoes AUD-990/AUD-992 sobre os seis builders s
 Evidencia obtida por leitura estatica do PE e dos listings decompilados versionados. Nenhum executavel, OCX, DLL ou objeto COM foi carregado ou executado. Nenhum banco foi conectado e nenhum SQL foi executado. Nenhum arquivo original de fonte VB6, binario ou artefato nao rastreado foi alterado.
 
 Fontes primarias: `reconstruction/sorteio_vb6/frmConfigGeralRodada.frm` (0047CF35-0047CFB0), `Sorteio/decompile/Sorteio.bas` (004AD973-004ADA39), `reconstruction/sorteio_vb6/frmSorteioRandomico.frm` (004B9212), AUD-243, AUD-257/AUD-258/AUD-259, AUD-894/AUD-895, AUD-921 e AUD-922.
+
+## Errata: execucao SQL ocorre antes do refresh (AUD-1000)
+
+A separacao estabelecida na secao 6 fica agora fechada por AUD-955/AUD-956: o SQL de `Rodada_Config` e executado em `0047CC08` por `ADODB.Connection.Execute` no receiver `004DC0A8`, slot `+0x40`, usando o BSTR final em `004DC094`. O slot `+0x714` em `0047CF81` e somente `AtuInfoRodada`, chamado depois para atualizar a instancia global do formulario. Ver AUD-1000 para os argumentos e a ordem nativa.

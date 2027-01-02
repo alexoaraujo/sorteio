@@ -232,3 +232,7 @@ AUD-998 fecha escritores e consumidores: frmConfigGeralRodada atualiza 13 campos
 ## AUD-999 - identidade do formulario global e slots 0x714/0x2B0 (2027-01-02)
 
 AUD-999 reconcilia o global `004DC0FC` / descriptor `004151B0`: os usos de `Show` (+0x2B0) e `AtuInfoRodada` (+0x714) identificam com alta confianca a instancia global de `frmSorteioRandomico`. Corrige a atribuicao anterior a `Cartela15.ctrlCartela15` em AUD-243/AUD-894. O slot +0x714 apos a montagem do SQL-like em `cmdAtualizar` e refresh da interface, nao `Connection.Execute`; persistencia SQL continua sendo evidenciada separadamente. ABI exata do Show, IID privado e semantica completa do descriptor seguem pendentes. Ver `docs/audits/AUD-999-GLOBAL-FORM-OBJECT-IDENTITY-SLOTS-714-2B0-20270102.md`.
+
+## AUD-1000 - execucao nativa do UPDATE Rodada_Config (2027-01-02)
+
+AUD-1000 fecha a cadeia do handler `cmdAtualizar`: o BSTR final em `004DC094` e gravado por `__vbaStrVarMove` e consumido por `ADODB.Connection.Execute` em `0047CC08` (conexao global `004DC0A8`, slot `+0x40`). O UPDATE grava 13 campos sem WHERE. A chamada seguinte em `0047CF81` e `AtuInfoRodada` no formulario global `004DC0FC`, refresh de interface, nao execucao SQL. A tabela continua sem garantia DDL de singleton e a criacao da linha inicial permanece desconhecida. Ver AUD-1000.

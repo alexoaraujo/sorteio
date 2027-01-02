@@ -231,3 +231,7 @@ A DSX serializada define `qryBuscaJogoRodada` com filtro `Fl_Jogou=0` e `qryAtuJ
 - `AtuInfoRodada` atualiza `Me+0x70` (`ID_Rodada`), `Me+0x74` (`Cd_Rodada`) e `Me+0x78` (`TipoRodada`), alem dos labels/valores da interface (AUD-922).
 - O call em `0047CF81` nao e `Connection.Execute` e nao recebe o BSTR SQL como argumento explicito; comprova refresh do formulario, nao persistencia do UPDATE.
 - ABI/argumentos do `Show` em `+0x2B0`, IID customizado `0104BAD2...` e semantica interna completa do descriptor permanecem pendentes.
+
+### Rodada_Config cmdAtualizar persist/refresh chain (AUD-1000, 2027-01-02)
+
+`frmConfigGeralRodada.cmdAtualizar_UnknownEvent_9`: final CommandText global `004DC094` (AUD-956, final store `__vbaStrMove` em `0047CB21` (source producer `__vbaStrVarMove` em `0047CB14`)) -> `ADODB.Connection.Execute` no receiver global `004DC0A8`, slot `+0x40`, callsite `0047CC08`. O UPDATE atualiza 13 campos de `Rodada_Config` sem WHERE. Depois, condicionalmente, global form `004DC0FC` recebe `AtuInfoRodada` pelo slot `+0x714` em `0047CF81` para refresh visual; essa chamada nao executa SQL. Ver AUD-998/AUD-999/AUD-1000.

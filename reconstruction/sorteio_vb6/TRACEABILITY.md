@@ -857,3 +857,7 @@ AUD-997 confirma o UPDATE Rodadas.Vl_Acumulado -> Rodada_Config.Vl_Acumulado em 
 ## AUD-998 - escritores/consumidores da configuração (2027-01-02)
 
 AUD-998 integra a tela de configuração, sete procedures SQL e AUD-996/AUD-997. A tabela Rodada_Config é tratada como singleton pela aplicação, mas não tem PK/UNIQUE e os escritores não filtram linha; os consumidores leem sem TOP/WHERE. O mecanismo de seed inicial não foi localizado. A procedure sp_AtuConfigRodadaEmVenda lê Vl_Acumulado, mas não o grava na rodada existente.
+
+### AUD-1000 - Rodada_Config native UPDATE and post-Execute form refresh (2027-01-02)
+
+AUD-1000 liga a montagem SQL de `frmConfigGeralRodada.cmdAtualizar_UnknownEvent_9` ao efeito ADO: o BSTR final e gravado no global `004DC094` por `__vbaStrMove` em `0047CB21` e empilhado em `0047CBF8`; a conexao global `004DC0A8` executa `Connection15.Execute` no slot `+0x40`, callsite `0047CC08`. O comando atualiza 13 campos de `Rodada_Config` sem WHERE. O call posterior `0047CF81` no global `004DC0FC` e `AtuInfoRodada` (+0x714) do formulario `frmSorteioRandomico`, para refresh de interface. AUD-1000 corrige o wrapper errado registrado na versao inicial da AUD-998; o JSON/gerador/testes e o workflow agora distinguem explicitamente `connection_execute` e `post_execute_form_refresh`. Nenhum SQL foi executado.
