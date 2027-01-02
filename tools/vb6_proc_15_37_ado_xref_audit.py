@@ -5,11 +5,11 @@ import argparse, csv, json, re
 from pathlib import Path
 
 PROC = "Proc_15_37_4CFD50"
-PROC_START = re.compile(r"^Public Sub " + PROC + r"\\s*$", re.I)
-PROC_END = re.compile(r"^End Sub\\s*$", re.I)
-LOC = re.compile(r"^\\s*loc_([0-9a-fA-F]{8}):\\s*(.*?)\\s*$")
-NEW = re.compile(r"__vbaNew\\(\\s*([0-9a-fA-F]{8})h?", re.I)
-VTABLE = re.compile(r"Unknown_VTable_Call\\[\\s*(eax|ebx|ecx|edx|esi|edi)\\s*\\+\\s*([0-9a-fA-F]+)h\\s*\\]", re.I)
+PROC_START = re.compile(r"^Public Sub " + PROC + r"\s*$", re.I)
+PROC_END = re.compile(r"^End Sub\s*$", re.I)
+LOC = re.compile(r"^\s*loc_([0-9a-fA-F]{8}):\s*(.*?)\s*$")
+NEW = re.compile(r"__vbaNew\(\s*([0-9a-fA-F]{8})h?", re.I)
+VTABLE = re.compile(r"Unknown_VTable_Call\[\s*(eax|ebx|ecx|edx|esi|edi)\s*\+\s*([0-9a-fA-F]+)h\s*\]", re.I)
 SQL_MARKER = "Select StatusRodada From Rodadas Where ID_Rodada ="
 
 def procedure_body(text: str) -> list[str]:
@@ -86,6 +86,6 @@ def main():
     a=ap.parse_args()
     report=audit(a.source.read_text(encoding="utf-8",errors="replace"),a.ado_xref.read_text(encoding="utf-8-sig"))
     a.out_json.parent.mkdir(parents=True,exist_ok=True)
-    a.out_json.write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+    a.out_json.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:report[k] for k in ("status","native_indirect_call_count","ado_exact_match_count","not_in_ado_113_callsite_catalog_count","class_descriptor_values","object_identity_assessment")},indent=2))
 if __name__=="__main__": main()
