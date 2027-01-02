@@ -32,10 +32,10 @@ Foram extraídos 12 instruções `Unknown_VTable_Call` da rotina. O cruzamento c
 | 004D01FA | EDX | 0x54 | Sem correspondência exata |
 | 004D029A | EAX | 0x28 | Sem correspondência exata |
 | 004D02F7 | ECX | 0x34 | Sem correspondência exata |
-| 004D059B | ECX | 0x1C | Sem correspondência exata |
-| 004D0605 | EDX | 0x44 | Sem correspondência exata |
+| 004D059B | ECX | 0x1C | `_ErrObject.Number` — AUD-947 |
+| 004D0605 | EDX | 0x44 | `_ErrObject.Raise` — AUD-947 |
 
-**Resultado do join exato:** 1/12 callsites encontra correspondência na tabela de 113 chamadas ADO AUD-731. Os outros 11 são classificados apenas como não presentes nesse catálogo; isso não prova que sejam não-COM ou não-ADO. A coincidência do slot `0x44` em outros registros ADO não foi promovida a associação porque o VA não coincide.
+**Resultado do join exato:** 1/12 callsites encontra correspondência na tabela de 113 chamadas ADO AUD-731. Os outros 11 não aparecem nesse catálogo; AUD-947 mapeou dois deles para o runtime VB6 (`_ErrObject.Number` e `_ErrObject.Raise`). Restam nove callsites sem classificação de interface/método.
 
 ## 3. Reutilização global do descritor
 
