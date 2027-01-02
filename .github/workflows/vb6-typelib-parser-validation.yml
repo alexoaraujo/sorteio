@@ -223,6 +223,13 @@ on:
       - 'Sorteio/decompile/Sorteio.txt'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-994-RODADAS-BUILDER-ERROR-CONTEXT-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-994-RODADAS-BUILDER-ERROR-CONTEXT-20270102.csv'
+      - 'tools/vb6_rodadas_ddl_sql_crosswalk_audit.py'
+      - 'tools/tests/test_vb6_rodadas_ddl_sql_crosswalk_audit.py'
+      - 'docs/audits/AUD-995-RODADAS-DBBINGO-DDL-CROSSWALK-20270102.md'
+      - 'reconstruction/dbBingo-schema-manifest.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-REFERENCE-20270102.sql'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-CROSSWALK-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-CROSSWALK-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2730,6 +2737,27 @@ jobs:
           assert r["counts"] == {"builders":8,"native_guard_calls":8,"builders_with_guard_call":8,"name_literals_passed_as_error_context":8}, r
           assert all(x["classification"] == "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH" for x in r["methods"]), r
           print("AUD-994: all eight builder names classified as modVBGuard error context.")
+          PY
+
+      - name: Run AUD-995 Rodadas DDL crosswalk tests
+        run: python -m unittest tools.tests.test_vb6_rodadas_ddl_sql_crosswalk_audit -v
+
+      - name: Generate and verify AUD-995 Rodadas DDL to SQL crosswalk
+        run: |
+          set -euo pipefail
+          python tools/vb6_rodadas_ddl_sql_crosswalk_audit.py \
+            --fixture decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-REFERENCE-20270102.sql \
+            --manifest reconstruction/dbBingo-schema-manifest.json \
+            --sql decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-995-RODADAS-DBBINGO-DDL-CROSSWALK.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-995-RODADAS-DBBINGO-DDL-CROSSWALK.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-995-RODADAS-DBBINGO-DDL-CROSSWALK.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "EIGHT_RODADAS_SQL_FIELDS_RECONCILED_TO_DBBINGO_DDL", r
+          assert r["counts"] == {"builders":8,"sql_field_assignments":40,"seven_field_builders":4,"three_field_builders":4,"money_not_null_fields":3,"money_nullable_fields":4,"dynamic_id_pk_matches":8}, r
+          assert r["table"]["primary_key"] == "ID_Rodada" and r["table"]["primary_key_identity"], r
+          print("AUD-995: eight SQL builders reconciled to dbo.Rodadas DDL.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

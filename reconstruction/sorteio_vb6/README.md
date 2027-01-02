@@ -212,3 +212,7 @@ A relacao aritmetica entre indices da tabela AUD-986 e offsets 0x784/0x794 de Pr
 ## AUD-994 - nomes dos builders no contexto de erro (2027-01-02)
 
 Os oito nomes simbolicos CalcValores... aparecem em blocos de tratamento de erro, associados a frmSorteioRandomico e ao helper modVBGuard.Proc_16_0_4D89D0. Uma chamada nativa por builder foi confirmada. Esses nomes nao comprovam dispatch dinamico. Os seis slots indiretos restantes continuam nao mapeados. Ver AUD-994.
+
+## AUD-995 - DDL dbBingo e SQL dos oito builders (2027-01-02)
+
+AUD-995 cruza 40 atribuicoes dos oito UPDATEs com o snapshot schema-only dbBingo: 3 campos money NOT NULL com default 0, 4 campos money nullable sem default declarado, ID_Rodada int IDENTITY como PK clustered e TipoRodada tinyint NOT NULL default 0. Snapshot schema-only; nao representa garantia sobre o banco em producao. Nenhum SQL foi executado.

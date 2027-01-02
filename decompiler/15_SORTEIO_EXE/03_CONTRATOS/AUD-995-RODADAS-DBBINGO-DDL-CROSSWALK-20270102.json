@@ -1,0 +1,485 @@
+{
+  "format": "AUD-995-rodadas-ddl-vs-native-sql-crosswalk-v1",
+  "status": "EIGHT_RODADAS_SQL_FIELDS_RECONCILED_TO_DBBINGO_DDL",
+  "provenance": {
+    "schema_manifest": "reconstruction/dbBingo-schema-manifest.json",
+    "snapshot_date": "2026-12-24",
+    "sql_server": "Microsoft SQL Server 2008 R2 SP3 (10.50.6220.0)",
+    "source_tables_file_sha256": "f8a6864aa840367e89f905f5fdaba0541f84f741453465934027d8b3ea1bcc50",
+    "source_types_file_sha256": "e0c316dd6c478363d5685daaa19022fb120186dd810f5038eb0c4b8d67f5954a",
+    "fixture": "decompiler\\15_SORTEIO_EXE\\03_CONTRATOS\\AUD-995-RODADAS-DBBINGO-DDL-REFERENCE-20270102.sql",
+    "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "schema_source_mode": "ODBC read-only catalog metadata plus local schema-only SQL export"
+  },
+  "table": {
+    "name": "dbo.Rodadas",
+    "column_count": 38,
+    "default_constraint_count": 22,
+    "primary_key": "ID_Rodada",
+    "primary_key_type": "int",
+    "primary_key_identity": true,
+    "tp_flag_base_type": "smallint"
+  },
+  "counts": {
+    "builders": 8,
+    "sql_field_assignments": 40,
+    "seven_field_builders": 4,
+    "three_field_builders": 4,
+    "money_not_null_fields": 3,
+    "money_nullable_fields": 4,
+    "dynamic_id_pk_matches": 8
+  },
+  "key_field_contract": {
+    "ID_Rodada": {
+      "type": "int",
+      "size": null,
+      "nullable": false,
+      "identity": true
+    },
+    "primary_key": "ID_Rodada",
+    "sql_predicate_expression": "__vbaStrI4(Me+0x70)",
+    "crosscheck": "AUD-960 and AUD-983/991"
+  },
+  "financial_field_contract": {
+    "Vl_Linha": {
+      "type": "money",
+      "nullable": false,
+      "default": {
+        "constraint": "DF_Rodadas_Vl_Linha",
+        "value": "0"
+      }
+    },
+    "Vl_Bingo": {
+      "type": "money",
+      "nullable": false,
+      "default": {
+        "constraint": "DF_Rodadas_Vl_Bingo",
+        "value": "0"
+      }
+    },
+    "Vl_Acumulado": {
+      "type": "money",
+      "nullable": false,
+      "default": {
+        "constraint": "DF_Rodadas_Vl_Acumulado",
+        "value": "0"
+      }
+    },
+    "Vl_IR": {
+      "type": "money",
+      "nullable": true,
+      "default": null
+    },
+    "Vl_Meta": {
+      "type": "money",
+      "nullable": true,
+      "default": null
+    },
+    "Vl_Clube": {
+      "type": "money",
+      "nullable": true,
+      "default": null
+    },
+    "Vl_ReceitaBruta": {
+      "type": "money",
+      "nullable": true,
+      "default": null
+    }
+  },
+  "control_field_contract": {
+    "TipoRodada": {
+      "type": "tinyint",
+      "nullable": false,
+      "default": {
+        "constraint": "DF_Rodadas_TipoRodada",
+        "value": "0"
+      }
+    },
+    "Fl_ValorPremioFixo": {
+      "type": "tp_flag",
+      "nullable": true,
+      "default": {
+        "constraint": "DF_Rodadas_Fl_ValorPremioFixo",
+        "value": "0"
+      }
+    },
+    "Fl_Interrompida": {
+      "type": "tp_flag",
+      "nullable": false,
+      "default": {
+        "constraint": "DF_Rodadas_Fl_Interrompida",
+        "value": "0"
+      }
+    }
+  },
+  "field_assignments": [
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "field": "Vl_Linha",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "field": "Vl_Bingo",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "field": "Vl_Acumulado",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "field": "Vl_IR",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "field": "Vl_Meta",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "field": "Vl_Clube",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "field": "Vl_ReceitaBruta",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "field": "Vl_Linha",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "field": "Vl_Bingo",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "field": "Vl_Acumulado",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "field": "Vl_IR",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "field": "Vl_Meta",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "field": "Vl_Clube",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "field": "Vl_ReceitaBruta",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "field": "Vl_Linha",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "field": "Vl_Bingo",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "field": "Vl_Acumulado",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "field": "Vl_IR",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "field": "Vl_Meta",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "field": "Vl_Clube",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "field": "Vl_ReceitaBruta",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "field": "Vl_Linha",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "field": "Vl_Bingo",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "field": "Vl_Acumulado",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "field": "Vl_IR",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "field": "Vl_Meta",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "field": "Vl_Clube",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "field": "Vl_ReceitaBruta",
+      "sql_assignment_family": "standard",
+      "ddl_type": "money",
+      "ddl_nullable": true,
+      "ddl_default": null,
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_31_4C7480",
+      "field": "Vl_Linha",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_31_4C7480",
+      "field": "Vl_Bingo",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_31_4C7480",
+      "field": "Vl_Acumulado",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_32_4C8C10",
+      "field": "Vl_Linha",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_32_4C8C10",
+      "field": "Vl_Bingo",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_32_4C8C10",
+      "field": "Vl_Acumulado",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "field": "Vl_Linha",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "field": "Vl_Bingo",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "field": "Vl_Acumulado",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_34_4CBB30",
+      "field": "Vl_Linha",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_34_4CBB30",
+      "field": "Vl_Bingo",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    },
+    {
+      "procedure": "Proc_15_34_4CBB30",
+      "field": "Vl_Acumulado",
+      "sql_assignment_family": "guaranteed",
+      "ddl_type": "money",
+      "ddl_nullable": false,
+      "ddl_default": "0",
+      "write_semantics": "explicit Currency-derived value; DDL default is not applied by this UPDATE"
+    }
+  ],
+  "limitations": [
+    "The schema is the read-only dbBingo snapshot dated 2026-12-24 in the versioned manifest; it is not proof of the live production database schema.",
+    "The source DDL files were external local artifacts; this repository contains only an exact evidence extract for dbo.Rodadas, its 22 defaults and TP_FLAG. Original SHA-256 values are pinned.",
+    "SQL UPDATE statements explicitly supply all assigned values; defaults do not substitute for these values.",
+    "Nullable DDL fields do not prove that runtime values are NULL or non-NULL.",
+    "No check constraint or allowed-value domain for TipoRodada is inferred from its tinyint type. Dispatch values 2, 3 and 4 are native program behavior (AUD-989).",
+    "No SQL was executed and no database was connected."
+  ]
+}

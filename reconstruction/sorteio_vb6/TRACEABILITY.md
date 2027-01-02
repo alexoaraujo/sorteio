@@ -841,3 +841,7 @@ A relacao aritmetica entre indices da tabela AUD-986 e offsets 0x784/0x794 de Pr
 ## AUD-994 - contexto modVBGuard dos oito builders (2027-01-02)
 
 AUD-994 correlaciona os oito literais CalcValores... com uma chamada nativa por procedimento ao helper modVBGuard, em blocos de excecao precedidos pelo salto do fluxo normal. Sao metadados de contexto de erro, nao prova de invocacao dinamica por nome. Os slots dos seis metodos permanecem desconhecidos.
+
+## AUD-995 - contrato DDL de dbo.Rodadas (2027-01-02)
+
+AUD-995 reconcilia os oito SQLs simbolicos com o DDL dbBingo: 40 atribuicoes money, ID_Rodada int IDENTITY/PK, TipoRodada tinyint default 0 e TP_FLAG base smallint. Fonte original SHA-256 coincide com o manifesto dbBingo. O snapshot nao e prova do schema live e nao houve conexao/execucao SQL.
