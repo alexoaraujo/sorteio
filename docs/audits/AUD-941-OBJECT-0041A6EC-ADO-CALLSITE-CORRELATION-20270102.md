@@ -37,17 +37,32 @@ Foram extraídos 12 instruções `Unknown_VTable_Call` da rotina. O cruzamento c
 
 **Resultado do join exato:** 1/12 callsites encontra correspondência na tabela de 113 chamadas ADO AUD-731. Os outros 11 são classificados apenas como não presentes nesse catálogo; isso não prova que sejam não-COM ou não-ADO. A coincidência do slot `0x44` em outros registros ADO não foi promovida a associação porque o VA não coincide.
 
-## 3. Def-use e proveniência
+## 3. Reutilização global do descritor
+
+A varredura integral de `Sorteio_reconstruido_REV32_AQ.bas` encontrou **45 referências** a `0041A6EC`, distribuídas por **21 procedimentos**. Cruzando os callsites indiretos desses procedimentos por VA com o inventário ADO completo de 113 linhas, foram obtidas **37 correspondências exatas**:
+
+| Interface/método | Correspondências |
+|---|---:|
+| `Recordset15.Open` | 23 |
+| `Connection15.Execute` | 10 |
+| `Command15.CreateParameter` | 2 |
+| `Connection15.Open` | 1 |
+| `Command15.Execute` | 1 |
+| **Total** | **37** |
+
+A predominância de `Recordset15.Open` em procedimentos que instanciam pelo mesmo descritor reforça a hipótese `ADODB.Recordset`. Porém, os métodos de `Connection15` e `Command15` podem pertencer a receivers diferentes dentro das mesmas rotinas. O join por VA prova a classificação do callsite, não que o descritor `0041A6EC` seja a identidade de todos os receivers.
+
+## 4. Def-use e proveniência
 
 O listing decompilado associa o resultado de `__vbaNew` a `var_E4`, depois registra o valor em temporários de contexto antes das chamadas indiretas. Contudo, os receivers aparecem em registradores diferentes (ECX, EAX, EDX). Sem o listing nativo de instruções completas e uma análise def-use path-sensitive entre os pontos, não é seguro afirmar que todos os 12 receivers derivam do mesmo objeto `var_E4`.
 
 A nova ferramenta `tools/vb6_proc_15_37_ado_xref_audit.py` extrai as chamadas da rotina, cruza por VA com o CSV ADO e registra os não correspondentes. O teste sintético verifica os 12 callsites, a única correspondência exata, o slot e a classificação cautelosa do objeto.
 
-## 4. Limitações e próximos passos
+## 5. Limitações e próximos passos
 
 1. Decodificar o descritor VB6 em `0041A6EC` a partir da seção de dados/metadata do executável e identificar sua tabela de classe/constructor.
 2. Recuperar o disassembly nativo completo de `004CFD50–004D06FE` e fazer def-use/CFG dos receivers EAX/ECX/EDX.
 3. Verificar se os demais 11 calls pertencem a interfaces ADO diferentes ou a helpers/runtime.
 4. Correlacionar a sequência de criação e uso de `var_E4` com os objetos retornados pelos métodos ADO, sem assumir identidade por semelhança de slot.
 
-**Conclusão:** `0041A6EC` é confirmado como argumento descritor de classe em `__vbaNew`; `ADODB.Recordset` é candidato forte, não confirmado. Dos 12 callsites, somente `004D0108` foi ligado por VA ao inventário ADO, como `Recordset15.Open`.
+**Conclusão:** `0041A6EC` é confirmado como argumento descritor de classe em `__vbaNew`; `ADODB.Recordset` é candidato forte, não confirmado. Dos 12 callsites da rotina-alvo, somente `004D0108` foi ligado por VA ao inventário ADO, como `Recordset15.Open`. A reutilização global do descritor (45 referências/21 procedimentos) produziu 37 joins ADO exatos, com predominância de `Recordset15.Open`.
