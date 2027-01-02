@@ -2625,7 +2625,8 @@ jobs:
           import json, pathlib, sys
           r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
           assert r["status"] == "TIPORODADA_DISPATCH_TO_TWO_FORMULA_BUILDERS_CONFIRMED", r
-          assert [x["label"] for x in r["selector"]["numeric_labels"]] == ["Teste","Especial","Padr?o","Pr?mio Garantido","Especial (Pr?mio Garantido)"], r
+          assert [x["value"] for x in r["selector"]["numeric_labels"]] == [0,1,2,3,4], r
+          assert r["selector"]["member"] == "TipoRodada" and r["selector"]["form_offset"] == "0x78", r
           assert r["method_table_crosswalk"][0]["method_pointer_table_index"] == 33, r
           assert r["method_table_crosswalk"][1]["method_pointer_table_index"] == 37, r
           print("AUD-989: TipoRodada dispatch and numeric labels verified.")
