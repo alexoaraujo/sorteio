@@ -41,7 +41,7 @@ The binary sets Provider=SQLOLEDB while the helper builds an ODBC-style driver s
 
 ## 4. Separate DataEnvironment connection
 
-The second Connection15.Open catalog row at label 0047B5A6 belongs to Proc_1_0_47ACD0 (DataEnvironment_Initialize). Its native call opcode is at 0047B5AE and its receiver is a local DataEnvironment-owned object at [EBP-0x1CC]. That routine reads Data Source, Initial Catalog, User ID and Password from the DataEnvironment property bag into globals 004DC0B0..004DC0BC. It does not reference global Connection slot 004DC0A8 in that procedure. This path must not be conflated with the shared global Connection opened at 004ACDE3.
+The second Connection15.Open catalog row at label 0047B5A6 belongs to Proc_1_0_47ACD0 (DataEnvironment_Initialize). Its native call opcode is at 0047B5A6 and its receiver is a local DataEnvironment-owned object at [EBP-0x1CC]. That routine reads Data Source, Initial Catalog, User ID and Password from the DataEnvironment property bag into globals 004DC0B0..004DC0BC. It does not reference global Connection slot 004DC0A8 in that procedure. This path must not be conflated with the shared global Connection opened at 004ACDE3.
 
 ## 5. Remaining work
 
