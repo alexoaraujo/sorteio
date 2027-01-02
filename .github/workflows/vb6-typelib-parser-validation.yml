@@ -1826,7 +1826,8 @@ jobs:
           assert report["constructed_object_recordset_open_call_count"] == 1, report
           assert report["constructor_chain"]["status"] == "CONSTRUCTOR_AND_STORE_CHAIN_CONFIRMED", report
           assert report["constructor_chain"]["constructor_import"] == "__vbaNew", report
-          assert report["constructor_chain"]["object_store_import"] == "__vbaObjSetAddref", report
+          assert report["constructor_chain"]["returned_eax_to_temporary"]["temporary_store_import"] == "__vbaObjSet", report
+          assert report["constructor_chain"]["temporary_to_object_local"]["object_store_import"] == "__vbaObjSetAddref", report
           assert report["binary_provenance"]["binary_sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", report
           print("AUD-942: 12 native calls; 8 receivers and this arguments trace to constructed [EBP-0xE4] object; Recordset15.Open confirmed at 004D0108")
           PY
