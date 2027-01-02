@@ -1,0 +1,15 @@
+call_va,vtable_byte_offset,receiver_register,receiver_frame_slot,this_argument_register,this_argument_frame_slot,same_frame_object,ado_interface,ado_member,ado_xref_status,status
+004CFE7B,0x2c,ECX,-0xe4,EDX,-0xe4,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004CFED4,0xf0,EAX,-0xe4,ECX,-0xe4,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004CFF33,0x4c,EDX,-0xe4,EAX,-0xe4,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004CFF8C,0x5c,ECX,-0xe4,EDX,-0xe4,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004D0012,0x70,EDX,-0xe4,EAX,-0xe4,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004D0108,0xa0,EAX,-0xe4,ECX,-0xe4,True,Recordset15,Open,typelib_contract_join_not_physical_argument_proof,FRAME_SLOT_CHAIN_RESOLVED
+004D0196,0x2c,EDX,-0xe4,EAX,-0xe4,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004D01FA,0x54,EDX,-0xe4,EAX,-0xe4,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004D029A,0x28,EAX,-0xd4,ECX,-0xd4,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004D02F7,0x34,ECX,-0xdc,EDX,-0xdc,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004D059B,0x1c,ECX,-0xd0,EDX,-0xd0,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+004D0605,0x44,EDX,-0xd8,EAX,-0xd8,True,,,,FRAME_SLOT_CHAIN_RESOLVED
+
+[executed on device: DESKTOP-C84FVAL (6ffd29ab-e874-4d0b-8244-fbbb20839e13)]
