@@ -127,18 +127,23 @@ on:
       - 'tools/vb6_connection15_execute_sql_fragment_audit.py'
       - 'tools/vb6_connection15_execute_argument_proof_audit.py'
       - 'tools/vb6_connection15_execute_commandtext_defuse_audit.py'
+      - 'tools/vb6_global_bstr_commandtext_writer_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_sql_fragment_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_argument_proof_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_commandtext_defuse_audit.py'
+      - 'tools/tests/test_vb6_global_bstr_commandtext_writer_audit.py'
       - 'docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md'
       - 'docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md'
       - 'docs/audits/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.md'
+      - 'docs/audits/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2267,6 +2272,30 @@ jobs:
           assert r["counts"]["single_push_call_windows"] == 4, r
           assert r["binary"]["sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", r
           print("AUD-955: all 17 CommandText push sources identified; 13 complete four-push sequences, 4 single-push windows caveated.")
+          PY
+
+      - name: Run AUD-956 global BSTR final-writer tests
+        run: python -m unittest tools.tests.test_vb6_global_bstr_commandtext_writer_audit -v
+
+      - name: Generate and verify AUD-956 global BSTR final-writer evidence
+        run: |
+          set -euo pipefail
+          python tools/vb6_global_bstr_commandtext_writer_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.csv \
+            --iat decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --commandtext decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "ALL_11_GLOBAL_COMMANDTEXT_SLOTS_HAVE_NATIVE_FINAL_WRITER", r
+          assert r["counts"]["global_commandtext_calls"] == 11, r
+          assert r["counts"]["final_writer_calls"] == 11, r
+          assert r["counts"]["producer_helpers"] == {"__vbaStrVarMove": 1, "__vbaStrCat": 10}, r
+          assert r["binary_sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", r
+          print("AUD-956: 11/11 global BSTR final writers confirmed; 10 __vbaStrCat and 1 __vbaStrVarMove.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
