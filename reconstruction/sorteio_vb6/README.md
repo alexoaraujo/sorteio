@@ -199,3 +199,7 @@ A varredura da secao .text encontrou quatro chamadas indiretas: duas para Proc_1
 ## AUD-991 - SQL simbolico dos oito builders (2027-01-02)
 
 As oito expressoes SQL simbolicas foram cruzadas entre os templates nativos AUD-984, as formulas AUD-988, os sufixos BSTR AUD-983 e o dispatch AUD-989. Os dois caminhos ativos (Proc_15_29/Proc_15_33) coincidem exatamente com AUD-987. Valores de runtime nao foram inventados nem SQL executado. Ver AUD-991.
+
+## AUD-992 - chamadas diretas aos builders Rodadas (2027-01-02)
+
+A varredura E8 rel32 nao encontrou chamadas diretas aos oito prefixos, dispatch entries ou corpos dos builders. Os dois metodos selecionados pelo Proc_15_24 sao chamados indiretamente via vtable (AUD-989/AUD-990). A ausencia de E8 nao exclui outros mecanismos dinamicos. Ver AUD-992.

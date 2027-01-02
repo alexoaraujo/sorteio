@@ -211,6 +211,11 @@ on:
       - 'docs/audits/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL-20270102.csv'
+      - 'tools/vb6_rodadas_builder_direct_call_scan.py'
+      - 'tools/tests/test_vb6_rodadas_builder_direct_call_scan.py'
+      - 'docs/audits/AUD-992-RODADAS-BUILDER-DIRECT-CALL-SCAN-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-992-RODADAS-BUILDER-DIRECT-CALL-SCAN-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-992-RODADAS-BUILDER-DIRECT-CALL-SCAN-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2675,6 +2680,26 @@ jobs:
           assert r["status"] == "ALL_EIGHT_RODADAS_SYMBOLIC_SQL_EXPRESSIONS_RECONCILED", r
           assert r["counts"] == {"symbolic_sql_expressions":8,"seven_field_updates":4,"three_field_updates":4,"currency_values_serialized":40,"active_sql_exact_crosschecks":2,"suffix_proofs":8,"registered_method_slots":8}, r
           print("AUD-991: eight symbolic SQL expressions verified.")
+          PY
+
+      - name: Run AUD-992 Rodadas builder direct call scan tests
+        run: python -m unittest tools.tests.test_vb6_rodadas_builder_direct_call_scan -v
+
+      - name: Generate and verify AUD-992 Rodadas builder direct call scan
+        run: |
+          set -euo pipefail
+          python tools/vb6_rodadas_builder_direct_call_scan.py \
+            --binary Sorteio/Sorteio.exe \
+            --method-table decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.json \
+            --templates decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-992-RODADAS-BUILDER-DIRECT-CALL-SCAN.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-992-RODADAS-BUILDER-DIRECT-CALL-SCAN.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-992-RODADAS-BUILDER-DIRECT-CALL-SCAN.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "EIGHT_BUILDER_DIRECT_REL32_CALL_SCAN_COMPLETE", r
+          assert r["counts"] == {"registered_builders":8,"direct_rel32_call_refs":0,"builders_with_direct_rel32_calls":0,"builders_without_direct_rel32_calls":8}, r
+          print("AUD-992: direct rel32 calls to all eight builder entries scanned.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

@@ -1,0 +1,115 @@
+{
+  "format": "AUD-992-rodadas-builder-direct-rel32-call-scan-v1",
+  "status": "EIGHT_BUILDER_DIRECT_REL32_CALL_SCAN_COMPLETE",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "text_section": {
+    "va": "0x00401000",
+    "raw_size": 897024
+  },
+  "counts": {
+    "registered_builders": 8,
+    "direct_rel32_call_refs": 0,
+    "builders_with_direct_rel32_calls": 0,
+    "builders_without_direct_rel32_calls": 8
+  },
+  "methods": [
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "method_table_index": 31,
+      "prefix_va": "0x00417BE7",
+      "dispatch_entry_va": "0x00417BEF",
+      "procedure_target_va": "0x004C1B80",
+      "direct_rel32_calls": [],
+      "direct_rel32_call_count": 0,
+      "direct_named_callers_bas": [],
+      "named_callsite_line_count": 0
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "method_table_index": 32,
+      "prefix_va": "0x00417BF4",
+      "dispatch_entry_va": "0x00417BFC",
+      "procedure_target_va": "0x004C31C0",
+      "direct_rel32_calls": [],
+      "direct_rel32_call_count": 0,
+      "direct_named_callers_bas": [],
+      "named_callsite_line_count": 0
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "method_table_index": 33,
+      "prefix_va": "0x00417C01",
+      "dispatch_entry_va": "0x00417C09",
+      "procedure_target_va": "0x004C4800",
+      "direct_rel32_calls": [],
+      "direct_rel32_call_count": 0,
+      "direct_named_callers_bas": [
+        "Proc_15_24_4C1220"
+      ],
+      "named_callsite_line_count": 2
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "method_table_index": 34,
+      "prefix_va": "0x00417C0E",
+      "dispatch_entry_va": "0x00417C16",
+      "procedure_target_va": "0x004C5E40",
+      "direct_rel32_calls": [],
+      "direct_rel32_call_count": 0,
+      "direct_named_callers_bas": [],
+      "named_callsite_line_count": 0
+    },
+    {
+      "procedure": "Proc_15_31_4C7480",
+      "method_table_index": 35,
+      "prefix_va": "0x00417C1B",
+      "dispatch_entry_va": "0x00417C23",
+      "procedure_target_va": "0x004C7480",
+      "direct_rel32_calls": [],
+      "direct_rel32_call_count": 0,
+      "direct_named_callers_bas": [],
+      "named_callsite_line_count": 0
+    },
+    {
+      "procedure": "Proc_15_32_4C8C10",
+      "method_table_index": 36,
+      "prefix_va": "0x00417C28",
+      "dispatch_entry_va": "0x00417C30",
+      "procedure_target_va": "0x004C8C10",
+      "direct_rel32_calls": [],
+      "direct_rel32_call_count": 0,
+      "direct_named_callers_bas": [],
+      "named_callsite_line_count": 0
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "method_table_index": 37,
+      "prefix_va": "0x00417C35",
+      "dispatch_entry_va": "0x00417C3D",
+      "procedure_target_va": "0x004CA3A0",
+      "direct_rel32_calls": [],
+      "direct_rel32_call_count": 0,
+      "direct_named_callers_bas": [
+        "Proc_15_24_4C1220"
+      ],
+      "named_callsite_line_count": 2
+    },
+    {
+      "procedure": "Proc_15_34_4CBB30",
+      "method_table_index": 38,
+      "prefix_va": "0x00417C42",
+      "dispatch_entry_va": "0x00417C4A",
+      "procedure_target_va": "0x004CBB30",
+      "direct_rel32_calls": [],
+      "direct_rel32_call_count": 0,
+      "direct_named_callers_bas": [],
+      "named_callsite_line_count": 0
+    }
+  ],
+  "limitations": [
+    "The scan covers E8 rel32 direct calls to the known adjustor prefix, dispatch entry and procedure body addresses.",
+    "Calls through other indirect forms, dynamic dispatch, aliases, or runtime-generated addresses are outside this scan.",
+    "A method without a direct rel32 call can still be invoked through its registered vtable slot.",
+    "No application code or database was executed."
+  ]
+}

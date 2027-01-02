@@ -828,3 +828,7 @@ AUD-990 encontrou somente quatro calls indiretas nos offsets previstos para os o
 ## AUD-991 - expressao SQL simbolica completa (2027-01-02)
 
 AUD-991 fecha oito strings simbolicas UPDATE Rodadas, quatro com sete campos e quatro com tres. Integra AUD-984/AUD-988/AUD-983 e faz cross-check exato dos dois caminhos selecionados (AUD-987). Valores runtime e efeitos no banco permanecem desconhecidos; nenhum SQL foi executado.
+
+## AUD-992 - ausencia de call rel32 aos builders (2027-01-02)
+
+AUD-992 nao encontrou E8 rel32 para prefixos, dispatch entries ou corpos dos oito builders. Isso reforca que os dois caminhos conhecidos sao dispatch indireto; nao prova inalcancabilidade dos outros seis, pois outros mecanismos de chamada nao estao excluidos.
