@@ -1,0 +1,87 @@
+{
+  "format": "AUD-943-vb6-class-descriptor-recordset-resolution-v1",
+  "status": "CLASS_DESCRIPTOR_CLSID_CONFIRMED",
+  "descriptor_va": "0x0041A6EC",
+  "descriptor_pointer_fields": {
+    "clsid_pointer": {
+      "pointer_va": "0x0041A6DC",
+      "guid": "00000535-0000-0010-8000-00aa006d2ea4"
+    },
+    "interface_iid_pointer": {
+      "pointer_va": "0x00419CBC",
+      "guid": "00000556-0000-0010-8000-00aa006d2ea4"
+    },
+    "opaque_pointer": {
+      "pointer_va": "0x0041A1D0",
+      "guid": null
+    }
+  },
+  "resolved_coclass": {
+    "clsid": "00000535-0000-0010-8000-00AA006D2EA4",
+    "typelib_name": "Recordset",
+    "ProgID": "ADODB.Recordset",
+    "ProgID_versioned": "ADODB.Recordset.6.0",
+    "VersionIndependentProgID": "ADODB.Recordset"
+  },
+  "descriptor_interface": {
+    "iid": "00000556-0000-0010-8000-00AA006D2EA4",
+    "typelib_name": "_Recordset_Deprecated"
+  },
+  "recordset15_contract": {
+    "iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+    "typelib_name": "Recordset15_Deprecated",
+    "Open_vtable_offset": "0x00A0",
+    "ado_callsite_va": "004D0108",
+    "ado_callsite_member": "Open"
+  },
+  "native_object_chain": {
+    "constructor_va": "004CFDC6",
+    "constructor": "MSVBVM60!__vbaNew",
+    "object_frame_slot": "-0xE4",
+    "recordset_open_receiver_frame_slot": "-0xe4",
+    "cleanup": "MSVBVM60!__vbaFreeObj",
+    "cleanup_va": "004D0704"
+  },
+  "typelib_source": {
+    "path": "C:\\Program Files (x86)\\Common Files\\System\\ado\\msado15.dll",
+    "size": 1090560,
+    "sha256": "057843d205760d3cb4d2fce367647c3a850ccbf882cb33ecdcbcee5db9e95b62",
+    "machine": "0x014C",
+    "imagebase": "0x10000000",
+    "extraction": "Static MSFT TypeLib extraction with tools/vb6_typelib_inventory.py; no module loading or COM activation.",
+    "inventory_totals": {
+      "typeinfos": 120,
+      "functions": 586,
+      "variables": 422
+    }
+  },
+  "registry_observation": {
+    "key": "HKCR\\CLSID\\{00000535-0000-0010-8000-00AA006D2EA4}",
+    "default_value": "ADODB.Recordset",
+    "ProgID": "ADODB.Recordset.6.0",
+    "VersionIndependentProgID": "ADODB.Recordset",
+    "views": [
+      "default",
+      "32-bit",
+      "64-bit"
+    ],
+    "method": "Read-only winreg query on the connected Windows workstation."
+  },
+  "checks": {
+    "descriptor_field_04_matches_registry_clsid": true,
+    "registry_default_is_adodb_recordset": true,
+    "clsid_typeinfo_named_recordset": true,
+    "descriptor_field_08_matches_recordset_interface": true,
+    "recordset15_open_is_at_slot_a0": true,
+    "ado_xref_004d0108_is_recordset15_open": true,
+    "native_constructor_uses_this_descriptor": true,
+    "native_recordset_open_receiver_is_constructed_object": true,
+    "native_constructed_object_is_in_receiver_group": true,
+    "native_cleanup_releases_constructed_object": true
+  },
+  "conclusion": "The pointer at class-descriptor field +0x04 resolves to CLSID 00000535-0000-0010-8000-00AA006D2EA4. The 32-bit ADO TypeLib names it Recordset, and the 32-bit/64-bit HKCR CLSID registration maps it to ADODB.Recordset. The same descriptor is passed to __vbaNew; the returned object is stored at [EBP-0xE4], is the native receiver/this argument for the exact Recordset15.Open call at 004D0108 (vtable offset 0xA0), and is released by __vbaFreeObj. The coclass identity is therefore confirmed for this construction path.",
+  "limitations": [
+    "The descriptor's third pointer at field +0x0C remains opaque and is not assigned a semantic role.",
+    "No live COM activation or QueryInterface trace was performed; the CLSID is established by PE bytes, TypeLib metadata, and read-only registry mapping."
+  ]
+}
