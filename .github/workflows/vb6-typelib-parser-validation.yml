@@ -113,6 +113,11 @@ on:
       - 'docs/audits/AUD-940-8001000D-ENABLED-SEMANTIC-CANDIDATE-20270101.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-941-ADO-XREF-PROC-15-37-4CFD50.csv'
       - 'tools/vb6_proc_15_37_ado_xref_audit.py'
+      - 'tools/vb6_native_proc_defuse_audit.py'
+      - 'tools/tests/test_vb6_native_proc_defuse_audit.py'
+      - 'docs/audits/AUD-942-NATIVE-RECEIVER-DEFUSE-PROC-15-37-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-942-PROC-15-37-RECEIVER-DEFUSE-20270102.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-942-PROC-15-37-NATIVE-DISASSEMBLY-20270102.asm'
       - 'tools/tests/test_vb6_proc_15_37_ado_xref_audit.py'
       - 'docs/audits/AUD-941-OBJECT-0041A6EC-ADO-CALLSITE-CORRELATION-20270102.md'
       - 'docs/audits/AUD-912-8001000D-FORM-ACCESSOR-SELECTOR-CLASSIFICATION-20270101.md'
@@ -171,11 +176,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install native disassembly dependencies
+        run: python -m pip install --disable-pip-version-check capstone pefile
+
       - name: Compile parser and test modules
         run: |
           python -m py_compile tools/vb6_typelib_inventory.py
           python -m py_compile tools/vb6_proc_15_37_ado_xref_audit.py
           python -m py_compile tools/tests/test_vb6_proc_15_37_ado_xref_audit.py
+          python -m py_compile tools/vb6_native_proc_defuse_audit.py
+          python -m py_compile tools/tests/test_vb6_native_proc_defuse_audit.py
           python -m py_compile tools/vb6_procedure_dossier.py
           python -m py_compile tools/vb6_procedure_decomposition.py
           python -m py_compile tools/vb6_statement_evidence.py
@@ -1789,6 +1799,36 @@ jobs:
           assert report["shared_descriptor_usage"]["exact_ado_callsite_matches"] == 37, report
           assert report["shared_descriptor_usage"]["exact_ado_matches_by_interface_member"]["Recordset15.Open"] == 23, report
           print("AUD-941: 12 calls, 1 exact Recordset15.Open join, 0041A6EC descriptor candidate retained as unconfirmed")
+          PY
+
+      - name: Run focused AUD-942 native receiver def-use tests
+        run: python -m unittest tools.tests.test_vb6_native_proc_defuse_audit -v
+
+      - name: Generate and verify AUD-942 native receiver def-use
+        run: |
+          set -euo pipefail
+          python tools/vb6_native_proc_defuse_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --start-va 004CFD50 \
+            --end-va 004D06B0 \
+            --ado-xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-941-ADO-XREF-PROC-15-37-4CFD50.csv \
+            --iat-csv decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-942-PROC-15-37-RECEIVER-DEFUSE.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-942-PROC-15-37-RECEIVER-DEFUSE.csv" \
+            --out-asm "$RUNNER_TEMP/vb6-native-source-evidence/AUD-942-PROC-15-37-NATIVE-DISASSEMBLY.asm"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-942-PROC-15-37-RECEIVER-DEFUSE.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "NATIVE_RECEIVER_FRAME_SLOT_CHAIN_COMPLETED", report
+          assert report["indirect_vtable_call_count"] == 12, report
+          assert report["receiver_frame_slot_distribution"]["-0xe4"] == 8, report
+          assert report["constructed_object_receiver_call_count"] == 8, report
+          assert report["constructed_object_recordset_open_call_count"] == 1, report
+          assert report["constructor_chain"]["status"] == "CONSTRUCTOR_AND_STORE_CHAIN_CONFIRMED", report
+          assert report["constructor_chain"]["constructor_import"] == "__vbaNew", report
+          assert report["constructor_chain"]["object_store_import"] == "__vbaObjSetAddref", report
+          assert report["binary_provenance"]["binary_sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", report
+          print("AUD-942: 12 native calls; 8 receivers and this arguments trace to constructed [EBP-0xE4] object; Recordset15.Open confirmed at 004D0108")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
