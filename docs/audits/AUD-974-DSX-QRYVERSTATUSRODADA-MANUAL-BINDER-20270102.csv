@@ -1,0 +1,2 @@
+relation,caller_procedure,caller_entry,callsite_va,binder_va,dsx_command,comm_dispid,recordset_dispid,dsx_sql,binder_sql,parameter_relation,cache_command,cache_recordset
+manual_ado_binder_correlated,cmdVerVenda_UnknownEvent_9,004B4AA0,004B4B1E,004A7BA0,qryVerStatusRodada,0x478,0x47D,Select StatusRodada From Rodadas Where ID_Rodada = ?,"Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt",pID_Rodada vs ID_Rodada (same direction/type/size),004DC138+0x58,004DC138+0x5C

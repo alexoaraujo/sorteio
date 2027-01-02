@@ -1,0 +1,3 @@
+﻿side,parameter_name,direction,type_code,size,initial_variant,notes
+DSX,pID_Rodada,1,3,4,,serialized descriptor
+BINDER,ID_Rodada,1,3,4,VT_I4,manual Command parameter
