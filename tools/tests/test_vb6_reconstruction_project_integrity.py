@@ -16,7 +16,7 @@ class ReconstructionProjectIntegrityTests(unittest.TestCase):
  def test_inventory_excludes_vbw_and_counts_decompiler_markers(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d)
-   (root/"SorteioReconstrucao.vbp").write_text("Form=frmMain.frm\nClass=cState.cls\n")
+   (root/"SorteioReconstrucao.vbp").write_text("Form=frmMain.frm\nClass=cState; cState.cls\n")
    (root/"frmMain.frm").write_text("VERSION 5.00\nloc_00401000: Unknown_VTable_Call[eax+1Ch]\n")
    (root/"cState.cls").write_text("VERSION 1.0 CLASS\n")
    (root/"Project1.vbw").write_text("IDE layout")
