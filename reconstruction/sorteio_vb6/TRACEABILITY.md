@@ -746,8 +746,13 @@ Proc_15_36_4CDC20 loads Me+0x70, copies it to a local and passes it ByRef at 004
 
 ## AUD-947 - VBA6 TypeLib and Err rethrow (2027-01-02)
 
-IID A4C466B8-499F-101B-BB78-00AA00383CBB resolves through the registry and VBA6 TypeLib 6.0 to _ErrObject. Call 004D059B/slot 0x1C is Err.Number; 004D0605/slot 0x44 is Err.Raise with the retrieved Number and Source/Description/HelpFile/HelpContext omitted. Of the 12 calls in Proc_15_37, one is exact ADO, two are VB6 runtime calls and nine remain unclassified. See AUD-947.
+IID A4C466B8-499F-101B-BB78-00AA00383CBB resolves through the registry and VBA6 TypeLib 6.0 to _ErrObject. Call 004D059B/slot 0x1C is Err.Number; 004D0605/slot 0x44 is Err.Raise with the retrieved Number and Source/Description/HelpFile/HelpContext omitted. At the time of AUD-947, nine calls remained unclassified; AUD-949 later resolves all nine. The current consolidated map is 12/12: eight Recordset15, Fields15.Item, Field20.Value, _ErrObject.Number and _ErrObject.Raise. See AUD-947 and AUD-949.
 
 ## AUD-948 - reconstruction/sorteio_vb6 tracking (2027-01-02)
 
 17 form/project/documentation artifacts were inventoried. Project1.vbp references six local forms, three missing external forms and ten OCX controls; SorteioReconstrucao.vbp references frmMain.frm and cSorteioRandomicoState.cls with no missing local dependencies. The .frm/.frx files are preserved as partial/decompiled material; Project1.vbw is IDE-local state and is not versioned. No VB6 compile or ActiveX registration was performed. See AUD-948.
+
+
+## AUD-949 - complete Proc_15_37 callsite map (2027-01-02)
+
+The complete native vtable inventory is 12/12 classified. Eight calls map to Recordset15 methods on the constructed object at [EBP-0xE4]; the Fields15.Item call maps through the collection at [EBP-0xD4]; Field20.Value maps through the returned Field at [EBP-0xDC]; two calls map to _ErrObject.Number and _ErrObject.Raise. No callsite remains unclassified. Only Recordset15.Open has an exact VA join in the 113-row ADO catalog; all other ADO methods are mapped through receiver provenance and TypeLib vtable contracts. See AUD-949.

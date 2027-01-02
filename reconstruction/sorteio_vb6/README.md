@@ -111,7 +111,12 @@ Correction: the older statement above that only frmMain.frm was versioned is sup
 
 - AUD-945 reconstructed the ADODB.Connection -> ADODB.Recordset -> Fields.Item("StatusRodada").Value chain, including client-side/keyset/batch-optimistic settings and Recordset disconnection.
 - AUD-946 mapped frmSorteioRandomico.ID_Rodada at offset +0x70 and StatusRodada at +0x7C. The reconstructed signature is Function(ByRef ID_Rodada As Long) As Variant with native VT_BOOL return. Status values 10 and 11 are accepted; outside this range the routine beeps twice and displays the round-status message.
-- AUD-947 mapped 004D059B and 004D0605 to _ErrObject.Number and _ErrObject.Raise. In the 12-call sequence, one call is exact ADO, two are VB6 runtime calls and nine remain unclassified.
+- AUD-947 mapped 004D059B and 004D0605 to _ErrObject.Number and _ErrObject.Raise. AUD-949 then classified all 12 indirect calls: eight Recordset15, one Fields15.Item, one Field20.Value and two ErrObject calls; zero remain unclassified. One call has an exact ADO catalog VA join.
 - AUD-948 inventoried 17 project artifacts. Project1.vbp has six local forms, three missing external forms and ten OCX dependencies. SorteioReconstrucao.vbp has two complete local references. No VB6 compilation was performed.
 
 The partial form artifacts do not resolve the missing original designer set. See AUD-945 through AUD-948 in docs/audits.
+
+
+## AUD-949 complete callsite map (2027-01-02)
+
+All 12 indirect calls in Proc_15_37_4CFD50 are classified by receiver provenance and TypeLib vtable slots: 8 Recordset15 methods, Fields15.Item, Field20.Value, _ErrObject.Number and _ErrObject.Raise. The exact ADO historical catalog still has only one VA join (Recordset15.Open); zero callsites remain unclassified. Full mapping: docs/audits/AUD-949-PROC-15-37-COMPLETE-CALLSITE-MAP-20270102.md.

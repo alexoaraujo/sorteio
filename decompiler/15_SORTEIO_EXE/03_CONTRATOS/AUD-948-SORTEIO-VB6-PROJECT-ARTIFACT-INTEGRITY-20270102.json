@@ -201,8 +201,8 @@
     },
     {
       "path": "OBJECT_INVENTORY.md",
-      "size_bytes": 5410,
-      "sha256": "81fb9b2fa232598a22ec9ce30e3642316fb17504caba5d85f717f07d9b1c514a",
+      "size_bytes": 5960,
+      "sha256": "f1537037cbaeb7696edca5763cbd3e9e4ec5da7f36004e74e5cad6c81e93a6e0",
       "extension": ".md"
     },
     {
@@ -213,8 +213,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 15176,
-      "sha256": "984d22d6668fb8efb210b991ea6b523da8cf2a9b000b58e548b0326be593529a",
+      "size_bytes": 15714,
+      "sha256": "d016938deebb4123ce7239107a85f3cc9a45b312b95fe6c16b5e2a8d48e45331",
       "extension": ".md"
     },
     {
@@ -225,8 +225,8 @@
     },
     {
       "path": "TRACEABILITY.md",
-      "size_bytes": 112478,
-      "sha256": "9dff1a7d3d5770e6f62e4088fe4fc4aa6676c8f738e8e83ce48961bdd84d0349",
+      "size_bytes": 113197,
+      "sha256": "d24345b50d86ba3c303e3f2190f2a66ac8592f77da051c3b327e51499c9c2d23",
       "extension": ".md"
     }
   ],

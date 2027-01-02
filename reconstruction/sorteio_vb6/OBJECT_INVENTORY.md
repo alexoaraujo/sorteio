@@ -75,4 +75,9 @@ Proc_15_37_4CFD50 is reconstructed as Function(ByRef ID_Rodada As Long) As Varia
 
 ## VB6 Err runtime evidence (AUD-947)
 
-Calls 004D059B and 004D0605 map to _ErrObject.Number (slot 0x1C) and _ErrObject.Raise (slot 0x44), correlated with VBA6 TypeLib 6.0. Nine of the twelve calls in the target procedure remain without interface/method classification.
+Calls 004D059B and 004D0605 map to _ErrObject.Number (slot 0x1C) and _ErrObject.Raise (slot 0x44), correlated with VBA6 TypeLib 6.0. AUD-949 completes the 12/12 interface/method map: 8 Recordset15, 1 Fields15.Item, 1 Field20.Value and 2 _ErrObject calls; zero unresolved.
+
+
+## Complete callsite classification - AUD-949
+
+All twelve indirect calls in Proc_15_37_4CFD50 have an interface/method mapping. Eight calls use the constructed Recordset15 object at [EBP-0xE4]; Fields15.Item uses the collection result at [EBP-0xD4]; Field20.Value uses the Field result at [EBP-0xDC]; the two error calls map to _ErrObject.Number and _ErrObject.Raise. One call has an exact VA join in the ADO callsite catalog; the other ADO calls are established by receiver def-use and TypeLib contracts.

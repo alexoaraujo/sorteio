@@ -1,0 +1,13 @@
+call_va,category,interface,interface_iid,member,invkind,vtable_byte_offset,receiver_frame_slot,this_argument_frame_slot,same_frame_object,exact_ado_callsite_xref,mapping_basis
+004CFE7B,ADO.Recordset15,Recordset15,0000050E-0000-0010-8000-00AA006D2EA4,ActiveConnection,PROPERTYPUT,0x2C,-0xe4,-0xe4,True,False,constructed receiver [EBP-0xE4] + Recordset15 TypeLib vtable slot
+004CFED4,ADO.Recordset15,Recordset15,0000050E-0000-0010-8000-00AA006D2EA4,CursorLocation,PROPERTYPUT,0xF0,-0xe4,-0xe4,True,False,constructed receiver [EBP-0xE4] + Recordset15 TypeLib vtable slot
+004CFF33,ADO.Recordset15,Recordset15,0000050E-0000-0010-8000-00AA006D2EA4,CursorType,PROPERTYPUT,0x4C,-0xe4,-0xe4,True,False,constructed receiver [EBP-0xE4] + Recordset15 TypeLib vtable slot
+004CFF8C,ADO.Recordset15,Recordset15,0000050E-0000-0010-8000-00AA006D2EA4,LockType,PROPERTYPUT,0x5C,-0xe4,-0xe4,True,False,constructed receiver [EBP-0xE4] + Recordset15 TypeLib vtable slot
+004D0012,ADO.Recordset15,Recordset15,0000050E-0000-0010-8000-00AA006D2EA4,Source,PROPERTYPUT,0x70,-0xe4,-0xe4,True,False,constructed receiver [EBP-0xE4] + Recordset15 TypeLib vtable slot
+004D0108,ADO.Recordset15,Recordset15,0000050E-0000-0010-8000-00AA006D2EA4,Open,FUNC,0xA0,-0xe4,-0xe4,True,True,constructed receiver [EBP-0xE4] + Recordset15 TypeLib vtable slot
+004D0196,ADO.Recordset15,Recordset15,0000050E-0000-0010-8000-00AA006D2EA4,ActiveConnection,PROPERTYPUT,0x2C,-0xe4,-0xe4,True,False,constructed receiver [EBP-0xE4] + Recordset15 TypeLib vtable slot
+004D01FA,ADO.Recordset15,Recordset15,0000050E-0000-0010-8000-00AA006D2EA4,Fields,PROPERTYGET,0x54,-0xe4,-0xe4,True,False,constructed receiver [EBP-0xE4] + Recordset15 TypeLib vtable slot
+004D029A,ADO.Fields15,Fields15,00000506-0000-0010-8000-00AA006D2EA4,Item,PROPERTYGET,0x28,-0xd4,-0xd4,True,False,Recordset.Fields result -> Fields.Item('StatusRodada') receiver def-use + Fields15 TypeLib slot
+004D02F7,ADO.Field20,Field20,0000054C-0000-0010-8000-00AA006D2EA4,Value,PROPERTYGET,0x34,-0xdc,-0xdc,True,False,Fields.Item result -> Field.Value receiver def-use + Field20 TypeLib slot
+004D059B,VB6.ErrObject,_ErrObject,A4C466B8-499F-101B-BB78-00AA00383CBB,Number,PROPERTYGET,0x1C,-0xd0,-0xd0,True,False,rtcErrObj receiver + _ErrObject TypeLib Number getter
+004D0605,VB6.ErrObject,_ErrObject,A4C466B8-499F-101B-BB78-00AA00383CBB,Raise,FUNC,0x44,-0xd8,-0xd8,True,False,rtcErrObj receiver + _ErrObject TypeLib Raise signature and four Missing optional VARIANTs
