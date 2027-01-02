@@ -23,16 +23,16 @@ A planilha `AUD-970-FRMCONFIGGERALRODADA-OBJECTINFO-CONTROLS-20270102.csv` prese
 | `Qt_BolaMaxima` | `0047C35D` | `+0x35C` | 25 | `txtQt_BolaMaxima` | idem |
 | `TipoSerie` | `0047C481` | `+0x364` | 27 | `cboTipoSerie` | getter de controle; tipo/membro COM ainda não nomeado |
 | `Qt_CartJogador` | `0047C59F` | `+0x374` | 31 | `txtQt_CartJogador` | idem |
-| `Fl_ValorPremioFixo` | `0047C627` | `+0x37C` | 33 | `cboTipoRodada` | lê o mesmo combo por DISPID `0x2E`; compara Variant e passa por `rtcImmediateIf`, produzindo valor derivado. Valor comparado e semântica comercial não promovidos. |
-| `TipoRodada` | `0047C7BB` | `+0x37C` | 33 | `cboTipoRodada` | lê novamente o mesmo combo por DISPID `0x2E`; valor é concatenado diretamente. |
-| `Fl_HabilitarPreVenda` | `0047C861` | `+0x380` | 34 | `chkHabilitarPreVenda` | DISPID `0x2F`, conversão `__vbaI4Var`; interface exata do controle ainda não fechada nesta auditoria. |
+| `Fl_ValorPremioFixo` | `0047C627` | `+0x37C` | 33 | `cboTipoRodada` | resultado late-bound; imediato `0x2E` passado ao helper, membro não identificado; compara Variant com temporário `0x8003` e passa por `rtcImmediateIf`. Valor comparado e semântica comercial não promovidos. |
+| `TipoRodada` | `0047C7BB` | `+0x37C` | 33 | `cboTipoRodada` | lê novamente o mesmo controle; o imediato `0x2E` é passado ao helper, mas não foi provado como DISPID nem nome de membro. O Variant é concatenado diretamente. |
+| `Fl_HabilitarPreVenda` | `0047C861` | `+0x380` | 34 | `chkHabilitarPreVenda` | imediato `0x2F` passado ao helper; membro não identificado; conversão `__vbaI4Var`; interface exata do controle não fechada. |
 | `Dt_ProxTurno` | `0047C901`, `0047C98A`, `0047C9B6` | `+0x388`, `+0x384` | 36, 35 | `txtDt_ProxTurno`, `txtHr_ProxTurno` | data e hora são lidas separadamente; branch `IsNull` seleciona SQL `NULL` ou concatenação formatada de data/hora. |
 
 ## 3. Resultados novos e limites
 
 - O `ObjectInfo` nativo confirma os nomes dos controles e os IDs que sustentam os getter slots. Isso fecha a lacuna de inventário para `frmConfigGeralRodada`; não é necessário inferir nomes a partir apenas de TabIndex.
-- O campo `Fl_ValorPremioFixo` não é lido de um controle independente no caminho observado: é derivado de uma comparação do valor de `cboTipoRodada`. Não atribuir ainda significado de negócio ao valor de enumeração comparado.
-- `Fl_HabilitarPreVenda` é lido do controle `chkHabilitarPreVenda`; a associação do DISPID `0x2F` ao membro `Value` é candidata por outros crosswalks, mas a identidade exata da interface deste controle não é declarada como provada aqui.
+- O campo `Fl_ValorPremioFixo` não é lido de um controle independente no caminho observado: é derivado do resultado late-bound obtido pelo getter do controle `cboTipoRodada`, seguido de `__vbaVarCmpEq` com temporário bruto `0x8003` e `rtcImmediateIf`. Conforme AUD-468/AUD-971, o membro, a semântica do temporário e o ramo exato continuam não resolvidos.
+- `Fl_HabilitarPreVenda` é lido do controle `chkHabilitarPreVenda`; o imediato `0x2F` é passado ao helper late-bound, mas não está provado como DISPID nem como membro `Value`. Crosswalks de outros controles não são transferidos para este controle.
 - `Dt_ProxTurno` combina controles separados de data e hora. A escolha do literal `NULL` depende do ramo `IsNull` observado; não afirmar qual valor de banco é usado em todos os cenários.
 - A extração de ObjectInfo traz 36 controles, enquanto o listing FRM atualmente disponível no working tree apresenta somente parte dos blocos `Begin`; a divergência reforça que esse listing não é um designer export integral.
 - O SQL dinâmico contém 13 atribuições e é enviado a `Connection.Execute` (`0047CC08`, AUD-966). Esta auditoria não converte o caminho para parâmetros ADO nem o associa a `qryAtuConfigGeralRodada` (`0x4E8`).
