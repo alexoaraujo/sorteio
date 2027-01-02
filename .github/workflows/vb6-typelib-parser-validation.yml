@@ -126,14 +126,19 @@ on:
       - 'tools/vb6_global_connection_execute_lifecycle_audit.py'
       - 'tools/vb6_connection15_execute_sql_fragment_audit.py'
       - 'tools/vb6_connection15_execute_argument_proof_audit.py'
+      - 'tools/vb6_connection15_execute_commandtext_defuse_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_sql_fragment_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_argument_proof_audit.py'
+      - 'tools/tests/test_vb6_connection15_execute_commandtext_defuse_audit.py'
       - 'docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md'
       - 'docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md'
+      - 'docs/audits/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2236,6 +2241,32 @@ jobs:
           assert r["counts"]["sql_argument_physically_proven"] == 0, r
           assert r["counts"]["sql_argument_unresolved"] == 17, r
           print("AUD-954: 17 receivers confirmed; SQL argument provenance remains explicitly unresolved.")
+          PY
+
+      - name: Run AUD-955 native CommandText def-use tests
+        run: python -m unittest tools.tests.test_vb6_connection15_execute_commandtext_defuse_audit -v
+
+      - name: Generate and verify AUD-955 native CommandText def-use
+        run: |
+          set -euo pipefail
+          python tools/vb6_connection15_execute_commandtext_defuse_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.csv \
+            --iat decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --typelib decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-951-ADO-CONNECTION15-TYPELIB-EVIDENCE.json \
+            --sql-fragments decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "ALL_17_COMMANDTEXT_PUSH_SOURCES_IDENTIFIED", r
+          assert r["counts"]["execute_calls"] == 17, r
+          assert r["counts"]["commandtext_push_sources_identified"] == 17, r
+          assert r["counts"]["full_four_push_abi_sequences"] == 13, r
+          assert r["counts"]["single_push_call_windows"] == 4, r
+          assert r["binary"]["sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", r
+          print("AUD-955: all 17 CommandText push sources identified; 13 complete four-push sequences, 4 single-push windows caveated.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

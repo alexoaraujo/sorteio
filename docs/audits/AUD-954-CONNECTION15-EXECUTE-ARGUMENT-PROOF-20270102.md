@@ -22,3 +22,7 @@ For each native callsite, recover the actual argument stack layout and trace the
 ## Safety and scope
 
 No SQL is executed. No dynamic database values or credentials are decoded. The JSON/CSV are deterministic evidence reports generated from the checked-in source and prior audit inventory.
+
+## Superseded by AUD-955
+
+The initial gap result above used receiver def-use and decompiler source context only. AUD-955 subsequently disassembled the checked-in Sorteio/Sorteio.exe and traced the native CommandText push source at all 17 Execute callsites. Thirteen have a four-push sequence consistent with the complete TypeLib ABI; four expose only a single push in the local call window and retain an explicit stack-layout caveat. See docs/audits/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.md.

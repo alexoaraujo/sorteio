@@ -117,3 +117,5 @@ The x86 ADO 6.1 TypeLib confirms adOpenKeyset=1, adLockBatchOptimistic=4, adOpen
 - Fragment co-occurrence is not proof that all strings belong to the same final SQL statement. Full reconstruction requires native string def-use and argument-stack analysis.
 
 AUD-954 (2027-01-02): 17 global Connection15.Execute receivers remain confirmed by AUD-952, but none of the 17 SQL BSTR arguments has a complete physical argument def-use proof. See docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md; nearby source fragments remain contextual evidence only.
+
+AUD-955 (2027-01-02): Native PE32 disassembly traces the CommandText push source for all 17 global Connection15.Execute callsites. Producer classes: 11 global BSTR pointer slot 004DC094, 4 VB helper returns, 1 static BSTR literal, 1 EBP frame slot. Thirteen callsites show the four-push ABI sequence; four show only a single push in the local window and retain an argument-layout caveat. Full dynamic SQL strings remain unproven. See docs/audits/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.md.
