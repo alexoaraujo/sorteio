@@ -109,7 +109,10 @@ def constructor_chain(rows: list[dict], iat_text: str="") -> dict:
         checks[f"{va:08X}"]=bool(row and row["mnemonic"]==mn and norm(row["operands"])==norm(op))
     imports={}
     for r in csv.DictReader(iat_text.splitlines()) if iat_text else []:
-        try: imports[int(r.get("address","").replace("0x",""),16)]=r.get("symbol") or r.get("name") or r.get("function")
+        try:
+            address=(r.get("iat_va") or r.get("address") or r.get("va") or "").strip()
+            symbol=(r.get("import_name") or r.get("symbol") or r.get("name") or r.get("function") or "").strip()
+            imports[int(address.lower().removeprefix("0x"),16)]=symbol
         except (ValueError,AttributeError): pass
     return {"status":"CONSTRUCTOR_AND_STORE_CHAIN_CONFIRMED" if all(checks.values()) else "CONSTRUCTOR_CHAIN_INCOMPLETE",
             "descriptor":"0x0041A6EC","descriptor_push_va":"004CFDC1",
