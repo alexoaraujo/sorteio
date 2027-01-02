@@ -117,6 +117,12 @@ on:
       - 'tools/vb6_class_descriptor_typelib_audit.py'
       - 'tools/vb6_recordset_receiver_method_map.py'
       - 'tools/vb6_ado_connection_recordset_fields_audit.py'
+      - 'tools/vb6_proc_15_37_caller_abi_audit.py'
+      - 'tools/tests/test_vb6_proc_15_37_caller_abi_audit.py'
+      - 'docs/audits/AUD-946-PROC-15-37-CALLER-ABI-STATE-MAP-20270102.md'
+      - 'Sorteio/decompile/Proc_15_37_4CFD50_AUD946_RECONSTRUCTION.bas'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-946-PROC-15-37-CALLER-ABI-STATE-MAP-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-946-PROC-15-37-CALLER-ABI-STATE-MAP-20270102.csv'
       - 'tools/tests/test_vb6_ado_connection_recordset_fields_audit.py'
       - 'docs/audits/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-945-ADO-CONNECTION-FIELDS-TYPELIB-EVIDENCE.json'
@@ -208,6 +214,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_recordset_receiver_method_map.py
           python -m py_compile tools/vb6_ado_connection_recordset_fields_audit.py
           python -m py_compile tools/tests/test_vb6_ado_connection_recordset_fields_audit.py
+          python -m py_compile tools/vb6_proc_15_37_caller_abi_audit.py
+          python -m py_compile tools/tests/test_vb6_proc_15_37_caller_abi_audit.py
           python -m py_compile tools/vb6_procedure_dossier.py
           python -m py_compile tools/vb6_procedure_decomposition.py
           python -m py_compile tools/vb6_statement_evidence.py
@@ -1934,6 +1942,32 @@ jobs:
           assert report["field_read"]["conversion"]["destination"] == "Me+0x7C", report
           assert all(report["checks"].values()), report
           print("AUD-945: ADODB.Connection -> ADODB.Recordset -> Fields.Item('StatusRodada').Value -> CLng -> Me+0x7C confirmed.")
+          PY
+
+      - name: Run focused AUD-946 caller ABI and state-member tests
+        run: python -m unittest tools.tests.test_vb6_proc_15_37_caller_abi_audit -v
+
+      - name: Generate AUD-946 caller ABI and round-status member mapping
+        run: |
+          set -euo pipefail
+          python tools/vb6_proc_15_37_caller_abi_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --aud945 "$RUNNER_TEMP/vb6-native-source-evidence/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS.json" \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-946-PROC-15-37-CALLER-ABI-STATE-MAP.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-946-PROC-15-37-CALLER-ABI-STATE-MAP.csv" \
+            --out-bas "$RUNNER_TEMP/vb6-native-source-evidence/Proc_15_37_4CFD50_AUD946_RECONSTRUCTION.bas"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-946-PROC-15-37-CALLER-ABI-STATE-MAP.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "CALLER_ABI_AND_ROUND_STATUS_SEMANTICS_CONFIRMED", report
+          assert report["signature_assessment"]["corrected_declaration"] == "Public Function Proc_15_37_4CFD50(ByRef ID_Rodada As Long) As Variant", report
+          assert report["form_members"][0]["name"] == "ID_Rodada" and report["form_members"][0]["offset"] == "0x70", report
+          assert report["form_members"][1]["name"] == "StatusRodada" and report["form_members"][1]["offset"] == "0x7C", report
+          assert report["status_gate"]["accepted_values"] == [10, 11], report
+          assert report["status_gate"]["return_on_invalid_status"] is False, report
+          assert report["return_abi"]["vartype_name"] == "VT_BOOL", report
+          assert all(report["checks"].values()), report
+          print("AUD-946: ID_Rodada/StatusRodada offsets, valid states 10/11 and VT_BOOL function return confirmed.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
