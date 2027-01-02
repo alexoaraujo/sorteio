@@ -1,0 +1,98 @@
+{
+  "format": "AUD-946-proc-15-37-caller-abi-state-map-v1",
+  "status": "CALLER_ABI_AND_ROUND_STATUS_SEMANTICS_CONFIRMED",
+  "procedure": "Proc_15_37_4CFD50",
+  "caller": {
+    "procedure": "Proc_15_36_4CDC20",
+    "call_va": "004CDF31",
+    "vtable_byte_offset": "0x7A4",
+    "receiver": "Me"
+  },
+  "signature_assessment": {
+    "corrected_declaration": "Public Function Proc_15_37_4CFD50(ByRef ID_Rodada As Long) As Variant",
+    "decompiler_listing_declaration": "Public Sub Proc_15_37_4CFD50",
+    "reason": "Caller passes a VARIANT result buffer, the callee copies a 16-byte VARIANT to [EBP+0x10], sets VARTYPE VT_BOOL (11), returns HRESULT 0 and cleans the three ABI stack arguments."
+  },
+  "parameters": [
+    {
+      "name": "ID_Rodada",
+      "passing": "ByRef Long",
+      "caller_source": "Me+0x70",
+      "caller_copy_local": "[EBP-0xB4]",
+      "callee_argument": "[EBP+0x0C]",
+      "use": "SQL predicate Rodadas.ID_Rodada"
+    }
+  ],
+  "form_members": [
+    {
+      "name": "ID_Rodada",
+      "offset": "0x70",
+      "confidence": "confirmed_by_caller_load_and_SQL_predicate"
+    },
+    {
+      "name": "StatusRodada",
+      "offset": "0x7C",
+      "confidence": "high_semantic_confidence",
+      "basis": "Field named StatusRodada is read from Recordset.Fields.Item and its Long value is stored to Me+0x7C."
+    }
+  ],
+  "status_gate": {
+    "member": "Me.StatusRodada",
+    "accepted_values": [
+      10,
+      11
+    ],
+    "invalid_condition": "StatusRodada < 10 OR StatusRodada > 11",
+    "invalid_action": {
+      "beep_count": 2,
+      "message": "Rodada n\u00e3o Iniciada ou Terminada !!!",
+      "title": "INFORMAR BOLA SORTEADA",
+      "msgbox_flags": "0x40 (vbInformation)"
+    },
+    "return_default": true,
+    "return_on_invalid_status": false
+  },
+  "return_abi": {
+    "kind": "Variant return buffer",
+    "buffer_argument": "[EBP+0x10]",
+    "variant_size_bytes": 16,
+    "vartype": 11,
+    "vartype_name": "VT_BOOL",
+    "boolean_source": "local [EBP-0x28]",
+    "true_value": -1,
+    "false_value": 0,
+    "hresult_eax": 0,
+    "callee_cleanup_bytes": 12
+  },
+  "ado_chain": "Proc_15_37_4CFD50 lazily creates/reuses a global ADODB.Connection, creates an ADODB.Recordset, assigns the connection, configures a client-side keyset/batch-optimistic cursor, builds a StatusRodada query using arg_C, opens with optional arguments omitted, then sets ActiveConnection to Nothing. It reads Fields.Item('StatusRodada').Value, converts the VARIANT to a Long, stores it at Me+0x7C, and compares that status slot with 10 and 11.",
+  "checks": {
+    "caller_reads_me_plus_70": true,
+    "caller_copies_id_to_byref_local": true,
+    "caller_passes_variant_result_buffer": true,
+    "caller_calls_target_vtable_slot_7a4": true,
+    "target_initializes_boolean_true": true,
+    "target_stores_status_to_me_plus_7c": true,
+    "status_lower_bound_branch": true,
+    "status_upper_bound_branch": true,
+    "invalid_status_sets_boolean_false": true,
+    "two_beeps_on_invalid_status": true,
+    "messagebox_uses_information_flag": true,
+    "message_text_matches_binary": true,
+    "message_title_matches_binary": true,
+    "return_variant_uses_vt_bool": true,
+    "return_variant_copied_to_caller": true,
+    "return_is_hresult_zero_and_ret_0c": true,
+    "aud945_ado_chain_is_confirmed": true
+  },
+  "limitations": [
+    "The function's boolean return is proven at the ABI/type level; the caller immediately releases the result, and its downstream use is not required to identify the side effects.",
+    "Error-handler branches involving Err receivers at 004D059B and 004D0605 remain unmapped.",
+    "The name StatusRodada for Me+0x7C is a strong semantic mapping from the exact database field-to-member def-use; no original VB6 declaration table has yet been recovered."
+  ],
+  "conclusion": "The caller passes its Me.ID_Rodada member (offset +0x70) by reference to Proc_15_37_4CFD50. The callee stores the database column StatusRodada at Me+0x7C, accepts only status values 10 or 11, and otherwise beeps twice, displays 'Rodada n\u00e3o Iniciada ou Terminada !!!' with the title 'INFORMAR BOLA SORTEADA', and sets its Boolean Variant result to False. On the normal valid-status path the result remains True.",
+  "binary_provenance": {
+    "sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "caller_range": "0x004CDC20-0x004CFD50",
+    "target_range": "0x004CFD50-0x004D0743"
+  }
+}
