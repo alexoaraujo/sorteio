@@ -122,6 +122,12 @@ on:
       - 'tools/vb6_reconstruction_project_integrity.py'
       - 'tools/vb6_proc_15_37_complete_callsite_map.py'
       - 'tools/vb6_proc_15_37_argument_semantics_audit.py'
+      - 'tools/vb6_global_connection_lifecycle_audit.py'
+      - 'tools/tests/test_vb6_global_connection_lifecycle_audit.py'
+      - 'docs/audits/AUD-951-GLOBAL-ADO-CONNECTION-LIFECYCLE-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-951-ADO-CONNECTION15-TYPELIB-EVIDENCE.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-951-GLOBAL-ADO-CONNECTION-LIFECYCLE-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-951-GLOBAL-ADO-CONNECTION-LIFECYCLE-20270102.csv'
       - 'tools/tests/test_vb6_proc_15_37_argument_semantics_audit.py'
       - 'docs/audits/AUD-950-PROC-15-37-ADO-ARGUMENT-SEMANTICS-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-950-ADO-ENUM-CONSTANTS-TYPELIB-EVIDENCE.json'
@@ -248,6 +254,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_proc_15_37_complete_callsite_map.py
           python -m py_compile tools/vb6_proc_15_37_argument_semantics_audit.py
           python -m py_compile tools/tests/test_vb6_proc_15_37_argument_semantics_audit.py
+          python -m py_compile tools/vb6_global_connection_lifecycle_audit.py
+          python -m py_compile tools/tests/test_vb6_global_connection_lifecycle_audit.py
           python -m py_compile tools/vb6_procedure_dossier.py
           python -m py_compile tools/vb6_procedure_decomposition.py
           python -m py_compile tools/vb6_statement_evidence.py
@@ -2109,6 +2117,35 @@ jobs:
           assert report["function_semantics"]["accepted_status_values"] == [10, 11], report
           assert report["function_semantics"]["return_vartype"] == "VT_BOOL", report
           print("AUD-950: all 12 argument forms reconciled with x86 ADO 6.1 TypeLib constants.")
+          PY
+
+      - name: Run focused AUD-951 global ADO Connection lifecycle tests
+        run: python -m unittest tools.tests.test_vb6_global_connection_lifecycle_audit -v
+
+      - name: Generate AUD-951 shared global ADODB.Connection lifecycle map
+        run: |
+          set -euo pipefail
+          python tools/vb6_global_connection_lifecycle_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --source Sorteio/decompile/Sorteio.bas \
+            --procedure-index Sorteio/decompile/Sorteio.txt \
+            --ado-xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-941-ADO-XREF-PROC-15-37-4CFD50.csv \
+            --iat decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --connection-typelib decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-951-ADO-CONNECTION15-TYPELIB-EVIDENCE.json \
+            --ado-chain decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-951-GLOBAL-ADO-CONNECTION-LIFECYCLE.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-951-GLOBAL-ADO-CONNECTION-LIFECYCLE.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-951-GLOBAL-ADO-CONNECTION-LIFECYCLE.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "GLOBAL_ADODB_CONNECTION_LIFECYCLE_MAPPED", report
+          assert report["global_connection"]["lazy_constructor_sequence_count"] == 60, report
+          assert report["global_connection"]["indexed_procedure_count"] == 38, report
+          assert report["global_open_sequence"]["provider_set"]["value"] == "SQLOLEDB", report
+          assert report["global_open_sequence"]["connection_string_set"]["global_bstr_pointer_slot"] == "0x004DC0AC", report
+          assert report["connection_settings"]["credential_handling"]["credential_values_decoded"] is False, report
+          assert report["dataenvironment_connection"]["global_slot_004DC0A8_used"] is False, report
+          print("AUD-951: 60 lazy global Connection constructions across 38 indexed procedures; credentials redacted.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
