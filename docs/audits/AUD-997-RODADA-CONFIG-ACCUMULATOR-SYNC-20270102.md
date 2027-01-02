@@ -66,13 +66,13 @@ A DDL do snapshot confirma Rodadas.Vl_Acumulado como money NOT NULL (default 0) 
 
 AUD-996 demonstra que os builders leem A/AL de Rodada_Config.Vl_Acumulado. AUD-997 mostra uma rota que sincroniza esse campo a partir de Rodadas.Vl_Acumulado, mas somente para TipoRodada 2 e 3. Como Proc_15_33 atende TipoRodada 3 e 4 (AUD-989), o caso TipoRodada 4 usa o mesmo builder sem passar por este escritor.
 
-Nao se conclui que TipoRodada 4 sempre tenha acumulado nulo ou incorreto: outro processo externo ou caminho nao localizado pode manter o campo. A conclusao estrita e que este executavel contem um escritor identificado, com gate 2/3, e nao foi identificado um escritor alternativo para o valor de acumulado no ramo 4.
+Nao se conclui que TipoRodada 4 sempre tenha acumulado nulo ou incorreto. AUD-998 localiza outros caminhos: a tela frmConfigGeralRodada permite atualizacao manual de Vl_Acumulado e sp_SORTEIO_Ganhadores zera o campo apos pagamento de acumulado em uma vitoria de 15 bolas. Esses caminhos nao provam uma sincronizacao automatica do acumulado corrente para TipoRodada 4. A conclusao estrita desta auditoria e que o escritor Proc_15_35 tem gate 2/3.
 
 O comando nao escreve Vl_Linha nem Vl_Bingo. Esses campos continuam nullable e sem DEFAULT no snapshot DDL.
 
 ## 7. Busca de escritores
 
-Na listagem Sorteio/decompile/Sorteio.bas foi encontrado um literal de UPDATE para Rodada_Config.Vl_Acumulado e nenhum literal INSERT INTO Rodada_Config. Em busca separada, somente leitura, sobre 34 branches remotas, foram encontrados zero matches para INSERT [INTO] Rodada_Config e zero matches para UPDATE Rodada_Config com atribuicao de Vl_Linha ou Vl_Bingo. Esses dois contadores de branches sao resultado da busca local, nao campos gerados pelo JSON AUD-997. A busca textual nao exclui SQL montado por fragments que nao contenham o nome completo da tabela nem inicializadores externos.
+Na listagem Sorteio/decompile/Sorteio.bas foi encontrado um literal de UPDATE para Rodada_Config.Vl_Acumulado e nenhum literal INSERT INTO Rodada_Config. A busca separada sobre 34 branches remotas retornou zero INSERT [INTO] Rodada_Config. A mesma busca retornou zero UPDATE contiguo de Vl_Linha/Vl_Bingo, mas esse negativo foi um falso negativo: a tela frmConfigGeralRodada monta os campos por fragmentos BSTR separados e as procedures tambem distribuem as atribuicoes em varias linhas. AUD-998 supersede essa conclusao negativa e documenta os escritores. Nenhum INSERT foi encontrado no conjunto de SQLs de procedures extraido para AUD-998; isso nao prova que nao exista seed externo/manual.
 
 ## 8. Artefatos e limites
 

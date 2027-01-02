@@ -1,0 +1,192 @@
+{
+  "format": "AUD-998-rodada-config-writer-consumer-lifecycle-v1",
+  "status": "RODADA_CONFIG_WRITER_CONSUMER_LIFECYCLE_RECONCILED",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "source_manifest": {
+    "fixture_sha256": "e27f8bfd44b6565b807515732efbd7f151cfc5a01e278e41af49282a9986d16f",
+    "schema_procedures_file_sha256": "3a7db06437687ce8a0d0178b2a84a822e745cc8a7a123b3788d1b1cd5a68a91d",
+    "snapshot_date": "2026-12-24",
+    "module_source_hashes": {
+      "sp_AtuInfoRodada_Config": "9dfa3c69d1325f988d021fab94d70930141da8788f3fb9f91cc7971f03c5a4c9",
+      "sp_SORTEIO_Ganhadores": "051d15c0c9d4b3162710b0c687748a0b0e0d20098a617d231a40b40244431271",
+      "sp_NovaRodada": "98670259a0c417eb5617c236c00503245484724c09bfe12862c8188dc02c13d3",
+      "sp_AtuConfigRodadaEmVenda": "d43b99a6d7929059053ddcd26d627df91b2a696dd2789cf31d9f0f226e935fc7",
+      "sp_InterrompeRodada": "7ab879e925928602e8d3da1078d36e8e27e346d932b5279d395ffba51b8a1038",
+      "sp_CompraMeta": "00395d0d7ec05b0afc8f9825ed87193824c11ddcaa122bf47d2fce32444e59ce",
+      "sp_EfetivaCompraCartelas": "dce2f2ff2a8bdbe5f1281fdd1cebdd00c97357296ed9fa651350ea532e07722f"
+    },
+    "form_disassembly_sha256": "efa515e52cfeac4d65ccfc10812bf3650ec432f497cbcd666b3852ce06b2e1a4"
+  },
+  "ui_writer": {
+    "form": "frmConfigGeralRodada",
+    "procedure": "cmdAtualizar_UnknownEvent_9",
+    "start_va": "0x0047BCB0",
+    "end_va": "0x0047D3E0",
+    "error_context": "cmdAtualizar_Click",
+    "field_order": [
+      "Vl_Cartela",
+      "Vl_Serie",
+      "Vl_Linha",
+      "Vl_Bingo",
+      "Vl_Acumulado",
+      "Vl_SuperBingo",
+      "Qt_BolaMaxima",
+      "TipoSerie",
+      "Qt_CartJogador",
+      "Fl_ValorPremioFixo",
+      "TipoRodada",
+      "Fl_HabilitarPreVenda",
+      "Dt_ProxTurno"
+    ],
+    "bstr_fragments": {
+      "0x00419374": "Update Rodada_Config  Set Vl_Cartela = ",
+      "0x004193E4": "Vl_Serie = ",
+      "0x00419400": "Vl_Linha = ",
+      "0x0041941C": "Vl_Bingo = ",
+      "0x00419438": "Vl_Acumulado = ",
+      "0x0041945C": "Vl_SuperBingo = ",
+      "0x00419484": "Qt_BolaMaxima = ",
+      "0x004194BC": "TipoSerie = ",
+      "0x004194FC": "Qt_CartJogador = ",
+      "0x00419524": "Fl_ValorPremioFixo = ",
+      "0x00419554": "TipoRodada = ",
+      "0x00419574": "Fl_HabilitarPreVenda = ",
+      "0x004195A8": "Dt_ProxTurno = Null ",
+      "0x004195D8": "Dt_ProxTurno = '",
+      "0x00419600": "dd/mm/yyyy",
+      "0x00419624": "hh:mm:ss",
+      "0x0041963C": "' ",
+      "0x004193C8": ",",
+      "0x004193D0": ".",
+      "0x004193D8": ", "
+    },
+    "currency_fields": [
+      "Vl_Cartela",
+      "Vl_Serie",
+      "Vl_Linha",
+      "Vl_Bingo",
+      "Vl_Acumulado",
+      "Vl_SuperBingo"
+    ],
+    "currency_rtcReplace_calls": [
+      "loc_0047BE8A",
+      "loc_0047BF5F",
+      "loc_0047C038",
+      "loc_0047C111",
+      "loc_0047C1EA",
+      "loc_0047C2C3"
+    ],
+    "integer_to_bstr_calls": 1,
+    "date_field": {
+      "null_literal": "Dt_ProxTurno = Null",
+      "value_literal": "Dt_ProxTurno = '",
+      "date_format": "dd/mm/yyyy",
+      "time_format": "hh:mm:ss"
+    },
+    "symbolic_update_template": "UPDATE Rodada_Config SET Vl_Cartela = <Currency>, Vl_Serie = <Currency>, Vl_Linha = <Currency>, Vl_Bingo = <Currency>, Vl_Acumulado = <Currency>, Vl_SuperBingo = <Currency>, Qt_BolaMaxima = <Scalar>, TipoSerie = <Scalar>, Qt_CartJogador = <Scalar>, Fl_ValorPremioFixo = <Scalar>, TipoRodada = <Scalar>, Fl_HabilitarPreVenda = <Scalar>, Dt_ProxTurno = <NULL | DateTime>",
+    "where_clause_present": false,
+    "command_text_global": "0x004DC094",
+    "wrapper": {
+      "object_global": "0x004DC0FC",
+      "class_descriptor": "0x004151B0",
+      "callsite_va": "0x0047CF81",
+      "vtable_byte_offset": "0x714",
+      "resolution": "opaque custom object method; not identified as ADO Connection15.Execute"
+    }
+  },
+  "stored_procedure_writers": {
+    "sp_AtuInfoRodada_Config": {
+      "source": "Programacao next row (TOP 1 Data >= @Dt ORDER BY Data)",
+      "updates": [
+        "Vl_Cartela",
+        "Vl_Serie",
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Qt_BolaMaxima",
+        "Qt_CartJogador",
+        "TipoRodada",
+        "TipoSerie",
+        "Fl_HabilitarPreVenda"
+      ],
+      "updates_Vl_Acumulado": false,
+      "update_has_where": false,
+      "runs_only_if_program_row_exists": true
+    },
+    "sp_SORTEIO_Ganhadores": {
+      "writes": "Rodada_Config.Vl_Acumulado = 0",
+      "condition": "StatusRodada=11 AND a Cartelas row has Qt_BolasTotal=15 AND @BolaNum <= @Qt_BolaMaxima",
+      "after": "INSERT GanhadoresRodada Cd_Jogada=90",
+      "update_has_where": false
+    },
+    "sp_InterrompeRodada": {
+      "writes": "Rodada_Config.Fl_HabilitarPreVenda = 0",
+      "update_has_where": false
+    },
+    "Proc_15_35": {
+      "writes": "Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado",
+      "condition": "TipoRodada 2 or 3 only",
+      "evidence": "AUD-997"
+    }
+  },
+  "consumers": {
+    "sp_NovaRodada": {
+      "reads": "Rodada_Config without TOP/WHERE",
+      "inserts_into": "Rodadas",
+      "inserts_Vl_Acumulado": true,
+      "zeroes_Vl_Acumulado_for_tipo_rodada": [
+        0,
+        1
+      ]
+    },
+    "sp_AtuConfigRodadaEmVenda": {
+      "reads": "Rodada_Config without TOP/WHERE",
+      "updates_latest_Rodadas_fields": [
+        "Vl_Cartela",
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Fl_ValorPremioFixo",
+        "Qt_CartJogador",
+        "TipoRodada",
+        "Qt_BolaMaxima"
+      ],
+      "reads_Vl_Acumulado": true,
+      "writes_Vl_Acumulado_to_existing_round": false
+    },
+    "sp_CompraMeta": {
+      "reads": "Rodada_Config.Qt_CartJogador"
+    },
+    "sp_EfetivaCompraCartelas": {
+      "reads": "Rodada_Config.Qt_CartJogador"
+    },
+    "formula_builders": {
+      "reads": "AUD-996 proves A/AL/Vl_Linha/Vl_Bingo from Rodada_Config"
+    }
+  },
+  "singleton_model": {
+    "ddl_primary_key": false,
+    "ddl_unique_constraint": false,
+    "ui_update_has_where": false,
+    "stored_procedure_updates_have_where": false,
+    "consuming_selects_have_top_or_where": false,
+    "insert_into_Rodada_Config_in_fixture": 0,
+    "interpretation": "all discovered writers update the table without row predicate and consumers read without a row selector; application assumes a singleton config row, but DDL does not enforce it",
+    "initial_row_creation": "not found in the seven-procedure fixture or searched tracked source; external/manual seed remains possible"
+  },
+  "counts": {
+    "ui_update_fields": 13,
+    "ui_currency_fields": 6,
+    "ui_rtcReplace_calls": 6,
+    "stored_procedure_modules": 7,
+    "config_writer_paths": 4,
+    "config_consumer_paths": 5,
+    "procedure_fixture_insert_statements": 0
+  },
+  "limitations": [
+    "The form SQL is assembled from native BSTR fragments and passed to a custom object method at vtable offset 0x714; that wrapper implementation is not resolved here.",
+    "The SQL module snapshot is dated 2026-12-24; it is a captured database source artifact, not proof that a live database currently has identical definitions.",
+    "The initial singleton row creation/seed was not located. No INSERT INTO Rodada_Config appears in the selected module fixture; external scripts or manual initialization may exist.",
+    "The no-WHERE updates and unfiltered SELECTs imply a singleton assumption but do not prove the current table row count.",
+    "The in-sale procedure reads @Vl_Acumulado but omits it from the UPDATE Rodadas SET list.",
+    "No SQL was executed and no database was connected."
+  ]
+}

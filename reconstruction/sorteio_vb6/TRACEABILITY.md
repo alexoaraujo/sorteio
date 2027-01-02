@@ -853,3 +853,7 @@ AUD-996 fecha os BSTRs e os callsites Source/Open dos oito builders. Vl_ArrecRod
 ## AUD-997 - escritor de Rodada_Config.Vl_Acumulado (2027-01-02)
 
 AUD-997 confirma o UPDATE Rodadas.Vl_Acumulado -> Rodada_Config.Vl_Acumulado em Proc_15_35, condicionado a TipoRodada 2 ou 3, com ID_Rodada em Me+0x70. TipoRodada 4 nao percorre este writer. A tabela de configuracao nao tem PK/UNIQUE e o UPDATE nao restringe a linha alvo de configuracao.
+
+## AUD-998 - escritores/consumidores da configuração (2027-01-02)
+
+AUD-998 integra a tela de configuração, sete procedures SQL e AUD-996/AUD-997. A tabela Rodada_Config é tratada como singleton pela aplicação, mas não tem PK/UNIQUE e os escritores não filtram linha; os consumidores leem sem TOP/WHERE. O mecanismo de seed inicial não foi localizado. A procedure sp_AtuConfigRodadaEmVenda lê Vl_Acumulado, mas não o grava na rodada existente.

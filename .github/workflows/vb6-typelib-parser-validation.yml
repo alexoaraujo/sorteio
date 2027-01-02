@@ -241,6 +241,13 @@ on:
       - 'tools/tests/test_vb6_rodada_config_accumulator_sync_audit.py'
       - 'docs/audits/AUD-997-RODADA-CONFIG-ACCUMULATOR-SYNC-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-997-RODADA-CONFIG-ACCUMULATOR-SYNC-20270102.json'
+      - 'tools/vb6_rodada_config_writer_consumer_audit.py'
+      - 'tools/tests/test_vb6_rodada_config_writer_consumer_audit.py'
+      - 'docs/audits/AUD-998-RODADA-CONFIG-WRITER-CONSUMER-LIFECYCLE-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-998-RODADA-CONFIG-STORED-PROCEDURE-REFERENCE-20270102.sql'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-998-RODADA-CONFIG-SOURCE-MANIFEST-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-998-RODADA-CONFIG-WRITER-CONSUMER-LIFECYCLE-20270102.json'
+      - 'reconstruction/sorteio_vb6/frmConfigGeralRodada.frm'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-951-ADO-CONNECTION15-TYPELIB-EVIDENCE.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-943-RECORDSET-CLASS-DESCRIPTOR-TYPELIB-EVIDENCE.json'
@@ -2839,6 +2846,35 @@ jobs:
           assert [x["value"] for x in r["branch_gate"]["bypasses_for"]] == [0,1,4], r
           assert r["execution"]["callsite_va"] == "0x004CD858", r
           print("AUD-997: conditional Rodada_Config accumulator sync verified.")
+          PY
+
+      - name: Run AUD-998 Rodada_Config writer/consumer lifecycle tests
+        run: python -m unittest tools.tests.test_vb6_rodada_config_writer_consumer_audit -v
+
+      - name: Generate and verify AUD-998 Rodada_Config writer/consumer lifecycle
+        run: |
+          set -euo pipefail
+          python tools/vb6_rodada_config_writer_consumer_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --form reconstruction/sorteio_vb6/frmConfigGeralRodada.frm \
+            --symbols Sorteio/decompile/Sorteio.txt \
+            --fixture decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-998-RODADA-CONFIG-STORED-PROCEDURE-REFERENCE-20270102.sql \
+            --source-manifest decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-998-RODADA-CONFIG-SOURCE-MANIFEST-20270102.json \
+            --rodadas-ddl decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-REFERENCE-20270102.sql \
+            --config-ddl decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-RODADA-CONFIG-DDL-REFERENCE-20270102.sql \
+            --aud996 "$RUNNER_TEMP/vb6-native-source-evidence/AUD-996-RODADAS-RECORDSET-SOURCE-QUERY-PROVENANCE.json" \
+            --aud997 "$RUNNER_TEMP/vb6-native-source-evidence/AUD-997-RODADA-CONFIG-ACCUMULATOR-SYNC.json" \
+            --aud989 "$RUNNER_TEMP/vb6-native-source-evidence/AUD-989-TIPORODADA-FORMULA-DISPATCH.json" \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-998-RODADA-CONFIG-WRITER-CONSUMER-LIFECYCLE.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-998-RODADA-CONFIG-WRITER-CONSUMER-LIFECYCLE.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "RODADA_CONFIG_WRITER_CONSUMER_LIFECYCLE_RECONCILED", r
+          assert r["counts"] == {"ui_update_fields":13,"ui_currency_fields":6,"ui_rtcReplace_calls":6,"stored_procedure_modules":7,"config_writer_paths":4,"config_consumer_paths":5,"procedure_fixture_insert_statements":0}, r
+          assert r["singleton_model"]["ddl_primary_key"] is False and r["singleton_model"]["ddl_unique_constraint"] is False, r
+          assert r["ui_writer"]["where_clause_present"] is False, r
+          assert r["consumers"]["sp_AtuConfigRodadaEmVenda"]["writes_Vl_Acumulado_to_existing_round"] is False, r
+          print("AUD-998: Rodada_Config writers, consumers and singleton assumptions verified.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

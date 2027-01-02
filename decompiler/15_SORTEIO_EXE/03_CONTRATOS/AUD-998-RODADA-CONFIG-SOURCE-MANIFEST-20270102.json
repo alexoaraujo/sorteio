@@ -1,0 +1,61 @@
+{
+  "format": "AUD-998-dbBingo-rodada-config-module-source-manifest-v1",
+  "snapshot_date": "2026-12-24",
+  "source_root": "D:\\PROJETO-AUDITORIA\\AUDITORIA\\PEOS_SORTEIO\\database\\dbBingo_module_definitions_20261224",
+  "schema_procedures_file": {
+    "path": "D:\\PROJETO-AUDITORIA\\AUDITORIA\\data\\schema_Procedures_dbBingo.sql",
+    "sha256": "3a7db06437687ce8a0d0178b2a84a822e745cc8a7a123b3788d1b1cd5a68a91d"
+  },
+  "modules": [
+    {
+      "name": "sp_AtuInfoRodada_Config",
+      "source_file": "SQL_STORED_PROCEDURE_sp_AtuInfoRodada_Config.sql",
+      "source_sha256": "9dfa3c69d1325f988d021fab94d70930141da8788f3fb9f91cc7971f03c5a4c9",
+      "source_size": 1532
+    },
+    {
+      "name": "sp_SORTEIO_Ganhadores",
+      "source_file": "SQL_STORED_PROCEDURE_sp_SORTEIO_Ganhadores.sql",
+      "source_sha256": "051d15c0c9d4b3162710b0c687748a0b0e0d20098a617d231a40b40244431271",
+      "source_size": 5491
+    },
+    {
+      "name": "sp_NovaRodada",
+      "source_file": "SQL_STORED_PROCEDURE_sp_NovaRodada.sql",
+      "source_sha256": "98670259a0c417eb5617c236c00503245484724c09bfe12862c8188dc02c13d3",
+      "source_size": 2422
+    },
+    {
+      "name": "sp_AtuConfigRodadaEmVenda",
+      "source_file": "SQL_STORED_PROCEDURE_sp_AtuConfigRodadaEmVenda.sql",
+      "source_sha256": "d43b99a6d7929059053ddcd26d627df91b2a696dd2789cf31d9f0f226e935fc7",
+      "source_size": 1489
+    },
+    {
+      "name": "sp_InterrompeRodada",
+      "source_file": "SQL_STORED_PROCEDURE_sp_InterrompeRodada.sql",
+      "source_sha256": "7ab879e925928602e8d3da1078d36e8e27e346d932b5279d395ffba51b8a1038",
+      "source_size": 721
+    },
+    {
+      "name": "sp_CompraMeta",
+      "source_file": "SQL_STORED_PROCEDURE_sp_CompraMeta.sql",
+      "source_sha256": "00395d0d7ec05b0afc8f9825ed87193824c11ddcaa122bf47d2fce32444e59ce",
+      "source_size": 4764
+    },
+    {
+      "name": "sp_EfetivaCompraCartelas",
+      "source_file": "SQL_STORED_PROCEDURE_sp_EfetivaCompraCartelas.sql",
+      "source_sha256": "dce2f2ff2a8bdbe5f1281fdd1cebdd00c97357296ed9fa651350ea532e07722f",
+      "source_size": 4381
+    }
+  ],
+  "fixture_path": "decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-998-RODADA-CONFIG-STORED-PROCEDURE-REFERENCE-20270102.sql",
+  "fixture_sha256": "e27f8bfd44b6565b807515732efbd7f151cfc5a01e278e41af49282a9986d16f",
+  "form_disassembly_path": "reconstruction/sorteio_vb6/frmConfigGeralRodada.frm",
+  "form_disassembly_sha256": "efa515e52cfeac4d65ccfc10812bf3650ec432f497cbcd666b3852ce06b2e1a4",
+  "binary_path": "Sorteio/Sorteio.exe",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "symbols_path": "Sorteio/decompile/Sorteio.txt",
+  "symbols_sha256": "aba52c96ce8088e548020fad41b83bccc01b5642b00216ca3993462c103b7c76"
+}

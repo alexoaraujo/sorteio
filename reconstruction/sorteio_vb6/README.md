@@ -224,3 +224,7 @@ AUD-996 decodifica seis BSTRs SQL e reconcilia oito Recordsets: quatro builders 
 ## AUD-997 - sincronizacao condicional do acumulado (2027-01-02)
 
 Proc_15_35 (contexto FinalizarVenda) copia Rodadas.Vl_Acumulado para Rodada_Config.Vl_Acumulado via Connection.Execute, mas somente para TipoRodada 2/3. TipoRodada 4 desvia. O UPDATE nao possui join predicate para Rodada_Config e nao cria linha. A ordem em relacao aos builders e o caminho alternativo para TipoRodada 4 continuam abertos. Ver AUD-997.
+
+## AUD-998 - ciclo de vida de Rodada_Config (2027-01-02)
+
+AUD-998 fecha escritores e consumidores: frmConfigGeralRodada atualiza 13 campos; sp_AtuInfoRodada_Config carrega parâmetros da Programacao; sp_SORTEIO_Ganhadores zera acumulado após prêmio de 15 bolas; Proc_15_35 sincroniza Rodadas -> Rodada_Config apenas para TipoRodada 2/3; sp_NovaRodada consome a configuração. O esquema não impõe singleton (sem PK/UNIQUE), todos os updates de configuração não têm WHERE e não foi localizado INSERT para criar a linha. O seed inicial continua em aberto. Ver AUD-998.

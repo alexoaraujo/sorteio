@@ -94,7 +94,7 @@ dbo.Rodada_Config:
 
 ## 8. Escritor de sincronizacao do acumulado
 
-AUD-997 localiza em Proc_15_35_4CD2C0 (contexto FinalizarVenda) um UPDATE que copia Rodadas.Vl_Acumulado para Rodada_Config.Vl_Acumulado, filtrado por ID_Rodada. O ramo nativo so executa para TipoRodada 2 ou 3; TipoRodada 4 desvia. A ordem temporal desse escritor em relacao aos builders nao foi provada, portanto ele nao elimina os riscos de NULL/stale value da secao anterior. O comando tambem nao inicializa Vl_Linha nem Vl_Bingo.
+AUD-997 localiza em Proc_15_35_4CD2C0 (contexto FinalizarVenda) um UPDATE que copia Rodadas.Vl_Acumulado para Rodada_Config.Vl_Acumulado, filtrado por ID_Rodada. O ramo nativo so executa para TipoRodada 2 ou 3; TipoRodada 4 desvia. A ordem temporal desse escritor em relacao aos builders nao foi provada, portanto ele nao elimina os riscos de NULL/stale value da secao anterior. O comando tambem nao inicializa Vl_Linha nem Vl_Bingo; AUD-998 identifica caminhos separados de configuracao manual e sincronizacao por Programacao para esses pisos.
 
 ## 9. Artefatos
 
