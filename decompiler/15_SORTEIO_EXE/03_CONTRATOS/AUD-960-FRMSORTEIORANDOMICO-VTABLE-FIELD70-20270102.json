@@ -1,0 +1,509 @@
+{
+  "format": "AUD-960-frmsorteiorandomico-vtable-field70-confirmation-v1",
+  "status": "FIELD_0X70_CONFIRMED_AS_ID_RODADA_FOR_SHARED_METHOD_TABLE",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "form_class": "frmSorteioRandomico",
+  "method_pointer_table": {
+    "table_va": "0x00415D00",
+    "entry_count": 53,
+    "entries": [
+      {
+        "index": 0,
+        "entry_va": "0x00417A66",
+        "entry_kind": "THIS_ADJUSTOR_THUNK",
+        "target_va": "0x0040CBDC",
+        "this_adjustment": "dword ptr [esp + 4], 0x36"
+      },
+      {
+        "index": 1,
+        "entry_va": "0x00417A75",
+        "entry_kind": "THIS_ADJUSTOR_THUNK",
+        "target_va": "0x0040CBE2",
+        "this_adjustment": "dword ptr [esp + 4], 0x36"
+      },
+      {
+        "index": 2,
+        "entry_va": "0x00417A84",
+        "entry_kind": "THIS_ADJUSTOR_THUNK",
+        "target_va": "0x0040CBDC",
+        "this_adjustment": "dword ptr [esp + 4], 0x38"
+      },
+      {
+        "index": 3,
+        "entry_va": "0x00417A93",
+        "entry_kind": "THIS_ADJUSTOR_THUNK",
+        "target_va": "0x0040CBE2",
+        "this_adjustment": "dword ptr [esp + 4], 0x38"
+      },
+      {
+        "index": 4,
+        "entry_va": "0x00417C71",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004CE2B0",
+        "this_adjustment": null
+      },
+      {
+        "index": 5,
+        "entry_va": "0x00417CD9",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D4E40",
+        "this_adjustment": null
+      },
+      {
+        "index": 6,
+        "entry_va": "0x00417AAA",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004AFC20",
+        "this_adjustment": null
+      },
+      {
+        "index": 7,
+        "entry_va": "0x00417AB7",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B00D0",
+        "this_adjustment": null
+      },
+      {
+        "index": 8,
+        "entry_va": "0x00417AC4",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B0420",
+        "this_adjustment": null
+      },
+      {
+        "index": 9,
+        "entry_va": "0x00417AD1",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B0730",
+        "this_adjustment": null
+      },
+      {
+        "index": 10,
+        "entry_va": "0x00417ADE",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B12A0",
+        "this_adjustment": null
+      },
+      {
+        "index": 11,
+        "entry_va": "0x00417AEB",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B1690",
+        "this_adjustment": null
+      },
+      {
+        "index": 12,
+        "entry_va": "0x00417AF8",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B2140",
+        "this_adjustment": null
+      },
+      {
+        "index": 13,
+        "entry_va": "0x00417B05",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B2610",
+        "this_adjustment": null
+      },
+      {
+        "index": 14,
+        "entry_va": "0x00417B12",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B3B00",
+        "this_adjustment": null
+      },
+      {
+        "index": 15,
+        "entry_va": "0x00417B1F",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B46B0",
+        "this_adjustment": null
+      },
+      {
+        "index": 16,
+        "entry_va": "0x00417B2C",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B4AA0",
+        "this_adjustment": null
+      },
+      {
+        "index": 17,
+        "entry_va": "0x00417B39",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B4F50",
+        "this_adjustment": null
+      },
+      {
+        "index": 18,
+        "entry_va": "0x00417B46",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B6F90",
+        "this_adjustment": null
+      },
+      {
+        "index": 19,
+        "entry_va": "0x00417B53",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B7730",
+        "this_adjustment": null
+      },
+      {
+        "index": 20,
+        "entry_va": "0x00417B60",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B7C50",
+        "this_adjustment": null
+      },
+      {
+        "index": 21,
+        "entry_va": "0x00417B6D",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B8C80",
+        "this_adjustment": null
+      },
+      {
+        "index": 22,
+        "entry_va": "0x00417B7A",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004B9E10",
+        "this_adjustment": null
+      },
+      {
+        "index": 23,
+        "entry_va": "0x00417B87",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004BA3C0",
+        "this_adjustment": null
+      },
+      {
+        "index": 24,
+        "entry_va": "0x00417B94",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004BC830",
+        "this_adjustment": null
+      },
+      {
+        "index": 25,
+        "entry_va": "0x00417BA1",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004BCDF0",
+        "this_adjustment": null
+      },
+      {
+        "index": 26,
+        "entry_va": "0x00417BAE",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004BE0F0",
+        "this_adjustment": null
+      },
+      {
+        "index": 27,
+        "entry_va": "0x00417BBB",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004BF5E0",
+        "this_adjustment": null
+      },
+      {
+        "index": 28,
+        "entry_va": "0x00417BC8",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004C1220",
+        "this_adjustment": null
+      },
+      {
+        "index": 29,
+        "entry_va": "0x00417BD5",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004C1600",
+        "this_adjustment": null
+      },
+      {
+        "index": 30,
+        "entry_va": "0x00417BE2",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004C18C0",
+        "this_adjustment": null
+      },
+      {
+        "index": 31,
+        "entry_va": "0x00417BEF",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004C1B80",
+        "this_adjustment": null
+      },
+      {
+        "index": 32,
+        "entry_va": "0x00417BFC",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004C31C0",
+        "this_adjustment": null
+      },
+      {
+        "index": 33,
+        "entry_va": "0x00417C09",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004C4800",
+        "this_adjustment": null
+      },
+      {
+        "index": 34,
+        "entry_va": "0x00417C16",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004C5E40",
+        "this_adjustment": null
+      },
+      {
+        "index": 35,
+        "entry_va": "0x00417C23",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004C7480",
+        "this_adjustment": null
+      },
+      {
+        "index": 36,
+        "entry_va": "0x00417C30",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004C8C10",
+        "this_adjustment": null
+      },
+      {
+        "index": 37,
+        "entry_va": "0x00417C3D",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004CA3A0",
+        "this_adjustment": null
+      },
+      {
+        "index": 38,
+        "entry_va": "0x00417C4A",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004CBB30",
+        "this_adjustment": null
+      },
+      {
+        "index": 39,
+        "entry_va": "0x00417C57",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004CD2C0",
+        "this_adjustment": null
+      },
+      {
+        "index": 40,
+        "entry_va": "0x00417C64",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004CDC20",
+        "this_adjustment": null
+      },
+      {
+        "index": 41,
+        "entry_va": "0x00417C7E",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004CFD50",
+        "this_adjustment": null
+      },
+      {
+        "index": 42,
+        "entry_va": "0x00417C8B",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D0750",
+        "this_adjustment": null
+      },
+      {
+        "index": 43,
+        "entry_va": "0x00417C98",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D1A90",
+        "this_adjustment": null
+      },
+      {
+        "index": 44,
+        "entry_va": "0x00417CA5",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D1D50",
+        "this_adjustment": null
+      },
+      {
+        "index": 45,
+        "entry_va": "0x00417CB2",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D38A0",
+        "this_adjustment": null
+      },
+      {
+        "index": 46,
+        "entry_va": "0x00417CBF",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D3F70",
+        "this_adjustment": null
+      },
+      {
+        "index": 47,
+        "entry_va": "0x00417CCC",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D4230",
+        "this_adjustment": null
+      },
+      {
+        "index": 48,
+        "entry_va": "0x00417CE6",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D5EC0",
+        "this_adjustment": null
+      },
+      {
+        "index": 49,
+        "entry_va": "0x00417CF3",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D64C0",
+        "this_adjustment": null
+      },
+      {
+        "index": 50,
+        "entry_va": "0x00417D00",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D6DA0",
+        "this_adjustment": null
+      },
+      {
+        "index": 51,
+        "entry_va": "0x00417D0D",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D7AB0",
+        "this_adjustment": null
+      },
+      {
+        "index": 52,
+        "entry_va": "0x00417D1A",
+        "entry_kind": "DIRECT_JMP",
+        "target_va": "0x004D7D70",
+        "this_adjustment": null
+      }
+    ],
+    "entry_kinds": {
+      "DIRECT_JMP": 49,
+      "THIS_ADJUSTOR_THUNK": 4,
+      "OTHER": 0
+    }
+  },
+  "form_method_anchors": [
+    {
+      "name": "tmrIniSorteio_Timer",
+      "target_va": "0x004B8C80",
+      "table_index": 21,
+      "evidence": "frmSorteioRandomico.frm identifies this method; native code reads Me+0x70 and appends it after UPDATE Rodadas ... WHERE ID_Rodada ="
+    },
+    {
+      "name": "cmdProgramacao_UnknownEvent_9",
+      "target_va": "0x004B3B00",
+      "table_index": 14,
+      "evidence": "frmSorteioRandomico.frm identifies this method; native code reads Me+0x70 and the method assigns the ADO parameter name ID_Rodada"
+    }
+  ],
+  "field_mapping": {
+    "offset": "0x70",
+    "name": "ID_Rodada",
+    "status": "CONFIRMED_FOR_SHARED_METHOD_POINTER_TABLE",
+    "basis": "The two known frmSorteioRandomico methods and all nine Execute-builder methods are direct-jump entries in the same method pointer table. The known form methods independently tie Me+0x70 to ID_Rodada SQL/ADO usage. The actual table entries point to the jmp instructions, not the preceding adjustor-prefix bytes, so the earlier apparent this-adjustment mismatch is not part of this table's dispatch path."
+  },
+  "counts": {
+    "table_entries": 53,
+    "execute_calls": 10,
+    "unique_execute_builder_methods": 9,
+    "known_form_method_anchors": 2,
+    "execute_methods_direct_jmp": 10,
+    "field_offset_confirmed_calls": 10
+  },
+  "calls": [
+    {
+      "execute_call_va": "0x004C2E63",
+      "procedure": "Proc_15_27_4C1B80",
+      "method_start_va": "0x004C1B80",
+      "method_pointer_table_index": 31,
+      "method_pointer_entry_va": "0x00417BEF",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004C44A9",
+      "procedure": "Proc_15_28_4C31C0",
+      "method_start_va": "0x004C31C0",
+      "method_pointer_table_index": 32,
+      "method_pointer_entry_va": "0x00417BFC",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004C5AE9",
+      "procedure": "Proc_15_29_4C4800",
+      "method_start_va": "0x004C4800",
+      "method_pointer_table_index": 33,
+      "method_pointer_entry_va": "0x00417C09",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004C7123",
+      "procedure": "Proc_15_30_4C5E40",
+      "method_start_va": "0x004C5E40",
+      "method_pointer_table_index": 34,
+      "method_pointer_entry_va": "0x00417C16",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004C88BA",
+      "procedure": "Proc_15_31_4C7480",
+      "method_start_va": "0x004C7480",
+      "method_pointer_table_index": 35,
+      "method_pointer_entry_va": "0x00417C23",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CA04A",
+      "procedure": "Proc_15_32_4C8C10",
+      "method_start_va": "0x004C8C10",
+      "method_pointer_table_index": 36,
+      "method_pointer_entry_va": "0x00417C30",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CB7DA",
+      "procedure": "Proc_15_33_4CA3A0",
+      "method_start_va": "0x004CA3A0",
+      "method_pointer_table_index": 37,
+      "method_pointer_entry_va": "0x00417C3D",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CCF6A",
+      "procedure": "Proc_15_34_4CBB30",
+      "method_start_va": "0x004CBB30",
+      "method_pointer_table_index": 38,
+      "method_pointer_entry_va": "0x00417C4A",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CD6B6",
+      "procedure": "Proc_15_35_4CD2C0",
+      "method_start_va": "0x004CD2C0",
+      "method_pointer_table_index": 39,
+      "method_pointer_entry_va": "0x00417C57",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    },
+    {
+      "execute_call_va": "0x004CD858",
+      "procedure": "Proc_15_35_4CD2C0",
+      "method_start_va": "0x004CD2C0",
+      "method_pointer_table_index": 39,
+      "method_pointer_entry_va": "0x00417C57",
+      "field_offset": "0x70",
+      "field_name": "ID_Rodada"
+    }
+  ],
+  "correction_to_aud959": "AUD-959 inspected the bytes immediately preceding the vtable entry addresses and mistook those separate adjustor-prefix instructions for the vtable dispatch path. The actual method pointer table at 0x00415D00 points directly to the jmp instructions. For the relevant methods, those are direct-jump entries; the prior adjustment mismatch therefore does not invalidate the shared Me base."
+}

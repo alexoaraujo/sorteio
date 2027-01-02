@@ -131,6 +131,7 @@ on:
       - 'tools/vb6_me_field70_commandtext_audit.py'
       - 'tools/vb6_variant_concat_commandtext_audit.py'
       - 'tools/vb6_frmsorteiorandomico_field70_identity_audit.py'
+      - 'tools/vb6_frmsorteiorandomico_vtable_field70_audit.py'
       - 'reconstruction/sorteio_vb6/frmSorteioRandomico.frm'
       - 'tools/tests/test_vb6_connection15_execute_sql_fragment_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_argument_proof_audit.py'
@@ -139,6 +140,7 @@ on:
       - 'tools/tests/test_vb6_me_field70_commandtext_audit.py'
       - 'tools/tests/test_vb6_variant_concat_commandtext_audit.py'
       - 'tools/tests/test_vb6_frmsorteiorandomico_field70_identity_audit.py'
+      - 'tools/tests/test_vb6_frmsorteiorandomico_vtable_field70_audit.py'
       - 'docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md'
       - 'docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md'
       - 'docs/audits/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.md'
@@ -146,6 +148,7 @@ on:
       - 'docs/audits/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.md'
       - 'docs/audits/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.md'
       - 'docs/audits/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY-20270102.md'
+      - 'docs/audits/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.json'
@@ -154,12 +157,14 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-959-FRMSORTEIORANDOMICO-FIELD70-IDENTITY-20270102.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2388,6 +2393,31 @@ jobs:
           assert r["field_mapping"]["status"] == "CANDIDATE_ONLY", r
           assert r["adjustment_comparison"]["same_adjustment_as_form_anchor"] is False, r
           print("AUD-959: shared thunk membership confirmed; field name remains candidate due this-adjustment mismatch.")
+          PY
+
+      - name: Run AUD-960 frmSorteioRandomico vtable field identity tests
+        run: python -m unittest tools.tests.test_vb6_frmsorteiorandomico_vtable_field70_audit -v
+
+      - name: Generate and verify AUD-960 vtable field identity
+        run: |
+          set -euo pipefail
+          python tools/vb6_frmsorteiorandomico_vtable_field70_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --form reconstruction/sorteio_vb6/frmSorteioRandomico.frm \
+            --field70 decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json \
+            --xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.csv \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "FIELD_0X70_CONFIRMED_AS_ID_RODADA_FOR_SHARED_METHOD_TABLE", r
+          assert r["method_pointer_table"]["entry_count"] == 53, r
+          assert r["method_pointer_table"]["entry_kinds"] == {"DIRECT_JMP": 49, "THIS_ADJUSTOR_THUNK": 4, "OTHER": 0}, r
+          assert r["counts"]["execute_calls"] == 10, r
+          assert r["counts"]["unique_execute_builder_methods"] == 9, r
+          assert r["field_mapping"]["name"] == "ID_Rodada", r
+          print("AUD-960: shared method table confirms ID_Rodada at Me+0x70 for all 10 Execute callsites.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

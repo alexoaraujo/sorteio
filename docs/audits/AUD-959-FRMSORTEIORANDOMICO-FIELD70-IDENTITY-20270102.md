@@ -41,3 +41,7 @@ Resolve the interface/subobject base for the nine builder methods and the two kn
 ## Scope
 
 This is a static PE32/thunk-table audit. No runtime object pointer or live VB6 activation was observed.
+
+## Superseded by AUD-960
+
+AUD-960 resolved the actual method-pointer table at 0x00415D00. It points directly to the JMP entrypoints for the nine Execute-builder methods and both known frmSorteioRandomico anchors. The preceding adjustor-prefix bytes compared here are not part of those direct-JMP dispatch entries. AUD-960 therefore confirms Me+0x70 as ID_Rodada for the shared method table. See docs/audits/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.md.
