@@ -1,0 +1,163 @@
+{
+  "format": "AUD-944-recordset15-native-method-map-v1",
+  "status": "RECORDSET15_METHOD_MAP_COMPLETED",
+  "procedure": "Proc_15_37_4CFD50",
+  "recordset_object_frame_slot": "-0xE4",
+  "recordset15_iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+  "recordset15_typelib_name": "Recordset15_Deprecated",
+  "constructed_object_call_count": 8,
+  "mapped_call_count": 8,
+  "unresolved_call_count": 0,
+  "exact_ado_callsite_xref_count": 1,
+  "method_counts": {
+    "ActiveConnection": 2,
+    "CursorLocation": 1,
+    "CursorType": 1,
+    "LockType": 1,
+    "Source": 1,
+    "Open": 1,
+    "Fields": 1
+  },
+  "calls_in_execution_order": [
+    {
+      "call_va": "004CFE7B",
+      "vtable_byte_offset": "0x2C",
+      "receiver_frame_slot": "-0xe4",
+      "this_argument_frame_slot": "-0xe4",
+      "interface_iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "interface_name": "Recordset15_Deprecated",
+      "member": "ActiveConnection",
+      "invkind": "PROPERTYPUT",
+      "parameter_types": [
+        "VARIANT"
+      ],
+      "ado_exact_callsite_xref": false,
+      "mapping_basis": "native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset"
+    },
+    {
+      "call_va": "004CFED4",
+      "vtable_byte_offset": "0xF0",
+      "receiver_frame_slot": "-0xe4",
+      "this_argument_frame_slot": "-0xe4",
+      "interface_iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "interface_name": "Recordset15_Deprecated",
+      "member": "CursorLocation",
+      "invkind": "PROPERTYPUT",
+      "parameter_types": [
+        "enum"
+      ],
+      "ado_exact_callsite_xref": false,
+      "mapping_basis": "native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset"
+    },
+    {
+      "call_va": "004CFF33",
+      "vtable_byte_offset": "0x4C",
+      "receiver_frame_slot": "-0xe4",
+      "this_argument_frame_slot": "-0xe4",
+      "interface_iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "interface_name": "Recordset15_Deprecated",
+      "member": "CursorType",
+      "invkind": "PROPERTYPUT",
+      "parameter_types": [
+        "enum"
+      ],
+      "ado_exact_callsite_xref": false,
+      "mapping_basis": "native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset"
+    },
+    {
+      "call_va": "004CFF8C",
+      "vtable_byte_offset": "0x5C",
+      "receiver_frame_slot": "-0xe4",
+      "this_argument_frame_slot": "-0xe4",
+      "interface_iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "interface_name": "Recordset15_Deprecated",
+      "member": "LockType",
+      "invkind": "PROPERTYPUT",
+      "parameter_types": [
+        "enum"
+      ],
+      "ado_exact_callsite_xref": false,
+      "mapping_basis": "native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset"
+    },
+    {
+      "call_va": "004D0012",
+      "vtable_byte_offset": "0x70",
+      "receiver_frame_slot": "-0xe4",
+      "this_argument_frame_slot": "-0xe4",
+      "interface_iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "interface_name": "Recordset15_Deprecated",
+      "member": "Source",
+      "invkind": "PROPERTYPUT",
+      "parameter_types": [
+        "BSTR"
+      ],
+      "ado_exact_callsite_xref": false,
+      "mapping_basis": "native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset"
+    },
+    {
+      "call_va": "004D0108",
+      "vtable_byte_offset": "0xA0",
+      "receiver_frame_slot": "-0xe4",
+      "this_argument_frame_slot": "-0xe4",
+      "interface_iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "interface_name": "Recordset15_Deprecated",
+      "member": "Open",
+      "invkind": "FUNC",
+      "parameter_types": [
+        "VARIANT",
+        "VARIANT",
+        "enum",
+        "enum",
+        "I4"
+      ],
+      "ado_exact_callsite_xref": true,
+      "mapping_basis": "native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset"
+    },
+    {
+      "call_va": "004D0196",
+      "vtable_byte_offset": "0x2C",
+      "receiver_frame_slot": "-0xe4",
+      "this_argument_frame_slot": "-0xe4",
+      "interface_iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "interface_name": "Recordset15_Deprecated",
+      "member": "ActiveConnection",
+      "invkind": "PROPERTYPUT",
+      "parameter_types": [
+        "VARIANT"
+      ],
+      "ado_exact_callsite_xref": false,
+      "mapping_basis": "native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset"
+    },
+    {
+      "call_va": "004D01FA",
+      "vtable_byte_offset": "0x54",
+      "receiver_frame_slot": "-0xe4",
+      "this_argument_frame_slot": "-0xe4",
+      "interface_iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "interface_name": "Recordset15_Deprecated",
+      "member": "Fields",
+      "invkind": "PROPERTYGET",
+      "parameter_types": [
+        "ByRef SAFEARRAY(0x320)"
+      ],
+      "ado_exact_callsite_xref": false,
+      "mapping_basis": "native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset"
+    }
+  ],
+  "unresolved_calls": [],
+  "sequence": [
+    "put_ActiveConnection",
+    "put_CursorLocation",
+    "put_CursorType",
+    "put_LockType",
+    "put_Source",
+    "Open",
+    "put_ActiveConnection",
+    "get_Fields"
+  ],
+  "conclusion": "All eight indirect calls whose receiver and this argument both trace to the constructed [EBP-0xE4] object map to Recordset15 TypeLib vtable members by exact byte offset. The sequence configures ActiveConnection, CursorLocation, CursorType, LockType and Source, invokes Open, assigns ActiveConnection again, and obtains Fields. The Open call at 004D0108 additionally has the exact ADO callsite catalog join; the other seven are mapped by the same proven receiver identity and TypeLib slot contract.",
+  "limitations": [
+    "Seven method names are resolved by the TypeLib slot contract after receiver identity is proven; only Open also has an exact VA entry in the 113-row ADO callsite catalog.",
+    "This audit does not yet decode argument values or prove the runtime database connection/source contents."
+  ]
+}
