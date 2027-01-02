@@ -1,0 +1,5 @@
+﻿procedure,procedure_va,site_va,operation,dispid,receiver,member_or_sql,recordset_id,recordset_object_offset,static_evidence
+Form_Activate,0047D770,0047D883,CallLd,0x558,004DC064,rsqryCadConfigGeralRodada,0x558,0x48,DSX_CALLS_CORROBORADOS plus PE listing
+Form_Activate,0047D770,0047D9BA,Call,0x4AC,004DC064,qryCadConfigGeralRodada,0x558,0x48,DSX_CALLS_CORROBORADOS plus PE listing
+Form_Activate,0047D770,0047D8C7,Recordset15 vtable,0xDC,var_DC,State,0x558,0x48,receiver-aware ADO slot mapping
+Form_Activate,0047D770,0047D92D,Recordset15 vtable,0x80,var_DC,Close,0x558,0x48,receiver-aware ADO slot mapping

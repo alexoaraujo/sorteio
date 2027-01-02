@@ -669,3 +669,7 @@ Os quatro comandos `0x46D`, `0x4E6`, `0x4E8` e `0x556` são P3 na matriz de 23 p
 ## AUD-968 — reclassificação dos descritores P1 do DataEnvironment (2027-01-02)
 
 Os 11 itens P1 da matriz de prioridade são descritores/metadata EVENT_SINK dos Recordsets associados ao DataEnvironment, não receivers Command15 nem prova de execução DSX. Os 11 descritores compartilham owner `0040EDDC` e sete thunks EVENT_SINK; seus ControlInfoEventTable têm `count=0` e `no_local_event_entries`, e `DE_DESCRIPTOR_XREF_FULL` registra `metadata_verified_no_execution_site`. A prioridade deve ser entendida como `P1_recordset_descriptor_metadata`: rastrear os objetos Recordset pelos offsets `+0x44..+0x74`, sem inferir callsite de Command. O DataEnvironment em si tem um evento declarado separado (`0040F3B0`, count 1), não transferível aos Recordsets. Ver AUD-968.
+
+## AUD-969 — caller DSX de leitura em `frmConfigGeralRodada.Form_Activate` (2027-01-02)
+
+`Form_Activate` (`0047D770`) recupera `rsqryCadConfigGeralRodada` pelo DISPID `0x558` em `0047D883`, consulta `Recordset15.State` (`+0xDC`) em `0047D8C7`, fecha condicionalmente (`+0x80`) em `0047D92D` e invoca `qryCadConfigGeralRodada` pelo DISPID `0x4AC` em `0047D9BA`. O DSX confirma `SELECT * FROM Rodada_Config`, zero placeholders, Recordset offset `+0x48`. Não confundir com `qryAtuConfigGeralRodada` (`0x4E8`, UPDATE de 11 parâmetros sem caller) nem com `cmdAtualizar` (UPDATE dinâmico de 13 campos por `Connection.Execute`, AUD-966). Ver AUD-969.
