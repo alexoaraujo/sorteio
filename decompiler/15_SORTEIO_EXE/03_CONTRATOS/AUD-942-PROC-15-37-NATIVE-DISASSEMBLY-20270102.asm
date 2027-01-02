@@ -557,5 +557,3 @@
 004D06A9: 83 E0 04                 and eax, 4
 004D06AC: 85 C0                    test eax, eax
 004D06AE: 74 09                    je 0x4d06b9
-
-[executed on device: DESKTOP-C84FVAL (6ffd29ab-e874-4d0b-8244-fbbb20839e13)]
