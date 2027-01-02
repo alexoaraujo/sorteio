@@ -837,3 +837,7 @@ AUD-992 nao encontrou E8 rel32 para prefixos, dispatch entries ou corpos dos oit
 ## Correcao AUD-990 (2027-01-02)
 
 A relacao aritmetica entre indices da tabela AUD-986 e offsets 0x784/0x794 de Proc_15_24 nao e um crosswalk valido. Somente os dois offsets observados estao ancorados; os outros seis slots sao desconhecidos. Nao classificar os seis builders como sem referencias ou inalcancaveis. Ver a versao corrigida de AUD-990 e a qualificacao em AUD-992.
+
+## AUD-994 - contexto modVBGuard dos oito builders (2027-01-02)
+
+AUD-994 correlaciona os oito literais CalcValores... com uma chamada nativa por procedimento ao helper modVBGuard, em blocos de excecao precedidos pelo salto do fluxo normal. Sao metadados de contexto de erro, nao prova de invocacao dinamica por nome. Os slots dos seis metodos permanecem desconhecidos.

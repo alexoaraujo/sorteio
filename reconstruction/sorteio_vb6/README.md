@@ -208,3 +208,7 @@ A varredura E8 rel32 nao encontrou chamadas diretas aos oito prefixos, dispatch 
 ## Correcao AUD-990 (2027-01-02)
 
 A relacao aritmetica entre indices da tabela AUD-986 e offsets 0x784/0x794 de Proc_15_24 nao e um crosswalk valido. Somente os dois offsets observados estao ancorados; os outros seis slots sao desconhecidos. Nao classificar os seis builders como sem referencias ou inalcancaveis. Ver a versao corrigida de AUD-990 e a qualificacao em AUD-992.
+
+## AUD-994 - nomes dos builders no contexto de erro (2027-01-02)
+
+Os oito nomes simbolicos CalcValores... aparecem em blocos de tratamento de erro, associados a frmSorteioRandomico e ao helper modVBGuard.Proc_16_0_4D89D0. Uma chamada nativa por builder foi confirmada. Esses nomes nao comprovam dispatch dinamico. Os seis slots indiretos restantes continuam nao mapeados. Ver AUD-994.

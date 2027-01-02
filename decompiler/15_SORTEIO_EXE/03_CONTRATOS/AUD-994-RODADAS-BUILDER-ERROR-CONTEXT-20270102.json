@@ -1,0 +1,206 @@
+{
+  "format": "AUD-994-rodadas-builder-error-context-helper-vs-dispatch-v1",
+  "status": "EIGHT_BUILDER_ERROR_CONTEXT_CALLS_RECONCILED",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "helper": {
+    "va": "0x004D89D0",
+    "symbol": "Proc_16_0_4D89D0",
+    "module": "modVBGuard",
+    "symbol_source": "Sorteio/decompile/Sorteio.txt"
+  },
+  "counts": {
+    "builders": 8,
+    "native_guard_calls": 8,
+    "builders_with_guard_call": 8,
+    "name_literals_passed_as_error_context": 8
+  },
+  "methods": [
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "expected_name": "CalcValoresPadraoOLD",
+      "procedure_range": {
+        "start": "0x004C1B80",
+        "end_exclusive": "0x004C31C0"
+      },
+      "native_modvbguard_call_count": 1,
+      "native_modvbguard_calls": [
+        {
+          "callsite_va": "0x004C2EF8",
+          "target_va": "0x004D89D0",
+          "instruction": "call 0x4d89d0"
+        }
+      ],
+      "decompiler_name_literal_line": "loc_004C2ED3: var_BC = \"CalcValoresPadraoOLD\"",
+      "decompiler_form_context": "loc_004C2EE4: var_B8 = \"frmSorteioRandomico\"",
+      "decompiler_guard_helper_context": "loc_004C2EF8: Proc_004D89D0(var_B8, var_B8, var_BC)",
+      "preceding_normal_flow_bypass": "loc_004C2EBC: GoTo loc_004C310C",
+      "error_handler_state": "loc_004C2EC1: var_4 = &H73",
+      "classification": "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "expected_name": "CalcValoresPadraoComIR",
+      "procedure_range": {
+        "start": "0x004C31C0",
+        "end_exclusive": "0x004C4800"
+      },
+      "native_modvbguard_call_count": 1,
+      "native_modvbguard_calls": [
+        {
+          "callsite_va": "0x004C453E",
+          "target_va": "0x004D89D0",
+          "instruction": "call 0x4d89d0"
+        }
+      ],
+      "decompiler_name_literal_line": "loc_004C4519: var_BC = \"CalcValoresPadraoComIR\"",
+      "decompiler_form_context": "loc_004C452A: var_B8 = \"frmSorteioRandomico\"",
+      "decompiler_guard_helper_context": "loc_004C453E: Proc_004D89D0(var_B8, var_B8, var_BC)",
+      "preceding_normal_flow_bypass": "loc_004C4502: GoTo loc_004C4752",
+      "error_handler_state": "loc_004C4507: var_4 = &H73",
+      "classification": "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "expected_name": "CalcValoresPadraoSemIR",
+      "procedure_range": {
+        "start": "0x004C4800",
+        "end_exclusive": "0x004C5E40"
+      },
+      "native_modvbguard_call_count": 1,
+      "native_modvbguard_calls": [
+        {
+          "callsite_va": "0x004C5B7E",
+          "target_va": "0x004D89D0",
+          "instruction": "call 0x4d89d0"
+        }
+      ],
+      "decompiler_name_literal_line": "loc_004C5B59: var_BC = \"CalcValoresPadraoSemIR\"",
+      "decompiler_form_context": "loc_004C5B6A: var_B8 = \"frmSorteioRandomico\"",
+      "decompiler_guard_helper_context": "loc_004C5B7E: Proc_004D89D0(var_B8, var_B8, var_BC)",
+      "preceding_normal_flow_bypass": "loc_004C5B42: GoTo loc_004C5D92",
+      "error_handler_state": "loc_004C5B47: var_4 = &H73",
+      "classification": "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "expected_name": "CalcValoresPadraoSemIR_ate_26122001",
+      "procedure_range": {
+        "start": "0x004C5E40",
+        "end_exclusive": "0x004C7480"
+      },
+      "native_modvbguard_call_count": 1,
+      "native_modvbguard_calls": [
+        {
+          "callsite_va": "0x004C71B8",
+          "target_va": "0x004D89D0",
+          "instruction": "call 0x4d89d0"
+        }
+      ],
+      "decompiler_name_literal_line": "loc_004C7193: var_BC = \"CalcValoresPadraoSemIR_ate_26122001\"",
+      "decompiler_form_context": "loc_004C71A4: var_B8 = \"frmSorteioRandomico\"",
+      "decompiler_guard_helper_context": "loc_004C71B8: Proc_004D89D0(var_B8, var_B8, var_BC)",
+      "preceding_normal_flow_bypass": "loc_004C717C: GoTo loc_004C73CC",
+      "error_handler_state": "loc_004C7181: var_4 = &H73",
+      "classification": "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH"
+    },
+    {
+      "procedure": "Proc_15_31_4C7480",
+      "expected_name": "CalcValoresPremioGarantido",
+      "procedure_range": {
+        "start": "0x004C7480",
+        "end_exclusive": "0x004C8C10"
+      },
+      "native_modvbguard_call_count": 1,
+      "native_modvbguard_calls": [
+        {
+          "callsite_va": "0x004C894F",
+          "target_va": "0x004D89D0",
+          "instruction": "call 0x4d89d0"
+        }
+      ],
+      "decompiler_name_literal_line": "loc_004C892A: var_AC = \"CalcValoresPremioGarantido\"",
+      "decompiler_form_context": "loc_004C893B: var_A8 = \"frmSorteioRandomico\"",
+      "decompiler_guard_helper_context": "loc_004C894F: Proc_004D89D0(var_A8, var_A8, var_AC)",
+      "preceding_normal_flow_bypass": "loc_004C8913: GoTo loc_004C8B63",
+      "error_handler_state": "loc_004C8918: var_4 = &H72",
+      "classification": "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH"
+    },
+    {
+      "procedure": "Proc_15_32_4C8C10",
+      "expected_name": "CalcValoresPremioGarantidoComIR",
+      "procedure_range": {
+        "start": "0x004C8C10",
+        "end_exclusive": "0x004CA3A0"
+      },
+      "native_modvbguard_call_count": 1,
+      "native_modvbguard_calls": [
+        {
+          "callsite_va": "0x004CA0DF",
+          "target_va": "0x004D89D0",
+          "instruction": "call 0x4d89d0"
+        }
+      ],
+      "decompiler_name_literal_line": "loc_004CA0BA: var_AC = \"CalcValoresPremioGarantidoComIR\"",
+      "decompiler_form_context": "loc_004CA0CB: var_A8 = \"frmSorteioRandomico\"",
+      "decompiler_guard_helper_context": "loc_004CA0DF: Proc_004D89D0(var_A8, var_A8, var_AC)",
+      "preceding_normal_flow_bypass": "loc_004CA0A3: GoTo loc_004CA2F3",
+      "error_handler_state": "loc_004CA0A8: var_4 = &H72",
+      "classification": "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH"
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "expected_name": "CalcValoresPremioGarantidoSemIR",
+      "procedure_range": {
+        "start": "0x004CA3A0",
+        "end_exclusive": "0x004CBB30"
+      },
+      "native_modvbguard_call_count": 1,
+      "native_modvbguard_calls": [
+        {
+          "callsite_va": "0x004CB86F",
+          "target_va": "0x004D89D0",
+          "instruction": "call 0x4d89d0"
+        }
+      ],
+      "decompiler_name_literal_line": "loc_004CB84A: var_AC = \"CalcValoresPremioGarantidoSemIR\"",
+      "decompiler_form_context": "loc_004CB85B: var_A8 = \"frmSorteioRandomico\"",
+      "decompiler_guard_helper_context": "loc_004CB86F: Proc_004D89D0(var_A8, var_A8, var_AC)",
+      "preceding_normal_flow_bypass": "loc_004CB833: GoTo loc_004CBA83",
+      "error_handler_state": "loc_004CB838: var_4 = &H72",
+      "classification": "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH"
+    },
+    {
+      "procedure": "Proc_15_34_4CBB30",
+      "expected_name": "CalcValoresPremioGarantidoSemIR_ate_26122001",
+      "procedure_range": {
+        "start": "0x004CBB30",
+        "end_exclusive": "0x004CD2C0"
+      },
+      "native_modvbguard_call_count": 1,
+      "native_modvbguard_calls": [
+        {
+          "callsite_va": "0x004CCFFF",
+          "target_va": "0x004D89D0",
+          "instruction": "call 0x4d89d0"
+        }
+      ],
+      "decompiler_name_literal_line": "loc_004CCFDA: var_AC = \"CalcValoresPremioGarantidoSemIR_ate_26122001\"",
+      "decompiler_form_context": "loc_004CCFEB: var_A8 = \"frmSorteioRandomico\"",
+      "decompiler_guard_helper_context": "loc_004CCFFF: Proc_004D89D0(var_A8, var_A8, var_AC)",
+      "preceding_normal_flow_bypass": "loc_004CCFC3: GoTo loc_004CD213",
+      "error_handler_state": "loc_004CCFC8: var_4 = &H72",
+      "classification": "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH"
+    }
+  ],
+  "interpretation": [
+    "Each builder has one direct native E8 rel32 call to modVBGuard.",
+    "In each decompiled procedure, the corresponding procedure-name literal follows a normal-flow GoTo bypass and an error-handler state assignment, then is paired with frmSorteioRandomico and Proc_004D89D0.",
+    "The literals are therefore classified as error-context metadata; they are not evidence that the builders are invoked by name.",
+    "This audit does not identify the runtime dispatch slots for the six builders not selected by Proc_15_24."
+  ],
+  "limitations": [
+    "Control-flow interpretation uses the decompiler BAS listing correlated with native direct-call addresses.",
+    "The audit does not prove absence of all possible indirect callers or dynamic invocations elsewhere.",
+    "No application code or database was executed."
+  ]
+}

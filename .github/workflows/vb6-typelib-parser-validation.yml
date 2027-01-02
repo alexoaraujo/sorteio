@@ -216,6 +216,13 @@ on:
       - 'docs/audits/AUD-992-RODADAS-BUILDER-DIRECT-CALL-SCAN-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-992-RODADAS-BUILDER-DIRECT-CALL-SCAN-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-992-RODADAS-BUILDER-DIRECT-CALL-SCAN-20270102.csv'
+      - 'tools/vb6_rodadas_builder_error_context_audit.py'
+      - 'tools/tests/test_vb6_rodadas_builder_error_context_audit.py'
+      - 'docs/audits/AUD-994-RODADAS-BUILDER-ERROR-CONTEXT-20270102.md'
+      - 'Sorteio/decompile/Sorteio.bas'
+      - 'Sorteio/decompile/Sorteio.txt'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-994-RODADAS-BUILDER-ERROR-CONTEXT-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-994-RODADAS-BUILDER-ERROR-CONTEXT-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2701,6 +2708,28 @@ jobs:
           assert r["status"] == "EIGHT_BUILDER_DIRECT_REL32_CALL_SCAN_COMPLETE", r
           assert r["counts"] == {"registered_builders":8,"direct_rel32_call_refs":0,"builders_with_direct_rel32_calls":0,"builders_without_direct_rel32_calls":8}, r
           print("AUD-992: direct rel32 calls to all eight builder entries scanned.")
+          PY
+
+      - name: Run AUD-994 Rodadas builder error-context tests
+        run: python -m unittest tools.tests.test_vb6_rodadas_builder_error_context_audit -v
+
+      - name: Generate and verify AUD-994 Rodadas builder error-context evidence
+        run: |
+          set -euo pipefail
+          python tools/vb6_rodadas_builder_error_context_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --method-table decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.json \
+            --bas Sorteio/decompile/Sorteio.bas \
+            --symbols Sorteio/decompile/Sorteio.txt \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-994-RODADAS-BUILDER-ERROR-CONTEXT.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-994-RODADAS-BUILDER-ERROR-CONTEXT.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-994-RODADAS-BUILDER-ERROR-CONTEXT.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "EIGHT_BUILDER_ERROR_CONTEXT_CALLS_RECONCILED", r
+          assert r["counts"] == {"builders":8,"native_guard_calls":8,"builders_with_guard_call":8,"name_literals_passed_as_error_context":8}, r
+          assert all(x["classification"] == "ERROR_HANDLER_CONTEXT_METADATA_NOT_DYNAMIC_DISPATCH" for x in r["methods"]), r
+          print("AUD-994: all eight builder names classified as modVBGuard error context.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
