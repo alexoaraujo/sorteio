@@ -1,0 +1,11 @@
+stage,va,native_evidence,interpretation
+caller,004CDF14,load Me+0x70,ID_Rodada source
+caller,004CDF21,push address of local copy,ByRef ID_Rodada
+call,004CDF31,vtable slot 0x7A4,Proc_15_37_4CFD50
+ADO,004D0345,store Me+0x7C,StatusRodada
+gate,004D036E/004D0372,StatusRodada < 10,invalid path
+gate,004D0377/004D037B,StatusRodada <= 11,valid range upper bound
+message,004D0388/004D0395,Beep x2,invalid status
+message,004D041C,MsgBox vbInformation,Rodada não Iniciada ou Terminada !!!
+return,004D0475/004D0488,VT_BOOL in VARIANT,return var_28
+return,004D0714-004D0740,copy 16-byte VARIANT; ret 0xC,Function As Variant
