@@ -4,7 +4,10 @@ from __future__ import annotations
 import argparse,csv,json,re
 from pathlib import Path
 import pefile
-from tools.vb6_native_proc_defuse_audit import decode_pe,parse_disassembly,trace_receiver
+try:
+    from tools.vb6_native_proc_defuse_audit import decode_pe,parse_disassembly,trace_receiver
+except ModuleNotFoundError:
+    from vb6_native_proc_defuse_audit import decode_pe,parse_disassembly,trace_receiver
 
 GLOBAL_SLOT=0x004DC0A8
 CONNECTION15_IID="00000515-0000-0010-8000-00AA006D2EA4"
