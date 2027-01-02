@@ -3,7 +3,7 @@
   "status": "RODADA_CONFIG_WRITER_CONSUMER_LIFECYCLE_RECONCILED",
   "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
   "source_manifest": {
-    "fixture_sha256": "e27f8bfd44b6565b807515732efbd7f151cfc5a01e278e41af49282a9986d16f",
+    "fixture_sha256": "e385d864e76c4933b6cbcbcec151a51839acc05f4ab1581220d2012829d379f8",
     "schema_procedures_file_sha256": "3a7db06437687ce8a0d0178b2a84a822e745cc8a7a123b3788d1b1cd5a68a91d",
     "snapshot_date": "2026-12-24",
     "module_source_hashes": {
@@ -15,7 +15,7 @@
       "sp_CompraMeta": "00395d0d7ec05b0afc8f9825ed87193824c11ddcaa122bf47d2fce32444e59ce",
       "sp_EfetivaCompraCartelas": "dce2f2ff2a8bdbe5f1281fdd1cebdd00c97357296ed9fa651350ea532e07722f"
     },
-    "form_disassembly_sha256": "efa515e52cfeac4d65ccfc10812bf3650ec432f497cbcd666b3852ce06b2e1a4"
+    "form_disassembly_sha256": "679be0c61e907cbb34b9d1e6e44167f71696f48aa68fa391d5e76076f5629044"
   },
   "ui_writer": {
     "form": "frmConfigGeralRodada",
