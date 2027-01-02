@@ -812,3 +812,7 @@ Os oito builders Proc_15_27..Proc_15_34 estao registrados em slots consecutivos 
 ## AUD-987 - SQL BSTR dos helpers ativos (2027-01-02)
 
 AUD-987 reconcilia templates, formulas Currency, ID_Rodada em Me+0x70, __vbaStrI4, __vbaStrCy/rtcReplace, stores finais e Connection15.Execute para Proc_15_29 e Proc_15_33. O resultado e uma expressao simbolica de concatenacao, sem valores de runtime e sem executar SQL.
+
+## AUD-988 - matriz completa dos builders Rodadas (2027-01-02)
+
+AUD-988 mapeia 56 FMUL, 40 conversoes Currency->BSTR, oito CyAdd e oito conjuntos de slots para os oito builders. Os quatro caminhos garantidos aplicam pisos a Vl_Bingo e Vl_Linha; os quatro padrao leem Vl_ArrecRodada/Vl_Acumulado. Todos estao registrados na tabela de ponteiros, mas apenas Proc_15_29 e Proc_15_33 tem chamadas diretas nomeadas identificadas.

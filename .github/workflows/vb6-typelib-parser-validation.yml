@@ -190,6 +190,11 @@ on:
       - 'docs/audits/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS-20270102.csv'
+      - 'tools/vb6_rodadas_all_builder_formula_audit.py'
+      - 'tools/tests/test_vb6_rodadas_all_builder_formula_audit.py'
+      - 'docs/audits/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2561,6 +2566,30 @@ jobs:
           assert r["global_bstr_slot"] == "0x004DC094", r
           assert all("__vbaStrI4(Me+0x70)" in x["symbolic_bstr_sql"] for x in r["methods"]), r
           print("AUD-987: final symbolic SQL BSTR expression trees reconciled.")
+          PY
+
+      - name: Run AUD-988 all eight Rodadas builder formula tests
+        run: python -m unittest tools.tests.test_vb6_rodadas_all_builder_formula_audit -v
+
+      - name: Generate and verify AUD-988 all eight Rodadas builder formulas
+        run: |
+          set -euo pipefail
+          python tools/vb6_rodadas_all_builder_formula_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --iat decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --commandtext decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json \
+            --templates decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.json \
+            --method-table decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.json \
+            --source Sorteio/decompile/Sorteio.bas \
+            --active-formulas decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "ALL_EIGHT_RODADAS_BUILDER_FORMULAS_RECONCILED", r
+          assert r["counts"] == {"registered_builders":8,"native_fmul_coefficients":56,"currency_accumulators":8,"guaranteed_path_floor_pairs":8,"direct_named_callers":4,"method_table_slots":8,"currency_bstr_conversions":40}, r
+          print("AUD-988: all eight Rodadas builder formula variants verified.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

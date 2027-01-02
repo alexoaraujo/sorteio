@@ -183,3 +183,7 @@ Os oito builders Proc_15_27..Proc_15_34 ocupam os slots 31..38 da tabela de pont
 ## AUD-987 - expressao final do BSTR SQL (2027-01-02)
 
 As formulas dos dois helpers ativos foram ligadas aos templates SQL e a serializacao BSTR. Os campos Currency passam por __vbaStrCy e rtcReplace(",", "."); o ID_Rodada vem de __vbaStrI4(Me+0x70). O BSTR final e armazenado em 004DC094 e consumido por Connection15.Execute. Os artefatos mostram expressoes simbolicas, nao SQL literal com valores de runtime. Ver AUD-987.
+
+## AUD-988 - formulas dos oito builders Rodadas (2027-01-02)
+
+A prova foi estendida aos oito builders registrados na tabela de ponteiros de metodo: 56 coeficientes FMUL, 40 conversoes Currency->BSTR, oito acumuladores Currency e pisos de Vl_Bingo/Vl_Linha nos quatro caminhos garantidos. Somente Proc_15_29 e Proc_15_33 possuem chamadas diretas nomeadas no dispatcher BAS. Consulte AUD-988 para a matriz completa das variantes e os limites da prova.
