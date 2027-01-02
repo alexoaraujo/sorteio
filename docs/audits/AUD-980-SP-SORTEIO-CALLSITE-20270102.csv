@@ -1,0 +1,2 @@
+﻿procedure_entry,callsite,binder_va,command_text,command_type,cache_offset,inputs,outputs,dsx_relation
+004D0750,004D13CF,0049EF10,sp_SORTEIO,4,+0x00,ID_Rodada;BolaSorteada;Fl_Cancelar,Cd_Jogada;Qt_JogadoresParaBater;Cartela;FimRodada,distinct_manual_binder_similar_input_tuple_to_0x3F9

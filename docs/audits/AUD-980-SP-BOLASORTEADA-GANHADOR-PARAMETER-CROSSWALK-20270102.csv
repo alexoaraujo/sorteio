@@ -1,0 +1,13 @@
+﻿side,command,ordinal,parameter,direction,ado_type,initial_variant,relation,notes
+DSX_sp_BolaSorteada,sp_BolaSorteada,1,RETURN_VALUE,4,3,,DSX_ONLY,no corresponding ReturnValue in sp_SORTEIO binder
+DSX_sp_BolaSorteada,sp_BolaSorteada,2,Id_Rodada,1,3,,INPUT_MATCH,manual sp_SORTEIO ID_Rodada type3/Input
+DSX_sp_BolaSorteada,sp_BolaSorteada,3,@BolaSorteada,1,17,,INPUT_MATCH,manual sp_SORTEIO BolaSorteada type17/Input
+DSX_sp_BolaSorteada,sp_BolaSorteada,4,Cancelar,1,3,,INPUT_MATCH,manual sp_SORTEIO Fl_Cancelar type3/Input
+MANUAL_sp_SORTEIO,sp_SORTEIO,4,Cd_Jogada,2,3,VT_I2,MANUAL_OUTPUT_ONLY,copyback 004A0ABD
+MANUAL_sp_SORTEIO,sp_SORTEIO,5,Qt_JogadoresParaBater,2,3,VT_I2,MANUAL_OUTPUT_ONLY,copyback 004A0C39
+MANUAL_sp_SORTEIO,sp_SORTEIO,6,Cartela,2,200,VT_BSTR,MANUAL_OUTPUT_ONLY,copyback 004A0DB9
+MANUAL_sp_SORTEIO,sp_SORTEIO,7,FimRodada,2,3,VT_BOOL,MANUAL_OUTPUT_ONLY,copyback 004A0F3A
+DSX_qryInserirGanhadorRodada,qryInserirGanhadorRodada,1,Param1,1,3,,NO_NATIVE_BINDER,SQL ordinal ID_Rodada only
+DSX_qryInserirGanhadorRodada,qryInserirGanhadorRodada,2,Param2,1,3,,NO_NATIVE_BINDER,SQL ordinal Cd_Jogada only
+DSX_qryInserirGanhadorRodada,qryInserirGanhadorRodada,3,Param3,1,3,,NO_NATIVE_BINDER,SQL ordinal Cd_Jogador only
+DSX_qryInserirGanhadorRodada,qryInserirGanhadorRodada,4,Param4,1,3,,NO_NATIVE_BINDER,SQL ordinal Cd_Cartela only

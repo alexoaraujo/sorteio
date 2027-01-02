@@ -713,3 +713,7 @@ O handler cmdAtualizar_UnknownEvent_9 (0047BCB0) monta UPDATE Rodada_Config e ex
 ## AUD-979 — contagem atualizada dos pendentes DSX (2027-01-02)
 
 AUD-978 move qryAtuConfigGeralRodada (0x4E8) para manual_connection_execute_column_superset_match: cmdAtualizar (0047BCB0) executa UPDATE Rodada_Config por Connection15.Execute em 0047CC08; 11 colunas/ordem DSX coincidem e o SQL manual acrescenta Fl_HabilitarPreVenda e Dt_ProxTurno. A matriz AUD-977 fica supersedida: restam 16 sem relação manual corroborada (10 P1 descriptor metadata, 6 P3 sem descriptor; 11 com parâmetros, 5 sem; 9 SELECT, 3 UPDATE, 1 INSERT, 3 SP). Sete relações manuais/candidatas foram documentadas, nenhuma equivale automaticamente a invocação designer. Ver AUD-978/AUD-979.
+
+## AUD-980 — sp_SORTEIO versus sp_BolaSorteada / qryInserirGanhadorRodada (2027-01-02)
+
+O binder manual sp_SORTEIO (0049EF10) é chamado em 004D13CF a partir do procedimento 004D0750. Seus três primeiros inputs (ID_Rodada, BolaSorteada, Fl_Cancelar) coincidem por ordem/tipo/direction com os inputs do DSX sp_BolaSorteada, mas CommandText/nome diferem, não há ReturnValue DSX equivalente e o binder acrescenta quatro outputs. É vizinho funcional possível, não equivalência provada. qryInserirGanhadorRodada permanece sem caller/binder; a listagem cliente lê GanhadoresRodada em 004D217A e atualiza Jogador.Premios em 004D2586, sem INSERT cliente demonstrado. Não muda os 16 restantes (AUD-979). Ver AUD-980.

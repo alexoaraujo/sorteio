@@ -49,3 +49,7 @@ qryCadConfigGeralPreVenda, qryBuscaVlConfigRodadaGeral, qryCadTipoJogada, qrySel
 ## 5. Limitações
 
 A ausência de callsite designer ou de push imediato não prova código morto. As sete relações recuperadas têm forças distintas; somente AUD-976 é correspondência literal de SQL executado por Connection.Execute, e AUD-978 é correspondência de 11 colunas/ordem com SQL manual superset. Os corpos T-SQL não foram recuperados. Nenhum banco, provider, COM ou aplicação foi executado; nenhum SQL/DML foi executado.
+
+### Addendum AUD-980 — stored-procedure neighbors
+
+The manual sp_SORTEIO binder (0049EF10, called at 004D13CF) shares the first three input parameter types/order with DSX sp_BolaSorteada, but has a different CommandText, no DSX ReturnValue, and four additional outputs. It is a workflow neighbor, not a confirmed match. The client reads GanhadoresRodada and updates Jogador.Premios but does not show an INSERT into GanhadoresRodada; qryInserirGanhadorRodada remains no-callsite. The 16-command count is unchanged.
