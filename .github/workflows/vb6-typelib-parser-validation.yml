@@ -206,6 +206,11 @@ on:
       - 'docs/audits/AUD-990-RODADAS-BUILDER-VTABLE-SLOT-SCAN-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-990-RODADAS-BUILDER-VTABLE-SLOT-SCAN-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-990-RODADAS-BUILDER-VTABLE-SLOT-SCAN-20270102.csv'
+      - 'tools/vb6_all_rodadas_symbolic_sql_audit.py'
+      - 'tools/tests/test_vb6_all_rodadas_symbolic_sql_audit.py'
+      - 'docs/audits/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2646,6 +2651,29 @@ jobs:
           assert r["counts"] == {"registered_builders":8,"native_indirect_call_refs":4,"native_indirect_jump_refs":0,"builders_with_native_indirect_call_refs":2,"builders_without_native_indirect_call_refs":6}, r
           assert [x["procedure"] for x in r["methods"] if x["native_indirect_call_count"]] == ["Proc_15_29_4C4800","Proc_15_33_4CA3A0"], r
           print("AUD-990: eight builder slot references scanned.")
+          PY
+
+      - name: Run AUD-991 all eight Rodadas symbolic SQL tests
+        run: python -m unittest tools.tests.test_vb6_all_rodadas_symbolic_sql_audit -v
+
+      - name: Generate and verify AUD-991 all eight Rodadas symbolic SQL expressions
+        run: |
+          set -euo pipefail
+          python tools/vb6_all_rodadas_symbolic_sql_audit.py \
+            --templates decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.json \
+            --formulas decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-988-ALL-EIGHT-RODADAS-BUILDER-FORMULAS-20270102.json \
+            --suffix decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS-20270102.json \
+            --active decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-987-ACTIVE-RODADAS-FINAL-SQL-BSTR-EXPRESSIONS-20270102.json \
+            --dispatch decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-989-TIPORODADA-FORMULA-DISPATCH-20270102.json \
+            --slot-scan decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-990-RODADAS-BUILDER-VTABLE-SLOT-SCAN-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-991-ALL-EIGHT-RODADAS-SYMBOLIC-SQL.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "ALL_EIGHT_RODADAS_SYMBOLIC_SQL_EXPRESSIONS_RECONCILED", r
+          assert r["counts"] == {"symbolic_sql_expressions":8,"seven_field_updates":4,"three_field_updates":4,"currency_values_serialized":40,"active_sql_exact_crosschecks":2,"suffix_proofs":8,"registered_method_slots":8}, r
+          print("AUD-991: eight symbolic SQL expressions verified.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

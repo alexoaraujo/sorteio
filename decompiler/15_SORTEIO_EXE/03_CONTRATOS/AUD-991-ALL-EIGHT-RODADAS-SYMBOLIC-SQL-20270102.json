@@ -1,0 +1,307 @@
+{
+  "format": "AUD-991-all-eight-rodadas-symbolic-sql-v1",
+  "status": "ALL_EIGHT_RODADAS_SYMBOLIC_SQL_EXPRESSIONS_RECONCILED",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "counts": {
+    "symbolic_sql_expressions": 8,
+    "seven_field_updates": 4,
+    "three_field_updates": 4,
+    "currency_values_serialized": 40,
+    "active_sql_exact_crosschecks": 2,
+    "suffix_proofs": 8,
+    "registered_method_slots": 8
+  },
+  "methods": [
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "context_label": "CalcValoresPadraoOLD",
+      "method_table_index": 31,
+      "owner_form": "frmSorteioRandomico",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado",
+        "Vl_IR",
+        "Vl_Meta",
+        "Vl_Clube",
+        "Vl_ReceitaBruta"
+      ],
+      "formula_family": "standard",
+      "field_formulas": {
+        "Vl_Linha": "0.20*(0.525*B)",
+        "Vl_Bingo": "0.75*(0.525*B)",
+        "Vl_Acumulado": "A+0.05*(0.525*B)",
+        "Vl_IR": "0.225*B",
+        "Vl_Meta": "0.10*B",
+        "Vl_Clube": "0.07*B",
+        "Vl_ReceitaBruta": "0.08*B"
+      },
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(0.20*(0.525*B)), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(0.75*(0.525*B)), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(A+0.05*(0.525*B)), ',', '.'), Vl_IR = rtcReplace(__vbaStrCy(0.225*B), ',', '.'), Vl_Meta = rtcReplace(__vbaStrCy(0.10*B), ',', '.'), Vl_Clube = rtcReplace(__vbaStrCy(0.07*B), ',', '.'), Vl_ReceitaBruta = rtcReplace(__vbaStrCy(0.08*B), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_values_serialized": 7,
+      "currency_conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")",
+      "dynamic_id": "__vbaStrI4(Me+0x70)",
+      "dynamic_id_semantic": "ID_Rodada",
+      "execute_call_va": "0x004C2E63",
+      "final_global_store_va": "0x004C2DBA",
+      "strcat_count": 22,
+      "suffix_proof_call_va": "0x004C2DAD",
+      "direct_named_callers": [],
+      "native_indirect_call_count": 0,
+      "predicted_internal_vtable_byte_offset": "0x77C",
+      "dispatch_condition": "no direct Proc_15_24 dispatch identified",
+      "active_sql_crosscheck": "not in active-only AUD-987 scope"
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "context_label": "CalcValoresPadraoComIR",
+      "method_table_index": 32,
+      "owner_form": "frmSorteioRandomico",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado",
+        "Vl_IR",
+        "Vl_Meta",
+        "Vl_Clube",
+        "Vl_ReceitaBruta"
+      ],
+      "formula_family": "standard",
+      "field_formulas": {
+        "Vl_Linha": "0.22*(0.50*B)",
+        "Vl_Bingo": "0.77*(0.50*B)",
+        "Vl_Acumulado": "A+0.01*(0.50*B)",
+        "Vl_IR": "0.15*B",
+        "Vl_Meta": "0.10*(0.35*B)",
+        "Vl_Clube": "0.07*(0.35*B)",
+        "Vl_ReceitaBruta": "B"
+      },
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(0.22*(0.50*B)), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(0.77*(0.50*B)), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(A+0.01*(0.50*B)), ',', '.'), Vl_IR = rtcReplace(__vbaStrCy(0.15*B), ',', '.'), Vl_Meta = rtcReplace(__vbaStrCy(0.10*(0.35*B)), ',', '.'), Vl_Clube = rtcReplace(__vbaStrCy(0.07*(0.35*B)), ',', '.'), Vl_ReceitaBruta = rtcReplace(__vbaStrCy(B), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_values_serialized": 7,
+      "currency_conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")",
+      "dynamic_id": "__vbaStrI4(Me+0x70)",
+      "dynamic_id_semantic": "ID_Rodada",
+      "execute_call_va": "0x004C44A9",
+      "final_global_store_va": "0x004C4400",
+      "strcat_count": 22,
+      "suffix_proof_call_va": "0x004C43F3",
+      "direct_named_callers": [],
+      "native_indirect_call_count": 0,
+      "predicted_internal_vtable_byte_offset": "0x780",
+      "dispatch_condition": "no direct Proc_15_24 dispatch identified",
+      "active_sql_crosscheck": "not in active-only AUD-987 scope"
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "context_label": "CalcValoresPadraoSemIR",
+      "method_table_index": 33,
+      "owner_form": "frmSorteioRandomico",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado",
+        "Vl_IR",
+        "Vl_Meta",
+        "Vl_Clube",
+        "Vl_ReceitaBruta"
+      ],
+      "formula_family": "standard",
+      "field_formulas": {
+        "Vl_Linha": "0.20*(0.65*B)",
+        "Vl_Bingo": "0.79*(0.65*B)",
+        "Vl_Acumulado": "A+0.01*(0.65*B)",
+        "Vl_IR": "0",
+        "Vl_Meta": "0.10*(0.35*B)",
+        "Vl_Clube": "0.07*(0.35*B)",
+        "Vl_ReceitaBruta": "B"
+      },
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(0.20*(0.65*B)), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(0.79*(0.65*B)), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(A+0.01*(0.65*B)), ',', '.'), Vl_IR = rtcReplace(__vbaStrCy(0), ',', '.'), Vl_Meta = rtcReplace(__vbaStrCy(0.10*(0.35*B)), ',', '.'), Vl_Clube = rtcReplace(__vbaStrCy(0.07*(0.35*B)), ',', '.'), Vl_ReceitaBruta = rtcReplace(__vbaStrCy(B), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_values_serialized": 7,
+      "currency_conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")",
+      "dynamic_id": "__vbaStrI4(Me+0x70)",
+      "dynamic_id_semantic": "ID_Rodada",
+      "execute_call_va": "0x004C5AE9",
+      "final_global_store_va": "0x004C5A40",
+      "strcat_count": 22,
+      "suffix_proof_call_va": "0x004C5A33",
+      "direct_named_callers": [
+        "Proc_15_24_4C1220"
+      ],
+      "native_indirect_call_count": 2,
+      "predicted_internal_vtable_byte_offset": "0x784",
+      "dispatch_condition": "TipoRodada == 2",
+      "active_sql_crosscheck": "AUD-987 exact match"
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "context_label": "CalcValoresPadraoSemIR_ate_26122001",
+      "method_table_index": 34,
+      "owner_form": "frmSorteioRandomico",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado",
+        "Vl_IR",
+        "Vl_Meta",
+        "Vl_Clube",
+        "Vl_ReceitaBruta"
+      ],
+      "formula_family": "standard",
+      "field_formulas": {
+        "Vl_Linha": "0.20*(0.65*B)",
+        "Vl_Bingo": "0.75*(0.65*B)",
+        "Vl_Acumulado": "A+0.05*(0.65*B)",
+        "Vl_IR": "0",
+        "Vl_Meta": "0",
+        "Vl_Clube": "0",
+        "Vl_ReceitaBruta": "0.35*B"
+      },
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(0.20*(0.65*B)), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(0.75*(0.65*B)), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(A+0.05*(0.65*B)), ',', '.'), Vl_IR = rtcReplace(__vbaStrCy(0), ',', '.'), Vl_Meta = rtcReplace(__vbaStrCy(0), ',', '.'), Vl_Clube = rtcReplace(__vbaStrCy(0), ',', '.'), Vl_ReceitaBruta = rtcReplace(__vbaStrCy(0.35*B), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_values_serialized": 7,
+      "currency_conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")",
+      "dynamic_id": "__vbaStrI4(Me+0x70)",
+      "dynamic_id_semantic": "ID_Rodada",
+      "execute_call_va": "0x004C7123",
+      "final_global_store_va": "0x004C707A",
+      "strcat_count": 22,
+      "suffix_proof_call_va": "0x004C706D",
+      "direct_named_callers": [],
+      "native_indirect_call_count": 0,
+      "predicted_internal_vtable_byte_offset": "0x788",
+      "dispatch_condition": "no direct Proc_15_24 dispatch identified",
+      "active_sql_crosscheck": "not in active-only AUD-987 scope"
+    },
+    {
+      "procedure": "Proc_15_31_4C7480",
+      "context_label": "CalcValoresPremioGarantido",
+      "method_table_index": 35,
+      "owner_form": "frmSorteioRandomico",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado"
+      ],
+      "formula_family": "guaranteed",
+      "field_formulas": {
+        "Vl_Linha": "MAX(LI,0.20*(0.525*G))",
+        "Vl_Bingo": "MAX(BI,0.75*(0.525*G))",
+        "Vl_Acumulado": "AL+0.05*(0.525*G)"
+      },
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(MAX(LI,0.20*(0.525*G))), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(MAX(BI,0.75*(0.525*G))), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(AL+0.05*(0.525*G)), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_values_serialized": 3,
+      "currency_conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")",
+      "dynamic_id": "__vbaStrI4(Me+0x70)",
+      "dynamic_id_semantic": "ID_Rodada",
+      "execute_call_va": "0x004C88BA",
+      "final_global_store_va": "0x004C8811",
+      "strcat_count": 10,
+      "suffix_proof_call_va": "0x004C8804",
+      "direct_named_callers": [],
+      "native_indirect_call_count": 0,
+      "predicted_internal_vtable_byte_offset": "0x78C",
+      "dispatch_condition": "no direct Proc_15_24 dispatch identified",
+      "active_sql_crosscheck": "not in active-only AUD-987 scope"
+    },
+    {
+      "procedure": "Proc_15_32_4C8C10",
+      "context_label": "CalcValoresPremioGarantidoComIR",
+      "method_table_index": 36,
+      "owner_form": "frmSorteioRandomico",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado"
+      ],
+      "formula_family": "guaranteed",
+      "field_formulas": {
+        "Vl_Linha": "MAX(LI,0.22*(0.50*G))",
+        "Vl_Bingo": "MAX(BI,0.77*(0.50*G))",
+        "Vl_Acumulado": "AL+0.01*(0.50*G)"
+      },
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(MAX(LI,0.22*(0.50*G))), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(MAX(BI,0.77*(0.50*G))), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(AL+0.01*(0.50*G)), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_values_serialized": 3,
+      "currency_conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")",
+      "dynamic_id": "__vbaStrI4(Me+0x70)",
+      "dynamic_id_semantic": "ID_Rodada",
+      "execute_call_va": "0x004CA04A",
+      "final_global_store_va": "0x004C9FA1",
+      "strcat_count": 10,
+      "suffix_proof_call_va": "0x004C9F94",
+      "direct_named_callers": [],
+      "native_indirect_call_count": 0,
+      "predicted_internal_vtable_byte_offset": "0x790",
+      "dispatch_condition": "no direct Proc_15_24 dispatch identified",
+      "active_sql_crosscheck": "not in active-only AUD-987 scope"
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "context_label": "CalcValoresPremioGarantidoSemIR",
+      "method_table_index": 37,
+      "owner_form": "frmSorteioRandomico",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado"
+      ],
+      "formula_family": "guaranteed",
+      "field_formulas": {
+        "Vl_Linha": "MAX(LI,0.20*(0.65*G))",
+        "Vl_Bingo": "MAX(BI,0.79*(0.65*G))",
+        "Vl_Acumulado": "AL+0.01*(0.65*G)"
+      },
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(MAX(LI,0.20*(0.65*G))), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(MAX(BI,0.79*(0.65*G))), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(AL+0.01*(0.65*G)), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_values_serialized": 3,
+      "currency_conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")",
+      "dynamic_id": "__vbaStrI4(Me+0x70)",
+      "dynamic_id_semantic": "ID_Rodada",
+      "execute_call_va": "0x004CB7DA",
+      "final_global_store_va": "0x004CB731",
+      "strcat_count": 10,
+      "suffix_proof_call_va": "0x004CB724",
+      "direct_named_callers": [
+        "Proc_15_24_4C1220"
+      ],
+      "native_indirect_call_count": 2,
+      "predicted_internal_vtable_byte_offset": "0x794",
+      "dispatch_condition": "3 <= TipoRodada <= 4",
+      "active_sql_crosscheck": "AUD-987 exact match"
+    },
+    {
+      "procedure": "Proc_15_34_4CBB30",
+      "context_label": "CalcValoresPremioGarantidoSemIR_ate_26122001",
+      "method_table_index": 38,
+      "owner_form": "frmSorteioRandomico",
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado"
+      ],
+      "formula_family": "guaranteed",
+      "field_formulas": {
+        "Vl_Linha": "MAX(LI,0.20*(0.65*G))",
+        "Vl_Bingo": "MAX(BI,0.75*(0.65*G))",
+        "Vl_Acumulado": "AL+0.05*(0.65*G)"
+      },
+      "symbolic_bstr_sql": "UPDATE Rodadas SET Vl_Linha = rtcReplace(__vbaStrCy(MAX(LI,0.20*(0.65*G))), ',', '.'), Vl_Bingo = rtcReplace(__vbaStrCy(MAX(BI,0.75*(0.65*G))), ',', '.'),  Vl_Acumulado = rtcReplace(__vbaStrCy(AL+0.05*(0.65*G)), ',', '.') Where Id_Rodada = __vbaStrI4(Me+0x70)",
+      "currency_values_serialized": 3,
+      "currency_conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")",
+      "dynamic_id": "__vbaStrI4(Me+0x70)",
+      "dynamic_id_semantic": "ID_Rodada",
+      "execute_call_va": "0x004CCF6A",
+      "final_global_store_va": "0x004CCEC1",
+      "strcat_count": 10,
+      "suffix_proof_call_va": "0x004CCEB4",
+      "direct_named_callers": [],
+      "native_indirect_call_count": 0,
+      "predicted_internal_vtable_byte_offset": "0x798",
+      "dispatch_condition": "no direct Proc_15_24 dispatch identified",
+      "active_sql_crosscheck": "not in active-only AUD-987 scope"
+    }
+  ],
+  "limitations": [
+    "All eight expressions are symbolic BSTR SQL; runtime Currency values, locale conversion results and ID_Rodada are not substituted.",
+    "AUD-987 exact-string crosschecks cover only Proc_15_29 and Proc_15_33; the other six are assembled from AUD-984 native templates plus AUD-988 native formula maps and AUD-983 suffix proofs.",
+    "Six methods have no direct named caller in the BAS and no indirect reference at their predicted slots in AUD-990; this does not prove runtime unreachability.",
+    "MAX expressions in guaranteed methods are VB6 pre-serialization floors, not SQL MAX functions.",
+    "No SQL was executed and no database was connected."
+  ]
+}

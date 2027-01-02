@@ -824,3 +824,7 @@ AUD-989 confirma TipoRodada em Me+0x78, o mapeamento numerico 0..4 e a selecao e
 ## AUD-990 - varredura de referencias de dispatch (2027-01-02)
 
 AUD-990 encontrou somente quatro calls indiretas nos offsets previstos para os oito builders: dois para Proc_15_29 e dois para Proc_15_33. Os seis outros slots previstos nao apresentaram referencias call/jmp na secao .text nem callers nomeados BAS. A previsao de offsets e ancorada em dois pontos; ausencia de referencia nao prova impossibilidade de invocacao.
+
+## AUD-991 - expressao SQL simbolica completa (2027-01-02)
+
+AUD-991 fecha oito strings simbolicas UPDATE Rodadas, quatro com sete campos e quatro com tres. Integra AUD-984/AUD-988/AUD-983 e faz cross-check exato dos dois caminhos selecionados (AUD-987). Valores runtime e efeitos no banco permanecem desconhecidos; nenhum SQL foi executado.
