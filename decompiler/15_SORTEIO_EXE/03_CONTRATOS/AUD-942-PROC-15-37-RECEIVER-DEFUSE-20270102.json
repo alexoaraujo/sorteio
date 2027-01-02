@@ -3,8 +3,9 @@
   "status": "NATIVE_RECEIVER_FRAME_SLOT_CHAIN_COMPLETED",
   "procedure": "Proc_15_37_4CFD50",
   "procedure_start_va": "004CFD50",
-  "procedure_end_va": "004D06B0",
-  "instruction_count": 559,
+  "procedure_end_va": "004D0740",
+  "disassembly_end_va": "004D0743",
+  "instruction_count": 610,
   "indirect_vtable_call_count": 12,
   "constructor_chain": {
     "status": "CONSTRUCTOR_AND_STORE_CHAIN_CONFIRMED",
@@ -41,6 +42,24 @@
       "004CFDE9": true
     },
     "interpretation": "The class descriptor is pushed immediately before the IAT call resolved as __vbaNew. EAX is stored through __vbaObjSet into a temporary, then that object reference is passed to __vbaObjSetAddref with the destination address [EBP-0xE4]. The same frame slot is subsequently loaded as the receiver and pushed as the this argument for the grouped indirect calls."
+  },
+  "object_cleanup": {
+    "status": "OBJECT_AND_TEMPORARY_CLEANUP_CONFIRMED",
+    "object_frame_slot": "-0xE4",
+    "object_cleanup_va": "004D06FE",
+    "object_cleanup_call_va": "004D0704",
+    "cleanup_iat": "0x004013AC",
+    "cleanup_import": "__vbaFreeObj",
+    "temporary_frame_slot": "-0x24",
+    "temporary_cleanup_va": "004D070A",
+    "temporary_cleanup_call_va": "004D070D",
+    "instruction_checks": {
+      "004D06FE": true,
+      "004D0704": true,
+      "004D070A": true,
+      "004D070D": true
+    },
+    "interpretation": "The error/cleanup epilogue explicitly passes the address of [EBP-0xE4] and then [EBP-0x24] to MSVBVM60!__vbaFreeObj, releasing the constructed object local and its temporary reference."
   },
   "receiver_frame_slot_distribution": {
     "-0xe4": 8,
@@ -594,7 +613,7 @@
     "imagebase": "0x400000",
     "machine": "I386",
     "start_va": "0x004CFD50",
-    "end_va": "0x004D06B0",
-    "instruction_count": 559
+    "end_va": "0x004D0743",
+    "instruction_count": 610
   }
 }
