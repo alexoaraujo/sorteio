@@ -1,0 +1,2 @@
+call_va,procedure,interface,member,slot,original_record,parameter_count,parameter_names,optional_without_default,defaults,out_parameters,status
+"004D0108","# frmSorteioRandomico.frm Proc_15_37_4CFD50 004CFD50","Recordset15","Open","000000A0","56232","5","Source;ActiveConnection;CursorType;LockType;Options","Source;ActiveConnection","CursorType=""-1"";LockType=""-1"";Options=""-1""","","typelib_contract_join_not_physical_argument_proof"
