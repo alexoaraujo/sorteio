@@ -139,3 +139,9 @@ O ciclo ? compat?vel com um acumulado global persistido em Rodada_Config e propa
 - O n?mero real de linhas em Rodada_Config n?o foi consultado.
 - O mecanismo de seed inicial da linha n?o foi encontrado.
 - Nenhuma procedure foi executada, nenhum SQL foi executado e nenhum banco foi conectado.
+
+## Errata de identidade do receiver (AUD-999)
+
+A observacao na secao 2 que deixava sem identidade o objeto global `004DC0FC` / descriptor `004151B0` foi supersedida por AUD-999. O cruzamento do callsite `0047CF81` (slot `+0x714`, `AtuInfoRodada`) com `004ADA39` (slot `+0x2B0`, `Show`) identifica com alta confianca o objeto global como a instancia de `frmSorteioRandomico`. A atribuicao anterior a `Cartela15.ctrlCartela15` em AUD-243/AUD-894 e rebaixada como nao sustentada para esse global; a identidade do controle filho Bilhete e uma questao separada.
+
+O call a `AtuInfoRodada` apos a montagem do UPDATE SQL-like nao e `Connection.Execute` e nao recebe o BSTR como argumento explicito. Portanto, ele comprova o refresh da instancia de formulario, nao a execucao/persistencia do UPDATE.

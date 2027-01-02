@@ -55,3 +55,7 @@ Investigar os metadados/tabelas genéricas de forms e eventos e comparar a estru
 ## Segurança
 
 Somente leitura e análise estática. Nenhuma execução do aplicativo, DML, alteração de Registro, registro de OCX/ActiveX, build, deployment ou promoção de candidata.
+
+## Errata de identidade do global 004DC0FC (AUD-999, 2027-01-02)
+
+A atribuicao da linha `0047CD2B` / `0047CDC5` / `0047CF48` ao controle `Cartela15.ctrlCartela15` foi corrigida. O cruzamento dos usos do mesmo global mostra chamada `Show` no slot `+0x2B0` (004ADA39) e `AtuInfoRodada` no slot `+0x714` (0047CF81; alvo de formulario 004D4E40, corroborado em 004B9212/AUD-921/AUD-922). A classificacao funcional de `004DC0FC` e a instancia global de `frmSorteioRandomico`, com alta confianca. A associacao nominal exclusiva do descriptor 004151B0 permanece sujeita as ressalvas de pool/metadata de AUD-258/AUD-259. Ver AUD-999 para a cadeia de evidencia e limites.

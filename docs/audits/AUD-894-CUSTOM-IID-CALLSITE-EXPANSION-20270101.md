@@ -80,3 +80,7 @@ A TypeLib de `_ctrlCartela15` declara 20 membros, com offsets publicos de `0x07A
 ## 5. Proxima etapa
 
 Com a classe `Cartela15.ctrlCartela15` identificada, rastrear a origem do IID `0104BAD2...` e determinar se e interface privada do controle, interface auxiliar do runtime VB6 ou interface de agregacao/host. Comparar os slots com o binario OCX e com os metadados do runtime VB6. Manter a semantica como `UNRESOLVED` ate obter uma correspondencia independente de IID/TypeInfo/ABI.
+
+## Errata de identidade do receiver global (AUD-999, 2027-01-02)
+
+As secoes 4.1/4.2 identificaram incorretamente o objeto global `004DC0FC` como `Cartela15.ctrlCartela15`. O mesmo receiver global e usado no callsite `0047CF81` do handler `frmConfigGeralRodada` no slot `+0x714`; esse slot e identificado como `AtuInfoRodada` (004D4E40) no formulario `frmSorteioRandomico` (AUD-921/AUD-922). O callsite `004ADA39` no slot `+0x2B0` e representado no pseudocodigo como `frmSorteioRandomico.Show`. A identificacao funcional corrigida para `004DC0FC` e, portanto, a instancia global de `frmSorteioRandomico`, nao o controle Cartela15. O IID customizado `0104BAD2...` continua sem identidade TypeLib confirmada e nao deve ser equiparado ao IID publico `_ctrlCartela15`. Ver AUD-999.
