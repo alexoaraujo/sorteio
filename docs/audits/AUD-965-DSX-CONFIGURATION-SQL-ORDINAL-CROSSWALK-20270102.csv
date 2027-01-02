@@ -1,0 +1,44 @@
+﻿comm_dispid,command,ordinal,serialized_parameter_name,sql_target,relation,type_code_candidate,size_candidate,notes
+0x46D,qryAtuConfigRodadRES,1,Param1,Vl_Cartela,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x46D,qryAtuConfigRodadRES,2,Param2,Vl_Serie,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x46D,qryAtuConfigRodadRES,3,Param3,Vl_Linha,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x46D,qryAtuConfigRodadRES,4,Param4,Vl_Bingo,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x46D,qryAtuConfigRodadRES,5,Param5,Vl_Acumulado,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x46D,qryAtuConfigRodadRES,6,Param6,Vl_SuperBingo,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x46D,qryAtuConfigRodadRES,7,Param7,Qt_BolaMaxima,SQL_ORDINAL_ONLY,3,4,Serialized name remains generic
+0x46D,qryAtuConfigRodadRES,8,Param8,TipoSerie,SQL_ORDINAL_ONLY,17,1,Serialized name remains generic
+0x46D,qryAtuConfigRodadRES,9,Param9,Qt_CartJogador,SQL_ORDINAL_ONLY,3,4,Serialized name remains generic
+0x46D,qryAtuConfigRodadRES,10,Param10,ID_Rodada,SQL_ORDINAL_ONLY,3,4,WHERE predicate ordinal
+0x4E6,qryAtuConfigGeralPreVenda,1,Param1,Vl_Cartela,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x4E6,qryAtuConfigGeralPreVenda,2,Param2,Vl_Serie,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x4E6,qryAtuConfigGeralPreVenda,3,Param3,Vl_Linha,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x4E6,qryAtuConfigGeralPreVenda,4,Param4,Vl_Bingo,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x4E6,qryAtuConfigGeralPreVenda,5,Param5,Vl_Acumulado,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x4E6,qryAtuConfigGeralPreVenda,6,Param6,Vl_SuperBingo,SQL_ORDINAL_ONLY,6,8,Serialized name remains generic
+0x4E6,qryAtuConfigGeralPreVenda,7,Param7,Qt_BolaMaxima,SQL_ORDINAL_ONLY,2,2,Serialized name remains generic
+0x4E6,qryAtuConfigGeralPreVenda,8,Param8,TipoSerie,SQL_ORDINAL_ONLY,17,1,Serialized name remains generic
+0x4E6,qryAtuConfigGeralPreVenda,9,Param9,Qt_CartJogador,SQL_ORDINAL_ONLY,3,4,Serialized name remains generic
+0x4E8,qryAtuConfigGeralRodada,1,Vl_Cartela,Vl_Cartela,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,2,Vl_Serie,Vl_Serie,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,3,Vl_Linha,Vl_Linha,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,4,Vl_Bingo,Vl_Bingo,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,5,Vl_Acumulado,Vl_Acumulado,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,6,Vl_SuperBingo,Vl_SuperBingo,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,7,Qt_BolaMaxima,Qt_BolaMaxima,NAME_AND_SQL_ORDINAL,2,2,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,8,TipoSerie,TipoSerie,NAME_AND_SQL_ORDINAL,17,1,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,9,Qt_CartJogador,Qt_CartJogador,NAME_AND_SQL_ORDINAL,3,4,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,10,Fl_ValorPremioFixo,Fl_ValorPremioFixo,NAME_AND_SQL_ORDINAL,2,2,Serialized semantic name and SQL ordinal agree
+0x4E8,qryAtuConfigGeralRodada,11,TipoRodada,TipoRodada,NAME_AND_SQL_ORDINAL,17,1,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,1,Vl_Cartela,Vl_Cartela,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,2,Vl_Serie,Vl_Serie,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,3,Vl_Linha,Vl_Linha,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,4,Vl_Bingo,Vl_Bingo,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,5,Vl_Acumulado,Vl_Acumulado,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,6,Vl_SuperBingo,Vl_SuperBingo,NAME_AND_SQL_ORDINAL,6,8,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,7,Qt_BolaMaxima,Qt_BolaMaxima,NAME_AND_SQL_ORDINAL,3,4,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,8,TipoSerie,TipoSerie,NAME_AND_SQL_ORDINAL,17,1,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,9,Qt_CartJogador,Qt_CartJogador,NAME_AND_SQL_ORDINAL,3,4,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,10,Fl_ValorPremioFixo,Fl_ValorPremioFixo,NAME_AND_SQL_ORDINAL,2,2,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,11,TipoRodada,TipoRodada,NAME_AND_SQL_ORDINAL,17,1,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,12,Dt_IniSorteio,Dt_IniSorteio,NAME_AND_SQL_ORDINAL,135,16,Serialized semantic name and SQL ordinal agree
+0x556,qryAtuConfigRodada,13,ID_Rodada,ID_Rodada,NAME_AND_SQL_ORDINAL,3,4,WHERE predicate ordinal
