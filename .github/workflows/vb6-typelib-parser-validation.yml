@@ -129,26 +129,31 @@ on:
       - 'tools/vb6_connection15_execute_commandtext_defuse_audit.py'
       - 'tools/vb6_global_bstr_commandtext_writer_audit.py'
       - 'tools/vb6_me_field70_commandtext_audit.py'
+      - 'tools/vb6_variant_concat_commandtext_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_sql_fragment_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_argument_proof_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_commandtext_defuse_audit.py'
       - 'tools/tests/test_vb6_global_bstr_commandtext_writer_audit.py'
       - 'tools/tests/test_vb6_me_field70_commandtext_audit.py'
+      - 'tools/tests/test_vb6_variant_concat_commandtext_audit.py'
       - 'docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md'
       - 'docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md'
       - 'docs/audits/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.md'
       - 'docs/audits/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.md'
       - 'docs/audits/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.md'
+      - 'docs/audits/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-958-VARIANT-CONCAT-COMMANDTEXT-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2326,6 +2331,32 @@ jobs:
           assert r["counts"]["converted_bstrs_consumed_by_strcat"] == 10, r
           assert r["binary_sha256"] == "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3", r
           print("AUD-957: 10/10 SQL builders convert Me+0x70 to BSTR and consume it in StrCat.")
+          PY
+
+      - name: Run AUD-958 Variant CommandText chain tests
+        run: python -m unittest tools.tests.test_vb6_variant_concat_commandtext_audit -v
+
+      - name: Generate and verify AUD-958 Variant CommandText chain
+        run: |
+          set -euo pipefail
+          python tools/vb6_variant_concat_commandtext_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --iat decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --writer decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json \
+            --commandtext decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json \
+            --xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.csv \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-958-VARIANT-CONCAT-COMMANDTEXT.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-958-VARIANT-CONCAT-COMMANDTEXT.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-958-VARIANT-CONCAT-COMMANDTEXT.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "TWO_VARIANT_CONCAT_STAGES_FEED_GLOBAL_COMMANDTEXT", r
+          assert r["call_va"] == "0x0047CC08", r
+          assert r["chain"]["first_variant_concat_helper"] == "__vbaVarCat", r
+          assert r["chain"]["second_variant_concat_helper"] == "__vbaVarCat", r
+          assert r["chain"]["variant_to_bstr_helper"] == "__vbaStrVarMove", r
+          assert r["chain"]["global_bstr_slot"] == "0x004DC094", r
+          print("AUD-958: two Variant concatenations feed the 0047CC08 global CommandText BSTR.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

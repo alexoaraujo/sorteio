@@ -1,0 +1,167 @@
+{
+  "format": "AUD-958-variant-concat-commandtext-chain-v1",
+  "status": "TWO_VARIANT_CONCAT_STAGES_FEED_GLOBAL_COMMANDTEXT",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "call_va": "0x0047CC08",
+  "procedure": "cmdAtualizar_UnknownEvent_9 '47BCB0",
+  "commandtext_push_va": "0x0047CBF8",
+  "source_sql_fragment_candidates": [
+    "Update Rodada_Config  Set Vl_Cartela ="
+  ],
+  "source_evidence_lines": [
+    {
+      "line": 1160,
+      "text": "loc_0047BE52: Set var_34 = var_34"
+    },
+    {
+      "line": 1162,
+      "text": "loc_0047BEC0: ecx = \"Update Rodada_Config  Set Vl_Cartela =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+    },
+    {
+      "line": 1163,
+      "text": "loc_0047BF0E: Set var_34 = Me"
+    },
+    {
+      "line": 1165,
+      "text": "loc_0047BF95: ecx = 5095572 & \"Vl_Serie =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+    },
+    {
+      "line": 1166,
+      "text": "loc_0047BFE7: Set var_34 = Me"
+    },
+    {
+      "line": 1168,
+      "text": "loc_0047C06E: ecx = 5095572 & \"Vl_Linha =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+    },
+    {
+      "line": 1169,
+      "text": "loc_0047C0C0: Set var_34 = Me"
+    },
+    {
+      "line": 1171,
+      "text": "loc_0047C147: ecx = 5095572 & \"Vl_Bingo =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+    },
+    {
+      "line": 1172,
+      "text": "loc_0047C199: Set var_34 = Me"
+    },
+    {
+      "line": 1174,
+      "text": "loc_0047C220: ecx = 5095572 & \"Vl_Acumulado =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+    },
+    {
+      "line": 1175,
+      "text": "loc_0047C272: Set var_34 = Me"
+    },
+    {
+      "line": 1177,
+      "text": "loc_0047C2F9: ecx = 5095572 & \"Vl_SuperBingo =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+    },
+    {
+      "line": 1178,
+      "text": "loc_0047C349: var_24 = 4DC094h & \"Qt_BolaMaxima =\""
+    },
+    {
+      "line": 1179,
+      "text": "loc_0047C368: Set var_34 = Me"
+    },
+    {
+      "line": 1188,
+      "text": "loc_0047C48C: Set var_34 = var_34"
+    },
+    {
+      "line": 1190,
+      "text": "loc_0047C4AC: Set var_38 = var_4C"
+    },
+    {
+      "line": 1200,
+      "text": "loc_0047C5AA: Set var_34 = Me"
+    },
+    {
+      "line": 1207,
+      "text": "loc_0047C632: Set var_34 = Me"
+    },
+    {
+      "line": 1226,
+      "text": "loc_0047C7C6: Set var_34 = var_34"
+    },
+    {
+      "line": 1233,
+      "text": "loc_0047C84D: var_24 = 5095572 & \"Fl_HabilitarPreVenda =\""
+    },
+    {
+      "line": 1240,
+      "text": "loc_0047C90C: Set var_34 = Unknown_VTable_Call[eax+00000388h]"
+    },
+    {
+      "line": 1245,
+      "text": "loc_0047C96B: ecx = 5095572 & \"Dt_ProxTurno = Null\""
+    },
+    {
+      "line": 1251,
+      "text": "loc_0047C9C1: Set var_38 = Unknown_VTable_Call[eax+00000384h]"
+    },
+    {
+      "line": 1254,
+      "text": "loc_0047C9FA: var_104 = \"dd/mm/yyyy\""
+    },
+    {
+      "line": 1260,
+      "text": "loc_0047CA47: var_124 = \"hh:mm:ss\""
+    },
+    {
+      "line": 1265,
+      "text": "loc_0047CAB0: var_BC = 8 & \"hh:mm:ss\""
+    }
+  ],
+  "chain": {
+    "first_variant_concat_va": "0x0047CAF8",
+    "first_variant_concat_helper": "__vbaVarCat",
+    "first_variant_inputs": [
+      {
+        "push_va": "0x0047CAE9",
+        "operand": "edx",
+        "frame_slot": "-0xdc"
+      },
+      {
+        "push_va": "0x0047CAF0",
+        "operand": "eax",
+        "frame_slot": "-0xcc"
+      },
+      {
+        "push_va": "0x0047CAF7",
+        "operand": "ecx",
+        "frame_slot": "-0xec"
+      }
+    ],
+    "second_variant_concat_va": "0x0047CB0D",
+    "second_variant_concat_helper": "__vbaVarCat",
+    "second_variant_inputs": [
+      {
+        "push_va": "0x0047CAFE",
+        "operand": "eax",
+        "frame_slot": null
+      },
+      {
+        "push_va": "0x0047CB05",
+        "operand": "edx",
+        "frame_slot": "-0x13c"
+      },
+      {
+        "push_va": "0x0047CB0C",
+        "operand": "eax",
+        "frame_slot": "-0xfc"
+      }
+    ],
+    "variant_to_bstr_va": "0x0047CB14",
+    "variant_to_bstr_helper": "__vbaStrVarMove",
+    "global_bstr_store_va": "0x0047CB21",
+    "global_bstr_store_helper": "__vbaStrMove",
+    "global_bstr_slot": "0x004DC094"
+  },
+  "limitations": [
+    "The Variant slots are identified but their complete values and all upstream producers are not reconstructed.",
+    "AUD-953 strings are nearby source evidence, not a complete exact SQL statement.",
+    "The dynamic values and final runtime BSTR contents are not captured; no SQL is executed."
+  ]
+}
