@@ -32,7 +32,7 @@ def parse_table(path,table):
  return {'columns':cols,'defaults':defs,'has_pk':bool(re.search(r'\bPRIMARY\s+KEY\b',m.group(0),re.I)),'has_unique':bool(re.search(r'\bUNIQUE\b',m.group(0),re.I))}
 def load(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
 def normalized_text_sha(data):
- text=data.decode('utf-8-sig').replace('\\r\\n','\\n').replace('\\r','\\n')
+ text=data.decode('utf-8-sig').replace('\r\n','\n').replace('\r','\n')
  return hashlib.sha256(text.encode('utf-8')).hexdigest()
 def extract_procs(fixture):
  t=Path(fixture).read_text(encoding='utf-8-sig')
