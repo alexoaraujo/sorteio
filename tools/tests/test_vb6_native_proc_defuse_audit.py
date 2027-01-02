@@ -21,12 +21,18 @@ ASM = """004CFDC1: 68 EC A6 41 00           push 0x41a6ec
 004D0101: 8B 8D 1C FF FF FF        mov ecx, dword ptr [ebp - 0xe4]
 004D0107: 51                       push ecx
 004D0108: FF 50 A0                 call dword ptr [eax + 0xa0]
+004D06FE: 8D 4D 1C                 lea ecx, [ebp - 0xe4]
+004D0704: FF 15 AC 13 40 00        call dword ptr [0x4013ac]
+004D070A: 8D 4D DC                 lea ecx, [ebp - 0x24]
+004D070D: FF 15 AC 13 40 00        call dword ptr [0x4013ac]
 """
 
 class NativeProcDefUseTests(unittest.TestCase):
     def test_constructor_store_and_receiver_chain(self):
-        r=audit(ASM)
+        r=audit(ASM,iat_text="iat_va,import_name\n004013AC,__vbaFreeObj\n")
         self.assertEqual(r["constructor_chain"]["status"],"CONSTRUCTOR_AND_STORE_CHAIN_CONFIRMED")
+        self.assertEqual(r["object_cleanup"]["cleanup_import"],"__vbaFreeObj")
+        self.assertEqual(r["object_cleanup"]["status"],"OBJECT_AND_TEMPORARY_CLEANUP_CONFIRMED")
         self.assertEqual(r["indirect_vtable_call_count"],2)
         self.assertEqual(r["receiver_frame_slot_distribution"],{"-0xe4":2})
         self.assertEqual(r["constructed_object_receiver_call_count"],2)
