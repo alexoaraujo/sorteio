@@ -222,3 +222,12 @@ Os cinco getters `Text` (AUD-936) t?m usos de data/hora: `004B3CA5` faz Trim + t
 ### Fl_Jogou: transi??o cliente versus SQL candidato (AUD-938)
 
 A DSX serializada define `qryBuscaJogoRodada` com filtro `Fl_Jogou=0` e `qryAtuJogoRodadaAtual` com update `Fl_Jogou=-1` para `(ID_Rodada, Cd_Jogada)`. O fluxo nativo em `004CE2B0` prepara esses argumentos e chama `0x4F1` em `004CEBB6`. O corpo candidato de `sp_SORTEIO_Ganhadores` na branch `decompiler` tamb?m marca como `-1` a pr?xima jogada escolhida ap?s atualizar `Rodadas.StatusRodada`. Se o corpo candidato for a vers?o pareada com esse cliente/DSX, a jogada pode ser filtrada na consulta subsequente. ? conflito de compatibilidade condicional, n?o bug original confirmado: proveni?ncia do SQL e pareamento de vers?es permanecem sem comprova??o. Ver AUD-938.
+
+### Instancia global do formulario (AUD-999, 2027-01-02)
+
+- Global `004DC0FC` e criado sob demanda por `__vbaNew2` com descriptor `004151B0`.
+- Identidade funcional: instancia global de `frmSorteioRandomico` (alta confianca), corroborada por `Show` no slot `+0x2B0` em `004ADA39` e `AtuInfoRodada` no slot `+0x714` em `0047CF81`/`004B9212` (AUD-921/AUD-922/AUD-999).
+- A atribuicao anterior desse global a `Cartela15.ctrlCartela15` em AUD-243/AUD-894 foi corrigida por AUD-999. O controle filho `Bilhete` (`Cartela15.ctrlCartela15`) e distinto e continua associado ao getter candidato `+0x39C` via ControlInfo ID 41 (AUD-896/AUD-898).
+- `AtuInfoRodada` atualiza `Me+0x70` (`ID_Rodada`), `Me+0x74` (`Cd_Rodada`) e `Me+0x78` (`TipoRodada`), alem dos labels/valores da interface (AUD-922).
+- O call em `0047CF81` nao e `Connection.Execute` e nao recebe o BSTR SQL como argumento explicito; comprova refresh do formulario, nao persistencia do UPDATE.
+- ABI/argumentos do `Show` em `+0x2B0`, IID customizado `0104BAD2...` e semantica interna completa do descriptor permanecem pendentes.

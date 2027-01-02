@@ -228,3 +228,7 @@ Proc_15_35 (contexto FinalizarVenda) copia Rodadas.Vl_Acumulado para Rodada_Conf
 ## AUD-998 - ciclo de vida de Rodada_Config (2027-01-02)
 
 AUD-998 fecha escritores e consumidores: frmConfigGeralRodada atualiza 13 campos; sp_AtuInfoRodada_Config carrega parâmetros da Programacao; sp_SORTEIO_Ganhadores zera acumulado após prêmio de 15 bolas; Proc_15_35 sincroniza Rodadas -> Rodada_Config apenas para TipoRodada 2/3; sp_NovaRodada consome a configuração. O esquema não impõe singleton (sem PK/UNIQUE), todos os updates de configuração não têm WHERE e não foi localizado INSERT para criar a linha. O seed inicial continua em aberto. Ver AUD-998.
+
+## AUD-999 - identidade do formulario global e slots 0x714/0x2B0 (2027-01-02)
+
+AUD-999 reconcilia o global `004DC0FC` / descriptor `004151B0`: os usos de `Show` (+0x2B0) e `AtuInfoRodada` (+0x714) identificam com alta confianca a instancia global de `frmSorteioRandomico`. Corrige a atribuicao anterior a `Cartela15.ctrlCartela15` em AUD-243/AUD-894. O slot +0x714 apos a montagem do SQL-like em `cmdAtualizar` e refresh da interface, nao `Connection.Execute`; persistencia SQL continua sendo evidenciada separadamente. ABI exata do Show, IID privado e semantica completa do descriptor seguem pendentes. Ver `docs/audits/AUD-999-GLOBAL-FORM-OBJECT-IDENTITY-SLOTS-714-2B0-20270102.md`.
