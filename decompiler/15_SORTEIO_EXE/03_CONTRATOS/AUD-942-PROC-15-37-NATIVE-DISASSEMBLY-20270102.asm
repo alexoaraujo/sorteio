@@ -557,3 +557,54 @@
 004D06A9: 83 E0 04                 and eax, 4
 004D06AC: 85 C0                    test eax, eax
 004D06AE: 74 09                    je 0x4d06b9
+004D06B0: 8D 4D C8                 lea ecx, [ebp - 0x38]
+004D06B3: FF 15 34 10 40 00        call dword ptr [0x401034]
+004D06B9: 8D 4D C0                 lea ecx, [ebp - 0x40]
+004D06BC: 51                       push ecx
+004D06BD: 8D 55 C4                 lea edx, [ebp - 0x3c]
+004D06C0: 52                       push edx
+004D06C1: 6A 02                    push 2
+004D06C3: FF 15 C8 12 40 00        call dword ptr [0x4012c8]
+004D06C9: 83 C4 0C                 add esp, 0xc
+004D06CC: 8D 45 B8                 lea eax, [ebp - 0x48]
+004D06CF: 50                       push eax
+004D06D0: 8D 4D BC                 lea ecx, [ebp - 0x44]
+004D06D3: 51                       push ecx
+004D06D4: 6A 02                    push 2
+004D06D6: FF 15 58 10 40 00        call dword ptr [0x401058]
+004D06DC: 83 C4 0C                 add esp, 0xc
+004D06DF: 8D 95 78 FF FF FF        lea edx, [ebp - 0x88]
+004D06E5: 52                       push edx
+004D06E6: 8D 45 88                 lea eax, [ebp - 0x78]
+004D06E9: 50                       push eax
+004D06EA: 8D 4D 98                 lea ecx, [ebp - 0x68]
+004D06ED: 51                       push ecx
+004D06EE: 8D 55 A8                 lea edx, [ebp - 0x58]
+004D06F1: 52                       push edx
+004D06F2: 6A 04                    push 4
+004D06F4: FF 15 4C 10 40 00        call dword ptr [0x40104c]
+004D06FA: 83 C4 14                 add esp, 0x14
+004D06FD: C3                       ret
+004D06FE: 8D 8D 1C FF FF FF        lea ecx, [ebp - 0xe4]
+004D0704: FF 15 AC 13 40 00        call dword ptr [0x4013ac]
+004D070A: 8D 4D DC                 lea ecx, [ebp - 0x24]
+004D070D: FF 15 AC 13 40 00        call dword ptr [0x4013ac]
+004D0713: C3                       ret
+004D0714: 8B 45 10                 mov eax, dword ptr [ebp + 0x10]
+004D0717: 8B 4D C8                 mov ecx, dword ptr [ebp - 0x38]
+004D071A: 89 08                    mov dword ptr [eax], ecx
+004D071C: 8B 55 CC                 mov edx, dword ptr [ebp - 0x34]
+004D071F: 89 50 04                 mov dword ptr [eax + 4], edx
+004D0722: 8B 4D D0                 mov ecx, dword ptr [ebp - 0x30]
+004D0725: 89 48 08                 mov dword ptr [eax + 8], ecx
+004D0728: 8B 55 D4                 mov edx, dword ptr [ebp - 0x2c]
+004D072B: 89 50 0C                 mov dword ptr [eax + 0xc], edx
+004D072E: 33 C0                    xor eax, eax
+004D0730: 8B 4D E0                 mov ecx, dword ptr [ebp - 0x20]
+004D0733: 64 89 0D 00 00 00 00     mov dword ptr fs:[0], ecx
+004D073A: 5F                       pop edi
+004D073B: 5E                       pop esi
+004D073C: 5B                       pop ebx
+004D073D: 8B E5                    mov esp, ebp
+004D073F: 5D                       pop ebp
+004D0740: C2 0C 00                 ret 0xc
