@@ -1784,6 +1784,10 @@ jobs:
           assert report["ado_matches"][0]["interface"] == "Recordset15", report
           assert report["ado_matches"][0]["member"] == "Open", report
           assert report["object_identity_assessment"]["confidence"] == "strong_candidate_not_confirmed", report
+          assert report["shared_descriptor_usage"]["reference_count"] == 45, report
+          assert report["shared_descriptor_usage"]["procedure_count"] == 21, report
+          assert report["shared_descriptor_usage"]["exact_ado_callsite_matches"] == 37, report
+          assert report["shared_descriptor_usage"]["exact_ado_matches_by_interface_member"]["Recordset15.Open"] == 23, report
           print("AUD-941: 12 calls, 1 exact Recordset15.Open join, 0041A6EC descriptor candidate retained as unconfirmed")
           PY
 
