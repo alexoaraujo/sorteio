@@ -38,6 +38,7 @@ class NativeProcDefUseTests(unittest.TestCase):
         call=next(c for c in r["all_indirect_calls"] if c["call_va"]=="004D0108")
         self.assertEqual(call["receiver_frame_slot"],"-0xe4")
         self.assertTrue(call["same_frame_object"])
+        self.assertEqual(call["vtable_byte_offset"],"0xa0")
 
     def test_mismatched_receiver_and_this_slots_are_not_same_object(self):
         text=ASM.replace("mov ecx, dword ptr [eax]","mov ecx, dword ptr [ebp - 0xd4]",1)
