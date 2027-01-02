@@ -120,6 +120,11 @@ on:
       - 'tools/vb6_proc_15_37_caller_abi_audit.py'
       - 'tools/vb6_err_object_reraise_audit.py'
       - 'tools/vb6_reconstruction_project_integrity.py'
+      - 'tools/vb6_proc_15_37_complete_callsite_map.py'
+      - 'tools/tests/test_vb6_proc_15_37_complete_callsite_map.py'
+      - 'docs/audits/AUD-949-PROC-15-37-COMPLETE-CALLSITE-MAP-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-949-PROC-15-37-COMPLETE-CALLSITE-MAP-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-949-PROC-15-37-COMPLETE-CALLSITE-MAP-20270102.csv'
       - 'tools/tests/test_vb6_reconstruction_project_integrity.py'
       - 'docs/audits/AUD-948-SORTEIO-VB6-PROJECT-ARTIFACT-INTEGRITY-20270102.md'
       - 'reconstruction/sorteio_vb6/**'
@@ -232,6 +237,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_err_object_reraise_audit.py
           python -m py_compile tools/vb6_reconstruction_project_integrity.py
           python -m py_compile tools/tests/test_vb6_reconstruction_project_integrity.py
+          python -m py_compile tools/vb6_proc_15_37_complete_callsite_map.py
+          python -m py_compile tools/tests/test_vb6_proc_15_37_complete_callsite_map.py
           python -m py_compile tools/vb6_procedure_dossier.py
           python -m py_compile tools/vb6_procedure_decomposition.py
           python -m py_compile tools/vb6_statement_evidence.py
@@ -2034,6 +2041,35 @@ jobs:
           assert len(projects["Project1.vbp"]["external_references"]) == 3, report
           assert report["assessment"]["vb6_compile_performed"] is False, report
           print("AUD-948: minimal VBP references complete; historical Project1 retains three external form dependencies.")
+          PY
+
+      - name: Run focused AUD-949 complete 12-callsite reconciliation tests
+        run: python -m unittest tools.tests.test_vb6_proc_15_37_complete_callsite_map -v
+
+      - name: Generate AUD-949 complete Proc_15_37 interface and method map
+        run: |
+          set -euo pipefail
+          python tools/vb6_proc_15_37_complete_callsite_map.py \
+            --native-defuse decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-942-PROC-15-37-RECEIVER-DEFUSE-20270102.json \
+            --recordset15-map decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-944-RECORDSET15-METHOD-MAP-20270102.json \
+            --recordset15-typelib decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-943-RECORDSET-CLASS-DESCRIPTOR-TYPELIB-EVIDENCE.json \
+            --ado-field-chain decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-945-ADO-CONNECTION-RECORDSET-FIELDS-20270102.json \
+            --ado-field-typelib decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-945-ADO-CONNECTION-FIELDS-TYPELIB-EVIDENCE.json \
+            --err-map decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-947-ERR-OBJECT-ERROR-RETHROW-20270102.json \
+            --err-typelib decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-947-VBA6-ERR-OBJECT-TYPELIB-EVIDENCE.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-949-PROC-15-37-COMPLETE-CALLSITE-MAP.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-949-PROC-15-37-COMPLETE-CALLSITE-MAP.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-949-PROC-15-37-COMPLETE-CALLSITE-MAP.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "ALL_12_CALLSITES_CLASSIFIED", report
+          assert report["native_indirect_call_count"] == 12, report
+          assert report["classified_call_count"] == 12, report
+          assert report["unclassified_call_count"] == 0, report
+          assert report["category_counts"] == {"ADO.Recordset15": 8, "ADO.Fields15": 1, "ADO.Field20": 1, "VB6.ErrObject": 2}, report
+          assert report["exact_ado_callsite_catalog_join_count"] == 1, report
+          assert all(report["interface_inventory"][k]["mapped_calls"] == v for k, v in {"Recordset15":8,"Fields15":1,"Field20":1,"_ErrObject":2}.items()), report
+          print("AUD-949: all 12 indirect calls classified; zero unresolved callsites.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
