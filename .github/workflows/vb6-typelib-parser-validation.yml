@@ -2096,6 +2096,7 @@ jobs:
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-950-PROC-15-37-ADO-ARGUMENT-SEMANTICS.json" \
             --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-950-PROC-15-37-ADO-ARGUMENT-SEMANTICS.csv" \
             --out-bas "$RUNNER_TEMP/vb6-native-source-evidence/Proc_15_37_4CFD50_AUD950_RECONSTRUCTION.bas"
+          cmp "$RUNNER_TEMP/vb6-native-source-evidence/Proc_15_37_4CFD50_AUD950_RECONSTRUCTION.bas" Sorteio/decompile/Proc_15_37_4CFD50_AUD950_RECONSTRUCTION.bas
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-950-PROC-15-37-ADO-ARGUMENT-SEMANTICS.json" <<'PY'
           import json, pathlib, sys
           report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
