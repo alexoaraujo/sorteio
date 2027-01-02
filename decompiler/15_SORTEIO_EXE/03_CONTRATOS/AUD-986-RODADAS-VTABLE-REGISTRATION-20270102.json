@@ -1,0 +1,125 @@
+{
+  "format": "AUD-986-rodadas-vtable-registration-v1",
+  "status": "ALL_EIGHT_RODADAS_BUILDERS_REGISTERED_IN_FRMSORTEIORANDOMICO_VTABLE",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "vtable_base": "0x00415D00",
+  "vtable_entries_before_null": 53,
+  "counts": {
+    "builders_registered": 8,
+    "contiguous_vtable_slots": 8,
+    "dispatch_jmp_entries_verified": 8,
+    "adjustor_prefixes_bypassed_by_table_pointer": 8,
+    "direct_named_callers_in_decompiled_bas": 4
+  },
+  "methods": [
+    {
+      "procedure": "Proc_15_27_4C1B80",
+      "owner_form": "frmSorteioRandomico",
+      "vtable_index": 31,
+      "vtable_entry_va": "0x00415D7C",
+      "vtable_pointer": "0x00417BEF",
+      "prefix_va": "0x00417BE7",
+      "prefix_instruction": "sub dword ptr [esp + 4], 0xffff",
+      "dispatch_entry_va": "0x00417BEF",
+      "dispatch_instruction": "jmp 0x4c1b80",
+      "procedure_target_va": "0x004C1B80",
+      "direct_named_callers": []
+    },
+    {
+      "procedure": "Proc_15_28_4C31C0",
+      "owner_form": "frmSorteioRandomico",
+      "vtable_index": 32,
+      "vtable_entry_va": "0x00415D80",
+      "vtable_pointer": "0x00417BFC",
+      "prefix_va": "0x00417BF4",
+      "prefix_instruction": "sub dword ptr [esp + 4], 0xffff",
+      "dispatch_entry_va": "0x00417BFC",
+      "dispatch_instruction": "jmp 0x4c31c0",
+      "procedure_target_va": "0x004C31C0",
+      "direct_named_callers": []
+    },
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "owner_form": "frmSorteioRandomico",
+      "vtable_index": 33,
+      "vtable_entry_va": "0x00415D84",
+      "vtable_pointer": "0x00417C09",
+      "prefix_va": "0x00417C01",
+      "prefix_instruction": "sub dword ptr [esp + 4], 0xffff",
+      "dispatch_entry_va": "0x00417C09",
+      "dispatch_instruction": "jmp 0x4c4800",
+      "procedure_target_va": "0x004C4800",
+      "direct_named_callers": [
+        "Proc_15_24_4C1220"
+      ]
+    },
+    {
+      "procedure": "Proc_15_30_4C5E40",
+      "owner_form": "frmSorteioRandomico",
+      "vtable_index": 34,
+      "vtable_entry_va": "0x00415D88",
+      "vtable_pointer": "0x00417C16",
+      "prefix_va": "0x00417C0E",
+      "prefix_instruction": "sub dword ptr [esp + 4], 0xffff",
+      "dispatch_entry_va": "0x00417C16",
+      "dispatch_instruction": "jmp 0x4c5e40",
+      "procedure_target_va": "0x004C5E40",
+      "direct_named_callers": []
+    },
+    {
+      "procedure": "Proc_15_31_4C7480",
+      "owner_form": "frmSorteioRandomico",
+      "vtable_index": 35,
+      "vtable_entry_va": "0x00415D8C",
+      "vtable_pointer": "0x00417C23",
+      "prefix_va": "0x00417C1B",
+      "prefix_instruction": "sub dword ptr [esp + 4], 0xffff",
+      "dispatch_entry_va": "0x00417C23",
+      "dispatch_instruction": "jmp 0x4c7480",
+      "procedure_target_va": "0x004C7480",
+      "direct_named_callers": []
+    },
+    {
+      "procedure": "Proc_15_32_4C8C10",
+      "owner_form": "frmSorteioRandomico",
+      "vtable_index": 36,
+      "vtable_entry_va": "0x00415D90",
+      "vtable_pointer": "0x00417C30",
+      "prefix_va": "0x00417C28",
+      "prefix_instruction": "sub dword ptr [esp + 4], 0xffff",
+      "dispatch_entry_va": "0x00417C30",
+      "dispatch_instruction": "jmp 0x4c8c10",
+      "procedure_target_va": "0x004C8C10",
+      "direct_named_callers": []
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "owner_form": "frmSorteioRandomico",
+      "vtable_index": 37,
+      "vtable_entry_va": "0x00415D94",
+      "vtable_pointer": "0x00417C3D",
+      "prefix_va": "0x00417C35",
+      "prefix_instruction": "sub dword ptr [esp + 4], 0xffff",
+      "dispatch_entry_va": "0x00417C3D",
+      "dispatch_instruction": "jmp 0x4ca3a0",
+      "procedure_target_va": "0x004CA3A0",
+      "direct_named_callers": [
+        "Proc_15_24_4C1220"
+      ]
+    },
+    {
+      "procedure": "Proc_15_34_4CBB30",
+      "owner_form": "frmSorteioRandomico",
+      "vtable_index": 38,
+      "vtable_entry_va": "0x00415D98",
+      "vtable_pointer": "0x00417C4A",
+      "prefix_va": "0x00417C42",
+      "prefix_instruction": "sub dword ptr [esp + 4], 0xffff",
+      "dispatch_entry_va": "0x00417C4A",
+      "dispatch_instruction": "jmp 0x4cbb30",
+      "procedure_target_va": "0x004CBB30",
+      "direct_named_callers": []
+    }
+  ],
+  "interpretation": "The vtable entries point to the JMP instruction at each stub, not to the preceding SUB [ESP+4],0xFFFF prefix. Thus these vtable dispatch pointers enter at the JMP and bypass that preceding adjustment instruction. All eight procedures are registered in the frmSorteioRandomico vtable; registration proves dispatch-table membership, not that every method is invoked at runtime. The absence of a direct named BAS call for six methods does not imply dead code."
+}

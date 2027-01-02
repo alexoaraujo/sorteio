@@ -804,3 +804,7 @@ AUD-984 callsite addendum: the source census finds four direct named callsites t
 ## AUD-985 - formulas Currency dos helpers ativos (2027-01-02)
 
 AUD-985 liga os coeficientes IEEE-754 e os slots Currency aos dois helpers diretamente chamados pelo dispatcher. Proc_15_29 usa Vl_ArrecRodada; Proc_15_33 usa a subconsulta Qt_Cartelas*Vl_Cartela, aplica max(current, candidate) a Vl_Bingo/Vl_Linha e soma o incremento ao Vl_Acumulado. Os coeficientes e arredondamento runtime estao documentados sem executar SQL.
+
+## AUD-986 - vtable dos builders Rodadas (2027-01-02)
+
+Os oito builders Proc_15_27..Proc_15_34 estao registrados em slots consecutivos 31..38 da vtable 00415D00 de frmSorteioRandomico. Os ponteiros da tabela apontam para os JMP stubs em 00417BEF..00417C4A e para os corpos 004C1B80..004CBB30. Os prefixos SUB [ESP+4],0xFFFF anteriores nao pertencem ao entrypoint apontado. Registro virtual nao prova invocacao runtime.

@@ -180,6 +180,11 @@ on:
       - 'docs/audits/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS-20270102.csv'
+      - 'tools/vb6_rodadas_vtable_registration_audit.py'
+      - 'tools/tests/test_vb6_rodadas_vtable_registration_audit.py'
+      - 'docs/audits/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-986-RODADAS-VTABLE-REGISTRATION-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2505,6 +2510,27 @@ jobs:
           assert r["counts"] == {"active_helpers":2,"native_fmul_coefficients":14,"cyadd_accumulators":2,"guaranteed_path_floor_checks":2,"direct_dispatcher_calls":4}, r
           assert r["derived_ratios"] == {"0.35*0.10":0.035,"0.35*0.07":0.0245,"0.65*0.79":0.5135,"0.65*0.20":0.13,"0.65*0.01":0.0065}, r
           print("AUD-985: active standard and guaranteed-prize currency formulas verified.")
+          PY
+
+      - name: Run AUD-986 Rodadas vtable registration tests
+        run: python -m unittest tools.tests.test_vb6_rodadas_vtable_registration_audit -v
+
+      - name: Generate and verify AUD-986 Rodadas vtable registration
+        run: |
+          set -euo pipefail
+          python tools/vb6_rodadas_vtable_registration_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --commandtext decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json \
+            --templates decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-986-RODADAS-VTABLE-REGISTRATION.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-986-RODADAS-VTABLE-REGISTRATION.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-986-RODADAS-VTABLE-REGISTRATION.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "ALL_EIGHT_RODADAS_BUILDERS_REGISTERED_IN_FRMSORTEIORANDOMICO_VTABLE", r
+          assert r["counts"] == {"builders_registered":8,"contiguous_vtable_slots":8,"dispatch_jmp_entries_verified":8,"adjustor_prefixes_bypassed_by_table_pointer":8,"direct_named_callers_in_decompiled_bas":4}, r
+          assert r["vtable_base"] == "0x00415D00" and r["vtable_entries_before_null"] == 53, r
+          print("AUD-986: all eight Rodadas builders registered in the frmSorteioRandomico vtable.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

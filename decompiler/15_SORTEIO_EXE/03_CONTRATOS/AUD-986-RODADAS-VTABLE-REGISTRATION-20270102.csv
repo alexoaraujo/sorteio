@@ -1,0 +1,9 @@
+﻿procedure,owner_form,vtable_index,vtable_entry_va,vtable_pointer,prefix_va,prefix_instruction,dispatch_entry_va,dispatch_instruction,procedure_target_va,direct_named_callers
+Proc_15_27_4C1B80,frmSorteioRandomico,31,0x00415D7C,0x00417BEF,0x00417BE7,"sub dword ptr [esp + 4], 0xffff",0x00417BEF,jmp 0x4c1b80,0x004C1B80,
+Proc_15_28_4C31C0,frmSorteioRandomico,32,0x00415D80,0x00417BFC,0x00417BF4,"sub dword ptr [esp + 4], 0xffff",0x00417BFC,jmp 0x4c31c0,0x004C31C0,
+Proc_15_29_4C4800,frmSorteioRandomico,33,0x00415D84,0x00417C09,0x00417C01,"sub dword ptr [esp + 4], 0xffff",0x00417C09,jmp 0x4c4800,0x004C4800,Proc_15_24_4C1220
+Proc_15_30_4C5E40,frmSorteioRandomico,34,0x00415D88,0x00417C16,0x00417C0E,"sub dword ptr [esp + 4], 0xffff",0x00417C16,jmp 0x4c5e40,0x004C5E40,
+Proc_15_31_4C7480,frmSorteioRandomico,35,0x00415D8C,0x00417C23,0x00417C1B,"sub dword ptr [esp + 4], 0xffff",0x00417C23,jmp 0x4c7480,0x004C7480,
+Proc_15_32_4C8C10,frmSorteioRandomico,36,0x00415D90,0x00417C30,0x00417C28,"sub dword ptr [esp + 4], 0xffff",0x00417C30,jmp 0x4c8c10,0x004C8C10,
+Proc_15_33_4CA3A0,frmSorteioRandomico,37,0x00415D94,0x00417C3D,0x00417C35,"sub dword ptr [esp + 4], 0xffff",0x00417C3D,jmp 0x4ca3a0,0x004CA3A0,Proc_15_24_4C1220
+Proc_15_34_4CBB30,frmSorteioRandomico,38,0x00415D98,0x00417C4A,0x00417C42,"sub dword ptr [esp + 4], 0xffff",0x00417C4A,jmp 0x4cbb30,0x004CBB30,
