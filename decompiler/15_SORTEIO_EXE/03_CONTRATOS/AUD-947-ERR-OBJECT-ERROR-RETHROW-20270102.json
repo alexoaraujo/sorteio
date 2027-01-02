@@ -1,0 +1,74 @@
+{
+  "format": "AUD-947-vba6-err-reraise-v1",
+  "status": "ERR_OBJECT_NUMBER_RERAISE_CONFIRMED",
+  "interface": {
+    "name": "_ErrObject",
+    "iid": "A4C466B8-499F-101B-BB78-00AA00383CBB",
+    "typelib_guid": "000204EF-0000-0000-C000-000000000046",
+    "typelib_name": "Visual Basic for Applications",
+    "typelib_version": "6.0"
+  },
+  "number_getter": {
+    "va": "004D059B",
+    "slot": "0x1C",
+    "member": "Err.Number",
+    "out_type": "Long",
+    "out_local": "[EBP-0xCC]"
+  },
+  "raise_call": {
+    "va": "004D0605",
+    "slot": "0x44",
+    "member": "Err.Raise",
+    "arguments": {
+      "Number": "[EBP-0xCC]",
+      "Source": "Missing (VT_ERROR/DISP_E_PARAMNOTFOUND)",
+      "Description": "Missing (VT_ERROR/DISP_E_PARAMNOTFOUND)",
+      "HelpFile": "Missing (VT_ERROR/DISP_E_PARAMNOTFOUND)",
+      "HelpContext": "Missing (VT_ERROR/DISP_E_PARAMNOTFOUND)"
+    }
+  },
+  "semantics": {
+    "action": "Re-raise the current Err.Number through the VB6 Err object.",
+    "preserved": "The numeric error code is reused.",
+    "not_explicitly_preserved": [
+      "Source",
+      "Description",
+      "HelpFile",
+      "HelpContext"
+    ],
+    "optional_arguments": "All four are VT_ERROR (10) with scode 0x80020004 (DISP_E_PARAMNOTFOUND); VB6 runtime defaults apply.",
+    "scope": "This is an error-propagation path, not an ADO vtable call."
+  },
+  "ado_callsite_reconciliation": {
+    "AUD731_native_calls": 12,
+    "exact_ado_join": 1,
+    "now_resolved_as_vb6_err_object": 2,
+    "still_unclassified": 9
+  },
+  "checks": {
+    "interface_iid_matches_native_guid": true,
+    "registry_names_interface_err_object": true,
+    "number_getter_is_slot_1c": true,
+    "raise_method_is_slot_44": true,
+    "raise_signature_has_number_and_four_optional_args": true,
+    "runtime_err_object_requested_twice": true,
+    "runtime_err_objects_stored": true,
+    "err_number_getter_call_matches_typelib": true,
+    "err_number_out_pointer_is_passed": true,
+    "err_number_hresult_checked_with_iid": true,
+    "four_optional_raise_args_are_missing": true,
+    "err_number_is_passed_to_raise": true,
+    "err_raise_call_matches_typelib": true,
+    "raise_hresult_checked_with_iid": true
+  },
+  "limitations": [
+    "The IID and TypeLib contract identify the Err interface and method signatures; the exact runtime-generated Source/Description values after Raise are not statically recovered.",
+    "The surrounding cleanup and resume behavior beyond this Err.Number/Err.Raise sequence remains to be reconstructed."
+  ],
+  "conclusion": "The native calls at 004D059B and 004D0605 are exactly _ErrObject.Number (vtable 0x1C) and _ErrObject.Raise (vtable 0x44), confirmed by the embedded IID, registered interface name, and VBA6 TypeLib. The procedure reads Err.Number and raises that same number with Source, Description, HelpFile and HelpContext omitted.",
+  "binary_provenance": {
+    "sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "err_iid_va": "0x004188D4",
+    "err_iid": "a4c466b8-499f-101b-bb78-00aa00383cbb"
+  }
+}
