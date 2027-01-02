@@ -1,0 +1,164 @@
+{
+  "format": "AUD-951-ado-connection15-typeinfo-evidence-v1",
+  "source_binary": {
+    "path": "C:\\Program Files (x86)\\Common Files\\System\\ado\\msado15.dll",
+    "size_bytes": 1090560,
+    "sha256": "057843d205760d3cb4d2fce367647c3a850ccbf882cb33ecdcbcee5db9e95b62",
+    "machine": "0x014C"
+  },
+  "typelib": {
+    "name": "Microsoft ActiveX Data Objects 6.1 Library",
+    "guid": "B691E011-1797-432E-907A-4D8C69339129",
+    "major": 6,
+    "minor": 1,
+    "lcid": 0,
+    "syskind": "SYS_WIN32"
+  },
+  "interface": {
+    "name": "Connection15_Deprecated",
+    "iid": "00000515-0000-0010-8000-00AA006D2EA4",
+    "methods": [
+      {
+        "name": "ConnectionString",
+        "invkind": "PROPERTYGET",
+        "raw_oVft": "0x0040",
+        "native_byte_offset": "0x20",
+        "parameters": [],
+        "return_type": "BSTR"
+      },
+      {
+        "name": "ConnectionString",
+        "invkind": "PROPERTYPUT",
+        "raw_oVft": "0x0048",
+        "native_byte_offset": "0x24",
+        "parameters": [
+          {
+            "name": "pbstr",
+            "type": "BSTR"
+          }
+        ],
+        "return_type": "HRESULT"
+      },
+      {
+        "name": "Close",
+        "invkind": "FUNC",
+        "raw_oVft": "0x0078",
+        "native_byte_offset": "0x3C",
+        "parameters": [],
+        "return_type": "HRESULT"
+      },
+      {
+        "name": "Execute",
+        "invkind": "FUNC",
+        "raw_oVft": "0x0080",
+        "native_byte_offset": "0x40",
+        "parameters": [
+          {
+            "name": "CommandText",
+            "type": "BSTR"
+          },
+          {
+            "name": "RecordsAffected",
+            "type": "VARIANT*",
+            "direction": "OUT"
+          },
+          {
+            "name": "Options",
+            "type": "LONG",
+            "default": -1
+          }
+        ],
+        "return_type": "_Recordset*"
+      },
+      {
+        "name": "Open",
+        "invkind": "FUNC",
+        "raw_oVft": "0x00A0",
+        "native_byte_offset": "0x50",
+        "parameters": [
+          {
+            "name": "ConnectionString",
+            "type": "BSTR"
+          },
+          {
+            "name": "UserID",
+            "type": "BSTR"
+          },
+          {
+            "name": "Password",
+            "type": "BSTR"
+          },
+          {
+            "name": "Options",
+            "type": "LONG",
+            "default": -1
+          }
+        ],
+        "return_type": "HRESULT"
+      },
+      {
+        "name": "Provider",
+        "invkind": "PROPERTYGET",
+        "raw_oVft": "0x0100",
+        "native_byte_offset": "0x80",
+        "parameters": [],
+        "return_type": "BSTR"
+      },
+      {
+        "name": "Provider",
+        "invkind": "PROPERTYPUT",
+        "raw_oVft": "0x0108",
+        "native_byte_offset": "0x84",
+        "parameters": [
+          {
+            "name": "pbstr",
+            "type": "BSTR"
+          }
+        ],
+        "return_type": "HRESULT"
+      },
+      {
+        "name": "State",
+        "invkind": "PROPERTYGET",
+        "raw_oVft": "0x0110",
+        "native_byte_offset": "0x88",
+        "parameters": [],
+        "return_type": "LONG"
+      }
+    ]
+  },
+  "normalization": {
+    "rule": "native_byte_offset = FUNCDESC.oVft / 2 for this x86 TypeLib extraction",
+    "cross_checks": [
+      {
+        "interface": "Recordset15_Deprecated",
+        "member": "Open",
+        "raw_oVft": "0x0140",
+        "native_slot": "0xA0",
+        "callsite_label": "004D0108"
+      },
+      {
+        "interface": "Fields15_Deprecated",
+        "member": "Item",
+        "raw_oVft": "0x0050",
+        "native_slot": "0x28",
+        "callsite_label": "004D029A"
+      },
+      {
+        "interface": "Field20_Deprecated",
+        "member": "Value",
+        "raw_oVft": "0x0068",
+        "native_slot": "0x34",
+        "callsite_label": "004D02F7"
+      },
+      {
+        "interface": "Connection15_Deprecated",
+        "member": "Open",
+        "raw_oVft": "0x00A0",
+        "native_slot": "0x50",
+        "callsite_label": "004ACDE3"
+      }
+    ]
+  },
+  "extraction": "pythoncom.LoadTypeLib and ITypeInfo.GetFuncDesc on the exact x86 msado15.dll used by AUD-943; no registration or COM object activation."
+}
