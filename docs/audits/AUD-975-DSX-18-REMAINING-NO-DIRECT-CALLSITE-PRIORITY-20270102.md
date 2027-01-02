@@ -44,3 +44,7 @@ Localizar os binders e obter SQL/T-SQL de origem confiável antes de reconstruir
 ## 5. Limitações
 
 A matriz é uma priorização estática. `raw_immediate_push_hits=0` cobre apenas o padrão de push pesquisado; o xref não exclui aliases, dispatch dinâmico ou outro mecanismo de execução. Os corpos T-SQL não foram recuperados. Nenhum banco, provider, COM ou aplicação foi ativado; nenhum SQL/DML foi executado. Não classificar ausência de referência como dead code.
+
+### Superseded count note — AUD-976/AUD-977
+
+A matriz desta auditoria é um snapshot anterior. AUD-976 recuperou execução manual Connection.Execute do SQL de qryExcluirJogadorPreVenda; a contagem atual é 17 comandos sem relação de execução corroborada, conforme AUD-977.

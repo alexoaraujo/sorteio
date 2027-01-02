@@ -1,0 +1,5 @@
+﻿procedure,entry_va,site_va,evidence,receiver,receiver_identity,method_or_sql,dsx_relation
+ProcessaPreReserva,004BE3DE,004BF256,SQL string push,,,Delete From PreVenda Where Cd_PreVenda = 0,exact_SQL_text_match_to_0x513
+ProcessaPreReserva,004BE3DE,004BF26A,Connection15 vtable call,var_D8,global 004DC0A8; descriptor 00419654; CLSID 00000514-0000-0010-8000-00AA006D2EA4,Execute slot +0x40,manual_Connection_Execute_not_designer_Command
+ProcessaPreReserva,004BE3DE,004BF2E3,Recordset15 Close,var_24,distinct receiver,Close slot +0x80,do_not_conflate_with_Connection
+ProcessaPreReserva,004BE3DE,004BF158,manual ADO binder,,004A5D70,sp_EfetivaCompraCartelas,independent_purchase_step

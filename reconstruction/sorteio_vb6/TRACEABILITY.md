@@ -697,3 +697,11 @@ Foram triados `sp_BolaSorteada` (`0x3F9`), `qryInserirGanhadorRodada` (`0x4E4`),
 ## AUD-975 — matriz dos 18 comandos DSX sem referência direta (2027-01-02)
 
 Após separar os cinco comandos com relações manuais ADO/CommandText (AUD-972/AUD-974 e relação contextual AUD-973), permanecem 18 sem callsite direto corroborado. São 10 P1 recordset descriptor metadata e 8 P3 sem descriptor; 12 têm parâmetros e 6 não; operações: 9 SELECT, 4 UPDATE, 1 INSERT, 1 DELETE e 3 SPs com efeito servidor desconhecido. Prioridade: localizar caller do DELETE `qryExcluirJogadorPreVenda` (`Cd_PreVenda=0`), depois INSERT e quatro UPDATEs de configuração, depois SPs e SELECTs. Ver AUD-975 e CSV.
+
+## AUD-976 — execução manual do SQL qryExcluirJogadorPreVenda (2027-01-02)
+
+ProcessaPreReserva (004BE3DE) executa o SQL Delete From PreVenda Where Cd_PreVenda = 0: string em 004BF256, Connection15.Execute +0x40 em 004BF26A. O receiver var_D8 deriva do global 004DC0A8, descriptor 00419654, CLSID ADODB.Connection {00000514-0000-0010-8000-00AA006D2EA4}. O mesmo SQL consta no DSX qryExcluirJogadorPreVenda (0x513, zero parâmetros), mas o caminho nativo é Connection.Execute manual, não CommDispId/Command designer. Ocorre após o loop de processamento PreVenda e após o binder separado 004A5D70 (sp_EfetivaCompraCartelas). Assim, este comando sai da classe sem referência direta e passa a manual_connection_execute_exact_sql_match; permanece sem callsite designer confirmado. Ver AUD-976.
+
+## AUD-977 — contagem atual dos pendentes DSX (2027-01-02)
+
+AUD-976 move `qryExcluirJogadorPreVenda` para `manual_connection_execute_exact_sql_match`: ProcessaPreReserva executa o mesmo DELETE por Connection15.Execute em 004BF26A. Assim, a matriz AUD-975 de 18 sem relação fica supersedida: restam 17 sem relação de execução corroborada (10 P1 descriptor metadata, 7 P3 sem descriptor; 12 com parâmetros, 5 sem; 9 SELECT, 4 UPDATE, 1 INSERT, 3 SP). Seis comandos pendentes têm correlações manuais de forças diferentes; nenhuma equivale automaticamente a invocação direta de Command designer. Ver AUD-976/AUD-977.

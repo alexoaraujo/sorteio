@@ -47,3 +47,7 @@ Há um binder ADO manual em `004A5D70`, cache `004DC138+0x40`, rotulado no inven
 ## 6. Limitações
 
 Nenhum corpo T-SQL do servidor foi recuperado; nenhum banco, provider, COM ou aplicação foi executado. O scan de push não cobre todos os padrões de dispatch/alias. A ausência de callsite no corpus atual não prova código morto. Nenhuma alteração de binário, DSX, DSR, FRX ou arquivo não rastreado foi feita.
+
+### Addendum — qryExcluirJogadorPreVenda (AUD-976)
+
+A triagem inicial desta AUD-973 não encontrou chamada designer para 0x513. A AUD-976 identificou posteriormente a execução do mesmo SQL literal em ProcessaPreReserva via Connection15.Execute (004BF256/004BF26A). A classificação correta é manual_connection_execute_exact_sql_match; permanece sem CommDispId callsite. O comando deixa o conjunto dos 18 sem relação de execução corroborada.
