@@ -5,7 +5,7 @@
 **Executável:** `Sorteio/Sorteio.exe`  
 **SHA-256:** `73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3`  
 **ImageBase:** `0x00400000`  
-**Janela:** `0x004CFD50–0x004D06B0`  
+**Janela:** `0x004CFD50–0x004D0743` (inclui o epílogo e o handler de saída; último RET em `004D0740`)  
 **Fonte de nomes ADO:** AUD-941 / inventário ADO de 113 callsites  
 **Ferramentas:** Capstone x86-32 e pefile; análise estática, sem execução do binário.
 
@@ -60,13 +60,26 @@ A cadeia nativa desse callsite é:
 
 Assim, tanto o ponteiro de vtable quanto o argumento `this` derivam do mesmo local `[EBP-0xE4]`, cujo valor foi criado pelo caminho `__vbaNew(0041A6EC)`. Isso liga diretamente o objeto construído por esse descritor ao receiver do callsite catalogado como `Recordset15.Open`.
 
-## 4. Conclusão e limites
+## 4. Liberação do objeto no epílogo
+
+A janela ampliada também recupera a limpeza do caminho de erro/saída:
+
+| VA | Instrução | Efeito |
+|---|---|---|
+| 004D06FE | `lea ecx,[ebp-0xe4]` | endereço do objeto `var_E4` |
+| 004D0704 | `call dword ptr [0x4013ac]` | IAT resolve para `MSVBVM60!__vbaFreeObj` |
+| 004D070A | `lea ecx,[ebp-0x24]` | endereço do temporário |
+| 004D070D | `call dword ptr [0x4013ac]` | libera a referência temporária |
+
+Isso confirma que o local que recebe o objeto construído por `__vbaNew(0041A6EC)` também é explicitamente passado a `__vbaFreeObj` no caminho de limpeza. O handler termina em `RET 0xC` em `004D0740`; o disassembly anterior havia sido cortado antes desse epílogo, e a janela AUD-942 foi ampliada.
+
+## 5. Conclusão e limites
 
 **Resultado:** evidência nativa forte de que o objeto construído por `__vbaNew(0041A6EC)` expõe/recebe a chamada de interface `Recordset15.Open`. A hipótese `ADODB.Recordset` passa de associação contextual para associação direta entre construção e receiver no callsite.
 
 Ainda não é uma prova independente do CLSID/coclass exato: o nome `Recordset15.Open` vem do join TypeLib/ADO por VA e slot; o código nativo prova o receiver e o slot, não o nome do método por si só. Também não houve QueryInterface trace ou inspeção COM em runtime.
 
-## 5. Próximos passos
+## 6. Próximos passos
 
 1. Resolver a entrada do descritor de classe `0041A6EC` na metadata VB6 e ligá-la à coclass/CLSID.
 2. Fazer CFG path-sensitive das chamadas e stores para excluir aliasing ou reatribuições não locais.
