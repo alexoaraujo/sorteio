@@ -57,9 +57,73 @@
       "role": "interface used by the exact Recordset15 callsite contract",
       "members": [
         {
+          "name": "ActiveConnection",
+          "vtable_offset": "0x002C",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            {
+              "type": "VARIANT",
+              "flags": [
+                "IN"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CursorLocation",
+          "vtable_offset": "0x00F0",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            {
+              "type": "enum",
+              "flags": [
+                "IN"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CursorType",
+          "vtable_offset": "0x004C",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            {
+              "type": "enum",
+              "flags": [
+                "IN"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LockType",
+          "vtable_offset": "0x005C",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            {
+              "type": "enum",
+              "flags": [
+                "IN"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Source",
+          "vtable_offset": "0x0070",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            {
+              "type": "BSTR",
+              "flags": [
+                "IN"
+              ]
+            }
+          ]
+        },
+        {
           "name": "Open",
           "vtable_offset": "0x00A0",
-          "return_type": "HRESULT",
           "invkind": "FUNC",
           "parameters": [
             {
@@ -103,6 +167,20 @@
                 "IN",
                 "OPTIONAL",
                 "HAS_DEFAULT"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fields",
+          "vtable_offset": "0x0054",
+          "invkind": "PROPERTYGET",
+          "parameters": [
+            {
+              "type": "ByRef SAFEARRAY(0x320)",
+              "flags": [
+                "OUT",
+                "RETVAL"
               ]
             }
           ]
