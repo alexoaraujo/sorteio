@@ -57,5 +57,8 @@
   "binary_path": "Sorteio/Sorteio.exe",
   "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
   "symbols_path": "Sorteio/decompile/Sorteio.txt",
-  "symbols_sha256": "aba52c96ce8088e548020fad41b83bccc01b5642b00216ca3993462c103b7c76"
+  "symbols_sha256": "aba52c96ce8088e548020fad41b83bccc01b5642b00216ca3993462c103b7c76",
+  "form_disassembly_normalized_sha256": "679be0c61e907cbb34b9d1e6e44167f71696f48aa68fa391d5e76076f5629044",
+  "symbols_normalized_sha256": "de34b14dad5a9f309d3a981ffdc9a1a7a718283240fb9e6e2d6a8f17a99175a1",
+  "fixture_normalized_sha256": "e385d864e76c4933b6cbcbcec151a51839acc05f4ab1581220d2012829d379f8"
 }

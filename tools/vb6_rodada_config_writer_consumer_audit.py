@@ -50,11 +50,11 @@ def audit(binary,form,symbols,fixture,source_manifest,rodadas_ddl,config_ddl,aud
  pe=pefile.PE(data=raw,fast_load=True);manifest=load(source_manifest)
  if manifest['binary_sha256']!=sha:raise ValueError('AUD998 manifest PE hash mismatch')
  formraw=Path(form).read_bytes();formsha=normalized_text_sha(formraw)
- if formsha!=manifest['form_disassembly_sha256']:raise ValueError('form disassembly SHA mismatch')
+ if formsha!=manifest['form_disassembly_normalized_sha256']:raise ValueError('form disassembly SHA mismatch')
  symraw=Path(symbols).read_bytes()
- if normalized_text_sha(symraw)!=manifest['symbols_sha256']:raise ValueError('symbol file SHA mismatch')
+ if normalized_text_sha(symraw)!=manifest['symbols_normalized_sha256']:raise ValueError('symbol file SHA mismatch')
  fixtureraw=Path(fixture).read_bytes();fixturesha=normalized_text_sha(fixtureraw)
- if fixturesha!=manifest['fixture_sha256']:raise ValueError('stored procedure fixture SHA mismatch')
+ if fixturesha!=manifest['fixture_normalized_sha256']:raise ValueError('stored procedure fixture SHA mismatch')
  ftext=fixtureraw.decode('utf-8-sig')
  blocks={}
  for m in re.finditer(r'(?m)^-- AUD-998-PROC: ([A-Za-z0-9_]+)\s*$',ftext):
