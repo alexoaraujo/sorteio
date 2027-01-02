@@ -1,0 +1,6 @@
+comm_dispid,command,kind,stored_procedure,sql_text,placeholder_count,parameter_names,recordset_id,recordset_descriptor_status,push_hits,xref_classification
+0x3F9,sp_BolaSorteada,SP,dbo.sp_BolaSorteada,{? = CALL dbo.sp_BolaSorteada( ?, ?, ?) },4,RETURN_VALUE;Id_Rodada;@BolaSorteada;Cancelar,FFFFFFFF,none,0,text occurrence only; no verified designer call
+0x4E4,qryInserirGanhadorRodada,SQL,,INSERT INTO GanhadoresRodada (ID_Rodada; Cd_Jogada; Cd_Jogador; Cd_Cartela) VALUES (?,?,?,?),4,Param1;Param2;Param3;Param4,FFFFFFFF,none,0,text occurrence only; no verified designer call
+0x510,sp_VenderCartelasPreVenda,SP,dbo.sp_CompraCartelas,{? = CALL dbo.sp_CompraCartelas( ?, ?) },3,RETURN_VALUE;Cd_Jogador;Qt,FFFFFFFF,none,0,text occurrence only; no verified designer call
+0x513,qryExcluirJogadorPreVenda,SQL,,DELETE FROM PreVenda WHERE Cd_PreVenda = 0,0,,FFFFFFFF,none,0,text occurrence only; no verified designer call
+0x560,sp_Chat,SP,dbo.sp_Chat,{? = CALL dbo.sp_Chat( ?) },2,RETURN_VALUE;Cd_Sala,FFFFFFFF,none,0,text occurrence only; no verified designer call
