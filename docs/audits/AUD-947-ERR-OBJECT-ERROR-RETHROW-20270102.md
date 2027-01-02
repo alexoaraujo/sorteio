@@ -56,6 +56,8 @@ O caminho recupera o número do erro atual e o relança. Os quatro argumentos op
 | Ainda não classificados | 9 |
 | **Total** | **12** |
 
+**Atualização posterior (AUD-949):** os nove callsites que ainda estavam sem classificação na data desta auditoria foram resolvidos por receiver def-use e TypeLib. O mapa consolidado atual classifica os 12/12 calls: oito Recordset15, Fields15.Item, Field20.Value, _ErrObject.Number e _ErrObject.Raise. Somente Recordset15.Open tem join exato por VA no catálogo ADO histórico.
+
 ## 4. Pendências
 
 - Mapear os nove callsites restantes por receiver, interface e assinatura.
