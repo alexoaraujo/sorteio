@@ -39,7 +39,7 @@ Foram extraídos 12 instruções `Unknown_VTable_Call` da rotina. O cruzamento c
 
 ## 3. Reutilização global do descritor
 
-A varredura integral de `Sorteio_reconstruido_REV32_AQ.bas` encontrou **45 referências** a `0041A6EC`, distribuídas por **21 procedimentos**. Cruzando os callsites indiretos desses procedimentos por VA com o inventário ADO completo de 113 linhas, foram obtidas **37 correspondências exatas**:
+A varredura integral de `Sorteio_reconstruido_REV32_AQ.bas`, filtrada estritamente pelo argumento `0041A6EC` de `__vbaNew` (sem agregar os descritores `0041BBF4` e `0041C3E0`), encontrou **45 referências** distribuídas por **21 procedimentos**. Cruzando os callsites indiretos desses procedimentos por VA com o inventário ADO completo de 113 linhas, foram obtidas **37 correspondências exatas**. A primeira versão do agregador global somava indevidamente os três descritores; AUD-941 foi corrigida para manter cada classe em uma partição independente:
 
 | Interface/método | Correspondências |
 |---|---:|
