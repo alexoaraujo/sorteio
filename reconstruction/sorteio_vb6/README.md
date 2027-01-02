@@ -191,3 +191,7 @@ A prova foi estendida aos oito builders registrados na tabela de ponteiros de me
 ## AUD-989 - selecao do builder por TipoRodada (2027-01-02)
 
 O campo TipoRodada em Me+0x78 seleciona o builder financeiro: valor 2 usa CalcValoresPadraoSemIR; valores 3 e 4 usam CalcValoresPremioGarantidoSemIR. O helper de rotulos confirma 0=Teste, 1=Especial, 2=Padrao, 3=Premio Garantido e 4=Especial (Premio Garantido). A listagem BAS perdeu os immediates 2/4; para o dispatch, usar o PE nativo. Ver AUD-989.
+
+## AUD-990 - referencias aos slots dos builders (2027-01-02)
+
+A varredura da secao .text encontrou quatro chamadas indiretas: duas para Proc_15_29 e duas para Proc_15_33. Nenhuma referencia de call/jmp foi encontrada nos seis offsets previstos dos outros builders. A relacao de offsets usa dois anchors e permanece inferida para os outros seis; ausencia de chamada nesses slots nao prova inalcancabilidade. Ver AUD-990.

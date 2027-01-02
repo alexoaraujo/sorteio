@@ -820,3 +820,7 @@ AUD-988 mapeia 56 FMUL, 40 conversoes Currency->BSTR, oito CyAdd e oito conjunto
 ## AUD-989 - TipoRodada e dispatch financeiro (2027-01-02)
 
 AUD-989 confirma TipoRodada em Me+0x78, o mapeamento numerico 0..4 e a selecao em Proc_15_24: 2 -> Proc_15_29; 3/4 -> Proc_15_33. A listagem BAS diverge dos immediates nativos e nao deve determinar esses limites. Me+0x7C continua StatusRodada, membro distinto.
+
+## AUD-990 - varredura de referencias de dispatch (2027-01-02)
+
+AUD-990 encontrou somente quatro calls indiretas nos offsets previstos para os oito builders: dois para Proc_15_29 e dois para Proc_15_33. Os seis outros slots previstos nao apresentaram referencias call/jmp na secao .text nem callers nomeados BAS. A previsao de offsets e ancorada em dois pontos; ausencia de referencia nao prova impossibilidade de invocacao.
