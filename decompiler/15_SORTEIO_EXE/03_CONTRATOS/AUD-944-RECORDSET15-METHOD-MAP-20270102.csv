@@ -1,0 +1,9 @@
+call_va,vtable_byte_offset,receiver_frame_slot,this_argument_frame_slot,interface_iid,interface_name,member,invkind,parameter_types,ado_exact_callsite_xref,mapping_basis
+004CFE7B,0x2C,-0xe4,-0xe4,0000050e-0000-0010-8000-00aa006d2ea4,Recordset15_Deprecated,ActiveConnection,PROPERTYPUT,VARIANT,False,native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset
+004CFED4,0xF0,-0xe4,-0xe4,0000050e-0000-0010-8000-00aa006d2ea4,Recordset15_Deprecated,CursorLocation,PROPERTYPUT,enum,False,native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset
+004CFF33,0x4C,-0xe4,-0xe4,0000050e-0000-0010-8000-00aa006d2ea4,Recordset15_Deprecated,CursorType,PROPERTYPUT,enum,False,native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset
+004CFF8C,0x5C,-0xe4,-0xe4,0000050e-0000-0010-8000-00aa006d2ea4,Recordset15_Deprecated,LockType,PROPERTYPUT,enum,False,native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset
+004D0012,0x70,-0xe4,-0xe4,0000050e-0000-0010-8000-00aa006d2ea4,Recordset15_Deprecated,Source,PROPERTYPUT,BSTR,False,native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset
+004D0108,0xA0,-0xe4,-0xe4,0000050e-0000-0010-8000-00aa006d2ea4,Recordset15_Deprecated,Open,FUNC,VARIANT;VARIANT;enum;enum;I4,True,native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset
+004D0196,0x2C,-0xe4,-0xe4,0000050e-0000-0010-8000-00aa006d2ea4,Recordset15_Deprecated,ActiveConnection,PROPERTYPUT,VARIANT,False,native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset
+004D01FA,0x54,-0xe4,-0xe4,0000050e-0000-0010-8000-00aa006d2ea4,Recordset15_Deprecated,Fields,PROPERTYGET,ByRef SAFEARRAY(0x320),False,native receiver/this frame-slot identity + exact Recordset15 TypeLib vtable offset
