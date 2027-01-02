@@ -111,6 +111,10 @@ on:
       - 'docs/audits/AUD-939-TYPELIB-EXPANDED-8001000D-EXCLUSION-20270101.csv'
       - 'docs/audits/AUD-940-8001000D-ENABLED-SEMANTIC-CANDIDATE-20270101.md'
       - 'docs/audits/AUD-940-8001000D-ENABLED-SEMANTIC-CANDIDATE-20270101.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-941-ADO-XREF-PROC-15-37-4CFD50.csv'
+      - 'tools/vb6_proc_15_37_ado_xref_audit.py'
+      - 'tools/tests/test_vb6_proc_15_37_ado_xref_audit.py'
+      - 'docs/audits/AUD-941-OBJECT-0041A6EC-ADO-CALLSITE-CORRELATION-20270102.md'
       - 'docs/audits/AUD-912-8001000D-FORM-ACCESSOR-SELECTOR-CLASSIFICATION-20270101.md'
       - 'tools/vb6_form_accessor_selector_audit.py'
       - 'tools/tests/test_vb6_form_accessor_selector_audit.py'
@@ -170,6 +174,8 @@ jobs:
       - name: Compile parser and test modules
         run: |
           python -m py_compile tools/vb6_typelib_inventory.py
+          python -m py_compile tools/vb6_proc_15_37_ado_xref_audit.py
+          python -m py_compile tools/tests/test_vb6_proc_15_37_ado_xref_audit.py
           python -m py_compile tools/vb6_procedure_dossier.py
           python -m py_compile tools/vb6_procedure_decomposition.py
           python -m py_compile tools/vb6_statement_evidence.py
@@ -1755,6 +1761,30 @@ jobs:
           assert report["matching_row_count"] == 0, report
           assert report["conclusion"] == "NO_MATCH_IN_SCANNED_TYPELIB_CORPUS"
           print("AUD-849 corpus rows:",report["total_rows_examined"],"matches:",report["matching_row_count"])
+          PY
+
+      - name: Run focused AUD-941 Proc_15_37_4CFD50 ADO xref tests
+        run: python -m unittest tools.tests.test_vb6_proc_15_37_ado_xref_audit -v
+
+      - name: Generate AUD-941 object descriptor and 12-callsite ADO correlation
+        run: |
+          set -euo pipefail
+          python tools/vb6_proc_15_37_ado_xref_audit.py \
+            --source Sorteio/decompile/Sorteio_reconstruido_REV32_AQ.bas \
+            --ado-xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-941-ADO-XREF-PROC-15-37-4CFD50.csv \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-941-PROC-15-37-ADO-XREF.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-941-PROC-15-37-ADO-XREF.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "EXACT_CALLSITE_XREF_COMPLETED", report
+          assert report["native_indirect_call_count"] == 12, report
+          assert report["ado_exact_match_count"] == 1, report
+          assert report["not_in_ado_113_callsite_catalog_count"] == 11, report
+          assert report["class_descriptor_values"] == ["0x0041A6EC"], report
+          assert report["ado_matches"][0]["interface"] == "Recordset15", report
+          assert report["ado_matches"][0]["member"] == "Open", report
+          assert report["object_identity_assessment"]["confidence"] == "strong_candidate_not_confirmed", report
+          print("AUD-941: 12 calls, 1 exact Recordset15.Open join, 0041A6EC descriptor candidate retained as unconfirmed")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
