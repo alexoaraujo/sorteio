@@ -125,10 +125,15 @@ on:
       - 'tools/vb6_global_connection_lifecycle_audit.py'
       - 'tools/vb6_global_connection_execute_lifecycle_audit.py'
       - 'tools/vb6_connection15_execute_sql_fragment_audit.py'
+      - 'tools/vb6_connection15_execute_argument_proof_audit.py'
       - 'tools/tests/test_vb6_connection15_execute_sql_fragment_audit.py'
+      - 'tools/tests/test_vb6_connection15_execute_argument_proof_audit.py'
       - 'docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md'
+      - 'docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2208,6 +2213,29 @@ jobs:
           assert report["counts"]["calls_with_sql_fragments"] == 17, report
           assert report["counts"]["calls_without_sql_fragments"] == 0, report
           print("AUD-953: SQL literal fragments inventoried for all 17 proven Connection.Execute calls.")
+          PY
+
+      - name: Run AUD-954 Connection.Execute SQL argument proof tests
+        run: python -m unittest tools.tests.test_vb6_connection15_execute_argument_proof_audit -v
+
+      - name: Generate AUD-954 Connection.Execute SQL argument proof-gap report
+        run: |
+          set -euo pipefail
+          python tools/vb6_connection15_execute_argument_proof_audit.py \
+            --source Sorteio/decompile/Sorteio.bas \
+            --ado-xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-941-ADO-XREF-PROC-15-37-4CFD50.csv \
+            --execute-defuse decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.csv \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "RECEIVER_PROVEN_SQL_ARGUMENT_UNRESOLVED", r
+          assert r["counts"]["execute_calls"] == 17, r
+          assert r["counts"]["global_receiver_proven"] == 17, r
+          assert r["counts"]["sql_argument_physically_proven"] == 0, r
+          assert r["counts"]["sql_argument_unresolved"] == 17, r
+          print("AUD-954: 17 receivers confirmed; SQL argument provenance remains explicitly unresolved.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

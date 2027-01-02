@@ -139,3 +139,5 @@ Native frame/register def-use now confirms all 17 catalogued Connection15.Execut
 ## AUD-953 SQL fragment evidence (2027-01-02)
 
 The 17 receiver-proven Connection15.Execute callsites were linked to nearby decompiler source lines containing SQL string literals. All 17 have candidate SQL fragments. This is not a complete reconstruction: helper results, dynamic concatenations, and nearby multiple statements are not fully resolved. See docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md and the generated AUD-953 JSON/CSV.
+
+AUD-954 (2027-01-02): 17 global Connection15.Execute receivers remain confirmed by AUD-952, but none of the 17 SQL BSTR arguments has a complete physical argument def-use proof. See docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md; nearby source fragments remain contextual evidence only.

@@ -115,3 +115,5 @@ The x86 ADO 6.1 TypeLib confirms adOpenKeyset=1, adLockBatchOptimistic=4, adOpen
 - 17/17 have one or more SQL-like string literal fragments in the bounded source window.
 - Fragments include Rodada_Config, Rodadas, Programacao, Rodada_Jogadas, Jogador and winner/player query references.
 - Fragment co-occurrence is not proof that all strings belong to the same final SQL statement. Full reconstruction requires native string def-use and argument-stack analysis.
+
+AUD-954 (2027-01-02): 17 global Connection15.Execute receivers remain confirmed by AUD-952, but none of the 17 SQL BSTR arguments has a complete physical argument def-use proof. See docs/audits/AUD-954-CONNECTION15-EXECUTE-ARGUMENT-PROOF-20270102.md; nearby source fragments remain contextual evidence only.
