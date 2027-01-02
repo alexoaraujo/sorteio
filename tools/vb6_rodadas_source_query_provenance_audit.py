@@ -120,4 +120,3 @@ def main():
    w.writerow({'procedure':x['procedure'],'family':x['family'],'source_query_template':x['source_query_template'],'recordset_field_read_order':';'.join(x['recordset_field_read_order']),'source_property_put_calls':';'.join(x['source_vtable_calls']['Source_PROPERTYPUT']),'source_property_get_calls':';'.join(x['source_vtable_calls']['Source_PROPERTYGET']),'recordset_open_calls':';'.join(x['source_vtable_calls']['Open']),'formula_inputs':json.dumps(x['formula_inputs'],sort_keys=True)})
  print(json.dumps({'status':r['status'],'counts':r['counts'],'field_origin_conclusions':r['field_origin_conclusions']},indent=2))
 if __name__=='__main__':main()
-

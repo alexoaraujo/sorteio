@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import unittest
 from tools.vb6_rodadas_source_query_provenance_audit import audit
 ROOT=Path(__file__).resolve().parents[2]
@@ -46,4 +46,3 @@ class RodadasSourceQueryProvenanceTests(unittest.TestCase):
  def test_physical_rodadas_accumulator_is_not_formula_input(self):
   self.assertIn('not dbo.Rodadas.Vl_Acumulado',self.result['field_origin_conclusions']['A'])
 if __name__=='__main__':unittest.main()
-
