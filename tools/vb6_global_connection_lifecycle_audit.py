@@ -115,7 +115,7 @@ def audit(binary_path,source_text,procedure_index_text,ado_xref_text,iat_text,co
     if not global_call or global_call.mnemonic!="call" or "0x50" not in global_call.op_str.lower():
         raise ValueError("global Connection.Open opcode not verified")
 
-    if ado_chain["connection"]["descriptor_va"].upper()!="0x00419654" or ado_chain["connection"]["class_name"]!="ADODB.Connection":
+    if ado_chain["connection"]["class_descriptor"].upper()!="0x00419654" or ado_chain["connection"]["progid"]!="ADODB.Connection":
         raise ValueError("AUD-945 does not confirm descriptor 00419654 as ADODB.Connection")
     if len(sites)!=60:raise ValueError(f"expected 60 global constructor sequences, found {len(sites)}")
     unique_procs=sorted({x["procedure"] for x in sites})
