@@ -1,0 +1,173 @@
+{
+  "format": "AUD-997-rodada-config-accumulator-sync-writer-v1",
+  "status": "RODADA_CONFIG_ACCUMULATOR_SYNC_WRITER_RECONCILED",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "procedure": {
+    "name": "Proc_15_35_4CD2C0",
+    "start_va": "0x004CD2C0",
+    "error_context": "FinalizarVenda",
+    "precondition_callsite": "0x004CD719",
+    "precondition_call": "Proc_15_23_4BF5E0"
+  },
+  "bstr_fragments": {
+    "0x00421B70": {
+      "text": "UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado ",
+      "code_reference": "0x004CD744"
+    },
+    "0x00421C0C": {
+      "text": "FROM Rodada_Config, Rodadas ",
+      "code_reference": "0x004CD762"
+    },
+    "0x00421C4C": {
+      "text": "WHERE Rodadas.ID_Rodada = ",
+      "code_reference": "0x004CD788"
+    }
+  },
+  "sql_template": "UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado FROM Rodada_Config, Rodadas WHERE Rodadas.ID_Rodada = __vbaStrI4(Me+0x70)",
+  "native_builder_steps": [
+    {
+      "va": "0x004CD74D",
+      "helper": "__vbaStrCopy"
+    },
+    {
+      "va": "0x004CD766",
+      "helper": "__vbaStrCat"
+    },
+    {
+      "va": "0x004CD773",
+      "helper": "__vbaStrMove"
+    },
+    {
+      "va": "0x004CD78C",
+      "helper": "__vbaStrCat"
+    },
+    {
+      "va": "0x004CD797",
+      "helper": "__vbaStrMove"
+    },
+    {
+      "va": "0x004CD7A5",
+      "helper": "__vbaStrI4"
+    },
+    {
+      "va": "0x004CD7B7",
+      "helper": "__vbaStrCat"
+    },
+    {
+      "va": "0x004CD7C4",
+      "helper": "__vbaStrMove"
+    }
+  ],
+  "execution": {
+    "callsite_va": "0x004CD858",
+    "interface": "Connection15_Deprecated",
+    "member": "Execute",
+    "vtable_byte_offset": "0x40",
+    "command_text_global": "0x004DC094",
+    "connection_global": "0x004DC0A8",
+    "records_affected_argument": "VT_ERROR / DISP_E_PARAMNOTFOUND (omitted)",
+    "options_argument": "-1 (ADO default)",
+    "return_type": "_Recordset*"
+  },
+  "branch_gate": {
+    "field": "TipoRodada",
+    "form_offset": "0x78",
+    "native_checks": [
+      {
+        "va": "0x004CD729",
+        "instruction": "cmp [edx+0x78], 2"
+      },
+      {
+        "va": "0x004CD72D",
+        "instruction": "je 0x004CD73C"
+      },
+      {
+        "va": "0x004CD732",
+        "instruction": "cmp [eax+0x78], 3"
+      },
+      {
+        "va": "0x004CD736",
+        "instruction": "jne 0x004CD8AB"
+      }
+    ],
+    "executes_for": [
+      {
+        "value": 2,
+        "label": "Padr\u00e3o"
+      },
+      {
+        "value": 3,
+        "label": "Pr\u00eamio Garantido"
+      }
+    ],
+    "bypasses_for": [
+      {
+        "value": 0,
+        "label": "Teste"
+      },
+      {
+        "value": 1,
+        "label": "Especial"
+      },
+      {
+        "value": 4,
+        "label": "Especial (Pr\u00eamio Garantido)"
+      }
+    ]
+  },
+  "field_mappings": {
+    "Me+0x70": "ID_Rodada",
+    "Me+0x78": "TipoRodada"
+  },
+  "write_semantics": {
+    "target": "Rodada_Config.Vl_Acumulado",
+    "source": "Rodadas.Vl_Acumulado",
+    "from_clause": "Rodada_Config, Rodadas",
+    "where": "Rodadas.ID_Rodada = __vbaStrI4(Me+0x70)",
+    "join_predicate_between_config_and_rodadas": false,
+    "if_config_rows_multiple": "all Rodada_Config rows are eligible target rows for the selected Rodadas row",
+    "if_config_empty": "zero target rows updated"
+  },
+  "ddl_contract": {
+    "Rodadas.ID_Rodada": {
+      "type": "int",
+      "nullable": false,
+      "identity": true
+    },
+    "Rodadas.primary_key_field": "ID_Rodada",
+    "Rodadas.Vl_Acumulado": {
+      "type": "money",
+      "nullable": false,
+      "identity": false,
+      "default": "0"
+    },
+    "Rodada_Config.Vl_Acumulado": {
+      "type": "money",
+      "nullable": true,
+      "identity": false
+    },
+    "Rodada_Config.default": null,
+    "Rodada_Config.primary_key": false,
+    "Rodada_Config.unique_constraint": false
+  },
+  "source_scan": {
+    "BAS_update_literal_count": 1,
+    "BAS_insert_into_Rodada_Config_literal_count": 0,
+    "scope": "Sorteio/decompile/Sorteio.bas only"
+  },
+  "counts": {
+    "native_writer_calls": 1,
+    "bstr_fragments": 3,
+    "execute_calls": 1,
+    "eligible_tipo_rodada_values": 2,
+    "bypassed_tipo_rodada_values": 3
+  },
+  "runtime_risks": [
+    "The sync writer is conditional: only TipoRodada 2 and 3 reach it; TipoRodada 4 bypasses this path even though it uses the guaranteed formula builder in AUD-989.",
+    "The position of this sync relative to each formula-builder invocation is not proven; it may refresh the next cycle but is not a universal initialization guarantee.",
+    "Rodada_Config has no PK/UNIQUE in the snapshot DDL. The UPDATE has no join predicate to restrict config rows; it updates every config row for the selected Rodadas ID.",
+    "No INSERT INTO Rodada_Config literal was found in the decompiled Sorteio.bas; this is a scoped source search, not proof that no external initializer exists.",
+    "Rodada_Config.Vl_Linha and Vl_Bingo are not written by this command and remain nullable without defaults.",
+    "No SQL was executed and no database was connected."
+  ]
+}

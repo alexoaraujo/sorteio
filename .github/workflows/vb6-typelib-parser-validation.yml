@@ -237,6 +237,12 @@ on:
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-ADO-RECORDSET-SOURCE-OPEN-TYPELIB-REFERENCE-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-RODADAS-RECORDSET-SOURCE-QUERY-PROVENANCE-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-RODADAS-RECORDSET-SOURCE-QUERY-PROVENANCE-20270102.csv'
+      - 'tools/vb6_rodada_config_accumulator_sync_audit.py'
+      - 'tools/tests/test_vb6_rodada_config_accumulator_sync_audit.py'
+      - 'docs/audits/AUD-997-RODADA-CONFIG-ACCUMULATOR-SYNC-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-997-RODADA-CONFIG-ACCUMULATOR-SYNC-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-951-ADO-CONNECTION15-TYPELIB-EVIDENCE.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-943-RECORDSET-CLASS-DESCRIPTOR-TYPELIB-EVIDENCE.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.json'
@@ -2805,6 +2811,34 @@ jobs:
           assert "Rodada_Config.Vl_Acumulado" in r["field_origin_conclusions"]["A"], r
           assert "not a physical column" in r["field_origin_conclusions"]["B"], r
           print("AUD-996: all eight Recordset source queries and input origins reconciled.")
+          PY
+
+      - name: Run AUD-997 Rodada_Config accumulator sync tests
+        run: python -m unittest tools.tests.test_vb6_rodada_config_accumulator_sync_audit -v
+
+      - name: Generate and verify AUD-997 Rodada_Config accumulator sync
+        run: |
+          set -euo pipefail
+          python tools/vb6_rodada_config_accumulator_sync_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --symbols Sorteio/decompile/Sorteio.txt \
+            --bas Sorteio/decompile/Sorteio.bas \
+            --iat decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --connection-typelib decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-951-ADO-CONNECTION15-TYPELIB-EVIDENCE.json \
+            --field70 decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-960-FRMSORTEIORANDOMICO-VTABLE-FIELD70-20270102.json \
+            --dispatch decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-989-TIPORODADA-FORMULA-DISPATCH-20270102.json \
+            --rodadas-ddl decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-995-RODADAS-DBBINGO-DDL-REFERENCE-20270102.sql \
+            --config-ddl decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-996-RODADA-CONFIG-DDL-REFERENCE-20270102.sql \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-997-RODADA-CONFIG-ACCUMULATOR-SYNC.json"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-997-RODADA-CONFIG-ACCUMULATOR-SYNC.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "RODADA_CONFIG_ACCUMULATOR_SYNC_WRITER_RECONCILED", r
+          assert r["counts"] == {"native_writer_calls":1,"bstr_fragments":3,"execute_calls":1,"eligible_tipo_rodada_values":2,"bypassed_tipo_rodada_values":3}, r
+          assert [x["value"] for x in r["branch_gate"]["executes_for"]] == [2,3], r
+          assert [x["value"] for x in r["branch_gate"]["bypasses_for"]] == [0,1,4], r
+          assert r["execution"]["callsite_va"] == "0x004CD858", r
+          print("AUD-997: conditional Rodada_Config accumulator sync verified.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus

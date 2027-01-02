@@ -220,3 +220,7 @@ AUD-995 cruza 40 atribuicoes dos oito UPDATEs com o snapshot schema-only dbBingo
 ## AUD-996 - consultas Recordset e origem dos operandos (2027-01-02)
 
 AUD-996 decodifica seis BSTRs SQL e reconcilia oito Recordsets: quatro builders padrao e quatro garantidos. B/G = Qt_Cartelas * Vl_Cartela em Rodadas, alias Vl_ArrecRodada; A/AL = Rodada_Config.Vl_Acumulado; LI/BI = Rodada_Config.Vl_Linha/Vl_Bingo. Corrige a atribuicao anterior a Rodadas.Vl_Acumulado. A DDL permite NULL e nao impõe linha unica em Rodada_Config; cardinalidade e conversao Null permanecem riscos. Nenhum SQL foi executado.
+
+## AUD-997 - sincronizacao condicional do acumulado (2027-01-02)
+
+Proc_15_35 (contexto FinalizarVenda) copia Rodadas.Vl_Acumulado para Rodada_Config.Vl_Acumulado via Connection.Execute, mas somente para TipoRodada 2/3. TipoRodada 4 desvia. O UPDATE nao possui join predicate para Rodada_Config e nao cria linha. A ordem em relacao aos builders e o caminho alternativo para TipoRodada 4 continuam abertos. Ver AUD-997.

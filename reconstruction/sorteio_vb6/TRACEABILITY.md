@@ -849,3 +849,7 @@ AUD-995 reconcilia os oito SQLs simbolicos com o DDL dbBingo: 40 atribuicoes mon
 ## AUD-996 - proveniencia das consultas Recordset (2027-01-02)
 
 AUD-996 fecha os BSTRs e os callsites Source/Open dos oito builders. Vl_ArrecRodada e alias calculado de Qt_Cartelas*Vl_Cartela em Rodadas; os acumulados e pisos vem de Rodada_Config. A coluna fisica Rodadas.Vl_Acumulado nao e a origem de A/AL. O schema nao garante linha unica nem valores nao-NULL na configuracao.
+
+## AUD-997 - escritor de Rodada_Config.Vl_Acumulado (2027-01-02)
+
+AUD-997 confirma o UPDATE Rodadas.Vl_Acumulado -> Rodada_Config.Vl_Acumulado em Proc_15_35, condicionado a TipoRodada 2 ou 3, com ID_Rodada em Me+0x70. TipoRodada 4 nao percorre este writer. A tabela de configuracao nao tem PK/UNIQUE e o UPDATE nao restringe a linha alvo de configuracao.

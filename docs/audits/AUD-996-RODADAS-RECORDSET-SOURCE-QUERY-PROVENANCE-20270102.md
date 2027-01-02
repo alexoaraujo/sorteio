@@ -87,12 +87,16 @@ dbo.Rodada_Config:
 ## 7. Riscos de cardinalidade e NULL
 
 1. A consulta padrao usa SELECT Vl_Acumulado FROM Rodada_Config como subconsulta escalar, sem WHERE, TOP ou agregacao. Zero linhas resulta em NULL; mais de uma linha causa erro de cardinalidade de subconsulta no SQL Server.
-2. A consulta garantida usa FROM Rodada_Config sem filtro. A DDL nao imp?e chave unica nem linha unica; a invariante de uma unica configuracao nao esta comprovada.
+2. A consulta garantida usa FROM Rodada_Config sem filtro. A DDL nao declara chave unica nem linha unica; a invariante de uma unica configuracao nao esta comprovada.
 3. Os campos Vl_Acumulado, Vl_Linha e Vl_Bingo em Rodada_Config sao nullable e nao possuem DEFAULT. O tratamento de NULL nas conversoes Currency do runtime VB6 nao foi demonstrado.
 4. Os campos Qt_Cartelas e Vl_Cartela usados para B/G sao NOT NULL no DDL.
 5. A auditoria do schema e de snapshot; nao confirma os dados atualmente em producao.
 
-## 8. Artefatos
+## 8. Escritor de sincronizacao do acumulado
+
+AUD-997 localiza em Proc_15_35_4CD2C0 (contexto FinalizarVenda) um UPDATE que copia Rodadas.Vl_Acumulado para Rodada_Config.Vl_Acumulado, filtrado por ID_Rodada. O ramo nativo so executa para TipoRodada 2 ou 3; TipoRodada 4 desvia. A ordem temporal desse escritor em relacao aos builders nao foi provada, portanto ele nao elimina os riscos de NULL/stale value da secao anterior. O comando tambem nao inicializa Vl_Linha nem Vl_Bingo.
+
+## 9. Artefatos
 
 - Script: tools/vb6_rodadas_source_query_provenance_audit.py.
 - Testes: tools/tests/test_vb6_rodadas_source_query_provenance_audit.py.
