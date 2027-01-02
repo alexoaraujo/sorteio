@@ -45,7 +45,7 @@ A cadeia de interfaces é comprovada por receivers e slots nativos:
 | 004D033C | `__vbaI4Var` | — | conversão para Long |
 | 004D0345 | armazenamento em `Me+0x7C` | — | guarda o estado numérico |
 
-O índice é um BSTR de 24 bytes contendo exatamente `StatusRodada`. O valor retornado por `Field.Value` é convertido para inteiro e armazenado no objeto `Me`, deslocamento `+0x7C`. Depois, esse campo é comparado com 10 e 11.
+O índice é um BSTR de 24 bytes contendo exatamente `StatusRodada`. O valor retornado por `Field.Value` é convertido para inteiro e armazenado no objeto `Me`, deslocamento `+0x7C`. Depois, esse campo é comparado com 10 e 11 em `004D036E` e `004D0377`.
 
 ## 4. Pseudocódigo reconstruído
 
