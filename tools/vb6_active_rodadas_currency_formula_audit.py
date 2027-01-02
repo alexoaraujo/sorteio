@@ -89,7 +89,7 @@ def audit(binary,iat_path,templates_path,source_path):
   if 'Vl_ArrecRodada' not in source_block or 'Vl_Acumulado' not in source_block:raise ValueError(proc+': base/accumulator field reads missing')
   if proc=='Proc_15_29_4C4800':
    if 'From Rodadas Where ID_Rodada =' not in source_block:raise ValueError('standard path query source missing')
-   for token in ['Vl_IR','Vl_Meta','Vl_Clube','Vl_ReceitaBruta']: 
+   for token in ['Vl_IR','Vl_Meta','Vl_Clube','Vl_ReceitaBruta']:
     if token not in source_block:raise ValueError('standard path field missing '+token)
   else:
    for token in ['Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =','as Vl_ArrecRodada','From Rodada_Config','Vl_Linha','Vl_Bingo']:
@@ -162,4 +162,3 @@ def main():
   for x in r['methods']:w.writerow({'procedure':x['procedure'],'context':x['context'],'execute_call_va':x['execute_call_va'],'direct_named_callers':';'.join(x['direct_named_callers']),'named_callsite_lines':';'.join(map(str,x['named_callsite_lines'])),'base_source':x['base_source'],'currency_formulas':json.dumps(x['currency_formulas'],sort_keys=True),'native_fmul_coefficients':json.dumps([{'constant':z['constant'],'output_slots':z['output_slots'],'input_slots':z['input_slots']} for z in x['native_fmul_results']],sort_keys=True),'clamps':json.dumps(x['clamps'],sort_keys=True)})
  print(json.dumps({'status':r['status'],'counts':r['counts'],'derived_ratios':r['derived_ratios']},indent=2))
 if __name__=='__main__':main()
-
