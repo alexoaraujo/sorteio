@@ -1,0 +1,7 @@
+# Python bytecode/cache and generated local build outputs
+__pycache__/
+*.py[cod]
+build/
+
+# Visual Basic 6 IDE workspace state (machine/user-specific)
+*.vbw

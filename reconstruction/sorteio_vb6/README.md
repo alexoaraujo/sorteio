@@ -101,3 +101,17 @@ Os blocos de `frmSorteioRandomico`, `frmConfigGeralRodada` e `frmProgramacao` es
 Essa disponibilidade não deve ser confundida com um projeto canônico restaurado: o pseudocódigo contém labels, registradores, helpers de runtime e chamadas COM desconhecidas; o VDD ainda precisa ser decodificado/correlacionado aos registros do formulário; designers FRM/FRX originais e referências/typelibs completos não foram localizados na árvore Git atual.
 
 **Correção importante:** não falta material VB6 para continuar. A pendência é transformar as evidências decompiladas e descritores em fonte VB6 coerente, preservando proveniência e sem inventar layouts, tipos ou contratos COM.
+
+
+
+
+## AUD-948 correction and AUD-945 to AUD-948 continuity (2027-01-02)
+
+Correction: the older statement above that only frmMain.frm was versioned is superseded. The branch now tracks partial/decompiled .frm/.frx artifacts for Form1, frmConfigGeralRodada, frmDtIniSorteio, frmProgramacao, frmSelecConfig and frmSorteioRandomico. They are not verified original designers and are not all compile-ready.
+
+- AUD-945 reconstructed the ADODB.Connection -> ADODB.Recordset -> Fields.Item("StatusRodada").Value chain, including client-side/keyset/batch-optimistic settings and Recordset disconnection.
+- AUD-946 mapped frmSorteioRandomico.ID_Rodada at offset +0x70 and StatusRodada at +0x7C. The reconstructed signature is Function(ByRef ID_Rodada As Long) As Variant with native VT_BOOL return. Status values 10 and 11 are accepted; outside this range the routine beeps twice and displays the round-status message.
+- AUD-947 mapped 004D059B and 004D0605 to _ErrObject.Number and _ErrObject.Raise. In the 12-call sequence, one call is exact ADO, two are VB6 runtime calls and nine remain unclassified.
+- AUD-948 inventoried 17 project artifacts. Project1.vbp has six local forms, three missing external forms and ten OCX dependencies. SorteioReconstrucao.vbp has two complete local references. No VB6 compilation was performed.
+
+The partial form artifacts do not resolve the missing original designer set. See AUD-945 through AUD-948 in docs/audits.

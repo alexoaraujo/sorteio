@@ -1,0 +1,4 @@
+# Preserve VB6 form-export trailing blanks; these are part of the recovered designer text.
+*.frm whitespace=-blank-at-eol
+# FRX files are binary form resources.
+*.frx binary

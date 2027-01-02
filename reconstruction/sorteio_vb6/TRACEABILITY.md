@@ -717,3 +717,37 @@ AUD-978 move qryAtuConfigGeralRodada (0x4E8) para manual_connection_execute_colu
 ## AUD-980 — sp_SORTEIO versus sp_BolaSorteada / qryInserirGanhadorRodada (2027-01-02)
 
 O binder manual sp_SORTEIO (0049EF10) é chamado em 004D13CF a partir do procedimento 004D0750. Seus três primeiros inputs (ID_Rodada, BolaSorteada, Fl_Cancelar) coincidem por ordem/tipo/direction com os inputs do DSX sp_BolaSorteada, mas CommandText/nome diferem, não há ReturnValue DSX equivalente e o binder acrescenta quatro outputs. É vizinho funcional possível, não equivalência provada. qryInserirGanhadorRodada permanece sem caller/binder; a listagem cliente lê GanhadoresRodada em 004D217A e atualiza Jogador.Premios em 004D2586, sem INSERT cliente demonstrado. Não muda os 16 restantes (AUD-979). Ver AUD-980.
+
+
+## AUD-945 ? cadeia ADO Connection/Recordset/Fields (2027-01-02)
+
+O descritor 00419654 resolve para ADODB.Connection (CLSID 00000514, IID _Connection_Deprecated); o global 004DC0A8 inicia nulo e ? criado por __vbaNew2. Proc_15_37_4CFD50 cria Recordset, configura client-side/keyset/batch-optimistic, consulta StatusRodada por ID_Rodada, abre com opcionais ausentes e desconecta ActiveConnection. Fields.Item("StatusRodada").Value ? convertido para Long e gravado em Me+0x7C. Ver AUD-945.
+
+## AUD-946 ? caller ABI e membros ID_Rodada/StatusRodada (2027-01-02)
+
+Proc_15_36_4CDC20 carrega Me+0x70, copia para local e passa por refer?ncia em 004CDF31 (slot 0x7A4) a Proc_15_37_4CFD50. O callee usa o valor em WHERE ID_Rodada; Me+0x70 ? ID_Rodada. O valor de Fields.Item("StatusRodada").Value ? gravado em Me+0x7C; membro semanticamente identificado como StatusRodada. O retorno ? VARIANT/VT_BOOL; valores aceitos s?o 10 e 11. Fora do intervalo h? dois Beeps e MsgBox "Rodada n?o Iniciada ou Terminada !!!", t?tulo "INFORMAR BOLA SORTEADA". Ver AUD-946.
+
+## AUD-947 ? TypeLib VBA6 e relan?amento de erro (2027-01-02)
+
+O IID A4C466B8-499F-101B-BB78-00AA00383CBB resolve no registro e na TypeLib VBA6 6.0 para _ErrObject. O call 004D059B/slot 0x1C ? Err.Number; 004D0605/slot 0x44 ? Err.Raise com Number recuperado e Source/Description/HelpFile/HelpContext ausentes. Dos 12 calls de Proc_15_37, um ? ADO exato, dois s?o runtime VB6 e nove seguem sem classifica??o. Ver AUD-947.
+
+## AUD-948 ? rastreamento de reconstruction/sorteio_vb6 (2027-01-02)
+
+Foram inventariados 17 artefatos de formul?rio/projeto/documenta??o. Project1.vbp referencia seis formul?rios locais, tr?s formul?rios externos ausentes e dez controles OCX; SorteioReconstrucao.vbp referencia frmMain.frm e cSorteioRandomicoState.cls, sem depend?ncias locais ausentes. Os .frm/.frx s?o preservados como material parcial/decompilado; Project1.vbw ? estado local do IDE e n?o ? versionado. Nenhuma compila??o VB6 ou registro de ActiveX foi executado. Ver AUD-948.
+
+
+## AUD-945 - ADO Connection/Recordset/Fields (2027-01-02)
+
+Descriptor 00419654 resolves to ADODB.Connection (CLSID 00000514, IID _Connection_Deprecated); global 004DC0A8 starts null and is created through __vbaNew2. Proc_15_37_4CFD50 creates a Recordset, configures client-side/keyset/batch-optimistic cursor settings, queries StatusRodada by ID_Rodada, opens with optional arguments missing and disconnects ActiveConnection. Fields.Item("StatusRodada").Value is converted to Long and stored at Me+0x7C. See AUD-945.
+
+## AUD-946 - caller ABI and ID_Rodada/StatusRodada members (2027-01-02)
+
+Proc_15_36_4CDC20 loads Me+0x70, copies it to a local and passes it ByRef at 004CDF31 (vtable slot 0x7A4) to Proc_15_37_4CFD50. The callee uses the value in WHERE ID_Rodada; Me+0x70 is ID_Rodada. The StatusRodada field value is stored at Me+0x7C. The return is VARIANT/VT_BOOL; valid status values are 10 and 11. Other values cause two Beeps and a MsgBox. See AUD-946.
+
+## AUD-947 - VBA6 TypeLib and Err rethrow (2027-01-02)
+
+IID A4C466B8-499F-101B-BB78-00AA00383CBB resolves through the registry and VBA6 TypeLib 6.0 to _ErrObject. Call 004D059B/slot 0x1C is Err.Number; 004D0605/slot 0x44 is Err.Raise with the retrieved Number and Source/Description/HelpFile/HelpContext omitted. Of the 12 calls in Proc_15_37, one is exact ADO, two are VB6 runtime calls and nine remain unclassified. See AUD-947.
+
+## AUD-948 - reconstruction/sorteio_vb6 tracking (2027-01-02)
+
+17 form/project/documentation artifacts were inventoried. Project1.vbp references six local forms, three missing external forms and ten OCX controls; SorteioReconstrucao.vbp references frmMain.frm and cSorteioRandomicoState.cls with no missing local dependencies. The .frm/.frx files are preserved as partial/decompiled material; Project1.vbw is IDE-local state and is not versioned. No VB6 compile or ActiveX registration was performed. See AUD-948.

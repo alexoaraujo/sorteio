@@ -61,3 +61,18 @@ Não foram criados formulários vazios para os 18 objetos. Também não foram co
 ## Limites de designer e segurança
 
 A árvore examinada não contém um VBP original nem FRM/FRX de designers originais. Isso é uma lacuna de designer/projeto, não ausência de artefatos decompilados. Não carregar nem registrar DLL, OCX, ActiveX ou `MSVBVM60.DLL`; não executar `Sorteio.exe`; não alterar Registry ou conectar a banco de produção.
+
+
+
+## frmSorteioRandomico member mapping (AUD-945/AUD-946)
+
+| Reconstructed member | Native offset | Evidence |
+|---|---:|---|
+| ID_Rodada | +0x70 | Caller Proc_15_36_4CDC20 copies Me+0x70 to a ByRef local; callee uses the value in the Rodadas.ID_Rodada SQL predicate. |
+| StatusRodada | +0x7C | Recordset.Fields.Item("StatusRodada").Value is converted to Long and stored directly at Me+0x7C. |
+
+Proc_15_37_4CFD50 is reconstructed as Function(ByRef ID_Rodada As Long) As Variant with VARIANT/VT_BOOL return. Accepted status values are 10 and 11; other values trigger two Beeps and a MsgBox. These are evidence-backed reconstructions, not recovered original declarations.
+
+## VB6 Err runtime evidence (AUD-947)
+
+Calls 004D059B and 004D0605 map to _ErrObject.Number (slot 0x1C) and _ErrObject.Raise (slot 0x44), correlated with VBA6 TypeLib 6.0. Nine of the twelve calls in the target procedure remain without interface/method classification.
