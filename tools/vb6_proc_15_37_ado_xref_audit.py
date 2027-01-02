@@ -73,16 +73,27 @@ def audit(source: str, xref_text: str) -> dict:
                                     "descriptor":"0x"+m.group(1).upper()})
         call=parse_call(line)
         if call: all_calls.append({**call,"procedure":current_proc})
-    descriptor_procedures={r["procedure"] for r in descriptor_refs}
-    global_matches=[]
-    for call in all_calls:
-        if call["procedure"] in descriptor_procedures and call["call_va"] in xrefs:
-            global_matches.append(join_call(call,xrefs[call["call_va"]]))
-    distribution={}
-    for match in global_matches:
-        key=match["interface"]+"."+match["member"]
-        distribution[key]=distribution.get(key,0)+1
-    descriptor_values=sorted({r["descriptor"] for r in descriptor_refs})
+    refs_by_descriptor={}
+    for ref in descriptor_refs:
+        refs_by_descriptor.setdefault(ref["descriptor"],[]).append(ref)
+    def summarize_descriptor(descriptor, refs):
+        procedures={r["procedure"] for r in refs}
+        matches=[]
+        for call in all_calls:
+            if call["procedure"] in procedures and call["call_va"] in xrefs:
+                matches.append(join_call(call,xrefs[call["call_va"]]))
+        distribution={}
+        for match in matches:
+            key=match["interface"]+"."+match["member"]
+            distribution[key]=distribution.get(key,0)+1
+        return {"descriptor":descriptor,"reference_count":len(refs),
+                "procedure_count":len(procedures),"exact_ado_callsite_matches":len(matches),
+                "exact_ado_matches_by_interface_member":distribution}
+    target_descriptor="0x0041A6EC"
+    target_usage=summarize_descriptor(target_descriptor,refs_by_descriptor.get(target_descriptor,[]))
+    other_usage={descriptor:summarize_descriptor(descriptor,refs)
+                 for descriptor,refs in sorted(refs_by_descriptor.items()) if descriptor!=target_descriptor}
+    descriptor_values=sorted(refs_by_descriptor)
     recordset_open=any(m["interface"]=="Recordset15" and m["member"]=="Open" for m in local_matches)
     return {
       "format":"AUD-941-proc-15-37-ado-xref-v2",
@@ -97,13 +108,10 @@ def audit(source: str, xref_text: str) -> dict:
       "ado_matches":local_matches,
       "unmatched_native_calls":local_unmatched,
       "shared_descriptor_usage":{
-        "descriptor_values":descriptor_values,
-        "reference_count":len(descriptor_refs),
-        "procedure_count":len(descriptor_procedures),
-        "exact_ado_callsite_matches":len(global_matches),
-        "exact_ado_matches_by_interface_member":distribution,
-        "interpretation":"Shared class-descriptor reference co-occurs with ADO callsites across multiple procedures; this supports an ADO Recordset candidate but does not prove descriptor-to-coclass or receiver identity."
+        **target_usage,
+        "interpretation":"Counts are restricted to procedures that explicitly instantiate this exact descriptor (0x0041A6EC); other class descriptors are excluded. ADO callsite joins are corroborative and do not prove descriptor-to-coclass or receiver identity."
       },
+      "other_class_descriptor_usage":other_usage,
       "object_identity_assessment":{
         "candidate":"ADODB.Recordset" if recordset_open and sql_seen else "unresolved",
         "confidence":"strong_candidate_not_confirmed" if recordset_open and sql_seen else "unresolved",
