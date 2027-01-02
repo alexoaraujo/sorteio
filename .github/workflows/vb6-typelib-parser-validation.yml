@@ -119,6 +119,12 @@ on:
       - 'tools/vb6_ado_connection_recordset_fields_audit.py'
       - 'tools/vb6_proc_15_37_caller_abi_audit.py'
       - 'tools/vb6_err_object_reraise_audit.py'
+      - 'tools/vb6_reconstruction_project_integrity.py'
+      - 'tools/tests/test_vb6_reconstruction_project_integrity.py'
+      - 'docs/audits/AUD-948-SORTEIO-VB6-PROJECT-ARTIFACT-INTEGRITY-20270102.md'
+      - 'reconstruction/sorteio_vb6/**'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-948-SORTEIO-VB6-PROJECT-ARTIFACT-INTEGRITY-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-948-SORTEIO-VB6-PROJECT-ARTIFACT-INTEGRITY-20270102.csv'
       - 'tools/tests/test_vb6_err_object_reraise_audit.py'
       - 'docs/audits/AUD-947-ERR-OBJECT-ERROR-RETHROW-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-947-VBA6-ERR-OBJECT-TYPELIB-EVIDENCE.json'
@@ -224,6 +230,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_proc_15_37_caller_abi_audit.py
           python -m py_compile tools/vb6_err_object_reraise_audit.py
           python -m py_compile tools/tests/test_vb6_err_object_reraise_audit.py
+          python -m py_compile tools/vb6_reconstruction_project_integrity.py
+          python -m py_compile tools/tests/test_vb6_reconstruction_project_integrity.py
           python -m py_compile tools/vb6_procedure_dossier.py
           python -m py_compile tools/vb6_procedure_decomposition.py
           python -m py_compile tools/vb6_statement_evidence.py
@@ -2002,6 +2010,30 @@ jobs:
           assert report["ado_callsite_reconciliation"]["still_unclassified"] == 9, report
           assert all(report["checks"].values()), report
           print("AUD-947: _ErrObject.Number and _ErrObject.Raise confirmed by native slots and VBA6 TypeLib.")
+          PY
+
+      - name: Run focused AUD-948 VB6 reconstruction project integrity tests
+        run: python -m unittest tools.tests.test_vb6_reconstruction_project_integrity -v
+
+      - name: Generate AUD-948 reconstruction/sorteio_vb6 project inventory
+        run: |
+          set -euo pipefail
+          python tools/vb6_reconstruction_project_integrity.py \
+            --root reconstruction/sorteio_vb6 \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-948-SORTEIO-VB6-PROJECT-ARTIFACT-INTEGRITY.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-948-SORTEIO-VB6-PROJECT-ARTIFACT-INTEGRITY.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-948-SORTEIO-VB6-PROJECT-ARTIFACT-INTEGRITY.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          projects={p["project"]:p for p in report["projects"]}
+          assert report["status"] == "PARTIAL_RECONSTRUCTION_PROJECT_INVENTORIED", report
+          assert report["assessment"]["minimal_project_local_dependencies_complete"] is True, report
+          assert len(projects["SorteioReconstrucao.vbp"]["local_references"]) == 2, report
+          assert len(projects["SorteioReconstrucao.vbp"]["missing_local_references"]) == 0, report
+          assert len(projects["Project1.vbp"]["local_references"]) == 6, report
+          assert len(projects["Project1.vbp"]["external_references"]) == 3, report
+          assert report["assessment"]["vb6_compile_performed"] is False, report
+          print("AUD-948: minimal VBP references complete; historical Project1 retains three external form dependencies.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
