@@ -2,7 +2,7 @@ import struct,unittest,uuid
 from tools.vb6_class_descriptor_typelib_audit import audit_descriptor
 
 BASE=0x400000
-DESC=BASE+0x100
+DESC=0x0041A6EC
 CLSID_VA=BASE+0x200
 IID_VA=BASE+0x220
 OPAQUE_VA=BASE+0x240
