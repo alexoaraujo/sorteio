@@ -120,3 +120,8 @@ The partial form artifacts do not resolve the missing original designer set. See
 ## AUD-949 complete callsite map (2027-01-02)
 
 All 12 indirect calls in Proc_15_37_4CFD50 are classified by receiver provenance and TypeLib vtable slots: 8 Recordset15 methods, Fields15.Item, Field20.Value, _ErrObject.Number and _ErrObject.Raise. The exact ADO historical catalog still has only one VA join (Recordset15.Open); zero callsites remain unclassified. Full mapping: docs/audits/AUD-949-PROC-15-37-COMPLETE-CALLSITE-MAP-20270102.md.
+
+
+## AUD-950 ADO enum argument validation (2027-01-02)
+
+The x86 ADO 6.1 TypeLib confirms CursorType=1 as adOpenKeyset, LockType=4 as adLockBatchOptimistic, and the three Open enum sentinels of -1 as adOpenUnspecified/adLockUnspecified/adCmdUnspecified. CursorLocation=3 matches the visible adUseClient constant; adUseClientBatch shares value 3 but is restricted in the TypeLib, so the native integer alone does not uniquely identify the source token. AUD-950 reconciles argument forms for all 12 callsites and generates the integrated semantic VB6 overlay.

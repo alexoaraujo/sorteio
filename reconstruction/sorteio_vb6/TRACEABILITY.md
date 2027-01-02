@@ -756,3 +756,8 @@ IID A4C466B8-499F-101B-BB78-00AA00383CBB resolves through the registry and VBA6 
 ## AUD-949 - complete Proc_15_37 callsite map (2027-01-02)
 
 The complete native vtable inventory is 12/12 classified. Eight calls map to Recordset15 methods on the constructed object at [EBP-0xE4]; the Fields15.Item call maps through the collection at [EBP-0xD4]; Field20.Value maps through the returned Field at [EBP-0xDC]; two calls map to _ErrObject.Number and _ErrObject.Raise. No callsite remains unclassified. Only Recordset15.Open has an exact VA join in the 113-row ADO catalog; all other ADO methods are mapped through receiver provenance and TypeLib vtable contracts. See AUD-949.
+
+
+## AUD-950 - ADO enum argument validation (2027-01-02)
+
+The x86 msado15.dll TypeLib 6.1 constants were extracted with pythoncom.LoadTypeLib and ITypeInfo.GetVarDesc. Native values confirm CursorLocation=3, CursorType=1, LockType=4, and Recordset.Open enum arguments -1/-1/-1. These map to adUseClient, adOpenKeyset, adLockBatchOptimistic, adOpenUnspecified, adLockUnspecified and adCmdUnspecified. adUseClientBatch also equals 3 but is marked VARFLAG_FRESTRICTED; the native value alone cannot distinguish the source token. AUD-950 reconciles all 12 argument forms and produces the integrated semantic source overlay.

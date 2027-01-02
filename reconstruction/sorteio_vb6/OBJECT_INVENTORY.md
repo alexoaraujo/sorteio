@@ -81,3 +81,8 @@ Calls 004D059B and 004D0605 map to _ErrObject.Number (slot 0x1C) and _ErrObject.
 ## Complete callsite classification - AUD-949
 
 All twelve indirect calls in Proc_15_37_4CFD50 have an interface/method mapping. Eight calls use the constructed Recordset15 object at [EBP-0xE4]; Fields15.Item uses the collection result at [EBP-0xD4]; Field20.Value uses the Field result at [EBP-0xDC]; the two error calls map to _ErrObject.Number and _ErrObject.Raise. One call has an exact VA join in the ADO callsite catalog; the other ADO calls are established by receiver def-use and TypeLib contracts.
+
+
+## ADO enum argument validation - AUD-950
+
+The x86 ADO 6.1 TypeLib confirms adOpenKeyset=1, adLockBatchOptimistic=4, adOpenUnspecified=-1, adLockUnspecified=-1 and adCmdUnspecified=-1. CursorLocation=3 matches adUseClient; the same value is also assigned to restricted adUseClientBatch, so the numeric value does not uniquely prove the source-level constant name.

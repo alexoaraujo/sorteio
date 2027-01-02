@@ -1,0 +1,13 @@
+call_va,member,arguments,interpretation
+004CFE7B,Recordset15.ActiveConnection put,global ADODB.Connection at 0x004DC0A8,lazy-created connection object; original global variable identifier not recovered
+004CFED4,Recordset15.CursorLocation put,I4 value 3,adUseClient=3; adUseClientBatch also equals 3 but is VARFLAG_FRESTRICTED
+004CFF33,Recordset15.CursorType put,I4 value 1,adOpenKeyset=1
+004CFF8C,Recordset15.LockType put,I4 value 4,adLockBatchOptimistic=4
+004D0012,Recordset15.Source put,Select StatusRodada From Rodadas Where ID_Rodada =  + CStr(ID_Rodada),BSTR query assembled by __vbaStrCat and __vbaStrI4
+004D0108,Recordset15.Open,Source=Missing; ActiveConnection=Missing; CursorType=-1; LockType=-1; Options=-1,"-1 maps to adOpenUnspecified, adLockUnspecified and adCmdUnspecified"
+004D0196,Recordset15.ActiveConnection put,"Nothing (VT_DISPATCH, null pdispVal)",detach client-side Recordset after Open
+004D01FA,Recordset15.Fields get,no explicit arguments,returns Fields collection
+004D029A,Fields15.Item get,BSTR StatusRodada,returns the Field object
+004D02F7,Field20.Value get,no explicit arguments,returns VARIANT; __vbaI4Var converts to Long
+004D059B,_ErrObject.Number get,out I4* at [EBP-0xCC],current VB6 Err number
+004D0605,_ErrObject.Raise,Number=[EBP-0xCC]; Source/Description/HelpFile/HelpContext=Missing,re-raises the same numeric error

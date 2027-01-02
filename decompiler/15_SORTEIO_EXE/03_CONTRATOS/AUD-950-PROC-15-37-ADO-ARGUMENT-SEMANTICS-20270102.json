@@ -1,0 +1,165 @@
+{
+  "format": "AUD-950-proc-15-37-ado-enum-argument-map-v1",
+  "status": "ALL_12_ARGUMENT_FORMS_RECONCILED",
+  "procedure": "Proc_15_37_4CFD50",
+  "ado_typelib": {
+    "name": "Microsoft ActiveX Data Objects 6.1 Library",
+    "guid": "B691E011-1797-432E-907A-4D8C69339129",
+    "version": "6.1",
+    "binary_sha256": "057843d205760d3cb4d2fce367647c3a850ccbf882cb33ecdcbcee5db9e95b62"
+  },
+  "enum_validation": {
+    "CursorLocation": {
+      "native_value": 3,
+      "public_constant": "adUseClient",
+      "constant_value": 3,
+      "restricted_alias": {
+        "name": "adUseClientBatch",
+        "value": 3,
+        "flags": 64
+      },
+      "caveat": "The native value 3 alone cannot distinguish adUseClient from restricted adUseClientBatch; adUseClient is the visible canonical constant."
+    },
+    "CursorType": {
+      "native_value": 1,
+      "constant": "adOpenKeyset",
+      "constant_value": 1
+    },
+    "LockType": {
+      "native_value": 4,
+      "constant": "adLockBatchOptimistic",
+      "constant_value": 4
+    },
+    "Open": {
+      "CursorType": {
+        "native_value": -1,
+        "constant": "adOpenUnspecified"
+      },
+      "LockType": {
+        "native_value": -1,
+        "constant": "adLockUnspecified"
+      },
+      "Options": {
+        "native_value": -1,
+        "constant": "adCmdUnspecified"
+      }
+    }
+  },
+  "argument_map": [
+    {
+      "call_va": "004CFE7B",
+      "member": "Recordset15.ActiveConnection put",
+      "arguments": "global ADODB.Connection at 0x004DC0A8",
+      "interpretation": "lazy-created connection object; original global variable identifier not recovered"
+    },
+    {
+      "call_va": "004CFED4",
+      "member": "Recordset15.CursorLocation put",
+      "arguments": "I4 value 3",
+      "interpretation": "adUseClient=3; adUseClientBatch also equals 3 but is VARFLAG_FRESTRICTED"
+    },
+    {
+      "call_va": "004CFF33",
+      "member": "Recordset15.CursorType put",
+      "arguments": "I4 value 1",
+      "interpretation": "adOpenKeyset=1"
+    },
+    {
+      "call_va": "004CFF8C",
+      "member": "Recordset15.LockType put",
+      "arguments": "I4 value 4",
+      "interpretation": "adLockBatchOptimistic=4"
+    },
+    {
+      "call_va": "004D0012",
+      "member": "Recordset15.Source put",
+      "arguments": "Select StatusRodada From Rodadas Where ID_Rodada =  + CStr(ID_Rodada)",
+      "interpretation": "BSTR query assembled by __vbaStrCat and __vbaStrI4"
+    },
+    {
+      "call_va": "004D0108",
+      "member": "Recordset15.Open",
+      "arguments": "Source=Missing; ActiveConnection=Missing; CursorType=-1; LockType=-1; Options=-1",
+      "interpretation": "-1 maps to adOpenUnspecified, adLockUnspecified and adCmdUnspecified"
+    },
+    {
+      "call_va": "004D0196",
+      "member": "Recordset15.ActiveConnection put",
+      "arguments": "Nothing (VT_DISPATCH, null pdispVal)",
+      "interpretation": "detach client-side Recordset after Open"
+    },
+    {
+      "call_va": "004D01FA",
+      "member": "Recordset15.Fields get",
+      "arguments": "no explicit arguments",
+      "interpretation": "returns Fields collection"
+    },
+    {
+      "call_va": "004D029A",
+      "member": "Fields15.Item get",
+      "arguments": "BSTR StatusRodada",
+      "interpretation": "returns the Field object"
+    },
+    {
+      "call_va": "004D02F7",
+      "member": "Field20.Value get",
+      "arguments": "no explicit arguments",
+      "interpretation": "returns VARIANT; __vbaI4Var converts to Long"
+    },
+    {
+      "call_va": "004D059B",
+      "member": "_ErrObject.Number get",
+      "arguments": "out I4* at [EBP-0xCC]",
+      "interpretation": "current VB6 Err number"
+    },
+    {
+      "call_va": "004D0605",
+      "member": "_ErrObject.Raise",
+      "arguments": "Number=[EBP-0xCC]; Source/Description/HelpFile/HelpContext=Missing",
+      "interpretation": "re-raises the same numeric error"
+    }
+  ],
+  "function_semantics": {
+    "signature": "Public Function Proc_15_37_4CFD50(ByRef ID_Rodada As Long) As Variant",
+    "id_member": "ID_Rodada at Me+0x70",
+    "status_member": "StatusRodada at Me+0x7C",
+    "accepted_status_values": [
+      10,
+      11
+    ],
+    "invalid_status_return": false,
+    "return_vartype": "VT_BOOL"
+  },
+  "error_semantics": {
+    "number_getter_va": "004D059B",
+    "raise_va": "004D0605",
+    "same_numeric_error_reused": true,
+    "optional_raise_arguments": "Source, Description, HelpFile and HelpContext are Missing."
+  },
+  "checks": {
+    "ado_chain_confirmed": true,
+    "caller_abi_confirmed": true,
+    "err_reraise_confirmed": true,
+    "all_12_callsites_classified": true,
+    "cursorlocation_matches_aduseclient": true,
+    "cursortype_matches_adopenkeyset": true,
+    "locktype_matches_adlockbatchoptimistic": true,
+    "open_cursor_unspecified_matches_typelib": true,
+    "open_lock_unspecified_matches_typelib": true,
+    "open_command_unspecified_matches_typelib": true,
+    "activeconnection_is_global_adodb_connection": true,
+    "activeconnection_reset_is_null_dispatch": true,
+    "source_query_uses_id_rodada": true,
+    "field_item_is_statusrodada": true,
+    "field_value_stored_at_status_offset": true,
+    "status_gate_accepts_10_and_11": true,
+    "return_is_variant_vt_bool": true,
+    "err_raise_reuses_err_number": true
+  },
+  "limitations": [
+    "The native integer 3 cannot distinguish the public adUseClient constant from the restricted adUseClientBatch alias; the former is the canonical visible VB6 constant.",
+    "The native Open arguments prove the three -1 enum sentinels and two Missing VARIANTs, but not whether the original VB6 source wrote explicit sentinel names or relied on optional-argument defaults.",
+    "The original identifier of the global Connection variable and its connection string/open lifecycle are not recovered by this routine-level audit.",
+    "The argument forms are classified for all 12 calls; not every downstream error cleanup branch is reconstructed."
+  ]
+}
