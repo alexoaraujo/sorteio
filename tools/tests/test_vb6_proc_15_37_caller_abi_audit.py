@@ -20,6 +20,7 @@ TARGET={
  "004D0416":{"mnemonic":"push","operands":"0x40"},
  "004D041C":{"mnemonic":"call","operands":"dword ptr [0x4010f4]"},
  "004D0447":{"mnemonic":"mov","operands":"word ptr [ebp - 0x28], 0"},
+ "004D046A":{"mnemonic":"mov","operands":"ax, word ptr [ebp - 0x28]"},
  "004D0475":{"mnemonic":"mov","operands":"dword ptr [ebp - 0x98], 0xb"},
  "004D0488":{"mnemonic":"call","operands":"dword ptr [0x401028]"},
  "004D0714":{"mnemonic":"mov","operands":"eax, dword ptr [ebp + 0x10]"},
