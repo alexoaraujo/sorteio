@@ -1,7 +1,7 @@
-﻿# AUD-965 - DSX configuration command SQL/parameter ordinal crosswalk
+# AUD-965 - DSX configuration command SQL/parameter ordinal crosswalk
 
-Date: 2027-01-02  
-Branch: `reconstruction/vb6-source-parser-20261230`  
+Date: 2027-01-02
+Branch: `reconstruction/vb6-source-parser-20261230`
 Reference branch: `origin/decompiler` (DSX blob SHA-1 `cb29b8f2043ce0500117d80394c4c1df02243f5a`)
 
 ## Scope and result
