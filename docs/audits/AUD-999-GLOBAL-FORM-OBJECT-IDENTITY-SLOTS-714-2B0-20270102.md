@@ -1,4 +1,4 @@
-﻿# AUD-999 - Identidade do objeto global 004DC0FC e resolucao dos slots 0x714/0x2B0
+# AUD-999 - Identidade do objeto global 004DC0FC e resolucao dos slots 0x714/0x2B0
 
 Data: 2027-01-02
 Branch: reconstruction/vb6-source-parser-20261230
@@ -101,4 +101,3 @@ Esta auditoria nao altera as conclusoes AUD-990/AUD-992 sobre os seis builders s
 Evidencia obtida por leitura estatica do PE e dos listings decompilados versionados. Nenhum executavel, OCX, DLL ou objeto COM foi carregado ou executado. Nenhum banco foi conectado e nenhum SQL foi executado. Nenhum arquivo original de fonte VB6, binario ou artefato nao rastreado foi alterado.
 
 Fontes primarias: `reconstruction/sorteio_vb6/frmConfigGeralRodada.frm` (0047CF35-0047CFB0), `Sorteio/decompile/Sorteio.bas` (004AD973-004ADA39), `reconstruction/sorteio_vb6/frmSorteioRandomico.frm` (004B9212), AUD-243, AUD-257/AUD-258/AUD-259, AUD-894/AUD-895, AUD-921 e AUD-922.
-
