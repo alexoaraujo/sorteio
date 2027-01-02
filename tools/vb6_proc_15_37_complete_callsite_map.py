@@ -39,7 +39,7 @@ def audit(native,rs_map,rs_typelib,field_chain,field_typelib,err_map,err_typelib
         slot=int(c["vtable_byte_offset"],16)
         member=member_by_slot(rs_type,slot)
         if not member or member["name"]!=c["member"]:raise ValueError(f"Recordset15 TypeLib mismatch at {c['call_va']}")
-        add_mapping(mapped,calls,c["call_va"],slot,"ADO.Recordset15",rs_type["name"],rs_iid,member["name"],member.get("invkind"),
+        add_mapping(mapped,calls,c["call_va"],slot,"ADO.Recordset15","Recordset15",rs_iid,member["name"],member.get("invkind"),
           "constructed receiver [EBP-0xE4] + Recordset15 TypeLib vtable slot",c.get("ado_exact_callsite_xref",False),"-0xe4")
 
     fr=field_chain["field_read"]
@@ -53,9 +53,9 @@ def audit(native,rs_map,rs_typelib,field_chain,field_typelib,err_map,err_typelib
     if not value_member or value_member["name"]!="Value":raise ValueError("Field20.Value TypeLib slot mismatch")
     checks=field_chain.get("checks",{})
     field_chain_ok=all(checks.get(k) is True for k in ("fields_getter_receiver_is_recordset","item_result_becomes_field_receiver","field_value_converts_to_long","long_value_stored_on_me"))
-    add_mapping(mapped,calls,item["va"],int(item["slot"],16),"ADO.Fields15",ftype["name"],ftype["iid"],item_member["name"],item_member.get("invkind"),
+    add_mapping(mapped,calls,item["va"],int(item["slot"],16),"ADO.Fields15","Fields15",ftype["iid"],item_member["name"],item_member.get("invkind"),
       "Recordset.Fields result -> Fields.Item('StatusRodada') receiver def-use + Fields15 TypeLib slot",False,"-0xd4")
-    add_mapping(mapped,calls,value["va"],int(value["slot"],16),"ADO.Field20",vtype["name"],vtype["iid"],value_member["name"],value_member.get("invkind"),
+    add_mapping(mapped,calls,value["va"],int(value["slot"],16),"ADO.Field20","Field20",vtype["iid"],value_member["name"],value_member.get("invkind"),
       "Fields.Item result -> Field.Value receiver def-use + Field20 TypeLib slot",False,"-0xdc")
 
     err_iid=err_typelib["interface"]["iid"]
@@ -65,9 +65,9 @@ def audit(native,rs_map,rs_typelib,field_chain,field_typelib,err_map,err_typelib
     num_member=next((m for m in err_type["members"] if m["name"]=="Number" and m["vtable_offset"]=="0x001C"),None)
     raise_member=next((m for m in err_type["members"] if m["name"]=="Raise" and m["vtable_offset"]=="0x0044"),None)
     if not num_member or not raise_member:raise ValueError("ErrObject Number/Raise TypeLib methods missing")
-    add_mapping(mapped,calls,number["va"],int(number["slot"],16),"VB6.ErrObject",err_type["name"],err_iid,"Number","PROPERTYGET",
+    add_mapping(mapped,calls,number["va"],int(number["slot"],16),"VB6.ErrObject","_ErrObject",err_iid,"Number","PROPERTYGET",
       "rtcErrObj receiver + _ErrObject TypeLib Number getter",False,"-0xd0")
-    add_mapping(mapped,calls,raise_call["va"],int(raise_call["slot"],16),"VB6.ErrObject",err_type["name"],err_iid,"Raise","FUNC",
+    add_mapping(mapped,calls,raise_call["va"],int(raise_call["slot"],16),"VB6.ErrObject","_ErrObject",err_iid,"Raise","FUNC",
       "rtcErrObj receiver + _ErrObject TypeLib Raise signature and four Missing optional VARIANTs",False,"-0xd8")
 
     mapped.sort(key=lambda x:int(x["call_va"],16))
