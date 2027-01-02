@@ -84,7 +84,7 @@ def audit(binary_path,source_text,procedure_index_text,ado_xref_text,iat_text,co
     methods={(m["name"],m["invkind"]):m for m in connection_typelib["interface"]["methods"]}
     expected={("ConnectionString","PROPERTYPUT"):"0x24",("Provider","PROPERTYPUT"):"0x84",("Open","FUNC"):"0x50",("State","PROPERTYGET"):"0x88"}
     for key,slot in expected.items():
-        if methods[key]["native_byte_offset"].upper()!=slot:raise ValueError(f"Connection15 TypeLib offset mismatch for {key}")
+        if int(methods[key]["native_byte_offset"],16)!=int(slot,16):raise ValueError(f"Connection15 TypeLib offset mismatch for {key}")
 
     iat=list(csv.DictReader(iat_text.splitlines()))
     new2=next((r for r in iat if r["iat_va"].upper()=="0040129C"),None)
