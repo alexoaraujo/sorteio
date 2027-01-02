@@ -2442,7 +2442,6 @@ jobs:
             --commandtext decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json \
             --writer decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json \
             --field decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json \
-            --source Sorteio/decompile/Sorteio.bas \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS.json" \
             --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS.csv"
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-983-NATIVE-COMMANDTEXT-CONCAT-OPERANDS.json" <<'PY'
@@ -2469,6 +2468,7 @@ jobs:
             --commandtext decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-955-CONNECTION15-EXECUTE-COMMANDTEXT-DEFUSE-20270102.json \
             --writer decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-956-GLOBAL-BSTR-COMMANDTEXT-FINAL-WRITER-20270102.json \
             --field decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-957-ME-FIELD70-COMMANDTEXT-20270102.json \
+            --source Sorteio/decompile/Sorteio.bas \
             --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES.json" \
             --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES.csv"
           python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES.json" <<'PY'
