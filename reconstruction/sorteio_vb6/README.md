@@ -130,3 +130,8 @@ The x86 ADO 6.1 TypeLib confirms CursorType=1 as adOpenKeyset, LockType=4 as adL
 ## AUD-951 shared ADO Connection lifecycle (2027-01-02)
 
 The executable contains 60 lazy-construction sequences for the shared ADODB.Connection global at 004DC0A8, across 38 indexed procedures. Its class descriptor is 00419654 and the constructor import is MSVBVM60!__vbaNew2. Proc_14_13_4ACC40 sets Provider=SQLOLEDB, assigns the settings-derived StrConexao at 004DC0AC, opens the connection and checks State. Credentials are read from VB6 settings and passed through a reversible XOR/hex transform; no credential values were decoded or included. A separate DataEnvironment connection path is tracked independently. See docs/audits/AUD-951-GLOBAL-ADO-CONNECTION-LIFECYCLE-20270102.md.
+
+
+## AUD-952 global Connection.Execute receiver proof (2027-01-02)
+
+Native frame/register def-use now confirms all 17 catalogued Connection15.Execute calls resolve to the shared global ADODB.Connection slot 004DC0A8, across 16 procedures. Eleven other slot-0x40 calls do not resolve to that global object and remain unclassified. The sole slot-0x3C call is not on the global receiver; no explicit global Connection.Close was found in the analysed listing. See docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md.

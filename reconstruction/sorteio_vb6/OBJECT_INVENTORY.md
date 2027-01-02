@@ -99,3 +99,12 @@ The x86 ADO 6.1 TypeLib confirms adOpenKeyset=1, adLockBatchOptimistic=4, adOpen
 - Open at 004ACDE3 (slot 0x50); State get at 004ACE41 (slot 0x88).
 - Settings keys: User, Password, Nm_Server, Nm_Database and StrConexao. Credential values are not decoded; the transformation helper is classified as reversible XOR/hex obfuscation.
 - The DataEnvironment connection at 0047B5A6 is a separate receiver and is not the global object.
+
+
+## Global Connection.Execute and Close usage - AUD-952
+
+- 17 Connection15.Execute callsites (slot 0x40) were joined to the ADO inventory and independently traced by native frame/register def-use to global object slot 004DC0A8.
+- These 17 calls occur in 16 procedures; Proc_15_35_4CD2C0 has two.
+- Eleven other slot-0x40 calls do not resolve to global 004DC0A8 and remain unclassified.
+- One slot-0x3C call was found, but its receiver does not resolve to the global Connection.
+- No explicit Close call on global slot 004DC0A8 was found in the analysed decompiled listing; this is not proof that runtime teardown never closes it.

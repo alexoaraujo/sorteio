@@ -201,8 +201,8 @@
     },
     {
       "path": "OBJECT_INVENTORY.md",
-      "size_bytes": 7094,
-      "sha256": "a6e1da7f1c972b5b74ea148693759de1f6933a6a33dc198e2bff95afffcee3e7",
+      "size_bytes": 7725,
+      "sha256": "adb9074461abd6d4fc3ab52a77249a21b2e0da63e6caab8e3163f681d99c4851",
       "extension": ".md"
     },
     {
@@ -213,8 +213,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 16959,
-      "sha256": "d61ca8e81f9dda588daabdfdd5b0996a44bdfff5e4c83c42f74f6dba4962f6dc",
+      "size_bytes": 17492,
+      "sha256": "0c77bd810730ed394d04e99565b0c93686b560fe7b80400e98f93cef473f096f",
       "extension": ".md"
     },
     {

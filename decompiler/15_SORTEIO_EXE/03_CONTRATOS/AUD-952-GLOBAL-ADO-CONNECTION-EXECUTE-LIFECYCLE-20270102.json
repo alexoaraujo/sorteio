@@ -1,0 +1,480 @@
+{
+  "format": "AUD-952-global-ado-connection-execute-lifecycle-v1",
+  "status": "GLOBAL_CONNECTION_EXECUTE_RECEIVERS_CONFIRMED",
+  "global_connection_slot": "0x004DC0A8",
+  "connection15_iid": "00000515-0000-0010-8000-00AA006D2EA4",
+  "connection_execute_calls": [
+    {
+      "call_va": "0x0047CC08",
+      "procedure": "cmdAtualizar_UnknownEvent_9 '47BCB0",
+      "procedure_start_va": "0x0047BCB0",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x14c",
+      "this_argument_frame_slot": "-0x14c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "0047CBCB: 89 8D B4 FE FF FF        mov dword ptr [ebp - 0x14c], ecx",
+        "0047CBC9: 8B 08                    mov ecx, dword ptr [eax]",
+        "0047CBC3: 8B 85 8C FE FF FF        mov eax, dword ptr [ebp - 0x174]",
+        "0047CBB9: C7 85 8C FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x174], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004917FB",
+      "procedure": "cmdAtualizar_UnknownEvent_9 '4913F0",
+      "procedure_start_va": "0x004913F0",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x1a0",
+      "this_argument_frame_slot": "-0x1a0",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "00491717: 89 95 60 FE FF FF        mov dword ptr [ebp - 0x1a0], edx",
+        "00491715: 8B 11                    mov edx, dword ptr [ecx]",
+        "0049170F: 8B 8D F0 FD FF FF        mov ecx, dword ptr [ebp - 0x210]",
+        "00491705: C7 85 F0 FD FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x210], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004B889D",
+      "procedure": "tmrHora_Timer() '4B7C50",
+      "procedure_start_va": "0x004B7C50",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xf4",
+      "this_argument_frame_slot": "-0xf4",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004B87CC: 89 85 0C FF FF FF        mov dword ptr [ebp - 0xf4], eax",
+        "004B87CA: 8B 02                    mov eax, dword ptr [edx]",
+        "004B87C4: 8B 95 A4 FE FF FF        mov edx, dword ptr [ebp - 0x15c]",
+        "004B87BA: C7 85 A4 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x15c], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004B94CE",
+      "procedure": "tmrIniSorteio_Timer() '4B8C80",
+      "procedure_start_va": "0x004B8C80",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x100",
+      "this_argument_frame_slot": "-0x100",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004B9468: 89 8D 00 FF FF FF        mov dword ptr [ebp - 0x100], ecx",
+        "004B9466: 8B 08                    mov ecx, dword ptr [eax]",
+        "004B9460: 8B 85 B0 FE FF FF        mov eax, dword ptr [ebp - 0x150]",
+        "004B9456: C7 85 B0 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x150], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004BF26A",
+      "procedure": "Proc_15_22_4BE0F0",
+      "procedure_start_va": "0x004BE0F0",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xd8",
+      "this_argument_frame_slot": "-0xd8",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004BF22F: 89 8D 28 FF FF FF        mov dword ptr [ebp - 0xd8], ecx",
+        "004BF22D: 8B 08                    mov ecx, dword ptr [eax]",
+        "004BF227: 8B 85 64 FE FF FF        mov eax, dword ptr [ebp - 0x19c]",
+        "004BF21D: C7 85 64 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x19c], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004C2E63",
+      "procedure": "Proc_15_27_4C1B80",
+      "procedure_start_va": "0x004C1B80",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x15c",
+      "this_argument_frame_slot": "-0x15c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004C2E17: 89 8D A4 FE FF FF        mov dword ptr [ebp - 0x15c], ecx",
+        "004C2E15: 8B 08                    mov ecx, dword ptr [eax]",
+        "004C2E0F: 8B 85 28 FE FF FF        mov eax, dword ptr [ebp - 0x1d8]",
+        "004C2E05: C7 85 28 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x1d8], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004C44A9",
+      "procedure": "Proc_15_28_4C31C0",
+      "procedure_start_va": "0x004C31C0",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x15c",
+      "this_argument_frame_slot": "-0x15c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004C445D: 89 8D A4 FE FF FF        mov dword ptr [ebp - 0x15c], ecx",
+        "004C445B: 8B 08                    mov ecx, dword ptr [eax]",
+        "004C4455: 8B 85 28 FE FF FF        mov eax, dword ptr [ebp - 0x1d8]",
+        "004C444B: C7 85 28 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x1d8], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004C5AE9",
+      "procedure": "Proc_15_29_4C4800",
+      "procedure_start_va": "0x004C4800",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x15c",
+      "this_argument_frame_slot": "-0x15c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004C5A9D: 89 8D A4 FE FF FF        mov dword ptr [ebp - 0x15c], ecx",
+        "004C5A9B: 8B 08                    mov ecx, dword ptr [eax]",
+        "004C5A95: 8B 85 28 FE FF FF        mov eax, dword ptr [ebp - 0x1d8]",
+        "004C5A8B: C7 85 28 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x1d8], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004C7123",
+      "procedure": "Proc_15_30_4C5E40",
+      "procedure_start_va": "0x004C5E40",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x15c",
+      "this_argument_frame_slot": "-0x15c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004C70D7: 89 8D A4 FE FF FF        mov dword ptr [ebp - 0x15c], ecx",
+        "004C70D5: 8B 08                    mov ecx, dword ptr [eax]",
+        "004C70CF: 8B 85 28 FE FF FF        mov eax, dword ptr [ebp - 0x1d8]",
+        "004C70C5: C7 85 28 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x1d8], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004C88BA",
+      "procedure": "Proc_15_31_4C7480",
+      "procedure_start_va": "0x004C7480",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x14c",
+      "this_argument_frame_slot": "-0x14c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004C886E: 89 8D B4 FE FF FF        mov dword ptr [ebp - 0x14c], ecx",
+        "004C886C: 8B 08                    mov ecx, dword ptr [eax]",
+        "004C8866: 8B 85 18 FE FF FF        mov eax, dword ptr [ebp - 0x1e8]",
+        "004C885C: C7 85 18 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x1e8], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004CA04A",
+      "procedure": "Proc_15_32_4C8C10",
+      "procedure_start_va": "0x004C8C10",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x14c",
+      "this_argument_frame_slot": "-0x14c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004C9FFE: 89 8D B4 FE FF FF        mov dword ptr [ebp - 0x14c], ecx",
+        "004C9FFC: 8B 08                    mov ecx, dword ptr [eax]",
+        "004C9FF6: 8B 85 18 FE FF FF        mov eax, dword ptr [ebp - 0x1e8]",
+        "004C9FEC: C7 85 18 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x1e8], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004CB7DA",
+      "procedure": "Proc_15_33_4CA3A0",
+      "procedure_start_va": "0x004CA3A0",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x14c",
+      "this_argument_frame_slot": "-0x14c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004CB78E: 89 8D B4 FE FF FF        mov dword ptr [ebp - 0x14c], ecx",
+        "004CB78C: 8B 08                    mov ecx, dword ptr [eax]",
+        "004CB786: 8B 85 18 FE FF FF        mov eax, dword ptr [ebp - 0x1e8]",
+        "004CB77C: C7 85 18 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x1e8], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004CCF6A",
+      "procedure": "Proc_15_34_4CBB30",
+      "procedure_start_va": "0x004CBB30",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x14c",
+      "this_argument_frame_slot": "-0x14c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004CCF1E: 89 8D B4 FE FF FF        mov dword ptr [ebp - 0x14c], ecx",
+        "004CCF1C: 8B 08                    mov ecx, dword ptr [eax]",
+        "004CCF16: 8B 85 18 FE FF FF        mov eax, dword ptr [ebp - 0x1e8]",
+        "004CCF0C: C7 85 18 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x1e8], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004CD6B6",
+      "procedure": "Proc_15_35_4CD2C0",
+      "procedure_start_va": "0x004CD2C0",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xbc",
+      "this_argument_frame_slot": "-0xbc",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004CD679: 89 95 44 FF FF FF        mov dword ptr [ebp - 0xbc], edx",
+        "004CD677: 8B 11                    mov edx, dword ptr [ecx]",
+        "004CD671: 8B 8D 0C FF FF FF        mov ecx, dword ptr [ebp - 0xf4]",
+        "004CD667: C7 85 0C FF FF FF A8 C0 4D 00 mov dword ptr [ebp - 0xf4], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004CD858",
+      "procedure": "Proc_15_35_4CD2C0",
+      "procedure_start_va": "0x004CD2C0",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xbc",
+      "this_argument_frame_slot": "-0xbc",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004CD81B: 89 95 44 FF FF FF        mov dword ptr [ebp - 0xbc], edx",
+        "004CD819: 8B 11                    mov edx, dword ptr [ecx]",
+        "004CD813: 8B 8D 04 FF FF FF        mov ecx, dword ptr [ebp - 0xfc]",
+        "004CD809: C7 85 04 FF FF FF A8 C0 4D 00 mov dword ptr [ebp - 0xfc], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004D284F",
+      "procedure": "Proc_15_40_4D1D50",
+      "procedure_start_va": "0x004D1D50",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x14c",
+      "this_argument_frame_slot": "-0x14c",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004D2815: 89 95 B4 FE FF FF        mov dword ptr [ebp - 0x14c], edx",
+        "004D2813: 8B 11                    mov edx, dword ptr [ecx]",
+        "004D280D: 8B 8D 34 FE FF FF        mov ecx, dword ptr [ebp - 0x1cc]",
+        "004D2803: C7 85 34 FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x1cc], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    },
+    {
+      "call_va": "0x004D6824",
+      "procedure": "Proc_15_45_4D64C0",
+      "procedure_start_va": "0x004D64C0",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x118",
+      "this_argument_frame_slot": "-0x118",
+      "same_frame_object": true,
+      "receiver_origin": "GLOBAL_OBJECT",
+      "global_slot": "0x004DC0A8",
+      "def_use_chain": [
+        "004D6753: 89 8D E8 FE FF FF        mov dword ptr [ebp - 0x118], ecx",
+        "004D6751: 8B 08                    mov ecx, dword ptr [eax]",
+        "004D674B: 8B 85 BC FE FF FF        mov eax, dword ptr [ebp - 0x144]",
+        "004D6741: C7 85 BC FE FF FF A8 C0 4D 00 mov dword ptr [ebp - 0x144], 0x4dc0a8"
+      ],
+      "xref_status": "typelib_contract_join_not_physical_argument_proof"
+    }
+  ],
+  "unclassified_slot_0x40_calls": [
+    {
+      "call_va": "0x0049FC0B",
+      "procedure": "Proc_11_0_49EF10",
+      "procedure_start_va": "0x0049EF10",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xd0",
+      "this_argument_frame_slot": "-0xd0",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004A74D1",
+      "procedure": "Proc_14_5_4A7190",
+      "procedure_start_va": "0x004A7190",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xe4",
+      "this_argument_frame_slot": "-0xe4",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004A7F8C",
+      "procedure": "Proc_14_6_4A7BA0",
+      "procedure_start_va": "0x004A7BA0",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xe0",
+      "this_argument_frame_slot": "-0xe0",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004A8E9A",
+      "procedure": "Proc_14_7_4A8C20",
+      "procedure_start_va": "0x004A8C20",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xcc",
+      "this_argument_frame_slot": "-0xcc",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004A9C1A",
+      "procedure": "Proc_14_8_4A9530",
+      "procedure_start_va": "0x004A9530",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xd0",
+      "this_argument_frame_slot": "-0xd0",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004AA94A",
+      "procedure": "Proc_14_9_4AA570",
+      "procedure_start_va": "0x004AA570",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xd0",
+      "this_argument_frame_slot": "-0xd0",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004AB32A",
+      "procedure": "Proc_14_10_4AAF50",
+      "procedure_start_va": "0x004AAF50",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xd0",
+      "this_argument_frame_slot": "-0xd0",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004ABD0A",
+      "procedure": "Proc_14_11_4AB930",
+      "procedure_start_va": "0x004AB930",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xd0",
+      "this_argument_frame_slot": "-0xd0",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004AC5AB",
+      "procedure": "Proc_14_12_4AC310",
+      "procedure_start_va": "0x004AC310",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0xcc",
+      "this_argument_frame_slot": "-0xcc",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004B588E",
+      "procedure": "Form_Load() '4B4F50",
+      "procedure_start_va": "0x004B4F50",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x124",
+      "this_argument_frame_slot": "-0x124",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    },
+    {
+      "call_va": "0x004B641F",
+      "procedure": "Form_Load() '4B4F50",
+      "procedure_start_va": "0x004B4F50",
+      "vtable_slot": "0x40",
+      "receiver_frame_slot": "-0x128",
+      "this_argument_frame_slot": "-0x128",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    }
+  ],
+  "slot_0x3c_calls": [
+    {
+      "call_va": "0x004AFDE3",
+      "procedure": "cboProgramacao_UnknownEvent_C '4AFC20",
+      "procedure_start_va": "0x004AFC20",
+      "vtable_slot": "0x3C",
+      "receiver_frame_slot": "-0xd0",
+      "this_argument_frame_slot": "-0xd0",
+      "same_frame_object": true,
+      "receiver_origin": "NO_DEF",
+      "global_slot": null,
+      "def_use_chain": []
+    }
+  ],
+  "counts": {
+    "connection15_execute_xrefs": 17,
+    "unique_execute_procedures": 16,
+    "uncatalogued_slot_0x40_calls": 11,
+    "slot_0x3c_calls": 1,
+    "global_connection_close_calls_found": 0
+  },
+  "conclusions": [
+    "All 17 catalogued Connection15.Execute call receivers resolve through native frame/register def-use to the shared global object slot 004DC0A8.",
+    "The 17 Execute calls occur in 16 procedures; Proc_15_35_4CD2C0 contains two.",
+    "Eleven other slot-0x40 calls do not resolve to global 004DC0A8 and remain unclassified; same-procedure use of the global is not treated as proof of receiver identity.",
+    "The sole slot-0x3C call in the source listing does not resolve to the shared global Connection. No explicit global Connection.Close call was found in the analysed listing."
+  ],
+  "limitations": [
+    "The ADO xref supplies the Connection15 contract; native def-use independently establishes receiver provenance.",
+    "No global Close call in this decompiled listing does not prove that runtime teardown never closes the connection.",
+    "The eleven uncatalogued slot-0x40 calls are intentionally not assigned an ADO interface without IID/receiver proof."
+  ]
+}
