@@ -693,3 +693,7 @@ Foram triados `sp_BolaSorteada` (`0x3F9`), `qryInserirGanhadorRodada` (`0x4E4`),
 ## AUD-974 — `qryVerStatusRodada` e binder manual `VerStatusRodada` (2027-01-02)
 
 `cmdVerVenda_UnknownEvent_9` (`004B4AA0`) chama `004A7BA0` em `004B4B1E`. O binder usa CommandType Text e SQL `Select (Select StatusRodada From Rodadas Where ID_Rodada = ?) as StatusRodada, getDate() as Dt`, com parâmetro `ID_Rodada` ADO type 3/Input/size 4; o DSX `qryVerStatusRodada` (`0x478`) tem `pID_Rodada` com mesmo direction/type/size e SQL interno equivalente, mas sem a coluna `getDate()`. O binder mantém Command/Recordset próprios em `004DC138+0x58/+0x5C`; o Recordset designer `rsqryVerStatusRodada` está em DataEnvironment `+0x70` e não tem callsite corroborado. Retorna StatusRodada Long (Null→-1) e escreve `Dt` por referência em `004DC284`. Relação manual ADO correlacionada, não chamada designer confirmada. Ver AUD-974.
+
+## AUD-975 — matriz dos 18 comandos DSX sem referência direta (2027-01-02)
+
+Após separar os cinco comandos com relações manuais ADO/CommandText (AUD-972/AUD-974 e relação contextual AUD-973), permanecem 18 sem callsite direto corroborado. São 10 P1 recordset descriptor metadata e 8 P3 sem descriptor; 12 têm parâmetros e 6 não; operações: 9 SELECT, 4 UPDATE, 1 INSERT, 1 DELETE e 3 SPs com efeito servidor desconhecido. Prioridade: localizar caller do DELETE `qryExcluirJogadorPreVenda` (`Cd_PreVenda=0`), depois INSERT e quatro UPDATEs de configuração, depois SPs e SELECTs. Ver AUD-975 e CSV.
