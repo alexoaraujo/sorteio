@@ -54,6 +54,6 @@ O arquivo `Sorteio/decompile/Proc_15_37_4CFD50_AUD946_RECONSTRUCTION.bas` conté
 
 ## 5. Pendências
 
-- Resolver os dois calls de Err em `004D059B` e `004D0605`.
+- Os calls `004D059B` (`_ErrObject.Number`) e `004D0605` (`_ErrObject.Raise`) foram resolvidos pela AUD-947; permanece reconstruir o cleanup/resume completo do caminho de erro.
 - Reconstituir os ramos de erro e a expressão que alimenta o Boolean local `[EBP-0x28]`.
 - Identificar os nomes originais de outros membros do formulário.
