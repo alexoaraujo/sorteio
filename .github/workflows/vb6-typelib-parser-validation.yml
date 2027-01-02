@@ -118,6 +118,12 @@ on:
       - 'tools/vb6_recordset_receiver_method_map.py'
       - 'tools/vb6_ado_connection_recordset_fields_audit.py'
       - 'tools/vb6_proc_15_37_caller_abi_audit.py'
+      - 'tools/vb6_err_object_reraise_audit.py'
+      - 'tools/tests/test_vb6_err_object_reraise_audit.py'
+      - 'docs/audits/AUD-947-ERR-OBJECT-ERROR-RETHROW-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-947-VBA6-ERR-OBJECT-TYPELIB-EVIDENCE.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-947-ERR-OBJECT-ERROR-RETHROW-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-947-ERR-OBJECT-ERROR-RETHROW-20270102.csv'
       - 'tools/tests/test_vb6_proc_15_37_caller_abi_audit.py'
       - 'docs/audits/AUD-946-PROC-15-37-CALLER-ABI-STATE-MAP-20270102.md'
       - 'Sorteio/decompile/Proc_15_37_4CFD50_AUD946_RECONSTRUCTION.bas'
@@ -216,6 +222,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_ado_connection_recordset_fields_audit.py
           python -m py_compile tools/vb6_proc_15_37_caller_abi_audit.py
           python -m py_compile tools/tests/test_vb6_proc_15_37_caller_abi_audit.py
+          python -m py_compile tools/vb6_err_object_reraise_audit.py
+          python -m py_compile tools/tests/test_vb6_err_object_reraise_audit.py
           python -m py_compile tools/vb6_procedure_dossier.py
           python -m py_compile tools/vb6_procedure_decomposition.py
           python -m py_compile tools/vb6_statement_evidence.py
@@ -1968,6 +1976,32 @@ jobs:
           assert report["return_abi"]["vartype_name"] == "VT_BOOL", report
           assert all(report["checks"].values()), report
           print("AUD-946: ID_Rodada/StatusRodada offsets, valid states 10/11 and VT_BOOL function return confirmed.")
+          PY
+
+      - name: Run focused AUD-947 ErrObject error rethrow tests
+        run: python -m unittest tools.tests.test_vb6_err_object_reraise_audit -v
+
+      - name: Generate AUD-947 Err.Number and Err.Raise TypeLib correlation
+        run: |
+          set -euo pipefail
+          python tools/vb6_err_object_reraise_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --native-asm "$RUNNER_TEMP/vb6-native-source-evidence/AUD-942-PROC-15-37-NATIVE-DISASSEMBLY.asm" \
+            --typelib-evidence decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-947-VBA6-ERR-OBJECT-TYPELIB-EVIDENCE.json \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-947-ERR-OBJECT-ERROR-RETHROW.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-947-ERR-OBJECT-ERROR-RETHROW.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-947-ERR-OBJECT-ERROR-RETHROW.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "ERR_OBJECT_NUMBER_RERAISE_CONFIRMED", report
+          assert report["interface"]["name"] == "_ErrObject", report
+          assert report["number_getter"]["slot"] == "0x1C", report
+          assert report["raise_call"]["slot"] == "0x44", report
+          assert report["raise_call"]["arguments"]["Number"] == "[EBP-0xCC]", report
+          assert report["ado_callsite_reconciliation"]["now_resolved_as_vb6_err_object"] == 2, report
+          assert report["ado_callsite_reconciliation"]["still_unclassified"] == 9, report
+          assert all(report["checks"].values()), report
+          print("AUD-947: _ErrObject.Number and _ErrObject.Raise confirmed by native slots and VBA6 TypeLib.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
