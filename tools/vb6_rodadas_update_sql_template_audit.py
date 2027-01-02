@@ -38,12 +38,26 @@ def ebp_slot(op):
  if not m:raise ValueError(f'expected EBP-relative currency word, got {op}')
  return m.group(1)
 def parse_contexts(source_text):
+ lines=source_text.splitlines()
+ current=None
+ owner_by_line=[]
+ for line in lines:
+  m=re.match(r'\s*Public Sub ([A-Za-z0-9_]+)',line)
+  if m:current=m.group(1)
+  owner_by_line.append(current)
+  if line.strip()=='End Sub':current=None
  pattern=re.compile(r'Public Sub (Proc_15_(?:27|28|29|30|31|32|33|34)_[A-Za-z0-9_]+)\b(.*?)End Sub',re.S)
  result={}
  for m in pattern.finditer(source_text):
-  context=re.search(r'=\s*"([^"]*CalcValores[^"]*)"',m.group(2))
+  proc=m.group(1);context=re.search(r'=\s*"([^"]*CalcValores[^"]*)"',m.group(2))
   owner=re.search(r'=\s*"(frmSorteioRandomico)"',m.group(2))
-  if context and owner:result[m.group(1)]={'context_label':context.group(1),'owner_form':owner.group(1)}
+  if not (context and owner):continue
+  sites=[]
+  for i,line in enumerate(lines):
+   if proc in line and not line.lstrip().startswith('Public Sub'):
+    sites.append({'line':i+1,'caller':owner_by_line[i]})
+  callers=sorted({x['caller'] for x in sites if x['caller']})
+  result[proc]={'context_label':context.group(1),'owner_form':owner.group(1),'named_callsite_lines':[x['line'] for x in sites],'direct_named_callers':callers}
  return result
 def audit(binary,iat_path,commandtext_path,writer_path,field_path,source_path):
  raw=Path(binary).read_bytes();digest=hashlib.sha256(raw).hexdigest()
@@ -110,16 +124,16 @@ def audit(binary,iat_path,commandtext_path,writer_path,field_path,source_path):
   if suffix not in strcat or int(f['field_offset'],16)!=0x70:raise ValueError(f'{execute_va}: ID_Rodada suffix chain mismatch')
   if call_symbol(ins,int(w['store_va'],16),iat)!='__vbaStrMove':raise ValueError(f'{execute_va}: global store helper mismatch')
   template=('UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3>, Vl_IR = <currency_4>, Vl_Meta = <currency_5>, Vl_Clube = <currency_6>, Vl_ReceitaBruta = <currency_7> Where Id_Rodada = <ID_Rodada>' if nfields==7 else 'UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3> Where Id_Rodada = <ID_Rodada>')
-  out.append({'execute_call_va':execute_va,'procedure':c['procedure'],'context_label':context['context_label'],'owner_form':context['owner_form'],'assignment_count':nfields,'assignment_fields':expected_names,'currency_conversions':values,'separator_literal_vas':[f'0x{x:08X}' for x in sep_addrs],'field_literal_vas':[f'0x{x:08X}' for x in expected_addrs],'strcat_count':len(strcat),'dynamic_id_concat_call_va':f['concat_consuming_converted_bstr_va'],'dynamic_id_field':'ID_Rodada','dynamic_id_offset':'0x70','final_global_store_va':w['store_va'],'sql_template':template})
- return {'format':'AUD-984-rodadas-update-currency-template-v1','status':'ALL_8_RODADAS_UPDATE_TEMPLATES_RECONCILED','binary_sha256':digest,'counts':{'execute_calls':8,'seven_field_updates':4,'three_field_updates':4,'currency_conversions':sum(CALLS.values()),'rtc_replace_calls':sum(CALLS.values()),'sql_template_variants':2,'context_labels_verified':len(contexts)},'static_bstr_literals':{f'0x{k:08X}':v for k,v in STATIC.items()},'calls':out,'limitations':['Currency expressions are represented by EBP-relative 64-bit stack-word pairs; their full business-source def-use is not resolved here.','The native rtcReplace argument pair is the literal comma and period, consistent with decimal-separator normalization.','ID_Rodada identity at Me+0x70 comes from AUD-960; no SQL was executed.']}
+  out.append({'execute_call_va':execute_va,'procedure':c['procedure'],'context_label':context['context_label'],'owner_form':context['owner_form'],'named_callsite_lines':context['named_callsite_lines'],'direct_named_callers':context['direct_named_callers'],'assignment_count':nfields,'assignment_fields':expected_names,'currency_conversions':values,'separator_literal_vas':[f'0x{x:08X}' for x in sep_addrs],'field_literal_vas':[f'0x{x:08X}' for x in expected_addrs],'strcat_count':len(strcat),'dynamic_id_concat_call_va':f['concat_consuming_converted_bstr_va'],'dynamic_id_field':'ID_Rodada','dynamic_id_offset':'0x70','final_global_store_va':w['store_va'],'sql_template':template})
+ return {'format':'AUD-984-rodadas-update-currency-template-v1','status':'ALL_8_RODADAS_UPDATE_TEMPLATES_RECONCILED','binary_sha256':digest,'counts':{'execute_calls':8,'seven_field_updates':4,'three_field_updates':4,'currency_conversions':sum(CALLS.values()),'rtc_replace_calls':sum(CALLS.values()),'sql_template_variants':2,'context_labels_verified':len(contexts),'direct_named_call_sites':sum(len(x['named_callsite_lines']) for x in contexts.values()),'direct_named_called_procedures':sum(bool(x['named_callsite_lines']) for x in contexts.values())},'static_bstr_literals':{f'0x{k:08X}':v for k,v in STATIC.items()},'calls':out,'limitations':['Currency expressions are represented by EBP-relative 64-bit stack-word pairs; their full business-source def-use is not resolved here.','The native rtcReplace argument pair is the literal comma and period, consistent with decimal-separator normalization.','ID_Rodada identity at Me+0x70 comes from AUD-960; no SQL was executed.']}
 def main():
  p=argparse.ArgumentParser()
  for n in ('binary','iat','commandtext','writer','field','source','out-json','out-csv'):p.add_argument('--'+n,type=Path,required=True)
  a=p.parse_args();r=audit(a.binary,a.iat,a.commandtext,a.writer,a.field,a.source)
  a.out_json.parent.mkdir(parents=True,exist_ok=True);a.out_json.write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
- cols=['execute_call_va','procedure','context_label','owner_form','assignment_count','assignment_fields','currency_conversions','dynamic_id_concat_call_va','dynamic_id_field','sql_template']
+ cols=['execute_call_va','procedure','context_label','owner_form','named_callsite_lines','direct_named_callers','assignment_count','assignment_fields','currency_conversions','dynamic_id_concat_call_va','dynamic_id_field','sql_template']
  with a.out_csv.open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.DictWriter(f,fieldnames=cols);w.writeheader()
-  for x in r['calls']:w.writerow({k:(';'.join(x[k]) if k=='assignment_fields' else (len(x[k]) if k=='currency_conversions' else x.get(k,''))) for k in cols})
+  for x in r['calls']:w.writerow({k:(';'.join(map(str,x[k])) if k in ('assignment_fields','named_callsite_lines','direct_named_callers') else (len(x[k]) if k=='currency_conversions' else x.get(k,''))) for k in cols})
  print(json.dumps({'status':r['status'],'counts':r['counts']},indent=2))
 if __name__=='__main__':main()

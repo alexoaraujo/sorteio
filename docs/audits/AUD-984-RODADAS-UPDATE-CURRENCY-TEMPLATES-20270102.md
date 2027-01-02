@@ -111,16 +111,33 @@ A fonte decompilada preserva os rotulos usados no tratamento de erro e o formula
 
 Todos apontam lexicalmente para frmSorteioRandomico. AUD-656 ja comparava Proc_15_29 e Proc_15_33 e identificava esses contextos em ramos distintos de Proc_15_24. Os rotulos ajudam a distinguir caminhos de calculo padrao e premio garantido, mas nao provam por si so formula, elegibilidade, regra de IR ou resultado financeiro. Em particular, a presenca da coluna Vl_IR em todos os quatro templates padrao nao permite concluir o valor efetivo nem a semantica tributaria.
 
-## 8. Limites
+## 8. Chamadores nomeados na listagem decompilada
+
+A busca literal por cada nome de procedimento em Sorteio/decompile/Sorteio.bas encontrou apenas quatro referencias de chamada entre os oito builders:
+
+| Procedimento | Linhas de chamada | Chamador |
+|---|---|---|
+| Proc_15_27 | nenhuma | nenhum chamador nomeado encontrado |
+| Proc_15_28 | nenhuma | nenhum chamador nomeado encontrado |
+| Proc_15_29 | 18752, 18755 | Proc_15_24_4C1220 |
+| Proc_15_30 | nenhuma | nenhum chamador nomeado encontrado |
+| Proc_15_31 | nenhuma | nenhum chamador nomeado encontrado |
+| Proc_15_32 | nenhuma | nenhum chamador nomeado encontrado |
+| Proc_15_33 | 18763, 18766 | Proc_15_24_4C1220 |
+| Proc_15_34 | nenhuma | nenhum chamador nomeado encontrado |
+
+AUD-657 ja documentava que Proc_15_24 seleciona Proc_15_29 ou Proc_15_33 em ramos distintos e que Proc_15_34 nao tem chamador direto demonstrado. A busca ampliada nesta auditoria nao encontrou referencias nomeadas para os outros cinco builders. Isso nao prova que estejam mortos ou nunca sejam chamados por dispatch indireto, COM, reflexao ou codigo externo. Portanto, os oito builders nativos permanecem no inventario, mas apenas Proc_15_29 e Proc_15_33 tem chamadas diretas nomeadas confirmadas no BAS examinado.
+
+## 9. Limites
 
 - Os nomes e a ordem das colunas, os dois formatos de UPDATE, a quantidade de conversoes e os operandos Currency na pilha estao confirmados estaticamente.
 - Os valores monetarios sao placeholders: o def-use completo dos pares Currency ate campos de formulario/Recordset ainda nao foi fechado.
 - O SQL nao foi executado e nenhum efeito no banco foi observado.
 - A forma apresentada normaliza visualmente o espacamento, mas preserva a semantica e os literais identificados; o CSV/JSON contem os enderecos e a ordem literal.
 
-## 9. Artefatos
+## 10. Artefatos
 
 - Script: tools/vb6_rodadas_update_sql_template_audit.py.
 - Teste: tools/tests/test_vb6_rodadas_update_sql_template_audit.py.
 - Saidas: AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.json/.csv.
-- O workflow valida as duas classes, os oito rotulos lexicais, as 40 conversoes, os 40 rtcReplace e a associacao dinamica de ID_Rodada.
+- O workflow valida as duas classes, os oito rotulos lexicais, quatro referencias de chamada, as 40 conversoes, os 40 rtcReplace e a associacao dinamica de ID_Rodada.

@@ -9,7 +9,9 @@
     "currency_conversions": 40,
     "rtc_replace_calls": 40,
     "sql_template_variants": 2,
-    "context_labels_verified": 8
+    "context_labels_verified": 8,
+    "direct_named_call_sites": 4,
+    "direct_named_called_procedures": 2
   },
   "static_bstr_literals": {
     "0x004214E8": "UPDATE Rodadas SET Vl_Linha = ",
@@ -32,6 +34,8 @@
       "procedure": "Proc_15_27_4C1B80",
       "context_label": "CalcValoresPadraoOLD",
       "owner_form": "frmSorteioRandomico",
+      "named_callsite_lines": [],
+      "direct_named_callers": [],
       "assignment_count": 7,
       "assignment_fields": [
         "Vl_Linha",
@@ -145,6 +149,8 @@
       "procedure": "Proc_15_28_4C31C0",
       "context_label": "CalcValoresPadraoComIR",
       "owner_form": "frmSorteioRandomico",
+      "named_callsite_lines": [],
+      "direct_named_callers": [],
       "assignment_count": 7,
       "assignment_fields": [
         "Vl_Linha",
@@ -258,6 +264,13 @@
       "procedure": "Proc_15_29_4C4800",
       "context_label": "CalcValoresPadraoSemIR",
       "owner_form": "frmSorteioRandomico",
+      "named_callsite_lines": [
+        18752,
+        18755
+      ],
+      "direct_named_callers": [
+        "Proc_15_24_4C1220"
+      ],
       "assignment_count": 7,
       "assignment_fields": [
         "Vl_Linha",
@@ -371,6 +384,8 @@
       "procedure": "Proc_15_30_4C5E40",
       "context_label": "CalcValoresPadraoSemIR_ate_26122001",
       "owner_form": "frmSorteioRandomico",
+      "named_callsite_lines": [],
+      "direct_named_callers": [],
       "assignment_count": 7,
       "assignment_fields": [
         "Vl_Linha",
@@ -484,6 +499,8 @@
       "procedure": "Proc_15_31_4C7480",
       "context_label": "CalcValoresPremioGarantido",
       "owner_form": "frmSorteioRandomico",
+      "named_callsite_lines": [],
+      "direct_named_callers": [],
       "assignment_count": 3,
       "assignment_fields": [
         "Vl_Linha",
@@ -545,6 +562,8 @@
       "procedure": "Proc_15_32_4C8C10",
       "context_label": "CalcValoresPremioGarantidoComIR",
       "owner_form": "frmSorteioRandomico",
+      "named_callsite_lines": [],
+      "direct_named_callers": [],
       "assignment_count": 3,
       "assignment_fields": [
         "Vl_Linha",
@@ -606,6 +625,13 @@
       "procedure": "Proc_15_33_4CA3A0",
       "context_label": "CalcValoresPremioGarantidoSemIR",
       "owner_form": "frmSorteioRandomico",
+      "named_callsite_lines": [
+        18763,
+        18766
+      ],
+      "direct_named_callers": [
+        "Proc_15_24_4C1220"
+      ],
       "assignment_count": 3,
       "assignment_fields": [
         "Vl_Linha",
@@ -667,6 +693,8 @@
       "procedure": "Proc_15_34_4CBB30",
       "context_label": "CalcValoresPremioGarantidoSemIR_ate_26122001",
       "owner_form": "frmSorteioRandomico",
+      "named_callsite_lines": [],
+      "direct_named_callers": [],
       "assignment_count": 3,
       "assignment_fields": [
         "Vl_Linha",
