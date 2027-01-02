@@ -1,0 +1,1587 @@
+{
+  "format": "AUD-953-connection15-execute-sql-fragment-inventory-v1",
+  "status": "SQL_FRAGMENT_EVIDENCE_EXTRACTED",
+  "counts": {
+    "connection15_execute_calls": 17,
+    "calls_with_sql_fragments": 17,
+    "calls_without_sql_fragments": 0
+  },
+  "calls": [
+    {
+      "call_va": "0047CC08",
+      "procedure": "cmdAtualizar_UnknownEvent_9 '47BCB0",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 1160,
+      "evidence_end_line": 1281,
+      "sql_literal_fragments": [
+        "Update Rodada_Config  Set Vl_Cartela ="
+      ],
+      "all_string_literals": [
+        "Update Rodada_Config  Set Vl_Cartela =",
+        "Vl_Serie =",
+        "Vl_Linha =",
+        "Vl_Bingo =",
+        "Vl_Acumulado =",
+        "Vl_SuperBingo =",
+        "Qt_BolaMaxima =",
+        "Fl_HabilitarPreVenda =",
+        "Dt_ProxTurno = Null",
+        "dd/mm/yyyy",
+        "hh:mm:ss"
+      ],
+      "evidence_lines": [
+        {
+          "line": 1160,
+          "text": "loc_0047BE52: Set var_34 = var_34"
+        },
+        {
+          "line": 1162,
+          "text": "loc_0047BEC0: ecx = \"Update Rodada_Config  Set Vl_Cartela =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+        },
+        {
+          "line": 1163,
+          "text": "loc_0047BF0E: Set var_34 = Me"
+        },
+        {
+          "line": 1165,
+          "text": "loc_0047BF95: ecx = 5095572 & \"Vl_Serie =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+        },
+        {
+          "line": 1166,
+          "text": "loc_0047BFE7: Set var_34 = Me"
+        },
+        {
+          "line": 1168,
+          "text": "loc_0047C06E: ecx = 5095572 & \"Vl_Linha =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+        },
+        {
+          "line": 1169,
+          "text": "loc_0047C0C0: Set var_34 = Me"
+        },
+        {
+          "line": 1171,
+          "text": "loc_0047C147: ecx = 5095572 & \"Vl_Bingo =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+        },
+        {
+          "line": 1172,
+          "text": "loc_0047C199: Set var_34 = Me"
+        },
+        {
+          "line": 1174,
+          "text": "loc_0047C220: ecx = 5095572 & \"Vl_Acumulado =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+        },
+        {
+          "line": 1175,
+          "text": "loc_0047C272: Set var_34 = Me"
+        },
+        {
+          "line": 1177,
+          "text": "loc_0047C2F9: ecx = 5095572 & \"Vl_SuperBingo =\" & Replace(CStr(var_4C), 4297672, 4297680, 1, -1, 0) & 4297688"
+        },
+        {
+          "line": 1178,
+          "text": "loc_0047C349: var_24 = 4DC094h & \"Qt_BolaMaxima =\""
+        },
+        {
+          "line": 1179,
+          "text": "loc_0047C368: Set var_34 = Me"
+        },
+        {
+          "line": 1188,
+          "text": "loc_0047C48C: Set var_34 = var_34"
+        },
+        {
+          "line": 1190,
+          "text": "loc_0047C4AC: Set var_38 = var_4C"
+        },
+        {
+          "line": 1200,
+          "text": "loc_0047C5AA: Set var_34 = Me"
+        },
+        {
+          "line": 1207,
+          "text": "loc_0047C632: Set var_34 = Me"
+        },
+        {
+          "line": 1226,
+          "text": "loc_0047C7C6: Set var_34 = var_34"
+        },
+        {
+          "line": 1233,
+          "text": "loc_0047C84D: var_24 = 5095572 & \"Fl_HabilitarPreVenda =\""
+        },
+        {
+          "line": 1240,
+          "text": "loc_0047C90C: Set var_34 = Unknown_VTable_Call[eax+00000388h]"
+        },
+        {
+          "line": 1245,
+          "text": "loc_0047C96B: ecx = 5095572 & \"Dt_ProxTurno = Null\""
+        },
+        {
+          "line": 1251,
+          "text": "loc_0047C9C1: Set var_38 = Unknown_VTable_Call[eax+00000384h]"
+        },
+        {
+          "line": 1254,
+          "text": "loc_0047C9FA: var_104 = \"dd/mm/yyyy\""
+        },
+        {
+          "line": 1260,
+          "text": "loc_0047CA47: var_124 = \"hh:mm:ss\""
+        },
+        {
+          "line": 1265,
+          "text": "loc_0047CAB0: var_BC = 8 & \"hh:mm:ss\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004917FB",
+      "procedure": "cmdAtualizar_UnknownEvent_9 '4913F0",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 7650,
+      "evidence_end_line": 7696,
+      "sql_literal_fragments": [
+        "DELETE FROM Programacao Where Data >= '"
+      ],
+      "all_string_literals": [
+        "Programação Diária",
+        "Confirma Atualização da Programação ?",
+        "DELETE FROM Programacao Where Data >= '",
+        "' and Data <= '"
+      ],
+      "evidence_lines": [
+        {
+          "line": 7650,
+          "text": "loc_0049148B: var_148 = \"Programação Diária\""
+        },
+        {
+          "line": 7652,
+          "text": "loc_004914AE: var_138 = \"Confirma Atualização da Programação ?\""
+        },
+        {
+          "line": 7666,
+          "text": "loc_004915BA: Set var_30 = Me"
+        },
+        {
+          "line": 7675,
+          "text": "loc_0049165D: Set var_38 = var_38"
+        },
+        {
+          "line": 7677,
+          "text": "loc_004916A2: Set var_3C = Me"
+        },
+        {
+          "line": 7689,
+          "text": "loc_0049173D: var_148 = \"DELETE FROM Programacao Where Data >= '\""
+        },
+        {
+          "line": 7691,
+          "text": "loc_00491751: var_158 = \"' and Data <= '\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004B889D",
+      "procedure": "tmrHora_Timer() '4B7C50",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 13709,
+      "evidence_end_line": 13928,
+      "sql_literal_fragments": [
+        "UPDATE Rodada_Config SET Dt_ProxTurno ="
+      ],
+      "all_string_literals": [
+        "Rodada Nº",
+        "- PAUSADA por",
+        "Dt",
+        "UPDATE Rodada_Config SET Dt_ProxTurno ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 13709,
+          "text": "loc_004B7CD6: Set var_44 = var_44"
+        },
+        {
+          "line": 13750,
+          "text": "loc_004B7F1C: Set var_44 = var_44"
+        },
+        {
+          "line": 13752,
+          "text": "loc_004B7F28: var_B4 = \"Rodada Nº\""
+        },
+        {
+          "line": 13756,
+          "text": "loc_004B7F72: var_C4 = \"- PAUSADA por\""
+        },
+        {
+          "line": 13769,
+          "text": "loc_004B807C: Set var_44 = Me"
+        },
+        {
+          "line": 13788,
+          "text": "loc_004B817F: Set var_24 = __vbaCastObj(var_44, 00419CBCh, edx+68h, 0041D0D8h, 0000013Ch, edx+68h, FFFFFFFFh, var_44)"
+        },
+        {
+          "line": 13848,
+          "text": "loc_004B8417: var_A4 = \"Dt\""
+        },
+        {
+          "line": 13927,
+          "text": "loc_004B8887: var_40 = \"UPDATE Rodada_Config SET Dt_ProxTurno =\" & Proc_004AE990(__vbaVarZero, &H4007, var_9C)"
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004B94CE",
+      "procedure": "tmrIniSorteio_Timer() '4B8C80",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 14218,
+      "evidence_end_line": 14353,
+      "sql_literal_fragments": [
+        "UPDATE Rodadas SET Fl_Interrompida = -1 WHERE ID_Rodada ="
+      ],
+      "all_string_literals": [
+        "MZ�",
+        "Qt",
+        "O sorteio previsto para",
+        "hh:mm:ss",
+        "não foi realizado.",
+        "UPDATE Rodadas SET Fl_Interrompida = -1 WHERE ID_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 14218,
+          "text": "loc_004B8D06: Set var_48 = var_48"
+        },
+        {
+          "line": 14273,
+          "text": "loc_004B901A: var_60 = DateAdd(4294972, 0, \"MZ�\")"
+        },
+        {
+          "line": 14277,
+          "text": "loc_004B904A: Set var_48 = Proc_004A8C20(__vbaDateVar(var_60, &H4007), var_60, var_60)"
+        },
+        {
+          "line": 14287,
+          "text": "loc_004B90B3: var_A8 = \"Qt\""
+        },
+        {
+          "line": 14315,
+          "text": "loc_004B926F: Set var_48 = Me"
+        },
+        {
+          "line": 14317,
+          "text": "loc_004B927B: var_C8 = \"O sorteio previsto para\""
+        },
+        {
+          "line": 14319,
+          "text": "loc_004B928F: var_B8 = \"hh:mm:ss\""
+        },
+        {
+          "line": 14323,
+          "text": "loc_004B92DE: var_D8 = \"não foi realizado.\""
+        },
+        {
+          "line": 14325,
+          "text": "loc_004B9316: var_90 = &H4002 & \"não foi realizado.\" & \"não foi realizado.\""
+        },
+        {
+          "line": 14334,
+          "text": "loc_004B93C3: Set var_48 = Me"
+        },
+        {
+          "line": 14352,
+          "text": "loc_004B949B: call __vbaStrI4(ecx+70h, \"UPDATE Rodadas SET Fl_Interrompida = -1 WHERE ID_Rodada =\", 10, FFFFFFFFh, var_48)"
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004BF26A",
+      "procedure": "Proc_15_22_4BE0F0",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 17969,
+      "evidence_end_line": 18219,
+      "sql_literal_fragments": [
+        "Select Cd_Jogador, Qt_Cartela From PreReserva Where Dt_Sorteio =",
+        "Order By Chave",
+        "From PreVenda Where Cd_Prevenda = 0"
+      ],
+      "all_string_literals": [
+        "Select Cd_Jogador, Qt_Cartela From PreReserva Where Dt_Sorteio =",
+        "Order By Chave",
+        "Cd_Jogador",
+        "Qt_Cartela",
+        "From PreVenda Where Cd_Prevenda = 0"
+      ],
+      "evidence_lines": [
+        {
+          "line": 17969,
+          "text": "loc_004BE15B: Set var_24 = __vbaNew(0041A6ECh, 00000001h, edi, esi, ebx)"
+        },
+        {
+          "line": 17971,
+          "text": "loc_004BE173: Set var_100 = var_24"
+        },
+        {
+          "line": 18010,
+          "text": "loc_004BE409: var_30 = \"Select Cd_Jogador, Qt_Cartela From PreReserva Where Dt_Sorteio =\" & var_28 & \"Order By Chave\""
+        },
+        {
+          "line": 18050,
+          "text": "loc_004BE6C2: var_8C = \"Cd_Jogador\""
+        },
+        {
+          "line": 18071,
+          "text": "loc_004BE813: var_9C = \"Qt_Cartela\""
+        },
+        {
+          "line": 18123,
+          "text": "loc_004BEBD4: var_8C = \"From PreVenda Where Cd_Prevenda = 0\""
+        },
+        {
+          "line": 18125,
+          "text": "loc_004BEBF7: var_60 = 9 & \"From PreVenda Where Cd_Prevenda"
+        },
+        {
+          "line": 18164,
+          "text": "loc_004BEEC0: var_8C = \"Cd_Jogador\""
+        },
+        {
+          "line": 18184,
+          "text": "loc_004BF011: var_9C = \"Qt_Cartela\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004C2E63",
+      "procedure": "Proc_15_27_4C1B80",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 18943,
+      "evidence_end_line": 19204,
+      "sql_literal_fragments": [
+        "From Rodadas Where ID_Rodada =",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Where Id_Rodada ="
+      ],
+      "all_string_literals": [
+        "From Rodadas Where ID_Rodada =",
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "MZ�",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Vl_Bingo =",
+        "Vl_Acumulado =",
+        "Vl_IR =",
+        "Vl_Meta =",
+        "Vl_Clube =",
+        "Vl_ReceitaBruta =",
+        "Where Id_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 18943,
+          "text": "loc_004C1BEB: Set var_3C = __vbaNew(0041A6ECh, 00000001h, edi, esi, ebx)"
+        },
+        {
+          "line": 18945,
+          "text": "loc_004C1C03: Set var_170 = var_3C"
+        },
+        {
+          "line": 18984,
+          "text": "loc_004C1EA1: var_114 = \"From Rodadas Where ID_Rodada =\""
+        },
+        {
+          "line": 19014,
+          "text": "loc_004C2125: Set var_170 = 0"
+        },
+        {
+          "line": 19038,
+          "text": "loc_004C2251: var_114 = \"Vl_ArrecRodada\""
+        },
+        {
+          "line": 19063,
+          "text": "loc_004C23E7: var_114 = \"Vl_Acumulado\""
+        },
+        {
+          "line": 19097,
+          "text": "loc_004C25C1: Set var_3C = __vbaCastObj(00000000h, 00419CBCh, var_3C, 00419CCCh, 00000080h, var_3C)"
+        },
+        {
+          "line": 19100,
+          "text": "loc_004C25D5: var_34 = \"MZ�\""
+        },
+        {
+          "line": 19107,
+          "text": "loc_004C261B: var_70 = \"MZ�\""
+        },
+        {
+          "line": 19113,
+          "text": "loc_004C265D: var_AC = \"MZ�\""
+        },
+        {
+          "line": 19114,
+          "text": "loc_004C2667: var_A8 = \"MZ�\""
+        },
+        {
+          "line": 19120,
+          "text": "loc_004C26AF: var_94 = \"MZ�\""
+        },
+        {
+          "line": 19121,
+          "text": "loc_004C26B9: var_90 = \"MZ�\""
+        },
+        {
+          "line": 19128,
+          "text": "loc_004C2702: var_60 = \"MZ�\""
+        },
+        {
+          "line": 19135,
+          "text": "loc_004C274B: var_50 = \"MZ�\""
+        },
+        {
+          "line": 19142,
+          "text": "loc_004C2794: var_2C = \"MZ�\""
+        },
+        {
+          "line": 19149,
+          "text": "loc_004C27DD: var_24 = \"MZ�\""
+        },
+        {
+          "line": 19159,
+          "text": "loc_004C286B: call __vbaStrCy(var_4C, var_9C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\")"
+        },
+        {
+          "line": 19160,
+          "text": "loc_004C288E: var_BC = Replace(__vbaStrCy(var_4C, var_9C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\"), %StkVar2, %StkVar3, %StkVar4, %StkVar5, %StkVar6)"
+        },
+        {
+          "line": 19163,
+          "text": "loc_004C2903: var_BC = 5095572 & \"Vl_Bingo =\""
+        },
+        {
+          "line": 19168,
+          "text": "loc_004C29C1: var_BC = 5095572 & \"Vl_Acumulado =\""
+        },
+        {
+          "line": 19173,
+          "text": "loc_004C2A84: var_BC = 4DC094h & \"Vl_IR =\""
+        },
+        {
+          "line": 19178,
+          "text": "loc_004C2B48: var_BC = 5095572 & \"Vl_Meta =\""
+        },
+        {
+          "line": 19183,
+          "text": "loc_004C2C09: var_BC = 5095572 & \"Vl_Clube =\""
+        },
+        {
+          "line": 19188,
+          "text": "loc_004C2CC6: var_BC = 4DC094h & \"Vl_ReceitaBruta =\""
+        },
+        {
+          "line": 19193,
+          "text": "loc_004C2D8A: var_B8 = 5095572 & \"Where Id_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004C44A9",
+      "procedure": "Proc_15_28_4C31C0",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 19264,
+      "evidence_end_line": 19525,
+      "sql_literal_fragments": [
+        "From Rodadas Where ID_Rodada =",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Where Id_Rodada ="
+      ],
+      "all_string_literals": [
+        "From Rodadas Where ID_Rodada =",
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "MZ�",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Vl_Bingo =",
+        "Vl_Acumulado =",
+        "Vl_IR =",
+        "Vl_Meta =",
+        "Vl_Clube =",
+        "Vl_ReceitaBruta =",
+        "Where Id_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 19264,
+          "text": "loc_004C322B: Set var_3C = __vbaNew(0041A6ECh, 00000001h, edi, esi, ebx)"
+        },
+        {
+          "line": 19266,
+          "text": "loc_004C3243: Set var_170 = var_3C"
+        },
+        {
+          "line": 19305,
+          "text": "loc_004C34E1: var_114 = \"From Rodadas Where ID_Rodada =\""
+        },
+        {
+          "line": 19335,
+          "text": "loc_004C3765: Set var_170 = 0"
+        },
+        {
+          "line": 19359,
+          "text": "loc_004C3891: var_114 = \"Vl_ArrecRodada\""
+        },
+        {
+          "line": 19384,
+          "text": "loc_004C3A27: var_114 = \"Vl_Acumulado\""
+        },
+        {
+          "line": 19418,
+          "text": "loc_004C3C01: Set var_3C = __vbaCastObj(00000000h, 00419CBCh, var_3C, 00419CCCh, 00000080h, var_3C)"
+        },
+        {
+          "line": 19420,
+          "text": "loc_004C3C0E: var_74 = \"MZ�\""
+        },
+        {
+          "line": 19421,
+          "text": "loc_004C3C15: var_70 = \"MZ�\""
+        },
+        {
+          "line": 19427,
+          "text": "loc_004C3C57: var_AC = \"MZ�\""
+        },
+        {
+          "line": 19428,
+          "text": "loc_004C3C61: var_A8 = \"MZ�\""
+        },
+        {
+          "line": 19435,
+          "text": "loc_004C3CB0: var_34 = \"MZ�\""
+        },
+        {
+          "line": 19441,
+          "text": "loc_004C3CF5: var_94 = \"MZ�\""
+        },
+        {
+          "line": 19442,
+          "text": "loc_004C3CFF: var_90 = \"MZ�\""
+        },
+        {
+          "line": 19449,
+          "text": "loc_004C3D4E: var_60 = \"MZ�\""
+        },
+        {
+          "line": 19455,
+          "text": "loc_004C3D90: var_54 = \"MZ�\""
+        },
+        {
+          "line": 19456,
+          "text": "loc_004C3D97: var_50 = \"MZ�\""
+        },
+        {
+          "line": 19463,
+          "text": "loc_004C3DE0: var_2C = \"MZ�\""
+        },
+        {
+          "line": 19469,
+          "text": "loc_004C3E22: var_28 = \"MZ�\""
+        },
+        {
+          "line": 19470,
+          "text": "loc_004C3E29: var_24 = \"MZ�\""
+        },
+        {
+          "line": 19480,
+          "text": "loc_004C3EB7: call __vbaStrCy(var_4C, var_9C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\")"
+        },
+        {
+          "line": 19481,
+          "text": "loc_004C3EDA: var_BC = Replace(__vbaStrCy(var_4C, var_9C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\"), %StkVar2, %StkVar3, %StkVar4, %StkVar5, %StkVar6)"
+        },
+        {
+          "line": 19484,
+          "text": "loc_004C3F4F: var_BC = 5095572 & \"Vl_Bingo =\""
+        },
+        {
+          "line": 19489,
+          "text": "loc_004C400D: var_BC = 5095572 & \"Vl_Acumulado =\""
+        },
+        {
+          "line": 19494,
+          "text": "loc_004C40D0: var_BC = 4DC094h & \"Vl_IR =\""
+        },
+        {
+          "line": 19499,
+          "text": "loc_004C4194: var_BC = 5095572 & \"Vl_Meta =\""
+        },
+        {
+          "line": 19504,
+          "text": "loc_004C4255: var_BC = 5095572 & \"Vl_Clube =\""
+        },
+        {
+          "line": 19509,
+          "text": "loc_004C4312: var_BC = 4DC094h & \"Vl_ReceitaBruta =\""
+        },
+        {
+          "line": 19514,
+          "text": "loc_004C43D0: var_B8 = 5095572 & \"Where Id_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004C5AE9",
+      "procedure": "Proc_15_29_4C4800",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 19585,
+      "evidence_end_line": 19846,
+      "sql_literal_fragments": [
+        "From Rodadas Where ID_Rodada =",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Where Id_Rodada ="
+      ],
+      "all_string_literals": [
+        "From Rodadas Where ID_Rodada =",
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "MZ�",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Vl_Bingo =",
+        "Vl_Acumulado =",
+        "Vl_IR =",
+        "Vl_Meta =",
+        "Vl_Clube =",
+        "Vl_ReceitaBruta =",
+        "Where Id_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 19585,
+          "text": "loc_004C486B: Set var_3C = __vbaNew(0041A6ECh, 00000001h, edi, esi, ebx)"
+        },
+        {
+          "line": 19587,
+          "text": "loc_004C4883: Set var_170 = var_3C"
+        },
+        {
+          "line": 19626,
+          "text": "loc_004C4B21: var_114 = \"From Rodadas Where ID_Rodada =\""
+        },
+        {
+          "line": 19656,
+          "text": "loc_004C4DA5: Set var_170 = 0"
+        },
+        {
+          "line": 19680,
+          "text": "loc_004C4ED1: var_114 = \"Vl_ArrecRodada\""
+        },
+        {
+          "line": 19705,
+          "text": "loc_004C5067: var_114 = \"Vl_Acumulado\""
+        },
+        {
+          "line": 19739,
+          "text": "loc_004C5241: Set var_3C = __vbaCastObj(00000000h, 00419CBCh, var_3C, 00419CCCh, 00000080h, var_3C)"
+        },
+        {
+          "line": 19748,
+          "text": "loc_004C5297: var_AC = \"MZ�\""
+        },
+        {
+          "line": 19749,
+          "text": "loc_004C52A1: var_A8 = \"MZ�\""
+        },
+        {
+          "line": 19756,
+          "text": "loc_004C52F0: var_34 = \"MZ�\""
+        },
+        {
+          "line": 19762,
+          "text": "loc_004C5335: var_94 = \"MZ�\""
+        },
+        {
+          "line": 19763,
+          "text": "loc_004C533F: var_90 = \"MZ�\""
+        },
+        {
+          "line": 19770,
+          "text": "loc_004C538E: var_60 = \"MZ�\""
+        },
+        {
+          "line": 19776,
+          "text": "loc_004C53D0: var_54 = \"MZ�\""
+        },
+        {
+          "line": 19777,
+          "text": "loc_004C53D7: var_50 = \"MZ�\""
+        },
+        {
+          "line": 19784,
+          "text": "loc_004C5420: var_2C = \"MZ�\""
+        },
+        {
+          "line": 19790,
+          "text": "loc_004C5462: var_28 = \"MZ�\""
+        },
+        {
+          "line": 19791,
+          "text": "loc_004C5469: var_24 = \"MZ�\""
+        },
+        {
+          "line": 19801,
+          "text": "loc_004C54F7: call __vbaStrCy(var_4C, var_9C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\")"
+        },
+        {
+          "line": 19802,
+          "text": "loc_004C551A: var_BC = Replace(__vbaStrCy(var_4C, var_9C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\"), %StkVar2, %StkVar3, %StkVar4, %StkVar5, %StkVar6)"
+        },
+        {
+          "line": 19805,
+          "text": "loc_004C558F: var_BC = 5095572 & \"Vl_Bingo =\""
+        },
+        {
+          "line": 19810,
+          "text": "loc_004C564D: var_BC = 5095572 & \"Vl_Acumulado =\""
+        },
+        {
+          "line": 19815,
+          "text": "loc_004C5710: var_BC = 4DC094h & \"Vl_IR =\""
+        },
+        {
+          "line": 19820,
+          "text": "loc_004C57D4: var_BC = 5095572 & \"Vl_Meta =\""
+        },
+        {
+          "line": 19825,
+          "text": "loc_004C5895: var_BC = 5095572 & \"Vl_Clube =\""
+        },
+        {
+          "line": 19830,
+          "text": "loc_004C5952: var_BC = 4DC094h & \"Vl_ReceitaBruta =\""
+        },
+        {
+          "line": 19835,
+          "text": "loc_004C5A10: var_B8 = 5095572 & \"Where Id_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004C7123",
+      "procedure": "Proc_15_30_4C5E40",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 19906,
+      "evidence_end_line": 20167,
+      "sql_literal_fragments": [
+        "From Rodadas Where ID_Rodada =",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Where Id_Rodada ="
+      ],
+      "all_string_literals": [
+        "From Rodadas Where ID_Rodada =",
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "MZ�",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Vl_Bingo =",
+        "Vl_Acumulado =",
+        "Vl_IR =",
+        "Vl_Meta =",
+        "Vl_Clube =",
+        "Vl_ReceitaBruta =",
+        "Where Id_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 19906,
+          "text": "loc_004C5EAB: Set var_3C = __vbaNew(0041A6ECh, 00000001h, edi, esi, ebx)"
+        },
+        {
+          "line": 19908,
+          "text": "loc_004C5EC3: Set var_170 = var_3C"
+        },
+        {
+          "line": 19947,
+          "text": "loc_004C6161: var_114 = \"From Rodadas Where ID_Rodada =\""
+        },
+        {
+          "line": 19977,
+          "text": "loc_004C63E5: Set var_170 = 0"
+        },
+        {
+          "line": 20001,
+          "text": "loc_004C6511: var_114 = \"Vl_ArrecRodada\""
+        },
+        {
+          "line": 20026,
+          "text": "loc_004C66A7: var_114 = \"Vl_Acumulado\""
+        },
+        {
+          "line": 20060,
+          "text": "loc_004C6881: Set var_3C = __vbaCastObj(00000000h, 00419CBCh, var_3C, 00419CCCh, 00000080h, var_3C)"
+        },
+        {
+          "line": 20076,
+          "text": "loc_004C691D: var_AC = \"MZ�\""
+        },
+        {
+          "line": 20077,
+          "text": "loc_004C6927: var_A8 = \"MZ�\""
+        },
+        {
+          "line": 20091,
+          "text": "loc_004C69C2: var_60 = \"MZ�\""
+        },
+        {
+          "line": 20098,
+          "text": "loc_004C6A0B: var_50 = \"MZ�\""
+        },
+        {
+          "line": 20105,
+          "text": "loc_004C6A54: var_2C = \"MZ�\""
+        },
+        {
+          "line": 20112,
+          "text": "loc_004C6A9D: var_24 = \"MZ�\""
+        },
+        {
+          "line": 20122,
+          "text": "loc_004C6B2B: call __vbaStrCy(var_4C, var_9C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\")"
+        },
+        {
+          "line": 20123,
+          "text": "loc_004C6B4E: var_BC = Replace(__vbaStrCy(var_4C, var_9C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\"), %StkVar2, %StkVar3, %StkVar4, %StkVar5, %StkVar6)"
+        },
+        {
+          "line": 20126,
+          "text": "loc_004C6BC3: var_BC = 5095572 & \"Vl_Bingo =\""
+        },
+        {
+          "line": 20131,
+          "text": "loc_004C6C81: var_BC = 5095572 & \"Vl_Acumulado =\""
+        },
+        {
+          "line": 20136,
+          "text": "loc_004C6D44: var_BC = 4DC094h & \"Vl_IR =\""
+        },
+        {
+          "line": 20141,
+          "text": "loc_004C6E08: var_BC = 5095572 & \"Vl_Meta =\""
+        },
+        {
+          "line": 20146,
+          "text": "loc_004C6EC9: var_BC = 5095572 & \"Vl_Clube =\""
+        },
+        {
+          "line": 20151,
+          "text": "loc_004C6F86: var_BC = 4DC094h & \"Vl_ReceitaBruta =\""
+        },
+        {
+          "line": 20156,
+          "text": "loc_004C704A: var_B8 = 5095572 & \"Where Id_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004C88BA",
+      "procedure": "Proc_15_31_4C7480",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 20227,
+      "evidence_end_line": 20542,
+      "sql_literal_fragments": [
+        "(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =",
+        "From Rodada_Config",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Where Id_Rodada ="
+      ],
+      "all_string_literals": [
+        "(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =",
+        ") as Vl_ArrecRodada",
+        "From Rodada_Config",
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "Vl_Linha",
+        "Vl_Bingo",
+        "MZ�",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Vl_Bingo =",
+        "Vl_Acumulado =",
+        "Where Id_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 20227,
+          "text": "loc_004C74EB: Set var_34 = __vbaNew(0041A6ECh, 00000001h, edi, esi, ebx)"
+        },
+        {
+          "line": 20229,
+          "text": "loc_004C7503: Set var_160 = var_34"
+        },
+        {
+          "line": 20268,
+          "text": "loc_004C77A1: var_104 = \"(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =\""
+        },
+        {
+          "line": 20272,
+          "text": "loc_004C77CB: var_124 = \") as Vl_ArrecRodada\""
+        },
+        {
+          "line": 20274,
+          "text": "loc_004C782C: var_A8 = CStr(var_CC & \") as Vl_ArrecRodada\" & \") as Vl_ArrecRodada\" & \") as Vl_ArrecRodada\")"
+        },
+        {
+          "line": 20286,
+          "text": "loc_004C7914: var_104 = \"From Rodada_Config\""
+        },
+        {
+          "line": 20288,
+          "text": "loc_004C794B: var_A8 = CStr(var_CC & \"From Rodada_Config\")"
+        },
+        {
+          "line": 20315,
+          "text": "loc_004C7B66: Set var_160 = 0"
+        },
+        {
+          "line": 20341,
+          "text": "loc_004C7C92: var_104 = \"Vl_ArrecRodada\""
+        },
+        {
+          "line": 20365,
+          "text": "loc_004C7E28: var_104 = \"Vl_Acumulado\""
+        },
+        {
+          "line": 20390,
+          "text": "loc_004C7FBE: var_104 = \"Vl_Linha\""
+        },
+        {
+          "line": 20415,
+          "text": "loc_004C815A: var_104 = \"Vl_Bingo\""
+        },
+        {
+          "line": 20458,
+          "text": "loc_004C8371: var_94 = \"MZ�\""
+        },
+        {
+          "line": 20459,
+          "text": "loc_004C837B: var_90 = \"MZ�\""
+        },
+        {
+          "line": 20465,
+          "text": "loc_004C83C3: var_7C = \"MZ�\""
+        },
+        {
+          "line": 20466,
+          "text": "loc_004C83CA: var_78 = \"MZ�\""
+        },
+        {
+          "line": 20473,
+          "text": "loc_004C840D: var_58 = \"MZ�\""
+        },
+        {
+          "line": 20480,
+          "text": "loc_004C8453: var_48 = \"MZ�\""
+        },
+        {
+          "line": 20494,
+          "text": "loc_004C84D1: var_2C = \"MZ�\""
+        },
+        {
+          "line": 20507,
+          "text": "loc_004C854F: var_24 = \"MZ�\""
+        },
+        {
+          "line": 20517,
+          "text": "loc_004C85CE: call __vbaStrCy(var_44, var_15C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\")"
+        },
+        {
+          "line": 20518,
+          "text": "loc_004C85F1: var_AC = Replace(__vbaStrCy(var_44, var_15C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\"), %StkVar2, %StkVar3, %StkVar4, %StkVar5, %StkVar6)"
+        },
+        {
+          "line": 20521,
+          "text": "loc_004C8666: var_AC = 5095572 & \"Vl_Bingo =\""
+        },
+        {
+          "line": 20526,
+          "text": "loc_004C8723: var_AC = 4DC094h & \"Vl_Acumulado =\""
+        },
+        {
+          "line": 20531,
+          "text": "loc_004C87E1: var_A8 = 5095572 & \"Where Id_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004CA04A",
+      "procedure": "Proc_15_32_4C8C10",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 20602,
+      "evidence_end_line": 20917,
+      "sql_literal_fragments": [
+        "(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =",
+        "From Rodada_Config",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Where Id_Rodada ="
+      ],
+      "all_string_literals": [
+        "(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =",
+        ") as Vl_ArrecRodada",
+        "From Rodada_Config",
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "Vl_Linha",
+        "Vl_Bingo",
+        "MZ�",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Vl_Bingo =",
+        "Vl_Acumulado =",
+        "Where Id_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 20602,
+          "text": "loc_004C8C7B: Set var_34 = __vbaNew(0041A6ECh, 00000001h, edi, esi, ebx)"
+        },
+        {
+          "line": 20604,
+          "text": "loc_004C8C93: Set var_160 = var_34"
+        },
+        {
+          "line": 20643,
+          "text": "loc_004C8F31: var_104 = \"(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =\""
+        },
+        {
+          "line": 20647,
+          "text": "loc_004C8F5B: var_124 = \") as Vl_ArrecRodada\""
+        },
+        {
+          "line": 20649,
+          "text": "loc_004C8FBC: var_A8 = CStr(var_CC & \") as Vl_ArrecRodada\" & \") as Vl_ArrecRodada\" & \") as Vl_ArrecRodada\")"
+        },
+        {
+          "line": 20661,
+          "text": "loc_004C90A4: var_104 = \"From Rodada_Config\""
+        },
+        {
+          "line": 20663,
+          "text": "loc_004C90DB: var_A8 = CStr(var_CC & \"From Rodada_Config\")"
+        },
+        {
+          "line": 20690,
+          "text": "loc_004C92F6: Set var_160 = 0"
+        },
+        {
+          "line": 20716,
+          "text": "loc_004C9422: var_104 = \"Vl_ArrecRodada\""
+        },
+        {
+          "line": 20740,
+          "text": "loc_004C95B8: var_104 = \"Vl_Acumulado\""
+        },
+        {
+          "line": 20765,
+          "text": "loc_004C974E: var_104 = \"Vl_Linha\""
+        },
+        {
+          "line": 20790,
+          "text": "loc_004C98EA: var_104 = \"Vl_Bingo\""
+        },
+        {
+          "line": 20833,
+          "text": "loc_004C9B01: var_94 = \"MZ�\""
+        },
+        {
+          "line": 20834,
+          "text": "loc_004C9B0B: var_90 = \"MZ�\""
+        },
+        {
+          "line": 20848,
+          "text": "loc_004C9B9D: var_58 = \"MZ�\""
+        },
+        {
+          "line": 20854,
+          "text": "loc_004C9BDC: var_4C = \"MZ�\""
+        },
+        {
+          "line": 20855,
+          "text": "loc_004C9BE3: var_48 = \"MZ�\""
+        },
+        {
+          "line": 20869,
+          "text": "loc_004C9C61: var_2C = \"MZ�\""
+        },
+        {
+          "line": 20881,
+          "text": "loc_004C9CD8: var_28 = \"MZ�\""
+        },
+        {
+          "line": 20882,
+          "text": "loc_004C9CDF: var_24 = \"MZ�\""
+        },
+        {
+          "line": 20892,
+          "text": "loc_004C9D5E: call __vbaStrCy(var_44, var_15C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\")"
+        },
+        {
+          "line": 20893,
+          "text": "loc_004C9D81: var_AC = Replace(__vbaStrCy(var_44, var_15C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\"), %StkVar2, %StkVar3, %StkVar4, %StkVar5, %StkVar6)"
+        },
+        {
+          "line": 20896,
+          "text": "loc_004C9DF6: var_AC = 5095572 & \"Vl_Bingo =\""
+        },
+        {
+          "line": 20901,
+          "text": "loc_004C9EB3: var_AC = 4DC094h & \"Vl_Acumulado =\""
+        },
+        {
+          "line": 20906,
+          "text": "loc_004C9F71: var_A8 = 5095572 & \"Where Id_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004CB7DA",
+      "procedure": "Proc_15_33_4CA3A0",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 20977,
+      "evidence_end_line": 21292,
+      "sql_literal_fragments": [
+        "(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =",
+        "From Rodada_Config",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Where Id_Rodada ="
+      ],
+      "all_string_literals": [
+        "(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =",
+        ") as Vl_ArrecRodada",
+        "From Rodada_Config",
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "Vl_Linha",
+        "Vl_Bingo",
+        "MZ�",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Vl_Bingo =",
+        "Vl_Acumulado =",
+        "Where Id_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 20977,
+          "text": "loc_004CA40B: Set var_34 = __vbaNew(0041A6ECh, 00000001h, edi, esi, ebx)"
+        },
+        {
+          "line": 20979,
+          "text": "loc_004CA423: Set var_160 = var_34"
+        },
+        {
+          "line": 21018,
+          "text": "loc_004CA6C1: var_104 = \"(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =\""
+        },
+        {
+          "line": 21022,
+          "text": "loc_004CA6EB: var_124 = \") as Vl_ArrecRodada\""
+        },
+        {
+          "line": 21024,
+          "text": "loc_004CA74C: var_A8 = CStr(var_CC & \") as Vl_ArrecRodada\" & \") as Vl_ArrecRodada\" & \") as Vl_ArrecRodada\")"
+        },
+        {
+          "line": 21036,
+          "text": "loc_004CA834: var_104 = \"From Rodada_Config\""
+        },
+        {
+          "line": 21038,
+          "text": "loc_004CA86B: var_A8 = CStr(var_CC & \"From Rodada_Config\")"
+        },
+        {
+          "line": 21065,
+          "text": "loc_004CAA86: Set var_160 = 0"
+        },
+        {
+          "line": 21091,
+          "text": "loc_004CABB2: var_104 = \"Vl_ArrecRodada\""
+        },
+        {
+          "line": 21115,
+          "text": "loc_004CAD48: var_104 = \"Vl_Acumulado\""
+        },
+        {
+          "line": 21140,
+          "text": "loc_004CAEDE: var_104 = \"Vl_Linha\""
+        },
+        {
+          "line": 21165,
+          "text": "loc_004CB07A: var_104 = \"Vl_Bingo\""
+        },
+        {
+          "line": 21208,
+          "text": "loc_004CB291: var_94 = \"MZ�\""
+        },
+        {
+          "line": 21209,
+          "text": "loc_004CB29B: var_90 = \"MZ�\""
+        },
+        {
+          "line": 21223,
+          "text": "loc_004CB32D: var_58 = \"MZ�\""
+        },
+        {
+          "line": 21229,
+          "text": "loc_004CB36C: var_4C = \"MZ�\""
+        },
+        {
+          "line": 21230,
+          "text": "loc_004CB373: var_48 = \"MZ�\""
+        },
+        {
+          "line": 21244,
+          "text": "loc_004CB3F1: var_2C = \"MZ�\""
+        },
+        {
+          "line": 21256,
+          "text": "loc_004CB468: var_28 = \"MZ�\""
+        },
+        {
+          "line": 21257,
+          "text": "loc_004CB46F: var_24 = \"MZ�\""
+        },
+        {
+          "line": 21267,
+          "text": "loc_004CB4EE: call __vbaStrCy(var_44, var_15C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\")"
+        },
+        {
+          "line": 21268,
+          "text": "loc_004CB511: var_AC = Replace(__vbaStrCy(var_44, var_15C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\"), %StkVar2, %StkVar3, %StkVar4, %StkVar5, %StkVar6)"
+        },
+        {
+          "line": 21271,
+          "text": "loc_004CB586: var_AC = 5095572 & \"Vl_Bingo =\""
+        },
+        {
+          "line": 21276,
+          "text": "loc_004CB643: var_AC = 4DC094h & \"Vl_Acumulado =\""
+        },
+        {
+          "line": 21281,
+          "text": "loc_004CB701: var_A8 = 5095572 & \"Where Id_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004CCF6A",
+      "procedure": "Proc_15_34_4CBB30",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 21352,
+      "evidence_end_line": 21667,
+      "sql_literal_fragments": [
+        "(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =",
+        "From Rodada_Config",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Where Id_Rodada ="
+      ],
+      "all_string_literals": [
+        "(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =",
+        ") as Vl_ArrecRodada",
+        "From Rodada_Config",
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "Vl_Linha",
+        "Vl_Bingo",
+        "MZ�",
+        "UPDATE Rodadas SET Vl_Linha =",
+        "Vl_Bingo =",
+        "Vl_Acumulado =",
+        "Where Id_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 21352,
+          "text": "loc_004CBB9B: Set var_34 = __vbaNew(0041A6ECh, 00000001h, edi, esi, ebx)"
+        },
+        {
+          "line": 21354,
+          "text": "loc_004CBBB3: Set var_160 = var_34"
+        },
+        {
+          "line": 21393,
+          "text": "loc_004CBE51: var_104 = \"(Select Qt_Cartelas * Vl_Cartela From Rodadas Where ID_Rodada =\""
+        },
+        {
+          "line": 21397,
+          "text": "loc_004CBE7B: var_124 = \") as Vl_ArrecRodada\""
+        },
+        {
+          "line": 21399,
+          "text": "loc_004CBEDC: var_A8 = CStr(var_CC & \") as Vl_ArrecRodada\" & \") as Vl_ArrecRodada\" & \") as Vl_ArrecRodada\")"
+        },
+        {
+          "line": 21411,
+          "text": "loc_004CBFC4: var_104 = \"From Rodada_Config\""
+        },
+        {
+          "line": 21413,
+          "text": "loc_004CBFFB: var_A8 = CStr(var_CC & \"From Rodada_Config\")"
+        },
+        {
+          "line": 21440,
+          "text": "loc_004CC216: Set var_160 = 0"
+        },
+        {
+          "line": 21466,
+          "text": "loc_004CC342: var_104 = \"Vl_ArrecRodada\""
+        },
+        {
+          "line": 21490,
+          "text": "loc_004CC4D8: var_104 = \"Vl_Acumulado\""
+        },
+        {
+          "line": 21515,
+          "text": "loc_004CC66E: var_104 = \"Vl_Linha\""
+        },
+        {
+          "line": 21540,
+          "text": "loc_004CC80A: var_104 = \"Vl_Bingo\""
+        },
+        {
+          "line": 21583,
+          "text": "loc_004CCA21: var_94 = \"MZ�\""
+        },
+        {
+          "line": 21584,
+          "text": "loc_004CCA2B: var_90 = \"MZ�\""
+        },
+        {
+          "line": 21598,
+          "text": "loc_004CCABD: var_58 = \"MZ�\""
+        },
+        {
+          "line": 21605,
+          "text": "loc_004CCB03: var_48 = \"MZ�\""
+        },
+        {
+          "line": 21619,
+          "text": "loc_004CCB81: var_2C = \"MZ�\""
+        },
+        {
+          "line": 21632,
+          "text": "loc_004CCBFF: var_24 = \"MZ�\""
+        },
+        {
+          "line": 21642,
+          "text": "loc_004CCC7E: call __vbaStrCy(var_44, var_15C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\")"
+        },
+        {
+          "line": 21643,
+          "text": "loc_004CCCA1: var_AC = Replace(__vbaStrCy(var_44, var_15C, 004193C8h, 004193D0h, 00000001h, FFFFFFFFh, 00000000h, \"UPDATE Rodadas SET Vl_Linha =\"), %StkVar2, %StkVar3, %StkVar4, %StkVar5, %StkVar6)"
+        },
+        {
+          "line": 21646,
+          "text": "loc_004CCD16: var_AC = 5095572 & \"Vl_Bingo =\""
+        },
+        {
+          "line": 21651,
+          "text": "loc_004CCDD3: var_AC = 4DC094h & \"Vl_Acumulado =\""
+        },
+        {
+          "line": 21656,
+          "text": "loc_004CCE91: var_A8 = 5095572 & \"Where Id_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004CD6B6",
+      "procedure": "Proc_15_35_4CD2C0",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 21746,
+      "evidence_end_line": 21780,
+      "sql_literal_fragments": [
+        "INSERT INTO Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem)",
+        "SELECT",
+        "From Rodada_Jogadas",
+        "Where ID_Rodada = 0 and Not Cd_Jogada in (Select Cd_Jogada From Rodada_Jogadas Where ID_Rodada ="
+      ],
+      "all_string_literals": [
+        "INSERT INTO Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem)",
+        "SELECT",
+        "Venda de Bilhetes Finalizada !!!",
+        ", Cd_Jogada, Ordem",
+        "From Rodada_Jogadas",
+        "Where ID_Rodada = 0 and Not Cd_Jogada in (Select Cd_Jogada From Rodada_Jogadas Where ID_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 21746,
+          "text": "loc_004CD42B: Set var_30 = var_30"
+        },
+        {
+          "line": 21756,
+          "text": "loc_004CD4EC: Set var_30 = var_30"
+        },
+        {
+          "line": 21759,
+          "text": "loc_004CD513: ecx = \"INSERT INTO Rodada_Jogadas (ID_Rodada, Cd_Jogada, Ordem)\""
+        },
+        {
+          "line": 21761,
+          "text": "loc_004CD536: var_24 = 4DC094h & \"SELECT\""
+        },
+        {
+          "line": 21762,
+          "text": "loc_004CD544: call __vbaStrI4(ecx+70h, var_24, &H4DCB20, 00419F6Ch, 00000054h, &H4DCB20, \"Venda de Bilhetes Finalizada !!!\", \"Venda de Bilhetes Finalizada !!!\")"
+        },
+        {
+          "line": 21763,
+          "text": "loc_004CD54F: var_28 = __vbaStrI4(ecx+70h, var_24, &H4DCB20, 00419F6Ch, 00000054h, &H4DCB20, \"Venda de Bilhetes Finalizada !!!\", \"Venda de Bilhetes Finalizada !!!\")"
+        },
+        {
+          "line": 21764,
+          "text": "loc_004CD57A: ecx = %StkVar2 & var_28 & \", Cd_Jogada, Ordem\""
+        },
+        {
+          "line": 21766,
+          "text": "loc_004CD5B6: ecx = 4DC094h & \"From Rodada_Jogadas\""
+        },
+        {
+          "line": 21768,
+          "text": "loc_004CD5DA: var_24 = 5095572 & \"Where ID_Rodada = 0 and Not Cd_Jogada in (Select Cd_Jogada From Rodada_Jogadas Where ID_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004CD858",
+      "procedure": "Proc_15_35_4CD2C0",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 21791,
+      "evidence_end_line": 21807,
+      "sql_literal_fragments": [
+        "UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado",
+        "FROM Rodada_Config, Rodadas",
+        "WHERE Rodadas.ID_Rodada ="
+      ],
+      "all_string_literals": [
+        "UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado",
+        "FROM Rodada_Config, Rodadas",
+        "WHERE Rodadas.ID_Rodada ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 21791,
+          "text": "loc_004CD74D: ecx = \"UPDATE Rodada_Config Set Rodada_Config.Vl_Acumulado = Rodadas.Vl_Acumulado\""
+        },
+        {
+          "line": 21793,
+          "text": "loc_004CD773: ecx = 5095572 & \"FROM Rodada_Config, Rodadas\""
+        },
+        {
+          "line": 21795,
+          "text": "loc_004CD797: var_24 = 5095572 & \"WHERE Rodadas.ID_Rodada =\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004D284F",
+      "procedure": "Proc_15_40_4D1D50",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 22582,
+      "evidence_end_line": 22713,
+      "sql_literal_fragments": [
+        "select Jog.Cd_Jogador, Jog.Apelido, Jog.EMail, Jog.FormatoEMail,",
+        "From GanhadoresRodada Gan left join Jogador Jog on Jog.Cd_Jogador = Gan.Cd_Jogador left join CadFranquia on CadFranquia.Cd_Franquia = Jog.Cd_Franquia",
+        "Where ID_Rodada =",
+        "UPDATE Jogador SET Premios = Premios +",
+        "WHERE Cd_Jogador ="
+      ],
+      "all_string_literals": [
+        "select Jog.Cd_Jogador, Jog.Apelido, Jog.EMail, Jog.FormatoEMail,",
+        "Gan.Cd_Jogada, Gan.Vl_Premio, EMail_FromName, EMail_FromAddress, EMail_RemoteHost",
+        "From GanhadoresRodada Gan left join Jogador Jog on Jog.Cd_Jogador = Gan.Cd_Jogador left join CadFranquia on CadFranquia.Cd_Franquia = Jog.Cd_Franquia",
+        "Where ID_Rodada =",
+        "Vl_Premio",
+        "#0.00",
+        "UPDATE Jogador SET Premios = Premios +",
+        "WHERE Cd_Jogador =",
+        "Cd_Jogador"
+      ],
+      "evidence_lines": [
+        {
+          "line": 22582,
+          "text": "loc_004D1ECA: Set var_60 = Me"
+        },
+        {
+          "line": 22594,
+          "text": "loc_004D1F73: Set var_160 = __vbaNew(0041A6ECh, Me, var_60, 0042050Ch, 0000005Ch, Me, var_60, 00419F6Ch, 000001C8h)"
+        },
+        {
+          "line": 22624,
+          "text": "loc_004D2173: var_4C = \"select Jog.Cd_Jogador, Jog.Apelido, Jog.EMail, Jog.FormatoEMail,\" & \"Gan.Cd_Jogada, Gan.Vl_Premio, EMail_FromName, EMail_FromAddress, EMail_RemoteHost\""
+        },
+        {
+          "line": 22625,
+          "text": "loc_004D218A: var_50 = var_4C & \"From GanhadoresRodada Gan left join Jogador Jog on Jog.Cd_Jogador = Gan.Cd_Jogador left join CadFranquia on CadFranquia.Cd_Franquia = Jog.Cd_Franquia\""
+        },
+        {
+          "line": 22626,
+          "text": "loc_004D21A1: var_54 = var_50 & \"Where ID_Rodada =\""
+        },
+        {
+          "line": 22666,
+          "text": "loc_004D248D: var_EC = \"Vl_Premio\""
+        },
+        {
+          "line": 22673,
+          "text": "loc_004D2524: var_FC = \"#0.00\""
+        },
+        {
+          "line": 22680,
+          "text": "loc_004D261F: var_7C = \"UPDATE Jogador SET Premios = Premios +\" & Replace(var_4C, 4297672, 4297680, 1, -1, 0) & \"WHERE Cd_Jogador =\""
+        },
+        {
+          "line": 22688,
+          "text": "loc_004D2689: var_EC = \"Cd_Jogador\""
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    },
+    {
+      "call_va": "004D6824",
+      "procedure": "Proc_15_45_4D64C0",
+      "inventory_status": "typelib_contract_join_not_physical_argument_proof",
+      "evidence_start_line": 23503,
+      "evidence_end_line": 23504,
+      "sql_literal_fragments": [
+        "UPDATE Rodada_Config SET Dt_ProxTurno ="
+      ],
+      "all_string_literals": [
+        "UPDATE Rodada_Config SET Dt_ProxTurno ="
+      ],
+      "evidence_lines": [
+        {
+          "line": 23503,
+          "text": "loc_004D680E: var_28 = \"UPDATE Rodada_Config SET Dt_ProxTurno =\" & Proc_004AE990(__vbaVarZero, var_A4, ecx+0Ch)"
+        }
+      ],
+      "reconstruction_status": "FRAGMENTS_ONLY_DYNAMIC_CONCATENATION_NOT_FULLY_RECONSTRUCTED"
+    }
+  ],
+  "limitations": [
+    "Literal-fragment inventory only; it does not claim complete SQL reconstruction.",
+    "VB6 concatenation, helper return values, Variant conversions and runtime values may contribute additional SQL text.",
+    "The report preserves source evidence only and does not execute SQL. Dynamic and credential-bearing values require separate review."
+  ]
+}

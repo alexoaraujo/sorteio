@@ -135,3 +135,7 @@ The executable contains 60 lazy-construction sequences for the shared ADODB.Conn
 ## AUD-952 global Connection.Execute receiver proof (2027-01-02)
 
 Native frame/register def-use now confirms all 17 catalogued Connection15.Execute calls resolve to the shared global ADODB.Connection slot 004DC0A8, across 16 procedures. Eleven other slot-0x40 calls do not resolve to that global object and remain unclassified. The sole slot-0x3C call is not on the global receiver; no explicit global Connection.Close was found in the analysed listing. See docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md.
+
+## AUD-953 SQL fragment evidence (2027-01-02)
+
+The 17 receiver-proven Connection15.Execute callsites were linked to nearby decompiler source lines containing SQL string literals. All 17 have candidate SQL fragments. This is not a complete reconstruction: helper results, dynamic concatenations, and nearby multiple statements are not fully resolved. See docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md and the generated AUD-953 JSON/CSV.

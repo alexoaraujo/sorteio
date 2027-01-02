@@ -108,3 +108,10 @@ The x86 ADO 6.1 TypeLib confirms adOpenKeyset=1, adLockBatchOptimistic=4, adOpen
 - Eleven other slot-0x40 calls do not resolve to global 004DC0A8 and remain unclassified.
 - One slot-0x3C call was found, but its receiver does not resolve to the global Connection.
 - No explicit Close call on global slot 004DC0A8 was found in the analysed decompiled listing; this is not proof that runtime teardown never closes it.
+
+## Connection15.Execute SQL fragment evidence - AUD-953
+
+- 17 receiver-proven Execute calls were inventoried.
+- 17/17 have one or more SQL-like string literal fragments in the bounded source window.
+- Fragments include Rodada_Config, Rodadas, Programacao, Rodada_Jogadas, Jogador and winner/player query references.
+- Fragment co-occurrence is not proof that all strings belong to the same final SQL statement. Full reconstruction requires native string def-use and argument-stack analysis.
