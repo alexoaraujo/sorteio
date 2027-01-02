@@ -60,7 +60,7 @@ def trace_receiver(rows: list[dict], call_index: int) -> dict:
     m=CALL.match(call["mnemonic"]+" "+call["operands"])
     if not m: return {"status":"UNSUPPORTED_CALL_SHAPE"}
     receiver=m.group(1).lower()
-    slot="0x"+m.group(2).lower()
+    slot="0x"+m.group(2).lower().removeprefix("0x")
     pushed=None
     if call_index:
         pm=PUSH_REG.match(rows[call_index-1]["mnemonic"]+" "+rows[call_index-1]["operands"])
