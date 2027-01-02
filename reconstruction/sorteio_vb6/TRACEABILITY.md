@@ -637,3 +637,15 @@ AUD-961 aprofunda Proc_15_37_4CFD50 chamado em 004CDF31: query textual SELECT St
 - AUD-962 confirma que `0041A6EC` é alvo recorrente de `__vbaNew` no listing, mas não identifica classe/ProgID/IID. A string `VerRodadaJogoValido` ocorre uma vez como texto de contexto, sem chamada direta comprovada ou definição localizada. Não atribuir semântica a offsets vtable sem IID receptor.
 - Artefatos: `docs/audits/AUD-959-ACHAJOGORODADA-ADO-RECORDSET-FLOW-20270101.md`, `AUD-960-ACHAJOGORODADA-CALLER-CHAIN-AND-BOOLEAN-CONSUMPTION-20270102.md`, `AUD-961-PROC-15-37-STATUSRODADA-STATIC-FLOW-20270102.md` e `AUD-962-PROC-15-37-OBJECT-AND-VALIDATION-TRACE-20270102.md`.
 - Nenhum SQL foi executado, nenhuma base foi aberta e nenhum código funcional do shell foi alterado. O shell permanece documental/parcial e sem equivalência VB6 original demonstrada.
+
+## AUD-963 — identidade do Recordset, def-use Boolean e StatusRodada (2027-01-02)
+
+A leitura dos bytes do PE resolve `0041A6EC`: seu descritor aponta para `0041A6DC`, cujo GUID é CLSID `{00000535-0000-0010-8000-00AA006D2EA4}`; o registro do host associa-o a `ADODB.Recordset` / ProgID `ADODB.Recordset.6.0`. O receptor criado em `Proc_15_37_4CFD50` usa IID `{0000050E-0000-0010-8000-00AA006D2EA4}` (`Recordset15_Deprecated`) nos checks de HRESULT. Os 12 callsites foram resolvidos receiver-aware: oito Recordset15, um Fields15, um Field20 e dois `_ErrObject` (`Number` e `Raise`). Ver AUD-963 CSV.
+
+AUD-963 corrige o def-use de AUD-960: `var_BC`, derivado de `Not` sobre o Variant retornado pelo slot `+0x710` e normalizado por `__vbaBoolVarNull`, é a condição testada em `004CDF04`/`004CDF06`. Quando `var_BC==0`, o código copia `arg_8+0x70` para `var_B4` e chama o método de formulário `+0x7A4` em `004CDF31`; quando diferente de zero, pula essa chamada. `var_2C` é objeto local usado depois em outro slot `+0x7C`, não o predicado do ramo.
+
+Em `Proc_15_37_4CFD50`, `[arg_8+0x7C]` é comparado com 10 e 11: valores fora do intervalo inclusivo `10..11` produzem dois beeps, MsgBox `Rodada não Iniciada ou Terminada !!!` / `INFORMAR BOLA SORTEADA` e Boolean false; 10 ou 11 preservam Boolean true. Isso prova o predicado client-side, não a semântica de negócio dos códigos.
+
+Dos 34 comandos DSX, 11 têm callsite Comm, 2 têm literais ADO dinâmicos, 3 têm relação de binder sem Comm callsite e 18 não têm referência direta no corpus pesquisado. Os 23 fora da primeira classe permanecem em categorias distintas, não são comandos provadamente sem uso. Os cinco supostos DISPID -5 de `cboProgramacao` são `0xFFFFFDFB` (-517), TypeLib-confirmed `_DSSDBCombo.Text` BSTR; somente `0x8001000D` permanece selector de accessor de formulário sem membro traduzido.
+
+AUD-963 supersede a incerteza de identidade em AUD-962 e a afirmação sobre `var_2C` em AUD-960. Nenhum runtime/SQL/COM activation foi executado. Ver `docs/audits/AUD-963-PROC-15-37-RECORDSET-DEFUSE-DSX-RECONCILIATION-20270102.md` e `AUD-963-PROC-15-37-VTABLE-CALLS-20270102.csv`.

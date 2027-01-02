@@ -70,3 +70,7 @@ A funcao AUD-959 retorna um Boolean Variant. O chamador inverte o valor e conver
 ## 7. Limites
 
 A fonte utilizada e pseudocodigo/listing decompilado, nao o codigo-fonte VB6 original. Nao houve execucao do aplicativo, ActiveX/COM, SQL ou banco de dados. Os nomes `Proc_15_*` sao identificadores do listing, nao nomes de origem VB6 recuperados.
+
+## Correction by AUD-963 (2027-01-02)
+
+Instruction-level def-use shows that the branch before form method slot `+0x7A4` is driven by `var_BC`, not `var_2C`. `var_BC` is the Boolean result of `__vbaBoolVarNull(__vbaVarNot(var_40))`, with `var_40` holding the Variant returned by the form method at `+0x710` (AchaJogoRodadaAtual). `var_BC==0` enters the branch that calls `+0x7A4`; nonzero skips it. `var_2C` is a separate object local used later as receiver for a `+0x7C` call. See AUD-963 for the full def-use and caller argument provenance.
