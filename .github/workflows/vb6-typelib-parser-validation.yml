@@ -142,6 +142,11 @@ on:
       - 'Sorteio/*.ocx'
       - 'Sorteio/*.OCX'
       - 'Sorteio/STDOLE2.TLB'
+      - 'docs/audits/**'
+      - 'reconstruction/sorteio_vb6/**'
+      - 'reconstruction/sorteio_vb6/TRACEABILITY.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/DSX_*.csv'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-96*.csv'
 
 permissions:
   contents: read
