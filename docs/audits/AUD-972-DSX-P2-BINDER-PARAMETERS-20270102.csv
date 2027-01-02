@@ -1,0 +1,13 @@
+﻿dsX_command,command_dispid,parameter_side,parameter_name,direction,type_code,raw_size_or_size,initial_variant_type,binder_va,relation,notes
+sp_NovaRodada,0x3F3,DSX,RETURN_VALUE,4,3,0,,,DSX_ONLY,ReturnValue exists only in serialized descriptor
+sp_NovaRodada,0x3F3,DSX,Dt_IniRodada,1,135,0,,,DSX_ONLY,Date parameter absent from manual binder
+sp_NovaRodada,0x3F3,BINDER,Cd_Rodada,1,3,0,10,004A11E0,BINDER_ONLY,Initial VT_ERROR/Missing then assigned at 004A18A3
+sp_NovaRodada,0x3F3,BOTH,Dt_IniSorteio,1,135,0,10,004A11E0,NAME_TYPE_DIRECTION_MATCH,Initial VT_ERROR/Missing then assigned at 004A1A4B
+qryAtuStatusRodada,0x46F,BOTH,StatusRodada,1,17|16,1|0,2,004A9530,TYPE_MISMATCH,DSX adUnsignedTinyInt versus binder adTinyInt; binder initial VT_I2
+qryAtuStatusRodada,0x46F,BOTH,Fl_Interrompida,1,2|3,2|0,11,004A9530,TYPE_MISMATCH,DSX adSmallInt versus binder adInteger; binder initial VT_BOOL
+qryAtuStatusRodada,0x46F,BOTH,ID_Rodada,1,3,4,3,004A9530,TYPE_DIRECTION_SIZE_MATCH,Initial VT_I4
+sp_AtuInfoRodada_Config,0x57A,DSX,RETURN_VALUE,4,3,0,,,DSX_ONLY,ReturnValue absent from manual binder
+sp_AtuInfoRodada_Config,0x57A,DSX,Dt,3,135,0,,,DSX_ONLY,Only one DSX InputOutput Date parameter
+sp_AtuInfoRodada_Config,0x57A,BINDER,Data,3,7,0,7,004A4860,BINDER_ONLY,adDate/VT_DATE; copyback 004A5772 to arg_C
+sp_AtuInfoRodada_Config,0x57A,BINDER,Id_Programacao,3,3,4,3,004A4860,BINDER_ONLY,adInteger/VT_I4; copyback 004A58FC to arg_10
+sp_AtuInfoRodada_Config,0x57A,BINDER,Cd_Rodada,3,3,2,2,004A4860,BINDER_ONLY,adInteger/VT_I2; copyback 004A5A88 to arg_14

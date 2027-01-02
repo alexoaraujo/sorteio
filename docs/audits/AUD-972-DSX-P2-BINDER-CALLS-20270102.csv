@@ -1,0 +1,5 @@
+command_dispid,dsx_command,caller_procedure,caller_entry,callsite_va,binder_va,binder_label,command_type,command_text,cache_offset,call_relation
+0x3F3,sp_NovaRodada,IniciaRodada,004BA3C0,004BABF2,004A11E0,sp_NovaRodada,4,sp_NovaRodada,+0x08,CALL_REL32_TO_MANUAL_ADO_BINDER
+0x46F,qryAtuStatusRodada,AchaJogoRodadaAtual,004CE2B0,004CE92D,004A9530,sp_AtuStatusRodada,1,Update Rodadas Set StatusRodada = ?; Fl_Interrompida = ? Where ID_Rodada = ?,+0x68,CALL_REL32_TO_MANUAL_ADO_BINDER_SQL_EQUIVALENT
+0x57A,sp_AtuInfoRodada_Config,ProxSorteio,004D5EC0,004D5F47,004A4860,sp_AtuInfoRodada_Config,4,sp_AtuInfoRodada_Config,+0x3C,CALL_REL32_TO_MANUAL_ADO_BINDER_SAME_NAME_SIGNATURE_MISMATCH
+0x57A,sp_AtuInfoRodada_Config,ProximaProgramacao,004D6DA0,004D6E29,004A4860,sp_AtuInfoRodada_Config,4,sp_AtuInfoRodada_Config,+0x3C,CALL_REL32_TO_MANUAL_ADO_BINDER_SAME_NAME_SIGNATURE_MISMATCH
