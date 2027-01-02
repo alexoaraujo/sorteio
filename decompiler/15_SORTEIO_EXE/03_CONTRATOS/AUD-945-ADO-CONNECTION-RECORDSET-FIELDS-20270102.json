@@ -1,0 +1,156 @@
+{
+  "format": "AUD-945-ado-connection-recordset-fields-v1",
+  "status": "ADO_QUERY_AND_FIELD_CHAIN_CONFIRMED",
+  "procedure": "Proc_15_37_4CFD50",
+  "connection": {
+    "clsid": "00000514-0000-0010-8000-00AA006D2EA4",
+    "progid": "ADODB.Connection",
+    "global_slot": "0x004DC0A8",
+    "initially_null": true,
+    "lazy_constructor": "MSVBVM60!__vbaNew2",
+    "class_descriptor": "0x00419654",
+    "activeconnection_first_assignment_va": "004CFE7B"
+  },
+  "recordset": {
+    "clsid": "00000535-0000-0010-8000-00AA006D2EA4",
+    "progid": "ADODB.Recordset",
+    "class_descriptor": "0x0041A6EC",
+    "object_frame_slot": "-0xE4",
+    "configuration": {
+      "ActiveConnection": "global ADODB.Connection at 0x004DC0A8",
+      "CursorLocation": {
+        "value": 3,
+        "constant": "adUseClient"
+      },
+      "CursorType": {
+        "value": 1,
+        "constant": "adOpenKeyset"
+      },
+      "LockType": {
+        "value": 4,
+        "constant": "adLockBatchOptimistic"
+      },
+      "Source": "Select StatusRodada From Rodadas Where ID_Rodada = CStr(arg_C)",
+      "Open": {
+        "Source": "Missing (VT_ERROR/DISP_E_PARAMNOTFOUND)",
+        "ActiveConnection": "Missing (VT_ERROR/DISP_E_PARAMNOTFOUND)",
+        "CursorType": -1,
+        "LockType": -1,
+        "Options": -1
+      },
+      "after_open_ActiveConnection": "Nothing (VT_DISPATCH with null pdispVal)"
+    }
+  },
+  "field_read": {
+    "recordset_fields": {
+      "va": "004D01FA",
+      "slot": "0x54",
+      "member": "Fields"
+    },
+    "fields_item": {
+      "va": "004D029A",
+      "slot": "0x28",
+      "member": "Item",
+      "index": "StatusRodada"
+    },
+    "field_value": {
+      "va": "004D02F7",
+      "slot": "0x34",
+      "member": "Value"
+    },
+    "conversion": {
+      "va": "004D033C",
+      "helper": "MSVBVM60!__vbaI4Var",
+      "destination": "Me+0x7C"
+    },
+    "subsequent_comparisons": [
+      {
+        "va": "004D036E",
+        "value": 10
+      },
+      {
+        "va": "004D0377",
+        "value": 11
+      }
+    ]
+  },
+  "query_source": {
+    "bstr": "Select StatusRodada From Rodadas Where ID_Rodada = ",
+    "argument": "arg_C formatted by __vbaStrI4",
+    "concatenation_helper": "__vbaStrCat"
+  },
+  "recordset_disconnect": {
+    "variant_type": "VT_DISPATCH (9)",
+    "pdispVal": 0,
+    "call_va": "004D0196",
+    "interpretation": "ActiveConnection = Nothing; client-side Recordset is detached after Open."
+  },
+  "recordset_method_map": {
+    "ActiveConnection": 2,
+    "CursorLocation": 1,
+    "CursorType": 1,
+    "LockType": 1,
+    "Source": 1,
+    "Open": 1,
+    "Fields": 1
+  },
+  "checks": {
+    "connection_descriptor_clsid_is_adodb_connection": true,
+    "connection_descriptor_iid_is_connection_interface": true,
+    "connection_registry_maps_to_adodb_connection": true,
+    "global_connection_slot_is_zero_initialized_data": true,
+    "connection_is_lazily_constructed": true,
+    "new2_import_resolves_to_vb_runtime": true,
+    "first_activeconnection_uses_global_dispatch": true,
+    "cursorlocation_is_aduseclient": true,
+    "cursortype_is_adopenkeyset": true,
+    "locktype_is_adlockbatchoptimistic": true,
+    "source_query_uses_stri4_and_strcat": true,
+    "source_query_literal_is_exact": true,
+    "open_uses_missing_optional_variants": true,
+    "open_uses_unspecified_enum_arguments": true,
+    "activeconnection_is_reset_to_nothing": true,
+    "recordset_fields_getter_is_typed": true,
+    "fields_item_is_typed": true,
+    "field_value_getter_is_typed": true,
+    "fields_getter_receiver_is_recordset": true,
+    "item_argument_is_statusrodada_bstr": true,
+    "item_result_becomes_field_receiver": true,
+    "field_value_converts_to_long": true,
+    "long_value_stored_on_me": true,
+    "stored_status_is_compared_to_10_and_11": true,
+    "recordset_class_is_adodb_recordset": true,
+    "recordset_method_map_is_complete": true
+  },
+  "status_value_destination": "Me+0x7C (member name unresolved)",
+  "limitations": [
+    "The semantic member name at Me+0x7C is not recovered; only its native object offset and use in comparisons are established.",
+    "arg_C is formatted as a 32-bit integer in the SQL predicate; its caller-level symbolic name is not yet proven.",
+    "The two remaining indirect calls at 004D059B and 004D0605 operate on Err-derived receivers and are outside this ADO data path."
+  ],
+  "conclusion": "Proc_15_37_4CFD50 lazily creates/reuses a global ADODB.Connection, creates an ADODB.Recordset, assigns the connection, configures a client-side keyset/batch-optimistic cursor, builds a StatusRodada query using arg_C, opens with optional arguments omitted, then sets ActiveConnection to Nothing. It reads Fields.Item('StatusRodada').Value, converts the VARIANT to a Long, stores it at Me+0x7C, and compares that status slot with 10 and 11.",
+  "binary_provenance": {
+    "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "connection_descriptor": {
+      "clsid": "00000514-0000-0010-8000-00aa006d2ea4",
+      "interface_iid": "00000550-0000-0010-8000-00aa006d2ea4",
+      "pointer_0c": "0x00418E94",
+      "metadata_bstr": ""
+    },
+    "recordset_descriptor": {
+      "clsid": "00000535-0000-0010-8000-00aa006d2ea4",
+      "interface_iid": "00000556-0000-0010-8000-00aa006d2ea4",
+      "pointer_0c": "0x0041A1D0",
+      "metadata_bstr": ""
+    },
+    "global_connection": {
+      "initial_dword": 0,
+      "section": ".data"
+    },
+    "sql_prefix": "Select StatusRodada From Rodadas Where ID_Rodada = ",
+    "sql_prefix_byte_length": 102,
+    "field_name": "StatusRodada",
+    "field_name_byte_length": 24,
+    "imagebase": "0x00400000"
+  }
+}
