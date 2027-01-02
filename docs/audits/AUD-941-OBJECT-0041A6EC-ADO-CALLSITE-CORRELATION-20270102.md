@@ -20,22 +20,22 @@ O valor é, portanto, tratado como **referência a descritor de classe VB6 usado
 
 Foram extraídos 12 instruções `Unknown_VTable_Call` da rotina. O cruzamento com o inventário ADO AUD-731 foi feito por endereço de callsite, e não apenas por igualdade de slot.
 
-| VA | Receiver | Slot | Cruzamento ADO |
-|---|---|---:|---|
-| 004CFE7B | ECX | 0x2C | Sem correspondência exata no catálogo AUD-731 |
-| 004CFED4 | EAX | 0xF0 | Sem correspondência exata |
-| 004CFF33 | EDX | 0x4C | Sem correspondência exata |
-| 004CFF8C | ECX | 0x5C | Sem correspondência exata |
-| 004D0012 | EDX | 0x70 | Sem correspondência exata |
-| 004D0108 | EAX | 0xA0 | **Recordset15.Open**, slot 0xA0 |
-| 004D0196 | EDX | 0x2C | Sem correspondência exata |
-| 004D01FA | EDX | 0x54 | Sem correspondência exata |
-| 004D029A | EAX | 0x28 | Sem correspondência exata |
-| 004D02F7 | ECX | 0x34 | Sem correspondência exata |
-| 004D059B | ECX | 0x1C | `_ErrObject.Number` — AUD-947 |
-| 004D0605 | EDX | 0x44 | `_ErrObject.Raise` — AUD-947 |
+| VA | Receiver | Slot | Interface/membro | Evidência |
+|---|---|---:|---|---|
+| 004CFE7B | ECX | 0x2C | Recordset15.ActiveConnection (put) | AUD-942/AUD-944 |
+| 004CFED4 | EAX | 0xF0 | Recordset15.CursorLocation (put) | AUD-942/AUD-944 |
+| 004CFF33 | EDX | 0x4C | Recordset15.CursorType (put) | AUD-942/AUD-944 |
+| 004CFF8C | ECX | 0x5C | Recordset15.LockType (put) | AUD-942/AUD-944 |
+| 004D0012 | EDX | 0x70 | Recordset15.Source (put) | AUD-942/AUD-944 |
+| 004D0108 | EAX | 0xA0 | Recordset15.Open | AUD-731 exact VA + AUD-944 |
+| 004D0196 | EDX | 0x2C | Recordset15.ActiveConnection (put) | AUD-942/AUD-944 |
+| 004D01FA | EDX | 0x54 | Recordset15.Fields (get) | AUD-942/AUD-944 |
+| 004D029A | EAX | 0x28 | Fields15.Item("StatusRodada") | AUD-942/AUD-945 |
+| 004D02F7 | ECX | 0x34 | Field20.Value | AUD-942/AUD-945 |
+| 004D059B | ECX | 0x1C | _ErrObject.Number | AUD-947 |
+| 004D0605 | EDX | 0x44 | _ErrObject.Raise | AUD-947 |
 
-**Resultado do join exato:** 1/12 callsites encontra correspondência na tabela de 113 chamadas ADO AUD-731. Os outros 11 não aparecem nesse catálogo; AUD-947 mapeou dois deles para o runtime VB6 (`_ErrObject.Number` e `_ErrObject.Raise`). Restam nove callsites sem classificação de interface/método.
+**Reconciliação:** os 12/12 callsites estão agora classificados por interface e método (AUD-949): oito chamadas Recordset15, uma Fields15.Item, uma Field20.Value e duas chamadas do runtime VB6 _ErrObject. Somente Recordset15.Open possui join exato por VA no catálogo ADO de 113 linhas; as demais chamadas ADO são comprovadas por receiver def-use e slots TypeLib. Não restam callsites sem classificação.
 
 ## 3. Reutilização global do descritor
 
@@ -54,15 +54,15 @@ A predominância de `Recordset15.Open` em procedimentos que instanciam pelo mesm
 
 ## 4. Def-use e proveniência
 
-O listing decompilado associa o resultado de `__vbaNew` a `var_E4`, depois registra o valor em temporários de contexto antes das chamadas indiretas. Contudo, os receivers aparecem em registradores diferentes (ECX, EAX, EDX). Sem o listing nativo de instruções completas e uma análise def-use path-sensitive entre os pontos, não é seguro afirmar que todos os 12 receivers derivam do mesmo objeto `var_E4`.
+AUD-942 confirma que oito calls usam o objeto construído em [EBP-0xE4] como receiver e argumento this. AUD-944 mapeia esses oito slots para Recordset15. AUD-945 segue os subobjetos: Fields.Item recebe a coleção em [EBP-0xD4] e Field.Value recebe o Field em [EBP-0xDC]. AUD-947 resolve os receivers Err em [EBP-0xD0] e [EBP-0xD8]. A integração AUD-949 fecha a classificação de todos os 12 callsites.
 
 A nova ferramenta `tools/vb6_proc_15_37_ado_xref_audit.py` extrai as chamadas da rotina, cruza por VA com o CSV ADO e registra os não correspondentes. O teste sintético verifica os 12 callsites, a única correspondência exata, o slot e a classificação cautelosa do objeto.
 
 ## 5. Limitações e próximos passos
 
-1. Decodificar o descritor VB6 em `0041A6EC` a partir da seção de dados/metadata do executável e identificar sua tabela de classe/constructor.
-2. Recuperar o disassembly nativo completo de `004CFD50–004D06FE` e fazer def-use/CFG dos receivers EAX/ECX/EDX.
-3. Verificar se os demais 11 calls pertencem a interfaces ADO diferentes ou a helpers/runtime.
-4. Correlacionar a sequência de criação e uso de `var_E4` com os objetos retornados pelos métodos ADO, sem assumir identidade por semelhança de slot.
+1. Recuperar os argumentos concretos de cada setter e validar os valores de CursorLocation, CursorType e LockType contra os valores enum do ADO.
+2. Completar os ramos de erro e cleanup depois de _ErrObject.Raise.
+3. Recuperar declarações originais de membros do formulário e separar campos confirmados de nomes semânticos inferidos.
+4. Não houve execução do EXE nem conexão ao banco; as conclusões são estáticas e rastreáveis.
 
-**Conclusão:** `0041A6EC` é confirmado como argumento descritor de classe em `__vbaNew`; `ADODB.Recordset` é candidato forte, não confirmado. Dos 12 callsites da rotina-alvo, somente `004D0108` foi ligado por VA ao inventário ADO, como `Recordset15.Open`. A reutilização global do descritor (45 referências/21 procedimentos) produziu 37 joins ADO exatos, com predominância de `Recordset15.Open`.
+**Conclusão:** `0041A6EC` é o descritor de classe usado para construir `ADODB.Recordset`, resolvido por AUD-943. AUD-949 classifica todos os 12 callsites da rotina: oito Recordset15, Fields15.Item, Field20.Value, `_ErrObject.Number` e `_ErrObject.Raise`. O catálogo ADO histórico tem um join exato por VA; os outros métodos foram resolvidos por receiver def-use e TypeLib. A reutilização global do descritor (45 referências/21 procedimentos) produziu 37 joins ADO exatos.
