@@ -12,14 +12,17 @@ def parse_vbp(vbp:Path,root:Path)->dict:
         m=REF_LINE.match(line.strip())
         if m:
             kind,raw=m.group(1),m.group(2).strip().strip('"')
+            symbol=None
+            if kind.lower() in ("class","module") and ";" in raw:
+                symbol,raw=(part.strip() for part in raw.split(";",1))
             rel=raw.replace("\\","/")
             candidate=(root/rel).resolve()
             if rel.startswith("../") or Path(rel).is_absolute():
-                external.append({"kind":kind,"reference":raw,"resolved_exists":candidate.exists()})
+                external.append({"kind":kind,"reference":raw,"symbol":symbol,"resolved_exists":candidate.exists()})
             elif candidate.exists():
-                local.append({"kind":kind,"reference":raw,"exists":True})
+                local.append({"kind":kind,"reference":raw,"symbol":symbol,"exists":True})
             else:
-                missing.append({"kind":kind,"reference":raw})
+                missing.append({"kind":kind,"reference":raw,"symbol":symbol})
         elif line.strip().lower().startswith("object="):
             objects.append(line.strip().split("=",1)[1])
         elif line.strip().lower().startswith("reference="):
