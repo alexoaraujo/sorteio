@@ -1,0 +1,293 @@
+{
+  "format": "AUD-945-msado15-connection-recordset-fields-evidence-v1",
+  "source_binary": {
+    "path": "C:\\Program Files (x86)\\Common Files\\System\\ado\\msado15.dll",
+    "size": 1090560,
+    "sha256": "057843d205760d3cb4d2fce367647c3a850ccbf882cb33ecdcbcee5db9e95b62",
+    "machine": "0x014C",
+    "imagebase": "0x10000000",
+    "extraction": "Static MSFT TypeLib extraction using tools/vb6_typelib_inventory.py; no module loading or COM activation.",
+    "inventory_totals": {
+      "typeinfos": 120,
+      "functions": 586,
+      "variables": 422
+    }
+  },
+  "executable": {
+    "path": "Sorteio/Sorteio.exe",
+    "sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+    "imagebase": "0x00400000",
+    "machine": "I386"
+  },
+  "registry_observations": [
+    {
+      "key": "HKCR\\CLSID\\{00000514-0000-0010-8000-00AA006D2EA4}",
+      "clsid": "00000514-0000-0010-8000-00aa006d2ea4",
+      "default_value": "ADODB.Connection",
+      "ProgID": "ADODB.Connection.6.0",
+      "VersionIndependentProgID": "ADODB.Connection",
+      "views": [
+        "default",
+        "32-bit",
+        "64-bit"
+      ]
+    },
+    {
+      "key": "HKCR\\CLSID\\{00000535-0000-0010-8000-00AA006D2EA4}",
+      "clsid": "00000535-0000-0010-8000-00aa006d2ea4",
+      "default_value": "ADODB.Recordset",
+      "ProgID": "ADODB.Recordset.6.0",
+      "VersionIndependentProgID": "ADODB.Recordset",
+      "views": [
+        "default",
+        "32-bit",
+        "64-bit"
+      ]
+    }
+  ],
+  "typeinfos": [
+    {
+      "index": 83,
+      "name": "Connection",
+      "iid": "00000514-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x00000006",
+      "function_count_declared": 0,
+      "function_count_parsed": 0,
+      "cbSizeVft": 0,
+      "role": "CLSID target corroborated by registry"
+    },
+    {
+      "index": 98,
+      "name": "_Connection_Deprecated",
+      "iid": "00000550-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x00001150",
+      "function_count_declared": 1,
+      "function_count_parsed": 1,
+      "cbSizeVft": 148,
+      "role": "interface GUID referenced by Connection descriptor"
+    },
+    {
+      "index": 99,
+      "name": "Connection15_Deprecated",
+      "iid": "00000515-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x00001150",
+      "function_count_declared": 28,
+      "function_count_parsed": 28,
+      "cbSizeVft": 144,
+      "role": "Connection15 interface"
+    },
+    {
+      "index": 92,
+      "name": "Recordset",
+      "iid": "00000535-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x00000006",
+      "function_count_declared": 0,
+      "function_count_parsed": 0,
+      "cbSizeVft": 0,
+      "role": "CLSID target corroborated by registry"
+    },
+    {
+      "index": 100,
+      "name": "_Recordset_Deprecated",
+      "iid": "00000556-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x000011D0",
+      "function_count_declared": 1,
+      "function_count_parsed": 1,
+      "cbSizeVft": 340,
+      "role": "interface GUID referenced by Recordset descriptor"
+    },
+    {
+      "index": 103,
+      "name": "Recordset15_Deprecated",
+      "iid": "0000050e-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x000011D0",
+      "function_count_declared": 60,
+      "function_count_parsed": 60,
+      "cbSizeVft": 272,
+      "role": "interface used by Proc_15_37_4CFD50",
+      "members": [
+        {
+          "name": "ActiveConnection",
+          "vtable_offset": "0x002C",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            "VARIANT"
+          ]
+        },
+        {
+          "name": "CursorLocation",
+          "vtable_offset": "0x00F0",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            "enum"
+          ]
+        },
+        {
+          "name": "CursorType",
+          "vtable_offset": "0x004C",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            "enum"
+          ]
+        },
+        {
+          "name": "LockType",
+          "vtable_offset": "0x005C",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            "enum"
+          ]
+        },
+        {
+          "name": "Source",
+          "vtable_offset": "0x0070",
+          "invkind": "PROPERTYPUT",
+          "parameters": [
+            "BSTR"
+          ]
+        },
+        {
+          "name": "Fields",
+          "vtable_offset": "0x0054",
+          "invkind": "PROPERTYGET",
+          "parameters": [
+            "ByRef SAFEARRAY(0x320)"
+          ]
+        },
+        {
+          "name": "Open",
+          "vtable_offset": "0x00A0",
+          "invkind": "FUNC",
+          "parameters": [
+            "Source VARIANT optional",
+            "ActiveConnection VARIANT optional",
+            "CursorType optional",
+            "LockType optional",
+            "Options I4 optional"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 106,
+      "name": "Fields15_Deprecated",
+      "iid": "00000506-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x000011D0",
+      "function_count_declared": 1,
+      "function_count_parsed": 1,
+      "cbSizeVft": 44,
+      "role": "Fields collection interface",
+      "members": [
+        {
+          "name": "Item",
+          "vtable_offset": "0x0028",
+          "invkind": "PROPERTYGET",
+          "parameters": [
+            "Index VARIANT",
+            "ppvObject OUT RETVAL"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 108,
+      "name": "Field20_Deprecated",
+      "iid": "0000054c-0000-0010-8000-00aa006d2ea4",
+      "flags": "0x000011D0",
+      "function_count_declared": 20,
+      "function_count_parsed": 20,
+      "cbSizeVft": 112,
+      "role": "Field interface",
+      "members": [
+        {
+          "name": "Value",
+          "vtable_offset": "0x0034",
+          "invkind": "PROPERTYGET",
+          "parameters": [
+            "pvar ByRef VARIANT OUT RETVAL"
+          ]
+        }
+      ]
+    }
+  ],
+  "descriptors": [
+    {
+      "va": "0x00419654",
+      "purpose": "ADODB.Connection class descriptor",
+      "pointer_fields": [
+        {
+          "offset": "0x04",
+          "pointer_va": "0x00419644",
+          "guid": "00000514-0000-0010-8000-00aa006d2ea4",
+          "role": "Connection CLSID"
+        },
+        {
+          "offset": "0x08",
+          "pointer_va": "0x00418EB4",
+          "guid": "00000550-0000-0010-8000-00aa006d2ea4",
+          "role": "_Connection_Deprecated IID"
+        },
+        {
+          "offset": "0x0C",
+          "pointer_va": "0x00418E94",
+          "guid": null,
+          "role": "BSTR metadata string 'Data Source' (22 bytes)"
+        }
+      ]
+    },
+    {
+      "va": "0x0041A6EC",
+      "purpose": "ADODB.Recordset class descriptor",
+      "pointer_fields": [
+        {
+          "offset": "0x04",
+          "pointer_va": "0x0041A6DC",
+          "guid": "00000535-0000-0010-8000-00aa006d2ea4",
+          "role": "Recordset CLSID"
+        },
+        {
+          "offset": "0x08",
+          "pointer_va": "0x00419CBC",
+          "guid": "00000556-0000-0010-8000-00aa006d2ea4",
+          "role": "_Recordset_Deprecated IID"
+        },
+        {
+          "offset": "0x0C",
+          "pointer_va": "0x0041A1D0",
+          "guid": null,
+          "role": "opaque pointer"
+        }
+      ]
+    }
+  ],
+  "global_connection": {
+    "slot_va": "0x004DC0A8",
+    "section": ".data",
+    "initial_dword": 0,
+    "lazy_constructor_va": "0x004CFE09",
+    "constructor_import": "MSVBVM60!__vbaNew2",
+    "descriptor_va": "0x00419654",
+    "output_pointer_push_va": "0x004CFDFF"
+  },
+  "literal_bstrs": [
+    {
+      "data_va": "0x00421D98",
+      "length_prefix_va": "0x00421D94",
+      "byte_length": 102,
+      "text": "Select StatusRodada From Rodadas Where ID_Rodada = "
+    },
+    {
+      "data_va": "0x0041DA18",
+      "length_prefix_va": "0x0041DA14",
+      "byte_length": 24,
+      "text": "StatusRodada"
+    }
+  ],
+  "iat_imports": {
+    "0x00401024": "__vbaStrI4",
+    "0x00401084": "__vbaStrCat",
+    "0x00401358": "__vbaStrMove",
+    "0x0040129C": "__vbaNew2",
+    "0x004012E8": "__vbaI4Var"
+  }
+}
