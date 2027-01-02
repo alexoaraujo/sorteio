@@ -11,5 +11,3 @@ call_va,vtable_byte_offset,receiver_register,receiver_frame_slot,this_argument_r
 004D02F7,0x34,ECX,-0xdc,EDX,-0xdc,True,,,,FRAME_SLOT_CHAIN_RESOLVED
 004D059B,0x1c,ECX,-0xd0,EDX,-0xd0,True,,,,FRAME_SLOT_CHAIN_RESOLVED
 004D0605,0x44,EDX,-0xd8,EAX,-0xd8,True,,,,FRAME_SLOT_CHAIN_RESOLVED
-
-[executed on device: DESKTOP-C84FVAL (6ffd29ab-e874-4d0b-8244-fbbb20839e13)]
