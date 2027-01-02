@@ -171,3 +171,7 @@ A análise nativa distinguiu duas famílias de SQL: quatro construtores atualiza
 AUD-984 context labels: Proc_15_27..30 use CalcValoresPadraoOLD/ComIR/SemIR/SemIR_ate_26122001; Proc_15_31..34 use CalcValoresPremioGarantido/ComIR/SemIR/SemIR_ate_26122001. These are lexical error-context strings, not independent proof of the calculation formulas.
 
 AUD-984 call graph: only Proc_15_29 and Proc_15_33 have direct named calls in Sorteio.bas (two callsites each), both from Proc_15_24_4C1220. The other six builders have no direct named caller in that listing; this is not proof that they are dead or unreachable through indirect dispatch.
+
+## AUD-985 - formulas dos dois helpers ativos (2027-01-02)
+
+Proc_15_29 (CalcValoresPadraoSemIR) e Proc_15_33 (CalcValoresPremioGarantidoSemIR), os dois helpers nomeados pelo dispatcher, tiveram seus coeficientes Currency recuperados. O caminho padrao usa Vl_ArrecRodada como base, define Vl_IR=0, calcula Meta/Clube a partir do pool 35%, e Bingo/Linha/Acumulado a partir do pool 65%. O caminho garantido usa Qt_Cartelas*Vl_Cartela como base e aplica pisos aos valores atuais de Vl_Bingo e Vl_Linha; o acumulado recebe o incremento de 1% do pool 65%. Consulte AUD-985.

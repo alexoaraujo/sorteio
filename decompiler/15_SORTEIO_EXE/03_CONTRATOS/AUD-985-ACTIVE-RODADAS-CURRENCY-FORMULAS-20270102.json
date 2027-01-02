@@ -1,0 +1,402 @@
+{
+  "format": "AUD-985-active-rodadas-currency-formulas-v1",
+  "status": "ACTIVE_RODADAS_CURRENCY_FORMULAS_RECONCILED",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "counts": {
+    "active_helpers": 2,
+    "native_fmul_coefficients": 14,
+    "cyadd_accumulators": 2,
+    "guaranteed_path_floor_checks": 2,
+    "direct_dispatcher_calls": 4
+  },
+  "derived_ratios": {
+    "0.35*0.10": 0.035,
+    "0.35*0.07": 0.0245,
+    "0.65*0.79": 0.5135,
+    "0.65*0.20": 0.13,
+    "0.65*0.01": 0.0065
+  },
+  "methods": [
+    {
+      "procedure": "Proc_15_29_4C4800",
+      "context": "CalcValoresPadraoSemIR",
+      "execute_call_va": "0x004C5AE9",
+      "base_source": "Recordset field Vl_ArrecRodada from Rodadas",
+      "currency_formulas": {
+        "Vl_ReceitaBruta": "base Vl_ArrecRodada",
+        "Vl_IR": "0",
+        "Vl_Meta": "0.10 * (0.35 * base)",
+        "Vl_Clube": "0.07 * (0.35 * base)",
+        "Vl_Bingo": "0.79 * (0.65 * base)",
+        "Vl_Linha": "0.20 * (0.65 * base)",
+        "Vl_Acumulado": "current Vl_Acumulado + 0.01 * (0.65 * base)"
+      },
+      "native_fmul_results": [
+        {
+          "fmul_va": "0x004C5271",
+          "constant": 0.0,
+          "constant_words": [
+            "0x00000000",
+            "0x00000000"
+          ],
+          "output_slots": [
+            "0xa0",
+            "0xa4"
+          ],
+          "input_slots": [
+            "0x78",
+            "0x7c"
+          ],
+          "fpcy_va": "0x004C527E"
+        },
+        {
+          "fmul_va": "0x004C52C0",
+          "constant": 0.35,
+          "constant_words": [
+            "0x66666666",
+            "0x3FD66666"
+          ],
+          "output_slots": [
+            "0xb0",
+            "0xb4"
+          ],
+          "input_slots": [
+            "0x78",
+            "0x7c"
+          ],
+          "fpcy_va": "0x004C52D0"
+        },
+        {
+          "fmul_va": "0x004C5312",
+          "constant": 0.1,
+          "constant_words": [
+            "0x9999999A",
+            "0x3FB99999"
+          ],
+          "output_slots": [
+            "0x80",
+            "0x84"
+          ],
+          "input_slots": [
+            "0xb0",
+            "0xb4"
+          ],
+          "fpcy_va": "0x004C531F"
+        },
+        {
+          "fmul_va": "0x004C5364",
+          "constant": 0.07,
+          "constant_words": [
+            "0x1EB851EC",
+            "0x3FB1EB85"
+          ],
+          "output_slots": [
+            "0x68",
+            "0x6c"
+          ],
+          "input_slots": [
+            "0xb0",
+            "0xb4"
+          ],
+          "fpcy_va": "0x004C5374"
+        },
+        {
+          "fmul_va": "0x004C53AA",
+          "constant": 0.65,
+          "constant_words": [
+            "0xCCCCCCCD",
+            "0x3FE4CCCC"
+          ],
+          "output_slots": [
+            "0x98",
+            "0x9c"
+          ],
+          "input_slots": [
+            "0x78",
+            "0x7c"
+          ],
+          "fpcy_va": "0x004C53B7"
+        },
+        {
+          "fmul_va": "0x004C53F9",
+          "constant": 0.79,
+          "constant_words": [
+            "0x147AE148",
+            "0x3FE947AE"
+          ],
+          "output_slots": [
+            "0x58",
+            "0x5c"
+          ],
+          "input_slots": [
+            "0x98",
+            "0x9c"
+          ],
+          "fpcy_va": "0x004C5406"
+        },
+        {
+          "fmul_va": "0x004C5442",
+          "constant": 0.2,
+          "constant_words": [
+            "0x9999999A",
+            "0x3FC99999"
+          ],
+          "output_slots": [
+            "0x48",
+            "0x4c"
+          ],
+          "input_slots": [
+            "0x98",
+            "0x9c"
+          ],
+          "fpcy_va": "0x004C544F"
+        },
+        {
+          "fmul_va": "0x004C548B",
+          "constant": 0.01,
+          "constant_words": [
+            "0x47AE147B",
+            "0x3F847AE1"
+          ],
+          "output_slots": [
+            "0x40",
+            "0x44"
+          ],
+          "input_slots": [
+            "0x98",
+            "0x9c"
+          ],
+          "fpcy_va": "0x004C5498"
+        }
+      ],
+      "cyadd": [
+        {
+          "va": "0x004C54C1",
+          "slots": [
+            "0x88",
+            "0x8c"
+          ],
+          "push_slots": [
+            "0x40",
+            "0x44",
+            "0x88",
+            "0x8c"
+          ]
+        }
+      ],
+      "clamps": {},
+      "source_field_names_verified": true,
+      "direct_named_callers": [
+        "Proc_15_24_4C1220"
+      ],
+      "named_callsite_lines": [
+        18752,
+        18755
+      ],
+      "recordset_field_reads": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado"
+      ],
+      "recordset_field_slots": [
+        {
+          "field": "Vl_ArrecRodada",
+          "slots": [
+            "0x78",
+            "0x7c"
+          ]
+        },
+        {
+          "field": "Vl_Acumulado",
+          "slots": [
+            "0x88",
+            "0x8c"
+          ]
+        }
+      ]
+    },
+    {
+      "procedure": "Proc_15_33_4CA3A0",
+      "context": "CalcValoresPremioGarantidoSemIR",
+      "execute_call_va": "0x004CB7DA",
+      "base_source": "subquery Qt_Cartelas * Vl_Cartela from Rodadas, exposed as Vl_ArrecRodada in Rodada_Config recordset",
+      "currency_formulas": {
+        "Vl_Bingo": "max(current Rodada_Config.Vl_Bingo, 0.79 * (0.65 * derived base))",
+        "Vl_Linha": "max(current Rodada_Config.Vl_Linha, 0.20 * (0.65 * derived base))",
+        "Vl_Acumulado": "current Rodada_Config.Vl_Acumulado + 0.01 * (0.65 * derived base)"
+      },
+      "native_fmul_results": [
+        {
+          "fmul_va": "0x004CB2BA",
+          "constant": 0.35,
+          "constant_words": [
+            "0x66666666",
+            "0x3FD66666"
+          ],
+          "output_slots": [
+            "0x98",
+            "0x9c"
+          ],
+          "input_slots": [
+            "0x68",
+            "0x6c"
+          ],
+          "fpcy_va": "0x004CB2CA"
+        },
+        {
+          "fmul_va": "0x004CB306",
+          "constant": 0.0,
+          "constant_words": [
+            "0x00000000",
+            "0x00000000"
+          ],
+          "output_slots": [
+            "0x60",
+            "0x64"
+          ],
+          "input_slots": [
+            "0x68",
+            "0x6c"
+          ],
+          "fpcy_va": "0x004CB313"
+        },
+        {
+          "fmul_va": "0x004CB349",
+          "constant": 0.65,
+          "constant_words": [
+            "0xCCCCCCCD",
+            "0x3FE4CCCC"
+          ],
+          "output_slots": [
+            "0x80",
+            "0x84"
+          ],
+          "input_slots": [
+            "0x68",
+            "0x6c"
+          ],
+          "fpcy_va": "0x004CB356"
+        },
+        {
+          "fmul_va": "0x004CB392",
+          "constant": 0.79,
+          "constant_words": [
+            "0x147AE148",
+            "0x3FE947AE"
+          ],
+          "output_slots": [
+            "0x50",
+            "0x54"
+          ],
+          "input_slots": [
+            "0x80",
+            "0x84"
+          ],
+          "fpcy_va": "0x004CB39F"
+        },
+        {
+          "fmul_va": "0x004CB410",
+          "constant": 0.2,
+          "constant_words": [
+            "0x9999999A",
+            "0x3FC99999"
+          ],
+          "output_slots": [
+            "0x40",
+            "0x44"
+          ],
+          "input_slots": [
+            "0x80",
+            "0x84"
+          ],
+          "fpcy_va": "0x004CB41D"
+        },
+        {
+          "fmul_va": "0x004CB48E",
+          "constant": 0.01,
+          "constant_words": [
+            "0x47AE147B",
+            "0x3F847AE1"
+          ],
+          "output_slots": [
+            "0x38",
+            "0x3c"
+          ],
+          "input_slots": [
+            "0x80",
+            "0x84"
+          ],
+          "fpcy_va": "0x004CB49B"
+        }
+      ],
+      "cyadd": [
+        {
+          "va": "0x004CB4BE",
+          "slots": [
+            "0x70",
+            "0x74"
+          ],
+          "push_slots": [
+            "0x38",
+            "0x3c",
+            "0x70",
+            "0x74"
+          ]
+        }
+      ],
+      "clamps": {
+        "Vl_Bingo": "max(current Rodada_Config.Vl_Bingo, 0.79 * (0.65 * base))",
+        "Vl_Linha": "max(current Rodada_Config.Vl_Linha, 0.20 * (0.65 * base))"
+      },
+      "source_field_names_verified": true,
+      "direct_named_callers": [
+        "Proc_15_24_4C1220"
+      ],
+      "named_callsite_lines": [
+        18763,
+        18766
+      ],
+      "recordset_field_reads": [
+        "Vl_ArrecRodada",
+        "Vl_Acumulado",
+        "Vl_Linha",
+        "Vl_Bingo"
+      ],
+      "recordset_field_slots": [
+        {
+          "field": "Vl_ArrecRodada",
+          "slots": [
+            "0x68",
+            "0x6c"
+          ]
+        },
+        {
+          "field": "Vl_Acumulado",
+          "slots": [
+            "0x70",
+            "0x74"
+          ]
+        },
+        {
+          "field": "Vl_Linha",
+          "slots": [
+            "0x88",
+            "0x8c"
+          ]
+        },
+        {
+          "field": "Vl_Bingo",
+          "slots": [
+            "0xa0",
+            "0xa4"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The formulas describe the native Currency conversion path before runtime rounding; exact final monetary values depend on VB6 Currency conversion semantics.",
+    "The two additional guaranteed-path intermediates 0.35 and 0.0 are not assigned to the three SQL columns by this audit.",
+    "The formulas are proven for the two direct dispatcher helpers Proc_15_29 and Proc_15_33; the six unreferenced builder procedures are not generalized from them.",
+    "No SQL or database operation was executed."
+  ]
+}

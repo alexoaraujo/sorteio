@@ -800,3 +800,7 @@ Os oito builders Proc_15_27..Proc_15_34 foram separados por prova nativa em quat
 AUD-984 addendum: a leitura dos blocos de procedimento recupera os oito rótulos lexicais CalcValoresPadraoOLD/ComIR/SemIR e CalcValoresPremioGarantido/ComIR/SemIR, todos em frmSorteioRandomico. AUD-656 já correlacionava Proc_15_29 e Proc_15_33 com ramos distintos de Proc_15_24. Esses nomes são contexto lexical, não prova isolada de fórmula ou regra de negócio.
 
 AUD-984 callsite addendum: the source census finds four direct named callsites total: two to Proc_15_29 and two to Proc_15_33, all inside Proc_15_24_4C1220. No direct named caller was found for Proc_15_27, 15_28, 15_30, 15_31, 15_32 or 15_34. This does not prove dead code; indirect/COM/external dispatch remains outside the direct-name search.
+
+## AUD-985 - formulas Currency dos helpers ativos (2027-01-02)
+
+AUD-985 liga os coeficientes IEEE-754 e os slots Currency aos dois helpers diretamente chamados pelo dispatcher. Proc_15_29 usa Vl_ArrecRodada; Proc_15_33 usa a subconsulta Qt_Cartelas*Vl_Cartela, aplica max(current, candidate) a Vl_Bingo/Vl_Linha e soma o incremento ao Vl_Acumulado. Os coeficientes e arredondamento runtime estao documentados sem executar SQL.

@@ -175,6 +175,11 @@ on:
       - 'docs/audits/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.json'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.csv'
+      - 'tools/vb6_active_rodadas_currency_formula_audit.py'
+      - 'tools/tests/test_vb6_active_rodadas_currency_formula_audit.py'
+      - 'docs/audits/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -2478,6 +2483,28 @@ jobs:
           assert r["counts"] == {"execute_calls":8,"seven_field_updates":4,"three_field_updates":4,"currency_conversions":40,"rtc_replace_calls":40,"sql_template_variants":2,"context_labels_verified":8,"direct_named_call_sites":4,"direct_named_called_procedures":2}, r
           assert all(x["dynamic_id_field"] == "ID_Rodada" and x["dynamic_id_offset"] == "0x70" for x in r["calls"]), r
           print("AUD-984: eight Rodadas UPDATE builders reconciled into two templates; 40 currency conversions verified.")
+          PY
+
+      - name: Run AUD-985 active Rodadas currency formula tests
+        run: python -m unittest tools.tests.test_vb6_active_rodadas_currency_formula_audit -v
+
+      - name: Generate and verify AUD-985 active Rodadas currency formulas
+        run: |
+          set -euo pipefail
+          python tools/vb6_active_rodadas_currency_formula_audit.py \
+            --binary Sorteio/Sorteio.exe \
+            --iat decompiler/15_SORTEIO_EXE/03_CONTRATOS/DE_SORTEIO_EXE_IAT_RESOLVIDAS.csv \
+            --templates decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-984-RODADAS-UPDATE-CURRENCY-TEMPLATES-20270102.json \
+            --source Sorteio/decompile/Sorteio.bas \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-985-ACTIVE-RODADAS-CURRENCY-FORMULAS.json" <<'PY'
+          import json, pathlib, sys
+          r=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert r["status"] == "ACTIVE_RODADAS_CURRENCY_FORMULAS_RECONCILED", r
+          assert r["counts"] == {"active_helpers":2,"native_fmul_coefficients":14,"cyadd_accumulators":2,"guaranteed_path_floor_checks":2,"direct_dispatcher_calls":4}, r
+          assert r["derived_ratios"] == {"0.35*0.10":0.035,"0.35*0.07":0.0245,"0.65*0.79":0.5135,"0.65*0.20":0.13,"0.65*0.01":0.0065}, r
+          print("AUD-985: active standard and guaranteed-prize currency formulas verified.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
