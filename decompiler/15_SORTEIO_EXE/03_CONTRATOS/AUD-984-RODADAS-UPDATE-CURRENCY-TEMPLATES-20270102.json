@@ -1,0 +1,715 @@
+{
+  "format": "AUD-984-rodadas-update-currency-template-v1",
+  "status": "ALL_8_RODADAS_UPDATE_TEMPLATES_RECONCILED",
+  "binary_sha256": "73cede2c98e088e0259e760f29802894eb3c6085fc2d4704bdc1becd5257b7a3",
+  "counts": {
+    "execute_calls": 8,
+    "seven_field_updates": 4,
+    "three_field_updates": 4,
+    "currency_conversions": 40,
+    "rtc_replace_calls": 40,
+    "sql_template_variants": 2
+  },
+  "static_bstr_literals": {
+    "0x004214E8": "UPDATE Rodadas SET Vl_Linha = ",
+    "0x004193C8": ",",
+    "0x004193D0": ".",
+    "0x004193D8": ", ",
+    "0x00421168": ",  ",
+    "0x0041941C": "Vl_Bingo = ",
+    "0x00419438": "Vl_Acumulado = ",
+    "0x0042132C": "Vl_IR = ",
+    "0x0042152C": "Vl_Meta = ",
+    "0x00421548": "Vl_Clube = ",
+    "0x00421564": "Vl_ReceitaBruta = ",
+    "0x00421590": "Where Id_Rodada = ",
+    "0x0041961C": " "
+  },
+  "calls": [
+    {
+      "execute_call_va": "0x004C2E63",
+      "procedure": "Proc_15_27_4C1B80",
+      "assignment_count": 7,
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado",
+        "Vl_IR",
+        "Vl_Meta",
+        "Vl_Clube",
+        "Vl_ReceitaBruta"
+      ],
+      "currency_conversions": [
+        {
+          "field": "Vl_Linha",
+          "currency_helper_va": "0x004C286B",
+          "replace_helper_va": "0x004C2880",
+          "currency_frame_words": [
+            "0x48",
+            "0x4c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Bingo",
+          "currency_helper_va": "0x004C2922",
+          "replace_helper_va": "0x004C2937",
+          "currency_frame_words": [
+            "0x58",
+            "0x5c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Acumulado",
+          "currency_helper_va": "0x004C29E6",
+          "replace_helper_va": "0x004C29FB",
+          "currency_frame_words": [
+            "0x88",
+            "0x8c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_IR",
+          "currency_helper_va": "0x004C2AA9",
+          "replace_helper_va": "0x004C2ABE",
+          "currency_frame_words": [
+            "0xa0",
+            "0xa4"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Meta",
+          "currency_helper_va": "0x004C2B6A",
+          "replace_helper_va": "0x004C2B7F",
+          "currency_frame_words": [
+            "0x80",
+            "0x84"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Clube",
+          "currency_helper_va": "0x004C2C28",
+          "replace_helper_va": "0x004C2C3D",
+          "currency_frame_words": [
+            "0x68",
+            "0x6c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_ReceitaBruta",
+          "currency_helper_va": "0x004C2CEB",
+          "replace_helper_va": "0x004C2D00",
+          "currency_frame_words": [
+            "0xb0",
+            "0xb4"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        }
+      ],
+      "separator_literal_vas": [
+        "0x004193D8",
+        "0x00421168",
+        "0x004193D8",
+        "0x004193D8",
+        "0x004193D8",
+        "0x004193D8",
+        "0x0041961C"
+      ],
+      "field_literal_vas": [
+        "0x004214E8",
+        "0x0041941C",
+        "0x00419438",
+        "0x0042132C",
+        "0x0042152C",
+        "0x00421548",
+        "0x00421564",
+        "0x00421590"
+      ],
+      "strcat_count": 22,
+      "dynamic_id_concat_call_va": "0x004C2DAD",
+      "dynamic_id_field": "ID_Rodada",
+      "dynamic_id_offset": "0x70",
+      "final_global_store_va": "0x004C2DBA",
+      "sql_template": "UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3>, Vl_IR = <currency_4>, Vl_Meta = <currency_5>, Vl_Clube = <currency_6>, Vl_ReceitaBruta = <currency_7> Where Id_Rodada = <ID_Rodada>"
+    },
+    {
+      "execute_call_va": "0x004C44A9",
+      "procedure": "Proc_15_28_4C31C0",
+      "assignment_count": 7,
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado",
+        "Vl_IR",
+        "Vl_Meta",
+        "Vl_Clube",
+        "Vl_ReceitaBruta"
+      ],
+      "currency_conversions": [
+        {
+          "field": "Vl_Linha",
+          "currency_helper_va": "0x004C3EB7",
+          "replace_helper_va": "0x004C3ECC",
+          "currency_frame_words": [
+            "0x48",
+            "0x4c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Bingo",
+          "currency_helper_va": "0x004C3F6E",
+          "replace_helper_va": "0x004C3F83",
+          "currency_frame_words": [
+            "0x58",
+            "0x5c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Acumulado",
+          "currency_helper_va": "0x004C4032",
+          "replace_helper_va": "0x004C4047",
+          "currency_frame_words": [
+            "0x88",
+            "0x8c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_IR",
+          "currency_helper_va": "0x004C40F5",
+          "replace_helper_va": "0x004C410A",
+          "currency_frame_words": [
+            "0xa0",
+            "0xa4"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Meta",
+          "currency_helper_va": "0x004C41B6",
+          "replace_helper_va": "0x004C41CB",
+          "currency_frame_words": [
+            "0x80",
+            "0x84"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Clube",
+          "currency_helper_va": "0x004C4274",
+          "replace_helper_va": "0x004C4289",
+          "currency_frame_words": [
+            "0x68",
+            "0x6c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_ReceitaBruta",
+          "currency_helper_va": "0x004C4331",
+          "replace_helper_va": "0x004C4346",
+          "currency_frame_words": [
+            "0x78",
+            "0x7c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        }
+      ],
+      "separator_literal_vas": [
+        "0x004193D8",
+        "0x00421168",
+        "0x004193D8",
+        "0x004193D8",
+        "0x004193D8",
+        "0x004193D8",
+        "0x0041961C"
+      ],
+      "field_literal_vas": [
+        "0x004214E8",
+        "0x0041941C",
+        "0x00419438",
+        "0x0042132C",
+        "0x0042152C",
+        "0x00421548",
+        "0x00421564",
+        "0x00421590"
+      ],
+      "strcat_count": 22,
+      "dynamic_id_concat_call_va": "0x004C43F3",
+      "dynamic_id_field": "ID_Rodada",
+      "dynamic_id_offset": "0x70",
+      "final_global_store_va": "0x004C4400",
+      "sql_template": "UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3>, Vl_IR = <currency_4>, Vl_Meta = <currency_5>, Vl_Clube = <currency_6>, Vl_ReceitaBruta = <currency_7> Where Id_Rodada = <ID_Rodada>"
+    },
+    {
+      "execute_call_va": "0x004C5AE9",
+      "procedure": "Proc_15_29_4C4800",
+      "assignment_count": 7,
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado",
+        "Vl_IR",
+        "Vl_Meta",
+        "Vl_Clube",
+        "Vl_ReceitaBruta"
+      ],
+      "currency_conversions": [
+        {
+          "field": "Vl_Linha",
+          "currency_helper_va": "0x004C54F7",
+          "replace_helper_va": "0x004C550C",
+          "currency_frame_words": [
+            "0x48",
+            "0x4c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Bingo",
+          "currency_helper_va": "0x004C55AE",
+          "replace_helper_va": "0x004C55C3",
+          "currency_frame_words": [
+            "0x58",
+            "0x5c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Acumulado",
+          "currency_helper_va": "0x004C5672",
+          "replace_helper_va": "0x004C5687",
+          "currency_frame_words": [
+            "0x88",
+            "0x8c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_IR",
+          "currency_helper_va": "0x004C5735",
+          "replace_helper_va": "0x004C574A",
+          "currency_frame_words": [
+            "0xa0",
+            "0xa4"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Meta",
+          "currency_helper_va": "0x004C57F6",
+          "replace_helper_va": "0x004C580B",
+          "currency_frame_words": [
+            "0x80",
+            "0x84"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Clube",
+          "currency_helper_va": "0x004C58B4",
+          "replace_helper_va": "0x004C58C9",
+          "currency_frame_words": [
+            "0x68",
+            "0x6c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_ReceitaBruta",
+          "currency_helper_va": "0x004C5971",
+          "replace_helper_va": "0x004C5986",
+          "currency_frame_words": [
+            "0x78",
+            "0x7c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        }
+      ],
+      "separator_literal_vas": [
+        "0x004193D8",
+        "0x00421168",
+        "0x004193D8",
+        "0x004193D8",
+        "0x004193D8",
+        "0x004193D8",
+        "0x0041961C"
+      ],
+      "field_literal_vas": [
+        "0x004214E8",
+        "0x0041941C",
+        "0x00419438",
+        "0x0042132C",
+        "0x0042152C",
+        "0x00421548",
+        "0x00421564",
+        "0x00421590"
+      ],
+      "strcat_count": 22,
+      "dynamic_id_concat_call_va": "0x004C5A33",
+      "dynamic_id_field": "ID_Rodada",
+      "dynamic_id_offset": "0x70",
+      "final_global_store_va": "0x004C5A40",
+      "sql_template": "UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3>, Vl_IR = <currency_4>, Vl_Meta = <currency_5>, Vl_Clube = <currency_6>, Vl_ReceitaBruta = <currency_7> Where Id_Rodada = <ID_Rodada>"
+    },
+    {
+      "execute_call_va": "0x004C7123",
+      "procedure": "Proc_15_30_4C5E40",
+      "assignment_count": 7,
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado",
+        "Vl_IR",
+        "Vl_Meta",
+        "Vl_Clube",
+        "Vl_ReceitaBruta"
+      ],
+      "currency_conversions": [
+        {
+          "field": "Vl_Linha",
+          "currency_helper_va": "0x004C6B2B",
+          "replace_helper_va": "0x004C6B40",
+          "currency_frame_words": [
+            "0x48",
+            "0x4c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Bingo",
+          "currency_helper_va": "0x004C6BE2",
+          "replace_helper_va": "0x004C6BF7",
+          "currency_frame_words": [
+            "0x58",
+            "0x5c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Acumulado",
+          "currency_helper_va": "0x004C6CA6",
+          "replace_helper_va": "0x004C6CBB",
+          "currency_frame_words": [
+            "0x88",
+            "0x8c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_IR",
+          "currency_helper_va": "0x004C6D69",
+          "replace_helper_va": "0x004C6D7E",
+          "currency_frame_words": [
+            "0xa0",
+            "0xa4"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Meta",
+          "currency_helper_va": "0x004C6E2A",
+          "replace_helper_va": "0x004C6E3F",
+          "currency_frame_words": [
+            "0x80",
+            "0x84"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Clube",
+          "currency_helper_va": "0x004C6EE8",
+          "replace_helper_va": "0x004C6EFD",
+          "currency_frame_words": [
+            "0x68",
+            "0x6c"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_ReceitaBruta",
+          "currency_helper_va": "0x004C6FAB",
+          "replace_helper_va": "0x004C6FC0",
+          "currency_frame_words": [
+            "0xb0",
+            "0xb4"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        }
+      ],
+      "separator_literal_vas": [
+        "0x004193D8",
+        "0x00421168",
+        "0x004193D8",
+        "0x004193D8",
+        "0x004193D8",
+        "0x004193D8",
+        "0x0041961C"
+      ],
+      "field_literal_vas": [
+        "0x004214E8",
+        "0x0041941C",
+        "0x00419438",
+        "0x0042132C",
+        "0x0042152C",
+        "0x00421548",
+        "0x00421564",
+        "0x00421590"
+      ],
+      "strcat_count": 22,
+      "dynamic_id_concat_call_va": "0x004C706D",
+      "dynamic_id_field": "ID_Rodada",
+      "dynamic_id_offset": "0x70",
+      "final_global_store_va": "0x004C707A",
+      "sql_template": "UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3>, Vl_IR = <currency_4>, Vl_Meta = <currency_5>, Vl_Clube = <currency_6>, Vl_ReceitaBruta = <currency_7> Where Id_Rodada = <ID_Rodada>"
+    },
+    {
+      "execute_call_va": "0x004C88BA",
+      "procedure": "Proc_15_31_4C7480",
+      "assignment_count": 3,
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado"
+      ],
+      "currency_conversions": [
+        {
+          "field": "Vl_Linha",
+          "currency_helper_va": "0x004C85CE",
+          "replace_helper_va": "0x004C85E3",
+          "currency_frame_words": [
+            "0x40",
+            "0x44"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Bingo",
+          "currency_helper_va": "0x004C8685",
+          "replace_helper_va": "0x004C869A",
+          "currency_frame_words": [
+            "0x50",
+            "0x54"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Acumulado",
+          "currency_helper_va": "0x004C8742",
+          "replace_helper_va": "0x004C8757",
+          "currency_frame_words": [
+            "0x70",
+            "0x74"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        }
+      ],
+      "separator_literal_vas": [
+        "0x004193D8",
+        "0x00421168",
+        "0x0041961C"
+      ],
+      "field_literal_vas": [
+        "0x004214E8",
+        "0x0041941C",
+        "0x00419438",
+        "0x00421590"
+      ],
+      "strcat_count": 10,
+      "dynamic_id_concat_call_va": "0x004C8804",
+      "dynamic_id_field": "ID_Rodada",
+      "dynamic_id_offset": "0x70",
+      "final_global_store_va": "0x004C8811",
+      "sql_template": "UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3> Where Id_Rodada = <ID_Rodada>"
+    },
+    {
+      "execute_call_va": "0x004CA04A",
+      "procedure": "Proc_15_32_4C8C10",
+      "assignment_count": 3,
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado"
+      ],
+      "currency_conversions": [
+        {
+          "field": "Vl_Linha",
+          "currency_helper_va": "0x004C9D5E",
+          "replace_helper_va": "0x004C9D73",
+          "currency_frame_words": [
+            "0x40",
+            "0x44"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Bingo",
+          "currency_helper_va": "0x004C9E15",
+          "replace_helper_va": "0x004C9E2A",
+          "currency_frame_words": [
+            "0x50",
+            "0x54"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Acumulado",
+          "currency_helper_va": "0x004C9ED2",
+          "replace_helper_va": "0x004C9EE7",
+          "currency_frame_words": [
+            "0x70",
+            "0x74"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        }
+      ],
+      "separator_literal_vas": [
+        "0x004193D8",
+        "0x00421168",
+        "0x0041961C"
+      ],
+      "field_literal_vas": [
+        "0x004214E8",
+        "0x0041941C",
+        "0x00419438",
+        "0x00421590"
+      ],
+      "strcat_count": 10,
+      "dynamic_id_concat_call_va": "0x004C9F94",
+      "dynamic_id_field": "ID_Rodada",
+      "dynamic_id_offset": "0x70",
+      "final_global_store_va": "0x004C9FA1",
+      "sql_template": "UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3> Where Id_Rodada = <ID_Rodada>"
+    },
+    {
+      "execute_call_va": "0x004CB7DA",
+      "procedure": "Proc_15_33_4CA3A0",
+      "assignment_count": 3,
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado"
+      ],
+      "currency_conversions": [
+        {
+          "field": "Vl_Linha",
+          "currency_helper_va": "0x004CB4EE",
+          "replace_helper_va": "0x004CB503",
+          "currency_frame_words": [
+            "0x40",
+            "0x44"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Bingo",
+          "currency_helper_va": "0x004CB5A5",
+          "replace_helper_va": "0x004CB5BA",
+          "currency_frame_words": [
+            "0x50",
+            "0x54"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Acumulado",
+          "currency_helper_va": "0x004CB662",
+          "replace_helper_va": "0x004CB677",
+          "currency_frame_words": [
+            "0x70",
+            "0x74"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        }
+      ],
+      "separator_literal_vas": [
+        "0x004193D8",
+        "0x00421168",
+        "0x0041961C"
+      ],
+      "field_literal_vas": [
+        "0x004214E8",
+        "0x0041941C",
+        "0x00419438",
+        "0x00421590"
+      ],
+      "strcat_count": 10,
+      "dynamic_id_concat_call_va": "0x004CB724",
+      "dynamic_id_field": "ID_Rodada",
+      "dynamic_id_offset": "0x70",
+      "final_global_store_va": "0x004CB731",
+      "sql_template": "UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3> Where Id_Rodada = <ID_Rodada>"
+    },
+    {
+      "execute_call_va": "0x004CCF6A",
+      "procedure": "Proc_15_34_4CBB30",
+      "assignment_count": 3,
+      "assignment_fields": [
+        "Vl_Linha",
+        "Vl_Bingo",
+        "Vl_Acumulado"
+      ],
+      "currency_conversions": [
+        {
+          "field": "Vl_Linha",
+          "currency_helper_va": "0x004CCC7E",
+          "replace_helper_va": "0x004CCC93",
+          "currency_frame_words": [
+            "0x40",
+            "0x44"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Bingo",
+          "currency_helper_va": "0x004CCD35",
+          "replace_helper_va": "0x004CCD4A",
+          "currency_frame_words": [
+            "0x50",
+            "0x54"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        },
+        {
+          "field": "Vl_Acumulado",
+          "currency_helper_va": "0x004CCDF2",
+          "replace_helper_va": "0x004CCE07",
+          "currency_frame_words": [
+            "0x70",
+            "0x74"
+          ],
+          "conversion": "__vbaStrCy -> rtcReplace(\",\", \".\")"
+        }
+      ],
+      "separator_literal_vas": [
+        "0x004193D8",
+        "0x00421168",
+        "0x0041961C"
+      ],
+      "field_literal_vas": [
+        "0x004214E8",
+        "0x0041941C",
+        "0x00419438",
+        "0x00421590"
+      ],
+      "strcat_count": 10,
+      "dynamic_id_concat_call_va": "0x004CCEB4",
+      "dynamic_id_field": "ID_Rodada",
+      "dynamic_id_offset": "0x70",
+      "final_global_store_va": "0x004CCEC1",
+      "sql_template": "UPDATE Rodadas SET Vl_Linha = <currency_1>, Vl_Bingo = <currency_2>,  Vl_Acumulado = <currency_3> Where Id_Rodada = <ID_Rodada>"
+    }
+  ],
+  "limitations": [
+    "Currency expressions are represented by EBP-relative 64-bit stack-word pairs; their full business-source def-use is not resolved here.",
+    "The native rtcReplace argument pair is the literal comma and period, consistent with decimal-separator normalization.",
+    "ID_Rodada identity at Me+0x70 comes from AUD-960; no SQL was executed."
+  ]
+}

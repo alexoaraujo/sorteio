@@ -792,3 +792,7 @@ O comando DSX `qryInserirGanhadorRodada` (`0x4E4`) continua sem callsite/binder 
 ## AUD-983 — operandos nativos de concatenação CommandText (2027-01-02)
 
 O novo audit decodifica dez literais BSTR e valida os `__vbaStrCat` de todos os dez Execute builders: oito anexos de `Where Id_Rodada = ` seguido do `__vbaStrI4(Me+0x70)` e dois templates completos em Proc_15_35. Os templates recuperados são `INSERT INTO Rodada_Jogadas ... SELECT ...` com o ID_Rodada repetido e `UPDATE Rodada_Config ... WHERE Rodadas.ID_Rodada = <ID_Rodada>`. Os oito UPDATEs anteriores ainda têm prefixos/valores financeiros dinâmicos não integralmente reconstruídos. O script, teste, JSON/CSV e gate do workflow estão em AUD-983.
+
+## AUD-984 — dois templates UPDATE Rodadas (2027-01-02)
+
+Os oito builders Proc_15_27..Proc_15_34 foram separados por prova nativa em quatro UPDATEs de sete campos (Vl_Linha, Vl_Bingo, Vl_Acumulado, Vl_IR, Vl_Meta, Vl_Clube, Vl_ReceitaBruta) e quatro UPDATEs de três campos (Vl_Linha, Vl_Bingo, Vl_Acumulado). Os 40 valores passam por __vbaStrCy e rtcReplace com literais de vírgula/ponto; os pares Currency EBP-relativos são registrados, mas suas origens de negócio permanecem abertas. Todos terminam com ID_Rodada via Me+0x70. Ver AUD-984.

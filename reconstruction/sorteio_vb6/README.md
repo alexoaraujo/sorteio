@@ -163,3 +163,7 @@ Os três scripts SQL candidatos da branch histórica `decompiler` têm assinatur
 ## AUD-983 — operandos SQL nativos (2027-01-02)
 
 A concatenação CommandText dos dez builders ligados a `Connection.Execute` foi cruzada com os bytes do PE e os IATs VB6. Oito procedimentos acrescentam o sufixo `Where Id_Rodada = <ID_Rodada>`; `Proc_15_35` tem dois templates recuperados integralmente: um `INSERT INTO Rodada_Jogadas ... SELECT` e um `UPDATE Rodada_Config ... WHERE Rodadas.ID_Rodada = ...`. Os valores runtime não são conhecidos e os prefixos financeiros dos outros oito UPDATEs permanecem parciais. Consulte AUD-983 e os artefatos JSON/CSV.
+
+## AUD-984 — UPDATE Rodadas (2027-01-02)
+
+A análise nativa distinguiu duas famílias de SQL: quatro construtores atualizam sete campos financeiros e quatro atualizam três. Foram confirmadas 40 conversões Currency e 40 normalizações rtcReplace(",", "."). Os nomes e a ordem dos campos e o sufixo ID_Rodada foram recuperados; as expressões de origem dos valores monetários ainda precisam de def-use adicional. Consulte AUD-984 e os artefatos JSON/CSV.
