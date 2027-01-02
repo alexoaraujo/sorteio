@@ -124,6 +124,11 @@ on:
       - 'tools/vb6_proc_15_37_argument_semantics_audit.py'
       - 'tools/vb6_global_connection_lifecycle_audit.py'
       - 'tools/vb6_global_connection_execute_lifecycle_audit.py'
+      - 'tools/vb6_connection15_execute_sql_fragment_audit.py'
+      - 'tools/tests/test_vb6_connection15_execute_sql_fragment_audit.py'
+      - 'docs/audits/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.md'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.json'
+      - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS-20270102.csv'
       - 'tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py'
       - 'docs/audits/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.md'
       - 'decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-952-GLOBAL-ADO-CONNECTION-EXECUTE-LIFECYCLE-20270102.json'
@@ -261,6 +266,8 @@ jobs:
           python -m py_compile tools/tests/test_vb6_proc_15_37_argument_semantics_audit.py
           python -m py_compile tools/vb6_global_connection_lifecycle_audit.py
           python -m py_compile tools/vb6_global_connection_execute_lifecycle_audit.py
+          python -m py_compile tools/vb6_connection15_execute_sql_fragment_audit.py
+          python -m py_compile tools/tests/test_vb6_connection15_execute_sql_fragment_audit.py
           python -m py_compile tools/tests/test_vb6_global_connection_execute_lifecycle_audit.py
           python -m py_compile tools/tests/test_vb6_global_connection_lifecycle_audit.py
           python -m py_compile tools/vb6_procedure_dossier.py
@@ -2180,6 +2187,27 @@ jobs:
           assert report["counts"]["global_connection_close_calls_found"] == 0, report
           assert all(x["receiver_origin"] == "GLOBAL_OBJECT" for x in report["connection_execute_calls"]), report
           print("AUD-952: all 17 Connection15.Execute receivers resolve to global 004DC0A8; no global Close call found.")
+          PY
+
+      - name: Run AUD-953 Connection.Execute SQL fragment tests
+        run: python -m unittest tools.tests.test_vb6_connection15_execute_sql_fragment_audit -v
+
+      - name: Generate AUD-953 Connection.Execute SQL fragment evidence
+        run: |
+          set -euo pipefail
+          python tools/vb6_connection15_execute_sql_fragment_audit.py \
+            --source Sorteio/decompile/Sorteio.bas \
+            --ado-xref decompiler/15_SORTEIO_EXE/03_CONTRATOS/AUD-941-ADO-XREF-PROC-15-37-4CFD50.csv \
+            --out-json "$RUNNER_TEMP/vb6-native-source-evidence/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS.json" \
+            --out-csv "$RUNNER_TEMP/vb6-native-source-evidence/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS.csv"
+          python - "$RUNNER_TEMP/vb6-native-source-evidence/AUD-953-CONNECTION15-EXECUTE-SQL-FRAGMENTS.json" <<'PY'
+          import json, pathlib, sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["status"] == "SQL_FRAGMENT_EVIDENCE_EXTRACTED", report
+          assert report["counts"]["connection15_execute_calls"] == 17, report
+          assert report["counts"]["calls_with_sql_fragments"] == 17, report
+          assert report["counts"]["calls_without_sql_fragments"] == 0, report
+          print("AUD-953: SQL literal fragments inventoried for all 17 proven Connection.Execute calls.")
           PY
 
       - name: Validate AUD-940 Enabled semantic candidate against TypeLib corpus
